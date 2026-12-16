@@ -24,7 +24,7 @@ const publicDirectoryIndex = {
 };
 
 export default defineConfig({
-  site: 'https://vxnx04.github.io',
+  site: 'https://gamedev-superpowers.github.io',
   base,
   devToolbar: { enabled: false },
   vite: { plugins: [publicDirectoryIndex] },

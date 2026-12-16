@@ -33,4 +33,4 @@ Autosave at natural pauses rather than during action, and use async writes to av
 - [Saving games](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) (Godot Engine, 2026). Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary.
 - [JSON serialization](https://docs.unity3d.com/Manual/JSONSerialization.html) (Unity, 2026). JsonUtility for turning save-data classes into JSON and back, with its limits.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/save-games
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/save-games

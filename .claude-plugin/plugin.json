@@ -2,9 +2,9 @@
   "name": "gamedev-superpowers",
   "description": "Game development knowledge for coding agents: 129 techniques with specs, engine notes and sources.",
   "version": "0.1.0",
-  "author": { "name": "Vxnx04", "url": "https://github.com/Vxnx04" },
-  "homepage": "https://vxnx04.github.io/gamedev-superpowers/",
-  "repository": "https://github.com/Vxnx04/gamedev-superpowers",
+  "author": { "name": "GameDev Superpowers", "url": "https://github.com/gamedev-superpowers" },
+  "homepage": "https://gamedev-superpowers.github.io/gamedev-superpowers/",
+  "repository": "https://github.com/gamedev-superpowers/gamedev-superpowers",
   "license": "MIT",
   "keywords": ["gamedev", "game-design", "unity", "unreal", "godot", "skills"]
 }

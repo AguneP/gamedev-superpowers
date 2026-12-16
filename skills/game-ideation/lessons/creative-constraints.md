@@ -35,4 +35,4 @@ VR constraints are especially productive: restricting locomotion to a single roo
 - [Racing the Beam: The Atari Video Computer System](https://mitpress.mit.edu/9780262012577/racing-the-beam/) (Nick Montfort, Ian Bogost, 2009, Chapters 2–4). Shows how extreme Atari 2600 hardware limits gave birth to foundational game genres.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 6, The Designer Creates an Experience (Brainstorming & Constraints)). Practical lenses for using tight boundaries to sharpen a game's core experience.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/creative-constraints
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/creative-constraints

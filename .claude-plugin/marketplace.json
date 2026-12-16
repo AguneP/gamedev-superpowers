@@ -1,7 +1,7 @@
 {
   "name": "gamedev-superpowers",
   "description": "Game development knowledge for coding agents",
-  "owner": { "name": "Vxnx04" },
+  "owner": { "name": "GameDev Superpowers" },
   "plugins": [
     {
       "name": "gamedev-superpowers",

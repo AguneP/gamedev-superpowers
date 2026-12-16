@@ -38,4 +38,4 @@ Attacks can come from any direction and the player's body is the hitbox, so add 
 - [Attention and Visual Memory in Visualization and Computer Graphics](https://doi.org/10.1109/TVCG.2011.127) (Christopher G. Healey, James T. Enns, 2012). Survey of pre-attentive features and change blindness, with practical rules for what the eye notices in a busy scene.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 28 Beyond the Kung-Fu Circle: A Flexible System for Managing NPC Attacks). Limiting how many enemies attack at once so each attack can be read and answered.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/telegraphing
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/telegraphing

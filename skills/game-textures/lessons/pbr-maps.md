@@ -36,4 +36,4 @@ Specular aliasing (sparkling highlights on bumpy shiny surfaces) is very visible
 - [A Reflectance Model for Computer Graphics](https://doi.org/10.1145/357290.357293) (Robert L. Cook, Kenneth E. Torrance, 1982). The microfacet specular model underneath every modern PBR shader.
 - [LearnOpenGL — PBR Theory](https://learnopengl.com/PBR/Theory) (Joey de Vries, 2017). Approachable walkthrough of the BRDF terms with code.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/pbr-maps
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/pbr-maps

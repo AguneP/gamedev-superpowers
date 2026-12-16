@@ -33,4 +33,4 @@ Aliasing and shimmer are far more noticeable in a headset because the head never
 - [Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX](https://link.springer.com/book/10.1007/978-1-4842-7185-8) (Adam Marrs, Peter Shirley, Ingo Wald (eds.), 2021, Ch. 7 Texture Coordinate Gradients Estimation for Ray Cones; Ch. 10 Refraction Ray Cones for Texture Level of Detail). Getting texture gradients, and so a mip level, for rays that do not come from the camera.
 - [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 28 Mipmap-Level Measurement). A way to measure which mip levels are actually sampled, so you can size textures to what is seen.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/mipmaps
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/mipmaps

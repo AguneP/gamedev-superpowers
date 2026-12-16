@@ -2,9 +2,9 @@
   "name": "gamedev-superpowers",
   "version": "0.1.0",
   "description": "Game development knowledge for coding agents: 129 techniques with specs, engine notes and sources.",
-  "author": { "name": "Vxnx04", "url": "https://github.com/Vxnx04" },
-  "homepage": "https://vxnx04.github.io/gamedev-superpowers/",
-  "repository": "https://github.com/Vxnx04/gamedev-superpowers",
+  "author": { "name": "GameDev Superpowers", "url": "https://github.com/gamedev-superpowers" },
+  "homepage": "https://gamedev-superpowers.github.io/gamedev-superpowers/",
+  "repository": "https://github.com/gamedev-superpowers/gamedev-superpowers",
   "license": "MIT",
   "keywords": ["gamedev", "game-design", "unity", "unreal", "godot", "skills"],
   "skills": "./skills/",
@@ -12,13 +12,13 @@
     "displayName": "GameDev Superpowers",
     "shortDescription": "Game development techniques with sources",
     "longDescription": "Reference skills for game feel, rendering, physics, AI, multiplayer, audio, art and design. Each lesson has an implementation spec, Unity, Unreal and Godot notes, common mistakes and sources.",
-    "developerName": "Vxnx04",
+    "developerName": "GameDev Superpowers",
     "category": "Developer Tools",
     "capabilities": ["Read"],
     "defaultPrompt": [
       "The jump in my platformer feels unfair. What should I change?",
       "My bullets pass through walls. Find out why."
     ],
-    "websiteURL": "https://vxnx04.github.io/gamedev-superpowers/"
+    "websiteURL": "https://gamedev-superpowers.github.io/gamedev-superpowers/"
   }
 }

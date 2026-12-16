@@ -35,4 +35,4 @@ Reading text in a headset is slower and menus float in space, so keep choices fe
 - [The magical number seven, plus or minus two: Some limits on our capacity for processing information](https://doi.org/10.1037/h0043158) (George A. Miller, 1956). The classic paper on chunking and channel capacity; read Cowan 2001 for the revised number.
 - [Hick's Law](https://lawsofux.com/hicks-law/) (Jon Yablonski, 2020). One-page summary with UI examples of reducing and chunking choices.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/hicks-law-choice
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/hicks-law-choice

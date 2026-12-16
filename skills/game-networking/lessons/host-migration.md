@@ -34,4 +34,4 @@ Preserve local tracking and show a reconnect status. Restore shared anchors befo
 - [Shared World Shooter: Destiny’s Networked Mission Architecture — slides](https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf) (Justin Truman, 2015, Slides 48–53 and speaker notes). Follow what happens when a player hosting physics leaves a public area.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 6, Peer-to-Peer & Host Migration). Explains host election, state snapshots and resuming cleanly after a host disconnects.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/host-migration
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/host-migration

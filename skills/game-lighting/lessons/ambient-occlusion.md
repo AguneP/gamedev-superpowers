@@ -48,4 +48,4 @@ Screen-space AO can differ between the two eyes because each eye sees different 
 - [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Moller (eds.), 2019). Free book on real-time ray tracing with DXR; the place to start before replacing screen-space AO with traced rays plus a denoiser.
 - [Hardware Ray Tracing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine) (Epic Games, 2024). What ray-traced effects (shadows, AO, reflections, translucency) cost and how they are configured in a shipping engine.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/ambient-occlusion
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/ambient-occlusion

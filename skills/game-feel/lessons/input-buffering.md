@@ -34,4 +34,4 @@ Buttons buffer the same way. For gesture inputs (swing, throw, grab), buffer the
 - [SF Seminar, Hour 9: The Basics of Attacking — Attack Composition](https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en) (Capcom (Shadaloo C.R.I.), 2019). Fighting-game view of startup/active/recovery frames, the timeline that input buffers are designed around.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Input metrics and Response metrics chapters). Why perceived responsiveness depends on accepting input slightly outside the 'correct' moment.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/input-buffering
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/input-buffering

@@ -36,4 +36,4 @@ Applies equally to Quest, PSVR2 and PC VR. Tracking runs faster than physics on 
 - [XR Grab Interactable: movement type Velocity Tracking](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html) (Unity, 2024). The velocity-tracking approach for held objects, so they collide with the world instead of clipping.
 - [Rigidbody.velocity and continuous collision detection](https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html) (Unity, 2024). Setting velocity in FixedUpdate and using continuous detection for fast-moving hands.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/physics-hands
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/physics-hands

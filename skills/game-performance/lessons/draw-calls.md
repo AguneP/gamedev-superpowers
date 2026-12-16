@@ -39,4 +39,4 @@ Use single-pass stereo (Multiview on Quest and other Android headsets, single-pa
 - [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 3 Inside Geometry Instancing). The instancing methods (and their trade-offs) that cut per-object draw cost for repeated meshes.
 - [Optimizing the Graphics Pipeline With Compute](https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite / EA), 2016). Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/draw-calls
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/draw-calls

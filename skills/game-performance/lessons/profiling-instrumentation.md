@@ -35,4 +35,4 @@ Profile on the headset and make sure reprojection is visible in the capture, bec
 - [Adding Counters & Traces to Unreal Insights & Stats System](https://tomlooman.com/unreal-engine-profiling-stat-commands/) (Tom Looman, 2026). Concrete macros for instrumenting game code in Unreal: SCOPE_CYCLE_COUNTER, TRACE_COUNTER_SET, SCOPED_NAMED_EVENT, and custom `stat` groups shown in the viewport.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). Profiling checklist (packaged build, vsync off, lighting built), finding the bottleneck, Insights trace channels and bookmarks, `memreport -full` and `DumpTicks`.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/profiling-instrumentation
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/profiling-instrumentation

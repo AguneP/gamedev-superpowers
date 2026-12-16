@@ -35,4 +35,4 @@ In VR some 'stats' are physical, such as weapon weight, grip strength or swing s
 - [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Linear vs exponential relationships, the root of additive vs multiplicative stacking.
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). Sharing base stats through type data while instances hold their own modifiers.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/stat-modifiers
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/stat-modifiers

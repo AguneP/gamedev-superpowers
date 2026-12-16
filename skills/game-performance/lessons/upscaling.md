@@ -44,4 +44,4 @@ Temporal upscalers are rarely used in VR: constant head motion makes ghosting ob
 - [Introduction to Spatial-Temporal Post-processing](https://docs.unity3d.com/Manual/urp/stp/stp-upscaler.html) (Unity, 2024). Unity 6's STP upscaler: requirements, how to enable it, and its debug views.
 - [Exploring DLSS 2.0 in Unreal Engine](https://tomlooman.com/unreal-engine-dlss-performance/) (Tom Looman, 2021). Side-by-side quality and GPU-time measurements of DLSS against Unreal's TAA at several internal resolutions, with the render-pass cost of DLSS itself. Dated (DLSS 2.0, UE4) but a good model of how to evaluate an upscaler.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/upscaling
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/upscaling

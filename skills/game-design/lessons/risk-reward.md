@@ -40,4 +40,4 @@ Physical risk feels stronger in VR (heights, enemies at arm's length), so percei
 - [The Loss of Loss Aversion: Will It Loom Larger Than Its Gain?](https://doi.org/10.1002/jcpy.1047) (David Gal, Derek D. Rucker, 2018). A critical review arguing loss aversion is less general than usually claimed.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 14 Game Mechanics Must Be in Balance). Balance types such as meaningful choices, skill vs. chance, and reward vs. punishment.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/risk-reward
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/risk-reward

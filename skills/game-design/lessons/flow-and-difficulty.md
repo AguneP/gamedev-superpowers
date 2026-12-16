@@ -45,4 +45,4 @@ Physical effort and fatigue join the difficulty curve: arm stamina, standing tim
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 17 Experiences Can Be Judged by Their Interest Curves). Sketching tension over a session to spot flat stretches and missing peaks.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 42 A Rubber-Banding System for Gameplay and Race Management). Adjusting opponents to keep races close without the player noticing.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/flow-and-difficulty
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/flow-and-difficulty

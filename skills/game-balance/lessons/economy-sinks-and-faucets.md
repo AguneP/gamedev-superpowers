@@ -40,4 +40,4 @@ VR sessions are often shorter and more physical than flatscreen ones, on Quest/s
 - [Machinations documentation](https://docs.machinations.io/) (Machinations, 2024). Tool for modeling and simulating faucet, pool and drain economies visually.
 - [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 16, Economies, Faucets & Sinks). Detailed models of currency inflation, proportional sinks and late-game gold absorption.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/economy-sinks-and-faucets
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/economy-sinks-and-faucets

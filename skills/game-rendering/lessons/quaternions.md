@@ -33,4 +33,4 @@ Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses i
 - [Mathematics for 3D Game Programming and Computer Graphics, 3rd ed.](https://mathfor3dgameprogramming.com/) (Eric Lengyel, 2011, Ch. 4 Transforms — §4.6 Quaternions). Derivations of conversion to/from matrices and Euler angles.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §2.7 Quaternions). Quaternions derived and used for rotation, with conversion to and from matrices.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/quaternions
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/quaternions

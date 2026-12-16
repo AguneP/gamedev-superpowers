@@ -52,4 +52,4 @@ Remote players' heads and hands are interpolated the same way; send hand poses a
 - [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php) (Fabien Sanglard, 2012). Snapshots delta-compressed against the last acknowledged state, a clean contrast to DOOM's input-only lockstep.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Ch. 8 Improved Latency Handling: Client Side Interpolation). Rendering remote objects slightly in the past to hide jitter.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/network-interpolation
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/network-interpolation

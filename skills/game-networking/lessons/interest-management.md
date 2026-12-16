@@ -35,4 +35,4 @@ Group the head and hands of a remote avatar so they appear together. Keep tracki
 - [Actor Relevancy](https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine) (Epic Games, UE 5, Relevancy checks). Shows how owner and distance rules interact per connection.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Scalability & Bandwidth Filtering). Practical techniques for spatial relevancy, update priority queues and packet budgets.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/interest-management
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/interest-management

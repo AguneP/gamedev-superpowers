@@ -35,4 +35,4 @@ Haptics, audio and UI feedback often listen to gameplay events; if they run a fr
 - [Multicast Delegates in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/multicast-delegates-in-unreal-engine) (Epic Games, 2024). Unreal's one-to-many delegates, binding and broadcast.
 - [Configure custom events in the Editor](https://docs.unity3d.com/6000.0/Documentation/Manual/unity-events.html) (Unity Technologies, 2024). UnityEvent: serialized, Inspector-wired callbacks.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/event-bus
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/event-bus

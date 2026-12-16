@@ -4,7 +4,7 @@
 
 Use it two ways:
 
-- **Learn it yourself** on the [website](https://vxnx04.github.io/gamedev-superpowers/): a course in 20 chapters, a symptom finder and 50 case studies from shipped games.
+- **Learn it yourself** on the [website](https://gamedev-superpowers.github.io/gamedev-superpowers/): a course in 20 chapters, a symptom finder and 50 case studies from shipped games.
 - **Give it to your coding agent** as a plugin with 20 skills. The agent opens the lesson that matches the task. There are no hooks and no required steps.
 
 ## Install the plugin
@@ -12,20 +12,20 @@ Use it two ways:
 **Claude Code**
 
 ```
-/plugin install gamedev-superpowers --marketplace Vxnx04/gamedev-superpowers
+/plugin install gamedev-superpowers --marketplace gamedev-superpowers/gamedev-superpowers
 ```
 
 **Codex**
 
 ```
-codex plugin marketplace add Vxnx04/gamedev-superpowers
+codex plugin marketplace add gamedev-superpowers/gamedev-superpowers
 codex plugin add gamedev-superpowers@gamedev-superpowers
 ```
 
 **Cursor, Gemini CLI, Copilot and other agents that read `SKILL.md`**
 
 ```
-npx skills add Vxnx04/gamedev-superpowers
+npx skills add gamedev-superpowers/gamedev-superpowers
 ```
 
 Then ask for what you need: "the jump feels unfair", "bullets pass through walls", "reduce draw calls in this scene".

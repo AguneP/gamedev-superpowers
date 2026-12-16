@@ -36,4 +36,4 @@ Baked lighting is the main reason standalone VR scenes look good: on Quest-class
 - [GPU Lightmass Global Illumination in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine) (Epic Games, 2025). Unreal's GPU path-traced lightmap baker, the faster replacement for CPU Lightmass.
 - [Using Lightmap global illumination](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html) (Godot Engine contributors, 2024). Godot's LightmapGI: GPU baking, the UV2 slot it reserves, and how it compares with VoxelGI and SDFGI.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/lightmaps
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/lightmaps

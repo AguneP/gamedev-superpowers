@@ -55,4 +55,4 @@ On standalone headsets bake everything: lightmaps plus probes are the only GI th
 - [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) (Jason L. Mitchell, Gary McTaggart, Chris Green, 2006). Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md) (Michael Abrash, 1997, Ch. 68: Quake's Lighting Model). Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.
 
-Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/global-illumination
+Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/global-illumination
