@@ -8,6 +8,8 @@
     '4-color Sunset': ['#1a1423', '#683b68', '#d96b43', '#f4d35e'],
     '2-color 1-Bit': ['#111217', '#111217', C.ink, C.ink],
   };
+  // The toy's arena inside its lane: the player's centre stays between the ceiling and floor bands.
+  const ARENA = { ceiling: 46, floor: 160, rows: [58, 103, 148], gap: 120 };
   define('creative-constraints', {
     h: 380,
     play: { controls: 'Space or tap', tap: 'Space' }, hint: 'Top: every open choice multiplies the options and the designer keeps walking between them. Bottom: one button, one rule and four colors are already a toy you can play.',
@@ -17,18 +19,17 @@
       { k: 'opts', label: 'Top: open choices', min: 3, max: 12, step: 1, v: 8 },
     ],
     init: () => ({
-      t: 0, px: 110, py: 72, vy: 0, dir: 1, grav: 1, coins: [], score: 0, sparks: [], cd: 0,
+      t: 0, px: 110, py: ARENA.floor, vy: 0, dir: 1, grav: 1, coins: [], spawned: 0, score: 0, sparks: [], cd: 0,
       wand: { x: 160, y: 80, vx: 30, vy: 20, picks: 0 },
     }),
     update(S, dt, P, I) {
       S.t += dt; S.cd = Math.max(0, S.cd - dt);
-      // Spawn coins in bottom constrained arena
-      if (S.coins.length < 4) {
-        const idx = S.score + S.coins.length + 1;
-        S.coins.push({ x: 560 + U.hash(idx, 3) * 80, y: 42 + U.hash(idx, 7) * 90, r: 7 });
+      const last = S.coins[S.coins.length - 1];
+      if (!last || last.x < U.W - ARENA.gap) {
+        S.spawned++;
+        S.coins.push({ x: U.W + 16, y: ARENA.rows[Math.floor(U.hash(S.spawned, 7) * ARENA.rows.length)] });
       }
-      // Auto-player or human 1-button press
-      const next = S.coins[0];
+      const next = S.coins.find((coin) => coin.x > S.px - 6);
       let act = false;
       if (!I.auto) act = I.pressed.has('Space') || I.mouse.clicked;
       else if (next && S.cd <= 0) {
@@ -46,14 +47,14 @@
       if (P.rule === 'Gravity flip') { S.vy += S.grav * 460 * dt; }
       else if (P.rule === 'Flap impulse') { S.vy += 460 * dt; }
       else { S.vy += (S.dir * 130 - S.vy) * Math.min(1, dt * 4); }
-      S.py = U.clamp(S.py + S.vy * dt, 34, 146);
-      if (S.py === 34 || S.py === 146) S.vy = 0;
+      S.py = U.clamp(S.py + S.vy * dt, ARENA.ceiling, ARENA.floor);
+      if (S.py === ARENA.ceiling || S.py === ARENA.floor) S.vy = 0;
       // Move coins left and check collection
       for (let k = S.coins.length - 1; k >= 0; k--) {
         const c = S.coins[k]; c.x -= 130 * dt;
         if (Math.hypot(c.x - S.px, c.y - S.py) < 18) {
           S.score++; U.fx.add(S.sparks, c.x, c.y, 12, { speed: 140, spread: 6.2, life: 0.4, color: C.good }); S.coins.splice(k, 1);
-        } else if (c.x < 16) S.coins.splice(k, 1);
+        } else if (c.x < -16) S.coins.splice(k, 1);
       }
       U.fx.step(S.sparks, dt);
       // Top lane indecisive cursor wandering across unconstrained options
@@ -85,7 +86,7 @@
         U.planet(c, w * 0.78, top + 48, 26, light);
         c.fillStyle = deep;
         const shift = (S.t * 36) % 128;
-        for (let x = -shift; x < w; x += 4) { const peak = 26 + Math.abs(((x + shift) % 128) - 64) * 0.55; c.fillRect(step(x), bottom - peak, 4, peak); }
+        for (let x = -shift; x < w; x += 4) { const peak = 10 + Math.abs(((x + shift) % 128) - 64) * 0.35; c.fillRect(step(x), bottom - 6 - peak, 4, peak); }
         c.fillStyle = warm; c.fillRect(0, top, w, 6); c.fillRect(0, bottom - 6, w, 6);
         S.coins.forEach((coin) => { c.fillStyle = light; c.fillRect(step(coin.x) - 6, step(coin.y) - 8, 12, 16); c.fillRect(step(coin.x) - 8, step(coin.y) - 6, 16, 12); c.fillStyle = warm; c.fillRect(step(coin.x) - 2, step(coin.y) - 4, 4, 8); });
         S.sparks.forEach((spark) => { c.fillStyle = light; c.fillRect(step(spark.x) - 2, step(spark.y) - 2, 4, 4); });
