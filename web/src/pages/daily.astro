@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+import { lessonUrl, url } from '../lib/site';
+---
+
+<Base
+  title="GameDev Daily: five game tech questions a day"
+  description="A daily game about how games work: spot the effect, estimate the numbers, answer a lesson question, put steps in order and tune a jump. New every day."
+>
+  <section class="container daily" data-daily data-pool={url('daily.json')} data-lesson-url={lessonUrl('')}>
+    <header class="daily-head">
+      <p class="daily-kicker">GameDev Daily <span data-number></span></p>
+      <h1>Five questions about how games work</h1>
+      <p class="lead">Spot the effect, estimate the numbers, answer a lesson question, put steps in order and tune a throw. A new set every day at midnight.</p>
+    </header>
+    <ol class="daily-track" data-track aria-label="Rounds"></ol>
+    <div data-stage aria-live="polite">
+      <p class="daily-hint">Loading today's rounds…</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { mountDaily } from '../scripts/daily';
+
+  document.querySelectorAll<HTMLElement>('[data-daily]').forEach((root) => mountDaily(root).catch(console.error));
+</script>
+
+<style is:global>
+  .daily {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--size-lesson);
+    padding-block: var(--space-7) var(--space-section);
+  }
+
+  .daily-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .daily-kicker,
+  .daily-step {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .daily h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .daily-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .daily-track li {
+    padding-top: var(--space-2);
+    border-top: var(--size-track) solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: border-color var(--duration-slow), color var(--duration-slow);
+  }
+
+  .daily-track [aria-current] {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+
+  .daily-track [data-grade='2'] {
+    border-color: var(--color-positive);
+  }
+
+  .daily-track [data-grade='1'] {
+    border-color: var(--color-accent);
+  }
+
+  .daily-track [data-grade='0'] {
+    border-color: var(--color-negative);
+  }
+
+  .daily-round {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    animation: rise var(--duration-enter) var(--ease-out) both;
+  }
+
+  .daily-prompt {
+    font-size: var(--text-feature);
+    line-height: var(--leading-heading);
+  }
+
+  .daily-body {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .daily-hint,
+  .daily-next {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .daily-action {
+    justify-self: start;
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .daily-action:hover:not(:disabled) {
+    background: var(--color-action-hover);
+  }
+
+  .daily-action:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .daily-action:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .daily-looks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .daily-look {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    font-family: var(--font-mono);
+    transition: border-color var(--duration-fast);
+  }
+
+  .daily-look canvas,
+  .daily-tune-view {
+    width: 100%;
+    border-radius: var(--radius-control);
+  }
+
+  .daily-look:hover:not(:disabled),
+  .daily-option:hover:not(:disabled) {
+    border-color: var(--color-line-strong);
+  }
+
+  .daily-look:disabled,
+  .daily-option:disabled {
+    cursor: default;
+  }
+
+  .daily-options {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .daily-option {
+    width: 100%;
+    min-height: var(--size-control);
+    padding: var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    text-align: left;
+    transition: border-color var(--duration-fast), opacity var(--duration-fast);
+  }
+
+  .daily-options .daily-option:disabled:not([data-picked], [data-correct]) {
+    opacity: 0.45;
+  }
+
+  [data-picked] {
+    border-color: var(--color-negative);
+    background: var(--color-negative-soft);
+  }
+
+  [data-correct] {
+    border-color: var(--color-positive);
+    background: var(--color-positive-soft);
+  }
+
+  .daily-chosen {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    list-style: decimal;
+  }
+
+  .daily-chosen:empty {
+    display: none;
+  }
+
+  .daily-chosen [data-place='right'] .daily-option {
+    border-color: var(--color-positive);
+    background: var(--color-positive-soft);
+  }
+
+  .daily-chosen [data-place='wrong'] .daily-option {
+    border-color: var(--color-negative);
+    background: var(--color-negative-soft);
+  }
+
+  .daily-estimate,
+  .daily-tune {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .daily-estimate input {
+    width: var(--size-search);
+    min-height: var(--size-control);
+    padding-inline: var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+  }
+
+  .daily-unit,
+  .daily-speed {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .daily-tune input {
+    flex: 1;
+    accent-color: var(--color-accent);
+  }
+
+  .daily-result {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line);
+    animation: rise var(--duration-enter) var(--ease-out) both;
+  }
+
+  .daily-verdict {
+    font-size: var(--text-feature);
+    font-weight: var(--weight-medium);
+  }
+
+  .daily-explain {
+    color: var(--color-text-muted);
+  }
+
+  .daily-lesson {
+    justify-self: start;
+    color: var(--color-accent);
+  }
+
+  .daily-summary {
+    justify-items: start;
+  }
+
+  .daily-score {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .daily-squares {
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .daily-status {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    white-space: pre-line;
+  }
+
+  .daily-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+  }
+
+  .daily-stats dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .daily-stats dd {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+  }
+
+  .daily-links {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  @media (max-width: 40rem) {
+    .daily-looks {
+      gap: var(--space-2);
+    }
+
+    .daily-look {
+      padding: var(--space-1);
+    }
+
+    .daily-track {
+      font-size: var(--text-tiny);
+    }
+  }
+</style>

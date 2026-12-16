@@ -1,0 +1,47 @@
+---
+import { url } from '../lib/site';
+import Button from './Button.astro';
+---
+
+<section class="container section">
+  <div class="teaser">
+    <div>
+      <p class="kicker">GameDev Daily <span data-daily-number></span></p>
+      <h2>Five questions about how games work, every day</h2>
+      <p class="lead">Spot the effect, estimate the numbers, put the steps in order and tune a throw. Share your score and keep a streak.</p>
+    </div>
+    <Button href={url('daily/')}>Play today's set</Button>
+  </div>
+</section>
+
+<script>
+  import { dayNumber } from '../scripts/daily/puzzle';
+
+  document.querySelectorAll('[data-daily-number]').forEach((node) => (node.textContent = `#${dayNumber()}`));
+</script>
+
+<style>
+  .teaser {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-7);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .teaser > div {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--size-prose);
+  }
+
+  .kicker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+</style>
