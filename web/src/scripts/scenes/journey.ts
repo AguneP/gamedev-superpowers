@@ -13,20 +13,26 @@ export function mountJourney(root: HTMLElement) {
   let time = 0;
   let previous = performance.now();
 
-  const clock = () => {
+  const stagesPassed = () => {
     const now = performance.now();
     if (now - previous > 4) {
       time += Math.min((now - previous) / 1000, 0.1);
       previous = now;
     }
-    return (time / SECONDS_PER_STAGE) % cards.length;
+    return time / SECONDS_PER_STAGE;
+  };
+  const clock = () => stagesPassed() % cards.length;
+
+  // The camera speeds up during a visit and eases back to its drift.
+  const visits = (index: number) => {
+    const since = stagesPassed() - index;
+    if (since < 0) return 0;
+    const laps = Math.floor(since / cards.length);
+    const within = Math.min(since - laps * cards.length, 1);
+    return laps + within * within * (3 - 2 * within);
   };
 
   cards.forEach((card, index) => {
-    card.addEventListener('pointerenter', () => {
-      if (Math.floor(clock()) !== index) time = (index + 0.12) * SECONDS_PER_STAGE;
-    });
-
     mountPixelCanvas(card.querySelector('canvas')!, (kit) => ({
       update() {
         card.toggleAttribute('data-visiting', Math.floor(clock()) === index);
@@ -35,7 +41,7 @@ export function mountJourney(root: HTMLElement) {
         const line = Math.round((height * GROUND_LINE) / 2) * 2;
         const progress = clock() - index;
         const visiting = progress >= 0 && progress < 1;
-        const camera = time * DRIFT + (visiting ? progress * CAMERA_TRAVEL : 0);
+        const camera = time * DRIFT + visits(index) * CAMERA_TRAVEL;
         kit.world(context, 0, 0, width, height, { theme: card.dataset.stageScene!, line, camera, seed: index + 2, ground: true });
         if (!visiting) return;
 

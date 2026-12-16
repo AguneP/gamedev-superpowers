@@ -55,10 +55,11 @@ const themes = ['city', 'dusk', 'desert', 'castle', 'snow', 'space'];
     border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
-    transition: border-color var(--duration-slow);
+    transition: border-color var(--duration-scene) var(--ease-out);
   }
 
-  .card[data-visiting] {
+  .card[data-visiting],
+  .card:hover {
     border-color: var(--stage);
   }
 

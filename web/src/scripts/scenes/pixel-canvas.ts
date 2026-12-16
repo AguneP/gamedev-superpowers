@@ -2,14 +2,15 @@ import { type PixelKit, loadEngine } from '../pixel-kit';
 
 const PIXEL = 2;
 const MAX_FRAME = 0.05;
-const FRAME_INTERVAL = 1000 / 30 - 2;
+const TIMER_SLACK = 2;
 
 export interface PixelScene {
   update(dt: number): void;
   draw(context: CanvasRenderingContext2D, width: number, height: number): void;
 }
 
-export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: PixelKit) => PixelScene) {
+export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: PixelKit) => PixelScene, fps = 60) {
+  const interval = 1000 / fps - TIMER_SLACK;
   const context = canvas.getContext('2d')!;
   let scene: PixelScene | undefined;
   let loading = false;
@@ -21,7 +22,7 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
-    if (now - previous < FRAME_INTERVAL) return;
+    if (now - previous < interval) return;
     scene!.update(Math.min((now - previous) / 1000, MAX_FRAME));
     previous = now;
     draw();

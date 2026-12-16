@@ -3,6 +3,7 @@ import { mountPixelCanvas } from './pixel-canvas';
 const FIREFLIES = 16;
 const SCENERY_TILE = 1400;
 const ROBOT_HEIGHT = 30;
+const FPS = 30;
 
 export function mountCamp(canvas: HTMLCanvasElement) {
   mountPixelCanvas(canvas, (kit) => {
@@ -38,5 +39,5 @@ export function mountCamp(canvas: HTMLCanvasElement) {
         context.globalAlpha = 1;
       },
     };
-  });
+  }, FPS);
 }
