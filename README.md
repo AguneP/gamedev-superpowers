@@ -5,7 +5,7 @@
 Use it two ways:
 
 - **Learn it yourself** on the [website](https://gamedev-superpowers.github.io/): a course in 20 chapters, a symptom finder and 50 case studies from shipped games.
-- **Give it to your coding agent** as a plugin with 20 skills. The agent opens the lesson that matches the task. There are no hooks and no required steps.
+- **Give it to your coding agent** as a plugin with 20 skills and a translator that turns "it feels bad" into a likely cause. The agent opens the lesson that matches the task. There are no hooks and no required steps.
 
 ## Install the plugin
 
@@ -30,6 +30,18 @@ npx skills add gamedev-superpowers/gamedev-superpowers
 
 Then ask for what you need: "the jump feels unfair", "bullets pass through walls", "reduce draw calls in this scene".
 
+## How the agent finds a lesson
+
+A clear request opens the skill for its area. A vague one, or one that pairs a problem with a guessed fix, opens `gamedev-translator` first:
+
+| You say | The agent checks | Lesson |
+| --- | --- | --- |
+| "the jump sucks" | Are presses near ledges and landings lost? | Coyote time, input buffering |
+| "it lags when the boss spawns" | One freeze, or slow all the time? | Shader compilation hitches, async loading |
+| "it's slow, convert it to ECS" | Does the project need ECS, or is one loop expensive? | ECS, profiling |
+
+The translator is a map, not a process. It works in any language and leaves plain code edits alone.
+
 ## Repository
 
 | Path | Contents |
@@ -38,6 +50,7 @@ Then ask for what you need: "the jump feels unfair", "bullets pass through walls
 | `skills/` | Generated agent skills |
 | `web/src/` | Homepage (Astro) |
 | `web/public/handbook/` | Handbook app and its demos |
+| `evals/` | Test requests that compare an agent with and without the plugin |
 | `tools/` | Build scripts, link checker and browser tests |
 
 ## Develop

@@ -2,7 +2,9 @@
 
 The Atari VCS (later called the 2600) had 128 bytes of RAM. That is far too little to store a picture: even one bit per pixel for 160×192 pixels takes 3,840 bytes. Instead, the CPU rewrote the graphics registers while the TV's electron beam swept across the screen. Each scanline lasted 76 CPU cycles. A program that needed more time per line could only change the graphics every second or third line, which cut vertical detail. The demo slows the beam down and shows the cycle budget for each line.
 
-## Implementation
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Model a scanline as 76 CPU cycles, about 22.7 in horizontal blank and 53.3 while 160 pixels are drawn. Given W cycles of work per line, the kernel can rewrite graphics every ceil(W / 76) lines. Draw an 8-pixel-wide sprite from a per-line bitmap and show how vertical resolution drops as W grows.
 

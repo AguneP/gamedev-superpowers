@@ -2,7 +2,9 @@
 
 Each hardware generation changed what designers could build. Memory went from 128 bytes on the Atari VCS to 16 GB on the PlayStation 5. Tile backgrounds gave way to polygons, and then to open worlds streamed from disk. The demo stacks main memory or CPU clock on a log scale, where each step up multiplies it by the same amount.
 
-## Implementation
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Plot each platform's main memory and CPU clock against its release year on a logarithmic axis. Convert memory into a familiar budget, such as how many 64×64 RGBA8 textures fit. Note that clock speed alone ignores cores, caches and instructions per cycle.
 

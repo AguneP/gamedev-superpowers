@@ -2,7 +2,13 @@
 
 A rock with 1,280 triangles looks great at your feet. A hundred meters away it covers ten pixels, and the GPU still works through every triangle. Keep two or three simpler versions and swap them as the rock gets smaller on screen. In the demo the rocks go from 1,280 to 80 to 20 triangles, and with the wireframe turned off the change is hard to spot.
 
-## Implementation
+## When to use it
+
+Use it for trees, rocks, buildings, characters and anything that appears both near and far. Reduce more than triangles: use fewer bones, cheaper materials and slower animation updates. A small room or a fixed camera rarely needs it. Unreal's Nanite does this automatically for supported meshes.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Make two to four versions, each with a half to a quarter of the triangles before it. Choose by the share of the screen the object covers, not by distance alone, so zoom and field of view are included. Switch back at a slightly larger size than you switch down, about 10%, to stop flicker. Fade between versions where the swap is visible.
 

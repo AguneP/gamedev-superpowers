@@ -2,7 +2,13 @@
 
 Portal rendering covers two related ideas. For culling, a level is split into cells joined by portals (doorways, windows); starting in the camera's cell, the renderer projects each portal to the screen, shrinks the view to that rectangle, and recurses into the next cell only if anything is left (Luebke & Georges 1995 'Portals and mirrors'). Unlike a PVS it runs at runtime, so it handles doors and changing views exactly. For see-through effects, a portal is a window into another place or a mirror: render the scene again from a virtual camera transformed through the portal, and show it only inside the portal's outline, using a stencil mask or a render texture. Anything between the virtual camera and the portal plane must be clipped, and the clean way is an oblique projection that moves the near plane onto the portal plane (Lengyel 2005). Portal (2007) uses this kind of recursive view with a capped recursion depth, because each level of recursion adds another scene render.
 
-## Implementation
+## When to use it
+
+Indoor levels with clear rooms and doorways (culling), and gameplay or visual effects that need a true view into another space: mirrors, security cameras, portals, magic windows. For shiny floors or water, screen-space or planar reflections are usually cheaper.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Implement see-through portals: for each visible portal (frustum test plus screen size above a threshold), compute virtualCam = otherPortal.world * inverse(thisPortal.world) * mainCam.world, build an oblique projection whose near plane is the destination portal plane, and render into either a stencil-masked region of the main target or a render texture sampled in screen space on the portal mesh. Recurse to depth 2 at most, drawing a flat fallback color at the limit. Also cull the scene through cells and portals: clip the view rectangle by each portal's screen bounds and only recurse into neighbors whose rectangle is non-empty.
 

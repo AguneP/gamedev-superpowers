@@ -2,7 +2,13 @@
 
 Good decisions in games trade safety for payoff: stay back and play safe, or push in for a bigger reward. For that choice to matter, the riskier option has to pay noticeably more, because people weigh losses about twice as heavily as equal gains. A risk that is only fairly paid looks like a bad deal. Push-your-luck mechanics (bank now or keep going) and near misses (losing by a hair) keep players engaged because almost winning feels like progress. The same effects drive gambling, so a fair design shows the odds, lets players bank progress, and does not fake near misses.
 
-## Implementation
+## When to use it
+
+Combat (aggressive play for bonuses), roguelike room choices, wagering mechanics, extraction shooters, optional challenges, and any decision where safety competes with reward.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Make the risky option's expected value at least ~1.5-2× the safe option's to overcome loss aversion, show the stake and the payoff explicitly before commitment, let players bank partial progress (checkpoints, cash-out), compute near misses from real outcomes only (never inflate their frequency), and log how often each option is chosen to check both are viable.
 

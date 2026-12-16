@@ -2,7 +2,13 @@
 
 In VR the player judges size and distance with both eyes: the closer an object, the more the two eyes turn inward to look at it. The engine renders the two views from cameras that are one IPD (interpupillary distance, about 63 mm on average) apart. If the virtual eyes are further apart than the player's real ones, the world looks small, like a dollhouse; if they are closer together, the player feels tiny in a giant world. That is why 1 unit must equal 1 meter in the art, and why the camera rig must not be scaled. The headset's IPD and the tracked floor height come from the runtime, so never hard-code them.
 
-## Implementation
+## When to use it
+
+Always in VR. Deliberate exceptions, like playing as a giant or a mouse, change the world scale (or the camera separation) on purpose and keep it constant.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Author the world at 1 unit = 1 meter, never scale the XR rig or camera to make the player bigger or smaller (scale the world deliberately instead, and only as a design choice), use the runtime's eye poses for the IPD, use the floor-level tracking origin so the player's real height is used, and check doors (2 m), tables (0.75 m) and steps in the headset with a known reference object.
 

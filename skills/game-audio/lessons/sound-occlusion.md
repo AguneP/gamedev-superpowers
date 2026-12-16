@@ -2,7 +2,13 @@
 
 A sound behind a wall should not be heard as if nothing were there. Occlusion is when the direct path and the reflections are both blocked (the sound is in another room): it gets quieter and loses its high frequencies. Obstruction is when only the direct path is blocked (a pillar between you and the source) but the room's reflections still reach you: the dry sound is muffled while the reverb stays. Games check this with raycasts from the listener to the source, often several rays to get partial values, and drive a volume and low-pass filter per voice. Bigger systems also propagate sound through portals such as doors, so a sound in the next room seems to come from the doorway.
 
-## Implementation
+## When to use it
+
+Any 3D game where sounds come from behind walls: shooters (footsteps through floors), stealth, horror and VR, where sound position is a big part of presence. Not needed for 2D or for sounds that are already non-diegetic.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 For each audible 3D voice, cast a few rays (center plus offsets) from listener to source a few times a second, turn the fraction blocked into an occlusion value, smooth it over about 100 to 200 ms, and map it to volume and low-pass cutoff (for example 20 kHz open to about 1 kHz fully occluded). Treat obstruction separately: muffle only the direct path and keep the reverb send. Use the middleware's occlusion parameter (Wwise, FMOD, MetaSounds) and per-material absorption, and route through door portals for room-to-room sound.
 

@@ -2,7 +2,13 @@
 
 In an online game the server owns the truth, but a round trip to it takes 50 to 200 ms. If the player waited for the server before moving, every input would feel late. Client-side prediction runs the player's own movement locally the instant the input is pressed and sends the input to the server with a sequence number. When the server's authoritative state comes back, the client rewinds to it, replays every input the server has not seen yet, and only then shows the result, which is reconciliation. If the prediction was right the correction is invisible; if not, the error is smoothed away over a few frames instead of snapping. Lag compensation is the server-side partner: when checking a shot, the server rewinds other players to where the shooter saw them.
 
-## Implementation
+## When to use it
+
+Any online game where a player controls a character through a server with noticeable latency: shooters, action games, physics-light platformers. Not needed for turn-based games, or for local multiplayer and lockstep RTS, where everyone waits for the same inputs anyway.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (about 200 ms).
 

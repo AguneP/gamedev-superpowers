@@ -2,7 +2,13 @@
 
 Cut a cardboard box along its edges and you can lay it flat. UV mapping does that to a 3D model: it unfolds the surface onto a flat picture. Every corner of the mesh stores two numbers, U across and V up, that point to a spot on the image, and the GPU fills in the rest between corners. Drag the corners in the demo and watch the crate's picture slide and stretch.
 
-## Implementation
+## When to use it
+
+Every textured model needs UVs. Unwrap characters and unique props with care. For walls and terrain, project the texture from world position instead, so it tiles across pieces and there is nothing to unwrap. Let islands overlap on purpose when two sides can share the same pixels, such as a pair of boots.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Cut seams where people will not look: under arms, along hard edges, on the underside. Keep the same number of texture pixels per meter across the model, so one part is not sharp and another blurry. Leave at least 4 pixels between islands in a 1024 texture. Use a second, non-overlapping set for lightmaps.
 

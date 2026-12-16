@@ -2,7 +2,13 @@
 
 Glossy and mirror surfaces need to show what is around them. Reflection probes (cube maps) capture the scene from one point into six faces, prefiltered into mip levels for rough surfaces. They are cheap to sample but only correct at the capture point; parallax correction with a box or sphere proxy helps in rooms. Screen-space reflections (SSR) ray-march the depth buffer in the reflected direction. They line up perfectly with on-screen geometry, but anything off-screen, behind an object or facing away from the camera cannot be reflected, so reflections cut off at screen edges and vanish when you look down. SSR must fall back to probes where the ray fails. Ray-traced reflections trace real rays against the scene, so they work off-screen, but each hit needs shading (materials, lights, shadows), which is the expensive part. Common budgets are half resolution, rays only on surfaces below a roughness cutoff, and a denoiser for glossy results.
 
-## Implementation
+## When to use it
+
+Probes always, as the fallback. SSR for wet floors, water and polished surfaces seen at grazing angles in third- or first-person games. Ray-traced reflections for mirrors, glass and off-screen content on RT-capable PC and console hardware.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.
 

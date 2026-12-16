@@ -2,7 +2,13 @@
 
 Add 3 pixels every frame and the character runs at 180 pixels a second on a 60 Hz screen and 360 on a 120 Hz one. Delta time is how long the last frame took. Multiply speed by it and the distance per second stays the same on any machine. Smoothing has the same trap in disguise: moving 10% of the way to a target each frame also goes faster with more frames. Switch the demo to smoothing to see it.
 
-## Implementation
+## When to use it
+
+Use it for everything that happens over time on screen: movement, timers, fades, camera follow. Use a fixed timestep for physics and for anything that must give the same result every run, because dt keeps the speed right but still changes the exact path.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.
 

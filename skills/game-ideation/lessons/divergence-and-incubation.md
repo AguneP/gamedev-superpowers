@@ -2,7 +2,13 @@
 
 Trying to invent new ideas and critique them in the same sentence is like driving with one foot on the gas and the other on the brake. Strong creative work splits the process into distinct phases: diverge first (generate volume rapidly, defer judgment, explore weird dead ends), incubate (step away from the screen for a walk, shower or overnight break so remote associations surface), and then converge ruthlessly with clear criteria. Judging idea #1 right away traps you on the first decent local hill while far better designs sit one valley over.
 
-## Implementation
+## When to use it
+
+Whenever a creative session stalls on a mediocre first draft, during design reviews that turn prematurely negative, or when solving a gnarly level-design or narrative knot.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Run ideation in three timed blocks: 20 minutes of pure divergence (target 15+ sketches or mechanics with zero criticism allowed), a mandatory incubation break away from the desk (a 15-minute walk or overnight sleep), and a 20-minute convergence pass that scores candidates against your constraints and picks two to prototype.
 

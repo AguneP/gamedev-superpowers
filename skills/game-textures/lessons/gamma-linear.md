@@ -2,7 +2,13 @@
 
 Image files and screens store color in sRGB, which spends more of its values on dark tones because eyes are more sensitive there. A stored value of 128 is not half the light of 255, it is about a fifth. If lighting, blending and gradients are computed on those stored values, two lights add up too dark at the middle and too bright where they overlap, and blending and mipmaps darken edges. A linear workflow converts color textures from sRGB to linear when they are read, does all lighting in linear values, and converts back to sRGB only for the display. Data textures such as normal, roughness and masks are already linear and must not be converted.
 
-## Implementation
+## When to use it
+
+Always for 3D rendering. Gamma-space workflows only survive on very old hardware or in purely 2D games that never light anything.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use the engine's linear color space; mark albedo, emissive and UI color textures as sRGB and every data texture (normal, roughness, metallic, AO, masks, flow) as linear; light, blend and filter in linear; output through tonemapping and the sRGB transfer once at the end; and pick colors in the color picker's sRGB but feed them to shaders as linear.
 

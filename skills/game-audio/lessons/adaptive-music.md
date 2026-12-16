@@ -2,7 +2,13 @@
 
 Linear music cannot know when a fight starts or ends. Adaptive music changes with the game state using two main tools. Vertical layering (vertical remixing) plays several synced stems and fades layers in and out, for example adding drums and brass as combat intensity rises. Horizontal resequencing switches between sections, but only at musical boundaries (the next bar or beat) and with transition segments or stingers so the change sounds composed. The game sends one or two parameters (intensity, danger, location) and the music system decides when and how to move, with hysteresis so it does not flip between calm and combat every few seconds.
 
-## Implementation
+## When to use it
+
+Games where pacing changes a lot: combat versus exploration, stealth detection, boss phases, open worlds with regions. Linear cutscenes and short arcade loops often do better with plain tracks.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Drive music from a small set of smoothed game parameters (intensity 0 to 1, state such as explore/combat/victory). Use synced stems for intensity changes (fade layers over 1 to 4 s), and switch sections only on the next bar or beat with authored transitions and stingers. Add hold times and hysteresis (combat music stays at least 8 s after the last enemy). Build it in middleware (Wwise interactive music, FMOD transition markers, Unreal Quartz/MetaSounds, Godot AudioStreamInteractive) so the composer can tune it without code.
 

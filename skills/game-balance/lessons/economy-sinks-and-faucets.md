@@ -2,7 +2,13 @@
 
 A game economy is a set of flows. Faucets create resources (enemy drops, quest rewards, daily login gold). Sinks destroy them (repair costs, consumables, crafting fees, taxes, upgrades). Converters turn one resource into another, and stocks are what players hold. If faucets outpace sinks, players pile up currency, prices in player markets rise (inflation) and rewards stop feeling rewarding. If sinks outpace faucets, players feel squeezed and grind. In multiplayer games with trading, the totals across all players matter; Castronova's early study of EverQuest and later work on EVE Online and other MMOs show these economies behave like real ones. A good design maps every source and sink, estimates flows per player-hour, and keeps the long-run net close to what progression needs.
 
-## Implementation
+## When to use it
+
+Any game with currencies, crafting materials, trading, shops or upgrade costs: RPGs, MMOs, survival, base builders, live-service and free-to-play games. Even a single-player game benefits from a source/sink map to avoid late-game currency that has nothing to buy.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Model the economy as a graph of resources with faucets, sinks, converters and stocks. For each faucet and sink, estimate the expected rate per player-hour at each stage of progression and log the real rates in telemetry (gold in, gold out, by source and sink). Target a small positive net that matches the cost curve of the next upgrade. Prefer sinks that players choose (upgrades, cosmetics, convenience) over punishing ones. Review the money supply per active player weekly in live games, and add sinks before raising faucets.
 

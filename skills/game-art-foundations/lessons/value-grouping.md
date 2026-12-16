@@ -2,7 +2,13 @@
 
 Value is how light or dark a shape looks. Group background details into a narrow range and reserve a strong light–dark boundary for a landmark. Compare the two scenes in grayscale to check whether the landmark still stands out.
 
-## Implementation
+## When to use it
+
+Use a value study when players walk past an important landmark.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Group scenery into dark, middle and light shapes. Give the exit the strongest local contrast and test the scene without color.
 

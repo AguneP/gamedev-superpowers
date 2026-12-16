@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse, resolve } from 'node:path';
 
 export interface Reference {
@@ -101,6 +101,7 @@ const stageOf = (chapter: string) => data.stages.findIndex(({ ids }) => ids.incl
 const skillsDirectory = resolve('../skills');
 
 export const skills = readdirSync(skillsDirectory)
+  .filter((name) => existsSync(resolve(skillsDirectory, name, 'lessons')))
   .map((name) => {
     const slugs = new Set(readdirSync(resolve(skillsDirectory, name, 'lessons')).map((file) => parse(file).name));
     const skillLessons = lessons.filter(({ slug }) => slugs.has(slug));

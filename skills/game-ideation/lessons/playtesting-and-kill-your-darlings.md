@@ -2,7 +2,13 @@
 
 Once you have built a level or mechanic, you suffer from designer blindness: you can no longer experience it as a newcomer. The fastest cure is silent observation — put a fresh player in front of your build, ask them to think aloud, and resist every urge to explain the controls or defend a choice. Watch where their eyes linger, where they hesitate, and what they misread. Players are uncanny at pointing to real friction, even when their suggested fix is wrong. And when a clever gimmick you spent a week crafting confuses players or drags down pacing, killing that darling almost always makes the rest of the game shine.
 
-## Implementation
+## When to use it
+
+Continuously from the first graybox through beta — especially whenever a team argues in circles about whether a puzzle, UI flow or difficulty spike is "obvious".
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions.
 

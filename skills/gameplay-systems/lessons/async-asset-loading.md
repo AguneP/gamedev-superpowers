@@ -2,7 +2,13 @@
 
 A hard reference makes an asset load whenever the thing referencing it loads, so one blueprint or prefab can quietly pull hundreds of megabytes into memory and into the load screen. A soft reference stores only the asset's path; the game loads it on request, usually asynchronously on a background thread, and gets a callback when it is ready. Good loading design decides what must be resident, what is preloaded ahead of need, and what is loaded on demand, and keeps a handle so the asset stays loaded only as long as it is used. Synchronous loads during gameplay are a common source of hitches.
 
-## Implementation
+## When to use it
+
+Any game larger than a prototype: open worlds, level transitions, character customisation, ability VFX and anything spawned on demand. Small games that fit in memory can load everything up front.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Reference big or optional assets (meshes, textures, sounds, ability VFX, other levels) with soft references or addressable keys, never hard ones from always-loaded objects. Request them asynchronously ahead of need (on entering a trigger, on menu hover, when an enemy type is about to spawn), show a placeholder or delay the feature until the handle completes, and release handles when done. Audit the dependency chain of your core classes with the engine's size map or reference viewer.
 

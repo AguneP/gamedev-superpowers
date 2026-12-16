@@ -2,7 +2,13 @@
 
 Each pixel of this bluish picture is a small arrow, not a color. Lighting uses the arrow in place of the real surface direction, so a flat wall catches light as if it had mortar lines and chipped edges. Move the lamp and the bumps react. It is only shading: look at the edge of the wall in the demo's side view and it is still a straight line.
 
-## Implementation
+## When to use it
+
+Use it for brick, fabric, skin, scratches and panel lines, and to put the detail of a sculpt with millions of triangles on a game model with a few thousand. Use real geometry when the shape shows against the sky, or when the player gets very close at a low angle.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use a tangent-space normal map for detail smaller than a few centimeters. Import it as data, not as an sRGB color. Convert each pixel from 0 to 1 into -1 to 1, normalize it, and rotate it by the surface's tangent, bitangent and normal. Check which way green points, since OpenGL and DirectX disagree.
 

@@ -2,7 +2,13 @@
 
 Players judge a ledge by eye, and their thumbs run a few frames behind. Coyote time forgives that delay: for about a tenth of a second after the feet leave the ground, the game still accepts a jump. In the demo both runners get the same late press. One has already lost the right to jump. The other clears the gap.
 
-## Implementation
+## When to use it
+
+Add it to any game where the player runs and jumps off edges. It covers presses that come late; input buffering covers presses that come early, and most platformers use both. Shorten it or turn it off in a game about exact positions, where leaving the ground is meant to be final.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, so one ledge never grants two jumps.
 

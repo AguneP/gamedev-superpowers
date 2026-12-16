@@ -2,7 +2,13 @@
 
 A health bar is a flat rectangle. Walk around it and it shrinks to a line, then shows its back with the name reversed. A billboard fixes this by turning the rectangle toward the camera every frame. There are two common versions. Text and effects copy the camera's rotation, so they stay flat to the screen. Trees and characters turn only around the vertical axis, so they do not lean back when you look down on them.
 
-## Implementation
+## When to use it
+
+Use it for names, health bars, damage numbers, smoke, sparks and distant trees. Use a real mesh when the player can walk right around the object or look straight down on it, because the turning becomes obvious.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 For labels, copy the camera's world rotation to the quad after the camera has moved this frame. For trees and character sprites, take the direction to the camera, remove its vertical part and turn around the up axis only. In VR, turn toward the head position and ignore head roll.
 

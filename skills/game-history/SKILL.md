@@ -7,9 +7,13 @@ description: "Use when building a retro-style game, emulating old hardware limit
 
 Where games came from: lab experiments, hardwired arcade boards, tiny consoles and the jump to 3D, and how each limit shaped design.
 
-Find the closest match below and read that lesson. Each one has an implementation spec with starting values, notes for Unity, Unreal and Godot, common mistakes and sources.
+Find the closest match below and read that lesson. Each one says when the technique fits and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes and sources.
+
+Look at the project's code before you settle on a cause. If the user asks for a technique to fix a problem, compare its "When to use it" section with the project first. When it fits, build it. When a smaller change fixes the problem, say so, make that change and offer the technique as a next step.
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
+
+If nothing below fits, the cause may be in another area. [gamedev-translator](../gamedev-translator/SKILL.md) covers symptoms that cross areas.
 
 | Lesson | Read it when |
 | --- | --- |

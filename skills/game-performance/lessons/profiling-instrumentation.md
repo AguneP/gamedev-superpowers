@@ -2,7 +2,13 @@
 
 Profiling means measuring where frame time and memory actually go before changing anything. Instrumentation is adding named timing scopes and counters to your own code so it shows up in the profiler next to the engine's work. Without it, game code appears as one big 'Tick' block and you end up optimizing by guessing. Profile a release-like build on target hardware with vsync off, find which thread is the bottleneck, then go deeper.
 
-## Implementation
+## When to use it
+
+Always, before optimizing anything, and continuously in CI or nightly builds on target hardware. Especially when a hitch has no obvious cause, or when an 'optimization' needs proving.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Profile a packaged development build on the target device with vsync off and a repeatable capture path (a flythrough or a replay). First find the bound thread (game, render, GPU) with the frame-time overview, then add named scopes around every game system (AI, abilities, UI, spawning) and counters for the things that scale (active AI, projectiles, draw calls). Track the worst frames and the 99th percentile, not the average, and keep the captures so before/after comparisons are real.
 

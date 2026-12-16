@@ -2,7 +2,13 @@
 
 In an ECS an entity is just an ID. Components are plain data structs attached to that ID (Position, Velocity, Health), with no methods. Systems are functions that run every frame over all entities that have a given set of components, for example 'move everything with Position and Velocity'. Because data of one type sits together in memory, systems stream through arrays instead of chasing pointers, which is far kinder to the CPU cache and easy to spread over threads. There are two main storage designs. Archetype ECS (Unity Entities, Unreal Mass, Bevy, flecs) groups entities with the exact same component set into tables or chunks; iteration is very fast, but adding or removing a component moves the entity to another table. Sparse-set ECS (EnTT) keeps one array per component type; adding and removing is cheap, but queries over many components do more lookups. ECS pays off when you have thousands of similar things; for a few dozen unique, hand-scripted objects the classic object model is usually simpler.
 
-## Implementation
+## When to use it
+
+Use for large numbers of similar simulated things: crowds, projectiles, particles that need gameplay logic, RTS units, boids, destructible debris. Also good when you need deterministic, easily serialized state (networking, rollback). Avoid as the only model for a small number of bespoke objects (bosses, UI, the player rig) where per-object scripting is clearer; hybrid setups are normal.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Implement an archetype-style ECS: entities are 32-bit index + 32-bit generation IDs; each archetype owns a table with one tightly packed array per component type plus an entity array; a query caches the list of matching archetypes and iterates their arrays linearly. Structural changes (add/remove component, create/destroy) during iteration go into a command buffer that is played back at a sync point after the system finishes. Systems declare read/write access per component so a scheduler can run non-conflicting systems in parallel. Ship a debug view listing archetypes, entity counts and per-system time.
 

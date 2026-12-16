@@ -2,7 +2,13 @@
 
 Touch a spike for a sixth of a second and the game checks the collision ten times. If every check takes health, one mistake costs the whole bar. Invincibility frames end that: the first hit counts, then the character ignores damage for a moment and has time to move away. The blinking sprite tells the player they are safe. Dodge rolls use the same idea, with the safe window placed at the start of the roll.
 
-## Implementation
+## When to use it
+
+Use it for players in action games and for anything that can stand inside a hazard. Give most enemies no timer, or quick weapons will feel weak; remember which targets each swing already hit instead. Shorten the window on harder settings.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. Pits and scripted deaths ignore the timer.
 

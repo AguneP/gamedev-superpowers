@@ -2,7 +2,13 @@
 
 Shake tells the player how big something was. A common recipe keeps one number called trauma, from 0 to 1. Each hit adds to it and it drains away in about a second. The camera moves by trauma squared, so a small knock barely shows and a stack of hits becomes violent. Smooth noise decides the direction. In the demo, the top camera jumps to a new random spot every frame and looks like a glitch, while the bottom one sways.
 
-## Implementation
+## When to use it
+
+Use it for explosions, heavy landings, big enemies walking and damage to the player. Reduce it with distance to the source. Skip it for ordinary shots and footsteps, because constant shake hides the moments that matter. Do not shake the camera in VR; shake the object or the controller.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Store trauma between 0 and 1. Add 0.2 to 0.3 for light hits and 0.6 or more for explosions, and drain about 1 per second. Each frame, offset the camera by trauma squared times a maximum offset times smooth noise, with a separate noise channel for x, y and roll. Apply the offset after the camera has found its normal position, and scale it with a player setting that goes down to zero.
 

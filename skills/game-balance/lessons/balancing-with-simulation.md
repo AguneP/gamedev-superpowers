@@ -2,7 +2,13 @@
 
 Balance is cheaper to check in a model than in playtests. A spreadsheet can list every weapon with damage, rate and cost and compute damage per second, time to kill and value per cost, so outliers jump out. Cost curves put every item on one line of power versus cost and show what is above or below it. When interactions get complex (economies, card games, builds), simulation helps: write a small model of the rules and run thousands of games with simple bot strategies, then look at win rates, game length and resource flow. Research tools such as Machinations diagrams, restricted-play analysis (how much does a strategy win if limited to one option?) and automatic balancing with evolutionary search grew out of this idea. Models do not replace playtests: they find math problems so playtests can focus on feel.
 
-## Implementation
+## When to use it
+
+Any game with many tunable options: weapons, units, cards, classes, items, economies. Most valuable for competitive and strategy games and live games with frequent balance patches. Small linear games can get away with a spreadsheet alone.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Keep all tuning numbers in a single source of truth (data assets exported to or imported from a spreadsheet). In the sheet compute DPS, time-to-kill against reference enemies, effective HP and value per cost, and flag rows more than 10-15% off the cost curve. Build a headless simulation of the core rules (no rendering) that can run 10,000 matches with simple bot policies in seconds. Report win rates per option, game length distributions and resource flows. Run it in CI on every balance change and fail if any option's win rate leaves a set band.
 

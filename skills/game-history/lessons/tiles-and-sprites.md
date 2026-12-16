@@ -2,7 +2,9 @@
 
 The NES had 2 KB of work RAM and 2 KB of video RAM. A full 256×240 picture at 2 bits per pixel needs 15,360 bytes, so the background was a grid of 8×8 tile numbers instead: 960 bytes per screen, each pointing at a shared tile pattern. Moving objects were sprites, drawn by the video chip over the background. The chip handled 64 sprites, but only 8 on any scanline. Games rotated sprite priority each frame so the hidden ones changed, which turned disappearing sprites into flicker. The demo shows both limits.
 
-## Implementation
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Store the background as a 2D array of tile indices into a tile set, and draw by looking up each cell. For sprites, walk each scanline, take the first 8 sprites in priority order that cover it and skip the rest. Rotate the starting index each frame to spread the dropout across sprites.
 

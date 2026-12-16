@@ -2,7 +2,13 @@
 
 Most RPG and action games compute a stat from a base value plus a list of modifiers from gear, buffs, talents and auras. The usual order is: base, plus all flat additions, times the sum of percentage increases, times each separate multiplier, then clamp. The order changes results a lot: +10 then x1.5 gives 15 more than x1.5 then +10 when the base is 20 (own arithmetic). Whether percentages add together ('increased' in Path of Exile, summed 'Multiplicitive' modifiers in Unreal GAS) or multiply each other ('more' multipliers) decides how strong stacking gets. Stacking rules matter too: does the same buff applied twice stack, refresh duration, or keep only the strongest? Keep the base value separate from the current value and recompute the current value from modifiers, never by editing it directly.
 
-## Implementation
+## When to use it
+
+Any game with buffs, gear, talents or auras that change numbers: RPGs, ARPGs, survival, roguelites, MOBAs, shooters with perks. Skip for games with a handful of fixed stats.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Represent each stat as base value plus a list of modifiers {source, op (Add, AddPercent, Multiply, Override), value, stackGroup, priority}. Compute final = clamp(((base + sum(Add)) * (1 + sum(AddPercent)) * product(Multiply)), min, max); Override wins if present (highest priority). Stack rules per stackGroup: Stack, Refresh, HighestOnly. Mark stats dirty when modifiers change and recompute lazily. Removing a modifier removes it by source handle. Tooltips call the same function.
 

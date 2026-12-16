@@ -2,7 +2,13 @@
 
 Hick's law says the time to choose grows with the logarithm of the number of equally likely options. Going from 2 to 4 choices costs as much extra time as going from 4 to 8. Frequent choices are faster than rare ones, so ordering by frequency helps too. People also hold only a few items in working memory, so long flat lists force them to scan back and forth. Progressive disclosure keeps the first screen small, showing the common actions and moving the rest one level down. In play, the same idea limits how many abilities a new player meets at once and why radial menus with 4-8 slots work under pressure. The law applies to choosing among known options; searching an unfamiliar list is slower and grows linearly with its length.
 
-## Implementation
+## When to use it
+
+Main menus, settings, dialogue choices, ability wheels, crafting screens, shop lists and onboarding. Less relevant to expert players with memorised layouts who no longer choose so much as recall positions.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Keep time-pressured choices (combat wheels, quick menus) to 4-8 options in stable positions, order other menus by frequency of use with the default focused, group long lists into chunks of 3-5 under clear headings, and move rarely used settings behind an 'Advanced' level; introduce new abilities one at a time and measure time-to-first-action in playtests.
 

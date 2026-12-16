@@ -2,7 +2,13 @@
 
 The most expensive mistake in game development is building months of art, shaders, menus and lore on top of an unproven core loop. Rapid graybox prototyping separates finding the fun from making it pretty: you assemble a rough playable toy out of untextured boxes and debug lines in a few days, put it in someone's hands, and ask one question — is the 30-second loop compelling on its own? If not, you change the rule or throw the prototype away in an afternoon. Keeping prototypes visually ugly is a deliberate defense against emotional attachment.
 
-## Implementation
+## When to use it
+
+Every new game concept, major gameplay pillar, boss fight, movement controller or level gimmick — before production art, audio or narrative lock it in.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Timebox every new mechanic prototype to 1–3 days using untextured primitives, zero menus, and hot-reloadable tuning values; define one falsifiable fun question beforehand; playtest with 2–3 people who did not build it; and either cut it or iterate on the core loop before commissioning a single final art asset.
 

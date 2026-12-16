@@ -2,7 +2,13 @@
 
 The eye sees sharply only in a few degrees around the point it looks at, and the lenses blur the edges of a headset's view anyway. Foveated rendering shades the center at full rate and the periphery at a lower one, so the GPU spends its time where it shows. Fixed foveation assumes you look straight ahead and is available on almost every standalone headset. Eye-tracked foveation (PSVR2, Quest Pro, Apple Vision Pro, Varjo) moves the sharp region with the gaze and can lower the periphery much further. Done too aggressively, the edges shimmer and look blocky when you glance sideways.
 
-## Implementation
+## When to use it
+
+On every standalone headset (fixed foveation is cheap and nearly free in quality) and on eye-tracked headsets for large GPU savings. Less useful when the bottleneck is the CPU or the vertex stage: foveation only reduces pixel shading.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Enable foveated rendering through the platform's API (variable rate shading, fragment density maps or the vendor's foveation levels), start at the medium level, use eye-tracked foveation where the headset has it, keep text and HUD out of the low-rate rings, and verify by capturing the shading-rate image and by glancing at the edges in the headset for shimmer.
 

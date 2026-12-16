@@ -2,7 +2,13 @@
 
 A mathematically sharp corner jumps from one face direction to another. A bevel cuts across it and adds intermediate directions. Width controls the size of the cut. Segments divide the cut into more faces. Watch the highlight move across the rim.
 
-## Implementation
+## When to use it
+
+Use on close-up props and hard-surface edges that need to catch highlights.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Compare a sharp copy and a beveled copy under a moving light. Choose the smallest width that reads at the target distance, then add segments only where the profile looks faceted.
 

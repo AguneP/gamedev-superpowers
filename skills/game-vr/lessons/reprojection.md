@@ -2,7 +2,13 @@
 
 A VR headset has to show a new image on every refresh, 72 to 120 times a second. When the game misses that deadline, showing the previous image again makes the whole world jump with your head, and that judder is one of the fastest ways to make people sick. Reprojection takes the last finished image and warps it to the newest head pose just before scan-out. Rotation-only warps (timewarp) fix head turns but leave moving objects and positional motion stuttering, and the edges of the warped image have nothing to show. Motion-vector warps (Meta's ASW and AppSW, SteamVR Motion Smoothing, PSVR2 reprojection) also extrapolate moving objects, at the cost of warping artifacts.
 
-## Implementation
+## When to use it
+
+Always: every VR title runs on top of the compositor's reprojection. Design for it: keep CPU and GPU under budget, submit depth so positional warps work, and use the platform's deliberate half-rate mode (Application SpaceWarp, PSVR2 60→120 reprojection) when a scene cannot hit full rate.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Treat reprojection as a safety net, not a frame rate: budget every frame to finish under the display refresh (11.1 ms at 90 Hz, 8.3 ms at 120 Hz) with ~1 ms spare, submit the predicted head pose and depth (and motion vectors where the platform supports it) with every frame, and track missed and reprojected frames in your performance capture. If the game cannot hold the rate, drop to a half-rate mode the platform reprojects deliberately (e.g. 60→120 Hz) rather than missing frames at random.
 

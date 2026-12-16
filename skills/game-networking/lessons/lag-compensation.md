@@ -2,7 +2,13 @@
 
 In a server-authoritative shooter, each client sees other players slightly in the past: their positions arrive with network latency and are then interpolated (Source's default is about 100 ms behind). If the server tested shots against current positions, players would have to lead targets by their ping. Lag compensation fixes this: the server keeps a short history of every player's hitboxes, and when a shot command arrives it rewinds the targets to where the shooter saw them (current time minus latency minus interpolation delay), runs the hit test, then restores them. Bernier described this for Half-Life in 2001, Source exposes it as CLagCompensationManager with one second of history by default, and Overwatch and VALORANT discuss tuning it. The trade-off is that the victim can be hit after reaching cover on their own screen, because the shooter's view was older. Games cap how far back they will rewind and often reduce or drop compensation for very high pings.
 
-## Implementation
+## When to use it
+
+Any client-server game with fast hitscan or short-flight weapons where players aim at moving opponents. Less useful for slow projectiles simulated on the server, melee with long windups, or lockstep games where everyone already sees the same state.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND (e.g. 200 ms). Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.
 

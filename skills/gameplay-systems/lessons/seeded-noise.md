@@ -2,7 +2,13 @@
 
 Two ideas work together here. A seed makes randomness repeatable: start from 42 and you get the same world today, tomorrow and on your friend's machine, so a save file can store one number in place of a whole map. Noise makes randomness smooth: nearby points get similar values, which gives hills where pure random numbers would give static. Add a few layers, each finer and weaker than the last, and coastlines appear.
 
-## Implementation
+## When to use it
+
+Use it for terrain, caves, clouds, forests, star fields, and for small variation such as rotated rocks. The same trick gives daily challenges, where everyone plays one map. Design the important places by hand, because noise makes ground and not landmarks.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Build every value from the seed and the coordinates, not from a shared stream of random numbers. Add three to five octaves of 2D noise, doubling the frequency and halving the strength each time, and divide by the total strength. Save the seed and a version number for the generator. Give terrain, trees and loot their own seeds derived from the main one.
 

@@ -2,7 +2,13 @@
 
 A bullet at 400 m/s covers almost 7 meters between two 60 Hz frames. A 20 cm wall fits easily inside that step, so the game checks before it, checks after it and never sees the contact. The dots in the demo are physics steps. The top lane only tests the dots. The bottom lane sweeps the line between them and finds the wall.
 
-## Implementation
+## When to use it
+
+Compare the distance per step with the thinnest thing the object can hit. If the distance is larger, you need a sweep. Bullets, thrown weapons, racing cars and falling characters often do. Use a ray for something tiny and a sphere or capsule for something with width.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Sweep fast objects instead of testing positions: cast a ray or shape from the previous position to the next one and stop at the first hit. Where a sweep is not possible, sub-step until each move is shorter than half the size of the object. Enable continuous collision detection on fast rigidbodies.
 

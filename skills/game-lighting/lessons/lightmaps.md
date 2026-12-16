@@ -2,7 +2,13 @@
 
 A lightmap is a texture that stores the lighting on static surfaces, computed offline and sampled at runtime with a second UV set. Because it is baked, it can include expensive effects such as soft shadows and several bounces of indirect light, and the runtime cost is one texture fetch. Quake (1996) stored low-resolution lightmaps per surface and combined them with textures in a surface cache; Source's VRAD compiler bounces light with radiosity, and Half-Life 2 baked three lightmaps per surface, one per basis direction, so normal maps still react to baked light (radiosity normal mapping), and lit moving characters from an ambient cube sampled from the bake. Modern engines bake with path tracers (Unity Progressive Lightmapper, Unreal Lightmass and GPU Lightmass, Godot LightmapGI). The hard parts are UVs and limits: every face needs its own non-overlapping space in the lightmap UVs with padding between charts, texel density must be even, and nothing that moves can change the bake.
 
-## Implementation
+## When to use it
+
+Static or mostly static scenes where lighting quality matters and runtime GI is too expensive: mobile, standalone VR, stylised and architectural scenes, and most games before realtime GI. Avoid for time-of-day cycles, destructible or user-built levels, and huge open worlds where lightmap memory and bake time explode.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, charts padded by at least 2 texels at the target resolution, texel density matched within 2x across the scene), pack into atlases, path-trace each texel with N bounces and denoise. At runtime sample the lightmap with UV2 for static objects and add realtime direct light only where needed. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.
 

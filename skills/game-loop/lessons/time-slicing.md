@@ -2,7 +2,13 @@
 
 Two hundred enemies each choose a target five times a second. If they all think on the same frame, that frame is slow and the next eleven have nothing to do. Split them into groups and let one group think per frame. The total work is the same and the spike is gone. In the demo both crowds make the same number of decisions, and only the bottom graph stays flat.
 
-## Implementation
+## When to use it
+
+Use it for decisions, path requests, visibility checks, spawning and loading: work that can be a few frames late without anyone noticing. Keep input, physics and anything the player is looking at closely on every frame.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Give each agent a fixed group number and process one group per frame. Keep movement, animation and collision running every frame for everyone. Size the groups so the largest one fits the budget, then check that the longest wait for a turn is still acceptable. Let urgent events, such as being shot, skip the queue.
 

@@ -2,7 +2,13 @@
 
 The shape that hurts people and the shape that can be hurt are different things. A hitbox follows the fist or the blade and exists only for the few frames when the attack is dangerous. A hurtbox covers the body and is almost always there. Damage happens when an active hitbox touches someone else's hurtbox. Keeping them apart lets you make a sword a little generous and a dodge a little forgiving without touching the artwork.
 
-## Implementation
+## When to use it
+
+Use separate shapes in fighting games, melee combat and shooters with weak spots. A puzzle game or a simple shoot 'em up can use one shape per object. For the player, a hurtbox smaller than the sprite feels fair, and for attacks a hitbox slightly larger does.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Give each attack three phases counted in frames: startup, active and recovery. Enable the hitbox only while active. Test it against hurtboxes on the other team. Remember who was hit in this swing and skip them until the next one starts. Use a separate shape to keep bodies from overlapping.
 

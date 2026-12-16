@@ -2,7 +2,13 @@
 
 The GPU's cost grows with the number of pixels it shades, and pixels grow with the square of the resolution: rendering at 70 % of the width and height shades only 49 % of the pixels. Render scale is that factor. Dynamic resolution changes it every frame from the measured GPU time, dropping it when a heavy scene would miss the deadline and raising it again when there is headroom, so the frame rate holds and sharpness gives way instead. The controller needs hysteresis and smoothing, or the resolution pumps up and down every second, which players notice more than a steady lower resolution. The UI is drawn afterwards at native resolution so text stays sharp.
 
-## Implementation
+## When to use it
+
+Whenever the GPU is the bottleneck and the content varies: open worlds, effects-heavy fights, and every VR title, where a missed frame costs more than a softer one. Not useful when the CPU is the bottleneck: fewer pixels do not help there.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and bias texture mip selection by log2(renderScale) so textures do not blur.
 

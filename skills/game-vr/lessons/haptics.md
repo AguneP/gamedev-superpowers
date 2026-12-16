@@ -2,7 +2,13 @@
 
 Haptics are the vibration motors in the controllers, and in VR they stand in for touch: they tell the player that the sword hit the shield, the button clicked or the bowstring is under tension. A good haptic is short and specific: a 10 to 30 ms click for UI, an impulse whose amplitude follows the impact speed for collisions, a continuous rumble scaled by the force for grinding or drawing a bow. One long buzz for everything teaches the player nothing and drains attention. Newer controllers (PSVR2 Sense, Quest Touch Pro, DualSense) play detailed waveforms, so design the effect, not only its length.
 
-## Implementation
+## When to use it
+
+For every physical contact the player causes, and for UI confirmation in VR where there is no real button. Keep it off for ambient events the player did not cause.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Route all haptics through one service: UI clicks are a single 15 ms pulse at 0.3 amplitude, impacts scale amplitude with impact speed (clamped 0.1–1.0) and last 20–60 ms, continuous contacts update amplitude every frame from force or velocity, only one effect per hand plays at a time with priority by strength, and every effect has an intensity setting (including off) in the options.
 

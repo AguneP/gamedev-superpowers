@@ -2,7 +2,13 @@
 
 A 60 Hz screen asks for a new picture every 16.7 ms. At 90 Hz it is 11.1 ms, and at 120 Hz it is 8.3. Everything the game does for one picture has to fit in that time. Miss it by a little and, with ordinary VSync, the old picture stays up for one more refresh, so a frame that takes 17 ms can look as bad as one that takes 30. Add work in the demo until a bar crosses the line.
 
-## Implementation
+## When to use it
+
+Set the budget at the start of a project and check it every week, not at the end. Set it per platform: a phone also has to stay cool for half an hour, so it can use much less than its peak speed. In VR a missed frame can make people ill, so leave more room.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.
 

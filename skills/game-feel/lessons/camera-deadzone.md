@@ -2,7 +2,13 @@
 
 A camera locked to the player copies every small step and hop, and the whole world jitters with it. A dead zone is an invisible box around the center of the view. Inside it the player moves and the camera rests. Push against a side of the box and the view follows by the same amount. In the demo both players fidget in place, and only the top view shakes with them.
 
-## Implementation
+## When to use it
+
+Use it in side-scrollers and top-down games where the player makes many small moves. Skip it when the player needs to see as far as possible in the direction they face, as in a fast runner; there, push the view ahead of the player instead.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Give the camera a rectangle 25% as wide as the view. Each frame, measure how far the player is past each edge and move the camera by that amount. Then add look-ahead, smoothing and level limits in that order. Use a taller zone for a platformer, so ordinary jumps do not move the view.
 

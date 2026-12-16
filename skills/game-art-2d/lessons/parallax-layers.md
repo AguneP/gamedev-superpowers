@@ -2,7 +2,13 @@
 
 As a camera travels right, nearby objects slide left quickly while distant mountains barely move. Multiply camera travel by a separate factor for each layer. A factor of zero pins a layer to the screen and one follows the world.
 
-## Implementation
+## When to use it
+
+Use for side-scrolling backgrounds with distinct depth planes.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.
 

@@ -2,7 +2,13 @@
 
 A camera sees a pyramid of space with its tip cut off, called the frustum. Anything outside it cannot appear on screen, so there is no reason to send it to the GPU. The test is cheap because it does not look at the mesh. It checks a simple sphere or box around the object against the six sides of the pyramid. In the demo the top version still draws every red object outside the yellow view.
 
-## Implementation
+## When to use it
+
+It is on by default in the main engines, so your work is to give it good data. Write your own for custom renderers, instanced crowds or GPU particles. It does not help with objects hidden behind a wall; that is occlusion culling.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Leave the engine's culling on. Make sure each object's bounds cover everything it can show, including animation, particles and vertices moved by a shader. Split very large meshes so parts of them can be skipped. Test shadow casters against the light's view, because something behind you can still throw a shadow in front of you.
 

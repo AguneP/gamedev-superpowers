@@ -2,7 +2,13 @@
 
 In a scripted puzzle, key A opens door A and every other experiment fails silently. In a systemic game, objects carry shared physical or elemental properties — wood burns, metal conducts, water extinguishes fire and spreads electricity, wind pushes smoke and gliders — so a handful of consistent rules multiply into hundreds of unscripted solutions. Players remember the stories they invented themselves far longer than cutscenes you wrote for them. The art is keeping the rule matrix small and legible enough that players can predict what will happen before they try it.
 
-## Implementation
+## When to use it
+
+Immersive sims, roguelikes, sandboxes, action-adventures, survival craft and puzzle games where player creativity and replayability are the heart of the experience.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire, Electricity, Wind), write a compact interaction matrix where every pair has a visible, consistent rule, apply those rules uniformly to player tools, enemies and environment props alike, and build puzzles with a goal rather than a single hardcoded solution.
 

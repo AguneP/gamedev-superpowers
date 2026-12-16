@@ -2,7 +2,13 @@
 
 A shadow map renders the scene's depth from the light's point of view. When a pixel is shaded, it is projected into that map: if something closer to the light was stored there, the pixel is in shadow. The map has a finite resolution and depth precision, so a surface can shadow itself in stripes, called shadow acne. A depth bias fixes acne but too much of it detaches shadows from their casters, called peter-panning. Slope-scaled bias and normal offset grow the bias only where the surface is steep to the light, and cascades give the area near the camera more of the map's resolution.
 
-## Implementation
+## When to use it
+
+For every real-time light that casts shadows. Bake static shadows into lightmaps where possible, and limit the number of shadow-casting lights, since each one renders the scene again.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use cascaded shadow maps for the sun (3–4 cascades fitted to the view, stabilised against camera rotation), a small constant depth bias plus slope-scaled bias and a normal offset of ~1 texel, PCF or a similar soft filter, and tune bias against the worst case: grazing light on flat ground and thin objects touching the floor.
 

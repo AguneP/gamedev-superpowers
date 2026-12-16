@@ -2,7 +2,13 @@
 
 A CPU is fast at arithmetic but slow at fetching memory that is not already in its cache. Object-oriented code often scatters the data one loop needs across many heap objects, so each update waits on memory. Data-oriented design starts from the data: put the fields one system reads next to each other in arrays (structure of arrays), process them in tight loops with no virtual calls, and the hardware prefetcher keeps the cache full. Entity Component System (ECS) frameworks build this in: entities are IDs, components are plain data stored in packed chunks by archetype, and systems are loops over the components they need. That is how V Rising runs about 1,600 systems over a persistent open world.
 
-## Implementation
+## When to use it
+
+Large counts of similar entities: projectiles, crowds, particles, physics bodies, building pieces, AI agents; and any loop that shows memory stalls in the profiler. Overkill for UI, menus and unique gameplay scripts, where readability beats cache layout.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 When a system updates thousands of similar things per frame, store the fields it needs in contiguous arrays (or ECS components grouped by archetype), iterate linearly, keep hot and cold data apart, avoid per-element allocation and virtual dispatch, and use the engine's job system and burst/SIMD compilation for the loop. Profile cache misses and time per entity before and after; keep ordinary object code for one-off gameplay logic.
 

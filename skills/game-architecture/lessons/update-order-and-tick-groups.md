@@ -2,7 +2,13 @@
 
 Every frame the engine calls update on many objects, and the order matters. If the camera updates before the player moves, the camera shows last frame's position and the view jitters. If a weapon reads the hand position before animation and IK run, the weapon trails the hand by a frame. Engines give you phases: input, fixed physics steps, gameplay update, animation, late update, rendering. Unity has Update, FixedUpdate and LateUpdate plus Script Execution Order; Unreal has tick groups (PrePhysics, DuringPhysics, PostPhysics, PostUpdateWork) and tick prerequisites between actors; Godot has _process and _physics_process with priorities. A good architecture decides on purpose which phase each system belongs to, and makes data flow one way: input to simulation to animation to camera to render.
 
-## Implementation
+## When to use it
+
+Always, but it matters most for cameras, attachments, characters with IK, physics-driven objects and anything that reads another object's transform. Decide it early; untangling it later is painful.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Define explicit update phases: Input, PreSimulation, FixedSimulation (physics, 0..n steps), Simulation, Animation/IK, PostAnimation (attachments, weapons on hands), Camera, UI, Render. Every system declares its phase and any dependency on other systems; the scheduler sorts by phase then dependency. Things that follow other things (cameras, held items, UI anchors) run after what they follow. Prefer a few manager-driven loops over thousands of per-object update callbacks. Add a debug overlay that prints the resolved order.
 

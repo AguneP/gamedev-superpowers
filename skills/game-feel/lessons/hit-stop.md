@@ -2,7 +2,13 @@
 
 A fast sword passes through its target in two or three frames, and players barely see the two touch. Hit stop holds both characters still at the moment of contact, for a little under a tenth of a second. That pause reads as weight. Sparks, sound and the interface keep going, so the game looks like it hit something and not like it stuttered. In the demo both swings are identical, and only the bottom one stops.
 
-## Implementation
+## When to use it
+
+Use it for melee hits, parries, heavy landings and finishing blows. Keep it very short, or leave it out, for rapid-fire weapons and for anything that hits many targets at once. In an online game, freeze only the visuals unless the simulation agrees on the pause.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier attacks. Store the remaining pause on each character and count it down with real time. Keep reading input and buffering it during the pause. Leave particles, audio, camera and UI running, and let the target tremble by a pixel or two.
 

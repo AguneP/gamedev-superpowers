@@ -2,7 +2,13 @@
 
 Physics moves in steps, and the size of the step changes the answer. Run the same jump with long frames and with short frames and it peaks at different heights. A fixed timestep keeps the step constant. The game saves up real time and spends it in equal slices, sometimes two in one frame and sometimes none. Whatever is left over tells the renderer how far to blend between the last two states, so motion still looks smooth.
 
-## Implementation
+## When to use it
+
+Use it for physics, character controllers, fighting games, replays and network simulation. Read buttons every frame and hand them to the next step. A menu, a particle effect or a simple puzzle game does not need it.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Add each frame's duration to an accumulator. While it holds at least one step, such as 1/60 s, save the previous state, simulate one step and subtract it. Draw a blend of the previous and current state using the leftover fraction. Limit the steps per frame to about five and drop the rest.
 

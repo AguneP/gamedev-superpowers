@@ -2,7 +2,13 @@
 
 Original games rarely appear out of thin air; they come from colliding a familiar foundation with one unexpected twist. Players need enough recognizable grounding to grasp the controls in seconds, paired with one fresh mechanic that rewires every decision: deckbuilding + dungeon crawler (Slay the Spire), pinball + metroidvania (Yoku's Island Express), Sokoban + grammar rules (Baba Is You), or physics portals + first-person shooter (Portal). Structured remix tools — verb × space × twist matrices, SCAMPER prompts, and reverse assumptions — let human designers generate dozens of surprising hooks systematically instead of waiting for lightning to strike.
 
-## Implementation
+## When to use it
+
+Pre-production ideation, game jams, DLC or sequel mechanics, enemy/item design, or when a pitch feels either too derivative or too abstract to explain.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Build a 3-column remix matrix (Core Verb × Genre Space × Rule Twist), generate at least 20 raw pairings without filtering, score each for familiarity (can a player grasp it in 10 seconds?) and twist depth (does the twist change strategy every minute?), and pick the top two to graybox.
 

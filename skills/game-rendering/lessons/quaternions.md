@@ -2,7 +2,13 @@
 
 Three angles are easy to read, but a poor way to turn. Blend them one by one and the object swings through directions nobody asked for, and at some angles two of the three axes coincide, so the object can no longer turn every way. A quaternion stores the whole orientation as four numbers that work together. Slerp travels from one to the other on the most direct arc, at an even speed. Both ships in the demo start and end in the same pose, and the trails show how far each nose had to travel.
 
-## Implementation
+## When to use it
+
+Use them for anything that turns freely: ships, cameras, bones, thrown objects, network updates. Plain angles are fine when there is only one, such as a top-down character or a door, and for a first-person camera that keeps yaw and pitch as two numbers.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.
 

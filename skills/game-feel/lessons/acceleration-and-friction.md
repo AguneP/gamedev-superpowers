@@ -2,7 +2,13 @@
 
 Set a character's speed directly from the stick and every change of direction takes a single frame. It is precise, but it has no weight. Acceleration moves the current speed toward the speed the player asked for, a little each frame. The time it takes is the feel: 0.1 s is snappy, half a second is ice. Most platformers stop faster than they start and turn around fastest of all. The graphs in the demo show both versions of the same input.
 
-## Implementation
+## When to use it
+
+Use it for any character or vehicle the player steers. Use nearly instant response where exact positions matter, as in a grid game or a bullet hell. Use long times for ships, sleds and ice. Change the times first and the top speed second, because the times do most of the work.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Each frame, step the velocity toward the requested speed by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.
 

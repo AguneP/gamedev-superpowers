@@ -2,7 +2,13 @@
 
 In deterministic lockstep, every machine runs the same simulation from the same start state and feeds it the same inputs in the same order, so they all compute the same result. Only inputs travel over the network, which makes bandwidth tiny and independent of the number of units, and a replay is just the input log. DOOM (1993) ran its game at a fixed 35 tics per second, swapped one small ticcmd per player per tic, used a fixed random-number table, and replayed demos by feeding recorded ticcmds back in. Age of Empires used the same idea to sync hundreds of units over 28.8k modems, scheduling each command for two communication turns in the future to hide latency (Bettner, 2001). The price: the simulation must be bit-exact on every machine (fixed timestep, seeded RNG, stable iteration order, careful or no floating point), the game waits for the slowest player, and any difference grows into a desync. Games detect desyncs by exchanging a checksum of game state; DOOM compared a value per player each tic and stopped with 'consistency failure'. Rollback netcode such as GGPO keeps the deterministic simulation but predicts remote inputs and re-simulates when the real ones arrive.
 
-## Implementation
+## When to use it
+
+RTS and other games with many units and few players, fighting games (with rollback), physics puzzles and anything needing compact replays or spectating. Not a good fit for games with many players and join-in-progress, untrusted clients that must not see hidden state, or engines whose physics you cannot make deterministic.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Make the simulation deterministic and network it by inputs: fixed tick (e.g. 30 Hz) separate from rendering, one seeded PRNG owned by the simulation, no wall-clock or frame-time reads, stable iteration order (sorted ids, no hash-map order), and integer or fixed-point maths for anything that affects state. Each tick, gather local input, send it scheduled for tick + D (input delay 2-6 ticks, adapted to measured RTT), and step only when all players' inputs for that tick are present. Every N ticks hash the full game state and exchange hashes; on mismatch, stop and dump both states. Record the input log as the replay format.
 

@@ -2,7 +2,13 @@
 
 A progression curve sets how much experience (or currency, or materials) each level costs and how much power each level gives. Linear costs make every level feel the same length if income stays flat. Polynomial costs (XP = a * level^2) grow steadily and pair well with income that also grows. Exponential costs (XP = a * b^level) grow so fast that the last levels take far longer than everything before, which is useful as a soft cap but brutal if income does not keep pace. What players feel is time per level: cost divided by income at that level. Designers usually choose the time-per-level they want first, then derive costs from expected income. Schreiber's work frames progression as the gap between the game's challenge and the player's skill plus power.
 
-## Implementation
+## When to use it
+
+Any game with levels, tiers, ranks or upgrade costs: RPGs, roguelites with meta-progression, battle passes, skill trees, crafting tiers. Also for difficulty ramps that must keep pace with player power.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Choose a target minutes-per-level curve first (e.g. 5 min at level 2 rising to 60 min at the cap). Model expected income per minute at each level from content (enemies per minute, XP per enemy, quest XP). Derive cost(level) = target_minutes(level) * income(level). Fit a simple formula (polynomial or piecewise) to those values, store it as a data curve, and plot time per level, cumulative time and power per level. Validate against playtest telemetry and adjust the target curve, not the raw costs.
 

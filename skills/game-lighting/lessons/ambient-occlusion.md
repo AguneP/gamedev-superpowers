@@ -2,7 +2,13 @@
 
 Ambient occlusion (AO) estimates how much of the sky or ambient light each point can see. Creases, corners and contact points see less, so they get darker. Screen-space AO (SSAO) samples the depth buffer around each pixel and counts how many samples are blocked. It is cheap (often run at half resolution) but only knows what is on screen: geometry behind or outside the view casts nothing, edges get dark halos, and the result changes as the camera turns. HBAO marches along a few directions in the depth buffer to find the horizon angle, which is more accurate per sample. GTAO integrates the horizon angles with a cosine weight to match ground-truth AO closely, and adds a multi-bounce fit so bright surfaces do not get as dark. Ray-traced AO casts short rays (say 0.5-2 m) against the real scene, so off-screen and hidden geometry occludes correctly, but needs a denoiser at 1 ray per pixel. AO should only darken ambient/indirect light, never direct sunlight.
 
-## Implementation
+## When to use it
+
+Almost every 3D game with ambient or probe lighting benefits. Bake AO into textures or lightmaps for static detail. Use SSAO/GTAO for dynamic objects and contact. Use ray-traced AO only when you already have ray tracing in the frame and the screen-space artifacts are visible.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise with a depth-aware spatial blur and temporal accumulation. Multiply AO only into indirect diffuse and specular occlusion, not direct lights.
 

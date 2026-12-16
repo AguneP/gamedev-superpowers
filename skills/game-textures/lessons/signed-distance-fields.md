@@ -2,7 +2,13 @@
 
 A signed distance field (SDF) stores, at each sample, the distance to the nearest edge of a shape, negative inside and positive outside (or the reverse). Because distance varies smoothly, bilinear filtering of a small SDF texture reconstructs a sharp edge at any magnification: threshold at 0.5 and the shape stays crisp. Chris Green (Valve, 2007) showed this with text and decals stored in 64x64 and 128x128 textures, plus nearly free outlines, glows, soft edges and drop shadows by reading other distance values. Plain SDFs round off sharp corners; multi-channel SDFs (msdf, Chlumský 2015) store three distance channels and take the median to keep corners. Beyond textures, SDFs describe 3D shapes as functions that can be ray-marched (sphere tracing, Hart 1996; Inigo Quilez's shape and blending formulas), and engines bake mesh distance fields for soft shadows, AO and GI (Unreal's Mesh Distance Fields, Godot's SDFGI). TextMeshPro, Godot fonts and many UI systems render text this way.
 
-## Implementation
+## When to use it
+
+Text, icons and decals that must stay sharp under zoom, rotation or perspective (world-space UI, VR menus, scalable HUDs); cheap outlines and glows; procedural shapes in shaders; ray-marched effects; and soft shadows or AO from baked mesh distance fields. Not ideal for detailed photos or very thin features smaller than a texel of the field.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = range * (screen size of one atlas texel), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.
 

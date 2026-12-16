@@ -2,7 +2,13 @@
 
 A loot table is a list of possible drops with weights; roll a random number and pick the entry whose weight range contains it. Tables can nest (roll rarity first, then an item of that rarity) and can include 'nothing'. Pure randomness has long streaks: at a 25% chance, the chance of missing 10 times in a row is about 5.6% (own arithmetic), so many players will hit that. Pity systems fix the tail. A hard pity guarantees the item after N failures. A soft pity raises the chance with each failure. The pseudo-random distribution (PRD) from Warcraft III and Dota 2 starts low and adds a constant C after every miss, resetting on a hit; for a 25% nominal chance C is about 8.5%, which keeps the average but makes streaks rare. Players also judge randomness badly: they expect short runs to look like the long-run average, so true randomness often feels unfair.
 
-## Implementation
+## When to use it
+
+Drops, chests, crits and procs, gacha banners, card packs, random rewards. Use PRD or pity for effects players notice streaks in (crits, stuns, rare drops they farm for). Use true randomness when variance itself is the fun and outcomes are small.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.
 

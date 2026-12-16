@@ -2,7 +2,13 @@
 
 Forward shading lights each object as it is drawn: the pixel shader loops over the lights that affect it. It is simple, handles transparency and MSAA, but cost grows with objects times lights, so engines cap lights per object (often 4-8). Deferred shading first writes surface data (albedo, normal, roughness, depth) into a G-buffer, then lights each screen pixel once per light that covers it. Lighting cost no longer depends on scene complexity, but the G-buffer is heavy: 4-5 render targets at about 20 bytes per pixel is roughly 40 MB written and read every frame at 1080p, MSAA is awkward, and transparent objects still need a forward pass. Tiled and clustered shading fix the many-lights problem for both: the screen is split into tiles (and clusters add depth slices), a compute pass builds a short list of lights per cell, and each pixel only loops over its cell's list. Clustered forward (Forward+) is the common modern default because it keeps forward's flexibility with deferred-like scaling to hundreds of lights.
 
-## Implementation
+## When to use it
+
+Forward for small scenes, VR and mobile, where MSAA and bandwidth matter more than light count. Deferred when you need many lights and screen-space effects that read the G-buffer (SSAO, SSR, decals) on desktop or console. Clustered/tiled forward when you want many lights and transparency or MSAA together; it is the default in Unity URP Forward+ and Godot Forward+.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 screen tiles x 24 exponential depth slices), run a compute pass each frame that tests every visible light's bounding sphere against each cluster and writes a compact light-index list, then in the pixel shader find the cluster from screen position and view depth and loop only over its lights. Give every light a finite range so culling works, keep a per-cluster cap (e.g. 64) and show a heatmap debug view of lights per cluster.
 

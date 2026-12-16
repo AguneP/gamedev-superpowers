@@ -2,7 +2,13 @@
 
 Put a road marking exactly on the road and it breaks into crawling stripes as the camera moves. The depth buffer stores how far away each pixel is, but only to limited precision. When two surfaces round to the same value, tiny errors pick the winner, and the pick changes every frame. Precision also gets worse with distance: with a 24-bit buffer and the near plane at 0.1 m, surfaces 500 m away need about 15 cm between them. Move the near plane to 0.01 m and they need 1.5 m.
 
-## Implementation
+## When to use it
+
+Check for it whenever two surfaces nearly touch: decals, posters, road paint, water meeting a floor, overlapping modular pieces. If the flicker only shows far from the camera, look at the near plane first. If it shows up close, the surfaces really are in the same place.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Push the camera's near plane out until something close to the player gets clipped, then come back a little. Do this before shortening the far plane, which matters far less. Delete hidden duplicate faces. For decals, use the renderer's depth bias, or lift them a few millimeters along the surface normal. For very large worlds, use a reversed floating-point depth buffer.
 

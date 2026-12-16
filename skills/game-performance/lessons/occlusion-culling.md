@@ -2,7 +2,13 @@
 
 Frustum culling removes what is outside the camera's view, but in a city or an interior most of what is inside the view is hidden behind closer walls. Occlusion culling finds those hidden objects and skips them. Baked systems (Umbra in Unity, precomputed visibility in Unreal) cut the level into cells and store what each cell can see. Runtime systems test object bounds against a depth buffer of the big occluders, often a low-resolution hierarchical Z built on the GPU or the previous frame's depth. The test itself costs time, so it pays off where large occluders hide many objects.
 
-## Implementation
+## When to use it
+
+In dense scenes with large occluders. Skip it in open fields, space scenes and top-down cameras, where little is hidden and the test only adds cost.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Enable occlusion culling where large opaque occluders hide many objects (cities, interiors, terrain ridges): mark big static walls, buildings and terrain as occluders, small props only as occludees, bake visibility for static levels or use GPU hierarchical-Z culling for dynamic ones, and confirm with the engine's culling visualization and draw-call counts that it removes more than it costs.
 

@@ -2,7 +2,13 @@
 
 Animation blending mixes two or more clips by weight, such as walk and run by the character's speed, so speed changes do not pop from one pose to another. A blend tree or blend space picks the weights from parameters every frame, and crossfades smooth the change between unrelated clips. Clips are authored on flat ground, so on stairs and slopes the feet float or sink. Inverse kinematics fixes that: it starts from where the foot must be, found by a raycast down to the ground, and solves the hip, knee and ankle angles to reach it, while the pelvis lowers to let the lower foot touch.
 
-## Implementation
+## When to use it
+
+Blending for every locomotion set and for transitions between actions. Foot IK for any character that walks on uneven ground; hand IK for holding weapons with two hands and touching handles or walls.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Drive locomotion with a 1D or 2D blend space on speed (and direction), with clips that share foot timing (synchronized by normalized time); on top, run two-bone foot IK: raycast from above each foot to the ground, set the IK target to hit point + foot height and align to the hit normal, lower the pelvis by the larger foot offset, and fade IK weight out when the foot is in the air or the character is moving fast.
 

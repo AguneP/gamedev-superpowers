@@ -2,7 +2,13 @@
 
 Your real hand can go anywhere, but the virtual one should not pass through a table or a door. Physics hands are rigid bodies that chase the tracked controller with velocity or force every physics step, instead of being teleported onto it. When the path is clear they follow within a frame; when they hit a wall they stop at it and push objects instead of clipping through. The gap between the real and the virtual hand is the price, so games show a faint ghost hand at the controller and snap the physics hand back if the gap grows too large.
 
-## Implementation
+## When to use it
+
+Whenever hands touch the world: pushing doors, leaning on tables, swinging weapons that should stop on a shield. Not needed for UI pointers or games whose hands only grab and release.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Drive each hand as a rigid body toward the controller pose with velocity tracking in FixedUpdate (linear velocity = delta / dt, capped; angular velocity from the rotation delta), enable continuous collision detection, keep the rendered hand on the physics body, show a ghost at the tracked pose when the gap exceeds ~3 cm, and teleport the body to the controller if the gap exceeds ~30 cm or it gets stuck.
 

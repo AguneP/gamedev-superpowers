@@ -2,7 +2,13 @@
 
 When a press is followed by a response within about a tenth of a second, people feel they caused it directly; longer gaps feel like the game reacting, and beyond about a second their attention drifts. In fast games, every stage adds delay: input polling, the game update, rendering, the display and the monitor itself. A game can feel sluggish at a high frame rate if the pipeline is deep. Give an immediate local response to every input (a sound, a flash, an animation starting) even when the real result is decided later, for example by a server. Measure end-to-end latency with a high-speed camera or a latency tester rather than guessing.
 
-## Implementation
+## When to use it
+
+Every interactive game, most critically in rhythm, fighting, shooting and VR. Also for UI: menus that respond within 100 ms feel instant; loading actions longer than ~1 s need a progress indicator.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Budget input-to-photon latency below ~50 ms for action games and ~100 ms for everything else (≤20 ms motion-to-photon in VR), poll input as late as possible in the frame, cap the render queue to one frame in flight, start a local audio/visual response on the same frame as the input even when the authoritative result comes later, and measure the full chain with a 240 fps camera or a hardware latency tester at every milestone.
 

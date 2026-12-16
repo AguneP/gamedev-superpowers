@@ -2,7 +2,13 @@
 
 A command is an action turned into an object: 'move unit 7 to (12, 4)' or 'jump'. Instead of input code calling player.jump() directly, it creates a command and hands it to whoever executes it. That small change gives a lot: you can remap controls by swapping which command a button makes; the same commands can come from a player, an AI or the network; you can store them to undo and redo (each command knows how to reverse itself, or you store the state it changed); and you can record the stream of commands to replay a match or a bug. Deterministic replays and lockstep networking both rest on this idea: if the simulation is deterministic and you have the same starting state, seed and command list, you get the same game.
 
-## Implementation
+## When to use it
+
+Use for undo/redo in editors and puzzle or strategy games, input remapping, replays and kill-cams, turn-based and RTS games, lockstep or rollback networking, and AI that should drive the same interface as the player. Overkill for a simple action game where input directly drives a character controller and nothing needs recording.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Route all gameplay-changing input through commands. A command is a small serializable struct with a type, target ID, parameters and the simulation tick it applies to. Input maps device actions to commands; AI and network produce the same commands. A command processor validates and executes them in tick order. For editor tools, each command implements Do and Undo (or stores a before-state) and is pushed on an undo stack; new commands clear the redo stack. Record the command stream plus initial state and RNG seed so a session can be replayed exactly.
 

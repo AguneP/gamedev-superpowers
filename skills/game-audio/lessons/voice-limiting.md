@@ -2,7 +2,13 @@
 
 Hardware and middleware can only mix a limited number of sounds at once, and long before that limit the mix turns to mud. Voice management decides which sounds actually play. Each sound gets a priority and a per-event instance limit (no more than three of the same gunshot), and when the budget is full the quietest or least important voice is stolen or made virtual: it keeps its position and time but uses no mixer channel, and comes back if it becomes important again. A newer idea is loudness-based mixing: DICE's HDR audio in Battlefield picks a loudness window so the loudest sounds of the moment set what is audible, and quieter ones drop out until the battle calms down.
 
-## Implementation
+## When to use it
+
+Any game that can trigger many sounds at once: shooters, RTS, hordes, physics-heavy scenes, particle hits. Even small games need instance limits on footsteps, impacts and UI clicks.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Give every event a priority, a max instance count with a steal mode (oldest, quietest or furthest), and a minimum audible distance; cap total real voices per platform (e.g. 32 to 64), let the middleware virtualise inaudible voices instead of stopping them, and keep dialogue and player feedback in a protected high-priority bus. Duck music and ambience under dialogue with a side-chain. Profile voice counts in the worst battle, not in a quiet test scene.
 

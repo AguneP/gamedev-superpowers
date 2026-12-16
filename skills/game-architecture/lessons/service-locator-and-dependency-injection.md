@@ -2,7 +2,13 @@
 
 Most games have services many objects need: audio, save system, analytics, input, online platform. The quick fix is a singleton (AudioManager.Instance), but singletons are hidden global state: any code can touch them, they make load order fragile, and they are hard to replace in tests or per platform. A service locator is a registry: services are registered once at startup and code asks the locator for an interface (IAudio). You can swap implementations (a null audio service for tests, a platform-specific save service) in one place. Dependency injection (DI) goes further: objects receive what they need through their constructor or fields, set up by a composition root or container, so dependencies are visible and nothing reaches out to a global. Engines offer their own versions: Unreal subsystems, Godot autoloads, Unity frameworks like VContainer or Zenject.
 
-## Implementation
+## When to use it
+
+Use a locator or injection for cross-cutting services that differ by platform, build or test (save, achievements, platform services, audio backend, analytics). Plain direct references are better for things inside one feature. A singleton is acceptable only for truly global, stateless, engine-level utilities. Full DI containers pay off in larger codebases and teams; small projects can use a simple locator.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Define each shared service as an interface (IAudio, ISaveStore, IAnalytics, IPlatform). Register concrete implementations at a single composition root at boot, chosen per platform and build type, with a null implementation as the fallback so a missing service logs once instead of crashing. Gameplay objects receive services through constructor or init injection; if the engine controls construction, resolve once in an init method and cache. No static Instance fields for gameplay services. Tests register fakes.
 

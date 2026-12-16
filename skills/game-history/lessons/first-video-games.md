@@ -2,7 +2,9 @@
 
 Before arcades, games ran on research machines nobody could buy. Tennis for Two (1958) showed a side view of a tennis court on a five-inch oscilloscope at Brookhaven National Laboratory. An analog computer solved the ball's motion under gravity and air drag, and a switching circuit alternated ball, net and court at 36 Hz so the eye saw one picture. In the demo, the ball's arc is computed rather than animated, and the phosphor leaves a trail. Switch the update rate to see how a digital loop samples the same motion in steps.
 
-## Implementation
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Integrate the ball every step: v += g·dt, v −= k·|v|·v·dt for drag, p += v·dt. Bounce on the ground by flipping vertical velocity and multiplying by a restitution below 1. Draw into a buffer that fades a little each frame to imitate phosphor persistence. Compare a continuous update (many small steps) with 15 Hz sampling.
 

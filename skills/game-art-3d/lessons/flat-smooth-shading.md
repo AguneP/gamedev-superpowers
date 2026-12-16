@@ -2,7 +2,13 @@
 
 Flat shading uses one normal direction per face. Smooth shading interpolates vertex normals across each triangle. The shading can look round even when the contour is still made of straight edges. Compare both meshes and toggle the wireframe.
 
-## Implementation
+## When to use it
+
+Use for rounded props or deliberate facets on stylized models.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Compare flat and interpolated normals on identical geometry. Inspect the contour against a plain background before increasing mesh density.
 

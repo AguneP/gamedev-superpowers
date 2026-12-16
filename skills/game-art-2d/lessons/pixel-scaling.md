@@ -2,7 +2,13 @@
 
 Nearest sampling keeps edges hard. It cannot divide a display pixel in half. At 2.5×, two source columns must share five output columns, so one gets two and the other three. The bar under each character shows the width of every column.
 
-## Implementation
+## When to use it
+
+Use this for low-resolution sprites with deliberate one-pixel outlines.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use nearest sampling. For a viewport that fits the base image, take the floor of the smaller width and height ratios, then center the integer-scaled result.
 

@@ -2,7 +2,13 @@
 
 A floor tile far away may cover one pixel of the screen while its texture has thousands. The GPU reads a few of them and ignores the rest, and as the camera moves it reads different ones, so the floor sparkles. Mipmaps are ready-made smaller copies: half size, quarter size, and so on down to one pixel. The GPU picks the copy that matches. The full set of smaller copies costs only a third more memory.
 
-## Implementation
+## When to use it
+
+Use them for nearly everything in a 3D scene. Turn them off for interface art, pixel art and lookup tables. Besides looking better, they are faster, because the GPU reads small textures that fit its cache.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Generate mipmaps for every texture on a 3D surface. Blend between levels with trilinear filtering. Turn on anisotropic filtering, 4x or 8x, for floors, roads and walls seen at an angle. Average color textures in linear light, and renormalize the normal maps at each level.
 

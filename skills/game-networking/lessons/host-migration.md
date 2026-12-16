@@ -2,7 +2,13 @@
 
 When a player-host disconnects, the replacement may have only a checkpoint. Compare the last confirmed tick with the last saved tick. A retained input log can close the gap if the simulation replays deterministically.
 
-## Implementation
+## When to use it
+
+Use for player-hosted sessions that must survive a departure. Decide which state can roll back and which transactions need separate durable storage.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.
 

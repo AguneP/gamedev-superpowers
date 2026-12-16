@@ -2,7 +2,13 @@
 
 As a player approaches a boundary, server A can prepare server B while A still simulates movement. Compare a cold transfer with one that starts early. The pause is the preparation time left at the crossing. This simplified model assumes an instantaneous final commit.
 
-## Implementation
+## When to use it
+
+Use for planned movement between zones. Loading scenery, subscribing to neighbors and transferring write authority are separate operations.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Stage a snapshot at B while A owns the player. Freeze at an agreed tick, apply the final delta and atomically change the owner and epoch. Reject stale writes and resume from the next input.
 

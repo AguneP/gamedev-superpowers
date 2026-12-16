@@ -2,7 +2,13 @@
 
 Older games painted shine and shadow into the picture, and it looked wrong as soon as the lamp moved. A PBR material stores facts in their place. One image holds the color with no lighting in it. One says how rough each spot is, from polished to chalky. One says whether it is metal. The renderer combines those with the light that is actually there, so the same paint works at noon and in a cave.
 
-## Implementation
+## When to use it
+
+Use it when materials must look right under changing light, and when several artists need to agree on what a value means. Flat, cartoon or pixel styles can skip it. Even then, separating color from shading is a useful habit.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Make a base color map with no shadows or highlights, a roughness map, a metalness map with hardly any values between 0 and 1, and a normal map. Mark the base color as sRGB and the rest as linear data. Store the grayscale maps together, one per color channel. Always give the scene something to reflect, from an environment map or a probe.
 

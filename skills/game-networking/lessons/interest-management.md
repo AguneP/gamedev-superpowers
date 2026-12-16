@@ -2,7 +2,13 @@
 
 Compute a separate set of relevant entities for each connection. The ring tracks one observer. Bright columns are inside its area of interest. Increase the radius and compare payload per second with broadcasting every entity.
 
-## Implementation
+## When to use it
+
+Use when world size grows faster than what one player can interact with. Keep party status and global objectives on separate channels.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.
 

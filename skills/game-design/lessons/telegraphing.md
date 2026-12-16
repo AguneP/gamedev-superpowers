@@ -2,7 +2,13 @@
 
 A telegraph is the warning before an attack: a wind-up pose, a glow, a sound, a ground marker. It makes damage feel fair, because a hit the player could have avoided is a lesson, while one they could not see is a cheat. Reacting takes time: a quarter of a second just to respond to a simple light, more when the player must choose which way to dodge. So the gap between the first clear warning and the damage frame has to be longer than that, and longer still for new players, crowds of enemies or attacks from off-screen. Strong telegraphs differ from everything else in one basic feature (color, a sudden pause, a distinct sound) so they stand out without searching. Difficulty can then come from shorter windows, feints and overlapping attacks, not from hidden information.
 
-## Implementation
+## When to use it
+
+Melee and ranged enemy attacks, boss patterns, environmental hazards (falling rocks, lasers), and any player-avoidable damage. Less needed for chip damage the player cannot avoid by design.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.
 

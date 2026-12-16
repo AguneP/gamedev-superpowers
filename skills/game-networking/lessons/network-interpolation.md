@@ -2,7 +2,13 @@
 
 The upper lane holds the newest received state. The lower lane plays back older snapshots in server timestamp order. Its default target is 150 ms behind live motion, including 50 ms of simulated transit and 100 ms of extra buffering. When the next position arrives too late, the lower robot has nothing left to play back and must guess or stop.
 
-## Implementation
+## When to use it
+
+Use for remote motion when updates are sparse or uneven. Treat teleports as discontinuities and clear stale samples.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Buffer snapshots by server timestamp. Subtract transit and a jitter allowance from estimated server time once. Blend the two positions around that target and use spherical interpolation for rotations. If the newer sample is missing, hold or extrapolate briefly. This demo caps prediction at 250 ms.
 

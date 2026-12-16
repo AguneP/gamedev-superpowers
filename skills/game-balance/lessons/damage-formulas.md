@@ -2,7 +2,13 @@
 
 The damage formula turns attack and defense into health lost. Flat subtraction (damage - armor) is easy to read, but small hits drop to zero and armor is worth far more against many weak hits than against one big hit. Percentage reduction (damage * (1 - reduction)) treats all hits the same, but if reduction grows linearly with armor it reaches 100% and makes things immortal. The common answer is a curve such as reduction = armor / (armor + K): each point gives less percentage than the last, yet effective HP (HP / (1 - reduction) = HP * (1 + armor / K)) grows linearly, so every point of armor keeps the same value in toughness (own arithmetic from the formula). Effective HP is the clearest way to compare defenses. Multiple reduction sources usually stack multiplicatively, so 50% and 50% gives 75%, not 100%.
 
-## Implementation
+## When to use it
+
+Any game with health and defensive stats: RPGs, action games, MOBAs, shooters with armor. Flat subtraction suits games with few, large, readable numbers (board-game-like tactics). Curved reduction suits games with wide stat ranges and many sources of armor.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K chosen so that 'typical mid-game armor' gives about 50% reduction. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.
 

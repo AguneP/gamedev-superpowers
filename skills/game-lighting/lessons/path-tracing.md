@@ -2,7 +2,13 @@
 
 Path tracing solves lighting by following random light paths from the camera: hit a surface, pick a random bounce direction, repeat, and add up the light found along the way. Averaging many paths per pixel converges to the correct image, with all bounces, soft shadows, glossy reflections and color bleeding. The catch is noise: the error falls with 1/sqrt(N), so halving the noise needs 4x the samples. Offline renderers use hundreds to thousands of samples per pixel; real-time games get about 1-2. Importance sampling picks directions where light is likely (towards bright lights, along the BRDF lobe), and multiple importance sampling (MIS) combines strategies safely. ReSTIR goes further: each pixel keeps a small reservoir of candidate light samples and reuses good candidates from its own history and its neighbors, which makes millions of lights tractable at 1 sample per pixel. Even so, the output is far too noisy to show, so real-time path tracing always ends in a denoiser, often combined with upscaling.
 
-## Implementation
+## When to use it
+
+As a ground-truth reference to tune raster lighting against, for photo modes, and for high-end PC 'full RT' modes with a strong denoiser. Not for consoles' main mode or VR unless the scene is tiny.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Write a path tracer for the reference/photo mode: per pixel, trace a camera ray, at each hit do next-event estimation to one light chosen by power (with MIS against BRDF sampling), sample the next direction from the BRDF, apply Russian roulette after 3 bounces, accumulate progressively while the camera is still, and reset on any change. For real-time, use ReSTIR DI for direct lighting with temporal and spatial reuse at 1 spp, and feed the result plus albedo, normal, depth and motion vectors to a denoiser.
 

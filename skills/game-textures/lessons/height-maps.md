@@ -2,7 +2,13 @@
 
 A height map is a grayscale image where each pixel stores how high the surface is. Games use it two ways. For terrain, a grid mesh is pushed up by the height at every vertex, which gives hills and valleys from a single texture, cheap collision and easy LOD by sampling the grid more coarsely far away. For surface detail, the height is used per pixel: parallax mapping shifts the texture lookup along the view direction, and parallax occlusion mapping (POM) ray-marches through the height so bricks and cobbles hide each other at grazing angles. Precision matters: an 8-bit map has only 256 steps, which shows up as terraces on large terrain, so terrain uses 16-bit maps.
 
-## Implementation
+## When to use it
+
+Terrain and large outdoor ground; displacement on rocks, walls and floors seen up close or at grazing angles; any time an artist wants to paint shape instead of modeling it. Skip POM on surfaces seen head-on or from far away, where a normal map looks the same for a fraction of the cost.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.
 

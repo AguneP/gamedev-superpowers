@@ -2,7 +2,13 @@
 
 In engines with a garbage collector, memory for objects that are no longer referenced is reclaimed by a collector that runs periodically. If a lot of garbage has piled up, or the collector has to scan many live objects, a collection can take several milliseconds and cause a visible hitch. The two levers are producing less garbage (pooling, avoiding per-frame allocations) and controlling when and how collection runs: incremental collection spread over frames, or deferring it to quiet moments such as menus or loading.
 
-## Implementation
+## When to use it
+
+Any engine with a garbage-collected scripting layer: Unity (C#), Unreal (UObjects), Godot (C#), plus Lua/JS scripting. Most visible in long sessions, on consoles and on low-memory mobile devices.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Keep per-frame managed allocation near zero in gameplay code: reuse buffers and lists, pool spawned objects, avoid string building, boxing, closures and LINQ in hot paths. Turn on the engine's incremental or time-sliced collection, collect explicitly at natural pauses (loading, menus), and track GC allocations per frame and collection time in the profiler as a budget like any other.
 

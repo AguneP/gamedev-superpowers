@@ -2,7 +2,13 @@
 
 Modern graphics APIs need a compiled pipeline state object (shaders plus blend, depth and vertex-layout state) before something can be drawn. If that combination was never compiled on this machine, the CPU compiles it on the spot, which can take from a few to hundreds of milliseconds and shows up as a hitch the first time an effect, material or enemy appears. The fix is to know which pipelines the game uses and compile them ahead of time: during loading, from a recorded cache shipped with the game, or by the platform. Consoles usually ship precompiled pipelines, so this matters most on PC, but the same first-use pattern applies to any lazy shader work.
 
-## Implementation
+## When to use it
+
+Any PC or console game on DirectX 12, Vulkan or Metal, and Android: the first time a material, effect or vertex layout is drawn, it can stall for tens to hundreds of milliseconds. Consoles avoid most of it with offline compilation, PC does not.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Collect every pipeline state the game uses (record during playtests or use the engine's PSO precaching), ship that cache, and compile it during loading screens or the first boot with a progress bar. Precache the states for effects that appear for the first time mid-game (first explosion, first boss, weather). Keep material permutations under control, and as a fallback draw with a simpler or ubershader variant until the specialised one is ready instead of stalling the frame.
 

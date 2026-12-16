@@ -2,7 +2,13 @@
 
 To find which of 200 objects touch, the simple way compares every pair: 19,900 checks per frame. With 1,000 objects it is almost half a million. Most of those pairs are on opposite sides of the map. Lay a grid over the map and note which square each object is in. Now an object only looks at its own square and the ones that touch it. Move the pointer over the demo to see which neighbors one firefly has to check.
 
-## Implementation
+## When to use it
+
+Use a grid when objects are many, of similar size and move a lot, such as bullets or a crowd. Use a quadtree or a bounding volume tree when sizes vary widely or the world has large empty areas. Below about 50 objects, comparing every pair is often just as fast. Physics engines already do this for their own colliders.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Divide the world into square cells at least as wide as the largest object or search radius. Each step, put every object into its cell, then test each one against that cell and its eight neighbors. Skip pairs you have already tested. The grid only suggests pairs; run the real collision test on them.
 

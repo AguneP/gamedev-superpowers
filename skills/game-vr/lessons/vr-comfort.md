@@ -2,7 +2,13 @@
 
 Moving the virtual camera while the body sits still is what makes many players sick: the eyes report motion and the inner ear does not. The strongest trigger is motion in the edges of the view, and continuous turning is worse than moving forward. Comfort options remove that conflict: a vignette darkens the periphery while the player moves, snap turn rotates in instant steps of 30 or 45 degrees instead of a smooth spin, and teleport replaces travel with a short fade or blink. Acceleration matters as much as speed, so keep movement at constant speed and never take camera control away from the head.
 
-## Implementation
+## When to use it
+
+In every VR title with artificial locomotion. Store comfort settings per player, expose them in the first menu, and test with people who are prone to motion sickness, not only with the team.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Ship comfort options on by default and let players turn them off: snap turn (30° or 45° steps, no animation) with smooth turn as an option, a movement vignette that fades in with speed, teleport as a locomotion choice with a fade under 0.2 s, constant-speed movement with instant starts and stops, no camera bob, and never rotate, shake or move the camera without player input.
 

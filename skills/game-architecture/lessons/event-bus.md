@@ -2,7 +2,13 @@
 
 The observer pattern lets one object announce an event (enemy died, door opened) and any number of listeners react, without the sender knowing who they are. In engines this is delegates, C# events, UnityEvents, Unreal multicast delegates and Godot signals. An event bus or event channel goes one step further: a shared hub where senders publish by event type and listeners subscribe by type, so the two sides never reference each other at all. This keeps achievements, audio, UI and analytics from being wired into gameplay code. The cost is that control flow becomes invisible: it is hard to see who reacts to an event, in what order, and whether a listener fires again inside another event. Immediate events run inside the sender's call; queued events are stored and dispatched later at a known point in the frame, which avoids re-entrancy and spreads work but adds a frame of delay.
 
-## Implementation
+## When to use it
+
+Use for one-to-many notifications across systems that should not know each other: UI, audio, VFX, achievements, analytics, tutorials. Do not use it for request/response, for logic that needs a guaranteed order, or for tight per-frame data flow; call the function directly or use a query instead.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Provide typed events (one struct per event, no string names). Local, object-owned events use direct observers (delegates/signals); cross-system events go through a typed event bus. Every subscription is tied to an owner and removed automatically when the owner is destroyed. Support both immediate dispatch and a queued mode drained once per frame at a fixed point; gameplay-to-UI/audio/analytics events default to queued. Guard against re-entrancy and log a warning if an event is raised while it is already dispatching. Add a debug window listing subscribers per event type and the last N events raised.
 

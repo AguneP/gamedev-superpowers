@@ -2,7 +2,9 @@
 
 Early-1990s PCs could not draw textured polygons fast enough. Wolfenstein 3D (1992) cast one ray per screen column across a 2D grid, found the first wall, and drew a vertical strip whose height was inversely proportional to the distance. The cost depended on screen width, not level size. Use the distance perpendicular to the camera plane rather than the ray length, or walls bulge at the screen edges. Turn off the correction in the demo to see that fisheye effect. Use the arrow keys to walk.
 
-## Implementation
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 For each screen column x, build a ray direction dir + plane × (2x / width − 1). Step through the grid with DDA until the ray enters a wall cell. Compute the perpendicular distance and draw a strip of height screenHeight / distance. Shade walls hit on the x side differently from walls hit on the y side.
 

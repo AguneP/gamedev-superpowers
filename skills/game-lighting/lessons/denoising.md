@@ -2,7 +2,13 @@
 
 At 1 sample per pixel, ray-traced shadows, reflections and GI are speckled noise. A real-time denoiser turns them into a clean image in 1-3 ms by reusing samples across time and space. Temporal accumulation reprojects each pixel into last frame using motion vectors and blends, often keeping 90-95% of history, which gives the equivalent of 10-30 samples. When history is invalid (disocclusion: a surface that was hidden last frame, or lighting that changed), the pixel has no history and must lean on a spatial filter. SVGF estimates per-pixel variance from history and blurs more where variance is high, using an edge-aware à-trous wavelet filter guided by depth, normal and luminance. NVIDIA NRD packages production denoisers: ReBLUR and ReLAX for diffuse and specular signals and SIGMA for shadows. DLSS Ray Reconstruction replaces the hand-tuned denoiser and upscaler with one neural network. The trade-off is always the same: more history gives less noise but more ghosting and lag; less history gives faster response but more flicker.
 
-## Implementation
+## When to use it
+
+Any time you trace fewer than a few rays per pixel: RT shadows, AO, reflections, GI, path tracing. Use vendor libraries (NRD, DLSS RR, FidelityFX) when available; write your own only for simple signals like shadows or AO.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history where depth or normal differ beyond thresholds, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping; clamp history to the neighborhood color box to limit ghosting; remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.
 

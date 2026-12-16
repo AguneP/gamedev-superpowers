@@ -2,7 +2,13 @@
 
 A binary space partitioning (BSP) tree cuts space with a plane, then cuts each half again, until every leaf is a simple convex region. Built offline from a level's walls, it answers 'which side of this wall is the camera on?' at every node, and visiting the near side first gives an exact front-to-back order for any viewpoint, with no sorting at runtime. DOOM (1993) used this with no depth buffer: it walked the tree front to back, marked screen columns as solid once a wall covered them (solidsegs), and skipped whole subtrees whose bounding box was already hidden. Quake added a precomputed visibility set per leaf and used separate BSP hulls for collision against brushes; Source and Unreal kept brush-based BSP for level geometry. The cost is that the tree is static: building it splits polygons, rebuilding is slow, and moving objects have to live outside it. As GPUs got depth buffers and levels became mostly meshes, engines moved to bounding volume hierarchies (BVHs) and grids, which handle moving and arbitrary geometry and can be rebuilt every frame.
 
-## Implementation
+## When to use it
+
+Static, mostly planar indoor levels where you need exact visibility order or cheap point-in-region queries: software renderers, retro or tiny-memory targets, CSG level editors, and as the step before computing a PVS. Not for open worlds, dynamic geometry or dense meshes; use a BVH, octree or grid there.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Build a 2D BSP tree from a set of wall segments offline: pick a splitter (score = splits*8 + |front-back|), split any segment that straddles it, recurse until each leaf is convex. Store per node the plane and a bounding box per child. At runtime, traverse from the camera: visit the near child first, test the far child's box against the view frustum and a 1D 'covered columns' array, and stop once every screen column is covered. Use the same tree for point-in-leaf queries and segment-vs-world collision. Keep moving objects in a separate BVH or grid. Show a debug view of leaf ids and traversal order.
 

@@ -2,7 +2,13 @@
 
 A pixel can only be one color, so a thin line or a polygon edge that covers half a pixel becomes a staircase, and when the camera moves those steps crawl and flicker. Supersampling renders more samples per pixel and averages them, which is the reference result and expensive. MSAA tests coverage at several points per pixel but shades once, so it is cheap for geometric edges and does nothing for shader aliasing. Post-process filters such as FXAA and SMAA blur detected edges, and temporal AA (TAA) jitters the camera every frame and accumulates samples over time, which removes most aliasing but can ghost and blur in motion.
 
-## Implementation
+## When to use it
+
+Always pick one AA method deliberately. MSAA for forward and VR renderers, temporal methods for deferred renderers with many small details, post-process AA when budgets are tiny.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 In VR use 4× MSAA (forward rendering) and keep thin geometry and specular highlights under control; on flat screens with deferred rendering use TAA or the engine's temporal upscaler with a sharpening pass and motion vectors on everything that moves; never stack several AA methods; check thin geometry (fences, wires, foliage) in motion, not in screenshots.
 

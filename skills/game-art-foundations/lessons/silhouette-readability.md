@@ -2,7 +2,13 @@
 
 Fill a character with one dark color. The outline and the holes between limbs now carry the whole pose. A bent arm against a jacket disappears. Move the elbow out and the wedge of sky tells you where the arm goes.
 
-## Implementation
+## When to use it
+
+Block in a character or a new animation before spending time on costume details.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Compare the same key pose as a solid shape at gameplay size and at thumbnail size. Keep a visible gap between the hand and the torso at the smallest size.
 

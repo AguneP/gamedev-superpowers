@@ -2,7 +2,13 @@
 
 The GPU draws with one set of textures at a time. Draw a coin, a heart and a coin from three files and it has to switch twice. Put both pictures in one large image and nothing switches, so hundreds of sprites can go out in a single batch. Each sprite only remembers which rectangle of the image is its own. The demo packs the same sprites both ways and counts the draws.
 
-## Implementation
+## When to use it
+
+Use it for interface icons, 2D sprites, fonts, tiles and small props. Group by when things are on screen, for example one atlas per biome, not one for the whole game. A texture array is better for tiling ground textures, which cannot repeat inside an atlas.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Pack sprites that appear together into one texture of up to 2048 or 4096 pixels. Save each sprite's rectangle and its original size. Repeat the edge pixels of each sprite outward by 2 pixels or more, and by more if you use mipmaps. Draw everything that shares the atlas, the shader and the blend mode in one batch.
 

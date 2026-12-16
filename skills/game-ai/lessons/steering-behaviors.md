@@ -2,7 +2,13 @@
 
 Each unit decides the velocity it would like to have, compares it with the one it has and pushes toward the difference, up to a limit. That one step gives smooth curves in place of sharp turns. Other wishes are more pushes: slow down near the goal, stay away from neighbors, go around a rock. Add them together and a group moves like a group. In the demo the top robots run at full speed into one point, and the bottom ones brake and spread out.
 
-## Implementation
+## When to use it
+
+Use it for crowds, flocks, fish, homing missiles and cars that should move smoothly over open ground. Combine it with a path or a flow field where there are walls, because steering only sees what is nearby and gets stuck in a dead end.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Each step, compute the desired velocity for each behavior, subtract the current velocity, weight and add the results, and limit the total. Scale the desired speed down inside the arrival radius. Push away from neighbors closer than about two body widths. Limit the final speed, and turn the model toward its velocity slowly.
 

@@ -2,7 +2,13 @@
 
 Data-driven design means that what makes a sword different from an axe (damage, speed, mesh, sound, rarity) lives in data, not in a new class. Code defines the kinds of things and the rules; data defines the instances. Designers can then add and tune content without a programmer and without a rebuild, and with hot reload they can tweak values while the game runs. In engines this is ScriptableObjects in Unity, Data Assets and Data Tables in Unreal, Resources in Godot, plus pipelines that import spreadsheets, JSON or CSV. Nystrom's Type Object pattern is the core idea: one class for 'monster' plus a data record per breed. The trade-off is that bad data is now a runtime bug, so validation, clear schemas and good error messages become part of the system.
 
-## Implementation
+## When to use it
+
+Use for anything designers tune or add a lot of: weapons, enemies, items, abilities, loot tables, dialogue, levels, difficulty settings, economy numbers. Keep core rules and algorithms in code. Do not build a scripting language in data unless you truly need one.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Define each content type with a schema (fields, types, ranges, references) as an engine data asset or a typed record imported from a spreadsheet/JSON. Code reads only from these definitions; no tuning numbers in code. Runtime instances hold a reference to their definition plus their own mutable state; never write to shared definitions at runtime. Validate all data on import and in CI (ranges, missing references, duplicate IDs) and fail with the asset name and field. Support hot reload in development. Give every definition a stable ID used by saves and networking.
 

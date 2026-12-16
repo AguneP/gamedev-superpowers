@@ -2,7 +2,13 @@
 
 A* explores a map outward from the start, but it does not explore evenly. For each tile it adds the distance walked so far to a guess of the distance left, and it opens the lowest total first. The guess pulls the search toward the goal. Dijkstra, the top map in the demo, has no guess and spreads in all directions. Both find the shortest route as long as the guess is never too high.
 
-## Implementation
+## When to use it
+
+Use it for units that go to different places on a grid, a set of waypoints or a navigation mesh. When hundreds of units share one goal, a flow field is cheaper. On open ground with no walls, walk straight there. Most engines ship a navigation mesh, so use that first.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Keep the tiles to visit in a priority queue ordered by cost so far plus estimate. Use Manhattan distance for four directions and octile distance for eight. Store where each tile was reached from, stop when the goal comes out of the queue, and walk back through those links. Limit the number of searches per frame.
 

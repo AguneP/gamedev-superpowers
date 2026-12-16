@@ -2,7 +2,13 @@
 
 A blank canvas feels freeing, yet infinite options usually stall a project in endless pitch revisions. Deliberate creative constraints — one button, four colors, a 64×64 grid, a single room, or a 48-hour jam clock — slash the search space so you stop debating what genre to make and start discovering what makes one interaction sing. Many enduring game mechanics were born from strict hardware or self-imposed limits: Downwell's three-button gunboots, Papers Please's single booth, and Baba Is You's word-tile ruleset all emerged by taking choices away until the core idea had to carry the whole experience.
 
-## Implementation
+## When to use it
+
+At the start of a new project, during game jams, whenever scope creeps out of control, or when a team feels stuck debating too many possibilities.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Pick 2–3 hard constraints before opening the engine (for example: max 2 inputs, 4 colors, 1 core verb, 10-second loop, 1 screen), write them at the top of the project brief, refuse any feature that breaks a constraint during the prototype week, and test at least three distinct mechanics inside that same box before loosening a single limit.
 

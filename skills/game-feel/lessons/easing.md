@@ -2,7 +2,13 @@
 
 Slide a menu in at constant speed and it looks mechanical, because real things take time to start and stop. An easing curve changes how far along the move is at each moment, without changing how long it lasts. Every row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow.
 
-## Implementation
+## When to use it
+
+Use it when you know where the move starts, where it ends and how long it takes: menus, doors, pickups, camera cuts, score counters. When the target keeps moving, use a spring or a damped follow instead, because a curve needs a fixed end point.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Compute progress as elapsed time over duration, clamped to 0 to 1. Pass it through a curve, then blend from the stored start to the stored end. Use ease-out for things that appear, because they react at once, and ease-in for things that leave. Keep interface moves between 0.15 and 0.3 s.
 

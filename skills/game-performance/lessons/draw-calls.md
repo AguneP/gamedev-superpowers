@@ -2,7 +2,13 @@
 
 Before the GPU draws anything, the CPU has to say what: this mesh, this material, at this place. Each order has a cost, and 400 crates mean 400 orders. Instancing sends one: this crate, at these 400 places. The GPU draws the same triangles, and the CPU is free to do something else. Both villages in the demo are identical, and the counter shows the difference.
 
-## Implementation
+## When to use it
+
+Use it when the CPU side of rendering is slow: forests, crowds, bullets, modular buildings. Look at a frame capture before starting. If the GPU is the slow side because of pixels or triangles, fewer calls will change nothing.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Group objects by mesh and material and draw each group with one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.
 

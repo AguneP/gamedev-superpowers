@@ -2,7 +2,13 @@
 
 Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Because skill grows as they play, difficulty has to rise with it, usually in a sawtooth: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. Dynamic difficulty adjustment (DDA) watches how the player is doing (deaths, damage taken, retries) and nudges supply, enemy accuracy or spawn rate within narrow bounds. It works best when it is invisible and gentle; players who notice the game going easy on them often feel patronised. Explicit difficulty modes and optional challenges let players choose for themselves, which many prefer.
 
-## Implementation
+## When to use it
+
+Any game with a skill curve: action, platformers, shooters, racing (rubber-banding). Use DDA for broad audiences and long campaigns; prefer fixed, published difficulty in competitive and mastery-focused games where fairness matters more than comfort.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Shape each level as a sawtooth curve (ramp for 60-120 s, peak, ~20 s recovery), keep a rolling skill estimate from the last 5-10 encounters (deaths, damage taken per minute, retries), let DDA move only a few hidden knobs (health-pickup rate, enemy accuracy, spawn delay) by at most ±15% from the designed value at checkpoints rather than mid-fight, log every adjustment, and always ship explicit difficulty modes alongside it.
 

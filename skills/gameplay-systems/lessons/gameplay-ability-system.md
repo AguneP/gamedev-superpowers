@@ -2,7 +2,13 @@
 
 An ability system is a shared framework for actions characters can perform (attack, dash, cast) and for effects that change stats over time (buffs, damage over time, cooldowns). Instead of writing each ability as custom code inside the character, abilities and effects become data-driven objects with common rules for costs, cooldowns, blocking tags and replication. Tags describe state ('Stunned', 'Sprinting') so abilities can check and block each other without knowing about each other. The payoff is consistency and designer control; the cost is a learning curve and boilerplate, so small games often build a simpler 'action system' with the same ideas.
 
-## Implementation
+## When to use it
+
+Action games and RPGs with many abilities, buffs and status effects, especially with multiplayer or many designers adding content. A platformer with three moves does not need a framework.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Model every action as data: an ability with activation requirements (required and blocking tags, cost, cooldown), and effects that add or remove tags and change attributes over time. Check activation in one place, apply costs and cooldowns as effects, and let states such as Stunned or Dead block abilities through tags rather than through if-statements scattered across classes. Predict activation on the client in multiplayer and let the server confirm.
 

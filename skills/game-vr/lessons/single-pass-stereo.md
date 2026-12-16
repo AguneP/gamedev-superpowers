@@ -2,7 +2,13 @@
 
 A VR frame has two views, one per eye, and drawing the scene twice doubles every draw call and every state change on the CPU. Single-pass stereo draws both eyes at once: each draw is issued once with two instances (or through a multiview extension), and the vertex shader picks the left or right eye matrix and render-target slice for each. The CPU cost of a frame becomes about the same as a flat game, which is why it is the default on Quest and PSVR2. Shaders and post effects must be written to support it, or they render into one eye only.
 
-## Implementation
+## When to use it
+
+In every VR title. Multi-pass is a fallback for old hardware or for debugging a shader that is broken in one eye.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use single-pass instanced (multiview) stereo, make every custom shader stereo-aware (use the engine's stereo macros for eye index and matrices), render post-processing into texture arrays per eye, and check every custom effect in both eyes in the headset or with the stereo preview.
 

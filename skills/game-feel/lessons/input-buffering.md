@@ -2,7 +2,13 @@
 
 A player falling toward the ground presses jump just before they touch it. The game checks the button, sees a character in the air and ignores it. From the player's side, the button did not work. A buffer keeps the press for about a tenth of a second and tries again each frame. In the demo both characters get the same early press, and only the bottom one jumps when it lands.
 
-## Implementation
+## When to use it
+
+Use it for jumps before landing, attacks pressed near the end of the previous swing, and turns in a maze game pressed before the corner. Fighting games use longer windows to let players chain moves. Skip it for actions that cannot be undone, such as spending a rare item.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 On a press, store the action and the time. Each frame, if the action is allowed and the press is less than 0.1 s old, perform it and clear the buffer. Keep one slot per action, or only the latest press for combat. Clear everything when the player is hurt, dies or opens a menu.
 

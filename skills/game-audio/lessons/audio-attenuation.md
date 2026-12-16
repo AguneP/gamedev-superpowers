@@ -2,7 +2,13 @@
 
 Sound gets quieter with distance: in open air every doubling of the distance costs about 6 dB, which is an inverse-distance curve, not a straight line. Engines model it with a minimum distance, inside which the sound stays at full volume, a rolloff curve, and a maximum distance where it is culled. A linear curve keeps far sounds too loud and then cuts them off abruptly. Distance also removes high frequencies, so a low-pass filter that closes with distance (and behind walls) makes far sounds read as far. Spatialisation then pans the sound, or applies HRTFs in VR, so the player can point at it.
 
-## Implementation
+## When to use it
+
+For every 3D sound. UI, music and the player's own voice-over stay 2D.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility.
 

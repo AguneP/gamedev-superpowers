@@ -2,7 +2,13 @@
 
 Solid objects hide what is behind them, and the GPU can skip the hidden part. Smoke cannot hide anything. Twenty puffs in front of each other mean that one pixel is calculated twenty times. The corners of a puff look empty, but they cost the same as the middle. The heat map in the demo counts it: the white area, where the puffs pile up, was painted eight times or more.
 
-## Implementation
+## When to use it
+
+Look for it when the frame rate falls as the camera enters smoke, grass or fire, or when a menu with many layered panels is slow on a phone. Lowering the resolution is a quick test: if the game speeds up a lot, pixels are the problem.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Measure it with the engine's overdraw view. Draw solid objects from front to back. For transparent effects, use fewer and larger textures with more detail in them, cut the sprite's shape close to the visible part, and fade them out near the camera. Draw heavy smoke at half resolution and blend it back.
 

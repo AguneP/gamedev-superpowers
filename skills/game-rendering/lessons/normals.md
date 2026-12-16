@@ -2,7 +2,13 @@
 
 A normal is an arrow of length one that sticks straight out of a surface. A lamp overhead lights a floor because the floor's normal points at it, and leaves the underside of a table dark because that normal points away. Movement code reads the same arrow. If it points mostly up you can stand there, and if it points sideways you have hit a wall. In the demo the top hill has its normals reversed, so it is lit from the wrong side and no part of it counts as ground.
 
-## Implementation
+## When to use it
+
+You need normals for lighting, slope checks, bounces, wall slides, and for placing footprints, bullet holes or grass flush with the ground. Average the normals at shared corners for a smooth shape, and keep one normal per face for a hard-edged one.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Read the normal from every ground and collision query. Treat a surface as walkable when the dot product of the normal and the up axis is at least the cosine of the steepest allowed slope, 0.71 for 45 degrees. Reflect velocity around the normal for bounces, and remove the part of the velocity that points into it for wall slides.
 

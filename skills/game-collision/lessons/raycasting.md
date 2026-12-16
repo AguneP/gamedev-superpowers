@@ -2,7 +2,13 @@
 
 A raycast answers one question: starting here and going that way, what do I touch first? The answer comes with the point, the distance, the object and the direction its surface faces. One query is enough for an instant-hit gun, a guard checking whether it can see you, a mouse click on a unit, or a foot looking for the floor. In the demo, the top ray hits the shooter itself, because nobody told it what to ignore.
 
-## Implementation
+## When to use it
+
+Use it for hitscan weapons, line of sight, picking with the mouse, ground checks and placing objects. Use an overlap test for an area such as an explosion, and a sweep for something with thickness.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Cast from the origin along a normalized direction with a maximum distance and a filter that lists which layers count. Exclude the object that fires. Take the nearest hit and handle the case where there is none. For anything wider than a point, cast a sphere or a capsule.
 

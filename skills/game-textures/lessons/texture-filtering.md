@@ -2,7 +2,13 @@
 
 Draw a 16 pixel robot at 80 pixels and the GPU has to invent the rest. Nearest filtering repeats the closest pixel and keeps hard squares. Linear filtering mixes the four closest and gives a soft picture. Pixel art wants the first and photos want the second. Trouble starts at sizes such as 5.5 times, where nearest makes some squares 5 wide and others 6, and they crawl as the robot moves. The demo starts at 5.5. Look at the eyes, then try 5.
 
-## Implementation
+## When to use it
+
+Check it on every import, because most engines default to linear and turn pixel art into a blur. Use nearest also for textures that store data, such as IDs or lookup tables, where a mix of two values means nothing.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Choose the filter per texture. For pixel art use nearest, no mipmaps, no compression, and scale by whole numbers. For painted or photographed textures use linear with mipmaps. When pixel art must scale by a fraction, draw it at the whole number below with nearest, then stretch the result with linear.
 

@@ -2,7 +2,13 @@
 
 Fixed-point numbers store a fraction as an integer with an implied scale. DOOM's fixed_t is 16.16: a 32-bit int whose low 16 bits (FRACBITS) are the fraction, so 1.0 is 65536 (FRACUNIT). Addition is a plain integer add; multiplication needs a wider intermediate and a shift back, (a*b) >> 16; division shifts first. Trig comes from lookup tables such as finesine (8192 fine angles). Early-90s 3D used this because floating point was too slow (or absent) on 386 and 486 PCs; Abrash notes that with the Pentium's fast FPU Quake used floats even in the rasteriser inner loop. Fixed point is still used where results must be bit-identical across machines (lockstep networking, replays, cross-platform physics), on DSPs and microcontrollers for audio (q15 and q31 formats), and anywhere you want uniform precision over a known range. The pitfalls are overflow (16.16 tops out near 32768), lost precision for small values, and the need to choose a scale per quantity.
 
-## Implementation
+## When to use it
+
+Lockstep or rollback games, replays that must play back identically, simulations shared between different CPUs or compilers, and audio or DSP code on hardware without a fast FPU. Not worth it for rendering or any code whose results never need to match across machines; floats are faster to write and fast enough on modern hardware.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Introduce a Fixed type for all simulation state: int64 storage with 32 fractional bits (or int32 with 16 if range allows), operators +,-,* (128-bit or split multiply, then >> FRAC with rounding), / (pre-shift, check divide-by-zero), comparisons, saturating variants, and conversions from float only at load time or for display. Provide sin/cos via a 4096-entry table with interpolation, sqrt via integer Newton steps, and atan2 via table. Add unit tests that compare with double precision over the expected range and a fuzz test for overflow. Ban float in the simulation module with a lint rule.
 

@@ -2,7 +2,13 @@
 
 Fire, smoke, sparks and rain are the same machine with different numbers. An emitter releases small sprites at some rate. Each one gets a starting speed and a lifetime, then gravity and drag take over while it fades and changes size. No single particle matters, and the group reads as fire. In the demo every square in the ground is one particle of the pool, lit while it is in use.
 
-## Implementation
+## When to use it
+
+Use it for anything loose and short-lived: dust, sparks, smoke, leaves, magic. Run it on the GPU once you need tens of thousands. Use an animated sprite for one explosion that must look the same every time, and real objects for debris the player can touch.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Describe an effect with data: rate, lifetime range, starting speed and angle range, gravity, drag, and curves for size and opacity over life. Keep particles in a fixed array and reuse the dead ones. Carry the fraction of unspawned particles to the next frame, so the rate does not depend on frame rate. Set a maximum count for each effect.
 

@@ -2,7 +2,13 @@
 
 It is a flipbook on a single page. All the drawings of a run cycle sit in a grid in one image, and the game shows one cell at a time. Two drawings a second look like two drawings. At twelve a second the same ones look like running. The speed has to come from a clock. In the demo, change the screen's refresh rate: the top runner, which flips on every few frames drawn, speeds up, and the bottom one does not.
 
-## Implementation
+## When to use it
+
+Use it for 2D characters, effects and animated icons. Pixel art usually looks best at 8 to 12 drawings a second, and smoke or fire at 24 or more. Use a skeleton when a character has many outfits or must aim in any direction, since every change would mean redrawing everything.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code.
 

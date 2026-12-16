@@ -2,7 +2,13 @@
 
 When hundreds of units head for the same place, running A* for each one wastes time and makes them queue along the same narrow line. A flow field turns the problem around: run one search outward from the goal over the whole grid (a Dijkstra or breadth-first integration field), then store at each cell the direction to the cheapest neighbor. Every unit just reads the arrow under its feet, so the cost no longer grows with the number of units. Add local steering (separation, avoidance) on top so units do not overlap, and recompute only the sectors that change when a wall or door changes.
 
-## Implementation
+## When to use it
+
+RTS armies, zombie hordes, crowds and tower defense: many agents, few destinations. For a handful of units with different goals, plain A* per unit is simpler and cheaper.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Use a flow field when many units share a goal: build a cost grid, compute an integration field with a Dijkstra or BFS from the goal, derive a direction per cell (pointing to the lowest-cost neighbor, with corner-cutting rules), and let each unit sample the direction with bilinear blending, combined with separation steering. Cache fields per goal, split large maps into sectors with a high-level portal graph, and update only dirty sectors.
 

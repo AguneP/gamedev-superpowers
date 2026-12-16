@@ -2,7 +2,13 @@
 
 Fitts's law says the time to hit a target grows with the distance to it and shrinks with its size: movement time = a + b · log2(distance / width + 1). Doubling a button's size or halving its distance saves the same time. In menus this means important buttons should be large and near where the cursor or thumb already is, and screen edges and corners count as huge targets for a mouse because the pointer stops there. In aiming, the same law explains why small, distant enemies on a gamepad are so hard. Aim assist effectively makes targets bigger (bullet magnetism, larger hitboxes) or the cursor slower near them (friction, stickiness), and good assist does this without the player noticing.
 
-## Implementation
+## When to use it
+
+Menus, HUD buttons, inventory grids, radial menus, touch controls, cursor-based UI on controllers, and aiming with sticks or motion controls. Also useful for estimating how hard a target is to hit when balancing.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.
 

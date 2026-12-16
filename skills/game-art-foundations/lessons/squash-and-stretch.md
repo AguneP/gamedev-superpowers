@@ -2,7 +2,13 @@
 
 Animators have used this since the 1930s. A falling ball gets longer along its path, flattens when it lands and springs back. The important rule is that it keeps its size: if it gets 30% taller it must get narrower to match, or it looks like it is inflating. Both robots in the demo make the same jump. The top one is a rigid picture and the bottom one feels alive.
 
-## Implementation
+## When to use it
+
+Use it on characters, balls, slimes, pickups and buttons. Use small amounts, around 5%, on realistic characters. Leave it off anything meant to feel hard, such as metal crates or stone, because the stiffness is the message there.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Scale the artwork, never the collider. Stretch along the direction of travel up to 1.3 at top speed, flatten it to 0.7 at touchdown and recover over about 0.15 s. In 2D, give the other axis one divided by the stretch. In 3D, give the other two axes one divided by its square root. Put the pivot at the feet.
 

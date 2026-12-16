@@ -1,7 +1,7 @@
 {
   "name": "gamedev-superpowers",
   "description": "Game development knowledge for coding agents: 129 techniques with specs, engine notes and sources.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "GameDev Superpowers", "url": "https://github.com/gamedev-superpowers" },
   "homepage": "https://gamedev-superpowers.github.io/",
   "repository": "https://github.com/gamedev-superpowers/gamedev-superpowers",

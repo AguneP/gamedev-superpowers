@@ -2,7 +2,13 @@
 
 A machine gun that fires ten times a second creates and throws away ten bullets a second. In C# or JavaScript the thrown-away ones pile up until the garbage collector stops the game to clean them. A pool makes all the bullets at load time. Firing takes one that is asleep, and hitting something puts it back to sleep. The top gun in the demo stutters whenever the collector runs. The bottom one creates nothing while you play.
 
-## Implementation
+## When to use it
+
+Use it for things that come and go many times a second: bullets, hit effects, damage numbers, sounds, rows in a long list. Skip it for things created once per level. Measure first in C++ or Rust, where freeing memory does not pause the game and the gain is smaller.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Create the expected maximum at load time. To spawn, take an inactive object, reset every field and activate it. To despawn, deactivate it and return it. Decide what happens when the pool is empty: skip the spawn, take over the oldest object, or grow and log a warning. Record the highest count used so you can size the pool.
 

@@ -2,7 +2,13 @@
 
 A grid places pivots. It does not guarantee the meshes meet. With matching left-edge pivots, the next wall begins one grid step away. Subtract the mesh width from that step to find a gap or overlap.
 
-## Implementation
+## When to use it
+
+Use repeatable walls, floor pieces and trims to build many rooms from a small kit.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.
 

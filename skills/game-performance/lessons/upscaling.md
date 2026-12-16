@@ -2,7 +2,13 @@
 
 Once the scene is rendered below output resolution, something has to fill in the missing pixels. A bilinear stretch just blends neighbors, so the image goes soft and thin details break up. Spatial upscalers (FSR 1, NIS) work from that one frame: they find edges, stretch along them rather than across, and sharpen, which is cheap and looks crisper but cannot invent detail that was never sampled. Temporal upscalers (DLSS, FSR 2 and 3, XeSS, Unreal's TSR, Unity's STP, PS5 Pro's PSSR) move the camera by a different sub-pixel offset every frame and accumulate the samples into a full-resolution history, moved along by motion vectors, so over a few frames a still image recovers close to native detail. Their weak points are ghosting and smearing wherever motion vectors are missing or wrong.
 
-## Implementation
+## When to use it
+
+Whenever you render below output resolution. Temporal upscaling is the default on PC and console; use spatial upscaling where temporal is too expensive or its ghosting is unacceptable, which includes most VR.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Feed the upscaler the low-resolution color, depth, per-pixel motion vectors for everything that moves (skinned meshes, particles, scrolling UVs), the sub-pixel jitter (Halton sequence) and a reactive mask for transparent effects; apply a negative mip bias of log2(renderScale); upscale before post-processing that should run at output resolution and before the UI; reset history on camera cuts; and offer quality presets (Quality ≈ 67 %, Balanced ≈ 58 %, Performance 50 %) on PC.
 

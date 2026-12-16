@@ -2,7 +2,13 @@
 
 A character with separate flags for jumping, attacking and running has eight combinations, and some of them make no sense. A state machine keeps one current state and a list of allowed moves out of it. From running you can jump or attack; from jumping you can land. If a button asks for something that is not on the list, nothing happens. In the demo the top robot uses three switches and ends up in mixes such as jumping and running at once.
 
-## Implementation
+## When to use it
+
+Use it for characters, doors, menus, match phases and enemies with a handful of modes. With more than about ten states, or with behavior shared by many, use nested states or a behavior tree. If two things are independent, such as walking and aiming, use two small machines.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Define the states, and for each one a table from event to next state. Change state through one function that runs the old state's exit code, switches and runs the new state's enter code. Ignore events with no entry. Put timers inside the state that owns them so they reset on entry. Log every change.
 

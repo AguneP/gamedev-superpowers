@@ -2,7 +2,13 @@
 
 A potentially visible set lists, for each region of a level, every other region that might be visible from anywhere inside it. It is computed offline: split the level into cells or BSP leaves, find the openings (portals) between them, and test whether a line of sight can pass through a chain of portals (Teller & Séquin 1991). At runtime the engine finds the camera's cell and draws only the cells in its list; the lookup is one bit test per cell. Quake stored the PVS as a run-length compressed bit vector per leaf; Source compiles it with VVIS into visleaves and clusters; Unity's baked occlusion culling divides the scene into cells and stores visibility between them; Unreal has Precomputed Visibility Volumes. The set is conservative (it may include things that are actually hidden) and static: it knows nothing about doors, moving walls or anything placed after the bake. Runtime occlusion culling (hardware queries, Hi-Z, software rasterised occluders) handles dynamic scenes but costs GPU or CPU time every frame; many engines use both.
 
-## Implementation
+## When to use it
+
+Indoor or occluder-heavy static levels where the CPU or GPU cannot afford runtime occlusion queries: mobile, standalone VR, older consoles, corridor shooters. Skip it for open worlds, procedural or destructible levels, and scenes where most occluders move.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Add baked PVS: divide static geometry into convex cells (or reuse BSP leaves), find portals between neighboring cells, and for each cell flood outward through portals, keeping a portal only if a separating-plane or sampled ray test shows a line of sight through the whole chain. Store one bit per (cell, cell), compressed per row. At runtime: find the camera cell, fetch its row, and cull objects whose cell bit is 0 before frustum culling. Make doors toggle portals at runtime, rebake automatically on level save, and add a debug view that tints visible cells.
 

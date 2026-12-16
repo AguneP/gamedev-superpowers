@@ -2,7 +2,13 @@
 
 A huge world does not fit in memory, and the player sees only a small part of it. Cut it into square chunks, load the ones nearby and drop the ones left behind. The cost then depends on how far you can see, not on how big the world is. There is one trap. With a single distance for loading and unloading, a player who paces across a border reloads the same chunks again and again. The bottom map in the demo unloads a little later than it loads, and the problem disappears.
 
-## Implementation
+## When to use it
+
+Use it when the world is too big for memory or takes too long to load in one go. A level that loads in two seconds does not need it. Plan for it early, because saves, AI and quests all have to handle places that are not loaded.
+
+## Reference design
+
+This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
 
 Split the world into equal chunks. Each time the player enters a new chunk, request every chunk inside the load radius, nearest first, and release those beyond a radius at least one chunk larger. Read files in the background, then spend at most 1 or 2 ms per frame adding finished chunks to the scene.
 
