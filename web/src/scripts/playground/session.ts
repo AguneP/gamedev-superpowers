@@ -1,4 +1,3 @@
-import { prefersReducedMotion } from '../pixel-kit';
 
 const FIRST_BEAT = 700;
 const PAUSE = 550;
@@ -41,9 +40,5 @@ export function mountSession(root: HTMLElement, onChange: () => void) {
 
   switches.forEach((input) => input?.addEventListener('change', finish));
   replay.addEventListener('click', play);
-  if (prefersReducedMotion()) {
-    replay.hidden = true;
-    return;
-  }
   play();
 }

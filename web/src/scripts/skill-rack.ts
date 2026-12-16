@@ -1,5 +1,3 @@
-import { prefersReducedMotion } from './pixel-kit';
-
 const INTERVAL = 3800;
 const STEP = 7;
 
@@ -25,8 +23,6 @@ export function mountSkillRack(root: HTMLElement) {
       });
     }
   });
-  if (prefersReducedMotion()) return;
-
   root.dataset.live = '';
   const advance = () => {
     if (!root.matches(':hover, :focus-within')) show((active + STEP) % buttons.length);

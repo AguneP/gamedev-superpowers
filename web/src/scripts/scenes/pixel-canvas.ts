@@ -1,4 +1,4 @@
-import { type PixelKit, loadEngine, prefersReducedMotion } from '../pixel-kit';
+import { type PixelKit, loadEngine } from '../pixel-kit';
 
 const PIXEL = 2;
 const MAX_FRAME = 0.05;
@@ -27,7 +27,7 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
 
   const run = () => {
     cancelAnimationFrame(frame);
-    if (!scene || !visible || prefersReducedMotion()) return;
+    if (!scene || !visible) return;
     previous = performance.now();
     frame = requestAnimationFrame(tick);
   };

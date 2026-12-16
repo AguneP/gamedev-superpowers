@@ -32,7 +32,7 @@ const links = [
 <script>
   const root = document.documentElement;
   const header = document.querySelector('header')!;
-  const syncHeader = () => header.toggleAttribute('data-over-scene', scrollY < header.offsetHeight && Boolean(document.querySelector('[data-horizon]')));
+  const syncHeader = () => header.toggleAttribute('data-over-hero', scrollY < header.offsetHeight && Boolean(document.querySelector('[data-hero]')));
   syncHeader();
   addEventListener('scroll', syncHeader, { passive: true });
 
@@ -55,10 +55,9 @@ const links = [
     transition: background-color var(--duration-slow), border-color var(--duration-slow);
   }
 
-  header[data-over-scene] {
+  header[data-over-hero] {
     border-color: transparent;
     background: transparent;
-    color-scheme: dark;
   }
 
   .bar {

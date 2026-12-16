@@ -1,8 +1,7 @@
-import { loadEngine, prefersReducedMotion } from './pixel-kit';
+import { loadEngine } from './pixel-kit';
 
 const STEP = 1 / 60;
 const MAX_FRAME = 0.1;
-const STILL_TIME = 2;
 const TIMER_SLACK = 2;
 
 export function mountLessonDemo(canvas: HTMLCanvasElement) {
@@ -44,8 +43,6 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       advance(Math.min((now - previous) / 1000, MAX_FRAME));
       previous = now;
     };
-
-    if (prefersReducedMotion()) return advance(STILL_TIME);
 
     play = (shouldPlay) => {
       cancelAnimationFrame(frame);

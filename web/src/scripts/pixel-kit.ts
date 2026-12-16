@@ -73,4 +73,3 @@ export async function loadEngine(...modules: string[]) {
   return window.Demo!;
 }
 
-export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

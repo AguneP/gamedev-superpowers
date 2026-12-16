@@ -1,5 +1,3 @@
-import { prefersReducedMotion } from './pixel-kit';
-
 interface Entry {
   symptom: string;
   slug: string;
@@ -116,9 +114,6 @@ export function mountSymptomSearch(root: HTMLElement) {
     clearTimeout(demoTimer);
     if (userTyped) return observer.disconnect();
     if (!entry.isIntersecting) return;
-    if (!prefersReducedMotion()) return typeSuggestion(0);
-    input.value = suggestions[0].textContent!;
-    update();
-    observer.disconnect();
+    typeSuggestion(0);
   }).observe(root);
 }

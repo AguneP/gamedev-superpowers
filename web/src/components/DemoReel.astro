@@ -25,7 +25,7 @@ const reel = [
   </div>
   <ul class="reel" style={`--count: ${reel.length}`}>
     {reel.map(({ slug, name, module }, index) => (
-      <li style={`--index: ${index}`}>
+      <li style={`--index: ${index}`} data-keep-motion>
         <a href={lessonUrl(slug)}>
           <canvas data-demo={slug} data-module={module} data-rate="30" width="640" height="380" aria-hidden="true"></canvas>
           <span>{name}</span>
@@ -92,22 +92,14 @@ const reel = [
     font-weight: var(--weight-medium);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    li {
-      animation: travel var(--duration-reel) linear infinite;
-      animation-delay: calc(var(--index) / var(--count) * -1 * var(--duration-reel));
-    }
-
-    .reel:hover li,
-    .reel:focus-within li {
-      animation-play-state: paused;
-    }
+  li {
+    animation: travel var(--duration-reel) linear infinite;
+    animation-delay: calc(var(--index) / var(--count) * -1 * var(--duration-reel));
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .reel {
-      overflow-x: auto;
-    }
+  .reel:hover li,
+  .reel:focus-within li {
+    animation-play-state: paused;
   }
 
   @keyframes travel {
