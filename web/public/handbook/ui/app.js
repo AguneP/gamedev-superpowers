@@ -34,21 +34,116 @@
   const lesson = Handbook.lesson({ esc, inline, refHtml, engines, saved });
 
   // ---------- sidebar ----------
-  let wholeToc = false;
+  const side = $('#side'), tocFilter = $('#toc-filter'), tocToggle = $('#toc-toggle');
   const currentRoute = () => location.hash.replace(/^#\/?/, '').split('/');
+  const openChapters = new Set([stages[0]?.ids[0]].filter(Boolean));
+  let tocBuilt = false;
+
+  function buildToc() {
+    if (tocBuilt) return;
+    tocBuilt = true;
+    toc.innerHTML = stages.map((stage, idx) => `<section class="toc-stage" style="--stage: var(--stage-${idx + 1})">
+      <h2>${esc(stage.name)}</h2>
+      ${stage.ids.map((id) => {
+        const list = lessonsIn(id);
+        return `<details data-chapter="${id}" ${openChapters.has(id) ? 'open' : ''}>
+          <summary data-tch="${id}"><span class="toc-title">${esc(chapters[id][0])}</span><small>${list.length}</small></summary>
+          <div class="toc-list">
+            <a class="toc-overview" href="#/chapter/${id}">Overview</a>
+            ${list.map((c) => `<a href="#/c/${c.slug}" data-slug="${c.slug}">${esc(c.name)}</a>`).join('')}
+          </div>
+        </details>`;
+      }).join('')}
+    </section>`).join('') + '<p class="toc-empty" hidden>No matching lessons.</p>';
+    toc.querySelectorAll('details[data-chapter]').forEach((el) => {
+      el.addEventListener('toggle', () => {
+        if (tocFilter?.value.trim()) return;
+        if (el.open) openChapters.add(el.dataset.chapter);
+        else openChapters.delete(el.dataset.chapter);
+        syncToggleButton();
+      });
+    });
+  }
+
+  function syncToggleButton() {
+    if (!tocToggle) return;
+    const all = [...toc.querySelectorAll('details[data-chapter]')];
+    const allOpen = all.length > 0 && all.every((el) => el.open);
+    tocToggle.setAttribute('aria-label', allOpen ? 'Collapse all chapters' : 'Expand all chapters');
+    tocToggle.title = allOpen ? 'Collapse all chapters' : 'Expand all chapters';
+  }
+
+  function filterToc() {
+    const term = (tocFilter?.value || '').trim().toLowerCase();
+    let anyMatch = false;
+    toc.querySelectorAll('.toc-stage').forEach((stageEl) => {
+      let stageMatch = false;
+      stageEl.querySelectorAll('details[data-chapter]').forEach((detailsEl) => {
+        const id = detailsEl.dataset.chapter;
+        const chapterMatch = !term || chapters[id][0].toLowerCase().includes(term);
+        let lessonMatch = false;
+        detailsEl.querySelectorAll('a[data-slug]').forEach((a) => {
+          const c = bySlug[a.dataset.slug];
+          const hit = chapterMatch || [c.name, c.tagline, ...c.symptoms].join(' ').toLowerCase().includes(term);
+          a.hidden = !hit;
+          if (hit) lessonMatch = true;
+        });
+        const overview = detailsEl.querySelector('.toc-overview');
+        if (overview) overview.hidden = Boolean(term && !chapterMatch);
+        const show = chapterMatch || lessonMatch;
+        detailsEl.hidden = !show;
+        if (term) detailsEl.open = show;
+        else detailsEl.open = openChapters.has(id);
+        if (show) stageMatch = true;
+      });
+      stageEl.hidden = !stageMatch;
+      if (stageMatch) anyMatch = true;
+    });
+    const empty = toc.querySelector('.toc-empty');
+    if (empty) empty.hidden = anyMatch;
+    syncToggleButton();
+  }
+
   function renderToc() {
+    buildToc();
     const [view, arg] = currentRoute();
     const active = view === 'c' ? bySlug[arg]?.category_id : view === 'chapter' && chapters[arg] ? arg : null;
-    const links = (id) => lessonsIn(id).map((c) => `<a href="#/c/${c.slug}" ${view === 'c' && c.slug === arg ? 'aria-current="page"' : ''}>${esc(c.name)}</a>`).join('');
-    if (active && !wholeToc) {
-      toc.innerHTML = `<a class="toc-chapter" href="#/chapter/${active}">${esc(chapters[active][0])}</a>${links(active)}<button class="quiet" data-toc-all>All chapters</button>`;
-      return;
+    if (active) {
+      openChapters.add(active);
+      const activeDetails = toc.querySelector(`details[data-chapter="${active}"]`);
+      if (activeDetails && !activeDetails.open) activeDetails.open = true;
     }
-    toc.innerHTML = stages.map((stage) => `<h2>${esc(stage.name)}</h2>${stage.ids.map((id) =>
-      `<details ${id === active ? 'open' : ''}><summary data-tch="${id}">${esc(chapters[id][0])}</summary><a href="#/chapter/${id}">Overview</a>${links(id)}</details>`).join('')}`).join('');
+    const targetHref = view === 'c' && bySlug[arg] ? `#/c/${arg}` : view === 'chapter' && chapters[arg] ? `#/chapter/${arg}` : null;
+    toc.querySelectorAll('a[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+    toc.querySelectorAll('a[data-slug]').forEach((a) => a.toggleAttribute('data-done', learn.passed.has(a.dataset.slug)));
+    if (targetHref) {
+      const currentLink = toc.querySelector(`a[href="${targetHref}"]`);
+      if (currentLink) {
+        currentLink.setAttribute('aria-current', 'page');
+        if (side && document.body.classList.contains('with-toc')) {
+          const linkRect = currentLink.getBoundingClientRect();
+          const sideRect = side.getBoundingClientRect();
+          if (linkRect.top < sideRect.top + 48 || linkRect.bottom > sideRect.bottom - 16) {
+            currentLink.scrollIntoView({ block: 'nearest' });
+          }
+        }
+      }
+    }
+    syncToggleButton();
   }
+
+  tocFilter?.addEventListener('input', filterToc);
+  tocToggle?.addEventListener('click', () => {
+    const all = [...toc.querySelectorAll('details[data-chapter]')];
+    const shouldOpen = !all.every((el) => el.open);
+    all.forEach((el) => {
+      el.open = shouldOpen;
+      if (shouldOpen) openChapters.add(el.dataset.chapter);
+      else openChapters.delete(el.dataset.chapter);
+    });
+    syncToggleButton();
+  });
   toc.addEventListener('click', (e) => {
-    if (e.target.closest('[data-toc-all]')) { wholeToc = true; renderToc(); }
     if (e.target.closest('a')) closeMenu();
   });
   const closeMenu = () => document.body.classList.remove('menu-open');
@@ -172,10 +267,9 @@
     demoObserver.disconnect();
     closeSuggestions();
     document.body.classList.remove('noscroll');
-    document.body.classList.toggle('with-toc', !q.value && (view === 'c' || view === 'chapter'));
     const tab = view === 'study' ? 'learn' : view === 'library' || view === 'cases' ? 'sources' : ['learn', 'demos', 'symptoms', 'sources'].includes(view) ? view : 'lessons';
+    document.body.classList.toggle('with-toc', !q.value && tab === 'lessons');
     document.querySelectorAll('.views a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.view === tab));
-    wholeToc = false;
     renderToc();
     if (view === 'study' && bySlug[arg]) { learn.study(bySlug[arg], extra); return mountDemos(); }
     if (view === 'learn') return learn.roadmap(arg);

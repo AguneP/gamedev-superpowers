@@ -89,8 +89,6 @@ with sync_playwright() as pw:
     page.wait_for_selector("#c-parallax-layers .engine")
     assert "RPC" not in page.locator(".doclinks").inner_text()
     assert page.locator(".doclinks a").count() == 4
-    assert not page.locator("#toc [data-tch]").count()
-    page.locator("[data-toc-all]").click()
     order = page.locator("#toc [data-tch]").evaluate_all("els => els.map(e => e.dataset.tch)")
     page.goto(site + "#/learn")
     page.wait_for_selector(".path-grid")

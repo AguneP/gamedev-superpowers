@@ -29,13 +29,20 @@
     <a href="#/sources" data-view="sources">Sources</a>
   </nav>
   <div class="search">
-    <input id="q" class="field" type="search" aria-label="Search the handbook" placeholder="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
+    <input id="q" class="field" type="search" aria-label="Search the handbook" placeholder="Search lessons…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
+    <kbd class="search-key" aria-hidden="true">/</kbd>
     <div id="sugg" class="suggestions" role="listbox" hidden></div>
   </div>
   <button id="theme" class="icon-button" aria-label="Switch color theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path class="solid" d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
 </header>
 <div class="layout">
-  <aside id="side"><nav id="toc" aria-label="Chapters"></nav></aside>
+  <aside id="side">
+    <div class="side-tools">
+      <input id="toc-filter" class="field" type="search" aria-label="Filter lessons in sidebar" placeholder="Filter lessons…" autocomplete="off">
+      <button id="toc-toggle" class="icon-button" type="button" aria-label="Expand all chapters" title="Expand all chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4-3 4 3M4 10l4 3 4-3"/></svg></button>
+    </div>
+    <nav id="toc" aria-label="Chapters"></nav>
+  </aside>
   <main id="main"></main>
 </div>
 <div id="scrim"></div>
