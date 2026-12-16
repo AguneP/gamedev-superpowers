@@ -169,7 +169,7 @@
     return g.getImageData(0, 0, EYE_W, EYE_H);
   }
   define('foveated-rendering', {
-    h: 340, hint: 'Move the pointer over the lower picture to look around. Outside the circles, one color fills a block of 2×2 and then 4×4 pixels.',
+    h: 340, tip: 'Move the pointer over the lower picture to look around', hint: 'Move the pointer over the lower picture to look around. Outside the circles, one color fills a block of 2×2 and then 4×4 pixels.',
     params: [{ k: 'mode', label: 'Foveation', type: 'select', options: ['fixed (lens center)', 'eye-tracked (gaze)'], v: 'eye-tracked (gaze)' }, { k: 'r1', label: 'Sharp circle', min: 20, max: 300, step: 10, v: 80, unit: ' px' },
       { k: 'r2', label: 'Half detail circle', min: 40, max: 400, step: 10, v: 170, unit: ' px' }, { k: 'map', label: 'Show the circles', type: 'bool', v: true }],
     init: () => ({ t: 0, gx: 320, gy: 65 }),
@@ -577,7 +577,7 @@
   // ---------- Haptics ----------
   const EVENTS = [[0.4, 'ui', 0], [1.0, 'hit', 0.25], [1.6, 'hit', 1], [2.4, 'grind', 1.3], [4.2, 'ui', 0], [4.5, 'ui', 0], [5.0, 'hit', 0.6]];
   define('haptics', {
-    h: 360, hint: 'Click the picture to add a hit. With a gamepad connected, turn on the last option to feel the bottom row in your hands.',
+    h: 360, tip: 'Click to add a hit', hint: 'Click the picture to add a hit. With a gamepad connected, turn on the last option to feel the bottom row in your hands.',
     params: [{ k: 'scale', label: 'Strength setting', min: 0, max: 1, step: 0.05, v: 1 }, { k: 'pad', label: 'Play on my gamepad', type: 'bool', v: false }],
     init: () => ({ t: 0, pulse: -9 }),
     amp(t, designed, scale, extraPulse) {
@@ -625,7 +625,7 @@
   // ---------- World scale and IPD ----------
   define('world-scale-ipd', {
     h: 400,
-    hint: 'Two eyes look at a 2 m door as you walk closer and back. The angle between them tells your brain how big the world is. The eyes are drawn farther apart than they are. Hover to choose the distance.',
+    tip: 'Move the pointer to change the distance', hint: 'Two eyes look at a 2 m door as you walk closer and back. The angle between them tells your brain how big the world is. The eyes are drawn farther apart than they are. Hover to choose the distance.',
     params: [
       { k: 'rig', label: 'Rig scale (top lane)', min: 0.5, max: 2.5, step: 0.05, v: 2 },
       { k: 'ipd', label: 'Player’s IPD', min: 54, max: 74, step: 1, v: 63, unit: ' mm' },

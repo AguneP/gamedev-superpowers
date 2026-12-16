@@ -6,7 +6,7 @@
   let map = null;
   const terrain = () => (map ??= U.biomes(document.createElement('canvas'), (KW * CK) / 2, (KH * CK) / 2, (x, y) => U.vnoise(x / 35, y / 35, 3) * 0.7 + U.vnoise(x / 9, y / 9, 4) * 0.3));
   define('chunk-streaming', {
-    h: 440, hint: 'A world cut into squares. Each one takes time to load, and only a few load at once. Click the demo, then use the arrow keys to move.',
+    h: 440, play: { controls: 'arrow keys or hold a side to walk', tap: 'steer' }, hint: 'A world cut into squares. Each one takes time to load, and only a few load at once.',
     params: [{ k: 'load', label: 'Load radius', min: 1, max: 3, step: 1, v: 2, unit: ' chunks' }, { k: 'hyst', label: 'Extra unload distance (bottom)', min: 0, max: 3, step: 1, v: 1, unit: ' chunks' },
       { k: 'io', label: 'Loads at once', min: 1, max: 8, step: 1, v: 3 }, { k: 'lt', label: 'Time per load', min: 0.05, max: 1.5, step: 0.05, v: 0.3, unit: ' s' }],
     init: () => ({ t: 0, x: 14 * CK, y: 3.5 * CK, dir: [1, 0], L: [0, 1].map(() => { const ch = new Map(); for (let y = 0; y < KH; y++) for (let x = 11; x <= 17; x++) ch.set(ckey(x, y), { s: 'loaded', p: 1 }); return { ch, q: [], gone: new Map(), reloads: [], loads: [], hist: [], flash: new Map() }; }) }),
@@ -78,7 +78,7 @@
   // ---------- Steering behaviors ----------
   const ROCKS = [[200, 70, 18], [250, 125, 22], [330, 60, 16], [380, 115, 20], [440, 80, 14], [300, 160, 12]];
   define('steering-behaviors', {
-    h: 440, hint: 'Robots walk to the flag. Move the pointer over a picture to carry the flag yourself.',
+    h: 440, tip: 'Move the pointer to carry the flag', hint: 'Robots walk to the flag. Move the pointer over a picture to carry the flag yourself.',
     params: [{ k: 'n', label: 'Units', min: 1, max: 40, step: 1, v: 16, reset: true }, { k: 'force', label: 'Max force', min: 50, max: 1500, step: 25, v: 450, unit: ' px/s²' },
       { k: 'slow', label: 'Arrive: slowing radius', min: 0, max: 10, step: 0.5, v: 5, unit: ' unit widths' }, { k: 'sep', label: 'Separation radius', min: 0, max: 5, step: 0.25, v: 2.25, unit: ' unit widths' },
       { k: 'avoid', label: 'Obstacle avoidance', type: 'bool', v: true }, { k: 'show', label: 'Show forces', type: 'bool', v: true }],
@@ -141,7 +141,7 @@
 
   // ---------- Particle system ----------
   define('particle-system', {
-    h: 300, hint: 'Move the pointer to move the fire. The squares in the ground are the particles: lit ones are in use.',
+    h: 300, tip: 'Move the pointer to move the fire', hint: 'Move the pointer to move the fire. The squares in the ground are the particles: lit ones are in use.',
     params: [{ k: 'rate', label: 'Emission rate', min: 0, max: 800, step: 10, v: 150, unit: ' /s' }, { k: 'life', label: 'Lifetime', min: 0.2, max: 3, step: 0.1, v: 1.2, unit: ' s' },
       { k: 'spread', label: 'Spread', min: 0, max: 180, step: 1, v: 25, unit: '°' }, { k: 'speed', label: 'Initial speed', min: 0, max: 400, step: 10, v: 200, unit: ' px/s' },
       { k: 'grav', label: 'Gravity', min: -400, max: 800, step: 10, v: 250, unit: ' px/s²' }, { k: 'drag', label: 'Drag', min: 0, max: 5, step: 0.1, v: 0.6 }, { k: 'pool', label: 'Pool size', min: 50, max: 1500, step: 50, v: 300, reset: true }],
@@ -186,7 +186,7 @@
   const STATES = { Idle: [52, 84], Run: [134, 46], Jump: [222, 46], Fall: [222, 122], Attack: [134, 122] };
   const TABLE = { Idle: { move: 'Run', jump: 'Jump', attack: 'Attack' }, Run: { stop: 'Idle', jump: 'Jump', attack: 'Attack' }, Jump: { apex: 'Fall' }, Fall: { land: 'Idle' }, Attack: { done: 'Idle' } };
   define('state-machine', {
-    h: 400, hint: 'Click the picture, then use ← → to move, Space to jump and X to attack. Try to attack in the air.',
+    h: 400, play: { controls: '← → to run, Space or tap to jump, X to attack', tap: 'Space' }, hint: 'Both robots get the same inputs. Take over and try to attack in the air.',
     params: [{ k: 'iv', label: 'Event interval', min: 0.3, max: 2, step: 0.1, v: 0.7, unit: ' s' }],
     init: () => ({
       s: 'Idle', t: 0, next: 0.4, k: 0, log: [], edge: null, et: 0, st: 0,
@@ -297,7 +297,7 @@
     return { order, path: null };
   }
   define('pathfinding', {
-    h: 340, hint: 'Click cells in either lane to add or remove walls. Same map, start (blue) and goal (orange) in both. Shaded cells were explored.',
+    h: 340, tip: 'Click the map to add or remove walls', hint: 'Click cells in either lane to add or remove walls. Same map, start (blue) and goal (orange) in both. Shaded cells were explored.',
     params: [{ k: 'w', label: 'Heuristic weight', min: 0, max: 3, step: 0.1, v: 1, reset: true }, { k: 'd8', label: '8-way movement (octile)', type: 'bool', v: false, reset: true }, { k: 'sp', label: 'Animation speed', min: 10, max: 400, step: 10, v: 70, unit: ' nodes/s' }],
     init(P) { if (!this.walls) { this.walls = new Set(); for (let y = 0; y < 6; y++) this.walls.add(y * GW + 12); for (let y = 1; y < 7; y++) this.walls.add(y * GW + 21); }
       return { r: [search(this.walls, P.d8, 1, false), search(this.walls, P.d8, P.w, true)], n: 0, hold: 0 }; },
@@ -389,7 +389,7 @@
 
   // ---------- Seeded noise ----------
   define('seeded-noise', {
-    h: 360, hint: 'Drag the map to explore. Change the seed for another world, then change it back: the first world returns exactly.',
+    h: 360, tip: 'Drag the map to explore', hint: 'Drag the map to explore. Change the seed for another world, then change it back: the first world returns exactly.',
     params: [
       { k: 'seed', label: 'Seed', min: 1, max: 999, step: 1, v: 42 },
       { k: 'oct', label: 'Octaves', min: 1, max: 6, step: 1, v: 4 },

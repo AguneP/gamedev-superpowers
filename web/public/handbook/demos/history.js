@@ -74,7 +74,7 @@
   define('arcade-hardware', {
     h: 320,
     params: [range('segs', 'Paddle segments', 1, 8, 8, 1), range('speed', 'Ball speed', 200, 520, 320, 20, ' px/s')],
-    hint: 'Both paddles try to aim. Only the segmented one can. Move the pointer over the demo to steer both paddles yourself.',
+    tip: 'Move the pointer to steer both paddles', hint: 'Both paddles try to aim. Only the segmented one can. Move the pointer over the demo to steer both paddles yourself.',
     init(P) { const lanes = [0, 1].map(() => { const L = { py: 88, angles: [], miss: 0, hits: 0 }; launch(L, P.speed); return L; }); return { t: 0, lanes }; },
     update(s, dt, P, I) {
       s.t += dt;
@@ -208,7 +208,7 @@
   define('tiles-and-sprites', {
     h: 300,
     params: [range('n', 'Sprites', 4, 20, 16, 1), range('limit', 'Sprites per scanline', 4, 16, 8, 1), toggle('rotate', 'Rotate priority each frame', true), toggle('grid', 'Show tile grid', false)],
-    hint: 'Left: the background is a grid of tile numbers. Point at a tile to light up every copy of it. Right: a line can only show a few sprites and drops the rest. Turn rotation off and the same sprites stay hidden.',
+    tip: 'Point at a tile to light up its copies', hint: 'Left: the background is a grid of tile numbers. Point at a tile to light up every copy of it. Right: a line can only show a few sprites and drops the rest. Turn rotation off and the same sprites stay hidden.',
     init: () => ({ t: 0, frame: 0, acc: 0 }),
     update(s, dt) { s.t += dt; s.acc += dt; while (s.acc >= 1 / 60) { s.acc -= 1 / 60; s.frame++; } },
     draw(c, s, P, W, H, I) {
@@ -262,7 +262,7 @@
   define('raycast-rendering', {
     h: 320,
     params: [range('cols', 'Screen columns (rays)', 16, 400, 160, 8), range('fov', 'Field of view', 40, 110, 66, 2, '°'), toggle('fix', 'Fisheye correction', true)],
-    hint: 'The level is the small map in the corner. One ray per screen column walks through it cell by cell and the distance sets the height of the wall. Click and use the arrow keys to walk. Turn off fisheye correction and face a wall.',
+    play: { controls: 'arrow keys or hold a side to walk', tap: 'steer' }, hint: 'The level is the small map in the corner. One ray per screen column walks through it cell by cell and the distance sets the height of the wall. Turn off fisheye correction and face a wall.',
     init: () => ({ t: 0, x: 3.5, y: 8.5, a: 0, turn: 0 }),
     update(s, dt, P, I) {
       s.t += dt; let fwd = 0, rot = 0;
@@ -315,7 +315,7 @@
   define('hardware-generations', {
     h: 320,
     params: [pick('metric', 'Show', ['Main memory', 'CPU clock'], 'Main memory'), range('year', 'Highlight year', 1977, 2020, 1994, 1)],
-    hint: 'Each line is 10× (clock) or 1,024× (memory) the one below. Point at a tower or move the year slider to compare a console with the first one.',
+    tip: 'Point at a tower to compare it', hint: 'Each line is 10× (clock) or 1,024× (memory) the one below. Point at a tower or move the year slider to compare a console with the first one.',
     init: () => ({ t: 0, hover: -1 }),
     update(s, dt, P, I) { s.t += dt; s.hover = -1; if (I.mouse.inside) HW.forEach((h, i) => { if (Math.abs(I.mouse.x - towerX(i)) < 24) s.hover = i; }); },
     draw(c, s, P, W, H) {

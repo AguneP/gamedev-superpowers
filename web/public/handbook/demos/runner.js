@@ -16,7 +16,6 @@
   function mount(host, slug) {
     const def = defs[slug]; if (!def) return null;
     const H = def.h || 300;
-    const src = String(def.update) + String(def.draw), interactive = /I\.auto|I\.keys|I\.pressed|mouse\.clicked/.test(src);
     const P = tuned[slug] ? { ...tuned[slug] } : Object.fromEntries(def.params.map((p) => [p.k, p.v]));
     def.prepare?.(P);
     tuned[slug] = P;
@@ -25,7 +24,7 @@
       <div class="demo-bar">
         <button class="icon-button" data-a="pause" aria-label="Pause"></button>
         <button class="icon-button" data-a="reset" aria-label="Restart">${icon('restart')}</button>
-        ${interactive ? '<button class="quiet" data-a="mode">Play it yourself</button>' : ''}
+        ${def.play ? '<button class="quiet" data-a="mode">Play it yourself</button>' : def.tip ? `<p class="demo-tip">${def.tip}</p>` : ''}
         <details class="demo-more"><summary>Options</summary><div>
           <label>Speed <select class="field" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></label>
           <button class="quiet" data-a="step">Step one frame</button>
@@ -95,15 +94,23 @@
       if (a === 'pause') setPaused(!st.paused);
       if (a === 'step') { setPaused(true); st.step = true; }
       if (a === 'reset') { restart(); I.auto = true; I.pinned = false; }
-      if (a === 'mode') { I.pinned = I.auto; I.auto = !I.auto; if (!I.auto) { I.lastInput = performance.now(); canvas.focus(); } }
+      if (a === 'mode') { restart(); I.pinned = I.auto; I.auto = !I.auto; setPaused(false); if (!I.auto) canvas.focus({ preventScroll: true }); }
       if (a === 'defaults') { def.params.forEach((p) => (P[p.k] = p.v)); def.prepare?.(P); renderParams(); restart(); }
       if (a === 'expand') { const on = !host.classList.contains('expanded'); document.querySelectorAll('.demo.expanded').forEach((d) => d.classList.remove('expanded')); host.classList.toggle('expanded', on); document.body.classList.toggle('noscroll', on); }
     });
+    // touch and mouse stand in for the keys of playable demos: a tap is one key, 'steer' holds the arrow toward the pressed side
+    let held = null;
+    function press() {
+      if (!def.play) return;
+      const dx = I.mouse.x / U.W - 0.5, dy = I.mouse.y / H - 0.5;
+      held = def.play.tap !== 'steer' ? def.play.tap : Math.abs(dx) > Math.abs(dy) * 0.6 ? (dx < 0 ? 'ArrowLeft' : 'ArrowRight') : dy < 0 ? 'ArrowUp' : 'ArrowDown';
+      I.keys.add(held); I.pressed.add(held);
+    }
     const pos = (e) => { const r = canvas.getBoundingClientRect(); I.mouse.x = ((e.clientX - r.left) / r.width) * U.W; I.mouse.y = ((e.clientY - r.top) / r.height) * H; };
     canvas.addEventListener('pointermove', (e) => { pos(e); I.mouse.inside = true; dirty = true; });
-    canvas.addEventListener('pointerleave', () => { I.mouse.inside = false; I.mouse.down = false; dirty = true; });
-    canvas.addEventListener('pointerdown', (e) => { pos(e); I.mouse.inside = true; I.mouse.down = true; I.mouse.clicked = true; I.auto = false; I.lastInput = performance.now(); canvas.focus(); });
-    const release = () => { I.mouse.down = false; };
+    canvas.addEventListener('pointerleave', () => { I.mouse.inside = false; release(); dirty = true; });
+    canvas.addEventListener('pointerdown', (e) => { pos(e); I.mouse.inside = true; I.mouse.down = true; I.mouse.clicked = true; I.auto = false; I.lastInput = performance.now(); canvas.focus(); press(); });
+    const release = () => { I.mouse.down = false; if (held) I.keys.delete(held); held = null; };
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
     canvas.addEventListener('keydown', (e) => { if (['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); if (!e.repeat) I.pressed.add(e.code); I.keys.add(e.code); I.auto = false; I.lastInput = performance.now(); });
@@ -130,7 +137,7 @@
       if (!demo.visible) return;
       if (!I.auto && !I.pinned && !I.keys.size && !I.mouse.down && performance.now() - (I.lastInput || 0) > 3000) I.auto = true; // back to the self-playing demo after 3 s idle
       if (modeBtn) {
-        const label = I.auto ? 'Play it yourself' : 'You are playing';
+        const label = I.auto ? 'Play it yourself' : `Your turn: ${def.play.controls}`;
         if (modeBtn.textContent !== label) modeBtn.textContent = label;
         modeBtn.setAttribute('aria-pressed', String(!I.auto));
       }

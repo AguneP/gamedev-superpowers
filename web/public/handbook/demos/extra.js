@@ -406,7 +406,7 @@
   // ---------- Anti-aliasing (three.js, measured against a 16× reference) ----------
   define('anti-aliasing', {
     h: 340,
-    hint: 'Thin wires, a fence and a spinning crate, pixels shown 1:1 (enlarged without smoothing on hi-dpi screens). Error compares the wire detail with a 16-sample reference every half second. Drag to stop the pan.',
+    tip: 'Hold to stop the camera', hint: 'Thin wires, a fence and a spinning crate, pixels shown 1:1 (enlarged without smoothing on hi-dpi screens). Error compares the wire detail with a 16-sample reference every half second. Drag to stop the pan.',
     params: [
       {
         k: 'mode',
@@ -549,7 +549,7 @@
 
   // ---------- Gamma vs linear ----------
   define('gamma-linear', {
-    h: 340, hint: 'Left: two lamps on a wall; hover to move them. Right: a blend from red to green. Colors are stored in a curve made for the eye, so adding or mixing them directly gives a wrong result.',
+    h: 340, tip: 'Move the pointer over the wall to move the lamps', hint: 'Left: two lamps on a wall; hover to move them. Right: a blend from red to green. Colors are stored in a curve made for the eye, so adding or mixing them directly gives a wrong result.',
     params: [{ k: 'power', label: 'Light intensity', min: 0.2, max: 1.5, step: 0.05, v: 0.85 }, { k: 'sep', label: 'Light separation', min: 10, max: 140, step: 5, v: 64, unit: ' px' }],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t += dt; },

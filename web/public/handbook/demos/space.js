@@ -226,7 +226,7 @@
   ];
   define('billboarding', {
     h: 420,
-    hint: 'Drag to turn the camera. The party stays in formation. Each plate faces +Z until billboarding rotates it.',
+    tip: 'Drag to turn the camera', hint: 'Drag to turn the camera. The party stays in formation. Each plate faces +Z until billboarding rotates it.',
     params: [
       {
         k: 'mode',

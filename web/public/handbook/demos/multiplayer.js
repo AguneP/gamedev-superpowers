@@ -162,7 +162,7 @@
       range('count', 'Entities', 20, 180, 120),
       range('rate', 'Updates', 1, 60, 20, 1, ' Hz'),
     ],
-    hint: 'Move the pointer to walk with the white robot. Make the circle bigger and watch the traffic grow.',
+    tip: 'Move the pointer to walk', hint: 'Move the pointer to walk with the white robot. Make the circle bigger and watch the traffic grow.',
     init() {
       const rng = Demo.U.rng(51);
       const points = Array.from({ length: 180 }, (_, i) => [

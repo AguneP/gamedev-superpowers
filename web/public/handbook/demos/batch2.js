@@ -268,7 +268,7 @@
   const blocked = (a, b) => WALLS.some((w) => segHit(a, b, [w[0], w[1]], [w[2], w[3]]));
   const inRoom = (p) => p[0] > ROOM.x0 && p[0] < ROOM.x1 && p[1] > ROOM.y0 && p[1] < ROOM.y1;
   define('sound-occlusion', {
-    h: 400, hint: 'A radio plays in the room on the left. Move the mouse over a map to walk. Distance does not change the volume here, so you hear only the walls.',
+    h: 400, tip: 'Move the pointer over a map to walk', hint: 'A radio plays in the room on the left. Move the mouse over a map to walk. Distance does not change the volume here, so you hear only the walls.',
     params: [{ k: 'rays', label: 'Rays (bottom)', min: 1, max: 8, step: 1, v: 4 }, { k: 'smooth', label: 'Smoothing (bottom)', min: 0, max: 400, step: 25, v: 150, unit: ' ms' },
       { k: 'hear', label: 'Listen', type: 'select', options: ['off', 'top lane', 'bottom lane'], v: 'off' }],
     init: () => ({ t: 0, pos: [...PATH[0]], seg: 0, u: 0, occ: [0, 0], hist: [], pops: [[], []], g: [1, 1] }),

@@ -72,7 +72,7 @@
 
   // ---------- Coyote time ----------
   define('coyote-time', {
-    h: H2, hint: 'Both robots press jump at the same moment, just after leaving the ledge. Click the demo, then press Space to try it yourself.',
+    h: H2, play: { controls: 'Space or tap to jump', tap: 'Space' }, hint: 'Both robots press jump at the same moment, just after leaving the ledge.',
     params: [{ k: 'coyote', label: 'Coyote window', min: 0, max: 0.3, step: 0.01, v: 0.12, unit: ' s' }, { k: 'late', label: 'Press jump late by', min: 0, max: 0.3, step: 0.01, v: 0.07, unit: ' s' }],
     init: () => ({ r: [0, 1].map(() => ({ x: 60, y: 0, vy: 0, g: true, air: -1, jumped: false, done: 0, press: null, result: '', trail: [], acc: 0, run: 0 })) }),
     update(S, dt, P, I) {
@@ -132,7 +132,7 @@
 
   // ---------- Screen shake ----------
   define('screen-shake', {
-    h: H2, hint: 'Two light hits, then a heavy one. Right: the camera’s x offset over time, with the hits marked. Click to add a heavy hit.',
+    h: H2, tip: 'Click to add a heavy hit', hint: 'Two light hits, then a heavy one. Right: the camera’s x offset over time, with the hits marked. Click to add a heavy hit.',
     params: [{ k: 'add', label: 'Trauma per light hit', min: 0.05, max: 1, step: 0.05, v: 0.3 }, { k: 'decay', label: 'Decay', min: 0.2, max: 3, step: 0.1, v: 1, unit: ' /s' },
       { k: 'max', label: 'Max offset', min: 0, max: 40, step: 1, v: 16, unit: ' px' }, { k: 'freq', label: 'Noise frequency', min: 2, max: 40, step: 1, v: 12, unit: ' Hz' }],
     init: () => ({ tr: 0, t: 0, cyc: 0, n: 0, hist: [[], []], hits: [], marks: [], flash: 0, sparks: [] }),
@@ -191,7 +191,7 @@
 
   // ---------- Input buffering ----------
   define('input-buffering', {
-    h: H2, hint: 'The player presses jump a little before landing. Click the demo, then press Space to try it yourself.',
+    h: H2, play: { controls: 'Space or tap to jump', tap: 'Space' }, hint: 'The player presses jump a little before landing.',
     params: [{ k: 'buffer', label: 'Buffer window', min: 0, max: 0.25, step: 0.01, v: 0.1, unit: ' s' }, { k: 'early', label: 'Press early by', min: 0, max: 0.25, step: 0.01, v: 0.07, unit: ' s' }],
     init: () => ({ c: [0, 1].map(() => ({ x: 50, y: 0, vy: 360, g: false, press: null, land: null, landT: null, jumps: 1, done: 0, result: '', trail: [], acc: 0, dust: [] })) }),
     update(S, dt, P, I) {
@@ -308,7 +308,7 @@
 
   // ---------- Acceleration and friction ----------
   define('acceleration-and-friction', {
-    h: H2, hint: 'Scripted input: hold →, release, hold ←, tap →. Ticks on the floor mark where input was released and where the body stopped. Right: velocity over time, with the input underneath. Click, then ← → to drive.',
+    h: H2, play: { controls: '← → or hold a side to run', tap: 'steer' }, hint: 'Scripted input: hold →, release, hold ←, tap →. Ticks on the floor mark where input was released and where the body stopped. Right: velocity over time, with the input underneath.',
     params: [{ k: 'max', label: 'Max speed', min: 50, max: 400, step: 10, v: 220, unit: ' px/s' }, { k: 'ta', label: 'Time to full speed', min: 0.01, max: 1, step: 0.01, v: 0.15, unit: ' s' },
       { k: 'ts', label: 'Time to stop', min: 0.01, max: 1, step: 0.01, v: 0.1, unit: ' s' }, { k: 'turn', label: 'Reverse braking ×', min: 1, max: 4, step: 0.1, v: 2 }],
     init: () => ({ t: 0, inp: 0, ih: [], p: [0, 1].map(() => ({ x: 120, v: 0, a: 0, hist: [], rel: null, stop: null, run: 0, dust: [], face: 1 })) }),
@@ -412,7 +412,7 @@
 
   // ---------- Camera deadzone ----------
   define('camera-deadzone', {
-    h: H2, hint: 'The player fidgets in place, then walks off. The far skyline scrolls at half speed, so any camera movement is easy to see. Right: camera x over time. Click, then arrows to move.',
+    h: H2, play: { controls: '← → or hold a side to walk', tap: 'steer' }, hint: 'The player fidgets in place, then walks off. The far skyline scrolls at half speed, so any camera movement is easy to see. Right: camera x over time.',
     params: [{ k: 'dzw', label: 'Deadzone width', min: 0, max: 0.7, step: 0.01, v: 0.25, unit: ' × screen' }, { k: 'dzh', label: 'Deadzone height', min: 0, max: 0.7, step: 0.01, v: 0.3, unit: ' × screen' }],
     init: () => ({ t: 0, px: 0, py: 0, cam: [{ x: 0, y: 0 }, { x: 0, y: 0 }], hist: [[], []], idle: [0, 0], idleShown: [0, 0], run: 0 }),
     update(S, dt, P, I) {
@@ -424,7 +424,7 @@
       S.cam[0].x = S.px; S.cam[0].y = S.py;
       const hw = (P.dzw * 400) / 2, hh = (P.dzh * 140) / 2, cm = S.cam[1];
       if (S.px > cm.x + hw) cm.x = S.px - hw; if (S.px < cm.x - hw) cm.x = S.px + hw; if (S.py > cm.y + hh) cm.y = S.py - hh; if (S.py < cm.y - hh) cm.y = S.py + hh;
-      if (c < dt) S.idle = [0, 0]; if (c < 3.5) S.cam.forEach((cc, i) => { S.idle[i] += Math.abs(cc.x - before[i]); S.idleShown[i] = S.idle[i]; });
+      if (c < dt) S.idle = [0, 0]; if (I.auto && c < 3.5) S.cam.forEach((cc, i) => { S.idle[i] += Math.abs(cc.x - before[i]); S.idleShown[i] = S.idle[i]; });
       S.cam.forEach((cc, i) => { S.hist[i].push(cc.x); if (S.hist[i].length > 240) S.hist[i].shift(); });
     },
     draw(ctx, S, P, W, H) {

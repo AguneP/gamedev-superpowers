@@ -1,6 +1,7 @@
 // Demo engine: each concept registers a small canvas simulation with tunable params.
 // def = { h, params:[{k,label,min,max,step,v,unit}|{k,label,type:'bool',v}|{k,label,type:'select',options:[..],v}],
-//         hint, init(P) -> S, update(S, dt, P, I), draw(ctx, S, P, W, H) }
+//         hint, play:{controls, tap:'Space'|'steer'} for demos the visitor can play, tip for a pointer action,
+//         init(P) -> S, update(S, dt, P, I), draw(ctx, S, P, W, H) }
 // I = { keys:Set (held), pressed:Set (this frame), mouse:{x,y,down,clicked,inside}, auto:bool (no user input yet) }
 (() => {
   const W = 640;

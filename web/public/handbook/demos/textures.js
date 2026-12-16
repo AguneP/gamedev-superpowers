@@ -131,7 +131,7 @@
   }
   define('uv-mapping', {
     h: 330,
-    hint: 'Drag either set of corners. Both crate faces are 2 m squares. Match their texels per meter and keep the checks square to avoid stretching.',
+    tip: 'Drag the corners on the texture', hint: 'Drag either set of corners. Both crate faces are 2 m squares. Match their texels per meter and keep the checks square to avoid stretching.',
     params: [{ k: 'grid', label: 'Show UV island outline', type: 'bool', v: true }],
     init: () => ({
       uvA: [
@@ -302,7 +302,7 @@
     return c;
   })();
   define('sprite-sheet-animation', {
-    h: 360, hint: 'Change the display refresh: only the top runner changes speed. Click a drawing in the bottom sheet to hold it.',
+    h: 360, tip: 'Click a drawing in the bottom sheet to hold it', hint: 'Change the display refresh: only the top runner changes speed. Click a drawing in the bottom sheet to hold it.',
     params: [
       { k: 'fps', label: 'Animation rate', min: 4, max: 24, step: 1, v: 12, unit: ' fps' },
       { k: 'render', label: 'Display refresh', type: 'select', options: ['30 Hz', '60 Hz', '144 Hz'], v: '144 Hz' },

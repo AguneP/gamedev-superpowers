@@ -100,7 +100,7 @@
   }
   define('value-grouping', {
     h: 320, params: [range('windows', 'Window brightness', 10, 100, 45, 5, '%'), range('exit', 'Exit brightness', 30, 100, 100, 5, '%'), range('frame', 'Arch shadow', 0, 90, 75, 5, '%')],
-    hint: 'The moving line removes the color. Move the pointer over a scene to hold it. The sliders change the right scene.',
+    tip: 'Move the pointer to slide the line', hint: 'The moving line removes the color. Move the pointer over a scene to hold it. The sliders change the right scene.',
     init: () => ({ t: 0 }),
     update(s, dt) { s.t += dt; },
     draw(c, s, p, W, H, I) {
@@ -179,7 +179,7 @@
   }
   define('parallax-layers', {
     h: 340, params: [range('far', 'Mountains', 0, 1, 0.15, 0.05, '×'), range('mid', 'Hills', 0, 1, 0.4, 0.05, '×'), range('near', 'Trees', 0, 1.2, 0.8, 0.05, '×'), toggle('seam', 'Edges match', true)],
-    hint: 'Move the pointer left or right to steer. Turn off Edges match to see the hills jump where the picture repeats.',
+    tip: 'Move the pointer left or right to steer', hint: 'Move the pointer left or right to steer. Turn off Edges match to see the hills jump where the picture repeats.',
     init: () => ({ t: 0, cam: 0 }),
     update(s, dt, p, I) { const v = I.mouse.inside ? (I.mouse.x - 320) * 0.8 : 110; s.t += dt * Math.min(1.4, Math.abs(v) / 110); s.face = v < 0 ? -1 : 1; s.cam += v * dt; },
     draw(c, s, p) {

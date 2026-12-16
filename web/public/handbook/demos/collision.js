@@ -72,7 +72,7 @@
 
   // ---------- Spatial partitioning ----------
   define('spatial-partitioning', {
-    h: 340, hint: 'Move the pointer over a picture to choose a firefly. The lines show which others it must be compared with.',
+    h: 340, tip: 'Point at a firefly', hint: 'Move the pointer over a picture to choose a firefly. The lines show which others it must be compared with.',
     params: [{ k: 'n', label: 'Objects', min: 20, max: 800, step: 10, v: 200, reset: true }, { k: 'cell', label: 'Cell size', min: 10, max: 80, step: 2, v: 26, unit: ' px' }],
     init: (P) => { const r = U.rng(5); return { o: Array.from({ length: P.n }, () => ({ x: r() * 380, y: r() * 120, vx: (r() - 0.5) * 40, vy: (r() - 0.5) * 30 })) }; },
     update(S, dt) { S.o.forEach((o) => { o.x += o.vx * dt; o.y += o.vy * dt; if (o.x < 0 || o.x > 380) o.vx *= -1; if (o.y < 0 || o.y > 120) o.vy *= -1; }); },
@@ -145,7 +145,7 @@
     if (tmin > tmax || tmax < 0 || tmin < 0) return null; return { t: tmin, p: [o[0] + d[0] * tmin, o[1] + d[1] * tmin], n };
   }
   define('raycasting', {
-    h: 340, hint: 'Move the mouse over either lane to aim. The ray starts inside the shooter’s own collider, as it does in most games.',
+    h: 340, tip: 'Move the pointer to aim', hint: 'Move the mouse over either lane to aim. The ray starts inside the shooter’s own collider, as it does in most games.',
     params: [{ k: 'max', label: 'Max distance', min: 20, max: 150, step: 5, v: 110, unit: ' units (1 = 5 px)' }, { k: 'all', label: 'Show every hit along the ray', type: 'bool', v: true }],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t += dt; },
@@ -193,7 +193,7 @@
 
   // ---------- Hitbox and hurtbox ----------
   define('hitbox-hurtbox', {
-    h: 360, hint: 'Shown at half speed. Click or press Space to swing manually. Separate hurtboxes (green), active hitboxes (red) and pushboxes (cyan) keep spacing fair and make startup/recovery punishable.',
+    h: 360, play: { controls: 'Space or tap to swing', tap: 'Space' }, hint: 'Shown at half speed. Separate hurtboxes (green), active hitboxes (red) and pushboxes (cyan) keep spacing fair and make startup/recovery punishable.',
     params: [{ k: 'su', label: 'Startup', min: 1, max: 20, step: 1, v: 6, unit: ' f' }, { k: 'ac', label: 'Active', min: 1, max: 15, step: 1, v: 3, unit: ' f' }, { k: 're', label: 'Recovery', min: 1, max: 30, step: 1, v: 12, unit: ' f' }],
     init: () => ({ acc: 0, f: 0, per: [0, 0], last: [null, null], hitThis: false, flash: [0, 0], pops: [[], []], sparks: [[], []], rec: [1, 1] }),
     update(S, dt, P, I) {

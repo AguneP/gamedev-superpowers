@@ -47,6 +47,8 @@ A new lesson needs an entry in each of the first four files and a demo with the 
 
 Demos share a visual style: flat pixel-art scenes with few elements and almost no text on the canvas. `core.js` has the palette, type and layout helpers, and `world.js` draws the scenes, characters and props. Use them instead of literal colors or fonts. Put the name and result in the header strip, and put the explanation in the lesson text, not on the canvas.
 
+Add `play: { controls, tap }` only when the visitor controls a character or a camera and feels the difference. It shows the "Play it yourself" button. If moving the mouse or clicking just changes the scene, add a short `tip` instead, such as `tip: 'Click to add a wall'`. If neither helps, leave both out.
+
 Look at your demo before you submit it:
 
 ```

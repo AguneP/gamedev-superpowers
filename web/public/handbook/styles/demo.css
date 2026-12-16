@@ -48,6 +48,12 @@
   color: var(--color-accent);
 }
 
+.demo-tip {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
 .demo-scrub input {
   flex: 1;
 }
@@ -240,4 +246,15 @@
 .demo.expanded > * {
   width: min(100%, var(--size-expanded));
   margin-inline: auto;
+}
+
+@media (max-width: 35rem) {
+  .demo-bar {
+    flex-wrap: wrap;
+  }
+
+  .demo-bar > :is([data-a='mode'], .demo-tip) {
+    order: 1;
+    width: 100%;
+  }
 }

@@ -10,7 +10,7 @@
   };
   define('creative-constraints', {
     h: 380,
-    hint: 'Top: every open choice multiplies the options and the designer keeps walking between them. Bottom: one button, one rule and four colors are already a toy you can play. Click or press Space to play it.',
+    play: { controls: 'Space or tap', tap: 'Space' }, hint: 'Top: every open choice multiplies the options and the designer keeps walking between them. Bottom: one button, one rule and four colors are already a toy you can play.',
     params: [
       { k: 'rule', label: '1-button rule', type: 'select', options: ['Gravity flip', 'Flap impulse', 'Wall-bounce dash'], v: 'Gravity flip' },
       { k: 'pal', label: 'Palette limit', type: 'select', options: Object.keys(PALETTES), v: '4-color Sunset' },
@@ -98,159 +98,282 @@
     },
   });
 
-  // ---------- 2. Rapid graybox prototyping vs premature polish ----------
+  // ---------- 2. Rapid graybox prototyping: the same four weeks, art first or gray boxes first ----------
+  const DAYS = 20, TESTERS = 5, FUN = 4;
+  const VIEW = 480, HERO_X = 190, FLOOR = 162;
+  const GRAY = { back: '#1c2725', line: '#24312e', block: '#66746f', edge: '#93a29c', hero: '#b9c4bf' };
+  const ROPE = 78, ARC = 0.85, SWING = 2 * ROPE * Math.sin(ARC);
+  // x of every repeat of a world object that is inside the view
+  const repeats = (camera, every, offset = 0, margin = 80) => {
+    const list = [];
+    for (let k = Math.floor((camera - offset - margin) / every); k * every + offset - camera < VIEW + margin; k++) list.push(k * every + offset - camera);
+    return list;
+  };
+  // One entry per idea: how many testers want another go, and how the toy moves after `t` seconds.
+  const LOOPS = [
+    { name: 'walk to the flag', again: 1, at: (t) => ({ camera: t * 55 }) },
+    { name: 'push the crate', again: 2, at: (t) => ({ camera: t * 34, crate: true }) },
+    { name: 'jump the gaps', again: 3, gaps: true, at(t) {
+      const camera = t * 125, gap = repeats(camera, 170, 60).find((x) => x + 78 > HERO_X && x - 34 < HERO_X), p = gap == null ? null : (HERO_X - gap + 34) / 112;
+      return { camera, lift: p == null ? 0 : 200 * p * (1 - p), air: p != null };
+    } },
+    { name: 'swing across', again: 5, spikes: true, at(t) {
+      const turn = t / 1.15, k = Math.floor(turn), angle = -ARC * Math.cos(Math.PI * (turn - k)), camera = (turn - 0.5) * SWING - HERO_X, anchor = k * SWING - camera;
+      return { camera, anchor, angle, x: anchor + ROPE * Math.sin(angle), hand: 48 + ROPE * Math.cos(angle) };
+    } },
+  ];
+  const ART_FIRST = LOOPS[0];
+
+  // Draws one toy twice with the same movement: plain boxes, and finished art over the part that is already painted.
+  function drawLoop(c, loop, t, painted) {
+    const pose = loop.at(t), { camera, x = HERO_X, lift = 0 } = pose;
+    const paint = (art) => {
+      const box = (bx, by, w, h) => { c.fillStyle = GRAY.block; c.fillRect(bx, by, w, h); c.fillStyle = GRAY.edge; c.fillRect(bx, by, w, 3); };
+      const land = (bx, w) => (art ? U.platform(c, bx, FLOOR, w, 40) : box(bx, FLOOR, w, 40));
+      if (art) U.world(c, 0, 28, VIEW, 160, { theme: 'dusk', line: FLOOR - 28, camera, seed: 2 });
+      else {
+        c.fillStyle = GRAY.back; c.fillRect(0, 28, VIEW, 160);
+        c.fillStyle = GRAY.line; repeats(camera * 0.5, 40).forEach((gx) => c.fillRect(Math.round(gx), 28, 1, 160)); for (let y = 42; y < 188; y += 40) c.fillRect(0, y, VIEW, 1);
+      }
+      if (loop.gaps) repeats(camera, 170, 120, 170).forEach((bx) => land(bx - 16, 126)); else land(-4, VIEW + 8);
+      if (loop.spikes) repeats(camera, 44).forEach((sx) => { if (art) U.prop(c, 'spikes', sx, FLOOR, 12); else box(sx - 12, FLOOR - 9, 24, 9); });
+      if (loop === ART_FIRST) repeats(camera, 260, 150).forEach((fx) => { if (art) { U.prop(c, 'tree', fx - 90, FLOOR, 54); U.prop(c, 'flag', fx, FLOOR, 40, { color: C.accent }); } else { box(fx - 2, FLOOR - 40, 4, 40); box(fx, FLOOR - 40, 22, 14); } });
+      if (pose.anchor != null) {
+        repeats(camera, SWING).forEach((ax) => { if (art) U.prop(c, 'crate', ax, 54, 18); else box(ax - 9, 36, 18, 18); });
+        U.pixelLine(c, pose.anchor, 52, x, pose.hand, art ? '#f0dba8' : GRAY.edge, 2);
+      }
+      if (pose.crate) { if (art) U.prop(c, 'crate', x + 31, FLOOR, 34); else box(x + 14, FLOOR - 34, 34, 34); }
+      const feet = pose.hand != null ? pose.hand + 26 : FLOOR - lift;
+      if (pose.hand == null) U.shadow(c, x, FLOOR, lift, 22);
+      U.hero(c, x, feet, { h: 34, color: art ? C.accent : GRAY.hero, air: pose.air || pose.hand != null, lean: pose.angle != null ? -pose.angle * 0.5 : pose.crate ? 0.14 : 0, ...(pose.hand == null && !pose.air && { run: t * (pose.crate ? 6 : 10) }) });
+    };
+    c.save(); c.beginPath(); c.rect(0, 28, VIEW, 160); c.clip();
+    if (painted < 1) paint(false);
+    if (painted > 0) {
+      const edge = Math.round(painted * VIEW / 4) * 4;
+      c.save(); c.beginPath(); c.rect(0, 28, edge, 160); c.clip(); paint(true); c.restore();
+      if (painted < 1) { c.fillStyle = C.ink; c.fillRect(edge - 2, 28, 2, 160); }
+    }
+    c.restore();
+  }
+
   define('rapid-prototyping', {
     h: 400,
-    hint: 'Four weeks of work. Top: weeks of art go into the first idea before anybody plays it. Bottom: plain gray prototypes take days, weak ones are dropped, and only the most fun one gets art. Click to run another project.',
+    hint: 'One made-up project with four weeks of work, one square per day. Top: the first idea gets its art before anybody plays it. Bottom: every idea is tried as gray boxes first, and only the one that testers want to play again gets art. Make the prototypes slower and the best idea is never reached.',
     params: [
-      { k: 'days', label: 'Days per graybox prototype', min: 1, max: 6, step: 1, v: 2, unit: ' d' },
-      { k: 'polish', label: 'Art/polish time before testing (top)', min: 5, max: 24, step: 1, v: 18, unit: ' d' },
-      { k: 'keep', label: 'Keep prototype if fun ≥', min: 50, max: 90, step: 5, v: 75, unit: '%' },
+      { k: 'days', label: 'Days per gray prototype', min: 1, max: 6, step: 1, v: 2, unit: ' d' },
+      { k: 'polish', label: 'Days of art before testing', min: 5, max: 18, step: 1, v: 14, unit: ' d' },
     ],
-    init: () => ({ t: 0, seed: 12 }),
-    sim(P, seed) {
-      const r = U.rng(seed * 97 + 13);
-      const firstFun = 36 + Math.round(r() * 26); // first idea is rarely the best
-      const boxes = [];
-      let day = 0, best = 0, winner = null;
-      while (day + P.days <= 20) {
-        const fun = Math.min(97, Math.round(28 + r() * 68));
-        const kept = fun >= P.keep && !winner;
-        boxes.push({ d0: day, d1: day + P.days, fun, kept, cut: !kept && fun < P.keep });
-        if (fun > best) best = fun;
-        if (kept) { winner = { d0: day, fun }; day += P.days; break; }
-        day += P.days;
-      }
-      if (!winner && boxes.length) {
-        let bi = 0; boxes.forEach((b, k) => { if (b.fun > boxes[bi].fun) bi = k; });
-        boxes[bi].kept = true; boxes[bi].cut = false; winner = boxes[bi];
-      }
-      return { firstFun, boxes, winnerDay: day, bestFun: winner ? winner.fun : best };
-    },
-    update(S, dt, P, I) {
-      S.t += dt;
-      if (I.mouse.clicked) { S.seed++; S.t = 0; }
-      if (S.t > 12) { S.t = 0; S.seed++; }
+    init: () => ({ t: 1.4 }),
+    update(S, dt) { S.t = (S.t + dt) % (DAYS + 4); },
+    plan(P, day) {
+      const tries = Math.min(LOOPS.length, Math.floor(DAYS / P.days)), keeper = tries === LOOPS.length ? tries - 1 : -1;
+      const index = Math.min(tries - 1, Math.floor(day / P.days)), tested = Math.min(tries, Math.floor(day / P.days + 0.45));
+      return { index, tested, found: keeper >= 0 && tested > keeper, paintFrom: keeper >= 0 ? tries * P.days : DAYS + 1 };
     },
     draw(ctx, S, P, W, H) {
-      const plan = this.sim(P, S.seed), day = U.clamp((S.t / 9.5) * 28, 0, 28), left = 24, right = W - 24, at = (d) => left + (d / 28) * (right - left);
-      const tested = plan.boxes.filter((box) => day >= box.d1), best = tested.reduce((high, box) => Math.max(high, box.fun), 0), played = day > P.polish;
+      const day = Math.min(DAYS, S.t), plan = this.plan(P, day), seen = LOOPS.slice(0, plan.tested), best = Math.max(0, ...seen.map((loop) => loop.again)), played = day >= P.polish;
       U.clear(ctx, H);
       U.lanes(ctx, H, [
-        { label: `${P.polish} days of art on the first idea`, good: false, verdict: played ? `1 idea tested, ${plan.firstFun}% fun` : 'nobody has played it yet', caption: 'by the first playtest there is too much art to throw away' },
-        { label: `a gray prototype every ${P.days} days`, good: true, verdict: tested.length ? `${tested.length} ideas tested, best is ${best}% fun` : 'building the first one', verdictGood: best >= P.keep, caption: 'a gray box costs days to drop, so art waits for a proven idea' },
+        { label: `${P.polish} days of art, then the first test`, good: false, verdict: played ? `${ART_FIRST.again} of ${TESTERS} testers want another go` : 'nobody has played it yet', caption: 'it looks finished, so nobody wants to throw it away, and it is still only walking' },
+        { label: `a new gray prototype every ${P.days === 1 ? 'day' : `${P.days} days`}`, good: true, verdict: plan.tested ? `${plan.tested} tried, the best gets ${best} of ${TESTERS}` : 'building the first one', verdictGood: best >= FUN, caption: plan.found || plan.paintFrom <= DAYS ? 'gray boxes are cheap to drop, so art waits for the idea that testers want to play again' : 'too slow: the weeks run out before a good idea turns up' },
       ], (c, w, h, i) => {
-        const ground = h - 36, tall = ground - 62;
-        U.world(c, 0, 28, w, h - 28, { theme: 'dusk', line: ground - 28, ground: true, seed: 2 });
-        for (let week = 0; week < 4; week++) U.text(c, `week ${week + 1}`, at(week * 7 + 3.5), h - 17, '#d9c9b4', 10.5, 'center');
-        if (i === 0) {
-          const built = Math.min(day, P.polish) / P.polish, height = built * 92, x0 = at(0), width = at(P.polish) - x0;
-          U.wall(c, x0, ground - height, Math.max(8, width * Math.min(1, built * 1.4)), height, C.violet);
-          if (built > 0.5) for (let k = 0; k < 4; k++) U.prop(c, 'flag', x0 + 24 + k * ((width - 40) / 3) * Math.min(1, built), ground - height, 22, { color: [C.pink, C.yellow, C.info, C.accent][k] });
-        } else {
-          plan.boxes.forEach((box) => {
-            if (day < box.d0) return;
-            const done = U.clamp((day - box.d0) / (box.d1 - box.d0), 0, 1), width = at(box.d1) - at(box.d0) - 6, height = (box.fun / 100) * tall * done, polished = box.kept && day > plan.winnerDay;
-            U.wall(c, at(box.d0) + 3, ground - height, width, height, polished ? C.good : '#a7b3b0');
-            if (done === 1) U.text(c, `${box.fun}%`, at(box.d0) + 3 + width / 2, ground - height - 6, box.kept ? '#f8f6ea' : '#1b3a3c', 11, 'center');
-            if (polished) U.prop(c, 'flag', at(box.d1) + 14, ground, 18 + U.clamp((day - plan.winnerDay) / 6, 0, 1) * 30, { color: C.accent });
-          });
-          const line = ground - (P.keep / 100) * tall;
-          c.fillStyle = '#f8f6ea'; for (let x = left; x < right; x += 10) c.fillRect(x, line, 5, 1);
-          U.tag(c, right, line - 1, `keep above ${P.keep}%`, C.ink, 'right');
+        const loop = i ? LOOPS[plan.index] : ART_FIRST, tested = i ? plan.tested > plan.index : played;
+        const painted = i ? U.clamp((day - plan.paintFrom) / Math.max(1, DAYS - plan.paintFrom), 0, 1) : U.clamp(day / P.polish, 0, 1), dropped = i && tested && loop.again < FUN;
+        drawLoop(c, loop, S.t, painted);
+        if (dropped) { c.fillStyle = C.bg + '99'; c.fillRect(0, 28, VIEW, 160); }
+        if (i) U.tag(c, 12, 180, `idea ${plan.index + 1}: ${loop.name}`, C.ink, 'left');
+        if (dropped) U.tag(c, VIEW / 2, 112, 'dropped', C.bad);
+        else if (i && tested && painted < 0.12) U.tag(c, VIEW / 2, 180, 'testers ask for more: keep it', C.good);
+
+        c.fillStyle = C.bg; c.fillRect(VIEW, 28, W - VIEW, 160);
+        for (let d = 0; d < DAYS; d++) {
+          const drop = i && Math.floor(d / P.days) < LOOPS.length && d < plan.paintFrom;
+          c.fillStyle = d >= day ? C.grid : i ? (d >= plan.paintFrom ? C.good : drop ? GRAY.edge : C.bad) : d < P.polish ? C.violet : C.bad;
+          c.fillRect(496 + (d % 5) * 26, 42 + Math.floor(d / 5) * 13, 22, 9);
         }
-        const x = at(day);
-        U.shadow(c, x, ground, 0, 18);
-        U.hero(c, x, ground, { h: 28, color: i ? C.good : C.bad, ...(day < 28 && { run: S.t * 10 }) });
+        for (let k = 0; k < TESTERS; k++) {
+          const x = 508 + k * 26, keen = tested && k < loop.again, hop = keen ? Math.abs(Math.sin(S.t * 7 + k)) * 6 : 0;
+          if (tested) { if (keen) U.prop(c, 'heart', x, 128 - hop, 12); else U.text(c, 'z', x + 4, 128 + Math.sin(S.t * 2 + k) * 2, C.mute, 11, 'center', U.MONO); }
+          U.hero(c, x, 162 - hop, { h: 24, color: keen ? C.good : tested ? C.bad : C.line, alpha: tested ? 1 : 0.6 });
+        }
+        c.fillStyle = C.line; c.fillRect(496, 163, 130, 2);
       });
     },
   });
 
-  // ---------- 3. Combinatorial ideation: Verb x Genre x Twist remix wheel ----------
-  const VERBS = [
-    ['Rewind time', 0.72], ['Grapple & swing', 0.85], ['Swap bodies', 0.58], ['Build bridges', 0.80],
-    ['Draft cards', 0.84], ['Echo sonar', 0.52], ['Merge slimes', 0.70], ['Steal gravity', 0.60],
+  // ---------- 3. Combinatorial ideation: three known games and three rules, all nine mixes run ----------
+  const STAGE = { w: 388, top: 28, floor: 268, ceil: 60, bottom: 308 };
+  const BASES = [
+    { name: 'runner', theme: 'dusk', act: 'jump' },
+    { name: 'shooter', theme: 'space', act: 'shot' },
+    { name: 'bricks', theme: 'city', act: 'bounce' },
   ];
-  const SPACES = [
-    ['Platformer', 0.92], ['Roguelike', 0.88], ['Puzzle box', 0.82], ['Tactics grid', 0.78],
-    ['Pinball table', 0.55], ['Cozy shop', 0.68], ['Stealth mansion', 0.74], ['Rhythm track', 0.64],
+  const RULES = [
+    { name: 'gravity flips', color: C.info, say: ['you flip to the ceiling instead of jumping', 'shots fall up, then down, so you aim in arcs', 'the ball curves, up and then down'] },
+    { name: 'acts cost size', color: C.pink, say: ['every jump shrinks you and hearts restore you', 'every shot shrinks the ship and hits restore it', 'every bounce shrinks the paddle and bricks restore it'] },
+    { name: 'echo of you', color: C.violet, say: ['your echo runs behind and smashes what you jumped', 'your echo fires your old shots again', 'an echo of the ball breaks bricks too'] },
   ];
-  const TWISTS = [
-    ['Ammo is your HP', 0.74], ['No text tutorial', 0.66], ['10-second loop', 0.78], ['Enemies share your inputs', 0.58],
-    ['World melts in sunlight', 0.68], ['You are the dungeon', 0.72], ['Sound draws monsters', 0.80], ['Only one room', 0.76],
-  ];
-  const CARD = (index) => [12, 44 + index * 82, 292, 64];
+  const ECHO = 0.65;
+  const GRID = { x: 460, y: 92, w: 56, h: 68, gap: 4 };
+  const square = (row, col) => [GRID.x + col * (GRID.w + GRID.gap), GRID.y + row * (GRID.h + GRID.gap), GRID.w, GRID.h];
+
   define('combinatorial-ideation', {
     h: 320,
-    hint: 'A pitch is a verb, a place and a twist. Strong ones mix something familiar with one surprise, which is the green area of the map. Click a card to lock it. Click anywhere else or press Space to draw again.',
-    params: [
-      { k: 'novelty', label: 'Target novelty bias', min: 0, max: 1, step: 0.05, v: 0.65 },
-      { k: 'autoSpin', label: 'Auto-remix every 3 s', type: 'bool', v: true },
-    ],
-    init: () => ({ t: 0, next: 2.8, idx: [1, 4, 0], lock: [false, false, false], hist: [], spinAnim: 0, k: 3 }),
-    score(idx) {
-      const f = (VERBS[idx[0]][1] + SPACES[idx[1]][1]) * 0.5;
-      // Atypicality: cross-domain surprise when verb & space aren't already clichés
-      const clash = U.hash(idx[0] * 13 + idx[1], idx[2] * 7, 19);
-      const fam = U.clamp(f * 0.85 + 0.1 - clash * 0.22, 0.15, 0.95);
-      const nov = U.clamp(0.32 + (1 - TWISTS[idx[2]][1]) * 0.55 + clash * 0.42, 0.15, 0.95);
-      // Sweet spot: high familiarity (~0.68-0.85) + strong novelty (~0.58-0.88)
-      const dist = Math.hypot((fam - 0.72) * 1.2, (nov - 0.74) * 1.1);
-      const hook = Math.round(U.clamp((1 - dist) * 100, 18, 98));
-      const zone = fam > 0.72 && nov < 0.45 ? 'too familiar' : fam < 0.42 && nov > 0.65 ? 'too strange' : hook >= 68 ? 'strong pitch' : 'worth a prototype';
-      return { fam, nov, hook, zone };
+    tip: 'Click a square to run that mix',
+    hint: 'Rows are games you already know. Columns are one new rule. Each square is a different game, and all nine really run from the same six parts. Set the rules at once to 0 for a copy of a known game, or to 3 to see why one surprise is enough.',
+    params: [{ k: 'rules', label: 'New rules at once', min: 0, max: 3, step: 1, v: 1, reset: true }],
+    init() {
+      const S = { clock: 0, row: 0, col: 0 };
+      this.begin(S);
+      return S;
     },
-    spin(S, P) {
-      S.k++;
-      const pick = (arr, salt, bias) => {
-        let best = Math.floor(U.hash(S.k, salt, 3) * arr.length);
-        if (bias > 0.5 && U.hash(S.k, salt, 9) < bias) best = (best + 1 + Math.floor(U.hash(S.k, salt, 5) * (arr.length - 1))) % arr.length;
-        return best;
-      };
-      if (!S.lock[0]) S.idx[0] = pick(VERBS, 1, P.novelty);
-      if (!S.lock[1]) S.idx[1] = pick(SPACES, 2, P.novelty);
-      if (!S.lock[2]) S.idx[2] = pick(TWISTS, 3, P.novelty);
-      S.spinAnim = 0.28;
-      S.hist.push({ idx: [...S.idx], ...this.score(S.idx) });
-      if (S.hist.length > 24) S.hist.shift();
+    begin(S) {
+      S.g = { t: 0, x: 150, y: STAGE.floor, vy: 0, side: 1, size: 1, past: [], things: [], shots: [], sparks: [], reload: 0.3, spawned: 0, ball: { x: 190, y: 200, vx: 130, vy: -210 } };
+      if (S.row === 1) Object.assign(S.g, { x: 54, y: 160 });
+      if (S.row === 2) for (let k = 0; k < 24; k++) S.g.things.push({ x: 40 + (k % 8) * 44, y: 62 + Math.floor(k / 8) * 20, color: [C.bad, C.accent, C.teal][Math.floor(k / 8)] });
     },
+    rules: (S, P) => RULES.map((_, k) => (k - S.col + 3) % 3 < P.rules),
     update(S, dt, P, I) {
-      S.t += dt; S.spinAnim = Math.max(0, S.spinAnim - dt);
-      if (!S.hist.length) S.hist.push({ idx: [...S.idx], ...this.score(S.idx) });
-      if (I.pressed.has('Space')) { this.spin(S, P); return; }
-      if (I.mouse.clicked) {
-        const m = I.mouse;
-        // Check if clicking one of the 3 reel cards to toggle lock
-        for (let r = 0; r < 3; r++) {
-          const [rx, ry, rw, rh] = CARD(r);
-          if (m.x >= rx && m.x <= rx + rw && m.y >= ry && m.y <= ry + rh) { S.lock[r] = !S.lock[r]; return; }
-        }
-        this.spin(S, P); return;
+      S.clock += dt;
+      if (I.mouse.clicked) for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+        const [x, y, w, h] = square(row, col);
+        if (I.mouse.x >= x && I.mouse.x < x + w && I.mouse.y >= y && I.mouse.y < y + h) { S.row = row; S.col = col; S.clock = -4; this.begin(S); }
       }
-      if (P.autoSpin && I.auto && S.t >= S.next) { S.next = S.t + 3.0; this.spin(S, P); }
+      if (S.clock > 6) { S.clock = 0; if (S.row === 2) S.col = (S.col + 1) % 3; S.row = (S.row + 1) % 3; this.begin(S); }
+      const g = S.g, [flip, shrink, echo] = this.rules(S, P);
+      g.t += dt; g.reload -= dt;
+      [this.runner, this.shooter, this.bricks][S.row](g, dt, flip, shrink);
+      g.past.push({ t: g.t, x: g.x, y: g.y, side: g.side, ball: { ...g.ball } });
+      while (g.past.length > 1 && g.past[1].t <= g.t - ECHO) g.past.shift();
+      if (echo) this.echo(g, S.row);
+      g.things = g.things.filter((thing) => {
+        if (thing.hit) U.fx.add(g.sparks, thing.x, thing.y - (S.row ? 0 : 14), 10, { speed: 150, spread: 6.2, life: 0.4, color: thing.color || C.accent });
+        return !thing.hit && thing.x > -30;
+      });
+      U.fx.step(g.sparks, dt);
+    },
+    runner(g, dt, flip, shrink) {
+      const speed = 150, x = g.spawned * 150 + 260 - g.t * speed;
+      if (x < STAGE.w + 20) {
+        const up = flip && g.spawned % 2;
+        g.things.push({ x, y: up ? STAGE.ceil + 28 : STAGE.floor, up, kind: 'crate' });
+        if (shrink && g.spawned % 3 === 2) g.things.push({ x: x + 75, y: flip && !up ? STAGE.ceil + 20 : STAGE.floor - (flip ? 4 : 8), kind: 'heart' });
+        g.spawned++;
+      }
+      g.things.forEach((thing) => { thing.x -= speed * dt; });
+      const ground = g.side > 0 ? STAGE.floor : STAGE.ceil, grounded = g.y === ground;
+      const block = g.things.find((thing) => thing.kind === 'crate' && thing.x > g.x && thing.x - g.x < (flip ? 92 : 58) && Boolean(thing.up) === g.side < 0);
+      if (grounded && block) {
+        if (flip) g.side *= -1; else g.vy = -430;
+        if (shrink) g.size = Math.max(0.45, g.size * 0.82);
+      }
+      g.vy += g.side * 1150 * dt;
+      g.y += g.vy * dt;
+      const rest = g.side > 0 ? STAGE.floor : STAGE.ceil;
+      if ((g.y - rest) * g.side >= 0) { g.y = rest; g.vy = 0; }
+      g.things.forEach((thing) => { if (thing.kind === 'heart' && Math.abs(thing.x - g.x) < 14) { thing.hit = true; thing.color = C.pink; g.size = 1; } });
+    },
+    shooter(g, dt, flip, shrink) {
+      if (g.t > g.spawned * 0.85) { g.things.push({ x: STAGE.w + 20, y: 80 + U.hash(g.spawned, 4) * 180, kind: 'rock' }); g.spawned++; }
+      g.things.forEach((thing) => { thing.x -= 75 * dt; });
+      const target = g.things.find((thing) => thing.x > 120 && !thing.aimed) || g.things[0];
+      if (target) g.y += U.clamp(target.y - g.y, -170 * dt, 170 * dt);
+      const pull = flip ? (Math.floor(g.t / 1.4) % 2 ? -1 : 1) * 420 : 0, wait = target ? (target.x - g.x - 20) / 335 : 0;
+      if (g.reload <= 0 && target && !target.aimed && Math.abs(target.y - g.y) < 70) {
+        g.reload = 0.5; target.aimed = true;
+        g.shots.push({ x: g.x + 20, y: g.y, vy: (target.y - g.y) / wait - 0.5 * pull * wait, pull });
+        if (shrink) g.size = Math.max(0.45, g.size * 0.8);
+      }
+      g.shots.forEach((shot) => {
+        if (shot.wait > 0) { shot.wait -= dt; return; }
+        shot.x += 260 * dt; shot.vy += shot.pull * dt; shot.y += shot.vy * dt;
+        const rock = g.things.find((thing) => !thing.hit && Math.hypot(thing.x - shot.x, thing.y - shot.y) < 17);
+        if (rock) { rock.hit = true; shot.gone = true; if (shrink) g.size = Math.min(1, g.size * 1.22); }
+      });
+      g.shots = g.shots.filter((shot) => !shot.gone && shot.x < STAGE.w + 10 && shot.y > 20 && shot.y < 320);
+    },
+    bricks(g, dt, flip, shrink) {
+      const ball = g.ball, hits = [];
+      g.y = 290;
+      if (flip) ball.vy += (Math.floor(g.t / 1.1) % 2 ? -1 : 1) * 300 * dt;
+      ball.vy = U.clamp(ball.vy, -300, 300);
+      if (Math.abs(ball.vy) < 60 && !flip) ball.vy = 60 * (Math.sign(ball.vy) || 1);
+      ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+      if (ball.x < 8 || ball.x > STAGE.w - 8) { ball.x = U.clamp(ball.x, 8, STAGE.w - 8); ball.vx *= -1; }
+      if (ball.y < 40) { ball.y = 40; ball.vy = Math.abs(ball.vy); }
+      g.x += U.clamp(ball.x - g.x, -260 * dt, 260 * dt);
+      if (ball.y > 280 && ball.vy > 0) {
+        ball.y = 280; ball.vy = -230; ball.vx = U.clamp(ball.vx + (U.hash(Math.floor(g.t * 60), 1) - 0.5) * 120, -190, 190);
+        if (shrink) g.size = Math.max(0.4, g.size * 0.82);
+      }
+      g.things.forEach((brick) => { if (!brick.hit && Math.abs(brick.x - ball.x) < 25 && Math.abs(brick.y - ball.y) < 13) { brick.hit = true; hits.push(brick); } });
+      if (hits.length) { ball.vy = Math.abs(ball.vy) * (ball.y > hits[0].y ? 1 : -1); if (shrink) g.size = Math.min(1, g.size * 1.15); }
+    },
+    // the echo plays your last moves again, half a second late
+    echo(g, row) {
+      const old = g.past[0];
+      if (g.t < ECHO) return;
+      if (row === 0) g.things.forEach((thing) => { if (thing.kind === 'crate' && thing.x < g.x - 58 && thing.x > g.x - 84) thing.hit = true; });
+      if (row === 1) g.shots.filter((shot) => !shot.copied && !shot.echo).forEach((shot) => { shot.copied = true; g.shots.push({ ...shot, x: g.x + 20, y: old.y, vy: shot.vy, echo: true, wait: ECHO }); });
+      if (row === 2) g.things.forEach((brick) => { if (Math.abs(brick.x - old.ball.x) < 25 && Math.abs(brick.y - old.ball.y) < 13) brick.hit = true; });
     },
     draw(ctx, S, P, W, H) {
-      const result = this.score(S.idx), good = result.hook >= 68, color = good ? C.good : C.accent;
-      const cards = [['verb', VERBS, C.info], ['place', SPACES, C.violet], ['twist', TWISTS, C.accent]];
+      const g = S.g, base = BASES[S.row], on = this.rules(S, P), active = RULES.filter((_, k) => on[k]), one = P.rules === 1;
+      const verdict = ['nothing new, it exists already', 'one new rule, easy to read', 'two new rules, harder to read', 'three new rules, hard to follow'][P.rules];
+      const ballOrShip = (c, x, y, ghost) => {
+        if (S.row === 1) return U.prop(c, 'ship', x, y + 15 * g.size, 30 * g.size, { alpha: ghost ? 0.4 : 1 });
+        c.fillStyle = ghost ? C.violet : C.ink; c.fillRect(Math.round(x) - 5, Math.round(y) - 5, 10, 10);
+      };
+      const runner = (c, x, y, side, ghost) => { c.save(); c.translate(x, y); c.scale(1, side); U.hero(c, 0, 0, { h: 36 * g.size, color: ghost ? C.violet : C.accent, ghost, air: g.vy !== 0 && !ghost, ...((ghost || g.vy === 0) && { run: g.t * 11 }) }); c.restore(); };
       U.clear(ctx, H);
-      U.lanes(ctx, H, [{ label: 'draw three cards, get a pitch', good: null, verdict: `${result.hook} of 100, ${result.zone}`, verdictGood: good, caption: 'the green area is familiar enough to understand and new enough to notice' }], (c) => {
-        cards.forEach(([name, list, tint], k) => {
-          const [x, y, w, h] = CARD(k), hop = !S.lock[k] && S.spinAnim > 0 ? Math.round(Math.sin((S.spinAnim / 0.28) * Math.PI) * 4) * 2 : 0;
-          c.fillStyle = U.mix(tint, C.bg, 0.55); c.fillRect(x, y + 5, w, h);
-          U.shape(c, x, y - hop, w, h, U.mix(tint, C.bg, S.lock[k] ? 0.5 : 0.78), S.lock[k] ? tint : null);
-          U.text(c, S.lock[k] ? `${name}, locked` : name, x + 16, y + 24 - hop, tint, 11);
-          U.text(c, list[S.idx[k]][0], x + 16, y + 48 - hop, C.ink, 16);
+      U.lanes(ctx, H, [{ label: [base.name, ...active.map(({ name }) => name)].join(' + '), good: one, verdict, caption: active.length === 1 ? active[0].say[S.row] : active.length ? 'each rule is simple, but together you cannot tell what caused what' : `a ${base.name === 'bricks' ? 'brick breaker' : base.name} that players have seen many times` }], (c) => {
+        c.save(); c.beginPath(); c.rect(0, STAGE.top, STAGE.w, STAGE.bottom - STAGE.top); c.clip();
+        U.world(c, 0, STAGE.top, STAGE.w, 280, { theme: base.theme, line: S.row === 2 ? 280 : STAGE.floor - STAGE.top, camera: S.row ? 0 : g.t * 150, ground: S.row === 0, seed: 5 });
+        if (S.row === 0 && on[0]) U.wall(c, 0, STAGE.top, STAGE.w, STAGE.ceil - STAGE.top, '#5b8583');
+        const old = g.past[0], ghost = on[2] && old && g.t >= ECHO;
+        g.things.forEach((thing) => {
+          if (thing.kind) U.prop(c, thing.kind, thing.x, thing.y + (thing.kind === 'rock' ? 12 : 0), thing.kind === 'heart' ? 16 : thing.kind === 'rock' ? 24 : 28);
+          else U.wall(c, thing.x - 20, thing.y - 8, 40, 16, thing.color);
         });
-        const left = 328, top = 40, size = [300, 238], X = (value) => left + value * size[0], Y = (value) => top + size[1] - value * size[1], cell = 12;
-        for (let y = 0; y * cell < size[1]; y++) for (let x = 0; x * cell < size[0]; x++) {
-          const near = Math.hypot(((x + 0.5) * cell) / size[0] - 0.72, (1 - ((y + 0.5) * cell) / size[1] - 0.74) * 1.1);
-          c.fillStyle = near < 0.14 ? '#4f7a3f' : near < 0.24 ? '#33563a' : '#17211f';
-          c.fillRect(left + x * cell, top + y * cell, cell - 1, cell - 1);
+        g.shots.forEach((shot) => { if (shot.wait > 0) return; c.fillStyle = shot.echo ? C.violet : C.yellow; c.fillRect(Math.round(shot.x) - 6, Math.round(shot.y) - 2, 12, 4); });
+        if (S.row === 0) { if (ghost) runner(c, g.x - 70, old.y, old.side, true); runner(c, g.x, g.y, g.side); }
+        if (S.row === 1) { if (ghost) ballOrShip(c, g.x - 18, old.y, true); ballOrShip(c, g.x, g.y); }
+        if (S.row === 2) {
+          const half = 34 * g.size;
+          if (ghost) ballOrShip(c, old.ball.x, old.ball.y, true);
+          ballOrShip(c, g.ball.x, g.ball.y);
+          c.fillStyle = on[1] ? C.pink : C.accent; c.fillRect(Math.round(g.x - half), 286, Math.round(half * 2), 10);
         }
-        S.hist.slice(0, -1).forEach((old) => { c.fillStyle = C.mute; c.fillRect(X(old.fam) - 3, Y(old.nov) - 3, 6, 6); });
-        U.glow(c, X(result.fam), Y(result.nov), 30, color, 0.6);
-        U.hero(c, X(result.fam), Y(result.nov) + 14, { h: 28, color });
-        U.text(c, 'familiar →', left + size[0], H - 18, C.mute, 11, 'right'); U.text(c, '↑ new', left, H - 18, C.mute, 11);
+        if (on[0] && S.row) { const up = Math.floor(g.t / (S.row === 1 ? 1.4 : 1.1)) % 2; U.arrow(c, STAGE.w - 22, up ? 190 : 150, STAGE.w - 22, up ? 150 : 190, C.info, 3); }
+        U.fx.draw(c, g.sparks);
+        c.restore();
+        this.matrix(c, S, on);
+      });
+    },
+    matrix(c, S, on) {
+      const baseIcon = (row, x, y) => {
+        if (row === 0) U.hero(c, x, y + 11, { h: 22, color: C.accent });
+        if (row === 1) U.prop(c, 'ship', x, y + 9, 18);
+        if (row === 2) { U.wall(c, x - 12, y - 10, 24, 8, C.bad); c.fillStyle = C.ink; c.fillRect(x - 2, y + 1, 4, 4); c.fillStyle = C.accent; c.fillRect(x - 9, y + 8, 18, 4); }
+      };
+      const ruleIcon = (col, x, y) => {
+        if (col === 0) { U.arrow(c, x - 5, y + 9, x - 5, y - 9, C.info, 2); U.arrow(c, x + 5, y - 9, x + 5, y + 9, C.info, 2); }
+        if (col === 1) { U.prop(c, 'heart', x - 4, y + 8, 15); U.prop(c, 'heart', x + 9, y + 8, 8); }
+        if (col === 2) { U.hero(c, x - 5, y + 11, { h: 22, color: C.violet, ghost: true }); U.hero(c, x + 5, y + 11, { h: 22, color: C.violet }); }
+      };
+      const mouse = window.Demo._mouse;
+      RULES.forEach(({ name, color }, col) => {
+        const [x, , w] = square(0, col), [first, ...rest] = name.split(' ');
+        U.text(c, first, x + w / 2, 60, on[col] ? color : C.mute, 10.5, 'center'); U.text(c, rest.join(' '), x + w / 2, 74, on[col] ? color : C.mute, 10.5, 'center');
+      });
+      BASES.forEach(({ name }, row) => {
+        U.text(c, name, GRID.x - 8, square(row, 0)[1] + GRID.h / 2 + 4, row === S.row ? C.ink : C.mute, 10.5, 'right');
+        RULES.forEach(({ color }, col) => {
+          const [x, y, w, h] = square(row, col), live = row === S.row && on[col], hover = mouse?.inside && mouse.x >= x && mouse.x < x + w && mouse.y >= y && mouse.y < y + h;
+          U.shape(c, x, y, w, h, live ? U.mix(color, C.bg, 0.65) : hover ? C.line : C.bg2, live ? color : C.grid);
+          baseIcon(row, x + w / 2, y + 19); ruleIcon(col, x + w / 2, y + 48);
+        });
       });
     },
   });
@@ -262,7 +385,7 @@
   const BRUSHES = ['Fire', 'Water', 'Wood', 'Spark'];
   define('emergent-play-systems', {
     h: 400,
-    hint: 'Top: the door only answers to one key, so nothing else in the room matters. Bottom: wood burns, water boils into steam, and water and metal carry sparks. Drag in the bottom room to paint an element.',
+    tip: 'Drag in the bottom room to paint', hint: 'Top: the door only answers to one key, so nothing else in the room matters. Bottom: wood burns, water boils into steam, and water and metal carry sparks. Drag in the bottom room to paint an element.',
     params: [
       { k: 'brush', label: 'Paint brush (bottom)', type: 'select', options: BRUSHES, v: 'Fire' },
       { k: 'wind', label: 'Wind direction', min: -1, max: 1, step: 1, v: 1 },
@@ -480,7 +603,7 @@
   // ---------- 6. Playtesting & killing your darlings ----------
   define('playtesting-and-kill-your-darlings', {
     h: 400,
-    hint: 'New players look for the exit. Top: a shiny side room the designer loves pulls them away. Bottom: the side room is cut and the exit is lit. Click the bottom room to place a signpost.',
+    tip: 'Click the bottom room to place a signpost', hint: 'New players look for the exit. Top: a shiny side room the designer loves pulls them away. Bottom: the side room is cut and the exit is lit. Click the bottom room to place a signpost.',
     params: [
       { k: 'cut', label: 'Bottom: cut the side room', type: 'bool', v: true },
       { k: 'cue', label: 'Bottom: light the real exit', type: 'bool', v: true },
