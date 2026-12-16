@@ -7,7 +7,7 @@ interface WorldOptions {
   line: number;
   camera?: number;
   seed?: number;
-  tile?: number;
+  tile?: number; sun?: boolean;
   ground?: boolean;
 }
 

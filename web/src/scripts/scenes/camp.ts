@@ -4,6 +4,7 @@ const FIREFLIES = 16;
 const SCENERY_TILE = 1400;
 const ROBOT_HEIGHT = 30;
 const FPS = 30;
+const MOON_MIN_WIDTH = 900;
 
 export function mountCamp(canvas: HTMLCanvasElement) {
   mountPixelCanvas(canvas, (kit) => {
@@ -15,7 +16,7 @@ export function mountCamp(canvas: HTMLCanvasElement) {
       draw(context, width, height) {
         const line = height - 56;
         const fire = Math.round(width / 2);
-        kit.world(context, 0, 0, width, height, { theme: 'night', line, camera: time * 6, seed: 7, tile: SCENERY_TILE / 2 });
+        kit.world(context, 0, 0, width, height, { theme: 'night', line, camera: time * 6, seed: 7, tile: SCENERY_TILE / 2, sun: width >= MOON_MIN_WIDTH });
         for (let x = 0; x < width; x += 640) kit.platform(context, x, line, 640, height - line, { open: true });
 
         kit.glow(context, fire, line - 10, 130 + Math.sin(time * 7) * 5, kit.C.accent, 0.4);

@@ -1,11 +1,11 @@
 import { type PixelKit, loadEngine } from '../pixel-kit';
-import { type LookScene, type Round, tuneDistance } from './puzzle';
+import { type LookScene, type Round, tuneDistance, tuneSeconds } from './puzzle';
 
 type Context = CanvasRenderingContext2D;
 type Draw = (context: Context, time: number) => void;
 type TuneRound = Extract<Round, { kind: 'tune' }>;
 
-export const LOOK_SIZE = { width: 240, height: 150 };
+export const LOOK_SIZE = { width: 240, height: 150, skyline: 50 };
 export const TUNE_SIZE = { width: 480, height: 220 };
 const BACKING = '#0d1413';
 
@@ -66,12 +66,12 @@ const smooth = (value: number) => {
 const triangle = (phase: number) => (phase < 0.5 ? phase * 2 : 2 - phase * 2);
 
 function label(context: Context, text: string, x: number, y: number, color: string, align: CanvasTextAlign = 'center') {
-  context.font = '11px "Departure Mono", ui-monospace, monospace';
+  context.font = '14px "Departure Mono", ui-monospace, monospace';
   const width = context.measureText(text).width;
   const left = align === 'center' ? x - width / 2 : align === 'right' ? x - width : x;
   context.globalAlpha = 0.75;
   context.fillStyle = BACKING;
-  context.fillRect(Math.round(left - 4), Math.round(y - 11), Math.ceil(width + 8), 15);
+  context.fillRect(Math.round(left - 4), Math.round(y - 13), Math.ceil(width + 8), 18);
   context.globalAlpha = 1;
   context.textAlign = align;
   context.fillStyle = color;
@@ -233,31 +233,58 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   };
 }
 
-export function tuneScene(U: PixelKit, round: TuneRound, state: { speed: number; launched?: number }): Draw {
+export interface TuneState {
+  shots: number[];
+  launched: number;
+}
+
+export function tuneScene(U: PixelKit, round: TuneRound, state: TuneState): Draw {
   const C = U.C as Record<string, string>;
   const { width: W, height: H } = TUNE_SIZE;
   const line = 195;
+  const start = 40;
   const { reference, referenceDistance: base, target, scene } = round;
-  const result = () => tuneDistance(round, state.speed);
+  const referenceLabel = `${reference} px/s: ${base} px`;
+
+  const shot = (time: number) => {
+    const speed = state.shots.at(-1);
+    if (speed == null) return null;
+    const seconds = tuneSeconds(round, speed);
+    const since = time - state.launched;
+    return { speed, seconds, t: Math.min(since % (seconds + 1.2), seconds), landed: since >= seconds };
+  };
+
+  const landings = (context: Context, showLast: boolean) => {
+    const shown = showLast ? state.shots : state.shots.slice(0, -1);
+    shown.forEach((speed, index) => {
+      const x = start + tuneDistance(round, speed);
+      const last = index === shown.length - 1;
+      context.fillStyle = last ? C.accent : C.ink;
+      context.fillRect(Math.round(x) - 1, line - 8, 3, 12);
+      if (last) label(context, `${speed} px/s: ${Math.round(x - start)} px`, Math.min(W - 80, Math.max(80, x)), line + 19, C.accent);
+    });
+  };
 
   if (scene === 'jump') {
     const gravity = reference ** 2 / (2 * base);
     const x = 170;
+    const head = line - 30;
     return (context, time) => {
       U.world(context, 0, 0, W, H, { theme: 'dusk', line, ground: true, seed: 4 });
-      dashed(context, 40, line - 30 - base, W - 40, line - 30 - base, C.ink);
-      label(context, `${reference} px/s`, W - 40, line - 36 - base, C.ink, 'right');
+      dashed(context, 40, head - base, W - 40, head - base, C.ink);
+      label(context, referenceLabel, W - 40, head - 8 - base, C.ink, 'right');
       U.prop(context, 'coin', x, line - 22 - target, 16);
-      let lift = 0;
-      if (state.launched != null) {
-        const air = (2 * state.speed) / gravity;
-        const t = (time - state.launched) % (air + 1.2);
-        if (t < air) lift = state.speed * t - (gravity * t * t) / 2;
-        const top = line - 30 - result();
-        context.fillStyle = C.accent;
+      label(context, `${target} px`, x - 18, head - target + 5, C.ink, 'right');
+      const now = shot(time);
+      const lift = now ? now.speed * now.t - (gravity * now.t * now.t) / 2 : 0;
+      const shown = now?.landed ? state.shots : state.shots.slice(0, -1);
+      shown.forEach((speed, index) => {
+        const top = head - tuneDistance(round, speed);
+        const last = index === shown.length - 1;
+        context.fillStyle = last ? C.accent : C.ink;
         context.fillRect(x + 22, Math.round(top), 14, 2);
-        label(context, `${Math.round(result())} px`, x + 42, top + 4, C.accent, 'left');
-      }
+        if (last) label(context, `${speed} px/s: ${Math.round(head - top)} px`, x + 44, Math.max(15, top + 5), C.accent, 'left');
+      });
       U.shadow(context, x, line, lift);
       U.hero(context, x, line + 2 - lift, { h: 30, color: C.accent, air: lift > 0 });
     };
@@ -265,44 +292,38 @@ export function tuneScene(U: PixelKit, round: TuneRound, state: { speed: number;
 
   if (scene === 'throw') {
     const gravity = reference ** 2 / base;
-    const start = 40;
     const hand = line - 18;
     return (context, time) => {
       U.world(context, 0, 0, W, H, { theme: 'desert', line, ground: true, seed: 6 });
       dashed(context, start + base, line - 70, start + base, line, C.ink);
-      label(context, `${reference} px/s`, start + base, line - 76, C.ink);
+      label(context, referenceLabel, start + base, line - 76, C.ink);
       const basket = start + target;
       context.fillStyle = C.ink;
       context.fillRect(basket - 13, hand, 3, line - hand);
       context.fillRect(basket + 10, hand, 3, line - hand);
       context.fillRect(basket - 13, line - 3, 26, 3);
+      label(context, `${target} px`, basket, hand - 10, C.ink);
       U.hero(context, start - 14, line + 2, { h: 30, color: C.accent, face: 1 });
-      if (state.launched == null) return;
-      const speed = state.speed / Math.SQRT2;
-      const air = (2 * speed) / gravity;
-      const t = Math.min((time - state.launched) % (air + 1.2), air);
+      const now = shot(time);
+      landings(context, Boolean(now?.landed));
+      if (!now) return;
+      const along = now.speed / Math.SQRT2;
       context.fillStyle = C.yellow;
-      context.fillRect(Math.round(start + speed * t) - 4, Math.round(hand - (speed * t - (gravity * t * t) / 2)) - 4, 8, 8);
-      if (t >= air) label(context, `${Math.round(result())} px`, start + result(), hand - 12, C.accent);
+      context.fillRect(Math.round(start + along * now.t) - 4, Math.round(hand - (along * now.t - (gravity * now.t * now.t) / 2)) - 4, 8, 8);
     };
   }
 
   const friction = reference ** 2 / (2 * base);
-  const start = 40;
   return (context, time) => {
     U.world(context, 0, 0, W, H, { theme: 'snow', line, ground: true, seed: 8 });
-    dashed(context, start + base, line - 60, start + base, line, C.ink);
-    label(context, `${reference} px/s`, start + base, line - 66, C.ink);
+    dashed(context, start + base, line - 70, start + base, line, C.ink);
+    label(context, referenceLabel, start + base, line - 76, C.ink);
     U.prop(context, 'flag', start + target, line, 36, { color: C.accent });
-    let x = start;
-    let moving = false;
-    if (state.launched != null) {
-      const stop = state.speed / friction;
-      const t = Math.min((time - state.launched) % (stop + 1.2), stop);
-      moving = t < stop;
-      x = start + state.speed * t - (friction * t * t) / 2;
-      if (!moving) label(context, `${Math.round(result())} px`, x, line - 44, C.accent);
-    }
+    label(context, `${target} px`, start + target, line - 44, C.ink);
+    const now = shot(time);
+    landings(context, Boolean(now?.landed));
+    const x = start + (now ? now.speed * now.t - (friction * now.t * now.t) / 2 : 0);
+    const moving = now != null && now.t < now.seconds;
     U.shadow(context, x, line);
     U.hero(context, x, line + 2, { h: 30, color: C.accent, face: 1, sx: moving ? 1.08 : 1, sy: moving ? 0.94 : 1 });
   };

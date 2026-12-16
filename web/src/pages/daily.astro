@@ -11,7 +11,7 @@ import { lessonUrl, url } from '../lib/site';
     <header class="daily-head">
       <p class="daily-kicker">GameDev Daily <span data-number></span></p>
       <h1>Five questions about how games work</h1>
-      <p class="lead">Spot the effect, estimate the numbers, answer a lesson question, put steps in order and tune a throw. A new set every day at midnight.</p>
+      <p class="lead">Spot the effect, estimate the numbers, answer a lesson question, put steps in order and tune a throw. A miss gives you a clue and another try. A new set every day at midnight.</p>
     </header>
     <ol class="daily-track" data-track aria-label="Rounds"></ol>
     <div data-stage aria-live="polite">
@@ -101,6 +101,62 @@ import { lessonUrl, url } from '../lib/site';
   .daily-body {
     display: grid;
     gap: var(--space-4);
+  }
+
+  .daily-brief {
+    color: var(--color-text-muted);
+  }
+
+  .daily-feedback {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .daily-feedback[data-miss] {
+    color: var(--color-text);
+    font-size: inherit;
+  }
+
+  .daily-tip summary,
+  .daily-again {
+    justify-self: start;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .daily-tip > :not(summary) {
+    display: inline-block;
+    margin-top: var(--space-2);
+  }
+
+  .daily-again {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+  }
+
+  .daily-guesses {
+    display: grid;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .daily-guesses:empty {
+    display: none;
+  }
+
+  .daily-guesses span {
+    margin-left: var(--space-4);
+    color: var(--color-accent);
+  }
+
+  .daily-slot {
+    display: block;
+    min-height: var(--size-control);
+    border: var(--size-hairline) dashed var(--color-line-strong);
+    border-radius: var(--radius-control);
   }
 
   .daily-hint,
@@ -204,10 +260,6 @@ import { lessonUrl, url } from '../lib/site';
     list-style: decimal;
   }
 
-  .daily-chosen:empty {
-    display: none;
-  }
-
   .daily-chosen [data-place='right'] .daily-option {
     border-color: var(--color-positive);
     background: var(--color-positive-soft);
@@ -305,13 +357,18 @@ import { lessonUrl, url } from '../lib/site';
     font-weight: var(--weight-medium);
   }
 
-  .daily-links {
+  .daily-recap {
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-3);
+  }
+
+  .daily-recap .daily-lesson {
+    display: block;
   }
 
   @media (max-width: 40rem) {
     .daily-looks {
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2);
     }
 

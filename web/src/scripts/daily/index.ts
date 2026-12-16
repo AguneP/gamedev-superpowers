@@ -3,19 +3,20 @@ import {
   type PoolQuestion,
   type Round,
   buildPuzzle,
+  checkEstimate,
+  checkTune,
   dayNumber,
   formatNumber,
-  gradeEstimate,
-  gradeOrder,
-  gradeTune,
+  gradeSolved,
   tuneDistance,
+  tuneSeconds,
   untilTomorrow,
 } from './puzzle';
-import { LOOK_SIZE, TUNE_SIZE, loadKit, lookScene, mountStage, tuneScene } from './scenes';
+import { LOOK_SIZE, TUNE_SIZE, type TuneState, loadKit, lookScene, mountStage, tuneScene } from './scenes';
 
 const STORAGE = 'gfg.daily';
 const SQUARES = ['🟥', '🟨', '🟩'];
-const VERDICTS = ['Not this time', 'Close', 'Spot on'];
+const COUNTS = ['No', 'One', 'Two', 'Three'];
 const LETTERS = ['A', 'B', 'C'];
 
 interface DayRecord {
@@ -74,7 +75,8 @@ export async function mountDaily(root: HTMLElement) {
   const pool = (await (await fetch(root.dataset.pool!)).json()) as PoolQuestion[];
   const rounds = buildPuzzle(day, pool);
   const saved = load();
-  const record = (saved.days[day] ??= { grades: [] });
+  const today = (saved.days[day] ??= { grades: [] });
+  let record = today;
   let stopScenes: (() => void)[] = [];
 
   const lessonLink = (round: Round) => {
@@ -101,13 +103,13 @@ export async function mountDaily(root: HTMLElement) {
     stopScenes = [];
   };
 
-  const finishRound = (index: number, grade: Grade, card: HTMLElement, detail?: string) => {
+  const finishRound = (index: number, grade: Grade, card: HTMLElement, verdict: string, detail?: string) => {
     record.grades[index] = grade;
-    save(saved);
+    if (record === today) save(saved);
     drawTrack(index);
     const result = element('div', 'daily-result');
     result.dataset.grade = String(grade);
-    result.append(element('p', 'daily-verdict', `${SQUARES[grade]} ${VERDICTS[grade]}`));
+    result.append(element('p', 'daily-verdict', `${SQUARES[grade]} ${verdict}`));
     if (detail) result.append(element('p', 'daily-detail', detail));
     result.append(element('p', 'daily-explain', rounds[index].explain));
     const link = lessonLink(rounds[index]);
@@ -132,12 +134,47 @@ export async function mountDaily(root: HTMLElement) {
     card.append(element('h2', 'daily-prompt', round.prompt));
     stage.replaceChildren(card);
     if (stage.getBoundingClientRect().top < 0) track.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (round.brief) card.append(element('p', 'daily-brief', round.brief));
     const body = element('div', 'daily-body');
-    card.append(body);
+    const feedback = element('p', 'daily-feedback', `${COUNTS[round.tries]} tries. Solving it on the last one scores ${SQUARES[1]}.`);
+    feedback.setAttribute('role', 'status');
+    card.append(body, feedback);
+
+    let hint: HTMLDetailsElement | undefined;
+    if (round.hint || round.kind === 'quiz') {
+      hint = element('details', 'daily-tip');
+      hint.append(element('summary', undefined, round.hint ? 'Show a hint' : 'Not sure? Read the lesson first'));
+      if (round.hint) hint.append(element('p', undefined, round.hint));
+      const link = round.kind === 'quiz' && lessonLink(round);
+      if (link) {
+        link.target = '_blank';
+        hint.append(link);
+      }
+      card.append(hint);
+    }
+
+    let attempt = 0;
+    const answer = ({ solved, close = false, miss, detail }: { solved: boolean; close?: boolean; miss: string; detail?: string }) => {
+      attempt += 1;
+      if (solved || attempt === round.tries) {
+        feedback.remove();
+        hint?.remove();
+        const grade = solved ? gradeSolved(attempt, round.tries) : close ? 1 : 0;
+        const verdict = solved ? (attempt === 1 ? 'First try' : `Solved on try ${attempt}`) : close ? 'Close' : 'Not this time';
+        finishRound(index, grade, card, verdict, detail);
+        return true;
+      }
+      const left = round.tries - attempt;
+      feedback.dataset.miss = '';
+      feedback.textContent = `${miss} ${COUNTS[left]} ${left === 1 ? 'try' : 'tries'} left.`;
+      if (hint) hint.open = true;
+      return false;
+    };
 
     if (round.kind === 'look') {
       const U = await loadKit();
       const grid = element('div', 'daily-looks');
+      const cropped = matchMedia('(max-width: 40rem)').matches ? LOOK_SIZE.skyline : 0;
       round.variants.forEach((variant, choice) => {
         const option = button('', 'daily-look');
         const canvas = element('canvas');
@@ -145,11 +182,19 @@ export async function mountDaily(root: HTMLElement) {
         option.setAttribute('aria-label', `Option ${LETTERS[choice]}`);
         option.addEventListener('click', () => {
           option.dataset.picked = '';
+          option.disabled = true;
+          const done = answer({ solved: choice === round.answer, miss: `It is not ${LETTERS[choice]}.`, detail: `The answer is ${LETTERS[round.answer]}.` });
+          if (!done) return;
           grid.children[round.answer].setAttribute('data-correct', '');
-          finishRound(index, choice === round.answer ? 2 : 0, card, `The answer was ${LETTERS[round.answer]}.`);
+          grid.querySelectorAll('span').forEach((name, position) => (name.textContent = `${LETTERS[position]} · ${round.names[position]}`));
         });
         grid.append(option);
-        stopScenes.push(mountStage(canvas, LOOK_SIZE.width, LOOK_SIZE.height, lookScene(U, round.scene, variant)).stop);
+        const draw = lookScene(U, round.scene, variant);
+        const view = mountStage(canvas, LOOK_SIZE.width, LOOK_SIZE.height - cropped, (context, time) => {
+          context.translate(0, -cropped);
+          draw(context, time);
+        });
+        stopScenes.push(view.stop);
       });
       body.append(grid);
     }
@@ -166,9 +211,24 @@ export async function mountDaily(root: HTMLElement) {
         event.preventDefault();
         const guess = Number(input.value);
         const shown = round.exact ? String(round.answer) : formatNumber(round.answer);
-        finishRound(index, gradeEstimate(round, guess), card, `You said ${formatNumber(guess)}. The answer is ${shown} ${round.unit}.`);
+        const { solved, close } = checkEstimate(round, guess);
+        const low = guess < round.answer;
+        const size = close ? 'a little ' : guess > round.answer * 3 || guess < round.answer / 3 ? 'far ' : '';
+        const item = element('li', undefined, `${formatNumber(guess)} ${round.unit}`);
+        item.append(element('span', undefined, solved ? 'Right' : low ? '↑ Go higher' : '↓ Go lower'));
+        guesses.append(item);
+        const done = answer({
+          solved,
+          close,
+          miss: `${formatNumber(guess)} is ${size}too ${low ? 'low' : 'high'}.`,
+          detail: `You said ${formatNumber(guess)}. The answer is ${shown} ${round.unit}.`,
+        });
+        if (done) return;
+        input.value = '';
+        input.focus({ preventScroll: true });
       });
-      body.append(form);
+      const guesses = element('ol', 'daily-guesses');
+      body.append(form, guesses);
       input.focus({ preventScroll: true });
     }
 
@@ -178,8 +238,8 @@ export async function mountDaily(root: HTMLElement) {
         const option = button(text, 'daily-option');
         option.addEventListener('click', () => {
           option.dataset.picked = '';
-          list.children[round.answer].setAttribute('data-correct', '');
-          finishRound(index, choice === round.answer ? 2 : 0, card);
+          option.disabled = true;
+          if (answer({ solved: choice === round.answer, miss: 'Not that one.' })) list.children[round.answer].setAttribute('data-correct', '');
         });
         list.append(option);
       });
@@ -187,51 +247,68 @@ export async function mountDaily(root: HTMLElement) {
     }
 
     if (round.kind === 'order') {
-      const picked: string[] = [];
+      const slots: (string | null)[] = round.items.map(() => null);
+      const locked = new Set<number>();
       const pool = element('div', 'daily-options');
       const chosen = element('ol', 'daily-chosen');
       const lock = button('Lock in');
-      lock.disabled = true;
       const redraw = () => {
         pool.replaceChildren(
           ...round.shown.map((text) => {
             const option = button(text, 'daily-option');
-            option.disabled = picked.includes(text);
+            option.disabled = slots.includes(text);
             option.addEventListener('click', () => {
-              picked.push(text);
+              slots[slots.indexOf(null)] = text;
               redraw();
             });
             return option;
           }),
         );
         chosen.replaceChildren(
-          ...picked.map((text) => {
+          ...slots.map((text, position) => {
             const item = element('li');
+            if (!text) {
+              item.append(element('span', 'daily-slot'));
+              return item;
+            }
             const undo = button(text, 'daily-option');
             undo.setAttribute('aria-label', `Remove ${text}`);
+            undo.disabled = locked.has(position);
+            if (undo.disabled) item.dataset.place = 'right';
             undo.addEventListener('click', () => {
-              picked.splice(picked.indexOf(text), 1);
+              slots[position] = null;
               redraw();
             });
             item.append(undo);
             return item;
           }),
         );
-        lock.disabled = picked.length < round.items.length;
+        lock.disabled = slots.includes(null);
       };
       lock.addEventListener('click', () => {
-        chosen.querySelectorAll('li').forEach((item, position) => {
-          item.dataset.place = picked[position] === round.items[position] ? 'right' : 'wrong';
+        slots.forEach((text, position) => {
+          if (text === round.items[position]) locked.add(position);
+          chosen.querySelectorAll('li')[position].dataset.place = locked.has(position) ? 'right' : 'wrong';
         });
-        finishRound(index, gradeOrder(round.items, picked), card, `Right order: ${round.items.join(' → ')}.`);
+        const done = answer({
+          solved: locked.size === slots.length,
+          close: locked.size >= 2,
+          miss: `${locked.size} of ${slots.length} in the right place.`,
+          detail: `Right order: ${round.items.join(' → ')}.`,
+        });
+        if (done) return;
+        slots.forEach((_, position) => {
+          if (!locked.has(position)) slots[position] = null;
+        });
+        redraw();
       });
       redraw();
-      body.append(element('p', 'daily-hint', 'Tap the steps in order. Tap a chosen step to take it back.'), pool, chosen, lock);
+      body.append(element('p', 'daily-hint', 'Tap the items from first to last. Tap a placed one to take it back.'), pool, chosen, lock);
     }
 
     if (round.kind === 'tune') {
       const U = await loadKit();
-      const state: { speed: number; launched?: number } = { speed: round.reference };
+      const state: TuneState = { shots: [], launched: 0 };
       const canvas = element('canvas', 'daily-tune-view');
       const draw = tuneScene(U, round, state);
       let clock = 0;
@@ -242,20 +319,27 @@ export async function mountDaily(root: HTMLElement) {
       stopScenes.push(view.stop);
       const controls = element('div', 'daily-tune');
       const slider = element('input');
-      Object.assign(slider, { type: 'range', min: '100', max: '650', step: '5', value: String(round.reference) });
+      Object.assign(slider, { type: 'range', min: '100', max: String(round.fastest), step: '5', value: String(round.reference) });
       slider.setAttribute('aria-label', 'Speed in pixels per second');
       const output = element('output', 'daily-speed', `${round.reference} px/s`);
-      slider.addEventListener('input', () => {
-        state.speed = Number(slider.value);
-        output.textContent = `${slider.value} px/s`;
-      });
-      const lock = button('Lock in');
-      lock.addEventListener('click', () => {
+      slider.addEventListener('input', () => (output.textContent = `${slider.value} px/s`));
+      const launch = button('Launch');
+      launch.addEventListener('click', () => {
+        const speed = Number(slider.value);
+        state.shots.push(speed);
         state.launched = clock;
-        const distance = Math.round(tuneDistance(round, state.speed));
-        finishRound(index, gradeTune(round, state.speed), card, `${round.noun}: ${distance} px. The target was ${round.target} px.`);
+        slider.disabled = launch.disabled = true;
+        setTimeout(() => {
+          const distance = Math.round(tuneDistance(round, speed));
+          const done = answer({
+            ...checkTune(round, speed),
+            miss: `${speed} px/s gives ${distance} px, ${Math.abs(distance - round.target)} px too ${distance < round.target ? 'little' : 'much'}.`,
+            detail: `${round.noun}: ${distance} px. The target was ${round.target} px.`,
+          });
+          if (!done) slider.disabled = launch.disabled = false;
+        }, tuneSeconds(round, speed) * 1000);
       });
-      controls.append(slider, output, lock);
+      controls.append(slider, output, launch);
       body.append(canvas, controls);
     }
   };
@@ -270,7 +354,7 @@ export async function mountDaily(root: HTMLElement) {
     const { played, current, best } = streaks(saved, day);
 
     const card = element('article', 'daily-round daily-summary');
-    card.append(element('p', 'daily-step', `Day #${day} is done`));
+    card.append(element('p', 'daily-step', record === today ? `Day #${day} is done` : 'Practice run'));
     card.append(element('h2', 'daily-score', `${score}/10`));
     card.append(element('p', 'daily-squares', squares));
     const shareButton = button('Share your result');
@@ -287,7 +371,8 @@ export async function mountDaily(root: HTMLElement) {
         status.textContent = share;
       }
     });
-    card.append(shareButton, status);
+    if (record === today) card.append(shareButton, status);
+    else card.append(element('p', 'daily-hint', 'Only your first score of the day counts.'));
 
     const stats = element('dl', 'daily-stats');
     for (const [name, value] of [['Played', played], ['Streak', current], ['Best streak', best]] as const) {
@@ -308,17 +393,19 @@ export async function mountDaily(root: HTMLElement) {
     const timer = setInterval(() => (next.isConnected ? tick() : clearInterval(timer)), 1000);
     card.append(next);
 
-    const topics = rounds.filter((round, index) => round.lesson && rounds.findIndex((other) => other.lesson?.slug === round.lesson!.slug) === index);
-    const links = topics.map(lessonLink).filter((link): link is HTMLAnchorElement => link != null);
-    if (links.length) {
-      const list = element('ul', 'daily-links');
-      links.forEach((link) => {
-        const item = element('li');
-        item.append(link);
-        list.append(item);
-      });
-      card.append(element('p', 'daily-hint', "Read up on today's topics"), list);
-    }
+    const recap = element('ul', 'daily-recap');
+    rounds.forEach((round, index) => {
+      const item = element('li', undefined, `${SQUARES[grades[index]]} ${round.title}`);
+      const link = lessonLink(round);
+      if (link) item.append(link);
+      recap.append(item);
+    });
+    const again = button('Play it again for practice', 'daily-again');
+    again.addEventListener('click', () => {
+      record = { grades: [] };
+      showRound(0);
+    });
+    card.append(recap, again);
     stage.replaceChildren(card);
   };
 
