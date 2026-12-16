@@ -36,4 +36,4 @@ Pixel cost is paid for two eyes at high resolution (panels of 2064×2208 per eye
 - [An Image Synthesizer](https://doi.org/10.1145/325165.325247) (Ken Perlin, 1985). Introduced per-pixel procedural shading languages and noise as an artistic primitive.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 3 The Graphics Processing Unit, Ch. 5 Shading Basics). How fragments are generated, quad shading and derivatives, and why branches and texture reads cost what they do.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/fragment-shader
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/fragment-shader

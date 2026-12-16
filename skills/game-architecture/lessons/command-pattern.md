@@ -34,4 +34,4 @@ VR input is continuous (6DoF hand poses every frame), so commands work best for 
 - [UndoRedo](https://docs.godotengine.org/en/stable/classes/class_undoredo.html) (Godot Engine contributors, 2024). A ready-made action-based undo/redo stack with do/undo methods and properties.
 - [Undo](https://docs.unity3d.com/ScriptReference/Undo.html) (Unity Technologies, 2024). Editor undo by recording object state before changes, the store-the-old-value approach.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/command-pattern
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/command-pattern

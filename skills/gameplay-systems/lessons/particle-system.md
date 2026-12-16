@@ -35,4 +35,4 @@ Particles are flat quads; stereo makes that obvious when they are close. Use sof
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §13.8 Particle Systems). Sorting, soft particles, lighting particles, GPU simulation.
 - [Niagara Data Channels for Projectile Impacts](https://tomlooman.com/unreal-engine-niagara-data-channels/) (Tom Looman, 2026). Uses Niagara Data Channels so one or a few Niagara components render thousands of burst effects (impacts, decals) instead of one component per effect. Code from Project Orion.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/particle-system
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/particle-system

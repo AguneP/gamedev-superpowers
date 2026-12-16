@@ -39,4 +39,4 @@ A shader hitch in VR is a dropped frame that reprojection has to cover, and a lo
 - [Ubershaders: A Ridiculous Solution to an Impossible Problem](https://dolphin-emu.org/blog/2017/07/30/ubershaders/) (Dolphin Emulator team, 2017). Clear explanation of the problem and of the ubershader alternative: run one generic shader while the specialized pipeline compiles in the background.
 - [Managing Graphics Pipeline State in Direct3D 12](https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12) (Microsoft, 2026). The API-level definition of a pipeline state object and why switching to a new one is not free.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/shader-compilation-hitches
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/shader-compilation-hitches

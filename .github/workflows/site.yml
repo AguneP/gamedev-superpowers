@@ -35,20 +35,13 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
-      - uses: actions/upload-pages-artifact@v5
+      - name: Publish to gamedev-superpowers.github.io
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: web/dist
-
-  deploy:
-    if: github.event_name != 'pull_request' && !github.event.repository.private
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          deploy_key: ${{ secrets.SITE_DEPLOY_KEY }}
+          external_repository: gamedev-superpowers/gamedev-superpowers.github.io
+          publish_branch: main
+          publish_dir: web/dist
+          force_orphan: true
+          full_commit_message: Build ${{ github.sha }}

@@ -48,4 +48,4 @@ The local head and hands are never predicted or corrected by the server; they al
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Ch. 8 Improved Latency Handling: Client Side Prediction; Server Side Rewind). Predicting the local player, reconciling with the server, and rewinding to judge hits.
 - [8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'](https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback) (Michael Stallone (NetherRealm Studios), 2018). Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/client-prediction
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/client-prediction

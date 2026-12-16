@@ -32,4 +32,4 @@ Walkable-slope rules matter for artificial locomotion and teleport targets: vali
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §3.6 Planes, §5.1 Closest-point computations). Using plane normals for side tests, distances and response.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §3.2 Normal Vectors). Why normals must be transformed by the inverse transpose, shown properly.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/normals
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/normals

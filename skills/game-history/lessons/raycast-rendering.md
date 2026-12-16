@@ -29,4 +29,4 @@ Column raycasting cannot look up or down correctly, so it breaks in a headset. V
 - [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, The software chapter, on the renderer). How id Software made raycasting fast on a 386 with fixed-point math.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Chapter 3, Moving from Raycasting to BSP). Explains exactly which limits of 2D grid raycasting led id Software to invent DOOM's sector/BSP renderer.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/raycast-rendering
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/raycast-rendering

@@ -38,4 +38,4 @@ Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a cl
 - [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf) (Jeff Orkin, 2006). Shows where a small FSM stops scaling and planning (GOAP) takes over; good for deciding what NOT to put in an FSM.
 - [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp) (Valve, 1999). Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/state-machine
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/state-machine

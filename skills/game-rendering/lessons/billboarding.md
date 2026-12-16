@@ -35,4 +35,4 @@ Face the camera POSITION (look-at), not the camera rotation, or labels roll when
 - [Billboard Renderer component](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity, 2024). Engine-side billboarding used for SpeedTree-style distant trees.
 - [DOOM source: r_things.c — sprite rotations](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c) (id Software, 1997). Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/billboarding
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/billboarding

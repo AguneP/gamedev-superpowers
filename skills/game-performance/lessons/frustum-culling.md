@@ -34,4 +34,4 @@ Cull against the union of both eye frusta (engines do this in single-pass stereo
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §9.3 Bounding Volumes; §9.4 Frustum Culling). Sphere and box visibility tests against the view frustum.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 65 3-D Clipping and Other Thoughts). Clipping polygons to the view frustum planes.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/frustum-culling
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/frustum-culling

@@ -34,4 +34,4 @@ Flow fields fit VR well because they keep the AI cost per frame low and steady, 
 - [Basic Flow Fields](https://howtorts.github.io/2014/01/04/basic-flow-fields.html) (How to RTS, 2014). A step-by-step Dijkstra grid, flow vectors and steering that combines with flocking, with runnable code.
 - [Flow Field Pathfinding](https://leifnode.com/2013/12/flow-field-pathfinding/) (Leif Erkenbrach, 2013). Implements Emerson's cost, integration and flow pipeline and shows the integration field step by step.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/flow-fields
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/flow-fields

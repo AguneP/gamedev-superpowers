@@ -36,4 +36,4 @@ Lockstep's input delay is felt more in VR, but head and hand tracking should nev
 - [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/) (Glenn Fiedler, 2010). Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point.
 - [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (GroundStorm Studios, 2019). Rollback on top of a deterministic simulation: predict remote inputs, run ahead, and re-simulate when the real inputs arrive.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/deterministic-lockstep
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/deterministic-lockstep

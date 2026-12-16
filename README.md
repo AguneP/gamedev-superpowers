@@ -4,7 +4,7 @@
 
 Use it two ways:
 
-- **Learn it yourself** on the [website](https://gamedev-superpowers.github.io/gamedev-superpowers/): a course in 20 chapters, a symptom finder and 50 case studies from shipped games.
+- **Learn it yourself** on the [website](https://gamedev-superpowers.github.io/): a course in 20 chapters, a symptom finder and 50 case studies from shipped games.
 - **Give it to your coding agent** as a plugin with 20 skills. The agent opens the lesson that matches the task. There are no hooks and no required steps.
 
 ## Install the plugin

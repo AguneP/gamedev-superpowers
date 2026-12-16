@@ -35,4 +35,4 @@ Interactables are a good fit for composition on every headset: a Grabbable, a Us
 - [Components in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine) (Epic Games, 2024). ActorComponent, SceneComponent and PrimitiveComponent and how Actors are assembled from them.
 - [Scene organization](https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html) (Godot Engine contributors, 2024). Godot's guidance on composing scenes from child nodes and keeping them loosely coupled.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/component-composition
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/component-composition

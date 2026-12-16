@@ -48,4 +48,4 @@ Teleport locomotion can use the same NavMesh to validate targets, so players can
 - [Online Graph Pruning for Pathfinding on Grid Maps (Jump Point Search)](https://ojs.aaai.org/index.php/AAAI/article/view/7994) (Daniel Harabor, Alban Grastien, 2011). An order of magnitude faster than A* on uniform-cost grids, with no preprocessing.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 17 Pathfinding Architecture Optimizations). Practical speedups for A* in shipped games.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/pathfinding
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/pathfinding

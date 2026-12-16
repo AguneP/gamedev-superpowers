@@ -36,4 +36,4 @@ VR text is viewed at changing distances and angles, with the headset's lenses ma
 - [About SDF fonts](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsSDF.html) (Unity Technologies, 2024). How TextMesh Pro font assets store contour distance as grayscale gradients so text stays crisp when scaled and supports outlines and shadows.
 - [Mesh Distance Fields in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine) (Epic Games, 2025). Baked per-mesh distance fields used for dynamic soft shadows and ambient occlusion by tracing against distance instead of triangles.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/signed-distance-fields
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/signed-distance-fields

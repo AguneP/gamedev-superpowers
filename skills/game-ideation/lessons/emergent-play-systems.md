@@ -37,4 +37,4 @@ Players in VR instinctively try touching, burning, throwing and stacking every o
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, Chapter 4, Systems and Emergence). How interlocking traps, shopkeepers and destructible terrain produce unscripted stories every run.
 - [Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being](https://doi.org/10.1037/0003-066x.55.1.68) (Richard M. Ryan, Edward L. Deci, 2000, Autonomy and competence). Psychological grounding for why player-invented solutions create deeper motivation than linear triggers.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/emergent-play-systems
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/emergent-play-systems

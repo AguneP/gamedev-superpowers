@@ -35,4 +35,4 @@ Temporal denoisers are dangerous in VR: head motion causes constant disocclusion
 - [Q2VKPT](http://brechpunkt.de/q2vkpt/) (Christoph Schied, 2019). A fully path-traced Quake II using A-SVGF-style denoising; the code base that became Quake II RTX. Good for seeing a full denoiser in a real game.
 - [Q2RTX](https://github.com/NVIDIA/Q2RTX) (NVIDIA, 2019). NVIDIA's Quake II RTX source: path tracing plus denoising in a complete, playable game.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/denoising
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/denoising

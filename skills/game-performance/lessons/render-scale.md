@@ -40,4 +40,4 @@ VR adjusts the eye-buffer scale (Meta's Dynamic Resolution, PSVR2 resolution sca
 - [Dynamic Resolution (Unity)](https://developers.meta.com/horizon/documentation/unity/dynamic-resolution-unity/) (Meta, 2024). Quest dynamic resolution: min/max scale, how it reacts to dropped frames, and why to disable it while profiling.
 - [Determine Optimal Scalability Settings for Players Hardware](https://tomlooman.com/unreal-engine-optimal-graphics-settings/) (Tom Looman, 2020). How Unreal's built-in hardware benchmark (`SynthBenchmark`, `scalability auto`, `UGameUserSettings::RunHardwareBenchmark`) scores CPU and GPU against a reference of 100 and picks scalability levels, including resolution quality, on first launch.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/render-scale
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/render-scale

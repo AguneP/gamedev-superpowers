@@ -41,4 +41,4 @@ Pick LODs by per-eye screen size, and use dithered cross-fade: popping is much m
 - [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 2 Terrain Rendering Using GPU-Based Geometry Clipmaps). Nested rings of terrain detail around the camera, updated incrementally, as used for large height-map terrain.
 - [Introduction to Turing Mesh Shaders](https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/) (Christoph Kubisch (NVIDIA), 2018). Meshlets and task/mesh shaders: per-cluster culling and LOD selection on the GPU, the model Nanite-style renderers build on.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/level-of-detail
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/level-of-detail

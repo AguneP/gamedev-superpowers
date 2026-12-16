@@ -39,4 +39,4 @@ VR builds often need per-platform tuning: lower particle counts or draw distance
 - [Resources](https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html) (Godot Engine contributors, 2024). Custom Resource classes as typed, saveable data containers.
 - [Unite Austin 2017 - Game Architecture with Scriptable Objects](https://www.youtube.com/watch?v=raQ3iHhE_Kk) (Ryan Hipple (Unity), 2017). Designer-editable variables and data assets in a shipped Unity project.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/data-driven-design
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/data-driven-design

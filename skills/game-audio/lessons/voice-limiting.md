@@ -40,4 +40,4 @@ Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so se
 - [How Distance Has Shaped the Sound of Our Games](https://gdcvault.com/play/1027544/How-Distance-Has-Shaped-the) (Matthew Florianz (Frontier Developments), 2021). Managing huge numbers of emitters in management games like Planet Zoo, where thousands of things could make sound at once.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Virtual Voices & Priority Stealing). How real audio engines rank, virtualise and steal voices cleanly under heavy combat.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/voice-limiting
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/voice-limiting

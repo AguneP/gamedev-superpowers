@@ -29,4 +29,4 @@ The head drives the camera in VR, so a deadzone does not apply to it. It is stil
 - [Math for Game Programmers: Juicing Your Cameras With Math](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing) (Squirrel Eiserloh, 2016). Smoothing, framing and multi-target cameras that build on a deadzone.
 - [Real-Time Cameras](https://www.sciencedirect.com/book/9780123116345/real-time-cameras) (Mark Haigh-Hutchinson, 2009). The only full book on game cameras (3D and 2D): dead zones, damping, collision, look-at.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/camera-deadzone
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/camera-deadzone

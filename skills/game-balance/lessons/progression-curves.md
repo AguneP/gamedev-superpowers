@@ -39,4 +39,4 @@ Physical effort makes play sessions shorter and more variable in VR, on Quest/st
 - [Experience](https://bulbapedia.bulbagarden.net/wiki/Experience) (Bulbapedia contributors, 2024). A documented real example of several published XP-curve families (fast, medium, slow, erratic) in one long-running series.
 - [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 8, Progression Curves & Power Scaling). Compares linear, polynomial and exponential cost-vs-income formulas with worked tables.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/progression-curves
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/progression-curves

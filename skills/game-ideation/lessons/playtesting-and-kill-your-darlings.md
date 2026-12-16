@@ -35,4 +35,4 @@ Record the mirrored desktop feed plus microphone audio so you capture exactly wh
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 27, Playtesting (The Lens of Playtesting)). Why you never defend your game during a test and how to diagnose the root cause behind player feedback.
 - [The Curse of Knowledge in Economic Settings: An Experimental Analysis](https://doi.org/10.1086/261651) (Colin Camerer, George Loewenstein, Martin Weber, 1989, Main findings). Empirical demonstration of why creators cannot accurately simulate a first-time player's confusion.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/playtesting-and-kill-your-darlings
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/playtesting-and-kill-your-darlings

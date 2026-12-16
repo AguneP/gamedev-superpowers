@@ -31,4 +31,4 @@ Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/1
 - [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/) (Glenn Fiedler, 2004). Explains why variable dt is fine for rendering and simple motion but not for physics, and leads into the fixed timestep.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapter 'The Game Loop and Real-Time Simulation' (measuring and clamping time)). How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/delta-time
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/delta-time

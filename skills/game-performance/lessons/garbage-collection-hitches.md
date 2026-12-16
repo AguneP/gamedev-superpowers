@@ -33,4 +33,4 @@ A 5-10 ms GC pause misses one or more VR frames. Defer full collections to loadi
 - [Garbage collection modes](https://docs.unity3d.com/Manual/performance-incremental-garbage-collection.html) (Unity, 2026). Incremental versus non-incremental GC in Unity and how to control collection timing.
 - [Optimizing your code for managed memory](https://docs.unity3d.com/Manual/performance-garbage-collection-best-practices.html) (Unity, 2026). Concrete ways to stop allocating every frame: caching, pooling, avoiding boxing and closures.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/garbage-collection-hitches
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/garbage-collection-hitches

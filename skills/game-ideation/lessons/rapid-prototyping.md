@@ -38,4 +38,4 @@ Graybox directly inside the headset from day one — flat-screen scale, reach an
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, Chapters 1–3, Prototyping & Core Loop). Derek Yu's candid account of iterating Spelunky from ugly rough builds to a timeless loop.
 - [The psychology of sunk cost](https://doi.org/10.1016/0749-5978(85)90049-4) (Hal R. Arkes, Catherine Blumer, 1985, Experiments 1–3). Explains the cognitive bias that makes polished assets emotionally impossible to discard.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/rapid-prototyping
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/rapid-prototyping

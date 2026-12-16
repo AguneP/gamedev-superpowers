@@ -31,4 +31,4 @@ Stepping out of the headset for short breaks prevents both visual fatigue and de
 - [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapter 6, Conceptualization). Structured divergent brainstorming, mind-mapping and selection workflows for game teams.
 - [Designing Games: A Guide to Engineering Experiences](https://tynansylvester.com/book/) (Tynan Sylvester, 2013, Chapter 14, Motivation and Creative Stamina). Managing creative energy, avoiding burnout and letting tough design problems simmer.
 
-Interactive demo: https://gamedev-superpowers.github.io/gamedev-superpowers/handbook/#/c/divergence-and-incubation
+Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/divergence-and-incubation
