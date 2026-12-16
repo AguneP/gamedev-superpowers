@@ -1,0 +1,28 @@
+# Late, lost or ignored input
+
+**Check first:** Is the press lost or only late? A lost press needs a timing window. A late one needs you to find where the delay enters: display, animation, update order or network.
+
+Each area below can cause this. Match the closest description, then read that lesson.
+
+## Game design
+
+- players press buttons twice; rhythm inputs feel off on TVs; online shooting feels unresponsive: [Feedback latency](../../game-design/lessons/feedback-latency.md)
+
+## Game feel
+
+- turning around is sluggish: [Acceleration and friction](../../game-feel/lessons/acceleration-and-friction.md)
+- players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten: [Coyote time](../../game-feel/lessons/coyote-time.md)
+- inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering: [Input buffering](../../game-feel/lessons/input-buffering.md)
+
+## Gameplay systems
+
+- multiplayer abilities desync or feel laggy because prediction was added per ability: [Ability systems: tags, costs, cooldowns](../../gameplay-systems/lessons/gameplay-ability-system.md)
+
+## Architecture
+
+- a weapon visibly lags one frame behind the hand: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
+
+## Multiplayer
+
+- your own character responds a ping-length after you press a key; movement feels fine on LAN but terrible at 100 ms: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
+- input feels delayed by a fixed amount even on a LAN: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)

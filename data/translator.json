@@ -1,6 +1,6 @@
 {
   "name": "gamedev-translator",
-  "use": "Use first for any game development request, before designing or changing anything, when it is vague (\"make it feel better\", \"it lags\", \"combat is boring\", \"make a platformer\") or pairs a problem with a fix the user chose (\"it's slow, convert it to ECS\", \"it freezes, add pooling\"). Translates the request into a likely cause and points to the lesson that covers it.",
+  "use": "Start here for any game problem or request, even a question. Finds the cause behind \"it lags\", \"it jitters\", \"it feels bad\" or \"make a platformer\" and opens the right lesson. Also use when the user already chose a fix (\"it's slow, convert it to ECS\") or a first fix did not work (\"still jitters, what else?\").",
   "phrases": [
     {
       "says": "It lags, stutters or is not smooth",

@@ -1,0 +1,33 @@
+# Players quit, get bored or get lost
+
+**Check first:** Find where they stop, then watch someone play that part without helping. Lost, overwhelmed, bored and cheated players all quit, but for different reasons.
+
+Each area below can cause this. Match the closest description, then read that lesson.
+
+## Creative craft & ideation
+
+- Weeks of art spent on a dull core loop: [Rapid graybox prototyping](../../game-ideation/lessons/rapid-prototyping.md)
+- Game feels like a generic clone: [Combinatorial ideation & remixes](../../game-ideation/lessons/combinatorial-ideation.md)
+- Players complain props feel decorative: [Systemic toys & emergence](../../game-ideation/lessons/emergent-play-systems.md)
+- Testers get stuck in a room that seemed obvious: [Playtesting & killing your darlings](../../game-ideation/lessons/playtesting-and-kill-your-darlings.md)
+
+## Game design
+
+- players forget a mechanic two levels later; players skip tutorial text; playtesters solve a puzzle by accident and cannot repeat it: [Teaching through level design](../../game-design/lessons/teaching-through-level-design.md)
+- players mash dodge constantly instead of reacting: [Telegraphing attacks](../../game-design/lessons/telegraphing.md)
+- new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat; playtesters ask what to do after a long tutorial: [Hick's law and choices](../../game-design/lessons/hicks-law-choice.md)
+- new players quit in the first level; experienced players are bored for hours: [Flow and difficulty curves](../../game-design/lessons/flow-and-difficulty.md)
+- players always pick the safe option; the optional challenge room is never entered; one strategy dominates every run; players quit after one big loss; players feel cheated by near misses: [Risk and reward](../../game-design/lessons/risk-reward.md)
+- players stop after getting the rare item and never return: [Reward schedules and drops](../../game-design/lessons/reward-schedules.md)
+
+## Systems design
+
+- players quit at a specific level where time per level suddenly jumps; players grind old content because it gives better XP per minute: [Progression curves](../../game-balance/lessons/progression-curves.md)
+- rewards stop motivating because the currency is worthless; players hoard consumables instead of using them: [Economy sinks and faucets](../../game-balance/lessons/economy-sinks-and-faucets.md)
+- players farm the same boss for hours with no reward: [Loot tables and pity systems](../../game-balance/lessons/loot-tables-and-pity.md)
+- one stat dominates every build: [Damage formulas and armor](../../game-balance/lessons/damage-formulas.md)
+- each balance patch introduces a new dominant option: [Balancing with spreadsheets and simulation](../../game-balance/lessons/balancing-with-simulation.md)
+
+## Visual foundations
+
+- Players miss the objective: [Value grouping](../../game-art-foundations/lessons/value-grouping.md)

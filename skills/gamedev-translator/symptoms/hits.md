@@ -1,0 +1,33 @@
+# Hits and damage feel wrong or unfair
+
+**Check first:** Draw the hitboxes and slow the game down. If the overlap is wrong, fix the shapes, the timing or the network view. If it is right, the player lacked a warning or the numbers are off.
+
+Each area below can cause this. Match the closest description, then read that lesson.
+
+## Game design
+
+- tutorial completion is high but later deaths cluster on that mechanic: [Teaching through level design](../../game-design/lessons/teaching-through-level-design.md)
+- players say they got hit by nothing; deaths cluster on one enemy type; hard mode feels unfair rather than hard; players cannot tell which enemy is about to attack: [Telegraphing attacks](../../game-design/lessons/telegraphing.md)
+
+## Game feel
+
+- hits feel weightless; players can't tell whether an attack connected: [Hit stop](../../game-feel/lessons/hit-stop.md)
+- player dies instantly from overlapping hits; damage ticks every frame while touching an enemy: [Invincibility frames](../../game-feel/lessons/invincibility-frames.md)
+
+## Systems design
+
+- a crit or stun lands three times in a row and the fight feels unfair: [Loot tables and pity systems](../../game-balance/lessons/loot-tables-and-pity.md)
+- some enemies take 0 damage from fast weapons: [Damage formulas and armor](../../game-balance/lessons/damage-formulas.md)
+- one build hits damage numbers far beyond anything else because multipliers chain: [Stat systems and modifiers](../../game-balance/lessons/stat-modifiers.md)
+- the spreadsheet and the game disagree on a weapon's damage: [Balancing with spreadsheets and simulation](../../game-balance/lessons/balancing-with-simulation.md)
+
+## Collisions & queries
+
+- attacks hit during wind-up or recovery; one swing hits the same enemy many times; hits register on sprite overlap that looks wrong: [Hitbox and hurtbox](../../game-collision/lessons/hitbox-hurtbox.md)
+- hitscan hits the shooter: [Raycasting](../../game-collision/lessons/raycasting.md)
+
+## Multiplayer
+
+- remote players move smoothly but are hard to hit: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
+- you shot right at someone but the hit did not count: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
+- players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt: [Lag compensation (server rewind)](../../game-networking/lessons/lag-compensation.md)

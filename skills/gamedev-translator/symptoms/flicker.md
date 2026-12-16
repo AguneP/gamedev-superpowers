@@ -1,0 +1,40 @@
+# Flicker, shimmer and noise
+
+**Check first:** Stop the camera. If it goes away, the cause is sampling: edges, textures or shadows. If it stays, look for overlapping surfaces or noisy lighting.
+
+Each area below can cause this. Match the closest description, then read that lesson.
+
+## Origins of video games
+
+- Screen tearing: [Racing the beam (1977)](../../game-history/lessons/racing-the-beam.md)
+- Sprites flicker when many share a row: [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md)
+
+## 2D game art
+
+- Pixel art shimmers: [Integer pixel scaling](../../game-art-2d/lessons/pixel-scaling.md)
+
+## 3D graphics
+
+- two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera: [Z-fighting](../../game-rendering/lessons/z-fighting.md)
+- jagged, crawling edges when the camera moves; thin wires and fences flicker; foliage shimmers: [Anti-aliasing](../../game-rendering/lessons/anti-aliasing.md)
+- stripes or moiré on lit surfaces (shadow acne); shadow edges shimmer when the camera turns: [Shadow maps](../../game-rendering/lessons/shadow-maps.md)
+
+## Textures & materials
+
+- distant textures sparkle or shimmer; moire patterns on fences or tiles: [Mipmaps](../../game-textures/lessons/mipmaps.md)
+- shimmering text edges on world-space UI as it moves: [Signed distance fields](../../game-textures/lessons/signed-distance-fields.md)
+
+## Lighting & ray tracing
+
+- ray-traced shadows look noisy or speckled; acne or dark speckles on surfaces with RT shadows: [Real-time ray tracing](../../game-lighting/lessons/ray-tracing.md)
+- image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; scenes with many lights are much noisier than scenes with one: [Path tracing](../../game-lighting/lessons/path-tracing.md)
+- noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
+
+## Performance
+
+- LODs flicker at a threshold distance: [Level of detail](../../game-performance/lessons/level-of-detail.md)
+- a flash or black frame when walking through a portal; distant geometry seen through a portal flickers: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
+
+## VR
+
+- blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)

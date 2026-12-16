@@ -1,6 +1,7 @@
 """Generate skills/ from the built handbook data.
 Usage: python tools/build.py && python tools/build_skills.py"""
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -83,13 +84,47 @@ If nothing below fits, the cause may be in another area. [{translator}](../{tran
 """
 
 
-def translator_page(translator, link):
+def match_symptoms(family, lessons):
+    """Group the symptoms that belong to a family by lesson, in course order."""
+    wanted = re.compile(rf"\b(?:{'|'.join(family['match'])})", re.IGNORECASE)
+    unused = set(family["skip"])
+    found = {}
+    for lesson in lessons:
+        for symptom in lesson["symptoms"]:
+            if not wanted.search(symptom):
+                continue
+            skips = {skip for skip in family["skip"] if re.search(skip, symptom, re.IGNORECASE)}
+            unused -= skips
+            if not skips:
+                found.setdefault(lesson["slug"], []).append(symptom)
+    assert not unused, f"data/symptoms.json: {family['slug']} skips nothing with {sorted(unused)}"
+    return found
+
+
+def symptom_page(family, areas):
+    parts = [
+        f"# {family['name']}",
+        f"**Check first:** {family['check']}",
+        "Each area below can cause this. Match the closest description, then read that lesson.",
+    ]
+    for title, skill, rows in areas:
+        parts += [
+            f"## {title}",
+            "\n".join(f"- {'; '.join(symptoms)}: [{name}](../../{skill}/lessons/{slug}.md)" for slug, name, symptoms in rows),
+        ]
+    return "\n\n".join(parts) + "\n"
+
+
+def translator_page(translator, families, link):
     links = lambda slugs: ", ".join(link(slug) for slug in slugs)
     phrases = "\n\n".join(
         f"### {phrase['says']}\n\n" + "\n".join(f"- {check}: {links(slugs)}" for check, slugs in phrase["checks"])
         for phrase in translator["phrases"]
     )
     goals = "\n".join(f"| {goal} | {links(slugs)} |" for goal, slugs in translator["goals"])
+    symptoms = "\n".join(
+        f"- [{family['name']}](symptoms/{family['slug']}.md): {len(areas)} areas" for family, areas in families
+    )
     examples = "\n".join(f"| \"{said}\" | {meaning} | {links(slugs)} |" for said, meaning, slugs in translator["examples"])
     return f"""---
 name: {translator['name']}
@@ -117,6 +152,12 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 `game-feel/coyote-time` means the file `../game-feel/lessons/coyote-time.md`, relative to this one.
 
 {phrases}
+
+## Trace a symptom across areas
+
+The same symptom can come from very different systems. If the checks above do not settle it, or the first fix did not work, open the page for the symptom. It lists every area that can cause it and the first thing to check.
+
+{symptoms}
 
 ## What they want to build
 
@@ -164,6 +205,17 @@ def main():
     def link(slug):
         return f"`{skills[by_slug[slug]['category_id']]['name']}/{slug}`"
 
+    families = []
+    for family in json.loads((ROOT / "data/symptoms.json").read_text(encoding="utf-8")):
+        found = match_symptoms(family, data["concepts"])
+        areas = [
+            (data["chapters"][chapter][0], skill["name"], rows)
+            for chapter, skill in skills.items()
+            if (rows := [(slug, by_slug[slug]["name"], found[slug]) for slug in found if by_slug[slug]["category_id"] == chapter])
+        ]
+        assert len(areas) > 1, f"data/symptoms.json: {family['slug']} needs symptoms from at least two areas"
+        families.append((family, areas))
+
     output = ROOT / "skills"
     index = []
     shutil.rmtree(output, ignore_errors=True)
@@ -179,10 +231,12 @@ def main():
         index.append((title, skill["name"], lessons))
 
     folder = output / translator["name"]
-    folder.mkdir()
-    write(folder / "SKILL.md", translator_page(translator, link))
+    (folder / "symptoms").mkdir(parents=True)
+    write(folder / "SKILL.md", translator_page(translator, families, link))
+    for family, areas in families:
+        write(folder / "symptoms" / f"{family['slug']}.md", symptom_page(family, areas))
     write(folder / "lessons.md", index_page(index))
-    print(f"{len(skills)} skills, 1 translator, {len(data['concepts'])} lessons")
+    print(f"{len(skills)} skills, 1 translator, {len(families)} symptom pages, {len(data['concepts'])} lessons")
 
 
 if __name__ == "__main__":

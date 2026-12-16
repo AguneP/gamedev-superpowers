@@ -40,6 +40,8 @@ A clear request opens the skill for its area. A vague one, or one that pairs a p
 | "it lags when the boss spawns" | One freeze, or slow all the time? | Shader compilation hitches, async loading |
 | "it's slow, convert it to ECS" | Does the project need ECS, or is one loop expensive? | ECS, profiling |
 
+When a symptom can come from several areas, the translator has a page for it. "Jitter", for example, can start in the camera, the physics step, the network or the VR headset. The page lists each one with its lesson and says what to check first.
+
 The translator is a map, not a process. It works in any language and leaves plain code edits alone.
 
 ## Repository

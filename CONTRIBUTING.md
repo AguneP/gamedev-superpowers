@@ -36,6 +36,7 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/public/handboo
 | `data/refs/*.json` | Per lesson: `symptoms`, `refs` (sources), `engines` (Unity, Unreal and Godot notes) and `vr` |
 | `data/questions.json` | One quiz question per lesson, with three answers and a `why` |
 | `data/translator.json` | The phrases, goals and examples that `gamedev-translator` uses to pick a lesson |
+| `data/symptoms.json` | The symptom pages of `gamedev-translator`. `match` and `skip` are patterns that pick lesson symptoms, and `check` says what to look at first |
 | `data/cases.json` | Case studies from shipped games, linked to lessons |
 | `data/library.json` | Books that lessons cite |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
@@ -64,7 +65,7 @@ cd web && npm ci && npm run check && npm run build
 python tools/smoke.py             # when you change a demo; needs Edge, Chrome or Chromium
 ```
 
-If you change `data/translator.json`, `data/skills.json` or the skill templates, run the evals too. They need Claude Code and use your own account, and they run each case with and without the plugin:
+If you change `data/translator.json`, `data/symptoms.json`, `data/skills.json` or the skill templates, run the evals too. They need Claude Code and use your own account, and they run each case with and without the plugin:
 
 ```
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet

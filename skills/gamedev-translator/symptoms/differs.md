@@ -1,0 +1,55 @@
+# Results differ between runs, machines or players
+
+**Check first:** Change only the frame rate. If the result changes, the cause is time handling. If it does not, look for a random seed, the load order or floating point differences between platforms.
+
+Each area below can cause this. Match the closest description, then read that lesson.
+
+## Game feel
+
+- shake is not frame-rate independent: [Screen shake](../../game-feel/lessons/screen-shake.md)
+
+## Systems design
+
+- move speed slowly drifts after many buffs are applied and removed: [Stat systems and modifiers](../../game-balance/lessons/stat-modifiers.md)
+
+## 2D game art
+
+- animation speed changes with frame rate: [Sprite sheet animation](../../game-art-2d/lessons/sprite-sheet-animation.md)
+
+## Audio
+
+- layers drift out of sync with each other: [Adaptive music](../../game-audio/lessons/adaptive-music.md)
+
+## Game loop & time
+
+- game runs faster on faster machines; smoothing/follow speed changes with frame rate: [Delta time](../../game-loop/lessons/delta-time.md)
+- physics behaves differently at different frame rates; jumps reach different heights: [Fixed timestep](../../game-loop/lessons/fixed-timestep.md)
+
+## Collisions & queries
+
+- it only happens at low frame rates: [Tunneling](../../game-collision/lessons/tunneling.md)
+
+## Gameplay systems
+
+- multiplayer abilities desync or feel laggy because prediction was added per ability: [Ability systems: tags, costs, cooldowns](../../gameplay-systems/lessons/gameplay-ability-system.md)
+- the same seed gives a different world; generation differs between platforms: [Seeded noise](../../gameplay-systems/lessons/seeded-noise.md)
+- replays diverge only between platforms or compiler settings: [Fixed-point math](../../gameplay-systems/lessons/fixed-point-math.md)
+
+## Architecture
+
+- a sound or achievement fires twice, or not at all, depending on load order: [Event bus and observer](../../game-architecture/lessons/event-bus.md)
+- replays slowly diverge from what happened; network desyncs that cannot be reproduced locally: [Command pattern](../../game-architecture/lessons/command-pattern.md)
+- NullReferenceException on Instance because a scene loaded in a different order: [Service locator and dependency injection](../../game-architecture/lessons/service-locator-and-dependency-injection.md)
+- behavior differs between editor and build, or between runs: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
+
+## 3D graphics
+
+- accumulated rotations drift and skew: [Quaternions](../../game-rendering/lessons/quaternions.md)
+
+## Performance
+
+- numbers differ wildly between runs because vsync or editor overhead is still on: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
+
+## Multiplayer
+
+- players see different outcomes of the same battle; desyncs only between PC builds from different compilers or CPUs: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)

@@ -1,0 +1,67 @@
+# Low frame rate
+
+**Check first:** Measure before you change anything. Lower the resolution: if the frame rate rises, the GPU is the limit, otherwise the CPU is. Then find what the cost grows with.
+
+Each area below can cause this. Match the closest description, then read that lesson.
+
+## Audio
+
+- dozens of raycasts per sound every frame show up in the profiler: [Sound occlusion and obstruction](../../game-audio/lessons/sound-occlusion.md)
+- audio CPU spikes when many emitters are in range: [Voice limiting and priority](../../game-audio/lessons/voice-limiting.md)
+
+## Game loop & time
+
+- frame rate drops but you don't know why; CPU and GPU both look busy: [Frame budget](../../game-loop/lessons/frame-budget.md)
+- cost scales with agent count: [Time slicing](../../game-loop/lessons/time-slicing.md)
+
+## Collisions & queries
+
+- collision or proximity checks scale as N²; 'find enemies near me' is slow; frame time grows with object count: [Spatial partitioning](../../game-collision/lessons/spatial-partitioning.md)
+
+## Gameplay systems
+
+- spawning many particles spikes the CPU: [Particle system](../../gameplay-systems/lessons/particle-system.md)
+- Instantiate/Destroy shows in the profiler: [Object pooling](../../gameplay-systems/lessons/object-pooling.md)
+
+## AI & navigation
+
+- AI tick is expensive with many NPCs: [Behavior trees and utility AI](../../game-ai/lessons/behavior-trees.md)
+- paths are slow to compute: [A* pathfinding](../../game-ai/lessons/pathfinding.md)
+- pathfinding cost grows with unit count instead of with goal count: [Flow fields](../../game-ai/lessons/flow-fields.md)
+
+## Architecture
+
+- the profiler shows many small Update calls taking a large share of the frame: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
+- frame time grows linearly with unit count and the profiler shows cache misses in Update calls: [Entity Component System (ECS)](../../game-architecture/lessons/entity-component-system.md)
+- frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops: [Data-oriented design and ECS](../../game-architecture/lessons/data-oriented-design.md)
+
+## 3D graphics
+
+- GPU time dominated by pixel cost: [Fragment shader](../../game-rendering/lessons/fragment-shader.md)
+
+## Textures & materials
+
+- hundreds of draw calls for sprites or UI: [Texture atlas](../../game-textures/lessons/texture-atlas.md)
+- terrain uses too much memory or too many triangles in the distance: [Height maps](../../game-textures/lessons/height-maps.md)
+
+## Lighting & ray tracing
+
+- frame time jumps when a few more point lights are added; high GPU bandwidth even with simple materials: [Forward, deferred and clustered shading](../../game-lighting/lessons/lighting-models.md)
+- GPU frame time spikes when many skinned characters appear; frame time scales with how many rough reflective surfaces are on screen; foliage makes ray tracing much slower: [Real-time ray tracing](../../game-lighting/lessons/ray-tracing.md)
+
+## Performance
+
+- frame drops but nobody can say which system causes them; the profiler shows one large Tick or Update block with nothing named inside: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
+- render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props; SetPass calls high in Unity stats: [Draw calls](../../game-performance/lessons/draw-calls.md)
+- GPU-bound when smoke or particles fill the screen; frame drops when close to transparent effects; fill rate bound on high resolutions: [Overdraw](../../game-performance/lessons/overdraw.md)
+- culling cost itself is high: [Frustum culling](../../game-performance/lessons/frustum-culling.md)
+- too many triangles in the distance: [Level of detail](../../game-performance/lessons/level-of-detail.md)
+- draw calls stay high in interiors and cities even though little is visible; frame time does not drop when looking at a wall: [Occlusion culling](../../game-performance/lessons/occlusion-culling.md)
+- the frame cost barely drops when walking into a small closed room: [Potentially visible sets (PVS)](../../game-performance/lessons/potentially-visible-sets.md)
+- frame time doubles whenever a portal is on screen: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
+- GPU-bound at native resolution; frame rate drops in heavy scenes only: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
+
+## VR
+
+- CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../../game-vr/lessons/single-pass-stereo.md)
+- GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)

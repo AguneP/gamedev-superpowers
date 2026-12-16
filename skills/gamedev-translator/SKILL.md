@@ -1,6 +1,6 @@
 ---
 name: gamedev-translator
-description: "Use first for any game development request, before designing or changing anything, when it is vague (\"make it feel better\", \"it lags\", \"combat is boring\", \"make a platformer\") or pairs a problem with a fix the user chose (\"it's slow, convert it to ECS\", \"it freezes, add pooling\"). Translates the request into a likely cause and points to the lesson that covers it."
+description: "Start here for any game problem or request, even a question. Finds the cause behind \"it lags\", \"it jitters\", \"it feels bad\" or \"make a platformer\" and opens the right lesson. Also use when the user already chose a fix (\"it's slow, convert it to ECS\") or a first fix did not work (\"still jitters, what else?\")."
 ---
 
 # GameDev translator
@@ -157,6 +157,29 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 - Shots on screen do not count: `game-networking/lag-compensation`
 - Each player sees a different game: `game-networking/deterministic-lockstep`
 - It breaks when the host leaves: `game-networking/host-migration`
+
+## Trace a symptom across areas
+
+The same symptom can come from very different systems. If the checks above do not settle it, or the first fix did not work, open the page for the symptom. It lists every area that can cause it and the first thing to check.
+
+- [Stutter, jitter or choppy motion](symptoms/jitter.md): 7 areas
+- [Freezes and hitches](symptoms/hitch.md): 8 areas
+- [Low frame rate](symptoms/slow.md): 11 areas
+- [Late, lost or ignored input](symptoms/late-input.md): 5 areas
+- [Flicker, shimmer and noise](symptoms/flicker.md): 7 areas
+- [Blur, smearing and ghosting](symptoms/blur.md): 6 areas
+- [Things pop, vanish or are cut off](symptoms/vanish.md): 8 areas
+- [Things pass through walls or leak](symptoms/pass-through.md): 8 areas
+- [Wrong brightness, color or lighting](symptoms/lighting.md): 3 areas
+- [Looks flat, fake or pasted on](symptoms/flat-look.md): 7 areas
+- [Motion feels stiff, floaty or weightless](symptoms/weightless.md): 6 areas
+- [Hits and damage feel wrong or unfair](symptoms/hits.md): 5 areas
+- [Results differ between runs, machines or players](symptoms/differs.md): 11 areas
+- [State is lost, duplicated or stale](symptoms/lost-state.md): 5 areas
+- [Memory grows or garbage builds up](symptoms/memory.md): 4 areas
+- [Characters or units get stuck or act oddly](symptoms/stuck-units.md): 4 areas
+- [Players quit, get bored or get lost](symptoms/players-leave.md): 4 areas
+- [The code is hard to change](symptoms/hard-to-change.md): 5 areas
 
 ## What they want to build
 
