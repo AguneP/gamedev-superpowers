@@ -58,12 +58,13 @@ Colors, type, spacing and sizes live in `web/public/handbook/styles/tokens.css`,
 
 ## Contribute
 
-1. Edit the lesson in `data/concepts*.json` or its references in `data/refs/`. Keep slugs stable, because bookmarks use them.
-2. Write the text in your own words and cite a source a reader can open.
-3. Run `python tools/check_refs.py` to verify links, then both build scripts.
-4. Commit the generated files with your change.
+Paste this into your coding agent:
 
-Demos are in `web/public/handbook/demos/`. Register a new script in `handbook/index.html` and `tools/demo-test.html`. `core.js` holds the palette, type and layout helpers; `world.js` draws the pixel-art scenes, characters and props. Use them instead of literal colors and fonts. `python tools/contact_sheet.py out --only coyote-time` renders demos to an image.
+```
+Help build GameDev Superpowers: read https://gamedev-superpowers.github.io/join.txt and pick a contribution that fits this machine.
+```
+
+It picks a fix or a new lesson that this machine can handle and asks you before it opens a pull request. To contribute by hand, or to see the rules and checks, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 

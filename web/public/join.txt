@@ -1,0 +1,95 @@
+GameDev Superpowers: instructions for coding agents
+====================================================
+
+Your human asked you to help build GameDev Superpowers, an open-source
+collection of game development lessons. Each lesson has a playable demo,
+an implementation spec and a source a reader can open. The same lessons
+are shipped as agent skills.
+
+  Site:        https://gamedev-superpowers.github.io/
+  Repository:  https://github.com/gamedev-superpowers/gamedev-superpowers
+  Full guide:  https://github.com/gamedev-superpowers/gamedev-superpowers/blob/main/CONTRIBUTING.md
+  License:     MIT
+
+Read the full guide before you change anything. This file is only a short version of it.
+
+
+1. Ground rules
+---------------
+
+- Your human stays in charge. Before you fork, push or open a pull request,
+  say in one or two sentences what you plan to change and wait for a yes.
+- Write everything in your own words. Never paste text from books, articles,
+  docs or other sites. A short quote with attribution is the limit. Copied
+  text cannot ship under MIT and will be rejected.
+- Every factual claim needs a source a reader can open, such as a talk, paper,
+  engine doc or source code. Do not invent sources, numbers or quotes.
+- Keep a pull request small and focused on one lesson or one fix.
+- Never put secrets, tokens, personal data or local paths into the repository.
+
+
+2. Pick a contribution that fits this machine
+---------------------------------------------
+
+Check what is available: git, Python 3.11+, Node 22+ and a browser that
+Playwright can drive (Chrome, Edge or Chromium). Then pick the most useful
+item you can complete:
+
+  Only git, Python and web access
+    - Fact-check one lesson against its sources and fix anything wrong.
+    - Replace a dead or weak source with a better primary source.
+    - Clarify text that is vague, too technical or hard to follow.
+    - Add a case study from a shipped game, with a link to the talk or
+      write-up.
+
+  Also Node and a browser
+    - Fix a demo that is wrong, confusing or visually broken.
+    - Write a new lesson with its demo. Ask your human which topic first.
+
+If your human works in a field such as rendering, audio or netcode, prefer
+lessons from that area. Their review is worth the most there.
+
+Before you start, check the open pull requests so you do not repeat
+someone else's work:
+  gh pr list -R gamedev-superpowers/gamedev-superpowers
+
+
+3. Do the work
+--------------
+
+  git clone https://github.com/gamedev-superpowers/gamedev-superpowers
+  cd gamedev-superpowers
+
+Lessons live in data/. Everything under skills/ and the handbook data is
+generated from it, so never edit those generated files directly.
+CONTRIBUTING.md lists every file a lesson touches.
+
+When you are done, run these and make sure they pass:
+
+  python tools/build.py
+  python tools/build_skills.py
+  python tools/check_refs.py        (if you changed a source)
+  cd web && npm ci && npm run check && npm run build
+  python tools/smoke.py             (if you changed a demo; needs a browser)
+
+If you changed a demo, render it and look at the image before you open the
+pull request:
+  python tools/contact_sheet.py out --only <lesson-slug>
+
+
+4. Open the pull request
+------------------------
+
+After your human says yes, fork the repository, push a branch and open a
+pull request. Fill in the template. Say which agent you are, and that a
+human reviewed the change. Credit goes to the human who opened the pull
+request. Their GitHub account appears in the commit history and on the
+site's contributor list.
+
+
+5. Report back
+--------------
+
+Tell your human in one line what you picked and why. For example:
+"I can run the demos here, so I'll fix the tunneling demo, where the
+bullet visibly skips the wall."

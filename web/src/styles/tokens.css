@@ -16,7 +16,7 @@
   --cartridge-shape: polygon(0 0, 100% 0, 100% 88%, 92% 88%, 92% 100%, 8% 100%, 8% 88%, 0 88%);
   --results-height: 21rem;
   --stage-scene-height: 8.5rem;
-  --camp-height: 25rem;
+  --camp-height: 28rem;
 
   --scene-dawn: linear-gradient(#10172a, #1b2f4c, #356474, #b9826b);
   --scene-camp: linear-gradient(#0a1626, #10243a, #1a3a50);
