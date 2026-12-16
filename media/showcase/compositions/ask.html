@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: 'Host Grotesk'; src: url('assets/fonts/host-grotesk.woff2') format('woff2'); font-weight: 100 900; }
+    @font-face { font-family: 'Departure Mono'; src: url('assets/fonts/departure-mono.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f1312; color: #e8ece9; font-family: 'Host Grotesk', sans-serif; }
+    #root .say { position: absolute; left: 0; right: 0; text-align: center; font-size: 76px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.18; }
+    #root .say .w { display: inline-block; }
+    #root .hot { color: #ff8a57; }
+    #root .bad { color: #f29b88; }
+    #root .good { color: #a5d39a; }
+    #root .label { font-family: 'Departure Mono', monospace; font-size: 33px; color: #94a19a; letter-spacing: 0.04em; }
+    #root .chip { position: absolute; display: flex; align-items: center; padding: 0 28px; border: 2px solid #3a4540; border-radius: 14px; background: #151a18; font-size: 40px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+    #root .tile { position: absolute; overflow: hidden; border: 2px solid #27302c; border-radius: 12px; background: #0a0d0c; }
+    #root .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    #ask-panel { position: absolute; left: 300px; top: 250px; width: 1320px; padding: 44px 56px 52px; border: 2px solid #27302c; border-radius: 20px; background: #151a18; }
+    #ask-you { display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 500; height: 72px; }
+    #ask-you .mark { color: #ff8a57; font-family: 'Departure Mono', monospace; font-size: 44px; }
+    #ask-you .ask-c { display: none; }
+    #ask-caret { display: inline-block; width: 4px; height: 56px; margin-left: 4px; background: #ff8a57; }
+    #ask-reply { position: relative; margin-top: 40px; padding-top: 36px; border-top: 2px solid #27302c; }
+    #ask-say { font-size: 44px; color: #cdd5d0; }
+    #ask-diff { margin-top: 22px; font-family: 'Departure Mono', monospace; font-size: 44px; line-height: 1.5; }
+    #ask-diff .minus { color: #f29b88; } #ask-diff .plus { color: #a5d39a; }
+    #ask-strike { position: absolute; left: -12px; right: -12px; top: 112px; height: 5px; background: #f29b88; transform-origin: left center; }
+    #ask-tag { position: absolute; right: 56px; bottom: 52px; font-family: 'Departure Mono', monospace; font-size: 33px; color: #f29b88; }
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1920" data-height="1080">
+    <div id="ask-panel">
+      <div id="ask-you"><span class="mark">&gt;</span><span><span class="ask-c">t</span><span class="ask-c">h</span><span class="ask-c">e</span><span class="ask-c">&nbsp;</span><span class="ask-c">j</span><span class="ask-c">u</span><span class="ask-c">m</span><span class="ask-c">p</span><span class="ask-c">&nbsp;</span><span class="ask-c">f</span><span class="ask-c">e</span><span class="ask-c">e</span><span class="ask-c">l</span><span class="ask-c">s</span><span class="ask-c">&nbsp;</span><span class="ask-c">u</span><span class="ask-c">n</span><span class="ask-c">f</span><span class="ask-c">a</span><span class="ask-c">i</span><span class="ask-c">r</span><span id="ask-caret"></span></span></div>
+      <div id="ask-reply">
+        <div class="label">agent</div>
+        <p id="ask-say" style="margin-top:14px">Raising the jump height from 4 to 6.</p>
+        <div id="ask-diff"><div class="minus">- jumpHeight = 4</div><div class="plus">+ jumpHeight = 6</div></div>
+        <div id="ask-strike"></div>
+      </div>
+      <div id="ask-tag">a guess</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll('#ask-you .ask-c').forEach((c, k) => tl.set(c, { display: 'inline' }, 0.35 + k * 0.05));
+    tl.fromTo('#ask-reply', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.55);
+    tl.fromTo('#ask-reply .label, #ask-say', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, stagger: 0.08, ease: 'power4.out' }, 1.6);
+    tl.fromTo('#ask-diff div', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: 'expo.out' }, 2.15);
+    tl.fromTo('#ask-strike', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.inOut' }, 4.0);
+    tl.to('#ask-say, #ask-diff', { opacity: 0.45, duration: 0.3 }, 4.15);
+    tl.fromTo('#ask-tag', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out' }, 4.35);
+    tl.to('#ask-panel', { opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in' }, 6.15);
+    window.__timelines["ask"] = tl;
+  </script>
+</template>

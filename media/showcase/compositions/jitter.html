@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: 'Host Grotesk'; src: url('assets/fonts/host-grotesk.woff2') format('woff2'); font-weight: 100 900; }
+    @font-face { font-family: 'Departure Mono'; src: url('assets/fonts/departure-mono.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f1312; color: #e8ece9; font-family: 'Host Grotesk', sans-serif; }
+    #root .say { position: absolute; left: 0; right: 0; text-align: center; font-size: 76px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.18; }
+    #root .say .w { display: inline-block; }
+    #root .hot { color: #ff8a57; }
+    #root .bad { color: #f29b88; }
+    #root .good { color: #a5d39a; }
+    #root .label { font-family: 'Departure Mono', monospace; font-size: 33px; color: #94a19a; letter-spacing: 0.04em; }
+    #root .chip { position: absolute; display: flex; align-items: center; padding: 0 28px; border: 2px solid #3a4540; border-radius: 14px; background: #151a18; font-size: 40px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+    #root .tile { position: absolute; overflow: hidden; border: 2px solid #27302c; border-radius: 12px; background: #0a0d0c; }
+    #root .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    #jt-title { top: 42px; font-size: 64px; }
+    #jt-word { position: absolute; left: 760px; top: 480px; width: 400px; height: 120px; display: flex; align-items: center; justify-content: center; border: 3px solid #f29b88; border-radius: 60px; background: #151a18; font-size: 64px; font-weight: 600; color: #f29b88; }
+    #jt-lines { position: absolute; inset: 0; }
+    #jt-lines path { fill: none; stroke: #56635d; stroke-width: 3; }
+  </style>
+  <div id="root" data-composition-id="jitter" data-width="1920" data-height="1080">
+    <div id="jt-title" class="say"><span class="w">one</span> <span class="w">symptom,</span> <span class="w hot">four</span> <span class="w">places</span> <span class="w">to</span> <span class="w">look</span></div>
+    <svg id="jt-lines" viewBox="0 0 1920 1080"><path id="jl-0" d="M800 500 L680 420"/><path id="jl-1" d="M1120 500 L1240 420"/><path id="jl-2" d="M800 580 L680 660"/><path id="jl-3" d="M1120 580 L1240 660"/></svg>
+    <div id="jt-word">jitter</div>
+    <div class="area" id="ja-0">
+      <div class="label" style="position:absolute;left:120px;top:142px">camera <span style="color:#e8ece9">· Camera deadzone</span></div>
+      <div class="tile" style="left:120px;top:190px;width:560px;height:300px"><video id="jv-0" class="clip" src="assets/clips/camera-deadzone.mp4" muted playsinline data-start="0" data-duration="7.6" data-media-start="0.3" data-track-index="1"></video></div>
+    </div>
+    <div class="area" id="ja-1">
+      <div class="label" style="position:absolute;left:1240px;top:142px">physics step <span style="color:#e8ece9">· Fixed timestep</span></div>
+      <div class="tile" style="left:1240px;top:190px;width:560px;height:300px"><video id="jv-1" class="clip" src="assets/clips/fixed-timestep.mp4" muted playsinline data-start="0" data-duration="7.6" data-media-start="0.3" data-track-index="2"></video></div>
+    </div>
+    <div class="area" id="ja-2">
+      <div class="label" style="position:absolute;left:120px;top:592px">network <span style="color:#e8ece9">· Interpolation</span></div>
+      <div class="tile" style="left:120px;top:640px;width:560px;height:300px"><video id="jv-2" class="clip" src="assets/clips/network-interpolation.mp4" muted playsinline data-start="0" data-duration="7.6" data-media-start="0.3" data-track-index="3"></video></div>
+    </div>
+    <div class="area" id="ja-3">
+      <div class="label" style="position:absolute;left:1240px;top:592px">VR headset <span style="color:#e8ece9">· Reprojection</span></div>
+      <div class="tile" style="left:1240px;top:640px;width:560px;height:300px"><video id="jv-3" class="clip" src="assets/clips/reprojection.mp4" muted playsinline data-start="0" data-duration="7.6" data-media-start="0.3" data-track-index="4"></video></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#jt-word', { opacity: 0, scale: 0.9, filter: 'blur(8px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, 0.1);
+    tl.fromTo('#jt-title .w', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.067 }, 0.6);
+    [0, 1, 2, 3].forEach((k) => {
+      const p = document.querySelector('#jl-' + k), n = p.getTotalLength(), at = 1.5 + k * 0.45;
+      tl.fromTo(p, { strokeDasharray: n, strokeDashoffset: n }, { strokeDashoffset: 0, duration: 0.25, ease: 'power2.inOut' }, at);
+      tl.fromTo('#ja-' + k, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, at + 0.15);
+    });
+    tl.to('#root > *', { opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in' }, 7.35);
+    window.__timelines["jitter"] = tl;
+  </script>
+</template>

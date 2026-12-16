@@ -2,6 +2,8 @@
 
 129 game development techniques, each with a playable demo, an implementation spec, notes for Unity, Unreal and Godot, and the talk, paper or source code it came from.
 
+![A coding agent turns "the jump feels unfair" into the coyote time lesson, then a tour of the demos](media/showcase.gif)
+
 Use it two ways:
 
 - **Learn it yourself** on the [website](https://gamedev-superpowers.github.io/): a course in 20 chapters, a symptom finder and 50 case studies from shipped games.
@@ -54,6 +56,7 @@ The translator is a map, not a process. It works in any language and leaves plai
 | `web/public/handbook/` | Handbook app and its demos |
 | `evals/` | Test requests that compare an agent with and without the plugin |
 | `tools/` | Build scripts, link checker and browser tests |
+| `media/showcase/` | The animation above, made with HyperFrames |
 
 ## Develop
 

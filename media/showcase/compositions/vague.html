@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: 'Host Grotesk'; src: url('assets/fonts/host-grotesk.woff2') format('woff2'); font-weight: 100 900; }
+    @font-face { font-family: 'Departure Mono'; src: url('assets/fonts/departure-mono.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f1312; color: #e8ece9; font-family: 'Host Grotesk', sans-serif; }
+    #root .say { position: absolute; left: 0; right: 0; text-align: center; font-size: 76px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.18; }
+    #root .say .w { display: inline-block; }
+    #root .hot { color: #ff8a57; }
+    #root .bad { color: #f29b88; }
+    #root .good { color: #a5d39a; }
+    #root .label { font-family: 'Departure Mono', monospace; font-size: 33px; color: #94a19a; letter-spacing: 0.04em; }
+    #root .chip { position: absolute; display: flex; align-items: center; padding: 0 28px; border: 2px solid #3a4540; border-radius: 14px; background: #151a18; font-size: 40px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+    #root .tile { position: absolute; overflow: hidden; border: 2px solid #27302c; border-radius: 12px; background: #0a0d0c; }
+    #root .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    #vg-title { top: 150px; }
+    #root .col-label { position: absolute; top: 330px; }
+    #root .ex-lines { position: absolute; inset: 0; }
+    #root .ex-lines path { fill: none; stroke: #56635d; stroke-width: 3; }
+  </style>
+  <div id="root" data-composition-id="vague" data-width="1920" data-height="1080">
+    <div id="vg-title" class="say"><span class="w">a</span> <span class="w">vague</span> <span class="w">request?</span> <span class="w">it</span> <span class="w">checks</span> <span class="w">the</span> <span class="w hot">cause</span> <span class="w">first</span></div>
+    <div class="label col-label" style="left:90px">you say</div>
+    <div class="label col-label" style="left:680px">it checks</div>
+    <div class="label col-label" style="left:1350px">it opens</div>
+    <div id="va" class="ex">
+      <div class="chip" id="va-ask" style="left:90px;top:430px;width:500px;height:130px;white-space:normal">it lags when the boss spawns</div>
+      <div class="chip" id="va-q" style="left:680px;top:405px;width:580px;height:180px;white-space:normal;border-color:#56635d">One freeze, or slow all the time?</div>
+      <svg class="ex-lines" viewBox="0 0 1920 1080"><path id="va-l1" d="M592 495 L672 495"/><path id="va-l2" d="M1262 495 L1342 492"/></svg>
+      <div class="chip va-lesson" style="left:1350px;top:422px;width:480px;height:140px;white-space:normal;border-color:#ff8a57">Shader compilation hitches</div>
+      <div class="tile" id="va-tile" style="left:1350px;top:580px;width:480px;height:285px"><video id="va-video" class="clip" src="assets/clips/shader-compilation-hitches.mp4" muted playsinline data-start="0" data-duration="5.2" data-media-start="0.5" data-track-index="1"></video></div>
+    </div>
+    <div id="vb" class="ex">
+      <div class="chip" id="vb-ask" style="left:90px;top:430px;width:500px;height:130px;white-space:normal">it's slow, convert it to ECS</div>
+      <div class="chip" id="vb-q" style="left:680px;top:405px;width:580px;height:180px;white-space:normal;border-color:#56635d">Does it need ECS, or is one loop expensive?</div>
+      <svg class="ex-lines" viewBox="0 0 1920 1080"><path id="vb-l1" d="M592 495 L672 495"/><path id="vb-l2" d="M1262 495 L1342 467"/></svg>
+      <div class="chip vb-lesson" style="left:1350px;top:422px;width:480px;height:90px;white-space:normal;border-color:#ff8a57">Profiling</div>
+      <div class="chip vb-lesson" style="left:1350px;top:526px;width:480px;height:90px;white-space:normal;border-color:#ff8a57">ECS</div>
+      <div class="tile" id="vb-tile" style="left:1350px;top:634px;width:480px;height:285px"><video id="vb-video" class="clip" src="assets/clips/profiling-instrumentation.mp4" muted playsinline data-start="5" data-duration="5.2" data-media-start="0.5" data-track-index="1"></video></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#vg-title', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out' }, 0.15);
+    tl.fromTo('.col-label', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.9);
+    const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out', stagger: 0.12 }, at);
+    const draw = (sel, at) => { const p = document.querySelector(sel), n = p.getTotalLength(); tl.fromTo(p, { strokeDasharray: n, strokeDashoffset: n }, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.inOut' }, at); };
+    [['va', 1.1], ['vb', 5.5]].forEach(([p, t]) => {
+      pop(`#${p}-ask`, t); draw(`#${p}-l1`, t + 0.5); pop(`#${p}-q`, t + 0.7); draw(`#${p}-l2`, t + 1.7); pop(`.${p}-lesson`, t + 1.95); pop(`#${p}-tile`, t + 2.2);
+    });
+    tl.to('#va', { opacity: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power2.in' }, 5.15);
+    tl.to('#root > *', { opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in' }, 9.95);
+    window.__timelines["vague"] = tl;
+  </script>
+</template>

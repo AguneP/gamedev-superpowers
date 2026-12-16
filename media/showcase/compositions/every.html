@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: 'Host Grotesk'; src: url('assets/fonts/host-grotesk.woff2') format('woff2'); font-weight: 100 900; }
+    @font-face { font-family: 'Departure Mono'; src: url('assets/fonts/departure-mono.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f1312; color: #e8ece9; font-family: 'Host Grotesk', sans-serif; }
+    #root .say { position: absolute; left: 0; right: 0; text-align: center; font-size: 76px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.18; }
+    #root .say .w { display: inline-block; }
+    #root .hot { color: #ff8a57; }
+    #root .bad { color: #f29b88; }
+    #root .good { color: #a5d39a; }
+    #root .label { font-family: 'Departure Mono', monospace; font-size: 33px; color: #94a19a; letter-spacing: 0.04em; }
+    #root .chip { position: absolute; display: flex; align-items: center; padding: 0 28px; border: 2px solid #3a4540; border-radius: 14px; background: #151a18; font-size: 40px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+    #root .tile { position: absolute; overflow: hidden; border: 2px solid #27302c; border-radius: 12px; background: #0a0d0c; }
+    #root .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  </style>
+  <div id="root" data-composition-id="every" data-width="1920" data-height="1080">
+    <div class="say" style="top:450px"><span class="w">every</span> <span class="w">lesson</span> <span class="w">has</span> <span class="w">a</span> <span class="w">demo</span></div>
+    <div class="say" style="top:542px"><span class="w">you</span> <span class="w">can</span> <span class="w hot">play</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.w', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.067 }, 0.15);
+    tl.to('.w', { opacity: 0, filter: 'blur(8px)', duration: 0.16, stagger: 0.02, ease: 'power2.in' }, 2.8800000000000003);
+    window.__timelines["every"] = tl;
+  </script>
+</template>
