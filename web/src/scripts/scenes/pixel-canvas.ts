@@ -1,0 +1,61 @@
+import { type PixelKit, loadEngine, prefersReducedMotion } from '../pixel-kit';
+
+const PIXEL = 2;
+const MAX_FRAME = 0.05;
+
+export interface PixelScene {
+  update(dt: number): void;
+  draw(context: CanvasRenderingContext2D, width: number, height: number): void;
+}
+
+export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: PixelKit) => PixelScene) {
+  const context = canvas.getContext('2d')!;
+  let scene: PixelScene | undefined;
+  let loading = false;
+  let visible = false;
+  let frame = 0;
+  let previous = 0;
+
+  const draw = () => scene?.draw(context, canvas.clientWidth, canvas.clientHeight);
+
+  const tick = (now: number) => {
+    scene!.update(Math.min((now - previous) / 1000, MAX_FRAME));
+    previous = now;
+    draw();
+    frame = requestAnimationFrame(tick);
+  };
+
+  const run = () => {
+    cancelAnimationFrame(frame);
+    if (!scene || !visible || prefersReducedMotion()) return;
+    previous = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+
+  const load = async () => {
+    const { U } = await loadEngine();
+    scene = createScene(U);
+    draw();
+    canvas.dataset.ready = '';
+    run();
+  };
+
+  new ResizeObserver(() => {
+    canvas.width = Math.ceil(canvas.clientWidth / PIXEL);
+    canvas.height = Math.ceil(canvas.clientHeight / PIXEL);
+    context.setTransform(1 / PIXEL, 0, 0, 1 / PIXEL, 0, 0);
+    draw();
+  }).observe(canvas);
+
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !loading) {
+        loading = true;
+        load().catch(console.error);
+      }
+      run();
+    },
+    { rootMargin: '200px' },
+  ).observe(canvas);
+}

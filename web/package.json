@@ -1,0 +1,26 @@
+{
+  "name": "gamedev-superpowers-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && stylelint \"src/**/*.{css,astro}\" \"public/handbook/styles/*.css\""
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^5.3.1",
+    "@fontsource/departure-mono": "^5.2.2",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^17.16.0",
+    "typescript": "^6.0.3"
+  }
+}

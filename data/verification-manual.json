@@ -1,0 +1,39 @@
+{
+ "10.1145/1015706.1015799": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: Crossref title differs in length"
+ },
+ "10.1145/3105762.3105770": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: Crossref title differs in length"
+ },
+ "10.2312/EGGH/HPG12/087-096": {
+  "ok": true,
+  "how": "manual",
+  "note": "Eurographics DOI not in Crossref; checked on the EG digital library"
+ },
+ "10.2312/EGGH/HPG12/033-037": {
+  "ok": true,
+  "how": "manual",
+  "note": "Eurographics DOI not in Crossref; checked on the EG digital library"
+ },
+ "10.1145/199404.199422": {
+  "ok": true,
+  "how": "manual",
+  "note": "Crossref lists the title without its subtitle ('Portals and mirrors', 1995); same paper"
+ },
+ "https://www.nesdev.org/wiki/PPU_sprite_evaluation": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "NESdev wiki blocks automated requests; page checked by hand"
+ },
+ "https://mitpress.mit.edu/9780262012577/racing-the-beam/": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "MIT Press blocks automated requests; book page checked by hand"
+ }
+}

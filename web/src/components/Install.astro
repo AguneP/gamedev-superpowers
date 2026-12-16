@@ -1,0 +1,86 @@
+---
+import { totals } from '../lib/handbook';
+import { repository } from '../lib/site';
+import Command from './Command.astro';
+import SkillRack from './SkillRack.astro';
+import Tabs from './Tabs.astro';
+
+const targets = [
+  {
+    name: 'Claude Code',
+    note: 'Run this inside a session.',
+    commands: [`/plugin install gamedev-superpowers --marketplace ${repository}`],
+  },
+  {
+    name: 'Codex',
+    note: 'Run both in your terminal, then start a new session.',
+    commands: [`codex plugin marketplace add ${repository}`, 'codex plugin add gamedev-superpowers@gamedev-superpowers'],
+  },
+  {
+    name: 'Other agents',
+    note: 'The skills CLI copies them into Cursor, Gemini CLI, Copilot and other agents that read SKILL.md files.',
+    commands: [`npx skills add ${repository}`],
+  },
+];
+---
+
+<section class="container section" id="install">
+  <div class="layout">
+    <div class="copy">
+      <h2>Put it in your agent</h2>
+      <p class="lead">
+        The plugin adds {totals.chapters} skills, one per area. When a task touches movement, shaders or netcode, your agent
+        opens the matching lesson and reads only that. It keeps its own way of working.
+      </p>
+      <div class="commands">
+        <Tabs id="install" label="Choose your agent" tabs={targets.map(({ name }) => name)} />
+        <div class="panels">
+          {targets.map(({ note, commands }, index) => (
+            <div class="panel" role="tabpanel" id={`install-panel-${index}`} aria-labelledby={`install-tab-${index}`} data-active={index === 0 || undefined}>
+              <p>{note}</p>
+              {commands.map((text) => <Command text={text} />)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <SkillRack />
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .copy,
+  .panel {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .commands {
+    min-width: 0;
+    margin-top: var(--space-3);
+  }
+
+  .panel {
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: var(--space-4);
+  }
+
+  .panel p {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

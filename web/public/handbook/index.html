@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameDev Superpowers | Interactive Game Development Handbook</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/demo.css">
+<link rel="stylesheet" href="styles/lesson.css">
+<link rel="stylesheet" href="styles/roadmap.css">
+<link rel="stylesheet" href="styles/resources.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('gfg.theme') || 'dark';</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="icon-button" aria-label="Chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+  <a class="brand" href="../">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 9 16 17 1 9Z M1 12 14 19V31L1 24Z M18 19 31 12V18L18 25Z"/></svg>
+    <span>GameDev Superpowers</span>
+  </a>
+  <nav class="views" aria-label="Main">
+    <a href="#/" data-view="lessons">Lessons</a>
+    <a href="#/learn" data-view="learn">Roadmap</a>
+    <a href="#/demos" data-view="demos">Demos</a>
+    <a href="#/symptoms" data-view="symptoms">Symptoms</a>
+    <a href="#/sources" data-view="sources">Sources</a>
+  </nav>
+  <div class="search">
+    <input id="q" class="field" type="search" aria-label="Search the handbook" placeholder="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
+    <div id="sugg" class="suggestions" role="listbox" hidden></div>
+  </div>
+  <button id="theme" class="icon-button" aria-label="Switch color theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path class="solid" d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
+</header>
+<div class="layout">
+  <aside id="side"><nav id="toc" aria-label="Chapters"></nav></aside>
+  <main id="main"></main>
+</div>
+<div id="scrim"></div>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="demos/core.js"></script>
+<script src="demos/world.js"></script>
+<script src="demos/runner.js"></script>
+<script src="demos/gl.js"></script>
+<script src="demos/diorama.js"></script>
+<script src="demos/feel.js"></script>
+<script src="demos/time.js"></script>
+<script src="demos/collision.js"></script>
+<script src="demos/systems.js"></script>
+<script src="demos/space.js"></script>
+<script src="demos/textures.js"></script>
+<script src="demos/perf.js"></script>
+<script src="demos/gpu.js"></script>
+<script src="demos/vr.js"></script>
+<script src="demos/extra.js"></script>
+<script src="demos/batch2.js"></script>
+<script src="demos/design.js"></script>
+<script src="demos/prod.js"></script>
+<script src="demos/light.js"></script>
+<script src="demos/lighting-scenes.js"></script>
+<script src="demos/arch.js"></script>
+<script src="demos/classic.js"></script>
+<script src="demos/multiplayer.js"></script>
+<script src="demos/art.js"></script>
+<script src="demos/history.js"></script>
+<script src="demos/creativity.js"></script>
+<script src="ui/search.js"></script>
+<script src="demos/previews.js"></script>
+<script src="ui/lesson.js"></script>
+<script src="ui/learning.js"></script>
+<script src="ui/resources.js"></script>
+<script src="ui/app.js"></script>
+</body>
+</html>

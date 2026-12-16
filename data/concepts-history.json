@@ -1,0 +1,218 @@
+[
+ {
+  "slug": "first-video-games",
+  "category_id": "history",
+  "category": "Origins of video games",
+  "name": "The first video games (1952–1962)",
+  "num": "118",
+  "tagline": "Games began as physics simulations on laboratory equipment.",
+  "text": "Before arcades, games ran on research machines nobody could buy. Tennis for Two (1958) showed a side view of a tennis court on a five-inch oscilloscope at Brookhaven National Laboratory. An analog computer solved the ball's motion under gravity and air drag, and a switching circuit alternated ball, net and court at 36 Hz so the eye saw one picture. In the demo, the ball's arc is computed rather than animated, and the phosphor leaves a trail. Switch the update rate to see how a digital loop samples the same motion in steps.",
+  "prompt": "Integrate the ball every step: v += g·dt, v −= k·|v|·v·dt for drag, p += v·dt. Bounce on the ground by flipping vertical velocity and multiplying by a restitution below 1. Draw into a buffer that fades a little each frame to imitate phosphor persistence. Compare a continuous update (many small steps) with 15 Hz sampling.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Every action game still does what Tennis for Two did. It integrates velocity, applies gravity and drag, and draws the result. The difference is that a digital game loop samples the motion in discrete steps, which is why the timestep matters."
+   ],
+   [
+    "Timeline",
+    "1952|OXO plays noughts and crosses on the EDSAC computer at Cambridge.\n1958|Tennis for Two runs on an analog computer and an oscilloscope at Brookhaven's visitors' day.\n1962|Spacewar! runs on MIT's PDP-1, plotting over 20,000 points per second on a Type 30 display.\n1971|Computer Space becomes the first coin-operated video game."
+   ],
+   [
+    "Common myths",
+    "\"Pong was the first video game.\" It was the first big commercial hit, in 1972. Earlier games existed, but they ran on one-off lab machines and were never sold."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ]
+  ]
+ },
+ {
+  "slug": "arcade-hardware",
+  "category_id": "history",
+  "category": "Origins of video games",
+  "name": "Arcades and hardwired games (1971–1978)",
+  "num": "119",
+  "tagline": "No CPU and no software. The rules were built from logic chips.",
+  "text": "The first arcade video games were circuit boards, not programs. Engineers wired counters and logic gates together, and every rule cost chips and board space. Pong's paddle shows the trade. Rather than bouncing like a mirror, it is split into segments, and the segment the ball touches sets the outgoing angle. A few gates gave players a way to aim. The demo compares a mirror bounce with a segmented paddle.",
+  "prompt": "Split the paddle into N equal segments. On contact, compute the hit offset from the paddle's center, convert it to a segment index, and map that index to an outgoing angle between −60° and +60°. Keep the ball's speed constant. Compare with a mirror reflection, where the angle never changes.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Arcade cabinets had to explain themselves in seconds and end a session within minutes. That pressure produced attract modes, rising difficulty and high-score tables. Steering the ball from the contact point is still common in paddle, pinball and sports games."
+   ],
+   [
+    "Timeline",
+    "1971|Computer Space (Nutting Associates) is built from discrete logic.\n1972|The Magnavox Odyssey, designed by Ralph Baer, becomes the first home console. Atari releases Pong later that year.\n1975|Midway's Gun Fight is among the first arcade games to use a microprocessor.\n1978|Space Invaders makes microprocessor-driven arcade games mainstream."
+   ],
+   [
+    "Common myths",
+    "\"A mirror bounce is the realistic choice, so it is the right one.\" A mirror bounce lets a rally repeat forever, and the player cannot aim. A rule that gives players control beats physical accuracy."
+   ]
+  ],
+  "related": [
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty"
+   ]
+  ]
+ },
+ {
+  "slug": "racing-the-beam",
+  "category_id": "history",
+  "category": "Origins of video games",
+  "name": "Racing the beam (1977)",
+  "num": "120",
+  "tagline": "With no frame buffer, the program drew the picture one scanline at a time.",
+  "text": "The Atari VCS (later called the 2600) had 128 bytes of RAM. That is far too little to store a picture: even one bit per pixel for 160×192 pixels takes 3,840 bytes. Instead, the CPU rewrote the graphics registers while the TV's electron beam swept across the screen. Each scanline lasted 76 CPU cycles. A program that needed more time per line could only change the graphics every second or third line, which cut vertical detail. The demo slows the beam down and shows the cycle budget for each line.",
+  "prompt": "Model a scanline as 76 CPU cycles, about 22.7 in horizontal blank and 53.3 while 160 pixels are drawn. Given W cycles of work per line, the kernel can rewrite graphics every ceil(W / 76) lines. Draw an 8-pixel-wide sprite from a per-line bitmap and show how vertical resolution drops as W grows.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Modern GPUs draw into a frame buffer and swap it during vertical blank, which is what vsync waits for. Swap in the middle of scan-out and the screen tears, which is the same race lost. Some emulators and VR compositors still race the scan-out on purpose to cut latency."
+   ],
+   [
+    "Timeline",
+    "1977|The Atari VCS launches with a MOS 6507 CPU at 1.19 MHz and 128 bytes of RAM.\n1979|Steve Wright's Stella Programmer's Guide documents the scanline timing. Former Atari programmers found Activision, the first third-party console publisher.\n1983|The North American video game market crashes."
+   ],
+   [
+    "Common myths",
+    "\"The console stored the image and sent it to the TV.\" On the VCS the image exists only while the beam passes. If the program falls behind, that line shows whatever the registers still hold."
+   ]
+  ],
+  "related": [
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ]
+  ]
+ },
+ {
+  "slug": "tiles-and-sprites",
+  "category_id": "history",
+  "category": "Origins of video games",
+  "name": "Tiles and sprites (1980s)",
+  "num": "121",
+  "tagline": "Store the level as tile numbers, and let the video chip draw moving objects on top.",
+  "text": "The NES had 2 KB of work RAM and 2 KB of video RAM. A full 256×240 picture at 2 bits per pixel needs 15,360 bytes, so the background was a grid of 8×8 tile numbers instead: 960 bytes per screen, each pointing at a shared tile pattern. Moving objects were sprites, drawn by the video chip over the background. The chip handled 64 sprites, but only 8 on any scanline. Games rotated sprite priority each frame so the hidden ones changed, which turned disappearing sprites into flicker. The demo shows both limits.",
+  "prompt": "Store the background as a 2D array of tile indices into a tile set, and draw by looking up each cell. For sprites, walk each scanline, take the first 8 sprites in priority order that cover it and skip the rest. Rotate the starting index each frame to spread the dropout across sprites.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Tilemaps are still the usual way to build 2D levels: Unity, Unreal (Paper 2D) and Godot all store a grid of tile references. Reusing a few patterns across a large area is the same idea behind texture atlases, trim sheets and instancing."
+   ],
+   [
+    "Timeline",
+    "1980|Arcade boards such as Pac-Man draw with tile and sprite hardware.\n1983|Nintendo releases the Famicom in Japan.\n1985|The NES launches in North America after the 1983 crash.\n1990|The Super Famicom adds more sprites, several background layers and Mode 7 rotation and scaling."
+   ],
+   [
+    "Common myths",
+    "\"Retro games flickered because programmers were careless.\" The flicker was a deliberate fix. Without rotating priority, the same sprites would vanish completely whenever too many shared a row."
+   ]
+  ],
+  "related": [
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ],
+   [
+    "draw-calls",
+    "Draw calls"
+   ]
+  ]
+ },
+ {
+  "slug": "raycast-rendering",
+  "category_id": "history",
+  "category": "Origins of video games",
+  "name": "Raycasting: 3D from a 2D map (1992)",
+  "num": "122",
+  "tagline": "One ray per screen column turned a flat grid into a 3D view.",
+  "text": "Early-1990s PCs could not draw textured polygons fast enough. Wolfenstein 3D (1992) cast one ray per screen column across a 2D grid, found the first wall, and drew a vertical strip whose height was inversely proportional to the distance. The cost depended on screen width, not level size. Use the distance perpendicular to the camera plane rather than the ray length, or walls bulge at the screen edges. Turn off the correction in the demo to see that fisheye effect. Use the arrow keys to walk.",
+  "prompt": "For each screen column x, build a ray direction dir + plane × (2x / width − 1). Step through the grid with DDA until the ray enters a wall cell. Compute the perpendicular distance and draw a strip of height screenHeight / distance. Shade walls hit on the x side differently from walls hit on the y side.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Grid DDA still powers voxel traversal, line-of-sight checks on tile maps and the inner loop of GPU ray marching. The column-by-column approach also shows why rendering cost tracks pixels rather than scene size."
+   ],
+   [
+    "Timeline",
+    "1991|id Software ships Hovertank 3D and Catacomb 3-D.\n1992|Wolfenstein 3D popularizes raycasting on the PC.\n1993|DOOM renders non-grid levels with a BSP tree.\n1996|Quake renders full 3D polygons, and the 3dfx Voodoo card brings 3D acceleration to PCs.\n1999|NVIDIA's GeForce 256 moves transform and lighting onto the graphics chip."
+   ],
+   [
+    "Common myths",
+    "\"Wolfenstein 3D was a true 3D engine.\" The map is flat: every wall has the same height, and floors and ceilings are solid colors. The renderer only finds one wall per column."
+   ]
+  ],
+  "related": [
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "portal-rendering",
+    "Portal rendering"
+   ]
+  ]
+ },
+ {
+  "slug": "hardware-generations",
+  "category_id": "history",
+  "category": "Origins of video games",
+  "name": "From bytes to gigabytes",
+  "num": "123",
+  "tagline": "Console memory grew about 134 million times between 1977 and 2020.",
+  "text": "Each hardware generation changed what designers could build. Memory went from 128 bytes on the Atari VCS to 16 GB on the PlayStation 5. Tile backgrounds gave way to polygons, and then to open worlds streamed from disk. The demo stacks main memory or CPU clock on a log scale, where each step up multiplies it by the same amount.",
+  "prompt": "Plot each platform's main memory and CPU clock against its release year on a logarithmic axis. Convert memory into a familiar budget, such as how many 64×64 RGBA8 textures fit. Note that clock speed alone ignores cores, caches and instructions per cycle.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Budgets still shape design. Phones, handhelds and standalone VR headsets have far less memory and bandwidth than a gaming PC, so the tile, atlas and streaming tricks of earlier generations remain in daily use."
+   ],
+   [
+    "Timeline",
+    "1977|Atari VCS: 128 bytes of RAM, 1.19 MHz.\n1983|Famicom/NES: 2 KB of work RAM, 1.79 MHz.\n1994|PlayStation: 2 MB of main RAM, 33.87 MHz, hardware 3D polygons.\n2000|PlayStation 2: 32 MB.\n2005|Xbox 360: 512 MB shared, three 3.2 GHz cores.\n2013|PlayStation 4: 8 GB GDDR5.\n2020|PlayStation 5: 16 GB GDDR6 and a fast SSD for streaming."
+   ],
+   [
+    "Common myths",
+    "\"A faster clock means a proportionally faster machine.\" A 3.5 GHz eight-core processor does far more than 3,000 times the work of a 1.19 MHz 6507. Pipelines, caches, wider registers and multiple cores multiply the gain."
+   ]
+  ],
+  "related": [
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ]
+  ]
+ }
+]

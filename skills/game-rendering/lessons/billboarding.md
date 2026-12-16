@@ -1,0 +1,38 @@
+# Billboarding
+
+A health bar is a flat rectangle. Walk around it and it shrinks to a line, then shows its back with the name reversed. A billboard fixes this by turning the rectangle toward the camera every frame. There are two common versions. Text and effects copy the camera's rotation, so they stay flat to the screen. Trees and characters turn only around the vertical axis, so they do not lean back when you look down on them.
+
+## Implementation
+
+For labels, copy the camera's world rotation to the quad after the camera has moved this frame. For trees and character sprites, take the direction to the camera, remove its vertical part and turn around the up axis only. In VR, turn toward the head position and ignore head roll.
+
+- **Unity:** Simplest: `transform.rotation = cam.transform.rotation` in LateUpdate. Axial: rotate only around Y. Particles: Renderer > Render Mode = Billboard / Vertical Billboard.
+- **Unreal:** MaterialBillboardComponent, or camera-facing via World Position Offset in the material. Niagara sprites have Facing Mode and Alignment options.
+- **Godot:** BaseMaterial3D `billboard_mode` (Enabled / Y-Billboard / Particle). Label3D and Sprite3D have a `billboard` property.
+
+## Symptoms
+
+- health bars or name tags unreadable from some angles
+- trees made of quads look flat or turn edge-on
+- sprites roll strangely
+
+## Mistakes to avoid
+
+Updating billboards before the camera, which leaves every label one frame behind. Writing a world rotation into the local rotation of a child, so the label inherits the character's turn a second time. Letting a label keep shrinking with distance until nobody can read it. Copying head roll in VR, where tilting your head makes every name tag tilt too.
+
+## In VR
+
+Face the camera POSITION (look-at), not the camera rotation, or labels roll when the player tilts their head. Stereo shows that billboards are flat within a few meters, so use real meshes or impostors for anything near.
+
+## Shipped games
+
+- **DOOM (1993)**: To hit 35 Hz on a 386, DOOM uses 16.16 fixed-point integers and lookup tables (finesine, tantoangle) in place of floating point and trig calls. It fakes lighting by picking a darker palette row (COLORMAP) with distance, and draws monsters as one of 8 sprite angles. [DOOM Open Source Release](https://github.com/id-Software/DOOM)
+
+## Sources
+
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §13.6 Billboarding (screen-aligned, world-oriented, axial), §13.6.2 Impostors). Defines each billboard type and when to use which; the axial case covers trees and the world-oriented case covers text.
+- [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The modern step beyond billboards for distant props: capture many views into an atlas and blend between them.
+- [Billboard Renderer component](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity, 2024). Engine-side billboarding used for SpeedTree-style distant trees.
+- [DOOM source: r_things.c — sprite rotations](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c) (id Software, 1997). Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/billboarding

@@ -1,0 +1,408 @@
+{
+ "chunk-streaming": {
+  "symptoms": [
+   "hitches when crossing area borders",
+   "memory grows the further the player travels",
+   "load/unload thrashing at a boundary"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "gea3",
+    "where": "Chapter on resources and the file system (streaming, world chunks, memory management for streaming)",
+    "why": "How shipped engines lay out world chunks, async I/O and memory pools for streaming."
+   },
+   {
+    "kind": "talk",
+    "title": "Streaming in Sunset Overdrive's Open World",
+    "by": "Elan Ruskin (Insomniac Games)",
+    "year": 2015,
+    "venue": "GDC 2015",
+    "url": "https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s",
+    "why": "A real move from levels to an open world: streaming layout, memory budgets and what went wrong."
+   },
+   {
+    "kind": "talk",
+    "title": "Zen of Streaming: Building and Loading 'Ghost of Tsushima'",
+    "by": "Adrian Bentley (Sucker Punch Productions)",
+    "year": 2021,
+    "venue": "GDC 2021",
+    "url": "https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and",
+    "why": "Console streaming at scale: data layout, build pipeline and load prioritisation."
+   },
+   {
+    "kind": "article",
+    "title": "Half Tile Offset Streaming World Grids",
+    "by": "Alan Wolfe",
+    "year": 2017,
+    "url": "https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/",
+    "why": "A neat trick that reduces how many tiles you must keep loaded around the player."
+   },
+   {
+    "kind": "article",
+    "title": "Unreal Engine Game Optimization on a Budget",
+    "by": "Tom Looman",
+    "year": 2022,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+    "why": "The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering."
+   }
+  ],
+  "engines": {
+   "unity": "Additive scenes with SceneManager.LoadSceneAsync / UnloadSceneAsync, or Addressables.LoadSceneAsync; set Application.backgroundLoadingPriority. Keep separate load and unload radii.",
+   "unreal": "World Partition with streaming sources and per-grid Loading Range; Data Layers; HLOD for what is unloaded. Level Streaming Volumes for older setups.",
+   "godot": "ResourceLoader.load_threaded_request() then load_threaded_get(); add/remove chunk scenes as children."
+  },
+  "vr": "A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching."
+ },
+ "steering-behaviors": {
+  "symptoms": [
+   "units overshoot and orbit their target",
+   "groups clump into one point",
+   "movement looks robotic on paths"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Steering Behaviors For Autonomous Characters",
+    "by": "Craig W. Reynolds",
+    "year": 1999,
+    "venue": "Game Developers Conference 1999",
+    "url": "https://www.red3d.com/cwr/steer/gdc99/",
+    "why": "The source: seek, flee, arrive, pursuit, evasion, wander, obstacle avoidance, path following, separation, cohesion, alignment, all from steering = desired - velocity."
+   },
+   {
+    "kind": "paper",
+    "title": "Flocks, Herds, and Schools: A Distributed Behavioral Model",
+    "by": "Craig W. Reynolds",
+    "year": 1987,
+    "venue": "SIGGRAPH 1987",
+    "doi": "10.1145/37401.37406",
+    "why": "Boids: emergent group motion from three local rules."
+   },
+   {
+    "book": "pgaibe",
+    "where": "Ch. 3 How to Create Autonomous Moving Game Agents",
+    "why": "Full C++ implementation of the Reynolds behaviors and how to combine them (weighted sum vs prioritised)."
+   },
+   {
+    "kind": "paper",
+    "title": "Reciprocal Velocity Obstacles for Real-Time Multi-Agent Navigation",
+    "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
+    "year": 2008,
+    "venue": "IEEE ICRA 2008",
+    "doi": "10.1109/ROBOT.2008.4543489",
+    "why": "RVO, the avoidance model behind engine crowd systems, for when separation alone causes jitter."
+   },
+   {
+    "book": "gaipro1",
+    "where": "Ch. 21 Techniques for Formation Movement Using Steering Circles",
+    "why": "Steering groups in formation with turning limits."
+   },
+   {
+    "book": "nature2",
+    "where": "Chapter 5 · Autonomous agents",
+    "why": "Compare desired velocity with current velocity to compute steering."
+   }
+  ],
+  "engines": {
+   "unity": "NavMeshAgent handles path following and obstacle avoidance; add your own steering on top for flocking, or drive agents manually with agent.velocity.",
+   "unreal": "UCrowdFollowingComponent (Detour Crowd) or RVO Avoidance on CharacterMovementComponent; Mass AI for large crowds.",
+   "godot": "NavigationAgent3D with avoidance_enabled (RVO); use velocity_computed for the safe velocity."
+  },
+  "vr": "Enemies that steer into the player's personal space feel threatening in VR. Add a comfort radius (≈0.5–1 m) to separation from the player."
+ },
+ "particle-system": {
+  "symptoms": [
+   "effects allocate every frame",
+   "spawning many particles spikes the CPU",
+   "effects look uniform and fake"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Particle Systems — A Technique for Modeling a Class of Fuzzy Objects",
+    "by": "William T. Reeves",
+    "year": 1983,
+    "venue": "ACM Transactions on Graphics 2(2)",
+    "doi": "10.1145/357318.357320",
+    "why": "The original paper (Star Trek II Genesis effect): emitters, randomized initial attributes, lifetime, and the vocabulary every engine still uses."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)",
+    "by": "Iain Cantlay (NVIDIA)",
+    "year": 2007,
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+    "why": "Rendering particles at reduced resolution to cut fill cost, and how to upsample without halos."
+   },
+   {
+    "book": "rtr4",
+    "where": "§13.8 Particle Systems",
+    "why": "Sorting, soft particles, lighting particles, GPU simulation."
+   },
+   {
+    "kind": "article",
+    "title": "Niagara Data Channels for Projectile Impacts",
+    "by": "Tom Looman",
+    "year": 2026,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-niagara-data-channels/",
+    "why": "Uses Niagara Data Channels so one or a few Niagara components render thousands of burst effects (impacts, decals) instead of one component per effect. Code from Project Orion."
+   }
+  ],
+  "engines": {
+   "unity": "Particle System (CPU) for small counts and collisions; VFX Graph (GPU, compute) for thousands. Set Max Particles to the real peak.",
+   "unreal": "Niagara: CPU or GPU sim per emitter; Fixed Bounds on GPU emitters; Scalability settings per platform. For many short bursts, push events into a Niagara Data Channel instead of spawning a component per effect.",
+   "godot": "GPUParticles3D (GPU) or CPUParticles3D; ParticleProcessMaterial curves for size/colour over life."
+  },
+  "vr": "Particles are flat quads; stereo makes that obvious when they are close. Use soft particles, mesh particles near the camera, and keep big translucent particles out of the player's face (fill cost x2)."
+ },
+ "state-machine": {
+  "symptoms": [
+   "boolean flags like isJumping && !isAttacking everywhere",
+   "impossible state combinations",
+   "behavior bugs on transitions"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "gpp",
+    "where": "State chapter",
+    "url": "https://gameprogrammingpatterns.com/state.html",
+    "why": "Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples."
+   },
+   {
+    "kind": "paper",
+    "title": "Statecharts: A Visual Formalism for Complex Systems",
+    "by": "David Harel",
+    "year": 1987,
+    "venue": "Science of Computer Programming 8(3)",
+    "doi": "10.1016/0167-6423(87)90035-9",
+    "why": "Hierarchical and parallel states, the answer when a flat FSM explodes in transitions."
+   },
+   {
+    "book": "pgaibe",
+    "where": "Ch. 2 State-Driven Agent Design",
+    "why": "Enter/Execute/Exit states, global states and messaging in C++."
+   },
+   {
+    "kind": "paper",
+    "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+    "by": "Jeff Orkin",
+    "year": 2006,
+    "venue": "GDC 2006",
+    "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+    "why": "Shows where a small FSM stops scaling and planning (GOAP) takes over; good for deciding what NOT to put in an FSM."
+   },
+   {
+    "kind": "code",
+    "title": "Half-Life SDK: schedule.cpp",
+    "by": "Valve",
+    "year": 1999,
+    "venue": "GitHub (ValveSoftware/halflife)",
+    "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+    "why": "Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one."
+   }
+  ],
+  "engines": {
+   "unity": "Animator state machines are for animation, not gameplay logic. Write a small C# FSM (or use Unity Behavior / visual scripting state graphs).",
+   "unreal": "StateTree for gameplay/AI logic; Animation Blueprint state machines for animation only.",
+   "godot": "No built-in gameplay FSM; a node-per-state pattern is common. AnimationTree has an AnimationNodeStateMachine for animation."
+  },
+  "vr": "Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a classic place for an explicit FSM; most grab bugs are missing transitions."
+ },
+ "pathfinding": {
+  "symptoms": [
+   "paths are slow to compute",
+   "units take ugly zig-zag paths",
+   "search explores the whole map"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "interactive",
+    "title": "Introduction to the A* Algorithm",
+    "by": "Amit Patel (Red Blob Games)",
+    "year": 2014,
+    "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+    "why": "Interactive build-up from BFS to Dijkstra to A*, with code. The best first read."
+   },
+   {
+    "kind": "paper",
+    "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+    "by": "Peter E. Hart, Nils J. Nilsson, Bertram Raphael",
+    "year": 1968,
+    "venue": "IEEE Transactions on Systems Science and Cybernetics 4(2)",
+    "doi": "10.1109/TSSC.1968.300136",
+    "why": "The original A* paper and the admissibility proof behind 'never overestimate'."
+   },
+   {
+    "kind": "article",
+    "title": "Heuristics (Amit's A* Pages)",
+    "by": "Amit Patel",
+    "year": 2024,
+    "url": "http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html",
+    "why": "Manhattan vs octile vs Euclidean, tie-breaking, and the speed vs optimality dial."
+   },
+   {
+    "kind": "paper",
+    "title": "Online Graph Pruning for Pathfinding on Grid Maps (Jump Point Search)",
+    "by": "Daniel Harabor, Alban Grastien",
+    "year": 2011,
+    "venue": "AAAI 2011",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/7994",
+    "why": "An order of magnitude faster than A* on uniform-cost grids, with no preprocessing."
+   },
+   {
+    "book": "gaipro1",
+    "where": "Ch. 17 Pathfinding Architecture Optimizations",
+    "why": "Practical speedups for A* in shipped games."
+   }
+  ],
+  "engines": {
+   "unity": "AI Navigation package (NavMeshSurface, NavMeshAgent, NavMesh.CalculatePath). Grid games: your own A* with a binary heap.",
+   "unreal": "Recast/Detour NavMesh (UNavigationSystemV1::FindPathToLocationSynchronously or async); Mass for crowds.",
+   "godot": "NavigationServer3D / NavigationAgent3D for meshes; AStarGrid2D for grids, with diagonal_mode and heuristics built in."
+  },
+  "vr": "Teleport locomotion can use the same NavMesh to validate targets, so players can't teleport into places the AI can't reach."
+ },
+ "object-pooling": {
+  "symptoms": [
+   "GC spikes when many things spawn",
+   "Instantiate/Destroy shows in the profiler",
+   "frame hitches during combat"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "gpp",
+    "where": "Object Pool chapter",
+    "url": "https://gameprogrammingpatterns.com/object-pool.html",
+    "why": "Free-list pools, fragmentation, what to do when the pool is empty, and when NOT to pool."
+   },
+   {
+    "kind": "docs",
+    "title": "ObjectPool<T>",
+    "by": "Unity Scripting API",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/ScriptReference/Pool.ObjectPool_1.html",
+    "why": "Built-in pool with create/get/release/destroy callbacks and a max size."
+   },
+   {
+    "book": "gea3",
+    "where": "Memory management chapter (pool allocators)",
+    "why": "Engine-level pool allocators and why fixed-size blocks avoid fragmentation."
+   },
+   {
+    "kind": "article",
+    "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
+    "by": "Tom Looman",
+    "year": 2026,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+    "why": "Working actor pool: monster corpses (`ARogueMonsterCorpse`) are pre-spawned during the load screen and parked, and game code asks the pool for one instead of spawning."
+   },
+   {
+    "kind": "article",
+    "title": "Taking back control of Garbage Collection in Unreal Engine",
+    "by": "Tom Looman",
+    "year": 2026,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/",
+    "why": "Explains why pooling matters in Unreal beyond spawn cost: every destroyed actor or temporary UObject is garbage the collector must later process, which shows up as a GC hitch."
+   }
+  ],
+  "engines": {
+   "unity": "UnityEngine.Pool.ObjectPool<T>; reset state in actionOnGet; prefer SetActive over Destroy. Turn on Incremental GC as a second line of defense.",
+   "unreal": "No generic actor pool; write one (hide, disable collision and tick, park at a fixed spot) and pre-spawn during loading. Project Orion has a reference implementation. Pooling also cuts garbage for the UObject GC. Niagara has its own component pooling (Pooling Method on spawn).",
+   "godot": "Manual pools: remove_child / add_child or set process_mode = DISABLED and hide, instead of queue_free()."
+  },
+  "vr": "A GC spike is a dropped frame in the headset. Pool projectiles, impact effects, decals and audio sources, and pre-warm pools during loading screens."
+ },
+ "seeded-noise": {
+  "symptoms": [
+   "the same seed gives a different world",
+   "worlds look blobby or repetitive",
+   "generation differs between platforms"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Math for Game Programmers: Noise-Based RNG",
+    "by": "Squirrel Eiserloh",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise",
+    "why": "Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility)."
+   },
+   {
+    "kind": "paper",
+    "title": "Improving Noise",
+    "by": "Ken Perlin",
+    "year": 2002,
+    "venue": "SIGGRAPH 2002",
+    "doi": "10.1145/566654.566636",
+    "why": "The fixed version of Perlin noise (quintic fade, gradient set) that libraries implement today."
+   },
+   {
+    "kind": "paper",
+    "title": "An Image Synthesizer",
+    "by": "Ken Perlin",
+    "year": 1985,
+    "venue": "SIGGRAPH 1985",
+    "doi": "10.1145/325165.325247",
+    "why": "Original noise and the idea of summing octaves (fractal sums)."
+   },
+   {
+    "kind": "report",
+    "title": "Simplex Noise Demystified",
+    "by": "Stefan Gustavson",
+    "year": 2005,
+    "url": "https://itn-web.it.liu.se/~stegu76/simplexnoise/simplexnoise.pdf",
+    "why": "Readable explanation and reference code for simplex noise."
+   },
+   {
+    "kind": "interactive",
+    "title": "Making maps with noise functions",
+    "by": "Amit Patel (Red Blob Games)",
+    "year": 2015,
+    "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+    "why": "Octaves, redistribution, elevation + moisture biomes, interactive."
+   },
+   {
+    "kind": "code",
+    "title": "DOOM source: m_random.c — rndtable",
+    "by": "id Software",
+    "year": 1997,
+    "venue": "GitHub (id-Software/DOOM)",
+    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_random.c",
+    "why": "A fixed 256-entry random table indexed by a counter, so every machine and every demo playback gets the same 'random' numbers."
+   },
+   {
+    "book": "gpugems",
+    "where": "Ch. 5 Implementing Improved Perlin Noise",
+    "why": "Ken Perlin's own chapter on the improved noise function and how to evaluate it on the GPU."
+   },
+   {
+    "book": "gpugems3",
+    "where": "Ch. 1 Generating Complex Procedural Terrains Using the GPU",
+    "why": "Building terrain from layered noise octaves in a density function, with the tricks that keep it from looking like noise."
+   },
+   {
+    "book": "pcgbook",
+    "where": "Part I, Procedural Generation Foundations & Seeded Worlds",
+    "why": "Practitioner advice on pairing deterministic seeded noise with designer-authored constraints."
+   }
+  ],
+  "engines": {
+   "unity": "Mathf.PerlinNoise has NO seed (offset the input instead). Prefer Unity.Mathematics noise.snoise/cnoise and Unity.Mathematics.Random(seed); avoid UnityEngine.Random for world gen.",
+   "unreal": "FRandomStream(Seed) for deterministic randoms; FMath::PerlinNoise2D/3D (unseeded, offset input).",
+   "godot": "FastNoiseLite with .seed, .fractal_octaves; RandomNumberGenerator with .seed (don't use the global randi())."
+  },
+  "vr": "No VR-specific concern, but deterministic generation also makes multiplayer and bug reproduction easier."
+ }
+}

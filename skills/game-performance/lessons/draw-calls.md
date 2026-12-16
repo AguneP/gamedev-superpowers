@@ -1,0 +1,42 @@
+# Draw calls
+
+Before the GPU draws anything, the CPU has to say what: this mesh, this material, at this place. Each order has a cost, and 400 crates mean 400 orders. Instancing sends one: this crate, at these 400 places. The GPU draws the same triangles, and the CPU is free to do something else. Both villages in the demo are identical, and the counter shows the difference.
+
+## Implementation
+
+Group objects by mesh and material and draw each group with one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.
+
+- **Unity:** SRP Batcher (same shader variant), GPU Resident Drawer (Unity 6, BatchRendererGroup), Graphics.RenderMeshInstanced, Static Batching. Check Frame Debugger for why batches break.
+- **Unreal:** Instanced Static Mesh / HISM components; auto-instancing of identical static meshes; Nanite for high-poly geometry. `stat scenerendering` for draw counts.
+- **Godot:** MultiMeshInstance3D for repeated meshes; the renderer batches 2D automatically.
+
+## Symptoms
+
+- render thread / CPU-bound with a cheap GPU frame
+- thousands of draw calls for repeated props
+- SetPass calls high in Unity stats
+
+## Mistakes to avoid
+
+Merging a whole city into one mesh, so it is all drawn even when you see one door. Changing a color through the material, which creates a copy and breaks the group. Uploading transforms for thousands of static objects every frame. Reading advice about a fixed safe number of calls; it depends on the platform, the API and what changes between calls.
+
+## In VR
+
+Use single-pass stereo (Multiview on Quest and other Android headsets, single-pass instanced on PC VR and consoles) so each draw renders both eyes; otherwise draw calls double. Check the stereo rendering mode in each platform's XR plug-in settings, because it is set per provider.
+
+## Shipped games
+
+- **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
+- **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
+- **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
+
+## Sources
+
+- [Batch, Batch, Batch: What Does It Really Mean?](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf) (Matthias Wloka (NVIDIA), 2003). The classic measurement of per-draw-call CPU cost and why batching, instancing and atlasing matter. Numbers are dated, the reasoning still holds.
+- [Approaching Zero Driver Overhead in OpenGL](https://gdcvault.com/play/1020791/Approaching-Zero-Driver-Overhead-in) (Cass Everitt, Tim Foley, John McDonald, Graham Sellers, 2014). Multi-draw indirect, persistent buffers and bindless: how modern APIs remove per-draw overhead.
+- [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) (Ulrich Haar, Sebastian Aaltonen (Ubisoft), 2015). Moving culling and draw submission to the GPU, the approach behind Unity's GPU Resident Drawer and Nanite.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §18.4 Optimization (API calls, batching, instancing)). Where draw-call cost comes from and the ordering of fixes.
+- [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 3 Inside Geometry Instancing). The instancing methods (and their trade-offs) that cut per-object draw cost for repeated meshes.
+- [Optimizing the Graphics Pipeline With Compute](https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite / EA), 2016). Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/draw-calls

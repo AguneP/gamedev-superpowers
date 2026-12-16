@@ -1,0 +1,43 @@
+# Chunk streaming
+
+A huge world does not fit in memory, and the player sees only a small part of it. Cut it into square chunks, load the ones nearby and drop the ones left behind. The cost then depends on how far you can see, not on how big the world is. There is one trap. With a single distance for loading and unloading, a player who paces across a border reloads the same chunks again and again. The bottom map in the demo unloads a little later than it loads, and the problem disappears.
+
+## Implementation
+
+Split the world into equal chunks. Each time the player enters a new chunk, request every chunk inside the load radius, nearest first, and release those beyond a radius at least one chunk larger. Read files in the background, then spend at most 1 or 2 ms per frame adding finished chunks to the scene.
+
+- **Unity:** Additive scenes with SceneManager.LoadSceneAsync / UnloadSceneAsync, or Addressables.LoadSceneAsync; set Application.backgroundLoadingPriority. Keep separate load and unload radii.
+- **Unreal:** World Partition with streaming sources and per-grid Loading Range; Data Layers; HLOD for what is unloaded. Level Streaming Volumes for older setups.
+- **Godot:** ResourceLoader.load_threaded_request() then load_threaded_get(); add/remove chunk scenes as children.
+
+## Symptoms
+
+- hitches when crossing area borders
+- memory grows the further the player travels
+- load/unload thrashing at a boundary
+
+## Mistakes to avoid
+
+Loading in the background, then creating five hundred objects in one frame, which still causes a hitch. Releasing a chunk before its changes are saved. Letting a fast vehicle outrun the loader; load further ahead in the direction of travel. Placing objects far from the origin in single precision, where they start to shake after a few kilometers.
+
+## In VR
+
+A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching.
+
+## Shipped games
+
+- **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
+- **Subnautica**: Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region. [Five platforms, 6M+ copies: Creating the undersea world of Subnautica](https://create.unity.com/subnautica-case-study)
+- **Marvel's Spider-Man**: Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting. ['Marvel's Spider-Man': A Technical Postmortem](https://gdcvault.com/play/1026496)
+- **Ghost of Tsushima**: Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity. [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/contactUs)
+- **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
+
+## Sources
+
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapter on resources and the file system (streaming, world chunks, memory management for streaming)). How shipped engines lay out world chunks, async I/O and memory pools for streaming.
+- [Streaming in Sunset Overdrive's Open World](https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s) (Elan Ruskin (Insomniac Games), 2015). A real move from levels to an open world: streaming layout, memory budgets and what went wrong.
+- [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and) (Adrian Bentley (Sucker Punch Productions), 2021). Console streaming at scale: data layout, build pipeline and load prioritisation.
+- [Half Tile Offset Streaming World Grids](https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/) (Alan Wolfe, 2017). A neat trick that reduces how many tiles you must keep loaded around the player.
+- [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/chunk-streaming

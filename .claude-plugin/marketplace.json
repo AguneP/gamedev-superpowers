@@ -1,0 +1,12 @@
+{
+  "name": "gamedev-superpowers",
+  "description": "Game development knowledge for coding agents",
+  "owner": { "name": "Vxnx04" },
+  "plugins": [
+    {
+      "name": "gamedev-superpowers",
+      "description": "Game development knowledge for coding agents: 129 techniques with specs, engine notes and sources.",
+      "source": "./"
+    }
+  ]
+}

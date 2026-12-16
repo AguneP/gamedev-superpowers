@@ -1,0 +1,281 @@
+[
+ {
+  "name": "Start here",
+  "chapters": {
+   "history": {
+    "title": "Origins of video games",
+    "description": "Where games came from: lab experiments, hardwired arcade boards, tiny consoles and the jump to 3D, and how each limit shaped design.",
+    "lessons": [
+     "first-video-games",
+     "arcade-hardware",
+     "racing-the-beam",
+     "tiles-and-sprites",
+     "raycast-rendering",
+     "hardware-generations"
+    ]
+   }
+  }
+ },
+ {
+  "name": "Design & feel",
+  "chapters": {
+   "creativity": {
+    "title": "Creative craft & ideation",
+    "description": "How human designers spark original mechanics: constraints, rapid grayboxing, remixes, systemic emergence, incubation and honest playtesting.",
+    "lessons": [
+     "creative-constraints",
+     "rapid-prototyping",
+     "combinatorial-ideation",
+     "emergent-play-systems",
+     "divergence-and-incubation",
+     "playtesting-and-kill-your-darlings"
+    ]
+   },
+   "design": {
+    "title": "Game design",
+    "description": "Difficulty, rewards, readability and teaching — and the brain science behind why they work.",
+    "lessons": [
+     "teaching-through-level-design",
+     "telegraphing",
+     "feedback-latency",
+     "hicks-law-choice",
+     "fitts-law",
+     "flow-and-difficulty",
+     "risk-reward",
+     "reward-schedules"
+    ]
+   },
+   "feel": {
+    "title": "Game feel",
+    "description": "The small timing tricks that make controls feel responsive and hits feel heavy.",
+    "lessons": [
+     "acceleration-and-friction",
+     "easing",
+     "coyote-time",
+     "input-buffering",
+     "camera-deadzone",
+     "hit-stop",
+     "screen-shake",
+     "invincibility-frames"
+    ]
+   },
+   "sysdesign": {
+    "title": "Systems design",
+    "description": "Economies, progression, loot, damage and stats: the numbers behind long-term play, and how to balance them.",
+    "lessons": [
+     "progression-curves",
+     "economy-sinks-and-faucets",
+     "loot-tables-and-pity",
+     "damage-formulas",
+     "stat-modifiers",
+     "balancing-with-simulation"
+    ]
+   }
+  }
+ },
+ {
+  "name": "Art & audio",
+  "chapters": {
+   "art": {
+    "title": "Visual foundations",
+    "description": "Read poses at a glance, guide attention with light and dark, and give movement weight.",
+    "lessons": [
+     "silhouette-readability",
+     "value-grouping",
+     "squash-and-stretch"
+    ]
+   },
+   "art2d": {
+    "title": "2D game art",
+    "description": "Keep pixels crisp, animate sprites and build depth with scrolling layers.",
+    "lessons": [
+     "pixel-scaling",
+     "sprite-sheet-animation",
+     "parallax-layers"
+    ]
+   },
+   "art3d": {
+    "title": "3D modeling",
+    "description": "Build reusable pieces, shape highlights and unwrap surfaces for paint.",
+    "lessons": [
+     "modular-kits",
+     "beveled-edges",
+     "flat-smooth-shading",
+     "uv-mapping"
+    ]
+   },
+   "audio": {
+    "title": "Audio",
+    "description": "Distance, walls, voice budgets and music that follows the game.",
+    "lessons": [
+     "audio-attenuation",
+     "sound-occlusion",
+     "voice-limiting",
+     "adaptive-music"
+    ]
+   }
+  }
+ },
+ {
+  "name": "Programming",
+  "chapters": {
+   "time": {
+    "title": "Game loop & time",
+    "description": "Frame pacing, fixed steps and distributing work across frames.",
+    "lessons": [
+     "delta-time",
+     "fixed-timestep",
+     "frame-budget",
+     "time-slicing"
+    ]
+   },
+   "collision": {
+    "title": "Collisions & queries",
+    "description": "Finding what touches what, quickly and without tunnelling.",
+    "lessons": [
+     "hitbox-hurtbox",
+     "raycasting",
+     "tunneling",
+     "spatial-partitioning"
+    ]
+   },
+   "systems": {
+    "title": "Gameplay systems",
+    "description": "Organize behavior, reuse objects, stream worlds and save player progress.",
+    "lessons": [
+     "state-machine",
+     "gameplay-ability-system",
+     "animation-blending-ik",
+     "particle-system",
+     "object-pooling",
+     "seeded-noise",
+     "async-asset-loading",
+     "chunk-streaming",
+     "save-games",
+     "fixed-point-math"
+    ]
+   },
+   "ai": {
+    "title": "AI & navigation",
+    "description": "Choose an action, plan a route and steer individual agents or crowds.",
+    "lessons": [
+     "behavior-trees",
+     "steering-behaviors",
+     "pathfinding",
+     "flow-fields"
+    ]
+   },
+   "arch": {
+    "title": "Architecture",
+    "description": "ECS, components, events, commands, update order and data-driven design: how game code is put together.",
+    "lessons": [
+     "component-composition",
+     "event-bus",
+     "command-pattern",
+     "service-locator-and-dependency-injection",
+     "data-driven-design",
+     "update-order-and-tick-groups",
+     "entity-component-system",
+     "data-oriented-design"
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rendering",
+  "chapters": {
+   "3d": {
+    "title": "3D graphics",
+    "description": "Depth, normals, rotations, shadows and edges.",
+    "lessons": [
+     "normals",
+     "fragment-shader",
+     "quaternions",
+     "billboarding",
+     "z-fighting",
+     "anti-aliasing",
+     "shadow-maps",
+     "bsp-trees"
+    ]
+   },
+   "textures": {
+    "title": "Textures & materials",
+    "description": "Pack, filter and combine textures to describe surface materials.",
+    "lessons": [
+     "texture-atlas",
+     "texture-filtering",
+     "mipmaps",
+     "gamma-linear",
+     "pbr-maps",
+     "normal-map",
+     "height-maps",
+     "signed-distance-fields"
+    ]
+   },
+   "light": {
+    "title": "Lighting & ray tracing",
+    "description": "Shading many lights, bounce light, AO, reflections, ray and path tracing, and denoising.",
+    "lessons": [
+     "lighting-models",
+     "ambient-occlusion",
+     "reflections",
+     "global-illumination",
+     "lightmaps",
+     "ray-tracing",
+     "path-tracing",
+     "denoising"
+    ]
+   },
+   "perf": {
+    "title": "Performance",
+    "description": "Profile a frame, cut unnecessary rendering work and diagnose stalls.",
+    "lessons": [
+     "profiling-instrumentation",
+     "draw-calls",
+     "overdraw",
+     "frustum-culling",
+     "level-of-detail",
+     "occlusion-culling",
+     "potentially-visible-sets",
+     "portal-rendering",
+     "render-scale",
+     "upscaling",
+     "shader-compilation-hitches",
+     "garbage-collection-hitches"
+    ]
+   }
+  }
+ },
+ {
+  "name": "Multiplayer & VR",
+  "chapters": {
+   "net": {
+    "title": "Multiplayer",
+    "description": "Send requests, predict motion, filter updates and transfer players between servers.",
+    "lessons": [
+     "network-interpolation",
+     "client-prediction",
+     "rpc-replication",
+     "lag-compensation",
+     "deterministic-lockstep",
+     "interest-management",
+     "server-transfer",
+     "host-migration"
+    ]
+   },
+   "vr": {
+    "title": "VR",
+    "description": "Quest, PSVR2 and PC VR: frame pacing, comfort, hands and stereo.",
+    "lessons": [
+     "vr-comfort",
+     "world-scale-ipd",
+     "physics-hands",
+     "haptics",
+     "single-pass-stereo",
+     "foveated-rendering",
+     "reprojection"
+    ]
+   }
+  }
+ }
+]

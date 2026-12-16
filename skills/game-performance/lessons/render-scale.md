@@ -1,0 +1,43 @@
+# Render scale and dynamic resolution
+
+The GPU's cost grows with the number of pixels it shades, and pixels grow with the square of the resolution: rendering at 70 % of the width and height shades only 49 % of the pixels. Render scale is that factor. Dynamic resolution changes it every frame from the measured GPU time, dropping it when a heavy scene would miss the deadline and raising it again when there is headroom, so the frame rate holds and sharpness gives way instead. The controller needs hysteresis and smoothing, or the resolution pumps up and down every second, which players notice more than a steady lower resolution. The UI is drawn afterwards at native resolution so text stays sharp.
+
+## Implementation
+
+Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and bias texture mip selection by log2(renderScale) so textures do not blur.
+
+- **Unity:** URP/HDRP asset Render Scale; Camera Allow Dynamic Resolution + ScalableBufferManager.ResizeBuffers(); Quest: OVRManager Enable Dynamic Resolution with min/max scale.
+- **Unreal:** r.ScreenPercentage; r.DynamicRes.OperationMode 2 with r.DynamicRes.MinScreenPercentage / MaxScreenPercentage and r.DynamicRes.FrameTimeBudget. On PC, UGameUserSettings::RunHardwareBenchmark then ApplyHardwareBenchmarkResults picks starting scalability levels.
+- **Godot:** Project Settings → Rendering → Scaling 3D → Scale; set Viewport.scaling_3d_scale at runtime from your own GPU-time controller.
+
+## Symptoms
+
+- GPU-bound at native resolution
+- frame rate drops in heavy scenes only
+- image sharpness pumps up and down
+- textures look blurrier at lower resolution
+- UI text blurry after lowering resolution
+
+## Mistakes to avoid
+
+Scaling linearly with the time ratio, forgetting that cost goes with the square of the scale. One threshold for up and down, so the resolution oscillates. Reacting to CPU time or fps. Scaling the UI with the scene. No minimum, so a stress spike turns the image to mush. Leaving dynamic resolution on while profiling, which hides the cost you are measuring.
+
+## In VR
+
+VR adjusts the eye-buffer scale (Meta's Dynamic Resolution, PSVR2 resolution scaling, SteamVR's per-app resolution) because a missed frame costs far more than a softer one; drive it from GPU time against the 11.1 ms (90 Hz) or 8.3 ms (120 Hz) budget and keep head-locked UI on compositor layers at native resolution.
+
+## Shipped games
+
+- **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
+- **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
+
+## Sources
+
+- [Dynamic Resolution Rendering](https://www.gamedeveloper.com/business/sponsored-feature-dynamic-resolution-rendering) (Doug Binks (Intel), 2011). The classic write-up: render into part of a target with a viewport, pick the scale from GPU time, and keep UI and post-processing at full resolution.
+- [Dynamic Resolution in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine) (Epic Games, 2024). r.DynamicRes.* settings, the frame-time budget it targets, and how it combines with screen percentage and TSR.
+- [Introduction to Dynamic Resolution](https://docs.unity3d.com/Manual/DynamicResolution-introduction.html) (Unity, 2024). Unity's ScalableBufferManager and per-camera dynamic resolution, and which pipelines support it.
+- [Resolution scaling](https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html) (Godot Engine, 2024). Godot's 3D scale, its modes, and the automatic texture mip bias.
+- [Dynamic Resolution (Unity)](https://developers.meta.com/horizon/documentation/unity/dynamic-resolution-unity/) (Meta, 2024). Quest dynamic resolution: min/max scale, how it reacts to dropped frames, and why to disable it while profiling.
+- [Determine Optimal Scalability Settings for Players Hardware](https://tomlooman.com/unreal-engine-optimal-graphics-settings/) (Tom Looman, 2020). How Unreal's built-in hardware benchmark (`SynthBenchmark`, `scalability auto`, `UGameUserSettings::RunHardwareBenchmark`) scores CPU and GPU against a reference of 100 and picks scalability levels, including resolution quality, on first launch.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/render-scale

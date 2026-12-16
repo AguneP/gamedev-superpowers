@@ -1,0 +1,1687 @@
+{
+ "hit-stop": {
+  "question": "An impact pauses movement for 80 ms. How can a follow-up pressed during that pause still register?",
+  "answers": [
+   "Keep sampling input and buffer the press",
+   "Poll only on the first frame after the freeze",
+   "Restart the current animation on each press"
+  ],
+  "why": "The freeze affects the animation, but the player can still press a button. Buffering that press lets the next action start as soon as the freeze ends."
+ },
+ "coyote-time": {
+  "question": "Your jump grace period is 90 ms. A player taps jump 60 ms after stepping off a ledge. Which timer decides whether to accept it?",
+  "answers": [
+   "Time since last ground contact",
+   "Time remaining until the next landing",
+   "Time since the previous jump began"
+  ],
+  "why": "Coyote time measures the gap since leaving solid ground. A short grace period makes a slightly late press count even though the character is already airborne.",
+  "practice": [
+   {
+    "question": "A player already jumped from the ground. What prevents a second jump from the same grace window?",
+    "answers": [
+     "Consume the grace window on the first jump",
+     "Restart it whenever jump is pressed",
+     "Extend it while the player rises"
+    ],
+    "why": "The window forgives a late input after leaving a ledge. Consuming it prevents reusing that same ground contact."
+   }
+  ]
+ },
+ "screen-shake": {
+  "question": "How do you keep camera shake from accumulating drift?",
+  "answers": [
+   "Add a decaying offset to a stable base pose",
+   "Accumulate smaller random offsets each frame",
+   "Apply each offset directly to the follow target"
+  ],
+  "why": "A fresh offset around a stable pose returns to zero as the shake fades. Adding offsets to the previous shaken position creates a random walk."
+ },
+ "input-buffering": {
+  "question": "A jump press arrives 40 ms before landing and is valid for 100 ms. What should the controller do at touchdown?",
+  "answers": [
+   "Consume the recent press once",
+   "Extend the grace period after leaving a ledge",
+   "Keep the press active through each landing"
+  ],
+  "why": "A buffer stores intent until jumping becomes legal. Consuming the press once prevents a single tap from triggering several jumps.",
+  "practice": [
+   {
+    "question": "Jump was pressed 80 ms before landing. The input buffer lasts 100 ms. What should happen at landing if jumping is allowed?",
+    "answers": [
+     "Jump once and consume the pending press",
+     "Require another button press",
+     "Keep repeating the jump until the button is released"
+    ],
+    "why": "The press is still within its 100 ms lifetime. Consuming it once avoids repeating the action."
+   }
+  ]
+ },
+ "invincibility-frames": {
+  "question": "How can one hazard contact avoid draining health every frame?",
+  "answers": [
+   "Temporarily reject repeat damage",
+   "Shorten the impact animation",
+   "Increase the knockback animation speed"
+  ],
+  "why": "A short immunity window limits how often one continuous overlap can deal damage. Its duration stays consistent even when frame rate changes."
+ },
+ "acceleration-and-friction": {
+  "question": "What makes a character coast briefly after input stops?",
+  "answers": [
+   "Reduce velocity gradually",
+   "Clear velocity on the release frame",
+   "Increase acceleration only while input is held"
+  ],
+  "why": "Coasting requires some velocity to survive the release frame. Gradual deceleration brings that velocity to zero over time."
+ },
+ "easing": {
+  "question": "Which curve makes a panel settle gently at its destination?",
+  "answers": [
+   "Ease out",
+   "Move at a constant speed",
+   "Accelerate throughout the transition"
+  ],
+  "why": "Ease-out reduces velocity toward the end of the transition. A linear curve maintains speed until it stops abruptly."
+ },
+ "camera-deadzone": {
+  "question": "How do you stop tiny player movements from shifting the view?",
+  "answers": [
+   "Leave the camera still inside a central region",
+   "Center the camera on every frame",
+   "Increase the follow spring stiffness"
+  ],
+  "why": "A dead zone ignores motion inside its bounds. The camera only follows once the player crosses an edge, so idle motion stays local."
+ },
+ "squash-and-stretch": {
+  "question": "What keeps a stretched bouncing ball from looking inflated?",
+  "answers": [
+   "Compress the perpendicular axis",
+   "Scale both axes by the stretch factor",
+   "Change only the long axis"
+  ],
+  "why": "Stretching one axis increases the apparent volume. Compressing the other axis compensates and makes the object feel solid."
+ },
+ "flow-and-difficulty": {
+  "question": "Players master a skill and begin to lose interest. What should you test?",
+  "answers": [
+   "Increase challenge in measured steps",
+   "Repeat the same task with a higher score multiplier",
+   "Reduce the number of decisions in each encounter"
+  ],
+  "why": "A task that once demanded attention can become routine. A small increase in challenge lets you test whether the player is ready for the next skill."
+ },
+ "reward-schedules": {
+  "question": "Which reward schedule gives a prize after an unpredictable number of attempts?",
+  "answers": [
+   "Variable ratio",
+   "Fixed ratio",
+   "Variable interval"
+  ],
+  "why": "A ratio schedule counts actions. Varying the required action count makes the next reward unpredictable, whereas interval schedules measure elapsed time."
+ },
+ "telegraphing": {
+  "question": "What makes a dangerous move readable before it happens?",
+  "answers": [
+   "A distinct anticipation cue",
+   "A longer follow-through",
+   "A stronger flash at contact"
+  ],
+  "why": "An anticipation cue gives the player information while there is still time to react. Effects after contact can explain the result but arrive too late for that decision."
+ },
+ "fitts-law": {
+  "question": "Which change generally makes a distant UI target faster to acquire?",
+  "answers": [
+   "Increase its clickable width",
+   "Increase only its visual size",
+   "Move the target farther from the cursor"
+  ],
+  "why": "A wider clickable region tolerates more endpoint error. At the same distance, that lowers the precision needed to click it."
+ },
+ "hicks-law-choice": {
+  "question": "How can a menu reduce the time spent scanning many unfamiliar options?",
+  "answers": [
+   "Group options into meaningful categories",
+   "Sort by the date each command was added",
+   "Show every command with equal emphasis"
+  ],
+  "why": "Meaningful groups narrow the set of choices a player compares at each step. This helps when the labels make the right group easy to identify."
+ },
+ "teaching-through-level-design": {
+  "question": "Where should a player first practice a new traversal skill?",
+  "answers": [
+   "A safe space with quick retries",
+   "After a long sequence with no checkpoint",
+   "During a challenge that requires several new skills"
+  ],
+  "why": "A low-cost retry lets players connect an input to its outcome through repetition before other demands compete for attention."
+ },
+ "risk-reward": {
+  "question": "What makes a risky shortcut an interesting choice?",
+  "answers": [
+   "A visible benefit with a meaningful downside",
+   "A shorter route with identical costs",
+   "A slower route with identical rewards"
+  ],
+  "why": "A shortcut creates a decision when the time saved justifies a possible loss for some players. If it always wins, taking it becomes automatic."
+ },
+ "feedback-latency": {
+  "question": "Which response makes a slow action feel immediately acknowledged?",
+  "answers": [
+   "Show a distinct start cue on input",
+   "Play the confirmation only after completion",
+   "Delay the animation until every effect is ready"
+  ],
+  "why": "An immediate cue confirms the input registered even if the result is pending. A distinct completion cue can communicate success later."
+ },
+ "economy-sinks-and-faucets": {
+  "question": "Currency accumulates faster than players spend it. What helps remove surplus?",
+  "answers": [
+   "An optional recurring expense",
+   "Increase the frequency of daily rewards",
+   "Refund a larger fraction of upgrade costs"
+  ],
+  "why": "A recurring expense removes currency on repeated use. Increasing rewards or refunding costs pushes the balance in the opposite direction."
+ },
+ "progression-curves": {
+  "question": "What determines the time to reach the next level at a constant earning rate?",
+  "answers": [
+   "Additional XP required divided by XP per minute",
+   "Lifetime XP divided by the current level",
+   "XP per minute divided by the remaining XP"
+  ],
+  "why": "At 50 XP per minute, a 200 XP gap takes four minutes. Only the remaining gap and the earning rate determine that time."
+ },
+ "loot-tables-and-pity": {
+  "question": "What limits the longest possible dry streak for a rare reward?",
+  "answers": [
+   "A guaranteed drop by a fixed attempt",
+   "Double the independent chance after a loss, capped at 90%",
+   "Increase the number of possible rewards"
+  ],
+  "why": "A guaranteed drop imposes an upper bound. Independent chances can produce arbitrarily long misses, even if their average waiting time is short."
+ },
+ "damage-formulas": {
+  "question": "How do you test whether armor makes weak attacks ineffective?",
+  "answers": [
+   "Plot final damage across attack and defense values",
+   "Compare only the mean across all attacks",
+   "Check just the highest attack against each defense"
+  ],
+  "why": "A damage curve exposes thresholds where mitigation flattens small hits to zero. An average can hide that failure for low attack values."
+ },
+ "stat-modifiers": {
+  "question": "Which rule prevents modifier results depending on equip order?",
+  "answers": [
+   "Define a consistent order for additive and multiplicative effects",
+   "Apply modifiers in equip order",
+   "Round the result after each equipment change"
+  ],
+  "why": "Adding 10 before doubling yields a different result from adding 10 afterward. A fixed order makes the same loadout produce the same result."
+ },
+ "balancing-with-simulation": {
+  "question": "How can you spot rare extreme outcomes before launch?",
+  "answers": [
+   "Inspect percentiles over many simulated runs",
+   "Compare only the average outcome",
+   "Repeat the same simulation with a fixed seed"
+  ],
+  "why": "Averages hide outliers. High and low percentiles reveal unusually fast or slow runs and help estimate how often players see them."
+ },
+ "delta-time": {
+  "question": "At 6 meters per second, how far should an object move in 0.1 seconds?",
+  "answers": [
+   "0.6 meters",
+   "6 meters",
+   "60 meters"
+  ],
+  "why": "Distance equals speed multiplied by elapsed time. Six meters per second over one tenth of a second gives 0.6 meters.",
+  "practice": [
+   {
+    "question": "An update moves a character 3 pixels per frame at 60 FPS. What preserves that speed at 120 FPS?",
+    "answers": [
+     "Move 1.5 pixels per frame",
+     "Move 3 pixels per frame",
+     "Move 6 pixels per frame"
+    ],
+    "why": "The original speed is 180 pixels per second. Dividing by 120 gives 1.5 pixels per frame."
+   },
+   {
+    "question": "A frame lasts 120 ms. Movement uses only 50 ms and discards the rest. What happens to motion at constant speed?",
+    "answers": [
+     "It falls 70 ms behind real time",
+     "It catches up automatically on the next frame",
+     "It travels the full 120 ms distance"
+    ],
+    "why": "Only 50 ms reaches the integrator. The missing 70 ms must be carried forward if the simulation needs to catch up."
+   }
+  ]
+ },
+ "frame-budget": {
+  "question": "A display refreshes 60 times per second. How much time separates two refreshes?",
+  "answers": [
+   "16.7 ms",
+   "33.3 ms",
+   "8.3 ms"
+  ],
+  "why": "A second contains 1,000 milliseconds. Dividing by 60 frames gives about 16.67 milliseconds between frames.",
+  "practice": [
+   {
+    "question": "CPU submission takes 3 ms but the GPU needs 21 ms per frame. What should you inspect first for a 60 FPS target?",
+    "answers": [
+     "GPU pass timings",
+     "The input polling interval",
+     "Only the time spent submitting commands"
+    ],
+    "why": "The GPU exceeds the 16.67 ms budget. A short CPU submission can queue a long GPU workload."
+   },
+   {
+    "question": "In the demo’s double-buffered model, a 24 ms frame starts at a 60 Hz refresh. When can it first appear?",
+    "answers": [
+     "About 33.3 ms later",
+     "Exactly 24 ms later",
+     "About 16.7 ms later"
+    ],
+    "why": "The first refresh arrives before the frame is ready. The next one is two refresh intervals after the start."
+   }
+  ]
+ },
+ "time-slicing": {
+  "question": "How can a large background task avoid a single long frame?",
+  "answers": [
+   "Process a bounded chunk each frame",
+   "Run the entire job on the next idle tick",
+   "Reduce frequency but keep the same batch size"
+  ],
+  "why": "A per-frame work limit spreads the cost across several frames. Simply delaying a large job still leaves one frame paying its full cost.",
+  "practice": [
+   {
+    "question": "200 agents are distributed as evenly as possible over six buckets. Each decision costs 40 microseconds. What is the heaviest bucket cost?",
+    "answers": [
+     "1.36 ms",
+     "1.32 ms",
+     "8 ms"
+    ],
+    "why": "The largest bucket has 34 agents. Multiplying 34 by 40 gives 1,360 microseconds, or 1.36 ms."
+   },
+   {
+    "question": "A rare urgent reaction cannot wait for the next planning bucket. What preserves responsiveness without running every planner each frame?",
+    "answers": [
+     "Handle urgent events separately from staggered planning",
+     "Increase the number of planning buckets",
+     "Run movement only when planning runs"
+    ],
+    "why": "More buckets can increase waiting time. A separate urgent path lets movement and reactions continue between planning updates."
+   }
+  ]
+ },
+ "fixed-timestep": {
+  "question": "A physics tick takes 10 ms of simulated time. The accumulator holds 20 ms and the catch-up limit allows four ticks. What runs now?",
+  "answers": [
+   "Run two fixed steps",
+   "Double the physics step for that frame",
+   "Run one step and clear the remaining time"
+  ],
+  "why": "Each fixed step consumes one interval from the accumulator. Two steps keep the simulation rules consistent even when rendering runs slower.",
+  "practice": [
+   {
+    "question": "A 20 ms physics loop starts with 7 ms left over. This frame adds 38 ms. What remains after all complete steps?",
+    "answers": [
+     "5 ms",
+     "18 ms",
+     "0 ms"
+    ],
+    "why": "The accumulator holds 45 ms. Two updates consume 40 ms, leaving 5 ms for the next frame."
+   },
+   {
+    "question": "Two peers run the same fixed tick rate. Why can their simulations still diverge?",
+    "answers": [
+     "They process contacts in different orders",
+     "They render at different resolutions",
+     "They use different display refresh rates alone"
+    ],
+    "why": "Equal tick lengths control time. Changing the order of state updates can still change the result of a tick."
+   }
+  ]
+ },
+ "network-interpolation": {
+  "question": "The server sends snapshots every 50 ms. Arrival times vary. Why add 100 ms of playback buffering?",
+  "answers": [
+   "To interpolate between received snapshots",
+   "To extrapolate farther beyond the newest update",
+   "To match the exact arrival time of each packet"
+  ],
+  "why": "A small playback delay lets the client sample between two known poses. Using only the latest arrival exposes packet jitter directly.",
+  "practice": [
+   {
+    "question": "Two snapshots place a runner at 4 m at 100 ms and 10 m at 160 ms. Where does linear interpolation place it at 120 ms?",
+    "answers": [
+     "6 m",
+     "7 m",
+     "8 m"
+    ],
+    "why": "The target is 20 ms into a 60 ms interval. One third of the 6 m change adds 2 m to the starting position."
+   },
+   {
+    "question": "The demo models 50 ms of transit plus 100 ms of buffering. At server time 2,000 ms, which timestamp does it target?",
+    "answers": [
+     "1,850 ms",
+     "1,900 ms",
+     "1,950 ms"
+    ],
+    "why": "Subtract both parts of the playback delay. The buffer slider controls only the extra 100 ms."
+   },
+   {
+    "question": "An older snapshot arrives after a newer one. Its timestamp falls just before the playback target. What can it still do?",
+    "answers": [
+     "Provide the earlier endpoint for a blend",
+     "Replace every newer state in the buffer",
+     "Prove that the remote character moved backward"
+    ],
+    "why": "Server timestamps put samples in simulation order. A late sample can still bracket the target together with a newer sample."
+   }
+  ]
+ },
+ "client-prediction": {
+  "question": "A server correction arrives. How should a predicted player catch up?",
+  "answers": [
+   "Restore the confirmed state and replay unacknowledged input",
+   "Replay every input including confirmed ones",
+   "Discard every input after the confirmed tick"
+  ],
+  "why": "The server snapshot already includes acknowledged inputs. Replaying only the newer ones preserves local responsiveness without applying a move twice.",
+  "practice": [
+   {
+    "question": "The server acknowledges input 42 and corrects your position. Inputs 43–45 are still pending. What should the client replay?",
+    "answers": [
+     "Inputs 43 through 45 from the corrected state",
+     "Inputs 42 through 45 from the corrected state",
+     "Only input 45 from the old predicted state"
+    ],
+    "why": "The authoritative state already includes 42. Replaying it twice would add movement that the server never applied."
+   }
+  ]
+ },
+ "deterministic-lockstep": {
+  "question": "What must peers share for identical inputs to produce the same simulation?",
+  "answers": [
+   "Initial state and deterministic tick rules",
+   "Identical display refresh rates",
+   "Identical average network latency"
+  ],
+  "why": "Each peer computes the next state from the same prior state and inputs. Differences in random seeds, arithmetic or update order can make peers diverge.",
+  "practice": [
+   {
+    "question": "Two peers disagree at tick 501. What helps narrow down the first divergence?",
+    "answers": [
+     "Compare per-tick state hashes and ordered inputs",
+     "Compare their average render FPS",
+     "Compare only their last rendered screenshots"
+    ],
+    "why": "Hashes flag the earliest mismatching state. Comparing inputs and execution around that tick helps locate the cause."
+   }
+  ]
+ },
+ "lag-compensation": {
+  "question": "Which data lets a server evaluate a past interaction at a bounded earlier time?",
+  "answers": [
+   "Timestamped state history",
+   "Only the most recent snapshot",
+   "A prediction of the next simulation tick"
+  ],
+  "why": "A timestamped history lets the server reconstruct positions at the validated interaction time. The current snapshot alone cannot recover earlier movement."
+ },
+ "rpc-replication": {
+  "question": "A gate opened before a player joined. How should the new player learn its pose?",
+  "answers": [
+   "Receive the current replicated flag",
+   "Send a reliable event only when the gate opens",
+   "Replay just the last client request"
+  ],
+  "why": "An open flag survives the event and can initialize a new observer. Reliable delivery only reaches recipients of the original message.",
+  "practice": [
+   {
+    "question": "A player joins after a drawbridge has opened. What lets them see its current position without replaying earlier events?",
+    "answers": [
+     "Include the current bridge state in the join snapshot",
+     "Rely on a reliable event sent before they joined",
+     "Send only the next toggle event"
+    ],
+    "why": "Reliable delivery to connected peers does not reconstruct history for a new peer. A snapshot gives the joining player a baseline."
+   }
+  ]
+ },
+ "interest-management": {
+  "question": "A city has 2,000 moving entities but each player sees only one neighborhood. What reduces outgoing traffic per player?",
+  "answers": [
+   "Maintain a per-connection relevance set",
+   "Cull distant objects only on the client",
+   "Broadcast all entities with lower visual detail"
+  ],
+  "why": "Relevance varies by connection. Choosing recipients before sending saves bandwidth that hiding an already received object cannot recover.",
+  "practice": [
+   {
+    "question": "A stationary client repeatedly subscribes and unsubscribes to a moving object near a 50 m boundary. What reduces churn?",
+    "answers": [
+     "Enter at 50 m and leave beyond 55 m",
+     "Use exactly 50 m for both checks",
+     "Enter at 55 m and leave beyond 50 m"
+    ],
+    "why": "Separate entry and exit thresholds create a buffer zone. Small movements across the entry radius no longer trigger repeated removals."
+   }
+  ]
+ },
+ "server-transfer": {
+  "question": "A delayed update from server A arrives after server B takes over. What allows storage to reject the stale update?",
+  "answers": [
+   "A single owner record with an enforced generation number",
+   "Wait for a fixed network timeout",
+   "Let each server accept writes using its own clock"
+  ],
+  "why": "An ownership generation lets storage reject late writes from the old server after transfer. A timeout alone cannot establish which writer still owns the player.",
+  "practice": [
+   {
+    "question": "A destination receives the same transfer request twice after a timeout. What prevents creating a second character copy?",
+    "answers": [
+     "Reuse the transfer ID and return the recorded result",
+     "Create a fresh transfer ID for each retry",
+     "Treat every received message as a new arrival"
+    ],
+    "why": "An idempotent operation records the outcome for the original ID. Retrying that operation retrieves the same result."
+   }
+  ]
+ },
+ "host-migration": {
+  "question": "A host drops at tick 73 after saving tick 60. What would let a replacement reproduce ticks 61 through 73?",
+  "answers": [
+   "A replicated checkpoint and contiguous confirmed input log",
+   "Use just the latest replicated checkpoint",
+   "Restore only the last input and current time"
+  ],
+  "why": "A checkpoint restores the last saved state. A complete sequence of later inputs lets a deterministic simulation rebuild the missing ticks in order.",
+  "practice": [
+   {
+    "question": "A replacement host has a checkpoint at tick 400 but no later inputs. What state can it restore with certainty?",
+    "answers": [
+     "The state recorded at tick 400",
+     "The exact state at disconnection",
+     "The latest state shown by any one client"
+    ],
+    "why": "A checkpoint contains only the state it captured. Missing authoritative events cannot be recovered from elapsed time alone."
+   }
+  ]
+ },
+ "tunneling": {
+  "question": "An object crosses a thin wall between ticks. Which query tests the path it traveled?",
+  "answers": [
+   "Sweep its shape between poses",
+   "Test only the shape at its final pose",
+   "Test only its starting and ending bounds"
+  ],
+  "why": "A sweep tests the space occupied throughout the move. A thin obstacle can lie entirely between two non-overlapping end poses."
+ },
+ "spatial-partitioning": {
+  "question": "How can a grid reduce collision candidates?",
+  "answers": [
+   "Test nearby occupied cells",
+   "Sort objects by creation time before testing every pair",
+   "Run an exact overlap test on every pair first"
+  ],
+  "why": "Spatial cells narrow the candidate set before exact tests. Include neighboring cells when shapes can extend across a boundary."
+ },
+ "raycasting": {
+  "question": "What information defines a finite ray query?",
+  "answers": [
+   "Origin, direction and maximum distance",
+   "A direction and a maximum distance alone",
+   "An origin and a unit direction with no range limit"
+  ],
+  "why": "The origin fixes the start and the direction fixes the line. A maximum distance stops the query from selecting objects beyond the intended reach."
+ },
+ "hitbox-hurtbox": {
+  "question": "Which overlap normally registers an attack against a vulnerable region?",
+  "answers": [
+   "An active hitbox with a hurtbox",
+   "Two hurtboxes touching each other",
+   "Two overlapping movement colliders alone"
+  ],
+  "why": "The active hitbox describes where an action can connect. A hurtbox describes the region that can receive that contact."
+ },
+ "chunk-streaming": {
+  "question": "When should a neighboring world chunk begin loading?",
+  "answers": [
+   "Before the player reaches its edge",
+   "Exactly when the player crosses the boundary",
+   "After removing the current area from memory"
+  ],
+  "why": "Starting early gives I/O and preparation time to finish while the current area is still playable. Waiting for the crossing makes that work visible."
+ },
+ "steering-behaviors": {
+  "question": "How does arrival steering avoid overshooting a target?",
+  "answers": [
+   "Slow down as the goal gets closer",
+   "Maintain full desired speed up to the target",
+   "Start braking only once the target is behind"
+  ],
+  "why": "Lowering the target speed inside a slowing radius lets the agent brake before arrival. Full speed at the target leaves it carrying momentum past the goal."
+ },
+ "particle-system": {
+  "question": "What keeps a continuously emitting effect bounded?",
+  "answers": [
+   "Expire particles and cap the active count",
+   "Keep a constant spawn rate with infinite lifetime",
+   "Reduce particle size over time without retiring particles"
+  ],
+  "why": "A lifetime removes old particles and a cap limits bursts. A steady emission rate by itself still grows the active set if particles never expire."
+ },
+ "state-machine": {
+  "question": "How do you keep mutually exclusive actions from running together?",
+  "answers": [
+   "Define valid transitions between explicit states",
+   "Use separate flags with no transition checks",
+   "Let the last animation update resolve conflicts"
+  ],
+  "why": "A single active state and explicit transition rules prevent incompatible actions from being active together. Independent flags can represent impossible combinations."
+ },
+ "pathfinding": {
+  "question": "Two routes reach the same destination with different travel costs. Which priority does standard A* use for its next node?",
+  "answers": [
+   "Cost so far plus estimated cost to goal",
+   "Only the estimated remaining cost",
+   "Only the accumulated cost from the start"
+  ],
+  "why": "A* combines the known cost of reaching a node with an estimate of the remaining cost. Using only the estimate is greedy best-first search.",
+  "practice": [
+   {
+    "question": "On a four-direction unit-cost grid, a goal is three cells east and two north. What is the unobstructed shortest route length?",
+    "answers": [
+     "5 steps",
+     "3 steps",
+     "6 steps"
+    ],
+    "why": "A cardinal step changes only one coordinate. Reaching the goal needs three horizontal and two vertical moves."
+   }
+  ]
+ },
+ "object-pooling": {
+  "question": "What must happen before reusing a pooled object?",
+  "answers": [
+   "Reset state and stale callbacks",
+   "Keep existing callbacks and reset only position",
+   "Reset only the renderer visibility"
+  ],
+  "why": "A pooled object keeps its old memory and subscriptions. Clearing them prevents a previous lifetime from affecting the next use.",
+  "practice": [
+   {
+    "question": "A reused particle appears halfway through its previous fade. Which fix addresses the cause?",
+    "answers": [
+     "Reset age and opacity when taking it from the pool",
+     "Double the pool capacity",
+     "Return the particle to the pool sooner"
+    ],
+    "why": "Reusing an object preserves its previous fields unless they are initialized again. More capacity only changes how soon the stale state reappears."
+   }
+  ]
+ },
+ "seeded-noise": {
+  "question": "What lets a saved procedural world regenerate the same terrain?",
+  "answers": [
+   "Store the seed and generation version",
+   "Save only the final random sample",
+   "Choose a new seed per chunk on each reload"
+  ],
+  "why": "A seed reproduces the random sequence only under the same generation rules. A version identifies which rules can reconstruct the saved world."
+ },
+ "behavior-trees": {
+  "question": "What does a standard selector do when its first child fails?",
+  "answers": [
+   "Try the next child",
+   "Return failure immediately",
+   "Return success without checking other children"
+  ],
+  "why": "A selector looks for a child that succeeds. Failure advances it to the next alternative, while a sequence normally stops on the first failure."
+ },
+ "animation-blending-ik": {
+  "question": "A walking animation looks fine on level ground, but a planted foot slides on slopes. Which adjustment addresses contact?",
+  "answers": [
+   "Solve the leg pose toward a ground target",
+   "Increase playback speed for the whole clip",
+   "Blend the torso toward its idle pose"
+  ],
+  "why": "Inverse kinematics adjusts joint angles to reach a specific contact point. A global playback speed change cannot independently place one foot on uneven ground."
+ },
+ "flow-fields": {
+  "question": "Many units share one destination. What can they reuse?",
+  "answers": [
+   "A field of downhill directions from a shared cost map",
+   "A separate full search for each unit",
+   "One fixed direction vector for the whole map"
+  ],
+  "why": "A cost map built outward from the destination can guide every unit toward lower cost. Each agent only needs to sample its local direction."
+ },
+ "data-oriented-design": {
+  "question": "A loop updates only position values for 50,000 entities. Which layout improves cache locality?",
+  "answers": [
+   "Store frequently accessed values contiguously",
+   "Store positions in separately allocated objects",
+   "Interleave each position with large unused metadata"
+  ],
+  "why": "A contiguous array brings neighboring positions into the cache together. Pointer chasing between scattered objects wastes more of each memory fetch."
+ },
+ "async-asset-loading": {
+  "question": "Which part of asynchronous loading can still cause a visible hitch?",
+  "answers": [
+   "Large main-thread activation work",
+   "Queueing the initial read request alone",
+   "Checking a completed request once per frame"
+  ],
+  "why": "Background reads can finish before main-thread object creation begins. Activating many objects together can still exceed a frame budget."
+ },
+ "gameplay-ability-system": {
+  "question": "Where should resource costs be checked for a shared ability?",
+  "answers": [
+   "At authoritative activation or commit",
+   "Only when the ability icon becomes enabled",
+   "After applying the ability effects"
+  ],
+  "why": "The authoritative commit can check current resources and spend them atomically. A button may show an outdated balance by the time the action executes."
+ },
+ "save-games": {
+  "question": "What lets a newer build read an older save format?",
+  "answers": [
+   "A schema version with migration steps",
+   "Assume the latest structure matches older bytes",
+   "Depend on the original in-memory field addresses"
+  ],
+  "why": "A schema version tells the loader which conversions are needed. Migration can supply defaults or transform fields before gameplay reads them."
+ },
+ "fixed-point-math": {
+  "question": "What does a fixed-point integer represent?",
+  "answers": [
+   "A value in agreed fractional units",
+   "A value with a per-number floating exponent",
+   "A value with no defined fractional scale"
+  ],
+  "why": "All stored integers share a fixed scale. At a scale of 100, a stored value of 125 represents 1.25, so precision and range follow from that scale."
+ },
+ "entity-component-system": {
+  "question": "Which entities should a movement system process?",
+  "answers": [
+   "Entities with the required movement data",
+   "Only entities derived from one concrete class",
+   "All entities currently visible on screen"
+  ],
+  "why": "A component query selects the data the system needs, such as position and velocity. An entity can participate regardless of its class or visibility."
+ },
+ "component-composition": {
+  "question": "How can unrelated objects share a reusable behavior?",
+  "answers": [
+   "Attach a focused component",
+   "Duplicate the behavior in every subclass",
+   "Move both objects under one specialized base class"
+  ],
+  "why": "A component packages behavior independently of an inheritance tree. Unrelated objects can opt in without copying the implementation."
+ },
+ "event-bus": {
+  "question": "How can multiple listeners respond without the publisher knowing them?",
+  "answers": [
+   "Subscribe to a shared event",
+   "Maintain explicit calls to every listener in the publisher",
+   "Have every listener poll the publisher continuously"
+  ],
+  "why": "An event publisher emits a message and subscribers handle it independently. This keeps the publisher from depending on every consumer."
+ },
+ "command-pattern": {
+  "question": "What makes an action easy to queue or replay?",
+  "answers": [
+   "Represent the request as data with its arguments",
+   "Sample current input when replay starts",
+   "Store only the resulting animation frame"
+  ],
+  "why": "A command captures an action and its arguments at request time. Replaying live input later could produce a different action."
+ },
+ "service-locator-and-dependency-injection": {
+  "question": "How can a test substitute a fake audio service explicitly?",
+  "answers": [
+   "Pass the dependency into the consumer",
+   "Construct the concrete audio service in the consumer",
+   "Look up a fixed global audio instance on each call"
+  ],
+  "why": "An injected interface lets the caller supply a fake implementation for a test. Constructing the real service internally fixes that dependency."
+ },
+ "update-order-and-tick-groups": {
+  "question": "A camera consistently follows one tick late. What should you check?",
+  "answers": [
+   "Whether it runs after the target moves",
+   "Whether the camera and target share a field of view",
+   "Whether the camera uses a larger near plane"
+  ],
+  "why": "A camera sampling before movement sees the previous pose. Scheduling it after the movement update removes that one-tick delay."
+ },
+ "data-driven-design": {
+  "question": "How can designers adjust item stats without editing gameplay logic?",
+  "answers": [
+   "Load validated values from data assets",
+   "Put a constant in each item class",
+   "Duplicate the calculation for each item type"
+  ],
+  "why": "Data assets separate tunable values from the rules that interpret them. Validation catches invalid combinations before they affect play."
+ },
+ "audio-attenuation": {
+  "question": "What should a distance attenuation curve control?",
+  "answers": [
+   "Gain as listener distance changes",
+   "Stereo balance as the listener turns",
+   "Pitch as relative speed changes"
+  ],
+  "why": "Distance attenuation maps separation to gain. This changes perceived loudness as the listener moves, independently of direction or pitch."
+ },
+ "sound-occlusion": {
+  "question": "How can a wall make a nearby sound seem muffled?",
+  "answers": [
+   "Reduce high frequencies when the path is obstructed",
+   "Boost high frequencies behind the wall",
+   "Change only the stereo pan"
+  ],
+  "why": "Obstacles often attenuate high frequencies more strongly. A low-pass filter approximates that loss of clarity while the source is obstructed."
+ },
+ "voice-limiting": {
+  "question": "The simultaneous sound budget is full. Which voices should take priority?",
+  "answers": [
+   "Important and audible sounds",
+   "Always keep the most recently started sound",
+   "Always preserve the longest playing clip"
+  ],
+  "why": "A priority score can keep important cues audible when the mixer runs out of voices. Age alone says little about what the player needs to hear."
+ },
+ "adaptive-music": {
+  "question": "What makes a music layer enter in rhythm?",
+  "answers": [
+   "Schedule it at a musical boundary",
+   "Start at the next rendered frame",
+   "Start immediately on the gameplay event"
+  ],
+  "why": "Starting on a beat or bar aligns the new layer with the music already playing. A render frame has no fixed relationship to the musical clock."
+ },
+ "z-fighting": {
+  "question": "Two coplanar surfaces flicker. What fixes the underlying ambiguity?",
+  "answers": [
+   "Remove the overlap or use a deliberate depth bias",
+   "Increase the texture resolution of both surfaces",
+   "Enable bilinear texture filtering"
+  ],
+  "why": "Nearly equal surfaces can quantize to the same depth. Separating them or deliberately biasing a decal gives the depth test a consistent winner."
+ },
+ "fragment-shader": {
+  "question": "What does a fragment shader typically compute?",
+  "answers": [
+   "Output values for a rasterized fragment",
+   "Transform each vertex into clip space",
+   "Choose a mesh detail level for each object"
+  ],
+  "why": "Rasterization creates fragments with interpolated inputs. A fragment shader uses them to calculate outputs such as color for the covered samples."
+ },
+ "billboarding": {
+  "question": "How can a flat sprite keep facing a moving viewer?",
+  "answers": [
+   "Orient the sprite toward the camera",
+   "Lock the sprite to a fixed world direction",
+   "Keep its original rotation and scale by distance"
+  ],
+  "why": "Updating the sprite orientation with the view keeps its face visible even as the camera orbits. A fixed plane can turn edge-on."
+ },
+ "normals": {
+  "question": "What must a transformed normal remain perpendicular to?",
+  "answers": [
+   "The transformed surface tangents",
+   "The camera viewing direction",
+   "The direction toward the nearest light"
+  ],
+  "why": "A normal is defined by its perpendicularity to the surface. Nonuniform scale can break that relationship unless normals are transformed appropriately."
+ },
+ "shadow-maps": {
+  "question": "What does a shadow map store from the light viewpoint?",
+  "answers": [
+   "Nearest visible depth",
+   "The distance from the gameplay camera",
+   "The diffuse color of the nearest surface"
+  ],
+  "why": "The light sees the closest surface at each map location. A point farther away along that direction is behind an occluder."
+ },
+ "anti-aliasing": {
+  "question": "Why sample multiple locations near an edge?",
+  "answers": [
+   "Estimate partial pixel coverage",
+   "Increase the geometric detail of the mesh",
+   "Estimate the average brightness of the screen"
+  ],
+  "why": "Subpixel coverage samples estimate how much of the pixel lies inside a primitive. This softens abrupt changes along diagonal edges."
+ },
+ "quaternions": {
+  "question": "A camera should turn from 359° to 1° without spinning almost a full circle. Which interpolation handles that wrap?",
+  "answers": [
+   "Use shortest-path quaternion slerp",
+   "Linearly blend each wrapped Euler angle",
+   "Average rotation matrices without normalization"
+  ],
+  "why": "Unit quaternions represent orientation continuously across angle wraparound. Choosing the nearer equivalent endpoint avoids interpolating through a long rotation."
+ },
+ "bsp-trees": {
+  "question": "What divides space at a BSP node?",
+  "answers": [
+   "A splitting plane",
+   "A fixed-radius sphere",
+   "An eight-way subdivision into octants"
+  ],
+  "why": "A plane separates space into front and back half-spaces. Repeating that split in each subtree makes spatial traversal possible."
+ },
+ "texture-atlas": {
+  "question": "What prevents adjacent atlas sprites from bleeding into one another?",
+  "answers": [
+   "Padded borders that survive filtering",
+   "Place tile edges directly against each other",
+   "Increase anisotropy without adding padding"
+  ],
+  "why": "Filtering samples across texel boundaries, especially in smaller mip levels. Duplicating edge colors into a gutter prevents unrelated sprites from contributing."
+ },
+ "uv-mapping": {
+  "question": "Which coordinates choose where a texture lands on a mesh?",
+  "answers": [
+   "UV coordinates",
+   "World-space positions without a mapping rule",
+   "The projected depth of each vertex"
+  ],
+  "why": "UVs specify positions in a texture independently of where the mesh appears on screen. Each triangle interpolates those coordinates across its surface."
+ },
+ "texture-filtering": {
+  "question": "A texture sample lands between texel centers. What does bilinear filtering combine at one mip level?",
+  "answers": [
+   "Four neighboring texels",
+   "Two adjacent mip levels only",
+   "The single nearest texel"
+  ],
+  "why": "Bilinear filtering weights a two-by-two texel neighborhood by the fractional sample position. Blending two mip levels is an additional step.",
+  "practice": [
+   {
+    "question": "A sample falls between four texel centers in one mip level. Which filter blends those neighbors?",
+    "answers": [
+     "Bilinear",
+     "Nearest neighbor",
+     "Point sampling with a negative LOD bias"
+    ],
+    "why": "Bilinear filtering blends in two dimensions. Point sampling still selects one texel even if its mip level changes."
+   }
+  ]
+ },
+ "mipmaps": {
+  "question": "Why use smaller prefiltered texture levels in the distance?",
+  "answers": [
+   "Reduce shimmering during minification",
+   "Preserve every full-resolution texel at any distance",
+   "Increase the number of screen pixels on the object"
+  ],
+  "why": "A distant pixel can cover many texels. A prefiltered mip represents their average more faithfully than one isolated sample from the full texture.",
+  "practice": [
+   {
+    "question": "A complete square mip chain starts at 256 × 256. Including the base image, how many levels reach 1 × 1?",
+    "answers": [
+     "9",
+     "8",
+     "16"
+    ],
+    "why": "The widths are 256, 128, 64, 32, 16, 8, 4, 2 and 1. Eight reductions produce nine levels."
+   },
+   {
+    "question": "A road stays stable in the distance but looks blurry at a grazing angle. What should you try first?",
+    "answers": [
+     "Anisotropic filtering",
+     "Removing all lower mip levels",
+     "Upscaling the UI layer"
+    ],
+    "why": "An oblique pixel footprint stretches along the road. Anisotropic filtering can sample along that longer axis and retain more detail."
+   }
+  ]
+ },
+ "sprite-sheet-animation": {
+  "question": "How does a sprite sheet display the next animation frame?",
+  "answers": [
+   "Move the sampled UV rectangle",
+   "Upload a replacement texture for every frame",
+   "Move the sprite in world space by one tile"
+  ],
+  "why": "A sprite sheet keeps multiple frames in one texture. Changing the sampled coordinates selects a different frame without another image upload."
+ },
+ "normal-map": {
+  "question": "What does a tangent-space normal map change?",
+  "answers": [
+   "The shading direction at each sample",
+   "The silhouette by moving vertices",
+   "The actual collision surface"
+  ],
+  "why": "The sampled vector changes how lighting responds to a surface. The geometry stays in place, so its outline remains unchanged.",
+  "practice": [
+   {
+    "question": "A normal-mapped brick wall looks rough head-on but has a straight silhouette. What can give the outer edge a jagged profile?",
+    "answers": [
+     "Displace or model the geometry",
+     "Increase normal map intensity",
+     "Increase specular intensity"
+    ],
+    "why": "Shading normals affect light response. A geometric change moves the actual boundary of the wall."
+   }
+  ]
+ },
+ "pbr-maps": {
+  "question": "Which material parameter broadens specular highlights as it rises?",
+  "answers": [
+   "Roughness",
+   "Base color intensity",
+   "Opacity"
+  ],
+  "why": "Rougher surfaces scatter reflected light over more directions. A concentrated highlight therefore becomes wider and usually less intense."
+ },
+ "gamma-linear": {
+  "question": "In which space should light contributions be added?",
+  "answers": [
+   "Linear light",
+   "Display-encoded sRGB",
+   "Perceptual brightness after tone mapping"
+  ],
+  "why": "Linear values are proportional to light energy. Adding gamma-encoded values first distorts the sum because the encoding is nonlinear."
+ },
+ "height-maps": {
+  "question": "What does a height map encode at each location?",
+  "answers": [
+   "A scalar elevation or displacement",
+   "A complete surface orientation vector",
+   "The final shaded color of the surface"
+  ],
+  "why": "A height map stores one elevation value per sample. A shader can use it to displace geometry or offset texture lookups."
+ },
+ "signed-distance-fields": {
+  "question": "What does zero represent in a signed distance field?",
+  "answers": [
+   "The shape boundary",
+   "The shape center",
+   "The largest exterior distance"
+  ],
+  "why": "The magnitude measures distance to the boundary. At the boundary that distance is zero regardless of which sign convention describes the interior."
+ },
+ "lighting-models": {
+  "question": "A renderer calculates lighting after drawing opaque geometry. Which information should its geometry pass save?",
+  "answers": [
+   "Surface attributes in a G-buffer",
+   "Only the final illuminated color",
+   "Only the shadow depths from each light"
+  ],
+  "why": "The geometry pass stores information such as normals and material values. Later passes reuse those values when evaluating lights."
+ },
+ "global-illumination": {
+  "question": "What causes a red wall to tint a nearby white surface?",
+  "answers": [
+   "Indirect light bouncing from the wall",
+   "A higher shadow map resolution",
+   "A wider camera exposure range"
+  ],
+  "why": "Red light reflected by the wall can illuminate nearby surfaces. A direct-only lighting model misses that additional path."
+ },
+ "ambient-occlusion": {
+  "question": "What does ambient occlusion approximate?",
+  "answers": [
+   "How much surrounding geometry blocks ambient light",
+   "The complete color of indirect illumination",
+   "The exact visibility of one direct light"
+  ],
+  "why": "Nearby surfaces block some incoming directions, especially in creases. Ambient occlusion estimates that local reduction in available ambient light."
+ },
+ "reflections": {
+  "question": "Why can a screen-space reflection miss an object behind the camera?",
+  "answers": [
+   "The object is absent from screen buffers",
+   "The reflection ray uses too few steps inside the visible image",
+   "The surface needs a higher-resolution normal map"
+  ],
+  "why": "Screen-space methods trace through available camera buffers. An object outside the view leaves no samples there for the reflection to find."
+ },
+ "ray-tracing": {
+  "question": "How does a BVH reduce ray intersection work?",
+  "answers": [
+   "Reject whole groups using bounding volumes",
+   "Sort triangles by material name",
+   "Test every primitive before checking its bounds"
+  ],
+  "why": "When a ray misses a bounding volume, all the primitives beneath it can be skipped. A hierarchy applies this rejection repeatedly."
+ },
+ "path-tracing": {
+  "question": "Why average many randomly sampled light paths?",
+  "answers": [
+   "Reduce variance in the lighting estimate",
+   "Eliminate all bias in an incorrect estimator",
+   "Guarantee every sample reaches an emitter"
+  ],
+  "why": "Each path is a noisy sample. Averaging independent samples reduces random error, so the estimate becomes more stable as the count increases."
+ },
+ "denoising": {
+  "question": "What helps a denoiser preserve edges?",
+  "answers": [
+   "Depth and normal differences",
+   "Use identical weights across every surface",
+   "Increase blur radius without geometry guidance"
+  ],
+  "why": "Depth and normal changes identify surface boundaries. A filter can reduce noise within a surface while avoiding color leaks across those boundaries."
+ },
+ "lightmaps": {
+  "question": "What is a common tradeoff of baked lighting?",
+  "answers": [
+   "Fast runtime lookup but limited response to scene changes",
+   "Automatic response to moving lights with no runtime work",
+   "No texture storage but repeated runtime light solves"
+  ],
+  "why": "Baking pays much of the lighting cost offline. A moved light or wall can invalidate the stored result, which then needs updating."
+ },
+ "draw-calls": {
+  "question": "How can many copies of one mesh share a draw submission?",
+  "answers": [
+   "Use instancing with per-instance transforms",
+   "Use a separate material instance and draw for each copy",
+   "Increase mesh detail near the camera"
+  ],
+  "why": "Instancing submits shared geometry once with a set of per-instance values. Different transforms can then position each copy without separate submissions."
+ },
+ "overdraw": {
+  "question": "Replacing a cloud of overlapping particles with one opaque quad speeds up the GPU. What cost most likely fell?",
+  "answers": [
+   "Repeated shading of the same screen pixels",
+   "Building extra mip levels for the cloud",
+   "Resolving per-object visibility on the CPU"
+  ],
+  "why": "Transparent layers often require shading and blending several fragments at one pixel. Even simple meshes can become expensive when they cover much of the screen."
+ },
+ "frustum-culling": {
+  "question": "A tree has its trunk off-screen but its branches still overlap the view. Which bounds can the frustum test safely reject?",
+  "answers": [
+   "Bounds completely outside the camera volume",
+   "Every object behind a visible wall",
+   "Every object with its center outside the view"
+  ],
+  "why": "An object fully outside the view volume cannot contribute to the image. A hidden object inside the volume requires a different visibility test."
+ },
+ "level-of-detail": {
+  "question": "A mesh keeps switching detail as the camera sways near a threshold. Why give entering and leaving separate thresholds?",
+  "answers": [
+   "Prevent repeated switching near the boundary",
+   "Force every mesh to its highest detail",
+   "Recalculate the same threshold more frequently"
+  ],
+  "why": "Different thresholds for entering and leaving a detail level create a buffer. Small changes near one threshold no longer toggle the mesh on every frame."
+ },
+ "occlusion-culling": {
+  "question": "Which object can occlusion culling skip even inside the view volume?",
+  "answers": [
+   "One fully hidden by nearer opaque geometry",
+   "An object partly visible at the edge of a wall",
+   "An object seen through an open window"
+  ],
+  "why": "An opaque surface can hide a whole object that is still inside the camera frustum. A partial opening may reveal it, so rejection must be conservative."
+ },
+ "render-scale": {
+  "question": "What does halving both internal render dimensions do to pixel count?",
+  "answers": [
+   "Reduces it to one quarter",
+   "Reduces it to one half",
+   "Reduces it to one eighth"
+  ],
+  "why": "Pixel count is width times height. Halving each dimension multiplies the total by one half twice, leaving one quarter."
+ },
+ "upscaling": {
+  "question": "What can a temporal upscaler reuse across frames?",
+  "answers": [
+   "Reprojected history and motion vectors",
+   "Only the current low-resolution image",
+   "Only the current depth buffer without history"
+  ],
+  "why": "Motion vectors locate corresponding samples from earlier frames. Combining valid history with new samples recovers detail across time."
+ },
+ "profiling-instrumentation": {
+  "question": "Which measurement helps locate a recurring hitch?",
+  "answers": [
+   "A frame trace with named CPU and GPU work",
+   "A single average frame rate for the session",
+   "The shortest GPU frame in the trace"
+  ],
+  "why": "Named timing spans show which work consumed the slow frame. A single average can conceal a short but noticeable spike."
+ },
+ "shader-compilation-hitches": {
+  "question": "How can a game reduce first-use pipeline compilation stalls?",
+  "answers": [
+   "Warm up expected variants before gameplay",
+   "Clear the pipeline cache before each area",
+   "Defer every variant until its first visible draw"
+  ],
+  "why": "Creating the needed pipelines in advance moves expensive setup away from the first visible use. Missing variants can still cause a hitch."
+ },
+ "garbage-collection-hitches": {
+  "question": "Which change reduces pressure on a managed garbage collector?",
+  "answers": [
+   "Reuse temporary buffers in hot loops",
+   "Allocate a new scratch array every frame",
+   "Force a full collection inside every update"
+  ],
+  "why": "Reusing buffers reduces the stream of temporary allocations. That reduces the amount of new garbage the collector must eventually process."
+ },
+ "potentially-visible-sets": {
+  "question": "What does a potentially visible set tell a renderer?",
+  "answers": [
+   "Which regions might be visible from a cell",
+   "A guarantee that every listed object is visible",
+   "An exact per-pixel depth ordering"
+  ],
+  "why": "A potentially visible set is conservative. It rules out impossible regions but leaves candidates that may still be hidden from a specific viewpoint."
+ },
+ "portal-rendering": {
+  "question": "How can an open doorway restrict rendering of the next room?",
+  "answers": [
+   "Clip the view through the portal opening",
+   "Render every connected room at the full camera angle",
+   "Apply the same global far plane to every room"
+  ],
+  "why": "The doorway bounds the rays that can reach the next room. Clipping against its edges narrows the region that must be traversed or drawn."
+ },
+ "reprojection": {
+  "question": "What does headset reprojection use to adjust a previously rendered frame?",
+  "answers": [
+   "A more recent head pose",
+   "The head pose from the start of the previous frame",
+   "Only the average refresh rate"
+  ],
+  "why": "A newer tracked pose lets the compositor adjust an older image toward the current view. It cannot recreate all newly visible geometry."
+ },
+ "foveated-rendering": {
+  "question": "Where should gaze-tracked foveation preserve the highest shading quality?",
+  "answers": [
+   "Near the gaze point",
+   "Always at the display center regardless of gaze",
+   "Along the outside edges of the display"
+  ],
+  "why": "Fine detail is most visible at the gaze point. Tracking it lets the renderer reduce work in peripheral regions while preserving central clarity."
+ },
+ "vr-comfort": {
+  "question": "A tester feels uncomfortable during continuous joystick rotation. Which alternative reduces the duration of visible rotation?",
+  "answers": [
+   "Offer snap turning",
+   "Smooth the artificial turn over a longer interval",
+   "Add camera roll during the turn"
+  ],
+  "why": "Snap turning changes direction in discrete steps. It shortens the continuous visual rotation that some players find uncomfortable."
+ },
+ "physics-hands": {
+  "question": "A player reaches past a virtual wall with a tracked controller. How can the visible hand stop at the surface?",
+  "answers": [
+   "Drive a collision-aware proxy toward the tracked pose",
+   "Set the physics hand directly to the tracked pose each frame",
+   "Disable collisions while the hand is moving"
+  ],
+  "why": "The tracked pose is a target. A simulated proxy can stop at a wall while continuing to follow that target as closely as contact permits."
+ },
+ "haptics": {
+  "question": "How can touch feedback distinguish light and heavy contacts?",
+  "answers": [
+   "Vary pulse strength and duration with the event",
+   "Use the same pulse for every contact",
+   "Repeat the last pulse on a fixed timer"
+  ],
+  "why": "Changing a pulse with contact intensity gives the player a tactile distinction at the moment of contact. A uniform pulse loses that information."
+ },
+ "world-scale-ipd": {
+  "question": "What helps a virtual doorway feel correctly sized?",
+  "answers": [
+   "Use consistent real-world units and runtime eye poses",
+   "Adjust eye separation to fit each doorway",
+   "Change the world scale with the camera angle"
+  ],
+  "why": "The tracked eye poses and the scale of the virtual environment must agree. If one real meter maps to the wrong virtual distance, familiar objects feel mis-sized."
+ },
+ "single-pass-stereo": {
+  "question": "What work can single-pass stereo share between eyes?",
+  "answers": [
+   "Draw submission for both views",
+   "One identical view matrix for both eyes",
+   "The same finished image copied to each eye"
+  ],
+  "why": "Stereo instancing can submit geometry for both views together. Each eye still needs its own view and projection to produce binocular depth."
+ },
+ "silhouette-readability": {
+  "question": "A wave reads in a close-up but looks like standing still at 32 px. The hand overlaps the head. What should you try first?",
+  "answers": [
+   "Move the hand clear of the head",
+   "Add more folds to the sleeve",
+   "Use a higher resolution face texture"
+  ],
+  "why": "Separating the hand changes the outline. Sleeve folds and facial detail disappear at that size.",
+  "practice": [
+   {
+    "question": "A gesture reads in the side view but disappears in the game camera. Which test best isolates the cause?",
+    "answers": [
+     "Inspect the solid pose through the gameplay camera",
+     "Inspect a larger front-view render",
+     "Compare the color palettes under studio lighting"
+    ],
+    "why": "Projection changes which shapes overlap. A solid gameplay view reveals whether the hand merges with the torso."
+   }
+  ]
+ },
+ "value-grouping": {
+  "question": "The exit is hard to find among bright decorative windows. It must still read in grayscale. Which change helps most?",
+  "answers": [
+   "Dim the windows and frame the exit in shadow",
+   "Shift all the windows to another hue of equal brightness",
+   "Sharpen the stone texture on every building"
+  ],
+  "why": "Dimming competitors and keeping the opening bright against a dark frame makes its contrast distinctive even without hue.",
+  "practice": [
+   {
+    "question": "Two landmarks differ in hue but merge in grayscale. What separates them in a value study?",
+    "answers": [
+     "Change their relative lightness",
+     "Rotate both hues at the same lightness",
+     "Increase detail at the same average value"
+    ],
+    "why": "A value study removes hue. A larger light–dark difference separates the major shapes."
+   }
+  ]
+ },
+ "pixel-scaling": {
+  "question": "A 320 × 180 canvas must fit wholly inside 1366 × 768 with equal pixel widths and heights. What is the largest usable integer scale?",
+  "answers": [
+   "4× with borders",
+   "5× with cropping",
+   "4.27× stretched to the edges"
+  ],
+  "why": "Four times gives 1280 × 720. Five times exceeds the viewport and a fractional scale produces unequal pixel widths.",
+  "practice": [
+   {
+    "question": "At 2.5× scale, how many output columns cover two adjacent source columns together?",
+    "answers": [
+     "5",
+     "4",
+     "6"
+    ],
+    "why": "Two times 2.5 is five. Since each output column is indivisible, one source column gets two and the other gets three."
+   }
+  ]
+ },
+ "parallax-layers": {
+  "question": "The camera moves 240 px right. The mountains should drift 60 px left on screen. Which factor gives that motion?",
+  "answers": [
+   "0.25",
+   "0.75",
+   "4.0"
+  ],
+  "why": "Divide 60 by 240 to get 0.25. The negative sign in the screen offset makes the mountains move left.",
+  "practice": [
+   {
+    "question": "The camera travels right. Both hills and trees scroll at 1×. What change makes the hills feel farther away?",
+    "answers": [
+     "Reduce only the hill factor to 0.2×",
+     "Change both layers to 0.2×",
+     "Increase the hill factor to 1.5×"
+    ],
+    "why": "Distant scenery should shift less than the foreground. Equal factors preserve the flat relative motion."
+   }
+  ]
+ },
+ "modular-kits": {
+  "question": "Left-edge pivots are exactly 2 m apart. Each wall is 1.96 m wide. How can you close every seam and keep the 2 m grid?",
+  "answers": [
+   "Extend each structural mesh by 4 cm",
+   "Move the entire row 4 cm right",
+   "Increase pivot spacing to 2.04 m"
+  ],
+  "why": "The gap is the step minus the width. Moving the row preserves the gap and increasing the step makes it larger.",
+  "practice": [
+   {
+    "question": "Panel pivots are 2 m apart and each panel spans 2.03 m from its left pivot. What appears at each joint?",
+    "answers": [
+     "3 cm of overlap",
+     "3 cm of open space",
+     "A gap that grows by 3 cm at each joint"
+    ],
+    "why": "Each panel extends 0.03 m past the next pivot. The local overlap stays constant because the grid step is fixed."
+   }
+  ]
+ },
+ "beveled-edges": {
+  "question": "A bevel vanishes at gameplay distance. Its projected width is 0.2 pixels. Which edit directly makes the band wider?",
+  "answers": [
+   "Increase bevel width",
+   "Double the segment count",
+   "Increase the texture resolution"
+  ],
+  "why": "Width changes the physical area catching light. Extra segments subdivide that same narrow area.",
+  "practice": [
+   {
+    "question": "A bevel is wide enough on screen but looks like a single flat strip. What makes its cross-section rounder without widening it?",
+    "answers": [
+     "Add bevel segments",
+     "Increase the overall mesh scale",
+     "Raise the texture resolution"
+    ],
+    "why": "More segments approximate the curved profile with more faces while the width sets the extent of the cut."
+   }
+  ]
+ },
+ "flat-smooth-shading": {
+  "question": "A smooth-shaded pebble has a soft highlight but its outline still has obvious straight sides. What changes that outline?",
+  "answers": [
+   "Add geometry along the contour",
+   "Lower the material roughness",
+   "Paint a smoother normal map"
+  ],
+  "why": "Only moving or adding geometry changes the projected edges here. Roughness and normals change lighting within the existing contour.",
+  "practice": [
+   {
+    "question": "What stays identical when you switch only from flat to smooth normals on the same mesh?",
+    "answers": [
+     "The projected silhouette",
+     "The direction of every shading normal",
+     "The shape of every highlight"
+    ],
+    "why": "The vertex positions and triangles stay in place. Only the lighting calculation changes."
+   }
+  ]
+ },
+ "first-video-games": {
+  "question": "Tennis for Two (1958) computed its ball's flight on what kind of machine?",
+  "answers": [
+   "An analog computer driving an oscilloscope",
+   "A microprocessor driving a television",
+   "A mainframe printing to a teletype"
+  ],
+  "why": "Brookhaven's analog computer solved the trajectory with resistors, capacitors and relays, and an oscilloscope displayed it. Microprocessors did not exist until 1971.",
+  "practice": [
+   {
+    "question": "Your ball's arc looks jagged when the game updates at 15 Hz but smooth at 240 Hz. What changed?",
+    "answers": [
+     "How often the motion is sampled",
+     "The strength of gravity",
+     "The phosphor's persistence"
+    ],
+    "why": "Gravity is the same. At 15 Hz each step covers a large slice of the arc, so you see a few spaced dots. An analog computer had no steps at all."
+   },
+   {
+    "question": "Which commonly repeated claim is false?",
+    "answers": [
+     "Pong was the first video game",
+     "Spacewar! ran on a PDP-1",
+     "Tennis for Two used an oscilloscope"
+    ],
+    "why": "Pong (1972) was the first big commercial hit. OXO (1952), Tennis for Two (1958) and Spacewar! (1962) came earlier but were never sold."
+   }
+  ]
+ },
+ "arcade-hardware": {
+  "question": "A paddle game reflects the ball like a mirror. What problem does that cause?",
+  "answers": [
+   "Players cannot aim, so rallies repeat",
+   "The ball speeds up without limit",
+   "Collisions are missed at high speed"
+  ],
+  "why": "A mirror keeps the incoming angle, so the player's only choice is whether to hit. Mapping the contact point to an angle lets players aim.",
+  "practice": [
+   {
+    "question": "How did early arcade boards like Pong implement their rules?",
+    "answers": [
+     "Wired logic chips, no CPU",
+     "A BASIC program in ROM",
+     "A microprocessor running assembly"
+    ],
+    "why": "Pong was built from discrete logic. Each rule cost chips. Microprocessor arcade games arrived around 1975."
+   },
+   {
+    "question": "A paddle has 8 segments, and each maps to a fixed angle. How many outgoing angles can a skilled player choose from?",
+    "answers": [
+     "8",
+     "2",
+     "Unlimited"
+    ],
+    "why": "Each segment gives one angle, so the player picks among 8 by where the ball meets the paddle."
+   }
+  ]
+ },
+ "racing-the-beam": {
+  "question": "Why did the Atari VCS have no frame buffer?",
+  "answers": [
+   "Its 128 bytes of RAM could not hold a screen",
+   "Televisions could not accept one",
+   "Cartridges stored the picture instead"
+  ],
+  "why": "Even at one bit per pixel, 160×192 needs 3,840 bytes, thirty times the RAM. So the program fed the video chip line by line as the beam swept.",
+  "practice": [
+   {
+    "question": "Your per-line code needs 120 CPU cycles, but a scanline lasts 76. What happens to the picture?",
+    "answers": [
+     "Graphics change every second line",
+     "The beam waits for the CPU",
+     "The frame rate doubles"
+    ],
+    "why": "The beam does not wait. With 120 cycles of work you can update only every ceil(120/76) = 2 lines, halving vertical detail."
+   },
+   {
+    "question": "Which modern problem is the same race, lost?",
+    "answers": [
+     "Screen tearing without vsync",
+     "Shader compilation hitches",
+     "Texture streaming pop-in"
+    ],
+    "why": "Swapping the frame buffer while the display scans out shows parts of two frames. Vsync waits for vertical blank, as VCS programs did."
+   }
+  ]
+ },
+ "tiles-and-sprites": {
+  "question": "Why did the NES store backgrounds as tile numbers?",
+  "answers": [
+   "A full bitmap needed far more than its 2 KB of video RAM",
+   "Tiles drew faster on CRTs",
+   "Cartridges could only store text"
+  ],
+  "why": "A 256×240 screen at 2 bits per pixel is 15,360 bytes. A 32×30 nametable of tile indices is 960 bytes, pointing at shared patterns.",
+  "practice": [
+   {
+    "question": "Ten sprites share a scanline on hardware that draws 8 per line. Why rotate their priority every frame?",
+    "answers": [
+     "So no sprite vanishes completely",
+     "To save video memory",
+     "To reduce input latency"
+    ],
+    "why": "Without rotation the same two sprites disappear every frame. Rotating spreads the dropout, so each sprite flickers instead of vanishing."
+   },
+   {
+    "question": "A 16×12-tile level uses only 9 unique 8×8 tiles. What dominates its memory?",
+    "answers": [
+     "The tile map indices",
+     "The tile patterns",
+     "The palette"
+    ],
+    "why": "192 indices take 192 bytes, while 9 patterns at 16 bytes each take 144. Together they are a small fraction of the 3,072 bytes a 2-bit bitmap of the same 128×96 area would need."
+   }
+  ]
+ },
+ "raycast-rendering": {
+  "question": "Walls in your raycaster bulge outward at the screen edges. What is the fix?",
+  "answers": [
+   "Use perpendicular distance to the camera plane",
+   "Cast more rays per column",
+   "Raise the field of view"
+  ],
+  "why": "Edge rays travel farther to reach the same flat wall. Dividing by the ray length shrinks those strips. Perpendicular distance keeps a flat wall flat.",
+  "practice": [
+   {
+    "question": "Doubling the size of a raycast level, with the same screen width, changes the cost per frame by about how much?",
+    "answers": [
+     "Little: cost follows screen columns",
+     "It doubles",
+     "It quadruples"
+    ],
+    "why": "One ray per column, and each ray stops at the first wall. A larger map only matters when rays travel farther through open space."
+   },
+   {
+    "question": "Why could a Wolfenstein-style raycaster not show stairs or rooms stacked above each other?",
+    "answers": [
+     "The map is a flat 2D grid with one wall height",
+     "It had no depth buffer",
+     "It used fixed-point math"
+    ],
+    "why": "Each ray finds a single wall in a 2D grid, and every wall is the same height. DOOM's BSP renderer added varying floor and ceiling heights."
+   }
+  ]
+ },
+ "hardware-generations": {
+  "question": "A 64×64 RGBA8 texture takes 16 KB. Roughly how many fit in the PlayStation's 2 MB of main RAM, ignoring code?",
+  "answers": [
+   "128",
+   "2,000",
+   "16"
+  ],
+  "why": "2 MB is 2,048 KB, and 2,048 / 16 = 128. On the NES's 2 KB, not even one fits.",
+  "practice": [
+   {
+    "question": "Why is clock speed a poor way to compare a 1977 console CPU with a 2020 one?",
+    "answers": [
+     "Cores, caches and work per cycle also grew",
+     "Old clocks were measured differently",
+     "Modern CPUs run slower to save power"
+    ],
+    "why": "A modern eight-core CPU completes several instructions per cycle on each core. Clock speed captures only one of the factors."
+   },
+   {
+    "question": "Which technique from memory-starved eras is still common on phones and standalone VR?",
+    "answers": [
+     "Texture atlases and streaming",
+     "Racing the beam",
+     "Analog trajectory computers"
+    ],
+    "why": "Tight memory and bandwidth budgets still reward packing textures and loading only what is nearby."
+   }
+  ]
+ },
+ "creative-constraints": {
+  "question": "A solo prototype keeps stalling because every idea turns into a giant open-world RPG. What is the best first constraint to apply?",
+  "answers": [
+   "Lock two concrete limits such as one button and a single arena",
+   "Write a 40-page lore bible before coding anything",
+   "Remove all limits so every mechanic can be explored freely"
+  ],
+  "why": "Concrete input and scope constraints cut option overload so you can build and test a playable loop immediately.",
+  "practice": [
+   {
+    "question": "What happens when constraints become overly crushing rather than moderate?",
+    "answers": [
+     "Experimentation stalls because there is too little room to iterate",
+     "Creative quality rises linearly without limit",
+     "Every prototype automatically becomes original"
+    ],
+    "why": "Empirical reviews show an inverted-U relationship: bounded constraints focus creativity, while extreme starvation stifles it."
+   }
+  ]
+ },
+ "rapid-prototyping": {
+  "question": "Why should early gameplay prototypes stay visually ugly using grayboxes and primitives?",
+  "answers": [
+   "Low visual investment avoids sunk-cost attachment so weak ideas are easy to cut",
+   "Grayboxes always run faster than textured meshes on modern GPUs",
+   "Playtesters prefer untextured cubes over finished characters"
+  ],
+  "why": "Once you spend weeks on art and polish, the sunk-cost fallacy makes teams defend a dull core loop instead of pivoting.",
+  "practice": [
+   {
+    "question": "Before starting a 2-day prototype, what should you define first?",
+    "answers": [
+     "One falsifiable fun question and a kill-or-pivot threshold",
+     "The final title screen and achievement icons",
+     "The complete chapter list for the full campaign"
+    ],
+    "why": "A clear test question keeps a short prototype focused on proving the core loop rather than building peripheral features."
+   }
+  ]
+ },
+ "combinatorial-ideation": {
+  "question": "What combination most reliably lands in the breakout hook sweet spot?",
+  "answers": [
+   "A familiar genre foundation paired with one rule-changing twist",
+   "Four unrelated twists stacked together so nothing feels recognizable",
+   "An exact copy of a hit game with a different color palette"
+  ],
+  "why": "Familiar grounding lets players read controls in seconds, while one strong atypical twist rewires strategy and creates surprise.",
+  "practice": [
+   {
+    "question": "What makes a genre mashup feel cohesive instead of two minigames stapled together?",
+    "answers": [
+     "The rules of both genres directly modify each other's decisions",
+     "Each genre appears in alternating chapters",
+     "Both genres share the same menu font"
+    ],
+    "why": "True combinatorial design lets the twist change moment-to-moment choices inside the core loop rather than sitting beside it."
+   }
+  ]
+ },
+ "emergent-play-systems": {
+  "question": "How does a systemic game differ from a scripted puzzle room?",
+  "answers": [
+   "Shared material rules apply everywhere so players invent unscripted solutions",
+   "Every interaction is written as a one-off trigger for a single prop",
+   "Random outcomes replace predictable cause and effect"
+  ],
+  "why": "A compact, consistent matrix of world rules lets players form hypotheses and chain interactions the designer never manually scripted.",
+  "practice": [
+   {
+    "question": "What breaks player trust fastest in a systemic sandbox?",
+    "answers": [
+     "Silently disabling world rules in a boss room to force one scripted answer",
+     "Keeping the interaction table small enough to learn by experiment",
+     "Adding clear sparks, smoke and sound when elements react"
+    ],
+    "why": "Emergence relies on consistent rules; special-casing them away punishes players for thinking creatively."
+   }
+  ]
+ },
+ "divergence-and-incubation": {
+  "question": "Why should a brainstorm defer criticism during the initial divergence block?",
+  "answers": [
+   "Judging idea #1 immediately traps you on the first decent local hill",
+   "Criticism is never useful in game design",
+   "Every raw idea from a brainstorm should ship unchanged"
+  ],
+  "why": "Separating generation from filtering lets volume and remote associations emerge before convergent criteria pick the best candidates.",
+  "practice": [
+   {
+    "question": "In Oppezzo and Schwartz's experiments, which kind of thinking improved most from walking?",
+    "answers": [
+     "Divergent idea generation",
+     "Single-answer convergent math problems",
+     "Typing speed at a desk"
+    ],
+    "why": "Walking raised divergent creative output by roughly 60%, while focused single-answer tasks did not see the same boost."
+   }
+  ]
+ },
+ "playtesting-and-kill-your-darlings": {
+  "question": "A first-time playtester walks straight past your intended doorway. What should you do during the test?",
+  "answers": [
+   "Stay silent, note where they looked, and fix the room's visual signifiers afterward",
+   "Interrupt immediately and explain where the doorway is",
+   "Implement the exact layout redesign the tester suggests on the spot"
+  ],
+  "why": "Explaining destroys fresh-eyes data; silent observation exposes the real friction so you can diagnose and fix the root cause.",
+  "practice": [
+   {
+    "question": "Why can't a designer reliably judge whether their own puzzle is obvious?",
+    "answers": [
+     "The curse of knowledge makes it impossible to un-know the intended solution",
+     "Designers have slower reaction times than players",
+     "Playtesters never read visual cues"
+    ],
+    "why": "Once you know the answer, your brain cannot accurately simulate a newcomer's mental state — silent observation replaces guesswork."
+   }
+  ]
+ }
+}

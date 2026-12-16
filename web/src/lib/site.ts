@@ -1,0 +1,8 @@
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export const repository = 'Vxnx04/gamedev-superpowers';
+export const repositoryUrl = `https://github.com/${repository}`;
+
+export const url = (path = '') => `${base}/${path}`;
+export const handbookUrl = (route = '') => url(`handbook/#/${route}`);
+export const lessonUrl = (slug: string) => handbookUrl(`c/${slug}`);

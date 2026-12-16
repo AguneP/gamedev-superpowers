@@ -1,0 +1,1 @@
+{"name":"three-build","private":true,"scripts":{"build":"esbuild entry.js --bundle --format=iife --global-name=THREE --minify --outfile=../../web/public/handbook/vendor/three.min.js"},"dependencies":{"esbuild":"^0.28.2","three":"^0.187.0"}}

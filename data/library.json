@@ -1,0 +1,377 @@
+{
+ "rtr4": {
+  "title": "Real-Time Rendering, 4th ed.",
+  "by": "Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire",
+  "year": 2018,
+  "publisher": "CRC Press",
+  "isbn": "9781138627000",
+  "url": "https://www.realtimerendering.com/",
+  "blurb": "The standard reference for real-time graphics. The site also hosts a huge curated link list per chapter."
+ },
+ "rtcd": {
+  "title": "Real-Time Collision Detection",
+  "by": "Christer Ericson",
+  "year": 2004,
+  "publisher": "Morgan Kaufmann",
+  "isbn": "9781558607323",
+  "url": "https://realtimecollisiondetection.net/",
+  "blurb": "Still the book on broad phase, narrow phase, ray and sweep tests. Engine-agnostic C++."
+ },
+ "gea3": {
+  "title": "Game Engine Architecture, 3rd ed.",
+  "by": "Jason Gregory (Naughty Dog)",
+  "year": 2018,
+  "publisher": "CRC Press",
+  "isbn": "9781138035454",
+  "url": "https://www.gameenginebook.com/",
+  "blurb": "How shipped engines are built: game loop, time, memory, streaming, profiling, animation."
+ },
+ "gpp": {
+  "title": "Game Programming Patterns",
+  "by": "Robert Nystrom",
+  "year": 2014,
+  "publisher": "Genever Benning (free online)",
+  "isbn": "9780990582908",
+  "url": "https://gameprogrammingpatterns.com/contents.html",
+  "blurb": "Free online. Short, practical chapters on game loop, update method, state, object pool, spatial partition."
+ },
+ "aifg3": {
+  "title": "AI for Games, 3rd ed.",
+  "by": "Ian Millington",
+  "year": 2019,
+  "publisher": "CRC Press",
+  "isbn": "9781138483972",
+  "url": "https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972",
+  "blurb": "Broadest game-AI textbook: steering, pathfinding, decision making, execution management (time slicing)."
+ },
+ "pgaibe": {
+  "title": "Programming Game AI by Example",
+  "by": "Mat Buckland",
+  "year": 2005,
+  "publisher": "Wordware",
+  "isbn": "9781556220784",
+  "url": "https://www.oreilly.com/library/view/programming-game-ai/9781556220784/",
+  "blurb": "Hands-on C++ for state machines, steering behaviors and time-sliced path planning."
+ },
+ "gamefeel": {
+  "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+  "by": "Steve Swink",
+  "year": 2008,
+  "publisher": "Morgan Kaufmann",
+  "isbn": "9780123743282",
+  "url": "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+  "blurb": "The book that named the field. Breaks down response, simulation, polish and context with measured examples (Mario, Asteroids...)."
+ },
+ "illusion": {
+  "title": "The Illusion of Life: Disney Animation",
+  "by": "Frank Thomas, Ollie Johnston",
+  "year": 1981,
+  "publisher": "Disney Editions",
+  "isbn": "9780786860708",
+  "url": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
+  "blurb": "Source of the 12 principles of animation (squash and stretch, anticipation, ease in/out...)."
+ },
+ "pbrt4": {
+  "title": "Physically Based Rendering, 4th ed.",
+  "by": "Pharr, Jakob, Humphreys",
+  "year": 2023,
+  "publisher": "MIT Press (free online)",
+  "isbn": "9780262048026",
+  "url": "https://pbr-book.org/",
+  "blurb": "Free online. Rigorous reference for BRDFs, sampling, texture filtering and ray intersection."
+ },
+ "lod": {
+  "title": "Level of Detail for 3D Graphics",
+  "by": "Luebke, Reddy, Cohen, Varshney, Watson, Huebner",
+  "year": 2002,
+  "publisher": "Morgan Kaufmann",
+  "isbn": "9781558608382",
+  "url": "https://www.sciencedirect.com/book/9781558608382/level-of-detail-for-3d-graphics",
+  "blurb": "The only full book on LOD: simplification, selection metrics, hysteresis, perceptual criteria."
+ },
+ "lengyel": {
+  "title": "Mathematics for 3D Game Programming and Computer Graphics, 3rd ed.",
+  "by": "Eric Lengyel",
+  "year": 2011,
+  "publisher": "Cengage",
+  "isbn": "9781435458864",
+  "url": "https://mathfor3dgameprogramming.com/",
+  "blurb": "Vectors, normals, quaternions, projection and depth precision, with derivations."
+ },
+ "bos": {
+  "title": "The Book of Shaders",
+  "by": "Patricio Gonzalez Vivo, Jen Lowe",
+  "year": 2015,
+  "publisher": "online",
+  "url": "https://thebookofshaders.com/",
+  "blurb": "Free, interactive intro to fragment shaders: shaping functions, patterns, noise."
+ },
+ "rtgems": {
+  "title": "Ray Tracing Gems: High-Quality and Real-Time Rendering with DXR and Other APIs",
+  "by": "Eric Haines, Tomas Akenine-Möller (eds.)",
+  "year": 2019,
+  "publisher": "Apress (open access)",
+  "isbn": "9781484244265",
+  "url": "https://link.springer.com/book/10.1007/978-1-4842-4427-2",
+  "blurb": "Free PDF (CC BY-NC-ND). Short chapters from NVIDIA, Epic, EA and academia; the ray basics and robustness chapters help anyone writing raycasts."
+ },
+ "rtgems2": {
+  "title": "Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX",
+  "by": "Adam Marrs, Peter Shirley, Ingo Wald (eds.)",
+  "year": 2021,
+  "publisher": "Apress (open access)",
+  "isbn": "9781484271841",
+  "url": "https://link.springer.com/book/10.1007/978-1-4842-7185-8",
+  "blurb": "Free PDF (CC BY-NC-ND). Second collection; has clean, tested intersection code and more texture-LOD work."
+ },
+ "gpugems": {
+  "title": "GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics",
+  "by": "Randima Fernando (ed.)",
+  "year": 2004,
+  "publisher": "Addison-Wesley (free online from NVIDIA)",
+  "isbn": "9780321228321",
+  "url": "https://developer.nvidia.com/gpugems/gpugems/contributors",
+  "blurb": "Free on NVIDIA's site. Dated in API details, but the performance and visibility chapters are still the clearest short treatments."
+ },
+ "gpugems2": {
+  "title": "GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation",
+  "by": "Matt Pharr (ed.)",
+  "year": 2005,
+  "publisher": "Addison-Wesley (free online from NVIDIA)",
+  "isbn": "9780321335593",
+  "url": "https://developer.nvidia.com/gpugems/gpugems2/copyright",
+  "blurb": "Free on NVIDIA's site. Part I, Geometric Complexity, is about drawing a lot of things cheaply."
+ },
+ "gpugems3": {
+  "title": "GPU Gems 3",
+  "by": "Hubert Nguyen (ed.)",
+  "year": 2007,
+  "publisher": "Addison-Wesley (free online from NVIDIA)",
+  "isbn": "9780321515261",
+  "url": "https://developer.nvidia.com/gpugems/gpugems3/contributors",
+  "blurb": "Free on NVIDIA's site. Best known for cascaded shadows, procedural terrain, linear color and GPU physics chapters."
+ },
+ "fged1": {
+  "title": "Foundations of Game Engine Development, Volume 1: Mathematics",
+  "by": "Eric Lengyel",
+  "year": 2016,
+  "publisher": "Terathon Software",
+  "isbn": "9780985811747",
+  "url": "https://foundationsofgameenginedev.com/",
+  "blurb": "Short, modern and engine-focused. Tighter than Lengyel's older Mathematics for 3D Game Programming, with a cleaner take on transforms."
+ },
+ "fged2": {
+  "title": "Foundations of Game Engine Development, Volume 2: Rendering",
+  "by": "Eric Lengyel",
+  "year": 2019,
+  "publisher": "Terathon Software",
+  "isbn": "9780985811754",
+  "url": "https://foundationsofgameenginedev.com/",
+  "blurb": "The rendering volume: color, projections, shaders, shadows and visibility, all written from an engine author's point of view."
+ },
+ "gebb-wolf3d": {
+  "title": "Game Engine Black Book: Wolfenstein 3D, 2nd ed.",
+  "by": "Fabien Sanglard",
+  "year": 2018,
+  "publisher": "Self-published (free PDF from the author)",
+  "isbn": "9781727646702",
+  "url": "https://fabiensanglard.net/gebbwolf3d/",
+  "blurb": "Pay-what-you-want high-res PDF from the author. How a 1992 PC raycaster hit its frame rate, explained with diagrams."
+ },
+ "gebb-doom": {
+  "title": "Game Engine Black Book: DOOM",
+  "by": "Fabien Sanglard",
+  "year": 2018,
+  "publisher": "Self-published (free PDF from the author)",
+  "isbn": "9781099819773",
+  "url": "https://fabiensanglard.net/gebbdoom/",
+  "blurb": "Pay-what-you-want high-res PDF from the author. DOOM's BSP renderer, fixed tic rate and console ports in detail."
+ },
+ "gpbb": {
+  "title": "Michael Abrash's Graphics Programming Black Book, Special Edition",
+  "by": "Michael Abrash",
+  "year": 1997,
+  "publisher": "Coriolis Group (free online)",
+  "isbn": "1576101746",
+  "url": "https://github.com/jagregory/abrash-black-book",
+  "blurb": "Released free by the author. The last part was written while Abrash built Quake's renderer with John Carmack."
+ },
+ "schell3": {
+  "title": "The Art of Game Design: A Book of Lenses, 3rd ed.",
+  "by": "Jesse Schell",
+  "year": 2019,
+  "publisher": "CRC Press",
+  "isbn": "9781138632059",
+  "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+  "blurb": "The standard design textbook, built around short question lists (lenses) you can apply to any game."
+ },
+ "mgp": {
+  "title": "Multiplayer Game Programming: Architecting Networked Games",
+  "by": "Joshua Glazer, Sanjay Madhav",
+  "year": 2015,
+  "publisher": "Addison-Wesley",
+  "isbn": "9780134034300",
+  "url": "https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300",
+  "blurb": "A course-style book that goes from sockets to replication to latency hiding, with C++ sample games."
+ },
+ "dodbook": {
+  "title": "Data-Oriented Design: Software Engineering for Limited Resources and Short Schedules",
+  "by": "Richard Fabian",
+  "year": 2018,
+  "publisher": "Self-published (free online)",
+  "isbn": "9781916478701",
+  "url": "https://www.dataorienteddesign.com/dodbook/",
+  "blurb": "Free online. Treats game state as tables and shows why that is faster and easier to change than object graphs."
+ },
+ "rts": {
+  "title": "Real-Time Shadows",
+  "by": "Elmar Eisemann, Michael Schwarz, Ulf Assarsson, Michael Wimmer",
+  "year": 2011,
+  "publisher": "A K Peters / CRC Press",
+  "isbn": "9781568814384",
+  "url": "https://www.routledge.com/Real-Time-Shadows/Eisemann-Schwarz-Assarsson-Wimmer/p/book/9781568814384",
+  "blurb": "One book on shadows only, by four of the researchers behind the methods. Good for picking a technique and knowing its failure cases."
+ },
+ "gaipro1": {
+  "title": "Game AI Pro: Collected Wisdom of Game AI Professionals",
+  "by": "Steve Rabin (ed.)",
+  "year": 2013,
+  "publisher": "A K Peters / CRC Press (chapters free online)",
+  "isbn": "9781466565968",
+  "url": "http://www.gameaipro.com/",
+  "blurb": "Every chapter is a free PDF. Written by shipped-game AI programmers; the series runs to three volumes plus an online edition."
+ },
+ "nature2": {
+  "title": "The Nature of Code, 2nd ed.",
+  "by": "Daniel Shiffman",
+  "year": 2024,
+  "publisher": "No Starch Press",
+  "url": "https://natureofcode.com/autonomous-agents/",
+  "blurb": "Build steering and flocking experiments with interactive p5.js examples."
+ },
+ "weekend": {
+  "title": "Ray Tracing in One Weekend",
+  "by": "Peter Shirley, Trevor David Black & Steve Hollasch",
+  "year": 2025,
+  "publisher": "Ray Tracing series (free online)",
+  "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+  "blurb": "Write a small CPU renderer from camera rays to recursive scattering in C++."
+ },
+ "rulesofplay": {
+  "title": "Rules of Play: Game Design Fundamentals",
+  "by": "Katie Salen, Eric Zimmerman",
+  "year": 2003,
+  "publisher": "MIT Press",
+  "isbn": "9780262240451",
+  "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+  "blurb": "Deep theoretical framework for rules, play, emergence, meaningful choice and systems."
+ },
+ "theoryoffun": {
+  "title": "A Theory of Fun for Game Design, 2nd ed.",
+  "by": "Raph Koster",
+  "year": 2013,
+  "publisher": "O'Reilly Media",
+  "isbn": "9781449363215",
+  "url": "https://www.theoryoffun.com/",
+  "blurb": "Why games feel fun: pattern recognition, mastery curves, abstraction and why bored brains move on."
+ },
+ "designinggames": {
+  "title": "Designing Games: A Guide to Engineering Experiences",
+  "by": "Tynan Sylvester",
+  "year": 2013,
+  "publisher": "O'Reilly Media",
+  "isbn": "9781449337933",
+  "url": "https://tynansylvester.com/book/",
+  "blurb": "Written by RimWorld's creator. Practical chapters on iteration, emotion engines, elegance and killing weak prototypes."
+ },
+ "gdw4": {
+  "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.",
+  "by": "Tracy Fullerton",
+  "year": 2018,
+  "publisher": "CRC Press",
+  "isbn": "9781138098770",
+  "url": "https://www.gamedesignworkshop.com/",
+  "blurb": "The clearest hands-on manual for paper prototyping, digital grayboxing, playtesting scripts and iterative refinement."
+ },
+ "challenges": {
+  "title": "Challenges for Game Designers",
+  "by": "Brenda Brathwaite, Ian Schreiber",
+  "year": 2008,
+  "publisher": "Charles River Media",
+  "isbn": "9781584505808",
+  "url": "https://books.google.com/books?isbn=9781584505808",
+  "blurb": "Structured exercises for creative constraints, mechanics remixing, paper prototypes and breaking creative block."
+ },
+ "gamebalance": {
+  "title": "Game Balance",
+  "by": "Ian Schreiber, Brenda Romero",
+  "year": 2021,
+  "publisher": "CRC Press",
+  "isbn": "9781498799577",
+  "url": "https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577",
+  "blurb": "Complete systems-design reference on progression curves, economies, probability, transitive/intransitive balance and simulation."
+ },
+ "colorandlight": {
+  "title": "Color and Light: A Guide for the Realist Painter",
+  "by": "James Gurney",
+  "year": 2010,
+  "publisher": "Andrews McMeel",
+  "isbn": "9780740797712",
+  "url": "https://gurneyjourney.blogspot.com/",
+  "blurb": "Essential visual-art reference on value grouping, atmospheric perspective, gamut mapping and readable light."
+ },
+ "animatorskit": {
+  "title": "The Animator's Survival Kit",
+  "by": "Richard Williams",
+  "year": 2001,
+  "publisher": "Faber & Faber",
+  "isbn": "9780571202287",
+  "url": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+  "blurb": "Frame-by-frame guide to walk cycles, timing, spacing, anticipation, contact poses and squash and stretch."
+ },
+ "everydaythings": {
+  "title": "The Design of Everyday Things, Revised ed.",
+  "by": "Don Norman",
+  "year": 2013,
+  "publisher": "Basic Books",
+  "isbn": "9780465050659",
+  "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
+  "blurb": "Affordances, signifiers, conceptual models and feedback — the vocabulary for why players miss exits and misread UI."
+ },
+ "racingbeam": {
+  "title": "Racing the Beam: The Atari Video Computer System",
+  "by": "Nick Montfort, Ian Bogost",
+  "year": 2009,
+  "publisher": "MIT Press",
+  "isbn": "9780262012577",
+  "url": "https://mitpress.mit.edu/9780262012577/racing-the-beam/",
+  "blurb": "Platform studies classic showing how severe Atari 2600 hardware constraints directly inspired inventive game mechanics."
+ },
+ "spelunky": {
+  "title": "Spelunky",
+  "by": "Derek Yu",
+  "year": 2016,
+  "publisher": "Boss Fight Books",
+  "isbn": "9781940535111",
+  "url": "https://bossfightbooks.com/products/spelunky-by-derek-yu",
+  "blurb": "First-hand account of prototyping, procedural room design, systemic traps and finding what makes a game replayable."
+ },
+ "pcgbook": {
+  "title": "Procedural Generation in Game Design",
+  "by": "Tanya X. Short, Tarn Adams (eds.)",
+  "year": 2017,
+  "publisher": "CRC Press",
+  "isbn": "9781498799195",
+  "url": "https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195",
+  "blurb": "Practitioner essays from indie and Dwarf Fortress creators on noise, grammars, authored-vs-procedural balance and emergent stories."
+ },
+ "gameaudio": {
+  "title": "Game Audio Programming: Principles and Practices",
+  "by": "Guy Somberg (ed.)",
+  "year": 2016,
+  "publisher": "CRC Press",
+  "isbn": "9781498746731",
+  "url": "https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731",
+  "blurb": "Engine-level essays on audio engines, voice limiting, occlusion, attenuation curves and adaptive music systems."
+ }
+}

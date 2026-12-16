@@ -1,0 +1,36 @@
+# Mipmaps
+
+A floor tile far away may cover one pixel of the screen while its texture has thousands. The GPU reads a few of them and ignores the rest, and as the camera moves it reads different ones, so the floor sparkles. Mipmaps are ready-made smaller copies: half size, quarter size, and so on down to one pixel. The GPU picks the copy that matches. The full set of smaller copies costs only a third more memory.
+
+## Implementation
+
+Generate mipmaps for every texture on a 3D surface. Blend between levels with trilinear filtering. Turn on anisotropic filtering, 4x or 8x, for floors, roads and walls seen at an angle. Average color textures in linear light, and renormalize the normal maps at each level.
+
+- **Unity:** Import: Generate Mip Maps, Mip Maps Preserve Coverage for alpha-tested, Aniso Level; Mipmap Streaming to save memory.
+- **Unreal:** Mip Gen Settings per texture; Texture Streaming pool (r.Streaming.PoolSize); 'Required Texture Resolution' view mode.
+- **Godot:** Import > Mipmaps > Generate; Texture filter *_MIPMAPS_ANISOTROPIC on the material.
+
+## Symptoms
+
+- distant textures sparkle or shimmer
+- moire patterns on fences or tiles
+- UI looks blurry (mips on by mistake)
+
+## Mistakes to avoid
+
+Blaming mipmaps for a blurry road; turn on anisotropic filtering first. Forcing sharper levels with a negative bias, which brings the sparkle back. Using them on leaves and fences without care: the cutout gets thinner at each level and trees go bald in the distance. Packing an atlas with tight gaps, so neighbors mix at small sizes.
+
+## In VR
+
+Aliasing and shimmer are far more noticeable in a headset because the head never stops moving. Always mip world textures, preserve alpha coverage for foliage, and use a slight negative mip bias only if you also have MSAA/TAA.
+
+## Sources
+
+- [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) (Lance Williams, 1983). The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.2 Minification (mipmapping, anisotropic filtering)). How the GPU picks a mip level from screen-space derivatives and what anisotropic filtering adds.
+- [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/) (Ignacio Castaño, 2010). Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip.
+- [Ray Tracing Gems: High-Quality and Real-Time Rendering with DXR and Other APIs](https://link.springer.com/book/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Möller (eds.), 2019, Ch. 20 Texture Level of Detail Strategies for Real-Time Ray Tracing). Ray cones and ray differentials pick a mip level when there are no screen-space derivatives.
+- [Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX](https://link.springer.com/book/10.1007/978-1-4842-7185-8) (Adam Marrs, Peter Shirley, Ingo Wald (eds.), 2021, Ch. 7 Texture Coordinate Gradients Estimation for Ray Cones; Ch. 10 Refraction Ray Cones for Texture Level of Detail). Getting texture gradients, and so a mip level, for rays that do not come from the camera.
+- [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 28 Mipmap-Level Measurement). A way to measure which mip levels are actually sampled, so you can size textures to what is seen.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/mipmaps

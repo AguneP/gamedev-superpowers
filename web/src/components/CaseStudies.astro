@@ -1,0 +1,83 @@
+---
+import { getCase, getLesson, totals } from '../lib/handbook';
+import { handbookUrl, lessonUrl } from '../lib/site';
+import Button from './Button.astro';
+
+const studies = [
+  'Breaking Conventions with The Legend of Zelda: Breath of the Wild',
+  'Three States and a Plan: The A.I. of F.E.A.R.',
+  'The AI Systems of Left 4 Dead',
+  "It IS Rocket Science! The Physics of 'Rocket League' Detailed",
+  "Skyrim's Modular Approach to Level Design",
+  'Doom Engine source code review',
+].map(getCase);
+---
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Learn from games that shipped</h2>
+    <p class="lead">
+      {totals.cases} case studies built on developer talks, papers, interviews and released source code. Each one links to the
+      lessons it uses.
+    </p>
+  </div>
+
+  <ul class="studies">
+    {studies.map((study) => (
+      <li class="reveal">
+        <h3>{study.game}</h3>
+        <p>{study.takeaway}</p>
+        <p class="source"><a href={study.url}>{study.title}</a>, {study.by}, {study.year}</p>
+        <ul>
+          {study.concepts.map((slug) => <li><a href={lessonUrl(slug)}>{getLesson(slug).name}</a></li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <Button href={handbookUrl('cases')} variant="secondary">Read all {totals.cases} case studies</Button>
+</section>
+
+<style>
+  .studies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-column-min)), 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .studies > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line-strong);
+  }
+
+  h3 {
+    font-size: var(--text-feature);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .source,
+  li ul {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  li ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin-top: auto;
+  }
+
+  li ul a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  li ul a:hover {
+    text-decoration: underline;
+  }
+</style>

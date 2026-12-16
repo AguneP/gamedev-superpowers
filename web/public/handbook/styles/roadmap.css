@@ -1,0 +1,257 @@
+.course {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.course progress {
+  width: var(--size-menu);
+}
+
+.course b {
+  font-weight: var(--weight-regular);
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: var(--size-toc) minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.path-grid nav {
+  align-self: start;
+}
+
+.path-grid nav small {
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit-picker {
+  display: none;
+}
+
+.trail {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  max-width: var(--size-lesson);
+}
+
+.options > div {
+  right: auto;
+  left: 0;
+}
+
+.shuffle-tools {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.steps li + li {
+  border-top: var(--size-hairline) solid var(--color-line);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: var(--space-5) minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.step b {
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.step strong {
+  display: block;
+  color: var(--color-text);
+}
+
+.step:hover strong,
+.step[data-status='Next'] small {
+  color: var(--color-accent);
+}
+
+.step small {
+  font-size: var(--text-small);
+}
+
+.step[data-status='Done'] small {
+  color: var(--color-positive);
+}
+
+.step[data-status='Review'] small {
+  color: var(--color-negative);
+}
+
+.study-session {
+  max-width: var(--size-lesson);
+  margin-inline: auto;
+}
+
+.session-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.session-top .phase {
+  margin-left: auto;
+}
+
+.session-top b {
+  color: var(--color-text);
+}
+
+.reading,
+.quiz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.reading > p:not(.lead) {
+  max-width: var(--size-prose);
+}
+
+.clock {
+  position: sticky;
+  top: var(--header-height);
+  z-index: var(--layer-popover);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  background: var(--color-bg);
+}
+
+.clock b {
+  font-variant-numeric: tabular-nums;
+}
+
+.clock progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.clock.low b {
+  color: var(--color-accent);
+}
+
+.quiz h3 {
+  font-size: var(--text-heading);
+  line-height: var(--leading-tight);
+}
+
+.quiz h3:focus,
+.feedback:focus {
+  outline: none;
+}
+
+.instruction {
+  color: var(--color-text-muted);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.choices button {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.choices button:hover:enabled {
+  border-color: var(--color-control-line);
+  background: var(--color-surface-raised);
+}
+
+.choices button:disabled {
+  cursor: default;
+}
+
+.choices button:disabled:not(.right, .miss) {
+  color: var(--color-text-muted);
+}
+
+.choices small {
+  flex: none;
+  font-size: var(--text-small);
+}
+
+.right,
+.success {
+  --mark: var(--color-positive);
+}
+
+.miss,
+.incorrect {
+  --mark: var(--color-negative);
+}
+
+.choices :is(.right, .miss) {
+  border-color: var(--mark);
+}
+
+.choices small,
+.feedback strong {
+  color: var(--mark);
+}
+
+.feedback {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--size-prose);
+}
+
+.feedback strong {
+  font-size: var(--text-feature);
+}
+
+@media (max-width: 60rem) {
+  .path-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .path-grid nav {
+    display: none;
+  }
+
+  .unit-picker {
+    display: block;
+  }
+
+  .clock {
+    top: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .options > div {
+    position: static;
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  .choices button {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

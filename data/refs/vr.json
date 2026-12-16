@@ -1,0 +1,361 @@
+{
+ "reprojection": {
+  "symptoms": [
+   "the world judders when I turn my head",
+   "moving objects stutter in the headset but the PC fps counter looks fine",
+   "black or smeared edges at the side of the view during fast turns",
+   "wobbly, warping edges around hands and moving objects"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "The Asynchronous Time Warp for Virtual Reality on Consumer Hardware",
+    "by": "J.M.P. van Waveren",
+    "year": 2016,
+    "venue": "ACM VRST 2016",
+    "doi": "10.1145/2993369.2993375",
+    "why": "The definitive write-up of timewarp: how the compositor re-projects the last frame to the newest head pose, and what it cannot fix.",
+    "first": true
+   },
+   {
+    "kind": "slides",
+    "title": "Advanced VR Rendering Performance",
+    "by": "Alex Vlachos (Valve)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+    "why": "Valve's frame-timing model for VR: adaptive quality to avoid missed frames, and reprojection as the fallback."
+   },
+   {
+    "kind": "article",
+    "title": "Introducing Application SpaceWarp",
+    "by": "Meta",
+    "year": 2021,
+    "venue": "Meta Horizon developer blog",
+    "url": "https://developers.meta.com/horizon/blog/introducing-application-spacewarp/",
+    "why": "Why Quest apps may render at half rate and let the compositor synthesise every other frame from app-supplied motion vectors and depth."
+   },
+   {
+    "kind": "docs",
+    "title": "Application SpaceWarp (Unity)",
+    "by": "Meta",
+    "year": 2024,
+    "venue": "Meta Horizon OS developer docs",
+    "url": "https://developers.meta.com/horizon/documentation/unity/unity-asw/",
+    "why": "Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts."
+   }
+  ],
+  "engines": {
+   "unity": "XR Plug-in Management + OpenXR/Oculus/PS5 XR provider handles pose prediction and submission. Enable depth submission; on Quest use Application SpaceWarp (URP, motion-vector pass) for deliberate half rate. Profile with the OVR Metrics Tool or the PSVR2 performance HUD, not the editor fps.",
+   "unreal": "OpenXR plugin submits depth (vr.EnableDepthLayer / XR depth submission) and predicts poses. Quest: enable Application SpaceWarp in the MetaXR plugin. Use `stat unit` / `stat gpu` and the headset's frame-timing tools for missed frames.",
+   "godot": "OpenXR handles prediction and submission; enable 'Submit Depth Buffer' in the OpenXR settings. Use the runtime's tools (OVR Metrics, SteamVR frame timing) to see reprojected frames."
+  },
+  "vr": "Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→120 Hz reprojection is a supported mode; native 90/120 must hold the rate. SteamVR: Motion Smoothing kicks in automatically when frames are missed; the Frame Timing graph shows reprojected frames."
+ },
+ "foveated-rendering": {
+  "symptoms": [
+   "GPU-bound in VR even though the scene is simple",
+   "blocky or shimmering pixels at the edge of the headset view",
+   "standalone headset too hot or dropping frames on fill-rate heavy scenes"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Foveated 3D Graphics",
+    "by": "Brian Guenter, Mark Finch, Steven Drucker, Desney Tan, John Snyder",
+    "year": 2012,
+    "venue": "ACM Transactions on Graphics (SIGGRAPH Asia 2012)",
+    "doi": "10.1145/2366145.2366183",
+    "why": "The first rendering system that lowered resolution outside the gaze point and measured how far users let it go.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Towards Foveated Rendering for Gaze-Tracked Virtual Reality",
+    "by": "Anjul Patney et al. (NVIDIA)",
+    "year": 2016,
+    "venue": "ACM Transactions on Graphics (SIGGRAPH Asia 2016)",
+    "doi": "10.1145/2980179.2980246",
+    "why": "Why naive foveation shimmers, and contrast-preserving filtering that hides the lower peripheral rate."
+   },
+   {
+    "kind": "docs",
+    "title": "Foveated rendering",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "Unity Manual (XR)",
+    "url": "https://docs.unity3d.com/Manual/xr-foveated-rendering.html",
+    "why": "Unity's cross-platform foveation API (fixed and gaze-based) for URP on supported XR providers."
+   },
+   {
+    "kind": "docs",
+    "title": "Fixed Foveated Rendering (FFR)",
+    "by": "Meta",
+    "year": 2024,
+    "venue": "Meta Horizon OS developer docs",
+    "url": "https://developers.meta.com/horizon/documentation/unity/os-fixed-foveated-rendering/",
+    "why": "Levels, costs and where the low-rate rings sit on Quest."
+   },
+   {
+    "kind": "article",
+    "title": "Variable Rate Shading: a scalpel in a world of sledgehammers",
+    "by": "Jacques van Rhyn (Microsoft)",
+    "year": 2019,
+    "venue": "DirectX Developer Blog",
+    "url": "https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/",
+    "why": "The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation."
+   }
+  ],
+  "engines": {
+   "unity": "URP: XRDisplaySubsystem.foveatedRenderingLevel (0–1) and foveatedRenderingFlags = GazeAllowed for eye tracking; Meta and PS5 XR providers map it to their hardware path.",
+   "unreal": "Variable Rate Shading (r.VRS.Enable) with the XR fixed/eye-tracked foveation image generator (xr.VRS.FoveationLevel, xr.VRS.GazeTrackedFoveation); MetaXR plugin exposes Quest foveation levels.",
+   "godot": "OpenXR: Foveation Level and Dynamic Foveation in the XR settings (Vulkan mobile renderer, fragment density map)."
+  },
+  "vr": "Quest: fixed foveation everywhere, eye-tracked on Quest Pro. PSVR2: eye-tracked foveation is the main GPU saving and is expected for most titles. PC VR: VRS-based foveation on NVIDIA and AMD; eye-tracked on Varjo and Pimax with eye tracking."
+ },
+ "vr-comfort": {
+  "symptoms": [
+   "players feel sick after a few minutes of moving",
+   "turning with the stick makes people nauseous",
+   "playtesters close their eyes during cutscenes"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "A Discussion of Cybersickness in Virtual Environments",
+    "by": "Joseph J. LaViola Jr.",
+    "year": 2000,
+    "venue": "ACM SIGCHI Bulletin",
+    "doi": "10.1145/333329.333344",
+    "why": "The sensory-conflict explanation of simulator sickness and the factors that make it worse.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Combating VR Sickness through Subtle Dynamic Field-of-View Modification",
+    "by": "Ajoy S. Fernandes, Steven K. Feiner",
+    "year": 2016,
+    "venue": "IEEE 3DUI 2016",
+    "doi": "10.1109/3DUI.2016.7460053",
+    "why": "The study behind the movement vignette: restricting the FOV while moving reduced sickness without players noticing much."
+   },
+   {
+    "kind": "paper",
+    "title": "Point & Teleport Locomotion Technique for Virtual Reality",
+    "by": "Evren Bozgeyikli, Andrew Raij, Srinivas Katkoori, Rajiv Dubey",
+    "year": 2016,
+    "venue": "CHI PLAY 2016",
+    "doi": "10.1145/2967934.2968105",
+    "why": "Teleport compared with other locomotion methods for sickness and usability."
+   },
+   {
+    "kind": "docs",
+    "title": "Tunneling Vignette Controller (XR Interaction Toolkit)",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "XR Interaction Toolkit manual",
+    "url": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html",
+    "why": "A ready-made movement vignette driven by locomotion providers, with the parameters worth tuning."
+   }
+  ],
+  "engines": {
+   "unity": "XR Interaction Toolkit: Snap Turn Provider, Continuous Turn Provider, Teleportation Provider and the Tunneling Vignette controller.",
+   "unreal": "VR Template: teleport and snap turn in the pawn Blueprint; add a post-process or stereo-layer vignette driven by velocity.",
+   "godot": "Godot XR Tools: movement_turn (snap/smooth), function_teleport and a vignette scene."
+  },
+  "vr": "Meta's VRC requirements and PlayStation's TRCs both expect comfort options. Comfort ratings on the Meta store depend on locomotion choices; PSVR2 titles show comfort information on the store page."
+ },
+ "physics-hands": {
+  "symptoms": [
+   "hands go through walls and tables",
+   "held weapons pass through shields and enemies",
+   "pushing a door with the hand does nothing",
+   "hand jitters or explodes when pressed into geometry"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality",
+    "by": "Markus Höll, Markus Oberweger, Clemens Arth, Vincent Lepetit",
+    "year": 2018,
+    "venue": "IEEE VR 2018",
+    "doi": "10.1109/VR.2018.8448284",
+    "why": "Driving virtual hands with physics so they collide and grasp believably while following tracking.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "XR Grab Interactable: movement type Velocity Tracking",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "XR Interaction Toolkit manual",
+    "url": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html",
+    "why": "The velocity-tracking approach for held objects, so they collide with the world instead of clipping."
+   },
+   {
+    "kind": "docs",
+    "title": "Rigidbody.velocity and continuous collision detection",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "Unity Scripting Reference",
+    "url": "https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html",
+    "why": "Setting velocity in FixedUpdate and using continuous detection for fast-moving hands."
+   }
+  ],
+  "engines": {
+   "unity": "Rigidbody per hand driven in FixedUpdate (velocity tracking) or a ConfigurableJoint to a kinematic target; CollisionDetectionMode.ContinuousDynamic; ignore collisions between a hand and what it holds.",
+   "unreal": "Physics Handle or a physics-constraint to the motion controller; set physics linear/angular velocity each substep; enable CCD on the hand bodies.",
+   "godot": "RigidBody3D per hand with linear_velocity set in _physics_process, or Godot XR Tools' physics hand; enable continuous_cd."
+  },
+  "vr": "Applies equally to Quest, PSVR2 and PC VR. Tracking runs faster than physics on most headsets, so interpolate the rendered hand and keep the physics step at 72–120 Hz to match the display."
+ },
+ "haptics": {
+  "symptoms": [
+   "haptics feel like a cheap buzz",
+   "players cannot tell a light tap from a heavy hit",
+   "controller vibrates constantly and players turn it off"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Vibrotactile Display: Perception, Technology, and Applications",
+    "by": "Seungmoon Choi, Katherine J. Kuchenbecker",
+    "year": 2013,
+    "venue": "Proceedings of the IEEE",
+    "doi": "10.1109/JPROC.2012.2221071",
+    "why": "How people perceive vibration (frequency, amplitude, duration) and how to design effects that read clearly.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Haptics SDK for Unity",
+    "by": "Meta",
+    "year": 2024,
+    "venue": "Meta Horizon OS developer docs",
+    "url": "https://developers.meta.com/horizon/documentation/unity/unity-haptics-sdk/",
+    "why": "Designed haptic clips (Haptics Studio) and amplitude/frequency control on Quest controllers."
+   },
+   {
+    "kind": "docs",
+    "title": "InputDevice.SendHapticImpulse",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "Unity Scripting Reference",
+    "url": "https://docs.unity3d.com/ScriptReference/XR.InputDevice.SendHapticImpulse.html",
+    "why": "The cross-platform amplitude + duration impulse call, and its limits."
+   },
+   {
+    "kind": "docs",
+    "title": "OpenXR specification: haptic output (XrHapticVibration)",
+    "by": "Khronos Group",
+    "year": 2024,
+    "venue": "OpenXR 1.1 specification",
+    "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html",
+    "why": "The standard vibration action: duration, frequency and amplitude, as exposed by every OpenXR runtime."
+   }
+  ],
+  "engines": {
+   "unity": "XR: InputDevice.SendHapticImpulse / XRBaseController.SendHapticImpulse; Meta Haptics SDK for designed clips; PS5 controller haptics through the platform SDK.",
+   "unreal": "Haptic Feedback Effect assets (curve, buffer, sound wave) played with PlayHapticEffect on the player controller; Force Feedback for gamepads.",
+   "godot": "XRController3D.trigger_haptic_pulse(action, frequency, amplitude, duration, delay)."
+  },
+  "vr": "Quest Touch Plus/Pro and PSVR2 Sense controllers play detailed waveforms (and PSVR2 adds headset haptics and adaptive triggers); OpenXR's basic vibration is amplitude + frequency + duration. Always offer an intensity slider including off."
+ },
+ "world-scale-ipd": {
+  "symptoms": [
+   "the world looks like a dollhouse",
+   "player feels like a giant or a child",
+   "objects look the wrong distance away",
+   "seated and tall players see the floor at the wrong height"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "The Perception of Egocentric Distances in Virtual Environments: A Review",
+    "by": "Rebekka S. Renner, Boris M. Velichkovsky, Jens R. Helmert",
+    "year": 2013,
+    "venue": "ACM Computing Surveys",
+    "doi": "10.1145/2543581.2543590",
+    "why": "What makes distances look wrong in VR (camera separation, FOV, rendering quality) and how much each matters.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Variation and Extrema of Human Interpupillary Distance",
+    "by": "Neil A. Dodgson",
+    "year": 2004,
+    "venue": "Proc. SPIE 5291, Stereoscopic Displays and Virtual Reality Systems XI",
+    "doi": "10.1117/12.529999",
+    "why": "The measured range of adult IPD (roughly 50–75 mm, mean ~63 mm), and why one fixed value fits nobody."
+   },
+   {
+    "kind": "docs",
+    "title": "XR Origin and tracking origin mode",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "XR Core Utilities manual",
+    "url": "https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.3/manual/xr-origin.html",
+    "why": "Floor vs device origin, camera offset, and why the rig should not be scaled."
+   }
+  ],
+  "engines": {
+   "unity": "Model at 1 unit = 1 m. XR Origin with Tracking Origin Mode = Floor; never scale the XR Origin's camera; eye poses (and IPD) come from the XR provider.",
+   "unreal": "World to Meters (default 100, i.e. 1 uu = 1 cm) in World Settings; changing it scales the player's perceived size. Use Floor tracking origin (SetTrackingOrigin).",
+   "godot": "1 unit = 1 m; XROrigin3D.world_scale exists for deliberate scaling; use the floor reference space."
+  },
+  "vr": "Quest and PSVR2 have physical IPD adjustment and report the eye poses through the runtime; PC headsets vary. Test with a 2 m door and a 0.75 m table next to a real one."
+ },
+ "single-pass-stereo": {
+  "symptoms": [
+   "CPU render thread doubles in VR",
+   "a custom shader only shows in one eye",
+   "post effect is offset or missing in the right eye",
+   "draw calls twice as high as the flat build"
+  ],
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Single Pass Instanced rendering",
+    "by": "Unity",
+    "year": 2024,
+    "venue": "Unity Manual (XR)",
+    "url": "https://docs.unity3d.com/Manual/SinglePassInstancing.html",
+    "why": "How Unity draws both eyes with one instanced call, and the shader macros custom shaders need.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "OVR_multiview extension",
+    "by": "Khronos Group",
+    "year": 2016,
+    "venue": "OpenGL ES registry",
+    "url": "https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt",
+    "why": "The multiview extension used by mobile VR: one draw renders to several array layers with a per-view matrix."
+   },
+   {
+    "kind": "slides",
+    "title": "Advanced VR Rendering",
+    "by": "Alex Vlachos (Valve)",
+    "year": 2015,
+    "venue": "GDC 2015",
+    "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+    "why": "Instanced stereo rendering and other VR-specific rendering costs, as shipped in Valve's renderer."
+   },
+   {
+    "kind": "article",
+    "title": "Turing Multi-View Rendering in VRWorks",
+    "by": "Swaroop Bhonde (NVIDIA)",
+    "year": 2018,
+    "venue": "NVIDIA Technical Blog",
+    "url": "https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/",
+    "why": "How one draw renders several views (up to four) with per-view positions; covers canted and wide-FOV headsets."
+   }
+  ],
+  "engines": {
+   "unity": "XR Plug-in Management → Stereo Rendering Mode = Single Pass Instanced (Multiview on Android). Custom shaders need UNITY_VERTEX_INPUT_INSTANCE_ID / UNITY_VERTEX_OUTPUT_STEREO and the setup macros; use TEXTURE2D_X for screen textures.",
+   "unreal": "Project Settings → Rendering → VR: Instanced Stereo (PC/console) and Mobile Multi-View (Quest). Custom HLSL uses ResolvedView / the stereo view index.",
+   "godot": "Multiview is used automatically with OpenXR (Vulkan); custom shaders use VIEW_INDEX and the per-view matrices."
+  },
+  "vr": "Quest: Multiview is the default and required for performance. PSVR2: single-pass/instanced stereo through the PS5 XR provider. PC VR: single pass instanced in Unity, Instanced Stereo in Unreal."
+ }
+}

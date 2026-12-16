@@ -1,0 +1,102 @@
+---
+import { handbookUrl, repositoryUrl, url } from '../lib/site';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+
+const links = [
+  { label: 'Roadmap', href: handbookUrl('learn') },
+  { label: 'Demos', href: handbookUrl('demos') },
+  { label: 'Symptoms', href: handbookUrl('symptoms') },
+  { label: 'Books', href: handbookUrl('library') },
+  { label: 'All lessons as Markdown', href: url('gamedev-superpowers.md') },
+  { label: 'GitHub', href: repositoryUrl },
+];
+---
+
+<footer>
+  <div class="camp">
+    <canvas class="scene" data-camp aria-hidden="true"></canvas>
+    <div class="container contribute">
+      <h2>Know a better source?</h2>
+      <p class="lead">Every lesson is a JSON entry with its references beside it. Fix a number, add a talk or write a new one.</p>
+      <Button href={repositoryUrl} variant="secondary">Contribute on GitHub</Button>
+    </div>
+  </div>
+  <div class="container links">
+    <a class="brand" href={url()}><Logo />GameDev Superpowers</a>
+    <nav aria-label="Footer">
+      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<script>
+  import { mountCamp } from '../scripts/scenes/camp';
+
+  document.querySelectorAll<HTMLCanvasElement>('[data-camp]').forEach(mountCamp);
+</script>
+
+<style>
+  footer {
+    margin-top: var(--space-section);
+  }
+
+  .camp {
+    position: relative;
+    isolation: isolate;
+    min-height: var(--camp-height);
+    background: var(--scene-camp);
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+
+  .camp canvas {
+    z-index: var(--layer-behind);
+  }
+
+  .contribute {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    padding-top: var(--space-7);
+    text-align: center;
+  }
+
+  .contribute .lead {
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-5);
+    font-size: var(--text-small);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--color-text);
+  }
+</style>

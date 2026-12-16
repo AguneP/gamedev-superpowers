@@ -1,0 +1,269 @@
+{
+ "z-fighting": {
+  "symptoms": [
+   "two surfaces flicker where they overlap",
+   "decals or coplanar faces flicker in stripes",
+   "distant geometry shimmers when the camera moves",
+   "flicker gets worse far from the camera"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "Depth Precision Visualized",
+    "by": "Nathan Reed (NVIDIA)",
+    "year": 2015,
+    "url": "https://developer.nvidia.com/content/depth-precision-visualized",
+    "why": "Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes."
+   },
+   {
+    "kind": "paper",
+    "title": "Tightening the Precision of Perspective Rendering",
+    "by": "Paul Upchurch, Mathieu Desbrun",
+    "year": 2012,
+    "venue": "Journal of Graphics Tools 16(1)",
+    "doi": "10.1080/2151237X.2012.649987",
+    "why": "The formal analysis behind reversed-Z and infinite far planes; shows which matrix forms lose bits."
+   },
+   {
+    "kind": "paper",
+    "title": "Optimal Depth Buffer for Low-Cost Graphics Hardware",
+    "by": "Eugene Lapidous, Guofang Jiao",
+    "year": 1999,
+    "venue": "Graphics Hardware 1999",
+    "doi": "10.1145/311534.311579",
+    "why": "Origin of the complementary (reversed) depth idea for floating-point buffers."
+   },
+   {
+    "kind": "article",
+    "title": "Maximizing Depth Buffer Range and Precision",
+    "by": "Brano Kemen (Outerra)",
+    "year": 2012,
+    "url": "https://outerra.blogspot.com/2012/11/maximizing-depth-buffer-range-and.html",
+    "why": "Logarithmic depth versus reversed float depth for planet-scale scenes, with shader code."
+   },
+   {
+    "book": "rtr4",
+    "where": "§4.7.2 Perspective Projection, §23.7 Depth Culling, Testing, and Buffers",
+    "why": "How the projection matrix maps z, and how hardware stores and compresses depth."
+   },
+   {
+    "book": "fged2",
+    "where": "§6.3 Projection Matrices",
+    "why": "Infinite and reversed projection matrices and their effect on depth precision."
+   }
+  ],
+  "engines": {
+   "unity": "URP/HDRP already use reversed-Z on D3D11/12, Vulkan, Metal and consoles. Raise Camera.nearClipPlane first. For decals use the Decal Projector, or `Offset -1, -1` in a custom shader.",
+   "unreal": "Reversed-Z with an infinite far plane is the default. Near plane is Project Settings > Engine > General > Near Clip Plane (r.SetNearClipPlane). Use Deferred Decals or DBuffer decals, not coplanar meshes.",
+   "godot": "Camera3D.near/far. Godot 4.3+ uses reversed-Z. For coplanar meshes, use Decal nodes or `render_priority` with depth tests off for overlays."
+  },
+  "vr": "Each eye can flicker differently, so z-fighting reads as shimmer and eye strain, not as a stripe pattern. Keep near ≈ 0.05–0.1 m (hands still need to render close up), rely on reversed-Z, and never ship coplanar trim in a play space."
+ },
+ "fragment-shader": {
+  "symptoms": [
+   "effect needs per-pixel animation (dissolve, scrolling, tint)",
+   "GPU time dominated by pixel cost",
+   "effect looks different at other resolutions"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "bos",
+    "where": "Chapters 1–11 (Getting started → Noise)",
+    "why": "Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise."
+   },
+   {
+    "kind": "article",
+    "title": "Inigo Quilez — Articles",
+    "by": "Inigo Quilez",
+    "year": 2024,
+    "url": "https://iquilezles.org/articles/",
+    "why": "Reference implementations of SDFs, smooth min, palettes, noise derivatives and other building blocks of procedural shaders."
+   },
+   {
+    "kind": "paper",
+    "title": "Shade Trees",
+    "by": "Robert L. Cook",
+    "year": 1984,
+    "venue": "SIGGRAPH 1984",
+    "doi": "10.1145/964965.808602",
+    "why": "The paper that turned shading into a programmable expression tree, the ancestor of both shader languages and node graphs."
+   },
+   {
+    "kind": "paper",
+    "title": "An Image Synthesizer",
+    "by": "Ken Perlin",
+    "year": 1985,
+    "venue": "SIGGRAPH 1985",
+    "doi": "10.1145/325165.325247",
+    "why": "Introduced per-pixel procedural shading languages and noise as an artistic primitive."
+   },
+   {
+    "book": "rtr4",
+    "where": "Ch. 3 The Graphics Processing Unit, Ch. 5 Shading Basics",
+    "why": "How fragments are generated, quad shading and derivatives, and why branches and texture reads cost what they do."
+   }
+  ],
+  "engines": {
+   "unity": "Shader Graph (URP/HDRP) or hand-written HLSL `frag` in a ShaderLab pass. Expose tunables as Material properties.",
+   "unreal": "Material Editor (pixel inputs) or a Custom node with HLSL. Use Material Instances to tune parameters without recompiling.",
+   "godot": "`shader_type spatial;` or `canvas_item;` with a `fragment()` function; tunables are `uniform` with hints."
+  },
+  "vr": "Pixel cost is paid for two eyes at high resolution (panels of 2064×2208 per eye on Quest 3, 2000×2040 on PSVR2, 1440×1600 on Valve Index), on a mobile GPU in standalone headsets. Use fixed foveated rendering (Quest, most PC runtimes) or eye-tracked foveation where available (PSVR2, Quest Pro, Varjo), avoid screen-space UV effects (they don't line up in stereo), and profile on each target device."
+ },
+ "billboarding": {
+  "symptoms": [
+   "health bars or name tags unreadable from some angles",
+   "trees made of quads look flat or turn edge-on",
+   "sprites roll strangely"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "rtr4",
+    "where": "§13.6 Billboarding (screen-aligned, world-oriented, axial), §13.6.2 Impostors",
+    "why": "Defines each billboard type and when to use which; the axial case covers trees and the world-oriented case covers text."
+   },
+   {
+    "kind": "article",
+    "title": "Octahedral Impostors",
+    "by": "Ryan Brucks",
+    "year": 2018,
+    "url": "https://shaderbits.com/blog/octahedral-impostors",
+    "why": "The modern step beyond billboards for distant props: capture many views into an atlas and blend between them."
+   },
+   {
+    "kind": "docs",
+    "title": "Billboard Renderer component",
+    "by": "Unity",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html",
+    "why": "Engine-side billboarding used for SpeedTree-style distant trees."
+   },
+   {
+    "kind": "code",
+    "title": "DOOM source: r_things.c — sprite rotations",
+    "by": "id Software",
+    "year": 1997,
+    "venue": "GitHub (id-Software/DOOM)",
+    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c",
+    "why": "Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images."
+   }
+  ],
+  "engines": {
+   "unity": "Simplest: `transform.rotation = cam.transform.rotation` in LateUpdate. Axial: rotate only around Y. Particles: Renderer > Render Mode = Billboard / Vertical Billboard.",
+   "unreal": "MaterialBillboardComponent, or camera-facing via World Position Offset in the material. Niagara sprites have Facing Mode and Alignment options.",
+   "godot": "BaseMaterial3D `billboard_mode` (Enabled / Y-Billboard / Particle). Label3D and Sprite3D have a `billboard` property."
+  },
+  "vr": "Face the camera POSITION (look-at), not the camera rotation, or labels roll when the player tilts their head. Stereo shows that billboards are flat within a few meters, so use real meshes or impostors for anything near."
+ },
+ "normals": {
+  "symptoms": [
+   "bounces go the wrong way",
+   "character can walk up walls or slides off gentle slopes",
+   "lighting looks faceted or inverted"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "lengyel",
+    "where": "Ch. 1–2 Vectors and transforms (normal transformation by the inverse transpose)",
+    "why": "Why normals transform differently from positions under non-uniform scale, the bug behind most broken lighting after scaling."
+   },
+   {
+    "kind": "paper",
+    "title": "Illumination for Computer Generated Pictures",
+    "by": "Bui Tuong Phong",
+    "year": 1975,
+    "venue": "Communications of the ACM 18(6)",
+    "doi": "10.1145/360825.360839",
+    "why": "Interpolating normals across a face, the basis of smooth shading."
+   },
+   {
+    "kind": "paper",
+    "title": "Weights for Computing Vertex Normals from Facet Normals",
+    "by": "Nelson Max",
+    "year": 1999,
+    "venue": "Journal of Graphics Tools 4(2)",
+    "doi": "10.1080/10867651.1999.10487501",
+    "why": "How to weight face normals when building vertex normals, which is why some imported meshes shade badly."
+   },
+   {
+    "book": "rtcd",
+    "where": "§3.6 Planes, §5.1 Closest-point computations",
+    "why": "Using plane normals for side tests, distances and response."
+   },
+   {
+    "book": "fged1",
+    "where": "§3.2 Normal Vectors",
+    "why": "Why normals must be transformed by the inverse transpose, shown properly."
+   }
+  ],
+  "engines": {
+   "unity": "RaycastHit.normal / ContactPoint.normal; Vector3.Reflect. CharacterController.slopeLimit (degrees) and Rigidbody ground checks: `Vector3.Dot(n, Vector3.up) > 0.7f`.",
+   "unreal": "FHitResult::ImpactNormal (surface) vs Normal (of the swept shape). CharacterMovementComponent::SetWalkableFloorAngle (default ≈44.77°). FMath::GetReflectionVector.",
+   "godot": "CharacterBody3D.floor_max_angle, is_on_floor(), get_floor_normal(). Vector3.bounce()/reflect()."
+  },
+  "vr": "Walkable-slope rules matter for artificial locomotion and teleport targets: validate the teleport hit normal so players can't land on walls."
+ },
+ "quaternions": {
+  "symptoms": [
+   "rotation flips or spins the long way when interpolating",
+   "gimbal lock at ±90° pitch",
+   "accumulated rotations drift and skew"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "interactive",
+    "title": "Visualizing quaternions (interactive explorable)",
+    "by": "Ben Eater, Grant Sanderson (3Blue1Brown)",
+    "year": 2018,
+    "url": "https://eater.net/quaternions",
+    "why": "The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations."
+   },
+   {
+    "kind": "paper",
+    "title": "Animating Rotation with Quaternion Curves",
+    "by": "Ken Shoemake",
+    "year": 1985,
+    "venue": "SIGGRAPH 1985",
+    "doi": "10.1145/325165.325242",
+    "why": "Introduced quaternions to computer graphics and defined slerp."
+   },
+   {
+    "kind": "report",
+    "title": "Quaternions, Interpolation and Animation (DIKU-TR-98/5)",
+    "by": "Erik B. Dam, Martin Koch, Martin Lillholm",
+    "year": 1998,
+    "url": "https://web.mit.edu/2.998/www/QuaternionReport1.pdf",
+    "why": "Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'."
+   },
+   {
+    "kind": "article",
+    "title": "Understanding Slerp, Then Not Using It",
+    "by": "Jonathan Blow",
+    "year": 2004,
+    "url": "http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/",
+    "why": "When normalized lerp (nlerp) is the better, cheaper choice, which it often is in animation blending."
+   },
+   {
+    "book": "lengyel",
+    "where": "Ch. 4 Transforms — §4.6 Quaternions",
+    "why": "Derivations of conversion to/from matrices and Euler angles."
+   },
+   {
+    "book": "fged1",
+    "where": "§2.7 Quaternions",
+    "why": "Quaternions derived and used for rotation, with conversion to and from matrices."
+   }
+  ],
+  "engines": {
+   "unity": "Quaternion.Slerp/Lerp already take the short path. Quaternion.Angle, Quaternion.LookRotation. Avoid feeding back transform.eulerAngles each frame.",
+   "unreal": "FQuat (math) vs FRotator (Euler, editor-facing). FQuat::Slerp, FQuat::FindBetweenNormals. Combine with `A * B` (applies B first).",
+   "godot": "Quaternion.slerp(); Basis.get_rotation_quaternion(). Node3D.quaternion property."
+  },
+  "vr": "Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses in quaternion space and never round-trip through Euler angles: the head goes past ±90° pitch more often than you would expect."
+ }
+}

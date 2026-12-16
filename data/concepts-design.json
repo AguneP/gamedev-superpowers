@@ -1,0 +1,438 @@
+[
+ {
+  "slug": "flow-and-difficulty",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "65",
+  "name": "Flow and difficulty curves",
+  "tagline": "hard enough to need you, easy enough to win",
+  "text": "Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Because skill grows as they play, difficulty has to rise with it, usually in a sawtooth: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. Dynamic difficulty adjustment (DDA) watches how the player is doing (deaths, damage taken, retries) and nudges supply, enemy accuracy or spawn rate within narrow bounds. It works best when it is invisible and gentle; players who notice the game going easy on them often feel patronised. Explicit difficulty modes and optional challenges let players choose for themselves, which many prefer.",
+  "prompt": "Shape each level as a sawtooth curve (ramp for 60-120 s, peak, ~20 s recovery), keep a rolling skill estimate from the last 5-10 encounters (deaths, damage taken per minute, retries), let DDA move only a few hidden knobs (health-pickup rate, enemy accuracy, spawn delay) by at most ±15% from the designed value at checkpoints rather than mid-fight, log every adjustment, and always ship explicit difficulty modes alongside it.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with a skill curve: action, platformers, shooters, racing (rubber-banding). Use DDA for broad audiences and long campaigns; prefer fixed, published difficulty in competitive and mastery-focused games where fairness matters more than comfort."
+   ],
+   [
+    "Implementation example",
+    "```\nskill = lerp(skill, encounterScore(deaths, damageTaken, timeTaken), 0.2)   // rolling estimate\ntarget = designCurve(levelProgress)                                        // sawtooth, 0..1\nerror = target - skill\nif atCheckpoint():\n    knobs.pickupRate  = clamp(base.pickupRate  * (1 + 0.5 * -error), base*0.85, base*1.15)\n    knobs.enemyAccuracy = clamp(base.enemyAccuracy * (1 + 0.5 * error), base*0.85, base*1.15)\n    log(\"dda\", skill, target, knobs)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adjusting mid-fight so players see enemies suddenly miss. Large swings that let skilled players exploit the system by playing badly on purpose. A flat curve with no recovery after peaks. Tuning only with the dev team, who are far more skilled than new players. DDA in a game whose community compares scores or times."
+   ]
+  ],
+  "related": [
+   [
+    "reward-schedules",
+    "Reward schedules"
+   ],
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ],
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ]
+  ],
+  "brain": {
+   "fact": "In an fMRI study, arithmetic difficulty was adjusted continuously to each person's skill. Compared with boredom and overload, that flow condition raised activity in the left inferior frontal gyrus and putamen and lowered it in the medial prefrontal cortex and amygdala, consistent with high focus, less self-reflection and less worry.",
+   "source": {
+    "kind": "paper",
+    "title": "Neural correlates of experimentally induced flow experiences",
+    "by": "Martin Ulrich, Johannes Keller, Klaus Hoenig, Christiane Waller, Georg Grön",
+    "year": 2014,
+    "venue": "NeuroImage 86",
+    "doi": "10.1016/j.neuroimage.2013.08.019",
+    "why": "fMRI study comparing flow with boredom and overload; difficulty was adjusted continuously to each subject's skill."
+   },
+   "caveat": "Flow neuroimaging relies on small samples (27 here) and lab tasks; it supports the challenge-skill balance idea but does not give game-specific numbers."
+  }
+ },
+ {
+  "slug": "reward-schedules",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "66",
+  "name": "Reward schedules and drops",
+  "tagline": "when rewards arrive shapes how people play",
+  "text": "A reward schedule is the rule that decides when a player gets something: every time, every Nth time, or at random. Fixed schedules are predictable; players pause after each reward and push hard just before the next. Variable schedules, where each attempt has some chance, produce steady, persistent play, which is why random loot is so compelling. Pure randomness also produces long dry streaks that feel unfair, so most games add a pity timer (bad-luck protection): the chance rises with every miss and resets on a hit, or a guaranteed drop arrives after N tries. Variable rewards bought with real money (loot boxes) behave like gambling for some players and are regulated in several countries. Use the same tools to make play feel generous, not to extract spending.",
+  "prompt": "Give each drop table a base chance p and a pity rule: after each miss add p·0.5 to the chance (capped at 1) and guarantee the drop after ceil(2.5/p) misses, reset on a hit; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.",
+  "sections": [
+   [
+    "When to use it",
+    "Loot, crafting materials, rare enemy spawns, critical hits, daily rewards and any repeated action with a chance of success. Prefer fixed, visible progress (XP bars, shard counters) for things players must get to finish the game."
+   ],
+   [
+    "Implementation example",
+    "```\nmissCount = save.get(tableId, 0)\nchance = min(1, p + missCount * p * 0.5)\nif missCount >= ceil(2.5 / p) or rng(playerId, tableId).next() < chance:\n    grantDrop(); save.set(tableId, 0)\nelse:\n    save.set(tableId, missCount + 1)\nui.showPity(missCount, ceil(2.5 / p))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Pure random drops for a required item, so some players grind ten times longer than others. Rerollable RNG (save-scum) that makes the system a reload loop. Hidden odds. Stacking many low-probability gates in a row. Making the reward itself tiny so the schedule does all the work."
+   ]
+  ],
+  "related": [
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty curves"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "feedback-latency",
+    "Feedback latency"
+   ]
+  ],
+  "brain": {
+   "fact": "Midbrain dopamine neurons fire to an unexpected reward. Once a cue predicts the reward, they fire to the cue instead, and they dip below baseline when a predicted reward fails to arrive. Uncertain rewards therefore keep producing prediction errors where fully predictable ones stop doing so.",
+   "source": {
+    "kind": "paper",
+    "title": "A neural substrate of prediction and reward",
+    "by": "Wolfram Schultz, Peter Dayan, P. Read Montague",
+    "year": 1997,
+    "venue": "Science 275(5306)",
+    "doi": "10.1126/science.275.5306.1593",
+    "why": "Dopamine neurons fire to unexpected rewards, shift to the cue once a reward is predicted, and dip when a predicted reward is missing."
+   },
+   "caveat": "Dopamine signals prediction error and 'wanting' (incentive salience), not pleasure itself (Berridge & Robinson 1998). Popular 'dopamine hit' claims about games oversimplify it."
+  }
+ },
+ {
+  "slug": "telegraphing",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "67",
+  "name": "Telegraphing attacks",
+  "tagline": "show it coming, then make it hurt",
+  "text": "A telegraph is the warning before an attack: a wind-up pose, a glow, a sound, a ground marker. It makes damage feel fair, because a hit the player could have avoided is a lesson, while one they could not see is a cheat. Reacting takes time: a quarter of a second just to respond to a simple light, more when the player must choose which way to dodge. So the gap between the first clear warning and the damage frame has to be longer than that, and longer still for new players, crowds of enemies or attacks from off-screen. Strong telegraphs differ from everything else in one basic feature (color, a sudden pause, a distinct sound) so they stand out without searching. Difficulty can then come from shorter windows, feints and overlapping attacks, not from hidden information.",
+  "prompt": "Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.",
+  "sections": [
+   [
+    "When to use it",
+    "Melee and ranged enemy attacks, boss patterns, environmental hazards (falling rocks, lasers), and any player-avoidable damage. Less needed for chip damage the player cannot avoid by design."
+   ],
+   [
+    "Implementation example",
+    "```\nattack.phase = ANTICIPATE; attack.timer = attack.windup * difficulty.windupScale\nplayPose(attack.keyPose); flash(attack.color); playSfx(attack.tellSound)\n// every frame\nattack.timer -= dt\nif attack.phase == ANTICIPATE and attack.timer <= 0:\n    attack.phase = ACTIVE; enableHitbox(attack.hitbox, attack.activeTime)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Wind-ups shorter than reaction time (under ~250 ms) for avoidable attacks. Tells that are the same color or sound as normal idle animation. Several enemies attacking at once with no attack-token limit. Telegraph and hitbox out of sync after animation retiming. Off-screen attacks with no audio cue."
+   ]
+  ],
+  "related": [
+   [
+    "hit-stop",
+    "Hit-stop"
+   ],
+   [
+    "invincibility-frames",
+    "Invincibility frames"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "easing",
+    "Easing"
+   ]
+  ],
+  "brain": {
+   "fact": "Even the simplest visual reaction (press a button when a light appears) averages about 213 ms in healthy adults once hardware delay is removed, and it slows with age. Choosing between dodge directions adds more time. A tell shorter than about 250 ms is therefore close to unreactable for most people.",
+   "source": {
+    "kind": "paper",
+    "title": "Factors influencing the latency of simple reaction time",
+    "by": "David L. Woods, John M. Wyma, E. William Yund, Timothy J. Herron, Bruce Reed",
+    "year": 2015,
+    "venue": "Frontiers in Human Neuroscience 9",
+    "doi": "10.3389/fnhum.2015.00131",
+    "why": "Calibrated reaction-time test on 1,469 adults: mean visual simple RT of 213 ms after correcting for hardware delay, slower with age."
+   }
+  }
+ },
+ {
+  "slug": "fitts-law",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "68",
+  "name": "Fitts's law and aim assist",
+  "tagline": "big, close targets are fast; small, far ones are slow",
+  "text": "Fitts's law says the time to hit a target grows with the distance to it and shrinks with its size: movement time = a + b · log2(distance / width + 1). Doubling a button's size or halving its distance saves the same time. In menus this means important buttons should be large and near where the cursor or thumb already is, and screen edges and corners count as huge targets for a mouse because the pointer stops there. In aiming, the same law explains why small, distant enemies on a gamepad are so hard. Aim assist effectively makes targets bigger (bullet magnetism, larger hitboxes) or the cursor slower near them (friction, stickiness), and good assist does this without the player noticing.",
+  "prompt": "Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.",
+  "sections": [
+   [
+    "When to use it",
+    "Menus, HUD buttons, inventory grids, radial menus, touch controls, cursor-based UI on controllers, and aiming with sticks or motion controls. Also useful for estimating how hard a target is to hit when balancing."
+   ],
+   [
+    "Implementation example",
+    "```\nID = log2(distance / width + 1)            // index of difficulty, bits\npredictedTime = a + b * ID                  // fit a, b from playtest data\n// aim friction on gamepad\nif angleTo(target) < target.angularRadius * 1.5:\n    lookSensitivity = baseSensitivity * 0.5\nelse:\n    lookSensitivity = baseSensitivity\n```"
+   ],
+   [
+    "Common mistakes",
+    "Tiny close buttons next to big destructive ones. Making the target bigger visually but not its hit area. Aim assist that snaps to targets behind the one the player meant. Same assist strength for mouse and gamepad. Measuring difficulty by pixel size without accounting for screen distance or FOV."
+   ]
+  ],
+  "related": [
+   [
+    "hicks-law-choice",
+    "Hick's law and choice"
+   ],
+   [
+    "camera-deadzone",
+    "Camera deadzone"
+   ],
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ]
+  ],
+  "brain": {
+   "fact": "Motor commands carry noise that grows with the size of the command, so fast, large movements land less precisely. Planning movements to minimize end-point variance predicts both the smooth bell-shaped velocity of reaches and Fitts's speed-accuracy trade-off.",
+   "source": {
+    "kind": "paper",
+    "title": "Signal-dependent noise determines motor planning",
+    "by": "Christopher M. Harris, Daniel M. Wolpert",
+    "year": 1998,
+    "venue": "Nature 394",
+    "doi": "10.1038/29528",
+    "why": "Motor noise grows with the size of the command, which predicts smooth velocity profiles and Fitts' speed-accuracy trade-off."
+   }
+  }
+ },
+ {
+  "slug": "hicks-law-choice",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "69",
+  "name": "Hick's law and choices",
+  "tagline": "every extra option costs decision time",
+  "text": "Hick's law says the time to choose grows with the logarithm of the number of equally likely options. Going from 2 to 4 choices costs as much extra time as going from 4 to 8. Frequent choices are faster than rare ones, so ordering by frequency helps too. People also hold only a few items in working memory, so long flat lists force them to scan back and forth. Progressive disclosure keeps the first screen small, showing the common actions and moving the rest one level down. In play, the same idea limits how many abilities a new player meets at once and why radial menus with 4-8 slots work under pressure. The law applies to choosing among known options; searching an unfamiliar list is slower and grows linearly with its length.",
+  "prompt": "Keep time-pressured choices (combat wheels, quick menus) to 4-8 options in stable positions, order other menus by frequency of use with the default focused, group long lists into chunks of 3-5 under clear headings, and move rarely used settings behind an 'Advanced' level; introduce new abilities one at a time and measure time-to-first-action in playtests.",
+  "sections": [
+   [
+    "When to use it",
+    "Main menus, settings, dialogue choices, ability wheels, crafting screens, shop lists and onboarding. Less relevant to expert players with memorised layouts who no longer choose so much as recall positions."
+   ],
+   [
+    "Implementation example",
+    "```\n// Hick-Hyman: T = a + b * H, with H the information in bits\nH = -sum(p_i * log2(p_i) for each option i)        // equal p: H = log2(n)\nsortedOptions = sortByUsageFrequency(options)\nvisible = sortedOptions.take(6); more = sortedOptions.skip(6)\nshowMenu(visible, defaultFocus = visible[0], submenu(\"More\", more))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Showing every option on the first screen. Reordering menus dynamically so positions are never learned. Grouping by internal code structure instead of player goals. Ten abilities unlocked in the tutorial. Choice timers shorter than the decision itself."
+   ]
+  ],
+  "related": [
+   [
+    "fitts-law",
+    "Fitts's law and aim assist"
+   ],
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ],
+   [
+    "state-machine",
+    "State machine"
+   ]
+  ],
+  "brain": {
+   "fact": "Working memory holds about 3-5 meaningful chunks at once, not the 7±2 of popular lore. A list longer than that cannot be compared in the head and has to be rescanned, which is why chunking options into small labeled groups speeds choice.",
+   "source": {
+    "kind": "paper",
+    "title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
+    "by": "Nelson Cowan",
+    "year": 2001,
+    "venue": "Behavioral and Brain Sciences 24(1)",
+    "doi": "10.1017/S0140525X01003922",
+    "why": "Working memory holds about 3-5 chunks, not 7±2."
+   }
+  }
+ },
+ {
+  "slug": "teaching-through-level-design",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "70",
+  "name": "Teaching through level design",
+  "tagline": "introduce, practise, twist, test",
+  "text": "Players learn mechanics better by doing than by reading. A common structure is the four-step stage that Koichi Hayashida described for Super Mario 3D Land: introduce a mechanic safely, develop it with a little more pressure, twist it by combining it with something else or changing context, then conclude with a final test. The safe introduction lets the player discover the rule themselves; the twist checks they understood it rather than memorised one layout. Spreading a mechanic across several levels, with gaps between, makes it stick far better than one long tutorial. When something is not learned, change the level so the lesson is visible, rather than adding more text.",
+  "prompt": "Build each mechanic's first appearance as introduce (no fail state, ~30 s), develop (2-3 uses with mild risk), twist (combine with one earlier mechanic or change the context), conclude (a short test with a checkpoint just before); bring it back in later levels at increasing gaps, keep any text prompt to a single verb + button shown only after the player hesitates for ~5 s, and track first-attempt success per step in playtests.",
+  "sections": [
+   [
+    "When to use it",
+    "Any mechanic the player must master: movement abilities, enemy types, puzzles, tools. Also onboarding a new control scheme. Less useful for narrative-only or sandbox games, where players set their own goals."
+   ],
+   [
+    "Implementation example",
+    "```\nsegment[0] = introduce(mechanic, failState=false)\nsegment[1] = develop(mechanic, risk=low, uses=3)\nsegment[2] = twist(mechanic, combineWith=previousMechanic)\nsegment[3] = conclude(mechanic, checkpointBefore=true)\nif player.idleAt(segment[0]) > 5s: showPrompt(mechanic.verb, mechanic.button)\nanalytics.log(\"firstTrySuccess\", mechanic.id, segmentIndex, success)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Teaching everything in a front-loaded tutorial and never revisiting it. Introducing a mechanic where failure is lethal. Twists that rely on a rule the player was never shown. Text boxes that interrupt play to explain what the level already shows. Testing only with people who already know the game."
+   ]
+  ],
+  "related": [
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty curves"
+   ],
+   [
+    "hicks-law-choice",
+    "Hick's law and choices"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "coyote-time",
+    "Coyote time"
+   ]
+  ],
+  "brain": {
+   "fact": "Retrieval beats re-exposure. Students who recalled a text from memory retained much more after 2 days and 1 week than students who re-read it the same number of times, even though re-reading felt more effective. Using a mechanic again after a gap is the game version of that test.",
+   "source": {
+    "kind": "paper",
+    "title": "Test-Enhanced Learning",
+    "by": "Henry L. Roediger III, Jeffrey D. Karpicke",
+    "year": 2006,
+    "venue": "Psychological Science 17(3)",
+    "doi": "10.1111/j.1467-9280.2006.01693.x",
+    "why": "Retrieval practice beat restudying on tests 2 days and 1 week later, even though restudying felt more effective."
+   }
+  }
+ },
+ {
+  "slug": "risk-reward",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "71",
+  "name": "Risk and reward",
+  "tagline": "the bigger the gamble, the better it should pay",
+  "text": "Good decisions in games trade safety for payoff: stay back and play safe, or push in for a bigger reward. For that choice to matter, the riskier option has to pay noticeably more, because people weigh losses about twice as heavily as equal gains. A risk that is only fairly paid looks like a bad deal. Push-your-luck mechanics (bank now or keep going) and near misses (losing by a hair) keep players engaged because almost winning feels like progress. The same effects drive gambling, so a fair design shows the odds, lets players bank progress, and does not fake near misses.",
+  "prompt": "Make the risky option's expected value at least ~1.5-2× the safe option's to overcome loss aversion, show the stake and the payoff explicitly before commitment, let players bank partial progress (checkpoints, cash-out), compute near misses from real outcomes only (never inflate their frequency), and log how often each option is chosen to check both are viable.",
+  "sections": [
+   [
+    "When to use it",
+    "Combat (aggressive play for bonuses), roguelike room choices, wagering mechanics, extraction shooters, optional challenges, and any decision where safety competes with reward."
+   ],
+   [
+    "Implementation example",
+    "```\nsafe  = Option(reward = 100, chanceOfLoss = 0.0)\nrisky = Option(reward = 300, chanceOfLoss = 0.3, lossAmount = 100)\nassert risky.expectedValue >= 1.5 * safe.expectedValue     // 180 vs 100\nui.show(risky.reward, risky.chanceOfLoss, bankOption = true)\noutcome = rng.roll(risky)                                   // near miss shown only if it really happened\nanalytics.log(\"choice\", optionPicked, outcome)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Risky options that pay only slightly more, so nobody takes them. Losses that wipe out hours of progress with no banking. Hidden odds. Engineered near misses (displaying a near-win that the roll did not produce). Rewards so big for risk that safe play is pointless."
+   ]
+  ],
+  "related": [
+   [
+    "reward-schedules",
+    "Reward schedules and drops"
+   ],
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty curves"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ]
+  ],
+  "brain": {
+   "fact": "In a slot-machine task, near-misses were rated less pleasant than full misses yet increased the wish to keep playing. They activated the striatum and insula, the same regions that responded to real wins, but only when players controlled the gamble.",
+   "source": {
+    "kind": "paper",
+    "title": "Gambling near-misses enhance motivation to gamble and recruit win-related brain circuitry",
+    "by": "Luke Clark, Andrew J. Lawrence, Frances Astley-Jones, Nicola Gray",
+    "year": 2009,
+    "venue": "Neuron 61(3)",
+    "doi": "10.1016/j.neuron.2008.12.031",
+    "why": "Near-misses felt worse than full misses yet increased the wish to play, and activated win-related striatum and insula."
+   },
+   "caveat": "The size and generality of loss aversion is debated (Gal & Rucker 2018), so playtest the actual choice rates rather than relying on a fixed 2:1 rule."
+  }
+ },
+ {
+  "slug": "feedback-latency",
+  "category_id": "design",
+  "category": "Game design",
+  "num": "72",
+  "name": "Feedback latency",
+  "tagline": "under 100 ms it feels like you did it",
+  "text": "When a press is followed by a response within about a tenth of a second, people feel they caused it directly; longer gaps feel like the game reacting, and beyond about a second their attention drifts. In fast games, every stage adds delay: input polling, the game update, rendering, the display and the monitor itself. A game can feel sluggish at a high frame rate if the pipeline is deep. Give an immediate local response to every input (a sound, a flash, an animation starting) even when the real result is decided later, for example by a server. Measure end-to-end latency with a high-speed camera or a latency tester rather than guessing.",
+  "prompt": "Budget input-to-photon latency below ~50 ms for action games and ~100 ms for everything else (≤20 ms motion-to-photon in VR), poll input as late as possible in the frame, cap the render queue to one frame in flight, start a local audio/visual response on the same frame as the input even when the authoritative result comes later, and measure the full chain with a 240 fps camera or a hardware latency tester at every milestone.",
+  "sections": [
+   [
+    "When to use it",
+    "Every interactive game, most critically in rhythm, fighting, shooting and VR. Also for UI: menus that respond within 100 ms feel instant; loading actions longer than ~1 s need a progress indicator."
+   ],
+   [
+    "Implementation example",
+    "```\n// frame N\ninput = pollInputLate()                    // as close to simulation as possible\nif input.pressed(FIRE):\n    playLocalSfx(\"fire\"); startMuzzleFlash()        // same-frame feedback\n    sendToServer(FireCommand(time = now))           // authoritative result later\nsimulate(dt); render()\ngpu.limitFramesInFlight(1)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Waiting for the server before showing any response. Triple buffering and long render queues in a fast game. Measuring only frame time, not end-to-end latency. Playing hit sounds only when damage is confirmed. Testing on a low-latency dev monitor when players use TVs with 50+ ms of processing."
+   ]
+  ],
+  "related": [
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "hit-stop",
+    "Hit-stop"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ],
+   [
+    "network-interpolation",
+    "Network interpolation"
+   ]
+  ],
+  "brain": {
+   "fact": "People perceive a voluntary action and its sensory effect as closer together in time than they really are (intentional binding), but only when the action is their own. Fast, reliable feedback strengthens that bond between press and result.",
+   "source": {
+    "kind": "paper",
+    "title": "Voluntary action and conscious awareness",
+    "by": "Patrick Haggard, Sam Clark, Jeri Kalogeras",
+    "year": 2002,
+    "venue": "Nature Neuroscience 5(4)",
+    "doi": "10.1038/nn827",
+    "why": "Intentional binding: a voluntary action and its effect are perceived as closer together in time than they really are."
+   },
+   "caveat": "How large a delay still binds depends on the task and the person; the common '100 ms' rule comes from Card, Moran & Newell's perceptual cycle (50-200 ms), not from a single sharp threshold."
+  }
+ }
+]

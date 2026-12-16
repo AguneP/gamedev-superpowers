@@ -1,0 +1,42 @@
+# Soft references and async loading
+
+A hard reference makes an asset load whenever the thing referencing it loads, so one blueprint or prefab can quietly pull hundreds of megabytes into memory and into the load screen. A soft reference stores only the asset's path; the game loads it on request, usually asynchronously on a background thread, and gets a callback when it is ready. Good loading design decides what must be resident, what is preloaded ahead of need, and what is loaded on demand, and keeps a handle so the asset stays loaded only as long as it is used. Synchronous loads during gameplay are a common source of hitches.
+
+## Implementation
+
+Reference big or optional assets (meshes, textures, sounds, ability VFX, other levels) with soft references or addressable keys, never hard ones from always-loaded objects. Request them asynchronously ahead of need (on entering a trigger, on menu hover, when an enemy type is about to spawn), show a placeholder or delay the feature until the handle completes, and release handles when done. Audit the dependency chain of your core classes with the engine's size map or reference viewer.
+
+- **Unity:** Addressables (LoadAssetAsync / Release, reference-counted) or AssetReference fields; Resources.LoadAsync for small projects; SceneManager.LoadSceneAsync for scenes.
+- **Unreal:** TSoftObjectPtr / TSoftClassPtr plus UAssetManager::LoadPrimaryAsset or FStreamableManager::RequestAsyncLoad; keep the returned FStreamableHandle alive while in use; Asset Bundles, and the Size Map / Reference Viewer to audit hard references.
+- **Godot:** ResourceLoader.load_threaded_request() then load_threaded_get_status() / load_threaded_get(); export a path string instead of a preload() when the resource is optional.
+
+## Symptoms
+
+- opening one menu or spawning one item freezes the game for a moment
+- memory use is far higher than what is on screen
+- the load screen gets longer every time content is added
+- an asset pops in late or appears untextured after being requested
+- deleting an unused asset breaks references in unrelated levels
+
+## Mistakes to avoid
+
+Hard references from the player or game mode that pull most of the game into memory. Loading synchronously on demand (LoadObject / Resources.Load) in gameplay, which hitches. Requesting the asset at the moment it is needed instead of ahead. Never releasing handles, so memory only grows. Not testing on the slowest storage you ship on.
+
+## In VR
+
+Never load synchronously during gameplay in VR: the freeze becomes a frozen or reprojected view. Preload during fades or loading screens and keep a head-locked loading indicator responsive while background loads run.
+
+## Shipped games
+
+- **Cassette Beasts**: Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds. [Godot Showcase — Cassette Beasts](https://godotengine.org/article/godot-showcase-cassette-beasts/)
+- **Subnautica**: Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region. [Five platforms, 6M+ copies: Creating the undersea world of Subnautica](https://create.unity.com/subnautica-case-study)
+
+## Sources
+
+- [Asset Manager for Data Assets & Async Loading](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) (Tom Looman, 2020). Practical guide to Primary Data Assets, soft references, async loading in C++ and Blueprint, Asset Bundles (load only the UI part of an item) and preloading. Updated 2026.
+- [Asynchronous Asset Loading in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine) (Epic Games, 2026). Soft object pointers, FStreamableManager and the async load API.
+- [Addressables package](https://docs.unity3d.com/Packages/com.unity.addressables@2.3/manual/index.html) (Unity, 2026). Unity's address-based async loading with reference counting and remote content.
+- [Background loading](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) (Godot Engine, 2026). ResourceLoader.load_threaded_request and polling for completion.
+- [Asset Dependency Chains: The Hidden Danger](https://www.youtube.com/watch?v=4-oRyDLfo7M) (Mark Craig, 2022). How hard references chain together until loading one asset loads half the game, and how to find and break those chains.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/async-asset-loading

@@ -1,0 +1,15 @@
+---
+import Button from '../components/Button.astro';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+
+<Base title="Page not found | GameDev Superpowers" description="This page does not exist.">
+  <section class="container section">
+    <div class="section-head">
+      <h2>This page fell through the floor</h2>
+      <p class="lead">The address does not match any page here.</p>
+    </div>
+    <Button href={url()}>Back to the homepage</Button>
+  </section>
+</Base>

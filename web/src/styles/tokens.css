@@ -1,0 +1,43 @@
+@import '../../public/handbook/styles/tokens.css';
+
+/* Components */
+:root {
+  --switch-width: 2rem;
+  --switch-height: 1.125rem;
+  --switch-gap: 3px;
+  --playground-sidebar: 20rem;
+  --playground-lane-height: 10.5rem;
+  --playground-bar-height: 2.25rem;
+  --trail-marker: 0.5625rem;
+  --reel-card: 19rem;
+  --reel-edge: 6rem;
+  --cartridge-height: 5rem;
+  --cartridge-lift: -0.375rem;
+  --cartridge-shape: polygon(0 0, 100% 0, 100% 88%, 92% 88%, 92% 100%, 8% 100%, 8% 88%, 0 88%);
+  --results-height: 21rem;
+  --stage-scene-height: 8.5rem;
+  --camp-height: 25rem;
+
+  --scene-dawn: linear-gradient(#10172a, #1b2f4c, #356474, #b9826b);
+  --scene-camp: linear-gradient(#0a1626, #10243a, #1a3a50);
+  --scene-sky-top: #103c4c;
+  --scene-sky-high: #236068;
+  --scene-sky-low: #7fae8b;
+  --scene-sky-horizon: #f3d99b;
+  --scene-sun: #fff3cf;
+  --scene-ridge-far: #5f9587;
+  --scene-ridge-near: #2f6a6b;
+  --scene-tree: #17464f;
+  --scene-tree-shade: #103842;
+  --scene-grass: #b9cf6d;
+  --scene-grass-shade: #6f9a4f;
+  --scene-rock: #5b4238;
+  --scene-rock-light: #765646;
+  --scene-rock-shade: #3c2a29;
+  --scene-hero-light: #f8f6ea;
+  --scene-hero-shade: #c9cdbf;
+  --scene-hero-visor: #1b2226;
+  --scene-hero-accent: #ff7a3d;
+  --scene-hero-accent-shade: #c9501f;
+  --scene-dust: #f3e6bd;
+}

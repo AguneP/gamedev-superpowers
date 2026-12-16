@@ -1,0 +1,34 @@
+# Delta time
+
+Add 3 pixels every frame and the character runs at 180 pixels a second on a 60 Hz screen and 360 on a 120 Hz one. Delta time is how long the last frame took. Multiply speed by it and the distance per second stays the same on any machine. Smoothing has the same trap in disguise: moving 10% of the way to a target each frame also goes faster with more frames. Switch the demo to smoothing to see it.
+
+## Implementation
+
+Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.
+
+- **Unity:** Time.deltaTime in Update (and it returns fixedDeltaTime inside FixedUpdate). Time.maximumDeltaTime clamps big frames. Time.unscaledDeltaTime ignores timeScale.
+- **Unreal:** DeltaSeconds in Tick. FMath::FInterpTo/VInterpTo take dt but are not exactly frame-rate independent at low frame rates; for exact smoothing use the exp form.
+- **Godot:** `delta` in _process / _physics_process. Use `lerp(a, b, 1.0 - exp(-k * delta))`.
+
+## Symptoms
+
+- game runs faster on faster machines
+- smoothing/follow speed changes with frame rate
+- objects teleport after a hitch
+
+## Mistakes to avoid
+
+Multiplying twice, once when computing the velocity and again when moving, so the character gets slower as the frame rate goes up. Multiplying mouse movement by dt; the mouse already reports how far it moved. Using the game's dt for a pause menu that runs while game time is stopped. Testing on a single monitor. Cap the game at 30 fps for a minute and these mistakes show up.
+
+## In VR
+
+Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/120, Valve Index up to 144, PSVR2 90/120), and runtimes can drop to half rate with reprojection when frames are missed. Code that assumed 60 fps breaks in a VR port: tie every per-frame constant to delta time and test at the lowest and highest rate you ship.
+
+## Sources
+
+- [Lerp smoothing is broken](https://www.youtube.com/watch?v=LSNQuFEDOyQ) (Freya Holmér, 2024). Shows why `lerp(a, b, k)` per frame depends on frame rate and derives the exact fix: `lerp(a, b, 1 - exp(-decay * dt))`.
+- [Improved Lerp Smoothing](https://www.gamedeveloper.com/programming/improved-lerp-smoothing-) (Scott Lembcke (Howling Moon Software), 2018). Written version of the same derivation, with the 'fraction remaining after one second' parameterisation designers like.
+- [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/) (Glenn Fiedler, 2004). Explains why variable dt is fine for rendering and simple motion but not for physics, and leads into the fixed timestep.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapter 'The Game Loop and Real-Time Simulation' (measuring and clamping time)). How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/delta-time

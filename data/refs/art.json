@@ -1,0 +1,292 @@
+{
+ "silhouette-readability": {
+  "symptoms": [
+   "Character pose is hard to read",
+   "Arms disappear against the body"
+  ],
+  "engines": {
+   "unity": "Preview a solid SpriteRenderer silhouette with an unlit replacement material.",
+   "unreal": "Use an unlit constant-color material in a test level.",
+   "godot": "Use a CanvasItem shader that preserves alpha and replaces RGB."
+  },
+  "vr": "Check the pose from both eyes at typical encounter distance.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Dota 2 Workshop — Character Art Guide",
+    "by": "Valve",
+    "year": "",
+    "venue": "Steam Support",
+    "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+    "where": "Silhouette",
+    "why": "See how large shapes distinguish characters at game scale.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Illustrative rendering in Team Fortress 2",
+    "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+    "year": 2007,
+    "venue": "NPAR / SIGGRAPH 2007",
+    "doi": "10.1145/1281500.1281666",
+    "where": "Section 2, Art direction & silhouette readability",
+    "why": "How Valve designed every class silhouette to read instantly across the map before color or detail."
+   },
+   {
+    "book": "illusion",
+    "where": "Chapter 3, Staging",
+    "why": "Disney's classic rule of staging actions in clear silhouette so the eye reads intent in a fraction of a second."
+   },
+   {
+    "book": "animatorskit",
+    "where": "Poses & Silhouettes",
+    "why": "Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action."
+   }
+  ]
+ },
+ "value-grouping": {
+  "symptoms": [
+   "Exit blends into scenery",
+   "Players miss the objective"
+  ],
+  "engines": {
+   "unity": "Preview with saturation reduced in a temporary Volume.",
+   "unreal": "Set global saturation to zero in a preview Post Process Volume.",
+   "godot": "Desaturate a viewport capture with a luminance dot product."
+  },
+  "vr": "Check contrast after headset exposure and tone mapping.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Dota 2 Workshop — Character Art Guide",
+    "by": "Valve",
+    "year": "",
+    "venue": "Steam Support",
+    "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+    "where": "Value and contrast",
+    "why": "Compare large value groups and areas of emphasis.",
+    "first": true
+   },
+   {
+    "book": "colorandlight",
+    "where": "Chapter 2, Light and Form & Value Grouping",
+    "why": "James Gurney's classic demonstration that clear light/dark value masses carry readability before color."
+   },
+   {
+    "kind": "paper",
+    "title": "Illustrative rendering in Team Fortress 2",
+    "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+    "year": 2007,
+    "venue": "NPAR / SIGGRAPH 2007",
+    "doi": "10.1145/1281500.1281666",
+    "where": "Section 2, Value & luminance hierarchy",
+    "why": "Shows how keeping backgrounds in muted mid-values makes characters and objectives pop immediately."
+   },
+   {
+    "kind": "paper",
+    "title": "Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception",
+    "by": "Margaret Livingstone, David Hubel",
+    "year": 1988,
+    "venue": "Science 240(4853)",
+    "doi": "10.1126/science.3283936",
+    "where": "Magnocellular vs parvocellular pathways",
+    "why": "Explains why human vision reads depth, motion and figure-ground primarily from luminance contrast rather than hue."
+   }
+  ]
+ },
+ "pixel-scaling": {
+  "symptoms": [
+   "Pixel art shimmers",
+   "Sprite outlines have uneven widths"
+  ],
+  "engines": {
+   "unity": "Use a Pixel Perfect Camera and match the sprite pixels per unit.",
+   "unreal": "Render to a fixed-size target and present with nearest sampling at whole multiples.",
+   "godot": "Use viewport stretch mode and integer stretch scale mode."
+  },
+  "vr": "Check the final projected size. A tilted world-space panel cannot guarantee integer screen pixels.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Multiple resolutions",
+    "by": "Godot contributors",
+    "year": "",
+    "venue": "Godot manual",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html",
+    "where": "Integer scaling",
+    "why": "See examples of uneven pixel sizes and integer scaling.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "2D Pixel Perfect",
+    "by": "Unity Technologies",
+    "year": "",
+    "venue": "Unity manual",
+    "url": "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest",
+    "where": "Overview & Assets Pixels Per Unit",
+    "why": "Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer."
+   },
+   {
+    "book": "rtr4",
+    "where": "Chapter 6, Magnification & Point Sampling",
+    "why": "Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints."
+   }
+  ]
+ },
+ "parallax-layers": {
+  "symptoms": [
+   "Background looks flat",
+   "Scrolling backdrop jumps at the seam"
+  ],
+  "engines": {
+   "unity": "Update background offsets in LateUpdate after the camera moves.",
+   "unreal": "Move background planes from the camera displacement or offset UVs in a material.",
+   "godot": "Assign one Parallax2D per depth plane and set scroll_scale and repeat_size."
+  },
+  "vr": "For nearby scenery use real depth so both eyes and head movement agree.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "2D parallax",
+    "by": "Godot contributors",
+    "year": "",
+    "venue": "Godot manual",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html",
+    "where": "Scroll scale and repeat size",
+    "why": "Connect relative motion with seamless repetition.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Motion Parallax as an Independent Cue for Depth Perception",
+    "by": "Brian Rogers, Maureen Graham",
+    "year": 1979,
+    "venue": "Perception 8(2)",
+    "doi": "10.1068/p080125",
+    "where": "Experiments 1 & 2",
+    "why": "Classic vision study proving relative layer velocity alone generates a strong perception of 3D depth."
+   },
+   {
+    "book": "colorandlight",
+    "where": "Atmospheric Perspective",
+    "why": "Shows how combining slower motion with reduced contrast and cooler haze separates far parallax planes."
+   }
+  ]
+ },
+ "modular-kits": {
+  "symptoms": [
+   "Seams between wall pieces",
+   "Modular tiles overlap"
+  ],
+  "engines": {
+   "unity": "Use grid snapping and inspect imported mesh bounds in world units.",
+   "unreal": "Use translation snapping and check the imported pivot against the kit grid.",
+   "godot": "Enable 3D transform snapping and align MeshInstance3D origins to a shared corner."
+  },
+  "vr": "Walk up to joints and inspect gaps at eye level.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Architectural Modeling Guidelines",
+    "by": "Epic Games",
+    "year": "",
+    "venue": "UEFN documentation",
+    "url": "https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite",
+    "where": "Grid dimensions and pivots",
+    "why": "See how a production kit defines consistent building dimensions.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Skyrim's Modular Approach to Level Design",
+    "by": "Joel Burgess",
+    "year": 2013,
+    "venue": "GDC 2013 / Joel Burgess blog",
+    "url": "http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html",
+    "where": "Grid footprints, pivots & kit discipline",
+    "why": "Bethesda's classic GDC breakdown of building hundreds of dungeons from disciplined modular kits."
+   },
+   {
+    "book": "gea3",
+    "where": "Chapter 16, World Editor & Level Assembly",
+    "why": "Explains how engine world builders snap, instance and stream modular environment pieces."
+   }
+  ]
+ },
+ "beveled-edges": {
+  "symptoms": [
+   "Hard edges look razor sharp",
+   "Prop corners never catch highlights"
+  ],
+  "engines": {
+   "unity": "Import the beveled mesh and inspect highlights with a rotating light.",
+   "unreal": "Inspect the static mesh silhouette and compare each LOD under side lighting.",
+   "godot": "Compare imported meshes under a DirectionalLight3D with a low-roughness material."
+  },
+  "vr": "Inspect close handheld props at their intended physical size.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Bevel Modifier",
+    "by": "Blender Foundation",
+    "year": "",
+    "venue": "Blender manual",
+    "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html",
+    "where": "Width and segments",
+    "why": "Compare the size of the cut with the number of faces across it.",
+    "first": true
+   },
+   {
+    "book": "rtr4",
+    "where": "Chapter 9, Microfacet Specular Highlights & Normal Curvature",
+    "why": "Explains why curved bevels catch continuous specular highlights whereas mathematical 90° edges vanish between samples."
+   },
+   {
+    "kind": "docs",
+    "title": "Normals (Split & Weighted Normals)",
+    "by": "Blender Foundation",
+    "year": "",
+    "venue": "Blender manual",
+    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html",
+    "where": "Custom split & weighted normals",
+    "why": "Shows how a 1-segment bevel plus face-weighted normals gives clean rounded edges without baking a normal map."
+   }
+  ]
+ },
+ "flat-smooth-shading": {
+  "symptoms": [
+   "Round mesh looks faceted",
+   "Smooth shading still has angular outline"
+  ],
+  "engines": {
+   "unity": "Compare imported normals with recalculated normals in Model Import Settings.",
+   "unreal": "Inspect normal import settings and vertex normals in the Static Mesh Editor.",
+   "godot": "Compare imported flat and smooth normals on MeshInstance3D copies."
+  },
+  "vr": "Check the silhouette from several head positions.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Shading",
+    "by": "Blender Foundation",
+    "year": "",
+    "venue": "Blender manual",
+    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html",
+    "where": "Shade Smooth and Shade Flat",
+    "why": "See how normals affect shading while geometry stays fixed.",
+    "first": true
+   },
+   {
+    "book": "rtr4",
+    "where": "Chapter 5, Shading Basics (Gouraud & Phong Normal Interpolation)",
+    "why": "Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged."
+   },
+   {
+    "book": "fged2",
+    "where": "Chapter 7, Shading & Surface Normals",
+    "why": "Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries."
+   }
+  ]
+ }
+}

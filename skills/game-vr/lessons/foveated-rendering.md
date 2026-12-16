@@ -1,0 +1,39 @@
+# Foveated rendering
+
+The eye sees sharply only in a few degrees around the point it looks at, and the lenses blur the edges of a headset's view anyway. Foveated rendering shades the center at full rate and the periphery at a lower one, so the GPU spends its time where it shows. Fixed foveation assumes you look straight ahead and is available on almost every standalone headset. Eye-tracked foveation (PSVR2, Quest Pro, Apple Vision Pro, Varjo) moves the sharp region with the gaze and can lower the periphery much further. Done too aggressively, the edges shimmer and look blocky when you glance sideways.
+
+## Implementation
+
+Enable foveated rendering through the platform's API (variable rate shading, fragment density maps or the vendor's foveation levels), start at the medium level, use eye-tracked foveation where the headset has it, keep text and HUD out of the low-rate rings, and verify by capturing the shading-rate image and by glancing at the edges in the headset for shimmer.
+
+- **Unity:** URP: XRDisplaySubsystem.foveatedRenderingLevel (0–1) and foveatedRenderingFlags = GazeAllowed for eye tracking; Meta and PS5 XR providers map it to their hardware path.
+- **Unreal:** Variable Rate Shading (r.VRS.Enable) with the XR fixed/eye-tracked foveation image generator (xr.VRS.FoveationLevel, xr.VRS.GazeTrackedFoveation); MetaXR plugin exposes Quest foveation levels.
+- **Godot:** OpenXR: Foveation Level and Dynamic Foveation in the XR settings (Vulkan mobile renderer, fragment density map).
+
+## Symptoms
+
+- GPU-bound in VR even though the scene is simple
+- blocky or shimmering pixels at the edge of the headset view
+- standalone headset too hot or dropping frames on fill-rate heavy scenes
+
+## Mistakes to avoid
+
+Turning it to the highest level and never looking at the periphery in the headset. Putting thin high-contrast detail (text, wires) in the periphery, where it shimmers. Expecting gains in a CPU-bound or vertex-bound frame. Forgetting that post-processing passes at full resolution can erase the saving.
+
+## In VR
+
+Quest: fixed foveation everywhere, eye-tracked on Quest Pro. PSVR2: eye-tracked foveation is the main GPU saving and is expected for most titles. PC VR: VRS-based foveation on NVIDIA and AMD; eye-tracked on Varjo and Pimax with eye tracking.
+
+## Shipped games
+
+- **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
+
+## Sources
+
+- [Foveated 3D Graphics](https://doi.org/10.1145/2366145.2366183) (Brian Guenter, Mark Finch, Steven Drucker, Desney Tan, John Snyder, 2012). The first rendering system that lowered resolution outside the gaze point and measured how far users let it go.
+- [Towards Foveated Rendering for Gaze-Tracked Virtual Reality](https://doi.org/10.1145/2980179.2980246) (Anjul Patney et al. (NVIDIA), 2016). Why naive foveation shimmers, and contrast-preserving filtering that hides the lower peripheral rate.
+- [Foveated rendering](https://docs.unity3d.com/Manual/xr-foveated-rendering.html) (Unity, 2024). Unity's cross-platform foveation API (fixed and gaze-based) for URP on supported XR providers.
+- [Fixed Foveated Rendering (FFR)](https://developers.meta.com/horizon/documentation/unity/os-fixed-foveated-rendering/) (Meta, 2024). Levels, costs and where the low-rate rings sit on Quest.
+- [Variable Rate Shading: a scalpel in a world of sledgehammers](https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/) (Jacques van Rhyn (Microsoft), 2019). The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/foveated-rendering

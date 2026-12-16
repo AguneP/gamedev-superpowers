@@ -1,0 +1,132 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  tabs: string[];
+  autoplay?: boolean;
+}
+
+const { id, label, tabs, autoplay = false } = Astro.props;
+---
+
+<div class="tabs" role="tablist" aria-label={label} data-tabs data-autoplay={autoplay ? 'idle' : undefined}>
+  {tabs.map((tab, index) => (
+    <button
+      type="button"
+      role="tab"
+      id={`${id}-tab-${index}`}
+      aria-controls={`${id}-panel-${index}`}
+      aria-selected={index === 0 ? 'true' : 'false'}
+      tabindex={index === 0 ? 0 : -1}
+    >{tab}</button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((list) => {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')!)!);
+
+    const select = (index: number) =>
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].toggleAttribute('data-active', selected);
+      });
+
+    const choose = (index: number) => {
+      delete list.dataset.autoplay;
+      select(index);
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => choose(index));
+      tab.addEventListener('animationend', () => {
+        if (list.dataset.autoplay) select((index + 1) % tabs.length);
+      });
+    });
+
+    list.addEventListener('keydown', (event) => {
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const moves: Record<string, number> = {
+        ArrowRight: current + 1,
+        ArrowLeft: current - 1,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!(event.key in moves)) return;
+      event.preventDefault();
+      const next = (moves[event.key] + tabs.length) % tabs.length;
+      choose(next);
+      tabs[next].focus();
+    });
+
+    if (!list.dataset.autoplay) return;
+    const section = list.parentElement!;
+    let visible = false;
+    const sync = () => {
+      if (!list.dataset.autoplay) return;
+      const busy = section.matches(':hover') || section.contains(document.activeElement);
+      list.dataset.autoplay = visible && !busy ? 'running' : 'idle';
+    };
+    for (const type of ['pointerenter', 'pointerleave', 'focusin']) section.addEventListener(type, sync);
+    section.addEventListener('focusout', () => setTimeout(sync));
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.3 },
+    ).observe(section);
+  });
+</script>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: var(--space-5);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: var(--size-hairline) solid var(--color-line);
+  }
+
+  button {
+    position: relative;
+    min-height: var(--size-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    transition: color var(--duration-fast);
+  }
+
+  button:hover,
+  button[aria-selected='true'] {
+    color: var(--color-text);
+  }
+
+  button[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--size-focus);
+    background: var(--color-accent);
+    transform-origin: left;
+    animation: fill-across var(--duration-slow) var(--ease-out);
+  }
+
+  [data-autoplay] button[aria-selected='true']::after {
+    animation: fill-across var(--duration-tab) linear;
+  }
+
+  [data-autoplay='idle'] button[aria-selected='true']::after {
+    animation-play-state: paused;
+  }
+
+  button:focus-visible {
+    outline-offset: calc(-1 * var(--size-focus));
+  }
+</style>

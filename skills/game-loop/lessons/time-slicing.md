@@ -1,0 +1,41 @@
+# Time slicing
+
+Two hundred enemies each choose a target five times a second. If they all think on the same frame, that frame is slow and the next eleven have nothing to do. Split them into groups and let one group think per frame. The total work is the same and the spike is gone. In the demo both crowds make the same number of decisions, and only the bottom graph stays flat.
+
+## Implementation
+
+Give each agent a fixed group number and process one group per frame. Keep movement, animation and collision running every frame for everyone. Size the groups so the largest one fits the budget, then check that the longest wait for a turn is still acceptable. Let urgent events, such as being shot, skip the queue.
+
+- **Unity:** Bucket by `index % N == frame % N`; or async jobs (IJobParallelFor + Burst) for the heavy part. NavMeshAgent pathfinding is already spread by NavMesh.pathfindingIterationsPerFrame.
+- **Unreal:** PrimaryActorTick.TickInterval per tier, chosen by the Significance Manager (`stat significancemanager`, `ShowDebug SignificanceManager`). Animation Budget Allocator plugin caps skeletal animation cost with `a.Budget.BudgetMs`. AsyncLineTraceByChannel / AsyncSweepByChannel return results next frame. `DumpTicks` to find what is ticking.
+- **Godot:** Distribute work with `Engine.get_physics_frames() % N`; NavigationServer queries can run on threads.
+
+## Symptoms
+
+- spikes when many AI agents think on the same frame
+- pathfinding requests cause hitches
+- cost scales with agent count
+
+## Mistakes to avoid
+
+Giving agents dt when they only think every sixth frame; pass the time since their last turn. Starting every timer at zero, so all of them fire together again. Splitting one long job by count when its items have very different costs. Making groups so small that a guard needs half a second to notice the player.
+
+## In VR
+
+Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice everything that isn't tied to the player's hands or head; keep held-object physics every frame.
+
+## Shipped games
+
+- **Ghost of Tsushima**: Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity. [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/contactUs)
+
+## Sources
+
+- [AI for Games, 3rd ed.](https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972) (Ian Millington, 2019, Ch. 10 Execution Management (scheduling, anytime algorithms, level-of-detail AI)). The most complete treatment of AI budgets: frequency and phase scheduling, priority schedulers, interruptible algorithms.
+- [Programming Game AI by Example](https://www.oreilly.com/library/view/programming-game-ai/9781556220784/) (Mat Buckland, 2005, Chapter on path planning — time-sliced path planning). Concrete C++ for an A* search that runs a few cycles per frame and resumes.
+- [More AI in Less Processor Time: 'Egocentric' AI](https://www.gamedeveloper.com/programming/more-ai-in-less-processor-time-egocentric-ai) (James Marshall, 2000). Global per-frame AI budget with priority allocation across agents.
+- [Beyond Framerate: Taming Your Timeslice Through Asynchrony](https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice) (Ben Sunshine-Hill (Havok), 2017). Async task processing that guarantees an exact time limit for the AI step and uses idle cores.
+- [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) (Tom Looman, 2026). The sample's performance section shows several throttling tools in working C++: Significance Manager buckets, the Animation Budget Allocator (`a.Budget.BudgetMs`), deferred tasks for frame pacing, and `AsyncSweepByChannel` traces whose results arrive next frame.
+- [Unreal Engine 5 C++ Timers: SetTimer, FTimerHandle & Delegates Guide](https://tomlooman.com/unreal-engine-cpp-timers/) (Tom Looman, 2015). Its frame pacing section warns that moving heavy work onto a low-frequency timer gives periodic spikes, and recommends time slicing or async work instead. A useful counterpoint for this concept.
+- [Aggregating Ticks to Manage Scale in Sea of Thieves](https://www.youtube.com/watch?v=CBP5bpwkO54) (Jon Holmes (Rare), 2019). Not by Looman (linked from his timers article). Jon Holmes (Rare) on replacing thousands of individual actor/component ticks with batched manager updates.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/time-slicing

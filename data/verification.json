@@ -1,0 +1,4852 @@
+{
+ "https://www.realtimerendering.com/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.realtimerendering.com/",
+  "blocked": true
+ },
+ "https://shaderbits.com/blog/octahedral-impostors": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://shaderbits.com/blog/octahedral-impostors",
+  "blocked": false,
+  "page_title": "Post Page"
+ },
+ "https://developer.nvidia.com/content/depth-precision-visualized": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/content/depth-precision-visualized",
+  "blocked": false,
+  "page_title": "Depth Precision Visualized | NVIDIA Developer"
+ },
+ "10.1080/2151237X.2012.649987": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Tightening the Precision of Perspective Rendering",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "https://outerra.blogspot.com/2012/11/maximizing-depth-buffer-range-and.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://outerra.blogspot.com/2012/11/maximizing-depth-buffer-range-and.html",
+  "blocked": false,
+  "page_title": "Outerra: Maximizing Depth Buffer Range and Precision"
+ },
+ "10.1145/325165.325247": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "An image synthesizer",
+  "found_year": 1985,
+  "score": 1.0
+ },
+ "10.1145/964965.808602": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Shade trees",
+  "found_year": 1984,
+  "score": 1.0
+ },
+ "https://iquilezles.org/articles/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iquilezles.org/articles/",
+  "blocked": false,
+  "page_title": "Inigo Quilez :: computer graphics, maths, shaders, fractals, demoscene"
+ },
+ "https://docs.unity3d.com/Manual/class-BillboardRenderer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/lod/2d-images-lod/class-billboard-renderer",
+  "blocked": false,
+  "page_title": "Billboard Renderer component reference • 2D images for low level of detail (LOD) • 6000.7 • Unity Editor"
+ },
+ "https://web.mit.edu/2.998/www/QuaternionReport1.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.mit.edu/2.998/www/QuaternionReport1.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/SanderMertens/ecs-faq": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/SanderMertens/ecs-faq",
+  "blocked": false,
+  "page_title": "GitHub - SanderMertens/ecs-faq: Frequently asked questions about Entity Component Systems · GitHub"
+ },
+ "http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://number-none.com/product/Understanding%20Slerp%2C%20Then%20Not%20Using%20It/",
+  "blocked": false,
+  "page_title": "The Inner Product"
+ },
+ "https://foundationsofgameenginedev.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://foundationsofgameenginedev.com/",
+  "blocked": false,
+  "page_title": "Foundations of Game Engine Development"
+ },
+ "10.1145/360825.360839": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Illumination for computer generated pictures",
+  "found_year": 1975,
+  "score": 1.0
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/r_things.c at master · id-Software/DOOM · GitHub"
+ },
+ "https://bevy.org/learn/quick-start/getting-started/ecs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bevy.org/learn/quick-start/getting-started/ecs/",
+  "blocked": false,
+  "page_title": "ECS"
+ },
+ "10.1080/10867651.1999.10487501": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Weights for Computing Vertex Normals from Facet Normals",
+  "found_year": 1999,
+  "score": 1.0
+ },
+ "https://eater.net/quaternions": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://eater.net/quaternions",
+  "blocked": false,
+  "page_title": "Visualizing quaternions | Ben Eater"
+ },
+ "https://mathfor3dgameprogramming.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://mathfor3dgameprogramming.com/",
+  "blocked": false,
+  "page_title": "Mathematics for 3D Game Programming and Computer Graphics"
+ },
+ "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/325165.325242": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Animating rotation with quaternion curves",
+  "found_year": 1985,
+  "score": 1.0
+ },
+ "https://thebookofshaders.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://thebookofshaders.com/",
+  "blocked": false,
+  "page_title": "The Book of Shaders"
+ },
+ "https://www.youtube.com/watch?v=W3aieHjyNvw": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html",
+  "blocked": false,
+  "page_title": "Scene organization &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-archetypes.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-archetypes.html",
+  "blocked": false,
+  "page_title": "Archetypes concepts | Entities | 1.3.15"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Overview of Mass Entity in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://realtimecollisiondetection.net/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://realtimecollisiondetection.net/",
+  "blocked": false,
+  "page_title": "realtimecollisiondetection.net"
+ },
+ "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+  "blocked": false,
+  "page_title": "Using signals &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.youtube.com/watch?v=raQ3iHhE_Kk": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/Components.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/working-with-gameobjects/unity-components/components",
+  "blocked": false,
+  "page_title": "Introduction to components • Add components to GameObjects • 6000.0 • Unity Editor"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/multicast-delegates-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/multicast-delegates-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Multicast Delegates in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.gamedeveloper.com/programming/developing-your-own-replay-system": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+  "blocked": false,
+  "page_title": "Developing Your Own Replay System"
+ },
+ "10.1145/311534.311579": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Optimal depth buffer for low-cost graphics hardware",
+  "found_year": 1999,
+  "score": 1.0
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Components in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_undoredo.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_undoredo.html",
+  "blocked": false,
+  "page_title": "UndoRedo &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/",
+  "blocked": false,
+  "page_title": "Evolve Your Hierarchy &laquo;  Cowboy Programming"
+ },
+ "https://gameprogrammingpatterns.com/data-locality.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/data-locality.html",
+  "blocked": false,
+  "page_title": "Data Locality &middot; Optimization Patterns &middot; Game Programming Patterns"
+ },
+ "https://gameprogrammingpatterns.com/component.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/component.html",
+  "blocked": false,
+  "page_title": "Component &middot; Decoupling Patterns &middot; Game Programming Patterns"
+ },
+ "https://gameprogrammingpatterns.com/observer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/observer.html",
+  "blocked": false,
+  "page_title": "Observer &middot; Design Patterns Revisited &middot; Game Programming Patterns"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html",
+  "blocked": false,
+  "page_title": "Singletons (Autoload) &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://vcontainer.hadashikick.jp/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://vcontainer.hadashikick.jp/",
+  "blocked": false,
+  "page_title": "About | VContainer"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/unity-events.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/scripting/managing-update-order/unity-events",
+  "blocked": false,
+  "page_title": "Configure custom events in the Editor • Control when your code updates • 6000.0 • Unity Editor"
+ },
+ "https://gameprogrammingpatterns.com/event-queue.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/event-queue.html",
+  "blocked": false,
+  "page_title": "Event Queue &middot; Decoupling Patterns &middot; Game Programming Patterns"
+ },
+ "https://gameprogrammingpatterns.com/command.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/command.html",
+  "blocked": false,
+  "page_title": "Command &middot; Design Patterns Revisited &middot; Game Programming Patterns"
+ },
+ "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Overwatch' Gameplay Architecture and Netcode"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-subsystems-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-subsystems-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Programming Subsystems in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+  "blocked": false,
+  "page_title": "Idle and Physics Processing &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610",
+  "blocked": false,
+  "page_title": "Design Patterns: Elements of Reusable Object-Oriented Software | InformIT"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-ticking-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-ticking-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Actor Ticking in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://martinfowler.com/articles/injection.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://martinfowler.com/articles/injection.html",
+  "blocked": false,
+  "page_title": "Inversion of Control Containers and the Dependency Injection\n\tpattern"
+ },
+ "https://unity.com/blog/engine-platform/10000-update-calls": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unity.com/blog/engine-platform/10000-update-calls",
+  "blocked": false,
+  "page_title": "10000 Update() calls"
+ },
+ "https://lostgarden.com/2021/12/12/value-chains/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lostgarden.com/2021/12/12/value-chains/",
+  "blocked": false,
+  "page_title": "Value chains &#8211; A method for creating and balancing faucet-and-drain game economies &#8211; Lostgarden"
+ },
+ "https://gameprogrammingpatterns.com/service-locator.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/service-locator.html",
+  "blocked": false,
+  "page_title": "Service Locator &middot; Decoupling Patterns &middot; Game Programming Patterns"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html",
+  "blocked": false,
+  "page_title": "Resources &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gameprogrammingpatterns.com/singleton.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/singleton.html",
+  "blocked": false,
+  "page_title": "Singleton &middot; Design Patterns Revisited &middot; Game Programming Patterns"
+ },
+ "https://docs.unity3d.com/ScriptReference/Undo.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityeditor/undo",
+  "blocked": false,
+  "page_title": "Undo • UnityEditor • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html",
+  "blocked": false,
+  "page_title": "Unity - Manual: ScriptableObject"
+ },
+ "https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577",
+  "blocked": false,
+  "page_title": "Game Balance - 1st Edition - Ian Schreiber - Brenda Romero - Routledge"
+ },
+ "https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/",
+  "blocked": false,
+  "page_title": "Level 7: Advancement, Progression and Pacing | Game Balance Concepts"
+ },
+ "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+  "blocked": false,
+  "page_title": "Level 2: Numeric Relationships | Game Balance Concepts"
+ },
+ "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+  "blocked": false,
+  "page_title": "Level 3: Transitive Mechanics and Cost Curves | Game Balance Concepts"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Data Driven Gameplay Elements in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/",
+  "blocked": false,
+  "page_title": "Level 4: Probability and Randomness | Game Balance Concepts"
+ },
+ "https://gamebalanceconcepts.wordpress.com/2010/08/04/level-5-probability-and-randomness-gone-horribly-wrong/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamebalanceconcepts.wordpress.com/2010/08/04/level-5-probability-and-randomness-gone-horribly-wrong/",
+  "blocked": false,
+  "page_title": "Level 5: Probability and Randomness Gone Horribly Wrong | Game Balance Concepts"
+ },
+ "10.2139/ssrn.294828": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Virtual Worlds: A First-Hand Account of Market and Society on the Cyberian Frontier",
+  "found_year": 2002,
+  "score": 1.0
+ },
+ "10.1609/aiide.v7i3.12477": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Simulating Mechanics to Study Emergence in Games",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://bulbapedia.bulbagarden.net/wiki/Experience": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+  "blocked": false,
+  "page_title": "Experience - Bulbapedia, the community-driven Pokémon encyclopedia"
+ },
+ "10.1201/9781315156422": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Game Balance",
+  "found_year": 2021,
+  "score": 1.0
+ },
+ "https://gist.github.com/SiAce/0a5ffadc0b58023ece037de16eb91c99": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gist.github.com/SiAce/0a5ffadc0b58023ece037de16eb91c99",
+  "blocked": false,
+  "page_title": "Calculate Pseudo Random for Dota 2 · GitHub"
+ },
+ "https://gameprogrammingpatterns.com/game-loop.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/game-loop.html",
+  "blocked": false,
+  "page_title": "Game Loop &middot; Sequencing Patterns &middot; Game Programming Patterns"
+ },
+ "https://github.com/tranek/GASDocumentation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/tranek/GASDocumentation",
+  "blocked": false,
+  "page_title": "GitHub - tranek/GASDocumentation: My understanding of Unreal Engine 5&#39;s GameplayAbilitySystem plugin with a simple m"
+ },
+ "https://gameprogrammingpatterns.com/update-method.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/update-method.html",
+  "blocked": false,
+  "page_title": "Update Method &middot; Sequencing Patterns &middot; Game Programming Patterns"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html",
+  "blocked": false,
+  "page_title": "System groups | Entities | 1.3.15"
+ },
+ "https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/",
+  "blocked": false,
+  "page_title": "Level 8: Metrics and Statistics | Game Balance Concepts"
+ },
+ "https://maxroll.gg/d3/resources/damage-reduction-explained": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://maxroll.gg/d3/resources/damage-reduction-explained",
+  "blocked": false,
+  "page_title": "Diablo 3 Damage Reduction Explained - Maxroll.gg - Diablo 3 Guides"
+ },
+ "10.1109/32.92917": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A linear algorithm for generating random numbers with a given distribution",
+  "found_year": 1991,
+  "score": 1.0
+ },
+ "https://gameprogrammingpatterns.com/type-object.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/type-object.html",
+  "blocked": false,
+  "page_title": "Type Object &middot; Behavioral Patterns &middot; Game Programming Patterns"
+ },
+ "https://en.wikipedia.org/wiki/The_Illusion_of_Life": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
+  "blocked": true
+ },
+ "10.1371/journal.pone.0206767": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Gameplay Attributes and Attribute Sets for the Gameplay Ability System in Unreal Engine | Unreal Engine 5.9 Documentatio"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Gameplay Effects for the Gameplay Ability System in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Com"
+ },
+ "10.1145/2908812.2908913": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Demonstrating the Feasibility of Automatic Game Balancing",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "10.1609/aiide.v8i1.12513": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Evaluating Competitive Game Balance with Restricted Play",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html",
+  "blocked": false,
+  "page_title": "Multiple resolutions &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/scripting/managing-update-order/execution-order",
+  "blocked": false,
+  "page_title": "Event function execution order • Control when your code updates • 6000.0 • Unity Editor"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html",
+  "blocked": false,
+  "page_title": "2D Parallax &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+  "blocked": false,
+  "page_title": "Steam Support :: Dota 2 Workshop - Character Art Guide"
+ },
+ "10.1145/1281500.1281666": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Illustrative rendering in Team Fortress 2",
+  "found_year": 2007,
+  "score": 1.0
+ },
+ "https://www.keithschwarz.com/darts-dice-coins/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.keithschwarz.com/darts-dice-coins/",
+  "blocked": false,
+  "page_title": "Darts, Dice, and Coins"
+ },
+ "https://gurneyjourney.blogspot.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gurneyjourney.blogspot.com/",
+  "blocked": false,
+  "page_title": "Gurney Journey"
+ },
+ "10.1068/p080125": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Motion Parallax as an Independent Cue for Depth Perception",
+  "found_year": 1979,
+  "score": 1.0
+ },
+ "10.1126/science.3283936": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception",
+  "found_year": 1988,
+  "score": 1.0
+ },
+ "10.7551/mitpress/9525.001.0001": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Virtual Economies",
+  "found_year": 2014,
+  "score": 0.63
+ },
+ "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html",
+  "blocked": false,
+  "page_title": "Bevel Modifier - Blender 5.3 Manual"
+ },
+ "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html",
+  "blocked": false,
+  "page_title": "Editing Normals - Blender 5.3 Manual"
+ },
+ "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html",
+  "blocked": false,
+  "page_title": "Shade Smooth &amp; Flat - Blender 5.3 Manual"
+ },
+ "https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://valvesoftware.github.io/steam-audio/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvesoftware.github.io/steam-audio/",
+  "blocked": false,
+  "page_title": "Steam Audio"
+ },
+ "http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html",
+  "blocked": false,
+  "page_title": "Joel Burgess: Skyrim's Modular Level Design - GDC 2013 Transcript"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest/",
+  "blocked": false,
+  "page_title": "Redirecting to latest version of com.unity.2d.pixel-perfect"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-18-relaxed-cone-stepping-relief-mapping": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-18-relaxed-cone-stepping-relief-mapping",
+  "blocked": false,
+  "page_title": "Chapter 18. Relaxed Cone Stepping for Relief Mapping | NVIDIA Developer"
+ },
+ "https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite",
+  "blocked": false,
+  "page_title": "Architectural Modeling Guidelines in Unreal Editor for Fortnite | Fortnite Documentation | Epic Developer Community"
+ },
+ "https://www.gameenginebook.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gameenginebook.com/",
+  "blocked": false,
+  "page_title": "Game Engine Architecture"
+ },
+ "10.1145/1053427.1053453": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Real-time relief mapping on arbitrary polygonal surfaces",
+  "found_year": 2005,
+  "score": 1.0
+ },
+ "10.1145/1111411.1111423": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Dynamic parallax occlusion mapping with approximate soft shadows",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://www.audiokinetic.com/en/library/edge/?source=SDK&id=spatial_audio.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.audiokinetic.com/en/public-library/2026.1.5_9357/?source=SDK&id=spatial_audio.html",
+  "blocked": false,
+  "page_title": "Acoustics | Documentation | Audiokinetic"
+ },
+ "https://www.slideshare.net/slideshow/how-high-dynamic-range-audio-makes-battlefield-bad-company-go-boom-1292018/1292018": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/how-high-dynamic-range-audio-makes-battlefield-bad-company-go-boom-1292018/1292018",
+  "blocked": false,
+  "page_title": "How High Dynamic Range Audio Makes Battlefield: Bad Company Go BOOM | PPTX"
+ },
+ "https://www.audiokinetic.com/en/library/edge/?source=Help&id=managing_priority": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.audiokinetic.com/en/public-library/2026.1.5_9357/?source=Help&id=managing_priority",
+  "blocked": false,
+  "page_title": "Managing priority | Documentation | Audiokinetic"
+ },
+ "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping",
+  "blocked": false,
+  "page_title": "LearnOpenGL - Parallax Mapping"
+ },
+ "https://www.audiokinetic.com/en/library/edge/?source=Help&id=understanding_hdr": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.audiokinetic.com/en/public-library/2026.1.5_9357/?source=Help&id=understanding_hdr",
+  "blocked": false,
+  "page_title": "Understanding HDR | Documentation | Audiokinetic"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-concurrency-reference-guide": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-concurrency-reference-guide",
+  "blocked": false,
+  "page_title": "Sound Concurrency Reference Guide | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "10.1145/2601097.2601184": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Parametric wave field coding for precomputed sound propagation",
+  "found_year": 2014,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1022774/contactUs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022774/contactUs",
+  "blocked": false,
+  "page_title": "GDC Vault - Sound Propagation in Hitman"
+ },
+ "https://www.fmod.com/docs/2.03/api/managing-resources-in-the-core-api.html#virtual-voice-system": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.fmod.com/docs/2.03/api/managing-resources-in-the-core-api.html#virtual-voice-system",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.audiokinetic.com/en/library/edge/?source=Help&id=understanding_interactive_music": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.audiokinetic.com/en/public-library/2026.1.5_9357/?source=Help&id=understanding_interactive_music",
+  "blocked": false,
+  "page_title": "Understanding interactive music | Documentation | Audiokinetic"
+ },
+ "10.7551/mitpress/7909.001.0001": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Game Sound",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry",
+  "blocked": false,
+  "page_title": "GDC Vault - Terrain Rendering in 'Far Cry 5'"
+ },
+ "https://www.fmod.com/docs/2.03/studio/authoring-events.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.fmod.com/docs/2.03/studio/authoring-events.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731",
+  "blocked": false,
+  "page_title": "Game Audio Programming: Principles and Practices - 1st Edition - Guy S"
+ },
+ "https://docs.machinations.io/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://machinations.io/docs",
+  "blocked": false,
+  "page_title": "Documentation - Machinations"
+ },
+ "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/",
+  "blocked": false,
+  "page_title": "What Every Programmer Needs To Know About Game Networking | Gaffer On Games"
+ },
+ "https://www.penguinrandomhouse.com/books/656968/a-composers-guide-to-game-music-by-winifred-phillips": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.penguinrandomhouse.com/books/656968/a-composers-guide-to-game-music-by-winifred-phillips/",
+  "blocked": false,
+  "page_title": "A Composer&#039;s Guide to Game Music by Winifred Phillips: 9780262534499 | PenguinRandomHouse.com: Books"
+ },
+ "https://www.gdcvault.com/play/1024008/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024008/",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Gears of War 4', Project Triton: Pre-Computed Environmental Wave Acoustics"
+ },
+ "https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in",
+  "blocked": false,
+  "page_title": "GDC Vault - Aural Immersion: Audio Technology in The Last of Us"
+ },
+ "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
+  "blocked": false,
+  "page_title": "Client-Side Prediction and Server Reconciliation - Gabriel Gambetta"
+ },
+ "https://www.gabrielgambetta.com/lag-compensation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gabrielgambetta.com/lag-compensation.html",
+  "blocked": false,
+  "page_title": "Lag Compensation - Gabriel Gambetta"
+ },
+ "https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-",
+  "blocked": false,
+  "page_title": "Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)"
+ },
+ "https://gdcvault.com/play/1027544/How-Distance-Has-Shaped-the": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1027544/How-Distance-Has-Shaped-the",
+  "blocked": false,
+  "page_title": "GDC Vault - How Distance Has Shaped the Sound of Our Games"
+ },
+ "https://howtorts.github.io/2014/01/04/basic-flow-fields.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://howtorts.github.io/2014/01/04/basic-flow-fields.html",
+  "blocked": false,
+  "page_title": "How to RTS: Basic Flow Fields"
+ },
+ "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "10.1145/1141911.1142008": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Continuum crowds",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://fabiensanglard.net/quakeSource/quakeSourceNetWork.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quakeSource/quakeSourceNetWork.php",
+  "blocked": false,
+  "page_title": "Quake Source Code Review"
+ },
+ "https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300",
+  "blocked": false,
+  "page_title": "Multiplayer Game Programming: Architecting Networked Games | InformIT"
+ },
+ "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=rX0ItVEVjHc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.redblobgames.com/pathfinding/tower-defense/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.redblobgames.com/pathfinding/tower-defense/",
+  "blocked": false,
+  "page_title": "Flow Field Pathfinding for Tower Defense"
+ },
+ "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+  "blocked": false,
+  "page_title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5 - Tom Looman"
+ },
+ "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-59.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-59.md",
+  "blocked": false,
+  "page_title": "abrash-black-book/src/chapter-59.md at master · jagregory/abrash-black-book · GitHub"
+ },
+ "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md",
+  "blocked": false,
+  "page_title": "abrash-black-book/src/chapter-60.md at master · jagregory/abrash-black-book · GitHub"
+ },
+ "https://unity.com/resources/stunlock-studios-v-rising": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unity.com/resources/stunlock-studios-v-rising",
+  "blocked": false,
+  "page_title": "How Stunlock Studios Built V Rising | Unity"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/r_bsp.c at master · id-Software/DOOM · GitHub"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html",
+  "blocked": false,
+  "page_title": "Entities overview | Entities | 1.3.15"
+ },
+ "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Overwatch' Gameplay Architecture and Netcode"
+ },
+ "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md",
+  "blocked": false,
+  "page_title": "abrash-black-book/src/chapter-64.md at master · jagregory/abrash-black-book · GitHub"
+ },
+ "https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://www.dataorienteddesign.com/dodbook/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.dataorienteddesign.com/dodbook/",
+  "blocked": false,
+  "page_title": "Data-Oriented Design"
+ },
+ "10.1145/965105.807481": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "On visible surface generation by a priori tree structures",
+  "found_year": 1980,
+  "score": 1.0
+ },
+ "https://leifnode.com/2013/12/flow-field-pathfinding/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://leifnode.com/2013/12/flow-field-pathfinding/",
+  "blocked": false,
+  "page_title": "Flow Field Pathfinding &#8211; Leif Node"
+ },
+ "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
+  "blocked": false,
+  "page_title": "GDC Vault - I Shot You First: Networking the Gameplay of HALO: REACH"
+ },
+ "10.1145/127719.122725": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Visibility preprocessing for interactive walkthroughs",
+  "found_year": 1991,
+  "score": 1.0
+ },
+ "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
+  "blocked": false,
+  "page_title": "Doom Engine source code review"
+ },
+ "https://docs.godotengine.org/en/3.5/tutorials/3d/portals/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/3.5/tutorials/3d/portals/index.html",
+  "blocked": false,
+  "page_title": "Rooms and Portals &mdash; Godot Engine (3.5) documentation in English"
+ },
+ "10.1145/199404.199422": {
+  "ok": true,
+  "how": "manual",
+  "note": "Crossref lists the title without its subtitle ('Portals and mirrors', 1995); same paper"
+ },
+ "https://gdcvault.com/play/1017967/An-In-Depth-Look-at": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1017967/An-In-Depth-Look-at",
+  "blocked": false,
+  "page_title": "GDC Vault - An In-Depth Look at the Sound Design Choices and Technical Solutions in Hitman: Absolution"
+ },
+ "https://fabiensanglard.net/quakeSource/quakeSourceRendition.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quakeSource/quakeSourceRendition.php",
+  "blocked": false,
+  "page_title": "Quake Source Code Review"
+ },
+ "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Precomputed Visibility Volumes in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gamesfromwithin.com/data-oriented-design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamesfromwithin.com/data-oriented-design/",
+  "blocked": false,
+  "page_title": "Data-Oriented Design (Or Why You Might Be Shooting Yourself in The Foot With OOP) | Games From Within"
+ },
+ "https://www.youtube.com/watch?v=cWpFZbjtSQg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=cWpFZbjtSQg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html",
+  "blocked": false,
+  "page_title": "Using Lightmap global illumination &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond",
+  "blocked": false,
+  "page_title": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/g_game.c at master · id-Software/DOOM · GitHub"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/d_net.c at master · id-Software/DOOM · GitHub"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine",
+  "blocked": false,
+  "page_title": "GPU Lightmass Global Illumination in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-lightmapping-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-lightmapping-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Understanding Lightmapping in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "10.1145/1185657.1185832": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Shading in valve's source engine",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://github.com/pond3r/ggpo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/pond3r/ggpo",
+  "blocked": false,
+  "page_title": "GitHub - pond3r/ggpo: Good Game, Peace Out Rollback Network SDK · GitHub"
+ },
+ "https://gafferongames.com/post/deterministic_lockstep/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/deterministic_lockstep/",
+  "blocked": false,
+  "page_title": "Deterministic Lockstep | Gaffer On Games"
+ },
+ "https://technology.riotgames.com/news/peeking-valorants-netcode": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/peeking-valorants-netcode",
+  "blocked": false,
+  "page_title": "Peeking into VALORANT&#x27;s Netcode | Riot Games"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/cameras/occlusion-culling/occlusion-culling",
+  "blocked": false,
+  "page_title": "Occlusion culling • Excluding hidden objects with occlusion culling • 6000.0 • Unity Editor"
+ },
+ "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-63.md": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-63.md",
+  "blocked": true
+ },
+ "https://arm-software.github.io/CMSIS-DSP/latest/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arm-software.github.io/CMSIS-DSP/latest/",
+  "blocked": false,
+  "page_title": "CMSIS-DSP: Overview"
+ },
+ "https://fabiensanglard.net/gebbdoom/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/gebbdoom/",
+  "blocked": false,
+  "page_title": "Game Engine Black Book DOOM"
+ },
+ "https://gafferongames.com/post/floating_point_determinism/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/floating_point_determinism/",
+  "blocked": false,
+  "page_title": "Floating Point Determinism | Gaffer On Games"
+ },
+ "https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback",
+  "blocked": false,
+  "page_title": "GDC Vault - 8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'"
+ },
+ "https://developer.valvesoftware.com/wiki/PVS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/PVS",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://developer.valvesoftware.com/wiki/VRAD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/VRAD",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://terathon.com/lengyel/Lengyel-Oblique.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://terathon.com/lengyel/Lengyel-Oblique.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/m_fixed.c at master · id-Software/DOOM · GitHub"
+ },
+ "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/LightingGiUvs-GeneratingLightmappingUVs.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/direct-and-indirect-lighting/lightmapping/lighting-gi-uvs/generating-lightmapping-uvs",
+  "blocked": false,
+  "page_title": "Generate lightmap UVs • Lightmap UVs • 6000.0 • Unity Editor"
+ },
+ "10.1145/1281500.1281665": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Improved alpha-tested magnification for vector textures and special effects",
+  "found_year": 2007,
+  "score": 1.0
+ },
+ "10.1145/344779.344899": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Adaptively sampled distance fields",
+  "found_year": 2000,
+  "score": 1.0
+ },
+ "https://matthias-research.github.io/pages/publications/tetraederCollision.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://matthias-research.github.io/pages/publications/tetraederCollision.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1007/s003710050084": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces",
+  "found_year": 1996,
+  "score": 1.0
+ },
+ "https://matthias-research.github.io/pages/tenMinutePhysics/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://matthias-research.github.io/pages/tenMinutePhysics/",
+  "blocked": false,
+  "page_title": "Ten Minute Physics"
+ },
+ "https://www.wildbunny.co.uk/blog/2011/03/25/speculative-contacts-an-continuous-collision-engine-approach-part-1/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.wildbunny.co.uk/blog/2011/03/25/speculative-contacts-an-continuous-collision-engine-approach-part-1/",
+  "blocked": true
+ },
+ "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsSDF.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsSDF.html",
+  "blocked": false,
+  "page_title": "About SDF fonts | Unity UI | 2.0.0"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_maputl.c": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_maputl.c",
+  "blocked": true
+ },
+ "https://github.com/jagregory/abrash-black-book": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jagregory/abrash-black-book",
+  "blocked": false,
+  "page_title": "GitHub - jagregory/abrash-black-book: Markdown source for Michael Abrash&#39;s Graphics Programming Black Book · GitHub"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/tables.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/tables.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/tables.c at master · id-Software/DOOM · GitHub"
+ },
+ "https://github.com/Chlumsky/msdfgen/files/3050967/thesis.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://objects.githubusercontent.com/github-production-repository-file-5c1aeb/56971819/3050967?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20261215%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261215T195759Z&X-Amz-Expires=300&X-Amz-Signature=ad5822bad5db8bd689bb5b696cc0a38a7868876c5c7eb6b2c0442e61bffde3e6&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3Bfilename%3Dthesis.pdf&response-content-type=application%2Fpdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Mesh Distance Fields in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/contributors": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/contributors",
+  "blocked": false,
+  "page_title": "Contributors | NVIDIA Developer"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c",
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/p_sight.c at master · id-Software/DOOM · GitHub"
+ },
+ "10.1080/10867651.1997.10487468": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Fast, Minimum Storage Ray-Triangle Intersection",
+  "found_year": 1997,
+  "score": 1.0
+ },
+ "https://link.springer.com/book/10.1007/978-1-4842-4427-2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://link.springer.com/book/10.1007/978-1-4842-4427-2",
+  "blocked": false,
+  "page_title": "Client Challenge"
+ },
+ "10.1145/15922.15916": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Ray tracing complex scenes",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "https://link.springer.com/book/10.1007/978-1-4842-7185-8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://link.springer.com/book/10.1007/978-1-4842-7185-8",
+  "blocked": false,
+  "page_title": "Client Challenge"
+ },
+ "https://iquilezles.org/articles/distfunctions/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iquilezles.org/articles/distfunctions/",
+  "blocked": false,
+  "page_title": "Inigo Quilez :: computer graphics, maths, shaders, fractals, demoscene"
+ },
+ "https://mitpress.mit.edu/9780262012577/racing-the-beam/": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "MIT Press blocks automated requests; book page checked by hand"
+ },
+ "http://www.cse.yorku.ca/~amana/research/grid.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.cse.yorku.ca/~amana/research/grid.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.valvesoftware.com/wiki/Lag_Compensation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/Lag_Compensation",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://www.youtube.com/@sora_sakurai_en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/@sora_sakurai_en",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://fabiensanglard.net/gebbwolf3d/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/gebbwolf3d/",
+  "blocked": false,
+  "page_title": "Game Engine Black Book: Wolfenstein 3D, 2nd Edition"
+ },
+ "https://tynansylvester.com/book/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tynansylvester.com/book/",
+  "blocked": false,
+  "page_title": "Book | Tynan Sylvester"
+ },
+ "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+  "blocked": false,
+  "page_title": "The Art of Game Design: A Book of Lenses, Third Edition - 3rd Edition"
+ },
+ "https://bossfightbooks.com/products/spelunky-by-derek-yu": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://bossfightbooks.com/products/spelunky-by-derek-yu",
+  "blocked": true
+ },
+ "https://books.google.com/books?isbn=9781584505808": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.google.com/search?tbo=p&tbm=bks&q=isbn:9781584505808",
+  "blocked": false,
+  "page_title": "Google Search"
+ },
+ "https://mitpress.mit.edu/9780262240451/rules-of-play/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+  "blocked": true
+ },
+ "https://gameprogrammingpatterns.com/spatial-partition.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/spatial-partition.html",
+  "blocked": false,
+  "page_title": "Spatial Partition &middot; Optimization Patterns &middot; Game Programming Patterns"
+ },
+ "10.1177/0149206318805832": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
+  "blocked": false,
+  "page_title": "The Design of Everyday Things - Wikipedia"
+ },
+ "10.1016/0749-5978(85)90049-4": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The psychology of sunk cost",
+  "found_year": 1985,
+  "score": 1.0
+ },
+ "10.1126/science.1240474": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Atypical Combinations and Scientific Impact",
+  "found_year": 2013,
+  "score": 1.0
+ },
+ "https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/",
+  "blocked": false,
+  "page_title": "Thinking Parallel, Part III: Tree Construction on the GPU | NVIDIA Technical Blog"
+ },
+ "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+  "blocked": false,
+  "page_title": "Hour 9: The Basics of Attacking:  The Basics of Attack Composition | SF Seminar | Activity Reports | CAPCOM:Shadaloo C.R"
+ },
+ "10.1037/a0036577": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Give your ideas some legs: The positive effect of walking on creative thinking.",
+  "found_year": 2014,
+  "score": 1.0
+ },
+ "10.1086/261651": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Curse of Knowledge in Economic Settings: An Experimental Analysis",
+  "found_year": 1989,
+  "score": 1.0
+ },
+ "10.1145/1232743.1232769": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Flow in games (and everything else)",
+  "found_year": 2007,
+  "score": 1.0
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1037/0003-066x.55.1.68": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+  "found_year": 2000,
+  "score": 1.0
+ },
+ "https://www.theoryoffun.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.theoryoffun.com/",
+  "blocked": false,
+  "page_title": "A Theory of Fun for Game Design"
+ },
+ "10.1145/1178477.1178573": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The case for dynamic difficulty adjustment in games",
+  "found_year": 2005,
+  "score": 1.0
+ },
+ "https://www.gamedesignworkshop.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedesignworkshop.com/",
+  "blocked": false,
+  "page_title": "Game Design Workshop"
+ },
+ "10.1145/1077246.1077253": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "GameFlow",
+  "found_year": 2005,
+  "score": 1.0
+ },
+ "https://docs.unity3d.com/Manual/ContinuousCollisionDetection.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/physics-section/physics-overview/collision-section/collision-detection/continuous",
+  "blocked": false,
+  "page_title": "Continuous collision detection (CCD) • Collision detection • 6000.7 • Unity Editor"
+ },
+ "https://web.archive.org/web/20240531142536/https://game.capcom.com/cfn/sfv/column/131422?lang=en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.archive.org/web/20220701164815/https://game.capcom.com/cfn/sfv/column/131422?lang=en",
+  "blocked": false,
+  "page_title": "Hour 7: The Basics of Boxes | SF Seminar | Activity Reports | CAPCOM:Shadaloo C.R.I."
+ },
+ "https://www.gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment",
+  "blocked": false,
+  "page_title": "The Designer's Notebook: Difficulty Modes and Dynamic Difficulty Adjustment"
+ },
+ "10.1037/10627-000": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Schedules of reinforcement.",
+  "found_year": 1957,
+  "score": 1.0
+ },
+ "http://www.gameaipro.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/",
+  "blocked": false,
+  "page_title": "Game AI Pro"
+ },
+ "10.1016/j.neuroimage.2013.08.019": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Neural correlates of experimentally induced flow experiences",
+  "found_year": 2014,
+  "score": 1.0
+ },
+ "10.1126/science.275.5306.1593": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A Neural Substrate of Prediction and Reward",
+  "found_year": 1997,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend",
+  "blocked": false,
+  "page_title": "GDC Vault - Change and Constant: Breaking Conventions with 'The Legend of Zelda: Breath of the Wild'"
+ },
+ "10.1145/37402.37407": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Principles of traditional animation applied to 3D computer animation",
+  "found_year": 1987,
+  "score": 1.0
+ },
+ "10.1207/s15327051hci0701_3": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Fitts' Law as a Research and Design Tool in Human-Computer Interaction",
+  "found_year": 1992,
+  "score": 1.0
+ },
+ "10.1037/h0055392": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The information capacity of the human motor system in controlling the amplitude of movement.",
+  "found_year": 1954,
+  "score": 1.0
+ },
+ "10.1109/TVCG.2011.127": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Attention and Visual Memory in Visualization and Computer Graphics",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "10.1038/29528": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Signal-dependent noise determines motor planning",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "10.1016/j.ijhcs.2004.09.001": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Towards a standard for pointing device evaluation, perspectives on 27 years of Fitts’ law research in HCI",
+  "found_year": 2004,
+  "score": 1.0
+ },
+ "10.1037/h0056940": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Stimulus information as a determinant of reaction time.",
+  "found_year": 1953,
+  "score": 1.0
+ },
+ "10.1017/S0140525X01003922": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
+  "found_year": 2001,
+  "score": 1.0
+ },
+ "https://www.nngroup.com/articles/progressive-disclosure/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nngroup.com/articles/progressive-disclosure/",
+  "blocked": false,
+  "page_title": "Progressive Disclosure - NN/G"
+ },
+ "10.1037/h0043158": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The magical number seven, plus or minus two: Some limits on our capacity for processing information.",
+  "found_year": 1956,
+  "score": 1.0
+ },
+ "https://www.gamedeveloper.com/game-platforms/best-of-gdc-the-secrets-of-i-portal-i-s-huge-success": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/best-of-gdc-the-secrets-of-i-portal-i-s-huge-success",
+  "blocked": false,
+  "page_title": "Best Of GDC: The Secrets Of Portal's Huge Success"
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=dBmIkEvEBtA": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=dBmIkEvEBtA",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://lawsofux.com/hicks-law/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lawsofux.com/hicks-law/",
+  "blocked": false,
+  "page_title": "Hick’s Law | Laws of UX"
+ },
+ "10.1016/0010-0285(80)90005-5": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A feature-integration theory of attention",
+  "found_year": 1980,
+  "score": 1.0
+ },
+ "10.1016/S0165-0173(98)00019-8": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "What is the role of dopamine in reward: hedonic impact, reward learning, or incentive salience?",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "10.1111/j.1467-9280.2006.01693.x": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Test-Enhanced Learning",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "10.2307/1914185": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Prospect Theory: An Analysis of Decision under Risk",
+  "found_year": 1979,
+  "score": 1.0
+ },
+ "10.1126/science.1134239": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Neural Basis of Loss Aversion in Decision-Making Under Risk",
+  "found_year": 2007,
+  "score": 1.0
+ },
+ "10.1080/17470215208416600": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "On the Rate of Gain of Information",
+  "found_year": 1952,
+  "score": 1.0
+ },
+ "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+  "blocked": false,
+  "page_title": "The Cabal: Valve’s Design Process For Creating Half-Life"
+ },
+ "https://www.nngroup.com/articles/response-times-3-important-limits/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+  "blocked": false,
+  "page_title": "Response Time Limits: Article by Jakob Nielsen - NN/G"
+ },
+ "10.1037/0033-2909.132.3.354": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Distributed practice in verbal recall tasks: A review and quantitative synthesis.",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "10.1038/s41562-018-0360-1": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Video game loot boxes are psychologically akin to gambling",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "10.1016/j.neuron.2008.12.031": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Gambling Near-Misses Enhance Motivation to Gamble and Recruit Win-Related Brain Circuitry",
+  "found_year": 2009,
+  "score": 1.0
+ },
+ "10.1145/2380116.2380174": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Designing for low-latency direct-touch input",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "10.1007/BF01019932": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The psychology of the near miss",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "10.1002/jcpy.1047": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Loss of Loss Aversion: Will It Loom Larger Than Its Gain?",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director",
+  "blocked": false,
+  "page_title": "The Structure of Fun: Learning from Super Mario 3D Land's Director"
+ },
+ "https://www.youtube.com/watch?v=Fy0aCDmgnxg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=Fy0aCDmgnxg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.nvidia.com/performance-rendering-tools/reflex": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/performance-rendering-tools/reflex",
+  "blocked": false,
+  "page_title": "Reflex SDK | NVIDIA Developer"
+ },
+ "10.1038/nn827": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Voluntary action and conscious awareness",
+  "found_year": 2002,
+  "score": 1.0
+ },
+ "https://www.youtube.com/watch?v=216_5nu4aVQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=216_5nu4aVQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1201/9780203736166": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Psychology of Human-Computer Interaction",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "10.1145/2556288.2557308": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The effectiveness (or lack thereof) of aim-assist techniques in first-person shooter games",
+  "found_year": 2014,
+  "score": 1.0
+ },
+ "https://bevy.org/examples/camera/2d-screen-shake/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bevy.org/examples/camera/2d-screen-shake/",
+  "blocked": false,
+  "page_title": "Screen Shake"
+ },
+ "https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility",
+  "blocked": true
+ },
+ "https://easings.net/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://easings.net/",
+  "blocked": false,
+  "page_title": "Easing Functions Cheat Sheet"
+ },
+ "10.1145/2470654.2481317": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "How fast is fast enough?",
+  "found_year": 2013,
+  "score": 1.0
+ },
+ "10.1145/1167838.1167860": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Latency and player actions in online games",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+  "blocked": false,
+  "page_title": "Game Feel: A Game Designer's Guide to Virtual Sensation - 1st Edition"
+ },
+ "https://tomlooman.com/unreal-engine-animation-cpp-curves-and-easing-functions/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-animation-cpp-curves-and-easing-functions/",
+  "blocked": false,
+  "page_title": "Animating in C++: Curves and Easing Functions - Tom Looman"
+ },
+ "https://www.sciencedirect.com/book/9780123116345/real-time-cameras": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
+  "blocked": true
+ },
+ "https://www.youtube.com/watch?v=AJdEqssNZ-U": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gmtk.itch.io/platformer-toolkit": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gmtk.itch.io/platformer-toolkit",
+  "blocked": false,
+  "page_title": "Platformer Toolkit by Game Maker&#039;s Toolkit"
+ },
+ "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+  "blocked": false,
+  "page_title": "Celeste & Forgiveness"
+ },
+ "https://www.youtube.com/watch?v=aVwxzDHniEw": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=aVwxzDHniEw",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.copetti.org/writings/consoles/nes/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/nes/",
+  "blocked": false,
+  "page_title": "NES / Famicom Architecture | A Practical Analysis"
+ },
+ "https://www.nesdev.org/wiki/PPU_sprite_evaluation": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "NESdev wiki blocks automated requests; page checked by hand"
+ },
+ "https://info.sonicretro.org/Sonic_Physics_Guide": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://info.sonicretro.org/Sonic_Physics_Guide",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://www.computerhistory.org/pdp-1/spacewar/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computerhistory.org/pdp-1/spacewar/",
+  "blocked": false,
+  "page_title": "Spacewar! |  PDP-1 Restoration Project | Computer History Museum"
+ },
+ "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+  "blocked": false,
+  "page_title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers"
+ },
+ "https://www.copetti.org/writings/consoles/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/",
+  "blocked": false,
+  "page_title": "Architecture of Consoles | A Practical Analysis"
+ },
+ "https://www.bnl.gov/about/history/firstvideo.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.bnl.gov/about/history/firstvideo.php",
+  "blocked": false,
+  "page_title": "BNL | History:The First Video Game?"
+ },
+ "https://www.computerhistory.org/timeline/1972/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computerhistory.org/timeline/1972/",
+  "blocked": false,
+  "page_title": "1972 | Timeline of Computer History | Computer History Museum"
+ },
+ "https://www.copetti.org/writings/consoles/playstation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation/",
+  "blocked": false,
+  "page_title": "PlayStation Architecture | A Practical Analysis"
+ },
+ "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+  "blocked": false,
+  "page_title": "GDC Vault - Math for Game Programmers: Juicing Your Cameras With Math"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html",
+  "blocked": false,
+  "page_title": "Overview of renderers &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_main.c": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_main.c",
+  "blocked": true
+ },
+ "http://robertpenner.com/easing/penner_chapter7_tweening.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://robertpenner.com/easing/penner_chapter7_tweening.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.2312/EGGH/HPG12/087-096": {
+  "ok": true,
+  "how": "manual",
+  "note": "Eurographics DOI not in Crossref; checked on the EG digital library"
+ },
+ "https://jcgt.org/published/0008/02/01/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jcgt.org/published/0008/02/01/",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/97880.97901": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Comprehensible rendering of 3-D shapes",
+  "found_year": 1990,
+  "score": 1.0
+ },
+ "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+  "blocked": false,
+  "page_title": "GDC Vault - Math for Game Programmers: Building A Better Jump"
+ },
+ "10.1145/2776880.2792712": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Real-time many-light management and shadows with clustered shading",
+  "found_year": 2015,
+  "score": 1.0
+ },
+ "https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html",
+  "blocked": false,
+  "page_title": "Introduction to global illumination &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://lodev.org/cgtutor/raycasting.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lodev.org/cgtutor/raycasting.html",
+  "blocked": false,
+  "page_title": "Raycasting"
+ },
+ "https://www.museumofplay.org/games/pong/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.museumofplay.org/games/pong/",
+  "blocked": false,
+  "page_title": "Pong | World Video Game Hall of Fame | The Strong"
+ },
+ "https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion",
+  "blocked": false,
+  "page_title": "Practical Real-Time Strategies for Accurate Indirect Occlusion"
+ },
+ "10.1109/38.656788": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The irradiance volume",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "10.1145/383259.383317": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "An efficient representation for irradiance environment maps",
+  "found_year": 2001,
+  "score": 1.0
+ },
+ "https://jcgt.org/published/0003/04/04/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jcgt.org/published/0003/04/04/",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1111/j.1467-8659.2011.02063.x": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Interactive Indirect Illumination Using Voxel Cone Tracing",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/",
+  "blocked": false,
+  "page_title": "Image-based Lighting approaches and parallax-corrected cubemap | Sébastien Lagarde"
+ },
+ "https://atarihq.com/danb/files/stella.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://atarihq.com/danb/files/stella.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/1281500.1281671": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Finding next gen",
+  "found_year": 2007,
+  "score": 0.73
+ },
+ "https://media.contentapi.ea.com/content/dam/ea/seed/presentations/2019-ray-tracing-gems-chapter-25-barre-brisebois-et-al.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.contentapi.ea.com/content/dam/ea/seed/presentations/2019-ray-tracing-gems-chapter-25-barre-brisebois-et-al.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/1401032.1401061": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Image-space horizon-based ambient occlusion",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://advances.realtimerendering.com/s2016/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2016/index.html",
+  "blocked": false,
+  "page_title": "Advances in Real-Time Rendering- SIGGRAPH 2016"
+ },
+ "10.1007/978-3-7091-6453-2_5": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "An ambient light illumination model",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html",
+  "blocked": false,
+  "page_title": "Reflection probes &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Hardware Ray Tracing in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "10.1007/978-1-4842-4427-2": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Ray Tracing Gems",
+  "found_year": 2019,
+  "score": 1.0
+ },
+ "https://raytracing.github.io/books/RayTracingInOneWeekend.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html",
+  "blocked": false,
+  "page_title": "DirectX Raytracing (DXR) Functional Spec | DirectX-Specs"
+ },
+ "10.1145/360349.360353": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Texture and reflection in computer generated images",
+  "found_year": 1976,
+  "score": 1.0
+ },
+ "https://pbr-book.org/4ed/contents": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/4ed/contents",
+  "blocked": false,
+  "page_title": "Physically Based Rendering: From Theory to Implementation"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/rendering/forward-plus-rendering-path.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/introduction/urp-concepts/rendering-paths/forward-rendering-paths",
+  "blocked": false,
+  "page_title": "Forward and Forward+ rendering paths in URP • Rendering paths in URP • 6000.0 • Unity Editor"
+ },
+ "10.1109/MCG.1986.276658": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Environment Mapping and Other Applications of World Projections",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/",
+  "blocked": false,
+  "page_title": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further | Game Developers Conference (G"
+ },
+ "https://raytracing.github.io/books/RayTracingTheRestOfYourLife.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raytracing.github.io/books/RayTracingTheRestOfYourLife.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.3389/fnhum.2015.00131": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Factors influencing the latency of simple reaction time",
+  "found_year": 2015,
+  "score": 1.0
+ },
+ "https://github.com/NVIDIA-RTX/NRD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/NRD",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/NRD: NVIDIA Real-time Denoising (NRD) library · GitHub"
+ },
+ "10.2312/EGGH/HPG12/033-037": {
+  "ok": true,
+  "how": "manual",
+  "note": "Eurographics DOI not in Crossref; checked on the EG digital library"
+ },
+ "10.1145/358876.358882": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "An improved illumination model for shaded display",
+  "found_year": 1980,
+  "score": 1.0
+ },
+ "https://github.com/NVIDIA/Q2RTX": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA/Q2RTX",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA/Q2RTX: NVIDIA’s implementation of RTX ray-tracing in Quake II · GitHub"
+ },
+ "10.1111/cgf.14378": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "ReSTIR GI: Path Resampling for Real‐Time Path Tracing",
+  "found_year": 2021,
+  "score": 1.0
+ },
+ "10.1145/3386569.3392481": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting",
+  "found_year": 2020,
+  "score": 1.0
+ },
+ "10.1145/3105762.3105770": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: Crossref title differs in length"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html",
+  "blocked": false,
+  "page_title": "The Profiler &mdash; Godot Engine (stable) documentation in English"
+ },
+ "10.1145/3233301": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Gradient Estimation for Real-time Adaptive Temporal Filtering",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "https://tomlooman.com/unreal-engine-profiling-stat-commands/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-profiling-stat-commands/",
+  "blocked": false,
+  "page_title": "Adding Counters &amp; Traces to Unreal Insights &amp; Stats System - Tom Looman"
+ },
+ "https://advances.realtimerendering.com/s2015/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2015/index.html",
+  "blocked": false,
+  "page_title": "Advances in Real-Time Rendering- SIGGRAPH 2015"
+ },
+ "https://github.com/wolfpld/tracy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/wolfpld/tracy",
+  "blocked": false,
+  "page_title": "GitHub - wolfpld/tracy: Frame profiler · GitHub"
+ },
+ "https://tomlooman.com/unreal-engine-psocaching/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-psocaching/",
+  "blocked": false,
+  "page_title": "Setting up PSO Precaching &amp; Bundled PSOs for Unreal Engine - Tom Looman"
+ },
+ "https://tomlooman.com/unreal-engine-optimization-talk/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-optimization-talk/",
+  "blocked": false,
+  "page_title": "Unreal Engine Game Optimization on a Budget - Tom Looman"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html",
+  "blocked": false,
+  "page_title": "Reducing stutter from shader (pipeline) compilations &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://advances.realtimerendering.com/s2022/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2022/index.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Unreal Insights in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://tomlooman.com/unreal-engine-asset-manager-async-loading/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-asset-manager-async-loading/",
+  "blocked": false,
+  "page_title": "Asset Manager for Data Assets &amp; Async Loading - Tom Looman"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12",
+  "blocked": false,
+  "page_title": "Managing Graphics Pipeline State in Direct3D 12 - Win32 apps | Microsoft Learn"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine",
+  "blocked": false,
+  "page_title": "PSO Precaching for Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html",
+  "blocked": false,
+  "page_title": "Background loading &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dolphin-emu.org/blog/2017/07/30/ubershaders/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://dolphin-emu.org/blog/2017/07/30/ubershaders/",
+  "blocked": true
+ },
+ "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/",
+  "blocked": false,
+  "page_title": "Taking back control of Garbage Collection in Unreal Engine - Tom Looman"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Asynchronous Asset Loading in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.addressables@2.3/manual/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.addressables@2.3/manual/index.html",
+  "blocked": false,
+  "page_title": "Addressables package | Addressables | 2.3.16"
+ },
+ "https://www.youtube.com/watch?v=4-oRyDLfo7M": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=4-oRyDLfo7M",
+  "blocked": false,
+  "page_title": null
+ },
+ "http://brechpunkt.de/q2vkpt/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://brechpunkt.de/q2vkpt/",
+  "blocked": false,
+  "page_title": "Q2VKPT"
+ },
+ "https://tomlooman.com/unreal-engine-gameplaytags-data-driven-design/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-gameplaytags-data-driven-design/",
+  "blocked": false,
+  "page_title": "Why you should be using GameplayTags in Unreal Engine - Tom Looman"
+ },
+ "https://tomlooman.com/unreal-engine-cpp-save-system/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-cpp-save-system/",
+  "blocked": false,
+  "page_title": "Unreal Engine C++ Save System - Tom Looman"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/incremental-garbage-collection-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/incremental-garbage-collection-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Incremental Garbage Collection in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+  "blocked": false,
+  "page_title": "Saving games &mdash; Godot Engine (stable) documentation in English"
+ },
+ "10.1145/15886.15902": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The rendering equation",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "10.1145/218380.218498": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Optimally combining sampling techniques for Monte Carlo rendering",
+  "found_year": 1995,
+  "score": 1.0
+ },
+ "https://docs.unity3d.com/Manual/performance-incremental-garbage-collection.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection",
+  "blocked": false,
+  "page_title": "Garbage collection modes • Managed memory • 6000.7 • Unity Editor"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Saving and Loading Your Game in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://developer.nvidia.com/blog/video-series-shiny-pixels-and-beyond-real-time-raytracing-at-seed/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/video-series-shiny-pixels-and-beyond-real-time-raytracing-at-seed/",
+  "blocked": false,
+  "page_title": "Video Series: Shiny Pixels and Beyond: Real&#x2d;Time Ray Tracing at SEED | NVIDIA Technical Blog"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine",
+  "blocked": false,
+  "page_title": "Gameplay Ability System for Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gafferongames.com/post/snapshot_interpolation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/snapshot_interpolation/",
+  "blocked": false,
+  "page_title": "Snapshot Interpolation | Gaffer On Games"
+ },
+ "https://arxiv.org/abs/1709.00084": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/1709.00084",
+  "blocked": false,
+  "page_title": "[1709.00084] Behavior Trees in Robotics and AI: An Introduction"
+ },
+ "https://fabiensanglard.net/quake3/network.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quake3/network.php",
+  "blocked": false,
+  "page_title": "Quake 3 Source Code Review: Network Model"
+ },
+ "https://www.gabrielgambetta.com/entity-interpolation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gabrielgambetta.com/entity-interpolation.html",
+  "blocked": false,
+  "page_title": "Entity Interpolation - Gabriel Gambetta"
+ },
+ "https://tomlooman.com/unreal-engine-utility-ai-part1/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-utility-ai-part1/",
+  "blocked": false,
+  "page_title": "Journey into Utility AI with Unreal Engine (Part 1) - Tom Looman"
+ },
+ "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+  "blocked": true
+ },
+ "https://developer.nvidia.com/blog/?p=69920": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/?p=69920",
+  "blocked": false,
+  "page_title": "Generate Groundbreaking Ray&#x2d;Traced Images with Next&#x2d;Generation NVIDIA DLSS | NVIDIA Technical Blog"
+ },
+ "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/ScriptReference/Unity.Profiling.ProfilerMarker.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unity/profiling/profilermarker",
+  "blocked": false,
+  "page_title": "ProfilerMarker • Unity.Profiling • 6000.7 • Unity Editor"
+ },
+ "https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp",
+  "blocked": false,
+  "page_title": "halflife/cl_dll/StudioModelRenderer.cpp at master · ValveSoftware/halflife · GitHub"
+ },
+ "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+  "blocked": false,
+  "page_title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI"
+ },
+ "https://www.youtube.com/watch?v=tq-ULFuNyig": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=tq-ULFuNyig",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://valvesoftware.github.io/steam-audio/doc/unity/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvesoftware.github.io/steam-audio/doc/unity/index.html",
+  "blocked": false,
+  "page_title": "Steam Audio Unity Integration &mdash; Steam Audio Unity Integration  documentation"
+ },
+ "https://docs.unity3d.com/Manual/performance-garbage-collection-best-practices.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/optimizing-code-managed-memory",
+  "blocked": false,
+  "page_title": "Optimizing your code for managed memory • Managed memory • 6000.7 • Unity Editor"
+ },
+ "https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972",
+  "blocked": false,
+  "page_title": "AI for Games, Third Edition - 3rd Edition - Ian Millington - Routledge"
+ },
+ "10.1145/566654.566605": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Motion graphs",
+  "found_year": 2002,
+  "score": 1.0
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Sound Attenuation in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps",
+  "blocked": false,
+  "page_title": "Common Techniques to Improve Shadow Depth Maps - Win32 apps | Microsoft Learn"
+ },
+ "10.1016/j.gmod.2011.05.003": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "FABRIK: A fast, iterative solver for the Inverse Kinematics problem",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps",
+  "blocked": false,
+  "page_title": "Cascaded Shadow Maps - Win32 apps | Microsoft Learn"
+ },
+ "https://tomlooman.com/unreal-engine-optimization-farfarwest/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-optimization-farfarwest/",
+  "blocked": false,
+  "page_title": "GPU Profiling &amp; Optimization in Unreal Engine 5 ‘Far Far West’ - Tom Looman"
+ },
+ "10.1109/ASPAA.2001.969552": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The CIPIC HRTF database",
+  "found_year": null,
+  "score": 1.0
+ },
+ "https://docs.unity3d.com/Manual/shader-prewarm.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/materials-and-shaders/shaders/shader-troubleshooting/shader-reduce-stalling/shader-prevent-stutter/shader-pso-trace-warming/shader-prewarm",
+  "blocked": false,
+  "page_title": "Warm up PSOs • Tracing and warming up PSOs • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/Manual/JSONSerialization.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/code-reload-serialization/script-serialization/json-serialization",
+  "blocked": false,
+  "page_title": "JSON serialization • Script serialization • 6000.7 • Unity Editor"
+ },
+ "10.1145/965139.807402": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Casting curved shadows on curved surfaces",
+  "found_year": 1978,
+  "score": 1.0
+ },
+ "https://www.youtube.com/watch?v=1uFR9lXrpyQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=1uFR9lXrpyQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.nvidia.com/gpugems/gpugems/contributors": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems/contributors",
+  "blocked": false,
+  "page_title": "Contributors | NVIDIA Developer"
+ },
+ "https://www.routledge.com/Real-Time-Shadows/Eisemann-Schwarz-Assarsson-Wimmer/p/book/9781568814384": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/Real-Time-Shadows/Eisemann-Schwarz-Assarsson-Wimmer/p/book/9781568814384",
+  "blocked": false,
+  "page_title": "Real-Time Shadows - 1st Edition - Elmar Eisemann - Michael Schwarz - U"
+ },
+ "http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/",
+  "blocked": false,
+  "page_title": "Linear-Space Lighting (i.e. Gamma) &#8211; Filmic Worlds"
+ },
+ "https://gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+  "blocked": false,
+  "page_title": "GDC Vault - Improving AI Decision Modeling Through Utility Theory"
+ },
+ "10.1111/j.1467-8659.2012.03014.x": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "SMAA: Enhanced Subpixel Morphological Antialiasing",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "https://www.youtube.com/watch?v=JSub3PQz76M": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=JSub3PQz76M",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_HDRInValvesSourceEngine_Slides.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_HDRInValvesSourceEngine_Slides.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Manual/class-BlendTree.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/animation-blend-trees/class-blend-tree",
+  "blocked": false,
+  "page_title": "Animation Blend Trees • Animation blend trees • 6000.7 • Unity Editor"
+ },
+ "10.1111/cgf.14018": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A Survey of Temporal Antialiasing Techniques",
+  "found_year": 2020,
+  "score": 1.0
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear",
+  "blocked": false,
+  "page_title": "Chapter 24. The Importance of Being Linear | NVIDIA Developer"
+ },
+ "https://docs.unity3d.com/Manual/class-AudioSource.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/audio/reference/class-audio-source",
+  "blocked": false,
+  "page_title": "Audio Source • Audio Reference • 6000.7 • Unity Editor"
+ },
+ "https://learnopengl.com/Advanced-Lighting/Shadows/Shadow-Mapping": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learnopengl.com/Advanced-Lighting/Shadows/Shadow-Mapping",
+  "blocked": false,
+  "page_title": "LearnOpenGL - Shadow Mapping"
+ },
+ "https://developer.valvesoftware.com/wiki/Faceposer": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/Faceposer",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://gdcvault.com/play/1023280/Motion-Matching-and-The-Road": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
+  "blocked": false,
+  "page_title": "GDC Vault - Motion Matching and The Road to Next-Gen Animation"
+ },
+ "http://www.iryoku.com/aacourse/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.iryoku.com/aacourse/",
+  "blocked": false,
+  "page_title": "Filtering Approaches for Real-Time Anti-Aliasing"
+ },
+ "10.1145/166117.166147": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Hierarchical Z-buffer visibility",
+  "found_year": 1993,
+  "score": 1.0
+ },
+ "https://developer.nvidia.com/gpugems/gpugems2/copyright": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems2/copyright",
+  "blocked": false,
+  "page_title": "Copyright | NVIDIA Developer"
+ },
+ "10.1145/258734.258781": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Visibility culling using hierarchical occlusion maps",
+  "found_year": 1997,
+  "score": 1.0
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html",
+  "blocked": false,
+  "page_title": "Resolution scaling &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Visibility and Occlusion Culling in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://tomlooman.com/unreal-engine-optimal-graphics-settings/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-optimal-graphics-settings/",
+  "blocked": false,
+  "page_title": "Determine Optimal Scalability Settings for Players Hardware - Tom Looman"
+ },
+ "https://gpuopen.com/fidelityfx-superresolution/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/fidelityfx-superresolution/",
+  "blocked": false,
+  "page_title": "AMD FidelityFX™ Super Resolution 1 (FSR 1) - AMD GPUOpen"
+ },
+ "https://www.nvidia.com/en-us/on-demand/session/gtcsj20-s22698/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nvidia.com/en-us/on-demand/session/gtcsj20-s22698/",
+  "blocked": false,
+  "page_title": "DLSS 2.0 - Image Reconstruction for Real-time Rendering with Deep Learning S22698 | GTC Digital March 2020 | NVIDIA On-D"
+ },
+ "https://advances.realtimerendering.com/s2014/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2014/index.html",
+  "blocked": false,
+  "page_title": "Advances in Real-Time Rendering in 3D Graphics and Games - SIGGRAPH 2014"
+ },
+ "https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/",
+  "blocked": false,
+  "page_title": "RPC vs NetworkVariable | Unity Multiplayer"
+ },
+ "https://tomlooman.com/unreal-engine-dlss-performance/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-dlss-performance/",
+  "blocked": false,
+  "page_title": "Exploring DLSS 2.0 in Unreal Engine - Tom Looman"
+ },
+ "https://docs.unity3d.com/Manual/OcclusionCulling.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/cameras/occlusion-culling/occlusion-culling",
+  "blocked": false,
+  "page_title": "Occlusion culling • Excluding hidden objects with occlusion culling • 6000.7 • Unity Editor"
+ },
+ "https://learnopengl.com/Advanced-Lighting/Gamma-Correction": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learnopengl.com/Advanced-Lighting/Gamma-Correction",
+  "blocked": false,
+  "page_title": "LearnOpenGL - Gamma Correction"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Dynamic Resolution in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.gamedeveloper.com/business/sponsored-feature-dynamic-resolution-rendering": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/sponsored-feature-dynamic-resolution-rendering",
+  "blocked": false,
+  "page_title": "Sponsored Feature: Dynamic Resolution Rendering"
+ },
+ "https://developers.meta.com/horizon/documentation/unity/dynamic-resolution-unity/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/documentation/unity/dynamic-resolution-unity/",
+  "blocked": true
+ },
+ "https://docs.unity3d.com/Manual/DynamicResolution-introduction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/cameras/resolution-scale/dynamic-resolution/introduction",
+  "blocked": false,
+  "page_title": "Introduction to Dynamic Resolution • Dynamic Resolution • 6000.7 • Unity Editor"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Temporal Super Resolution in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Actor Relevancy in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://blog.selfshadow.com/publications/practical-visibility/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.selfshadow.com/publications/practical-visibility/",
+  "blocked": false,
+  "page_title": "Practical, Dynamic Visibility for Games"
+ },
+ "10.1155/2008/327387": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "High‐Level Development of Multiserver Online Games",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "10.1145/2535417": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Interest management for distributed virtual environments",
+  "found_year": 2014,
+  "score": 1.0
+ },
+ "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-66.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-66.md",
+  "blocked": false,
+  "page_title": "abrash-black-book/src/chapter-66.md at master · jagregory/abrash-black-book · GitHub"
+ },
+ "https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/",
+  "blocked": false,
+  "page_title": "View frustum culling | The ryg blog"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Replicated Object Execution Order in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+  "blocked": false,
+  "page_title": "Chapter 23. High-Speed, Off-Screen Particles | NVIDIA Developer"
+ },
+ "https://www.gamedevs.org/uploads/fast-extraction-viewing-frustum-planes-from-world-view-projection-matrix.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedevs.org/uploads/fast-extraction-viewing-frustum-planes-from-world-view-projection-matrix.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.sciencedirect.com/book/9781558608382/level-of-detail-for-3d-graphics": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sciencedirect.com/book/9781558608382/level-of-detail-for-3d-graphics",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Viewport Modes in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://doc.photonengine.com/fusion/v2/technical-samples/fusion-disconnect-reconnect": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://doc.photonengine.com/fusion/v2/technical-samples/fusion-disconnect-reconnect",
+  "blocked": false,
+  "page_title": "Photon Fusion 2 | Disconnect &amp; Reconnect Sample"
+ },
+ "10.1145/360349.360354": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Hierarchical geometric models for visible surface algorithms",
+  "found_year": 1976,
+  "score": 1.0
+ },
+ "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/zeux/meshoptimizer": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/zeux/meshoptimizer",
+  "blocked": false,
+  "page_title": "GitHub - zeux/meshoptimizer: Mesh optimization library that makes meshes smaller and faster to render · GitHub"
+ },
+ "https://docs.unity3d.com/Manual/LinearLighting.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/materials-and-shaders/graphics-color/color-spaces",
+  "blocked": false,
+  "page_title": "Color spaces • Color and High Dynamic Range (HDR) • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/Manual/urp/stp/stp-upscaler.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/cameras/urp/change-resolution-scale-urp/stp-upscaler",
+  "blocked": false,
+  "page_title": "Introduction to Spatial-Temporal Post-processing in URP • Upscaling resolution in URP • 6000.7 • Unity Editor"
+ },
+ "10.1080/10867651.2000.10487517": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Optimized View Frustum Culling Algorithms for Bounding Boxes",
+  "found_year": 2000,
+  "score": 1.0
+ },
+ "https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/",
+  "blocked": false,
+  "page_title": "Half Tile Offset Streaming World Grids &#8211; The blog at the bottom of the sea"
+ },
+ "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.oreilly.com/library/view/programming-game-ai/9781556220784/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.oreilly.com/library/view/programming-game-ai/9781556220784/",
+  "blocked": true
+ },
+ "10.1145/258734.258849": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Surface simplification using quadric error metrics",
+  "found_year": 1997,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s",
+  "blocked": false,
+  "page_title": "GDC Vault - Shared World Shooter: Destiny's Networked Mission Architecture"
+ },
+ "https://natureofcode.com/autonomous-agents/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://natureofcode.com/autonomous-agents/",
+  "blocked": false,
+  "page_title": "5. Autonomous Agents / Nature of Code"
+ },
+ "https://tomlooman.com/unreal-engine-niagara-data-channels/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-niagara-data-channels/",
+  "blocked": false,
+  "page_title": "Niagara Data Channels for Projectile Impacts - Tom Looman"
+ },
+ "10.1145/237170.237216": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Progressive meshes",
+  "found_year": 1996,
+  "score": 1.0
+ },
+ "10.1145/37401.37406": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Flocks, herds and schools: A distributed behavioral model",
+  "found_year": 1987,
+  "score": 1.0
+ },
+ "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gdcvault.com/play/1020791/Approaching-Zero-Driver-Overhead-in": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1020791/Approaching-Zero-Driver-Overhead-in",
+  "blocked": false,
+  "page_title": "GDC Vault - Approaching Zero Driver Overhead in OpenGL (Presented by NVIDIA)"
+ },
+ "https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and",
+  "blocked": false,
+  "page_title": "GDC Vault - Zen of Streaming: Building and Loading 'Ghost of Tsushima'"
+ },
+ "10.1109/ROBOT.2008.4543489": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Reciprocal Velocity Obstacles for real-time multi-agent navigation",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "10.1145/357318.357320": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Particle Systems—a Technique for Modeling a Class of Fuzzy Objects",
+  "found_year": 1983,
+  "score": 0.98
+ },
+ "https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With",
+  "blocked": false,
+  "page_title": "GDC Vault - Optimizing the Graphics Pipeline With Compute"
+ },
+ "10.1016/0167-6423(87)90035-9": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Statecharts: a visual formalism for complex systems",
+  "found_year": 1987,
+  "score": 1.0
+ },
+ "https://ojs.aaai.org/index.php/AAAI/article/view/7994": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ojs.aaai.org/index.php/AAAI/article/view/7994",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.red3d.com/cwr/steer/gdc99/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.red3d.com/cwr/steer/gdc99/",
+  "blocked": false,
+  "page_title": "Steering Behaviors For Autonomous Characters"
+ },
+ "10.1109/TSSC.1968.300136": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+  "found_year": 1968,
+  "score": 1.0
+ },
+ "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_random.c": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_random.c",
+  "blocked": true
+ },
+ "https://www.redblobgames.com/pathfinding/a-star/introduction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+  "blocked": false,
+  "page_title": "Introduction to the A* Algorithm"
+ },
+ "10.1145/566654.566636": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Improving noise",
+  "found_year": 2002,
+  "score": 1.0
+ },
+ "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf",
+  "blocked": true
+ },
+ "https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195",
+  "blocked": false,
+  "page_title": "Procedural Generation in Game Design - 1st Edition - Tanya Short - Tar"
+ },
+ "https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/jpcy/xatlas": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jpcy/xatlas",
+  "blocked": false,
+  "page_title": "GitHub - jpcy/xatlas: Mesh parameterization / UV unwrapping library · GitHub"
+ },
+ "https://gameprogrammingpatterns.com/state.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/state.html",
+  "blocked": false,
+  "page_title": "State &middot; Design Patterns Revisited &middot; Game Programming Patterns"
+ },
+ "https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s",
+  "blocked": false,
+  "page_title": "GDC Vault - Streaming in Sunset Overdrive's Open World"
+ },
+ "https://www.redblobgames.com/maps/terrain-from-noise/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.redblobgames.com/maps/terrain-from-noise/",
+  "blocked": false,
+  "page_title": "Making maps with noise functions"
+ },
+ "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html",
+  "blocked": false,
+  "page_title": "UVs - Blender 5.3 Manual"
+ },
+ "https://pbr-book.org/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/",
+  "blocked": false,
+  "page_title": "Physically Based Rendering: From Theory to Implementation"
+ },
+ "10.1145/566654.566590": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Least squares conformal maps for automatic texture atlas generation",
+  "found_year": 2002,
+  "score": 1.0
+ },
+ "http://the-witness.net/news/2010/09/computing-alpha-mipmaps/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://the-witness.net/news/2010/09/computing-alpha-mipmaps/",
+  "blocked": false,
+  "page_title": "Computing Alpha Mipmaps &#8211; The Witness"
+ },
+ "https://gameprogrammingpatterns.com/object-pool.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/object-pool.html",
+  "blocked": false,
+  "page_title": "Object Pool &middot; Optimization Patterns &middot; Game Programming Patterns"
+ },
+ "https://docs.unity3d.com/ScriptReference/Pool.ObjectPool_1.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/pool/objectpool1",
+  "blocked": false,
+  "page_title": "ObjectPool&lt;T&gt; • UnityEngine.Pool • 6000.7 • Unity Editor"
+ },
+ "10.1109/MCG.1986.276672": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Survey of Texture Mapping",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "10.1561/0600000011": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Mesh Parameterization Methods and Their Applications",
+  "found_year": 2007,
+  "score": 1.0
+ },
+ "http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html",
+  "blocked": false,
+  "page_title": "Heuristics"
+ },
+ "10.1145/964967.801126": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Pyramidal parametrics",
+  "found_year": 1983,
+  "score": 1.0
+ },
+ "https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+  "blocked": false,
+  "page_title": "Introduction to Turing Mesh Shaders | NVIDIA Technical Blog"
+ },
+ "http://www.mikktspace.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.mikktspace.com/",
+  "blocked": false,
+  "page_title": "MikkTSpace.com"
+ },
+ "10.1145/965139.507101": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Simulation of wrinkled surfaces",
+  "found_year": 1978,
+  "score": 1.0
+ },
+ "10.1145/280814.280832": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Appearance-preserving simplification",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/unity2d/sprite/use-editor",
+  "blocked": false,
+  "page_title": "Cut out sprites from a texture • Sprites • 6000.7 • Unity Editor"
+ },
+ "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://seblagarde.wordpress.com/wp-content/uploads/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://scholar.google.com/scholar?q=%22Simulation+of+Wrinkled+Surfaces+Revisited%22+Mikkelsen": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.google.com/sgsync?url=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3D%2522Simulation%2Bof%2BWrinkled%2BSurfaces%2BRevisited%2522%2BMikkelsen%26ntpr%3D&sig=1797364779_AeR99znLPePQAEbzkxXQNiVeUPEk-50O1RfNuNjWG8buJ0f7_A&sg_fe=scife",
+  "blocked": false,
+  "page_title": "Verifying..."
+ },
+ "https://itn-web.it.liu.se/~stegu76/simplexnoise/simplexnoise.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://itn-web.it.liu.se/~stegu76/simplexnoise/simplexnoise.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise",
+  "blocked": false,
+  "page_title": "GDC Vault - Math for Game Programmers: Noise-Based RNG"
+ },
+ "https://www.youtube.com/watch?v=LSNQuFEDOyQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=LSNQuFEDOyQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.codeandweb.com/what-is-a-sprite-sheet": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.codeandweb.com/what-is-a-sprite-sheet",
+  "blocked": false,
+  "page_title": "What is a sprite sheet? - Funny introduction video"
+ },
+ "https://www.gamedeveloper.com/programming/more-ai-in-less-processor-time-egocentric-ai": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/more-ai-in-less-processor-time-egocentric-ai",
+  "blocked": false,
+  "page_title": "More AI in Less Processor Time: 'Egocentric' AI"
+ },
+ "https://www.youtube.com/watch?v=n0zT8YSSFzw": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=n0zT8YSSFzw",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://tomlooman.com/unreal-engine-cpp-timers/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tomlooman.com/unreal-engine-cpp-timers/",
+  "blocked": false,
+  "page_title": "Unreal Engine 5 C++ Timers: SetTimer, FTimerHandle &amp; Delegates Guide - Tom Looman"
+ },
+ "https://www.youtube.com/watch?v=ji0Hfiswcjo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=ji0Hfiswcjo",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/357290.357293": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A Reflectance Model for Computer Graphics",
+  "found_year": 1982,
+  "score": 1.0
+ },
+ "https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gafferongames.com/post/fix_your_timestep/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/fix_your_timestep/",
+  "blocked": false,
+  "page_title": "Fix Your Timestep! | Gaffer On Games"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html",
+  "blocked": false,
+  "page_title": "Introduction &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/Manual/Profiler.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/profiler",
+  "blocked": false,
+  "page_title": "Unity Profiler • Optimization • 6000.7 • Unity Editor"
+ },
+ "https://www.youtube.com/watch?v=CBP5bpwkO54": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=CBP5bpwkO54",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/2993369.2993375": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The asynchronous time warp for virtual reality on consumer hardware",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "https://learnopengl.com/PBR/Theory": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learnopengl.com/PBR/Theory",
+  "blocked": false,
+  "page_title": "LearnOpenGL - Theory"
+ },
+ "https://gafferongames.com/post/integration_basics/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/integration_basics/",
+  "blocked": false,
+  "page_title": "Integration Basics | Gaffer On Games"
+ },
+ "https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/",
+  "blocked": false,
+  "page_title": "Variable Rate Shading: a scalpel in a world of sledgehammers - DirectX Developer Blog"
+ },
+ "https://developers.meta.com/horizon/blog/introducing-application-spacewarp/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/blog/introducing-application-spacewarp/",
+  "blocked": true
+ },
+ "10.1145/2366145.2366183": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Foveated 3D graphics",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "https://developers.meta.com/horizon/documentation/unity/unity-asw/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/documentation/unity/unity-asw/",
+  "blocked": true
+ },
+ "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developers.meta.com/horizon/documentation/unity/os-fixed-foveated-rendering/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/documentation/unity/os-fixed-foveated-rendering/",
+  "blocked": true
+ },
+ "10.1145/333329.333344": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A discussion of cybersickness in virtual environments",
+  "found_year": 2000,
+  "score": 1.0
+ },
+ "10.1109/3DUI.2016.7460053": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Combating VR sickness through subtle dynamic field-of-view modification",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html",
+  "blocked": false,
+  "page_title": "Tunneling Vignette Controller | XR Interaction Toolkit | 3.4.1"
+ },
+ "10.1145/2967934.2968105": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Point &amp; Teleport Locomotion Technique for Virtual Reality",
+  "found_year": 2016,
+  "score": 0.97
+ },
+ "https://www.cs.cmu.edu/~ph/texfund/texfund.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cs.cmu.edu/~ph/texfund/texfund.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1109/VR.2018.8448284": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality",
+  "found_year": 2018,
+  "score": 1.0
+ },
+ "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html",
+  "blocked": false,
+  "page_title": "XR Grab Interactable | XR Interaction Toolkit | 3.0.11"
+ },
+ "https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice",
+  "blocked": false,
+  "page_title": "GDC Vault - Beyond Framerate: Taming Your Timeslice Through Asynchrony"
+ },
+ "10.1109/JPROC.2012.2221071": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Vibrotactile Display: Perception, Technology, and Applications",
+  "found_year": 2013,
+  "score": 1.0
+ },
+ "https://developers.meta.com/horizon/documentation/unity/unity-haptics-sdk/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/documentation/unity/unity-haptics-sdk/",
+  "blocked": true
+ },
+ "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/programming/improved-lerp-smoothing-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/improved-lerp-smoothing-",
+  "blocked": false,
+  "page_title": "Improved Lerp Smoothing."
+ },
+ "https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/rigidbody/collisiondetectionmode",
+  "blocked": false,
+  "page_title": "collisionDetectionMode • Rigidbody • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.3/manual/xr-origin.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.3/manual/xr-origin.html",
+  "blocked": false,
+  "page_title": "XR Origin | XR Core Utilities | 2.3.0"
+ },
+ "https://docs.unity3d.com/Manual/xr-foveated-rendering.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/xr/graphics/foveated-rendering",
+  "blocked": false,
+  "page_title": "Foveated rendering • XR graphics • 6000.7 • Unity Editor"
+ },
+ "10.1117/12.529999": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "&lt;title&gt;Variation and extrema of human interpupillary distance&lt;/title&gt;",
+  "found_year": 2004,
+  "score": 0.86
+ },
+ "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html",
+  "blocked": false,
+  "page_title": "The OpenXR™ 1.1.65 Specification (with all registered extensions)"
+ },
+ "10.1145/2543581.2543590": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The perception of egocentric distances in virtual environments - A review",
+  "found_year": 2013,
+  "score": 0.99
+ },
+ "10.1145/2980179.2980246": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Towards foveated rendering for gaze-tracked virtual reality",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "10.1038/284164a0": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Motion smear",
+  "found_year": 1980,
+  "score": 1.0
+ },
+ "10.1177/0018720812469046": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Frequency Characteristics of Visually Induced Motion Sickness",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "10.1037/0096-1523.18.3.849": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Temporary suppression of visual processing in an RSVP task: An attentional blink?",
+  "found_year": 1992,
+  "score": 1.0
+ },
+ "10.1523/JNEUROSCI.05-07-01688.1985": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The coordination of arm movements: an experimentally confirmed mathematical model",
+  "found_year": 1985,
+  "score": 1.0
+ },
+ "10.1068/p160309": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Way the Ball Bounces: Visual and Auditory Perception of Elasticity and Control of the Bounce Pass",
+  "found_year": 1987,
+  "score": 1.0
+ },
+ "https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1007/BF00234474": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Differential effects of central versus peripheral vision on egocentric and exocentric motion perception",
+  "found_year": 1973,
+  "score": 1.0
+ },
+ "10.1121/1.1908048": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Measurement of Loudness",
+  "found_year": 1955,
+  "score": 1.0
+ },
+ "10.1113/jphysiol.1968.sp008574": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Application of fourier analysis to the visibility of gratings",
+  "found_year": 1968,
+  "score": 1.0
+ },
+ "10.3758/BF03206433": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Sensorimotor synchronization: A review of the tapping literature",
+  "found_year": 2005,
+  "score": 1.0
+ },
+ "10.1037/h0046162": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "On the psychophysical law.",
+  "found_year": 1957,
+  "score": 1.0
+ },
+ "10.1139/y90-044": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Motion sickness: a synthesis and evaluation of the sensory conflict theory",
+  "found_year": 1990,
+  "score": 1.0
+ },
+ "10.1121/1.397184": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Four channels mediate the mechanical aspects of touch",
+  "found_year": 1988,
+  "score": 1.0
+ },
+ "10.1016/0042-6989(77)90069-4": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Spatial configurations for visual hyperacuity",
+  "found_year": 1977,
+  "score": 1.0
+ },
+ "10.1037/h0031322": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Belief in the law of small numbers.",
+  "found_year": 1971,
+  "score": 1.0
+ },
+ "https://github.com/GameTechDev/XeGTAO": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/GameTechDev/XeGTAO",
+  "blocked": false,
+  "page_title": "GitHub - GameTechDev/XeGTAO: An implementation of [Jimenez et al., 2016] Ground Truth Ambient Occlusion, MIT license · G"
+ },
+ "https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/",
+  "blocked": false,
+  "page_title": "Turing Multi&#x2d;View Rendering in VRWorks | NVIDIA Technical Blog"
+ },
+ "https://docs.unity3d.com/ScriptReference/XR.InputDevice.SendHapticImpulse.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/xr/inputdevice/sendhapticimpulse",
+  "blocked": false,
+  "page_title": "SendHapticImpulse(uint, float, float) • InputDevice • 6000.7 • Unity Editor"
+ },
+ "10.1167/11.5.13": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Peripheral vision and pattern recognition: A review",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-tessellation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-tessellation",
+  "blocked": false,
+  "page_title": "Tessellation Stages - Win32 apps | Microsoft Learn"
+ },
+ "10.1068/p3060": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Depth Discrimination from Shading under Diffuse Lighting",
+  "found_year": 2000,
+  "score": 1.0
+ },
+ "https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance",
+  "blocked": false,
+  "page_title": "Scalable Ambient Obscurance | Research"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Distance Field Ambient Occlusion in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "10.1145/166117.166131": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Reality Engine graphics",
+  "found_year": 1993,
+  "score": 0.98
+ },
+ "https://docs.unity3d.com/Manual/SinglePassInstancing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/xr/graphics/stereo-rendering/single-pass-instancing",
+  "blocked": false,
+  "page_title": "Single-pass instanced rendering and custom shaders • Stereo rendering • 6000.7 • Unity Editor"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Virtual Shadow Maps in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "10.1145/964965.808601": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Modeling the interaction of light between diffuse surfaces",
+  "found_year": 1984,
+  "score": 1.0
+ },
+ "10.1109/tssc.1968.300136": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+  "found_year": 1968,
+  "score": 1.0
+ },
+ "https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods",
+  "blocked": true
+ },
+ "10.1167/3.5.3": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Real-world illumination and the perception of surface reflectance properties",
+  "found_year": 2003,
+  "score": 1.0
+ },
+ "https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama",
+  "blocked": true
+ },
+ "10.1145/2343045.2343095": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Tiled and clustered forward shading",
+  "found_year": 2012,
+  "score": 1.0
+ },
+ "10.1145/1015706.1015799": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: Crossref title differs in length"
+ },
+ "10.1145/37402.37435": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Rendering antialiased shadows with depth maps",
+  "found_year": 1987,
+  "score": 1.0
+ },
+ "10.1145/1187112.1187153": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Percentage-closer soft shadows",
+  "found_year": 2005,
+  "score": 1.0
+ },
+ "https://create.unity.com/subnautica-case-study": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://create.unity.com/subnautica-case-study",
+  "blocked": false,
+  "page_title": "Five platforms, 6M+ copies: Creating the undersea world of Subnautica"
+ },
+ "https://godotengine.org/article/godot-showcase-cassette-beasts/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/article/godot-showcase-cassette-beasts/",
+  "blocked": false,
+  "page_title": "Godot Showcase - Cassette Beasts – Godot Engine"
+ },
+ "https://godotengine.org/showcase/dome-keeper/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/showcase/dome-keeper/",
+  "blocked": false,
+  "page_title": "Dome Keeper – Godot Engine"
+ },
+ "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+  "blocked": false,
+  "page_title": "DOOM (2016) - Graphics Study - Adrian Courrèges"
+ },
+ "10.1145/1012551.1012559": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Perceptual sensitivity to head tracking latency in virtual environments with varying degrees of scene complexity",
+  "found_year": 2004,
+  "score": 1.0
+ },
+ "10.1609/aaai.v25i1.7994": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Online Graph Pruning for Pathfinding On Grid Maps",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://gdcvault.com/play/1026496": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1026496",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Marvel's Spider-Man': A Technical Postmortem"
+ },
+ "10.1038/srep07861": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Humans perceive flicker artifacts at 500 Hz",
+  "found_year": 2015,
+  "score": 0.99
+ },
+ "https://github.com/id-Software/DOOM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/DOOM",
+  "blocked": false,
+  "page_title": "GitHub - id-Software/DOOM: DOOM Open Source Release · GitHub"
+ },
+ "10.1037/0033-295x.94.2.115": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Recognition-by-components: A theory of human image understanding.",
+  "found_year": 1987,
+  "score": 1.0
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1068/p5418": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Perceiving Illumination Inconsistencies in Scenes",
+  "found_year": 2005,
+  "score": 1.0
+ },
+ "https://maddymakesgames.com/articles/celeste_and_towerfall_physics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://maddymakesgames.com/articles/celeste_and_towerfall_physics/",
+  "blocked": false,
+  "page_title": "Celeste & TowerFall Physics"
+ },
+ "https://gdcvault.com/play/1027205/contactUs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1027205/contactUs",
+  "blocked": false,
+  "page_title": "GDC Vault - Zen of Streaming: Building and Loading 'Ghost of Tsushima'"
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural",
+  "blocked": false,
+  "page_title": "GDC Vault - GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'"
+ },
+ "10.1145/1111411.1111440": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Variance shadow maps",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://www.roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/",
+  "blocked": false,
+  "page_title": "VR Design Unpacked: The Incredible Details of &#039;Half-Life: Alyx&#039; | Road to VR"
+ },
+ "https://maddythorson.medium.com/celeste-and-towerfall-physics-d24bd2ae0fc5": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://maddythorson.medium.com/celeste-and-towerfall-physics-d24bd2ae0fc5",
+  "blocked": true
+ },
+ "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road",
+  "blocked": false,
+  "page_title": "GDC Vault - Motion Matching and The Road to Next-Gen Animation"
+ },
+ "https://advances.realtimerendering.com/s2006/Chapter7-Shading_in_Valve%27s_Source_Engine.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2006/Chapter7-Shading_in_Valve%27s_Source_Engine.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/profiler-window-navigating.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/analysis/profiler/window-navigating",
+  "blocked": false,
+  "page_title": "Navigating the Profiler window • Unity Profiler • 6000.0 • Unity Editor"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/ImportingModelFiles.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/asset-types/models/importing/importing-model-files",
+  "blocked": false,
+  "page_title": "Importing a model • Importing models into Unity • 6000.0 • Unity Editor"
+ },
+ "https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The",
+  "blocked": false,
+  "page_title": "GDC Vault - It IS Rocket Science! The Physics of 'Rocket League' Detailed"
+ },
+ "https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE",
+  "blocked": false,
+  "page_title": "GDC Vault - Low Complexity, High Fidelity - INSIDE Rendering"
+ },
+ "https://gameprogrammingpatterns.com/contents.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/contents.html",
+  "blocked": false,
+  "page_title": "Table of Contents &middot; Game Programming Patterns"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/Sprites.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/unity2d/sprite",
+  "blocked": false,
+  "page_title": "Sprites • 2D game development • 6000.0 • Unity Editor"
+ },
+ "https://www.gdcvault.com/play/1023522/Advanced-VR-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023522/Advanced-VR-",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced VR Rendering Performance"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.probuilder@latest": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.probuilder@latest/",
+  "blocked": false,
+  "page_title": "Redirecting to latest version of com.unity.probuilder"
+ },
+ "https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in",
+  "blocked": false,
+  "page_title": "GDC Vault - Embracing Push Forward Combat in 'DOOM'"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/2d-physics.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/unity2d/2d-physics",
+  "blocked": false,
+  "page_title": "2D Physics • 2D game development • 6000.0 • Unity Editor"
+ },
+ "https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design",
+  "blocked": false,
+  "page_title": "GDC Vault - Exploring the Tech and Design of 'Noita'"
+ },
+ "https://www.gdcvault.com/play/1021771/Advanced-VR": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1021771/Advanced-VR",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced VR Rendering"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/tilemaps-landing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/unity2d/tilemaps",
+  "blocked": false,
+  "page_title": "Tilemaps • 2D game development • 6000.0 • Unity Editor"
+ },
+ "https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-",
+  "blocked": false,
+  "page_title": "How height, audio cues, and trust sculpted VR locomotion in Half-Life: Alyx"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Actor Ticking in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Introduction to Performance Profiling and Configuration in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Develo"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Modeling Mode in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/importing-static-meshes-using-fbx-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/importing-static-meshes-using-fbx-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Importing Static Meshes Using FBX in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html",
+  "blocked": false,
+  "page_title": "High-level multiplayer &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/performance/cpu_optimization.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/performance/cpu_optimization.html",
+  "blocked": false,
+  "page_title": "CPU optimization &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html",
+  "blocked": false,
+  "page_title": "2D sprite animation &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/projectile-movement-component-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/projectile-movement-component-in-unreal-engine",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html",
+  "blocked": false,
+  "page_title": "Importing images &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/data-assets-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/data-assets-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Data Assets in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html",
+  "blocked": false,
+  "page_title": "Importing 3D scenes &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html",
+  "blocked": false,
+  "page_title": "Using TileMaps &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/QualitySettings-vSyncCount.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/qualitysettings/vsynccount",
+  "blocked": false,
+  "page_title": "vSyncCount • QualitySettings • 6000.0 • Unity Editor"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/paper-2d-overview-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/paper-2d-overview-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Paper 2D Overview in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html",
+  "blocked": false,
+  "page_title": "Physics introduction &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html",
+  "blocked": false,
+  "page_title": "Prototyping levels with CSG &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/class-TextureImporter.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/textures-reference/class-texture-importer",
+  "blocked": false,
+  "page_title": "Texture Import Settings window reference • Textures reference • 6000.0 • Unity Editor"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html",
+  "blocked": false,
+  "page_title": "Input examples &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Paper 2D Tile Sets and Tile Maps in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/",
+  "blocked": false,
+  "page_title": "Redirecting to latest version of com.unity.inputsystem"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Blueprints Visual Scripting in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ScriptableObject.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/scriptableobject",
+  "blocked": false,
+  "page_title": "ScriptableObject • UnityEngine • 6000.0 • Unity Editor"
+ }
+}

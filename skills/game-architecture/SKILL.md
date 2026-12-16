@@ -1,0 +1,23 @@
+---
+name: game-architecture
+description: "Use when structuring game code: components, ECS, events, commands, update order and data-driven content. Also when systems are tangled or hard to extend."
+---
+
+# Architecture
+
+ECS, components, events, commands, update order and data-driven design: how game code is put together.
+
+Find the closest match below and read that lesson. Each one has an implementation spec with starting values, notes for Unity, Unreal and Godot, common mistakes and sources.
+
+Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
+
+| Lesson | Read it when |
+| --- | --- |
+| [Component composition over inheritance](lessons/component-composition.md) | a new enemy type needs copy-pasted code from two existing classes; base classes full of flags like canFly, isPickup, isDestructible; changing a base class breaks unrelated objects |
+| [Event bus and observer](lessons/event-bus.md) | null reference errors from callbacks on objects that were already destroyed; a sound or achievement fires twice, or not at all, depending on load order; nobody can say what happens when the player dies without stepping through a debugger |
+| [Command pattern](lessons/command-pattern.md) | replays slowly diverge from what happened; rebinding controls requires changing gameplay code; AI uses different code paths than the player and behaves inconsistently |
+| [Service locator and dependency injection](lessons/service-locator-and-dependency-injection.md) | NullReferenceException on Instance because a scene loaded in a different order; a test or tool cannot run without starting the whole game; porting to a new platform means editing dozens of files that call platform APIs |
+| [Data-driven design](lessons/data-driven-design.md) | every balance change needs a programmer and a rebuild; the same numbers appear as magic constants in many scripts; a value tweaked in Play Mode is still changed after stopping (Unity) |
+| [Update order and tick groups](lessons/update-order-and-tick-groups.md) | camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; behavior differs between editor and build, or between runs |
+| [Entity Component System (ECS)](lessons/entity-component-system.md) | frame time grows linearly with unit count and the profiler shows cache misses in Update calls; thousands of near-identical objects each with their own script and Update; hitches when many entities change type at once (adding/removing components) |
+| [Data-oriented design and ECS](lessons/data-oriented-design.md) | frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops; thousands of MonoBehaviour/Actor ticks dominate the frame |

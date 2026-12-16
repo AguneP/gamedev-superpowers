@@ -1,0 +1,383 @@
+{
+ "texture-atlas": {
+  "symptoms": [
+   "hundreds of draw calls for sprites or UI",
+   "batches break between sprites",
+   "edges bleed neighboring sprites"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "whitepaper",
+    "title": "Improve Batching Using Texture Atlases",
+    "by": "NVIDIA",
+    "year": 2004,
+    "url": "https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf",
+    "why": "Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them."
+   },
+   {
+    "kind": "report",
+    "title": "A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing",
+    "by": "Jukka Jylänki",
+    "year": 2010,
+    "url": "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf",
+    "why": "Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools."
+   },
+   {
+    "book": "rtr4",
+    "where": "§6.2.5 Texture Atlases and Arrays",
+    "why": "Atlas vs texture array trade-offs (arrays avoid bleeding and wrap problems)."
+   }
+  ],
+  "engines": {
+   "unity": "Sprite Atlas asset (V2); check batches in the Frame Debugger. Texture2DArray for 3D tiling textures.",
+   "unreal": "Paper2D Sprite Sheets / atlas groups; for 3D, Texture2DArray or virtual textures.",
+   "godot": "AtlasTexture, or import a sprite sheet and use Sprite2D region; TileSet atlases for tiles."
+  },
+  "vr": "Atlases are fine; prefer texture arrays for tiling 3D materials because atlas padding still bleeds at the low mips that distant VR surfaces use."
+ },
+ "uv-mapping": {
+  "symptoms": [
+   "texture is stretched or blurry on some faces",
+   "visible seams",
+   "lightmap artifacts or bleeding"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Mesh Parameterization Methods and Their Applications",
+    "by": "Alla Sheffer, Emil Praun, Kenneth Rose",
+    "year": 2006,
+    "venue": "Foundations and Trends in Computer Graphics and Vision 2(2)",
+    "doi": "10.1561/0600000011",
+    "why": "Survey of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams."
+   },
+   {
+    "kind": "paper",
+    "title": "Least Squares Conformal Maps for Automatic Texture Atlas Generation",
+    "by": "Bruno Lévy, Sylvain Petitjean, Nicolas Ray, Jérome Maillot",
+    "year": 2002,
+    "venue": "SIGGRAPH 2002",
+    "doi": "10.1145/566654.566590",
+    "why": "LSCM, the algorithm behind Blender's 'Unwrap' and many auto-unwrappers."
+   },
+   {
+    "kind": "code",
+    "title": "xatlas",
+    "by": "Jonathan Young",
+    "year": 2024,
+    "url": "https://github.com/jpcy/xatlas",
+    "why": "Open-source auto-unwrap and chart packing library used by Godot and many tools for lightmap UVs."
+   },
+   {
+    "kind": "docs",
+    "title": "UV Editing (Blender Manual)",
+    "by": "Blender Foundation",
+    "year": 2024,
+    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html",
+    "why": "Practical unwrapping workflow: seams, islands, packing, texel density."
+   },
+   {
+    "book": "gebb-doom",
+    "where": "Software chapter, §3D Renderer: Perspective-Correct Texture Mapping",
+    "why": "Why walls and floors could be textured cheaply: each has a constant depth along one screen axis."
+   }
+  ],
+  "engines": {
+   "unity": "Mesh.uv (channel 0); Model import 'Generate Lightmap UVs' for uv2. Check with the UV Charts scene view mode.",
+   "unreal": "UV channel 0 for textures, separate channel for lightmaps; Static Mesh Editor > Generate Lightmap UVs.",
+   "godot": "Mesh import 'Lightmap UV' (uses xatlas) for UV2; UV in shaders via UV / UV2."
+  },
+  "vr": "Players inspect props at 20 cm in VR. Give hand-held items much higher texel density than world geometry, and hide seams away from the grip area."
+ },
+ "texture-filtering": {
+  "symptoms": [
+   "pixel art looks blurry",
+   "textures look blocky up close",
+   "floors smear at grazing angles"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "report",
+    "title": "Fundamentals of Texture Mapping and Image Warping",
+    "by": "Paul S. Heckbert",
+    "year": 1989,
+    "venue": "MS thesis, UC Berkeley",
+    "url": "https://www.cs.cmu.edu/~ph/texfund/texfund.pdf",
+    "why": "Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate."
+   },
+   {
+    "kind": "paper",
+    "title": "Survey of Texture Mapping",
+    "by": "Paul S. Heckbert",
+    "year": 1986,
+    "venue": "IEEE Computer Graphics and Applications 6(11)",
+    "doi": "10.1109/MCG.1986.276672",
+    "why": "Short overview of the mapping and filtering choices."
+   },
+   {
+    "book": "rtr4",
+    "where": "§6.2.1 Magnification, §6.2.2 Minification",
+    "why": "Nearest, bilinear, trilinear and anisotropic filtering, with images."
+   },
+   {
+    "book": "pbrt4",
+    "where": "Texture sampling and antialiasing (Ch. 10 Textures and Materials)",
+    "why": "Rigorous treatment of filter footprints and ray differentials."
+   },
+   {
+    "kind": "paper",
+    "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
+    "by": "Chris Green",
+    "year": 2007,
+    "venue": "SIGGRAPH 2007 Courses",
+    "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
+    "doi": "10.1145/1281500.1281665",
+    "why": "Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows."
+   }
+  ],
+  "engines": {
+   "unity": "Texture import: Filter Mode Point / Bilinear / Trilinear, Aniso Level; for pixel art also Compression None and mips off.",
+   "unreal": "Texture Group '2D Pixels (unfiltered)' or Filter = Nearest; anisotropy via r.MaxAnisotropy and the sampler.",
+   "godot": "CanvasItem.texture_filter = NEAREST (project default under rendering/textures/canvas_textures); 3D: BaseMaterial3D.texture_filter."
+  },
+  "vr": "Floors and walls are seen at grazing angles all the time in VR; use anisotropic filtering (8x–16x) on them. Nearest filtering shimmers badly with head motion."
+ },
+ "mipmaps": {
+  "symptoms": [
+   "distant textures sparkle or shimmer",
+   "moire patterns on fences or tiles",
+   "UI looks blurry (mips on by mistake)"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Pyramidal Parametrics",
+    "by": "Lance Williams",
+    "year": 1983,
+    "venue": "SIGGRAPH 1983",
+    "doi": "10.1145/964967.801126",
+    "why": "The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels."
+   },
+   {
+    "book": "rtr4",
+    "where": "§6.2.2 Minification (mipmapping, anisotropic filtering)",
+    "why": "How the GPU picks a mip level from screen-space derivatives and what anisotropic filtering adds."
+   },
+   {
+    "kind": "article",
+    "title": "Computing Alpha Mipmaps",
+    "by": "Ignacio Castaño",
+    "year": 2010,
+    "url": "http://the-witness.net/news/2010/09/computing-alpha-mipmaps/",
+    "why": "Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip."
+   },
+   {
+    "book": "rtgems",
+    "where": "Ch. 20 Texture Level of Detail Strategies for Real-Time Ray Tracing",
+    "why": "Ray cones and ray differentials pick a mip level when there are no screen-space derivatives."
+   },
+   {
+    "book": "rtgems2",
+    "where": "Ch. 7 Texture Coordinate Gradients Estimation for Ray Cones; Ch. 10 Refraction Ray Cones for Texture Level of Detail",
+    "why": "Getting texture gradients, and so a mip level, for rays that do not come from the camera."
+   },
+   {
+    "book": "gpugems2",
+    "where": "Ch. 28 Mipmap-Level Measurement",
+    "why": "A way to measure which mip levels are actually sampled, so you can size textures to what is seen."
+   }
+  ],
+  "engines": {
+   "unity": "Import: Generate Mip Maps, Mip Maps Preserve Coverage for alpha-tested, Aniso Level; Mipmap Streaming to save memory.",
+   "unreal": "Mip Gen Settings per texture; Texture Streaming pool (r.Streaming.PoolSize); 'Required Texture Resolution' view mode.",
+   "godot": "Import > Mipmaps > Generate; Texture filter *_MIPMAPS_ANISOTROPIC on the material."
+  },
+  "vr": "Aliasing and shimmer are far more noticeable in a headset because the head never stops moving. Always mip world textures, preserve alpha coverage for foliage, and use a slight negative mip bias only if you also have MSAA/TAA."
+ },
+ "sprite-sheet-animation": {
+  "symptoms": [
+   "animation speed changes with frame rate",
+   "wrong frame shown at sheet edges",
+   "frames bleed into each other"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "What is a sprite sheet?",
+    "by": "CodeAndWeb",
+    "year": 2024,
+    "url": "https://www.codeandweb.com/what-is-a-sprite-sheet",
+    "why": "Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls."
+   },
+   {
+    "kind": "book",
+    "title": "The Animator's Survival Kit",
+    "by": "Richard Williams",
+    "year": 2001,
+    "venue": "Faber & Faber, ISBN 9780571202287",
+    "url": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+    "why": "Timing on ones and twos (24 vs 12 drawings per second): why 8–12 fps sprite animation still reads as smooth."
+   },
+   {
+    "kind": "docs",
+    "title": "Unity Manual — Sprite Editor: slicing",
+    "by": "Unity",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html",
+    "why": "Grid and automatic slicing with pivot settings."
+   },
+   {
+    "book": "animatorskit",
+    "where": "Walks, Runs & Frame Timing",
+    "why": "Classic breakdown of contact, down, passing and up poses that make 8-frame sprite cycles read with weight."
+   }
+  ],
+  "engines": {
+   "unity": "Slice in the Sprite Editor, build an AnimationClip (or a 2D Animation flipbook); in VFX/particles use Texture Sheet Animation.",
+   "unreal": "Paper2D Flipbooks; for particles, Niagara SubUV with SubImage Index.",
+   "godot": "AnimatedSprite2D + SpriteFrames, or Sprite2D hframes/vframes with frame driven by AnimationPlayer."
+  },
+  "vr": "Sprite characters look like cardboard in stereo. Flipbooks still work well for distant VFX (fire, smoke, explosions) on particles."
+ },
+ "normal-map": {
+  "symptoms": [
+   "bumps look inverted",
+   "seams visible on mirrored UVs",
+   "lighting looks wrong after baking"
+  ],
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "MikkTSpace",
+    "by": "Morten S. Mikkelsen",
+    "year": 2011,
+    "url": "http://www.mikktspace.com/",
+    "why": "Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Simulation of Wrinkled Surfaces",
+    "by": "James F. Blinn",
+    "year": 1978,
+    "venue": "SIGGRAPH 1978",
+    "doi": "10.1145/965139.507101",
+    "why": "Bump mapping: perturbing the normal to fake detail without geometry."
+   },
+   {
+    "kind": "paper",
+    "title": "Appearance-Preserving Simplification",
+    "by": "Jonathan Cohen, Marc Olano, Dinesh Manocha",
+    "year": 1998,
+    "venue": "SIGGRAPH 1998",
+    "doi": "10.1145/280814.280832",
+    "why": "Baking a high-poly model's normals into a map for a low-poly mesh, the workflow every game uses."
+   },
+   {
+    "first": false,
+    "kind": "report",
+    "title": "Simulation of Wrinkled Surfaces Revisited",
+    "by": "Morten S. Mikkelsen",
+    "year": 2008,
+    "venue": "MSc thesis, University of Copenhagen",
+    "url": "https://scholar.google.com/scholar?q=%22Simulation+of+Wrinkled+Surfaces+Revisited%22+Mikkelsen",
+    "why": "The thesis behind MikkTSpace (the original university link is offline; this searches for a current copy). Baker and renderer must use the same tangent basis or seams appear."
+   },
+   {
+    "kind": "paper",
+    "title": "Shading in Valve's Source Engine",
+    "by": "Jason L. Mitchell, Gary McTaggart, Chris Green",
+    "year": 2006,
+    "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
+    "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf",
+    "doi": "10.1145/1185657.1185832",
+    "why": "Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction."
+   },
+   {
+    "kind": "talk",
+    "title": "Half-Life 2 / Valve Source Shading",
+    "by": "Gary McTaggart",
+    "year": 2004,
+    "venue": "GDC 2004",
+    "url": "https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf",
+    "why": "The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction."
+   },
+   {
+    "book": "fged2",
+    "where": "§7.5 Tangent Space; §7.6 Bump Mapping",
+    "why": "Building the tangent frame and using it to apply normal maps."
+   }
+  ],
+  "engines": {
+   "unity": "Texture Type = Normal map (sets linear and the right packing). Unity expects OpenGL-style (Y+, green up).",
+   "unreal": "Compression = Normalmap. Unreal expects DirectX-style (Y−); tick 'Flip Green Channel' for Y+ maps.",
+   "godot": "Imports as normal map automatically when used in normal_texture; expects OpenGL-style (Y+)."
+  },
+  "vr": "Normal maps look flat up close in stereo because the parallax is missing. Use real geometry or parallax occlusion for big depth on things the player can approach; keep normal maps for fine detail."
+ },
+ "pbr-maps": {
+  "symptoms": [
+   "metal looks like plastic",
+   "materials look different under each light",
+   "baked shadows in textures"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "course-notes",
+    "title": "Real Shading in Unreal Engine 4",
+    "by": "Brian Karis (Epic Games)",
+    "year": 2013,
+    "venue": "SIGGRAPH 2013 Physically Based Shading course",
+    "url": "https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf",
+    "why": "The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation."
+   },
+   {
+    "kind": "course-notes",
+    "title": "Physically-Based Shading at Disney",
+    "by": "Brent Burley",
+    "year": 2012,
+    "venue": "SIGGRAPH 2012 course",
+    "url": "https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf",
+    "why": "Where the artist-friendly base color/metallic/roughness parameterisation comes from."
+   },
+   {
+    "kind": "course-notes",
+    "title": "Moving Frostbite to Physically Based Rendering 3.0",
+    "by": "Sébastien Lagarde, Charles de Rousiers",
+    "year": 2014,
+    "venue": "SIGGRAPH 2014 course",
+    "url": "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf",
+    "why": "The production side: valid albedo ranges, units for lights, and validation tools for artists."
+   },
+   {
+    "kind": "paper",
+    "title": "A Reflectance Model for Computer Graphics",
+    "by": "Robert L. Cook, Kenneth E. Torrance",
+    "year": 1982,
+    "venue": "ACM Transactions on Graphics 1(1)",
+    "doi": "10.1145/357290.357293",
+    "why": "The microfacet specular model underneath every modern PBR shader."
+   },
+   {
+    "kind": "article",
+    "title": "LearnOpenGL — PBR Theory",
+    "by": "Joey de Vries",
+    "year": 2017,
+    "url": "https://learnopengl.com/PBR/Theory",
+    "why": "Approachable walkthrough of the BRDF terms with code."
+   }
+  ],
+  "engines": {
+   "unity": "URP/HDRP Lit use SMOOTHNESS (1 − roughness), usually in the metallic map's alpha (URP) or the Mask Map's alpha (HDRP: R metallic, G AO, B detail mask, A smoothness).",
+   "unreal": "Roughness directly; pack ORM (R AO, G roughness, B metallic) with sRGB off.",
+   "godot": "StandardMaterial3D with ORM texture (R occlusion, G roughness, B metallic)."
+  },
+  "vr": "Specular aliasing (sparkling highlights on bumpy shiny surfaces) is very visible in VR. Use geometric specular anti-aliasing (HDRP and URP have options) or raise roughness slightly at distance."
+ }
+}

@@ -1,0 +1,160 @@
+---
+import { handbookUrl, repositoryUrl, url } from '../lib/site';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+
+const links = [
+  { label: 'Lessons', href: handbookUrl('learn') },
+  { label: 'Demos', href: handbookUrl('demos') },
+  { label: 'Case studies', href: handbookUrl('cases') },
+  { label: 'Sources', href: handbookUrl('sources') },
+];
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="container bar">
+    <a class="brand" href={url()}><Logo />GameDev Superpowers</a>
+    <nav aria-label="Main">
+      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="actions">
+      <button type="button" data-theme-toggle aria-label="Switch color theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"></path></svg>
+      </button>
+      <a class="github" href={repositoryUrl}>GitHub</a>
+      <Button href={url('#install')} size="small">Install</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const header = document.querySelector('header')!;
+  const syncHeader = () => header.toggleAttribute('data-over-scene', scrollY < header.offsetHeight && Boolean(document.querySelector('[data-horizon]')));
+  syncHeader();
+  addEventListener('scroll', syncHeader, { passive: true });
+
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const { theme } = root.dataset;
+    const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = isDark ? 'light' : 'dark';
+    localStorage.setItem('gfg.theme', root.dataset.theme);
+  });
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-header);
+    background: var(--color-bg);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    color: var(--color-text);
+    transition: background-color var(--duration-slow), border-color var(--duration-slow);
+  }
+
+  header[data-over-scene] {
+    border-color: transparent;
+    background: transparent;
+    color-scheme: dark;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: var(--header-height);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav,
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    font-size: var(--text-small);
+  }
+
+  .actions {
+    gap: var(--space-4);
+    margin-left: auto;
+  }
+
+  nav a,
+  .github {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav a:hover,
+  .github:hover {
+    color: var(--color-text);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: var(--size-control-small);
+    height: var(--size-control-small);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-text-muted);
+  }
+
+  button:hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  svg {
+    width: var(--size-icon);
+    height: var(--size-icon);
+  }
+
+  circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  path {
+    fill: currentColor;
+  }
+
+  .skip {
+    position: fixed;
+    z-index: var(--layer-skip-link);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    transform: translateY(-110%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  @media (max-width: 60rem) {
+    nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .github {
+      display: none;
+    }
+  }
+</style>

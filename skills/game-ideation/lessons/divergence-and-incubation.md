@@ -1,0 +1,34 @@
+# Divergence, convergence & incubation
+
+Trying to invent new ideas and critique them in the same sentence is like driving with one foot on the gas and the other on the brake. Strong creative work splits the process into distinct phases: diverge first (generate volume rapidly, defer judgment, explore weird dead ends), incubate (step away from the screen for a walk, shower or overnight break so remote associations surface), and then converge ruthlessly with clear criteria. Judging idea #1 right away traps you on the first decent local hill while far better designs sit one valley over.
+
+## Implementation
+
+Run ideation in three timed blocks: 20 minutes of pure divergence (target 15+ sketches or mechanics with zero criticism allowed), a mandatory incubation break away from the desk (a 15-minute walk or overnight sleep), and a 20-minute convergence pass that scores candidates against your constraints and picks two to prototype.
+
+- **Unity:** Keep an `Experiments/` folder or separate prototype branch where rough scenes live without breaking the main vertical slice.
+- **Unreal:** Use lightweight scratch levels for divergent mechanic spikes before promoting winners into the main project plugin.
+- **Godot:** Spin up isolated scene files in a `sandbox/` directory so divergent ideas never tangle with production autoloads.
+
+## Symptoms
+
+- Brainstorms die on the first critique
+- Staring at the same stuck design doc for hours
+- Every prototype looks like a small tweak of the first idea
+
+## Mistakes to avoid
+
+Opening a brainstorm by debating feasibility and edge cases on idea #1. Staring at a broken design doc for six straight hours hoping brute force will unlock a fresh angle. Never converging — endlessly collecting moodboards and ideas without committing to a prototype.
+
+## In VR
+
+Stepping out of the headset for short breaks prevents both visual fatigue and design tunnel vision.
+
+## Sources
+
+- [Give your ideas some legs: The positive effect of walking on creative thinking](https://doi.org/10.1037/a0036577) (Marily Oppezzo, Daniel L. Schwartz, 2014, Experiments 1–4). Controlled evidence that walking measurably boosts divergent idea generation by ~60%.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 7, Brainstorming Tips (Defer Judgement & Incubate)). Practical habits for separating wild idea generation from analytical filtering.
+- [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapter 6, Conceptualization). Structured divergent brainstorming, mind-mapping and selection workflows for game teams.
+- [Designing Games: A Guide to Engineering Experiences](https://tynansylvester.com/book/) (Tynan Sylvester, 2013, Chapter 14, Motivation and Creative Stamina). Managing creative energy, avoiding burnout and letting tough design problems simmer.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/divergence-and-incubation

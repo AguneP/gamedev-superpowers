@@ -1,0 +1,944 @@
+{
+ "entity-component-system": {
+  "symptoms": [
+   "frame time grows linearly with unit count and the profiler shows cache misses in Update calls",
+   "thousands of near-identical objects each with their own script and Update",
+   "hitches when many entities change type at once (adding/removing components)",
+   "crashes or skipped entities when systems destroy things while iterating",
+   "stale handle bugs: a dead enemy's ID now controls a newly spawned one"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "ECS FAQ: Frequently asked questions about Entity Component Systems",
+    "by": "Sander Mertens",
+    "year": 2019,
+    "venue": "GitHub",
+    "url": "https://github.com/SanderMertens/ecs-faq",
+    "why": "Clear definitions plus the archetype vs sparse-set vs bitset storage comparison, listing which engines use which.",
+    "first": true
+   },
+   {
+    "kind": "talk",
+    "title": "Overwatch Gameplay Architecture and Netcode",
+    "by": "Timothy Ford",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+    "why": "A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together."
+   },
+   {
+    "kind": "video",
+    "title": "Overwatch Gameplay Architecture and Netcode",
+    "by": "Timothy Ford (GDC)",
+    "year": 2017,
+    "venue": "YouTube (GDC channel)",
+    "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+    "why": "Free recording of the same talk."
+   },
+   {
+    "kind": "docs",
+    "title": "Archetypes concepts",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "venue": "Entities 1.3 manual",
+    "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-archetypes.html",
+    "why": "How Unity stores entities with the same component set in 16 KiB chunks, and why structural changes cost a move."
+   },
+   {
+    "kind": "docs",
+    "title": "Overview of Mass Entity in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+    "why": "Unreal's archetype-based ECS (fragments, processors) used for crowds and traffic."
+   },
+   {
+    "kind": "docs",
+    "title": "ECS",
+    "by": "Bevy contributors",
+    "year": 2024,
+    "venue": "Bevy quick start guide",
+    "url": "https://bevy.org/learn/quick-start/getting-started/ecs/",
+    "why": "Short, readable introduction to entities, components, systems and queries in an engine that is ECS all the way down."
+   },
+   {
+    "kind": "book",
+    "title": "Data Locality",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/data-locality.html",
+    "why": "Why contiguous arrays beat pointer chasing; the cache argument behind ECS."
+   }
+  ],
+  "engines": {
+   "unity": "Unity Entities (DOTS) with Burst and the Job System; author in GameObjects and bake to entities via subscenes. Use IJobEntity or SystemAPI.Query; use EntityCommandBuffer for structural changes. Keep MonoBehaviours for one-off objects and UI.",
+   "unreal": "Mass Entity plugin (MassEntity, MassGameplay): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.",
+   "godot": "No built-in ECS. Use servers directly (PhysicsServer3D, RenderingServer with MultiMesh) for thousands of things, or a GDExtension wrapper around flecs or EnTT. For most Godot games, nodes plus pooling are enough."
+  },
+  "vr": "VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90-120 Hz on PSVR2), so ECS is useful for crowds, debris and projectiles, especially on standalone mobile CPUs. Keep the player rig, hands and grabbed objects in the regular object model: they are few and need tight per-frame ordering with tracking data."
+ },
+ "component-composition": {
+  "symptoms": [
+   "a new enemy type needs copy-pasted code from two existing classes",
+   "base classes full of flags like canFly, isPickup, isDestructible",
+   "changing a base class breaks unrelated objects",
+   "one script file is thousands of lines and every bug fix touches it",
+   "designers wait on programmers for every new object variant"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Component",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/component.html",
+    "why": "The chapter on splitting one monolithic class into independent components, with the communication options between them.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Evolve Your Hierarchy: Refactoring Game Entities with Components",
+    "by": "Mick West",
+    "year": 2007,
+    "venue": "Cowboy Programming (orig. Game Developer magazine)",
+    "url": "https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/",
+    "why": "First-hand account of moving Tony Hawk-era Neversoft code from a deep hierarchy to components."
+   },
+   {
+    "kind": "talk",
+    "title": "A Data-Driven Game Object System",
+    "by": "Scott Bilas",
+    "year": 2002,
+    "venue": "GDC 2002",
+    "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+    "why": "Dungeon Siege's component-based object system, an early shipped example of composition defined in data."
+   },
+   {
+    "kind": "docs",
+    "title": "Introduction to components",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "venue": "Unity 6 Manual",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Components.html",
+    "why": "Unity's GameObject as a container of components."
+   },
+   {
+    "kind": "docs",
+    "title": "Components in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine",
+    "why": "ActorComponent, SceneComponent and PrimitiveComponent and how Actors are assembled from them."
+   },
+   {
+    "kind": "docs",
+    "title": "Scene organization",
+    "by": "Godot Engine contributors",
+    "year": 2024,
+    "venue": "Godot Engine documentation",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html",
+    "why": "Godot's guidance on composing scenes from child nodes and keeping them loosely coupled."
+   }
+  ],
+  "engines": {
+   "unity": "GameObject + MonoBehaviour components. Cache GetComponent results in Awake, use [RequireComponent] for hard dependencies, and prefab variants for designer-made combinations.",
+   "unreal": "Actor + UActorComponent/USceneComponent. Put reusable behavior (health, interaction, inventory) in components rather than deep AActor subclasses; GAS itself is delivered as a component.",
+   "godot": "Nodes are the components: add child nodes (Area3D, a Health node with a script) and save combinations as scenes. Talk upward with signals and downward with direct calls."
+  },
+  "vr": "Interactables are a good fit for composition on every headset: a Grabbable, a Usable trigger action and a Haptic feedback component can be mixed onto any prop. Keep the hand/controller abstraction (Quest/standalone, PC VR runtimes via OpenXR, PSVR2) in one input component so props never ask which platform they run on."
+ },
+ "event-bus": {
+  "symptoms": [
+   "null reference errors from callbacks on objects that were already destroyed",
+   "a sound or achievement fires twice, or not at all, depending on load order",
+   "nobody can say what happens when the player dies without stepping through a debugger",
+   "stack overflow from an event handler that triggers the same event",
+   "memory keeps growing across level loads"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Observer",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/observer.html",
+    "why": "The pattern, its real cost, the lapsed-listener problem and when synchronous notification hurts.",
+    "first": true
+   },
+   {
+    "kind": "book",
+    "title": "Event Queue",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/event-queue.html",
+    "why": "Decoupling when an event is processed from when it is sent, plus the feedback-loop and stale-state pitfalls."
+   },
+   {
+    "kind": "video",
+    "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
+    "by": "Ryan Hipple (Unity)",
+    "year": 2017,
+    "venue": "Unite Austin 2017 (YouTube)",
+    "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+    "why": "Event channels as ScriptableObject assets so scenes and prefabs never reference each other."
+   },
+   {
+    "kind": "docs",
+    "title": "Using signals",
+    "by": "Godot Engine contributors",
+    "year": 2024,
+    "venue": "Godot Engine documentation",
+    "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+    "why": "Godot's built-in observer: declaring, connecting and emitting signals."
+   },
+   {
+    "kind": "docs",
+    "title": "Multicast Delegates in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/multicast-delegates-in-unreal-engine",
+    "why": "Unreal's one-to-many delegates, binding and broadcast."
+   },
+   {
+    "kind": "docs",
+    "title": "Configure custom events in the Editor",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "venue": "Unity 6 Manual",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/unity-events.html",
+    "why": "UnityEvent: serialized, Inspector-wired callbacks."
+   }
+  ],
+  "engines": {
+   "unity": "C# events/Action for code, UnityEvent for Inspector wiring, ScriptableObject event channels for cross-scene messages. Unsubscribe in OnDisable/OnDestroy; avoid anonymous lambdas you cannot remove.",
+   "unreal": "DECLARE_DYNAMIC_MULTICAST_DELEGATE for Blueprint-visible events, native multicast delegates for C++. Gameplay Message Subsystem (Lyra) acts as a tag-based event bus. Use AddUObject/AddDynamic so bindings die with the object.",
+   "godot": "Signals on nodes for local events; an autoload EventBus node with signals for global ones. Connections to freed objects are removed automatically, but use CONNECT_ONE_SHOT or disconnect explicitly for temporary listeners; call_deferred for queued behavior."
+  },
+  "vr": "Haptics, audio and UI feedback often listen to gameplay events; if they run a frame late through a queue, the delay is usually fine for UI but should stay inside about one frame for touch feedback (hand hits, grabs) on Quest/standalone, PC VR and PSVR2 alike. Route platform-specific feedback (controller haptics, PSVR2 headset rumble) through one listener so gameplay code stays platform-neutral."
+ },
+ "command-pattern": {
+  "symptoms": [
+   "replays slowly diverge from what happened",
+   "rebinding controls requires changing gameplay code",
+   "AI uses different code paths than the player and behaves inconsistently",
+   "undo leaves objects slightly off from where they started",
+   "network desyncs that cannot be reproduced locally"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Command",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/command.html",
+    "why": "Input handling, actor commands, undo/redo and why commands are an object-oriented replacement for callbacks.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Developing Your Own Replay System",
+    "by": "Cyrille Wagner",
+    "year": 2004,
+    "venue": "Gamasutra (Game Developer)",
+    "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+    "why": "Recording inputs, delta time and RNG seeds for deterministic replays, versus saving full state."
+   },
+   {
+    "kind": "book",
+    "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+    "by": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+    "year": 1994,
+    "venue": "Addison-Wesley, ISBN 0201633612",
+    "why": "The original catalog entry for Command (undoable operations, queuing, logging).",
+    "url": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"
+   },
+   {
+    "kind": "docs",
+    "title": "UndoRedo",
+    "by": "Godot Engine contributors",
+    "year": 2024,
+    "venue": "Godot Engine class reference",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_undoredo.html",
+    "why": "A ready-made action-based undo/redo stack with do/undo methods and properties."
+   },
+   {
+    "kind": "docs",
+    "title": "Undo",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "venue": "Unity Scripting API",
+    "url": "https://docs.unity3d.com/ScriptReference/Undo.html",
+    "why": "Editor undo by recording object state before changes, the store-the-old-value approach."
+   }
+  ],
+  "engines": {
+   "unity": "Input System actions map to your own command structs; for editor tools use Undo.RecordObject. Netcode for Entities and Unity's input buffers use tick-stamped input commands (ICommandData).",
+   "unreal": "Enhanced Input actions feed gameplay; GAS abilities act like commands with activation and cancel. Editor undo uses FScopedTransaction plus Modify(). Replays use the DemoNetDriver (records network traffic rather than commands).",
+   "godot": "InputMap actions produce commands in _unhandled_input; UndoRedo (or EditorUndoRedoManager in plugins) for undo; store commands as Resources or Dictionaries for save and replay."
+  },
+  "vr": "VR input is continuous (6DoF hand poses every frame), so commands work best for discrete actions (grab, release, fire, teleport) while poses are streamed or sampled per tick. For replays and multiplayer on Quest/standalone, PC VR and PSVR2, record poses at a fixed tick rate alongside discrete commands, and keep one platform-neutral command set fed by each platform's input layer."
+ },
+ "service-locator-and-dependency-injection": {
+  "symptoms": [
+   "NullReferenceException on Instance because a scene loaded in a different order",
+   "a test or tool cannot run without starting the whole game",
+   "porting to a new platform means editing dozens of files that call platform APIs",
+   "state from the previous level leaks through a static manager",
+   "nobody knows which classes use the save system"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Service Locator",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/service-locator.html",
+    "why": "The pattern for games, including the null service, logging decorators and scope choices.",
+    "first": true
+   },
+   {
+    "kind": "book",
+    "title": "Singleton",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/singleton.html",
+    "why": "Why singletons are usually the wrong answer and what to use instead."
+   },
+   {
+    "kind": "article",
+    "title": "Inversion of Control Containers and the Dependency Injection pattern",
+    "by": "Martin Fowler",
+    "year": 2004,
+    "venue": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/injection.html",
+    "why": "The article that named dependency injection and compared it directly to service locator."
+   },
+   {
+    "kind": "docs",
+    "title": "Programming Subsystems in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-subsystems-in-unreal-engine",
+    "why": "Engine-managed service objects with defined lifetimes (engine, game instance, world, local player)."
+   },
+   {
+    "kind": "docs",
+    "title": "Singletons (Autoload)",
+    "by": "Godot Engine contributors",
+    "year": 2024,
+    "venue": "Godot Engine documentation",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html",
+    "why": "Godot's global nodes, their uses and their trade-offs."
+   },
+   {
+    "kind": "docs",
+    "title": "VContainer",
+    "by": "hadashiA",
+    "year": 2024,
+    "venue": "VContainer documentation",
+    "url": "https://vcontainer.hadashikick.jp/",
+    "why": "A lightweight Unity DI container built with IL2CPP and allocation cost in mind."
+   }
+  ],
+  "engines": {
+   "unity": "A bootstrap scene or RuntimeInitializeOnLoadMethod as the composition root; VContainer or Zenject for DI; ScriptableObject-held services as a lighter option. Watch IL2CPP code stripping with reflection-based containers.",
+   "unreal": "Use UGameInstanceSubsystem, UWorldSubsystem or ULocalPlayerSubsystem instead of static singletons; they are created and destroyed with their owner and fetched via GetSubsystem<T>(). Online services go through the Online Subsystem interfaces.",
+   "godot": "Autoloads act as a service locator; keep them thin and hand references to scenes in an init method or via exported properties. Use platform checks (OS.has_feature) at the autoload to pick implementations."
+  },
+  "vr": "VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR/OpenXR, PSVR2), each with its own entitlement, achievements, save and haptics APIs. Put each behind an interface registered at boot so gameplay code is identical across platforms, and give every service a null version so the game still runs in the editor without a headset."
+ },
+ "update-order-and-tick-groups": {
+  "symptoms": [
+   "camera or held object jitters while moving even at high frame rate",
+   "a weapon visibly lags one frame behind the hand",
+   "behavior differs between editor and build, or between runs",
+   "physics objects stutter against a smoothly moving camera",
+   "the profiler shows many small Update calls taking a large share of the frame"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Update Method",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/update-method.html",
+    "why": "Per-object update, its ordering pitfalls and modifying the object list during update.",
+    "first": true
+   },
+   {
+    "kind": "book",
+    "title": "Game Loop",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/game-loop.html",
+    "why": "The frame structure that update phases live in, including fixed steps and interpolation."
+   },
+   {
+    "kind": "docs",
+    "title": "Event function execution order",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "venue": "Unity 6 Manual",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html",
+    "why": "The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering."
+   },
+   {
+    "kind": "docs",
+    "title": "Actor Ticking in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-ticking-in-unreal-engine",
+    "why": "Tick groups, tick dependencies and what is safe to read in each group."
+   },
+   {
+    "kind": "docs",
+    "title": "Idle and Physics Processing",
+    "by": "Godot Engine contributors",
+    "year": 2024,
+    "venue": "Godot Engine documentation",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+    "why": "_process vs _physics_process and when each runs."
+   },
+   {
+    "kind": "article",
+    "title": "10000 Update() calls",
+    "by": "Valentin Simonov",
+    "year": 2015,
+    "venue": "Unity Blog",
+    "url": "https://unity.com/blog/engine-platform/10000-update-calls",
+    "why": "Measured overhead of engine-called Update methods versus one manager looping over objects."
+   },
+   {
+    "kind": "docs",
+    "title": "System groups",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "venue": "Entities 1.3 manual",
+    "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html",
+    "why": "Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes."
+   }
+  ],
+  "engines": {
+   "unity": "Movement in Update or FixedUpdate, cameras and attachments in LateUpdate; [DefaultExecutionOrder] for the few scripts that must run early; PlayerLoop API to insert custom phases; Entities uses system groups with [UpdateBefore]/[UpdateAfter].",
+   "unreal": "Set PrimaryActorTick.TickGroup per actor/component and AddTickPrerequisiteActor/Component for dependencies. Cameras update after pawns in the player camera manager; disable ticking on actors that do not need it.",
+   "godot": "Use _physics_process for movement and physics, _process for visuals; process_priority and process_physics_priority (lower runs first) to order nodes. Cameras that follow can use physics interpolation in Godot 4."
+  },
+  "vr": "In VR the headset and controller poses are updated late in the frame (late latching or a pre-render pose update) on Quest/standalone, PC VR and PSVR2. Anything attached to hands or head (held items, hand UI, laser pointers) must read the pose after that update, or it will visibly lag or swim against the hand. Keep physics-driven hands in the fixed step and rendering-only attachments after the final pose."
+ },
+ "data-driven-design": {
+  "symptoms": [
+   "every balance change needs a programmer and a rebuild",
+   "the same numbers appear as magic constants in many scripts",
+   "a value tweaked in Play Mode is still changed after stopping (Unity)",
+   "saves break when an item is renamed",
+   "a broken data row is found only when a player reaches that content"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Type Object",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/type-object.html",
+    "why": "One class plus data records per breed; the core pattern behind data-driven content.",
+    "first": true
+   },
+   {
+    "kind": "talk",
+    "title": "A Data-Driven Game Object System",
+    "by": "Scott Bilas",
+    "year": 2002,
+    "venue": "GDC 2002",
+    "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+    "why": "Dungeon Siege's content defined in data templates, with lessons on tools and validation."
+   },
+   {
+    "kind": "docs",
+    "title": "ScriptableObject",
+    "by": "Unity Technologies",
+    "year": 2025,
+    "venue": "Unity 6.1 Manual",
+    "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html",
+    "why": "Unity's data asset type and how changes persist in the editor versus at runtime."
+   },
+   {
+    "kind": "docs",
+    "title": "Data Driven Gameplay Elements in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine",
+    "why": "Data Tables and Curve Tables imported from CSV/JSON."
+   },
+   {
+    "kind": "docs",
+    "title": "Resources",
+    "by": "Godot Engine contributors",
+    "year": 2024,
+    "venue": "Godot Engine documentation",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html",
+    "why": "Custom Resource classes as typed, saveable data containers."
+   },
+   {
+    "kind": "video",
+    "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
+    "by": "Ryan Hipple (Unity)",
+    "year": 2017,
+    "venue": "Unite Austin 2017 (YouTube)",
+    "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+    "why": "Designer-editable variables and data assets in a shipped Unity project."
+   }
+  ],
+  "engines": {
+   "unity": "ScriptableObjects for definitions, Addressables for loading them; OnValidate and editor tests for validation. Treat ScriptableObjects as read-only at runtime; copy into instance state.",
+   "unreal": "UPrimaryDataAsset for definitions (works with the Asset Manager for async loading), Data Tables and Curve Tables from CSV/JSON for tabular numbers; IsDataValid for validation.",
+   "godot": "Custom Resource scripts with @export fields, saved as .tres; resource_local_to_scene or duplicate() when an instance must change its copy."
+  },
+  "vr": "VR builds often need per-platform tuning: lower particle counts or draw distance on Quest/standalone than on PC VR or PSVR2, and comfort defaults (snap turn angles, vignette strength). Keep these in data per platform profile so the same gameplay code ships everywhere and testers can tune in-headset with hot reload instead of rebuilding."
+ },
+ "economy-sinks-and-faucets": {
+  "symptoms": [
+   "late-game players have millions of gold and nothing to spend it on",
+   "player market prices keep rising patch after patch",
+   "new players cannot afford anything in trading hubs",
+   "rewards stop motivating because the currency is worthless",
+   "players hoard consumables instead of using them"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Value chains: A method for creating and balancing faucet-and-drain game economies",
+    "by": "Daniel Cook",
+    "year": 2021,
+    "venue": "Lost Garden",
+    "url": "https://lostgarden.com/2021/12/12/value-chains/",
+    "why": "A practical method to map resources from source to drain and tie each to a player need.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Virtual Worlds: A First-Hand Account of Market and Society on the Cyberian Frontier",
+    "by": "Edward Castronova",
+    "year": 2001,
+    "venue": "CESifo Working Paper / SSRN",
+    "doi": "10.2139/ssrn.294828",
+    "why": "Early economic study of EverQuest showing virtual economies follow real economic behavior. Crossref lists 2002 for the SSRN record."
+   },
+   {
+    "kind": "book",
+    "title": "Virtual Economies: Design and Analysis",
+    "by": "Vili Lehdonvirta, Edward Castronova",
+    "year": 2014,
+    "venue": "MIT Press",
+    "doi": "10.7551/mitpress/9525.001.0001",
+    "why": "Textbook on designing virtual economies: money supply, sinks, inflation and market design."
+   },
+   {
+    "kind": "paper",
+    "title": "Simulating Mechanics to Study Emergence in Games",
+    "by": "Joris Dormans",
+    "year": 2011,
+    "venue": "AIIDE 2011 workshop (AI in the Game Design Process)",
+    "doi": "10.1609/aiide.v7i3.12477",
+    "why": "Machinations diagrams: sources, drains, pools and converters, simulated before the game is built."
+   },
+   {
+    "kind": "book",
+    "title": "Game Balance",
+    "by": "Ian Schreiber, Brenda Romero",
+    "year": 2021,
+    "venue": "CRC Press",
+    "doi": "10.1201/9781315156422",
+    "why": "Chapters on economic systems, resource flows and cost curves in a full balance textbook."
+   },
+   {
+    "kind": "docs",
+    "title": "Machinations documentation",
+    "by": "Machinations",
+    "year": 2024,
+    "venue": "docs.machinations.io",
+    "url": "https://docs.machinations.io/",
+    "why": "Tool for modeling and simulating faucet, pool and drain economies visually."
+   },
+   {
+    "book": "gamebalance",
+    "where": "Chapter 16, Economies, Faucets & Sinks",
+    "why": "Detailed models of currency inflation, proportional sinks and late-game gold absorption."
+   }
+  ],
+  "engines": {
+   "unity": "Keep currencies, prices and drop rates in ScriptableObjects or remote config; log faucet/sink events through your analytics service with the source as a parameter.",
+   "unreal": "Store prices and rewards in Data Tables/Curve Tables; track currency as a GAS attribute or a save-game struct; send telemetry events through the Analytics plugin.",
+   "godot": "Economy numbers in Resources or JSON; an autoload Economy node that is the only place currency changes, so every faucet and sink can be logged in one spot."
+  },
+  "vr": "VR sessions are often shorter and more physical than flatscreen ones, on Quest/standalone, PC VR and PSVR2 alike, so tune faucets per session rather than per long grind, and avoid sinks that require lots of menu shopping in a headset; diegetic sinks (repairing a weapon at a bench, paying a hand-held toll) fit better."
+ },
+ "progression-curves": {
+  "symptoms": [
+   "players quit at a specific level where time per level suddenly jumps",
+   "early levels fly by so fast that unlocks overwhelm the player",
+   "max-level players outnumber everyone else within weeks",
+   "content at the player's level is too easy or too hard",
+   "players grind old content because it gives better XP per minute"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Level 7: Advancement, Progression and Pacing",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/",
+    "why": "Progression as challenge versus skill plus power, and how to pace power growth in PvE and PvP.",
+    "first": true
+   },
+   {
+    "kind": "book",
+    "title": "Game Balance",
+    "by": "Ian Schreiber, Brenda Romero",
+    "year": 2021,
+    "venue": "CRC Press",
+    "doi": "10.1201/9781315156422",
+    "why": "Book-length treatment, including progression in PvE games and cost and power curves."
+   },
+   {
+    "kind": "article",
+    "title": "Level 2: Numeric Relationships",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+    "why": "Linear, exponential and triangular relationships between game values."
+   },
+   {
+    "kind": "article",
+    "title": "Level 3: Transitive Mechanics and Cost Curves",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+    "why": "Deriving a cost curve so that cost and benefit grow together."
+   },
+   {
+    "kind": "article",
+    "title": "Experience",
+    "by": "Bulbapedia contributors",
+    "year": 2024,
+    "venue": "Bulbapedia",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+    "why": "A documented real example of several published XP-curve families (fast, medium, slow, erratic) in one long-running series."
+   },
+   {
+    "book": "gamebalance",
+    "where": "Chapter 8, Progression Curves & Power Scaling",
+    "why": "Compares linear, polynomial and exponential cost-vs-income formulas with worked tables."
+   }
+  ],
+  "engines": {
+   "unity": "Store the curve as an AnimationCurve or a table in a ScriptableObject; write an editor window that plots time per level from income assumptions.",
+   "unreal": "Curve Float or Curve Table assets (importable from CSV); GAS attributes can scale by level using scalable floats tied to curve tables.",
+   "godot": "Curve resources or an exported Array in a Resource; a small @tool script can draw time per level in the editor."
+  },
+  "vr": "Physical effort makes play sessions shorter and more variable in VR, on Quest/standalone, PC VR and PSVR2, so measure progression in minutes of active play and aim for meaningful milestones within one 20-40 minute session rather than relying on long grinds."
+ },
+ "loot-tables-and-pity": {
+  "symptoms": [
+   "forum threads about 'cursed' accounts that never drop an item",
+   "a crit or stun lands three times in a row and the fight feels unfair",
+   "observed drop rates in telemetry differ from the design document",
+   "players farm the same boss for hours with no reward",
+   "a tweak to one table changes drops elsewhere"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Level 4: Probability and Randomness",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/",
+    "why": "The basics of dice, independent events and expected value for game balance.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Level 5: Probability and Randomness Gone Horribly Wrong",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/08/04/level-5-probability-and-randomness-gone-horribly-wrong/",
+    "why": "How players misread probability, and design responses to perceived unfairness."
+   },
+   {
+    "kind": "paper",
+    "title": "A linear algorithm for generating random numbers with a given distribution",
+    "by": "Michael D. Vose",
+    "year": 1991,
+    "venue": "IEEE Transactions on Software Engineering",
+    "doi": "10.1109/32.92917",
+    "why": "The standard O(n) setup, O(1) sampling alias method for weighted tables."
+   },
+   {
+    "kind": "article",
+    "title": "Darts, Dice, and Coins: Sampling from a Discrete Distribution",
+    "by": "Keith Schwarz",
+    "year": 2011,
+    "venue": "keithschwarz.com",
+    "url": "https://www.keithschwarz.com/darts-dice-coins/",
+    "why": "Clear walkthrough of weighted-sampling methods up to a numerically stable Vose alias method."
+   },
+   {
+    "kind": "code",
+    "title": "Calculate Pseudo Random for Dota 2",
+    "by": "SiAce",
+    "year": 2019,
+    "venue": "GitHub Gist",
+    "url": "https://gist.github.com/SiAce/0a5ffadc0b58023ece037de16eb91c99",
+    "why": "Code that solves the PRD constant C for a given nominal probability."
+   },
+   {
+    "kind": "paper",
+    "title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
+    "by": "David Zendle, Paul Cairns",
+    "year": 2018,
+    "venue": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0206767",
+    "why": "Survey evidence linking loot box spending to problem gambling, the ethical limit on paid random rewards."
+   }
+  ],
+  "engines": {
+   "unity": "Tables as ScriptableObjects; Unity.Mathematics.Random or System.Random seeded per source; store pity counters in the save data.",
+   "unreal": "Data Tables for entries, FRandomStream for seeded rolls, pity counters in the SaveGame or player state on the server for multiplayer.",
+   "godot": "Resources for tables, RandomNumberGenerator with an explicit seed per source; RandomNumberGenerator.rand_weighted for simple weighted picks."
+  },
+  "vr": "Physical rewards (opening a chest with your hands, a weapon that visibly drops) have more impact in VR on Quest/standalone, PC VR and PSVR2, so streaks of nothing feel worse; use pity on wanted drops. Keep roll results server- or host-authoritative in multiplayer, never on the client that grabs the chest."
+ },
+ "damage-formulas": {
+  "symptoms": [
+   "some enemies take 0 damage from fast weapons",
+   "stacking defensive items makes a character immortal",
+   "players say armor is useless past a point (they are reading the percentage, not effective HP)",
+   "tooltips show different numbers from what is dealt",
+   "one stat dominates every build"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Game Balance",
+    "by": "Ian Schreiber, Brenda Romero",
+    "year": 2021,
+    "venue": "CRC Press",
+    "doi": "10.1201/9781315156422",
+    "why": "The balance textbook covering combat math, numeric relationships and how to compare costs and benefits.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Level 2: Numeric Relationships",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+    "why": "Comparing items by the HP they save, plus linear vs diminishing-returns relationships."
+   },
+   {
+    "kind": "article",
+    "title": "Level 3: Transitive Mechanics and Cost Curves",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+    "why": "Putting a defense stat on the same cost curve as offense."
+   },
+   {
+    "kind": "article",
+    "title": "Diablo 3 Damage Reduction Explained",
+    "by": "Northwar",
+    "year": 2020,
+    "venue": "Maxroll.gg",
+    "url": "https://maxroll.gg/d3/resources/damage-reduction-explained",
+    "why": "A worked shipped example: multiplicative stacking of reduction sources and toughness as effective HP."
+   },
+   {
+    "kind": "code",
+    "title": "GASDocumentation: Gameplay Effect Execution Calculation",
+    "by": "Dan Kestranek (tranek)",
+    "year": 2019,
+    "venue": "GitHub",
+    "url": "https://github.com/tranek/GASDocumentation",
+    "why": "How damage is computed in Unreal's GAS with an execution calculation that reads attacker and target attributes."
+   }
+  ],
+  "engines": {
+   "unity": "One static DamageCalculator used by every source; numbers from ScriptableObjects; unit tests that check expected outputs for a table of inputs.",
+   "unreal": "UGameplayEffectExecutionCalculation in GAS for damage (captures attacker and target attributes), with a Damage meta-attribute applied in PostGameplayEffectExecute.",
+   "godot": "A DamageInfo Resource or Dictionary passed through a single autoload or static function; Health nodes apply the result and emit signals."
+  },
+  "vr": "Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) produce hit strengths from swing speed and hit location, so damage inputs vary much more than button-press damage. Clamp and curve velocity-based damage, keep a minimum, and be careful with flat subtraction, which can make light but valid swings do nothing."
+ },
+ "stat-modifiers": {
+  "symptoms": [
+   "move speed slowly drifts after many buffs are applied and removed",
+   "tooltips disagree with actual numbers",
+   "one build hits damage numbers far beyond anything else because multipliers chain",
+   "the same buff from several sources stacks when it should not",
+   "removing an item leaves part of its bonus behind"
+  ],
+  "refs": [
+   {
+    "kind": "code",
+    "title": "GASDocumentation: Modifiers and modifier aggregation",
+    "by": "Dan Kestranek (tranek)",
+    "year": 2019,
+    "venue": "GitHub",
+    "url": "https://github.com/tranek/GASDocumentation",
+    "why": "Documents Unreal GAS's aggregation, ((BaseValue + Additive) * Multiplicitive) / Division, plus Override, and that Multiply modifiers are summed before applying.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Gameplay Attributes and Attribute Sets for the Gameplay Ability System in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine",
+    "why": "Base value versus current value and how active effects change the current value."
+   },
+   {
+    "kind": "docs",
+    "title": "Gameplay Effects for the Gameplay Ability System in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "venue": "Unreal Engine documentation",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine",
+    "why": "Modifier operations, durations and stacking policies in a production system."
+   },
+   {
+    "kind": "book",
+    "title": "Game Balance",
+    "by": "Ian Schreiber, Brenda Romero",
+    "year": 2021,
+    "venue": "CRC Press",
+    "doi": "10.1201/9781315156422",
+    "why": "Covers how additive and multiplicative bonuses interact and how to keep stat growth in check."
+   },
+   {
+    "kind": "article",
+    "title": "Level 2: Numeric Relationships",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+    "why": "Linear vs exponential relationships, the root of additive vs multiplicative stacking."
+   },
+   {
+    "kind": "book",
+    "title": "Type Object",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/type-object.html",
+    "why": "Sharing base stats through type data while instances hold their own modifiers."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in stat system; write a Stat class with a modifier list and dirty flag, base values from ScriptableObjects. Keep it plain C# so it can be unit tested.",
+   "unreal": "GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; use Modifier Magnitude Calculations or Execution Calculations when you need a custom order.",
+   "godot": "A Stat Resource holding base and an Array of modifier Resources, emitting a changed signal after recompute; base values exported in data Resources."
+  },
+  "vr": "In VR some 'stats' are physical, such as weapon weight, grip strength or swing speed limits in physics-hand games on Quest/standalone, PC VR and PSVR2. Run them through the same modifier pipeline so a strength buff changes both damage and how heavy a weapon feels, and clamp physics-affecting stats tightly to avoid unstable joints."
+ },
+ "balancing-with-simulation": {
+  "symptoms": [
+   "each balance patch introduces a new dominant option",
+   "nobody can say why an item costs what it costs",
+   "playtests spend hours finding math problems a sheet would catch in seconds",
+   "the spreadsheet and the game disagree on a weapon's damage",
+   "win rates for one class swing wildly between patches"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Game Balance",
+    "by": "Ian Schreiber, Brenda Romero",
+    "year": 2021,
+    "venue": "CRC Press",
+    "doi": "10.1201/9781315156422",
+    "why": "The standard textbook on game balance, with chapters on spreadsheets, cost curves, simulation and analytics.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Level 8: Metrics and Statistics",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/",
+    "why": "Using data from play and statistics to check balance."
+   },
+   {
+    "kind": "article",
+    "title": "Level 3: Transitive Mechanics and Cost Curves",
+    "by": "Ian Schreiber",
+    "year": 2010,
+    "venue": "Game Balance Concepts (online course)",
+    "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+    "why": "How to build and use a cost curve in a spreadsheet."
+   },
+   {
+    "kind": "paper",
+    "title": "Evaluating Competitive Game Balance with Restricted Play",
+    "by": "Alexander Jaffe, Alex Miller, Erik Andersen, Yun-En Liu, Anna Karlin, Zoran Popovic",
+    "year": 2012,
+    "venue": "AIIDE 2012",
+    "doi": "10.1609/aiide.v8i1.12513",
+    "why": "Measuring balance by how well automated agents do when restricted to one strategy."
+   },
+   {
+    "kind": "paper",
+    "title": "Demonstrating the Feasibility of Automatic Game Balancing",
+    "by": "Vanessa Volz, Günter Rudolph, Boris Naujoks",
+    "year": 2016,
+    "venue": "GECCO 2016",
+    "doi": "10.1145/2908812.2908913",
+    "why": "Evolutionary search plus simulated play to tune card decks toward balance goals."
+   },
+   {
+    "kind": "paper",
+    "title": "Simulating Mechanics to Study Emergence in Games",
+    "by": "Joris Dormans",
+    "year": 2011,
+    "venue": "AIIDE 2011 workshop (AI in the Game Design Process)",
+    "doi": "10.1609/aiide.v7i3.12477",
+    "why": "Machinations used to simulate and balance a game design before it was built."
+   },
+   {
+    "book": "gamebalance",
+    "where": "Chapters 12–14, Probability, Spreadsheets & Monte Carlo Simulation",
+    "why": "Shows how to combine spreadsheet models and automated match simulations with human playtesting."
+   }
+  ],
+  "engines": {
+   "unity": "Import/export ScriptableObject data to CSV or Google Sheets with an editor script; run the simulation as plain C# in an Edit Mode test or batch-mode build.",
+   "unreal": "Data Tables and Curve Tables round-trip with CSV; run headless sims with a commandlet or automation tests; Gauntlet for larger automated runs.",
+   "godot": "Resources exported to CSV/JSON; run simulations headless with godot --headless --script for CI."
+  },
+  "vr": "Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking limits and how hard it is to aim while moving differ from flatscreen, and also between Quest/standalone, PC VR and PSVR2 controllers. Use the model for the math, then check time-to-kill and accuracy assumptions with in-headset telemetry on each target platform."
+ }
+}

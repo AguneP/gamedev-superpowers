@@ -1,0 +1,23 @@
+---
+name: game-networking
+description: "Use when building multiplayer: prediction, interpolation, lockstep, lag compensation, RPCs, interest management and host migration. Also when players rubber-band or desync."
+---
+
+# Multiplayer
+
+Send requests, predict motion, filter updates and transfer players between servers.
+
+Find the closest match below and read that lesson. Each one has an implementation spec with starting values, notes for Unity, Unreal and Godot, common mistakes and sources.
+
+Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
+
+| Lesson | Read it when |
+| --- | --- |
+| [Interpolation and extrapolation (netcode)](lessons/network-interpolation.md) | other players jitter or teleport; remote players move smoothly but are hard to hit; characters slide past corners and snap back |
+| [Client-side prediction and reconciliation](lessons/client-prediction.md) | your own character responds a ping-length after you press a key; you snap back or rubber-band when the server corrects you; you shot right at someone but the hit did not count |
+| [RPCs & replicated state](lessons/rpc-replication.md) | gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch |
+| [Lag compensation (server rewind)](lessons/lag-compensation.md) | players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt |
+| [Deterministic lockstep and input replays](lessons/deterministic-lockstep.md) | players see different outcomes of the same battle; a replay plays back correctly at first, then units walk into walls; the whole game stutters when one player's connection hiccups |
+| [Interest management](lessons/interest-management.md) | bandwidth spikes in crowds; players pop in near a boundary; replication graph sends too much |
+| [Server transfer](lessons/server-transfer.md) | freeze at zone border; server handoff duplicates inventory; seamless travel stalls |
+| [Host migration](lessons/host-migration.md) | host quits and match ends; progress rolls back after disconnect; two hosts after reconnect |

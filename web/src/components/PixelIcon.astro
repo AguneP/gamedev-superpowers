@@ -1,0 +1,18 @@
+---
+interface Props {
+  rows: string[];
+}
+
+const { rows } = Astro.props;
+const pixels = rows.flatMap((row, y) => [...row].flatMap((key, x) => (key === '#' ? `M${x} ${y}h1v1h-1z` : [])));
+---
+
+<svg viewBox={`0 0 ${rows[0].length} ${rows.length}`} shape-rendering="crispEdges" aria-hidden="true"><path d={pixels.join('')}></path></svg>
+
+<style>
+  svg {
+    width: var(--space-5);
+    height: var(--space-5);
+    fill: currentColor;
+  }
+</style>

@@ -1,0 +1,240 @@
+[
+ {
+  "slug": "silhouette-readability",
+  "category_id": "art",
+  "category": "Visual foundations",
+  "name": "Silhouette readability",
+  "num": "111",
+  "tagline": "Can you recognize a pose with all the detail removed?",
+  "text": "Fill a character with one dark color. The outline and the holes between limbs now carry the whole pose. A bent arm against a jacket disappears. Move the elbow out and the wedge of sky tells you where the arm goes.",
+  "prompt": "Compare the same key pose as a solid shape at gameplay size and at thumbnail size. Keep a visible gap between the hand and the torso at the smallest size.",
+  "sections": [
+   [
+    "When to use it",
+    "Block in a character or a new animation before spending time on costume details."
+   ],
+   [
+    "Implementation example",
+    "Freeze the pose at its most important frame. Shrink it to 32 pixels tall and ask a teammate which way the character is facing."
+   ],
+   [
+    "Common mistakes",
+    "Checking only the front view. A clear gap can close from an overhead camera."
+   ]
+  ],
+  "related": [
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "squash-and-stretch",
+    "Squash and stretch"
+   ]
+  ]
+ },
+ {
+  "slug": "value-grouping",
+  "category_id": "art",
+  "category": "Visual foundations",
+  "name": "Value grouping",
+  "num": "112",
+  "tagline": "Make the exit easy to spot even in grayscale.",
+  "text": "Value is how light or dark a shape looks. Group background details into a narrow range and reserve a strong light–dark boundary for a landmark. Compare the two scenes in grayscale to check whether the landmark still stands out.",
+  "prompt": "Group scenery into dark, middle and light shapes. Give the exit the strongest local contrast and test the scene without color.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a value study when players walk past an important landmark."
+   ],
+   [
+    "Implementation example",
+    "Paint the distant hills in nearby midtones. Frame a bright opening with a dark arch and check the composition at half size."
+   ],
+   [
+    "Common mistakes",
+    "Giving every decorative light the same contrast as the goal."
+   ]
+  ],
+  "related": [
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ]
+  ]
+ },
+ {
+  "slug": "pixel-scaling",
+  "category_id": "art2d",
+  "category": "2D game art",
+  "name": "Integer pixel scaling",
+  "num": "113",
+  "tagline": "Keep every texel the same width on screen.",
+  "text": "Nearest sampling keeps edges hard. It cannot divide a display pixel in half. At 2.5×, two source columns must share five output columns, so one gets two and the other three. The bar under each character shows the width of every column.",
+  "prompt": "Use nearest sampling. For a viewport that fits the base image, take the floor of the smaller width and height ratios, then center the integer-scaled result.",
+  "sections": [
+   [
+    "When to use it",
+    "Use this for low-resolution sprites with deliberate one-pixel outlines."
+   ],
+   [
+    "Implementation example",
+    "A 320 × 180 image in 1366 × 768 fits at 4×. Center the 1280 × 720 result with 43 pixels on each side and 24 above and below."
+   ],
+   [
+    "Common mistakes",
+    "Turning off filtering but still stretching to fill a fractional viewport."
+   ]
+  ],
+  "related": [
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ]
+  ]
+ },
+ {
+  "slug": "parallax-layers",
+  "category_id": "art2d",
+  "category": "2D game art",
+  "name": "Parallax layers",
+  "num": "114",
+  "tagline": "Create depth by scrolling distant scenery more slowly.",
+  "text": "As a camera travels right, nearby objects slide left quickly while distant mountains barely move. Multiply camera travel by a separate factor for each layer. A factor of zero pins a layer to the screen and one follows the world.",
+  "prompt": "Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for side-scrolling backgrounds with distinct depth planes."
+   ],
+   [
+    "Implementation example",
+    "After 200 px of travel, shift the hills 40 px at 0.2 and the trees 160 px at 0.8. Match both edges of each repeating strip."
+   ],
+   [
+    "Common mistakes",
+    "Applying camera motion twice by moving both the parent and the child by the full offset."
+   ]
+  ],
+  "related": [
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ],
+   [
+    "value-grouping",
+    "Value grouping"
+   ]
+  ]
+ },
+ {
+  "slug": "modular-kits",
+  "category_id": "art3d",
+  "category": "3D modeling",
+  "name": "Modular environment kits",
+  "num": "115",
+  "tagline": "Build a reusable wall kit that snaps together without seams.",
+  "text": "A grid places pivots. It does not guarantee the meshes meet. With matching left-edge pivots, the next wall begins one grid step away. Subtract the mesh width from that step to find a gap or overlap.",
+  "prompt": "Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.",
+  "sections": [
+   [
+    "When to use it",
+    "Use repeatable walls, floor pieces and trims to build many rooms from a small kit."
+   ],
+   [
+    "Implementation example",
+    "Place four 2 m panels at 0, 2, 4 and 6 m. Shortening each to 1.95 m leaves a 5 cm opening at every internal joint."
+   ],
+   [
+    "Common mistakes",
+    "Snapping the origins while ignoring export scale or decorative trim that extends beyond the joint."
+   ]
+  ],
+  "related": [
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "z-fighting",
+    "Z-fighting"
+   ]
+  ]
+ },
+ {
+  "slug": "beveled-edges",
+  "category_id": "art3d",
+  "category": "3D modeling",
+  "name": "Beveled edges",
+  "num": "116",
+  "tagline": "Give a hard corner a strip of surface that can catch light.",
+  "text": "A mathematically sharp corner jumps from one face direction to another. A bevel cuts across it and adds intermediate directions. Width controls the size of the cut. Segments divide the cut into more faces. Watch the highlight move across the rim.",
+  "prompt": "Compare a sharp copy and a beveled copy under a moving light. Choose the smallest width that reads at the target distance, then add segments only where the profile looks faceted.",
+  "sections": [
+   [
+    "When to use it",
+    "Use on close-up props and hard-surface edges that need to catch highlights."
+   ],
+   [
+    "Implementation example",
+    "Start with one chamfer on a crate. Compare it with a three-segment bevel at the same width under a moving light."
+   ],
+   [
+    "Common mistakes",
+    "Adding segments when the bevel is too narrow to cover a pixel."
+   ]
+  ],
+  "related": [
+   [
+    "flat-smooth-shading",
+    "Flat and smooth shading"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ]
+  ]
+ },
+ {
+  "slug": "flat-smooth-shading",
+  "category_id": "art3d",
+  "category": "3D modeling",
+  "name": "Flat and smooth shading",
+  "num": "117",
+  "tagline": "Change how light crosses a mesh without changing its outline.",
+  "text": "Flat shading uses one normal direction per face. Smooth shading interpolates vertex normals across each triangle. The shading can look round even when the contour is still made of straight edges. Compare both meshes and toggle the wireframe.",
+  "prompt": "Compare flat and interpolated normals on identical geometry. Inspect the contour against a plain background before increasing mesh density.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for rounded props or deliberate facets on stylized models."
+   ],
+   [
+    "Implementation example",
+    "Start with a coarse sphere. Switch to smooth shading and trace its outer edge. Raise the geometry resolution until that outline also reads as round."
+   ],
+   [
+    "Common mistakes",
+    "Trying to fix an angular silhouette with smooth shading or a normal map."
+   ]
+  ],
+  "related": [
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "beveled-edges",
+    "Beveled edges"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,291 @@
+---
+import { getLesson } from '../lib/handbook';
+import { lessonUrl } from '../lib/site';
+import Stream from './Stream.astro';
+import Switch from './Switch.astro';
+
+const techniques = [
+  { id: 'coyote', slug: 'coyote-time', value: '0.12 s after the ledge' },
+  { id: 'buffer', slug: 'input-buffering', value: '0.10 s before landing' },
+  { id: 'squash', slug: 'squash-and-stretch', value: '28% at takeoff and landing' },
+  { id: 'particles', slug: 'particle-system', value: 'Dust on steps and jumps' },
+  { id: 'parallax', slug: 'parallax-layers', value: 'Three layers behind the ground' },
+].map((technique) => ({ ...technique, name: getLesson(technique.slug).name }));
+
+const lanes = [
+  { id: 'plain', label: 'Without the lessons' },
+  { id: 'taught', label: 'With the lessons' },
+];
+---
+
+<section class="playground" data-playground aria-label="Playable comparison">
+  <div class="session">
+    <p class="request" data-beat><Stream text="Players say the jump ignores them. Can you fix it?" /></p>
+    <p class="reading" data-beat>Read <code>game-feel/coyote-time.md</code></p>
+    <p class="reply" data-beat>
+      <Stream text="Presses just after a ledge and just before landing get lost. I'll catch both, then give the jump some weight." />
+    </p>
+    <ul>
+      {techniques.map(({ id, slug, name, value }) => (
+        <li data-beat>
+          <div>
+            <a href={lessonUrl(slug)}>{name}</a>
+            <span>{value}</span>
+          </div>
+          <Switch label={name} technique={id} />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="game">
+    <div data-stage>
+      {lanes.map(({ id, label }) => (
+        <div data-lane={id}>
+          <div class="status">
+            <span>{label}</span>
+            <span class="verdict" data-verdict></span>
+            <span>Falls <b data-falls>0</b></span>
+          </div>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      ))}
+    </div>
+    <div class="controls">
+      <button type="button" class="jump" data-jump>Jump <kbd>Space</kbd></button>
+      <p>One button drives both runners.</p>
+      <button type="button" class="replay" data-replay>Replay</button>
+      <button type="button" class="pause" data-pause>Pause</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountPlayground } from '../scripts/playground';
+
+  document.querySelectorAll<HTMLElement>('[data-playground]').forEach(mountPlayground);
+</script>
+
+<style>
+  .playground {
+    display: grid;
+    grid-template-columns: var(--playground-sidebar) minmax(0, 1fr);
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .session {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-right: var(--size-hairline) solid var(--color-line);
+  }
+
+  .request {
+    align-self: flex-end;
+    max-width: 92%;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface-raised);
+  }
+
+  .reading {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .reading code {
+    color: var(--color-accent);
+  }
+
+  [data-live] [data-beat] {
+    opacity: 0;
+  }
+
+  [data-live] [data-shown] {
+    opacity: 1;
+  }
+
+  [data-live] .request[data-shown],
+  [data-live] .reading[data-shown],
+  [data-live] li[data-shown] {
+    animation: rise var(--duration-slow) var(--ease-out);
+  }
+
+  ul {
+    margin-top: auto;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-1);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  li a {
+    display: block;
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+  }
+
+  li span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .game,
+  [data-stage],
+  [data-lane] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  [data-stage] {
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .status,
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--playground-bar-height);
+    padding-inline: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .status b {
+    display: inline-block;
+    min-width: 2ch;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-weight: var(--weight-regular);
+    text-align: right;
+  }
+
+  .verdict {
+    flex: 1;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .verdict[data-ok='true'] {
+    color: var(--color-positive);
+  }
+
+  .verdict[data-ok='false'] {
+    color: var(--color-negative);
+  }
+
+  canvas {
+    flex: 1 1 var(--playground-lane-height);
+    width: 100%;
+    min-height: 0;
+    image-rendering: pixelated;
+  }
+
+  .controls {
+    padding-block: var(--space-3);
+  }
+
+  .controls button {
+    min-height: var(--size-control-small);
+    padding-inline: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+    touch-action: manipulation;
+  }
+
+  .controls button:disabled {
+    visibility: hidden;
+  }
+
+  .controls button:hover {
+    border-color: var(--color-control-line);
+  }
+
+  .controls button:active {
+    background: var(--color-surface-raised);
+  }
+
+  kbd {
+    margin-left: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .pause {
+    min-width: var(--size-button-stable);
+  }
+
+  .replay {
+    margin-left: auto;
+  }
+
+  @media (max-width: 60rem) {
+    .playground {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .game {
+      order: -1;
+    }
+
+    .session {
+      border-top: var(--size-hairline) solid var(--color-line);
+      border-right: 0;
+    }
+
+    canvas {
+      flex: none;
+      height: calc(var(--playground-lane-height) * 0.8);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .status {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 var(--space-4);
+      padding-block: var(--space-2);
+    }
+
+    .verdict {
+      order: 1;
+      flex-basis: 100%;
+      min-height: 1lh;
+      text-align: left;
+    }
+
+    .controls p,
+    kbd {
+      display: none;
+    }
+
+    .jump {
+      flex: 1;
+    }
+  }
+</style>

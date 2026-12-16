@@ -1,0 +1,142 @@
+[
+ {
+  "slug": "rpc-replication",
+  "name": "RPCs & replicated state",
+  "num": "107",
+  "category_id": "net",
+  "category": "Multiplayer",
+  "tagline": "What should a late joiner see?",
+  "text": "A remote procedure call (RPC) asks another machine to run code. Replicated state describes what is true now. Move the join time past the gate opening. Even reliable delivery to everyone connected at that instant leaves the newcomer with a closed gate.",
+  "prompt": "Send an open request with a gate ID. Validate the sender and range on the server, set the open flag once and initialize each observer from that flag. Test joining before and after the change.",
+  "sections": [
+   [
+    "When to use it",
+    "Use requests for intent, state for persistent consequences and transient events for sounds. A new observer needs the current gate pose, even if it missed every animation."
+   ],
+   [
+    "Implementation example",
+    "```\nonRequest(sender, gate):\n  if canReach(sender, gate) and allowed(sender, gate):\n    gate.open = true\nonInitialState(state): setPose(state.open)\nonChange(state): animateTo(state.open)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A toggle can undo itself on retry. Set an explicit value. Avoid depending on a property arriving before an RPC in the same tick."
+   ]
+  ],
+  "related": [
+   [
+    "interest-management",
+    "Interest management"
+   ],
+   [
+    "client-prediction",
+    "Client prediction"
+   ]
+  ]
+ },
+ {
+  "slug": "interest-management",
+  "name": "Interest management",
+  "num": "108",
+  "category_id": "net",
+  "category": "Multiplayer",
+  "tagline": "Which entities need an update?",
+  "text": "Compute a separate set of relevant entities for each connection. The ring tracks one observer. Bright columns are inside its area of interest. Increase the radius and compare payload per second with broadcasting every entity.",
+  "prompt": "Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.",
+  "sections": [
+   [
+    "When to use it",
+    "Use when world size grows faster than what one player can interact with. Keep party status and global objectives on separate channels."
+   ],
+   [
+    "Implementation example",
+    "```\nnear = queryCells(observer, exitRadius)\nnext = {e in near where distance(e) <=\n        (e in current ? exitRadius : enterRadius)}\nsendBaseline(next - current)\nretire(current - next)\ncurrent = next\n```"
+   ],
+   [
+    "Common mistakes",
+    "A single threshold can repeatedly spawn and remove entities. Use a wider exit radius. The demo isolates one threshold and assumes 40 payload bytes per entity per tick, excluding headers and initial baselines."
+   ]
+  ],
+  "related": [
+   [
+    "server-transfer",
+    "Server transfer"
+   ],
+   [
+    "network-interpolation",
+    "Network interpolation"
+   ]
+  ]
+ },
+ {
+  "slug": "server-transfer",
+  "name": "Server transfer",
+  "num": "109",
+  "category_id": "net",
+  "category": "Multiplayer",
+  "tagline": "Cross a zone without losing authority",
+  "text": "As a player approaches a boundary, server A can prepare server B while A still simulates movement. Compare a cold transfer with one that starts early. The pause is the preparation time left at the crossing. This simplified model assumes an instantaneous final commit.",
+  "prompt": "Stage a snapshot at B while A owns the player. Freeze at an agreed tick, apply the final delta and atomically change the owner and epoch. Reject stale writes and resume from the next input.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for planned movement between zones. Loading scenery, subscribing to neighbors and transferring write authority are separate operations."
+   ],
+   [
+    "Implementation example",
+    "```\nstage(B, snapshot(A))\nfreeze(A, tick)\nawait ready(B, deltaThrough(tick))\nif compareAndSwap(owner, (A,n), (B,n+1)):\n  routeInputs(B, after=tick)\nelse: reconcileWithOwnerRecord()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Two active writers can duplicate rewards. Enforce the epoch at the write destination. On timeout read the owner record before resuming either side. The example protocol is illustrative and independent of Bungie’s implementation."
+   ]
+  ],
+  "related": [
+   [
+    "host-migration",
+    "Host migration"
+   ],
+   [
+    "interest-management",
+    "Interest management"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ]
+  ]
+ },
+ {
+  "slug": "host-migration",
+  "name": "Host migration",
+  "num": "110",
+  "category_id": "net",
+  "category": "Multiplayer",
+  "tagline": "Recover a session after the host leaves",
+  "text": "When a player-host disconnects, the replacement may have only a checkpoint. Compare the last confirmed tick with the last saved tick. A retained input log can close the gap if the simulation replays deterministically.",
+  "prompt": "Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for player-hosted sessions that must survive a departure. Decide which state can roll back and which transactions need separate durable storage."
+   ],
+   [
+    "Implementation example",
+    "```\nlease = acquireNextLease(session)\nrestore(checkpoint)\nfor tick in contiguousLogAfter(checkpoint.tick):\n  simulate(tick.inputs)\npublish(lease, state)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A snapshot held only by the departing host cannot help. Replicate checkpoints before failure. A replay also needs random seeds, timers and a contiguous history. Never reissue external purchases during replay."
+   ]
+  ],
+  "related": [
+   [
+    "server-transfer",
+    "Server transfer"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ]
+  ]
+ }
+]

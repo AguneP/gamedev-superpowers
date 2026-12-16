@@ -1,0 +1,158 @@
+{
+ "rpc-replication": {
+  "symptoms": [
+   "gate stays closed for late joiners",
+   "RPC arrived before the state",
+   "reconnecting loses a switch"
+  ],
+  "engines": {
+   "unity": "In Netcode for GameObjects use an [Rpc(SendTo.Server)] request and a server-written NetworkVariable<bool>. Apply its current value in OnNetworkSpawn.",
+   "unreal": "Route Server RPCs through an owned actor. Replicate the flag with RepNotify and share pose logic with initialization.",
+   "godot": "Check multiplayer.get_remote_sender_id() inside the request RPC. Synchronize the flag with MultiplayerSynchronizer."
+  },
+  "vr": "Keep local hand feedback immediate while waiting for confirmation. Let the shared gate follow the confirmed state.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "RPC vs NetworkVariable",
+    "by": "Unity",
+    "year": "NGO",
+    "where": "Choosing between RPCs and NetworkVariables",
+    "why": "Explains why a connected audience and a future observer need different information.",
+    "url": "https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Replicated Object Execution Order",
+    "by": "Epic Games",
+    "year": "UE 5",
+    "where": "RPCs and replicated properties",
+    "why": "Check the actual ordering guarantees before coupling messages.",
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 5, Object Replication & Chapter 6, RPCs",
+    "why": "Step-by-step C++ design of stateful object replication alongside remote procedure calls."
+   }
+  ]
+ },
+ "interest-management": {
+  "symptoms": [
+   "bandwidth spikes in crowds",
+   "players pop in near a boundary",
+   "replication graph sends too much"
+  ],
+  "engines": {
+   "unity": "In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.",
+   "unreal": "Start with actor relevancy and NetCullDistanceSquared. Profile Replication Graph for large actor counts.",
+   "godot": "Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells."
+  },
+  "vr": "Group the head and hands of a remote avatar so they appear together. Keep tracking local.",
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Interest management for distributed virtual environments",
+    "by": "Elvis S. Liu & Georgios K. Theodoropoulos",
+    "year": 2014,
+    "where": "ACM Computing Surveys · spatial filtering",
+    "why": "Compare ways to partition space and select recipients.",
+    "doi": "10.1145/2535417",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Actor Relevancy",
+    "by": "Epic Games",
+    "year": "UE 5",
+    "where": "Relevancy checks",
+    "why": "Shows how owner and distance rules interact per connection.",
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 10, Scalability & Bandwidth Filtering",
+    "why": "Practical techniques for spatial relevancy, update priority queues and packet budgets."
+   }
+  ]
+ },
+ "server-transfer": {
+  "symptoms": [
+   "freeze at zone border",
+   "server handoff duplicates inventory",
+   "seamless travel stalls"
+  ],
+  "engines": {
+   "unity": "Preload additive scenes, then coordinate the owner record and reconnection in your session service.",
+   "unreal": "Seamless travel can preserve selected actors during map changes. A separate server process still needs a transfer protocol.",
+   "godot": "Stage the destination scene with threaded loading. Restore stable entity IDs before routing new peer input."
+  },
+  "vr": "Continue local head tracking during a stall. Avoid snapping the tracking origin to a delayed network pose.",
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "High-Level Development of Multiserver Online Games",
+    "by": "Frank Glinka et al.",
+    "year": 2008,
+    "where": "Section 7 · Seamless Game World and Zone Migration",
+    "why": "Explains how overlapping regions can prepare a destination before the crossing.",
+    "doi": "10.1155/2008/327387",
+    "first": true
+   },
+   {
+    "kind": "talk",
+    "title": "Shared World Shooter: Destiny’s Networked Mission Architecture",
+    "by": "Justin Truman",
+    "year": 2015,
+    "where": "GDC 2015 · Public bubbles and physics hosts",
+    "why": "Bungie separates mission continuity from the machines simulating a local encounter.",
+    "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 10, Dedicated Servers & Sharding",
+    "why": "Covers server authority handoffs, session state and cross-zone persistence."
+   }
+  ]
+ },
+ "host-migration": {
+  "symptoms": [
+   "host quits and match ends",
+   "progress rolls back after disconnect",
+   "two hosts after reconnect"
+  ],
+  "engines": {
+   "unity": "Photon Fusion’s Unity sample uses HostMigrationToken and HostMigrationResume to restore network objects.",
+   "unreal": "Keep stable player IDs outside transient connections and rebuild replicated actors on the successor.",
+   "godot": "Recreate the multiplayer peer, remap peer IDs and reapply authority consistently on all peers."
+  },
+  "vr": "Preserve local tracking and show a reconnect status. Restore shared anchors before avatars resume.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Disconnect & Reconnect Sample",
+    "by": "Photon",
+    "year": "Fusion 2",
+    "where": "Host migration",
+    "why": "Walk through restoring objects from a previously uploaded snapshot.",
+    "url": "https://doc.photonengine.com/fusion/v2/technical-samples/fusion-disconnect-reconnect",
+    "first": true
+   },
+   {
+    "kind": "slides",
+    "title": "Shared World Shooter: Destiny’s Networked Mission Architecture — slides",
+    "by": "Justin Truman",
+    "year": 2015,
+    "where": "Slides 48–53 and speaker notes",
+    "why": "Follow what happens when a player hosting physics leaves a public area.",
+    "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 6, Peer-to-Peer & Host Migration",
+    "why": "Explains host election, state snapshots and resuming cleanly after a host disconnects."
+   }
+  ]
+ }
+}

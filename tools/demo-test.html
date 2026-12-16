@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../web/public/handbook/styles/fonts.css"><style>body{background:#000;color:#eee;font:11px monospace;margin:0}#g{display:grid;grid-template-columns:repeat(4,320px);gap:2px}figure{margin:0}figcaption{padding:2px 4px}canvas{width:320px;display:block}</style></head><body>
+<pre id="log"></pre><div id="g"></div>
+<script src="../web/public/handbook/vendor/three.min.js"></script><script src="../web/public/handbook/demos/core.js"></script><script src="../web/public/handbook/demos/world.js"></script><script src="../web/public/handbook/demos/runner.js"></script><script src="../web/public/handbook/demos/gl.js"></script>
+<script src="../web/public/handbook/demos/diorama.js"></script>
+<script src="../web/public/handbook/demos/feel.js"></script><script src="../web/public/handbook/demos/time.js"></script><script src="../web/public/handbook/demos/collision.js"></script><script src="../web/public/handbook/demos/systems.js"></script><script src="../web/public/handbook/demos/space.js"></script><script src="../web/public/handbook/demos/textures.js"></script><script src="../web/public/handbook/demos/perf.js"></script><script src="../web/public/handbook/demos/gpu.js"></script><script src="../web/public/handbook/demos/vr.js"></script><script src="../web/public/handbook/demos/extra.js"></script>
+<script src="../web/public/handbook/demos/batch2.js"></script>
+<script src="../web/public/handbook/demos/design.js"></script>
+<script src="../web/public/handbook/demos/prod.js"></script><script src="../web/public/handbook/demos/light.js"></script>
+<script src="../web/public/handbook/demos/lighting-scenes.js"></script>
+<script src="../web/public/handbook/demos/arch.js"></script><script src="../web/public/handbook/demos/classic.js"></script>
+<script src="../web/public/handbook/demos/multiplayer.js"></script>
+<script src="../web/public/handbook/demos/art.js"></script><script src="../web/public/handbook/demos/history.js"></script><script src="../web/public/handbook/demos/creativity.js"></script>
+<script>
+const [hashList, filmArg] = location.hash.slice(1).split('@'); const only = (hashList || '').split(',').filter(Boolean);
+const film = filmArg ? filmArg.split(',').map(Number) : null; // e.g. #coyote-time@0.6,1.2,1.8 = snapshots at those seconds
+if (film) document.getElementById('g').style.gridTemplateColumns = `repeat(${film.length}, 320px)`;
+const { defs, U } = Demo; const log = []; const g = document.getElementById('g');
+for (const [slug, def] of Object.entries(defs)) {
+  if (only.length && !only.includes(slug)) continue;
+  const H = def.h || 300, cv = document.createElement('canvas'); cv.width = 640; cv.height = H; const ctx = cv.getContext('2d');
+  const P = Object.fromEntries(def.params.map(p => [p.k, p.v]));
+  const I = { keys: new Set(), pressed: new Set(), mouse: { x: -1, y: -1, down: false, clicked: false, inside: false }, auto: true };
+  let err = null; const t0 = performance.now(); let frames = 0;
+  try {
+    const S = def.init(P);
+    for (let k = 0; k < 150; k++) { def.update(S, 1 / 60, P, I); if (k % 10 === 0) { Demo._mouse = I.mouse; def.draw(ctx, S, P, 640, H, I); frames++; } }
+    // interactive pass: mouse inside + click + keys
+    const I2 = { ...I, auto: false, keys: new Set(['ArrowRight']), pressed: new Set(['Space', 'KeyX', 'ArrowRight']), mouse: { x: 400, y: 120, down: true, clicked: true, inside: true } };
+    def.update(S, 1 / 60, P, I2); Demo._mouse = I2.mouse; def.draw(ctx, S, P, 640, H, I2);
+    def.dispose?.(S);
+    // every param at min and max
+    for (const p of def.params) { const P2 = { ...P }; if (def.visible && !def.visible(p,P2)) P2.view='Analysis'; const vals = p.type === 'bool' ? [true, false] : p.type === 'select' ? p.options : [p.min, p.max];
+      for (const v of vals) { P2[p.k] = v; const S2 = def.init(P2); for (let k = 0; k < 20; k++) def.update(S2, 1 / 60, P2, I); def.draw(ctx, S2, P2, 640, H, I); def.dispose?.(S2); } }
+    const S3 = def.init(P); for (let k = 0; k < 150; k++) def.update(S3, 1 / 60, P, I); Demo._mouse = I.mouse; def.draw(ctx, S3, P, 640, H, I); def.dispose?.(S3);
+  } catch (e) { err = e.stack.split('\n').slice(0, 2).join(' | '); }
+  const ms = (performance.now() - t0);
+  log.push(`${err ? 'FAIL' : 'ok  '} ${slug.padEnd(26)} ${ms.toFixed(0).padStart(5)} ms ${err || ''}`);
+  if (film && !err) { const S = def.init(P); let t = 0; for (const at of film) { while (t < at) { def.update(S, 1 / 60, P, I); t += 1 / 60; }
+      const c2 = document.createElement('canvas'); c2.width = 640; c2.height = H; Demo._mouse = I.mouse; def.draw(c2.getContext('2d'), S, P, 640, H, I);
+      const f2 = document.createElement('figure'); f2.innerHTML = `<figcaption>${slug} @ ${at}s</figcaption>`; f2.appendChild(c2); g.appendChild(f2); } continue; }
+  const f = document.createElement('figure'); f.innerHTML = `<figcaption>${slug}${err ? ' — ERROR' : ''}</figcaption>`; f.appendChild(cv); g.appendChild(f);
+}
+document.getElementById('log').textContent = log.join('\n') + `\n${Object.keys(defs).length} demos defined`;
+</script></body></html>

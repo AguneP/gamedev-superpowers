@@ -1,0 +1,749 @@
+[
+ {
+  "game": "Destiny",
+  "studio": "Bungie",
+  "venue": "GDC 2015",
+  "concepts": [
+   "server-transfer",
+   "host-migration",
+   "interest-management"
+  ],
+  "takeaway": "A public area can outlive the player hosting its physics. Bungie split activity logic from local simulation so players could move between encounters and the physics host could change.",
+  "title": "Shared World Shooter: Destiny’s Networked Mission Architecture",
+  "by": "Justin Truman",
+  "year": 2015,
+  "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+ },
+ {
+  "engine": "unreal",
+  "game": "Fortnite Battle Royale",
+  "studio": "Epic Games",
+  "title": "Replication Graph Overview and Proper Replication Methods",
+  "by": "Epic Games",
+  "year": 2018,
+  "venue": "Unreal Engine tech blog",
+  "url": "https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods",
+  "concepts": [
+   "interest-management",
+   "spatial-partitioning"
+  ],
+  "takeaway": "Persistent graph nodes reuse lists of relevant actors across frames and connections. Look at the grid node to see how a server avoids repeated distance tests."
+ },
+ {
+  "engine": "godot",
+  "game": "Cassette Beasts",
+  "studio": "Bytten Studio",
+  "title": "Godot Showcase — Cassette Beasts",
+  "by": "Emi, with Jay Baylis and Tom Coxon",
+  "year": 2023,
+  "venue": "Godot developer interview",
+  "url": "https://godotengine.org/article/godot-showcase-cassette-beasts/",
+  "concepts": [
+   "data-driven-design",
+   "async-asset-loading"
+  ],
+  "takeaway": "Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds."
+ },
+ {
+  "game": "V Rising",
+  "studio": "Stunlock Studios",
+  "title": "V Rising: Behind the vampire realm built on 1,600 ECS systems",
+  "by": "Unity Technologies / Stunlock Studios",
+  "year": 2024,
+  "venue": "Unity case study",
+  "url": "https://unity.com/resources/stunlock-studios-v-rising",
+  "concepts": [
+   "data-oriented-design",
+   "chunk-streaming",
+   "draw-calls"
+  ],
+  "takeaway": "Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5.",
+  "engine": "unity"
+ },
+ {
+  "game": "Hi-Fi RUSH",
+  "engine": "unreal",
+  "studio": "Tango Gameworks",
+  "year": 2023,
+  "by": "Brian Crecente",
+  "venue": "Unreal Engine developer interview",
+  "title": "Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama",
+  "url": "https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama",
+  "concepts": [
+   "adaptive-music",
+   "teaching-through-level-design",
+   "feedback-latency"
+  ],
+  "takeaway": "The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music."
+ },
+ {
+  "game": "Dome Keeper",
+  "engine": "godot",
+  "studio": "Bippinbits",
+  "year": 2022,
+  "by": "Bippinbits",
+  "venue": "Godot showcase",
+  "title": "Dome Keeper — game overview",
+  "url": "https://godotengine.org/showcase/dome-keeper/",
+  "concepts": [
+   "risk-reward",
+   "economy-sinks-and-faucets",
+   "progression-curves"
+  ],
+  "takeaway": "Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips."
+ },
+ {
+  "game": "Subnautica",
+  "engine": "unity",
+  "studio": "Unknown Worlds",
+  "year": 2021,
+  "by": "Unity & Unknown Worlds",
+  "venue": "Unity case study · download form",
+  "title": "Five platforms, 6M+ copies: Creating the undersea world of Subnautica",
+  "url": "https://create.unity.com/subnautica-case-study",
+  "concepts": [
+   "async-asset-loading",
+   "chunk-streaming"
+  ],
+  "takeaway": "Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region."
+ },
+ {
+  "game": "Celeste / TowerFall",
+  "studio": "Maddy Makes Games",
+  "title": "Celeste & TowerFall Physics",
+  "by": "Maddy Thorson",
+  "year": 2018,
+  "venue": "maddymakesgames.com",
+  "url": "https://maddymakesgames.com/articles/celeste_and_towerfall_physics",
+  "concepts": [
+   "tunneling",
+   "hitbox-hurtbox",
+   "acceleration-and-friction"
+  ],
+  "takeaway": "Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls."
+ },
+ {
+  "game": "Overwatch",
+  "studio": "Blizzard Entertainment",
+  "title": "'Overwatch' Gameplay Architecture and Netcode",
+  "by": "Timothy Ford",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+  "concepts": [
+   "client-prediction",
+   "network-interpolation",
+   "fixed-timestep",
+   "data-oriented-design"
+  ],
+  "takeaway": "An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter."
+ },
+ {
+  "game": "Marvel's Spider-Man",
+  "studio": "Insomniac Games",
+  "title": "'Marvel's Spider-Man': A Technical Postmortem",
+  "by": "Elan Ruskin",
+  "year": 2019,
+  "venue": "GDC 2019",
+  "url": "https://gdcvault.com/play/1026496",
+  "concepts": [
+   "chunk-streaming",
+   "level-of-detail",
+   "frame-budget"
+  ],
+  "takeaway": "Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Zen of Streaming: Building and Loading 'Ghost of Tsushima'",
+  "by": "Adrian Bentley",
+  "year": 2021,
+  "venue": "GDC 2021",
+  "url": "https://gdcvault.com/play/1027205/contactUs",
+  "concepts": [
+   "chunk-streaming",
+   "frame-budget",
+   "time-slicing"
+  ],
+  "takeaway": "Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity."
+ },
+ {
+  "game": "Horizon Zero Dawn",
+  "studio": "Guerrilla Games",
+  "title": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'",
+  "by": "Jaap van Muijden",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural",
+  "concepts": [
+   "seeded-noise",
+   "chunk-streaming",
+   "height-maps",
+   "level-of-detail"
+  ],
+  "takeaway": "Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps."
+ },
+ {
+  "game": "Half-Life: Alyx",
+  "studio": "Valve",
+  "title": "How height, audio cues, and trust sculpted VR locomotion in Half-Life: Alyx",
+  "by": "Alissa McAloon",
+  "year": 2020,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-",
+  "concepts": [
+   "vr-comfort",
+   "physics-hands",
+   "world-scale-ipd"
+  ],
+  "takeaway": "Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life."
+ },
+ {
+  "game": "DOOM (2016)",
+  "studio": "id Software",
+  "title": "DOOM (2016) - Graphics Study",
+  "by": "Adrian Courrèges",
+  "year": 2016,
+  "venue": "adriancourreges.com",
+  "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+  "concepts": [
+   "shadow-maps",
+   "anti-aliasing",
+   "pbr-maps",
+   "texture-atlas",
+   "draw-calls"
+  ],
+  "takeaway": "A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing."
+ },
+ {
+  "game": "F.E.A.R.",
+  "studio": "Monolith Productions",
+  "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+  "by": "Jeff Orkin",
+  "year": 2006,
+  "venue": "GDC 2006",
+  "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+  "concepts": [
+   "state-machine",
+   "behavior-trees",
+   "pathfinding"
+  ],
+  "takeaway": "A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions."
+ },
+ {
+  "game": "For Honor",
+  "studio": "Ubisoft Montreal",
+  "title": "Motion Matching and The Road to Next-Gen Animation",
+  "by": "Simon Clavet",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road",
+  "concepts": [
+   "animation-blending-ik",
+   "state-machine"
+  ],
+  "takeaway": "Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input."
+ },
+ {
+  "game": "Rocket League",
+  "studio": "Psyonix",
+  "title": "It IS Rocket Science! The Physics of 'Rocket League' Detailed",
+  "by": "Jared Cone",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The",
+  "concepts": [
+   "fixed-timestep",
+   "client-prediction",
+   "network-interpolation"
+  ],
+  "takeaway": "A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online."
+ },
+ {
+  "game": "Halo: Reach",
+  "studio": "Bungie",
+  "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
+  "by": "David Aldridge",
+  "year": 2011,
+  "venue": "GDC 2011",
+  "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
+  "concepts": [
+   "client-prediction",
+   "network-interpolation"
+  ],
+  "takeaway": "Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair."
+ },
+ {
+  "game": "INSIDE",
+  "studio": "Playdead",
+  "title": "Low Complexity, High Fidelity - INSIDE Rendering",
+  "by": "Mikkel Gjoel, Mikkel Svendsen",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE",
+  "concepts": [
+   "anti-aliasing",
+   "gamma-linear",
+   "overdraw",
+   "fragment-shader"
+  ],
+  "takeaway": "A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks."
+ },
+ {
+  "game": "The Last of Us",
+  "studio": "Naughty Dog",
+  "title": "Aural Immersion: Audio Technology in The Last of Us",
+  "by": "Jonathan Lanier",
+  "year": 2014,
+  "venue": "GDC 2014",
+  "url": "https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in",
+  "concepts": [
+   "sound-occlusion",
+   "audio-attenuation",
+   "voice-limiting"
+  ],
+  "takeaway": "Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable."
+ },
+ {
+  "game": "Hitman (2016)",
+  "studio": "IO Interactive",
+  "title": "Sound Propagation in Hitman",
+  "by": "Stepan Boev",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.gdcvault.com/play/1022774/contactUs",
+  "concepts": [
+   "sound-occlusion",
+   "audio-attenuation",
+   "pathfinding"
+  ],
+  "takeaway": "Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels."
+ },
+ {
+  "game": "The Lab / Aperture Robot Repair",
+  "studio": "Valve",
+  "title": "Advanced VR Rendering Performance",
+  "by": "Alex Vlachos",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.gdcvault.com/play/1023522/Advanced-VR-",
+  "concepts": [
+   "foveated-rendering",
+   "render-scale",
+   "reprojection",
+   "frame-budget"
+  ],
+  "takeaway": "Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs."
+ },
+ {
+  "game": "DOOM (1993)",
+  "studio": "id Software",
+  "title": "Doom Engine source code review",
+  "by": "Fabien Sanglard",
+  "year": 2010,
+  "venue": "fabiensanglard.net",
+  "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
+  "takeaway": "DOOM walks a BSP tree built offline, so walls come out in front-to-back order. Each wall column it draws is marked as solid, so walls behind it are skipped with no depth buffer. Floors and ceilings are filled afterward from visplanes, and too many of them crashes the game (128 max).",
+  "concepts": [
+   "spatial-partitioning",
+   "occlusion-culling",
+   "overdraw"
+  ]
+ },
+ {
+  "game": "DOOM (1993)",
+  "studio": "id Software",
+  "title": "Game Engine Black Book: DOOM",
+  "by": "Fabien Sanglard",
+  "year": 2018,
+  "venue": "self-published",
+  "url": "https://fabiensanglard.net/gebbdoom/",
+  "takeaway": "Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game.",
+  "concepts": [
+   "fixed-timestep",
+   "seeded-noise"
+  ]
+ },
+ {
+  "game": "DOOM (1993)",
+  "studio": "id Software",
+  "title": "DOOM Open Source Release",
+  "by": "id Software",
+  "year": 1997,
+  "venue": "GitHub (id-Software/DOOM)",
+  "url": "https://github.com/id-Software/DOOM",
+  "takeaway": "To hit 35 Hz on a 386, DOOM uses 16.16 fixed-point integers and lookup tables (finesine, tantoangle) in place of floating point and trig calls. It fakes lighting by picking a darker palette row (COLORMAP) with distance, and draws monsters as one of 8 sprite angles.",
+  "concepts": [
+   "frame-budget",
+   "lighting-models",
+   "billboarding"
+  ]
+ },
+ {
+  "game": "DOOM (1993)",
+  "studio": "id Software",
+  "title": "DOOM source: p_sight.c — REJECT and line of sight",
+  "by": "id Software",
+  "year": 1997,
+  "venue": "GitHub (id-Software/DOOM)",
+  "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c",
+  "takeaway": "Collision and sight tests use precomputed data: a 128-unit blockmap grid limits which lines are tested, and the REJECT table answers 'can sector A ever see sector B' before any trace runs. Cheap tests first, expensive traces only when needed.",
+  "concepts": [
+   "spatial-partitioning",
+   "raycasting"
+  ]
+ },
+ {
+  "game": "Wolfenstein 3D (1992)",
+  "studio": "id Software",
+  "title": "Game Engine Black Book: Wolfenstein 3D (2nd ed.)",
+  "by": "Fabien Sanglard",
+  "year": 2018,
+  "venue": "self-published",
+  "url": "https://fabiensanglard.net/gebbwolf3d/",
+  "takeaway": "Wolf3D casts one ray per screen column across a flat tile grid, so walls are always the same height and at right angles. DOOM swapped this for BSP rendering to get varying heights, angled walls and lighting.",
+  "concepts": [
+   "raycasting"
+  ]
+ },
+ {
+  "game": "Half-Life (1998)",
+  "studio": "Valve",
+  "title": "Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization",
+  "by": "Yahn W. Bernier (Valve)",
+  "year": 2001,
+  "venue": "GDC 2001; Valve Developer Community",
+  "url": "https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization",
+  "takeaway": "Half-Life's client predicts the local player's movement right away so input feels instant, then corrects to the server. When you fire, the server rewinds other players to where you saw them, so you hit what you aimed at even with lag.",
+  "concepts": [
+   "client-prediction",
+   "network-interpolation"
+  ]
+ },
+ {
+  "game": "Half-Life (1998)",
+  "studio": "Valve",
+  "title": "Half-Life SDK: schedule.cpp",
+  "by": "Valve",
+  "year": 1999,
+  "venue": "GitHub (ValveSoftware/halflife)",
+  "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+  "takeaway": "Half-Life's monsters run schedules, short scripts of tasks like 'find cover' or 'reload'. Conditions such as seeing the enemy or hearing a sound interrupt the current schedule and choose a new one. Designers could also take a monster over with scripted_sequence for story beats.",
+  "concepts": [
+   "state-machine",
+   "behavior-trees"
+  ]
+ },
+ {
+  "game": "Half-Life (1998)",
+  "studio": "Valve",
+  "title": "Half-Life SDK: StudioModelRenderer.cpp",
+  "by": "Valve",
+  "year": 1999,
+  "venue": "GitHub (ValveSoftware/halflife)",
+  "url": "https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp",
+  "takeaway": "Quake animated models by storing every vertex for every frame. Half-Life switched to skeletal models, so animations could be blended (e.g. aim while walking) and mouths could move with speech, using far less memory.",
+  "concepts": [
+   "animation-blending-ik"
+  ]
+ },
+ {
+  "game": "Half-Life 2 (2004)",
+  "studio": "Valve",
+  "title": "Shading in Valve's Source Engine",
+  "by": "Jason L. Mitchell, Gary McTaggart, Chris Green",
+  "year": 2006,
+  "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf",
+  "takeaway": "HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room.",
+  "concepts": [
+   "global-illumination",
+   "normal-map",
+   "lighting-models"
+  ]
+ },
+ {
+  "game": "Half-Life 2 (2004)",
+  "studio": "Valve",
+  "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
+  "by": "Chris Green",
+  "year": 2007,
+  "venue": "SIGGRAPH 2007 Courses",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
+  "takeaway": "Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing.",
+  "concepts": [
+   "texture-filtering",
+   "anti-aliasing"
+  ]
+ },
+ {
+  "game": "Half-Life 2 (2004)",
+  "studio": "Valve",
+  "title": "Valve's Design Process for Creating Half-Life 2",
+  "by": "David Speyrer, Brian Jacobson",
+  "year": 2006,
+  "venue": "GDC 2006",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+  "takeaway": "Valve playtested HL2 constantly, watching players without helping them. New mechanics (like the gravity gun) were introduced in a safe space and then tested in harder rooms.",
+  "concepts": [
+   "teaching-through-level-design",
+   "flow-and-difficulty"
+  ]
+ },
+ {
+  "game": "Portal (2007)",
+  "studio": "Valve",
+  "title": "Integrating Narrative and Design: A Portal Post-Mortem",
+  "by": "Kim Swift, Erik Wolpaw",
+  "year": 2008,
+  "venue": "GDC 2008",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf",
+  "takeaway": "Portal grew out of the student game Narbacular Drop and was shaped by weekly playtests. Each test chamber teaches one portal idea before combining it with others, and the story was cut or moved wherever testers missed it.",
+  "concepts": [
+   "teaching-through-level-design",
+   "flow-and-difficulty"
+  ]
+ },
+ {
+  "game": "Portal (2007)",
+  "studio": "Valve",
+  "title": "Oblique View Frustum Depth Projection and Clipping",
+  "by": "Eric Lengyel",
+  "year": 2005,
+  "venue": "Journal of Graphics Tools 10(2); author's PDF",
+  "url": "https://terathon.com/lengyel/Lengyel-Oblique.pdf",
+  "takeaway": "Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost.",
+  "concepts": [
+   "reflections",
+   "z-fighting"
+  ]
+ },
+ {
+  "game": "DOOM (2016)",
+  "studio": "id Software",
+  "title": "The Devil is in the Details: idTech 666",
+  "by": "Tiago Sousa, Jean Geffroy",
+  "year": 2016,
+  "venue": "SIGGRAPH 2016, Advances in Real-Time Rendering in Games",
+  "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
+  "concepts": [
+   "lighting-models",
+   "texture-atlas",
+   "particle-system",
+   "render-scale"
+  ],
+  "takeaway": "A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles."
+ },
+ {
+  "game": "DOOM Eternal",
+  "studio": "id Software",
+  "title": "Rendering the Hellscape of Doom Eternal",
+  "by": "Jean Geffroy, Axel Gneiting, Yixin Wang",
+  "year": 2020,
+  "venue": "SIGGRAPH 2020, Advances in Real-Time Rendering in Games",
+  "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf",
+  "concepts": [
+   "occlusion-culling",
+   "draw-calls",
+   "level-of-detail",
+   "shader-compilation-hitches"
+  ],
+  "takeaway": "GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants."
+ },
+ {
+  "game": "DOOM (2016)",
+  "studio": "id Software",
+  "title": "Embracing Push Forward Combat in 'DOOM'",
+  "by": "Kurt Loudy, Jake Campbell",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in",
+  "concepts": [
+   "risk-reward",
+   "flow-and-difficulty",
+   "telegraphing"
+  ],
+  "takeaway": "Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it."
+ },
+ {
+  "game": "Quake",
+  "studio": "id Software",
+  "title": "Quake's Visible-Surface Determination (Graphics Programming Black Book, Ch. 64)",
+  "by": "Michael Abrash",
+  "year": 1997,
+  "venue": "Graphics Programming Black Book, Special Edition",
+  "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md",
+  "concepts": [
+   "occlusion-culling",
+   "spatial-partitioning",
+   "overdraw"
+  ],
+  "takeaway": "After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those."
+ },
+ {
+  "game": "Quake III Arena",
+  "studio": "id Software",
+  "title": "Quake 3 Source Code Review: Network Model",
+  "by": "Fabien Sanglard",
+  "year": 2012,
+  "venue": "fabiensanglard.net",
+  "url": "https://fabiensanglard.net/quake3/network.php",
+  "concepts": [
+   "client-prediction",
+   "network-interpolation"
+  ],
+  "takeaway": "The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending."
+ },
+ {
+  "game": "Half-Life 2",
+  "studio": "Valve",
+  "title": "Shading in Valve's Source Engine",
+  "by": "Jason Mitchell, Gary McTaggart, Chris Green",
+  "year": 2006,
+  "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
+  "url": "https://advances.realtimerendering.com/s2006/Chapter7-Shading_in_Valve%27s_Source_Engine.pdf",
+  "concepts": [
+   "normal-map",
+   "lighting-models",
+   "global-illumination"
+  ],
+  "takeaway": "Radiosity normal mapping stores baked light in three basis directions so normal maps still respond to bounced light, and ambient cubes light moving characters to match."
+ },
+ {
+  "game": "Left 4 Dead",
+  "studio": "Valve",
+  "title": "The AI Systems of Left 4 Dead",
+  "by": "Michael Booth",
+  "year": 2009,
+  "venue": "AIIDE 2009 keynote",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+  "concepts": [
+   "flow-and-difficulty",
+   "pathfinding",
+   "behavior-trees"
+  ],
+  "takeaway": "The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance."
+ },
+ {
+  "game": "The Lab / SteamVR",
+  "studio": "Valve",
+  "title": "Advanced VR Rendering",
+  "by": "Alex Vlachos",
+  "year": 2015,
+  "venue": "GDC 2015",
+  "url": "https://www.gdcvault.com/play/1021771/Advanced-VR",
+  "concepts": [
+   "single-pass-stereo",
+   "reprojection",
+   "frame-budget",
+   "anti-aliasing"
+  ],
+  "takeaway": "Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz."
+ },
+ {
+  "game": "Half-Life: Alyx",
+  "studio": "Valve",
+  "title": "VR Design Unpacked: The Incredible Details of 'Half-Life: Alyx'",
+  "by": "Ben Lang",
+  "year": 2026,
+  "venue": "Road to VR (Inside XR Design)",
+  "url": "https://www.roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/",
+  "concepts": [
+   "physics-hands",
+   "fitts-law",
+   "haptics"
+  ],
+  "takeaway": "The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming."
+ },
+ {
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "studio": "Nintendo EPD",
+  "title": "Breaking Conventions with The Legend of Zelda: Breath of the Wild",
+  "by": "Hidemaro Fujibayashi, Satoru Takizawa, Takuhiro Dohta",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend",
+  "concepts": [
+   "rapid-prototyping",
+   "emergent-play-systems",
+   "playtesting-and-kill-your-darlings"
+  ],
+  "takeaway": "Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world."
+ },
+ {
+  "game": "Team Fortress 2",
+  "studio": "Valve",
+  "title": "Illustrative rendering in Team Fortress 2",
+  "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+  "year": 2007,
+  "venue": "NPAR / SIGGRAPH 2007",
+  "doi": "10.1145/1281500.1281666",
+  "url": "https://doi.org/10.1145/1281500.1281666",
+  "concepts": [
+   "silhouette-readability",
+   "value-grouping",
+   "lighting-models"
+  ],
+  "takeaway": "Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance."
+ },
+ {
+  "game": "Noita",
+  "studio": "Nolla Games",
+  "title": "Exploring the Tech and Design of Noita",
+  "by": "Petri Purho",
+  "year": 2019,
+  "venue": "GDC 2019",
+  "url": "https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design",
+  "concepts": [
+   "emergent-play-systems",
+   "rapid-prototyping",
+   "spatial-partitioning"
+  ],
+  "takeaway": "Simulating every pixel as a physical material (oil, fire, acid, gunpowder, water) turned tiny cellular rules into wild emergent combat, with dirty-rectangle chunking keeping it at 60 fps."
+ },
+ {
+  "game": "Skyrim",
+  "studio": "Bethesda Game Studios",
+  "title": "Skyrim's Modular Approach to Level Design",
+  "by": "Joel Burgess",
+  "year": 2013,
+  "venue": "GDC 2013",
+  "url": "http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html",
+  "concepts": [
+   "modular-kits",
+   "rapid-prototyping"
+  ],
+  "takeaway": "Strict grid footprints, shared pivot conventions and a small team of level designers built over 150 distinct dungeons by snapping reusable kits and dressing seams with clutter."
+ },
+ {
+  "game": "Spelunky",
+  "studio": "Mossmouth",
+  "title": "Spelunky",
+  "by": "Derek Yu",
+  "year": 2016,
+  "venue": "Boss Fight Books",
+  "url": "https://bossfightbooks.com/products/spelunky-by-derek-yu",
+  "concepts": [
+   "creative-constraints",
+   "rapid-prototyping",
+   "emergent-play-systems",
+   "seeded-noise"
+  ],
+  "takeaway": "Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories."
+ },
+ {
+  "game": "Celeste",
+  "studio": "Maddy Makes Games",
+  "title": "Celeste & Forgiveness",
+  "by": "Maddy Thorson",
+  "year": 2020,
+  "venue": "maddymakesgames.com",
+  "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+  "concepts": [
+   "coyote-time",
+   "input-buffering"
+  ],
+  "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs."
+ }
+]

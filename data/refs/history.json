@@ -1,0 +1,211 @@
+{
+ "first-video-games": {
+  "symptoms": [],
+  "engines": {
+   "unity": "Rigidbody2D applies gravity (Gravity Scale) and Linear Damping in FixedUpdate at Time.fixedDeltaTime.",
+   "unreal": "Projectile Movement Component: Projectile Gravity Scale, Bounciness and Friction.",
+   "godot": "RigidBody2D: gravity_scale and linear_damp. Custom trajectories go in _physics_process(delta)."
+  },
+  "vr": "Thrown objects in VR use the same integration. Keep the physics step fixed so arcs match at 72, 90 and 120 Hz.",
+  "refs": [
+   {
+    "kind": "article",
+    "title": "The First Video Game?",
+    "by": "Brookhaven National Laboratory",
+    "year": "",
+    "venue": "BNL history",
+    "url": "https://www.bnl.gov/about/history/firstvideo.php",
+    "where": "How Did He Do It?",
+    "why": "Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Spacewar!",
+    "by": "Computer History Museum",
+    "year": "",
+    "venue": "PDP-1 Restoration Project",
+    "url": "https://www.computerhistory.org/pdp-1/spacewar/",
+    "where": "Whole page",
+    "why": "Who wrote Spacewar!, when, and how much computation it needed on the PDP-1."
+   }
+  ]
+ },
+ "arcade-hardware": {
+  "symptoms": [
+   "Rallies repeat the same bounce",
+   "Player can't aim the ball"
+  ],
+  "engines": {
+   "unity": "In OnCollisionEnter2D, take (contact.point.y − paddle.position.y) / halfHeight and set Rigidbody2D.linearVelocity from the mapped angle.",
+   "unreal": "In OnComponentHit, compare Hit.ImpactPoint with the paddle's location and set the projectile velocity.",
+   "godot": "KinematicCollision2D.get_position() relative to the paddle gives the offset; rotate the velocity by the mapped angle."
+  },
+  "vr": "Contact-point steering also applies to VR paddles and bats. Use the controller's velocity as well as the hit point.",
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Pong — World Video Game Hall of Fame",
+    "by": "The Strong National Museum of Play",
+    "year": "2015",
+    "venue": "museumofplay.org",
+    "url": "https://www.museumofplay.org/games/pong/",
+    "where": "Whole page",
+    "why": "Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Timeline of Computer History: 1972",
+    "by": "Computer History Museum",
+    "year": "",
+    "venue": "computerhistory.org",
+    "url": "https://www.computerhistory.org/timeline/1972/",
+    "where": "1972 entries",
+    "why": "Dates for the Odyssey and Pong in the wider computing timeline."
+   },
+   {
+    "book": "gamefeel",
+    "where": "Chapter 10, Game Feel in Asteroids & Classic Arcade Controls",
+    "why": "Shows how simple mechanical input-to-angle curves created lasting skill expression on early hardware."
+   }
+  ]
+ },
+ "racing-the-beam": {
+  "symptoms": [
+   "Screen tearing",
+   "Horizontal line where two frames meet"
+  ],
+  "engines": {
+   "unity": "QualitySettings.vSyncCount = 1 waits for vertical blank before presenting a frame.",
+   "unreal": "r.VSync 1, or enable VSync in Game User Settings, to present during vertical blank.",
+   "godot": "Project Settings > Display > Window > V-Sync Mode (Enabled, Adaptive or Mailbox)."
+  },
+  "vr": "Headset compositors time frames to the panel's scan-out. Late frames are reprojected instead of shown torn.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Stella Programmer's Guide",
+    "by": "Steve Wright",
+    "year": "1979",
+    "venue": "Atari (reproduced at AtariHQ)",
+    "url": "https://atarihq.com/danb/files/stella.pdf",
+    "where": "Section 3: TV protocol and synchronization",
+    "why": "The original developer manual: 228 color clocks and 76 CPU cycles per scanline, and the registers written each line.",
+    "first": true
+   },
+   {
+    "book": "racingbeam",
+    "where": "Chapter 2, Combat",
+    "why": "How the Atari VCS hardware constraints shaped every game that ran on it."
+   }
+  ]
+ },
+ "tiles-and-sprites": {
+  "symptoms": [
+   "Sprites flicker when many share a row",
+   "Sprites vanish on crowded lines"
+  ],
+  "engines": {
+   "unity": "Tilemap with a Tile Palette; TilemapRenderer in Chunk mode batches tiles.",
+   "unreal": "Paper 2D Tile Set and Tile Map assets.",
+   "godot": "TileMapLayer with a TileSet (Godot 4.3+)."
+  },
+  "vr": "Flat tilemaps can be used as floors or wall panels in VR; there is no sprite limit to emulate.",
+  "refs": [
+   {
+    "kind": "article",
+    "title": "NES Architecture: A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "2019",
+    "venue": "copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/nes/",
+    "where": "Graphics: tiles, background layer and sprites",
+    "why": "Memory sizes, nametables, tiles and the sprite limits explained with diagrams.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "PPU sprite evaluation",
+    "by": "NESdev Wiki",
+    "year": "",
+    "venue": "nesdev.org",
+    "url": "https://www.nesdev.org/wiki/PPU_sprite_evaluation",
+    "where": "Whole page",
+    "why": "Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag."
+   }
+  ]
+ },
+ "raycast-rendering": {
+  "symptoms": [
+   "Walls bend outward at the screen edges",
+   "Fisheye walls"
+  ],
+  "engines": {
+   "unity": "Write the DDA loop in C# into a Texture2D (SetPixels32 + Apply) or in a full-screen shader. Physics.Raycast is for gameplay queries.",
+   "unreal": "Prototype in a post-process material, or fill a UTexture2D on the CPU. LineTraceByChannel is for gameplay queries.",
+   "godot": "Fill an Image each frame and upload it with ImageTexture.update(), or write the loop in a canvas_item shader."
+  },
+  "vr": "Column raycasting cannot look up or down correctly, so it breaks in a headset. VR needs a true perspective view per eye.",
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Raycasting",
+    "by": "Lode Vandevenne",
+    "year": "2004",
+    "venue": "Lode's Computer Graphics Tutorial",
+    "url": "https://lodev.org/cgtutor/raycasting.html",
+    "where": "The basic idea; DDA; perpendicular distance",
+    "why": "The standard tutorial: camera plane, DDA stepping and the fisheye correction, with code.",
+    "first": true
+   },
+   {
+    "book": "gebb-wolf3d",
+    "where": "The software chapter, on the renderer",
+    "why": "How id Software made raycasting fast on a 386 with fixed-point math."
+   },
+   {
+    "book": "gebb-doom",
+    "where": "Chapter 3, Moving from Raycasting to BSP",
+    "why": "Explains exactly which limits of 2D grid raycasting led id Software to invent DOOM's sector/BSP renderer."
+   }
+  ]
+ },
+ "hardware-generations": {
+  "symptoms": [],
+  "engines": {
+   "unity": "The Memory Profiler package captures snapshots on target hardware.",
+   "unreal": "memreport -full and Memory Insights in Unreal Insights.",
+   "godot": "Debugger > Monitors (memory) and the Video RAM tab."
+  },
+  "vr": "Standalone headsets share mobile-class memory between both eyes' render targets, so budgets are tight.",
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Architecture of Consoles",
+    "by": "Rodrigo Copetti",
+    "year": "",
+    "venue": "copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/",
+    "where": "Choose a console; see CPU and memory sections",
+    "why": "Detailed, sourced hardware write-ups for each console generation.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "PlayStation Architecture: A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "2020",
+    "venue": "copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/playstation/",
+    "where": "CPU; memory",
+    "why": "The 33.87 MHz R3000A, 2 MB of main RAM and the move to hardware polygons."
+   },
+   {
+    "book": "gea3",
+    "where": "Chapter 3, Fundamentals of Software Engineering & Hardware Architecture",
+    "why": "Connects console CPU caches, SIMD, memory hierarchy and GPU evolution to modern engine design."
+   }
+  ]
+ }
+}

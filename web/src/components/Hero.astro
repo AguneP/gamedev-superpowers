@@ -1,0 +1,94 @@
+---
+import { totals } from '../lib/handbook';
+import { handbookUrl } from '../lib/site';
+import Button from './Button.astro';
+import Playground from './Playground.astro';
+---
+
+<section class="hero">
+  <canvas class="scene" data-horizon aria-hidden="true"></canvas>
+  <div class="container copy">
+    <h1>Learn how games work.<br />Teach your agent, too.</h1>
+    <p class="lead">
+      {totals.lessons} game development lessons you can play with. Take them as a course, or give them to your coding agent as
+      skills.
+    </p>
+    <div class="actions">
+      <Button href="#install">Install the plugin</Button>
+      <Button href={handbookUrl('learn')} variant="secondary">Start learning</Button>
+    </div>
+  </div>
+  <div class="container floor" data-floor>
+    <Playground />
+  </div>
+</section>
+
+<script>
+  import { mountHorizon } from '../scripts/scenes/horizon';
+
+  document.querySelectorAll<HTMLCanvasElement>('[data-horizon]').forEach(mountHorizon);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    margin-top: calc(-1 * var(--header-height));
+    padding-top: calc(var(--header-height) + var(--space-hero));
+    padding-bottom: var(--space-8);
+    background: var(--scene-dawn);
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+
+  .hero:has([data-ready]) {
+    background: none;
+  }
+
+  canvas {
+    z-index: var(--layer-behind);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    padding-bottom: var(--space-horizon);
+    text-align: center;
+  }
+
+  .copy > * {
+    animation: rise var(--duration-enter) var(--ease-out) both;
+  }
+
+  .copy > :nth-child(2) {
+    animation-delay: calc(1 * var(--duration-stagger));
+  }
+
+  .copy > :nth-child(3) {
+    animation-delay: calc(2 * var(--duration-stagger));
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .lead {
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-top: var(--space-2);
+  }
+
+  .floor {
+    padding-top: var(--space-6);
+  }
+</style>

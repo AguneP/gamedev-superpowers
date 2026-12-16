@@ -1,0 +1,825 @@
+{
+ "_doc": "Technique families: the variants of one concept, roughly cheapest/oldest first. src is either {\"ref\": \"<title of a ref already on this concept>\"} or a full source {kind,title,by,year,venue,url|doi}. Built into concept.family by tools/build.py; sources are link-checked by tools/check_refs.py.",
+ "ambient-occlusion": {
+  "intro": "Every AO method answers the same question (how much of the sky above this point is blocked?) with a different trade between cost, stability and what it can see.",
+  "rows": [
+   {
+    "name": "Baked AO",
+    "when": "1998 →",
+    "idea": "Computed offline by tracing rays, stored in lightmaps or in a texture channel of each asset.",
+    "cost": "free at run time",
+    "good": "exact, noise-free",
+    "bad": "static only: moving objects neither receive nor cast it",
+    "src": {
+     "ref": "An ambient light illumination model"
+    }
+   },
+   {
+    "name": "SSAO",
+    "when": "2007, Crytek",
+    "idea": "For each pixel, test a handful of random points in a sphere around it against the depth buffer; the fraction behind the depth is the occlusion.",
+    "cost": "low",
+    "good": "any scene, no precomputation",
+    "bad": "gray self-occlusion on flat walls, dark halos around objects, only sees what is on screen",
+    "src": {
+     "ref": "Finding next gen: CryEngine 2"
+    }
+   },
+   {
+    "name": "HBAO / HBAO+",
+    "when": "2008, NVIDIA",
+    "idea": "March the depth buffer in several directions to find the horizon angle in each; the sky above the horizons is open.",
+    "cost": "medium",
+    "good": "far fewer artifacts than sphere sampling, crisper contact shadows",
+    "bad": "still screen-space; HBAO+ trades some quality for speed with interleaved sampling",
+    "src": {
+     "ref": "Image-space horizon-based ambient occlusion"
+    }
+   },
+   {
+    "name": "SAO (scalable AO)",
+    "when": "2012, NVIDIA",
+    "idea": "Alchemy-style obscurance that reads a mip-mapped depth buffer, so wide radii cost the same as small ones.",
+    "cost": "low–medium",
+    "good": "large radius at a fixed cost",
+    "bad": "an obscurance approximation, not a physically weighted integral",
+    "src": {
+     "kind": "paper",
+     "title": "Scalable Ambient Obscurance",
+     "by": "Morgan McGuire, Michael Mara, David Luebke",
+     "year": 2012,
+     "venue": "High-Performance Graphics 2012",
+     "url": "https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance"
+    }
+   },
+   {
+    "name": "GTAO",
+    "when": "2016, Activision",
+    "idea": "Horizon-based, but the inner integral is solved analytically and cosine-weighted, so it matches a ray-traced reference; spread over frames with temporal and spatial filtering. Adds a multi-bounce fit and specular occlusion.",
+    "cost": "medium",
+    "good": "close to ground truth, stable, the current default in many engines",
+    "bad": "screen-space: off-screen and hidden occluders are still missing",
+    "src": {
+     "ref": "Practical Real-Time Strategies for Accurate Indirect Occlusion"
+    }
+   },
+   {
+    "name": "XeGTAO",
+    "when": "2021, Intel",
+    "idea": "An open-source, documented GTAO implementation with bent normals and a denoiser, ready to drop into an engine.",
+    "cost": "medium",
+    "good": "readable reference code with tuning notes",
+    "bad": "same screen-space limits as GTAO",
+    "src": {
+     "kind": "code",
+     "title": "XeGTAO",
+     "by": "Intel Game Technology",
+     "year": 2021,
+     "venue": "GitHub",
+     "url": "https://github.com/GameTechDev/XeGTAO"
+    }
+   },
+   {
+    "name": "Distance-field AO",
+    "when": "2014, Unreal Engine 4",
+    "idea": "Cone-trace precomputed signed distance fields of meshes instead of the depth buffer, so occluders behind the camera still count.",
+    "cost": "medium",
+    "good": "sees off-screen geometry, soft large-scale occlusion",
+    "bad": "only static, rigid meshes; small details are lost at distance-field resolution",
+    "src": {
+     "kind": "docs",
+     "title": "Distance Field Ambient Occlusion",
+     "by": "Epic Games",
+     "year": 2024,
+     "venue": "Unreal Engine documentation",
+     "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine"
+    }
+   },
+   {
+    "name": "Ray-traced AO",
+    "when": "2018 →",
+    "idea": "Short rays against the scene's BVH, one or a few per pixel, then a denoiser.",
+    "cost": "high",
+    "good": "correct for off-screen and hidden geometry, moving objects included",
+    "bad": "needs RT hardware and a denoiser; noise and ghosting if under-sampled",
+    "src": {
+     "ref": "Ray Tracing Gems"
+    }
+   }
+  ]
+ },
+ "height-maps": {
+  "intro": "A height map can fake depth in the pixel shader, displace real geometry, or drive a whole terrain. Each step up costs more but holds up at more angles.",
+  "rows": [
+   {
+    "name": "Normal map from height",
+    "when": "1978 → (bump mapping)",
+    "idea": "Turn height differences into normals and only change the lighting; the surface stays flat.",
+    "cost": "lowest",
+    "good": "cheap, works everywhere",
+    "bad": "no parallax: silhouettes and grazing angles give it away",
+    "src": {
+     "kind": "paper",
+     "title": "Simulation of wrinkled surfaces",
+     "by": "James F. Blinn",
+     "year": 1978,
+     "venue": "SIGGRAPH '78",
+     "doi": "10.1145/965139.507101"
+    }
+   },
+   {
+    "name": "Parallax mapping",
+    "when": "2001",
+    "idea": "Shift the texture lookup once along the view direction by the height at that pixel.",
+    "cost": "low",
+    "good": "one extra texture read, convincing at steep viewing angles",
+    "bad": "swims and smears at grazing angles; no self-occlusion",
+    "src": {
+     "ref": "Parallax Mapping"
+    }
+   },
+   {
+    "name": "Parallax occlusion mapping (POM)",
+    "when": "2006, ATI",
+    "idea": "Ray-march through layers of the height field until the ray dips under the surface; bumps hide each other, and a second march gives soft self-shadows.",
+    "cost": "medium (scales with steps)",
+    "good": "self-occlusion and shadows from a flat quad",
+    "bad": "flat silhouettes; stair-stepping with too few steps; costly at high step counts",
+    "src": {
+     "ref": "Dynamic parallax occlusion mapping with approximate soft shadows"
+    }
+   },
+   {
+    "name": "Relief mapping",
+    "when": "2005",
+    "idea": "Linear search to find the first step under the surface, then a binary search to refine the hit.",
+    "cost": "medium",
+    "good": "sharper intersections than plain layer stepping",
+    "bad": "linear search can still skip thin features",
+    "src": {
+     "ref": "Real-time relief mapping on arbitrary polygonal surfaces"
+    }
+   },
+   {
+    "name": "Cone step mapping",
+    "when": "2007",
+    "idea": "Precompute, per texel, the widest empty cone above it; the ray can jump that far safely in one step.",
+    "cost": "low–medium per pixel, plus an offline bake",
+    "good": "far fewer steps for the same quality",
+    "bad": "needs a preprocessing pass and an extra texture channel",
+    "src": {
+     "ref": "Relaxed Cone Stepping for Relief Mapping"
+    }
+   },
+   {
+    "name": "Tessellation / displacement",
+    "when": "2009 → (Direct3D 11)",
+    "idea": "Subdivide the mesh on the GPU and move the new vertices by the height: real geometry with real silhouettes.",
+    "cost": "high triangle counts",
+    "good": "correct silhouettes, shadows and collisions can match",
+    "bad": "small triangles are inefficient on GPUs; needs careful LOD",
+    "src": {
+     "kind": "docs",
+     "title": "Tessellation Stages",
+     "by": "Microsoft",
+     "year": 2020,
+     "venue": "Direct3D 11 documentation",
+     "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-tessellation"
+    }
+   },
+   {
+    "name": "Terrain height fields",
+    "when": "2004 → (geometry clipmaps)",
+    "idea": "A grid mesh displaced by a 16-bit height map, with rings of detail around the camera streamed and refined as it moves.",
+    "cost": "scales with view distance",
+    "good": "huge worlds from compact data; cheap collision against the same grid",
+    "bad": "no caves or overhangs without extra meshes; 8-bit maps terrace",
+    "src": {
+     "kind": "paper",
+     "title": "Geometry clipmaps: terrain rendering using nested regular grids",
+     "by": "Frank Losasso, Hugues Hoppe",
+     "year": 2004,
+     "venue": "ACM Transactions on Graphics 23(3), SIGGRAPH 2004",
+     "doi": "10.1145/1015706.1015799"
+    }
+   }
+  ]
+ },
+ "anti-aliasing": {
+  "intro": "Anti-aliasing methods differ in where they find the missing detail: more samples, smarter edge filters, or previous frames.",
+  "rows": [
+   {
+    "name": "SSAA (supersampling)",
+    "when": "always available",
+    "idea": "Render at a higher resolution and average down.",
+    "cost": "very high (4× pixels for 2×2)",
+    "good": "fixes every kind of aliasing, the reference",
+    "bad": "rarely affordable",
+    "src": {
+     "ref": "A Survey of Temporal Antialiasing Techniques"
+    }
+   },
+   {
+    "name": "MSAA",
+    "when": "1990s hardware →",
+    "idea": "Several coverage samples per pixel at triangle edges, shaded once per pixel.",
+    "cost": "medium on forward renderers, high with deferred",
+    "good": "clean, stable geometry edges; cheap on tile-based mobile GPUs (the VR default)",
+    "bad": "does nothing for shader or texture aliasing; awkward with deferred G-buffers",
+    "src": {
+     "kind": "paper",
+     "title": "RealityEngine graphics",
+     "by": "Kurt Akeley",
+     "year": 1993,
+     "venue": "SIGGRAPH '93",
+     "doi": "10.1145/166117.166131"
+    }
+   },
+   {
+    "name": "FXAA",
+    "when": "2009, NVIDIA",
+    "idea": "One post-process pass that finds high-contrast edges in the final image and blurs along them.",
+    "cost": "very low",
+    "good": "drop-in, works on any renderer",
+    "bad": "softens textures and text; edges still crawl in motion",
+    "src": {
+     "ref": "FXAA"
+    }
+   },
+   {
+    "name": "SMAA",
+    "when": "2012",
+    "idea": "Morphological edge detection that recognizes edge shapes (L, Z, U patterns) and blends with precomputed areas; optional temporal and MSAA modes.",
+    "cost": "low",
+    "good": "sharper than FXAA, keeps text crisp",
+    "bad": "single-frame modes still shimmer on sub-pixel detail",
+    "src": {
+     "ref": "SMAA: Enhanced Subpixel Morphological Antialiasing"
+    }
+   },
+   {
+    "name": "TAA",
+    "when": "2014 →",
+    "idea": "Jitter the camera by a sub-pixel offset every frame and blend with the reprojected history, clamping history to the current neighborhood.",
+    "cost": "low",
+    "good": "handles shader and specular aliasing; the base for upscalers",
+    "bad": "blur, ghosting on moving and disoccluded pixels, needs motion vectors",
+    "src": {
+     "ref": "High Quality Temporal Supersampling"
+    }
+   },
+   {
+    "name": "ML upscalers (DLSS, FSR, XeSS)",
+    "when": "2020 →",
+    "idea": "Temporal accumulation at a lower internal resolution, with a trained network (DLSS, XeSS) or hand-tuned heuristics (FSR 2/3) deciding what history to keep.",
+    "cost": "low, and saves cost through lower internal resolution",
+    "good": "anti-aliasing and upscaling in one pass",
+    "bad": "vendor and hardware support differ; artifacts on particles and fast motion",
+    "src": {
+     "ref": "Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4"
+    }
+   }
+  ]
+ },
+ "shadow-maps": {
+  "intro": "All of these start from Williams' depth map; the variants fight the same two problems, aliasing and hard edges.",
+  "rows": [
+   {
+    "name": "Basic shadow map",
+    "when": "1978",
+    "idea": "Render depth from the light, then compare each pixel's distance to the light against it.",
+    "cost": "one extra depth pass per light",
+    "good": "simple, works with any geometry",
+    "bad": "jagged edges, acne and peter-panning without bias tuning",
+    "src": {
+     "ref": "Casting Curved Shadows on Curved Surfaces"
+    }
+   },
+   {
+    "name": "PCF",
+    "when": "1987",
+    "idea": "Do the depth comparison at several nearby texels and average the results, not the depths.",
+    "cost": "low per extra tap",
+    "good": "soft-looking, anti-aliased edges",
+    "bad": "uniform softness: contact points are as blurry as far edges",
+    "src": {
+     "kind": "paper",
+     "title": "Rendering antialiased shadows with depth maps",
+     "by": "William T. Reeves, David H. Salesin, Robert L. Cook",
+     "year": 1987,
+     "venue": "SIGGRAPH '87",
+     "doi": "10.1145/37402.37435"
+    }
+   },
+   {
+    "name": "Cascaded shadow maps",
+    "when": "2006 →",
+    "idea": "Split the view frustum by distance and give each slice its own shadow map, so texel density follows the camera.",
+    "cost": "one depth pass per cascade",
+    "good": "sharp shadows near the camera over large outdoor views",
+    "bad": "visible seams between cascades; shimmering unless snapped to texels",
+    "src": {
+     "ref": "Cascaded Shadow Maps"
+    }
+   },
+   {
+    "name": "Variance shadow maps",
+    "when": "2006",
+    "idea": "Store depth and depth², and use Chebyshev's inequality to estimate how much of a filtered region is lit, so the map itself can be blurred and mip-mapped.",
+    "cost": "low to filter",
+    "good": "cheap wide blurs, hardware filtering",
+    "bad": "light bleeding where shadows overlap",
+    "src": {
+     "kind": "paper",
+     "title": "Variance shadow maps",
+     "by": "William Donnelly, Andrew Lauritzen",
+     "year": 2006,
+     "venue": "I3D 2006",
+     "doi": "10.1145/1111411.1111440"
+    }
+   },
+   {
+    "name": "PCSS (contact-hardening)",
+    "when": "2005, NVIDIA",
+    "idea": "Search the shadow map for blockers to estimate the penumbra width, then run PCF with that width.",
+    "cost": "medium",
+    "good": "hard at contact, soft far away, like real area lights",
+    "bad": "the blocker search is costly and noisy at large sizes",
+    "src": {
+     "kind": "paper",
+     "title": "Percentage-closer soft shadows",
+     "by": "Randima Fernando",
+     "year": 2005,
+     "venue": "SIGGRAPH 2005 Sketches",
+     "doi": "10.1145/1187112.1187153"
+    }
+   },
+   {
+    "name": "Virtual shadow maps",
+    "when": "2021, Unreal Engine 5",
+    "idea": "One huge virtual shadow map (16k × 16k per light) split into pages that are only rendered where the screen needs them, and cached between frames.",
+    "cost": "medium, scales with what changes",
+    "good": "consistent high resolution, pairs with dense Nanite geometry",
+    "bad": "invalidations from moving lights or geometry are expensive",
+    "src": {
+     "kind": "docs",
+     "title": "Virtual Shadow Maps",
+     "by": "Epic Games",
+     "year": 2024,
+     "venue": "Unreal Engine documentation",
+     "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine"
+    }
+   },
+   {
+    "name": "Ray-traced shadows",
+    "when": "2018 →",
+    "idea": "Cast a ray from each pixel toward the light (several, for area lights) and denoise.",
+    "cost": "high",
+    "good": "exact contact hardening, no bias or resolution problems",
+    "bad": "needs RT hardware and a denoiser",
+    "src": {
+     "kind": "book",
+     "title": "Ray Tracing Gems",
+     "by": "Eric Haines, Tomas Akenine-Möller (eds.)",
+     "year": 2019,
+     "venue": "Apress",
+     "doi": "10.1007/978-1-4842-4427-2"
+    }
+   }
+  ]
+ },
+ "reflections": {
+  "intro": "Reflection methods trade correctness for cost; shipped games layer several and fall back from one to the next.",
+  "rows": [
+   {
+    "name": "Environment / cube maps",
+    "when": "1976",
+    "idea": "Look up a pre-rendered image of the surroundings by the reflected direction.",
+    "cost": "very low",
+    "good": "cheap, stable, works on rough surfaces with prefiltered mips",
+    "bad": "assumes the environment is infinitely far: reflections slide and do not line up",
+    "src": {
+     "ref": "Texture and reflection in computer generated images"
+    }
+   },
+   {
+    "name": "Parallax-corrected probes",
+    "when": "2012",
+    "idea": "Intersect the reflected ray with a proxy box around the probe before the lookup, so the reflection lines up with the room.",
+    "cost": "low",
+    "good": "convincing interiors from baked probes",
+    "bad": "only correct for box-like rooms; static content",
+    "src": {
+     "ref": "Image-based Lighting approaches and parallax-corrected cubemap"
+    }
+   },
+   {
+    "name": "Planar reflections",
+    "when": "1990s →",
+    "idea": "Render the scene a second time from a camera mirrored in the plane.",
+    "cost": "high (a second scene render)",
+    "good": "exact for one flat surface such as water or a mirror",
+    "bad": "one plane per extra render; doubles draw calls",
+    "src": null
+   },
+   {
+    "name": "Screen-space reflections",
+    "when": "2011 →",
+    "idea": "March the reflected ray through the depth buffer and reuse the color where it hits.",
+    "cost": "medium",
+    "good": "dynamic, contact-correct reflections of what is on screen",
+    "bad": "anything off screen or hidden is missing; needs a probe fallback",
+    "src": {
+     "ref": "Efficient GPU Screen-Space Ray Tracing"
+    }
+   },
+   {
+    "name": "Stochastic SSR",
+    "when": "2015, Frostbite",
+    "idea": "Importance-sample rough reflections with a few rays per pixel, reuse neighbors' rays and filter over time.",
+    "cost": "medium",
+    "good": "glossy reflections that match the material roughness",
+    "bad": "screen-space limits remain; temporal noise",
+    "src": {
+     "ref": "Stochastic Screen-Space Reflections"
+    }
+   },
+   {
+    "name": "Ray-traced reflections",
+    "when": "2018 →",
+    "idea": "Trace reflection rays against the BVH, shade the hits, and denoise; often hybrid with SSR first.",
+    "cost": "high",
+    "good": "off-screen and hidden objects reflect correctly",
+    "bad": "shading the hit points is expensive; needs simplified materials and a denoiser",
+    "src": {
+     "ref": "Hybrid Rendering for Real-Time Ray Tracing"
+    }
+   }
+  ]
+ },
+ "global-illumination": {
+  "intro": "GI methods range from fully baked to fully traced; most games mix a baked base with a cheaper dynamic layer.",
+  "rows": [
+   {
+    "name": "Lightmaps (radiosity / baked)",
+    "when": "1984 →",
+    "idea": "Solve light bouncing offline and store the result in textures on static surfaces.",
+    "cost": "free at run time, long bakes",
+    "good": "high quality, cheap to display, the VR and mobile default",
+    "bad": "static lights and geometry; memory for the maps",
+    "src": {
+     "kind": "paper",
+     "title": "Modeling the interaction of light between diffuse surfaces",
+     "by": "Cindy M. Goral, Kenneth E. Torrance, Donald P. Greenberg, Bennett Battaile",
+     "year": 1984,
+     "venue": "SIGGRAPH '84",
+     "doi": "10.1145/964965.808601"
+    }
+   },
+   {
+    "name": "Irradiance volumes / light probes",
+    "when": "1998 →",
+    "idea": "Store incoming light at points in space so moving objects can pick up baked bounce light.",
+    "cost": "low",
+    "good": "dynamic objects match the baked world",
+    "bad": "leaks through thin walls, coarse",
+    "src": {
+     "ref": "The irradiance volume"
+    }
+   },
+   {
+    "name": "Spherical-harmonic probes",
+    "when": "2001",
+    "idea": "Compress each probe's lighting into 9 spherical-harmonic coefficients that are cheap to evaluate per pixel.",
+    "cost": "very low",
+    "good": "smooth, tiny storage",
+    "bad": "only low-frequency light; no sharp bounces",
+    "src": {
+     "ref": "An efficient representation for irradiance environment maps"
+    }
+   },
+   {
+    "name": "Voxel cone tracing",
+    "when": "2011",
+    "idea": "Voxelize the scene into a mip-mapped 3D texture and trace a few wide cones through it per pixel.",
+    "cost": "high memory and voxelization cost",
+    "good": "fully dynamic diffuse and glossy bounce",
+    "bad": "light leaks, voxel resolution limits",
+    "src": {
+     "ref": "Interactive Indirect Illumination Using Voxel Cone Tracing"
+    }
+   },
+   {
+    "name": "DDGI (ray-traced probes)",
+    "when": "2019, NVIDIA",
+    "idea": "A probe grid updated every frame with a few rays per probe, storing distance too so probes behind walls are ignored.",
+    "cost": "medium",
+    "good": "dynamic, leak-resistant, scalable",
+    "bad": "still low-frequency; needs probe placement care",
+    "src": {
+     "ref": "Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields"
+    }
+   },
+   {
+    "name": "Lumen",
+    "when": "2022, Unreal Engine 5",
+    "idea": "A hybrid: screen traces first, then signed distance fields or hardware rays, with a surface cache and radiance caching.",
+    "cost": "high, scalable",
+    "good": "dynamic GI and reflections without baking",
+    "bad": "noise and lag after fast lighting changes; heavy on low-end hardware",
+    "src": {
+     "ref": "Lumen: Real-time Global Illumination in Unreal Engine 5"
+    }
+   },
+   {
+    "name": "Path-traced GI",
+    "when": "2023 → (e.g. Cyberpunk 2077 RT Overdrive)",
+    "idea": "Trace full light paths per pixel with resampling (ReSTIR) and heavy denoising.",
+    "cost": "very high",
+    "good": "closest to ground truth, unified lighting",
+    "bad": "top-end GPUs only; relies on upscaling and frame generation",
+    "src": {
+     "ref": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further"
+    }
+   }
+  ]
+ },
+ "spatial-partitioning": {
+  "intro": "Every spatial index answers the same query (which objects are near this point or box?) with a different trade between rebuild speed, memory layout and handling mixed object sizes.",
+  "rows": [
+   {
+    "name": "Brute force (all pairs)",
+    "when": "Baseline",
+    "idea": "Check every object against every other object in a nested loop: N(N−1)/2 tests.",
+    "cost": "O(N²)",
+    "good": "zero setup, fastest under ~30 objects, cache-friendly",
+    "bad": "explodes quadratically as entity counts grow"
+   },
+   {
+    "name": "Uniform grid / spatial hash",
+    "when": "1980s →",
+    "idea": "Divide space into fixed-size cells (or hash cell coordinates into a table) and check only the 3×3 neighborhood.",
+    "cost": "O(1) insert & query",
+    "good": "blazing fast for uniform-sized bullets, particles and crowds; cheap full rebuild every frame",
+    "bad": "cell size tuning breaks when giant and tiny objects mix"
+   },
+   {
+    "name": "Sweep and prune (SAP)",
+    "when": "1995, I-COLLIDE",
+    "idea": "Maintain sorted lists of AABB min/max endpoints along X, Y, Z; exploit frame-to-frame coherence with insertion sort.",
+    "cost": "O(N) coherent, O(N²) worst",
+    "good": "handles mixed sizes cleanly; classic physics broad phase",
+    "bad": "degrades if many objects cluster along one axis or teleport"
+   },
+   {
+    "name": "Quadtree / Octree",
+    "when": "1974 →",
+    "idea": "Recursively split space into 4 (2D) or 8 (3D) equal children wherever object density exceeds a threshold.",
+    "cost": "O(log N) query",
+    "good": "adapts naturally to sparse open worlds with dense towns",
+    "bad": "objects crossing split planes sit high in the tree; pointer chasing hurts cache"
+   },
+   {
+    "name": "Dynamic BVH (bounding volume hierarchy)",
+    "when": "2000s → (Box2D, Bullet, RT)",
+    "idea": "Binary tree of tight object-fitted bounding boxes; refit or incrementally rebalance as objects move.",
+    "cost": "O(log N) query & raycast",
+    "good": "handles arbitrary sizes, supports both collision broad phase and fast raycasting",
+    "bad": "more complex to build and maintain than a grid"
+   }
+  ]
+ },
+ "pathfinding": {
+  "intro": "Graph search trades upfront precomputation and memory for faster routes across large maps or crowds.",
+  "rows": [
+   {
+    "name": "Dijkstra's algorithm",
+    "when": "1959",
+    "idea": "Expand the lowest-cost frontier node first until the goal is reached; no directional guess.",
+    "cost": "O(E log V)",
+    "good": "guaranteed shortest path; finds distances to every reachable tile at once",
+    "bad": "explores equally away from the goal, wasting work on single-target queries"
+   },
+   {
+    "name": "A* (A-star)",
+    "when": "1968, SRI",
+    "idea": "Order frontier by cost-so-far g(n) plus an admissible heuristic h(n) toward the goal.",
+    "cost": "far fewer nodes than Dijkstra",
+    "good": "optimal shortest path with a fraction of explored cells; standard game default",
+    "bad": "grid A* still creates jagged paths and slows down on huge open maps",
+    "src": {
+     "kind": "paper",
+     "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+     "by": "Peter E. Hart, Nils J. Nilsson, Bertram Raphael",
+     "year": 1968,
+     "venue": "IEEE Transactions on Systems Science and Cybernetics 4(2)",
+     "doi": "10.1109/tssc.1968.300136"
+    }
+   },
+   {
+    "name": "Jump Point Search (JPS)",
+    "when": "2011",
+    "idea": "Skip symmetric empty-space grid steps by jumping straight along corridors until a forced neighbor appears.",
+    "cost": "10–30× faster than grid A*",
+    "good": "exact same shortest path as A* on uniform-cost grids with tiny open lists",
+    "bad": "uniform-cost grids only; breaks with weighted terrain like mud or roads",
+    "src": {
+     "kind": "paper",
+     "title": "Online Graph Pruning for Pathfinding On Grid Maps",
+     "by": "Daniel Harabor, Alban Grastien",
+     "year": 2011,
+     "venue": "AAAI 2011",
+     "doi": "10.1609/aaai.v25i1.7994"
+    }
+   },
+   {
+    "name": "NavMesh + Funnel smoothing",
+    "when": "2000s → (Recast/Detour)",
+    "idea": "Run A* on a coarse mesh of walkable convex polygons, then pull the path taut through portal edges.",
+    "cost": "very low (hundreds vs millions of nodes)",
+    "good": "smooth natural 3D routes across bridges, ramps and open rooms; modern 3D standard",
+    "bad": "dynamic obstacles need local carving or tile rebuilds"
+   },
+   {
+    "name": "Flow fields (vector fields)",
+    "when": "2006 → (Supreme Commander 2)",
+    "idea": "Run one reverse Dijkstra from the goal and store a unit direction arrow in every cell for all agents to read.",
+    "cost": "O(map) once, O(1) per agent",
+    "good": "scales to thousands of RTS or horde units sharing one destination",
+    "bad": "memory grows with distinct goals; coarse around narrow doorways"
+   }
+  ]
+ },
+ "lighting-models": {
+  "intro": "Shading architectures decide when geometry, materials and lights meet — trading transparency and MSAA support against scaling to hundreds of dynamic lights.",
+  "rows": [
+   {
+    "name": "Classic Forward",
+    "when": "1990s →",
+    "idea": "Shade each mesh triangle directly against active lights as it rasterises.",
+    "cost": "O(pixels × lights) + overdraw",
+    "good": "trivial transparency, full MSAA, arbitrary per-material BRDFs",
+    "bad": "light count per draw is tightly capped; occluded pixels waste shading"
+   },
+   {
+    "name": "Deferred Shading",
+    "when": "2004 →",
+    "idea": "First write albedo, normal, roughness and depth to a G-buffer; then shade screen pixels once per light volume.",
+    "cost": "high bandwidth, O(lit pixels)",
+    "good": "decouples geometry from light count; scales cleanly to many lights",
+    "bad": "transparent surfaces need a separate forward pass; heavy G-buffer bandwidth; poor MSAA"
+   },
+   {
+    "name": "Forward+ (Tiled Forward)",
+    "when": "2012, AMD",
+    "idea": "Z-prepass, compute-cull lights into 2D screen tiles, then run a forward pass looping only over each tile's list.",
+    "cost": "low overdraw, scales to ~1000 lights",
+    "good": "keeps MSAA, custom materials and transparency while handling many lights",
+    "bad": "depth discontinuities inside a tile inflate its light list"
+   },
+   {
+    "name": "Clustered Shading",
+    "when": "2012 → (DOOM 2016)",
+    "idea": "Extend screen tiles into 3D frustum clusters sliced exponentially by depth, binning lights, decals and probes.",
+    "cost": "fast & predictable",
+    "good": "tight light lists even across silhouettes; works for opaque and transparent surfaces",
+    "bad": "cluster assignment compute pass and 3D index table management",
+    "src": {
+     "kind": "paper",
+     "title": "Tiled and clustered forward shading",
+     "by": "Ola Olsson, Markus Billeter, Ulf Assarsson",
+     "year": 2012,
+     "venue": "SIGGRAPH 2012",
+     "doi": "10.1145/2343045.2343095"
+    }
+   },
+   {
+    "name": "Visibility Buffer",
+    "when": "2013 → (UE5 Nanite)",
+    "idea": "Rasterise only triangle ID + instance ID into a tiny buffer, then reconstruct attributes and shade in compute.",
+    "cost": "minimal raster bandwidth",
+    "good": "eliminates quad overshading on micro-triangles and shrinks G-buffer memory dramatically",
+    "bad": "requires bindless mesh/material buffers and manual derivative math"
+   }
+  ]
+ },
+ "upscaling": {
+  "intro": "Every upscaler renders fewer native pixels to save GPU time, then reconstructs output resolution using spatial edges, prior frames, or trained neural networks.",
+  "rows": [
+   {
+    "name": "Bilinear / Bicubic",
+    "when": "Baseline",
+    "idea": "Interpolate neighboring rendered pixels mathematically from a single frame.",
+    "cost": "nearly free",
+    "good": "zero latency, zero ghosting, works everywhere",
+    "bad": "soft edges and shimmery sub-pixel detail"
+   },
+   {
+    "name": "Spatial edge-directed (FSR 1, NIS)",
+    "when": "2021",
+    "idea": "Detect local edge orientation in the current frame and sharpen along contours.",
+    "cost": "very low (~0.3 ms)",
+    "good": "no motion vectors needed, crisp UI-adjacent fallback, works on any GPU",
+    "bad": "cannot invent missing sub-pixel detail; thin wires still alias"
+   },
+   {
+    "name": "Temporal analytic (TAAU, TSR, FSR 2/3)",
+    "when": "2018 →",
+    "idea": "Jitter camera sub-pixels each frame and accumulate history using motion vectors and neighborhood clamping.",
+    "cost": "medium (~1 ms)",
+    "good": "recovers near-native detail from 50–67% render scale across all GPU vendors",
+    "bad": "disocclusion ghosting and shimmer if motion vectors or reactive masks are missing"
+   },
+   {
+    "name": "AI temporal (DLSS, XeSS)",
+    "when": "2020 →",
+    "idea": "Feed jittered color, depth and motion vectors into a trained neural network running on matrix hardware.",
+    "cost": "medium (hardware accelerated)",
+    "good": "best thin-wire reconstruction and lowest ghosting at aggressive ratios",
+    "bad": "vendor hardware ties (or slower DP4a fallback); still needs clean engine motion vectors"
+   }
+  ]
+ },
+ "behavior-trees": {
+  "intro": "Game AI architectures trade strict designer predictability against reactive scoring and automatic multi-step planning.",
+  "rows": [
+   {
+    "name": "Finite State Machine (FSM)",
+    "when": "1980s →",
+    "idea": "Named states connected by explicit transition arrows; only one state runs at a time.",
+    "cost": "negligible",
+    "good": "dead simple, rock-solid for animation controllers and small enemy loops",
+    "bad": "transitions explode as states grow (spaghetti graphs)"
+   },
+   {
+    "name": "Hierarchical FSM (HFSM)",
+    "when": "1990s →",
+    "idea": "Nest sub-states inside super-states so shared transitions (like TakeDamage) live in one parent.",
+    "cost": "very low",
+    "good": "tames transition clutter while keeping FSM clarity",
+    "bad": "still rigid when priorities change dynamically mid-action"
+   },
+   {
+    "name": "Behavior Tree (BT)",
+    "when": "2004 → (Halo 2)",
+    "idea": "Tree of Selector, Sequence, Decorator and Leaf tasks ticked from the root; tasks return Running, Success or Failure.",
+    "cost": "low",
+    "good": "modular reusable subtrees, great visual editor debugging, industry standard",
+    "bad": "rigid left-to-right priority can feel robotic without cooldowns or utility selectors"
+   },
+   {
+    "name": "Utility AI",
+    "when": "2000 → (The Sims)",
+    "idea": "Score every candidate action continuously via response curves (health, distance, ammo) and pick the highest.",
+    "cost": "low–medium",
+    "good": "organic nuance and graceful trade-offs in open-ended sims and combat",
+    "bad": "can oscillate between close scores without inertia/hysteresis bonuses"
+   },
+   {
+    "name": "GOAP / HTN Planners",
+    "when": "2005 → (F.E.A.R., Horizon)",
+    "idea": "Search forward/backward over preconditions and effects to assemble multi-step action plans at run time.",
+    "cost": "medium",
+    "good": "emergent tactical improvisation (kick table for cover, flank, reload)",
+    "bad": "harder to author and debug when a designer wants exact scripted beats"
+   }
+  ]
+ },
+ "network-interpolation": {
+  "intro": "Multiplayer synchronization architectures trade input responsiveness, bandwidth, cheat resistance and simulation determinism.",
+  "rows": [
+   {
+    "name": "Deterministic lockstep",
+    "when": "1990s → (RTS)",
+    "idea": "Send only player inputs; every peer runs an identical fixed-point simulation at the same tick.",
+    "cost": "tiny bandwidth, input delay = RTT",
+    "good": "scales to thousands of RTS units with kilobytes per second",
+    "bad": "one slow peer stalls everyone; floating-point desync bugs are ruthless"
+   },
+   {
+    "name": "Rollback netcode (GGPO)",
+    "when": "2006 → (fighting games)",
+    "idea": "Predict remote inputs locally with zero delay; if a real input disagrees, rewind state and fast-forward.",
+    "cost": "extra CPU resimulation",
+    "good": "crisp local feel in frame-tight 1v1 fighting and action games",
+    "bad": "requires fast, deterministic snapshot save/restore; heavy for large player counts"
+   },
+   {
+    "name": "Server-authoritative snapshots + interpolation",
+    "when": "1999 → (Quake III, Source)",
+    "idea": "Server simulates truth and broadcasts world snapshots; clients render remote entities ~100 ms in the past.",
+    "cost": "moderate bandwidth, smooth remote motion",
+    "good": "cheat-resistant, immune to packet jitter for remote actors",
+    "bad": "local player feels sluggish unless paired with client-side prediction"
+   },
+   {
+    "name": "Client-side prediction + lag compensation",
+    "when": "2000 → (Counter-Strike, Overwatch)",
+    "idea": "Predict own movement immediately, reconcile against server snapshots, and rewind server hitboxes on shots.",
+    "cost": "server history buffers + shared move code",
+    "good": "responsive FPS/action controls even at 80–120 ms ping",
+    "bad": "high-ping shooters can hit targets who already ducked behind cover locally"
+   }
+  ]
+ }
+}

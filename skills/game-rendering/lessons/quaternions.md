@@ -1,0 +1,36 @@
+# Quaternions
+
+Three angles are easy to read, but a poor way to turn. Blend them one by one and the object swings through directions nobody asked for, and at some angles two of the three axes coincide, so the object can no longer turn every way. A quaternion stores the whole orientation as four numbers that work together. Slerp travels from one to the other on the most direct arc, at an even speed. Both ships in the demo start and end in the same pose, and the trails show how far each nose had to travel.
+
+## Implementation
+
+Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.
+
+- **Unity:** Quaternion.Slerp/Lerp already take the short path. Quaternion.Angle, Quaternion.LookRotation. Avoid feeding back transform.eulerAngles each frame.
+- **Unreal:** FQuat (math) vs FRotator (Euler, editor-facing). FQuat::Slerp, FQuat::FindBetweenNormals. Combine with `A * B` (applies B first).
+- **Godot:** Quaternion.slerp(); Basis.get_rotation_quaternion(). Node3D.quaternion property.
+
+## Symptoms
+
+- rotation flips or spins the long way when interpolating
+- gimbal lock at ±90° pitch
+- accumulated rotations drift and skew
+
+## Mistakes to avoid
+
+Reading one of the four numbers as if it were an angle. Multiplying in the wrong order, so the ship turns around the world's axis and not its own. Converting to angles, adding a few degrees and converting back every frame. Storing a turn of more than half a circle, when a quaternion only knows the final pose. Keep the speed or the number of turns separately.
+
+## In VR
+
+Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses in quaternion space and never round-trip through Euler angles: the head goes past ±90° pitch more often than you would expect.
+
+## Sources
+
+- [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) (Ben Eater, Grant Sanderson (3Blue1Brown), 2018). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
+- [Animating Rotation with Quaternion Curves](https://doi.org/10.1145/325165.325242) (Ken Shoemake, 1985). Introduced quaternions to computer graphics and defined slerp.
+- [Quaternions, Interpolation and Animation (DIKU-TR-98/5)](https://web.mit.edu/2.998/www/QuaternionReport1.pdf) (Erik B. Dam, Martin Koch, Martin Lillholm, 1998). Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'.
+- [Understanding Slerp, Then Not Using It](http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/) (Jonathan Blow, 2004). When normalized lerp (nlerp) is the better, cheaper choice, which it often is in animation blending.
+- [Mathematics for 3D Game Programming and Computer Graphics, 3rd ed.](https://mathfor3dgameprogramming.com/) (Eric Lengyel, 2011, Ch. 4 Transforms — §4.6 Quaternions). Derivations of conversion to/from matrices and Euler angles.
+- [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §2.7 Quaternions). Quaternions derived and used for rotation, with conversion to and from matrices.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/quaternions

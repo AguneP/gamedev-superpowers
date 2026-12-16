@@ -1,0 +1,24 @@
+---
+import CaseStudies from '../components/CaseStudies.astro';
+import Curriculum from '../components/Curriculum.astro';
+import DemoReel from '../components/DemoReel.astro';
+import Hero from '../components/Hero.astro';
+import Install from '../components/Install.astro';
+import LessonTrail from '../components/LessonTrail.astro';
+import SymptomSearch from '../components/SymptomSearch.astro';
+import Base from '../layouts/Base.astro';
+import { totals } from '../lib/handbook';
+---
+
+<Base
+  title="GameDev Superpowers: learn how games work, and teach your agent"
+  description={`${totals.lessons} playable game development lessons with real sources, and a plugin that gives them to your coding agent.`}
+>
+  <Hero />
+  <DemoReel />
+  <Install />
+  <LessonTrail />
+  <SymptomSearch />
+  <Curriculum />
+  <CaseStudies />
+</Base>

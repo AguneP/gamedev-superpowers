@@ -1,0 +1,22 @@
+{
+  "history": { "name": "game-history", "use": "Use when building a retro-style game, emulating old hardware limits, or explaining where a game technique came from. Covers arcade boards, scanline rendering, tiles and sprites, raycasting and console generations." },
+  "creativity": { "name": "game-ideation", "use": "Use when brainstorming a game idea or mechanic, scoping a prototype or jam entry, or planning a playtest. Covers creative constraints, grayboxing, remixing, systemic play and cutting features." },
+  "design": { "name": "game-design", "use": "Use when tuning difficulty, rewards, onboarding, enemy telegraphs, menus or level teaching. Also when players are bored, frustrated or lost." },
+  "feel": { "name": "game-feel", "use": "Use when writing or tuning player movement, jumps, cameras, hits or screen shake. Also when controls feel stiff, floaty, unfair or unresponsive." },
+  "sysdesign": { "name": "game-balance", "use": "Use when designing XP curves, economies, loot tables, damage formulas or stat modifiers, or when simulating game balance." },
+  "art": { "name": "game-art-foundations", "use": "Use when a character, pose or scene is hard to read, or when planning silhouettes, value contrast and exaggerated motion." },
+  "art2d": { "name": "game-art-2d", "use": "Use when working on pixel art scaling, sprite sheets, frame animation or parallax backgrounds. Also when sprites look blurry or shimmer." },
+  "art3d": { "name": "game-art-3d", "use": "Use when modelling game assets: modular kits, bevels, smoothing groups, UV unwrapping and texel density." },
+  "audio": { "name": "game-audio", "use": "Use when adding or mixing game sound: distance attenuation, occlusion, voice limits and adaptive music. Also when audio is muddy, cut off or heard through walls." },
+  "time": { "name": "game-loop", "use": "Use when writing a game loop, timers or physics steps, or when speed depends on frame rate, motion jitters or frames spike." },
+  "collision": { "name": "game-collision", "use": "Use when implementing hitboxes, raycasts, projectiles or broad-phase queries. Also when objects pass through walls or collision checks are slow." },
+  "systems": { "name": "gameplay-systems", "use": "Use when implementing state machines, abilities, animation blending, particles, pooling, procedural noise, streaming, async loading or save games." },
+  "ai": { "name": "game-ai", "use": "Use when implementing enemy or NPC behavior, pathfinding, steering or crowds. Also when agents get stuck, jitter or pick bad actions." },
+  "arch": { "name": "game-architecture", "use": "Use when structuring game code: components, ECS, events, commands, update order and data-driven content. Also when systems are tangled or hard to extend." },
+  "3d": { "name": "game-rendering", "use": "Use when writing shaders, cameras or 3D transforms, or fixing flickering surfaces, wrong lighting, jagged edges, gimbal lock or bad shadows." },
+  "textures": { "name": "game-textures", "use": "Use when setting up materials, texture import settings, atlases, mipmaps, PBR or normal maps, or when colors look washed out or textures shimmer." },
+  "light": { "name": "game-lighting", "use": "Use when choosing or debugging lighting: forward or deferred shading, ambient occlusion, reflections, global illumination, lightmaps, ray tracing and denoising." },
+  "perf": { "name": "game-performance", "use": "Use when a game drops frames, stutters or hitches, or when reducing draw calls, overdraw, triangles, garbage collection or shader compilation stalls." },
+  "net": { "name": "game-networking", "use": "Use when building multiplayer: prediction, interpolation, lockstep, lag compensation, RPCs, interest management and host migration. Also when players rubber-band or desync." },
+  "vr": { "name": "game-vr", "use": "Use when building for Quest, PSVR2 or PC VR: comfort, reprojection, foveated rendering, stereo, hands, haptics and world scale." }
+}

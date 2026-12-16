@@ -1,0 +1,38 @@
+# Creative constraints
+
+A blank canvas feels freeing, yet infinite options usually stall a project in endless pitch revisions. Deliberate creative constraints — one button, four colors, a 64×64 grid, a single room, or a 48-hour jam clock — slash the search space so you stop debating what genre to make and start discovering what makes one interaction sing. Many enduring game mechanics were born from strict hardware or self-imposed limits: Downwell's three-button gunboots, Papers Please's single booth, and Baba Is You's word-tile ruleset all emerged by taking choices away until the core idea had to carry the whole experience.
+
+## Implementation
+
+Pick 2–3 hard constraints before opening the engine (for example: max 2 inputs, 4 colors, 1 core verb, 10-second loop, 1 screen), write them at the top of the project brief, refuse any feature that breaks a constraint during the prototype week, and test at least three distinct mechanics inside that same box before loosening a single limit.
+
+- **Unity:** Start a throwaway scene using ProBuilder primitives and a single InputAction asset; avoid importing art packs during prototype week.
+- **Unreal:** Use a blank Blueprint level with Modeling Mode primitives and Enhanced Input restricted to 1–2 actions.
+- **Godot:** Create a minimal scene with CSGBox3D or ColorRect nodes and map only the constrained actions in InputMap.
+
+## Symptoms
+
+- Blank-page paralysis
+- Scope explodes before a prototype exists
+- Pitch doc keeps growing without playable code
+
+## Mistakes to avoid
+
+Treating constraints as punishment instead of a lens. Adding "just one more button" or "one more system" on day two until the constraint disappears. Picking vague limits ("make it feel cozy") instead of concrete, testable ones ("no combat verbs, 3-minute day cycle").
+
+## In VR
+
+VR constraints are especially productive: restricting locomotion to a single room-scale space or one hand gesture avoids motion sickness and clarifies interaction.
+
+## Shipped games
+
+- **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
+
+## Sources
+
+- [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapter 2, Atomization & Chapter 3, Constraints). Concrete constraint exercises used to train game designers out of blank-page paralysis.
+- [Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review](https://doi.org/10.1177/0149206318805832) (Oguz A. Acar, Murat Tarakci, Daan van Knippenberg, 2019, Synthesis & inverted-U framework). Empirical evidence across 145 studies explaining why bounded constraints boost originality.
+- [Racing the Beam: The Atari Video Computer System](https://mitpress.mit.edu/9780262012577/racing-the-beam/) (Nick Montfort, Ian Bogost, 2009, Chapters 2–4). Shows how extreme Atari 2600 hardware limits gave birth to foundational game genres.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 6, The Designer Creates an Experience (Brainstorming & Constraints)). Practical lenses for using tight boundaries to sharpen a game's core experience.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/creative-constraints

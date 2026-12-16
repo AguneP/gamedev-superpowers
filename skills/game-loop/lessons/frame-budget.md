@@ -1,0 +1,46 @@
+# Frame budget
+
+A 60 Hz screen asks for a new picture every 16.7 ms. At 90 Hz it is 11.1 ms, and at 120 Hz it is 8.3. Everything the game does for one picture has to fit in that time. Miss it by a little and, with ordinary VSync, the old picture stays up for one more refresh, so a frame that takes 17 ms can look as bad as one that takes 30. Add work in the demo until a bar crosses the line.
+
+## Implementation
+
+Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.
+
+- **Unity:** Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times in builds.
+- **Unreal:** `stat unit` / `stat unitgraph` (Game, Draw, GPU, RHIT), `stat gpu`, Unreal Insights with -trace=default,counters. `DumpTicks` lists every ticking actor and component. Add your own scopes with SCOPE_CYCLE_COUNTER or SCOPED_NAMED_EVENT. Profile a packaged build, not the editor.
+- **Godot:** Debugger > Profiler and Visual Profiler; Performance.get_monitor() for in-game overlays.
+
+## Symptoms
+
+- frame rate drops but you don't know why
+- optimizing something didn't help
+- CPU and GPU both look busy
+
+## Mistakes to avoid
+
+Trusting average FPS, which hides the one slow frame per second that players feel. Timing the draw calls on the CPU and calling it GPU time; the GPU does that work later. Measuring inside the editor, or in an empty level. Adding up CPU and GPU times, when they run side by side and the slower one sets the pace.
+
+## In VR
+
+Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device.
+
+## Shipped games
+
+- **Marvel's Spider-Man**: Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting. ['Marvel's Spider-Man': A Technical Postmortem](https://gdcvault.com/play/1026496)
+- **Ghost of Tsushima**: Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity. [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/contactUs)
+- **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
+- **DOOM (1993)**: To hit 35 Hz on a 386, DOOM uses 16.16 fixed-point integers and lookup tables (finesine, tantoangle) in place of floating point and trig calls. It fakes lighting by picking a darker palette row (COLORMAP) with distance, and draws monsters as one of 8 sprite angles. [DOOM Open Source Release](https://github.com/id-Software/DOOM)
+- **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
+
+## Sources
+
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapters on tools for debugging/development (profiling) and the game loop). How a real engine splits a frame, measures it and budgets each subsystem.
+- [Myths and Misconceptions of Frame Pacing](https://www.youtube.com/watch?v=n0zT8YSSFzw) (Alen Ladavac (Croteam), 2019). Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.
+- [Tracy Profiler](https://github.com/wolfpld/tracy) (Bartosz Taudul, 2025). Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame.
+- [Unity Manual — Profiler overview](https://docs.unity3d.com/Manual/Profiler.html) (Unity, 2024). Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code.
+- [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). Write-up of his JetBrains GameDev Day talk. Covers profiling setup (packaged build, vsync off, lighting built), finding the bottleneck thread, Unreal Insights trace channels and bookmarks, and `DumpTicks` / `memreport -full` for game-thread and memory cost.
+- [Adding Counters & Traces to Unreal Insights & Stats System](https://tomlooman.com/unreal-engine-profiling-stat-commands/) (Tom Looman, 2026). How to make your own code show up in the budget: `DECLARE_CYCLE_STAT` + `SCOPE_CYCLE_COUNTER` for timings, `TRACE_COUNTER_SET` for counts (needs `-trace=counters`), and `SCOPED_NAMED_EVENT` to see which class ran the code.
+- [The Road to 60 fps in The Witcher 4 Unreal Engine 5 Tech Demo](https://www.youtube.com/watch?v=ji0Hfiswcjo) (Epic Games / CD Projekt Red, 2025). Not by Looman (he links it from his 5.7 notes). Epic and CD Projekt Red on getting rendering, animation and streaming to a steady 60 fps on PS5: a concrete console frame-budget case.
+- [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 28 Graphics Pipeline Performance). A step-by-step method to find which pipeline stage is the bottleneck before optimizing.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/frame-budget

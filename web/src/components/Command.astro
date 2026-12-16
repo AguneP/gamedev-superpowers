@@ -1,0 +1,60 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="command">
+  <code>{text}</code>
+  <button type="button" data-copy={text}>Copy</button>
+</div>
+
+<script>
+  const FEEDBACK_DURATION = 1600;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      setTimeout(() => (button.textContent = 'Copy'), FEEDBACK_DURATION);
+    });
+  });
+</script>
+
+<style>
+  .command {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  code {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    flex: none;
+    min-width: var(--size-button-stable);
+    min-height: var(--size-control-small);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  button:hover {
+    background: var(--color-line);
+  }
+</style>

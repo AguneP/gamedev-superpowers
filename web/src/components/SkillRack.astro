@@ -1,0 +1,164 @@
+---
+import { skills } from '../lib/handbook';
+import { skillIcons } from '../lib/skill-icons';
+import PixelIcon from './PixelIcon.astro';
+import Stream from './Stream.astro';
+
+const firstShown = 'game-feel';
+
+const examples: Record<string, string> = {
+  'game-history': 'racing-the-beam',
+  'game-rendering': 'z-fighting',
+  'game-design': 'telegraphing',
+  'game-feel': 'hit-stop',
+};
+
+const cartridges = skills.map(({ name, stage, lessons }) => ({
+  name,
+  stage,
+  label: name.replace(/^game(play)?-/, '').replace('foundations', 'basics'),
+  active: name === firstShown || undefined,
+  count: lessons.length,
+  lesson: lessons.find(({ slug }) => slug === examples[name]) ?? lessons[0],
+}));
+---
+
+<div class="rack" data-rack>
+  <div class="screen">
+    <p class="title">Your game has a problem. Your agent picks a skill.</p>
+    <div class="panels">
+      {cartridges.map(({ name, lesson, active }) => (
+        <div class="example" data-example={name} data-active={active} data-shown={active}>
+          <p class="symptom"><Stream text={lesson.symptoms[0]} /></p>
+          <p class="path">Read <code>{name}/{lesson.slug}.md</code></p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <ul>
+    {cartridges.map(({ name, stage, count, label, active }) => (
+      <li>
+        <button type="button" data-skill={name} data-active={active} style={`--stage: var(--stage-${stage})`}>
+          <span class="label"><PixelIcon rows={skillIcons[name]} /></span>
+          <span class="name">{label}</span>
+          <span class="visually-hidden">{count} lessons</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { mountSkillRack } from '../scripts/skill-rack';
+
+  document.querySelectorAll<HTMLElement>('[data-rack]').forEach(mountSkillRack);
+</script>
+
+<style>
+  .rack {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .screen {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+  }
+
+  .title {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .symptom {
+    min-height: calc(2 * 1lh);
+    font-size: var(--text-feature);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  .symptom::first-letter {
+    text-transform: uppercase;
+  }
+
+  .path {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .path code {
+    color: var(--color-accent);
+  }
+
+  [data-live] .example[data-active] .path {
+    animation: rise var(--duration-slow) var(--ease-out) both;
+    animation-delay: var(--duration-scene);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+
+  button {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: 100%;
+    height: var(--cartridge-height);
+    padding: var(--space-2) 0 var(--space-3);
+    border: 0;
+    clip-path: var(--cartridge-shape);
+    background: var(--color-line);
+    transition: transform var(--duration-slow) var(--ease-spring), background-color var(--duration-fast);
+  }
+
+  .label {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    margin-inline: var(--space-2);
+    background: color-mix(in oklab, var(--stage) 72%, var(--color-surface));
+    color: var(--color-on-stage);
+    transition: background-color var(--duration-fast);
+  }
+
+  .name {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-tight);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  button[data-active] {
+    background: var(--color-action);
+    color: var(--color-on-action);
+    transform: translateY(var(--cartridge-lift));
+  }
+
+  button[data-active] .label {
+    background: var(--stage);
+  }
+
+  @media (max-width: 40rem) {
+    .rack {
+      padding: var(--space-4);
+    }
+
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

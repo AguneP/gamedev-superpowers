@@ -1,0 +1,270 @@
+{
+ "delta-time": {
+  "symptoms": [
+   "game runs faster on faster machines",
+   "smoothing/follow speed changes with frame rate",
+   "objects teleport after a hitch"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Lerp smoothing is broken",
+    "by": "Freya Holmér",
+    "year": 2024,
+    "venue": "Guadalindie 2024",
+    "url": "https://www.youtube.com/watch?v=LSNQuFEDOyQ",
+    "why": "Shows why `lerp(a, b, k)` per frame depends on frame rate and derives the exact fix: `lerp(a, b, 1 - exp(-decay * dt))`."
+   },
+   {
+    "kind": "article",
+    "title": "Improved Lerp Smoothing",
+    "by": "Scott Lembcke (Howling Moon Software)",
+    "year": 2018,
+    "url": "https://www.gamedeveloper.com/programming/improved-lerp-smoothing-",
+    "why": "Written version of the same derivation, with the 'fraction remaining after one second' parameterisation designers like."
+   },
+   {
+    "kind": "article",
+    "title": "Fix Your Timestep!",
+    "by": "Glenn Fiedler",
+    "year": 2004,
+    "url": "https://gafferongames.com/post/fix_your_timestep/",
+    "why": "Explains why variable dt is fine for rendering and simple motion but not for physics, and leads into the fixed timestep."
+   },
+   {
+    "book": "gea3",
+    "where": "Chapter 'The Game Loop and Real-Time Simulation' (measuring and clamping time)",
+    "why": "How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling."
+   }
+  ],
+  "engines": {
+   "unity": "Time.deltaTime in Update (and it returns fixedDeltaTime inside FixedUpdate). Time.maximumDeltaTime clamps big frames. Time.unscaledDeltaTime ignores timeScale.",
+   "unreal": "DeltaSeconds in Tick. FMath::FInterpTo/VInterpTo take dt but are not exactly frame-rate independent at low frame rates; for exact smoothing use the exp form.",
+   "godot": "`delta` in _process / _physics_process. Use `lerp(a, b, 1.0 - exp(-k * delta))`."
+  },
+  "vr": "Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/120, Valve Index up to 144, PSVR2 90/120), and runtimes can drop to half rate with reprojection when frames are missed. Code that assumed 60 fps breaks in a VR port: tie every per-frame constant to delta time and test at the lowest and highest rate you ship."
+ },
+ "frame-budget": {
+  "symptoms": [
+   "frame rate drops but you don't know why",
+   "optimizing something didn't help",
+   "CPU and GPU both look busy"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "gea3",
+    "where": "Chapters on tools for debugging/development (profiling) and the game loop",
+    "why": "How a real engine splits a frame, measures it and budgets each subsystem."
+   },
+   {
+    "kind": "talk",
+    "title": "Myths and Misconceptions of Frame Pacing",
+    "by": "Alen Ladavac (Croteam)",
+    "year": 2019,
+    "venue": "Reboot Develop Blue 2019",
+    "url": "https://www.youtube.com/watch?v=n0zT8YSSFzw",
+    "why": "Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth."
+   },
+   {
+    "kind": "tool",
+    "title": "Tracy Profiler",
+    "by": "Bartosz Taudul",
+    "year": 2025,
+    "url": "https://github.com/wolfpld/tracy",
+    "why": "Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame."
+   },
+   {
+    "kind": "docs",
+    "title": "Unity Manual — Profiler overview",
+    "by": "Unity",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/Manual/Profiler.html",
+    "why": "Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code."
+   },
+   {
+    "kind": "article",
+    "title": "Unreal Engine Game Optimization on a Budget",
+    "by": "Tom Looman",
+    "year": 2022,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+    "why": "Write-up of his JetBrains GameDev Day talk. Covers profiling setup (packaged build, vsync off, lighting built), finding the bottleneck thread, Unreal Insights trace channels and bookmarks, and `DumpTicks` / `memreport -full` for game-thread and memory cost."
+   },
+   {
+    "kind": "article",
+    "title": "Adding Counters & Traces to Unreal Insights & Stats System",
+    "by": "Tom Looman",
+    "year": 2026,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-profiling-stat-commands/",
+    "why": "How to make your own code show up in the budget: `DECLARE_CYCLE_STAT` + `SCOPE_CYCLE_COUNTER` for timings, `TRACE_COUNTER_SET` for counts (needs `-trace=counters`), and `SCOPED_NAMED_EVENT` to see which class ran the code."
+   },
+   {
+    "kind": "talk",
+    "title": "The Road to 60 fps in The Witcher 4 Unreal Engine 5 Tech Demo",
+    "by": "Epic Games / CD Projekt Red",
+    "year": 2025,
+    "venue": "Unreal Fest Orlando 2025",
+    "url": "https://www.youtube.com/watch?v=ji0Hfiswcjo",
+    "why": "Not by Looman (he links it from his 5.7 notes). Epic and CD Projekt Red on getting rendering, animation and streaming to a steady 60 fps on PS5: a concrete console frame-budget case."
+   },
+   {
+    "book": "gpugems",
+    "where": "Ch. 28 Graphics Pipeline Performance",
+    "why": "A step-by-step method to find which pipeline stage is the bottleneck before optimizing."
+   }
+  ],
+  "engines": {
+   "unity": "Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times in builds.",
+   "unreal": "`stat unit` / `stat unitgraph` (Game, Draw, GPU, RHIT), `stat gpu`, Unreal Insights with -trace=default,counters. `DumpTicks` lists every ticking actor and component. Add your own scopes with SCOPE_CYCLE_COUNTER or SCOPED_NAMED_EVENT. Profile a packaged build, not the editor.",
+   "godot": "Debugger > Profiler and Visual Profiler; Performance.get_monitor() for in-game overlays."
+  },
+  "vr": "Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device."
+ },
+ "time-slicing": {
+  "symptoms": [
+   "spikes when many AI agents think on the same frame",
+   "pathfinding requests cause hitches",
+   "cost scales with agent count"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "aifg3",
+    "where": "Ch. 10 Execution Management (scheduling, anytime algorithms, level-of-detail AI)",
+    "why": "The most complete treatment of AI budgets: frequency and phase scheduling, priority schedulers, interruptible algorithms."
+   },
+   {
+    "book": "pgaibe",
+    "where": "Chapter on path planning — time-sliced path planning",
+    "why": "Concrete C++ for an A* search that runs a few cycles per frame and resumes."
+   },
+   {
+    "kind": "article",
+    "title": "More AI in Less Processor Time: 'Egocentric' AI",
+    "by": "James Marshall",
+    "year": 2000,
+    "url": "https://www.gamedeveloper.com/programming/more-ai-in-less-processor-time-egocentric-ai",
+    "why": "Global per-frame AI budget with priority allocation across agents."
+   },
+   {
+    "kind": "talk",
+    "title": "Beyond Framerate: Taming Your Timeslice Through Asynchrony",
+    "by": "Ben Sunshine-Hill (Havok)",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice",
+    "why": "Async task processing that guarantees an exact time limit for the AI step and uses idle cores."
+   },
+   {
+    "kind": "article",
+    "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
+    "by": "Tom Looman",
+    "year": 2026,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+    "why": "The sample's performance section shows several throttling tools in working C++: Significance Manager buckets, the Animation Budget Allocator (`a.Budget.BudgetMs`), deferred tasks for frame pacing, and `AsyncSweepByChannel` traces whose results arrive next frame."
+   },
+   {
+    "kind": "article",
+    "title": "Unreal Engine 5 C++ Timers: SetTimer, FTimerHandle & Delegates Guide",
+    "by": "Tom Looman",
+    "year": 2015,
+    "venue": "tomlooman.com",
+    "url": "https://tomlooman.com/unreal-engine-cpp-timers/",
+    "why": "Its frame pacing section warns that moving heavy work onto a low-frequency timer gives periodic spikes, and recommends time slicing or async work instead. A useful counterpoint for this concept."
+   },
+   {
+    "kind": "talk",
+    "title": "Aggregating Ticks to Manage Scale in Sea of Thieves",
+    "by": "Jon Holmes (Rare)",
+    "year": 2019,
+    "venue": "Unreal Fest Europe 2019",
+    "url": "https://www.youtube.com/watch?v=CBP5bpwkO54",
+    "why": "Not by Looman (linked from his timers article). Jon Holmes (Rare) on replacing thousands of individual actor/component ticks with batched manager updates."
+   }
+  ],
+  "engines": {
+   "unity": "Bucket by `index % N == frame % N`; or async jobs (IJobParallelFor + Burst) for the heavy part. NavMeshAgent pathfinding is already spread by NavMesh.pathfindingIterationsPerFrame.",
+   "unreal": "PrimaryActorTick.TickInterval per tier, chosen by the Significance Manager (`stat significancemanager`, `ShowDebug SignificanceManager`). Animation Budget Allocator plugin caps skeletal animation cost with `a.Budget.BudgetMs`. AsyncLineTraceByChannel / AsyncSweepByChannel return results next frame. `DumpTicks` to find what is ticking.",
+   "godot": "Distribute work with `Engine.get_physics_frames() % N`; NavigationServer queries can run on threads."
+  },
+  "vr": "Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice everything that isn't tied to the player's hands or head; keep held-object physics every frame."
+ },
+ "fixed-timestep": {
+  "symptoms": [
+   "physics behaves differently at different frame rates",
+   "jumps reach different heights",
+   "objects jitter relative to the camera"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "Fix Your Timestep!",
+    "by": "Glenn Fiedler",
+    "year": 2004,
+    "url": "https://gafferongames.com/post/fix_your_timestep/",
+    "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering."
+   },
+   {
+    "book": "gpp",
+    "where": "Game Loop chapter",
+    "url": "https://gameprogrammingpatterns.com/game-loop.html",
+    "why": "Compares the loop variants (variable, fixed, fixed update + variable render) with their trade-offs."
+   },
+   {
+    "kind": "article",
+    "title": "Integration Basics",
+    "by": "Glenn Fiedler",
+    "year": 2004,
+    "url": "https://gafferongames.com/post/integration_basics/",
+    "why": "Why the integrator (Euler vs semi-implicit vs RK4) matters, and why a fixed step makes it predictable."
+   },
+   {
+    "kind": "docs",
+    "title": "Physics interpolation (introduction)",
+    "by": "Godot docs",
+    "year": 2024,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html",
+    "why": "Clear engine-side explanation of tick vs frame with diagrams."
+   },
+   {
+    "kind": "code",
+    "title": "DOOM source: g_game.c — demo record/playback",
+    "by": "id Software",
+    "year": 1997,
+    "venue": "GitHub (id-Software/DOOM)",
+    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c",
+    "why": "Demos store only each tic's player input (ticcmd); playback feeds those inputs back into the same deterministic game loop."
+   },
+   {
+    "kind": "code",
+    "title": "DOOM source: d_net.c — lockstep netplay",
+    "by": "id Software",
+    "year": 1997,
+    "venue": "GitHub (id-Software/DOOM)",
+    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c",
+    "why": "Peers swap only ticcmds; no game tic runs until every player's input for it has arrived."
+   },
+   {
+    "book": "gebb-wolf3d",
+    "where": "Software chapter, §Action Phase: 3D Renderer (Life of a Frame)",
+    "why": "Variable tics made demo playback machine-dependent; the book compares this with DOOM's locked 35 Hz tic."
+   },
+   {
+    "book": "gebb-doom",
+    "where": "Software chapter, §Fixed Time Steps",
+    "why": "DOOM's 35 Hz game tic: why it made demos and netplay deterministic and what it cost."
+   }
+  ],
+  "engines": {
+   "unity": "FixedUpdate + Time.fixedDeltaTime; set Rigidbody.interpolation = Interpolate on anything the camera follows.",
+   "unreal": "Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.",
+   "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+)."
+  },
+  "vr": "Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jittery. Either run physics at the display rate (e.g. fixedDeltaTime = 1/90 or 1/120) or interpolate, and test with fast swings."
+ }
+}

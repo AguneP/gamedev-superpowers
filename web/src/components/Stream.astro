@@ -1,0 +1,16 @@
+---
+interface Props {
+  text: string;
+}
+
+const words = Astro.props.text.split(' ');
+---
+
+{words.map((word, index) => <span style={`--index: ${index}`}>{word}{' '}</span>)}
+
+<style>
+  :global([data-live] [data-shown]) > span {
+    animation: appear var(--duration-fast) both;
+    animation-delay: calc(var(--index) * var(--duration-word));
+  }
+</style>

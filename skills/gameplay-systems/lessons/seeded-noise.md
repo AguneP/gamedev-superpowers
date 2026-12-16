@@ -1,0 +1,45 @@
+# Seeded noise
+
+Two ideas work together here. A seed makes randomness repeatable: start from 42 and you get the same world today, tomorrow and on your friend's machine, so a save file can store one number in place of a whole map. Noise makes randomness smooth: nearby points get similar values, which gives hills where pure random numbers would give static. Add a few layers, each finer and weaker than the last, and coastlines appear.
+
+## Implementation
+
+Build every value from the seed and the coordinates, not from a shared stream of random numbers. Add three to five octaves of 2D noise, doubling the frequency and halving the strength each time, and divide by the total strength. Save the seed and a version number for the generator. Give terrain, trees and loot their own seeds derived from the main one.
+
+- **Unity:** Mathf.PerlinNoise has NO seed (offset the input instead). Prefer Unity.Mathematics noise.snoise/cnoise and Unity.Mathematics.Random(seed); avoid UnityEngine.Random for world gen.
+- **Unreal:** FRandomStream(Seed) for deterministic randoms; FMath::PerlinNoise2D/3D (unseeded, offset input).
+- **Godot:** FastNoiseLite with .seed, .fractal_octaves; RandomNumberGenerator with .seed (don't use the global randi()).
+
+## Symptoms
+
+- the same seed gives a different world
+- worlds look blobby or repetitive
+- generation differs between platforms
+
+## Mistakes to avoid
+
+Calling the engine's global random function somewhere in the generator, so one new particle effect changes the map. Changing the generator after release without a version, which moves the mountains under the player's house. Sampling noise only at whole numbers, where many versions return zero. Generating chunks from a running random stream, so the world depends on the direction you walked.
+
+## In VR
+
+No VR-specific concern, but deterministic generation also makes multiplayer and bug reproduction easier.
+
+## Shipped games
+
+- **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
+- **DOOM (1993)**: Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game. [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/)
+- **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
+
+## Sources
+
+- [Math for Game Programmers: Noise-Based RNG](https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise) (Squirrel Eiserloh, 2017). Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility).
+- [Improving Noise](https://doi.org/10.1145/566654.566636) (Ken Perlin, 2002). The fixed version of Perlin noise (quintic fade, gradient set) that libraries implement today.
+- [An Image Synthesizer](https://doi.org/10.1145/325165.325247) (Ken Perlin, 1985). Original noise and the idea of summing octaves (fractal sums).
+- [Simplex Noise Demystified](https://itn-web.it.liu.se/~stegu76/simplexnoise/simplexnoise.pdf) (Stefan Gustavson, 2005). Readable explanation and reference code for simplex noise.
+- [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel (Red Blob Games), 2015). Octaves, redistribution, elevation + moisture biomes, interactive.
+- [DOOM source: m_random.c — rndtable](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_random.c) (id Software, 1997). A fixed 256-entry random table indexed by a counter, so every machine and every demo playback gets the same 'random' numbers.
+- [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 5 Implementing Improved Perlin Noise). Ken Perlin's own chapter on the improved noise function and how to evaluate it on the GPU.
+- [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) (Hubert Nguyen (ed.), 2007, Ch. 1 Generating Complex Procedural Terrains Using the GPU). Building terrain from layered noise octaves in a density function, with the tricks that keep it from looking like noise.
+- [Procedural Generation in Game Design](https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195) (Tanya X. Short, Tarn Adams (eds.), 2017, Part I, Procedural Generation Foundations & Seeded Worlds). Practitioner advice on pairing deterministic seeded noise with designer-authored constraints.
+
+Interactive demo: https://vxnx04.github.io/gamedev-superpowers/handbook/#/c/seeded-noise

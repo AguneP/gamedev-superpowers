@@ -1,0 +1,21 @@
+---
+name: game-ideation
+description: "Use when brainstorming a game idea or mechanic, scoping a prototype or jam entry, or planning a playtest. Covers creative constraints, grayboxing, remixing, systemic play and cutting features."
+---
+
+# Creative craft & ideation
+
+How human designers spark original mechanics: constraints, rapid grayboxing, remixes, systemic emergence, incubation and honest playtesting.
+
+Find the closest match below and read that lesson. Each one has an implementation spec with starting values, notes for Unity, Unreal and Godot, common mistakes and sources.
+
+Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
+
+| Lesson | Read it when |
+| --- | --- |
+| [Creative constraints](lessons/creative-constraints.md) | Blank-page paralysis; Scope explodes before a prototype exists; Pitch doc keeps growing without playable code |
+| [Rapid graybox prototyping](lessons/rapid-prototyping.md) | Weeks of art spent on a dull core loop; Team refuses to cut an unfun feature; First playtest happens right before milestone |
+| [Combinatorial ideation & remixes](lessons/combinatorial-ideation.md) | Game feels like a generic clone; Pitch has too many unrelated twists; Two genres feel stapled together instead of unified |
+| [Systemic toys & emergence](lessons/emergent-play-systems.md) | Puzzles have only one rigid solution; Players complain props feel decorative; Every interaction requires bespoke level scripting |
+| [Divergence, convergence & incubation](lessons/divergence-and-incubation.md) | Brainstorms die on the first critique; Staring at the same stuck design doc for hours; Every prototype looks like a small tweak of the first idea |
+| [Playtesting & killing your darlings](lessons/playtesting-and-kill-your-darlings.md) | Designer has to explain controls during tests; Testers get stuck in a room that seemed obvious; Beloved side feature slows down the whole game |
