@@ -2,6 +2,7 @@ import { type PixelKit, loadEngine } from '../pixel-kit';
 
 const PIXEL = 2;
 const MAX_FRAME = 0.05;
+const FRAME_INTERVAL = 1000 / 30 - 2;
 
 export interface PixelScene {
   update(dt: number): void;
@@ -19,10 +20,11 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
   const draw = () => scene?.draw(context, canvas.clientWidth, canvas.clientHeight);
 
   const tick = (now: number) => {
+    frame = requestAnimationFrame(tick);
+    if (now - previous < FRAME_INTERVAL) return;
     scene!.update(Math.min((now - previous) / 1000, MAX_FRAME));
     previous = now;
     draw();
-    frame = requestAnimationFrame(tick);
   };
 
   const run = () => {

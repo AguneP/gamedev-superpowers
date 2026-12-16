@@ -1,8 +1,8 @@
 
-const FIRST_BEAT = 700;
-const PAUSE = 550;
+const FIRST_BEAT = 400;
+const PAUSE = 300;
 const PER_WORD = 45;
-const SWITCH_PAUSE = 1500;
+const SWITCH_PAUSE = 750;
 
 export function mountSession(root: HTMLElement, onChange: () => void) {
   const beats = [...root.querySelectorAll<HTMLElement>('[data-beat]')];

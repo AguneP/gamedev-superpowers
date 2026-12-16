@@ -2,6 +2,7 @@ import { loadEngine } from './pixel-kit';
 
 const STEP = 1 / 60;
 const MAX_FRAME = 0.1;
+const MIN_SCALE = 0.5;
 const TIMER_SLACK = 2;
 
 export function mountLessonDemo(canvas: HTMLCanvasElement) {
@@ -15,7 +16,7 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
     const context = canvas.getContext('2d')!;
     const width = engine.U.W;
     const height = definition.h ?? 300;
-    const scale = Math.min(Math.max((canvas.clientWidth * devicePixelRatio) / width, 1), 2);
+    const scale = Math.min(Math.max((canvas.clientWidth * devicePixelRatio) / width, MIN_SCALE), 2);
     const params = Object.fromEntries(definition.params.map(({ k, v }) => [k, v]));
     const mouse = { x: -1, y: -1, down: false, clicked: false, inside: false };
     const input = { keys: new Set(), pressed: new Set(), mouse, auto: true };

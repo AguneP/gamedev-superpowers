@@ -69,7 +69,7 @@ const byline = (...parts: (string | number | undefined)[]) => parts.filter(Boole
             </div>
           </dl>
           <figure>
-            <canvas data-demo={lesson.slug} data-module={module} width="640" height="380" aria-hidden="true"></canvas>
+            <canvas data-demo={lesson.slug} data-module={module} data-rate="30" width="640" height="380" aria-hidden="true"></canvas>
             <figcaption>
               <p>In the lesson you can take the controls and change the numbers.</p>
               <Button href={lessonUrl(lesson.slug)} variant="secondary">Open the lesson</Button>
