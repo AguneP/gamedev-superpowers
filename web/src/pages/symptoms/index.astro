@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lessons, symptomFamilies } from '../../lib/handbook';
+import { lessonPageUrl, symptomPageUrl } from '../../lib/site';
+
+const every = lessons
+  .flatMap((lesson) => lesson.symptoms.map((symptom) => ({ symptom, lesson })))
+  .sort((a, b) => a.symptom.localeCompare(b.symptom));
+---
+
+<Base
+  title="Game development symptoms: find why your game feels wrong | GameDev Superpowers"
+  description={`Stutter, floaty jumps, things passing through walls, blurry textures, players quitting: ${symptomFamilies.length} common game problems and ${every.length} symptoms, each linked to the lesson that fixes it.`}
+>
+  <section class="container page">
+    <header class="page-head">
+      <h1>What is wrong with your game?</h1>
+      <p class="lead">Pick the problem you see. Each page lists the parts of a game that can cause it and the lesson that fixes each one.</p>
+    </header>
+    <ul class="families">
+      {
+        symptomFamilies.map((family) => (
+          <li>
+            <a href={symptomPageUrl(family.slug)}>{family.question}</a>
+            <span>{family.areas.map((area) => area.title).join(', ')}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <section class="every">
+      <h2>Every symptom, A to Z</h2>
+      <ul>
+        {
+          every.map(({ symptom, lesson }) => (
+            <li>
+              <span>{symptom.charAt(0).toUpperCase() + symptom.slice(1)}</span>
+              <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </section>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .page-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+  }
+
+  .families {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .families li,
+  .every li {
+    display: grid;
+  }
+
+  .families span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .every {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .every ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .every a {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+</style>

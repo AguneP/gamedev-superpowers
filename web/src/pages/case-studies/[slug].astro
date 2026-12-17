@@ -1,0 +1,131 @@
+---
+import Button from '../../components/Button.astro';
+import Base from '../../layouts/Base.astro';
+import { caseSlug, cases, firstSentences, getLesson } from '../../lib/handbook';
+import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return cases.map((study) => ({ params: { slug: caseSlug(study) } }));
+}
+
+const study = cases.find((item) => caseSlug(item) === Astro.params.slug)!;
+const techniques = study.concepts.map(getLesson);
+const related = cases.filter((item) => item !== study && item.concepts.some((slug) => study.concepts.includes(slug))).slice(0, 6);
+const byline = [study.by, study.studio, study.venue, study.year].filter(Boolean).join(', ');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${study.game}: ${study.title}`,
+  description: study.takeaway,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  about: { '@type': 'VideoGame', name: study.game },
+  citation: { '@type': 'CreativeWork', name: study.title, author: study.by, url: study.url },
+  inLanguage: 'en',
+};
+---
+
+<Base title={`${study.game}: ${study.title} | GameDev Superpowers`} description={study.takeaway} type="article" schema={schema}>
+  <article class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('case-studies/')}>Case studies</a>
+      <span aria-hidden="true">/</span>
+      <span>{study.game}</span>
+    </nav>
+    <header class="page-head">
+      <p class="kicker">How {study.game} did it</p>
+      <h1>{study.title}</h1>
+      <p class="byline">{byline}</p>
+      <p class="lead">{study.takeaway}</p>
+      <div><Button href={study.url} size="small">Watch or read the original</Button></div>
+    </header>
+    <section class="list">
+      <h2>The techniques behind it</h2>
+      <ul>
+        {
+          techniques.map((lesson) => (
+            <li>
+              <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+              <span class="muted">{lesson.tagline}</span>
+              <p>{firstSentences(lesson.text, 2)}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    {
+      related.length > 0 && (
+        <section class="list">
+          <h2>Other games that used the same techniques</h2>
+          <ul>
+            {related.map((item) => (
+              <li>
+                <a href={casePageUrl(caseSlug(item))}>{item.game}: {item.title}</a>
+                <span class="muted">{[item.by, item.venue].filter(Boolean).join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--size-lesson);
+    padding-top: var(--space-7);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .page-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .kicker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+  }
+
+  .byline,
+  .muted {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .list ul {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .list li {
+    display: grid;
+    gap: var(--space-1);
+  }
+</style>

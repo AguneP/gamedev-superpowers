@@ -2,6 +2,7 @@
   {
     "slug": "jitter",
     "name": "Stutter, jitter or choppy motion",
+    "question": "Why does my game stutter or jitter?",
     "check": "Does the frame rate drop when it happens? If it does, see `slow.md` or `hitch.md`. If it does not, find what moves at a different rate from the thing it is compared with: physics steps, frames or network updates.",
     "match": ["jitter", "stutter", "judder", "choppy", "teleport", "snaps? back", "lags? one frame"],
     "skip": ["shake feels", "driver update", "warm machine"]
@@ -9,6 +10,7 @@
   {
     "slug": "hitch",
     "name": "Freezes and hitches",
+    "question": "Why does my game freeze or hitch for a moment?",
     "check": "Is it only the first time, on a regular beat, or at a place or event? First time points to shaders and loading, a regular beat to garbage collection, and a place or event to streaming, saving or spawning.",
     "match": ["hitch", "freez", "spikes? (the CPU|when|with)", "GC", "stalls?", "compiling shaders", "driver update", "warm machine"],
     "skip": ["stall on the main menu", "a hitch$"]
@@ -16,6 +18,7 @@
   {
     "slug": "slow",
     "name": "Low frame rate",
+    "question": "Why is my frame rate low?",
     "check": "Measure before you change anything. Lower the resolution: if the frame rate rises, the GPU is the limit, otherwise the CPU is. Then find what the cost grows with.",
     "match": ["frame rate drops", "frame drops", "frame time", "frame cost", "dropping frames", "bound\\b", "draw calls?", "profiler", "scales? (as|with)", "expensive", "is slow", "slow to", "slower", "CPU", "GPU", "too many triangles", "SetPass", "cost (itself|grows)"],
     "skip": ["frame time is fine", "compilers or CPUs", "not with load on", "CollectGarbage"]
@@ -23,6 +26,7 @@
   {
     "slug": "late-input",
     "name": "Late, lost or ignored input",
+    "question": "Why does my game feel laggy or miss button presses?",
     "check": "Is the press lost or only late? A lost press needs a timing window. A late one needs you to find where the delay enters: display, animation, update order or network.",
     "match": ["pressed", "press buttons", "inputs?\\b", "unresponsive", "responds? a", "delayed", "sluggish", "laggy", "lags", "eaten", "combos drop", "terrible at"],
     "skip": ["into geometry"]
@@ -30,6 +34,7 @@
   {
     "slug": "flicker",
     "name": "Flicker, shimmer and noise",
+    "question": "Why does my game flicker or shimmer?",
     "check": "Stop the camera. If it goes away, the cause is sampling: edges, textures or shadows. If it stays, look for overlapping surfaces or noisy lighting.",
     "match": ["flicker", "shimmer", "sparkl", "crawl", "flash", "moir", "acne", "tearing", "speckl", "nois(y|ier)", "grainy"],
     "skip": []
@@ -37,6 +42,7 @@
   {
     "slug": "blur",
     "name": "Blur, smearing and ghosting",
+    "question": "Why does my game look blurry or smeared?",
     "check": "Is it one texture, the interface, or the whole image? One texture points to import settings. The whole image points to resolution, anti-aliasing or upscaling, above all if it only shows in motion.",
     "match": ["blur", "smear", "ghost", "trails?\\b", "blocky", "sharpness"],
     "skip": ["thin cracks", "hitboxes in a debug view"]
@@ -44,6 +50,7 @@
   {
     "slug": "vanish",
     "name": "Things pop, vanish or are cut off",
+    "question": "Why do objects pop in, vanish or get cut off?",
     "check": "Does it depend on the camera, on distance or on time? The camera points to culling and screen-space effects, distance to detail levels, relevance or audio range, and time to loading.",
     "match": ["pops?\\b", "popping", "vanish", "disappear", "cut off", "drop out", "missing in", "only shows in"],
     "skip": ["between walk and run", "outlines that"]
@@ -51,6 +58,7 @@
   {
     "slug": "pass-through",
     "name": "Things pass through walls or leak",
+    "question": "Why do things pass through walls?",
     "check": "What gets through: an object, light, sound, the view or a neighboring texture? Each belongs to a different system, so fixing colliders only helps with the first.",
     "match": ["through (solid |the )?walls?", "through shields", "hear enemies", "sounds? behind", "bleed", "leaks?\\b", "ignored at high speed", "miss thin"],
     "skip": ["static manager"]
@@ -58,6 +66,7 @@
   {
     "slug": "lighting",
     "name": "Wrong brightness, color or lighting",
+    "question": "Why do the lighting and colors look wrong?",
     "check": "Check the color space first, because it skews every other lighting setting. Then turn off one light feature at a time until the fault goes away.",
     "match": ["dark", "bright", "washed out", "colors look", "lighting (looks|on)", "glow", "bumps look", "reflects?\\b", "reflections", "normal maps look", "sunlit", "different under each light"],
     "skip": ["fireflies", "dark speckles", "ghost trails"]
@@ -65,6 +74,7 @@
   {
     "slug": "flat-look",
     "name": "Looks flat, fake or pasted on",
+    "question": "Why does my game look flat or fake?",
     "check": "Switch off textures and look at plain gray shapes. If it still looks wrong, the cause is shape or lighting. If it looks fine, the cause is the material or texture.",
     "match": ["\\bflat", "faceted", "plastic", "pasted", "painted on", "fake", "razor", "angular", "float above", "shadows float", "highlights$", "stair steps", "hard to read", "blends into"],
     "skip": ["draw calls", "blown highlights", "flat walls", "copy-pasted"]
@@ -72,6 +82,7 @@
   {
     "slug": "weightless",
     "name": "Motion feels stiff, floaty or weightless",
+    "question": "Why does my character feel floaty or weightless?",
     "check": "Turn sound and effects off and watch only the movement. If it is still wrong, tune acceleration and timing. If it is fine, the missing part is feedback.",
     "match": ["stiff", "rigid$", "robotic", "mechanical", "weightless", "floaty", "icy", "look static", "feet (float|slide)", "start or stop abruptly", "cheap buzz", "cheap;?$"],
     "skip": []
@@ -79,6 +90,7 @@
   {
     "slug": "hits",
     "name": "Hits and damage feel wrong or unfair",
+    "question": "Why do hits feel weak or unfair?",
     "check": "Draw the hitboxes and slow the game down. If the overlap is wrong, fix the shapes, the timing or the network view. If it is right, the player lacked a warning or the numbers are off.",
     "match": ["\\bhits?\\b", "damage", "unfair", "dies instantly", "deaths cluster", "about to attack", "behind the wall", "aim ahead", "attacks?\\b", "shot right at"],
     "skip": ["light tap", "distant enemies", "constant noise"]
@@ -86,6 +98,7 @@
   {
     "slug": "differs",
     "name": "Results differ between runs, machines or players",
+    "question": "Why do results differ between runs or machines?",
     "check": "Change only the frame rate. If the result changes, the cause is time handling. If it does not, look for a random seed, the load order or floating point differences between platforms.",
     "match": ["diverge", "desync", "faster machines", "different (world|outcomes|frame rates|heights)", "differs?\\b", "frame-rate independent", "with frame rate", "low frame rates", "load order", "different order", "drift", "cannot be reproduced", "out of sync"],
     "skip": ["telemetry"]
@@ -93,6 +106,7 @@
   {
     "slug": "lost-state",
     "name": "State is lost, duplicated or stale",
+    "question": "Why is game state lost, duplicated or out of date?",
     "check": "Find who owns the value. Then check what happens to it when an object is destroyed, a scene loads, a save is read or a player reconnects.",
     "match": ["reset after", "existing saves", "saves break", "corrupts", "default state", "duplicat", "stale", "fires twice", "null reference", "NullReference", "previous level", "leaves part", "slightly off from", "rolls back", "late joiners", "before the state", "loses a switch", "two hosts", "after stopping", "restart from"],
     "skip": []
@@ -100,6 +114,7 @@
   {
     "slug": "memory",
     "name": "Memory grows or garbage builds up",
+    "question": "Why does my game keep using more memory?",
     "check": "Compare two memory snapshots a few minutes apart. Objects that should be gone point to references and events. Many short-lived objects point to allocation in the frame loop.",
     "match": ["memory", "allocat", "GC", "garbage", "short-lived"],
     "skip": ["show garbage"]
@@ -107,6 +122,7 @@
   {
     "slug": "stuck-units",
     "name": "Characters or units get stuck or act oddly",
+    "question": "Why do my characters or units get stuck?",
     "check": "Draw the path and the current decision above the unit. A bad path, a good path followed badly and a decision that keeps changing need different fixes.",
     "match": ["NPC", "units? ", "groups clump", "single file", "walk into walls", "walk up walls", "AI (logic|uses|agents)", "explores the whole map"],
     "skip": ["unit count", "AI tick", "same frame"]
@@ -114,6 +130,7 @@
   {
     "slug": "players-leave",
     "name": "Players quit, get bored or get lost",
+    "question": "Why do players quit, get bored or get lost?",
     "check": "Find where they stop, then watch someone play that part without helping. Lost, overwhelmed, bored and cheated players all quit, but for different reasons.",
     "match": ["quit", "bored", "players (stop|skip|forget|always|never|mash|miss|grind|hoard|farm|feel cheated|complain)", "testers get stuck", "playtesters (ask|solve)", "stall on", "dominates every", "dominant option", "never entered", "ignored in combat", "stop motivating", "dull", "generic clone"],
     "skip": ["host quits", "mouse players"]
@@ -121,6 +138,7 @@
   {
     "slug": "hard-to-change",
     "name": "The code is hard to change",
+    "question": "Why is my game code so hard to change?",
     "check": "List the files you touch to add one new item of the same kind. Copied code points to composition or data, scattered flags to states, and unrelated files to events or services.",
     "match": ["copy-pasted", "base class", "inheritance", "needs changes to", "boolean", "if/else", "programmer", "magic constants", "thousands of lines", "special-case code", "gameplay code", "code paths", "chains of", "editing dozens", "scripting$", "references in unrelated", "every other$", "implemented slightly differently"],
     "skip": []

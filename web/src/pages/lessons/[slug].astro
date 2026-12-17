@@ -1,9 +1,9 @@
 ---
 import Button from '../../components/Button.astro';
 import Base from '../../layouts/Base.astro';
-import { casesFor, chapterTitle, findDemoModule, firstSentences, lessons } from '../../lib/handbook';
+import { caseSlug, casesFor, chapterTitle, findDemoModule, firstSentences, lessons } from '../../lib/handbook';
 import { lessonBody } from '../../lib/markdown';
-import { lessonPageUrl, lessonUrl, url } from '../../lib/site';
+import { casePageUrl, lessonPageUrl, lessonUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
   return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
@@ -70,7 +70,7 @@ const schema = {
           <ul>
             {studies.map((study) => (
               <li>
-                <a href={study.url}>{study.title}</a>
+                <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
                 <span>{[study.game, study.by, study.venue].filter(Boolean).join(', ')}</span>
                 <p>{study.takeaway}</p>
               </li>

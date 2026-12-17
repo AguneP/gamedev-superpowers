@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import { symptomFamilies } from '../../lib/handbook';
+import { lessonPageUrl, symptomPageUrl, url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return symptomFamilies.map((family) => ({ params: { slug: family.slug } }));
+}
+
+const family = symptomFamilies.find(({ slug }) => slug === Astro.params.slug)!;
+const others = symptomFamilies.filter(({ slug }) => slug !== family.slug);
+const linkFamilies = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/`([a-z-]+)\.md`/g, (_, slug: string) => {
+      const target = symptomFamilies.find((item) => item.slug === slug);
+      return target ? `<a href="${symptomPageUrl(slug)}">${target.name.toLowerCase()}</a>` : slug;
+    });
+const lessonCount = family.areas.reduce((sum, area) => sum + area.rows.length, 0);
+const description = `${family.name}: a checklist to find the cause, and ${lessonCount} game development lessons across ${family.areas.length} areas that fix it, from ${family.areas
+  .slice(0, 3)
+  .map((area) => area.title.toLowerCase())
+  .join(', ')} and more.`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: family.question,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+};
+---
+
+<Base title={`${family.question} | GameDev Superpowers`} description={description} type="article" schema={schema}>
+  <article class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('symptoms/')}>Symptoms</a>
+    </nav>
+    <header class="page-head">
+      <h1>{family.question}</h1>
+      <p class="lead">{family.name}. The same problem can come from {family.areas.length} different parts of a game. Start with the check below, then read the lesson that matches what you see.</p>
+    </header>
+    <section class="check">
+      <h2>Check first</h2>
+      <p set:html={linkFamilies(family.check)} />
+    </section>
+    {
+      family.areas.map((area) => (
+        <section class="area">
+          <h2>{area.title}</h2>
+          <ul>
+            {area.rows.map(({ lesson, symptoms }) => (
+              <li>
+                <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                <span class="tagline">{lesson.tagline}</span>
+                <span class="said">Read it when: {symptoms.join('; ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <section class="area">
+      <h2>Other symptoms</h2>
+      <ul class="others">
+        {others.map((other) => <li><a href={symptomPageUrl(other.slug)}>{other.question}</a></li>)}
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--size-lesson);
+    padding-top: var(--space-7);
+  }
+
+  .crumbs {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .page-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+  }
+
+  .check {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .area {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .area ul {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .area li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .tagline,
+  .said {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .said {
+    font-style: italic;
+  }
+
+  .area .others {
+    gap: var(--space-2);
+  }
+</style>

@@ -1,6 +1,16 @@
-import { lessons } from '../lib/handbook';
+import { caseSlug, cases, lessons, symptomFamilies } from '../lib/handbook';
 
-const pages = ['', 'lessons/', 'daily/', 'handbook/', ...lessons.map(({ slug }) => `lessons/${slug}/`)];
+const pages = [
+  '',
+  'lessons/',
+  'symptoms/',
+  'case-studies/',
+  'daily/',
+  'handbook/',
+  ...lessons.map(({ slug }) => `lessons/${slug}/`),
+  ...symptomFamilies.map(({ slug }) => `symptoms/${slug}/`),
+  ...cases.map((study) => `case-studies/${caseSlug(study)}/`),
+];
 
 export const GET = ({ site }: { site: URL }) =>
   new Response(

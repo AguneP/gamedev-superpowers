@@ -24,6 +24,7 @@ export interface Lesson {
 
 export interface CaseStudy {
   game: string;
+  studio?: string;
   title: string;
   by: string;
   year: number;
@@ -73,6 +74,42 @@ export const chapterTitle = (id: string) => data.chapters[id][0];
 export const chapterSummary = (id: string) => data.chapters[id][1];
 export const chapterIds = data.stages.flatMap((stage) => stage.ids);
 export const casesFor = (slug: string) => cases.filter((study) => study.concepts.includes(slug));
+
+export const caseSlug = (study: CaseStudy) =>
+  study.title
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f'’‘"“”]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+interface SymptomFamily {
+  slug: string;
+  name: string;
+  question: string;
+  check: string;
+  match: string[];
+  skip: string[];
+}
+
+const families = JSON.parse(readFileSync(resolve('../data/symptoms.json'), 'utf8')) as SymptomFamily[];
+
+export const symptomFamilies = families.map((family) => {
+  const wanted = new RegExp(`\\b(?:${family.match.join('|')})`, 'i');
+  const skipped = family.skip.map((skip) => new RegExp(skip, 'i'));
+  const rows = lessons
+    .map((lesson) => ({
+      lesson,
+      symptoms: lesson.symptoms.filter((symptom) => wanted.test(symptom) && !skipped.some((skip) => skip.test(symptom))),
+    }))
+    .filter(({ symptoms }) => symptoms.length > 0);
+  const areas = [...new Set(rows.map(({ lesson }) => lesson.category_id))].map((id) => ({
+    id,
+    title: data.chapters[id][0],
+    rows: rows.filter(({ lesson }) => lesson.category_id === id),
+  }));
+  return { ...family, areas };
+});
 
 export const stages = data.stages.map((stage) => ({
   name: stage.name,
