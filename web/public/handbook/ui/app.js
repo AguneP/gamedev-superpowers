@@ -84,7 +84,7 @@
         let lessonMatch = false;
         detailsEl.querySelectorAll('a[data-slug]').forEach((a) => {
           const c = bySlug[a.dataset.slug];
-          const hit = chapterMatch || [c.name, c.tagline, ...c.symptoms].join(' ').toLowerCase().includes(term);
+          const hit = chapterMatch || [c.name, c.tagline, ...c.symptoms, ...(c.terms || [])].join(' ').toLowerCase().includes(term);
           a.hidden = !hit;
           if (hit) lessonMatch = true;
         });
@@ -195,7 +195,7 @@
     function update() {
       Demo.previews.clear();
       const list = concepts.filter((c) => (!chapter.value || chapter.value === c.category_id)
-        && [c.name, c.tagline, ...c.symptoms].join(' ').toLowerCase().includes(filter.value.trim().toLowerCase()));
+        && [c.name, c.tagline, ...c.symptoms, ...(c.terms || [])].join(' ').toLowerCase().includes(filter.value.trim().toLowerCase()));
       main.querySelector('[data-results]').innerHTML = list.length ? tiles(list) : '<p>No demos match these filters.</p>';
       Demo.previews.mount();
     }
@@ -294,15 +294,17 @@
     spec: (c) => c.prompt,
     cite(c) {
       const { title, url, by, year, where } = primarySource(c);
-      return `### ${c.name}: ${c.tagline}\n${c.prompt}\n- Primary source: [${title}](${url}), ${by}, ${year}${where ? ` (${where})` : ''}.`;
+      return `### ${c.name}: ${c.tagline}\n${c.prompt}\n- Primary source: [${title}](${url}), ${[by, year].filter(Boolean).join(', ')}${where ? ` (${where})` : ''}.`;
     },
     brief(c) {
       const { title, url, by, year } = primarySource(c);
       const pitfalls = lesson.section(c, 'Common mistakes') || lesson.section(c, 'Common myths');
       return [`Implement: ${c.name} (${c.tagline})`, `Spec: ${c.prompt}`, `${engines.names[engines.current]}: ${c.engines[engines.current]}`,
         `If the game targets VR: ${c.vr}`, `Pitfalls: ${pitfalls.replace(/\s+/g, ' ')}`, Demo.tunedText(c.slug),
+        c.avoid && `Before building it, check it fits: ${c.avoid}`,
         c.symptoms.length ? `Done when these symptoms are gone: ${c.symptoms.join('; ')}.` : 'Done when the demo behaves as described in the spec.',
-        `Reference: ${title} (${by}, ${year}) ${url}`].filter(Boolean).join('\n');
+        c.verify && `Check it worked: ${c.verify}`,
+        `Reference: ${title} (${[by, year].filter(Boolean).join(', ')}) ${url}`].filter(Boolean).join('\n');
     },
   };
   const copy = (text) => navigator.clipboard.writeText(text).then(() => toast('Copied'));

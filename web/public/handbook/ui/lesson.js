@@ -56,13 +56,18 @@ Handbook.lesson = function ({ esc, inline, refHtml, engines, saved }) {
     }).join('')}</ol>`;
   }
 
+  const KNOWN_SECTIONS = ['When to use it', 'Implementation example', 'Common mistakes', 'Common myths', 'Why it matters today', 'Timeline'];
+
   function detailsHtml(c) {
     const when = section(c, 'When to use it'), example = section(c, 'Implementation example'), myths = section(c, 'Common myths');
     const games = cases.filter((k) => k.concepts.includes(c.slug));
     const { brain } = c;
     return [
       row('When to use it', md(when) + (c.symptoms.length ? `<p>It helps when players or testers say:</p><ul>${c.symptoms.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '')),
+      row('When not to use it', c.avoid && `<p>${inline(c.avoid)}</p>`),
+      ...c.sections.filter(([t]) => !KNOWN_SECTIONS.includes(t)).map(([t, body]) => row(t, md(body))),
       row(myths ? 'Common myths' : 'Mistakes to avoid', md(myths || section(c, 'Common mistakes'))),
+      row('Check that it worked', c.verify && `<p>${inline(c.verify)}</p>`),
       row('Exact specification', `<p>${esc(c.prompt)}</p>${md(example)}<div class="actions">${copyButton('spec', c, 'Copy specification')}${copyButton('cite', c, 'Copy citation')}</div>`),
       c.family ? row(`${c.family.rows.length} ways to do it`, familyHtml(c.family)) : '',
       row('Timeline', timelineHtml(section(c, 'Timeline'))),
@@ -81,7 +86,7 @@ Handbook.lesson = function ({ esc, inline, refHtml, engines, saved }) {
     const step = (lesson, direction, label) => lesson ? `<a class="${direction}" data-step="${direction}" href="#/c/${lesson.slug}"><small>${label}</small>${esc(lesson.name)}</a>` : '<span></span>';
     return `<article class="lesson" id="c-${c.slug}">
       <header><div class="crumbs"><a href="#/chapter/${c.category_id}">${esc(c.category)}</a>${saveButton(c.slug)}</div>
-        <h1>${esc(c.name)}</h1><p class="lead">${esc(c.tagline)}</p></header>
+        <h1>${esc(c.name)}</h1><p class="lead">${esc(c.tagline)}</p>${c.terms && c.terms.length ? `<p class="meta">Also called ${esc(c.terms.join(", "))}</p>` : ""}</header>
       <div class="demo" data-slug="${c.slug}"></div>
       <div class="lesson-text"><p>${esc(c.text)}</p>${today ? `<p>${esc(today)}</p>` : ''}</div>
       ${engineHtml(c)}

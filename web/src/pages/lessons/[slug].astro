@@ -25,6 +25,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
   name: lesson.name,
+  ...(lesson.terms?.length ? { alternateName: lesson.terms } : {}),
   description,
   url: canonical,
   learningResourceType: 'Interactive lesson',
@@ -47,6 +48,7 @@ const schema = {
     <header class="lesson-head">
       <h1>{lesson.name}</h1>
       <p class="lead">{tagline}</p>
+      {lesson.terms?.length ? <p class="also">Also called {lesson.terms.join(', ')}</p> : null}
     </header>
     {
       demo ? (
@@ -204,6 +206,11 @@ const schema = {
   }
 
   .pager span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .also {
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }

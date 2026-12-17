@@ -95,7 +95,7 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
         if(get('engine')?.value && r.engine!==get('engine').value) return false;
         if(get('chapter').value && !r.lessons.some(c=>c.category_id===get('chapter').value)) return false;
         return matches([r.title,r.by,r.studio,r.source,r.isbn,r.blurb,r.publisher,r.year,r.venue,r.doi,r.takeaway,r.engine,
-          ...(r.refs||[]).map(({r})=>r.where+' '+r.why),...r.lessons.map(c=>c.name+' '+(symptoms?c.symptoms.join(' ')+' '+c.tagline:''))].join(' '));
+          ...(r.refs||[]).map(({r})=>r.where+' '+r.why),...r.lessons.map(c=>c.name+' '+(c.terms||[]).join(' ')+' '+(symptoms?c.symptoms.join(' ')+' '+c.tagline:''))].join(' '));
       });
       const sort=get('sort')?.value;
       if(sort==='az') filtered.sort((a,b)=>a.title.localeCompare(b.title));

@@ -2,6 +2,8 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys
+import json
+ROOT = Path(__file__).resolve().parent.parent
 
 root = Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
@@ -93,7 +95,7 @@ with sync_playwright() as pw:
     page.goto(site + "#/learn")
     page.wait_for_selector(".path-grid")
     assert order == page.locator(".path-grid nav a").evaluate_all("els => els.map(e => e.getAttribute('href').split('/').pop())")
-    assert len(order) == 20 and order[0] == "history" and "creativity" in order
+    assert len(order) == sum(len(stage["chapters"]) for stage in json.loads((ROOT / "data/chapters.json").read_text(encoding="utf-8"))) and order[0] == "history" and "creativity" in order
     page.goto(site + "#/chapter/creativity")
     page.wait_for_selector("[data-spark]")
     page.locator("[data-spark-lock='0']").click()

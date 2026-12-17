@@ -20,6 +20,7 @@ export interface Lesson {
   category_id: string;
   symptoms: string[];
   refs: Reference[];
+  terms?: string[];
 }
 
 export interface CaseStudy {

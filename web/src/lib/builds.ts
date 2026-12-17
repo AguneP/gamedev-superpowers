@@ -1,0 +1,48 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+export interface BuildSource {
+  title: string;
+  by?: string;
+  year?: number | string;
+  url: string;
+  kind?: string;
+  why?: string;
+}
+
+export interface BuildStep {
+  title: string;
+  do: string;
+  check: string;
+  lessons?: string[];
+  sources?: BuildSource[];
+}
+
+export interface Build {
+  slug: string;
+  name: string;
+  tagline: string;
+  level: string;
+  time: string;
+  why: string;
+  result: string;
+  prereqs?: string[];
+  steps: BuildStep[];
+  stretch?: string[];
+}
+
+export interface Teacher {
+  name: string;
+  url: string;
+  what: string;
+  best_for: string;
+}
+
+const path = resolve('../data/builds.json');
+const data: { builds: Build[]; teachers: Teacher[] } = existsSync(path)
+  ? JSON.parse(readFileSync(path, 'utf8'))
+  : { builds: [], teachers: [] };
+
+export const builds = data.builds;
+export const teachers = data.teachers;
+export const getBuild = (slug: string) => builds.find((build) => build.slug === slug);

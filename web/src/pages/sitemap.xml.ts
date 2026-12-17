@@ -1,14 +1,17 @@
+import { builds } from '../lib/builds';
 import { caseSlug, cases, lessons, symptomFamilies } from '../lib/handbook';
 
 const pages = [
   '',
   'lessons/',
+  'build/',
   'symptoms/',
   'case-studies/',
   'daily/',
   'newsletter/',
   'handbook/',
   ...lessons.map(({ slug }) => `lessons/${slug}/`),
+  ...builds.map(({ slug }) => `build/${slug}/`),
   ...symptomFamilies.map(({ slug }) => `symptoms/${slug}/`),
   ...cases.map((study) => `case-studies/${caseSlug(study)}/`),
 ];

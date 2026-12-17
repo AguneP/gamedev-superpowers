@@ -53,6 +53,7 @@ def status(key):
     return "blocked" if v.get("blocked") or v.get("status") in (429, 503) else "broken"
 
 
+TERMS = json.loads((ROOT / "data/terms.json").read_text(encoding="utf-8")) if (ROOT / "data/terms.json").exists() else {}
 for c in concepts:
     e = extra[c["slug"]]
     refs = []
@@ -68,7 +69,8 @@ for c in concepts:
         r["check"] = status(r.get("doi") or r.get("url"))
         refs.append(r)
     refs.sort(key=lambda r: not r.get("first"))
-    c.update(refs=refs, symptoms=e["symptoms"], engines=e["engines"], vr=e["vr"])
+    c.update(refs=refs, symptoms=e["symptoms"], engines=e["engines"], vr=e["vr"], avoid=e.get("avoid", ""), verify=e.get("verify", ""),
+             terms=TERMS.get(c["slug"], []))
     tagline = c["tagline"][0].upper() + c["tagline"][1:]
     c["tagline"] = tagline if ". " in tagline else tagline.rstrip(".")
     if c.get("brain"):
@@ -130,12 +132,21 @@ for c in concepts:
     if c["category"] != cat:
         cat = c["category"]
         md.append(f"\n## {cat}\n")
-    md.append(f"\n### {c['name']}\n\n*{c['tagline']}*\n\n**Spec:** {c['prompt']}\n")
-    md.append("\n**Symptoms:** " + "; ".join(c["symptoms"]) + "\n\n**References**\n")
+    md.append(f"\n### {c['name']}\n\n*{c['tagline']}*\n")
+    if c.get("terms"):
+        md.append(f"**Also called:** {', '.join(c['terms'])}\n")
+    md.append(f"\n**Spec:** {c['prompt']}\n")
+    md.append("\n**Symptoms:** " + "; ".join(c["symptoms"]) + "\n")
+    if c.get("avoid"):
+        md.append(f"**When not to use it:** {c['avoid']}\n")
+    if c.get("verify"):
+        md.append(f"**Check that it worked:** {c['verify']}\n")
+    md.append("\n**References**\n")
     for r in c["refs"]:
         where = f" — *{r['where']}*" if r.get("where") else ""
         star = "★ " if r.get("first") else ""
-        md.append(f"- {star}[{r['title']}]({r['url']}) — {r['by']}, {r['year']}{where}. {r['why']}")
+        byline = ", ".join(str(x) for x in (r.get("by"), r.get("year")) if x)
+        md.append(f"- {star}[{r['title']}]({r['url']}) — {byline}{where}. {r['why']}")
     md.append("\n**Engines**\n")
     for k in ("unity", "unreal", "godot"):
         md.append(f"- {k.title()}: {c['engines'][k]}")

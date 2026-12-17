@@ -33,7 +33,9 @@ def check_doi(ref):
         return {"ok": False, "how": "crossref", "status": st}
     msg = json.loads(body)["message"]
     title = (msg.get("title") or [""])[0]
-    score = difflib.SequenceMatcher(None, norm(title), norm(ref["title"])).ratio()
+    subtitle = (msg.get("subtitle") or [""])[0]
+    full = f"{title}: {subtitle}" if subtitle else title
+    score = max(difflib.SequenceMatcher(None, norm(t), norm(ref["title"])).ratio() for t in (title, full))
     year = (msg.get("issued", {}).get("date-parts") or [[None]])[0][0]
     return {"ok": score > 0.6, "how": "crossref", "found_title": title, "found_year": year, "score": round(score, 2)}
 
