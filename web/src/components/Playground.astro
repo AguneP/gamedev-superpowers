@@ -1,29 +1,28 @@
 ---
 import { getLesson } from '../lib/handbook';
 import { lessonUrl } from '../lib/site';
-import Stream from './Stream.astro';
 import Switch from './Switch.astro';
 
 const techniques = [
-  { id: 'coyote', slug: 'coyote-time', value: '0.12 s after the ledge' },
-  { id: 'buffer', slug: 'input-buffering', value: '0.10 s before landing' },
-  { id: 'squash', slug: 'squash-and-stretch', value: '28% at takeoff and landing' },
-  { id: 'particles', slug: 'particle-system', value: 'Dust on steps and jumps' },
-  { id: 'parallax', slug: 'parallax-layers', value: 'Three layers behind the ground' },
+  { id: 'coyote', slug: 'coyote-time', value: '120 ms grace after ledge' },
+  { id: 'buffer', slug: 'input-buffering', value: '100 ms queue before landing' },
+  { id: 'squash', slug: 'squash-and-stretch', value: '28% volume-preserving deform' },
+  { id: 'particles', slug: 'particle-system', value: 'Impulse dust on takeoff & land' },
+  { id: 'parallax', slug: 'parallax-layers', value: '3 depth planes for speed cue' },
 ].map((technique) => ({ ...technique, name: getLesson(technique.slug).name }));
 
 const lanes = [
-  { id: 'plain', label: 'Without the lessons' },
-  { id: 'taught', label: 'With the lessons' },
+  { id: 'plain', label: 'Raw physics check (isGrounded only)' },
+  { id: 'taught', label: 'With enabled techniques' },
 ];
 ---
 
-<section class="playground" data-playground aria-label="Playable comparison">
+<section class="playground" data-playground aria-label="Interactive game-feel comparison">
   <div class="session">
-    <p class="request" data-beat><Stream text="Players say the jump ignores them. Can you fix it?" /></p>
-    <p class="reading" data-beat>Read <code>game-feel/coyote-time.md</code></p>
-    <p class="reply" data-beat>
-      <Stream text="Presses just after a ledge and just before landing get lost. I'll catch both, then give the jump some weight." />
+    <p class="lab-kicker" data-beat>Live 120 Hz simulation · same input on both lanes</p>
+    <p class="lab-title" data-beat>Why a mathematically exact jump check feels broken</p>
+    <p class="lab-note" data-beat>
+      Human thumbs routinely land 30–90 ms after leaving a ledge or before touching down. Toggle each technique below to isolate what it fixes.
     </p>
     <ul>
       {techniques.map(({ id, slug, name, value }) => (
@@ -54,7 +53,7 @@ const lanes = [
     <div class="controls">
       <button type="button" class="jump" data-jump>Jump <kbd>Space</kbd></button>
       <p>One button drives both runners.</p>
-      <button type="button" class="replay" data-replay>Replay</button>
+      <button type="button" class="replay" data-replay>Step through</button>
       <button type="button" class="pause" data-pause>Pause</button>
     </div>
   </div>
@@ -80,26 +79,26 @@ const lanes = [
   .session {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
+    gap: var(--space-3);
+    padding: var(--space-5);
     border-right: var(--size-hairline) solid var(--color-line);
   }
 
-  .request {
-    align-self: flex-end;
-    max-width: 92%;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface-raised);
+  .lab-kicker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
   }
 
-  .reading {
+  .lab-title {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+  }
+
+  .lab-note {
     color: var(--color-text-muted);
     font-size: var(--text-small);
-  }
-
-  .reading code {
-    color: var(--color-accent);
   }
 
   [data-live] [data-beat] {
@@ -110,9 +109,7 @@ const lanes = [
     opacity: 1;
   }
 
-  [data-live] .request[data-shown],
-  [data-live] .reading[data-shown],
-  [data-live] li[data-shown] {
+  [data-live] [data-beat][data-shown] {
     animation: rise var(--duration-slow) var(--ease-out);
   }
 
@@ -125,7 +122,7 @@ const lanes = [
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    padding-block: var(--space-1);
+    padding-block: var(--space-2);
     border-top: var(--size-hairline) solid var(--color-line);
   }
 

@@ -11,8 +11,15 @@
   }
   const range = (k,label,min,max,v,step=1,unit='') => ({ k,label,min,max,v,step,unit });
   const H = 340;
+  // These are scripted timelines of a protocol, not live network code: say so on the demo.
+  const NOTES = {
+    'rpc-replication': 'A scripted timeline of reliable RPCs versus replicated state for a late joiner; no packets are sent and no network is simulated.',
+    'server-transfer': 'A scripted timeline of a seamless server handoff; the loading time and early start are the only inputs, no real servers or latency are involved.',
+    'host-migration': 'A scripted timeline of host migration from snapshots plus an input log; the step counts are computed, but no peers or network run.',
+  };
   function timeline(slug, duration, params, hint, draw) {
     define(slug, {
+      fidelity: 'model', modelNote: NOTES[slug],
       h: H, duration, params, hint, init: () => ({ t: 0 }),
       update(s, dt) { s.t = (s.t + dt) % duration; },
       draw(c, s, p) { U.clear(c, H); draw(c, s.t, p); },

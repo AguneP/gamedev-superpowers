@@ -10,12 +10,23 @@
   const axes = (ctx, x0, y0, w, h) => { ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + h); ctx.lineTo(x0 + w, y0 + h); ctx.stroke(); };
 
   // ---------- ECS: objects scattered in memory vs packed arrays (measured) ----------
+  // Timing: both loops really run in this tab every frame (V8 object graph vs Float32Array).
+  // Cache-line strip: a model of the same loop in native code, with 64-byte L1 lines.
+  // AoS entity, 64 bytes: the movement pass reads 16 (px, py, vx, vy) and drags the rest through the cache.
+  const ECS_FIELDS = [['px', 4, 1], ['py', 4, 1], ['vx', 4, 1], ['vy', 4, 1], ['hp', 4, 0], ['flags', 4, 0], ['name*', 8, 0], ['ai*', 8, 0], ['mesh*', 8, 0], ['material*', 8, 0], ['pad', 8, 0]];
+  const ECS_LINE = 64, ECS_HOT = 16, ECS_STREAMS = ['px[]', 'py[]', 'vx[]', 'vy[]'];
+  const ecsBytes = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : b >= 1024 ? `${(b / 1024).toFixed(b >= 10240 ? 0 : 1)} KB` : `${b} B`);
+  const ecsAddr = (k, n) => '0x' + (0x7f2000 + Math.floor(U.hash(k, 77) * Math.max(n, 4096)) * ECS_LINE).toString(16); // shuffled heap: each entity on its own line, far from the last
   define('entity-component-system', {
-    h: 380, hint: 'Both rows run the same movement update in your browser and time it. The only difference is where the data lives in memory. The dots show the first 1,500 objects.',
-    params: [{ k: 'n', label: 'Entities', min: 1000, max: 200000, step: 1000, v: 60000 }],
-    init: () => ({ t: 0, n: 0, ms: [0, 0] }),
+    h: 380,
+    fidelity: 'model',
+    modelNote: 'The ms timings are live: both movement loops run in this tab (V8 pointer-chased objects vs Float32Array). The cache-line strips model how the same loop touches native 64-byte L1 lines; JS engines lay out objects differently.',
+    hint: 'Both rows run the same movement update in your browser and time it; only where the data lives differs. Each strip shows the cache lines the loop pulls in. Top: one entity is one 64-byte struct at a random heap address, and the update reads 16 of its bytes. Bottom: positions and velocities sit in four packed arrays, so one line carries 16 entities’ worth of one field and every byte fetched is used.',
+    params: [{ k: 'n', label: 'Entities', min: 1000, max: 200000, step: 1000, v: 60000 }, { k: 'rate', label: 'Strip speed', min: 1, max: 30, step: 1, v: 8, unit: ' entities/s' }],
+    init: () => ({ t: 0, n: 0, ms: [0, 0], k: 0 }),
     update(S, dt, P) {
-      S.t += dt; if (S.n !== P.n) { const r = U.rng(4), objs = []; S.px = new Float32Array(P.n); S.py = new Float32Array(P.n); S.vx = new Float32Array(P.n); S.vy = new Float32Array(P.n); const junk = [];
+      S.t += dt; S.k = (S.k + dt * P.rate) % 160;
+      if (S.n !== P.n) { const r = U.rng(4), objs = []; S.px = new Float32Array(P.n); S.py = new Float32Array(P.n); S.vx = new Float32Array(P.n); S.vy = new Float32Array(P.n); const junk = [];
         for (let k = 0; k < P.n; k++) { const x = r() * 616, y = r() * 130, a = r() * 6.283, s = 10 + r() * 40; S.px[k] = x; S.py[k] = y; S.vx[k] = Math.cos(a) * s; S.vy[k] = Math.sin(a) * s;
           const pos = { x, y }; junk.push({ pad: [k, k, k] }); const vel = { x: S.vx[k], y: S.vy[k] }; objs.push({ id: k, pos, vel, hp: 100, name: 'e' + k }); }
         for (let k = objs.length - 1; k > 0; k--) { const j = (r() * (k + 1)) | 0; [objs[k], objs[j]] = [objs[j], objs[k]]; } S.objs = objs; S.junk = junk; S.n = P.n; S.ms = [0, 0]; }
@@ -26,30 +37,55 @@
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
-      const ratio = S.ms[0] / Math.max(S.ms[1], 0.001);
+      const ratio = S.ms[0] / Math.max(S.ms[1], 0.001), k = Math.floor(S.k), done = k + 1;
+      const aosLines = done, soaLines = ECS_STREAMS.length * Math.ceil(done / 16), used = done * ECS_HOT;
       const lanes = [
-        { label: `${P.n.toLocaleString('en')} objects all over memory`, good: false, verdict: `${S.ms[0].toFixed(2)} ms per update`, caption: 'every spark lives in a different place, so the processor keeps waiting' },
-        { label: 'the same data side by side', good: true, verdict: `${S.ms[1].toFixed(2)} ms, ${ratio.toFixed(1)}× faster`, caption: 'the next value is always the neighbor, so it is ready in time' },
+        { label: `${P.n.toLocaleString('en')} entities as objects (AoS, pointer-chased)`, good: false, verdict: `${S.ms[0].toFixed(2)} ms per update · ${ecsBytes(P.n * ECS_LINE)} through L1`,
+          caption: `measured in V8: each entity is three heap objects at shuffled addresses. Modeled natively: ${ECS_HOT} of every ${ECS_LINE} bytes fetched are used (25%).` },
+        { label: 'the same data as packed arrays (SoA)', good: true, verdict: `${S.ms[1].toFixed(2)} ms, ${ratio.toFixed(1)}× faster · ${ecsBytes(P.n * ECS_HOT)} through L1`,
+          caption: 'measured: four Float32Arrays walked in order. Modeled: 16 floats per line, 100% of fetched bytes used, and the hardware prefetcher sees the next line coming.' },
       ];
-      U.lanes(ctx, H, lanes, (ctx, w, h, i) => {
-        U.world(ctx, 0, 0, w, h, { theme: 'space', line: h, seed: 2, sun: false });
-        const shown = Math.min(1500, S.n), tints = i ? [C.good, C.teal, C.yellow] : [C.bad, C.accent, C.pink];
-        for (let k = 0; k < shown; k++) {
-          const x = i ? S.px[k] : S.objs[k].pos.x, y = i ? S.py[k] : S.objs[k].pos.y, size = 2 + (k % 3);
-          ctx.fillStyle = tints[k % 3];
-          ctx.fillRect(12 + x, 28 + y * 0.82, size, size);
+      U.lanes(ctx, H, lanes, (c, w, h, i) => {
+        U.world(c, 0, 0, w, h, { theme: 'space', line: h, seed: 2, sun: false });
+        c.fillStyle = C.bg + 'c0'; c.fillRect(0, 28, w, h - 40);
+        const x0 = 12, bw = (w - 24) / ECS_LINE;
+        // one cache line, byte by byte
+        U.text(c, i ? 'one 64-byte cache line of px[]: 16 entities' : 'one 64-byte cache line = one entity struct', x0, 43, C.ink, 10);
+        if (!i) {
+          let at = 0;
+          ECS_FIELDS.forEach(([name, size, hot]) => {
+            const x = x0 + at * bw; c.fillStyle = hot ? C.good : C.line; c.fillRect(x + 0.5, 49, size * bw - 1, 18);
+            U.text(c, name, x + (size * bw) / 2, 62, hot ? C.bg : C.mute, 8, 'center', U.MONO); at += size;
+          });
+        } else {
+          for (let s = 0; s < 16; s++) { const x = x0 + s * 4 * bw; c.fillStyle = C.good; c.fillRect(x + 0.5, 49, 4 * bw - 1, 18); U.text(c, `px${s}`, x + 2 * bw, 62, C.bg, 8, 'center', U.MONO); }
         }
-        U.panel(ctx, 12, 142, w - 24, 25);
-        U.text(ctx, 'memory', 22, 158, C.mute, 10);
-        const cells = 44, head = Math.floor(S.t * 22) % cells, size = (w - 104) / cells;
-        for (let k = 0; k < cells; k++) {
-          const visited = i ? k <= head && k > head - 6 : (k * 17) % cells === head || (k * 17) % cells === (head + cells - 1) % cells;
-          const kind = i ? (k < cells / 2 ? C.teal : C.blue) : [C.teal, C.line, C.blue, C.line][(k * 7) % 4];
-          ctx.fillStyle = visited ? C.ink : kind;
-          ctx.globalAlpha = visited ? 1 : 0.6;
-          ctx.fillRect(76 + k * size, 149, size - 2, 11);
+        // the lines the loop has pulled into L1, in loop order
+        if (!i) {
+          const shown = 9, gap = 6, lw = (w - 24 - gap * (shown - 1)) / shown;
+          U.text(c, 'L1 fills in loop order (bright = bytes the update uses)', x0, 84, C.mute, 9);
+          for (let j = 0; j < shown; j++) {
+            const e = k - (shown - 1 - j); if (e < 0) continue;
+            const x = x0 + j * (lw + gap), newest = e === k;
+            c.fillStyle = C.grid; c.fillRect(x, 90, lw, 16); c.fillStyle = C.good; c.fillRect(x, 90, lw * (ECS_HOT / ECS_LINE), 16);
+            if (newest) { c.strokeStyle = C.ink; c.strokeRect(x - 0.5, 89.5, lw + 1, 17); }
+            U.text(c, ecsAddr(e, P.n), x + lw / 2, 118, newest ? C.ink : C.mute, 8, 'center', U.MONO);
+            U.text(c, `e${e}`, x + lw / 2, 130, C.mute, 8, 'center', U.MONO);
+          }
+        } else {
+          const line = Math.floor(k / 16), first = Math.max(0, line - 5), shown = 7, lx = 52, lw = (w - lx - 12 - 4 * (shown - 1)) / shown;
+          ECS_STREAMS.forEach((name, r) => {
+            const y = 78 + r * 14; U.text(c, name, x0, y + 10, C.mute, 9, 'left', U.MONO);
+            for (let j = 0; j < shown; j++) {
+              const L = first + j, x = lx + j * (lw + 4);
+              for (let s = 0; s < 16; s++) { const e = L * 16 + s; c.fillStyle = L > line ? C.grid : e < k ? C.good : e === k ? C.ink : U.mix(C.good, C.bg, 0.6); c.fillRect(x + (s * lw) / 16, y, lw / 16 - 0.5, 11); }
+            }
+          });
+          U.text(c, `0x7f2000 + 64·n: sequential, line ${line} of each array`, lx, 142, C.mute, 8, 'left', U.MONO);
         }
-        ctx.globalAlpha = 1;
+        const lines = i ? soaLines : aosLines, fetched = lines * ECS_LINE;
+        U.text(c, `${done} entities → ${lines} lines, ${fetched} B fetched, ${used} B used (${Math.round((100 * used) / fetched)}%)`, x0, 160, i ? C.good : C.bad, 10, 'left', U.MONO);
+        U.text(c, i ? `${P.n.toLocaleString('en')} entities: ${(P.n / 4).toLocaleString('en')} lines per update` : `${P.n.toLocaleString('en')} entities: ${P.n.toLocaleString('en')} lines per update, 1 cache miss each`, x0, 173, C.mute, 9, 'left', U.MONO);
       });
     },
   });
@@ -71,7 +107,9 @@
     else U.prop(ctx, look, x, y, look === 'spikes' || look === 'ship' ? size * 0.5 : size * 0.8);
   }
   define('component-composition', {
-    h: 458, hint: 'Choose one ability to follow it in both pictures.',
+    h: 458,
+    fidelity: 'model',
+    modelNote: 'A diagram of code structure: it counts abilities written twice in an inheritance tree versus shared parts in a component list; nothing is executed or timed.', hint: 'Choose one ability to follow it in both pictures.',
     params: [{ k: 'auto', label: 'Grow the set every 2 s', type: 'bool', v: true }, { k: 'n', label: 'Starting object types', min: 2, max: 15, step: 1, v: 6 }, { k: 'focus', type: 'select', label: 'Highlight ability', options: ['All',...TRAITS], v:'All' }],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t += dt; },
@@ -121,7 +159,9 @@
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   define('event-bus', {
-    h: 460, hint: 'The robot dies and six systems must know. Follow the orange squares.',
+    h: 460,
+    fidelity: 'model',
+    modelNote: 'An animated model of three dispatch strategies (direct calls, immediate events, queued events); the call order is real, but no engine or timing is involved.', hint: 'The robot dies and six systems must know. Follow the orange squares.',
     params: [{ k: 'rate', label: 'Events per second', min: 0.2, max: 2, step: 0.1, v: 0.5 }],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t += dt; },

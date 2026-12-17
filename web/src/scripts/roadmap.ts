@@ -5,7 +5,12 @@ import { loadScript } from './pixel-kit';
 // The roadmap keeps its place in the hash: #/learn, #/learn/<chapter>, #/learn/review and
 // #/study/<lesson>[/review], so the back button and shared links work.
 export async function mountRoadmap(root: HTMLElement) {
-  await loadScript('data');
+  const inlineData = document.getElementById('roadmap-data')?.textContent;
+  if (inlineData) {
+    (window as unknown as { DATA?: unknown }).DATA = JSON.parse(inlineData);
+  } else {
+    await loadScript('data');
+  }
   await loadScript('ui/learning');
   const demoScripts = JSON.parse(document.getElementById('demo-scripts')!.textContent!) as Record<string, string>;
   const bySlug = new Map(window.DATA.concepts.map((lesson) => [lesson.slug, lesson]));

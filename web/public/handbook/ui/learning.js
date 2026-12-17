@@ -182,13 +182,13 @@ Handbook.learning = function (main, esc) {
         </header>
         <p class="lead">${esc(c.text)}</p>
         <div class="demo" data-slug="${c.slug}"></div>
-        <section class="apply-card">
-          <h2>How to apply it</h2>
-          <p>${esc(c.prompt)}</p>
-        </section>
+        ${c.code ? `<section class="apply-card">
+          <h2>Core implementation</h2>
+          <pre><code>${esc(c.code)}</code></pre>
+        </section>` : ''}
         <div class="actions reading-foot">
           <button class="button primary go" data-ready><span>Go to the question</span>${ICONS.arrow}</button>
-          <a class="quiet ref-link" href="/lessons/${c.slug}/"><span>Full reference</span>${ICONS.ext}</a>
+          <a class="button ref-link" href="/lessons/${c.slug}/"><span>${c.deepDive ? 'Read full first-principles deep dive' : 'Read full lesson & sources'}</span>${ICONS.ext}</a>
         </div>
       </div></section>`;
     const root = main.querySelector('.study-session');

@@ -8,6 +8,16 @@
     expand: 'M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5l-4 4M2.5 13.5l4-4',
   };
   const icon = (name) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+  // How real a demo is, so a teaching model is never mistaken for a measurement of real hardware.
+  const FIDELITY = {
+    'live-gpu': ['Live GPU', 'Rendered or computed by your GPU right now'],
+    'live-sim': ['Live simulation', 'The simulation runs in this tab; every frame is computed, not scripted'],
+    playable: ['Playable', 'A live simulation you can control'],
+    model: ['Conceptual model', 'A teaching model of the idea, not a benchmark of real hardware'],
+  };
+  // explicit def.fidelity wins; otherwise playable demos are 'playable' and the rest 'live-sim'
+  const fidelityOf = (def) => (def && FIDELITY[def.fidelity] ? def.fidelity : def?.play ? 'playable' : 'live-sim');
+  const esc = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const tuned = {}; // slug -> current param values (shared with the agent brief)
   const io = new IntersectionObserver((es) => es.forEach((e) => { e.target._demo && (e.target._demo.visible = e.isIntersecting); }), { rootMargin: '100px' });
 
@@ -19,18 +29,21 @@
     const P = tuned[slug] ? { ...tuned[slug] } : Object.fromEntries(def.params.map((p) => [p.k, p.v]));
     def.prepare?.(P);
     tuned[slug] = P;
+    const fidelity = fidelityOf(def), [fidelityLabel, fidelityTitle] = FIDELITY[fidelity];
     host.innerHTML = `<canvas tabindex="0"></canvas>
       ${def.duration ? `<label class="demo-scrub">Time <input type="range" min="0" max="${def.duration}" step="0.01" value="0"><output></output></label>` : ''}
       <div class="demo-bar">
         <button class="icon-button" data-a="pause" aria-label="Pause"></button>
         <button class="icon-button" data-a="reset" aria-label="Restart">${icon('restart')}</button>
         ${def.play ? '<button class="quiet" data-a="mode">Play it yourself</button>' : def.tip ? `<p class="demo-tip">${def.tip}</p>` : ''}
+        <span class="demo-fidelity" data-fidelity="${fidelity}" title="${esc(fidelityTitle)}">${fidelityLabel}</span>
         <details class="demo-more"><summary>Options</summary><div>
           <label>Speed <select class="field" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></label>
           <button class="quiet" data-a="step">Step one frame</button>
           <button class="quiet" data-a="defaults">Default values</button></div></details>
         <button class="icon-button" data-a="expand" aria-label="Full window">${icon('expand')}</button>
       </div>
+      ${def.modelNote ? `<p class="demo-note" data-fidelity="${fidelity}"><b>${fidelityLabel}:</b> ${esc(def.modelNote)}</p>` : ''}
       <ul class="demo-captions"></ul>
       <div class="demo-params"></div>
       <details class="demo-help"><summary>What you are looking at</summary><p class="demo-hint">${def.hint || ''}</p></details>`;
@@ -177,5 +190,5 @@
     const ch = def.params.filter((p) => (!def.visible || def.visible(p,P)) && P[p.k] !== p.v);
     return ch.length ? 'Tuned in the demo: ' + ch.map((p) => `${p.label} = ${fmt(p, P[p.k])}`).join(', ') + '.' : '';
   }
-  Object.assign(window.Demo, { mount, tuned, tunedText, poster });
+  Object.assign(window.Demo, { mount, tuned, tunedText, poster, fidelityOf: (slug) => fidelityOf(defs[slug]), FIDELITY });
 })();

@@ -11,6 +11,16 @@ export interface Reference {
   url: string;
 }
 
+export interface FamilyRow {
+  name: string;
+  when: string;
+  idea: string;
+  cost: string;
+  good: string;
+  bad: string;
+  src?: Reference;
+}
+
 export interface Lesson {
   slug: string;
   name: string;
@@ -27,6 +37,8 @@ export interface Lesson {
   vr?: string;
   avoid?: string;
   verify?: string;
+  related?: [slug: string, name: string][];
+  family?: { intro: string; rows: FamilyRow[] };
   brain?: { fact: string; caveat?: string; source: Reference };
 }
 
@@ -194,6 +206,22 @@ export const skills = readdirSync(skillsDirectory)
   .sort((a, b) => a.stage - b.stage);
 
 export const lessonSection = (lesson: Lesson, title: string) => lesson.sections.find(([name]) => name === title)?.[1] ?? '';
+
+const deepLessonsDirectory = resolve('../data/lessons');
+export const deepDiveSlugs = new Set(
+  existsSync(deepLessonsDirectory)
+    ? readdirSync(deepLessonsDirectory)
+        .filter((file) => file.endsWith('.md'))
+        .map((file) => parse(file).name)
+    : [],
+);
+
+export const isDeepDive = (slug: string) => deepDiveSlugs.has(slug);
+
+export const relatedLessons = (lesson: Lesson) =>
+  (lesson.related ?? [])
+    .map(([slug]) => lessonsBySlug.get(slug))
+    .filter((item): item is Lesson => Boolean(item));
 
 // The text the "Copy for your agent" button copies. The page adds the demo settings the
 // reader changed, if any, when they copy it.

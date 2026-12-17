@@ -7,14 +7,15 @@ import Playground from './Playground.astro';
 
 <section class="hero" data-hero>
   <div class="container copy">
-    <h1>Learn how games work.<br />Teach your agent, too.</h1>
+    <h1>How games actually work,<br />from first principles.</h1>
     <p class="lead">
-      {totals.lessons} game development lessons you can play with. Take them as a course, or give them to your coding agent as
-      skills.
+      {totals.lessons} game engineering lessons with live simulations, real code, hardware trade-offs, and primary sources.
+      Read them yourself, or <a href="#install">give them to your coding agent</a>.
     </p>
     <div class="actions">
-      <Button href="#install">Install the plugin</Button>
-      <Button href={url('roadmap/')} variant="secondary">Start learning</Button>
+      <Button href="#deep-dives">Read the deep dives</Button>
+      <Button href={url('lessons/')} variant="secondary">Browse all {totals.lessons} lessons</Button>
+      <Button href={url('build/')} variant="secondary">Build from scratch</Button>
     </div>
   </div>
   <div class="container floor" data-floor>

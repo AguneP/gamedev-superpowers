@@ -31,8 +31,9 @@ const isCurrent = (match?: string) => Boolean(match && pathname.startsWith(match
       <button type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"></path></svg>
       </button>
+      <a class="github" href={url('#install')}>Agent plugin</a>
       <a class="github" href={repositoryUrl}>GitHub</a>
-      <span class="install-cta"><Button href={url('#install')} size="small">Install</Button></span>
+      <span class="install-cta"><Button href={url('lessons/')} size="small">Lessons</Button></span>
       <button
         type="button"
         class="menu-toggle"

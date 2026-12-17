@@ -1,0 +1,96 @@
+---
+import { chapterTitle, deepDiveSlugs, getLesson } from '../lib/handbook';
+import { lessonPageUrl, repositoryUrl, url } from '../lib/site';
+
+const flagshipOrder = [
+  { slug: 'bsp-trees', note: 'Plane half-spaces, solidsegs occlusion, and why GPUs moved to BVHs' },
+  { slug: 'fixed-timestep', note: 'Apex divergence math, Fiedler accumulator, interpolation & latched input' },
+  { slug: 'compute-shaders', note: 'SIMT warps, coalescing, bank-conflict-free WGSL reduction & barriers' },
+  { slug: 'integrators', note: 'Exact (1 + ω²h²) energy blowup proof vs symplectic Euler & Verlet' },
+  { slug: 'lighting-models', note: 'Forward vs Deferred bandwidth math, Forward+ & Clustered froxels' },
+  { slug: 'entity-component-system', note: '64-byte L1 cache lines, AoS vs SoA byte layouts, when to skip ECS' },
+  { slug: 'ray-tracing', note: 'Branchless slab test, Möller–Trumbore, binned SAH & iterative BVH walk' },
+  { slug: 'mipmaps', note: 'Nyquist aliasing, ddx/ddy LOD math, 4/3 memory & anisotropic footprints' },
+  { slug: 'client-prediction', note: '100 ms RTT input lag, command ring buffers & server reconciliation' },
+  { slug: 'coyote-time', note: 'Human motor latency vs 16.67 ms frames, unified jump state machine' },
+];
+
+const featured = flagshipOrder
+  .filter(({ slug }) => deepDiveSlugs.has(slug))
+  .map(({ slug, note }) => {
+    const lesson = getLesson(slug);
+    return { slug, name: lesson.name, chapter: chapterTitle(lesson.category_id), note };
+  });
+---
+
+<section class="container section" id="deep-dives" aria-labelledby="deep-dives-title">
+  <div class="section-head">
+    <h2 id="deep-dives-title">Start with the first-principles deep dives</h2>
+    <p class="lead">
+      Complete derivations, real compilable code, hardware numbers, and honest interactive workbenches—written for human engineers first.
+      Want to help upgrade the rest of the catalog? Pick an open item in <a href={`${repositoryUrl}/blob/main/data/roadmap.json`}>roadmap.json</a>.
+    </p>
+  </div>
+
+  <ul class="deep-grid">
+    {featured.map(({ slug, name, chapter, note }) => (
+      <li>
+        <a href={lessonPageUrl(slug)}>
+          <span class="chapter-tag">{chapter}</span>
+          <strong>{name}</strong>
+          <p>{note}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="more">
+    Every other lesson also includes working code examples, engine notes, and primary sources. <a href={url('lessons/')}>Browse all lessons</a>
+  </p>
+</section>
+
+<style>
+  .deep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-column-min), 1fr));
+    gap: var(--space-4);
+  }
+
+  .deep-grid a {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    height: 100%;
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), transform var(--duration-slow) var(--ease-out);
+  }
+
+  .deep-grid a:hover {
+    border-color: var(--color-accent);
+    transform: translateY(var(--cartridge-lift));
+  }
+
+  .chapter-tag {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  strong {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .more {
+    margin-top: var(--space-5);
+  }
+</style>

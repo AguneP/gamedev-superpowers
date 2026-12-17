@@ -9,62 +9,156 @@
   const BSP_SEGS = (() => { const s = [], box = (x, y, w, h) => { s.push([x, y, x + w, y], [x + w, y, x + w, y + h], [x + w, y + h, x, y + h], [x, y + h, x, y]); };
     s.push([0, 0, 120, 0], [160, 0, 280, 0], [280, 0, 280, 170], [280, 170, 0, 170], [0, 170, 0, 0]); // outer room with a gap
     for (let gx = 0; gx < 5; gx++) for (let gy = 0; gy < 3; gy++) { if ((gx + gy) % 2) continue; box(22 + gx * 54, 22 + gy * 52, 12 + ((gx * 7 + gy * 3) % 3) * 4, 12); }
-    s.push([95, 66, 140, 84], [180, 100, 232, 128], [62, 120, 92, 138], [150, 20, 168, 42], [200, 60, 240, 74]); return s.map((a) => ({ a: [a[0], a[1]], b: [a[2], a[3]] })); })();
-  function bspBuild(segs) {
-    if (!segs.length) return null; let best = 0, bestSplits = 1e9;
-    segs.forEach((sp, k) => { let n = 0; for (const s of segs) { if (s === sp) continue; const sa = cross(sp.a[0], sp.a[1], sp.b[0], sp.b[1], ...s.a), sb = cross(sp.a[0], sp.a[1], sp.b[0], sp.b[1], ...s.b); if (sa * sb < -1e-6) n++; } if (n < bestSplits) { bestSplits = n; best = k; } });
-    const sp = segs[best], on = [sp], front = [], back = [], E = 1e-6;
-    for (const s of segs) { if (s === sp) continue; const sa = cross(sp.a[0], sp.a[1], sp.b[0], sp.b[1], ...s.a), sb = cross(sp.a[0], sp.a[1], sp.b[0], sp.b[1], ...s.b);
-      if (Math.abs(sa) < E && Math.abs(sb) < E) on.push(s); else if (sa >= -E && sb >= -E) front.push(s); else if (sa <= E && sb <= E) back.push(s);
-      else { const t = sa / (sa - sb), m = [s.a[0] + (s.b[0] - s.a[0]) * t, s.a[1] + (s.b[1] - s.a[1]) * t], A = { a: s.a, b: m, id: s.id }, B = { a: m, b: s.b, id: s.id }; (sa > 0 ? front : back).push(A); (sa > 0 ? back : front).push(B); } }
-    const F = bspBuild(front), B = bspBuild(back), bb = [1e9, 1e9, -1e9, -1e9];
+    s.push([95, 66, 140, 84], [180, 100, 232, 128], [62, 120, 92, 138], [150, 20, 168, 42], [200, 60, 240, 74]); return s.map((a, id) => ({ a: [a[0], a[1]], b: [a[2], a[3]], id })); })();
+  const BSP_E = 1e-6, sideOf = (sp, p) => cross(sp.a[0], sp.a[1], sp.b[0], sp.b[1], p[0], p[1]);
+  // keep the part of a convex polygon on one side of the splitter's line (sign +1 = front, -1 = back)
+  function clipPoly(poly, sp, sign) {
+    const out = [];
+    for (let k = 0; k < poly.length; k++) { const p = poly[k], q = poly[(k + 1) % poly.length], a = sign * sideOf(sp, p), b = sign * sideOf(sp, q);
+      if (a >= 0) out.push(p); if ((a >= 0) !== (b >= 0)) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }
+    return out;
+  }
+  // the splitter's infinite line cut to this node's convex cell: the partition plane drawn on the map
+  function planeIn(poly, sp) {
+    const dx = sp.b[0] - sp.a[0], dy = sp.b[1] - sp.a[1], L = dx * dx + dy * dy, ts = [], at = (p) => ((p[0] - sp.a[0]) * dx + (p[1] - sp.a[1]) * dy) / L;
+    for (let k = 0; k < poly.length; k++) { const p = poly[k], q = poly[(k + 1) % poly.length], a = sideOf(sp, p), b = sideOf(sp, q);
+      if (Math.abs(a) < 1e-3) ts.push(at(p)); else if (a * b < 0) { const t = a / (a - b); ts.push(at([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t])); } }
+    if (ts.length < 2) return null; const lo = Math.min(...ts), hi = Math.max(...ts);
+    return hi - lo < 1e-6 ? null : [[sp.a[0] + dx * lo, sp.a[1] + dy * lo], [sp.a[0] + dx * hi, sp.a[1] + dy * hi]];
+  }
+  // Build once, offline. Each candidate splitter is scored as 8 x (walls it cuts) + |front - back|, the classic
+  // trade-off: few splits keep the wall count low, balance keeps the tree shallow.
+  function bspBuild(segs, region, depth, stats) {
+    if (!segs.length) return null;
+    let best = 0, bestScore = Infinity;
+    segs.forEach((sp, k) => {
+      let splits = 0, front = 0, back = 0;
+      for (const s of segs) { if (s === sp) continue; const sa = sideOf(sp, s.a), sb = sideOf(sp, s.b);
+        if (Math.abs(sa) < BSP_E && Math.abs(sb) < BSP_E) continue; if (sa >= -BSP_E && sb >= -BSP_E) front++; else if (sa <= BSP_E && sb <= BSP_E) back++; else { splits++; front++; back++; } }
+      const score = splits * 8 + Math.abs(front - back); if (score < bestScore) { bestScore = score; best = k; }
+    });
+    const sp = segs[best], on = [sp], front = [], back = [];
+    for (const s of segs) { if (s === sp) continue; const sa = sideOf(sp, s.a), sb = sideOf(sp, s.b);
+      if (Math.abs(sa) < BSP_E && Math.abs(sb) < BSP_E) on.push(s); else if (sa >= -BSP_E && sb >= -BSP_E) front.push(s); else if (sa <= BSP_E && sb <= BSP_E) back.push(s);
+      else { stats.splits++; const t = sa / (sa - sb), m = [s.a[0] + (s.b[0] - s.a[0]) * t, s.a[1] + (s.b[1] - s.a[1]) * t], A = { a: s.a, b: m, id: s.id }, B = { a: m, b: s.b, id: s.id }; (sa > 0 ? front : back).push(A); (sa > 0 ? back : front).push(B); } }
+    stats.nodes++; stats.depth = Math.max(stats.depth, depth); stats.planes.push({ line: planeIn(region, sp), depth });
+    const F = bspBuild(front, clipPoly(region, sp, 1), depth + 1, stats), B = bspBuild(back, clipPoly(region, sp, -1), depth + 1, stats), bb = [1e9, 1e9, -1e9, -1e9];
     for (const s of on) for (const q of [s.a, s.b]) { bb[0] = Math.min(bb[0], q[0]); bb[1] = Math.min(bb[1], q[1]); bb[2] = Math.max(bb[2], q[0]); bb[3] = Math.max(bb[3], q[1]); }
     for (const c of [F, B]) if (c) { bb[0] = Math.min(bb[0], c.bb[0]); bb[1] = Math.min(bb[1], c.bb[1]); bb[2] = Math.max(bb[2], c.bb[2]); bb[3] = Math.max(bb[3], c.bb[3]); }
     return { sp, on, front: F, back: B, bb };
   }
+  const BSP = (() => { const stats = { nodes: 0, splits: 0, depth: 0, planes: [] }; const root = bspBuild(BSP_SEGS.slice(), [[0, 0], [280, 0], [280, 170], [0, 170]], 0, stats); return { root, ...stats, walls: BSP_SEGS.length + stats.splits }; })();
+  const BSP_WAY = [[40, 95], [170, 95], [268, 95], [268, 152], [150, 152], [10, 152], [10, 95]];
+  const BSP_MAP = 160 / 170; // map scale inside each 200 px lane (28 px header, 160 px tall map)
+  const bspDist = (p, s) => { const ex = s.b[0] - s.a[0], ey = s.b[1] - s.a[1], t = U.clamp(((p[0] - s.a[0]) * ex + (p[1] - s.a[1]) * ey) / (ex * ex + ey * ey), 0, 1); return Math.hypot(p[0] - s.a[0] - ex * t, p[1] - s.a[1] - ey * t); };
+  const bspFree = (from, to) => to[0] > 3 && to[0] < 277 && to[1] > 3 && to[1] < 167 && BSP_SEGS.every((s) => !segHit(from, to, s.a, s.b) && (bspDist(to, s) >= 3 || bspDist(to, s) >= bspDist(from, s)));
+  // move with wall sliding: try the full step, then each axis alone
+  function bspMove(cam, dx, dy) {
+    const p = [cam.x, cam.y];
+    for (const [mx, my] of [[dx, dy], [dx, 0], [0, dy]]) { if (!mx && !my) continue; const q = [cam.x + mx, cam.y + my]; if (bspFree(p, q)) { cam.x = q[0]; cam.y = q[1]; return true; } }
+    return false;
+  }
+  const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   define('bsp-trees', {
-    h: 400, hint: 'The map is on the left, and what the camera sees is on the right. The second row cut the level into a tree before the game started, so it can stop when the screen is full.',
-    params: [{ k: 'speed', label: 'Camera speed', min: 0, max: 1, step: 0.05, v: 0.4 }],
-    init: () => { BSP_SEGS.forEach((s, k) => { s.id = k; }); return { t: 0, tree: bspBuild(BSP_SEGS.slice()) }; },
-    update(S, dt) { S.t += dt; },
+    h: 400,
+    fidelity: 'live-sim',
+    tip: 'Drag the hero on the map to move, drag elsewhere to aim. Arrows or WASD walk when the canvas has focus.',
+    hint: 'The map is on the left, and what the camera sees is on the right. Top: every wall is sorted by distance and painted back to front, so a far wall can land over a near one at the wrong height. Bottom: the level was cut into a BSP tree before the game started; walking it near to far fills each screen column exactly once (Doom\u2019s solidsegs) and stops as soon as the screen is full. Turn on the walk steps to watch it fill wall by wall.',
+    params: [
+      { k: 'autoWalk', label: 'Auto-walk', type: 'bool', v: true },
+      { k: 'speed', label: 'Auto-walk speed', min: 0, max: 1, step: 0.05, v: 0.4 },
+      { k: 'showPlanes', label: 'Show BSP splitting planes', type: 'bool', v: true },
+      { k: 'stepAnim', label: 'Animate the near-to-far walk', type: 'bool', v: false },
+      { k: 'stepLimit', label: 'BSP walk: stop after N walls', min: 0, max: 60, step: 1, v: 0, fmt: (v) => (v ? String(v) : 'all') },
+    ],
+    init: () => ({ t: 0, cam: { x: 40, y: 95, ang: 0 }, wp: 1, stuck: 0, wasAuto: true }),
+    update(S, dt, P, I) {
+      S.t += dt;
+      const cam = S.cam, m = I.mouse, lane = Math.floor(m.y / 200), wx = m.x / BSP_MAP, wy = (m.y - lane * 200 - 28) / BSP_MAP;
+      const onMap = m.inside && lane >= 0 && lane < 2 && wx >= 0 && wx <= 280 && wy >= 0 && wy <= 170;
+      if (m.clicked && onMap) S.drag = Math.hypot(wx - cam.x, wy - cam.y) < 18 ? 'move' : 'aim';
+      if (!m.down) S.drag = null;
+      if (S.drag && onMap) {
+        if (S.drag === 'move') { cam.x = U.clamp(wx, 4, 276); cam.y = U.clamp(wy, 4, 166); } else if (Math.hypot(wx - cam.x, wy - cam.y) > 2) cam.ang = Math.atan2(wy - cam.y, wx - cam.x);
+      }
+      const k = I.keys, fwd = (k.has('ArrowUp') || k.has('KeyW') ? 1 : 0) - (k.has('ArrowDown') || k.has('KeyS') ? 1 : 0), turn = (k.has('ArrowRight') || k.has('KeyD') ? 1 : 0) - (k.has('ArrowLeft') || k.has('KeyA') ? 1 : 0);
+      const auto = P.autoWalk && I.auto && !S.drag && !fwd && !turn;
+      if (fwd || turn) { cam.ang += turn * 2.4 * dt; bspMove(cam, Math.cos(cam.ang) * fwd * 70 * dt, Math.sin(cam.ang) * fwd * 70 * dt); }
+      else if (auto) {
+        if (!S.wasAuto) { // resume from wherever the player left the camera: head for the nearest waypoint in sight
+          let bestD = Infinity; BSP_WAY.forEach((w, n) => { const d = Math.hypot(w[0] - cam.x, w[1] - cam.y); if (d < bestD && BSP_SEGS.every((s) => !segHit([cam.x, cam.y], w, s.a, s.b))) { bestD = d; S.wp = n; } });
+        }
+        const w = BSP_WAY[S.wp % BSP_WAY.length], dx = w[0] - cam.x, dy = w[1] - cam.y, d = Math.hypot(dx, dy);
+        if (d < 6) S.wp++;
+        const head = Math.atan2(dy, dx), want = head + 0.45 * Math.sin(S.t * 1.1), diff = wrapAngle(want - cam.ang);
+        cam.ang += U.clamp(diff, -2.2 * dt, 2.2 * dt);
+        const go = 60 * P.speed * dt * Math.max(0, Math.cos(wrapAngle(head - cam.ang)));
+        if (go > 0 && !bspMove(cam, (dx / (d || 1)) * go, (dy / (d || 1)) * go)) { S.stuck += dt; if (S.stuck > 0.6) { S.wp++; S.stuck = 0; } } else S.stuck = 0;
+      }
+      S.wasAuto = auto;
+    },
     draw(ctx, S, P, W, H) {
-      U.clear(ctx, H); const t = S.t * P.speed, ph = (t * 0.25) % 2, fwd = ph < 1, cx = fwd ? 30 + ph * 220 : 250 - (ph - 1) * 220, cy = 92 + Math.sin(t * 1.7) * 16, ang = (fwd ? 0 : Math.PI) + Math.sin(t * 1.1) * 0.55, ca = Math.cos(ang), sa = Math.sin(ang), N = 160;
+      U.clear(ctx, H);
+      const { x: cx, y: cy, ang } = S.cam, ca = Math.cos(ang), sa = Math.sin(ang), N = 160;
       const proj = (s) => { let f0 = (s.a[0] - cx) * ca + (s.a[1] - cy) * sa, r0 = -(s.a[0] - cx) * sa + (s.a[1] - cy) * ca, f1 = (s.b[0] - cx) * ca + (s.b[1] - cy) * sa, r1 = -(s.b[0] - cx) * sa + (s.b[1] - cy) * ca;
         if (f0 < 1 && f1 < 1) return null; if (f0 < 1) { const u = (1 - f0) / (f1 - f0); r0 += (r1 - r0) * u; f0 = 1; } if (f1 < 1) { const u = (1 - f1) / (f0 - f1); r1 += (r0 - r1) * u; f1 = 1; }
         const c0 = N / 2 + (r0 / f0) * (N / 2), c1 = N / 2 + (r1 / f1) * (N / 2), lo = Math.max(0, Math.ceil(Math.min(c0, c1))), hi = Math.min(N - 1, Math.floor(Math.max(c0, c1))); return lo > hi ? null : { lo, hi }; };
-      // ground truth per column
-      const truth = new Array(N).fill(-1), tdist = new Array(N).fill(1e9);
-      for (let c = 0; c < N; c++) { const rr = (c + 0.5 - N / 2) / (N / 2), dx = ca - sa * rr, dy = sa + ca * rr; for (const s of BSP_SEGS) { const ex = s.b[0] - s.a[0], ey = s.b[1] - s.a[1], den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue; const u = ((s.a[0] - cx) * ey - (s.a[1] - cy) * ex) / den, v = ((s.a[0] - cx) * dy - (s.a[1] - cy) * dx) / den; if (u > 0 && v >= 0 && v <= 1 && u < tdist[c]) { tdist[c] = u; truth[c] = s.id; } } }
+      // ground truth per column: brute-force raycast against every wall (used only to grade the painter)
+      const truth = new Array(N).fill(-1);
+      for (let c = 0; c < N; c++) { let best = 1e9; const rr = (c + 0.5 - N / 2) / (N / 2), dx = ca - sa * rr, dy = sa + ca * rr; for (const s of BSP_SEGS) { const ex = s.b[0] - s.a[0], ey = s.b[1] - s.a[1], den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue; const u = ((s.a[0] - cx) * ey - (s.a[1] - cy) * ex) / den, v = ((s.a[0] - cx) * dy - (s.a[1] - cy) * dx) / den; if (u > 0 && v >= 0 && v <= 1 && u < best) { best = u; truth[c] = s.id; } } }
+      // forward distance from the camera to the line of wall s, along the ray of column c: the height that wall really has in that column
       const hitD = (c, s) => { const rr = (c + 0.5 - N / 2) / (N / 2), dx = ca - sa * rr, dy = sa + ca * rr, ex = s.b[0] - s.a[0], ey = s.b[1] - s.a[1], den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) return 60; const u = ((s.a[0] - cx) * ey - (s.a[1] - cy) * ex) / den; return u > 1 ? u : 60; }, px = (c, s) => Math.min(120, 1800 / hitD(c, s)); // wall height on screen, in pixels
-      // painter
-      const order = BSP_SEGS.map((s) => ({ s, d: Math.hypot((s.a[0] + s.b[0]) / 2 - cx, (s.a[1] + s.b[1]) / 2 - cy) })).sort((a, b) => b.d - a.d), paint = new Array(N).fill(-1), writes = new Array(N).fill(0); let pw = 0, pdrawn = 0;
-      for (const { s } of order) { const p = proj(s); if (!p) continue; pdrawn++; for (let c = p.lo; c <= p.hi; c++) { paint[c] = s.id; writes[c]++; pw += px(c, s); } }
+      // painter: sort by midpoint distance, draw everything back to front
+      const order = BSP_SEGS.map((s) => ({ s, d: Math.hypot((s.a[0] + s.b[0]) / 2 - cx, (s.a[1] + s.b[1]) / 2 - cy) })).sort((a, b) => b.d - a.d), paint = new Array(N).fill(-1); let pw = 0, pdrawn = 0;
+      for (const { s } of order) { const p = proj(s); if (!p) continue; pdrawn++; for (let c = p.lo; c <= p.hi; c++) { paint[c] = s.id; pw += px(c, s); } }
       const wrong = paint.filter((id, c) => id !== truth[c]).length;
-      // BSP walk
-      const cov = new Array(N).fill(-1); let left = N, visited = 0, bw = 0; const vorder = [];
+      // BSP walk, near side first; each column is claimed by the first wall that reaches it (solidsegs)
       const boxOut = (b) => { const pts = [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].map(([x, y]) => [(x - cx) * ca + (y - cy) * sa, -(x - cx) * sa + (y - cy) * ca]); return pts.every(([f]) => f < 1) || pts.every(([f, r]) => r > f) || pts.every(([f, r]) => r < -f); };
-      let skipped = 0; const walk = (n) => { if (!n || !left) return; if (boxOut(n.bb)) { skipped++; return; } const side = cross(n.sp.a[0], n.sp.a[1], n.sp.b[0], n.sp.b[1], cx, cy) >= 0; walk(side ? n.front : n.back); if (!left) return;
-        for (const s of n.on) { visited++; vorder.push(s); const p = proj(s); if (!p) continue; for (let c = p.lo; c <= p.hi; c++) if (cov[c] < 0) { cov[c] = s.id; left--; bw += px(c, s); } } walk(side ? n.back : n.front); };
-      walk(S.tree);
+      const walkBsp = (limit) => {
+        const out = { cov: new Array(N).fill(-1), seg: new Array(N).fill(null), left: N, visited: 0, skipped: 0, bw: 0, seen: new Set(), last: null };
+        const stop = () => !out.left || (limit && out.visited >= limit);
+        const walk = (n) => { if (!n || stop()) return; if (boxOut(n.bb)) { out.skipped++; return; } const side = sideOf(n.sp, [cx, cy]) >= 0; walk(side ? n.front : n.back); if (stop()) return;
+          for (const s of n.on) { if (stop()) return; out.visited++; out.seen.add(s.id); out.last = s; const p = proj(s); if (!p) continue; for (let c = p.lo; c <= p.hi; c++) if (out.cov[c] < 0) { out.cov[c] = s.id; out.seg[c] = s; out.left--; out.bw += px(c, s); } }
+          walk(side ? n.back : n.front); };
+        walk(BSP.root); return out;
+      };
+      const full = walkBsp(0), limit = P.stepAnim ? 1 + (Math.floor(S.t * 2.5) % (full.visited + 4)) : P.stepLimit, stepping = limit > 0 && limit < full.visited, bsp = stepping ? walkBsp(limit) : full;
+      const solid = []; for (let c = 0; c < N; c++) { if (bsp.cov[c] < 0) continue; if (solid.length && solid[solid.length - 1][1] === c - 1) solid[solid.length - 1][1] = c; else solid.push([c, c]); }
       U.lanes(ctx, H, [
-        { label: `sort the walls, draw all ${pdrawn} of them`, good: false, verdict: `${(pw / Math.max(1, bw)).toFixed(1)}× the pixels, ${wrong} wrong columns`, caption: 'red columns show a far wall painted over a near one, because sorting by midpoint fails on long walls' },
-        { label: 'walk the BSP tree, near to far', good: true, verdict: `every pixel once, ${visited} of ${BSP_SEGS.length} walls visited`, caption: 'the tree was built once and gives the right order from any position' },
+        { label: `sort the walls, draw all ${pdrawn} of them`, good: false, verdict: `${(pw / Math.max(1, full.bw)).toFixed(1)}× the pixels, ${wrong} wrong columns`, verdictGood: false, caption: 'red-tinted columns are a far wall painted over a near one, drawn at the far wall\u2019s own height: sorting by midpoint fails on long walls' },
+        { label: stepping ? `BSP walk, step ${bsp.visited} of ${full.visited}` : 'walk the BSP tree, near to far', good: true,
+          verdict: stepping ? `${N - bsp.left}/${N} columns solid, ${solid.length} solidsegs` : `every pixel once, ${full.visited} of ${BSP.walls} walls visited`,
+          caption: `built once offline: ${BSP.nodes} nodes, ${BSP.splits} walls split, depth ${BSP.depth} (splitter score = 8 \u00d7 splits + |front \u2212 back|); ${bsp.skipped} subtrees culled by their bounding box this frame` },
       ], (c, w, h, lane) => {
-        const top = 28, tall = h - 40, scale = tall / 170, map = 280 * scale, left = map + 2, wide = w - left, step = wide / N, columns = lane ? cov : paint;
+        const top = 28, tall = h - 40, scale = tall / 170, map = 280 * scale, left = map + 2, wide = w - left, step = wide / N, columns = lane ? bsp.cov : paint;
         c.save(); c.beginPath(); c.rect(0, top, map, tall); c.clip();
         U.field(c, 0, top, map, tall, { kind: 'stone', seed: 5 });
         c.translate(0, top); c.scale(scale, scale);
         c.fillStyle = `${C.yellow}33`; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + (ca + sa) * 300, cy + (sa - ca) * 300); c.lineTo(cx + (ca - sa) * 300, cy + (sa + ca) * 300); c.fill();
-        BSP_SEGS.forEach((seg) => U.pixelLine(c, ...seg.a, ...seg.b, paintOf(seg.id), 4));
+        if (P.showPlanes) {
+          c.lineWidth = 1; c.setLineDash([4, 3]);
+          BSP.planes.forEach(({ line, depth }) => { if (!line) return; c.strokeStyle = U.mix(C.info, C.line, U.clamp(depth / (BSP.depth + 1), 0, 0.8)); c.globalAlpha = depth ? 0.75 : 1; c.lineWidth = depth ? 1 : 2; c.beginPath(); c.moveTo(...line[0]); c.lineTo(...line[1]); c.stroke(); });
+          c.setLineDash([]); c.globalAlpha = 1; c.lineWidth = 1;
+        }
+        BSP_SEGS.forEach((seg) => { c.globalAlpha = lane && !bsp.seen.has(seg.id) ? 0.3 : 1; U.pixelLine(c, ...seg.a, ...seg.b, paintOf(seg.id), 4); });
+        c.globalAlpha = 1;
+        if (lane && stepping && bsp.last) U.pixelLine(c, ...bsp.last.a, ...bsp.last.b, C.ink, 5);
         U.hero(c, cx, cy + 8, { h: 18, color: C.info, face: ca < 0 ? -1 : 1 });
+        c.strokeStyle = C.info; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + ca * 14, cy + sa * 14); c.stroke(); c.lineWidth = 1;
         c.restore();
         c.fillStyle = '#24404c'; c.fillRect(left, top, wide, tall / 2);
         c.fillStyle = '#3f4a52'; c.fillRect(left, top + tall / 2, wide, tall / 2);
         for (let k = 0; k < N; k++) {
           if (columns[k] < 0) continue;
-          const distance = Math.max(4, tdist[k]), height = Math.min(tall, (tall * 18) / distance), x = Math.floor(left + k * step), y = top + (tall - height) / 2;
-          c.fillStyle = !lane && columns[k] !== truth[k] ? C.bad : U.mix(paintOf(columns[k]), '#24404c', U.clamp(distance / 260, 0, 0.6));
+          // height comes from the wall this method actually drew in the column, not from the true nearest wall
+          const seg = lane ? bsp.seg[k] : BSP_SEGS[columns[k]], distance = Math.max(4, hitD(k, seg)), height = Math.min(tall, (tall * 18) / distance), x = Math.floor(left + k * step), y = top + (tall - height) / 2;
+          const bad = !lane && columns[k] !== truth[k], base = U.mix(paintOf(columns[k]), '#24404c', U.clamp(distance / 260, 0, 0.6));
+          c.fillStyle = bad ? U.mix(base, C.bad, 0.6) : lane && stepping && bsp.last && columns[k] === bsp.last.id ? U.mix(base, C.ink, 0.45) : base;
           c.fillRect(x, y, Math.ceil(step), height);
+        }
+        if (lane) { // the solidsegs list: column ranges already owned by a nearer wall
+          c.fillStyle = C.bg; c.fillRect(left, top + tall - 5, wide, 5);
+          c.fillStyle = C.good; solid.forEach(([a, b]) => c.fillRect(left + a * step, top + tall - 4, (b - a + 1) * step, 3));
         }
       });
     },
@@ -353,7 +447,8 @@
   const sdSamp = (T, arr, u, v) => { const n = T.n, x = u * n - 0.5, y = v * n - 0.5, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, g = (i, j) => arr[U.clamp(j, 0, n - 1) * n + U.clamp(i, 0, n - 1)]; return U.lerp(U.lerp(g(x0, y0), g(x0 + 1, y0), fx), U.lerp(g(x0, y0 + 1), g(x0 + 1, y0 + 1), fx), fy); };
   const sdErr = (T, sdf, zoom, spread) => { let bad = 0; const S = 32 * zoom, vw = 150; for (let py = 0; py < vw; py += 2) for (let px = 0; px < vw; px += 2) { const u = 0.5 + (px - vw / 2) / S, v = 0.3 + (py - vw / 2) / S; const ref = sdTrue(u, v) < 0, on = sdf ? (0.5 - sdSamp(T, T.sdf, u, v)) * 2 * spread < 0 : sdSamp(T, T.cov, u, v) > 0.5; if (ref !== on) bad++; } return bad; };
   define('signed-distance-fields', {
-    h: 400, hint: 'On the left is the stored picture, only 32 pixels wide. On the right is the same star, enlarged.',
+    h: 400,
+    fidelity: 'live-sim', hint: 'On the left is the stored picture, only 32 pixels wide. On the right is the same star, enlarged.',
     params: [{ k: 'auto', label: 'Sweep the zoom', type: 'bool', v: true }, { k: 'zoom', label: 'Zoom (when not sweeping)', min: 1, max: 16, step: 0.5, v: 8, unit: '×' }, { k: 'spread', label: 'SDF spread', min: 1, max: 8, step: 0.5, v: 3, unit: ' texels' }],
     init: () => ({ t: 0, key: '' }),
     update(S, dt, P) { S.t += dt; if (S.key !== String(P.spread)) { S.key = String(P.spread); S.T = sdTex(32, P.spread); const e = sdErr(S.T, true, 8, P.spread); S.sdfErr8 = e; S.need = null; for (const n of [64, 128, 256]) { const T2 = sdTex(n, P.spread); if (sdErr(T2, false, (8 * 32) / n, P.spread) <= e) { S.need = n; break; } } } },
@@ -366,10 +461,12 @@
         { label: `store coverage, zoom ${zoom.toFixed(1)}×`, good: false, verdict: `${errors[0]} wrong samples on the edge`, caption: `at 8× it would need a ${S.need ? `${S.need}×${S.need}` : 'larger than 256×256'} texture to look as sharp as the distances` },
         { label: 'store the distance to the edge', good: true, verdict: `${errors[1]} wrong samples on the edge`, caption: 'outlines, glows and soft shadows come almost free from the same texture' },
       ], (c, w, h, i) => {
-        const top = 28, tall = h - 40, texel = tall / 32, left = tall + 2, view = document.createElement('canvas'), size = 32 * zoom;
+        const top = 28, tall = h - 40, texel = tall / 32, left = tall + 2, size = 32 * zoom;
+        // one offscreen canvas and ImageData per lane, allocated once and reused every frame
+        const bufs = (S.bufs ||= []), vw = Math.round(w - left);
+        if (!bufs[i] || bufs[i].w !== vw || bufs[i].h !== tall) { const cv = document.createElement('canvas'); cv.width = vw; cv.height = tall; const pen = cv.getContext('2d'); bufs[i] = { w: vw, h: tall, cv, pen, image: pen.createImageData(vw, tall) }; }
+        const { cv: view, pen, image } = bufs[i];
         for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { c.fillStyle = U.mix('#1b3444', '#f6d365', (i ? texture.sdf : texture.cov)[y * 32 + x]); c.fillRect(Math.floor(x * texel), Math.floor(top + y * texel), Math.ceil(texel), Math.ceil(texel)); }
-        view.width = w - left; view.height = tall;
-        const pen = view.getContext('2d'), image = pen.createImageData(view.width, tall);
         for (let y = 0, at = 0; y < tall; y++) for (let x = 0; x < view.width; x++, at += 4) {
           const u = 0.5 + (x - view.width / 2) / size, v = 0.5 + (y - tall / 2) / size;
           const inside = u < 0 || v < 0 || u > 1 || v > 1 ? 0 : i ? U.clamp(0.5 - ((0.5 - sdSamp(texture, texture.sdf, u, v)) * 2 * P.spread * size) / 32, 0, 1) : sdSamp(texture, texture.cov, u, v);

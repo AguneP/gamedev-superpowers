@@ -126,6 +126,62 @@ body.noscroll {
   font-size: var(--text-small);
 }
 
+.demo-fidelity {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: help;
+}
+
+.demo-fidelity::before {
+  content: '';
+  width: var(--size-caption-dot);
+  height: var(--size-caption-dot);
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.demo-fidelity:is([data-fidelity='live-gpu'], [data-fidelity='live-sim']) {
+  border-color: var(--color-positive-line);
+  background: var(--color-positive-soft);
+  color: var(--color-positive);
+}
+
+.demo-fidelity[data-fidelity='playable'] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.demo-note {
+  max-width: var(--size-prose);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--size-accent-bar) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.demo-note b {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.demo-note:is([data-fidelity='live-gpu'], [data-fidelity='live-sim']) {
+  border-left-color: var(--color-positive-line);
+}
+
 .demo-scrub input {
   flex: 1;
 }

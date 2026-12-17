@@ -1579,6 +1579,17 @@
     color: var(--color-text-muted);
   }
 
+  .apply-card pre {
+    overflow-x: auto;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-code-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    line-height: var(--leading-code);
+  }
+
   .reading-foot {
     justify-content: space-between;
     padding-top: var(--space-5);

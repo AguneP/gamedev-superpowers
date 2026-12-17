@@ -41,4 +41,18 @@
   --scene-hero-accent: #ff7a3d;
   --scene-hero-accent-shade: #c9501f;
   --scene-dust: #f3e6bd;
+
+  /* Code & human lesson surfaces */
+  --color-code-bg: light-dark(var(--pine-100), var(--pine-1000));
+  --color-code-kw: light-dark(#9a3412, var(--persimmon-400));
+  --color-code-fn: light-dark(#0f5e6e, var(--lagoon-300));
+  --color-code-str: light-dark(#2b6a34, var(--sage-300));
+  --color-code-num: light-dark(#7c4d00, var(--coin-300));
+  --color-code-cmt: light-dark(var(--pine-500), var(--pine-500));
+  --color-code-type: light-dark(#5b3a9e, var(--iris-300));
+  --color-info: light-dark(#0f5e6e, var(--lagoon-300));
+  --color-info-soft: light-dark(rgb(15 94 110 / 8%), rgb(111 211 207 / 12%));
+  --color-info-line: light-dark(rgb(15 94 110 / 30%), rgb(111 211 207 / 35%));
+  --leading-code: 1.55;
+  --size-code-max: 36rem;
 }

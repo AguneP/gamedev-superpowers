@@ -9,14 +9,40 @@
     const t = ((ax - ox) * ey - (ay - oy) * ex) / den, s = ((ax - ox) * dy - (ay - oy) * dx) / den; return t > 1e-4 && s >= 0 && s <= 1 ? t : Infinity; };
 
   // ---------- Forward vs clustered shading ----------
+  // GPU timer: brackets one draw with EXT_disjoint_timer_query_webgl2 and reads the answer a few frames later,
+  // so measuring never stalls the pipeline. Returns null where the browser hides the extension.
+  function gpuTimer(gl) {
+    const ext = gl && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext && gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    if (!ext) return null;
+    const pending = [], ms = [];
+    return {
+      ms,
+      wrap(slot, fn) {
+        if (pending.length > 12) return fn(); // results are late: skip timing rather than queue forever
+        const q = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
+        try { return fn(); } finally { gl.endQuery(ext.TIME_ELAPSED_EXT); pending.push({ q, slot }); }
+      },
+      poll() {
+        const disjoint = gl.getParameter(ext.GPU_DISJOINT_EXT);
+        while (pending.length && gl.getQueryParameter(pending[0].q, gl.QUERY_RESULT_AVAILABLE)) {
+          const { q, slot } = pending.shift();
+          if (!disjoint) { const v = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; ms[slot] = ms[slot] == null ? v : ms[slot] * 0.9 + v * 0.1; }
+          gl.deleteQuery(q);
+        }
+      },
+    };
+  }
   define('lighting-models', {
     h: 400,
-    hint: 'Every lantern lights a small circle. In the lower picture the floor is cut into tiles, and a redder tile has more lanterns touching it.',
+    fidelity: 'live-gpu',
+    modelNote: 'Both lanes are real WebGL fragment shaders over the same lights: the top loops over all N lights per pixel, the bottom reads a per-tile light list. Light-to-tile binning runs on the CPU in JS each frame; GPU times come from a timer query when the browser exposes one.',
+    hint: 'Every lantern lights a small circle. Top: each pixel loops over every lantern. Bottom: the floor is cut into tiles, the CPU bins lanterns into the tiles they touch, and each pixel only loops over its tile list. Both pictures should look identical, the cost is what differs. Turn on the cost view to see the loop count each fragment actually ran.',
     params: [
       { k: 'n', label: 'Lights', min: 1, max: 300, step: 1, v: 80 },
       { k: 'range', label: 'Light range', min: 15, max: 160, step: 5, v: 45, unit: ' px' },
       { k: 'tile', label: 'Tile size', min: 16, max: 96, step: 8, v: 32, unit: ' px' },
-      { k: 'heat', label: 'Show tile heat map', type: 'bool', v: true },
+      { k: 'heat', label: 'Visualize cost (checks / pixel)', type: 'bool', v: false },
+      { k: 'grid', label: 'Show tile grid', type: 'bool', v: true },
     ],
     init() {
       const colors = [C.accent, C.info, C.pink, C.yellow, C.blue, C.violet, C.bad];
@@ -26,10 +52,11 @@
         const color = new T.Color(colors[k % colors.length]);
         return { x, y, color };
       });
-      return { t: 0, lamps };
+      return { t: 0, lamps, dt: 1 / 60 };
     },
     update(S, dt) {
       S.t += dt;
+      if (dt > 0) S.dt = S.dt * 0.9 + dt * 0.1;
     },
     scene() {
       if (this._g) return this._g;
@@ -52,6 +79,10 @@
           tile: { value: 32 },
           radius: { value: 45 },
           cols: { value: 20 },
+          mode: { value: 0 },
+          lightCount: { value: 80 },
+          heat: { value: false },
+          heatMax: { value: 80 },
         },
         vertexShader: `
           varying vec2 pixel;
@@ -59,23 +90,40 @@
             pixel=vec2(uv.x,1.-uv.y)*vec2(616.,140.);
             gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
           }`,
+        // mode 0: naive forward, every fragment loops over all lightCount lights.
+        // mode 1: tiled, every fragment loops over the light list of its screen tile.
+        // 'checks' counts the iterations this fragment really ran; the cost view paints it.
         fragmentShader: `
           varying vec2 pixel;
           uniform sampler2D lamps, lists;
-          uniform float tile, radius, cols;
+          uniform float tile, radius, cols, heatMax;
+          uniform int mode, lightCount;
+          uniform bool heat;
+          vec3 shade(int k, inout int checks){
+            checks++;
+            vec2 xy=texelFetch(lamps,ivec2(k,0),0).xy;
+            vec3 color=texelFetch(lamps,ivec2(k,1),0).rgb;
+            float f=max(0.,1.-distance(xy,pixel)/radius);
+            return color*f*f*f*1.46;
+          }
           void main(){
-            vec2 cell=floor(pixel/tile);
-            int row=int(cell.x+cell.y*cols);
-            int count=int(texelFetch(lists,ivec2(0,row),0).r);
             vec3 light=vec3(.012,.023,.057);
-            for(int i=1;i<=count;i++){
-              int k=int(texelFetch(lists,ivec2(i,row),0).r);
-              vec2 xy=texelFetch(lamps,ivec2(k,0),0).xy;
-              vec3 color=texelFetch(lamps,ivec2(k,1),0).rgb;
-              float f=max(0.,1.-distance(xy,pixel)/radius);
-              light+=color*f*f*f*1.46;
+            int checks=0;
+            if(mode==0){
+              for(int k=0;k<lightCount;k++) light+=shade(k,checks);
+            }else{
+              vec2 cell=floor(pixel/tile);
+              int row=int(cell.x+cell.y*cols);
+              int count=int(texelFetch(lists,ivec2(0,row),0).r);
+              for(int i=1;i<=count;i++) light+=shade(int(texelFetch(lists,ivec2(i,row),0).r),checks);
             }
-            gl_FragColor=vec4(light/(1.+light),1.);
+            if(heat){
+              float h=clamp(float(checks)/heatMax,0.,1.);
+              light=mix(vec3(.02,.05,.12),vec3(.1,.7,.9),smoothstep(0.,.35,h));
+              light=mix(light,vec3(1.,.85,.2),smoothstep(.3,.7,h));
+              light=mix(light,vec3(1.,.15,.08),smoothstep(.65,1.,h));
+              gl_FragColor=vec4(light,1.);
+            }else gl_FragColor=vec4(light/(1.+light),1.);
             #include <colorspace_fragment>
           }`,
       });
@@ -84,7 +132,8 @@
       const lanterns = new T.InstancedMesh(D.lantern(D.paint.snow), D.lit, 300);
       lanterns.frustumCulled = false;
       scene.add(lanterns);
-      return (this._g = { scene, cam, lanterns, positions, lists, material, matrix: new T.Matrix4() });
+      const r = GL.get();
+      return (this._g = { scene, cam, lanterns, positions, lists, material, matrix: new T.Matrix4(), timer: r ? gpuTimer(r.getContext()) : null });
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
@@ -96,11 +145,16 @@
       const bins = new Uint16Array(cols * rows);
       const lights = g.positions.image.data,
         indices = g.lists.image.data;
-      g.material.uniforms.tile.value = tile;
-      g.material.uniforms.radius.value = r;
-      g.material.uniforms.cols.value = cols;
+      const u = g.material.uniforms;
+      u.tile.value = tile;
+      u.radius.value = r;
+      u.cols.value = cols;
+      u.lightCount.value = P.n;
+      u.heat.value = P.heat;
+      u.heatMax.value = Math.max(16, P.n);
       g.lanterns.count = P.n;
 
+      const t0 = performance.now();
       for (let k = 0; k < P.n; k++) {
         const lamp = S.lamps[k],
           x = lamp.x + 9 * Math.sin(k + S.t * 0.62),
@@ -125,40 +179,53 @@
           }
         }
       }
+      const binMs = performance.now() - t0;
+      S.binMs = S.binMs == null ? binMs : S.binMs * 0.9 + binMs * 0.1;
       g.lanterns.instanceMatrix.needsUpdate = g.lanterns.instanceColor.needsUpdate = true;
-      let sum = 0;
+      // exact light evaluations, counted the way the shader counts them: per floor pixel, the tile's list length
+      let sum = 0, max = 0;
       bins.forEach((count, index) => {
         indices[4 * 301 * index] = count;
         const tw = Math.min(tile, 616 - (index % cols) * tile);
         const th = Math.min(tile, 140 - Math.floor(index / cols) * tile);
         sum += tw * th * count;
+        if (count > max) max = count;
       });
       g.lists.needsUpdate = g.positions.needsUpdate = true;
-      const avg = sum / (616 * 140);
+      const area = 616 * 140, avg = sum / area;
+      g.timer?.poll();
+      const gpu = (i) => (g.timer && g.timer.ms[i] != null ? ` · GPU ${g.timer.ms[i].toFixed(2)} ms` : '');
       const lanes = [
         {
-          label: 'check every lantern',
+          label: 'naive forward: loop over all lights',
           good: false,
-          verdict: `${P.n} checks per pixel`,
-          caption: 'every pixel asks every lantern, even the ones too far away to matter',
+          verdict: `${P.n} checks/px · ${fmt(P.n * area)} per frame${gpu(0)}`,
+          caption: `every fragment runs the light loop ${P.n} times, even for lanterns too far away to matter`,
         },
         {
-          label: 'check only the lanterns of this tile',
+          label: 'tiled: loop over this tile\u2019s list',
           good: true,
-          verdict: `${avg.toFixed(0)} checks per pixel`,
-          caption: 'each tile keeps a short list of the lanterns that reach it',
+          verdict: `avg ${avg.toFixed(1)} · max ${max} checks/px${gpu(1)}`,
+          caption: `${fmt(sum)} light evaluations per frame (${(P.n / Math.max(avg, 0.01)).toFixed(1)}× fewer), plus ${cols * rows} tile lists binned on the CPU in ${(S.binMs * 1000).toFixed(0)} \u00b5s`,
         },
       ];
       U.lanes(ctx, H, lanes, (ctx, w, h, i) => {
-        GL.render(ctx, g.scene, g.cam, 0, 28, w, h - 40);
-        if (!i) return;
+        u.mode.value = i;
+        const draw = () => GL.render(ctx, g.scene, g.cam, 0, 28, w, h - 40);
+        if (g.timer) g.timer.wrap(i, draw); else draw();
         const across = w / 616, down = (h - 40) / 140;
-        bins.forEach((count, index) => {
-          const x = (index % cols) * tile, y = Math.floor(index / cols) * tile;
-          const box = [x * across + 1, 28 + y * down + 1, Math.min(tile, 616 - x) * across - 2, Math.min(tile, 140 - y) * down - 2];
-          if (P.heat) { ctx.globalAlpha = Math.min(0.6, count / 34); ctx.fillStyle = C.bad; ctx.fillRect(...box); ctx.globalAlpha = 1; }
-          ctx.strokeStyle = C.ink + '30'; ctx.strokeRect(...box);
-        });
+        if (i && P.grid) {
+          ctx.font = U.font(9, 500, U.MONO); ctx.textAlign = 'center';
+          bins.forEach((count, index) => {
+            const x = (index % cols) * tile, y = Math.floor(index / cols) * tile;
+            const box = [x * across + 0.5, 28 + y * down + 0.5, Math.min(tile, 616 - x) * across - 1, Math.min(tile, 140 - y) * down - 1];
+            ctx.strokeStyle = C.ink + '30'; ctx.strokeRect(...box);
+            if (tile >= 32 && box[3] > 14) { ctx.fillStyle = C.ink + 'b0'; ctx.fillText(count, box[0] + box[2] / 2, box[1] + box[3] / 2 + 3); }
+          });
+        }
+        const note = i ? `CPU binning ${(S.binMs * 1000).toFixed(0)} \u00b5s` : `frame \u0394 ${(S.dt * 1000).toFixed(1)} ms${g.timer ? '' : ' · GPU timer unavailable'}`;
+        U.tag(ctx, w - 8, h - 22, note, C.mute, 'right');
+        if (P.heat) U.tag(ctx, 8, h - 22, `cost scale: 0 \u2192 ${Math.max(16, P.n)} checks`, C.ink, 'left');
       });
     },
   });
@@ -417,6 +484,8 @@
   // ---------- Reflections ----------
   define('reflections', {
     h: 400,
+    fidelity: 'live-gpu',
+    modelNote: 'Both lanes render live in WebGL; the coverage percentage is a CPU estimate from mirrored sample points and the camera frustum (no GPU readback), so it ignores occlusion.',
     hint: 'Tilt the camera down to lose the treetops. The percentage is how much of the water finds its reflection on the screen.',
     params: [
       { k: 'auto', label: 'Tilt automatically', type: 'bool', v: true },
@@ -516,7 +585,33 @@
       const reflected = D.place(scene, geometry, 0, 0, 0, 1, 0, mirror);
       reflected.frustumCulled = false;
       const cam = new T.PerspectiveCamera(50, 3.2, 0.1, 70);
-      return (this._g = { scene, cam, reflected, uniforms });
+      // Sample points on the props, kept once on the CPU. Each frame they are mirrored and projected with the
+      // camera matrix to estimate coverage, so the demo never reads pixels back from the GPU (no pipeline stall).
+      // One sample per triangle (its centroid), weighted by world-space area, so big surfaces like the pines count
+      // as much as they cover instead of as many vertices as they have.
+      const pos = geometry.attributes.position, tris = pos.count / 3, step = Math.max(1, Math.floor(tris / 3000)), samples = [], va = new T.Vector3(), vb = new T.Vector3(), vc = new T.Vector3();
+      for (let t = 0; t < tris; t += step) {
+        va.fromBufferAttribute(pos, 3 * t); vb.fromBufferAttribute(pos, 3 * t + 1); vc.fromBufferAttribute(pos, 3 * t + 2);
+        const cy = (va.y + vb.y + vc.y) / 3; if (cy <= 0.02) continue;
+        const cx = (va.x + vb.x + vc.x) / 3, cz = (va.z + vb.z + vc.z) / 3, area = vb.sub(va).cross(vc.sub(va)).length() / 2;
+        if (area > 1e-6) samples.push(cx, cy, cz, area);
+      }
+      return (this._g = { scene, cam, reflected, uniforms, samples: new Float32Array(samples), m: new T.Matrix4(), v: new T.Vector3() });
+    },
+    // Of the mirrored points that land on screen (the water pixels that want a reflection), the share whose
+    // original point is inside the view frustum, which is all screen-space reflection can ever sample.
+    // Frustum only: it ignores occlusion, so it slightly overestimates what the depth test keeps.
+    coverage(g) {
+      const { cam, samples: p, m, v } = g;
+      cam.updateMatrixWorld(); m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+      const inside = () => v.z > -1 && v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1;
+      let total = 0, hit = 0;
+      for (let k = 0; k < p.length; k += 4) {
+        v.set(p[k], -p[k + 1], p[k + 2]).applyMatrix4(m); if (!inside()) continue;
+        total += p[k + 3];
+        v.set(p[k], p[k + 1], p[k + 2]).applyMatrix4(m); if (inside()) hit += p[k + 3];
+      }
+      return total ? Math.round((100 * hit) / total) : null;
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
@@ -554,24 +649,12 @@
         g.uniforms.limited.value = !i;
         const result = GL.renderVia(ctx, g.scene, g.cam, 0, 0, w, h, { key: 'lake-mirror' });
         if (!result) return;
-        if (!i && (S.t >= (S.next || 0) || S.key !== JSON.stringify(P))) {
-          S.next = S.t + 0.3;
-          S.key = JSON.stringify(P);
-          const pixels = GL.read(r, result.rt, result.pw, result.ph);
-          let total = 0,
-            visible = 0;
-          for (let j = 3; j < pixels.length; j += 4) {
-            if (pixels[j] === 255) continue;
-            total++;
-            if (pixels[j] > 0) visible++;
-          }
-          S.coverage = total ? Math.round((100 * visible) / total) : null;
-        }
+        if (!i) S.coverage = this.coverage(g);
         lanes[i].verdict = i
           ? `Camera pitch · ${pitch.toFixed(0)}°`
           : S.coverage == null
             ? 'No mirror hits'
-            : `${S.coverage}% of hits on screen`;
+            : `≈ ${S.coverage}% of hits on screen`;
       });
     },
   });

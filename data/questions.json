@@ -705,13 +705,24 @@
   "why": "All stored integers share a fixed scale. At a scale of 100, a stored value of 125 represents 1.25, so precision and range follow from that scale."
  },
  "entity-component-system": {
-  "question": "Which entities should a movement system process?",
+  "question": "A movement loop reads only position and velocity (16 bytes/entity) across 100,000 entities stored in 192-byte heap objects. Why is a Structure-of-Arrays layout dramatically faster?",
   "answers": [
-   "Entities with the required movement data",
-   "Only entities derived from one concrete class",
-   "All entities currently visible on screen"
+   "Every 64-byte cache line holds 16 contiguous floats instead of wasting ~90% of fetched memory on cold fields and pointer chases",
+   "Arrays of floats execute on the GPU automatically without compute shaders",
+   "SoA reduces the number of arithmetic instructions needed to add velocity to position"
   ],
-  "why": "A component query selects the data the system needs, such as position and velocity. An entity can participate regardless of its class or visibility."
+  "why": "RAM latency (~80-100 ns) dominates simple math. Packing only hot fields contiguously fills L1 cache lines with useful data, engages the hardware prefetcher, and lets the compiler auto-vectorize.",
+  "practice": [
+   {
+    "question": "In an archetype-based ECS, you represent 15 transient combat statuses (burning, wet, stunned...) as separate zero-sized tag components. What happens at runtime?",
+    "answers": [
+     "Entities fracture into thousands of tiny archetypes and pay copy costs every time a status toggles",
+     "All entities stay in a single contiguous array because tags have zero byte size",
+     "Query iteration becomes faster because each archetype holds fewer entities"
+    ],
+    "why": "Each unique combination of components creates a separate archetype table. Frequently toggling tag components causes constant archetype migrations and fragments chunks; use a bitmask field instead."
+   }
+  ]
  },
  "component-composition": {
   "question": "How can unrelated objects share a reusable behavior?",
@@ -867,13 +878,24 @@
   "why": "Unit quaternions represent orientation continuously across angle wraparound. Choosing the nearer equivalent endpoint avoids interpolating through a long rotation."
  },
  "bsp-trees": {
-  "question": "What divides space at a BSP node?",
+  "question": "Why does DOOM walk its BSP tree front-to-back instead of back-to-front like classic painter's algorithm?",
   "answers": [
-   "A splitting plane",
-   "A fixed-radius sphere",
-   "An eight-way subdivision into octants"
+   "Once every screen column is covered by nearer solid walls, traversal stops early and skips hidden subtrees",
+   "Front-to-back traversal avoids splitting any walls during the offline BSP compile",
+   "Back-to-front traversal cannot determine which side of a plane the camera is on"
   ],
-  "why": "A plane separates space into front and back half-spaces. Repeating that split in each subtree makes spatial traversal possible."
+  "why": "Near walls fill the 1D solidsegs coverage array first. Any far subtree whose bounding box projects entirely onto already-covered columns is skipped completely, writing every opaque pixel at most once with no depth buffer.",
+  "practice": [
+   {
+    "question": "When compiling a 2D BSP offline, why do builders score splitters with something like splits*8 + |front - back| instead of minimizing |front - back| alone?",
+    "answers": [
+     "Pure balance chooses splitters that cut across many walls, exploding geometry and traversal work",
+     "Unbalanced trees cannot produce a valid front-to-back order",
+     "Splitting a wall segment changes the final level's visible shape"
+    ],
+    "why": "A few extra tree levels cost tiny dot products, while every split permanently creates extra segments and nodes. Heavily penalizing splits keeps geometry count low."
+   }
+  ]
  },
  "texture-atlas": {
   "question": "What prevents adjacent atlas sprites from bleeding into one another?",
@@ -1008,13 +1030,24 @@
   "why": "The magnitude measures distance to the boundary. At the boundary that distance is zero regardless of which sign convention describes the interior."
  },
  "lighting-models": {
-  "question": "A renderer calculates lighting after drawing opaque geometry. Which information should its geometry pass save?",
+  "question": "In Tiled Forward (Forward+) shading, a single 16x16 screen tile spans both a close weapon barrel (0.5 m) and the distant sky (500 m). What goes wrong in that tile?",
   "answers": [
-   "Surface attributes in a G-buffer",
-   "Only the final illuminated color",
-   "Only the shadow depths from each light"
+   "Its min-to-max depth range covers the whole 500 m corridor, pulling far lights into that tile's list",
+   "The tile is skipped completely and renders black until the weapon moves out",
+   "The GPU switches that tile back to deferred shading automatically"
   ],
-  "why": "The geometry pass stores information such as normals and material values. Later passes reuse those values when evaluating lights."
+  "why": "A 2D tile stores only one [minDepth, maxDepth] interval. A sharp depth discontinuity stretches that interval across the entire scene; Clustered shading fixes this by slicing depth into 3D froxels.",
+  "practice": [
+   {
+    "question": "Why do tiled and clustered point-light shaders multiply inverse-square falloff by a smooth window that hits exact zero at the light radius?",
+    "answers": [
+     "Otherwise clipped lights pop abruptly at tile or cluster boundaries where 1/d^2 is still non-zero",
+     "Pure inverse-square falloff cannot be computed in floating point",
+     "Windowing removes the need to store a light radius in the culling pass"
+    ],
+    "why": "1/d^2 never reaches zero. Without a smooth falloff window that reaches 0 at the culling sphere radius, hard circular or tile-shaped seams appear."
+   }
+  ]
  },
  "global-illumination": {
   "question": "What causes a red wall to tint a nearby white surface?",
@@ -1044,13 +1077,24 @@
   "why": "Screen-space methods trace through available camera buffers. An object outside the view leaves no samples there for the reflection to find."
  },
  "ray-tracing": {
-  "question": "How does a BVH reduce ray intersection work?",
+  "question": "During BVH traversal for a closest-hit ray, why should you push the farther child onto the stack and descend into the nearer child first?",
   "answers": [
-   "Reject whole groups using bounding volumes",
-   "Sort triangles by material name",
-   "Test every primitive before checking its bounds"
+   "A closer triangle hit shrinks tMax immediately, letting the ray prune the farther child box without entering it",
+   "BVH bounding boxes are only valid when intersected from near to far",
+   "Visiting the farther child first causes floating-point precision loss in the slab test"
   ],
-  "why": "When a ray misses a bounding volume, all the primitives beneath it can be skipped. A hierarchy applies this rejection repeatedly."
+  "why": "Ordered front-to-back traversal finds a tight tMax early. When the far child is later popped from the stack, if its entry distance exceeds tMax it is discarded in one comparison.",
+  "practice": [
+   {
+    "question": "Why does a Surface Area Heuristic (SAH) BVH builder outperform equal-count midpoint splitting on scenes with huge floors and tiny dense props?",
+    "answers": [
+     "The probability a random ray hits a child box scales with its surface area, so SAH avoids giant overlapping boxes",
+     "SAH guarantees every leaf holds the exact same number of triangles",
+     "Midpoint splits cannot enclose triangles that cross the origin"
+    ],
+    "why": "Minimizing expected traversal cost weights triangle counts by child surface area relative to the parent box, keeping tiny dense clusters tight instead of stretching bounds across the room."
+   }
+  ]
  },
  "path-tracing": {
   "question": "Why average many randomly sampled light paths?",
@@ -1793,13 +1837,24 @@
   "why": "The picture itself has no depth. Without per-pixel depth or a hand-cut mask, the live character is always drawn on top, and it cannot walk behind anything."
  },
  "compute-shaders": {
-  "question": "A compute shader must process 1,000 items with 64 threads per group. How many groups do you dispatch?",
+  "question": "A 64-thread reduction kernel dispatches ceil(1000 / 64) = 16 groups and calls workgroupBarrier(). What happens if you put if (gid.x >= 1000) return; above the barrier?",
   "answers": [
-   "16, and the shader exits early for ids of 1,000 and above",
-   "15, because 1,000 / 64 rounds to 15",
-   "1,000, one group per item"
+   "The last workgroup can hang or fail shader validation because the 24 tail threads never reach the barrier",
+   "Nothing breaks; the hardware skips barriers automatically for returned threads",
+   "Only the first 15 groups execute and group 16 is silently discarded"
   ],
-  "why": "ceil(1000 / 64) is 16 groups, which is 1,024 threads. The last 24 threads have no item, so the shader must check the index and return. Rounding down would leave the last 40 items unprocessed."
+  "why": "Every thread in a workgroup must reach a workgroupBarrier() in uniform control flow. Pad tail threads with identity values (0 for sum) instead of returning before the barrier.",
+  "practice": [
+   {
+    "question": "Why does reducing in shared memory and calling one atomicAdd per 64-thread workgroup beat calling atomicAdd from every thread?",
+    "answers": [
+     "It cuts global atomic contention on one address by 64x using fast on-chip workgroup memory first",
+     "Atomic operations are forbidden inside compute shaders with more than 64 threads",
+     "Shared memory automatically orders workgroups from index 0 to N"
+    ],
+    "why": "If every thread atomically updates one global counter, thousands of lanes serialize on a single cache line. Reducing locally in shared memory emits one global atomic per group."
+   }
+  ]
  },
  "gpu-driven-rendering": {
   "question": "Why does two-phase occlusion culling have a second phase?",

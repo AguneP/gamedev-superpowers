@@ -27,10 +27,9 @@ const targets = [
 <section class="container section" id="install">
   <div class="layout">
     <div class="copy">
-      <h2>Put it in your agent</h2>
+      <h2>Optional: give the same lessons to your coding agent</h2>
       <p class="lead">
-        The plugin adds {totals.chapters} skills, one per area, and a translator. Say "it feels bad" or "it lags" and the
-        translator helps your agent find the likely cause and open the matching lesson. It keeps its own way of working.
+        Prefer to pair with Claude Code, Codex, Cursor, or Gemini CLI? The open-source plugin packages all {totals.chapters} areas and the symptom translator as skills—so your agent checks the same engineering trade-offs, costs, and verification steps you read here.
       </p>
       <div class="commands">
         <Tabs id="install" label="Choose your agent" tabs={targets.map(({ name }) => name)} />

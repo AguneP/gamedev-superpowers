@@ -4,15 +4,23 @@ const STEP = 1 / 60;
 const MAX_FRAME = 0.1;
 const MIN_SCALE = 0.5;
 const TIMER_SLACK = 2;
+const POSTER_WARMUP_SECONDS = 1.0;
+const POSTER_BUDGET_MS = 28;
 
 export function mountLessonDemo(canvas: HTMLCanvasElement) {
-  let play: ((visible: boolean) => void) | undefined;
+  const posterOnly = canvas.dataset.poster === 'true';
+  const trigger = canvas.closest<HTMLElement>('a, li') ?? canvas;
+  let play: ((shouldPlay: boolean) => void) | undefined;
   let visible = false;
+  let hovered = false;
   let started = false;
+
+  const shouldAnimate = () => visible && (!posterOnly || hovered);
 
   const start = async () => {
     const engine = await loadEngine(...canvas.dataset.scripts!.split(' '));
     const definition = engine.defs[canvas.dataset.demo!];
+    if (!definition) return;
     const context = canvas.getContext('2d')!;
     const width = engine.U.W;
     const height = definition.h ?? 300;
@@ -36,6 +44,14 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       definition.draw(context, state, params, width, height, input);
     };
 
+    // Draw one crisp poster frame immediately (capped so a grid of cards never janks)
+    const t0 = performance.now();
+    engine._mouse = mouse;
+    for (let elapsed = 0; elapsed < POSTER_WARMUP_SECONDS && performance.now() - t0 < POSTER_BUDGET_MS; elapsed += STEP) {
+      definition.update(state, STEP, params, input);
+    }
+    definition.draw(context, state, params, width, height, input);
+
     const interval = canvas.dataset.rate ? 1000 / Number(canvas.dataset.rate) : 0;
 
     const tick = (now: number) => {
@@ -45,23 +61,38 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       previous = now;
     };
 
-    play = (shouldPlay) => {
+    play = (active) => {
       cancelAnimationFrame(frame);
-      if (!shouldPlay) return;
+      if (!active) return;
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     };
-    play(visible);
+    play(shouldAnimate());
   };
+
+  if (posterOnly) {
+    const enter = () => {
+      hovered = true;
+      play?.(shouldAnimate());
+    };
+    const leave = () => {
+      hovered = false;
+      play?.(false);
+    };
+    trigger.addEventListener('pointerenter', enter);
+    trigger.addEventListener('pointerleave', leave);
+    trigger.addEventListener('focusin', enter);
+    trigger.addEventListener('focusout', leave);
+  }
 
   new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
-      play?.(visible);
+      play?.(shouldAnimate());
       if (!visible || started) return;
       started = true;
       start().catch(console.error);
     },
-    { rootMargin: '200px' },
+    { rootMargin: '160px' },
   ).observe(canvas);
 }

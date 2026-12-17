@@ -1,7 +1,7 @@
 ---
 import ListFilter from '../../components/ListFilter.astro';
 import Base from '../../layouts/Base.astro';
-import { chapterIds, chapterSummary, chapterTitle, lessons, totals } from '../../lib/handbook';
+import { chapterIds, chapterSummary, chapterTitle, isDeepDive, lessons, totals } from '../../lib/handbook';
 import { lessonPageUrl, url } from '../../lib/site';
 
 const chapters = chapterIds
@@ -39,9 +39,12 @@ const chapters = chapterIds
             {chapter.lessons.map((lesson) => (
               <li
                 data-item
-                data-search={[lesson.name, lesson.tagline, chapter.title, ...(lesson.terms ?? [])].join(' ').toLowerCase()}
+                data-search={[lesson.name, lesson.tagline, chapter.title, isDeepDive(lesson.slug) ? 'deep dive' : '', ...(lesson.terms ?? [])].join(' ').toLowerCase()}
               >
-                <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                <span class="lesson-row">
+                  <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                  {isDeepDive(lesson.slug) && <em class="deep-pill">Deep dive</em>}
+                </span>
                 <span>{lesson.tagline}</span>
               </li>
             ))}
@@ -130,5 +133,25 @@ const chapters = chapterIds
   .chapter span {
     color: var(--color-text-muted);
     font-size: var(--text-small);
+  }
+
+  .lesson-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--text-body);
+  }
+
+  .deep-pill {
+    padding: 0 var(--space-2);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-full);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-style: normal;
   }
 </style>

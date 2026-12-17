@@ -1,7 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { agentBrief, caseSlug, casesFor, chapterTitle, findDemoScripts, firstSentences, lessonSection, lessons } from '../../lib/handbook';
-import { lessonBody } from '../../lib/markdown';
+import {
+  agentBrief,
+  caseSlug,
+  casesFor,
+  chapterTitle,
+  findDemoScripts,
+  firstSentences,
+  lessonSection,
+  lessons,
+  questions,
+  relatedLessons,
+} from '../../lib/handbook';
+import { loadDeepDive, renderMarkdown, splitIntoBullets } from '../../lib/markdown';
 import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
 import '../../styles/demo.css';
 
@@ -10,15 +21,37 @@ export function getStaticPaths() {
 }
 
 const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
-const { intro, rest } = lessonBody(lesson.slug);
+const deepDive = loadDeepDive(lesson.slug);
 const chapter = chapterTitle(lesson.category_id);
 const siblings = lessons.filter(({ category_id }) => category_id === lesson.category_id);
 const position = siblings.indexOf(lesson);
 const previous = siblings[position - 1];
 const next = siblings[position + 1];
 const studies = casesFor(lesson.slug);
+const related = relatedLessons(lesson);
 const demo = findDemoScripts(lesson.slug);
 const brief = agentBrief(lesson);
+const quiz = questions[lesson.slug];
+
+const implementationRaw = lessonSection(lesson, 'Implementation example');
+const implementationHtml = implementationRaw ? renderMarkdown(implementationRaw).html : '';
+const whenToUse = lessonSection(lesson, 'When to use it');
+const whyToday = lessonSection(lesson, 'Why it matters today');
+const mistakesRaw = lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths');
+const mistakes = mistakesRaw ? splitIntoBullets(mistakesRaw) : [];
+
+const knownSections = new Set([
+  'When to use it',
+  'Implementation example',
+  'Common mistakes',
+  'Common myths',
+  'Why it matters today',
+  'Timeline',
+]);
+const extraSections = lesson.sections
+  .filter(([title]) => !knownSections.has(title))
+  .map(([title, body]) => ({ title, html: renderMarkdown(body).html }));
+
 const timeline = lessonSection(lesson, 'Timeline')
   .split('\n')
   .filter(Boolean)
@@ -26,10 +59,28 @@ const timeline = lessonSection(lesson, 'Timeline')
     const [year, ...rest] = line.split('|');
     return { year, text: rest.join('|') };
   });
+
+const primarySource = lesson.refs.find((ref) => ref.first) ?? lesson.refs[0];
+const otherSources = lesson.refs.filter((ref) => ref !== primarySource);
+
+const engineEntries = [
+  { id: 'unity', label: 'Unity', note: lesson.engines.unity },
+  { id: 'unreal', label: 'Unreal', note: lesson.engines.unreal },
+  { id: 'godot', label: 'Godot', note: lesson.engines.godot },
+].filter(({ note }) => Boolean(note));
+
 const { brain } = lesson;
-const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + '.';
+const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + (lesson.tagline.endsWith('.') ? '' : '.');
 const description = firstSentences(lesson.text, 2);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+// Deterministic initial shuffle order for static HTML (re-shuffled client-side if desired)
+const quizChoices = quiz
+  ? quiz.answers
+      .map((text, index) => ({ text, correct: index === 0 }))
+      .sort((a, b) => a.text.localeCompare(b.text))
+  : [];
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
@@ -53,31 +104,218 @@ const schema = {
       <a href={url('lessons/')}>Lessons</a>
       <span aria-hidden="true">/</span>
       <a href={url(`lessons/#${lesson.category_id}`)}>{chapter}</a>
+      {deepDive && <span class="badge-deep">First-principles deep dive</span>}
     </nav>
+
     <header class="lesson-head">
       <h1>{lesson.name}</h1>
       <p class="lead">{tagline}</p>
-      {lesson.terms?.length ? <p class="also">Also called {lesson.terms.join(', ')}</p> : null}
+      {lesson.terms?.length ? <p class="also">Also called: {lesson.terms.join(', ')}</p> : null}
     </header>
+
     {demo && <div class="demo" data-slug={lesson.slug} data-scripts={demo} />}
-    <div class="brief">
-      <button type="button" class="copy" data-brief={brief} data-slug={lesson.slug}>Copy for your agent</button>
-      <span role="status">The task, engine notes, pitfalls, a check and the main source, plus any demo settings you changed.</span>
-    </div>
-    <div class="prose" set:html={intro} />
-    <div class="prose" set:html={rest} />
+
     {
-      brain && (
-        <section class="extra">
-          <h2>The science behind it</h2>
-          <p>{brain.fact}{brain.caveat ? ` ${brain.caveat}` : ''}</p>
-          <p class="note"><a href={brain.source.url}>{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}</p>
+      deepDive ? (
+        <>
+          {deepDive.headings.filter((h) => h.level === 2).length > 2 && (
+            <nav class="toc" aria-label="In this lesson">
+              <span class="toc-label">Jump to</span>
+              {deepDive.headings
+                .filter((h) => h.level === 2)
+                .map((h) => (
+                  <a href={`#${h.id}`}>{h.text}</a>
+                ))}
+            </nav>
+          )}
+          <div class="prose deep-dive" set:html={deepDive.html} />
+        </>
+      ) : (
+        <div class="prose">
+          <p class="overview">{lesson.text}</p>
+
+          {primarySource && (
+            <aside class="read-first">
+              <span class="kicker">Primary source</span>
+              <p>
+                <a href={primarySource.url}>{primarySource.title}</a>
+                {primarySource.by ? ` — ${primarySource.by}` : ''}
+                {primarySource.year ? ` (${primarySource.year})` : ''}. {primarySource.why}
+              </p>
+            </aside>
+          )}
+
+          {whyToday && (
+            <section class="block">
+              <h2>Why it matters today</h2>
+              <p>{whyToday}</p>
+            </section>
+          )}
+
+          {implementationHtml && (
+            <section class="block">
+              <h2>Implementation</h2>
+              <div class="code-host" set:html={implementationHtml} />
+            </section>
+          )}
+
+          {(whenToUse || lesson.avoid) && (
+            <section class="block">
+              <h2>When to use it — and when not to</h2>
+              <div class="fit-grid">
+                {whenToUse && (
+                  <div class="fit-card fit-yes">
+                    <h3>Use it when</h3>
+                    <p>{whenToUse}</p>
+                  </div>
+                )}
+                {lesson.avoid && (
+                  <div class="fit-card fit-no">
+                    <h3>Skip it when</h3>
+                    <p>{lesson.avoid}</p>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {mistakes.length > 0 && (
+            <section class="block">
+              <h2>Common failure modes</h2>
+              <ul class="mistakes">
+                {mistakes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {lesson.symptoms.length > 0 && (
+            <section class="block">
+              <h2>What it looks like when it’s missing or broken</h2>
+              <ul>
+                {lesson.symptoms.map((symptom) => (
+                  <li>{symptom}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {extraSections.map((section) => (
+            <section class="block">
+              <h2>{section.title}</h2>
+              <div class="prose-inner" set:html={section.html} />
+            </section>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      lesson.family && (
+        <section class="block">
+          <h2>Trade-offs across variants</h2>
+          <p class="note">{lesson.family.intro}</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Approach</th>
+                  <th>When</th>
+                  <th>Core idea</th>
+                  <th>Cost</th>
+                  <th>Watch out</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lesson.family.rows.map((row) => (
+                  <tr>
+                    <td>
+                      <strong>{row.name}</strong>
+                    </td>
+                    <td>{row.when}</td>
+                    <td>{row.idea}</td>
+                    <td>{row.cost}</td>
+                    <td>{row.bad}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )
     }
+
+    {
+      engineEntries.length > 0 && (
+        <section class="block engines" data-engine-tabs>
+          <h2>Engine notes</h2>
+          <div class="engine-bar" role="tablist" aria-label="Engine implementation notes">
+            {engineEntries.map(({ id, label }, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`eng-tab-${id}`}
+                aria-controls={`eng-panel-${id}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                data-engine-tab={id}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {engineEntries.map(({ id, note }, index) => (
+            <div
+              class="engine-panel"
+              role="tabpanel"
+              id={`eng-panel-${id}`}
+              aria-labelledby={`eng-tab-${id}`}
+              hidden={index !== 0}
+              data-engine-panel={id}
+            >
+              <p>{note}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      lesson.verify && (
+        <section class="verify-card">
+          <h2>How to verify your implementation</h2>
+          <p>{lesson.verify}</p>
+        </section>
+      )
+    }
+
+    {
+      lesson.vr && (
+        <section class="block">
+          <h2>VR notes</h2>
+          <p>{lesson.vr}</p>
+        </section>
+      )
+    }
+
+    {
+      brain && (
+        <section class="block">
+          <h2>The science behind it</h2>
+          <p>
+            {brain.fact}
+            {brain.caveat ? ` ${brain.caveat}` : ''}
+          </p>
+          <p class="note">
+            <a href={brain.source.url}>{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
+          </p>
+        </section>
+      )
+    }
+
     {
       timeline.length > 0 && (
-        <section class="extra">
+        <section class="block">
           <h2>Timeline</h2>
           <ol class="timeline">
             {timeline.map(({ year, text }) => (
@@ -90,6 +328,24 @@ const schema = {
         </section>
       )
     }
+
+    {
+      quiz && (
+        <section class="quick-check" data-lesson-quiz data-why={quiz.why}>
+          <span class="kicker">Check your understanding</span>
+          <h2>{quiz.question}</h2>
+          <div class="check-choices">
+            {quizChoices.map((choice) => (
+              <button type="button" class="check-option" data-correct={choice.correct ? 'true' : 'false'}>
+                {choice.text}
+              </button>
+            ))}
+          </div>
+          <p class="check-feedback" role="status" hidden />
+        </section>
+      )
+    }
+
     {
       studies.length > 0 && (
         <section class="studies">
@@ -106,9 +362,71 @@ const schema = {
         </section>
       )
     }
+
+    {
+      lesson.refs.length > 0 && (
+        <section class="sources-block">
+          <h2>Primary sources</h2>
+          <ul>
+            {[primarySource, ...otherSources].filter(Boolean).map((ref) => (
+              <li>
+                <a href={ref.url}>{ref.title}</a>
+                <span class="note">
+                  {' '}
+                  ({[ref.by, ref.year, ref.where].filter(Boolean).join(', ')})
+                </span>
+                {ref.why && <p class="note">{ref.why}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section class="related-block">
+          <h2>Related techniques</h2>
+          <ul class="related-grid">
+            {related.map((item) => (
+              <li>
+                <a href={lessonPageUrl(item.slug)}>
+                  <strong>{item.name}</strong>
+                  <span>{item.tagline}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <details class="agent-drawer">
+      <summary>Using a coding agent? Copy the spec &amp; demo parameters</summary>
+      <div class="agent-body">
+        <p class="note">
+          Copies the implementation spec, engine notes, pitfalls, verification check, primary source, and any demo sliders you tuned above.
+        </p>
+        <div class="brief">
+          <button type="button" class="copy" data-brief={brief} data-slug={lesson.slug}>Copy spec for agent</button>
+          <span role="status" />
+        </div>
+      </div>
+    </details>
+
     <nav class="pager" aria-label="More lessons">
-      {previous && <a href={lessonPageUrl(previous.slug)}><span>Previous</span>{previous.name}</a>}
-      {next && <a class="next" href={lessonPageUrl(next.slug)}><span>Next</span>{next.name}</a>}
+      {previous && (
+        <a href={lessonPageUrl(previous.slug)}>
+          <span>Previous</span>
+          {previous.name}
+        </a>
+      )}
+      {next && (
+        <a class="next" href={lessonPageUrl(next.slug)}>
+          <span>Next</span>
+          {next.name}
+        </a>
+      )}
     </nav>
   </article>
 </Base>
@@ -118,10 +436,11 @@ const schema = {
 
   document.querySelectorAll<HTMLElement>('.demo[data-slug]').forEach((host) => mountDemo(host).catch(console.error));
 
-  const FEEDBACK_DURATION = 1600;
+  const FEEDBACK_DURATION = 1800;
+
+  // Copy spec for coding agent
   document.querySelectorAll<HTMLButtonElement>('[data-brief]').forEach((button) => {
     const status = button.nextElementSibling as HTMLElement;
-    const hint = status.textContent;
     let timer = 0;
     button.addEventListener('click', async () => {
       const tuned = window.Demo?.tunedText?.(button.dataset.slug!);
@@ -129,14 +448,62 @@ const schema = {
       try {
         await navigator.clipboard.writeText([button.dataset.brief, tuned].filter(Boolean).join('\n'));
         button.textContent = 'Copied';
-        status.textContent = tuned ? 'Copied, with your demo settings. Paste it into your agent.' : 'Copied. Paste it into your agent.';
+        status.textContent = tuned ? 'Copied with your tuned demo settings.' : 'Copied to clipboard.';
       } catch {
         button.textContent = 'Copy failed';
       }
       timer = window.setTimeout(() => {
-        button.textContent = 'Copy for your agent';
-        status.textContent = hint;
+        button.textContent = 'Copy spec for agent';
+        status.textContent = '';
       }, FEEDBACK_DURATION * 2);
+    });
+  });
+
+  // Copy code blocks
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const code = button.closest('.code-block')?.querySelector('pre')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'Copied';
+        window.setTimeout(() => (button.textContent = 'Copy'), FEEDBACK_DURATION);
+      } catch {
+        button.textContent = 'Failed';
+      }
+    });
+  });
+
+  // Engine tabs
+  document.querySelectorAll<HTMLElement>('[data-engine-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-engine-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-engine-panel]')];
+    const select = (id: string) => {
+      tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.engineTab === id)));
+      panels.forEach((panel) => (panel.hidden = panel.dataset.enginePanel !== id));
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => select(tab.dataset.engineTab!)));
+  });
+
+  // Interactive quick check
+  document.querySelectorAll<HTMLElement>('[data-lesson-quiz]').forEach((box) => {
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('.check-option')];
+    const feedback = box.querySelector<HTMLElement>('.check-feedback')!;
+    const why = box.dataset.why ?? '';
+    let locked = false;
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (locked) return;
+        locked = true;
+        const ok = button.dataset.correct === 'true';
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          if (btn.dataset.correct === 'true') btn.dataset.state = 'right';
+          else if (btn === button) btn.dataset.state = 'wrong';
+        });
+        feedback.hidden = false;
+        feedback.dataset.state = ok ? 'right' : 'wrong';
+        feedback.textContent = `${ok ? 'Correct. ' : 'Not quite. '}${why}`;
+      });
     });
   });
 </script>
@@ -144,17 +511,29 @@ const schema = {
 <style>
   .lesson {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
     max-width: var(--size-lesson);
     padding-top: var(--space-7);
   }
 
   .crumbs {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-small);
+  }
+
+  .badge-deep {
+    margin-left: auto;
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-full);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: var(--text-tiny);
   }
 
   .lesson-head {
@@ -168,13 +547,493 @@ const schema = {
     letter-spacing: var(--tracking-heading);
   }
 
+  .also,
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .kicker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-heading);
+    text-transform: uppercase;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .toc-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .toc a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--color-accent);
+  }
+
+  .prose,
+  .prose-inner,
+  .block {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .overview {
+    font-size: var(--text-lead);
+    line-height: var(--leading-body);
+  }
+
+  .block h2,
+  .prose :global(h2),
+  .studies h2,
+  .sources-block h2,
+  .related-block h2,
+  .verify-card h2 {
+    margin-top: var(--space-3);
+    font-size: var(--text-title);
+  }
+
+  .prose :global(h3) {
+    margin-top: var(--space-2);
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol),
+  .block ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+  }
+
+  .prose :global(ul),
+  .block ul {
+    list-style: disc;
+  }
+
+  .prose :global(ol) {
+    list-style: decimal;
+  }
+
+  .prose :global(code) {
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  .prose :global(blockquote) {
+    padding-left: var(--space-4);
+    border-left: var(--size-accent-bar) solid var(--color-accent);
+    color: var(--color-text-muted);
+  }
+
+  .prose :global(.callout) {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-info-line);
+    border-radius: var(--radius-control);
+    background: var(--color-info-soft);
+  }
+
+  .prose :global(.callout-warning) {
+    border-color: var(--color-negative-line);
+    background: var(--color-negative-soft);
+  }
+
+  .prose :global(.callout-tip) {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+  }
+
+  .prose :global(.callout-title) {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+  }
+
+  /* Code blocks */
+  .lesson :global(.code-block) {
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-code-bg);
+  }
+
+  .lesson :global(.code-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .lesson :global(.code-copy) {
+    padding: var(--space-1) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .lesson :global(.code-copy:hover) {
+    border-color: var(--color-accent);
+  }
+
+  .lesson :global(.code-block pre) {
+    overflow-x: auto;
+    max-height: var(--size-code-max);
+    padding: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    line-height: var(--leading-code);
+    tab-size: 2;
+  }
+
+  .lesson :global(.tok-kw) {
+    color: var(--color-code-kw);
+  }
+
+  .lesson :global(.tok-fn) {
+    color: var(--color-code-fn);
+  }
+
+  .lesson :global(.tok-str) {
+    color: var(--color-code-str);
+  }
+
+  .lesson :global(.tok-num) {
+    color: var(--color-code-num);
+  }
+
+  .lesson :global(.tok-cmt) {
+    color: var(--color-code-cmt);
+  }
+
+  .lesson :global(.tok-type) {
+    color: var(--color-code-type);
+  }
+
+  /* Tables */
+  .lesson :global(.table-wrap) {
+    overflow-x: auto;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+  }
+
+  .lesson :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+  }
+
+  .lesson :global(th),
+  .lesson :global(td) {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .lesson :global(th) {
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-medium);
+  }
+
+  .lesson :global(tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .read-first {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-left: var(--size-accent-bar) solid var(--color-accent);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--size-search), 1fr));
+    gap: var(--space-4);
+  }
+
+  .fit-card {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .fit-card h3 {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    text-transform: uppercase;
+  }
+
+  .fit-yes {
+    border-top: var(--size-indicator) solid var(--color-positive);
+  }
+
+  .fit-yes h3 {
+    color: var(--color-positive);
+  }
+
+  .fit-no {
+    border-top: var(--size-indicator) solid var(--color-negative);
+  }
+
+  .fit-no h3 {
+    color: var(--color-negative);
+  }
+
+  /* Engine tabs */
+  .engine-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .engine-bar button {
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .engine-bar button[aria-selected='true'] {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: var(--weight-medium);
+  }
+
+  .engine-panel {
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .verify-card {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-positive-line);
+    border-radius: var(--radius-control);
+    background: var(--color-positive-soft);
+  }
+
+  .verify-card h2 {
+    margin-top: 0;
+  }
+
+  /* Quick check */
+  .quick-check {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .quick-check h2 {
+    margin-top: 0;
+    font-size: var(--text-lead);
+  }
+
+  .check-choices {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .check-option {
+    width: 100%;
+    min-height: var(--size-control);
+    padding: var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    text-align: left;
+    font-size: var(--text-small);
+    transition: border-color var(--duration-fast);
+  }
+
+  .check-option:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+
+  .check-option[data-state='right'] {
+    border-color: var(--color-positive);
+    background: var(--color-positive-soft);
+  }
+
+  .check-option[data-state='wrong'] {
+    border-color: var(--color-negative);
+    background: var(--color-negative-soft);
+  }
+
+  .check-feedback {
+    padding-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .check-feedback[data-state='right'] {
+    color: var(--color-positive);
+  }
+
+  .timeline {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: var(--timeline-year) 1fr;
+    gap: var(--space-3);
+  }
+
+  .timeline b {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-weight: var(--weight-regular);
+  }
+
+  .studies,
+  .sources-block,
+  .related-block {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .studies ul,
+  .sources-block ul {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .studies li,
+  .sources-block li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .studies span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-menu), 1fr));
+    gap: var(--space-3);
+  }
+
+  .related-grid a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+
+  .related-grid a:hover {
+    border-color: var(--color-accent);
+  }
+
+  .related-grid strong {
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .related-grid span {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  /* Agent companion drawer (secondary, below the human lesson) */
+  .agent-drawer {
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .agent-drawer summary {
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .agent-drawer summary:hover {
+    color: var(--color-text);
+  }
+
+  .agent-body {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
   .brief {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
     align-items: center;
+    gap: var(--space-3);
     color: var(--color-text-muted);
-    font-size: var(--text-small);
   }
 
   .copy {
@@ -191,89 +1050,10 @@ const schema = {
     border-color: var(--color-control-line);
   }
 
-  .brief span {
-    flex: 1;
-    min-width: var(--brief-hint-min);
-  }
-
-  .extra {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .extra h2 {
-    margin-top: var(--space-4);
-    font-size: var(--text-title);
-  }
-
-  .note {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .timeline {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .timeline li {
-    display: grid;
-    grid-template-columns: var(--timeline-year) 1fr;
-    gap: var(--space-3);
-  }
-
-  .timeline b {
-    font-family: var(--font-mono);
-    font-weight: var(--weight-regular);
-    color: var(--color-text-muted);
-  }
-
-  .prose {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .prose:empty {
-    display: none;
-  }
-
-  .prose :global(h2),
-  .studies h2 {
-    margin-top: var(--space-4);
-    font-size: var(--text-title);
-  }
-
-  .prose :global(ul) {
-    display: grid;
-    gap: var(--space-2);
-    padding-left: var(--space-5);
-    list-style: disc;
-  }
-
-  .studies {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .studies ul {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .studies li {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .studies span {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
   .pager {
     display: flex;
-    gap: var(--space-4);
     justify-content: space-between;
+    gap: var(--space-4);
     padding-top: var(--space-5);
     border-top: var(--size-hairline) solid var(--color-line);
   }
@@ -295,11 +1075,6 @@ const schema = {
   }
 
   .pager span {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .also {
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
