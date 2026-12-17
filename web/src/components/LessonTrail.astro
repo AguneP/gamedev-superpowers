@@ -1,5 +1,5 @@
 ---
-import { firstSentences, getCase, getDemoModule, getLesson } from '../lib/handbook';
+import { firstSentences, getCase, getDemoScripts, getLesson } from '../lib/handbook';
 import { lessonUrl } from '../lib/site';
 import Button from './Button.astro';
 import Tabs from './Tabs.astro';
@@ -10,7 +10,7 @@ const trail = [
   { slug: 'client-prediction', study: "'Overwatch' Gameplay Architecture and Netcode" },
   { slug: 'emergent-play-systems', study: 'Exploring the Tech and Design of Noita' },
   { slug: 'sound-occlusion', study: 'Aural Immersion: Audio Technology in The Last of Us' },
-].map(({ slug, study }) => ({ module: getDemoModule(slug), lesson: getLesson(slug), study: getCase(study) }));
+].map(({ slug, study }) => ({ scripts: getDemoScripts(slug), lesson: getLesson(slug), study: getCase(study) }));
 
 const byline = (...parts: (string | number | undefined)[]) => parts.filter(Boolean).join(', ');
 ---
@@ -26,7 +26,7 @@ const byline = (...parts: (string | number | undefined)[]) => parts.filter(Boole
 
   <Tabs id="trail" label="Example lessons" tabs={trail.map(({ lesson }) => lesson.name)} autoplay />
   <div class="panels">
-    {trail.map(({ lesson, module, study }, index) => {
+    {trail.map(({ lesson, scripts, study }, index) => {
       const source = lesson.refs[0];
       return (
         <div role="tabpanel" id={`trail-panel-${index}`} aria-labelledby={`trail-tab-${index}`} data-active={index === 0 || undefined}>
@@ -69,7 +69,7 @@ const byline = (...parts: (string | number | undefined)[]) => parts.filter(Boole
             </div>
           </dl>
           <figure>
-            <canvas data-demo={lesson.slug} data-module={module} data-rate="30" width="640" height="380" aria-hidden="true"></canvas>
+            <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="30" width="640" height="380" aria-hidden="true"></canvas>
             <figcaption>
               <p>In the lesson you can take the controls and change the numbers.</p>
               <Button href={lessonUrl(lesson.slug)} variant="secondary">Open the lesson</Button>

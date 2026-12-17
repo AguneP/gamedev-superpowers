@@ -1,7 +1,7 @@
 ---
 import Button from '../../components/Button.astro';
 import Base from '../../layouts/Base.astro';
-import { caseSlug, casesFor, chapterTitle, findDemoModule, firstSentences, lessons } from '../../lib/handbook';
+import { caseSlug, casesFor, chapterTitle, findDemoScripts, firstSentences, lessons } from '../../lib/handbook';
 import { lessonBody } from '../../lib/markdown';
 import { casePageUrl, lessonPageUrl, lessonUrl, url } from '../../lib/site';
 
@@ -17,7 +17,7 @@ const position = siblings.indexOf(lesson);
 const previous = siblings[position - 1];
 const next = siblings[position + 1];
 const studies = casesFor(lesson.slug);
-const demo = findDemoModule(lesson.slug);
+const demo = findDemoScripts(lesson.slug);
 const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + '.';
 const description = firstSentences(lesson.text, 2);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -53,7 +53,7 @@ const schema = {
     {
       demo ? (
         <figure class="demo">
-          <canvas data-demo={lesson.slug} data-module={demo} data-rate="30" width="640" height="380" aria-hidden="true" />
+          <canvas data-demo={lesson.slug} data-scripts={demo} data-rate="30" width="640" height="380" aria-hidden="true" />
           <figcaption>
             <span>A preview of the interactive demo.</span>
             <Button href={lessonUrl(lesson.slug)} size="small">Play with the demo</Button>

@@ -11,7 +11,7 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
   let started = false;
 
   const start = async () => {
-    const engine = await loadEngine(canvas.dataset.module!);
+    const engine = await loadEngine(...canvas.dataset.scripts!.split(' '));
     const definition = engine.defs[canvas.dataset.demo!];
     const context = canvas.getContext('2d')!;
     const width = engine.U.W;

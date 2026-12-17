@@ -52,24 +52,25 @@ declare global {
 
 const loaded = new Map<string, Promise<void>>();
 
-function loadScript(name: string) {
-  if (!loaded.has(name)) {
+function loadScript(path: string) {
+  if (!loaded.has(path)) {
     loaded.set(
-      name,
+      path,
       new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = url(`handbook/demos/${name}.js`);
+        script.src = url(`handbook/${path}.js`);
         script.onload = () => resolve();
         script.onerror = () => reject(new Error(`Could not load ${script.src}`));
         document.head.append(script);
       }),
     );
   }
-  return loaded.get(name)!;
+  return loaded.get(path)!;
 }
 
-export async function loadEngine(...modules: string[]) {
-  for (const name of ['core', 'world', ...modules]) await loadScript(name);
+// Scripts are paths under handbook/ without .js, in load order, e.g. demos/vr.
+export async function loadEngine(...scripts: string[]) {
+  for (const path of ['demos/core', 'demos/world', ...scripts]) await loadScript(path);
   return window.Demo!;
 }
 

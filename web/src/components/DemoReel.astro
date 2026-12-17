@@ -1,5 +1,5 @@
 ---
-import { getDemoModule, getLesson, totals } from '../lib/handbook';
+import { getDemoScripts, getLesson, totals } from '../lib/handbook';
 import { handbookUrl, lessonUrl } from '../lib/site';
 
 const reel = [
@@ -15,7 +15,7 @@ const reel = [
   'pathfinding',
   'gameplay-ability-system',
   'raycasting',
-].map((slug) => ({ slug, name: getLesson(slug).name, module: getDemoModule(slug) }));
+].map((slug) => ({ slug, name: getLesson(slug).name, scripts: getDemoScripts(slug) }));
 ---
 
 <section class="section" aria-labelledby="reel-title">
@@ -24,10 +24,10 @@ const reel = [
     <p class="lead">These are live simulations, and each one has controls. <a href={handbookUrl('demos')}>See all {totals.lessons} demos</a></p>
   </div>
   <ul class="reel" style={`--count: ${reel.length}`}>
-    {reel.map(({ slug, name, module }, index) => (
+    {reel.map(({ slug, name, scripts }, index) => (
       <li style={`--index: ${index}`} data-keep-motion>
         <a href={lessonUrl(slug)}>
-          <canvas data-demo={slug} data-module={module} data-rate="20" width="640" height="380" aria-hidden="true"></canvas>
+          <canvas data-demo={slug} data-scripts={scripts} data-rate="20" width="640" height="380" aria-hidden="true"></canvas>
           <span>{name}</span>
         </a>
       </li>

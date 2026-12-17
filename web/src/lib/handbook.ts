@@ -134,20 +134,42 @@ export function firstSentences(text: string, count: number): string {
 }
 
 const demoDirectory = resolve('public/handbook/demos');
-const demoModules = new Map(
-  readdirSync(demoDirectory).flatMap((file) =>
-    [...readFileSync(resolve(demoDirectory, file), 'utf8').matchAll(/define\('([a-z0-9-]+)'/g)].map(
-      ([, slug]) => [slug, parse(file).name] as const,
-    ),
-  ),
+
+// Pages outside the handbook load only the scripts a demo needs, not the whole handbook,
+// so each demo carries its own list: paths under handbook/ without .js, in load order.
+// core.js and world.js always load first. A demo file needs another file when it uses
+// one of the shared pieces below, or when it names the file in a header line such as
+// "// needs: light" (for example to reuse a demo that file defines).
+const sharedPieces: [RegExp, string[]][] = [
+  [/\b(GL|Diorama)\b/, ['vendor/three.min', 'demos/gl', 'demos/diorama']],
+  [/\bFX\b/, ['demos/post']],
+];
+const demoSources = new Map(
+  readdirSync(demoDirectory).map((file) => [parse(file).name, readFileSync(resolve(demoDirectory, file), 'utf8')]),
 );
 
-export const findDemoModule = (slug: string) => demoModules.get(slug);
+function scriptsFor(name: string): string[] {
+  const source = demoSources.get(name);
+  if (source === undefined) throw new Error(`Unknown demo file: ${name}.js`);
+  const shared = sharedPieces.flatMap(([pattern, paths]) => (pattern.test(source) ? paths : []));
+  const named = source.match(/^\/\/ needs: (.+)$/m)?.[1].split(/[\s,]+/).filter(Boolean) ?? [];
+  // A file that is itself a shared piece keeps its place in the shared order.
+  return [...new Set([...shared, ...named.flatMap(scriptsFor), `demos/${name}`])];
+}
 
-export function getDemoModule(slug: string): string {
-  const name = demoModules.get(slug);
-  if (!name) throw new Error(`No demo for lesson: ${slug}`);
-  return name;
+const demoScripts = new Map(
+  [...demoSources].flatMap(([name, source]) => {
+    const scripts = scriptsFor(name).join(' ');
+    return [...source.matchAll(/define\('([a-z0-9-]+)'/g)].map(([, slug]) => [slug, scripts] as const);
+  }),
+);
+
+export const findDemoScripts = (slug: string) => demoScripts.get(slug);
+
+export function getDemoScripts(slug: string): string {
+  const scripts = demoScripts.get(slug);
+  if (!scripts) throw new Error(`No demo for lesson: ${slug}`);
+  return scripts;
 }
 
 const stageOf = (chapter: string) => data.stages.findIndex(({ ids }) => ids.includes(chapter)) + 1;

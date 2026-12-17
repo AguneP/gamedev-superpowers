@@ -1,4 +1,5 @@
 // Rendered experiments: the path tracer, with the light.js version as its analysis view, and the denoiser.
+// needs: light
 (() => {
   const {GL, U, defs} = Demo;
   const {C} = U;
