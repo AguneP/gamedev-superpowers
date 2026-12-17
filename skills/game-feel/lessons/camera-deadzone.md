@@ -4,6 +4,8 @@ Also called: dead zone, soft zone, Cinemachine, Framing Transposer, Position Com
 
 A camera locked to the player copies every small step and hop, and the whole world jitters with it. A dead zone is an invisible box around the center of the view. Inside it the player moves and the camera rests. Push against a side of the box and the view follows by the same amount. In the demo both players fidget in place, and only the top view shakes with them.
 
+**Read first** [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) by Itay Keren. Taxonomy of 2D camera techniques (camera window, position snapping, platform snapping, lerp smoothing, look-ahead) with GIFs from dozens of games. The written version of the GDC 2015 talk.
+
 ## When to use it
 
 Use it in side-scrollers and top-down games where the player makes many small moves. Skip it when the player needs to see as far as possible in the direction they face, as in a fast runner; there, push the view ahead of the player instead.
@@ -41,10 +43,10 @@ The head drives the camera in VR, so a deadzone does not apply to it. It is stil
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) (Itay Keren, 2015). Taxonomy of 2D camera techniques (camera window, position snapping, platform snapping, lerp smoothing, look-ahead) with GIFs from dozens of games. The written version of the GDC 2015 talk.
 - [Math for Game Programmers: Juicing Your Cameras With Math](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing) (Squirrel Eiserloh, 2016). Smoothing, framing and multi-target cameras that build on a deadzone.
 - [Real-Time Cameras](https://www.sciencedirect.com/book/9780123116345/real-time-cameras) (Mark Haigh-Hutchinson, 2009). The only full book on game cameras (3D and 2D): dead zones, damping, collision, look-at.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/camera-deadzone
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

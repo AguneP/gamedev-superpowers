@@ -4,6 +4,8 @@ Also called: parallax scrolling, Parallax2D, ParallaxBackground, background laye
 
 As a camera travels right, nearby objects slide left quickly while distant mountains barely move. Multiply camera travel by a separate factor for each layer. A factor of zero pins a layer to the screen and one follows the world.
 
+**Read first** [2D parallax](https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html) by Godot contributors. Connect relative motion with seamless repetition.
+
 ## When to use it
 
 Use for side-scrolling backgrounds with distinct depth planes.
@@ -41,10 +43,10 @@ For nearby scenery use real depth so both eyes and head movement agree.
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [2D parallax](https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html) (Godot contributors, Scroll scale and repeat size). Connect relative motion with seamless repetition.
 - [Motion Parallax as an Independent Cue for Depth Perception](https://doi.org/10.1068/p080125) (Brian Rogers, Maureen Graham, 1979, Experiments 1 & 2). Classic vision study proving relative layer velocity alone generates a strong perception of 3D depth.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Atmospheric Perspective). Shows how combining slower motion with reduced contrast and cooler haze separates far parallax planes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/parallax-layers
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: sRGB, linear color space, gamma correction, linear workflow, gamma 
 
 Image files and screens store color in sRGB, which spends more of its values on dark tones because eyes are more sensitive there. A stored value of 128 is not half the light of 255, it is about a fifth. If lighting, blending and gradients are computed on those stored values, two lights add up too dark at the middle and too bright where they overlap, and blending and mipmaps darken edges. A linear workflow converts color textures from sRGB to linear when they are read, does all lighting in linear values, and converts back to sRGB only for the display. Data textures such as normal, roughness and masks are already linear and must not be converted.
 
+**Read first** [Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/) by John Hable. The clearest explanation of why lighting must happen in linear space, with side-by-side images.
+
 ## When to use it
 
 Always for 3D rendering. Gamma-space workflows only survive on very old hardware or in purely 2D games that never light anything.
@@ -44,13 +46,9 @@ Same rules; on Quest make sure the eye buffers use an sRGB format so the composi
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/) (John Hable, 2010). The clearest explanation of why lighting must happen in linear space, with side-by-side images.
 - [The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear) (Larry Gritz, Eugene d'Eon, 2007). Where gamma errors creep into a renderer (textures, lighting, mipmaps, blending) and how to fix each.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §5.2 Color Science; §5.3 Gamma Correction). What sRGB encoding is and where to convert so lighting math stays linear.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gamma-linear
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

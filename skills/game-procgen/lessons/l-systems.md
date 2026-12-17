@@ -4,6 +4,8 @@ Also called: Lindenmayer systems, L-system trees, turtle graphics, procedural tr
 
 An L-system grows a shape by rewriting text. You start with a short string called the axiom and a few rules that replace one letter with several. Apply all the rules at once, then again, and again. After five or six rounds the string is long. Then a turtle reads it from left to right: F means move forward and draw, + and - turn, [ saves the position and ] jumps back to it. The brackets are what make branches. Aristid Lindenmayer invented the rewriting in 1968 to describe how algae cells divide, and Przemyslaw Prusinkiewicz added the turtle in the 1980s. The rule F becomes F[+F]F[-F]F gives a bushy shrub, and every round multiplies the segment count by 5. That growth is the trade-off, so keep iterations to 4 to 7. Pure L-systems look rigid and mathematical. To make plants look natural, pick between several rules at random (a stochastic L-system), jitter the angle by 5 to 15 degrees, and make branches thinner and shorter toward the tips. When branches must avoid each other or reach for light, use a relative called space colonization, which grows branches toward scattered target points.
 
+**Read first** [The Algorithmic Beauty of Plants](https://link.springer.com/book/10.1007/978-1-4613-8476-2) by Przemyslaw Prusinkiewicz, Aristid Lindenmayer. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
+
 ## When to use it
 
 Use it for trees, bushes, ferns, roots, coral, lightning, river networks and fractal ornaments: anything built from branching copies of itself. Do not use it when art direction matters plant by plant, because rules are hard to steer toward a particular silhouette. For hero trees use a tool such as SpeedTree or hand-made models, and keep L-systems for fillers and variety. If branches must fill a given volume, wrap around obstacles or reach for a light, use space colonization instead of fighting the rewriting rules. For mass vegetation, scatter finished meshes, since growing every plant at load time costs too much.
@@ -53,12 +55,10 @@ A tree you walk up to is seen close and in stereo, so tubes need real thickness 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
-- [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf) (Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990). The book on L-systems, free from the authors. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
+- [The Algorithmic Beauty of Plants](https://link.springer.com/book/10.1007/978-1-4613-8476-2) (Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990). Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
 - [Mathematical models for cellular interactions in development I. Filaments with one-sided inputs](https://doi.org/10.1016/0022-5193(68)90079-9) (Aristid Lindenmayer, 1968). The original paper that introduced the rewriting system, for filaments of cells and not yet for drawing plants.
-- [Graphical applications of L-systems](https://algorithmicbotany.org/papers/graphical.gi86.pdf) (Przemyslaw Prusinkiewicz, 1986). Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.
-- [Modeling Trees with a Space Colonization Algorithm](https://algorithmicbotany.org/papers/colonization.egwnp2007.html) (Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz, 2007). The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about.
+- [Graphical applications of L-systems](https://graphicsinterface.org/proceedings/gi1986/gi1986-44/) (Przemyslaw Prusinkiewicz, 1986). Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.
+- [Modeling Trees with a Space Colonization Algorithm](https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb) (Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz, 2007). The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about.
 - [Self-organizing tree models for image synthesis](https://doi.org/10.1145/1531326.1531364) (Wojciech Palubicki et al., 2009). Trees that grow from buds competing for light and space, with controls for pruning and bending. The step beyond pure rewriting.
 - [L-System manual](https://paulbourke.net/fractals/lsys/) (Paul Bourke, 1991). A short user manual with many rule sets to copy: snowflakes, ferns, bushes and the numbers (angle, iterations) for each.
 - [The Nature of Code, 2nd ed.](https://natureofcode.com/autonomous-agents/) (Daniel Shiffman, 2024, Ch. 8 Fractals (L-systems section)). An approachable code walk-through of an L-system with a turtle, in p5.js you can run in the browser.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Procedural Content Generation in Games, Ch. 5 Grammars and L-systems with applications to vegetation and levels](https://pcgbook.com/) (Julian Togelius, Noor Shaker, Joris Dormans, 2016). A textbook chapter that puts L-systems next to other grammars, including how they were used for levels.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/l-systems
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

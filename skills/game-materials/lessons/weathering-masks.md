@@ -4,6 +4,8 @@ Also called: procedural wear, edge wear, cavity dirt, wet surfaces, wetness shad
 
 Surfaces change with what has happened to them: paint chips off edges, dirt collects in cavities, rain darkens and glosses porous materials and fills the low spots, and snow lands on whatever faces the sky. You can drive all four from a few masks and a blend, so one asset works in every weather. The masks come from geometry. Curvature (convex edges, concave creases) gives edge wear and cavity grime. Ambient occlusion marks crevices and undersides. The world-space up component of the normal, dot(N, up), says what faces the sky, so snow, moss and dust go where it is high. A height map says where water pools. Break each mask with noise so it never looks clean, then use it to blend between two parameter sets, dry and weathered. For wetness, darken the albedo of porous, rough materials, lower the roughness, and flatten the normal in puddles; metals and smooth materials are not darkened (Lagarde). Snow is a separate material, lerped in with an up mask, and thinned toward edges. Baked masks are exact but fixed; runtime masks are dynamic but coarser.
 
+**Read first** [Water drop 3b - Physically based wet surfaces](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/) by Sébastien Lagarde. The key reading for wetness: why porous rough materials darken and smooth ones do not, the porosity factor lerp(1, 0.2, porosity), the roughness change, ignoring metals, and thin water layers and puddles. Numbers and code included.
+
 ## When to use it
 
 Use it for reusable assets in a world whose conditions change (rain, seasons, snow), for modular kits that should not look new and identical, and for props that need an aged look without a unique texture each. Pick the source of each mask: baked curvature and AO for edge wear and grime on static meshes, painted vertex colors for art direction, world-space normal and height for snow, dust and moss, and a height or vertex mask for puddles. If the weather is fixed in your game, bake it into the textures instead (Lagarde's Remember Me used ready-made wet textures because its rain was static: fit the feature to the game). Do not run an expensive runtime mask when a baked texture does the same job, and do not use world-up masks on objects that rotate freely and should look the same from any side.
@@ -54,8 +56,6 @@ Wet and snowy looks depend on highlights and reflections that differ per eye, so
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Water drop 3b - Physically based wet surfaces](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/) (Sébastien Lagarde, 2013). The key reading for wetness: why porous rough materials darken and smooth ones do not, the porosity factor lerp(1, 0.2, porosity), the roughness change, ignoring metals, and thin water layers and puddles. Numbers and code included.
 - [Water drop 2b - Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/) (Sébastien Lagarde, 2013). Dry, wet, drenched and puddle regions; puddles painted in vertex color alpha or taken from the height map (black means low, water collects); flattening the normal as water gets deeper.
 - [Water drop 1 - Observe rainy world](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/) (Sébastien Lagarde, 2012). Photo reference of how real wet worlds look (reflections, water collecting in low spots, Fresnel on water layers). Look before you tune numbers.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Spatial shaders](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) (Godot Engine contributors, 2026). NORMAL, INV_VIEW_MATRIX and the world_vertex_coords render mode, which is what you need to get a world-space up mask in a Godot shader.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/weathering-masks
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

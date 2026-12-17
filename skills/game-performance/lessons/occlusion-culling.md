@@ -4,6 +4,8 @@ Also called: Umbra, HZB, Hi-Z, hierarchical Z buffer, occlusion queries, hardwar
 
 Frustum culling removes what is outside the camera's view, but in a city or an interior most of what is inside the view is hidden behind closer walls. Occlusion culling finds those hidden objects and skips them. Baked systems (Umbra in Unity, precomputed visibility in Unreal) cut the level into cells and store what each cell can see. Runtime systems test object bounds against a depth buffer of the big occluders, often a low-resolution hierarchical Z built on the GPU or the previous frame's depth. The test itself costs time, so it pays off where large occluders hide many objects.
 
+**Read first** [Hierarchical Z-Buffer Visibility](https://doi.org/10.1145/166117.166147) by Ned Greene, Michael Kass, Gavin Miller. The depth pyramid used by most GPU occlusion culling today.
+
 ## When to use it
 
 In dense scenes with large occluders. Skip it in open fields, space scenes and top-down cameras, where little is hidden and the test only adds cost.
@@ -42,15 +44,11 @@ One occlusion result can serve both eyes if the test uses a combined frustum; on
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (1993)**: DOOM walks a BSP tree built offline, so walls come out in front-to-back order. Each wall column it draws is marked as solid, so walls behind it are skipped with no depth buffer. Floors and ceilings are filled afterward from visplanes, and too many of them crashes the game (128 max). [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php)
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
 - **Quake**: After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those. [Quake's Visible-Surface Determination (Graphics Programming Black Book, Ch. 64)](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Hierarchical Z-Buffer Visibility](https://doi.org/10.1145/166117.166147) (Ned Greene, Michael Kass, Gavin Miller, 1993). The depth pyramid used by most GPU occlusion culling today.
 - [Visibility Culling using Hierarchical Occlusion Maps](https://doi.org/10.1145/258734.258781) (Hansong Zhang, Dinesh Manocha, Tom Hudson, Kenneth E. Hoff III, 1997). Occluder selection and occlusion maps, the basis of many runtime systems.
@@ -70,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Practical, Dynamic Visibility for Games](https://blog.selfshadow.com/publications/practical-visibility/) (Stephen Hill, Daniel Collin, 2011). Two shipped dynamic occlusion systems (Splinter Cell: Conviction's GPU Hi-Z test and Battlefield: Bad Company's software rasterizer) with their trade-offs.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/occlusion-culling
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

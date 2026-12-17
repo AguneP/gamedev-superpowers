@@ -35,5 +35,17 @@
   "how": "manual",
   "blocked": true,
   "note": "MIT Press blocks automated requests; book page checked by hand"
+ },
+ "https://link.springer.com/book/10.1007/978-1-4613-8476-2": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Springer lists the title, both authors and the 1990 edition. Automated requests received a challenge page."
+ },
+ "https://graphicsinterface.org/proceedings/gi1986/gi1986-44/": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Graphics Interface lists the paper in the 1986 proceedings on pages 247–253. Automated requests returned 403."
  }
 }

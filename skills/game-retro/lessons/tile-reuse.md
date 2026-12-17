@@ -4,13 +4,15 @@ Also called: tile deduplication, tile dedup, tile budget, NES tile limit, tilese
 
 A tilemap stores a picture as a grid of small numbers plus one shared sheet of tiles. An NES screen is 960 tile numbers, not 61,440 pixels. The savings come from repetition: sky, grass and brick are the same few 8x8 patterns used over and over. Deduplication finds them. Cut the image into tiles, hash each one, keep the first copy and point every later copy at it; also test the horizontally and vertically flipped versions, which many chips can draw for free. A budget turns this into a design problem. One NES pattern table holds 256 tiles, so you either redraw the picture until it fits, or merge tiles that are only slightly different. That second step is vector quantization, the idea behind Cinepak video. BX3D pushes it to the limit: 32 pre-rendered views of an island share one library of dithered 8x8 tiles, and the console only chooses which tile goes where, using MMC5 banks and per-tile palettes to reach more than 256. The same thinking survives in texture atlases, metatiles, level kits and sparse virtual textures, where only the pages in view are loaded. The cost model is simple: library size plus map size, both against a budget.
 
+**Read first** [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) by Benj Edwards. A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+
 ## When to use it
 
 Use it for tile-based 2D levels, retro or demake builds with a hard tile budget, UI and decals that repeat, and baked looks (pre-rendered views, terrain, dithered shading) where much of the image is flat or repeated. For ordinary textures on a modern GPU, prefer an atlas or virtual texturing: there is no 256-tile limit, exact repeats in painted or photographic art are rare, and lossy merging shows as visible blocks. Start with exact dedup and add merging only when you are over budget. Do NOT merge tiles for a limit the target platform does not have.
 
 ## When not to use it
 
-Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.
+Subtract already allocated tiles from the total budget. Only deduplicate flips the target can draw. Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.
 
 ## Reference design
 
@@ -54,8 +56,6 @@ Stereo depth makes repeated tiles obvious on large nearby surfaces. Break repeti
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
 - [PPU nametables](https://www.nesdev.org/wiki/PPU_nametables) (NESdev Wiki contributors, Whole page). A screen is 960 tile numbers (32 x 30) plus a 64-byte attribute table: the tilemap that every tile-reuse trick starts from.
 - [PPU pattern tables](https://www.nesdev.org/wiki/PPU_pattern_tables) (NESdev Wiki contributors, Whole page). How a tile is stored (16 bytes, 2 bits per pixel) and why one table holds exactly 256 of them, which is the budget retro artists fit to.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Virtual Texturing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine) (Epic Games, 2025). How Streaming and Runtime Virtual Textures are enabled and used in a shipping engine.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tile-reuse
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

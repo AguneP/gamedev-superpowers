@@ -4,6 +4,8 @@ Also called: linear blend skinning, LBS, smooth skinning, skeletal subspace defo
 
 A character mesh is one sheet of vertices that knows nothing about bending. The skeleton does the moving: a tree of bones, each holding a position, rotation and scale relative to its parent. Skinning makes the mesh follow. Each vertex stores up to four bone indices and four weights that sum to one, and each bone has an inverse bind matrix that undoes its transform in the pose the mesh was modeled in. Every frame you sample the clip into local transforms, walk the tree to get model-space transforms, multiply each by its inverse bind to get a skinning matrix, and move every vertex by the weighted sum of its bones' matrices. That is linear blend skinning (LBS), and every engine runs it. It has two famous flaws. Twist a forearm 180 degrees and the blended matrices shrink the wrist to a point (the candy-wrapper collapse), and hard bends pinch the volume. Dual quaternion skinning (Kavan et al., 2007) blends rotations properly and fixes both at a similar cost, but it can bulge at joints and cannot carry scale. The data is the other cost. Sampling interpolates every track (lerp for translation, nlerp or slerp for rotation), raw float tracks are huge, and shipped games quantize and thin them, judging error at the skin, not the bone.
 
+**Read first** [Skinning with dual quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html) by Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan. The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix.
+
 ## When to use it
 
 Use skeletal skinning for anything that must bend: characters, creatures, tentacles, a flag or rope as a bone chain. Default to linear blend skinning with 4 influences, because every engine, DCC tool and file format assumes it. Reach for dual quaternion skinning only where the candy wrapper shows (forearms, shoulders, twisting hips) and you control the shader. On engines that only ship linear blend, add twist bones and corrective shapes instead. Do not skin what stays rigid: armor plates, weapons and props parent to one bone and cost almost nothing. For hundreds of distant characters, do not skin each one at full rate: use animation LOD, bake the clips into a vertex animation texture, or switch to impostors.
@@ -54,8 +56,6 @@ Tight frame budgets (11.1 ms at 90 Hz) make skinned vertices count. Vertex-shade
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Skinning with dual quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html) (Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan, 2007). The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix.
 - [Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)](https://skinning.org/) (Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis, 2014). Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition.
 - [Real-time skeletal skinning with optimized centers of rotation](https://doi.org/10.1145/2897824.2925959) (Binh Huy Le, Jessica K. Hodgins, 2016). A fix for the candy wrapper that keeps the weights and the shader nearly unchanged, with a precomputed center of rotation for each vertex. Useful when dual quaternion bulging bothers you.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/skeletal-skinning
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: wind-up, attack telegraph, anticipation, enemy tells, boss tells, f
 
 A telegraph is the warning before an attack: a wind-up pose, a glow, a sound, a ground marker. It makes damage feel fair, because a hit the player could have avoided is a lesson, while one they could not see is a cheat. Reacting takes time: a quarter of a second just to respond to a simple light, more when the player must choose which way to dodge. So the gap between the first clear warning and the damage frame has to be longer than that, and longer still for new players, crowds of enemies or attacks from off-screen. Strong telegraphs differ from everything else in one basic feature (color, a sudden pause, a distinct sound) so they stand out without searching. Difficulty can then come from shorter windows, feints and overlapping attacks, not from hidden information.
 
+**Read first** [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37402.37407) by John Lasseter. Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph.
+
 ## When to use it
 
 Melee and ranged enemy attacks, boss patterns, environmental hazards (falling rocks, lasers), and any player-avoidable damage. Less needed for chip damage the player cannot avoid by design.
@@ -44,13 +46,9 @@ Attacks can come from any direction and the player's body is the hitbox, so add 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (2016)**: Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it. [Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph.
 - [A feature-integration theory of attention](https://doi.org/10.1016/0010-0285(80)90005-5) (Anne M. Treisman, Garry Gelade, 1980). Single features (color, motion, orientation) pop out in parallel; combinations need serial attention. This is why a tell should differ in one strong feature.
@@ -59,3 +57,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 28 Beyond the Kung-Fu Circle: A Flexible System for Managing NPC Attacks). Limiting how many enemies attack at once so each attack can be read and answered.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/telegraphing
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

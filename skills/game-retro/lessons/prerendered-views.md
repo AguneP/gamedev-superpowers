@@ -4,6 +4,8 @@ Also called: impostors, octahedral impostors, imposters, prerendered backgrounds
 
 If the camera can only look from a few directions, you do not have to render the 3D at runtime. Render it offline, as slowly and beautifully as you like, store the pictures, and at runtime pick the picture that matches the view. It comes in three forms. Pre-rendered sprites: Donkey Kong Country turned models rendered on workstations into SNES sprites. Pre-rendered backgrounds: Myst and Resident Evil show one fixed picture per camera angle and draw live 3D characters over it, so each picture needs a depth or occlusion mask for the things a character walks behind. Impostors: a set of views of one object from a sphere of directions. Doom stored up to 8 angles per monster; modern octahedral impostors use a grid such as 12 by 12 frames, and the shader blends the three nearest. BX3D pushes this far, with 32 camera views of an island that share one tile library and a sprite stored at 16 sizes. The central trade-off is the number of views against memory and popping: fewer views means visible jumps between neighbouring angles. Storing depth and normals beside the color lets you occlude and relight at runtime.
 
+**Read first** [Impostor Baker Plugin in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine) by Epic Games. A shipping pipeline in plain words: full-sphere and hemisphere impostors, a 12 x 12 frame grid for distant foliage, three-frame blending and the cost compared with billboard cards.
+
 ## When to use it
 
 Use it when the allowed viewing directions are limited (a fixed camera, a turntable, a far-off card), when the object is expensive and distant (trees, buildings, crowds), or when you want an offline look the hardware cannot render live. Do NOT use it when the camera moves freely close to the object: the number of views grows with the square of the angular detail you want, and flat cards show their thickness up close. Also avoid it for objects that animate or are relit a lot, since every animation frame or light state multiplies the view count. Use LOD meshes and keep impostors as the last LOD.
@@ -24,11 +26,18 @@ Build a view-based impostor. Offline: render an object from N x N directions on 
 
 ## Symptoms
 
+- a large sprite needs to look 3D as it rotates on tile hardware
 - distant trees or buildings cost too many triangles
 - objects pop when switching from mesh to billboard
 - want film-quality 3D on hardware that cannot render it live
 - character must walk behind scenery in a pre-rendered background
 - fixed-camera game looks flat or too expensive to render
+
+## Rotating art on a tile machine
+
+Start with the target renderer, its palette, the existing model and the tiles already reserved for the rest of the game. Bake a ring of yaw views. Quantize lighting to the available shades with a repeating ordered dither, cut each view to the native tile size and share identical tiles across angles. Use flips only where supported. Select the nearest view by angle. A background layer can cover more of a scanline than sprites.
+
+Count resident tiles and uploads separately. If the library fits beside existing tiles, load it once and switch map indices. Otherwise reserve two pages. A W by H tile picture needs at most W × H slots per page even without sharing. Shrink it if existing tiles plus both pages exceed capacity. Fill only the hidden page, using the remaining upload allowance each frame. Flip the map when complete. The slowest change takes ceil(changed tiles / spare uploads per frame) frames.
 
 ## Mistakes to avoid
 
@@ -36,7 +45,7 @@ Mismatching the baked camera and the runtime camera (field of view, tilt, pixel 
 
 ## Check that it worked
 
-Render the real object and the view-based version from 100 random camera directions at the same size, log mean and worst PSNR, and aim for a mean above 30 dB at the switch distance. Print the largest angle between a random direction and its nearest stored frame, and the atlas size in bytes. Orbit slowly and plot the frame-to-frame pixel difference: popping shows as a spike at view boundaries. For a background with depth, walk a test character through the scene and assert it is hidden exactly where the depth map is closer than the character.
+On a tile target, step through every angle including the wrap. Assert peak resident tiles including other art and peak writes per frame both fit the hardware. Compare each displayed tile map to its baked image. On a modern renderer, compare at the switch distance. Render the real object and the view-based version from 100 random camera directions at the same size, log mean and worst PSNR, and aim for a mean above 30 dB at the switch distance. Print the largest angle between a random direction and its nearest stored frame, and the atlas size in bytes. Orbit slowly and plot the frame-to-frame pixel difference: popping shows as a spike at view boundaries. For a background with depth, walk a test character through the scene and assert it is hidden exactly where the depth map is closer than the character.
 
 ## Variants
 
@@ -54,10 +63,8 @@ A flat impostor card has no depth cue, and stereo makes it obvious up close, so 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Impostor Baker Plugin in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine) (Epic Games, 2026). A shipping pipeline in plain words: full-sphere and hemisphere impostors, a 12 x 12 frame grid for distant foliage, three-frame blending and the cost compared with billboard cards.
-- [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+- [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). River Fork on the NES uses 32 camera angles that share a library of dithered 8 by 8 tiles. Reuse that idea on tile hardware, checking which palette and flip features the target supports.
 - [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The article that popularized the octahedral layout in games: mapping a direction to a frame grid, blending nearby frames, and baking depth and normals so impostors can be lit and parallaxed.
 - [An Adventure in Pre-Rendered Backgrounds](https://www.jmeiners.com/pre-rendered-backgrounds/) (Justin Meiners and Hunter Rasmussen, 2017). A builder's account of the Resident Evil method with modern tools: matching the camera, rendering depth so live characters can hide behind scenery, shadows and reflections.
 - [QuickTime VR: an image-based approach to virtual environment navigation](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/chen95.pdf) (Shenchang Eric Chen, 1995). The classic case for replacing real-time 3D with stored images: panoramas for places and multi-view object movies for things, with the view picked from the user's angle.
@@ -67,3 +74,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 13 Beyond Polygons: Fixed-View Rendering, Sprites and Layers). Where the standard reference puts pre-rendered backgrounds, sprites and layered impostors among the ways to replace geometry with images.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/prerendered-views
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

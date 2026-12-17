@@ -4,6 +4,8 @@ Also called: AO, SSAO, HBAO, HBAO+, GTAO, XeGTAO, SAO, screen-space ambient occl
 
 Ambient occlusion (AO) estimates how much of the sky or ambient light each point can see. Creases, corners and contact points see less, so they get darker. Screen-space AO (SSAO) samples the depth buffer around each pixel and counts how many samples are blocked. It is cheap (often run at half resolution) but only knows what is on screen: geometry behind or outside the view casts nothing, edges get dark halos, and the result changes as the camera turns. HBAO marches along a few directions in the depth buffer to find the horizon angle, which is more accurate per sample. GTAO integrates the horizon angles with a cosine weight to match ground-truth AO closely, and adds a multi-bounce fit so bright surfaces do not get as dark. Ray-traced AO casts short rays (say 0.5-2 m) against the real scene, so off-screen and hidden geometry occludes correctly, but needs a denoiser at 1 ray per pixel. AO should only darken ambient/indirect light, never direct sunlight.
 
+**Read first** [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion) by Jorge Jimenez, Xian-Chun Wu, Angelo Pesce, Adrian Jarabo. GTAO: horizon-based AO that matches ray-traced ground truth, a multi-bounce fit, and specular occlusion, all within a console budget.
+
 ## When to use it
 
 Almost every 3D game with ambient or probe lighting benefits. Bake AO into textures or lightmaps for static detail. Use SSAO/GTAO for dynamic objects and contact. Use ray-traced AO only when you already have ray tracing in the frame and the screen-space artifacts are visible.
@@ -60,8 +62,6 @@ Screen-space AO can differ between the two eyes because each eye sees different 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion) (Jorge Jimenez, Xian-Chun Wu, Angelo Pesce, Adrian Jarabo, 2016). GTAO: horizon-based AO that matches ray-traced ground truth, a multi-bounce fit, and specular occlusion, all within a console budget.
 - [Finding next gen: CryEngine 2](https://doi.org/10.1145/1281500.1281671) (Martin Mittring, 2007). Introduced screen-space ambient occlusion as shipped in Crysis.
 - [Image-space horizon-based ambient occlusion](https://doi.org/10.1145/1401032.1401061) (Louis Bavoil, Miguel Sainz, Rouslan Dimitrov, 2008). HBAO: marching the depth buffer to find horizon angles, the step between SSAO and GTAO.
@@ -70,3 +70,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Hardware Ray Tracing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine) (Epic Games, 2024). What ray-traced effects (shadows, AO, reflections, translucency) cost and how they are configured in a shipping engine.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ambient-occlusion
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: hit box, hurt box, fighting game collision boxes, attack collider, 
 
 The shape that hurts people and the shape that can be hurt are different things. A hitbox follows the fist or the blade and exists only for the few frames when the attack is dangerous. A hurtbox covers the body and is almost always there. Damage happens when an active hitbox touches someone else's hurtbox. Keeping them apart lets you make a sword a little generous and a dodge a little forgiving without touching the artwork.
 
+**Read first** [SF Seminar, Hour 7: The Basics of Boxes](https://web.archive.org/web/20240531142536/https://game.capcom.com/cfn/sfv/column/131422?lang=en) by Capcom (Shadaloo C.R.I.). The Street Fighter team defines hurtboxes, hitboxes and collision (push) boxes and how they interact each frame. Archived copy, because the live site blocks automated access.
+
 ## When to use it
 
 Use separate shapes in fighting games, melee combat and shooters with weak spots. A puzzle game or a simple shoot 'em up can use one shape per object. For the player, a hurtbox smaller than the sprite feels fair, and for attacks a hitbox slightly larger does.
@@ -42,13 +44,9 @@ Physics-driven melee (as in Blade & Sorcery) replaces active frames with velocit
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Celeste / TowerFall**: Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls. [Celeste & TowerFall Physics](https://maddymakesgames.com/articles/celeste_and_towerfall_physics)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [SF Seminar, Hour 7: The Basics of Boxes](https://web.archive.org/web/20240531142536/https://game.capcom.com/cfn/sfv/column/131422?lang=en) (Capcom (Shadaloo C.R.I.), 2019). The Street Fighter team defines hurtboxes, hitboxes and collision (push) boxes and how they interact each frame. Archived copy, because the live site blocks automated access.
 - [SF Seminar, Hour 9: The Basics of Attacking — Attack Composition](https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en) (Capcom (Shadaloo C.R.I.), 2019). How an attack is built from startup, active and recovery frames, which decide when a hitbox exists. From the Street Fighter team.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, Ch. 4 Bounding Volumes). Choosing capsule vs box vs sphere for hurtboxes and how to test them cheaply.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hitbox-hurtbox
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

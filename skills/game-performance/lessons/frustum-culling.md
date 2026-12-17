@@ -4,6 +4,8 @@ Also called: view frustum culling, camera frustum, culling, bounding box test, b
 
 A camera sees a pyramid of space with its tip cut off, called the frustum. Anything outside it cannot appear on screen, so there is no reason to send it to the GPU. The test is cheap because it does not look at the mesh. It checks a simple sphere or box around the object against the six sides of the pyramid. In the demo the top version still draws every red object outside the yellow view.
 
+**Read first** [View frustum culling](https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/) by Fabian Giesen. Short and precise: plane tests for spheres and boxes, the 'p-vertex' trick, and what to optimize.
+
 ## When to use it
 
 It is on by default in the main engines, so your work is to give it good data. Write your own for custom renderers, instanced crowds or GPU particles. It does not help with objects hidden behind a wall; that is occlusion culling.
@@ -42,8 +44,6 @@ Cull against the union of both eye frusta (engines do this in single-pass stereo
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [View frustum culling](https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/) (Fabian Giesen, 2010). Short and precise: plane tests for spheres and boxes, the 'p-vertex' trick, and what to optimize.
 - [Hierarchical Geometric Models for Visible Surface Algorithms](https://doi.org/10.1145/360349.360354) (James H. Clark, 1976). Introduced bounding-volume hierarchies for culling and the idea of level of detail.
 - [Optimized View Frustum Culling Algorithms for Bounding Boxes](https://doi.org/10.1080/10867651.2000.10487517) (Ulf Assarsson, Tomas Möller, 2000). Faster box tests, plane coherency and octant tests.
@@ -53,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 65 3-D Clipping and Other Thoughts). Clipping polygons to the view frustum planes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/frustum-culling
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

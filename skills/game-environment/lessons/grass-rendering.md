@@ -4,6 +4,8 @@ Also called: GPU grass, instanced grass, procedural grass, grass blades, grass s
 
 A field of grass is a million small ribbons, and the trick is to never treat them as objects. Each blade is a few numbers (position, height, width, bend, a hash) plus one shared mesh of 7 to 15 vertices that the vertex shader bends along a cubic Bezier curve. A compute shader, or a cheap CPU loop per tile, decides which blades exist this frame: it drops blades outside the view, thins the field with distance, and appends the survivors to a buffer that one indirect instanced draw consumes. Sucker Punch's Ghost of Tsushima talk (Wohllaib, GDC 2021) is the reference for how far this goes: individual animated blades inside tight memory and time limits. Implementations that follow it add clumps, so grass grows in patches with shared height and lean, curve the normals so thin blades look round, and widen blades seen edge-on so they do not vanish. Far away, fewer and wider blades cover the same ground. Player interaction is one more texture: a top-down render of where things walked, sampled by every blade root to push it aside. The trade-off is the budget: blades times vertices times overdraw.
 
+**Read first** [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y) by Eric Wohllaib (Sucker Punch). The original 26-minute talk: how acres of grass fit in memory and time, how single blades are rendered and animated, and how thousands of blades are made to look like a natural field.
+
 ## When to use it
 
 Use it for walkable fields where the player sees silhouettes up close: third-person and first-person games, stealth grass, wind-blown meadows. Do not use per-blade grass for isometric, top-down or far-camera games, or on weak mobile GPUs: textured ground plus instanced clump meshes or cross-quad cards looks the same at that distance and costs a fraction. For very short lawns seen at grazing angles, a fragment-shader approach (Habel et al., 2007) avoids geometry entirely. Do not make grass the thing gameplay depends on: if hiding in grass matters, keep a separate low-resolution coverage map for the AI, because culled blades do not exist.
@@ -54,8 +56,6 @@ Per-blade geometry is drawn for both eyes, so halve your near density budget and
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y) (Eric Wohllaib (Sucker Punch), 2021). The original 26-minute talk: how acres of grass fit in memory and time, how single blades are rendered and animated, and how thousands of blades are made to look like a natural field.
 - [Modern Foliage Rendering](https://www.youtube.com/watch?v=jw00MbIJcrk) (Acerola, 2021). An 11-minute walk through instanced grass: why geometry grass is affordable, compute-shader generation, frustum and distance culling. The code is on GitHub (GarrettGunnell/Grass, MIT).
 - [Unity-Grass](https://cainrademan.github.io/Unity-Grass/) (Cain Rademan, 2022). A Unity implementation of the Tsushima approach with the tricks written out: cubic Bezier blades of 15 vertices, Voronoi clumps, more vertices toward the tip, curved normals, normal blending at distance and view-space thickening.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [MultiMeshInstance3D](https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html) (Godot Engine contributors, 2026). The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/grass-rendering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

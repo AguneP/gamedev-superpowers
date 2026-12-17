@@ -4,6 +4,8 @@ Also called: ACES, AgX, Reinhard, Filmic, Khronos PBR Neutral, auto exposure, ey
 
 Lighting gives values from 0 to thousands, and a screen shows 0 to 1. Tone mapping is the curve between them, and it sets the look of every frame. Exposure comes first: a single multiplier that says which brightness becomes middle gray (0.18 in linear light). Then the curve rolls bright values toward white instead of cutting them off. Clipping each channel at 1.0 is the worst choice, because a bright orange turns yellow and then white. Reinhard (x / (1 + x)) never clips but flattens contrast and grays the picture. Filmic curves, such as Hable's from Uncharted 2, add a toe for deeper darks, a straight middle and a shoulder for highlights. ACES-based curves are the long-time industry default and look contrasty, but they work on each channel and shift hue: very bright saturated blues drift toward purple and warm lights toward yellow and white. Newer curves try to fix that: AgX (Blender 4.0, Godot 4.4) and the Khronos PBR Neutral tone mapper, which leaves ordinary colors almost untouched and only compresses highlights. Auto exposure (eye adaptation) measures average brightness, ideally from a histogram that ignores the darkest and brightest pixels, and eases exposure toward the target over a second or two.
 
+**Read first** [Filmic Tonemapping Operators](http://filmicworlds.com/blog/filmic-tonemapping-operators/) by John Hable. The clearest introduction, with the Uncharted 2 curve and its constants (A=0.15 to F=0.30, white point 11.2, exposure bias 2) and a Reinhard comparison in shader code.
+
 ## When to use it
 
 Every game that renders in HDR needs a tone mapper, even if it is only the engine default. Pick the curve for the look you want: a filmic or ACES-style curve for contrast and a cinematic feel, a neutral curve (Khronos PBR Neutral, or AgX) when colors must stay true to the art, such as stylized games, product viewers and character customization. Add auto exposure when the scene range is large, such as day and night, interiors and exteriors, or a dark cave next to sunlight, and keep a fixed exposure when the brightness of the image is part of readability, such as competitive games and flat stylized looks. Do not use tone mapping to repair wrong light intensities; first make the lights physically sensible, then set exposure, then choose the curve.
@@ -56,8 +58,6 @@ Give both eyes the same exposure value; different adaptation per eye is uncomfor
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Filmic Tonemapping Operators](http://filmicworlds.com/blog/filmic-tonemapping-operators/) (John Hable, 2010). The clearest introduction, with the Uncharted 2 curve and its constants (A=0.15 to F=0.30, white point 11.2, exposure bias 2) and a Reinhard comparison in shader code.
 - [ACES Filmic Tone Mapping Curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/) (Krzysztof Narkowicz, 2016). The five-constant ACES fit used in many engines, its error, and the warning that a luminance-only fit over-saturates brights. Pre-exposure so that 1.0 lands near 0.8.
 - [Uncharted 2: HDR Lighting](https://gdcvault.com/play/1012351/Uncharted-2-HDR) (John Hable (Naughty Dog), 2010). The shipped-game context for the filmic curve: linear lighting, why clipping and Reinhard disappoint, and how the curve ties to the look of the game.
@@ -70,3 +70,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tone-mapping
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

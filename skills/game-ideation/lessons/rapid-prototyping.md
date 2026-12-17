@@ -4,6 +4,8 @@ Also called: graybox, greybox, blockout, whitebox, paper prototype, prototype fi
 
 The most expensive mistake in game development is building months of art, shaders, menus and lore on top of an unproven core loop. Rapid graybox prototyping separates finding the fun from making it pretty: you assemble a rough playable toy out of untextured boxes and debug lines in a few days, put it in someone's hands, and ask one question — is the 30-second loop compelling on its own? If not, you change the rule or throw the prototype away in an afternoon. Keeping prototypes visually ugly is a deliberate defense against emotional attachment.
 
+**Read first** [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) by Tracy Fullerton. Step-by-step workflow for paper and graybox prototypes focused on testing one core question fast.
+
 ## When to use it
 
 Every new game concept, major gameplay pillar, boss fight, movement controller or level gimmick — before production art, audio or narrative lock it in.
@@ -42,8 +44,6 @@ Graybox directly inside the headset from day one — flat-screen scale, reach an
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Legend of Zelda: Breath of the Wild**: Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world. [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend)
 - **Noita**: Simulating every pixel as a physical material (oil, fire, acid, gunpowder, water) turned tiny cellular rules into wild emergent combat, with dirty-rectangle chunking keeping it at 60 fps. [Exploring the Tech and Design of Noita](https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design)
 - **Skyrim**: Strict grid footprints, shared pivot conventions and a small team of level designers built over 150 distinct dungeons by snapping reusable kits and dressing seams with clutter. [Skyrim's Modular Approach to Level Design](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html)
@@ -51,11 +51,11 @@ When you use this technique, tell the user which of these games or sources it fo
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapters 7 & 8, Prototyping & Digital Prototyping). Step-by-step workflow for paper and graybox prototypes focused on testing one core question fast.
 - [Designing Games: A Guide to Engineering Experiences](https://tynansylvester.com/book/) (Tynan Sylvester, 2013, Part IV, Process (Iteration & Elegance)). Tynan Sylvester on testing rough builds early and throwing away prototypes without regret.
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, Chapters 1–3, Prototyping & Core Loop). Derek Yu's candid account of iterating Spelunky from ugly rough builds to a timeless loop.
 - [The psychology of sunk cost](https://doi.org/10.1016/0749-5978(85)90049-4) (Hal R. Arkes, Catherine Blumer, 1985, Experiments 1–3). Explains the cognitive bias that makes polished assets emotionally impossible to discard.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/rapid-prototyping
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

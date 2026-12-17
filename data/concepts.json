@@ -876,6 +876,10 @@
     "Use it when the world is too big for memory or takes too long to load in one go. A level that loads in two seconds does not need it. Plan for it early, because saves, AI and quests all have to handle places that are not loaded."
    ],
    [
+    "What survives eviction",
+    "Resolve the saved spawn before requesting the first ring. Hold movement until its ground and neighbors are live. Keep changes in a small table outside the scene, keyed by cell and a stable object ID within that cell. Record changes as they happen or capture them before eviction. Restore appearance, collisions and interaction flags before enabling the new instance, without replaying the action or its rewards. A session table works without a new disk format. If inventory persists on disk, save world changes with it to keep them consistent.\n\nDeactivating every visited chunk still retains the world. Release distant instances and their handles. Ignore and release late results for cells no longer wanted. Budget both creation and teardown on the main thread. In Unity, Resources.LoadAsync requests an existing Resources prefab in the background but Instantiate still needs its own budget."
+   ],
+   [
     "Implementation example",
     "```\non playerEnteredChunk(center):\n    for c in chunksWithin(center, LOAD).sortedBy(distanceTo(center)):\n        if not world.has(c): loader.request(c)\n    for c in world.loaded:\n        if distance(c, center) > LOAD + 1: world.release(c)\n\nevery frame:\n    loader.activateFinished(maxTime: 1.5 ms)\n```"
    ],
@@ -1462,6 +1466,10 @@
    [
     "When to use it",
     "Use it when the CPU side of rendering is slow: forests, crowds, bullets, modular buildings. Look at a frame capture before starting. If the GPU is the slow side because of pixels or triangles, fewer calls will change nothing."
+   ],
+   [
+    "Animated crowds",
+    "Bryan Dudash's Animated Crowd Rendering stores animation matrices in a texture. Instances share the mesh and material but select their own clip and time. Keep the original actions, transitions, per-instance tint and matching poses in the shadow pass. Budget texture bytes, instance uploads and draws per pass separately. If the update is still slow, count nearby pair checks before changing renderers."
    ],
    [
     "Implementation example",

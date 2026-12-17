@@ -1,16 +1,23 @@
 {
  "chunk-streaming": {
   "symptoms": [
+   "startup gets slower as the world grows",
    "hitches when crossing area borders",
    "memory grows the further the player travels",
    "load/unload thrashing at a boundary"
   ],
   "refs": [
    {
-    "first": true,
     "book": "gea3",
-    "where": "Ch. 7 Resources and the File System (streaming, world chunks)",
-    "why": "How shipped engines lay out world chunks, async I/O and memory pools for streaming."
+    "where": "Ch. 7 Resources and the File System",
+    "why": "Background on files and resource management. Choose loading distances and frame budgets from the game's own measurements."
+   },
+   {
+    "kind": "docs",
+    "title": "Resources.LoadAsync",
+    "by": "Unity",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html",
+    "why": "Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest."
    },
    {
     "kind": "talk",
@@ -28,7 +35,8 @@
     "year": 2021,
     "venue": "GDC 2021",
     "url": "https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and",
-    "why": "Console streaming at scale: data layout, build pipeline and load prioritisation."
+    "why": "How Ghost of Tsushima moved to fine-grained world streaming, with the trade-offs in memory, disk use and load time.",
+    "first": true
    },
    {
     "kind": "article",
@@ -55,7 +63,7 @@
   },
   "vr": "A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching.",
   "avoid": "Do not stream a world that loads in a couple of seconds or fits in memory on your lowest device: use one scene and a loading screen, because streaming makes saves, AI and quests handle places that are not loaded. Do not hand-write it in Unreal when World Partition covers the case. If the hitch comes from creating hundreds of objects in the frame a chunk arrives, smaller chunks do not fix it; spread the instantiation over frames. A freeze when a big texture or scene first loads is asset loading, so use async loading and preloading for that.",
-  "verify": "Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived."
+  "verify": "Log elapsed time from cold launch to the first controllable frame. Compare medians over five runs at the same spawn before and after, then double the distant content and check startup stays within 10%. Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived."
  },
  "steering-behaviors": {
   "symptoms": [

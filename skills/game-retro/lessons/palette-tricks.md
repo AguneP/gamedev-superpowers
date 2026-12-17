@@ -4,6 +4,8 @@ Also called: palette swap, palette cycling, color cycling, indexed palette, CLUT
 
 An indexed image stores a small number for each pixel, and a separate table, the palette, says what color each number means. Change one table entry and every pixel that uses it changes at once, without touching a single pixel. That gives three cheap tricks. A palette swap draws the same sprite with a different table, so one goblin becomes a red one and a blue one. Palette cycling rotates a range of entries every frame, so one still picture shows flowing water, drifting clouds and flickering fire; Mark Ferrari drew scenes for 256-color PCs this way, with no layers and no frame animation. Hardware limits shape the art too: the NES has 4 background palettes of 4 colors, and each 16x16 pixel area of the screen chooses one of them. The MMC5 mapper lets every 8x8 tile choose its own palette, which BX3D uses for smooth shading. Today the same idea runs in a shader: keep the index in a texture's red channel and look the color up in a small palette texture, sampled with nearest filtering. Treat the palette as data and you get recolors, team colors, day and night grading, and a hard color limit that keeps a style consistent.
 
+**Read first** [8 Bit & '8 Bitish' Graphics-Outside the Box](https://www.youtube.com/watch?v=aMcJ1Jvtef0) by Mark Ferrari. The artist who made color cycling a craft shows how he drew waterfalls, rain and clouds as one still image with one palette, and how to plan the cycled ranges.
+
 ## When to use it
 
 Use it when many things share one drawing and differ only in color (enemy tiers, team colors, seasons), for animated water, sky or fire on a still background, or when you want a hard color limit for a retro look. Do NOT use it for photographic or PBR textures, for gradients that must stay smooth in 8 bits, or when a tint is enough: one multiply color or a hue shift in the shader does the same job with no lookup texture. Cycling also needs art drawn for it. Cycling the colors of an ordinary picture just makes it flicker, so draw each animated range as an ordered gradient.
@@ -54,8 +56,6 @@ A palette lookup costs almost nothing in a fragment shader, but a nearest-filter
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [8 Bit & '8 Bitish' Graphics-Outside the Box](https://www.youtube.com/watch?v=aMcJ1Jvtef0) (Mark Ferrari, 2016). The artist who made color cycling a craft shows how he drew waterfalls, rain and clouds as one still image with one palette, and how to plan the cycled ranges.
 - [Old School Color Cycling with HTML5](https://www.effectgames.com/effect/article-Old_School_Color_Cycling_with_HTML5.html) (Joseph Huckaby, 2010). A full 8-bit cycling engine in a browser canvas, with Ferrari's scenes, and the BlendShift trick that fades colors between steps for smoother motion.
 - [canvascycle](https://github.com/jhuckaby/canvascycle) (Joseph Huckaby, 2010). The source of the engine: shows how to keep the indexed image and re-render only the pixels that belong to a cycling range.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/palette-tricks
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

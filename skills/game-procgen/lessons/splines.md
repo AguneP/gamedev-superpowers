@@ -4,6 +4,8 @@ Also called: Bezier curve, cubic Bezier, Hermite spline, Catmull-Rom, centripeta
 
 A spline is a smooth path built from short cubic pieces, and the only real choice is how you describe each piece. A Bezier piece has two endpoints and two handles: the curve leaves the first point toward its handle and arrives from the other, and designers like it because the handles are visible. A Hermite piece gives the endpoints and their velocities instead; the two are the same curve (handle = point + velocity / 3). Catmull-Rom needs only the points: the tangent at each is taken from its neighbors, and the curve passes through every point, which suits camera paths and rails. Use the centripetal version (spacing = distance to the power 0.5), the only one that cannot make cusps or loops inside a piece. B-splines are smoother but do not pass through their points. Two things trip everyone. The parameter t is not distance: stepping t at a constant rate speeds a car up wherever points are close, so build a table of cumulative arc length and invert it. And orientation: the Frenet frame flips at inflections, so carry a rotation-minimizing frame along the curve and add roll yourself.
 
+**Read first** [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds) by Freya Holmér. A 74-minute illustrated course: Bezier curves and splines, parametric C0 to C3 and geometric G1 and G2 continuity, curvature combs, cusps, Hermite, Cardinal and Catmull-Rom, B-splines and where each is used.
+
 ## When to use it
 
 Use splines for anything that follows a smooth path: roads, rails, rivers, cables and pipes, camera dollies, patrol routes, fences and props placed along a line, and designer-editable paths in general. Do not use them for a physics trajectory (integrate it), for a route a pathfinder gives you (smooth the polyline afterwards if you must), or for a path that must stay inside a corridor: Catmull-Rom can overshoot, so use Bezier with explicit, clamped handles there. Lane edges are not splines of the centre line either: an offset of a Bezier is not a Bezier, and an inner offset self-intersects when the curve's radius is smaller than the offset, so sample and polyline the edges.
@@ -55,8 +57,6 @@ A camera or platform riding a spline is a comfort risk. Keep the speed profile s
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds) (Freya Holmér, 2022). A 74-minute illustrated course: Bezier curves and splines, parametric C0 to C3 and geometric G1 and G2 continuity, curvature combs, cusps, Hermite, Cardinal and Catmull-Rom, B-splines and where each is used.
 - [A Primer on Bézier Curves](https://pomax.github.io/bezierinfo/) (Mike 'Pomax' Kamermans, 2011). The free reference with interactive figures: evaluation, flattening, arc length with Legendre-Gauss quadrature, Frenet versus rotation-minimizing frames with code, and Catmull-Rom to Bezier conversion.
 - [On the Parameterization of Catmull-Rom Curves](http://www.cemyuksel.com/research/catmullrom_param/catmullrom.pdf) (Cem Yuksel, Scott Schaefer, John Keyser, 2009). Proves that centripetal parameterization is the only choice in the uniform-to-chordal family that guarantees no cusps and no self-intersections inside a segment.
@@ -69,3 +69,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 17 Curves and Curved Surfaces). The rendering-side view: Bezier, B-spline and subdivision basics, evaluation cost and how the same math is used for surfaces.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/splines
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

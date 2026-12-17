@@ -36,8 +36,8 @@ Each area below can cause this. Match the closest description, then read that le
 ## Lighting & ray tracing
 
 - objects look like they float above the ground: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
-- shadowed areas are flat, uniformly dark or a single ambient color; characters look pasted on top of a nicely baked level: [Global illumination](../../game-lighting/lessons/global-illumination.md)
-- metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- lighting looks flat and shadows are filled with one ambient color; characters look pasted on top of a nicely baked level: [Global illumination](../../game-lighting/lessons/global-illumination.md)
+- indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - metal and plastic look fake under point lights: [Area lights and light shapes](../../game-lighting/lessons/area-lights.md)
 
 ## Procedural generation

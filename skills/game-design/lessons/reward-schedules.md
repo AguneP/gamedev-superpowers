@@ -4,6 +4,8 @@ Also called: variable ratio schedule, fixed ratio schedule, operant conditioning
 
 A reward schedule is the rule that decides when a player gets something: every time, every Nth time, or at random. Fixed schedules are predictable; players pause after each reward and push hard just before the next. Variable schedules, where each attempt has some chance, produce steady, persistent play, which is why random loot is so compelling. Pure randomness also produces long dry streaks that feel unfair, so most games add a pity timer (bad-luck protection): the chance rises with every miss and resets on a hit, or a guaranteed drop arrives after N tries. Variable rewards bought with real money (loot boxes) behave like gambling for some players and are regulated in several countries. Use the same tools to make play feel generous, not to extract spending.
 
+**Read first** [Schedules of reinforcement](https://doi.org/10.1037/10627-000) by C. B. Ferster, B. F. Skinner. The original catalog of fixed/variable ratio and interval schedules and the response patterns each one produces.
+
 ## When to use it
 
 Loot, crafting materials, rare enemy spawns, critical hits, daily rewards and any repeated action with a chance of success. Prefer fixed, visible progress (XP bars, shard counters) for things players must get to finish the game.
@@ -44,8 +46,6 @@ Rewards in VR are physical: picking up and inspecting a drop takes seconds and a
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Schedules of reinforcement](https://doi.org/10.1037/10627-000) (C. B. Ferster, B. F. Skinner, 1957). The original catalog of fixed/variable ratio and interval schedules and the response patterns each one produces.
 - [A neural substrate of prediction and reward](https://doi.org/10.1126/science.275.5306.1593) (Wolfram Schultz, Peter Dayan, P. Read Montague, 1997). Dopamine neurons fire to unexpected rewards, shift to the cue once a reward is predicted, and dip when a predicted reward is missing.
 - [What is the role of dopamine in reward: hedonic impact, reward learning, or incentive salience?](https://doi.org/10.1016/S0165-0173(98)00019-8) (Kent C. Berridge, Terry E. Robinson, 1998). Argues dopamine signals 'wanting' (incentive salience) rather than pleasure: the useful correction to 'dopamine hit' talk.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 12 The Player's Mind Is Driven by the Player's Motivation; Ch. 14 Game Mechanics Must Be in Balance). Intrinsic vs. extrinsic motivation and how rewards should be paced.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/reward-schedules
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

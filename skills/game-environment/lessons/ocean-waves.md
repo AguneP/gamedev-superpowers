@@ -4,6 +4,8 @@ Also called: Water plugin, Water Body Ocean, Water Waves Asset, HDRP Water Syste
 
 Real wind waves have sharp crests and wide, flat troughs, because water near the surface moves in circles. A Gerstner (trochoidal) wave copies that: each vertex moves up and down and also back and forth along the wave direction, so points bunch up under the crest. One number sets the sharpness. Steepness k·A (wavenumber times amplitude) is 0 for a plain sine, about 1 for a pointed cusp, and above 1 the crest loops through itself. Sum 4 to 16 waves with different directions and lengths and you have a cheap, analytic ocean that the CPU can also evaluate for boats. The catch is that you pick every wave by hand and the sum looks regular. Tessendorf's ocean (2001) takes the statistical route. Choose a wind, build a random spectrum of wave amplitudes with the Phillips shape, advance every component with the dispersion relation ω = √(g·k), and run an inverse FFT to get heights. More FFTs give slopes and a horizontal displacement for choppy crests. The Jacobian of that displacement drops below zero where a crest folds over, which is where foam goes. A grid of 128 to 512 per side tiles seamlessly, and several patch sizes (cascades) hide the repeat.
 
+**Read first** [Simulating Ocean Water](https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf) by Jerry Tessendorf. The source of the FFT ocean: Gerstner waves first, then the Phillips spectrum, the dispersion relation, grid sizes (128 to 512 usually enough; 2048 for film), the choppy displacement and the Jacobian test for folded crests.
+
 ## When to use it
 
 Use Gerstner for stylized water, mobile, lakes and bays, and anywhere gameplay needs exact heights on the CPU (boats, buoyancy, networked physics), because the formula is analytic. Use an FFT ocean when the sea state is itself a feature: storms, wind that changes from calm to rough, a horizon full of swell, or a photographic look. Do not build either for a pond, a puddle or a river: scrolling normal maps, or flow maps for rivers, look the same at that scale and cost almost nothing. If you only ever see a few waves from the shore, four Gerstner waves plus a normal map are enough. If your engine ships a water system (HDRP Water, the Unreal Water plugin), start there and replace it only for a missing feature.
@@ -54,8 +56,6 @@ Ocean normals and foam are seen at eye level from every angle, so keep high-freq
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Simulating Ocean Water](https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf) (Jerry Tessendorf, 2001). The source of the FFT ocean: Gerstner waves first, then the Phillips spectrum, the dispersion relation, grid sizes (128 to 512 usually enough; 2048 for film), the choppy displacement and the Jacobian test for folded crests.
 - [Effective Water Simulation from Physical Models (GPU Gems, ch. 1)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) (Mark Finch, 2004). Sum of sines and Gerstner waves on the GPU: the Q steepness parameter (0 is a sine, 1/(wA) is a sharp crest), the artist-friendly Q/(wA × numWaves), analytic normals and tangents, and how many waves to spend.
 - [Waves (Flow, part 3)](https://catlikecoding.com/unity/tutorials/flow/waves/) (Jasper Flick (Catlike Coding), 2018). A readable Unity build of sine, then Gerstner waves: why each point also moves sideways, direction control, combining several waves, and recomputing normals.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Simulating Waves Using the Water Waves Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine) (Epic Games, 2025). The Gerstner model in the Water plugin: Num Waves, wavelength and amplitude ranges with falloff, wind angle and spread, small and large wave steepness, and where to add your own wave model.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ocean-waves
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

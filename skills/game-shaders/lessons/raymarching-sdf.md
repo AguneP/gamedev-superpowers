@@ -4,6 +4,8 @@ Also called: sphere tracing, ray marching, Shadertoy, distance function, SDF sha
 
 Raymarching draws a shape that has no triangles at all. You describe it as a function: give it any point in space and it returns how far that point is from the nearest surface (negative inside). To draw a pixel, shoot a ray from the camera and walk along it. At each step, ask the function for the distance and move forward by exactly that much. Nothing can be closer than the answer, so the step can never jump through a surface. Stop when the distance is almost zero (a hit) or the ray has gone too far (a miss). John Hart named this sphere tracing in 1996. Shapes are short formulas: a sphere is length(p) - radius. Union is min, intersection is max, and a smooth minimum (smin) blends two shapes like wet clay. The normal comes from the gradient of the field, estimated with four extra samples. The same field also gives soft shadows (march toward the light and remember how close the ray came to something) and ambient occlusion (compare the distance a few steps along the normal with the distance you expect). The cost is the catch: every step evaluates the whole scene function, and rays that skim a surface take many tiny steps. Media Molecule's Dreams and Claybook used SDFs as the model itself.
 
+**Read first** [Distance functions](https://iquilezles.org/articles/distfunctions/) by Inigo Quilez. The standard list of SDF formulas for spheres, boxes, tori and more, plus union, subtraction, intersection, repetition and twisting. Copy the primitives from here.
+
 ## When to use it
 
 Use it for shapes that are awkward as triangles: blobby or melting forms that blend together, repeated infinite patterns, procedural sculptures, fractals, metaballs, volumetric-looking clouds, and quick prototypes where a few lines replace a modeling pipeline. It also suits editing, because adding or subtracting a shape is one line. Do not raymarch what rasterizes fine. Ordinary props, characters and levels are cheaper and better tooled as meshes, and a raymarched scene gets slower with every primitive you add. If you only need the soft shadow or AO from a distance field, bake mesh distance fields and let the engine trace them instead of writing your own loop. For a few raymarched objects inside a normal scene, draw them in a small screen rectangle and write depth so they sort with the meshes.
@@ -44,8 +46,6 @@ Raymarch from each eye's own camera origin and ray directions, never from a sing
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Distance functions](https://iquilezles.org/articles/distfunctions/) (Inigo Quilez, 2011). The standard list of SDF formulas for spheres, boxes, tori and more, plus union, subtraction, intersection, repetition and twisting. Copy the primitives from here.
 - [Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces](https://doi.org/10.1007/s003710050084) (John C. Hart, 1996). The original method: step by the distance value so you never overshoot a surface, and why that needs a Lipschitz-bounded field.
 - [Smooth minimum](https://iquilezles.org/articles/smin/) (Inigo Quilez, 2013). Eight ways to blend two distances (exponential, root, polynomial, circular). Shows what each does to the blend shape and why the polynomial one is the usual pick.
@@ -57,3 +57,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Coding Adventure: Ray Marching](https://www.youtube.com/watch?v=Cp5WWtMoeKg) (Sebastian Lague, 2019). A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/raymarching-sdf
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

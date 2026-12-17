@@ -4,6 +4,8 @@ Also called: motion sickness, VR sickness, simulator sickness, cybersickness, sn
 
 Moving the virtual camera while the body sits still is what makes many players sick: the eyes report motion and the inner ear does not. The strongest trigger is motion in the edges of the view, and continuous turning is worse than moving forward. Comfort options remove that conflict: a vignette darkens the periphery while the player moves, snap turn rotates in instant steps of 30 or 45 degrees instead of a smooth spin, and teleport replaces travel with a short fade or blink. Acceleration matters as much as speed, so keep movement at constant speed and never take camera control away from the head.
 
+**Read first** [A Discussion of Cybersickness in Virtual Environments](https://doi.org/10.1145/333329.333344) by Joseph J. LaViola Jr.. The sensory-conflict explanation of simulator sickness and the factors that make it worse.
+
 ## When to use it
 
 In every VR title with artificial locomotion. Store comfort settings per player, expose them in the first menu, and test with people who are prone to motion sickness, not only with the team.
@@ -42,13 +44,9 @@ Meta's VRC requirements and PlayStation's TRCs both expect comfort options. Comf
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Half-Life: Alyx**: Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life. [How height, audio cues, and trust sculpted VR locomotion in Half-Life: Alyx](https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [A Discussion of Cybersickness in Virtual Environments](https://doi.org/10.1145/333329.333344) (Joseph J. LaViola Jr., 2000). The sensory-conflict explanation of simulator sickness and the factors that make it worse.
 - [Combating VR Sickness through Subtle Dynamic Field-of-View Modification](https://doi.org/10.1109/3DUI.2016.7460053) (Ajoy S. Fernandes, Steven K. Feiner, 2016). The study behind the movement vignette: restricting the FOV while moving reduced sickness without players noticing much.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Tunneling Vignette Controller (XR Interaction Toolkit)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html) (Unity, 2024). A ready-made movement vignette driven by locomotion providers, with the parameters worth tuning.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/vr-comfort
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

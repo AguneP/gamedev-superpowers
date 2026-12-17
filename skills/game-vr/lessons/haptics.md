@@ -4,6 +4,8 @@ Also called: vibration, rumble, force feedback, controller vibration, haptic fee
 
 Haptics are the vibration motors in the controllers, and in VR they stand in for touch: they tell the player that the sword hit the shield, the button clicked or the bowstring is under tension. A good haptic is short and specific: a 10 to 30 ms click for UI, an impulse whose amplitude follows the impact speed for collisions, a continuous rumble scaled by the force for grinding or drawing a bow. One long buzz for everything teaches the player nothing and drains attention. Newer controllers (PSVR2 Sense, Quest Touch Pro, DualSense) play detailed waveforms, so design the effect, not only its length.
 
+**Read first** [Vibrotactile Display: Perception, Technology, and Applications](https://doi.org/10.1109/JPROC.2012.2221071) by Seungmoon Choi, Katherine J. Kuchenbecker. How people perceive vibration (frequency, amplitude, duration) and how to design effects that read clearly.
+
 ## When to use it
 
 For every physical contact the player causes, and for UI confirmation in VR where there is no real button. Keep it off for ambient events the player did not cause.
@@ -42,13 +44,9 @@ Quest Touch Plus/Pro and PSVR2 Sense controllers play detailed waveforms (and PS
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Half-Life: Alyx**: The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming. [VR Design Unpacked: The Incredible Details of 'Half-Life: Alyx'](https://www.roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Vibrotactile Display: Perception, Technology, and Applications](https://doi.org/10.1109/JPROC.2012.2221071) (Seungmoon Choi, Katherine J. Kuchenbecker, 2013). How people perceive vibration (frequency, amplitude, duration) and how to design effects that read clearly.
 - [Haptics SDK for Unity](https://developers.meta.com/horizon/documentation/unity/unity-haptics-sdk/) (Meta, 2024). Designed haptic clips (Haptics Studio) and amplitude/frequency control on Quest controllers.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [OpenXR specification: haptic output (XrHapticVibration)](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html) (Khronos Group, 2024). The standard vibration action: duration, frequency and amplitude, as exposed by every OpenXR runtime.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/haptics
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -21,6 +21,11 @@ def citation(ref):
     return f"- [{ref['title']}]({ref['url']}) ({details}{where}). {ref.get('why', '')}".rstrip()
 
 
+REPLY = """In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+
+Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated."""
+
+
 def lesson_page(lesson, cases):
     sections = dict(lesson["sections"])
     mistakes = sections.get("Common mistakes") or sections.get("Common myths")
@@ -28,6 +33,9 @@ def lesson_page(lesson, cases):
     if lesson.get("terms"):
         parts.append(f"Also called: {', '.join(lesson['terms'])}.")
     parts.append(lesson["text"])
+    # build.py puts the editor's choice first. Prefer a working link when it is unavailable.
+    first = next((r for r in lesson["refs"] if r["check"] in ("link", "doi")), lesson["refs"][0])
+    parts.append(f"**Read first** [{first['title']}]({first['url']}) by {first['by']}. {first['why']}")
     if sections.get("When to use it"):
         parts += ["## When to use it", sections["When to use it"]]
     if lesson.get("avoid"):
@@ -58,9 +66,10 @@ def lesson_page(lesson, cases):
     if lesson.get("vr"):
         parts += ["## In VR", lesson["vr"]]
     if cases:
-        parts += ["## Shipped games", "When you use this technique, tell the user which of these games or sources it follows.", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
-    parts += ["## Sources", "Name the source you followed in your reply, so the user can read it.", "\n".join(citation(ref) for ref in lesson["refs"])]
+        parts += ["## Shipped games", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
+    parts += ["## Sources", "\n".join(citation(ref) for ref in lesson["refs"])]
     parts.append(f"Interactive demo: {SITE}/handbook/#/c/{lesson['slug']}")
+    parts.append("**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.")
     return "\n\n".join(parts) + "\n"
 
 
@@ -83,14 +92,11 @@ description: {json.dumps(skill['use'], ensure_ascii=False)}
 
 {summary}
 
-Find the closest match below and read that lesson. Each one says when the technique fits and when it does not, and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes, a way to check the change worked, and sources.
+Inspect the project first, including its assets, export notes and platform limits. Read the closest lesson below relative to this skill's directory. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
 
-Look at the project's code before you settle on a cause. If the user names a fix ("add pooling", "bump the iterations"), compare it with the lesson's "When not to use it" section first. When it fits, build it. When a smaller change fixes the real cause, say so, make that change and offer their fix as a next step. If the user states a goal or a target instead ("5000 units on screen", "make the water look real"), build what that target needs now. Don't stop at the first step to ask for numbers you can work out from the code.
+If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
 
-When you reply, pass on what the lesson gave you:
-- the technique you used and where it comes from: a shipped game, talk or paper from its "Shipped games" or "Sources" sections, named correctly;
-- what it costs in this project: draw calls, milliseconds, memory or extra passes;
-- how to check it: the specific measurement or debug view from "Check that it worked", not only "run it and see".
+{REPLY}
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
 
@@ -153,17 +159,19 @@ description: {json.dumps(translator['use'], ensure_ascii=False)}
 
 People describe what they feel, not what causes it. "It lags" can mean a low frame rate, a network delay, a camera that updates too early or a slow control response. Each one has a different fix. This page turns the request into a cause you can check, then points to the lesson for it.
 
-It is a map, not a process. If the request is a clear bug or a plain code edit, go straight to the code.
+For a plain mechanical edit such as a rename, go straight to the code. For game behavior, inspect the project and read the matching lesson before editing.
 
 ## Translate the request
 
-1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Pooling, threads and ECS only help the last two.
+1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Check the expensive operation before choosing a remedy.
 2. **Let the project answer first.** The code shows the engine, 2D or 3D, online or not, the platform and how many objects there are. These rule out most causes.
 3. **Find the phrase below** and use its checks to tell the causes apart. The request can be in any language, so match the meaning.
 4. **Read the one or two lessons that fit.** Do this even if you know the technique: lessons list starting values, engine traps and when to avoid it.
 5. **Ask only if it changes the answer.** If two causes are still likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
 
-Tell the user the translation in one line, for example: "The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period." Then do the work your own way. Prefer the smallest change that fixes the symptom.
+Tell the user the translation in one line, for example: "The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period." Then make the change.
+
+{REPLY}
 
 ## What they say, what to check
 
@@ -237,7 +245,7 @@ def builds_index(data):
     teachers = "\n".join(f"- [{t['name']}]({t['url']}): {t['what']} Best for {t['best_for']}." for t in data["teachers"])
     return f"""---
 name: game-builds
-description: "Read when the user wants to build something ambitious from scratch or learn a game technology by building it: a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or 3D on hardware that should not run it. Gives an ordered plan with checks and the best sources."
+description: "Read before teaching or building a game technology from scratch, such as a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or a software 3D engine. For adding features to a retro game, use game-retro."
 ---
 
 # Build it
@@ -245,6 +253,8 @@ description: "Read when the user wants to build something ambitious from scratch
 Projects that teach by building, in learning order. Each guide is a sequence of steps; every step says what to build, how to check it works, which lessons cover it and which sources teach it best.
 
 Use a guide as a map, not a script. Match the step to where the project is now, build the smallest version that passes the step's check, then move on. When the user is learning, explain the idea behind each step in a sentence before writing the code, and let them try the next step themselves if they want to.
+
+{REPLY}
 
 | Guide | Level | What it is |
 | --- | --- | --- |

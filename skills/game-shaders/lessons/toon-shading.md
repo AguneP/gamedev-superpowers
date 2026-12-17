@@ -4,6 +4,8 @@ Also called: cel shading, NPR, non-photorealistic rendering, anime shading, ramp
 
 Realistic lighting is a smooth gradient: the more a surface faces the light, the brighter it gets. Toon (cel) shading throws the gradient away and keeps a few flat tones, the way an animator paints a cel. The input is the same number every lit shader already computes, N dot L, which is 1 when the surface faces the light and 0 when it is edge-on. Instead of using it as brightness, you test it against a threshold (lit or shadow), or use it to look up a tiny ramp texture that an artist painted with two or three colors. Then you add the pieces a drawing has: a shadow tone that is tinted, not just darker, a hard specular blob made by thresholding N dot H, and a rim light made by thresholding the angle to the view. The hard part is control. A cheap mesh has bumpy normals, so a pure N dot L threshold gives ragged, noisy shadow shapes. Guilty Gear Xrd, a 3D game that looks hand-drawn, avoids normal maps and gives artists direct control: lighting is set per character, face shadows are adjusted by hand, and Motomura's GDC 2015 talk describes tuning normals and thresholds to match 2D drawings. The shader is a few lines; the style comes from art-directed inputs.
 
+**Read first** [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E) by Junya Christopher Motomura (Arc System Works). How a 3D game was made to look hand-drawn: artist control over lighting and shadow shapes, no reliance on normal maps, outlines and limited animation. The GDC Vault listing is gdcvault.com/play/1022031.
+
 ## When to use it
 
 Use it for stylized 2D-look 3D games: anime, comic and cartoon styles, cel-shaded characters, and any game that wants strong readability and flat color. It is also cheap, because it replaces PBR lighting with a few comparisons, which helps on mobile and VR. It works best when characters and props are modeled with clean silhouettes and when you can invest in the art control: hand-adjusted normals, per-material ramps and shadow thresholds. Do not use it as a quick filter on a realistic PBR scene; the bands will fight with texture detail, global illumination and bloom, and the result looks cheap. If you only want a softer, painted look, a low-contrast ramp with a gentle edge is easier to get right than hard bands.
@@ -52,8 +54,6 @@ Flat tones are cheap and read well on small, high-density headset panels, so too
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E) (Junya Christopher Motomura (Arc System Works), 2015). How a 3D game was made to look hand-drawn: artist control over lighting and shadow shapes, no reliance on normal maps, outlines and limited animation. The GDC Vault listing is gdcvault.com/play/1022031.
 - [Guilty Gear Xrd: the 3D that looks like 2D (GDC 2015 coverage)](https://game.watch.impress.co.jp/docs/news/20150307_691725.html) (Game Watch Japan, 2015). Japanese report on the talk: no normal-map shading, keyframe-only animation, and separate, hand-tuned lighting so faces stay clean. A readable check on what the talk claims.
 - [A non-photorealistic lighting model for automatic technical illustration](https://doi.org/10.1145/280814.280950) (Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen, 1998). Shading with a warm-to-cool tone shift instead of dark and light, plus edge lines. The idea behind tinted, not-black shadow colors.
@@ -65,3 +65,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 15 Non-Photorealistic Rendering). A survey of toon shading, outlines and stylization with the math behind each.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/toon-shading
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: billboard, billboard sprites, camera-facing, face camera, look at c
 
 A health bar is a flat rectangle. Walk around it and it shrinks to a line, then shows its back with the name reversed. A billboard fixes this by turning the rectangle toward the camera every frame. There are two common versions. Text and effects copy the camera's rotation, so they stay flat to the screen. Trees and characters turn only around the vertical axis, so they do not lean back when you look down on them.
 
+**Read first** [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) by Ryan Brucks. The modern step beyond billboards for distant props: capture many views into an atlas and blend between them.
+
 ## When to use it
 
 Use it for names, health bars, damage numbers, smoke, sparks and distant trees. Use a real mesh when the player can walk right around the object or look straight down on it, because the turning becomes obvious.
@@ -42,13 +44,9 @@ Face the camera POSITION (look-at), not the camera rotation, or labels roll when
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (1993)**: To hit 35 Hz on a 386, DOOM uses 16.16 fixed-point integers and lookup tables (finesine, tantoangle) in place of floating point and trig calls. It fakes lighting by picking a darker palette row (COLORMAP) with distance, and draws monsters as one of 8 sprite angles. [DOOM Open Source Release](https://github.com/id-Software/DOOM)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §13.6 Billboarding (screen-aligned, world-oriented, axial), §13.6.2 Impostors). Defines each billboard type and when to use which; the axial case covers trees and the world-oriented case covers text.
 - [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The modern step beyond billboards for distant props: capture many views into an atlas and blend between them.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [DOOM source: r_things.c — sprite rotations](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c) (id Software, 1997). Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/billboarding
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

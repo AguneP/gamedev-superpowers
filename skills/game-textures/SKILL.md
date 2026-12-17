@@ -1,20 +1,19 @@
 ---
 name: game-textures
-description: "MUST read before writing or changing game code for: textures, import settings, normal maps, mipmaps, atlases, sRGB. Do not skip because the task looks simple or familiar; default code misses what this holds. Read before importing textures, setting up materials, atlases or mipmaps, or wiring PBR and normal maps, in any engine (Godot, Unity, Unreal, three.js, custom), even when the request looks simple. Also when colors look washed out (sRGB vs linear), textures shimmer, blur or tile visibly."
+description: "MUST read before importing game textures, setting up atlases or mipmaps, or wiring PBR and normal maps. Also when colors look washed out (sRGB vs linear), textures shimmer, blur or tile visibly. Use even for simple requests."
 ---
 
 # Textures & materials
 
 Pack, filter and combine textures to describe surface materials.
 
-Find the closest match below and read that lesson. Each one says when the technique fits and when it does not, and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes, a way to check the change worked, and sources.
+Inspect the project first, including its assets, export notes and platform limits. Read the closest lesson below relative to this skill's directory. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
 
-Look at the project's code before you settle on a cause. If the user names a fix ("add pooling", "bump the iterations"), compare it with the lesson's "When not to use it" section first. When it fits, build it. When a smaller change fixes the real cause, say so, make that change and offer their fix as a next step. If the user states a goal or a target instead ("5000 units on screen", "make the water look real"), build what that target needs now. Don't stop at the first step to ask for numbers you can work out from the code.
+If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
 
-When you reply, pass on what the lesson gave you:
-- the technique you used and where it comes from: a shipped game, talk or paper from its "Shipped games" or "Sources" sections, named correctly;
-- what it costs in this project: draw calls, milliseconds, memory or extra passes;
-- how to check it: the specific measurement or debug view from "Check that it worked", not only "run it and see".
+In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+
+Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
 

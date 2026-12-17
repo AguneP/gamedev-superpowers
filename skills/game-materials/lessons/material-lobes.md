@@ -4,6 +4,8 @@ Also called: clear coat, clearcoat, lacquer, car paint, coat, sheen, fuzz, cloth
 
 The base microfacet lobe describes one thin interface. Many real surfaces are more than that. Car paint is a pigmented layer under smooth clear lacquer, so you see two reflections: a sharp, colorless one from the coat (about 4 percent) and a blurrier, tinted one from the paint below. Velvet and other cloth are not mirrors at all: upright fibers scatter light back toward its source, so they glow at the rim, which a GGX lobe cannot do. That is the sheen lobe, built on a distribution that peaks at grazing angles instead of the center (the Charlie distribution, from Imageworks). Brushed metal and hair have grooves in one direction, so highlights stretch across them: anisotropic GGX, which needs two roughness values and a tangent direction. Soap bubbles, oil films and some metals shift color with angle because light bounces inside a film a few hundred nanometers thick: thin-film iridescence. Each lobe is cheap alone. The hard part is stacking them without making light. Whatever the top lobe reflects, the layers below must lose, and the usual way is albedo scaling: multiply the lower layers by one minus the reflectance of the layer above.
 
+**Read first** [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) by Romain Guy, Mathias Agopian (Google). Read the clear coat, anisotropic and cloth model sections of the main document: Kelemen visibility, the 0.04 coat with the base scaled by (1 - Fc), the base F0 recomputed through the coat's IOR of 1.5, Burley's anisotropic NDF, and the bent reflection vector for image-based lighting.
+
 ## When to use it
 
 Add a lobe only when the material really has that layer. Clear coat fits car paint, lacquered wood, carbon fiber and varnished props. Sheen fits velvet, felt, peach fuzz and dusty or fuzzy objects. Anisotropy fits brushed metal, CDs and records, and silk or satin. Iridescence fits soap bubbles, oil on water, beetle shells and heat-tinted metal. Each lobe costs ALU, lookups and often G-buffer space, so enable them per material through a variant or a flag, never globally. Do not add a clear coat just to look wet: a lower roughness and a darker albedo read the same for far less. Do not use anisotropy as real hair; use a strand model such as Marschner-based shading. Do not use sheen for hard fabrics such as leather, which the standard lobe already handles. For stylized iridescence, a color ramp indexed by N dot V is cheaper and easier to art-direct than a physical film.
@@ -53,8 +55,6 @@ View-dependent lobes (sheen, iridescence, coat Fresnel) differ per eye, which ad
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). Read the clear coat, anisotropic and cloth model sections of the main document: Kelemen visibility, the 0.04 coat with the base scaled by (1 - Fc), the base F0 recomputed through the coat's IOR of 1.5, Burley's anisotropic NDF, and the bent reflection vector for image-based lighting.
 - [OpenPBR Surface specification](https://academysoftwarefoundation.github.io/OpenPBR/) (Academy Software Foundation (Autodesk, Adobe and partners), 2024). The formal vocabulary for layers: slabs stacked vertically and mixed horizontally, with coat, fuzz and thin film. States the albedo-scaling formula f = f_coat + (1 - E_coat) * f_base and says plainly what it ignores (inter-reflection, absorption in the coat).
 - [KHR_materials_clearcoat](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_clearcoat) (Khronos Group, 2020). A small, implementable spec: coat F0 0.04, Fresnel from the coat normal's N dot V, the base weighted by one minus that, with both factors defaulting to 0 and an optional coat normal.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 9 Physically Based Shading). The sections on cloth, wave-optics (thin film) models and layered materials, with the reasoning behind albedo scaling.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/material-lobes
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

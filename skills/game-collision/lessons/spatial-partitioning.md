@@ -4,6 +4,8 @@ Also called: uniform grid, spatial hash, spatial hashing, quadtree, octree, BVH,
 
 To find which of 200 objects touch, the simple way compares every pair: 19,900 checks per frame. With 1,000 objects it is almost half a million. Most of those pairs are on opposite sides of the map. Lay a grid over the map and note which square each object is in. Now an object only looks at its own square and the ones that touch it. Move the pointer over the demo to see which neighbors one firefly has to check.
 
+**Read first** [Real-Time Collision Detection](https://realtimecollisiondetection.net/) by Christer Ericson. The reference chapter: how to pick a cell size, how to hash infinite grids, when trees beat grids.
+
 ## When to use it
 
 Use a grid when objects are many, of similar size and move a lot, such as bullets or a crowd. Use a quadtree or a bounding volume tree when sizes vary widely or the world has large empty areas. Below about 50 objects, comparing every pair is often just as fast. Physics engines already do this for their own colliders.
@@ -52,8 +54,6 @@ Same as flat games. Useful for hand-proximity queries (what can I grab?) that ru
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Fortnite Battle Royale**: Persistent graph nodes reuse lists of relevant actors across frames and connections. Look at the grid node to see how a server avoids repeated distance tests. [Replication Graph Overview and Proper Replication Methods](https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods)
 - **DOOM (1993)**: DOOM walks a BSP tree built offline, so walls come out in front-to-back order. Each wall column it draws is marked as solid, so walls behind it are skipped with no depth buffer. Floors and ceilings are filled afterward from visplanes, and too many of them crashes the game (128 max). [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php)
 - **DOOM (1993)**: Collision and sight tests use precomputed data: a 128-unit blockmap grid limits which lines are tested, and the REJECT table answers 'can sector A ever see sector B' before any trace runs. Cheap tests first, expensive traces only when needed. [DOOM source: p_sight.c — REJECT and line of sight](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c)
@@ -61,8 +61,6 @@ When you use this technique, tell the user which of these games or sources it fo
 - **Noita**: Simulating every pixel as a physical material (oil, fire, acid, gunpowder, water) turned tiny cellular rules into wild emergent combat, with dirty-rectangle chunking keeping it at 60 fps. [Exploring the Tech and Design of Noita](https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, Ch. 7 Spatial Partitioning (uniform grids, hashed grids, trees, sort and sweep)). The reference chapter: how to pick a cell size, how to hash infinite grids, when trees beat grids.
 - [Optimized Spatial Hashing for Collision Detection of Deformable Objects](https://matthias-research.github.io/pages/publications/tetraederCollision.pdf) (Matthias Teschner, Bruno Heidelberger, Matthias Müller, Danat Pomeranets, Markus Gross, 2003). The standard hash function and analysis of hash table size and cell size for a hashed uniform grid.
@@ -78,3 +76,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 59 The Idea of BSP Trees; Ch. 60 Compiling BSP Trees). BSP trees explained from scratch, then built.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/spatial-partitioning
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

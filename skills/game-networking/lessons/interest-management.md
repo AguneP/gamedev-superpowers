@@ -4,6 +4,8 @@ Also called: relevancy, area of interest, AOI, network culling, NetCullDistanceS
 
 Compute a separate set of relevant entities for each connection. The ring tracks one observer. Bright columns are inside its area of interest. Increase the radius and compare payload per second with broadcasting every entity.
 
+**Read first** [Interest management for distributed virtual environments](https://doi.org/10.1145/2535417) by Elvis S. Liu & Georgios K. Theodoropoulos. Compare ways to partition space and select recipients.
+
 ## When to use it
 
 Use when world size grows faster than what one player can interact with. Keep party status and global objectives on separate channels.
@@ -42,17 +44,15 @@ Group the head and hands of a remote avatar so they appear together. Keep tracki
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Destiny**: A public area can outlive the player hosting its physics. Bungie split activity logic from local simulation so players could move between encounters and the physics host could change. [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s)
 - **Fortnite Battle Royale**: Persistent graph nodes reuse lists of relevant actors across frames and connections. Look at the grid node to see how a server avoids repeated distance tests. [Replication Graph Overview and Proper Replication Methods](https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Interest management for distributed virtual environments](https://doi.org/10.1145/2535417) (Elvis S. Liu & Georgios K. Theodoropoulos, 2014, ACM Computing Surveys · spatial filtering). Compare ways to partition space and select recipients.
 - [Actor Relevancy](https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine) (Epic Games, UE 5, Relevancy checks). Shows how owner and distance rules interact per connection.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Scalability & Bandwidth Filtering). Practical techniques for spatial relevancy, update priority queues and packet budgets.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/interest-management
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

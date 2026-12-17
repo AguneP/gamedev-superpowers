@@ -4,13 +4,15 @@ Also called: profiler, Unreal Insights, Tracy, Unity Profiler, ProfilerMarker, p
 
 Profiling means measuring where frame time and memory actually go before changing anything. Instrumentation is adding named timing scopes and counters to your own code so it shows up in the profiler next to the engine's work. Without it, game code appears as one big 'Tick' block and you end up optimizing by guessing. Profile a release-like build on target hardware with vsync off, find which thread is the bottleneck, then go deeper.
 
+**Read first** [Unreal Insights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine) by Epic Games. Official overview of the trace-based profiler: timing, counters, memory and networking views, and trace channels.
+
 ## When to use it
 
 Always, before optimizing anything, and continuously in CI or nightly builds on target hardware. Especially when a hitch has no obvious cause, or when an 'optimization' needs proving.
 
 ## When not to use it
 
-Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
+For a stated scale target, count work at that scale before settling on one bottleneck. Check simulation, animation and rendering independently. A grid can cut proximity tests while leaving a pose update and several draws per character. Read the draw calls lesson for animated crowds. Implement the changes the counts justify, even when you cannot run a capture. Mark estimates as estimates and give a way to test them. Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
 
 ## Reference design
 
@@ -44,8 +46,6 @@ Profile on the headset and make sure reprojection is visible in the capture, bec
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Unreal Insights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine) (Epic Games, 2026). Official overview of the trace-based profiler: timing, counters, memory and networking views, and trace channels.
 - [ProfilerMarker](https://docs.unity3d.com/ScriptReference/Unity.Profiling.ProfilerMarker.html) (Unity, 2026). Unity's low-overhead way to add named scopes to C# code so they appear in the Profiler timeline.
 - [The Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html) (Godot Engine, 2026). Godot's built-in profiler: frame, physics and script function times, and how to read them.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). Profiling checklist (packaged build, vsync off, lighting built), finding the bottleneck, Insights trace channels and bookmarks, `memreport -full` and `DumpTicks`.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/profiling-instrumentation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: asset cooking, cook, asset import, texture compression, Derived Dat
 
 The file an artist saves is almost never the file the game loads. A layered image becomes a block-compressed texture, a modelling scene becomes a mesh whose vertices are reordered for the GPU, a level becomes lightmaps, probes and a navigation mesh. The steps that do this make up the asset pipeline: import (read the source), cook or bake (do the expensive work), and package (store the result where the game can load it fast). Baking exists because of a simple trade: work that is far too slow for a 16 ms frame is fine at 16 minutes on a build machine, so you ship the answer, a lookup table or a texture, instead of the computation. Two rules keep a pipeline usable. First, rebuild only what changed: hash everything a step reads (source bytes, import settings, tool version, the hashes of its dependencies) and reuse the stored output when the hash matches, so a build with no changes takes seconds. Second, keep builds deterministic: the same inputs give the same output bytes on every machine, so caches can be shared and a changed output means something. The cost is waiting. Artists feel the pipeline on every edit, so its speed is part of the game's quality.
 
+**Read first** [Asset Systems and Scalability](https://guide.handmadehero.org/hmcon/2016/03/) by Chris Butcher (Bungie), with Casey Muratori. A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need.
+
 ## When to use it
 
 Use it as soon as the file you ship differs from the file an artist edits, or when a task (texture compression, atlas packing, lightmaps, navigation meshes, shader variants) takes longer at load time than you can afford. Do not write your own when the project is small and the engine's importer already caches results: then the engine is your pipeline and a custom one is a second thing to maintain. Do not bake what is cheap to compute at load, or what changes while playing (dynamic lights, generated levels); keep those at runtime.
@@ -44,8 +46,6 @@ Standalone headsets need ASTC textures, smaller meshes and baked lighting, while
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Asset Systems and Scalability](https://guide.handmadehero.org/hmcon/2016/03/) (Chris Butcher (Bungie), with Casey Muratori, 2016). A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need.
 - [Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond](https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s) (Bungie, 2018). A dependency-graph pipeline used for local iteration by hundreds of creators and for shipping builds and patches. The GDC Vault page has the overview; the recording may need a Vault membership.
 - [Accelerating player builds with an incremental build pipeline](https://unity.com/blog/engine-platform/accelerating-player-builds-with-incremental-build-pipeline) (Jonas Echterhoff (Unity), 2022). How Unity turned a list of build steps into a graph of inputs and outputs so a second build with no changes is close to instant.
@@ -58,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Section 1.7 Tools and the Asset Pipeline; Ch. 7 Resources and the File System). The asset conditioning pipeline in a shipped engine, and how the runtime resource manager consumes what it produces.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/asset-pipeline
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

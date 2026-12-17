@@ -6349,27 +6349,6 @@
   "blocked": false,
   "page_title": "GitHub - mxgmn/WaveFunctionCollapse: Bitmap &amp; tilemap generation from a single example with the help of ideas from q"
  },
- "https://algorithmicbotany.org/papers/abop/abop.pdf": {
-  "ok": false,
-  "how": "http",
-  "status": 0,
-  "final": "https://algorithmicbotany.org/papers/abop/abop.pdf",
-  "blocked": false
- },
- "https://algorithmicbotany.org/papers/graphical.gi86.pdf": {
-  "ok": false,
-  "how": "http",
-  "status": 0,
-  "final": "https://algorithmicbotany.org/papers/graphical.gi86.pdf",
-  "blocked": false
- },
- "https://algorithmicbotany.org/papers/colonization.egwnp2007.html": {
-  "ok": false,
-  "how": "http",
-  "status": 0,
-  "final": "https://algorithmicbotany.org/papers/colonization.egwnp2007.html",
-  "blocked": false
- },
  "https://marian42.de/article/wfc/": {
   "ok": true,
   "how": "http",
@@ -8657,10 +8636,119 @@
   "page_title": "2D Physics • 2D game development • 6000.0 • Unity Editor"
  },
  "https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 0,
+  "status": 200,
   "final": "https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels",
-  "blocked": false
+  "blocked": false,
+  "page_title": "Cellular Automata Method for Generating Random Cave-Like Levels - RogueBasin"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/tasks-systems-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/tasks-systems-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Tasks Systems in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects",
+  "blocked": false,
+  "page_title": "Transferable objects - Web APIs | MDN"
+ },
+ "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers",
+  "blocked": false,
+  "page_title": "Using Web Workers - Web APIs | MDN"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering",
+  "blocked": false,
+  "page_title": "Chapter 2. Animated Crowd Rendering | NVIDIA Developer"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html",
+  "blocked": false,
+  "page_title": "WorkerThreadPool &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html",
+  "blocked": false,
+  "page_title": "Thread-safe APIs &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/job-system-overview.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/scripting/programming-distribute-work-threads/job-system/overview",
+  "blocked": false,
+  "page_title": "Job system overview • Write multithreaded code with the job system • 6000.0 • Unity Editor"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/resources/loadasync",
+  "blocked": false,
+  "page_title": "LoadAsync • Resources • 6000.0 • Unity Editor"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Jobs.IJobParallelFor.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unity/jobs/ijobparallelfor",
+  "blocked": false,
+  "page_title": "IJobParallelFor • Unity.Jobs • 6000.0 • Unity Editor"
+ },
+ "https://threejs.org/docs/pages/PMREMGenerator.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://threejs.org/docs/pages/PMREMGenerator.html",
+  "blocked": false,
+  "page_title": "PMREMGenerator - Three.js Docs"
+ },
+ "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine",
+  "blocked": false,
+  "page_title": "GDC Vault - Parallelizing the Naughty Dog Engine Using Fibers"
+ },
+ "https://link.springer.com/book/10.1007/978-1-4613-8476-2": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Springer lists the title, both authors and the 1990 edition. Automated requests received a challenge page."
+ },
+ "https://graphicsinterface.org/proceedings/gi1986/gi1986-44/": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Graphics Interface lists the paper in the 1986 proceedings on pages 247–253. Automated requests returned 403."
+ },
+ "https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb",
+  "blocked": false,
+  "page_title": "Modeling Trees with a Space Colonization Algorithm"
  }
 }

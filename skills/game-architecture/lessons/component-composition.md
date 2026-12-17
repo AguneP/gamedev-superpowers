@@ -4,6 +4,8 @@ Also called: composition over inheritance, favor composition, component-based de
 
 The old way to model game objects was a deep class tree: GameObject, then Actor, then Character, then Enemy, then FlyingEnemy. It breaks as soon as you want something that sits in two branches, like a flying enemy that is also a pickup, or a door that can be damaged. Composition flips this: an object is a container, and behavior comes from the components you attach (Renderer, Collider, Health, AIController). Each component does one job and talks to others through small interfaces or messages. Designers can make new kinds of objects by combining parts, often without code. Unity's GameObject and MonoBehaviour, Unreal's Actor and ActorComponent, and Godot's node tree are all versions of this. It is not the same as ECS: here components usually still have methods and live inside their object; ECS goes further and splits data from behavior.
 
+**Read first** [Component](https://gameprogrammingpatterns.com/component.html) by Robert Nystrom. The chapter on splitting one monolithic class into independent components, with the communication options between them.
+
 ## When to use it
 
 Default for gameplay objects in Unity, Unreal and Godot. Use inheritance only for true 'is-a' relationships that will never need mixing, and keep it shallow. Move to ECS for very large counts of similar entities.
@@ -44,8 +46,6 @@ Interactables are a good fit for composition on every headset: a Grabbable, a Us
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Component](https://gameprogrammingpatterns.com/component.html) (Robert Nystrom, 2014). The chapter on splitting one monolithic class into independent components, with the communication options between them.
 - [Evolve Your Hierarchy: Refactoring Game Entities with Components](https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/) (Mick West, 2007). First-hand account of moving Tony Hawk-era Neversoft code from a deep hierarchy to components.
 - [A Data-Driven Game Object System](https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf) (Scott Bilas, 2002). Dungeon Siege's component-based object system, an early shipped example of composition defined in data.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Scene organization](https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html) (Godot Engine contributors, 2024). Godot's guidance on composing scenes from child nodes and keeping them loosely coupled.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/component-composition
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

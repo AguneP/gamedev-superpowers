@@ -4,6 +4,8 @@ Also called: rain system, rain particles, wetness, wet surfaces, puddles, rain r
 
 Weather is not an effect. It is a state, a few numbers (rain intensity, wetness, snow cover, wind) that many small systems read. Rain particles live only in a box that follows the camera, because rain 50 m away is invisible and costs the same as rain you see. A top-down depth map of the nearby world answers the question "is this point under a roof?" for the rain, the splashes and the droplets on the lens alike. Splashes are spawned at random positions read from that map, not by colliding every drop. Wetness is a second number that rises when rain starts and falls slowly after it stops; it darkens the diffuse color and raises the gloss, and puddles and ripples appear only where the water level passes a painted threshold. Snow works the same way, with accumulation read from the up-facing normal. Lightning is a short, very bright directional light. In Dontnod's Remember Me, the rain depth map, splashes, rain streaks and lens droplets together cost about 2.7 ms on PS3 and Xbox 360, and a table of light, moderate and heavy rain tied the parameters of every effect to one rain type, so designers and QA could reason about it.
 
+**Read first** [Water drop 2a – Dynamic rain and its effects](https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/) by Sébastien Lagarde (Dontnod). The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code.
+
 ## When to use it
 
 Use it for any outdoor game where rain or snow is part of the mood: third-person adventures, driving games, open worlds. Do not build the full stack when the camera is fixed or far away: a screen overlay or one animated texture on a cylinder around the camera, which Lagarde measured at a constant cost whatever the rain strength, may be all you need, and in a top-down or 2D game a few 2D particles and a color tint do the job. Do not author a wet and a dry version of every asset: Far Cry 6 made wetness a tech-art feature that works by default on all assets. And do not simulate fluids for ripples; a tiled ripple texture with a few layers looks right.
@@ -53,8 +55,6 @@ Lens droplets and screen-space rain are wrong in a headset: there is no lens. Ke
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Water drop 2a – Dynamic rain and its effects](https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/) (Sébastien Lagarde (Dontnod), 2012). The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code.
 - [Water drop 2b – Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/) (Sébastien Lagarde (Dontnod), 2013). Wet level, puddles from vertex-color paint and heightmaps, flood levels, procedural ripples that need enough water, rain fog, and the table that ties light, moderate and heavy rain to every parameter.
 - [Water drop 1 – Observe rainy world](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/) (Sébastien Lagarde (Dontnod), 2012). Photos and observations of what rain actually does to a city, which is the checklist for what your system must show.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [GPU Raytracing Collisions in Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-raytracing-collisions-in-niagara-for-unreal-engine) (Epic Games, 2026). Explains why the older depth-buffer collision is cheap but inaccurate (particles vanish when they leave the screen) and the experimental ray-traced option with a fallback to global distance fields.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/weather-effects
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

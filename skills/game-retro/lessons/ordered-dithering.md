@@ -4,6 +4,8 @@ Also called: Bayer matrix, Bayer dithering, Floyd-Steinberg, error diffusion, bl
 
 Dithering lets a few colors pass for many. You cannot show 40% gray with black and white alone, but you can show a pattern of pixels whose average is 40% gray, and the eye does the mixing. There are three families. Ordered dithering compares each pixel with a threshold map tiled across the screen; a Bayer matrix makes a regular crosshatch that is cheap, parallel and identical every frame. Error diffusion, such as Floyd-Steinberg, rounds one pixel and pushes the leftover error onto its unvisited neighbours; it looks best on still images, but every pixel depends on the ones before it, so it is serial and a small change anywhere ripples onward. Blue noise is also a threshold map, with its energy pushed to high frequencies, so it shows no grid and no clumps. Dithering is not only for 1-bit art. A little noise added before rounding hides banding in 8-bit gradients and HDR skies, and comparing alpha with a threshold gives sort-free screen-door transparency. The hard part in games is stability: if the pattern is glued to the screen while objects move, it swims. Return of the Obra Dinn solved that with several tuned patterns, which is why it is the reference to read.
 
+**Read first** [Ditherpunk: the article I wish I had about monochrome image dithering](https://surma.dev/things/ditherpunk/) by Surma. The clearest walk through thresholding, white noise, Bayer, blue noise and error diffusion with working code and side-by-side images, built around how Obra Dinn does it.
+
 ## When to use it
 
 Use it for hard color limits (1-bit, 4-bit, CGA or Game Boy looks), to hide banding in dark gradients, fog and HDR output (noise of about one step before rounding to 8 bits), and for cheap transparency or LOD cross-fades with no sorting. Do NOT use ordered or error-diffusion dithering to get smooth shades on a high-resolution display that moves: it shimmers when the camera pans, and temporal anti-aliasing then smears it. For banding, add blue noise of about one least-significant bit, or render in higher precision. Run Floyd-Steinberg only on baked images, never per frame.
@@ -53,8 +55,6 @@ A pattern fixed to the display swims against the world every time the head moves
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Ditherpunk: the article I wish I had about monochrome image dithering](https://surma.dev/things/ditherpunk/) (Surma, 2021). The clearest walk through thresholding, white noise, Bayer, blue noise and error diffusion with working code and side-by-side images, built around how Obra Dinn does it.
 - [Return of the Obra Dinn devlog: dithering](https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742) (Lucas Pope, 2017). The game developer's own account: an 8x8 Bayer matrix and a 128x128 blue noise field, why a fixed screen pattern swims under camera motion, and the compromises made to hold it still. The forum may refuse automated fetches; it opens in a normal browser.
 - [Free blue noise textures](https://momentsingraphics.de/BlueNoise.html) (Christoph Peters, 2016). Ready-made tileable blue noise textures, the void-and-cluster method that makes them, and where they help in a renderer.
@@ -65,3 +65,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Standard Material 3D and ORM Material 3D: Alpha Hash](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot contributors, 2025). Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ordered-dithering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

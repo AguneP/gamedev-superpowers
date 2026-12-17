@@ -4,6 +4,8 @@ Also called: BSP, binary space partitioning, BSP tree, Doom renderer, Quake BSP,
 
 A binary space partitioning (BSP) tree cuts space with a plane, then cuts each half again, until every leaf is a simple convex region. Built offline from a level's walls, it answers 'which side of this wall is the camera on?' at every node, and visiting the near side first gives an exact front-to-back order for any viewpoint, with no sorting at runtime. DOOM (1993) used this with no depth buffer: it walked the tree front to back, marked screen columns as solid once a wall covered them (solidsegs), and skipped whole subtrees whose bounding box was already hidden. Quake added a precomputed visibility set per leaf and used separate BSP hulls for collision against brushes; Source and Unreal kept brush-based BSP for level geometry. The cost is that the tree is static: building it splits polygons, rebuilding is slow, and moving objects have to live outside it. As GPUs got depth buffers and levels became mostly meshes, engines moved to bounding volume hierarchies (BVHs) and grids, which handle moving and arbitrary geometry and can be rebuilt every frame.
 
+**Read first** [On visible surface generation by a priori tree structures](https://doi.org/10.1145/965105.807481) by Henry Fuchs, Zvi M. Kedem, Bruce F. Naylor. The original BSP-tree paper: split space by planes once, offline, so any viewpoint gets a correct back-to-front (or front-to-back) order cheaply.
+
 ## When to use it
 
 Static, mostly planar indoor levels where you need exact visibility order or cheap point-in-region queries: software renderers, retro or tiny-memory targets, CSG level editors, and as the step before computing a PVS. Not for open worlds, dynamic geometry or dense meshes; use a BVH, octree or grid there.
@@ -44,8 +46,6 @@ A BSP itself is cheap, but its main gift, exact back-to-front order, matters les
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [On visible surface generation by a priori tree structures](https://doi.org/10.1145/965105.807481) (Henry Fuchs, Zvi M. Kedem, Bruce F. Naylor, 1980). The original BSP-tree paper: split space by planes once, offline, so any viewpoint gets a correct back-to-front (or front-to-back) order cheaply.
 - [Graphics Programming Black Book, Ch. 59: The Idea of BSP Trees](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-59.md) (Michael Abrash, 1997). Plain-language explanation of BSP trees and how walking them gives a visibility order, by the Quake renderer's co-author.
 - [Graphics Programming Black Book, Ch. 60: Compiling BSP Trees](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md) (Michael Abrash, 1997). How a tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Thinking Parallel, Part III: Tree Construction on the GPU](https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/) (Tero Karras, 2012). How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/bsp-trees
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

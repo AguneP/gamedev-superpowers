@@ -4,6 +4,8 @@ Also called: playtest, kill your darlings, think aloud, usability testing, user 
 
 Once you have built a level or mechanic, you suffer from designer blindness: you can no longer experience it as a newcomer. The fastest cure is silent observation — put a fresh player in front of your build, ask them to think aloud, and resist every urge to explain the controls or defend a choice. Watch where their eyes linger, where they hesitate, and what they misread. Players are uncanny at pointing to real friction, even when their suggested fix is wrong. And when a clever gimmick you spent a week crafting confuses players or drags down pacing, killing that darling almost always makes the rest of the game shine.
 
+**Read first** [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) by Tracy Fullerton. The definitive guide to recruiting testers, observing silently and turning raw notes into fixes.
+
 ## When to use it
 
 Continuously from the first graybox through beta — especially whenever a team argues in circles about whether a puzzle, UI flow or difficulty spike is "obvious".
@@ -42,13 +44,9 @@ Record the mirrored desktop feed plus microphone audio so you capture exactly wh
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Legend of Zelda: Breath of the Wild**: Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world. [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapter 9, Playtesting). The definitive guide to recruiting testers, observing silently and turning raw notes into fixes.
 - [The Design of Everyday Things, Revised ed.](https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things) (Don Norman, 2013, Chapters 1 & 2, Affordances, Signifiers & Conceptual Models). Explains why players misread rooms and buttons when the designer's mental model isn't visible in the world.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Curse of Knowledge in Economic Settings: An Experimental Analysis](https://doi.org/10.1086/261651) (Colin Camerer, George Loewenstein, Martin Weber, 1989, Main findings). Empirical demonstration of why creators cannot accurately simulate a first-time player's confusion.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/playtesting-and-kill-your-darlings
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

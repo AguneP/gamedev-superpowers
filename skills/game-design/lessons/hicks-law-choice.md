@@ -4,6 +4,8 @@ Also called: Hick-Hyman law, choice overload, decision time, menu design, progre
 
 Hick's law says the time to choose grows with the logarithm of the number of equally likely options. Going from 2 to 4 choices costs as much extra time as going from 4 to 8. Frequent choices are faster than rare ones, so ordering by frequency helps too. People also hold only a few items in working memory, so long flat lists force them to scan back and forth. Progressive disclosure keeps the first screen small, showing the common actions and moving the rest one level down. In play, the same idea limits how many abilities a new player meets at once and why radial menus with 4-8 slots work under pressure. The law applies to choosing among known options; searching an unfamiliar list is slower and grows linearly with its length.
 
+**Read first** [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) by Jakob Nielsen. Defer advanced or rare options to a second level; how to pick what goes on the first screen.
+
 ## When to use it
 
 Main menus, settings, dialogue choices, ability wheels, crafting screens, shop lists and onboarding. Less relevant to expert players with memorised layouts who no longer choose so much as recall positions.
@@ -44,8 +46,6 @@ Reading text in a headset is slower and menus float in space, so keep choices fe
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) (Jakob Nielsen, 2006). Defer advanced or rare options to a second level; how to pick what goes on the first screen.
 - [On the rate of gain of information](https://doi.org/10.1080/17470215208416600) (W. E. Hick, 1952). Choice reaction time rises with the log of the number of equally likely options.
 - [Stimulus information as a determinant of reaction time](https://doi.org/10.1037/h0056940) (Ray Hyman, 1953). Shows the slope is in bits of information: frequent options are chosen faster than rare ones, not just fewer options.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Hick's Law](https://lawsofux.com/hicks-law/) (Jon Yablonski, 2020). One-page summary with UI examples of reducing and chunking choices.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hicks-law-choice
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

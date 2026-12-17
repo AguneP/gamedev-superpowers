@@ -4,6 +4,8 @@ Also called: coyote jump, ledge forgiveness, jump grace period, late jump, ledge
 
 Players judge a ledge by eye, and their thumbs run a few frames behind. Coyote time forgives that delay: for about a tenth of a second after the feet leave the ground, the game still accepts a jump. In the demo both runners get the same late press. One has already lost the right to jump. The other clears the gap.
 
+**Read first** [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) by Maddy Thorson. A shipped game's list of forgiveness mechanics (coyote time, jump buffering, corner correction, halved gravity at the apex) with the reasoning behind each.
+
 ## When to use it
 
 Add it to any game where the player runs and jumps off edges. It covers presses that come late; input buffering covers presses that come early, and most platformers use both. Shorten it or turn it off in a game about exact positions, where leaving the ground is meant to be final.
@@ -41,16 +43,14 @@ Only applies to artificial-locomotion jumping. Jumping in VR is a comfort risk o
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Celeste**: Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs. [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) (Maddy Thorson, 2020). A shipped game's list of forgiveness mechanics (coyote time, jump buffering, corner correction, halved gravity at the apex) with the reasoning behind each.
 - [Math for Game Programmers: Building a Better Jump](https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building) (Kyle Pittman (Minor Key Games), 2016). Derives jump velocity and gravity from designer terms (height, distance to peak), the clean way to set up the jump that coyote time extends.
 - [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (Mark Brown (Game Maker's Toolkit), 2022). Playable sandbox: toggle coyote time and jump buffer and feel the difference immediately. Good for convincing designers.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/coyote-time
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: vector field pathfinding, Dijkstra map, integration field, RTS crow
 
 When hundreds of units head for the same place, running A* for each one wastes time and makes them queue along the same narrow line. A flow field turns the problem around: run one search outward from the goal over the whole grid (a Dijkstra or breadth-first integration field), then store at each cell the direction to the cheapest neighbor. Every unit just reads the arrow under its feet, so the cost no longer grows with the number of units. Add local steering (separation, avoidance) on top so units do not overlap, and recompute only the sectors that change when a wall or door changes.
 
+**Read first** [Crowd Pathfinding and Steering Using Flow Field Tiles](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf) by Elijah Emerson. The Supreme Commander 2 system: cost, integration and flow field tiles plus a portal graph, so thousands of units share one path solve.
+
 ## When to use it
 
 RTS armies, zombie hordes, crowds and tower defense: many agents, few destinations. For a handful of units with different goals, plain A* per unit is simpler and cheaper.
@@ -44,8 +46,6 @@ Flow fields fit VR well because they keep the AI cost per frame low and steady, 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Crowd Pathfinding and Steering Using Flow Field Tiles](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf) (Elijah Emerson, 2013, Chapter 23). The Supreme Commander 2 system: cost, integration and flow field tiles plus a portal graph, so thousands of units share one path solve.
 - [Continuum crowds](https://doi.org/10.1145/1141911.1142008) (Adrien Treuille, Seth Cooper, Zoran Popović, 2006). The research that treats a crowd as a field: a dynamic potential field steers every agent toward its goal and around each other.
 - [Flow Field Pathfinding for Tower Defense](https://www.redblobgames.com/pathfinding/tower-defense/) (Amit Patel, 2014). An interactive explanation of one breadth-first search from the goal turning into a direction for every tile.
@@ -53,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Flow Field Pathfinding](https://leifnode.com/2013/12/flow-field-pathfinding/) (Leif Erkenbrach, 2013). Implements Emerson's cost, integration and flow pipeline and shows the integration field step by step.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/flow-fields
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

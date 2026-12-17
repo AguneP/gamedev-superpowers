@@ -4,6 +4,8 @@ Also called: GPGPU, ComputeShader, dispatch, thread groups, workgroups, compute 
 
 A compute shader is a function the GPU runs thousands of times at once, with no triangles or pixels involved. You say how many copies to start, and each copy gets an index that picks its slice of the data. The copies are called threads, but they behave like SIMD lanes: 32 or 64 of them run in lockstep as one bundle (a warp or wave). Threads are grouped into workgroups (thread groups in D3D and Unity). A group sits on one core, so its threads can share a small, fast scratchpad (shared memory, 16 to 32 KB) and wait for each other at a barrier. Different groups cannot wait for each other. You dispatch groups, not threads: groups = ceil(n / groupSize), and 64 is a safe group size. Speed comes from two habits. Keep the lanes of a bundle on the same branch, or the bundle runs both sides. Let neighboring threads touch neighboring memory, so one fetch serves many of them (coalescing). Buffers hold any data and allow atomics; textures suit 2D neighborhoods. Games use compute for particles, culling, skinning, terrain, fluid and light lists. The hidden cost is reading results back to the CPU, which stalls the GPU or arrives a few frames late.
 
+**Read first** [A trip through the Graphics Pipeline 2011, part 13: Compute Shaders](https://fgiesen.wordpress.com/2011/10/09/a-trip-through-the-graphics-pipeline-2011-part-13/) by Fabian Giesen. The clearest plain-language account of threads as SIMD lanes, warps, thread groups, shared memory and barriers, and why a barrier is cheap inside one group. Written for D3D11 but still true.
+
 ## When to use it
 
 Use it when the same small job runs over thousands of independent items and the result stays on the GPU: particles, instance culling, skinning, fluid grids, terrain and noise generation, light and cluster lists. Do not use it for a few hundred items, for data the CPU needs back this frame, or for long chains of dependent steps. The dispatch, the barrier and the readback can cost more than the CPU loop they replace. A fragment shader is simpler when the output is a texture and every pixel is independent. A job system with SIMD is simpler when the data already lives in CPU memory.
@@ -44,8 +46,6 @@ Run compute that serves both eyes (skinning, particles, culling) once per frame,
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [A trip through the Graphics Pipeline 2011, part 13: Compute Shaders](https://fgiesen.wordpress.com/2011/10/09/a-trip-through-the-graphics-pipeline-2011-part-13/) (Fabian Giesen, 2011). The clearest plain-language account of threads as SIMD lanes, warps, thread groups, shared memory and barriers, and why a barrier is cheap inside one group. Written for D3D11 but still true.
 - [Using Shared Memory in CUDA C/C++](https://developer.nvidia.com/blog/using-shared-memory-cuda-cc/) (Mark Harris (NVIDIA), 2013). What shared memory is, how banks work and why two threads hitting the same bank take turns, and why a barrier inside divergent code is a bug. CUDA words, same ideas as every API.
 - [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) (Hubert Nguyen (ed.), 2007, Ch. 39 Parallel Prefix Sum (Scan) with CUDA). The scan (running sum) is the tool behind stream compaction, sorting and building lists on the GPU. Shows the naive O(n log n) version, the work-efficient one with 2(n-1) adds, and bank conflicts. Hardware numbers are from 2007.
@@ -58,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Using compute shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/compute_shaders.html) (Godot Engine, 2026). A complete small example with GLSL, local_size, a storage buffer, a dispatch and a readback. Also warns about mobile driver bugs and long dispatches that trigger a Windows driver reset.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/compute-shaders
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

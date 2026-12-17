@@ -4,6 +4,8 @@ Also called: amortize, amortized update, stagger updates, round robin updates, w
 
 Two hundred enemies each choose a target five times a second. If they all think on the same frame, that frame is slow and the next eleven have nothing to do. Split them into groups and let one group think per frame. The total work is the same and the spike is gone. In the demo both crowds make the same number of decisions, and only the bottom graph stays flat.
 
+**Read first** [AI for Games, 3rd ed.](https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972) by Ian Millington. The most complete treatment of AI budgets: frequency and phase scheduling, priority schedulers, interruptible algorithms.
+
 ## When to use it
 
 Use it for decisions, path requests, visibility checks, spawning and loading: work that can be a few frames late without anyone noticing. Keep input, physics and anything the player is looking at closely on every frame.
@@ -42,13 +44,9 @@ Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice ever
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Ghost of Tsushima**: Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity. [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/contactUs)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [AI for Games, 3rd ed.](https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972) (Ian Millington, 2019, Ch. 10 Execution Management (scheduling, anytime algorithms, level-of-detail AI)). The most complete treatment of AI budgets: frequency and phase scheduling, priority schedulers, interruptible algorithms.
 - [Programming Game AI by Example](https://www.oreilly.com/library/view/programming-game-ai/9781556220784/) (Mat Buckland, 2005, Chapter on path planning — time-sliced path planning). Concrete C++ for an A* search that runs a few cycles per frame and resumes.
@@ -59,3 +57,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Aggregating Ticks to Manage Scale in Sea of Thieves](https://www.youtube.com/watch?v=CBP5bpwkO54) (Jon Holmes (Rare), 2019). Not by Looman (linked from his timers article). Jon Holmes (Rare) on replacing thousands of individual actor/component ticks with batched manager updates.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/time-slicing
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: RTX, DXR, DirectX Raytracing, hardware ray tracing, BLAS, TLAS, acc
 
 Ray tracing finds what a ray hits by walking an acceleration structure instead of testing every triangle. GPUs use a two-level bounding volume hierarchy (BVH): a bottom-level structure (BLAS) per mesh holding its triangles, and a top-level structure (TLAS) holding instances of those meshes with transforms. Static meshes build their BLAS once; skinned or deforming meshes must refit or rebuild every frame, and the TLAS is rebuilt every frame. Games use hybrid rendering: rasterise primary visibility as usual, then trace rays only for effects raster does badly (shadows, reflections, GI, AO). The budget is rays per pixel: 1 ray per pixel at 1080p is about 2 million rays, or about 124 million rays per second at 60 fps, per effect. Pipeline ray tracing (DXR 1.0 / Vulkan ray tracing pipelines) uses shader tables to run per-material hit shaders; inline ray tracing (RayQuery in DXR 1.1) traces from any shader and is simpler for shadow or AO rays. The costs are BVH builds, incoherent memory access, and shading at hit points.
 
+**Read first** [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2) by Eric Haines, Tomas Akenine-Moller (eds.). Free collection on DXR basics, ray offsets, BVH use, hybrid rendering and denoising from people who shipped RT games.
+
 ## When to use it
 
 Use for effects screen-space methods get wrong: soft shadows from area lights, off-screen reflections, dynamic GI. Skip it on hardware without RT cores, on standalone VR and mobile, and when baked lighting already looks right.
@@ -44,8 +46,6 @@ Not practical on standalone headsets (no RT hardware, strict thermal budgets). O
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Moller (eds.), 2019). Free collection on DXR basics, ray offsets, BVH use, hybrid rendering and denoising from people who shipped RT games.
 - [Hybrid Rendering for Real-Time Ray Tracing](https://media.contentapi.ea.com/content/dam/ea/seed/presentations/2019-ray-tracing-gems-chapter-25-barre-brisebois-et-al.pdf) (Colin Barre-Brisebois, Henrik Halen, Graham Wihlidal, Andrew Lauritzen, Jasper Bekkers, Tomasz Stachowiak, Johan Andersson, 2019). PICA PICA: which effects to rasterise, compute or trace, with budgets for shadows, reflections, AO and GI.
 - [DirectX Raytracing (DXR) Functional Spec](https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html) (Microsoft, 2024). Authoritative definitions of BLAS/TLAS, shader tables, ray flags, and the inline raytracing (RayQuery) model.
@@ -56,3 +56,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) (Peter Shirley, Trevor David Black & Steve Hollasch, 2025, Rays, a Simple Camera, and Background). Follow a primary ray from a pixel through a virtual camera into the scene.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ray-tracing
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

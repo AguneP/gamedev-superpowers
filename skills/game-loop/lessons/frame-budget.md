@@ -4,6 +4,8 @@ Also called: frame time, ms per frame, 60 fps budget, 16.6 ms, stat unit, stat u
 
 A 60 Hz screen asks for a new picture every 16.7 ms. At 90 Hz it is 11.1 ms, and at 120 Hz it is 8.3. Everything the game does for one picture has to fit in that time. Miss it by a little and, with ordinary VSync, the old picture stays up for one more refresh, so a frame that takes 17 ms can look as bad as one that takes 30. Add work in the demo until a bar crosses the line.
 
+**Read first** [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) by Jason Gregory (Naughty Dog). How a real engine splits a frame, measures it and budgets each subsystem.
+
 ## When to use it
 
 Set the budget at the start of a project and check it every week, not at the end. Set it per platform: a phone also has to stay cool for half an hour, so it can use much less than its peak speed. In VR a missed frame can make people ill, so leave more room.
@@ -42,8 +44,6 @@ Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing on
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Marvel's Spider-Man**: Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting. ['Marvel's Spider-Man': A Technical Postmortem](https://gdcvault.com/play/1026496)
 - **Ghost of Tsushima**: Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity. [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/contactUs)
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
@@ -51,8 +51,6 @@ When you use this technique, tell the user which of these games or sources it fo
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop). How a real engine splits a frame, measures it and budgets each subsystem.
 - [Myths and Misconceptions of Frame Pacing](https://www.youtube.com/watch?v=n0zT8YSSFzw) (Alen Ladavac (Croteam), 2019). Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.
@@ -64,3 +62,5 @@ Name the source you followed in your reply, so the user can read it.
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 28 Graphics Pipeline Performance). A step-by-step method to find which pipeline stage is the bottleneck before optimizing.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/frame-budget
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: flipbook, frame animation, AnimatedSprite2D, SpriteFrames, Paper2D 
 
 It is a flipbook on a single page. All the drawings of a run cycle sit in a grid in one image, and the game shows one cell at a time. Two drawings a second look like two drawings. At twelve a second the same ones look like running. The speed has to come from a clock. In the demo, change the screen's refresh rate: the top runner, which flips on every few frames drawn, speeds up, and the bottom one does not.
 
+**Read first** [What is a sprite sheet?](https://www.codeandweb.com/what-is-a-sprite-sheet) by CodeAndWeb. Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls.
+
 ## When to use it
 
 Use it for 2D characters, effects and animated icons. Pixel art usually looks best at 8 to 12 drawings a second, and smoke or fire at 24 or more. Use a skeleton when a character has many outfits or must aim in any direction, since every change would mean redrawing everything.
@@ -42,11 +44,11 @@ Sprite characters look like cardboard in stereo. Flipbooks still work well for d
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [What is a sprite sheet?](https://www.codeandweb.com/what-is-a-sprite-sheet) (CodeAndWeb, 2024). Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001). Timing on ones and twos (24 vs 12 drawings per second): why 8–12 fps sprite animation still reads as smooth.
 - [Unity Manual — Sprite Editor: slicing](https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html) (Unity, 2024). Grid and automatic slicing with pivot settings.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Walks, Runs & Frame Timing). Classic breakdown of contact, down, passing and up poses that make 8-frame sprite cycles read with weight.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/sprite-sheet-animation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

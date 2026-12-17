@@ -4,6 +4,8 @@ Also called: FSM, state pattern, HFSM, hierarchical state machine, StateTree, st
 
 A character with separate flags for jumping, attacking and running has eight combinations, and some of them make no sense. A state machine keeps one current state and a list of allowed moves out of it. From running you can jump or attack; from jumping you can land. If a button asks for something that is not on the list, nothing happens. In the demo the top robot uses three switches and ends up in mixes such as jumping and running at once.
 
+**Read first** [Game Programming Patterns](https://gameprogrammingpatterns.com/state.html) by Robert Nystrom. Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples.
+
 ## When to use it
 
 Use it for characters, doors, menus, match phases and enemies with a handful of modes. With more than about ten states, or with behavior shared by many, use nested states or a behavior tree. If two things are independent, such as walking and aiming, use two small machines.
@@ -42,15 +44,11 @@ Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a cl
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **F.E.A.R.**: A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions. [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf)
 - **For Honor**: Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input. [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road)
 - **Half-Life (1998)**: Half-Life's monsters run schedules, short scripts of tasks like 'find cover' or 'reload'. Conditions such as seeing the enemy or hearing a sound interrupt the current schedule and choose a new one. Designers could also take a monster over with scripted_sequence for story beats. [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Game Programming Patterns](https://gameprogrammingpatterns.com/state.html) (Robert Nystrom, 2014, State chapter). Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples.
 - [Statecharts: A Visual Formalism for Complex Systems](https://doi.org/10.1016/0167-6423(87)90035-9) (David Harel, 1987). Hierarchical and parallel states, the answer when a flat FSM explodes in transitions.
@@ -59,3 +57,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp) (Valve, 1999). Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/state-machine
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

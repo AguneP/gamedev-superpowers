@@ -19,11 +19,11 @@ Each area below can cause this. Match the closest description, then read that le
 
 - dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; sunlit surfaces look dirty: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky: [Reflections](../../game-lighting/lessons/reflections.md)
-- shadowed areas are flat, uniformly dark or a single ambient color; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second: [Global illumination](../../game-lighting/lessons/global-illumination.md)
+- lighting looks flat and shadows are filled with one ambient color; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second: [Global illumination](../../game-lighting/lessons/global-illumination.md)
 - dark lines or light leaks along mesh seams and corners; moving characters look too bright or too dark against the level: [Lightmaps (baked lighting)](../../game-lighting/lessons/lightmaps.md)
 - small bright lights are lost in noise: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - a light switches off but the room fades to dark over a second: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
-- interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- indoor lighting looks flat and dull even with several lights; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - a window or tube light should reflect as a rectangle or a line; a bigger light changes the brightness of the whole room; emissive mesh glows but lights nothing around it: [Area lights and light shapes](../../game-lighting/lessons/area-lights.md)
 - the sun is far too bright or the room lamps are invisible; lights imported from another tool have the wrong brightness: [Physical light units, color temperature and exposure](../../game-lighting/lessons/light-units.md)
 

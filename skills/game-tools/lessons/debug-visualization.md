@@ -4,6 +4,8 @@ Also called: debug draw, gizmos, Debug.DrawLine, DrawDebugLine, Gameplay Debugge
 
 A game is full of things you cannot see: a hitbox, a velocity, a ray that missed, the path the AI wanted to take, a packet that arrived late. A debugger shows numbers one frame at a time and stops the game. A debug view shows them as shapes in the world while the game runs, and a bug that you can see is usually half fixed. The core tool is immediate-mode debug draw: a few calls such as line(a, b, color), sphere(center, radius) and text(position, string) that any code can call at any moment. They go into a per-frame list that the renderer draws after the scene and then clears, and an optional duration keeps a shape on screen for a second so one-frame events can be read. Around it you add a switch per system (physics, AI, navigation, network) through console variables or a menu, and an immediate-mode UI such as Dear ImGui for sliders, tables and plots without building real UI. For anything too fast to see, record it: keep the last few seconds of positions and draw them as a trail, or plot a value over time. The cost is discipline. Draw the data the system really reads, not a copy, or the picture will lie, and compile the tools out of shipping builds.
 
+**Read first** [Dear ImGui](https://github.com/ocornut/imgui) by Omar Cornut. The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs.
+
 ## When to use it
 
 Use it for anything spatial or hard to see: physics and collision, AI and navigation, cameras, networking and prediction. Build the first version (hitbox lines and a toggle key) in the first week; each new system gets its own draw category the day it is written. Do not build a tool suite before you have a question. For a single hidden value a Debug.DrawLine or an on-screen number is enough, and the engine's own collision, navigation and physics views should be turned on before you write any of your own.
@@ -44,8 +46,6 @@ Screen-space overlays do not work in a headset. Draw debug shapes in world space
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Dear ImGui](https://github.com/ocornut/imgui) (Omar Cornut, 2026). The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs.
 - [Immediate-Mode Graphical User Interfaces](https://caseymuratori.com/blog_0001) (Casey Muratori, 2005). The original explanation of the immediate-mode idea: no widget objects to create and keep in sync, just a call per frame. The same idea drives debug draw.
 - [In-Game Debugging and Visualization Tools](https://gdcvault.com/play/1016125/contactUs) (David "Rez" Graham (Electronic Arts), 2012). Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership.
@@ -58,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development). Logging, debug drawing, in-game menus and consoles, debug cameras and cheats, written from experience shipping games.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/debug-visualization
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -110,9 +110,9 @@
     "title": "The Algorithmic Beauty of Plants",
     "by": "Przemyslaw Prusinkiewicz, Aristid Lindenmayer",
     "year": 1990,
-    "venue": "Springer; free PDF from algorithmicbotany.org, Ch. 1 Graphical modeling using L-systems",
-    "url": "https://algorithmicbotany.org/papers/abop/abop.pdf",
-    "why": "The book on L-systems, free from the authors. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each."
+    "venue": "Springer, Ch. 1 Graphical modeling using L-systems",
+    "url": "https://link.springer.com/book/10.1007/978-1-4613-8476-2",
+    "why": "Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each."
    },
    {
     "kind": "paper",
@@ -129,7 +129,7 @@
     "by": "Przemyslaw Prusinkiewicz",
     "year": 1986,
     "venue": "Graphics Interface 1986",
-    "url": "https://algorithmicbotany.org/papers/graphical.gi86.pdf",
+    "url": "https://graphicsinterface.org/proceedings/gi1986/gi1986-44/",
     "why": "Where the turtle interpretation comes in: how a string becomes lines and branches on the screen."
    },
    {
@@ -138,7 +138,7 @@
     "by": "Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz",
     "year": 2007,
     "venue": "Eurographics Workshop on Natural Phenomena 2007",
-    "url": "https://algorithmicbotany.org/papers/colonization.egwnp2007.html",
+    "url": "https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb",
     "why": "The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about."
    },
    {

@@ -4,6 +4,8 @@ Also called: vertex wind, WPO wind, World Position Offset wind, Pivot Painter, P
 
 Wind on a tree is not one motion. It is three, stacked. The whole trunk leans slowly with the gust, the branches swing faster and a little late, and the leaves flutter fastest of all. Games fake this in the vertex shader with no physics: each vertex is moved by an amount that depends on how far out on the tree it sits, and that "how far out" is data baked into the mesh. Crytek's Crysis (Sousa, GPU Gems 3) split the work into main bending, driven by height and a wind vector, and detail bending, driven by painted vertex colors for edge stiffness, a per-leaf phase and leaf stiffness. SpeedTree orders its wind the same way: whole model, then branches, then leaves, each faster than the one before. Unreal's Pivot Painter bakes every branch's pivot into a texture, so each branch rotates about its real joint instead of sliding sideways. The hard part is believability, not cost. Cap the bend, keep each vertex the same distance from the root so branches do not stretch, give every tree its own phase, and drive all trees from one shared wind direction and a scrolling gust texture so a gust visibly crosses the forest.
 
+**Read first** [Chapter 16. Vegetation Procedural Animation and Shading in Crysis](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis) by Tiago Sousa (Crytek). The clearest short account of layered vertex wind: main bending from height and a wind vector, detail bending from painted vertex colors, triangle-wave approximations of sine, and the length-preserving rescale. Includes the shader listings.
+
 ## When to use it
 
 Use it for trees, bushes, vines, banners and grass: any plant repeated hundreds of times. It costs a handful of vertex instructions and works with instancing. Do not run all three layers on distant or low-poly trees. Past roughly 50 to 80 m (a starting value) leaf flutter is sub-pixel noise, so drop it, and at the billboard switch use one sine lean or none. Do not use shader wind when the wind must push the player, a rope or a physics object, because the CPU never sees the result; keep a CPU wind field for gameplay and feed the shader from it, as Ghost of Tsushima does with wind volumes. On Nanite meshes in Unreal, WPO wind forces conservative culling bounds, so use Nanite skinning or budget for it.
@@ -54,8 +56,6 @@ Both eyes must see the same wind, so use one shared clock and global parameters,
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Chapter 16. Vegetation Procedural Animation and Shading in Crysis](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis) (Tiago Sousa (Crytek), 2007). The clearest short account of layered vertex wind: main bending from height and a wind vector, detail bending from painted vertex colors, triangle-wave approximations of sine, and the length-preserving rescale. Includes the shader listings.
 - [Pivot Painter Tool 2.0 in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pivot-painter-tool-2-0-in-unreal-engine) (Epic Games, 2026). How per-branch pivots, axes and hierarchy depth are baked into textures, the import settings that keep the data intact (no mipmaps, sRGB off, nearest filter), the four wind levels in the foliage material function, and the optimization advice.
 - [Nanite Foliage](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage) (Epic Games, 2026). Why WPO wind is a poor match for Nanite (conservative cluster bounds, extra programmable raster bins) and the alternative: wind through a bone hierarchy with Nanite Skinning and the experimental Dynamic Wind plugin.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Shading language: global uniforms](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) (Godot Engine contributors, 2026). Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/foliage-wind
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

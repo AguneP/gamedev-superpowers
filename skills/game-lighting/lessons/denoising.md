@@ -4,6 +4,8 @@ Also called: denoiser, NRD, NVIDIA Real-Time Denoisers, SVGF, ReBLUR, OptiX deno
 
 At 1 sample per pixel, ray-traced shadows, reflections and GI are speckled noise. A real-time denoiser turns them into a clean image in 1-3 ms by reusing samples across time and space. Temporal accumulation reprojects each pixel into last frame using motion vectors and blends, often keeping 90-95% of history, which gives the equivalent of 10-30 samples. When history is invalid (disocclusion: a surface that was hidden last frame, or lighting that changed), the pixel has no history and must lean on a spatial filter. SVGF estimates per-pixel variance from history and blurs more where variance is high, using an edge-aware à-trous wavelet filter guided by depth, normal and luminance. NVIDIA NRD packages production denoisers: ReBLUR and ReLAX for diffuse and specular signals and SIGMA for shadows. DLSS Ray Reconstruction replaces the hand-tuned denoiser and upscaler with one neural network. The trade-off is always the same: more history gives less noise but more ghosting and lag; less history gives faster response but more flicker.
 
+**Read first** [Spatiotemporal variance-guided filtering: real-time reconstruction for path-traced global illumination](https://doi.org/10.1145/3105762.3105770) by Christoph Schied, Anton Kaplanyan, Chris Wyman, Anjul Patney, Chakravarty R. Alla Chaitanya, John Burgess, Shiqiu Liu, Carsten Dachsbacher, Aaron Lefohn, Marco Salvi. SVGF: temporal accumulation, variance estimation and an edge-aware à-trous filter. The template most game denoisers still follow.
+
 ## When to use it
 
 Any time you trace fewer than a few rays per pixel: RT shadows, AO, reflections, GI, path tracing. Use vendor libraries (NRD, DLSS RR, FidelityFX) when available; write your own only for simple signals like shadows or AO.
@@ -55,8 +57,6 @@ Temporal denoisers are dangerous in VR: head motion causes constant disocclusion
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Spatiotemporal variance-guided filtering: real-time reconstruction for path-traced global illumination](https://doi.org/10.1145/3105762.3105770) (Christoph Schied, Anton Kaplanyan, Chris Wyman, Anjul Patney, Chakravarty R. Alla Chaitanya, John Burgess, Shiqiu Liu, Carsten Dachsbacher, Aaron Lefohn, Marco Salvi, 2017). SVGF: temporal accumulation, variance estimation and an edge-aware à-trous filter. The template most game denoisers still follow.
 - [Gradient Estimation for Real-time Adaptive Temporal Filtering](https://doi.org/10.1145/3233301) (Christoph Schied, Christoph Peters, Carsten Dachsbacher, 2018). A-SVGF: detects where lighting changed and drops history there, fixing the lag and ghosting of plain temporal accumulation.
 - [NVIDIA Real-time Denoising (NRD) library](https://github.com/NVIDIA-RTX/NRD) (NVIDIA, 2024). Production denoisers: REBLUR (recurrent blur), RELAX (à-trous, designed for RTXDI) and SIGMA (shadows), with integration notes on inputs and motion vectors.
@@ -65,3 +65,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Q2RTX](https://github.com/NVIDIA/Q2RTX) (NVIDIA, 2019). NVIDIA's Quake II RTX source: path tracing plus denoising in a complete, playable game.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/denoising
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

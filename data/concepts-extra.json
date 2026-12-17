@@ -1002,6 +1002,10 @@
     "Any game larger than a prototype: open worlds, level transitions, character customisation, ability VFX and anything spawned on demand. Small games that fit in memory can load everything up front."
    ],
    [
+    "When the whole map loads at startup",
+    "Use chunk streaming if the load grows with the world. Resolve the spawn first, load its neighbors before enabling movement, then request nearby cells asynchronously and release cells beyond a wider radius. Drain both creation and destruction queues under a frame budget. Keep changes outside the instances by cell and stable object ID and restore them on return. Disabling every visited cell grows memory without bound."
+   ],
+   [
     "Implementation example",
     "```\n// soft reference: a path, not a loaded object\nSoftPtr<Mesh> bossMesh = \"/Game/Bosses/Dragon.Dragon\"\nonPlayerEntersArenaTrigger():                       // ~10 s before the boss appears\n    handle = assetManager.loadAsync(bossMesh, priority = High)\nonBossSpawn():\n    if handle.done: spawn(boss, handle.get())\n    else: spawn(boss, placeholderMesh); handle.onDone(swapMesh)\nonArenaExit(): handle.release()\n```"
    ],

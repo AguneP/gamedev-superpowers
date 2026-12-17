@@ -4,6 +4,8 @@ Also called: god rays, crepuscular rays, volumetric lighting, froxel, froxels, l
 
 Ordinary fog blends a surface toward a color by distance. Volumetric fog treats the air as a material: every bit of space can absorb and scatter light, so a spotlight shows a cone, a window casts shafts and a shadow carves a dark wedge through haze. Each point has a density (how much light it removes per meter), a color (albedo) and a phase function that says whether it scatters forward toward you, as haze does around the sun. The standard real-time method is a froxel grid. Cut the camera's view frustum into a 3D grid of small cells (frustum voxels), spaced more finely near the camera. Bart Wronski's Assassin's Creed IV talk (2014) used grids around 160x90x64-128 and about 1.1 ms. Hillaire's Frostbite version (2015) used 8x8-pixel tiles and 64 depth slices. A compute shader fills each cell with density and the light that scatters in, using shadow maps. A second pass adds the cells up along depth, in a way that conserves energy. Surfaces then read the result with one 3D texture lookup. Because the grid is coarse, the position is jittered every frame and blended with the reprojected previous frame. The cheap alternative is a screen-space radial blur from the light (Mitchell, 2007), which needs the light on screen.
 
+**Read first** [Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering](https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf) by Bartlomiej Wronski (Ubisoft Montreal). The froxel method as shipped in Assassin's Creed IV: grid sizes, exponential depth, shadow sampling, the integration pass and the costs (about 1.1 ms). Temporal reprojection is described as an extension after the game.
+
 ## When to use it
 
 Use it when light and shadow in the air are part of the look and the lights can change: indoor shafts through windows, spotlights in dust, forests with haze, caves and horror corridors, sunsets over a valley. It is the right tool when fog must react to dynamic lights and shadows and when the density varies from place to place, such as a local mist bank. Do not use it for plain distance haze that never meets a light: exponential height fog is almost free. For a single, fixed god ray, a soft additive cone mesh or a baked card is cheaper and easier to art direct. Use the screen-space radial blur only when the light is always on screen, such as a sun over a horizon. On mobile and standalone VR, plan on baked or faked shafts.
@@ -53,8 +55,6 @@ A froxel grid is computed per eye or for a wide shared frustum, so the cost doub
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering](https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf) (Bartlomiej Wronski (Ubisoft Montreal), 2014). The froxel method as shipped in Assassin's Creed IV: grid sizes, exponential depth, shadow sampling, the integration pass and the costs (about 1.1 ms). Temporal reprojection is described as an extension after the game.
 - [Physically Based and Unified Volumetric Rendering in Frostbite](https://www.slideshare.net/slideshow/physically-based-and-unified-volumetric-rendering-in-frostbite/51840934) (Sébastien Hillaire (DICE), 2015). A physically based version: scattering, absorption, albedo and phase parameters, 8x8-pixel froxels, Halton jitter with a temporal filter, and the energy-conserving slice integral. PS4 costs at 900p are given for 8x8 and 16x16 tiles. The original deck is a PPTX on the course page.
 - [Volumetric Light Scattering as a Post-Process (GPU Gems 3, ch. 13)](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process) (Kenny Mitchell, 2007). The screen-space radial blur toward the light, with decay, weight, exposure and density parameters, and its limit: the light has to be on screen.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 14 Volumetric and Translucency Rendering). The theory of absorption, scattering and phase functions that froxel fog implements, and how it relates to participating media in games.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/volumetric-fog
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

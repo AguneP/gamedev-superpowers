@@ -4,6 +4,8 @@ Also called: Monte Carlo path tracing, Monte Carlo rendering, unbiased rendering
 
 Path tracing solves lighting by following random light paths from the camera: hit a surface, pick a random bounce direction, repeat, and add up the light found along the way. Averaging many paths per pixel converges to the correct image, with all bounces, soft shadows, glossy reflections and color bleeding. The catch is noise: the error falls with 1/sqrt(N), so halving the noise needs 4x the samples. Offline renderers use hundreds to thousands of samples per pixel; real-time games get about 1-2. Importance sampling picks directions where light is likely (towards bright lights, along the BRDF lobe), and multiple importance sampling (MIS) combines strategies safely. ReSTIR goes further: each pixel keeps a small reservoir of candidate light samples and reuses good candidates from its own history and its neighbors, which makes millions of lights tractable at 1 sample per pixel. Even so, the output is far too noisy to show, so real-time path tracing always ends in a denoiser, often combined with upscaling.
 
+**Read first** [Physically Based Rendering: From Theory to Implementation (4th ed.)](https://pbr-book.org/4ed/contents) by Matt Pharr, Wenzel Jakob, Greg Humphreys. The standard reference on Monte Carlo integration, importance sampling, MIS and path tracing, with full source code. Free online.
+
 ## When to use it
 
 As a ground-truth reference to tune raster lighting against, for photo modes, and for high-end PC 'full RT' modes with a strong denoiser. Not for consoles' main mode or VR unless the scene is tiny.
@@ -44,8 +46,6 @@ Real-time path tracing is out of reach for standalone VR and impractical for PC 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Physically Based Rendering: From Theory to Implementation (4th ed.)](https://pbr-book.org/4ed/contents) (Matt Pharr, Wenzel Jakob, Greg Humphreys, 2023). The standard reference on Monte Carlo integration, importance sampling, MIS and path tracing, with full source code. Free online.
 - [Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting](https://doi.org/10.1145/3386569.3392481) (Benedikt Bitterli, Chris Wyman, Matt Pharr, Peter Shirley, Aaron Lefohn, Wojciech Jarosz, 2020). ReSTIR: reservoir-based resampling with temporal and spatial reuse, making scenes with millions of dynamic lights feasible at 1 spp.
 - [ReSTIR GI: Path Resampling for Real-Time Path Tracing](https://doi.org/10.1111/cgf.14378) (Y. Ouyang, S. Liu, M. Kettunen, M. Pharr, J. Pantaleoni, 2021). Extends ReSTIR from direct light to indirect bounces by reusing secondary path samples.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further](https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/) (NVIDIA, CD PROJEKT RED, 2024). A shipped real-time path tracer: ReSTIR GI, radiance caching and DLSS Ray Reconstruction in an open-world game.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/path-tracing
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

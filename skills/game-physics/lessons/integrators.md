@@ -4,6 +4,8 @@ Also called: Euler integration, semi-implicit Euler, symplectic Euler, Verlet, v
 
 A physics engine knows where a body is and how fast it moves, and it has to guess where the body will be one step later. The integrator is that guess. Explicit Euler moves the body with the old velocity, then updates the velocity. On a spring it adds a little energy every step, so the swing grows until the scene flies apart. Semi-implicit (symplectic) Euler swaps two lines: update the velocity first, then move with the new one. It costs the same, yet the energy only wobbles around the true value and never grows. Box2D does exactly this. Verlet stores the previous position instead of a velocity, is just as stable, and makes constraints easy. RK4 is far more accurate per step, but it needs four force evaluations, does not conserve energy and is awkward once contacts appear. Games rarely need accuracy. They need a method that stays calm at a long step, and a step that never changes. Pair semi-implicit Euler with a fixed timestep and the same inputs give the same motion. At one swing per second and 60 steps per second, explicit Euler multiplies the energy by about 690 in 10 seconds. Once the step is a large fraction of the swing period, even the good methods go wrong.
 
+**Read first** [Integration Basics](https://gafferongames.com/post/integration_basics/) by Glenn Fiedler (Gaffer On Games). The shortest path from F = ma to working code: explicit Euler, semi-implicit Euler and RK4 on the same spring, with the energy gain and the phase drift visible in the plots.
+
 ## When to use it
 
 Look at the integrator when something gains energy: a spring that swings higher each cycle, an orbit that spirals out, a pendulum that never settles, or a stiff joint that explodes when the step gets longer. Write your own step for rope, cloth, hair and orbit toys (semi-implicit Euler or Verlet), for projectiles with a closed form, and for deterministic simulations where you must control every operation. Do not replace the integrator inside a physics engine to fix jitter or tunneling. Those come from contacts and from the step size, and RK4 will not cure them.
@@ -54,8 +56,6 @@ A physics hand pulled toward a tracked controller by a stiff spring is the stres
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Integration Basics](https://gafferongames.com/post/integration_basics/) (Glenn Fiedler (Gaffer On Games), 2004). The shortest path from F = ma to working code: explicit Euler, semi-implicit Euler and RK4 on the same spring, with the energy gain and the phase drift visible in the plots.
 - [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) (Thomas Jakobsen (IO Interactive), 2001). The Hitman paper that made Verlet integration the default for ropes, cloth and ragdolls: position-only state, velocity implied by the last position, and a stability argument that needs no mathematics.
 - [Numerical Methods](https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf) (Erin Catto (Blizzard), 2015). The Box2D author compares explicit, implicit and semi-implicit Euler with eigenvalue plots, shows where each goes unstable, and explains why semi-implicit Euler is the cheap, stable default.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 13 Collision and Rigid Body Dynamics). Places the integrator inside a full engine: the rigid body step, why the step is fixed and what the engine does when it cannot keep up.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/integrators
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

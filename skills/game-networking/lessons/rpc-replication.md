@@ -4,6 +4,8 @@ Also called: RPC, remote procedure call, NetworkVariable, RepNotify, replicated 
 
 A remote procedure call (RPC) asks another machine to run code. Replicated state describes what is true now. Move the join time past the gate opening. Even reliable delivery to everyone connected at that instant leaves the newcomer with a closed gate.
 
+**Read first** [RPC vs NetworkVariable](https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/) by Unity. Explains why a connected audience and a future observer need different information.
+
 ## When to use it
 
 Use requests for intent, state for persistent consequences and transient events for sounds. A new observer needs the current gate pose, even if it missed every animation.
@@ -42,10 +44,10 @@ Keep local hand feedback immediate while waiting for confirmation. Let the share
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [RPC vs NetworkVariable](https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/) (Unity, NGO, Choosing between RPCs and NetworkVariables). Explains why a connected audience and a future observer need different information.
 - [Replicated Object Execution Order](https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine) (Epic Games, UE 5, RPCs and replicated properties). Check the actual ordering guarantees before coupling messages.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 5, Object Replication & Chapter 6, RPCs). Step-by-step C++ design of stateful object replication alongside remote procedure calls.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/rpc-replication
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

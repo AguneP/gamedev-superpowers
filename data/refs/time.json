@@ -1,6 +1,7 @@
 {
  "delta-time": {
   "symptoms": [
+   "the game feels different on another computer or refresh rate",
    "game runs faster on faster machines",
    "smoothing/follow speed changes with frame rate",
    "objects teleport after a hitch"
@@ -201,6 +202,7 @@
  },
  "fixed-timestep": {
   "symptoms": [
+   "pushing a physics body makes it vibrate or overlap a wall",
    "physics behaves differently at different frame rates",
    "jumps reach different heights",
    "objects jitter relative to the camera"
@@ -267,7 +269,7 @@
    }
   ],
   "engines": {
-   "unity": "FixedUpdate + Time.fixedDeltaTime; set Rigidbody.interpolation = Interpolate on anything the camera follows.",
+   "unity": "Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Interpolate the visible body for rendering.",
    "unreal": "Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.",
    "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+)."
   },

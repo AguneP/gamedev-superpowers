@@ -4,6 +4,8 @@ Also called: Tennis for Two, Spacewar!, OXO, oscilloscope game, William Higinbot
 
 Before arcades, games ran on research machines nobody could buy. Tennis for Two (1958) showed a side view of a tennis court on a five-inch oscilloscope at Brookhaven National Laboratory. An analog computer solved the ball's motion under gravity and air drag, and a switching circuit alternated ball, net and court at 36 Hz so the eye saw one picture. In the demo, the ball's arc is computed rather than animated, and the phosphor leaves a trail. Switch the update rate to see how a digital loop samples the same motion in steps.
 
+**Read first** [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) by Brookhaven National Laboratory. Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
+
 ## When not to use it
 
 Don't write your own ball integrator in a project that already uses the engine's rigidbody physics, unless the arc must be exactly the same on every run or machine (artillery, golf, replays). For a teaching demo or a retro look it is fine; for ordinary props let the engine do it. Never apply drag as velocity *= 0.99 per frame, because it depends on frame rate.
@@ -36,9 +38,9 @@ Thrown objects in VR use the same integration. Keep the physics step fixed so ar
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) (Brookhaven National Laboratory, How Did He Do It?). Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
 - [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) (Computer History Museum, Whole page). Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/first-video-games
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

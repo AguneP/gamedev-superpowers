@@ -4,6 +4,8 @@ Also called: dynamic music, interactive music, vertical layering, horizontal res
 
 Linear music cannot know when a fight starts or ends. Adaptive music changes with the game state using two main tools. Vertical layering (vertical remixing) plays several synced stems and fades layers in and out, for example adding drums and brass as combat intensity rises. Horizontal resequencing switches between sections, but only at musical boundaries (the next bar or beat) and with transition segments or stingers so the change sounds composed. The game sends one or two parameters (intensity, danger, location) and the music system decides when and how to move, with hysteresis so it does not flip between calm and combat every few seconds.
 
+**Read first** [Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-) by Winifred Phillips. Concrete shipped examples of segment-based scores and how to transition between them; the series also covers vertical layering and hybrids.
+
 ## When to use it
 
 Games where pacing changes a lot: combat versus exploration, stealth detection, boss phases, open worlds with regions. Linear cutscenes and short arcade loops often do better with plain tracks.
@@ -44,13 +46,9 @@ Many VR players turn music down, so use diegetic or spatialized sources and soft
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Hi-Fi RUSH**: The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music. [Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama](https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-) (Winifred Phillips, 2021). Concrete shipped examples of segment-based scores and how to transition between them; the series also covers vertical layering and hybrids.
 - [A Composer's Guide to Game Music](https://www.penguinrandomhouse.com/books/656968/a-composers-guide-to-game-music-by-winifred-phillips) (Winifred Phillips, 2014). The standard book on interactive scoring: vertical layering, horizontal resequencing, stingers and how composers deliver them.
@@ -61,3 +59,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Interactive Music & Transition Matrices). Vertical layering, horizontal beat-synced transitions and stinger design in engine code.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/adaptive-music
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

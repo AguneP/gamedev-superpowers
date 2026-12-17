@@ -31,3 +31,7 @@ Each area below can cause this. Match the closest description, then read that le
 ## Visual foundations
 
 - Players miss the objective: [Value grouping](../../game-art-foundations/lessons/value-grouping.md)
+
+## Lighting & ray tracing
+
+- indoor lighting looks flat and dull even with several lights: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)

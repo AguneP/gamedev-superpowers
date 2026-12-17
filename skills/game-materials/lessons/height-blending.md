@@ -4,6 +4,8 @@ Also called: height blend, height lerp, heightmap-based blending, texture splatt
 
 A normal terrain blend multiplies each layer by a painted weight and adds the results. Where the weights are half and half you get half sand and half stone on every pixel, so the border looks like a smeared photo. Real sand does not dust a stone evenly: it settles in the cracks and leaves the tops clean. Height-based blending fakes that with the height map each material already has. Instead of using the painted weight alone, add the layer's height to it at that pixel and let the layer that sits higher win, with a small window so the edge does not turn into noise. Andrey Mishkinis's version: take the highest (height + weight), subtract a window of about 0.2, give every layer max(height + weight - that value, 0) as its new weight, and divide by the sum. The painted weights still decide where each material lives; the heights decide the shape of the border. The weights usually come from a splat map, as Charles Bloom described in 2000: one RGBA texture holds four layers. The height rides in the alpha channel of the albedo, so it costs no extra texture read. Unity's own terrain sample measured plain blending and height blending and could not tell the cost apart, while the look is far better.
 
+**Read first** [Advanced Terrain Texture Splatting](https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting) by Andrey Mishkinis. The four-line height blend this lesson is built on, shown step by step from a plain weighted sum to the version with a depth window (0.2). Short enough to read in five minutes.
+
 ## When to use it
 
 Use it wherever two materials meet and one should sit on or between the other: sand and cobbles, soil and gravel, moss on rock, snow in gaps, grass over dirt, and painted vertex-color blends on kit meshes. It needs a usable height map per material, which most PBR scans and Substance materials already have. Do not use it for flat painted or stylized layers with no relief, for far terrain where the border is a few pixels wide (a plain lerp or the cheap base map is enough), or when a material has no real height data. A grayscale copy of the albedo as height gives noisy, ugly borders. In those cases keep a normal lerp and break the border up with noise instead.
@@ -52,8 +54,6 @@ Height blending is a per-pixel effect and holds up in stereo; the cost is the ex
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Advanced Terrain Texture Splatting](https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting) (Andrey Mishkinis, 2013). The four-line height blend this lesson is built on, shown step by step from a plain weighted sum to the version with a depth window (0.2). Short enough to read in five minutes.
 - [Terrain Texture Compositing by Blending in the Frame-Buffer ("Splatting" Textures)](https://www.cbloom.com/3d/techdocs/splatting.txt) (Charles Bloom, 2000). The original description of splatting: high-resolution tiling layers painted per terrain tile with automatic transitions, and why that beats one giant texture. Gives you the vocabulary for splat maps.
 - [Terrain Shaders sample: Performance Comparison](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html) (Unity Technologies, 2026). Measured costs of 4-layer terrain shaders. Its finding is the reason to use height blending: simple and height blending differ too little to measure, while the look differs a lot.
@@ -64,3 +64,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine) (Epic Games, 2026). How Unreal caches the shaded landscape in a virtual texture so road splines and decal-like materials can write into it, the usual answer to blending props into terrain.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/height-blending
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

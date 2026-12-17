@@ -1,20 +1,19 @@
 ---
 name: game-performance
-description: "MUST read before writing or changing game code for: optimization, FPS drops, lag, stutter, profiling, draw calls, many objects, or a requested speed-up such as moving work to a web worker, thread or job system, pooling, caching or ECS. Do not skip because the task looks simple or familiar; default code misses what this holds. Read before optimizing or when a game drops frames, stutters, hitches or has to handle many more objects, in any engine (Godot, Unity, Unreal, three.js, custom), even when the request looks simple. Measure first: covers profiling, frame budgets, draw calls and instancing, overdraw, level of detail, garbage collection, shader compilation stalls and GPU captures."
+description: "MUST read before optimizing a game or moving work to a web worker, thread, job system, ECS, pool or cache. Also for low FPS, lag, stutter, hitches and large object counts. Measure the costly loop, draw calls, instancing, overdraw, LOD, garbage collection and shader compilation with profiling and GPU captures. Use even for simple requests."
 ---
 
 # Performance
 
 Profile a frame, cut unnecessary rendering work and diagnose stalls.
 
-Find the closest match below and read that lesson. Each one says when the technique fits and when it does not, and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes, a way to check the change worked, and sources.
+Inspect the project first, including its assets, export notes and platform limits. Read the closest lesson below relative to this skill's directory. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
 
-Look at the project's code before you settle on a cause. If the user names a fix ("add pooling", "bump the iterations"), compare it with the lesson's "When not to use it" section first. When it fits, build it. When a smaller change fixes the real cause, say so, make that change and offer their fix as a next step. If the user states a goal or a target instead ("5000 units on screen", "make the water look real"), build what that target needs now. Don't stop at the first step to ask for numbers you can work out from the code.
+If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
 
-When you reply, pass on what the lesson gave you:
-- the technique you used and where it comes from: a shipped game, talk or paper from its "Shipped games" or "Sources" sections, named correctly;
-- what it costs in this project: draw calls, milliseconds, memory or extra passes;
-- how to check it: the specific measurement or debug view from "Check that it worked", not only "run it and see".
+In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+
+Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
 
@@ -23,7 +22,7 @@ If nothing below fits, the cause may be in another area. [gamedev-translator](..
 | Lesson | Read it when |
 | --- | --- |
 | [Profiling and instrumentation](lessons/profiling-instrumentation.md) (profiler, Unreal Insights, Tracy, Unity Profiler, ProfilerMarker, performance profiling) | frame drops but nobody can say which system causes them; the profiler shows one large Tick or Update block with nothing named inside; an optimization 'helped' in the editor but changed nothing on device |
-| [Draw calls](lessons/draw-calls.md) (batching, instancing, GPU instancing, SRP Batcher, static batching, dynamic batching) | render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props; SetPass calls high in Unity stats |
+| [Draw calls](lessons/draw-calls.md) (batching, instancing, GPU instancing, SRP Batcher, static batching, dynamic batching) | too many animated characters, enemies or units to draw at the target frame rate; render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props |
 | [Overdraw](lessons/overdraw.md) (transparency cost, alpha blending cost, fill rate, fillrate, quad overdraw, Shader Complexity) | GPU-bound when smoke or particles fill the screen; frame drops when close to transparent effects; fill rate bound on high resolutions |
 | [Frustum culling](lessons/frustum-culling.md) (view frustum culling, camera frustum, culling, bounding box test, bounding sphere, AABB) | skinned or procedural objects pop out at screen edges; lots of off-screen objects still rendered; culling cost itself is high |
 | [Level of detail](lessons/level-of-detail.md) (LOD, HLOD, LODGroup, Mesh LOD, LOD crossfade, discrete LOD) | too many triangles in the distance; visible popping between LODs; LODs flicker at a threshold distance |
@@ -36,3 +35,4 @@ If nothing below fits, the cause may be in another area. [gamedev-translator](..
 | [Garbage collection hitches](lessons/garbage-collection-hitches.md) (GC spikes, GC stutter, GC alloc, allocations per frame, incremental GC, memory churn) | a regular hitch every 30-60 seconds with no visible cause; hitches get worse the longer a session lasts or the more enemies die; the profiler shows GC or CollectGarbage spikes |
 | [Temporal reprojection and motion vectors](lessons/temporal-reprojection.md) (TAA, temporal anti-aliasing, TSR, temporal super resolution, FSR 2, DLSS) | ghost trails behind moving characters, particles or foliage; the whole image smears when i turn the camera; thin lines and wires flicker or crawl with temporal AA on |
 | [GPU frame captures](lessons/gpu-frame-captures.md) (RenderDoc, PIX, PIX on Windows, Nsight Graphics, GPU Trace, Radeon GPU Profiler) | the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change |
+| [Multithreading and job systems](lessons/multithreading.md) (Web Workers, worker threads, job system, Unity Jobs, Burst, WorkerThreadPool) | moving a game update to a web worker or background thread; one CPU core is busy while the rest are idle; waiting for jobs takes most of the frame |

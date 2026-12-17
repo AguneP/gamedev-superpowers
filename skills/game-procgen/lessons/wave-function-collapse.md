@@ -4,6 +4,8 @@ Also called: WFC, tiled model, overlapping model, constraint solving tiles, Maxi
 
 Picture a grid where every cell starts out able to be any tile. You find the cell with the fewest options left, pick one tile for it at random, then cross out every neighbor tile that no longer fits next to it. Those crossings ripple outward and shrink the options of other cells. When things settle, you repeat. That is wave function collapse (WFC). The name comes from physics, but the algorithm is a constraint solver, and it grew out of Paul Merrell's earlier model synthesis. Maxim Gumin published it in 2016. It comes in two forms. The simple tiled model takes a list of tiles and which ones may touch. The overlapping model learns those rules from a small example picture. The catch is that WFC only guarantees local fit. If a cell ends with zero options, that is a contradiction, and the usual answer is to restart with another seed or to backtrack. It also cannot promise anything global, such as a walkable route from the door to the exit. Start with a 20 by 20 grid and 10 to 30 tiles, and expect a few percent of runs to fail.
 
+**Read first** [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) by Maxim Gumin. The original implementation and a short README with the exact algorithm (observe the lowest entropy cell, collapse, propagate), the simple tiled and overlapping models, and many example tilesets.
+
 ## When to use it
 
 Use it when you have a kit of tiles or modules and want many layouts that look hand-assembled: towns, building facades, rooms, tracks, island dioramas, texture fill. It works best when the rules are local, meaning what may touch what. Do not use it when the level needs global structure such as a guaranteed route, a boss in the farthest room or a difficulty curve, because WFC only checks neighbors. Build that skeleton first with a graph, a BSP split or a path walk, fix those tiles in place, and let WFC dress the rest. If you only need borders that line up with the tiles already placed, a bitmask autotile lookup is enough.
@@ -53,8 +55,6 @@ A long solve is a hitch, and in VR a hitch is a comfort problem. Solve on a work
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (Maxim Gumin, 2016). The original implementation and a short README with the exact algorithm (observe the lowest entropy cell, collapse, propagate), the simple tiled and overlapping models, and many example tilesets.
 - [Wave Function Collapse in Bad North](https://www.youtube.com/watch?v=0bcZb-SsnrA) (Oskar Stålberg, 2018). How a shipped game built island dioramas from a hand-made tileset, and what he changed to make the output playable.
 - [Wave Function Collapse Explained](https://www.boristhebrave.com/2020/04/13/wave-function-collapse-explained/) (Boris the Brave, 2020). Builds WFC up from mini sudokus and constraint programming, so you see why it is a solver and not magic.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [How Townscaper Works: A Story Four Games in the Making](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making) (Tommy Thompson, 2021). Follows Stålberg from Bad North to Townscaper and shows how the same idea moved from a square grid to irregular grids.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/wave-function-collapse
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

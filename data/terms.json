@@ -1371,6 +1371,21 @@
   "feature vector animation",
   "PCAKDTree"
  ],
+ "multithreading": [
+  "Web Workers",
+  "worker threads",
+  "job system",
+  "Unity Jobs",
+  "Burst",
+  "WorkerThreadPool",
+  "thread pool",
+  "parallel for",
+  "task graph",
+  "multithreading",
+  "data races",
+  "double buffering",
+  "frame synchronization"
+ ],
  "network-interpolation": [
   "snapshot interpolation",
   "entity interpolation",

@@ -4,6 +4,8 @@ Also called: single pass instanced, multiview, instanced stereo, OVR_multiview, 
 
 A VR frame has two views, one per eye, and drawing the scene twice doubles every draw call and every state change on the CPU. Single-pass stereo draws both eyes at once: each draw is issued once with two instances (or through a multiview extension), and the vertex shader picks the left or right eye matrix and render-target slice for each. The CPU cost of a frame becomes about the same as a flat game, which is why it is the default on Quest and PSVR2. Shaders and post effects must be written to support it, or they render into one eye only.
 
+**Read first** [Single Pass Instanced rendering](https://docs.unity3d.com/Manual/SinglePassInstancing.html) by Unity. How Unity draws both eyes with one instanced call, and the shader macros custom shaders need.
+
 ## When to use it
 
 In every VR title. Multi-pass is a fallback for old hardware or for debugging a shader that is broken in one eye.
@@ -43,13 +45,9 @@ Quest: Multiview is the default and required for performance. PSVR2: single-pass
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Single Pass Instanced rendering](https://docs.unity3d.com/Manual/SinglePassInstancing.html) (Unity, 2024). How Unity draws both eyes with one instanced call, and the shader macros custom shaders need.
 - [OVR_multiview extension](https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt) (Khronos Group, 2016). The multiview extension used by mobile VR: one draw renders to several array layers with a per-view matrix.
@@ -57,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Turing Multi-View Rendering in VRWorks](https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/) (Swaroop Bhonde (NVIDIA), 2018). How one draw renders several views (up to four) with per-view positions; covers canted and wide-FOV headsets.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/single-pass-stereo
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

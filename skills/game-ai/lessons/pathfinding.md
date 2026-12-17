@@ -4,6 +4,8 @@ Also called: A-star, A star, Dijkstra, NavMesh, navigation mesh, Recast and Deto
 
 A* explores a map outward from the start, but it does not explore evenly. For each tile it adds the distance walked so far to a guess of the distance left, and it opens the lowest total first. The guess pulls the search toward the goal. Dijkstra, the top map in the demo, has no guess and spreads in all directions. Both find the shortest route as long as the guess is never too high.
 
+**Read first** [Introduction to the A* Algorithm](https://www.redblobgames.com/pathfinding/a-star/introduction.html) by Amit Patel (Red Blob Games). Interactive build-up from BFS to Dijkstra to A*, with code. The best first read.
+
 ## When to use it
 
 Use it for units that go to different places on a grid, a set of waypoints or a navigation mesh. When hundreds of units share one goal, a flow field is cheaper. On open ground with no walls, walk straight there. Most engines ship a navigation mesh, so use that first.
@@ -52,15 +54,11 @@ Teleport locomotion can use the same NavMesh to validate targets, so players can
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **F.E.A.R.**: A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions. [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf)
 - **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs)
 - **Left 4 Dead**: The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Introduction to the A* Algorithm](https://www.redblobgames.com/pathfinding/a-star/introduction.html) (Amit Patel (Red Blob Games), 2014). Interactive build-up from BFS to Dijkstra to A*, with code. The best first read.
 - [A Formal Basis for the Heuristic Determination of Minimum Cost Paths](https://doi.org/10.1109/TSSC.1968.300136) (Peter E. Hart, Nils J. Nilsson, Bertram Raphael, 1968). The original A* paper and the admissibility proof behind 'never overestimate'.
@@ -69,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 17 Pathfinding Architecture Optimizations). Practical speedups for A* in shipped games.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/pathfinding
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

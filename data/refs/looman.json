@@ -70,7 +70,7 @@
    "godot": "Debugger > Profiler and Visual Profiler (CPU/GPU per frame); Monitors tab for counts and memory; Performance.add_custom_monitor() for your own counters; Tracy via GDExtension for deeper captures."
   },
   "vr": "Profile on the headset and make sure reprojection is visible in the capture, because it hides missed frames. Check both CPU and GPU against the refresh-rate budget (11.1 ms at 90 Hz, 8.3 ms at 120 Hz) and use the platform's own GPU tools for per-eye cost.",
-  "avoid": "Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.",
+  "avoid": "For a stated scale target, count work at that scale before settling on one bottleneck. Check simulation, animation and rendering independently. A grid can cut proximity tests while leaving a pose update and several draws per character. Read the draw calls lesson for animated crowds. Implement the changes the counts justify, even when you cannot run a capture. Mark estimates as estimates and give a way to test them. Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.",
   "verify": "Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. A change that does not move p99 on device did not help."
  },
  "shader-compilation-hitches": {
@@ -168,6 +168,13 @@
    },
    {
     "kind": "docs",
+    "title": "Resources.LoadAsync",
+    "by": "Unity",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html",
+    "why": "Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest."
+   },
+   {
+    "kind": "docs",
     "title": "Asynchronous Asset Loading in Unreal Engine",
     "by": "Epic Games",
     "year": 2026,
@@ -210,7 +217,7 @@
   },
   "vr": "Never load synchronously during gameplay in VR: the freeze becomes a frozen or reprojected view. Preload during fades or loading screens and keep a head-locked loading indicator responsive while background loads run.",
   "avoid": "Do not turn a small game into soft references and handle management if everything fits in memory and the load screen is under a few seconds: load it all up front. Keep hard references for what is always resident (player, core UI). Check that the freeze really is loading before building this: it stalls on first use only, and the capture shows Resources.Load, LoadObject, a synchronous scene or texture load or a texture upload on the main thread. If the stall comes back on every use it is garbage collection or instantiation, and if the assets are already loaded but the first draw of a new material still stalls it is shader compilation. Neither is fixed by async loading.",
-  "verify": "Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait."
+  "verify": "Log elapsed time from cold launch to the first controllable frame. Compare medians over five runs at the same spawn before and after, then double the distant content and check startup stays within 10%. Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait."
  },
  "garbage-collection-hitches": {
   "symptoms": [

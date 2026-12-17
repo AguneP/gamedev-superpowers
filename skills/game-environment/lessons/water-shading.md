@@ -4,6 +4,8 @@ Also called: Single Layer Water, SingleLayerWater shading model, refraction, dep
 
 Water looks like water because of a few cues, and most of them come from one number: how much water the light crossed. Read the scene depth behind the surface, subtract the surface's own depth, and you have a thickness in meters. Feed it to Beer-Lambert per color channel, exp(-absorption × thickness), with red absorbed far faster than blue, and shallow water stays clear while deep water turns blue-green. Refraction bends what you see through the surface: offset the screen position you use to read the scene color by the wave normal. If the offset sample lands on something in front of the water, throw the offset away, or foreground objects smear across the lake. Fresnel mixes reflection and refraction: about 0.02 looking straight down (index of refraction 1.33) and close to 1 at grazing angles, so the sky shows near the horizon and the bed shows at your feet. Foam appears where the thickness is small (shores, rocks, hulls) and on wave crests. Caustics are the bright net on the bed, where the surface focuses sunlight; fake them with a projected, scrolling pattern. The catch is engine plumbing: the water must read an opaque color copy and a depth texture that were captured before it draws.
 
+**Read first** [Looking Through Water (Flow, part 4)](https://catlikecoding.com/unity/tutorials/flow/looking-through-water/) by Jasper Flick (Catlike Coding). The whole chain in Unity: making the surface transparent, sampling the depth texture, subtracting the surface depth, underwater fog, fake refraction, and the foreground check that stops objects in front of the water from being refracted.
+
 ## When to use it
 
 Use it for water you can see into: ponds, shores, rivers, shallow bays, pools. The depth read is what makes the shoreline fade, the bed tint and the foam hug the rocks. Do not read scene depth and color for deep open ocean seen from a distance, where nothing below is visible: a color from view angle, sun and a wave-peak mask is enough, and it is how Sea of Thieves blended its deep and sub-surface colors. On mobile and standalone VR skip the color copy and refraction: a depth-faded alpha, or a gradient baked into vertex colors, gives the shore without a full-screen copy. For murky water (swamp, lava, mud) use an opaque material with no refraction at all.
@@ -54,8 +56,6 @@ Planar reflections and a full-resolution scene color copy are costly per eye, so
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Looking Through Water (Flow, part 4)](https://catlikecoding.com/unity/tutorials/flow/looking-through-water/) (Jasper Flick (Catlike Coding), 2018). The whole chain in Unity: making the surface transparent, sampling the depth texture, subtracting the surface depth, underwater fog, fake refraction, and the foreground check that stops objects in front of the water from being refracted.
 - [Rendering Water Caustics (GPU Gems, ch. 2)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics) (Juan Guardado and Daniel Sánchez-Crespo, 2004). An aesthetics-first caustics method: shoot a ray from each point of a fine mesh up to the wave, refract it with Snell's law (index 1.33), and use its angle to the sun as the brightness. Cheap, convincing, not physically exact.
 - [WebGL Water](https://madebyevan.com/webgl-water/) (Evan Wallace, 2011). A small demo with a heightfield water simulation, raytraced reflection and refraction and real-time caustics. Its linked write-up explains the light-space mesh method; the page itself is the working reference.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Screen-reading shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html) (Godot Engine contributors, 2025). hint_screen_texture and hint_depth_texture, how to rebuild the position below a pixel with INV_PROJECTION_MATRIX, and why the depth texture is not linear.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/water-shading
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

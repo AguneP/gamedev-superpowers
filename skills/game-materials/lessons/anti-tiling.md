@@ -4,6 +4,8 @@ Also called: texture tiling, tile breakup, tiling breakup, detiling, de-tiling, 
 
 A tiling texture is cheap because it is small, and that is also why you can see it: the same patch of gravel every four meters becomes a grid of bright and dark blobs from a distance, and the eye finds a grid at once. Start with the cheap fixes. Add a low-contrast macro texture or noise at ten to fifty times the size so brightness drifts across tiles, and add a detail texture for close range. If repetition still shows, change how the texture is sampled. Texture bombing (Glanville, GPU Gems 2004) drops randomly placed copies into grid cells. Inigo Quilez gives three recipes: a random offset and mirror per tile blended at the borders (4 fetches), nine voronoi-weighted copies (9), or two offset copies mixed by low-frequency noise (2). A plain cross-fade of random patches washes out contrast, because averaging two unrelated samples shrinks variance; Heitz and Neyret (2018) fixed this with a histogram-preserving blend. Mikkelsen's hex tiling (2022) blends three hex tiles, samples the original texture and keeps contrast with a variance-preserving weight. Costs add up: Unity measured its hex terrain shader at about four times the cost of its basic one.
 
+**Read first** [Texture repetition](https://iquilezles.org/articles/texturerepetition/) by Inigo Quilez. Three runnable ways to hide tiling with their costs (4, 9 and 2 texture fetches), the mip and gradient trap, and live Shadertoy links. The best place to start.
+
 ## When to use it
 
 Use it on big surfaces seen from far away or at a grazing angle: terrain, roads, floors, big walls, rock faces. Pick the cheapest fix that works, in this order: a larger texture or a lower tile rate, a macro variation overlay plus a detail texture, layers painted at different tile rates with props and decals on top, a 2-sample offset or rotation blend, then hex or histogram-preserving sampling. Do not use hex or stochastic sampling on structured textures such as bricks, planks, floor tiles, wood grain or text: it breaks straight lines into broken crazy paving. Use unique textures, trim sheets or decals there. On mobile, skip the multi-sample techniques and rely on macro variation and decals.
@@ -56,8 +58,6 @@ Break-up shaders add 2 to 3 times the texture fetches in both eyes, and the grou
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Texture repetition](https://iquilezles.org/articles/texturerepetition/) (Inigo Quilez, 2015). Three runnable ways to hide tiling with their costs (4, 9 and 2 texture fetches), the mip and gradient trap, and live Shadertoy links. The best place to start.
 - [High-Performance By-Example Noise using a Histogram-Preserving Blending Operator](https://eheitzresearch.wordpress.com/722-2/) (Eric Heitz and Fabrice Neyret, 2018). Shows why linear blending of random patches loses contrast and how a histogram-preserving blend fixes it, on a triangle grid with 3 patches per pixel. Claims more than 20 times faster than earlier by-example noise.
 - [Procedural Stochastic Textures by Tiling and Blending](https://eheitzresearch.wordpress.com/738-2/) (Thomas Deliot and Eric Heitz, 2019). The practical version: three 1D histogram transforms instead of a slow 3D solver, a lookup table that fixes color drift in mip levels, and a note on compressed formats.
@@ -70,3 +70,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Free tool: Hextile for Houdini and Unreal Engine](https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/) (Jim Thacker, CG Channel, 2023). Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/anti-tiling
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: pixel shader, Shader Graph, ShaderLab, HLSL, GLSL, spatial shader, 
 
 When the GPU draws a triangle, it finds every pixel the triangle covers and runs your fragment shader for each one. The program cannot see its neighbors. It knows its own position on the surface, a few shared values such as the time, and any textures you give it, and it returns a color. Patterns come from that position alone: feed it into a sine and you get stripes, feed it into a distance and you get circles.
 
+**Read first** [The Book of Shaders](https://thebookofshaders.com/) by Patricio Gonzalez Vivo, Jen Lowe. Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise.
+
 ## When to use it
 
 Use one when the look can be calculated per pixel: scrolling water, dissolves, outlines, heat haze, damage flashes, gradients. Move the calculation to the vertex shader when the result changes slowly across the surface, because there are usually far fewer vertices than pixels.
@@ -42,13 +44,9 @@ Pixel cost is paid for two eyes at high resolution (panels of 2064×2208 per eye
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [The Book of Shaders](https://thebookofshaders.com/) (Patricio Gonzalez Vivo, Jen Lowe, 2015, Chapters 1–11 (Getting started → Noise)). Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise.
 - [Inigo Quilez — Articles](https://iquilezles.org/articles/) (Inigo Quilez, 2024). Reference implementations of SDFs, smooth min, palettes, noise derivatives and other building blocks of procedural shaders.
@@ -57,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 3 The Graphics Processing Unit, Ch. 5 Shading Basics). How fragments are generated, quad shading and derivatives, and why branches and texture reads cost what they do.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/fragment-shader
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

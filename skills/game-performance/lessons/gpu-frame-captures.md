@@ -4,6 +4,8 @@ Also called: RenderDoc, PIX, PIX on Windows, Nsight Graphics, GPU Trace, Radeon 
 
 A GPU frame capture records every graphics command of one frame, plus the data those commands used, so a tool can replay the frame and let you stop at any event. You get the event list (draws, dispatches and copies, grouped into passes by debug markers), the render targets after each event, the pipeline state, the textures and buffers, and, with timing on, how long each event took on the GPU. A CPU profiler cannot show this: the GPU runs behind the CPU on its own queue. Start with two cheap tests. Compare CPU and GPU frame time (stat unit, Frame Timing, the debugger's stats). Then lower the render resolution: at 50 percent scale a purely pixel-bound frame sheds about 75 percent of its time, while a frame that barely changes is limited by something else (vertices, bandwidth, tiny draws, the CPU). Then capture the worst spot, sort events by duration and read the top five: target sizes, overdraw, redundant copies. Vendor tools add hardware counters. NVIDIA's peak-performance method ranks GPU units by percent of peak: above 80 percent on the top unit means remove work from that unit; below 60 percent everywhere means the GPU is stalled or starved. Captured times include replay overhead, so rank passes with them and confirm every change in the running game.
 
+**Read first** [RenderDoc Quick Start](https://renderdoc.org/docs/getting_started/quick_start.html) by Baldur Karlsson. The shortest path from nothing to a capture: launch the app from the tool, press the capture key (F12 or Print Screen), and the default layout (Event Browser, Texture Viewer, Pipeline State, Mesh Viewer) opens on that frame.
+
 ## When to use it
 
 Use a capture once you know or suspect the GPU is the limiter: frame time follows GPU time, stat unit shows GPU near Frame, or lowering render scale raises the frame rate. It answers 'which pass is expensive?' before you touch a shader, and it finds the classic waste: a render target that is 4K when it should be 1080p, redundant full-screen copies, a shadow map drawn twice, hundreds of tiny draws. Do not use a one-frame capture when the CPU thread is the longest bar (use the CPU profiler, see profiling and draw calls), or for occasional hitches from shader compilation, GC or streaming; those need a timeline over many frames, such as Unreal Insights or a PIX timing capture. Do not capture on a machine unlike your target: a fast desktop GPU hides the bandwidth problem of a phone or headset. On consoles you need the platform holder's own tools.
@@ -55,8 +57,6 @@ Capture on the target headset's own GPU and look at both eyes: with single-pass 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [RenderDoc Quick Start](https://renderdoc.org/docs/getting_started/quick_start.html) (Baldur Karlsson, 2026). The shortest path from nothing to a capture: launch the app from the tool, press the capture key (F12 or Print Screen), and the default layout (Event Browser, Texture Viewer, Pipeline State, Mesh Viewer) opens on that frame.
 - [RenderDoc Event Browser](https://renderdoc.org/docs/window/event_browser.html) (Baldur Karlsson, 2026). The event list with its marker hierarchy and bookmarks, and the timer button that adds a Duration column so you can sort by GPU time.
 - [RenderDoc Texture Viewer](https://renderdoc.org/docs/window/texture_viewer.html) (Baldur Karlsson, 2026). How to look at any render target after any event, plus the overlays that expose waste: Quad Overdraw (Pass or Draw), Triangle Size, Depth Test, Wireframe and Clear before Pass.
@@ -69,3 +69,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 18 Pipeline Optimization). Profiling and debugging tools, and a general method for finding which pipeline stage limits a frame.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gpu-frame-captures
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

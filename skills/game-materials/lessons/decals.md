@@ -4,6 +4,8 @@ Also called: deferred decals, DBuffer decals, screen-space decals, projected dec
 
 A decal is a small texture that changes how existing surfaces look: bullet holes, blood, scorch marks, graffiti, footprints, grime, painted road lines. The oldest way is a mesh decal, a few triangles laid just above the surface. It is exact on flat floors, but it z-fights and must be built per surface. The flexible way is projection. Draw a box where the decal should go. For every pixel inside the box's screen area, read the scene depth, rebuild the world position, move it into the box's local space, and throw the pixel away if it lies outside the box. Otherwise the local x and y are the texture coordinates. This is a deferred, or screen-space, decal. It lands on any geometry under the box, with no mesh work. It can write into the G-buffer before lighting, or into a small decal buffer (DBuffer) that opaque materials read, which also works in forward renderers. Doom (2016) did it differently: decals sit in a texture atlas and in the same clusters as the lights, and each pixel loops over its decals while shading. The main cost is overdraw: a big box covering the screen is expensive even if it is mostly transparent. Normals must be blended properly, and decals stretch on steep surfaces, so fade them by angle.
 
+**Read first** [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) by Adrian Courrèges. A frame-by-frame breakdown that shows decals stored in an atlas and applied while meshes are rendered, with lights, decals and cubemaps listed per cluster (up to 256 of each).
+
 ## When to use it
 
 Use decals for detail that is placed at runtime or reused over many surfaces: bullet holes, blood, scorches, tire tracks, footprints, puddles, grime, painted markings, and for hiding seams between materials or breaking up repeated textures. Choose the type by the receiver: projected box decals (deferred or DBuffer) for arbitrary or moving surfaces; clustered or tiled decals when the renderer is forward; mesh decals for roads, cables and trim on known geometry, because they wrap edges and follow splines. If the detail is static, bake it into the texture or use a trim sheet instead: it costs nothing at runtime. Do not project decals onto skinned characters or transparent surfaces unless the engine says it supports it; mask them out with layers, stencil or a cull mask.
@@ -55,8 +57,6 @@ Projected decals reconstruct from the depth buffer, so with single-pass stereo e
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) (Adrian Courrèges, 2016). A frame-by-frame breakdown that shows decals stored in an atlas and applied while meshes are rendered, with lights, decals and cubemaps listed per cluster (up to 256 of each).
 - [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf) (Tiago Sousa and Jean Geffroy (id Software), 2016). The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster.
 - [Screen Space Decals in Warhammer 40,000: Space Marine](https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854) (Pope Kim (Relic Entertainment), 2012). The shipped-game version of deferred box decals: the depth-rebuild steps, and the problems they hit (blending normals and specular power in the G-buffer, dynamic objects, side stretching, clipped decals, performance).
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Using Mesh Decals in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine) (Epic Games, 2026). Decal materials applied to real meshes, so they wrap edges and follow splines; sorted by depth, with no artist sort order.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/decals
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

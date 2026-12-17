@@ -4,6 +4,8 @@ Also called: push your luck, loss aversion, prospect theory, gamble, high risk h
 
 Good decisions in games trade safety for payoff: stay back and play safe, or push in for a bigger reward. For that choice to matter, the riskier option has to pay noticeably more, because people weigh losses about twice as heavily as equal gains. A risk that is only fairly paid looks like a bad deal. Push-your-luck mechanics (bank now or keep going) and near misses (losing by a hair) keep players engaged because almost winning feels like progress. The same effects drive gambling, so a fair design shows the odds, lets players bank progress, and does not fake near misses.
 
+**Read first** [Prospect Theory: An Analysis of Decision under Risk](https://doi.org/10.2307/1914185) by Daniel Kahneman, Amos Tversky. Losses loom larger than equal gains, and people treat sure things and small probabilities in predictably odd ways.
+
 ## When to use it
 
 Combat (aggressive play for bonuses), roguelike room choices, wagering mechanics, extraction shooters, optional challenges, and any decision where safety competes with reward.
@@ -44,14 +46,10 @@ Physical risk feels stronger in VR (heights, enemies at arm's length), so percei
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Dome Keeper**: Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips. [Dome Keeper — game overview](https://godotengine.org/showcase/dome-keeper/)
 - **DOOM (2016)**: Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it. [Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Prospect Theory: An Analysis of Decision under Risk](https://doi.org/10.2307/1914185) (Daniel Kahneman, Amos Tversky, 1979). Losses loom larger than equal gains, and people treat sure things and small probabilities in predictably odd ways.
 - [Gambling near-misses enhance motivation to gamble and recruit win-related brain circuitry](https://doi.org/10.1016/j.neuron.2008.12.031) (Luke Clark, Andrew J. Lawrence, Frances Astley-Jones, Nicola Gray, 2009). Near-misses felt worse than full misses yet increased the wish to play, and activated win-related striatum and insula.
@@ -61,3 +59,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 14 Game Mechanics Must Be in Balance). Balance types such as meaningful choices, skill vs. chance, and reward vs. punishment.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/risk-reward
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

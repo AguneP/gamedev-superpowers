@@ -4,6 +4,8 @@ Also called: PBD, XPBD, position based dynamics, sequential impulses, Gauss-Seid
 
 A constraint is a rule the simulation must keep true: this joint stays attached, this box does not sink into the floor, this rope link keeps its length. A solver looks for the motion that obeys all the rules at once. It cannot do that in one go, because fixing one rule breaks its neighbours, so it visits the rules one at a time, round after round, until the errors are small. In sequential impulses (Box2D, Bullet, PhysX) each visit changes velocities with an impulse, and the impulses of the last frame are reused as a head start, which is called warm starting. In position-based dynamics (PBD) each visit moves positions directly. That is simple and hard to blow up, but how stiff things feel depends on the iteration count. XPBD fixes this by adding a compliance, a softness in physical units. Heavy bodies on light ones converge slowly: in Catto's test a mass ratio of 10 needed about 50 iterations. The best fix is usually not more iterations but smaller steps. The same budget spent as eight substeps with one iteration each stretches a rope far less than one step with eight iterations. Stacks, ropes, chains and cloth all follow this pattern.
 
+**Read first** [Fast and Simple Physics using Sequential Impulses](https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf) by Erin Catto (Blizzard). The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides.
+
 ## When to use it
 
 Use the engine's joints and contacts for rigid bodies, ragdolls and vehicles. They already contain years of work on stacking, friction and sleeping. Write your own position-based solver for ropes, chains, cloth, hair, grapple lines and tentacles, where it is about fifty lines and the engine's joints stretch or cost too much, and for simulations that need determinism or a stylized feel. When something stretches or jitters, spend the budget in this order: more substeps, a lower mass ratio between connected bodies, more iterations, and only then softer or stiffer constraints.
@@ -56,8 +58,6 @@ A physics hand pulled to a tracked controller is a light body on a heavy driver,
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Fast and Simple Physics using Sequential Impulses](https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf) (Erin Catto (Blizzard), 2006). The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides.
 - [Understanding Constraints](https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf) (Erin Catto (Blizzard), 2014). Derives constraints from first principles, runs the solver on small examples, and measures convergence against mass ratio: the source of the rule that heavy-on-light needs far more iterations.
 - [Solver2D](https://box2d.org/posts/2024/02/solver2d/) (Erin Catto, 2024). Eight solvers (PGS, soft step, TGS, XPBD) run on the same scenes, with what each one gets right and wrong. The best single comparison of the options, and it explains why Box2D v3 moved to substeps.
@@ -70,3 +70,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 13 Collision and Rigid Body Dynamics). Where constraints and the solver sit in the whole engine, from contact points to joints.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/constraint-solvers
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: save system, save and load, serialization, savegame, PlayerPrefs, p
 
 A save system writes the parts of game state that matter (player progress, world changes, settings) to disk and restores them later. The hard parts are choosing what to save (only changed or marked state, not every object), identifying objects so saved data finds its owner again, and loading in the right order before gameplay starts. Versioning matters too: saves must keep working after patches that add or remove fields. Write atomically (temp file, then rename) so a crash during save does not corrupt the only copy.
 
+**Read first** [Unreal Engine C++ Save System](https://tomlooman.com/unreal-engine-cpp-save-system/) by Tom Looman. Full design and code for saving world and player state in Unreal: SaveGame-marked properties serialized to a byte array per actor, identifying actors by name, and loading before BeginPlay. Updated 2026.
+
 ## When to use it
 
 Any game with progress. Console certification requires handling failed and interrupted saves, and live games that patch need version migration from day one.
@@ -44,11 +46,11 @@ Autosave at natural pauses rather than during action, and use async writes to av
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Unreal Engine C++ Save System](https://tomlooman.com/unreal-engine-cpp-save-system/) (Tom Looman, 2021). Full design and code for saving world and player state in Unreal: SaveGame-marked properties serialized to a byte array per actor, identifying actors by name, and loading before BeginPlay. Updated 2026.
 - [Saving and Loading Your Game in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine) (Epic Games, 2026). The USaveGame object and the sync and async save/load functions.
 - [Saving games](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) (Godot Engine, 2026). Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary.
 - [JSON serialization](https://docs.unity3d.com/Manual/JSONSerialization.html) (Unity, 2026). JsonUtility for turning save-data classes into JSON and back, with its limits.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/save-games
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

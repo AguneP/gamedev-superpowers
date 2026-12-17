@@ -4,6 +4,8 @@ Also called: seamless zone transfer, zone handoff, server meshing, sharding, cro
 
 As a player approaches a boundary, server A can prepare server B while A still simulates movement. Compare a cold transfer with one that starts early. The pause is the preparation time left at the crossing. This simplified model assumes an instantaneous final commit.
 
+**Read first** [High-Level Development of Multiserver Online Games](https://doi.org/10.1155/2008/327387) by Frank Glinka et al.. Explains how overlapping regions can prepare a destination before the crossing.
+
 ## When to use it
 
 Use for planned movement between zones. Loading scenery, subscribing to neighbors and transferring write authority are separate operations.
@@ -42,16 +44,14 @@ Continue local head tracking during a stall. Avoid snapping the tracking origin 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Destiny**: A public area can outlive the player hosting its physics. Bungie split activity logic from local simulation so players could move between encounters and the physics host could change. [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [High-Level Development of Multiserver Online Games](https://doi.org/10.1155/2008/327387) (Frank Glinka et al., 2008, Section 7 · Seamless Game World and Zone Migration). Explains how overlapping regions can prepare a destination before the crossing.
 - [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s) (Justin Truman, 2015, GDC 2015 · Public bubbles and physics hosts). Bungie separates mission continuity from the machines simulating a local encounter.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Dedicated Servers & Sharding). Covers server authority handoffs, session state and cross-zone persistence.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/server-transfer
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

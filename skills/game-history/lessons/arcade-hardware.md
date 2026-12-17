@@ -4,6 +4,8 @@ Also called: Pong, Atari Pong, Computer Space, Space Invaders, Breakout, discret
 
 The first arcade video games were circuit boards, not programs. Engineers wired counters and logic gates together, and every rule cost chips and board space. Pong's paddle shows the trade. Rather than bouncing like a mirror, it is split into segments, and the segment the ball touches sets the outgoing angle. A few gates gave players a way to aim. The demo compares a mirror bounce with a segmented paddle.
 
+**Read first** [Pong — World Video Game Hall of Fame](https://www.museumofplay.org/games/pong/) by The Strong National Museum of Play. Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey.
+
 ## When not to use it
 
 Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.
@@ -37,10 +39,10 @@ Contact-point steering also applies to VR paddles and bats. Use the controller's
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Pong — World Video Game Hall of Fame](https://www.museumofplay.org/games/pong/) (The Strong National Museum of Play, 2015, Whole page). Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey.
 - [Timeline of Computer History: 1972](https://www.computerhistory.org/timeline/1972/) (Computer History Museum, 1972 entries). Dates for the Odyssey and Pong in the wider computing timeline.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Chapter 10, Game Feel in Asteroids & Classic Arcade Controls). Shows how simple mechanical input-to-angle curves created lasting skill expression on early hardware.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/arcade-hardware
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

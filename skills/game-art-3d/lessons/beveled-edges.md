@@ -4,6 +4,8 @@ Also called: bevel, chamfer, edge highlights, weighted normals, hard surface bev
 
 A mathematically sharp corner jumps from one face direction to another. A bevel cuts across it and adds intermediate directions. Width controls the size of the cut. Segments divide the cut into more faces. Watch the highlight move across the rim.
 
+**Read first** [Bevel Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html) by Blender Foundation. Compare the size of the cut with the number of faces across it.
+
 ## When to use it
 
 Use on close-up props and hard-surface edges that need to catch highlights.
@@ -41,10 +43,10 @@ Inspect close handheld props at their intended physical size.
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Bevel Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html) (Blender Foundation, Width and segments). Compare the size of the cut with the number of faces across it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 9, Microfacet Specular Highlights & Normal Curvature). Explains why curved bevels catch continuous specular highlights whereas mathematical 90° edges vanish between samples.
 - [Normals (Split & Weighted Normals)](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html) (Blender Foundation, Custom split & weighted normals). Shows how a 1-segment bevel plus face-weighted normals gives clean rounded edges without baking a normal map.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/beveled-edges
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

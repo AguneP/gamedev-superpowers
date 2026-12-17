@@ -4,6 +4,8 @@ Also called: hitstop, hit pause, hit freeze, impact frames, freeze frames, hitla
 
 A fast sword passes through its target in two or three frames, and players barely see the two touch. Hit stop holds both characters still at the moment of contact, for a little under a tenth of a second. That pause reads as weight. Sparks, sound and the interface keep going, so the game looks like it hit something and not like it stuttered. In the demo both swings are identical, and only the bottom one stops.
 
+**Read first** [Masahiro Sakurai on Creating Games — Hitstop (and the follow-up on hit stop techniques)](https://www.youtube.com/@sora_sakurai_en) by Masahiro Sakurai. The Smash Bros. director explains why the freeze exists, how its length scales with damage, and the extra tricks layered on it (target shake, smear frames).
+
 ## When to use it
 
 Use it for melee hits, parries, heavy landings and finishing blows. Keep it very short, or leave it out, for rapid-fire weapons and for anything that hits many targets at once. In an online game, freeze only the visuals unless the simulation agrees on the pause.
@@ -42,11 +44,11 @@ Never freeze anything the player is holding or the head: tracked hands can't sto
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Masahiro Sakurai on Creating Games — Hitstop (and the follow-up on hit stop techniques)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2022). The Smash Bros. director explains why the freeze exists, how its length scales with damage, and the extra tricks layered on it (target shake, smear frames).
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution.
 - [Secrets of Game Feel and Juice](https://www.youtube.com/watch?v=216_5nu4aVQ) (Mark Brown (Game Maker's Toolkit), 2015). Short, well-chosen examples of freeze frames and related feedback in shipped games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter (effects that sell impacts)). Frames hit stop as 'polish' that changes perceived physicality without changing the simulation.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hit-stop
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

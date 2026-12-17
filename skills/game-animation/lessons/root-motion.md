@@ -4,13 +4,15 @@ Also called: Apply Root Motion, Animator root motion, OnAnimatorMove, in-place a
 
 A walk clip either stays in place or carries its own travel. In-place clips keep the root bone still, and code decides how far the capsule moves, so feet slide whenever the speed in code and the stride in the clip disagree. Root motion keeps the travel in the clip. Each frame you compare the root bone's pose with last frame's, remove that delta from the skeleton, and hand it to the character mover. The capsule then goes exactly as far as the animator drew, and the feet plant. The price is control: the capsule now obeys the clip, not the stick, so a 0.4 second start-up step is 0.4 seconds the player cannot cancel. Most games split the work. Locomotion stays code-driven (the capsule accelerates like a spring and the animation adapts), while attacks, vaults, rolls and finishers use root motion. Motion warping, from Witkin and Popovic in 1995, bends a root-motion clip so it ends exactly on a target: inside a marked window the root delta is scaled or skewed so the hand reaches the ledge or the sword reaches the enemy. In networked games, root motion must run through the same movement code on client and server, or corrections snap the character back.
 
+**Read first** [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement) by Daniel Holden. The best explanation of the trade-off: a code-driven simulation object against the data-driven character, and the options (sync, adjust, clamp, foot lock) with working code and a web demo.
+
 ## When to use it
 
 Use root motion for actions where the exact travel matters: melee attacks with a lunge, rolls, vaults, mantles, climbs, finishers, hit reactions and any move with a contact point you must hit. Add motion warping when the target moves or the distance varies. Keep player locomotion code-driven (an accelerating capsule plus stride warping, blend spaces or motion matching) so input feels instant: a start-up step that takes 12 frames at 30 fps adds 0.4 seconds before the character really moves, and the player feels it. For the feel side, tune the capsule with the acceleration-and-friction lesson and let the animation catch up. Do not use root motion for jump arcs or knockback that physics should own, or for 2D sprites with no skeleton. If the only problem is foot sliding in a walk cycle, match the animation playback rate to the capsule speed before changing who owns the movement.
 
 ## When not to use it
 
-Do not give the clip the capsule for player locomotion in a fast action, platformer or shooter game: the start-up and stop frames add 100 to 400 ms of delay, and cancelling them looks broken, so keep code-driven movement and fix sliding with playback rate, stride warping or motion matching. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.
+For responsive movement, keep the capsule under code control. Startup delay depends on the clip and transition. Measure it before changing control schemes. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.
 
 ## Reference design
 
@@ -29,6 +31,12 @@ Put two characters side by side playing the same walk. One is in-place with code
 - attack animation should move the character forward but it stays in place
 - vault or mantle never lines up with the ledge
 - root motion character desyncs or rubber-bands in multiplayer
+
+## Keeping a planted foot still
+
+For in-place locomotion, read the export notes or measure the source clips before guessing a speed. For each gait, divide distance per loop by loop duration (frames / fps). Choose walk or run near its natural speed and set playback to actual horizontal distance travelled per second divided by that speed. Switch back at a slightly lower threshold to avoid chatter. Reset the rate outside locomotion. A faster walk cannot cover every sprint.
+
+Match contact phase across a switch. Mark left and right foot strikes in both clips and start the incoming clip the same fraction of the way between matching strikes. Starting every blend at frame zero can put both feet in the air. If feet still float only on slopes, raycast under each foot, lower the pelvis to keep the lower contact in reach and blend a two-bone IK target onto each hit during stance.
 
 ## Mistakes to avoid
 
@@ -54,8 +62,6 @@ Never let root motion move the local player's camera or tracking origin. The hea
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement) (Daniel Holden, 2021). The best explanation of the trade-off: a code-driven simulation object against the data-driven character, and the options (sync, adjust, clamp, foot lock) with working code and a web demo.
 - [Motion warping](https://doi.org/10.1145/218380.218422) (Andrew Witkin, Zoran Popovic, 1995). The original idea: edit a clip with a small set of warped constraints so it still looks like itself but hits new targets. Every engine's motion warping descends from it.
 - [Footskate cleanup for motion capture editing](https://doi.org/10.1145/545261.545277) (Lucas Kovar, John Schreiner, Michael Gleicher, 2002). Why feet slide when clips are edited or driven by code, and a method to detect contacts and pin the feet again.
@@ -68,3 +74,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). How engines extract and apply the root transform and where the animation update sits relative to physics.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/root-motion
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

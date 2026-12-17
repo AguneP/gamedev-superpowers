@@ -4,6 +4,8 @@ Also called: DLSS, FSR, XeSS, TSR, TAAU, FSR 2, FSR 3, NIS, STP, temporal upscal
 
 Once the scene is rendered below output resolution, something has to fill in the missing pixels. A bilinear stretch just blends neighbors, so the image goes soft and thin details break up. Spatial upscalers (FSR 1, NIS) work from that one frame: they find edges, stretch along them rather than across, and sharpen, which is cheap and looks crisper but cannot invent detail that was never sampled. Temporal upscalers (DLSS, FSR 2 and 3, XeSS, Unreal's TSR, Unity's STP, PS5 Pro's PSSR) move the camera by a different sub-pixel offset every frame and accumulate the samples into a full-resolution history, moved along by motion vectors, so over a few frames a still image recovers close to native detail. Their weak points are ghosting and smearing wherever motion vectors are missing or wrong.
 
+**Read first** [DLSS 2.0: Image Reconstruction for Real-Time Rendering with Deep Learning](https://www.nvidia.com/en-us/on-demand/session/gtcsj20-s22698/) by Edward Liu (NVIDIA). How temporal reconstruction recovers detail from jittered low-resolution frames, and what inputs it needs.
+
 ## When to use it
 
 Whenever you render below output resolution. Temporal upscaling is the default on PC and console; use spatial upscaling where temporal is too expensive or its ghosting is unacceptable, which includes most VR.
@@ -53,8 +55,6 @@ Temporal upscalers are rarely used in VR: constant head motion makes ghosting ob
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [DLSS 2.0: Image Reconstruction for Real-Time Rendering with Deep Learning](https://www.nvidia.com/en-us/on-demand/session/gtcsj20-s22698/) (Edward Liu (NVIDIA), 2020). How temporal reconstruction recovers detail from jittered low-resolution frames, and what inputs it needs.
 - [AMD FidelityFX Super Resolution](https://gpuopen.com/fidelityfx-superresolution/) (AMD, 2024). Open-source spatial (FSR 1: edge-adaptive upsample plus RCAS sharpening) and temporal (FSR 2/3) upscalers, with integration guides covering jitter, mip bias and reactive masks.
 - [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) (Brian Karis (Epic Games), 2014). The temporal accumulation every upscaler builds on: jitter, history reprojection and neighborhood clamping against ghosting.
@@ -63,3 +63,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Exploring DLSS 2.0 in Unreal Engine](https://tomlooman.com/unreal-engine-dlss-performance/) (Tom Looman, 2021). Side-by-side quality and GPU-time measurements of DLSS against Unreal's TAA at several internal resolutions, with the render-pass cost of DLSS itself. Dated (DLSS 2.0, UE4) but a good model of how to evaluate an upscaler.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/upscaling
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -1,0 +1,87 @@
+{
+ "multithreading": {
+  "symptoms": [
+   "moving a game update to a web worker or background thread",
+   "one CPU core is busy while the rest are idle",
+   "waiting for jobs takes most of the frame",
+   "the simulation changes with the worker count",
+   "the worker falls further behind every frame"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Parallelizing the Naughty Dog Engine Using Fibers",
+    "by": "Christian Gyrling",
+    "url": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine",
+    "why": "How The Last of Us Remastered divided a frame into jobs on PS4, and how Naughty Dog dealt with locks and memory allocation.",
+    "first": true,
+    "year": 2015,
+    "venue": "GDC 2015"
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Spatial Partition",
+    "by": "Robert Nystrom",
+    "url": "https://gameprogrammingpatterns.com/spatial-partition.html",
+    "why": "How a fixed grid cuts down the number of nearby pairs a game has to test. Try this before splitting a proximity search across cores."
+   },
+   {
+    "kind": "docs",
+    "title": "Using Web Workers",
+    "by": "MDN contributors",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers",
+    "why": "How to launch a worker, send messages and get results back without blocking the page."
+   },
+   {
+    "kind": "docs",
+    "title": "Transferable objects",
+    "by": "MDN contributors",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects",
+    "why": "What moves when you send an ArrayBuffer in the transfer list and why the sender can no longer read it."
+   },
+   {
+    "kind": "docs",
+    "title": "Job system overview",
+    "by": "Unity",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/job-system-overview.html",
+    "why": "How the worker pool steals work, what the safety system checks and where Burst fits."
+   },
+   {
+    "kind": "docs",
+    "title": "IJobParallelFor",
+    "by": "Unity",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Jobs.IJobParallelFor.html",
+    "why": "Independent indices, batch size and a worked example of scheduling early and waiting later."
+   },
+   {
+    "kind": "docs",
+    "title": "Tasks System",
+    "by": "Epic Games",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/tasks-systems-in-unreal-engine",
+    "why": "How to launch tasks with prerequisites and why waiting in the middle of a chain wastes parallel work."
+   },
+   {
+    "kind": "docs",
+    "title": "WorkerThreadPool",
+    "by": "Godot Engine",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html",
+    "why": "How to split a group task by index and collect it when it finishes."
+   },
+   {
+    "kind": "docs",
+    "title": "Thread-safe APIs",
+    "by": "Godot Engine",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html",
+    "why": "Which operations on the active scene tree and shared resources to keep off worker threads."
+   }
+  ],
+  "engines": {
+   "unity": "In Unity 6 schedule an IJobParallelFor over NativeArray data. Mark inputs [ReadOnly], write only the output at the current index and pass JobHandle dependencies to later jobs. Use Burst for compatible code. Call Complete before reading results on the main thread or reusing the arrays.",
+   "unreal": "In UE5 use UE::Tasks::Launch with prerequisites to express dependencies. Copy the data the job needs and apply the results to actors on the game thread. Avoid waiting between tasks that can run together.",
+   "godot": "In Godot 4 use WorkerThreadPool.add_group_task with a callable that takes an index. Preallocate output slots. Keep the active scene tree on the main thread and call wait_for_group_task_completion for every group before consuming its results."
+  },
+  "vr": "Keep pose sampling late. Measure the worst wait before submitting the eyes, since a missed deadline can repeat an entire frame.",
+  "avoid": "When asked to move a slow update to another thread, trace the inner loop first. If every object scans every other object for nearby matches, a worker still pays the quadratic cost plus messaging and synchronization. Replace that scan first with spatial partitioning. Bin positions once per tick in cells as wide as the largest query radius, visit adjacent cells and filter by squared distance for each rule. Measure again before adding workers unless running off the main thread is itself a requirement.",
+  "verify": "Replay the same input for 1,000 ticks in serial and with different worker counts. Compare each completed tick by stable object ID, exactly for integers and within a stated tolerance for floats. Log p95 frame time, time waiting for results, bytes transferred and the age of the last completed tick. Keep the parallel version only if it improves the target metric without growing the queue or missing the deadline, for example 16.7 ms at 60 Hz."
+ }
+}

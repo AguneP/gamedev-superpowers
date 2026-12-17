@@ -4,6 +4,8 @@ Also called: raycast, ray casting, line trace, LineTraceByChannel, hitscan, ray 
 
 A raycast answers one question: starting here and going that way, what do I touch first? The answer comes with the point, the distance, the object and the direction its surface faces. One query is enough for an instant-hit gun, a guard checking whether it can see you, a mouse click on a unit, or a foot looking for the floor. In the demo, the top ray hits the shooter itself, because nobody told it what to ignore.
 
+**Read first** [Real-Time Collision Detection](https://realtimecollisiondetection.net/) by Christer Ericson. Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges.
+
 ## When to use it
 
 Use it for hitscan weapons, line of sight, picking with the mouse, ground checks and placing objects. Use an overlap test for an area such as an explosion, and a sweep for something with thickness.
@@ -42,14 +44,10 @@ Controller laser pointers, hand-tracking pinch rays and eye-tracked gaze (PSVR2,
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (1993)**: Collision and sight tests use precomputed data: a 128-unit blockmap grid limits which lines are tested, and the REJECT table answers 'can sector A ever see sector B' before any trace runs. Cheap tests first, expensive traces only when needed. [DOOM source: p_sight.c — REJECT and line of sight](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c)
 - **Wolfenstein 3D (1992)**: Wolf3D casts one ray per screen column across a flat tile grid, so walls are always the same height and at right angles. DOOM swapped this for BSP rendering to get varying heights, angled walls and lighting. [Game Engine Black Book: Wolfenstein 3D (2nd ed.)](https://fabiensanglard.net/gebbwolf3d/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.3 Intersecting Lines, Rays, and (Directed) Segments). Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges.
 - [Fast, Minimum Storage Ray-Triangle Intersection](https://doi.org/10.1080/10867651.1997.10487468) (Tomas Möller, Ben Trumbore, 1997). The ray-triangle test used almost everywhere.
@@ -63,3 +61,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §3.3 Lines and Rays; §3.4 Planes). The geometry behind ray-plane and distance tests.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/raycasting
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

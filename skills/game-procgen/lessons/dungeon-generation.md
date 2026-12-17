@@ -4,6 +4,8 @@ Also called: procedural dungeon, roguelike level generation, cellular automata c
 
 A dungeon generator works in two steps: carve space, then check it. There are four common ways to carve. BSP splits the map in half again and again, puts a room in each small piece and joins neighbors with corridors, which gives tidy rectangles. Cellular automata fill the map with random walls, then repeatedly make a cell a wall if five or more of its nine cells (itself included) are walls, which gives caves. A drunkard walk sends a digger wandering at random, which gives winding tunnels. A graph-first method, used by Spelunky and by Joris Dormans in Unexplored, designs the route first (start, key, lock, exit, shortcuts) and builds rooms to match. Dormans's cyclic version builds loops, so the player has two ways to a goal and a reason to backtrack. The trap with the carving methods is that nothing guarantees the level can be finished: a cave can split into islands and a room can seal off the exit. So the check is part of the algorithm. Flood-fill from the start, confirm the exit is reachable, then repair the map or throw it away. Start with a 60 by 40 grid.
 
+**Read first** [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/) by Darius Kazemi. A working copy of Spelunky that shows how a 4 by 4 grid of rooms gets a guaranteed solution path first, and the rest of the rooms second.
+
 ## When to use it
 
 Use it when hand-made levels would cost too much or when replayability is the promise: roguelikes, arena maps, loot runs. Pick the method by the shape you want: BSP for rooms and corridors, cellular automata for caves, a drunkard walk for rough tunnels, and a graph or grammar first when the level needs a story with keys, locks and shortcuts. Do not use pure random carving when the game depends on pacing or puzzles, because random shapes carry no intent and have no difficulty curve. With only five or six levels, build them by hand. To get a hand-made feel on random layouts, stitch authored room templates along a guaranteed path, as Spelunky does.
@@ -54,8 +56,6 @@ Room-scale play needs corridors wide enough for the player body plus a controlle
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). A working copy of Spelunky that shows how a 4 by 4 grid of rooms gets a guaranteed solution path first, and the rest of the rooms second.
 - [Dungeon Generation in Unexplored](https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/) (Boris the Brave, 2021). How the graph rewriting rules of Unexplored build lock-and-key dungeons, with the rule examples.
 - [Unexplored's Secret: 'Cyclic Dungeon Generation'](https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-) (Tommy Thompson, 2021). A readable account of Joris Dormans's cycles: why loops make better levels than trees and how the locked-door pattern is built.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, the chapters on prototyping and procedural room design). Derek Yu on how room templates, a guaranteed path and systemic traps made the levels both readable and surprising.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/dungeon-generation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

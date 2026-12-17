@@ -4,6 +4,8 @@ Also called: PVS, precomputed visibility, Precomputed Visibility Volumes, visibi
 
 A potentially visible set lists, for each region of a level, every other region that might be visible from anywhere inside it. It is computed offline: split the level into cells or BSP leaves, find the openings (portals) between them, and test whether a line of sight can pass through a chain of portals (Teller & Séquin 1991). At runtime the engine finds the camera's cell and draws only the cells in its list; the lookup is one bit test per cell. Quake stored the PVS as a run-length compressed bit vector per leaf; Source compiles it with VVIS into visleaves and clusters; Unity's baked occlusion culling divides the scene into cells and stores visibility between them; Unreal has Precomputed Visibility Volumes. The set is conservative (it may include things that are actually hidden) and static: it knows nothing about doors, moving walls or anything placed after the bake. Runtime occlusion culling (hardware queries, Hi-Z, software rasterised occluders) handles dynamic scenes but costs GPU or CPU time every frame; many engines use both.
 
+**Read first** [Visibility preprocessing for interactive walkthroughs](https://doi.org/10.1145/127719.122725) by Seth J. Teller, Carlo H. Séquin. Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.
+
 ## When to use it
 
 Indoor or occluder-heavy static levels where the CPU or GPU cannot afford runtime occlusion queries: mobile, standalone VR, older consoles, corridor shooters. Skip it for open worlds, procedural or destructible levels, and scenes where most occluders move.
@@ -44,8 +46,6 @@ A baked PVS is one of the cheapest culling tools on standalone headsets like Que
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Visibility preprocessing for interactive walkthroughs](https://doi.org/10.1145/127719.122725) (Seth J. Teller, Carlo H. Séquin, 1991). Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.
 - [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md) (Michael Abrash, 1997). Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there.
 - [Quake Source Code Review: rendition](https://fabiensanglard.net/quakeSource/quakeSourceRendition.php) (Fabien Sanglard, 2009). Shows the PVS as a per-leaf bit vector, and why it is run-length compressed to fit 1996 PC memory.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Precomputed Visibility Volumes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine) (Epic Games, 2025). Unreal's precomputed visibility: volumes that cull actors by camera position using data built with the lighting bake.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/potentially-visible-sets
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

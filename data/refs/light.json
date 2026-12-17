@@ -90,7 +90,7 @@
  },
  "global-illumination": {
   "symptoms": [
-   "shadowed areas are flat, uniformly dark or a single ambient color",
+   "lighting looks flat and shadows are filled with one ambient color",
    "characters look pasted on top of a nicely baked level",
    "light leaks through walls into a dark room",
    "turning a light off leaves a glow that fades over a second",

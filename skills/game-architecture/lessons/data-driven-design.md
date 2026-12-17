@@ -4,6 +4,8 @@ Also called: ScriptableObject, ScriptableObjects, data assets, UPrimaryDataAsset
 
 Data-driven design means that what makes a sword different from an axe (damage, speed, mesh, sound, rarity) lives in data, not in a new class. Code defines the kinds of things and the rules; data defines the instances. Designers can then add and tune content without a programmer and without a rebuild, and with hot reload they can tweak values while the game runs. In engines this is ScriptableObjects in Unity, Data Assets and Data Tables in Unreal, Resources in Godot, plus pipelines that import spreadsheets, JSON or CSV. Nystrom's Type Object pattern is the core idea: one class for 'monster' plus a data record per breed. The trade-off is that bad data is now a runtime bug, so validation, clear schemas and good error messages become part of the system.
 
+**Read first** [Type Object](https://gameprogrammingpatterns.com/type-object.html) by Robert Nystrom. One class plus data records per breed; the core pattern behind data-driven content.
+
 ## When to use it
 
 Use for anything designers tune or add a lot of: weapons, enemies, items, abilities, loot tables, dialogue, levels, difficulty settings, economy numbers. Keep core rules and algorithms in code. Do not build a scripting language in data unless you truly need one.
@@ -44,13 +46,9 @@ VR builds often need per-platform tuning: lower particle counts or draw distance
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Cassette Beasts**: Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds. [Godot Showcase — Cassette Beasts](https://godotengine.org/article/godot-showcase-cassette-beasts/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). One class plus data records per breed; the core pattern behind data-driven content.
 - [A Data-Driven Game Object System](https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf) (Scott Bilas, 2002). Dungeon Siege's content defined in data templates, with lessons on tools and validation.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Unite Austin 2017 - Game Architecture with Scriptable Objects](https://www.youtube.com/watch?v=raQ3iHhE_Kk) (Ryan Hipple (Unity), 2017). Designer-editable variables and data assets in a shipped Unity project.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/data-driven-design
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

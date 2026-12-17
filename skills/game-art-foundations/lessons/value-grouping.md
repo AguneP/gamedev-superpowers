@@ -4,6 +4,8 @@ Also called: value structure, grayscale test, squint test, tonal values, visual 
 
 Value is how light or dark a shape looks. Group background details into a narrow range and reserve a strong light–dark boundary for a landmark. Compare the two scenes in grayscale to check whether the landmark still stands out.
 
+**Read first** [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) by Valve. Compare large value groups and areas of emphasis.
+
 ## When to use it
 
 Use a value study when players walk past an important landmark.
@@ -41,13 +43,9 @@ Check contrast after headset exposure and tone mapping.
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) (Valve, Value and contrast). Compare large value groups and areas of emphasis.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Chapter 2, Light and Form & Value Grouping). James Gurney's classic demonstration that clear light/dark value masses carry readability before color.
@@ -55,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception](https://doi.org/10.1126/science.3283936) (Margaret Livingstone, David Hubel, 1988, Magnocellular vs parvocellular pathways). Explains why human vision reads depth, motion and figure-ground primarily from luminance contrast rather than hue.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/value-grouping
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

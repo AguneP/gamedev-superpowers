@@ -1,10 +1,12 @@
 {
   "name": "gamedev-translator",
-  "use": "Read first for any game development request: writing a game system, adding a feature, or fixing a problem in a game. Maps the request to the proven technique and the lesson to open, and turns vague complaints (\"it lags\", \"feels off\", \"looks flat\") or guessed fixes (\"add pooling\", \"use ECS\") into the real cause.",
+  "use": "MUST read first for vague game requests, gameplay bugs and proposed fixes in any engine, even familiar ones. Use when a game feels off on another device, lags, looks flat, or the user suggests an optimization. Maps symptoms to lessons and original sources. Skip mechanical edits such as renaming a variable.",
   "phrases": [
     {
       "says": "It lags, stutters or is not smooth",
       "checks": [
+        ["The game feels different on another device or refresh rate", ["delta-time", "fixed-timestep"]],
+        ["The world takes longer to load as the map grows", ["chunk-streaming", "async-asset-loading"]],
         ["Only other players stutter, online", ["network-interpolation"]],
         ["Your own character responds late, online", ["client-prediction"]],
         ["The frame rate is high but things that move on physics steps jitter", ["fixed-timestep"]],
@@ -79,6 +81,7 @@
     {
       "says": "Things pass through walls",
       "checks": [
+        ["Bodies vibrate on contact or overlap while pushing. Check who moves them and on which tick", ["fixed-timestep", "update-order-and-tick-groups"]],
         ["Fast or thin objects", ["tunneling"]],
         ["Only at low frame rates", ["fixed-timestep", "tunneling"]],
         ["VR hands or held objects", ["physics-hands"]],
@@ -90,7 +93,7 @@
       "says": "It looks ugly, flat or cheap",
       "checks": [
         ["Colors look washed out or too dark", ["gamma-linear"]],
-        ["Shadowed areas are flat", ["global-illumination", "ambient-occlusion"]],
+        ["Flat lighting indoors or shadows filled with one color", ["image-based-lighting", "global-illumination", "shadow-maps"]],
         ["Materials look like plastic", ["pbr-maps", "microfacet-brdf", "reflections"]],
         ["Models look razor sharp or faceted", ["beveled-edges", "flat-smooth-shading"]],
         ["A 2D background has no depth", ["parallax-layers"]],
@@ -131,6 +134,8 @@
     {
       "says": "The frame rate is low",
       "checks": [
+        ["Moving CPU work to workers, threads or jobs", ["multithreading", "profiling-instrumentation"]],
+        ["The update compares every object with every other object", ["spatial-partitioning"]],
         ["Nobody has measured it yet", ["profiling-instrumentation", "frame-budget"]],
         ["CPU bound by rendering", ["draw-calls", "frustum-culling", "occlusion-culling"]],
         ["CPU bound by game logic", ["time-slicing", "spatial-partitioning"]],
@@ -186,6 +191,7 @@
       "says": "Physics explodes, jitters or stretches",
       "checks": [
         ["Orbits, springs or pendulums gain energy and blow up over time", ["integrators"]],
+        ["Bodies vibrate when pushed or overlap walls during movement", ["fixed-timestep", "update-order-and-tick-groups"]],
         ["Stacks wobble, chains stretch or joints come apart", ["constraint-solvers"]],
         ["Fast objects pass through thin walls", ["tunneling"]],
         ["It behaves differently at different frame rates", ["fixed-timestep", "delta-time"]],
@@ -264,7 +270,7 @@
     ["3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D)", ["prerendered-views", "tile-reuse", "ordered-dithering", "palette-tricks", "creative-constraints"]],
     ["Stylized, anime or painterly look", ["toon-shading", "outline-rendering", "color-grading", "tone-mapping"]],
     ["Physics toys, ragdolls, ropes or vehicles", ["integrators", "constraint-solvers", "ragdolls", "fixed-timestep", "tunneling"]],
-    ["Huge crowds, swarms or particle counts", ["compute-shaders", "gpu-driven-rendering", "spatial-partitioning", "data-oriented-design"]],
+    ["Huge crowds, swarms or particle counts", ["draw-calls", "spatial-partitioning", "gpu-driven-rendering", "compute-shaders"]],
     ["Browser game with 3D or heavy effects", ["webgpu", "compute-shaders", "frame-budget", "async-asset-loading"]],
     ["Atmospheric outdoor or horror scenes", ["atmospheric-scattering", "volumetric-fog", "hdr-bloom", "tone-mapping"]],
     ["Realistic 3D environments", ["microfacet-brdf", "image-based-lighting", "light-units", "volumetric-clouds", "procedural-scattering"]],

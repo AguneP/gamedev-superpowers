@@ -4,6 +4,8 @@ Also called: i-frames, iframes, mercy invincibility, invulnerability, invuln fra
 
 Touch a spike for a sixth of a second and the game checks the collision ten times. If every check takes health, one mistake costs the whole bar. Invincibility frames end that: the first hit counts, then the character ignores damage for a moment and has time to move away. The blinking sprite tells the player they are safe. Dodge rolls use the same idea, with the safe window placed at the start of the roll.
 
+**Read first** [Masahiro Sakurai on Creating Games (channel)](https://www.youtube.com/@sora_sakurai_en) by Masahiro Sakurai. Several episodes on invincibility, dodge frames and fairness in action games.
+
 ## When to use it
 
 Use it for players in action games and for anything that can stand inside a hazard. Give most enemies no timer, or quick weapons will feel weak; remember which targets each swing already hit instead. Shorten the window on harder settings.
@@ -41,10 +43,10 @@ Fast full-screen or full-body blinking near the face is uncomfortable and a phot
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Mercy Invincibility (trope page, with game history)](https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility) (TV Tropes, 2024). Catalog of how classic games implement post-hit invulnerability, its typical lengths and its visual language (blinking, knockback).
 - [Masahiro Sakurai on Creating Games (channel)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2023). Several episodes on invincibility, dodge frames and fairness in action games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter). Blinking and knockback as feedback that communicates the state change.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/invincibility-frames
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

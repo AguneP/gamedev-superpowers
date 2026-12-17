@@ -4,6 +4,8 @@ Also called: retargeting, animation retargeting, motion retargeting, IK Retarget
 
 Retargeting plays an animation made for one skeleton on another with different bones, proportions or rest pose. Copying joint rotations by bone name is the easy start, and it works when both rigs share the same bone axes and rest pose. It fails when one rig stands in a T-pose and the other in an A-pose, because the same rotation number then points the limb somewhere else. So a retargeter first agrees on a reference pose and stores each bone's motion as a rotation away from its own rest. Unity's Humanoid avatar maps your bones onto a fixed set and asks for a T-stance; Unreal's IK Retargeter matches chains of bones and lets you edit a retarget pose; Godot maps bones with a BoneMap and the humanoid profile. Rotations are not enough, because positions do not copy: the hips travel in proportion to leg length, and feet must stay planted. So the pelvis motion is scaled by the ratio of hip heights, and IK then places feet and hands where the source touched the world. A character with legs 20 percent longer takes a longer stride. Without IK on the feet, it skates.
 
+**Read first** [IK Rig Animation Retargeting in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine) by Epic Games. The most complete practical guide: an IK Rig per skeleton with retarget chains and a pelvis, an IK Retargeter asset, and editing the Retarget Pose with Auto Align to cancel T-pose versus A-pose differences.
+
 ## When to use it
 
 Use retargeting when you buy or capture animation for one rig and need it on several characters of different size: Mixamo or mocap clips onto your own cast, shared locomotion across NPCs, user-made avatars. Do not retarget when one animation set can serve everyone. Give all characters one skeleton and vary the mesh or the bone lengths, which many games do to avoid every retargeting artifact. Do not retarget between bodies so different that a human clip makes no sense (a spider, a horse from a biped), or for contact-heavy actions that must be precise (climbing, prop interactions): re-key those on the target. Bake retargeted clips offline for shipping builds, and keep runtime retargeting for avatars you cannot know in advance.
@@ -54,8 +56,6 @@ Headset and controllers give only the head and two hands, so the body is solved 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [IK Rig Animation Retargeting in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine) (Epic Games, 2026). The most complete practical guide: an IK Rig per skeleton with retarget chains and a pelvis, an IK Retargeter asset, and editing the Retarget Pose with Auto Align to cancel T-pose versus A-pose differences.
 - [Retargeting Operation Stack](https://dev.epicgames.com/documentation/en-us/unreal-engine/retargeting-operation-stack-in-unreal-engine) (Epic Games, 2026). The newer, more explicit structure: ops for Pelvis Motion, FK Chains (rotation and translation modes), Run IK Rig, Pin Bones, Stretch Chains, Pole Vector Alignment and Root Motion, showing each step a retargeter needs.
 - [Retarget humanoid animation (Unity manual)](https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting) (Unity Technologies, 2026). Unity's Humanoid workflow: set Animation Type to Humanoid, create the avatar from the model in a T-stance, then play the same Animator Controller on another humanoid.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Covers skeletons, local and global poses, blending and retargeting inside a full animation pipeline, so you can see where retargeting sits in an engine.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/retargeting
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

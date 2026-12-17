@@ -4,6 +4,8 @@ Also called: tutorial design, onboarding, introduce develop twist conclude, kish
 
 Players learn mechanics better by doing than by reading. A common structure is the four-step stage that Koichi Hayashida described for Super Mario 3D Land: introduce a mechanic safely, develop it with a little more pressure, twist it by combining it with something else or changing context, then conclude with a final test. The safe introduction lets the player discover the rule themselves; the twist checks they understood it rather than memorised one layout. Spreading a mechanic across several levels, with gaps between, makes it stick far better than one long tutorial. When something is not learned, change the level so the lesson is visible, rather than adding more text.
 
+**Read first** [The Structure of Fun: Learning from Super Mario 3D Land's Director](https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director) by Christian Nutt (interview with Koichi Hayashida). Hayashida describes building stages like a four-panel kishōtenketsu comic: introduce, develop, twist, conclude.
+
 ## When to use it
 
 Any mechanic the player must master: movement abilities, enemy types, puzzles, tools. Also onboarding a new control scheme. Less useful for narrative-only or sandbox games, where players set their own goals.
@@ -44,15 +46,11 @@ Players must learn the body movements themselves (reaching, throwing, climbing) 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Hi-Fi RUSH**: The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music. [Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama](https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama)
 - **Half-Life 2 (2004)**: Valve playtested HL2 constantly, watching players without helping them. New mechanics (like the gravity gun) were introduced in a safe space and then tested in harder rooms. [Valve's Design Process for Creating Half-Life 2](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf)
 - **Portal (2007)**: Portal grew out of the student game Narbacular Drop and was shaped by weekly playtests. Each test chamber teaches one portal idea before combining it with others, and the story was cut or moved wherever testers missed it. [Integrating Narrative and Design: A Portal Post-Mortem](https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [The Structure of Fun: Learning from Super Mario 3D Land's Director](https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director) (Christian Nutt (interview with Koichi Hayashida), 2012). Hayashida describes building stages like a four-panel kishōtenketsu comic: introduce, develop, twist, conclude.
 - [Super Mario 3D World's 4 Step Level Design](https://www.youtube.com/watch?v=dBmIkEvEBtA) (Mark Brown (Game Maker's Toolkit), 2015). Ten-minute walkthrough of introduce → develop → twist → conclude in real levels.
@@ -63,3 +61,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell, 1999). How small cross-discipline 'cabal' groups designed Half-Life's chapters and kept iterating them through playtests.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/teaching-through-level-design
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

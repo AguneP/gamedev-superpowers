@@ -4,6 +4,8 @@ Also called: Perlin noise, simplex noise, value noise, FastNoiseLite, FBM, fract
 
 Two ideas work together here. A seed makes randomness repeatable: start from 42 and you get the same world today, tomorrow and on your friend's machine, so a save file can store one number in place of a whole map. Noise makes randomness smooth: nearby points get similar values, which gives hills where pure random numbers would give static. Add a few layers, each finer and weaker than the last, and coastlines appear.
 
+**Read first** [Math for Game Programmers: Noise-Based RNG](https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise) by Squirrel Eiserloh. Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility).
+
 ## When to use it
 
 Use it for terrain, caves, clouds, forests, star fields, and for small variation such as rotated rocks. The same trick gives daily challenges, where everyone plays one map. Design the important places by hand, because noise makes ground and not landmarks.
@@ -42,15 +44,11 @@ No VR-specific concern, but deterministic generation also makes multiplayer and 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 - **DOOM (1993)**: Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game. [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/)
 - **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Math for Game Programmers: Noise-Based RNG](https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise) (Squirrel Eiserloh, 2017). Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility).
 - [Improving Noise](https://doi.org/10.1145/566654.566636) (Ken Perlin, 2002). The fixed version of Perlin noise (quintic fade, gradient set) that libraries implement today.
@@ -63,3 +61,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Procedural Generation in Game Design](https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195) (Tanya X. Short, Tarn Adams (eds.), 2017, Part I, Procedural Generation Foundations & Seeded Worlds). Practitioner advice on pairing deterministic seeded noise with designer-authored constraints.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/seeded-noise
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: blend tree, blend space, inverse kinematics, foot IK, foot placemen
 
 Animation blending mixes two or more clips by weight, such as walk and run by the character's speed, so speed changes do not pop from one pose to another. A blend tree or blend space picks the weights from parameters every frame, and crossfades smooth the change between unrelated clips. Clips are authored on flat ground, so on stairs and slopes the feet float or sink. Inverse kinematics fixes that: it starts from where the foot must be, found by a raycast down to the ground, and solves the hip, knee and ankle angles to reach it, while the pelvis lowers to let the lower foot touch.
 
+**Read first** [FABRIK: A fast, iterative solver for the Inverse Kinematics problem](https://doi.org/10.1016/j.gmod.2011.05.003) by Andreas Aristidou, Joan Lasenby. A simple, fast IK solver for chains, widely used for feet, hands and spines in games.
+
 ## When to use it
 
 Blending for every locomotion set and for transitions between actions. Foot IK for any character that walks on uneven ground; hand IK for holding weapons with two hands and touching handles or walls.
@@ -43,14 +45,10 @@ Full-body avatars are driven by IK from the head and hands (and estimated legs);
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **For Honor**: Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input. [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road)
 - **Half-Life (1998)**: Quake animated models by storing every vertex for every frame. Half-Life switched to skeletal models, so animations could be blended (e.g. aim while walking) and mouths could move with speech, using far less memory. [Half-Life SDK: StudioModelRenderer.cpp](https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [FABRIK: A fast, iterative solver for the Inverse Kinematics problem](https://doi.org/10.1016/j.gmod.2011.05.003) (Andreas Aristidou, Joan Lasenby, 2011). A simple, fast IK solver for chains, widely used for feet, hands and spines in games.
 - [Motion Graphs](https://doi.org/10.1145/566654.566605) (Lucas Kovar, Michael Gleicher, Frédéric Pighin, 2002). Blending and transitioning between captured clips; the groundwork for blend trees and motion matching.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Faceposer](https://developer.valvesoftware.com/wiki/Faceposer) (Valve, 2026). Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/animation-blending-ik
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

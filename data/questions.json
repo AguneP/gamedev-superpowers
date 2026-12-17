@@ -2160,5 +2160,14 @@
    "Switch from Bezier to Catmull-Rom"
   ],
   "why": "The parameter t is not distance. Equal steps in t cover short distances where control points are close and long ones where they are far apart. Measuring the curve's length and inverting it gives equal steps in distance."
+ },
+ "multithreading": {
+  "question": "Each agent steers from its neighbors. Which layout keeps the answer independent of the order in which jobs finish?",
+  "answers": [
+   "Read one frozen snapshot, write separate output ranges and swap after the group finishes",
+   "Let each job move its agents in place as soon as it starts",
+   "Swap the shared buffers as soon as the first range finishes"
+  ],
+  "why": "Every job sees the same tick and each result has one writer. Swapping early lets some agents read a mixture of two ticks."
  }
 }

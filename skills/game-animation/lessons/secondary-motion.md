@@ -4,6 +4,8 @@ Also called: spring bone, jiggle bone, jiggle physics, Dynamic Bone, Magica Clot
 
 Secondary motion is everything that moves because the character moved: a ponytail that swings after a turn, a cape that trails, a tail that overshoots and settles. Animators call it follow-through and overlapping action. In code the cheap version is a damped spring: each point is pulled toward where the animation says it should be, and a damper removes energy, so it lags, overshoots a little and settles. Spring bones run this along a chain of bones. Each tip moves with Verlet integration (next = tail + (tail - previous) x (1 - drag) + a stiffness pull + gravity), then is pushed back to the bone length and out of collision spheres and capsules. Cloth is the same idea on a mesh: particles joined by distance constraints, solved by position-based dynamics (PBD) or its stiffness-independent form, XPBD. Hair uses either cards with a few spring bones, or real strands made of simulated points: in one Frostbite test, about 10,000 strands (240,000 points) took 4.7 ms of physics on a PS4. The rule is the same everywhere. State the response in time, as a half-life in seconds, not as a per-frame blend, and step at a fixed rate, so the motion looks the same at 30 and at 144 fps.
 
+**Read first** [Spring-It-On: The Game Developer's Spring-Roll-Call](https://theorangeduck.com/page/spring-roll-call) by Daniel Holden. Exact, frame-rate-independent solutions for dampers and springs (the half-life form 1 - 2^(-dt/halflife), critically damped and under-damped springs), with code and plots. The cleanest base for any lag-and-settle effect.
+
 ## When to use it
 
 Use spring bones for things that hang off bones and should swing: ponytails, tails, ears, scarves, skirts, cape bones, antennas. Use a cloth simulation for large surfaces that the player sees up close and that move unpredictably: capes, long coats, flags. Use strand hair only for hero close-ups on high-end hardware; for everything else cards plus three to five spring bones read as hair. Do not simulate when the motion is always the same: a flag in a cutscene, a cape in a fixed idle loop or far background cloth can be baked into the clip or into vertex animation, which costs nothing at runtime and cannot explode. Do not simulate when a sine wave in the vertex shader already sells the wind.
@@ -55,8 +57,6 @@ In VR the camera is the head, so hair near the face reacts to every head turn an
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Spring-It-On: The Game Developer's Spring-Roll-Call](https://theorangeduck.com/page/spring-roll-call) (Daniel Holden, 2021). Exact, frame-rate-independent solutions for dampers and springs (the half-life form 1 - 2^(-dt/halflife), critically damped and under-damped springs), with code and plots. The cleanest base for any lag-and-settle effect.
 - [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) (Thomas Jakobsen (IO Interactive), 2001). Verlet integration, constraint relaxation and the Hitman cloth: stick constraints between particles, one iteration per frame, and a square-root-free approximation. About fifty lines gets a working cape.
 - [VRMC_springBone-1.0](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md) (VRM Consortium, 2023). A standard spring-bone model with named parameters (stiffness, gravityPower, gravityDir, dragForce, hitRadius), sphere and capsule colliders, a centre node, and a reference Verlet update you can copy.
@@ -69,3 +69,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, The principles of follow-through and overlapping action). Where the idea comes from: parts of a body stop at different times, and loose parts drag, overshoot and settle. Read it to know what the simulation should look like before tuning numbers.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/secondary-motion
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

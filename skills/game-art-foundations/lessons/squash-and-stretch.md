@@ -4,6 +4,8 @@ Also called: stretch animation, 12 principles of animation, jump squash, elastic
 
 Animators have used this since the 1930s. A falling ball gets longer along its path, flattens when it lands and springs back. The important rule is that it keeps its size: if it gets 30% taller it must get narrower to match, or it looks like it is inflating. Both robots in the demo make the same jump. The top one is a rigid picture and the bottom one feels alive.
 
+**Read first** [Principles of Traditional Animation Applied to 3D Computer Animation](https://doi.org/10.1145/37402.37407) by John Lasseter. Shows how the 12 principles carry over to computer animation, with Luxo Jr. examples.
+
 ## When to use it
 
 Use it on characters, balls, slimes, pickups and buttons. Use small amounts, around 5%, on realistic characters. Leave it off anything meant to feel hard, such as metal crates or stone, because the stiffness is the message there.
@@ -42,11 +44,11 @@ Avoid deforming objects the player holds: it breaks the match between hand and o
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Principle 1: Squash and Stretch). Where the principle comes from: volume is preserved while the shape deforms with speed and impact.
 - [Principles of Traditional Animation Applied to 3D Computer Animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). Shows how the 12 principles carry over to computer animation, with Luxo Jr. examples.
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Squash and stretch applied procedurally to game objects with tweens.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001). Practical timing and spacing for bounces and impacts.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/squash-and-stretch
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

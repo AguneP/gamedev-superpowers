@@ -4,6 +4,8 @@ Also called: reflection probes, reflection captures, SSR, screen space reflectio
 
 Glossy and mirror surfaces need to show what is around them. Reflection probes (cube maps) capture the scene from one point into six faces, prefiltered into mip levels for rough surfaces. They are cheap to sample but only correct at the capture point; parallax correction with a box or sphere proxy helps in rooms. Screen-space reflections (SSR) ray-march the depth buffer in the reflected direction. They line up perfectly with on-screen geometry, but anything off-screen, behind an object or facing away from the camera cannot be reflected, so reflections cut off at screen edges and vanish when you look down. SSR must fall back to probes where the ray fails. Ray-traced reflections trace real rays against the scene, so they work off-screen, but each hit needs shading (materials, lights, shadows), which is the expensive part. Common budgets are half resolution, rays only on surfaces below a roughness cutoff, and a denoiser for glossy results.
 
+**Read first** [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/) by Morgan McGuire, Michael Mara. Clear explanation of marching the depth buffer in screen space (DDA), thickness, and why rays fail. Free, with code.
+
 ## When to use it
 
 Probes always, as the fallback. SSR for wet floors, water and polished surfaces seen at grazing angles in third- or first-person games. Ray-traced reflections for mirrors, glass and off-screen content on RT-capable PC and console hardware.
@@ -57,13 +59,9 @@ SSR is risky in VR: each eye sees different on-screen content, so reflections ca
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Portal (2007)**: Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost. [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/) (Morgan McGuire, Michael Mara, 2014). Clear explanation of marching the depth buffer in screen space (DDA), thickness, and why rays fail. Free, with code.
 - [Stochastic Screen-Space Reflections](https://advances.realtimerendering.com/s2015/index.html) (Tomasz Stachowiak, 2015). Frostbite's SSR for glossy surfaces: importance-sampled rays, ray reuse between neighbors and temporal filtering.
@@ -76,3 +74,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Half-Life 2 / Valve Source Shading](https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf) (Gary McTaggart, 2004). The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/reflections
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

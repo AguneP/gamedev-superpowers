@@ -4,6 +4,8 @@ Also called: GGX, Trowbridge-Reitz, Cook-Torrance, Smith G, Schlick Fresnel, F0,
 
 Up close, every surface is a field of tiny mirrors. A microfacet BRDF describes that field with statistics. Light reaches your eye only from the mirrors that happen to face halfway between the light and the camera, so the shape of a highlight is the spread of mirror directions: the normal distribution D, almost always GGX (also called Trowbridge-Reitz), whose long soft tail matches real highlights. Some mirrors hide behind their neighbors or sit in their shadow, and the Smith term G removes them. Each visible mirror reflects by Fresnel F: about 4 percent for plastic, glass and wood seen head-on, 50 to 100 percent and tinted for metals, and close to 100 percent at grazing angles. Artists author roughness, and the shader squares it (alpha = roughness squared) so the slider feels even. Three things separate a textbook shader from a shipped one. The model counts a single bounce, so rough metal loses light: Kulla and Conty measure close to 60 percent missing for a fully rough, fully reflective surface, and a second lobe scaled by (1/E - 1) gives it back. Very glossy surfaces sparkle when normals vary inside one pixel, so you widen roughness there. And F0 is 0.04 for non-metals unless you have a measurement.
 
+**Read first** [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) by Romain Guy, Mathias Agopian (Google). The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first.
+
 ## When to use it
 
 Use it for every opaque lit surface in a physically based pipeline: it is the specular half of what PBR maps feed. GGX for D, Smith for G and Schlick for F is the safe default; Unreal Engine 4 and Filament both ship it and differ mainly in the visibility term. Add the energy-compensation lobe when rough metals look darker than polished ones in a white furnace test, and add specular anti-aliasing when glossy, normal-mapped or curved surfaces sparkle and TAA is not enough. Do not use it for cloth, hair, skin, glass or thin films, which need other lobes (see the lobes lesson). Skip it for stylized or unlit looks, where a ramp or a drawn highlight is the better tool, and skip the compensation on non-metals: with F0 = 0.04 it adds at most about 6 percent, hidden under diffuse.
@@ -54,8 +56,6 @@ Sparkle that differs between the two eyes is very noticeable and tiring, so keep
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first.
 - [Microfacet Models for Refraction through Rough Surfaces](https://www.graphics.cornell.edu/~bjw/microfacetbsdf.pdf) (Bruce Walter, Stephen Marschner, Hongsong Li, Kenneth Torrance, 2007). The paper that brought GGX to graphics. Read it for the plain review of microfacet theory and the argument for GGX's long tail over Beckmann.
 - [Physically-Based Shading at Disney](https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley (Walt Disney Animation Studios), 2012). Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 9 Physically Based Shading). Fresnel, microfacet theory, multiple scattering and the BRDF models in one consistent notation, with the engineering trade-offs.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/microfacet-brdf
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

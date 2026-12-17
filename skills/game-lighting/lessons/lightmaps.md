@@ -4,6 +4,8 @@ Also called: light baking, Lightmass, GPU Lightmass, Progressive Lightmapper, Li
 
 A lightmap is a texture that stores the lighting on static surfaces, computed offline and sampled at runtime with a second UV set. Because it is baked, it can include expensive effects such as soft shadows and several bounces of indirect light, and the runtime cost is one texture fetch. Quake (1996) stored low-resolution lightmaps per surface and combined them with textures in a surface cache; Source's VRAD compiler bounces light with radiosity, and Half-Life 2 baked three lightmaps per surface, one per basis direction, so normal maps still react to baked light (radiosity normal mapping), and lit moving characters from an ambient cube sampled from the bake. Modern engines bake with path tracers (Unity Progressive Lightmapper, Unreal Lightmass and GPU Lightmass, Godot LightmapGI). The hard parts are UVs and limits: every face needs its own non-overlapping space in the lightmap UVs with padding between charts, texel density must be even, and nothing that moves can change the bake.
 
+**Read first** [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) by Jason L. Mitchell, Gary McTaggart, Chris Green. Radiosity normal mapping: baked light stored for three basis directions so normal maps still respond to it; plus the ambient cube that lights moving characters from the bake.
+
 ## When to use it
 
 Static or mostly static scenes where lighting quality matters and runtime GI is too expensive: mobile, standalone VR, stylised and architectural scenes, and most games before realtime GI. Avoid for time-of-day cycles, destructible or user-built levels, and huge open worlds where lightmap memory and bake time explode.
@@ -44,8 +46,6 @@ Baked lighting is the main reason standalone VR scenes look good: on Quest-class
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Graphics Programming Black Book, Ch. 68: Quake's Lighting Model](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md) (Michael Abrash, 1997). Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.
 - [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) (Jason L. Mitchell, Gary McTaggart, Chris Green, 2006). Radiosity normal mapping: baked light stored for three basis directions so normal maps still respond to it; plus the ambient cube that lights moving characters from the bake.
 - [VRAD](https://developer.valvesoftware.com/wiki/VRAD) (Valve, 2026). Source's lighting compiler: bounces light through the compiled BSP with radiosity and writes lightmaps, ambient samples and per-vertex prop lighting.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Using Lightmap global illumination](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html) (Godot Engine contributors, 2024). Godot's LightmapGI: GPU baking, the UV2 slot it reserves, and how it compares with VoxelGI and SDFGI.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/lightmaps
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

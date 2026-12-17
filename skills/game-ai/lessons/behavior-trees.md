@@ -4,6 +4,8 @@ Also called: BT, utility AI, GOAP, HTN, goal oriented action planning, selector 
 
 A behavior tree is a tree of small tasks that is ticked every frame or a few times a second. Selectors try their children in priority order until one succeeds, sequences run their children in order until one fails, and leaves are conditions (can I see the player?) and actions (move to cover). It reads like a prioritised plan and is easy to debug, because you can watch which branch is running. Utility AI instead scores every possible action from the current situation, such as health, distance and ammo, and picks the highest score, which handles many competing needs smoothly. Both need commitment: without it an NPC whose scores are close flips between two actions every tick.
 
+**Read first** [The Behavior Tree Starter Kit](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf) by Alex J. Champandard, Philip Dunstan. A practical implementation guide: node types, memory layout and event-driven ticking.
+
 ## When to use it
 
 Behavior trees for most action-game enemies and companions. Utility AI when the right choice depends on many continuous factors. Finite state machines remain fine for small, fixed sets of states such as animation or door logic.
@@ -53,15 +55,11 @@ In VR the player is close to NPCs and watches them for longer, so decision dithe
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **F.E.A.R.**: A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions. [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf)
 - **Half-Life (1998)**: Half-Life's monsters run schedules, short scripts of tasks like 'find cover' or 'reload'. Conditions such as seeing the enemy or hearing a sound interrupt the current schedule and choose a new one. Designers could also take a monster over with scripted_sequence for story beats. [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp)
 - **Left 4 Dead**: The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [The Behavior Tree Starter Kit](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf) (Alex J. Champandard, Philip Dunstan, 2013). A practical implementation guide: node types, memory layout and event-driven ticking.
 - [GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai) (Damian Isla (Bungie), 2005). The talk that popularised behavior trees in games: prioritised behaviors, impulses and stimulus.
@@ -74,3 +72,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 10 Building Utility Decisions into Your Existing Behavior Tree). Adding utility scoring to a behavior tree instead of replacing it.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/behavior-trees
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

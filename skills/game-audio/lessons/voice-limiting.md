@@ -4,6 +4,8 @@ Also called: voice management, polyphony, max polyphony, virtual voices, voice s
 
 Hardware and middleware can only mix a limited number of sounds at once, and long before that limit the mix turns to mud. Voice management decides which sounds actually play. Each sound gets a priority and a per-event instance limit (no more than three of the same gunshot), and when the budget is full the quietest or least important voice is stolen or made virtual: it keeps its position and time but uses no mixer channel, and comes back if it becomes important again. A newer idea is loudness-based mixing: DICE's HDR audio in Battlefield picks a loudness window so the loudest sounds of the moment set what is audible, and quieter ones drop out until the battle calms down.
 
+**Read first** [Core API Managing Resources: Virtual Voice System](https://www.fmod.com/docs/2.03/api/managing-resources-in-the-core-api.html#virtual-voice-system) by Firelight Technologies. Real vs virtual channels, audibility calculation, priority, vol0 virtualization and what happens when channels get stolen.
+
 ## When to use it
 
 Any game that can trigger many sounds at once: shooters, RTS, hordes, physics-heavy scenes, particle hits. Even small games need instance limits on footsteps, impacts and UI clicks.
@@ -44,13 +46,9 @@ Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so se
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Core API Managing Resources: Virtual Voice System](https://www.fmod.com/docs/2.03/api/managing-resources-in-the-core-api.html#virtual-voice-system) (Firelight Technologies, 2024). Real vs virtual channels, audibility calculation, priority, vol0 virtualization and what happens when channels get stolen.
 - [Managing priority](https://www.audiokinetic.com/en/library/edge/?source=Help&id=managing_priority) (Audiokinetic, 2024). Playback limits, priority with distance offset, and virtual voice behaviors (continue, resume, play from elapsed time).
@@ -61,3 +59,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Virtual Voices & Priority Stealing). How real audio engines rank, virtualise and steal voices cleanly under heavy combat.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/voice-limiting
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

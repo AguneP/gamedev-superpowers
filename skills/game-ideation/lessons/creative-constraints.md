@@ -4,6 +4,8 @@ Also called: game jam, limitations breed creativity, one button game, Ludum Dare
 
 A blank canvas feels freeing, yet infinite options usually stall a project in endless pitch revisions. Deliberate creative constraints — one button, four colors, a 64×64 grid, a single room, or a 48-hour jam clock — slash the search space so you stop debating what genre to make and start discovering what makes one interaction sing. Many enduring game mechanics were born from strict hardware or self-imposed limits: Downwell's three-button gunboots, Papers Please's single booth, and Baba Is You's word-tile ruleset all emerged by taking choices away until the core idea had to carry the whole experience.
 
+**Read first** [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) by Brenda Brathwaite, Ian Schreiber. Concrete constraint exercises used to train game designers out of blank-page paralysis.
+
 ## When to use it
 
 At the start of a new project, during game jams, whenever scope creeps out of control, or when a team feels stuck debating too many possibilities.
@@ -42,13 +44,9 @@ VR constraints are especially productive: restricting locomotion to a single roo
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapter 2, Atomization & Chapter 3, Constraints). Concrete constraint exercises used to train game designers out of blank-page paralysis.
 - [Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review](https://doi.org/10.1177/0149206318805832) (Oguz A. Acar, Murat Tarakci, Daan van Knippenberg, 2019, Synthesis & inverted-U framework). Empirical evidence across 145 studies explaining why bounded constraints boost originality.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 6, The Designer Creates an Experience (Brainstorming & Constraints)). Practical lenses for using tight boundaries to sharpen a game's core experience.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/creative-constraints
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

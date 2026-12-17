@@ -4,6 +4,8 @@ Also called: Rayleigh scattering, Mie scattering, Physically Based Sky, SkyAtmos
 
 The sky is lit air. Sunlight enters the atmosphere and some of it is bounced sideways by air molecules before it reaches you. That is Rayleigh scattering, and it is far stronger for short wavelengths (roughly one over wavelength to the fourth power), so blue is scattered about four to six times more than red. You see that scattered blue from every direction, so the sky is blue. At sunset the sunlight crosses much more air before reaching you, most of the blue has been scattered out of the beam, and what is left is orange and red. Larger particles such as haze and dust cause Mie scattering, which barely depends on color and is strongly forward-facing, giving the white glow around the sun. Air thins out exponentially with height, with a scale height of about 8 km for the molecules and 1.2 km for the haze. To render it, march along each view ray, ask how much sunlight survives to each sample, scatter it toward the eye, and add it up. That nested march is too slow every pixel, so engines precompute small lookup textures. Bruneton (2008) stores multiple scattering in large 4D tables; Hillaire (2020) uses four small textures that cost about 0.3 ms on a PC GPU and let you change the atmosphere at runtime.
 
+**Read first** [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf) by Sébastien Hillaire. The method behind Unreal's SkyAtmosphere. Table 1 gives Earth coefficients, and the four lookup textures (transmittance, multiple scattering, sky view, aerial perspective) show how it stays near 0.3 ms on a PC GPU.
+
 ## When to use it
 
 Use it when the time of day changes, the player can see the horizon at dawn or dusk, or the camera can leave the ground (space, mountains, flight), because a hand-painted sky cannot follow the sun. It also gives you aerial perspective: distant mountains fade into a believable blue haze for free. Do not use it for a fixed time of day, a stylized look, or a mobile game with a still sky: a painted skybox, an HDRI or a color gradient keyed to sun height is cheaper and easier to art direct. Whatever you choose, light the world from the same sun color and sky light, or the sky and the scene will not match. If you need clouds, treat them as a separate system that the atmosphere lights.
@@ -53,8 +55,6 @@ Compute the lookup textures once per frame from the head position and sample the
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf) (Sébastien Hillaire, 2020). The method behind Unreal's SkyAtmosphere. Table 1 gives Earth coefficients, and the four lookup textures (transmittance, multiple scattering, sky view, aerial perspective) show how it stays near 0.3 ms on a PC GPU.
 - [UnrealEngineSkyAtmosphere](https://github.com/sebh/UnrealEngineSkyAtmosphere) (Sébastien Hillaire, 2020). A small DirectX 11 project with the shaders from the paper, so you can read the working code and compare it with Bruneton's method and a path tracer.
 - [Precomputed Atmospheric Scattering](https://doi.org/10.1111/j.1467-8659.2008.01245.x) (Eric Bruneton, Fabrice Neyret, 2008). Precomputes single and multiple scattering into lookup tables, giving correct twilight, aerial perspective and Earth shadows from any viewpoint. The basis of most engine skies for a decade.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Sky Atmosphere component](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine) (Epic Games, 2025). Every artist-facing parameter of the engine implementation, with Earth-like values, and how it combines with height fog and clouds.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/atmospheric-scattering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

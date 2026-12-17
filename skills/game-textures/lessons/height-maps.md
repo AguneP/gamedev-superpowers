@@ -4,6 +4,8 @@ Also called: heightmap, terrain heightmap, displacement mapping, parallax occlus
 
 A height map is a grayscale image where each pixel stores how high the surface is. Games use it two ways. For terrain, a grid mesh is pushed up by the height at every vertex, which gives hills and valleys from a single texture, cheap collision and easy LOD by sampling the grid more coarsely far away. For surface detail, the height is used per pixel: parallax mapping shifts the texture lookup along the view direction, and parallax occlusion mapping (POM) ray-marches through the height so bricks and cobbles hide each other at grazing angles. Precision matters: an 8-bit map has only 256 steps, which shows up as terraces on large terrain, so terrain uses 16-bit maps.
 
+**Read first** [Parallax Mapping](https://learnopengl.com/Advanced-Lighting/Parallax-Mapping) by Joey de Vries. Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each.
+
 ## When to use it
 
 Terrain and large outdoor ground; displacement on rocks, walls and floors seen up close or at grazing angles; any time an artist wants to paint shape instead of modeling it. Skip POM on surfaces seen head-on or from far away, where a normal map looks the same for a fraction of the cost.
@@ -56,13 +58,9 @@ Parallax and POM look flat in stereo up close because both eyes see the same fak
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Parallax Mapping](https://learnopengl.com/Advanced-Lighting/Parallax-Mapping) (Joey de Vries, 2015). Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each.
 - [Dynamic parallax occlusion mapping with approximate soft shadows](https://doi.org/10.1145/1111411.1111423) (Natalya Tatarchuk, 2006). The standard POM technique: ray-march the height field per pixel, add self-shadowing, and pick the sample count from the view angle.
@@ -72,3 +70,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Terrain in Battlefield 3: A modern, complete and scalable system](https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf) (Mattias Widmark (DICE), 2012). Height-map hierarchies, streaming, in-game editing and procedural virtual texturing for big Frostbite terrains.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/height-maps
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

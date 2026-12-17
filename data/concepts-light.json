@@ -60,6 +60,10 @@
     "Baked when lighting is static (most interiors, stylised games, VR, mobile). Probes always, so characters and props match the baked world. Dynamic GI for time-of-day, destructible or player-built levels, and doors or lights that change the room's lighting, on desktop and current consoles."
    ],
    [
+    "When a room looks flat",
+    "Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count six shadow views for each point light that updates a cube shadow map, and reserve those updates for lights whose shadows matter."
+   ],
+   [
     "Implementation example",
     "```\n// DDGI-style probe update, per frame\nfor probe in probesToUpdate(budget):\n    for i in 0..RAYS_PER_PROBE:\n        dir = sphericalFibonacci(i, RAYS_PER_PROBE) rotated by randomFrameRotation\n        hit = traceRay(probe.pos, dir)\n        radiance[i] = hit ? shadeDirect(hit) + sampleProbes(hit.pos, hit.normal) * albedo : sky(dir)\n    probe.irradiance = lerp(newIrradiance(radiance), probe.irradiance, HYSTERESIS)  // 0.97\n    probe.depth      = lerp(newMeanDistance(radiance), probe.depth, HYSTERESIS)\n\n// shading: trilinear over 8 surrounding probes, weight by Chebyshev visibility from probe.depth\n```"
    ],

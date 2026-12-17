@@ -4,6 +4,8 @@ Also called: DOD, SoA, AoS, structure of arrays, array of structs, cache localit
 
 A CPU is fast at arithmetic but slow at fetching memory that is not already in its cache. Object-oriented code often scatters the data one loop needs across many heap objects, so each update waits on memory. Data-oriented design starts from the data: put the fields one system reads next to each other in arrays (structure of arrays), process them in tight loops with no virtual calls, and the hardware prefetcher keeps the cache full. Entity Component System (ECS) frameworks build this in: entities are IDs, components are plain data stored in packed chunks by archetype, and systems are loops over the components they need. That is how V Rising runs about 1,600 systems over a persistent open world.
 
+**Read first** [Data-Oriented Design and C++](https://www.youtube.com/watch?v=rX0ItVEVjHc) by Mike Acton (Insomniac Games). The talk that popularized DOD: the data and its transforms are the program, so design for how the hardware reads memory.
+
 ## When to use it
 
 Large counts of similar entities: projectiles, crowds, particles, physics bodies, building pieces, AI agents; and any loop that shows memory stalls in the profiler. Overkill for UI, menus and unique gameplay scripts, where readability beats cache layout.
@@ -44,14 +46,10 @@ VR has to render two views at 72–120 Hz (11 ms or less per frame), so moving s
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
 - **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Data-Oriented Design and C++](https://www.youtube.com/watch?v=rX0ItVEVjHc) (Mike Acton (Insomniac Games), 2014). The talk that popularized DOD: the data and its transforms are the program, so design for how the hardware reads memory.
 - [Data-Oriented Design: Software Engineering for Limited Resources and Short Schedules](https://www.dataorienteddesign.com/dodbook/) (Richard Fabian, 2018, Whole book (free HTML edition)). Already cited per concept; listed here so it shows in the library.
@@ -62,3 +60,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) (Tom Looman, 2026). Small, readable data-oriented examples inside an actor-based game: thousands of coin pickups stored as plain arrays and drawn with one InstancedStaticMeshComponent (`URoguePickupSubsystem`), and data-oriented projectiles updated in a subsystem tick instead of as actors.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/data-oriented-design
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

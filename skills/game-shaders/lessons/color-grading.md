@@ -4,6 +4,8 @@ Also called: LUT, lookup table, 3D LUT, color correction, Lift Gamma Gain, Color
 
 Color grading is the last creative pass on the image: tint the shadows teal, warm the highlights, lift the blacks, pull the saturation down for a bleak area. Doing it with a pile of sliders is slow and hard to hand to an artist. A lookup table (LUT) does the whole grade at once. A 3D LUT is a small cube that stores, for each input color (red, green, blue), the output color you want. The shader uses the pixel's color as a 3D coordinate and reads the cube, and the GPU's linear filtering blends between the stored points (trilinear interpolation). One texture read grades the pixel, whatever the grade. Cubes are small: 16 points per side in Unreal, 32 by default in Unity, 33 in Frostbite. Stored as a 2D strip, a 32-point cube is 1024 by 32 pixels. The workflow is simple: take a screenshot, put a neutral (identity) LUT image next to it in a photo editor, grade both with the same adjustment layers, and export the changed LUT. Where you apply it matters. After tone mapping, the LUT works on display colors and is simple. Before tone mapping, it works on scene light, needs a log-encoded input so the 0 to 1 cube can hold bright values (Selan's shaper), and keeps working on HDR displays.
 
+**Read first** [Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) by Jeremy Selan. Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values.
+
 ## When to use it
 
 Use LUT grading for the final look of a game or a level: a hostile red area, a cold laboratory, a warm memory, a damage or underwater state. It keeps the look in one small texture that a colorist or art lead can author in a photo editor, and costs a single texture read per pixel, which is fine on mobile and VR. Use several LUTs when areas differ, by blending between them over a trigger volume or over time. Do not use a LUT to fix wrong exposure or a poor tone mapper; set those first. For one simple change such as a global saturation or contrast tweak, the engine's adjustment sliders are easier and cheaper to maintain. Never grade so hard that gameplay colors (team colors, pickups, hazards) are no longer distinguishable.
@@ -52,8 +54,6 @@ A LUT is one texture read per pixel and is fine on standalone headsets. Apply th
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) (Jeremy Selan, 2005). Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values.
 - [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite) (Alex Fry (DICE), 2017). How a shipped engine moved grading to HDR: a 33x33x33 LUT with a perceptual (PQ) input encoding in a 10-bit format, instead of an 8-bit LUT applied after tone mapping.
 - [Cinematic Color: From Your Monitor to the Big Screen](https://cinematiccolor.org/) (Jeremy Selan, 2012). The film-industry explanation of scene-referred color, log encodings and LUTs that the game techniques descend from. Read it for the vocabulary colorists use.
@@ -65,3 +65,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Adjustments (brightness, contrast, saturation) and Color Correction with a 1D or 3D LUT applied after tonemapping, and how to import a 3D LUT texture.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/color-grading
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: Reynolds steering, boids, flocking, seek and flee, obstacle avoidan
 
 Each unit decides the velocity it would like to have, compares it with the one it has and pushes toward the difference, up to a limit. That one step gives smooth curves in place of sharp turns. Other wishes are more pushes: slow down near the goal, stay away from neighbors, go around a rock. Add them together and a group moves like a group. In the demo the top robots run at full speed into one point, and the bottom ones brake and spread out.
 
+**Read first** [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/gdc99/) by Craig W. Reynolds. The source: seek, flee, arrive, pursuit, evasion, wander, obstacle avoidance, path following, separation, cohesion, alignment, all from steering = desired - velocity.
+
 ## When to use it
 
 Use it for crowds, flocks, fish, homing missiles and cars that should move smoothly over open ground. Combine it with a path or a flow field where there are walls, because steering only sees what is nearby and gets stuck in a dead end.
@@ -42,8 +44,6 @@ Enemies that steer into the player's personal space feel threatening in VR. Add 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/gdc99/) (Craig W. Reynolds, 1999). The source: seek, flee, arrive, pursuit, evasion, wander, obstacle avoidance, path following, separation, cohesion, alignment, all from steering = desired - velocity.
 - [Flocks, Herds, and Schools: A Distributed Behavioral Model](https://doi.org/10.1145/37401.37406) (Craig W. Reynolds, 1987). Boids: emergent group motion from three local rules.
 - [Programming Game AI by Example](https://www.oreilly.com/library/view/programming-game-ai/9781556220784/) (Mat Buckland, 2005, Ch. 3 How to Create Autonomous Moving Game Agents). Full C++ implementation of the Reynolds behaviors and how to combine them (weighted sum vs prioritised).
@@ -52,3 +52,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Nature of Code, 2nd ed.](https://natureofcode.com/autonomous-agents/) (Daniel Shiffman, 2024, Chapter 5 · Autonomous agents). Compare desired velocity with current velocity to compute steering.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/steering-behaviors
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

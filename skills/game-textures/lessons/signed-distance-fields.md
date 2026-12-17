@@ -4,6 +4,8 @@ Also called: SDF, distance field, SDF fonts, TextMesh Pro SDF, MSDF, multichanne
 
 A signed distance field (SDF) stores, at each sample, the distance to the nearest edge of a shape, negative inside and positive outside (or the reverse). Because distance varies smoothly, bilinear filtering of a small SDF texture reconstructs a sharp edge at any magnification: threshold at 0.5 and the shape stays crisp. Chris Green (Valve, 2007) showed this with text and decals stored in 64x64 and 128x128 textures, plus nearly free outlines, glows, soft edges and drop shadows by reading other distance values. Plain SDFs round off sharp corners; multi-channel SDFs (msdf, Chlumský 2015) store three distance channels and take the median to keep corners. Beyond textures, SDFs describe 3D shapes as functions that can be ray-marched (sphere tracing, Hart 1996; Inigo Quilez's shape and blending formulas), and engines bake mesh distance fields for soft shadows, AO and GI (Unreal's Mesh Distance Fields, Godot's SDFGI). TextMeshPro, Godot fonts and many UI systems render text this way.
 
+**Read first** [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) by Chris Green. Store a distance field in a low-res texture's alpha and alpha-test it at 0.5: sharp text and decals from a 64x64 or 128x128 texture, plus soft edges, outlines, glows and drop shadows from the same data.
+
 ## When to use it
 
 Text, icons and decals that must stay sharp under zoom, rotation or perspective (world-space UI, VR menus, scalable HUDs); cheap outlines and glows; procedural shapes in shaders; ray-marched effects; and soft shadows or AO from baked mesh distance fields. Not ideal for detailed photos or very thin features smaller than a texel of the field.
@@ -44,8 +46,6 @@ VR text is viewed at changing distances and angles, with the headset's lenses ma
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha and alpha-test it at 0.5: sharp text and decals from a 64x64 or 128x128 texture, plus soft edges, outlines, glows and drop shadows from the same data.
 - [Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces](https://doi.org/10.1007/s003710050084) (John C. Hart, 1996). Ray marching by distance: step along a ray by the distance-field value, which can never overshoot a surface. The basis of SDF ray marching in shaders.
 - [Adaptively sampled distance fields](https://doi.org/10.1145/344779.344899) (Sarah F. Frisken, Ronald N. Perry, Alyn P. Rockwood, Thouis R. Jones, 2000). Distance fields sampled more densely only where detail needs it, so sharp features do not cost a uniformly fine grid.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Mesh Distance Fields in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine) (Epic Games, 2025). Baked per-mesh distance fields used for dynamic soft shadows and ambient occlusion by tracing against distance instead of triangles.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/signed-distance-fields
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

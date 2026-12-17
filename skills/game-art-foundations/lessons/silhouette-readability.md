@@ -4,6 +4,8 @@ Also called: silhouette test, character silhouette, readable shapes, shape langu
 
 Fill a character with one dark color. The outline and the holes between limbs now carry the whole pose. A bent arm against a jacket disappears. Move the elbow out and the wedge of sky tells you where the arm goes.
 
+**Read first** [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) by Valve. See how large shapes distinguish characters at game scale.
+
 ## When to use it
 
 Block in a character or a new animation before spending time on costume details.
@@ -41,13 +43,9 @@ Check the pose from both eyes at typical encounter distance.
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) (Valve, Silhouette). See how large shapes distinguish characters at game scale.
 - [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007, Section 2, Art direction & silhouette readability). How Valve designed every class silhouette to read instantly across the map before color or detail.
@@ -55,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Poses & Silhouettes). Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/silhouette-readability
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

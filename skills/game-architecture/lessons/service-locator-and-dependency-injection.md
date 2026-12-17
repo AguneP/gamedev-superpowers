@@ -4,6 +4,8 @@ Also called: singleton, singletons, DI container, IoC, inversion of control, Zen
 
 Most games have services many objects need: audio, save system, analytics, input, online platform. The quick fix is a singleton (AudioManager.Instance), but singletons are hidden global state: any code can touch them, they make load order fragile, and they are hard to replace in tests or per platform. A service locator is a registry: services are registered once at startup and code asks the locator for an interface (IAudio). You can swap implementations (a null audio service for tests, a platform-specific save service) in one place. Dependency injection (DI) goes further: objects receive what they need through their constructor or fields, set up by a composition root or container, so dependencies are visible and nothing reaches out to a global. Engines offer their own versions: Unreal subsystems, Godot autoloads, Unity frameworks like VContainer or Zenject.
 
+**Read first** [Service Locator](https://gameprogrammingpatterns.com/service-locator.html) by Robert Nystrom. The pattern for games, including the null service, logging decorators and scope choices.
+
 ## When to use it
 
 Use a locator or injection for cross-cutting services that differ by platform, build or test (save, achievements, platform services, audio backend, analytics). Plain direct references are better for things inside one feature. A singleton is acceptable only for truly global, stateless, engine-level utilities. Full DI containers pay off in larger codebases and teams; small projects can use a simple locator.
@@ -44,8 +46,6 @@ VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Service Locator](https://gameprogrammingpatterns.com/service-locator.html) (Robert Nystrom, 2014). The pattern for games, including the null service, logging decorators and scope choices.
 - [Singleton](https://gameprogrammingpatterns.com/singleton.html) (Robert Nystrom, 2014). Why singletons are usually the wrong answer and what to use instead.
 - [Inversion of Control Containers and the Dependency Injection pattern](https://martinfowler.com/articles/injection.html) (Martin Fowler, 2004). The article that named dependency injection and compared it directly to service locator.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [VContainer](https://vcontainer.hadashikick.jp/) (hadashiA, 2024). A lightweight Unity DI container built with IL2CPP and allocation cost in mind.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/service-locator-and-dependency-injection
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

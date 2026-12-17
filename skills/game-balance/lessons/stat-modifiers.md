@@ -4,6 +4,8 @@ Also called: buffs and debuffs, stat stacking, modifier stack, additive vs multi
 
 Most RPG and action games compute a stat from a base value plus a list of modifiers from gear, buffs, talents and auras. The usual order is: base, plus all flat additions, times the sum of percentage increases, times each separate multiplier, then clamp. The order changes results a lot: +10 then x1.5 gives 15 more than x1.5 then +10 when the base is 20 (own arithmetic). Whether percentages add together ('increased' in Path of Exile, summed 'Multiplicitive' modifiers in Unreal GAS) or multiply each other ('more' multipliers) decides how strong stacking gets. Stacking rules matter too: does the same buff applied twice stack, refresh duration, or keep only the strongest? Keep the base value separate from the current value and recompute the current value from modifiers, never by editing it directly.
 
+**Read first** [GASDocumentation: Modifiers and modifier aggregation](https://github.com/tranek/GASDocumentation) by Dan Kestranek (tranek). Documents Unreal GAS's aggregation, ((BaseValue + Additive) * Multiplicitive) / Division, plus Override, and that Multiply modifiers are summed before applying.
+
 ## When to use it
 
 Any game with buffs, gear, talents or auras that change numbers: RPGs, ARPGs, survival, roguelites, MOBAs, shooters with perks. Skip for games with a handful of fixed stats.
@@ -44,8 +46,6 @@ In VR some 'stats' are physical, such as weapon weight, grip strength or swing s
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [GASDocumentation: Modifiers and modifier aggregation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). Documents Unreal GAS's aggregation, ((BaseValue + Additive) * Multiplicitive) / Division, plus Override, and that Multiply modifiers are summed before applying.
 - [Gameplay Attributes and Attribute Sets for the Gameplay Ability System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine) (Epic Games, 2024). Base value versus current value and how active effects change the current value.
 - [Gameplay Effects for the Gameplay Ability System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) (Epic Games, 2024). Modifier operations, durations and stacking policies in a production system.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). Sharing base stats through type data while instances hold their own modifiers.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/stat-modifiers
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

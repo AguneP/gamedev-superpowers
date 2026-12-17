@@ -4,6 +4,8 @@ Also called: PCG framework, Poisson disk sampling, blue noise scatter, procedura
 
 To fill a landscape you do not place objects, you write rules. First decide where something may grow: a density from 0 to 1 at every spot, multiplied together from masks such as slope, height, distance to a road and a painted map. Then turn density into points. Random points clump and leave bald patches; blue-noise or Poisson-disk points keep a minimum spacing and look natural, and Bridson's algorithm makes them in linear time with a grid and about 30 tries per point. Then let a biome decide what grows: temperature and moisture (the Whittaker diagram) pick a row in a table, and low-frequency noise makes groves and clearings. Place big layers first and let each smaller layer avoid what is already there. Guerrilla's Horizon Zero Dawn does this on the GPU around the player every frame: more than 500 asset types, over 100,000 objects and about 250 microseconds of GPU time. The property that matters most is stability: the same position must give the same result in any visit order, so seed from the world cell, never from a running random stream.
 
+**Read first** [GPU-Based Procedural Placement in Horizon Zero Dawn](https://www.guerrilla-games.com/read/gpu-based-procedural-placement-in-horizon-zero-dawn) by Jaap van Muijden (Guerrilla). How a shipped open world places all its nature: artist-painted world data, ecotopes, density maps, a dither pattern with thresholds to discretize density into objects, and layered dithering to avoid collisions. The deck gives the numbers (500+ assets, 100,000+ objects, about 250 microseconds, about 4 MB per km2).
+
 ## When to use it
 
 Use it when the world is too big to place by hand: forests, rock fields, debris, undergrowth, city litter. It is art-directable through masks and fits streaming, because each tile is generated from the seed alone. Do not use it for anything the player must find or rely on: quest items, cover, landmarks and arena layouts should be hand-placed or pinned, with the scatter avoiding them through a mask. For a small level, hand placement is faster and better. Do not use plain random scatter even for a quick pass: it clumps and overlaps, and a jittered grid or a blue-noise table costs almost nothing extra.
@@ -53,8 +55,6 @@ Stereo rendering doubles instanced draw work, so keep per-tile instance counts l
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [GPU-Based Procedural Placement in Horizon Zero Dawn](https://www.guerrilla-games.com/read/gpu-based-procedural-placement-in-horizon-zero-dawn) (Jaap van Muijden (Guerrilla), 2017). How a shipped open world places all its nature: artist-painted world data, ecotopes, density maps, a dither pattern with thresholds to discretize density into objects, and layered dithering to avoid collisions. The deck gives the numbers (500+ assets, 100,000+ objects, about 250 microseconds, about 4 MB per km2).
 - [Fast Poisson Disk Sampling in Arbitrary Dimensions](https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf) (Robert Bridson, 2007). Two pages, the whole algorithm: a background grid with cells of r over the dimension, an active list, and k = 30 candidates in the annulus between r and 2r. It is O(n) and works in any dimension.
 - [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel (Red Blob Games), 2015). Elevation and moisture noise turned into biomes with a lookup table, the banding problem of using elevation alone, and why the Whittaker triangle can be stretched into a square for a table or a GPU texture.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Optimization using MultiMeshes](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) (Godot Engine contributors, 2026). How to draw thousands of scattered instances with one node in Godot, including the transform and custom data buffers your scatter writes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/procedural-scattering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

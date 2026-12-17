@@ -4,6 +4,8 @@ Also called: execution order, script execution order, LateUpdate, TickGroup, Pri
 
 Every frame the engine calls update on many objects, and the order matters. If the camera updates before the player moves, the camera shows last frame's position and the view jitters. If a weapon reads the hand position before animation and IK run, the weapon trails the hand by a frame. Engines give you phases: input, fixed physics steps, gameplay update, animation, late update, rendering. Unity has Update, FixedUpdate and LateUpdate plus Script Execution Order; Unreal has tick groups (PrePhysics, DuringPhysics, PostPhysics, PostUpdateWork) and tick prerequisites between actors; Godot has _process and _physics_process with priorities. A good architecture decides on purpose which phase each system belongs to, and makes data flow one way: input to simulation to animation to camera to render.
 
+**Read first** [Update Method](https://gameprogrammingpatterns.com/update-method.html) by Robert Nystrom. Per-object update, its ordering pitfalls and modifying the object list during update.
+
 ## When to use it
 
 Always, but it matters most for cameras, attachments, characters with IK, physics-driven objects and anything that reads another object's transform. Decide it early; untangling it later is painful.
@@ -44,8 +46,6 @@ In VR the headset and controller poses are updated late in the frame (late latch
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Update Method](https://gameprogrammingpatterns.com/update-method.html) (Robert Nystrom, 2014). Per-object update, its ordering pitfalls and modifying the object list during update.
 - [Game Loop](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014). The frame structure that update phases live in, including fixed steps and interpolation.
 - [Event function execution order](https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html) (Unity Technologies, 2024). The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [System groups](https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html) (Unity Technologies, 2024). Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/update-order-and-tick-groups
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

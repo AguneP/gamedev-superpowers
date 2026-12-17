@@ -4,6 +4,8 @@ Also called: WebGL, WebGL2, browser games, WGSL, web export, WebAssembly, wasm, 
 
 WebGPU is the browser's modern graphics API and the successor to WebGL. WebGL2 is modeled on OpenGL ES 3.0, a global state machine from the 2000s. WebGPU follows Vulkan, Metal and D3D12. You build pipelines up front (all state in one immutable object), group resources into bind groups, record commands into an encoder and submit them. It adds what WebGL2 never had: compute shaders, large writable storage buffers, indirect draws, render bundles (pre-recorded draw lists that cut CPU cost) and timestamp queries for GPU timing. Shaders are written in WGSL. Errors arrive asynchronously, so you must listen for them. Support is wide but not complete. In late 2026 Chrome and Edge have it since version 113, Safari since version 26 on Apple platforms, and Firefox on Windows and on Apple Silicon Macs, while Linux and Android are patchy. caniuse puts it near 88% of users in November 2026. So most games ship a fallback. Three.js (WebGPURenderer, with its TSL shader language) and Babylon.js do it for you. Unity 6.6 calls WebGPU supported, Unreal 5.9 calls its web platform experimental, and Godot has none.
 
+**Read first** [WebGPU Fundamentals](https://webgpufundamentals.org/) by Gregg Tavares and contributors. The best step-by-step tutorial: triangle, uniforms, textures, compute, then techniques. It includes lessons on timing with timestamps, compatibility mode, and optional features and limits. Read the basics and compute lessons first.
+
 ## When to use it
 
 Use it when the game needs compute in the browser (particles, culling, simulation, skinning), thousands of draws, or big storage buffers, or when your engine exports to it. Skip it for 2D and light 3D games, and for anything that must run on every phone and every older iOS version: WebGL2 reaches more people and is enough. Keep a WebGL2 path unless you control the devices (a kiosk, an internal tool). In an engine or a library such as Three.js or Babylon.js, switch on its WebGPU option instead of writing raw WebGPU.
@@ -44,8 +46,6 @@ I could not verify the late-2026 state of WebXR together with WebGPU, so check t
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [WebGPU Fundamentals](https://webgpufundamentals.org/) (Gregg Tavares and contributors, 2022). The best step-by-step tutorial: triangle, uniforms, textures, compute, then techniques. It includes lessons on timing with timestamps, compatibility mode, and optional features and limits. Read the basics and compute lessons first.
 - [WebGPU (W3C Candidate Recommendation Draft)](https://www.w3.org/TR/webgpu/) (W3C GPU for the Web Working Group, 2026). The authority on limits (default maxComputeInvocationsPerWorkgroup 256, workgroup storage 16,384 bytes, 65,535 workgroups per dimension), features such as timestamp-query, and the error model. Use it to look up what you may rely on.
 - [WebGPU Best Practices](https://toji.dev/webgpu-best-practices/) (Brandon Jones (Toji), 2023). Practical advice from a Chrome WebGPU engineer: buffer uploads, bind groups, render bundles, indirect draws, device loss. The indirect draws article has the measured cost of many small argument buffers.
@@ -58,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Unreal Engine 5.9 Release Notes: Web Platform (Experimental)](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes) (Epic Games, 2026). Epic's wording for its first web target: experimental, WebAssembly plus WebGPU, code-based projects only, no Nanite, virtual shadow maps or hardware ray tracing, and a Chromium 133 / iOS 27 floor.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/webgpu
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

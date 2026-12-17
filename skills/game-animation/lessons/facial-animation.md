@@ -4,6 +4,8 @@ Also called: morph targets, blend shapes, blendshapes, shape keys, FACS, action 
 
 A face is animated by a handful of numbers, each pushing the mesh toward one pose. A blend shape (morph target) stores the offset of every changed vertex for one pose: jaw open, left brow up, a smile. At runtime the face is the neutral mesh plus the weighted sum of those offsets, with weights usually from 0 to 1. A face-bone rig does the same job with joints that move groups of vertices. Games mix both: bones for big motion such as the jaw and eyes, blend shapes for the fine shapes of lips and brows. To make shapes reusable, studios follow FACS, the Facial Action Coding System, which splits a face into muscle-based action units. Apple's ARKit reports 52 such coefficients from a phone camera (eyeBlinkLeft, jawOpen, mouthSmileRight and so on), and many pipelines use that set so capture, lip sync and sliders can all drive any character. Two shapes together can look wrong, so artists add corrective shapes that switch on only for a combination. Speech adds visemes, mouth shapes that stand for groups of sounds: Meta's lipsync uses 15, Rhubarb uses 6 to 9. Eyes need their own motion, quick jumps called saccades plus blinks. The price is memory: 52 shapes on a 20,000-vertex head is about 12 MB for positions alone.
 
+**Read first** [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf) by J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng. The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042.
+
 ## When to use it
 
 Use blend shapes for the detail of the face (lips, brows, cheeks, eyelids) and whenever the same weights should come from capture, lip sync and sliders. Use face bones when memory or skinning budgets are tight (mobile, crowds, VR avatars) or the head must scale, stretch or be stylised. Compress shapes into bones for the lowest tier. Use a hybrid of bones, blend shapes and wrinkle maps for hero characters. Do not build a 52-shape face for a character who is small on screen or drawn in 2D: swap 6 to 9 mouth sprites (Rhubarb outputs exactly that) and add a blink. Do not rely on audio-driven lip sync alone for hero cutscenes; use it as a base layer under hand or capture passes.
@@ -56,8 +58,6 @@ Headsets with face tracking expose weights that map straight onto blend shapes (
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf) (J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng, 2014). The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042.
 - [ARFaceAnchor.BlendShapeLocation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) (Apple, 2026). The reference list of the 52 ARKit coefficients (eyes 14, mouth and jaw 27, brows, cheeks and nose 10, tongue 1), each 0.0 neutral to 1.0 maximum, with left and right relative to the face. The de facto standard set for capture and lip sync.
 - [Facial Action Coding System](https://www.paulekman.com/facial-action-coding-system/) (Paul Ekman Group, 2002). What FACS is: an anatomical system that breaks visible facial movement into action units. Animators and computer scientists use it as the vocabulary for shapes and capture. The manual itself is first published 1978 and revised 2002.
@@ -70,3 +70,5 @@ Name the source you followed in your reply, so the user can read it.
 - [MetaHuman Animator](https://dev.epicgames.com/documentation/metahuman/metahuman-animator-in-unreal-engine) (Epic Games, 2026). Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth. Results arrive as animation curves on an Animation Sequence or Level Sequence.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/facial-animation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

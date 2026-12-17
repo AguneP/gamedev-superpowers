@@ -4,6 +4,8 @@ Also called: prediction and reconciliation, server reconciliation, input predict
 
 In an online game the server owns the truth, but a round trip to it takes 50 to 200 ms. If the player waited for the server before moving, every input would feel late. Client-side prediction runs the player's own movement locally the instant the input is pressed and sends the input to the server with a sequence number. When the server's authoritative state comes back, the client rewinds to it, replays every input the server has not seen yet, and only then shows the result, which is reconciliation. If the prediction was right the correction is invisible; if not, the error is smoothed away over a few frames instead of snapping. Lag compensation is the server-side partner: when checking a shot, the server rewinds other players to where the shooter saw them.
 
+**Read first** [Client-Side Prediction and Server Reconciliation](https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html) by Gabriel Gambetta. The clearest walk-through with a live demo: predict locally, number your inputs, and replay unacknowledged ones when the server state arrives.
+
 ## When to use it
 
 Any online game where a player controls a character through a server with noticeable latency: shooters, action games, physics-light platformers. Not needed for turn-based games, or for local multiplayer and lockstep RTS, where everyone waits for the same inputs anyway.
@@ -44,8 +46,6 @@ The local head and hands are never predicted or corrected by the server; they al
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 - **Rocket League**: A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online. [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The)
 - **Halo: Reach**: Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair. [I Shot You First: Networking the Gameplay of HALO: REACH](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking)
@@ -53,8 +53,6 @@ When you use this technique, tell the user which of these games or sources it fo
 - **Quake III Arena**: The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending. [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Client-Side Prediction and Server Reconciliation](https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html) (Gabriel Gambetta, 2017). The clearest walk-through with a live demo: predict locally, number your inputs, and replay unacknowledged ones when the server state arrives.
 - [Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization](https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf) (Yahn W. Bernier (Valve), 2001). The Half-Life paper that defined input prediction, shared movement code on client and server, and server-side lag compensation for hit detection.
@@ -69,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'](https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback) (Michael Stallone (NetherRealm Studios), 2018). Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/client-prediction
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

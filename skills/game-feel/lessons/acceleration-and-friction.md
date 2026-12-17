@@ -4,6 +4,8 @@ Also called: movement smoothing, ground friction, MoveTowards, braking decelerat
 
 Set a character's speed directly from the stick and every change of direction takes a single frame. It is precise, but it has no weight. Acceleration moves the current speed toward the speed the player asked for, a little each frame. The time it takes is the feel: 0.1 s is snappy, half a second is ice. Most platformers stop faster than they start and turn around fastest of all. The graphs in the demo show both versions of the same input.
 
+**Read first** [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) by Steve Swink. A frame-measured breakdown of how a classic controller's acceleration and deceleration create its feel.
+
 ## When to use it
 
 Use it for any character or vehicle the player steers. Use nearly instant response where exact positions matter, as in a grid game or a bullet hell. Use long times for ships, sleds and ice. Change the times first and the top speed second, because the times do most of the work.
@@ -42,13 +44,9 @@ In VR artificial locomotion the advice flips: visible acceleration causes vectio
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Celeste / TowerFall**: Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls. [Celeste & TowerFall Physics](https://maddymakesgames.com/articles/celeste_and_towerfall_physics)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Case study: Super Mario Brothers (measured acceleration, friction, air control)). A frame-measured breakdown of how a classic controller's acceleration and deceleration create its feel.
 - [Sonic Physics Guide](https://info.sonicretro.org/Sonic_Physics_Guide) (Sonic Retro community, 2024). Exact acceleration, deceleration, friction and air values of the Genesis games, including the 'braking is stronger than friction' rule.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (Mark Brown (Game Maker's Toolkit), 2022). Sliders for acceleration, deceleration and turn speed to feel each one.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/acceleration-and-friction
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

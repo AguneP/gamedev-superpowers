@@ -4,6 +4,8 @@ Also called: LOD, HLOD, LODGroup, Mesh LOD, LOD crossfade, discrete LOD, continu
 
 A rock with 1,280 triangles looks great at your feet. A hundred meters away it covers ten pixels, and the GPU still works through every triangle. Keep two or three simpler versions and swap them as the rock gets smaller on screen. In the demo the rocks go from 1,280 to 80 to 20 triangles, and with the wireframe turned off the change is hard to spot.
 
+**Read first** [Surface Simplification Using Quadric Error Metrics](https://doi.org/10.1145/258734.258849) by Michael Garland, Paul S. Heckbert. The edge-collapse simplifier used by most LOD generators (meshoptimizer, Simplygon-style tools).
+
 ## When to use it
 
 Use it for trees, rocks, buildings, characters and anything that appears both near and far. Reduce more than triangles: use fewer bones, cheaper materials and slower animation updates. A small room or a fixed camera rarely needs it. Unreal's Nanite does this automatically for supported meshes.
@@ -53,15 +55,11 @@ Pick LODs by per-eye screen size, and use dithered cross-fade: popping is much m
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Marvel's Spider-Man**: Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting. ['Marvel's Spider-Man': A Technical Postmortem](https://gdcvault.com/play/1026496)
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Level of Detail for 3D Graphics](https://www.sciencedirect.com/book/9781558608382/level-of-detail-for-3d-graphics) (Luebke, Reddy, Cohen, Varshney, Watson, Huebner, 2002, Part II Application (selection, transitions, hysteresis) and Part III Advanced issues (perceptual metrics)). The full reference on choosing screen-space error metrics, hysteresis and blending.
 - [Surface Simplification Using Quadric Error Metrics](https://doi.org/10.1145/258734.258849) (Michael Garland, Paul S. Heckbert, 1997). The edge-collapse simplifier used by most LOD generators (meshoptimizer, Simplygon-style tools).
@@ -73,3 +71,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Introduction to Turing Mesh Shaders](https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/) (Christoph Kubisch (NVIDIA), 2018). Meshlets and task/mesh shaders: per-cluster culling and LOD selection on the GPU, the model Nanite-style renderers build on.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/level-of-detail
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

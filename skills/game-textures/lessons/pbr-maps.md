@@ -4,6 +4,8 @@ Also called: PBR, physically based rendering, metallic roughness, metallic smoot
 
 Older games painted shine and shadow into the picture, and it looked wrong as soon as the lamp moved. A PBR material stores facts in their place. One image holds the color with no lighting in it. One says how rough each spot is, from polished to chalky. One says whether it is metal. The renderer combines those with the light that is actually there, so the same paint works at noon and in a cave.
 
+**Read first** [Real Shading in Unreal Engine 4](https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf) by Brian Karis (Epic Games). The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation.
+
 ## When to use it
 
 Use it when materials must look right under changing light, and when several artists need to agree on what a value means. Flat, cartoon or pixel styles can skip it. Even then, separating color from shading is a useful habit.
@@ -42,13 +44,9 @@ Specular aliasing (sparkling highlights on bumpy shiny surfaces) is very visible
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Real Shading in Unreal Engine 4](https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf) (Brian Karis (Epic Games), 2013). The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation.
 - [Physically-Based Shading at Disney](https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley, 2012). Where the artist-friendly base color/metallic/roughness parameterisation comes from.
@@ -57,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [LearnOpenGL — PBR Theory](https://learnopengl.com/PBR/Theory) (Joey de Vries, 2017). Approachable walkthrough of the BRDF terms with code.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/pbr-maps
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

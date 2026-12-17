@@ -4,6 +4,8 @@ Also called: drop tables, drop rate, weighted random, pity timer, bad luck prote
 
 A loot table is a list of possible drops with weights; roll a random number and pick the entry whose weight range contains it. Tables can nest (roll rarity first, then an item of that rarity) and can include 'nothing'. Pure randomness has long streaks: at a 25% chance, the chance of missing 10 times in a row is about 5.6% (own arithmetic), so many players will hit that. Pity systems fix the tail. A hard pity guarantees the item after N failures. A soft pity raises the chance with each failure. The pseudo-random distribution (PRD) from Warcraft III and Dota 2 starts low and adds a constant C after every miss, resetting on a hit; for a 25% nominal chance C is about 8.5%, which keeps the average but makes streaks rare. Players also judge randomness badly: they expect short runs to look like the long-run average, so true randomness often feels unfair.
 
+**Read first** [Level 4: Probability and Randomness](https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/) by Ian Schreiber. The basics of dice, independent events and expected value for game balance.
+
 ## When to use it
 
 Drops, chests, crits and procs, gacha banners, card packs, random rewards. Use PRD or pity for effects players notice streaks in (crits, stuns, rare drops they farm for). Use true randomness when variance itself is the fun and outcomes are small.
@@ -44,8 +46,6 @@ Physical rewards (opening a chest with your hands, a weapon that visibly drops) 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Level 4: Probability and Randomness](https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/) (Ian Schreiber, 2010). The basics of dice, independent events and expected value for game balance.
 - [Level 5: Probability and Randomness Gone Horribly Wrong](https://gamebalanceconcepts.wordpress.com/2010/08/04/level-5-probability-and-randomness-gone-horribly-wrong/) (Ian Schreiber, 2010). How players misread probability, and design responses to perceived unfairness.
 - [A linear algorithm for generating random numbers with a given distribution](https://doi.org/10.1109/32.92917) (Michael D. Vose, 1991). The standard O(n) setup, O(1) sampling alias method for weighted tables.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Video game loot boxes are linked to problem gambling: Results of a large-scale survey](https://doi.org/10.1371/journal.pone.0206767) (David Zendle, Paul Cairns, 2018). Survey evidence linking loot box spending to problem gambling, the ethical limit on paid random rewards.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/loot-tables-and-pity
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

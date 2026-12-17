@@ -4,6 +4,8 @@ Also called: observer pattern, pub/sub, publish subscribe, signals, delegates, U
 
 The observer pattern lets one object announce an event (enemy died, door opened) and any number of listeners react, without the sender knowing who they are. In engines this is delegates, C# events, UnityEvents, Unreal multicast delegates and Godot signals. An event bus or event channel goes one step further: a shared hub where senders publish by event type and listeners subscribe by type, so the two sides never reference each other at all. This keeps achievements, audio, UI and analytics from being wired into gameplay code. The cost is that control flow becomes invisible: it is hard to see who reacts to an event, in what order, and whether a listener fires again inside another event. Immediate events run inside the sender's call; queued events are stored and dispatched later at a known point in the frame, which avoids re-entrancy and spreads work but adds a frame of delay.
 
+**Read first** [Observer](https://gameprogrammingpatterns.com/observer.html) by Robert Nystrom. The pattern, its real cost, the lapsed-listener problem and when synchronous notification hurts.
+
 ## When to use it
 
 Use for one-to-many notifications across systems that should not know each other: UI, audio, VFX, achievements, analytics, tutorials. Do not use it for request/response, for logic that needs a guaranteed order, or for tight per-frame data flow; call the function directly or use a query instead.
@@ -44,8 +46,6 @@ Haptics, audio and UI feedback often listen to gameplay events; if they run a fr
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Observer](https://gameprogrammingpatterns.com/observer.html) (Robert Nystrom, 2014). The pattern, its real cost, the lapsed-listener problem and when synchronous notification hurts.
 - [Event Queue](https://gameprogrammingpatterns.com/event-queue.html) (Robert Nystrom, 2014). Decoupling when an event is processed from when it is sent, plus the feedback-loop and stale-state pitfalls.
 - [Unite Austin 2017 - Game Architecture with Scriptable Objects](https://www.youtube.com/watch?v=raQ3iHhE_Kk) (Ryan Hipple (Unity), 2017). Event channels as ScriptableObject assets so scenes and prefabs never reference each other.
@@ -54,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Configure custom events in the Editor](https://docs.unity3d.com/6000.0/Documentation/Manual/unity-events.html) (Unity Technologies, 2024). UnityEvent: serialized, Inspector-wired callbacks.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/event-bus
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

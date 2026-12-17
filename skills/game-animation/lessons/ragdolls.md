@@ -4,6 +4,8 @@ Also called: ragdoll physics, active ragdoll, powered ragdoll, physics-based ani
 
 A ragdoll turns a skeleton into a chain of physics bodies: one capsule or box per bone, a joint with angle limits between neighbours, and then gravity and collisions do the work. The classic use is death: stop the animation, hand every bone to the physics engine, and the body falls in a way no clip could cover. Two more modes are just as useful. In a blend, animation is switched off around a knock-down, the body comes to rest, and a get-up clip starts from the pose the ragdoll ended in. In a powered (active) ragdoll, every joint has a motor that pulls its bone toward the pose the animation wants, so the body follows the clip but still gives way when something shoves it. The motor is a PD controller, a spring plus a damper: torque = kp x angle error - kd x angular velocity. Scale the strength down and the character goes limp; scale it up and it is animation again. Stability is the hard part. Keep the masses of connected bodies within about 10:1, give every joint real limits, and step physics at 60 Hz or faster with extra substeps. NaturalMotion's Euphoria went further and synthesised balance and reflexes.
 
+**Read first** [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) by Thomas Jakobsen (IO Interactive). The Hitman paper behind game ragdolls: bodies as Verlet particles tied by distance constraints, solved by relaxation, giving 'unique death animations' that react to the level. Section 6 extends it to articulated bodies with angle limits.
+
 ## When to use it
 
 Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. Do not use one where the pose matters to gameplay (hitboxes, ledge grabs, cover), or expect it to match on every machine in a networked game. Physics is not deterministic across machines, so send the trigger and the start pose, and let each client simulate its own body.
@@ -55,8 +57,6 @@ Never move the player's own camera with a ragdoll or a get-up clip: it is a fast
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) (Thomas Jakobsen (IO Interactive), 2001). The Hitman paper behind game ragdolls: bodies as Verlet particles tied by distance constraints, solved by relaxation, giving 'unique death animations' that react to the level. Section 6 extends it to articulated bodies with angle limits.
 - [Jolt Physics: Ragdoll.h](https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h) (Jorrit Rouwe, 2026). A shipping ragdoll API in one header: SetPose and GetPose, DriveToPoseUsingKinematics, DriveToPoseUsingMotors (previous and current pose give the target velocity too), DisableParentChildCollisions, CalculateConstraintPriorities and Stabilize.
 - [Jolt Physics documentation: constraint motors](https://jrouwe.github.io/JoltPhysics/) (Jorrit Rouwe, 2026). Defines the motor force as stiffness x position error + damping x velocity error, offers a frequency and damping-ratio form, and warns that a frequency above half the simulation rate is unstable. The numbers to start a powered ragdoll from.
@@ -69,3 +69,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems and Ch. 13 Collision and Rigid Body Dynamics). Places ragdolls between the animation pipeline and the physics engine: how a pose becomes bodies and joints, and how the result is blended back.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ragdolls
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

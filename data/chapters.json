@@ -339,7 +339,8 @@
      "shader-compilation-hitches",
      "garbage-collection-hitches",
      "temporal-reprojection",
-     "gpu-frame-captures"
+     "gpu-frame-captures",
+     "multithreading"
     ]
    },
    "gpu": {

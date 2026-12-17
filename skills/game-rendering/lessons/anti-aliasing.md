@@ -4,6 +4,8 @@ Also called: AA, MSAA, FXAA, SMAA, TAA, SSAA, jaggies, aliasing, jagged edges, s
 
 A pixel can only be one color, so a thin line or a polygon edge that covers half a pixel becomes a staircase, and when the camera moves those steps crawl and flicker. Supersampling renders more samples per pixel and averages them, which is the reference result and expensive. MSAA tests coverage at several points per pixel but shades once, so it is cheap for geometric edges and does nothing for shader aliasing. Post-process filters such as FXAA and SMAA blur detected edges, and temporal AA (TAA) jitters the camera every frame and accumulates samples over time, which removes most aliasing but can ghost and blur in motion.
 
+**Read first** [SMAA: Enhanced Subpixel Morphological Antialiasing](https://doi.org/10.1111/j.1467-8659.2012.03014.x) by Jorge Jimenez, Jose I. Echevarria, Tiago Sousa, Diego Gutierrez. Morphological AA done well, and how it combines with MSAA and temporal supersampling.
+
 ## When to use it
 
 Always pick one AA method deliberately. MSAA for forward and VR renderers, temporal methods for deferred renderers with many small details, post-process AA when budgets are tiny.
@@ -54,16 +56,12 @@ VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 - **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)
 - **Half-Life 2 (2004)**: Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing. [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [SMAA: Enhanced Subpixel Morphological Antialiasing](https://doi.org/10.1111/j.1467-8659.2012.03014.x) (Jorge Jimenez, Jose I. Echevarria, Tiago Sousa, Diego Gutierrez, 2012). Morphological AA done well, and how it combines with MSAA and temporal supersampling.
 - [A Survey of Temporal Antialiasing Techniques](https://doi.org/10.1111/cgf.14018) (Lei Yang, Shiqiu Liu, Marco Salvi, 2020). How TAA works, why it ghosts and blurs, and the fixes used in shipped engines.
@@ -74,3 +72,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Filtering Approaches for Real-Time Anti-Aliasing](http://www.iryoku.com/aacourse/) (Jorge Jimenez, Diego Gutierrez, Jason Yang, Alexander Reshetov, Timothy Lottes, Tiago Sousa et al., 2011). Slides from the authors of MLAA, FXAA, SMAA, DLAA and the console AA variants, side by side with costs.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/anti-aliasing
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

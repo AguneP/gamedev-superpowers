@@ -4,6 +4,8 @@ Also called: NES, PPU, tilemap, hardware sprites, sprite limit, background tiles
 
 The NES had 2 KB of work RAM and 2 KB of video RAM. A full 256×240 picture at 2 bits per pixel needs 15,360 bytes, so the background was a grid of 8×8 tile numbers instead: 960 bytes per screen, each pointing at a shared tile pattern. Moving objects were sprites, drawn by the video chip over the background. The chip handled 64 sprites, but only 8 on any scanline. Games rotated sprite priority each frame so the hidden ones changed, which turned disappearing sprites into flicker. The demo shows both limits.
 
+**Read first** [NES Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) by Rodrigo Copetti. Memory sizes, nametables, tiles and the sprite limits explained with diagrams.
+
 ## When not to use it
 
 Don't use a tilemap for free-form, rotated or per-pixel destructible worlds; use sprites, meshes or a pixel simulation. Don't copy the 8-sprites-per-line limit or the flicker unless the person asks for retro authenticity, and then make it a toggle. If the engine has a tilemap component, use it instead of a hand-written array and draw loop.
@@ -37,9 +39,9 @@ Flat tilemaps can be used as floors or wall panels in VR; there is no sprite lim
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [NES Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, 2019, Graphics: tiles, background layer and sprites). Memory sizes, nametables, tiles and the sprite limits explained with diagrams.
 - [PPU sprite evaluation](https://www.nesdev.org/wiki/PPU_sprite_evaluation) (NESdev Wiki, Whole page). Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tiles-and-sprites
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: ECS, Unity DOTS, DOTS, Mass Entity, MassEntity, flecs, EnTT, Bevy E
 
 In an ECS an entity is just an ID. Components are plain data structs attached to that ID (Position, Velocity, Health), with no methods. Systems are functions that run every frame over all entities that have a given set of components, for example 'move everything with Position and Velocity'. Because data of one type sits together in memory, systems stream through arrays instead of chasing pointers, which is far kinder to the CPU cache and easy to spread over threads. There are two main storage designs. Archetype ECS (Unity Entities, Unreal Mass, Bevy, flecs) groups entities with the exact same component set into tables or chunks; iteration is very fast, but adding or removing a component moves the entity to another table. Sparse-set ECS (EnTT) keeps one array per component type; adding and removing is cheap, but queries over many components do more lookups. ECS pays off when you have thousands of similar things; for a few dozen unique, hand-scripted objects the classic object model is usually simpler.
 
+**Read first** [ECS FAQ: Frequently asked questions about Entity Component Systems](https://github.com/SanderMertens/ecs-faq) by Sander Mertens. Clear definitions plus the archetype vs sparse-set vs bitset storage comparison, listing which engines use which.
+
 ## When to use it
 
 Use for large numbers of similar simulated things: crowds, projectiles, particles that need gameplay logic, RTS units, boids, destructible debris. Also good when you need deterministic, easily serialized state (networking, rollback). Avoid as the only model for a small number of bespoke objects (bosses, UI, the player rig) where per-object scripting is clearer; hybrid setups are normal.
@@ -44,8 +46,6 @@ VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [ECS FAQ: Frequently asked questions about Entity Component Systems](https://github.com/SanderMertens/ecs-faq) (Sander Mertens, 2019). Clear definitions plus the archetype vs sparse-set vs bitset storage comparison, listing which engines use which.
 - [Overwatch Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together.
 - [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (GDC), 2017). Free recording of the same talk.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Data Locality](https://gameprogrammingpatterns.com/data-locality.html) (Robert Nystrom, 2014). Why contiguous arrays beat pointer chasing; the cache argument behind ECS.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/entity-component-system
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

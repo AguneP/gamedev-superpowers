@@ -4,6 +4,8 @@ Also called: inverted hull, outline shader, edge detection, Sobel, jump flood, J
 
 An outline separates a shape from its background and gives a comic or ink look. There are four common ways to draw one, and each fails differently. The inverted hull draws the mesh twice: the second copy is pushed out along its normals and drawn with front faces culled, so only a thin shell of back faces peeks out around the silhouette. It is cheap and works per object, but the width changes with distance unless you scale it, hard edges tear because duplicated corner vertices move in different directions, and there are no inner lines. Screen-space edge detection renders depth and normals to textures and runs a Sobel or Roberts cross filter: a big change in depth marks a silhouette, a big change in normal marks a crease. It catches every edge in one pass, but it makes false lines on surfaces seen at a grazing angle and on normal-mapped detail. Stencil or ID outlines draw chosen objects into a mask and find the edge of the mask, which suits selection highlights and per-object colors. For very wide, even lines, the jump flood algorithm spreads nearest-edge coordinates in about log2(width) passes, so width costs almost nothing. Guilty Gear Xrd uses an inverted hull with width and depth painted into vertex colors, plus inner lines from textures.
 
+**Read first** [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) by Arc System Works. The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
+
 ## When to use it
 
 Use an inverted hull for characters and props in a toon or comic style when you control the mesh: it is one extra draw call per object and gives a clean silhouette. Use screen-space edge detection when you want lines for every object, creases and intersections without touching the meshes, such as a stylized world or a sketch look. Use a stencil or custom-depth mask for selection, hover and enemy highlights. Use jump flood when the line must be wide (more than about 4 pixels) and even. Do not outline a realistic PBR scene with a full-screen edge filter: it outlines every texture detail and lighting change. If you need a few outlines, mask them. For pixel-art 3D, do the edge detection at the low internal resolution so lines are exactly one pixel wide.
@@ -53,8 +55,6 @@ Screen-space outlines must be computed per eye with that eye's depth, and thin o
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Arc System Works, 2025). The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
 - [The Quest for Very Wide Outlines (An Exploration of GPU Silhouette Rendering)](https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9) (Ben Golus, 2020). Compares inverted hull, mask searching and blur approaches and arrives at jump flood for wide, even outlines in Unity. Medium blocks some fetchers, so open it in a browser.
 - [JumpFloodOutline shader (gist)](https://gist.github.com/bgolus/a18c1a3fc9af2d73cc19169a809eb195) (Ben Golus, 2020). The shader and stencil passes behind the article: a seed pass, the log2(width) flood passes and the final distance-based line.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [BaseMaterial3D](https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html) (Godot Engine contributors, 2025). Grow and Grow Amount for the inverted-hull outline, and the 4.5 stencil properties (stencil_mode Outline, stencil_outline_thickness, stencil_color) with their limits.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/outline-rendering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

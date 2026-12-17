@@ -21,6 +21,7 @@ Each area below can cause this. Match the closest description, then read that le
 
 ## Performance
 
+- too many animated characters, enemies or units to draw at the target frame rate: [Draw calls](../../game-performance/lessons/draw-calls.md)
 - stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../../game-performance/lessons/gpu-frame-captures.md)
 
 ## Multiplayer

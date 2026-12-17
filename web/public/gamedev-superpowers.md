@@ -1517,7 +1517,7 @@ Built 2026-12-17.
 
 **Symptoms:** tileset or atlas has hundreds of near-identical tiles; level art does not fit the tile or memory budget; texture memory is dominated by repeated or flat areas; pre-rendered or baked images are too big to ship; want a retro tile-limited look built from a modern image
 
-**When not to use it:** Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.
+**When not to use it:** Subtract already allocated tiles from the total budget. Only deduplicate flips the target can draw. Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.
 
 **Check that it worked:** After packing print four counts: tiles before dedup, unique after exact dedup, after flip dedup, and after the budget merge, and assert the final library is at or under the budget (for example 256). Rebuild the image from tilemap plus library and print PSNR against the input; on flat art, 35 dB or more is hard to tell apart and under 28 dB shows blocks. Save the difference image. Print total bytes (library plus map) against the raw bitmap to prove the saving is real.
 
@@ -1561,17 +1561,17 @@ Built 2026-12-17.
 **Spec:** Build a view-based impostor. Offline: render an object from N x N directions on an octahedral grid (start with 8 x 8 = 64 frames), saving color, alpha, normal and depth for each frame into one atlas. Runtime: map the camera direction in object space onto the grid, pick the three nearest frames, blend them by barycentric weights, and shift each by its depth to reduce ghosting. Add a slider for N from 2 to 16 and an overlay that colors the frames being blended. Add a lighting mode that uses the stored normals with a runtime light. Print atlas bytes, frames per object, and the largest angle between any direction and its nearest frame.
 
 
-**Symptoms:** distant trees or buildings cost too many triangles; objects pop when switching from mesh to billboard; want film-quality 3D on hardware that cannot render it live; character must walk behind scenery in a pre-rendered background; fixed-camera game looks flat or too expensive to render
+**Symptoms:** a large sprite needs to look 3D as it rotates on tile hardware; distant trees or buildings cost too many triangles; objects pop when switching from mesh to billboard; want film-quality 3D on hardware that cannot render it live; character must walk behind scenery in a pre-rendered background; fixed-camera game looks flat or too expensive to render
 
 **When not to use it:** Do not pre-render if the camera is free and can come close, or if the scene changes: moving lights, destruction and animated characters each multiply the number of views. Count the free variables first: angles x light states x animation frames x scales. If that product passes a few hundred frames, or the camera will get within about two object-sizes of the thing, use real meshes with a LOD chain and keep impostors only for far copies. A single pre-rendered background with live 3D characters on top is the smaller step.
 
-**Check that it worked:** Render the real object and the view-based version from 100 random camera directions at the same size, log mean and worst PSNR, and aim for a mean above 30 dB at the switch distance. Print the largest angle between a random direction and its nearest stored frame, and the atlas size in bytes. Orbit slowly and plot the frame-to-frame pixel difference: popping shows as a spike at view boundaries. For a background with depth, walk a test character through the scene and assert it is hidden exactly where the depth map is closer than the character.
+**Check that it worked:** On a tile target, step through every angle including the wrap. Assert peak resident tiles including other art and peak writes per frame both fit the hardware. Compare each displayed tile map to its baked image. On a modern renderer, compare at the switch distance. Render the real object and the view-based version from 100 random camera directions at the same size, log mean and worst PSNR, and aim for a mean above 30 dB at the switch distance. Print the largest angle between a random direction and its nearest stored frame, and the atlas size in bytes. Orbit slowly and plot the frame-to-frame pixel difference: popping shows as a spike at view boundaries. For a background with depth, walk a test character through the scene and assert it is hidden exactly where the depth map is closer than the character.
 
 
 **References**
 
 - ★ [Impostor Baker Plugin in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine) — Epic Games, 2026. A shipping pipeline in plain words: full-sphere and hemisphere impostors, a 12 x 12 frame grid for distant foliage, three-frame blending and the cost compared with billboard cards.
-- [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) — Benj Edwards, 2026 — *How BX3D draws River Fork*. A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+- [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) — Benj Edwards, 2026 — *How BX3D draws River Fork*. River Fork on the NES uses 32 camera angles that share a library of dithered 8 by 8 tiles. Reuse that idea on tile hardware, checking which palette and flip features the target supports.
 - [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) — Ryan Brucks, 2018. The article that popularized the octahedral layout in games: mapping a direction to a frame grid, blending nearby frames, and baking depth and normals so impostors can be lit and parallaxed.
 - [An Adventure in Pre-Rendered Backgrounds](https://www.jmeiners.com/pre-rendered-backgrounds/) — Justin Meiners and Hunter Rasmussen, 2017. A builder's account of the Resident Evil method with modern tools: matching the camera, rendering depth so live characters can hide behind scenery, shadows and reflections.
 - [QuickTime VR: an image-based approach to virtual environment navigation](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/chen95.pdf) — Shenchang Eric Chen, 1995. The classic case for replacing real-time 3D with stored images: panoramas for places and multi-view object movies for things, with the view picked from the user's angle.
@@ -1889,7 +1889,7 @@ Built 2026-12-17.
 **Spec:** Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.
 
 
-**Symptoms:** game runs faster on faster machines; smoothing/follow speed changes with frame rate; objects teleport after a hitch
+**Symptoms:** the game feels different on another computer or refresh rate; game runs faster on faster machines; smoothing/follow speed changes with frame rate; objects teleport after a hitch
 
 **When not to use it:** Do not multiply by dt for one-time changes (a jump impulse, a shot, a spawn), for mouse or touch movement (it already reports distance), or in a turn-based or tick-based game. Do not rely on a variable dt for physics, replays or anything that must give the same result every run: use a fixed timestep there. Smoothing written as lerp(a, b, 0.1) or lerp(a, b, k * dt) is still frame-rate dependent; use 1 - exp(-rate * dt). A game that is locked to one fixed update rate and has no frame-rate variation can skip it, but the habit costs nothing.
 
@@ -1922,7 +1922,7 @@ Built 2026-12-17.
 **Spec:** Add each frame's duration to an accumulator. While it holds at least one step, such as 1/60 s, save the previous state, simulate one step and subtract it. Draw a blend of the previous and current state using the leftover fraction. Limit the steps per frame to about five and drop the rest.
 
 
-**Symptoms:** physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
+**Symptoms:** pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
 
 **When not to use it:** Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.
 
@@ -1942,7 +1942,7 @@ Built 2026-12-17.
 
 **Engines**
 
-- Unity: FixedUpdate + Time.fixedDeltaTime; set Rigidbody.interpolation = Interpolate on anything the camera follows.
+- Unity: Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Interpolate the visible body for rendering.
 - Unreal: Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.
 - Godot: _physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+).
 
@@ -2340,7 +2340,7 @@ Built 2026-12-17.
 
 **Symptoms:** feet slide on the ground when the character walks; animation and collider drift apart; attack animation should move the character forward but it stays in place; vault or mantle never lines up with the ledge; root motion character desyncs or rubber-bands in multiplayer
 
-**When not to use it:** Do not give the clip the capsule for player locomotion in a fast action, platformer or shooter game: the start-up and stop frames add 100 to 400 ms of delay, and cancelling them looks broken, so keep code-driven movement and fix sliding with playback rate, stride warping or motion matching. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.
+**When not to use it:** For responsive movement, keep the capsule under code control. Startup delay depends on the clip and transition. Measure it before changing control schemes. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.
 
 **Check that it worked:** Walk a straight 10 m with each method and log the planted foot's world speed during stance: assert it stays under 5 cm/s (root motion should give under 2 cm/s). Log input-to-motion latency, the frames from stick press until the capsule has moved 5 cm: code-driven should be under 3 frames, and a root-motion start should be reported with its number so you can compare it to your design target of about 100 ms. Test warping with 20 random targets between 0.5 and 1.5 times the authored distance: assert final position error under 1 cm, yaw error under 1 degree, and the per-frame warp scale within the clamp. In a networked test with 100 ms ping, count server corrections during a root-motion move: it should be zero in normal play, and the final client and server positions should differ by under 2 cm.
 
@@ -2893,12 +2893,13 @@ Built 2026-12-17.
 
 **When not to use it:** Do not turn a small game into soft references and handle management if everything fits in memory and the load screen is under a few seconds: load it all up front. Keep hard references for what is always resident (player, core UI). Check that the freeze really is loading before building this: it stalls on first use only, and the capture shows Resources.Load, LoadObject, a synchronous scene or texture load or a texture upload on the main thread. If the stall comes back on every use it is garbage collection or instantiation, and if the assets are already loaded but the first draw of a new material still stalls it is shader compilation. Neither is fixed by async loading.
 
-**Check that it worked:** Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait.
+**Check that it worked:** Log elapsed time from cold launch to the first controllable frame. Compare medians over five runs at the same spawn before and after, then double the distant content and check startup stays within 10%. Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait.
 
 
 **References**
 
 - ★ [Asset Manager for Data Assets & Async Loading](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) — Tom Looman, 2020. Practical guide to Primary Data Assets, soft references, async loading in C++ and Blueprint, Asset Bundles (load only the UI part of an item) and preloading. Updated 2026.
+- [Resources.LoadAsync](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html) — Unity. Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest.
 - [Asynchronous Asset Loading in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine) — Epic Games, 2026. Soft object pointers, FStreamableManager and the async load API.
 - [Addressables package](https://docs.unity3d.com/Packages/com.unity.addressables@2.3/manual/index.html) — Unity, 2026. Unity's address-based async loading with reference counting and remote content.
 - [Background loading](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) — Godot Engine, 2026. ResourceLoader.load_threaded_request and polling for completion.
@@ -2923,18 +2924,19 @@ Built 2026-12-17.
 **Spec:** Split the world into equal chunks. Each time the player enters a new chunk, request every chunk inside the load radius, nearest first, and release those beyond a radius at least one chunk larger. Read files in the background, then spend at most 1 or 2 ms per frame adding finished chunks to the scene.
 
 
-**Symptoms:** hitches when crossing area borders; memory grows the further the player travels; load/unload thrashing at a boundary
+**Symptoms:** startup gets slower as the world grows; hitches when crossing area borders; memory grows the further the player travels; load/unload thrashing at a boundary
 
 **When not to use it:** Do not stream a world that loads in a couple of seconds or fits in memory on your lowest device: use one scene and a loading screen, because streaming makes saves, AI and quests handle places that are not loaded. Do not hand-write it in Unreal when World Partition covers the case. If the hitch comes from creating hundreds of objects in the frame a chunk arrives, smaller chunks do not fix it; spread the instantiation over frames. A freeze when a big texture or scene first loads is asset loading, so use async loading and preloading for that.
 
-**Check that it worked:** Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived.
+**Check that it worked:** Log elapsed time from cold launch to the first controllable frame. Compare medians over five runs at the same spawn before and after, then double the distant content and check startup stays within 10%. Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived.
 
 
 **References**
 
-- ★ [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 7 Resources and the File System (streaming, world chunks)*. How shipped engines lay out world chunks, async I/O and memory pools for streaming.
+- ★ [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and) — Adrian Bentley (Sucker Punch Productions), 2021. How Ghost of Tsushima moved to fine-grained world streaming, with the trade-offs in memory, disk use and load time.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 7 Resources and the File System*. Background on files and resource management. Choose loading distances and frame budgets from the game's own measurements.
+- [Resources.LoadAsync](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html) — Unity. Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest.
 - [Streaming in Sunset Overdrive's Open World](https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s) — Elan Ruskin (Insomniac Games), 2015. A real move from levels to an open world: streaming layout, memory budgets and what went wrong.
-- [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and) — Adrian Bentley (Sucker Punch Productions), 2021. Console streaming at scale: data layout, build pipeline and load prioritisation.
 - [Half Tile Offset Streaming World Grids](https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/) — Alan Wolfe, 2017. A neat trick that reduces how many tiles you must keep loaded around the player.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) — Tom Looman, 2022. The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering.
 
@@ -3081,10 +3083,10 @@ Built 2026-12-17.
 
 **References**
 
-- ★ [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf) — Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990. The book on L-systems, free from the authors. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
+- ★ [The Algorithmic Beauty of Plants](https://link.springer.com/book/10.1007/978-1-4613-8476-2) — Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
 - [Mathematical models for cellular interactions in development I. Filaments with one-sided inputs](https://doi.org/10.1016/0022-5193(68)90079-9) — Aristid Lindenmayer, 1968. The original paper that introduced the rewriting system, for filaments of cells and not yet for drawing plants.
-- [Graphical applications of L-systems](https://algorithmicbotany.org/papers/graphical.gi86.pdf) — Przemyslaw Prusinkiewicz, 1986. Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.
-- [Modeling Trees with a Space Colonization Algorithm](https://algorithmicbotany.org/papers/colonization.egwnp2007.html) — Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz, 2007. The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about.
+- [Graphical applications of L-systems](https://graphicsinterface.org/proceedings/gi1986/gi1986-44/) — Przemyslaw Prusinkiewicz, 1986. Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.
+- [Modeling Trees with a Space Colonization Algorithm](https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb) — Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz, 2007. The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about.
 - [Self-organizing tree models for image synthesis](https://doi.org/10.1145/1531326.1531364) — Wojciech Palubicki et al., 2009. Trees that grow from buds competing for light and space, with controls for pruning and bending. The step beyond pure rewriting.
 - [L-System manual](https://paulbourke.net/fractals/lsys/) — Paul Bourke, 1991. A short user manual with many rule sets to copy: snowflakes, ferns, bushes and the numbers (angle, iterations) for each.
 - [The Nature of Code, 2nd ed.](https://natureofcode.com/autonomous-agents/) — Daniel Shiffman, 2024 — *Ch. 8 Fractals (L-systems section)*. An approachable code walk-through of an L-system with a turtle, in p5.js you can run in the browser.
@@ -3100,8 +3102,8 @@ Built 2026-12-17.
 **Technique family** (Ways to grow plants by rules, from simplest to most realistic.)
 
 - **Plain L-system** (1968): Rewrite a string with fixed rules, then draw it with a turtle. Cost: Cheap, but the string grows exponentially. Good: Tiny to write; self-similar shapes come out for free. Watch out: Looks rigid; hard to steer toward a given shape. [Mathematical models for cellular interactions in development I](https://doi.org/10.1016/0022-5193(68)90079-9)
-- **Stochastic and parametric L-systems** (1990): Choose between rules at random, and give letters numbers such as length, width and age. Cost: Slightly more bookkeeping. Good: Each plant differs; taper and growth stages become easy. Watch out: More knobs to tune. [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf)
-- **Space colonization** (2007): Scatter attractor points where the foliage should be; branches grow toward the nearest ones and the points they reach are removed. Cost: Nearest-point search each step. Good: Fills a target shape and avoids obstacles. Watch out: No built-in self-similarity; needs a spatial grid for speed. [Modeling Trees with a Space Colonization Algorithm](https://algorithmicbotany.org/papers/colonization.egwnp2007.html)
+- **Stochastic and parametric L-systems** (1990): Choose between rules at random, and give letters numbers such as length, width and age. Cost: Slightly more bookkeeping. Good: Each plant differs; taper and growth stages become easy. Watch out: More knobs to tune. [The Algorithmic Beauty of Plants](https://link.springer.com/book/10.1007/978-1-4613-8476-2)
+- **Space colonization** (2007): Scatter attractor points where the foliage should be; branches grow toward the nearest ones and the points they reach are removed. Cost: Nearest-point search each step. Good: Fills a target shape and avoids obstacles. Watch out: No built-in self-similarity; needs a spatial grid for speed. [Modeling Trees with a Space Colonization Algorithm](https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb)
 - **Self-organizing tree models** (2009): Buds compete for light and space; strong branches grow and weak ones die. Cost: Heaviest of the four. Good: Most natural shapes, with pruning and bending controls. Watch out: Many parameters and a complex implementation. [Self-organizing tree models for image synthesis](https://doi.org/10.1145/1531326.1531364)
 
 **VR:** A tree you walk up to is seen close and in stereo, so tubes need real thickness and enough sides to look round, and flat billboards give the trick away. Bake the plant once into a mesh with LODs and not at runtime.
@@ -4051,7 +4053,7 @@ Built 2026-12-17.
 
 **Symptoms:** stripes or moiré on lit surfaces (shadow acne); shadows float away from objects (peter-panning); blocky, jagged shadow edges; shadow edges shimmer when the camera turns
 
-**When not to use it:** Do not make every light cast shadows: each shadow-casting light renders the scene again. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.
+**When not to use it:** Do not make every light cast shadows: a point light can render six faces every update. Count shadow views and compare draw calls from the same camera before and after limiting dynamic casters. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.
 
 **Check that it worked:** Build a test scene: low sun (5 to 10 degrees) on flat ground, a thin box lying on the floor and a character standing on it. Screenshot it and check there are no stripes (acne) and that shadows touch their casters (no visible gap at contact). Turn the camera slowly through 360 degrees and compare frames: shadow edges must not crawl or shimmer when the camera only rotates. Use the cascade colour or split debug view to check the splits. Log the shadow-pass GPU ms and the shadow-casting light count per frame, and assert them against your budget.
 
@@ -4957,7 +4959,7 @@ Built 2026-12-17.
 **Spec:** Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for walls, less for distant terrain), place light probes on a grid in playable space (denser near light transitions, ~1-2 m apart) so dynamic objects receive bounce light, and only use a dynamic GI system (DDGI probes with distance-based visibility, Lumen or SDFGI) if lights or geometry change at runtime. Budget dynamic GI at a fixed ms cost, update a subset of probes per frame, and hide the multi-frame lag with hysteresis around 0.95-0.98.
 
 
-**Symptoms:** shadowed areas are flat, uniformly dark or a single ambient color; characters look pasted on top of a nicely baked level; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second; lightmap bakes take hours and every change needs a rebake
+**Symptoms:** lighting looks flat and shadows are filled with one ambient color; characters look pasted on top of a nicely baked level; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second; lightmap bakes take hours and every change needs a rebake
 
 **When not to use it:** Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting changes at runtime, or on mobile, standalone VR and low-end PCs; bake lightmaps and probes instead. Don't bake for levels built at runtime or generated procedurally. Don't enable two GI systems at once, because their results add up.
 
@@ -5163,7 +5165,7 @@ Built 2026-12-17.
 **Spec:** Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap and clamp or remove the sun; project to 9 SH coefficients per channel and evaluate irradiance with the Ramamoorthi constants (0.429043, 0.511664, 0.743125, 0.886227, 0.247708); prefilter the cubemap with GGX importance sampling (1024 samples, N=V=R, cosine weighted) into about 6 mips, mip = roughness x (mips - 1); bake a 128x128 RG16F split-sum table over (NoV, roughness). Shade: diffuse = albedo / pi x irradianceSH(n) x ao; specular = prefiltered(R, roughness) x (F0 x lut.x + lut.y) x specularAO. Add debug views for the irradiance, each prefiltered mip, and a chrome and a white sphere.
 
 
-**Symptoms:** metal looks black or flat gray; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the character looks pasted on and does not match the environment; the sun makes everything too bright because it is counted twice
+**Symptoms:** indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the character looks pasted on and does not match the environment; the sun makes everything too bright because it is counted twice
 
 **When not to use it:** Skip IBL in flat, toon, pixel-art and 2D games where a two-color hemisphere ambient does the job. Do not use one global sky probe inside rooms; use baked local probes or a GI system plus specular occlusion. If the engine already has a Sky Light, Environment or Reflection Probe system, set it up instead of writing a prefilter. For a day and night cycle prefer a procedural sky with a re-captured probe (spread over several frames) over a library of fixed HDRIs.
 
@@ -5173,6 +5175,7 @@ Built 2026-12-17.
 **References**
 
 - ★ [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) — Brian Karis (Epic Games), 2013. The split-sum approximation in full: the prefiltered cubemap built with GGX importance sampling (n = v = r, cosine weighted), the environment BRDF table in R16G16 and the shader that multiplies the two. Also states which assumption causes the larger error: the lost long reflections at grazing angles.
+- [PMREMGenerator](https://threejs.org/docs/pages/PMREMGenerator.html) — three.js. How to prefilter a scene or HDR texture into reflections for a range of roughness values.
 - [An Efficient Representation for Irradiance Environment Maps](https://graphics.stanford.edu/papers/envmap/) — Ravi Ramamoorthi, Pat Hanrahan, 2001. Why nine SH coefficients are enough for diffuse light (about 1 percent average error, 9 percent worst case) and the closed form with the constants c1 to c5 that fits in a few lines of shader code.
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) — Romain Guy, Mathias Agopian (Google), 2018. A readable, complete IBL chapter: SH irradiance, the DFG table, the four IBL types, specular occlusion and horizon occlusion with shader code, and the units an HDRI needs to be mixed with real lights.
 - [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) — Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014. Section 4.9 covers distant and local probes, capturing probes in luminance units, why strong sources must be removed from an HDRI, and section 4.10.2 explains specular light leaking and the empirical specular occlusion.
@@ -5260,7 +5263,7 @@ Built 2026-12-17.
 
 **Symptoms:** the indoor scene is pitch black with the outdoor camera settings; the sun is far too bright or the room lamps are invisible; bloom covers everything or nothing after changing a light; lights imported from another tool have the wrong brightness; warm lights look white or the whole scene turns blue
 
-**When not to use it:** Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.
+**When not to use it:** Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Check color maps, normal maps and tone mapping, then use the image-based lighting lesson for reflections and indirect fill. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.
 
 **Check that it worked:** Print EV100, the exposure scale and the luminance at screen center every frame. Check the worked example: a 0.18-albedo card facing a 100,000 lux sun at f/16, 1/100 s, ISO 100 (EV100 14.64) must give a linear pixel of 0.19 plus or minus 0.02 before the tone curve; the same card under 500 lux gives about 0.001, so that scene needs EV100 near 8.5. Change aperture by one stop: the pixel value must double or halve. Convert an 800 lm point light to candela (63.7 cd) and measure illuminance on a facing wall: 63.7 lux at 1 m and 15.9 lux at 2 m. For color temperature, 6500 K must output (1, 1, 1) within 0.02 and 2700 K must have R > G > B with B/R below 0.25. Log the maximum scene luminance after pre-exposure; it must stay below 65504 in half-float buffers.
 
@@ -5988,7 +5991,7 @@ Built 2026-12-17.
 
 **Symptoms:** frame drops but nobody can say which system causes them; the profiler shows one large Tick or Update block with nothing named inside; an optimization 'helped' in the editor but changed nothing on device; numbers differ wildly between runs because vsync or editor overhead is still on; memory grows over a session and there is no per-system breakdown
 
-**When not to use it:** Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
+**When not to use it:** For a stated scale target, count work at that scale before settling on one bottleneck. Check simulation, animation and rendering independently. A grid can cut proximity tests while leaving a pose update and several draws per character. Read the draw calls lesson for animated crowds. Implement the changes the counts justify, even when you cannot run a capture. Mark estimates as estimates and give a way to test them. Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
 
 **Check that it worked:** Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. A change that does not move p99 on device did not help.
 
@@ -6021,9 +6024,9 @@ Built 2026-12-17.
 **Spec:** Group objects by mesh and material and draw each group with one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.
 
 
-**Symptoms:** render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props; SetPass calls high in Unity stats
+**Symptoms:** too many animated characters, enemies or units to draw at the target frame rate; render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props; SetPass calls high in Unity stats
 
-**When not to use it:** Do not batch or instance anything until a capture shows the CPU render thread is the slow side. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls change nothing. Do not hand-write instancing where the engine already batches (SRP Batcher, Unreal auto-instancing, Godot 2D batching); first find why batches break (Unity Frame Debugger, `stat scenerendering` in Unreal). Do not merge a whole level into one mesh to cut calls, because that defeats culling.
+**When not to use it:** For an unexplained slowdown, look for CPU submission cost in a capture. For a scale target, first count how many draws each object adds across all passes and project that cost to the target. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls alone may not help. Check which draws the engine actually combines. The Unity SRP Batcher reduces setup work and can still issue a draw for each mesh. Inspect the Frame Debugger or use `stat scenerendering` in Unreal. Do not merge a whole level into one mesh to cut calls, because that defeats culling.
 
 **Check that it worked:** Read the call count at one fixed camera spot before and after: Unity Frame Debugger event count or the Stats window Batches, Unreal `stat scenerendering` (mesh draw calls), Godot Debugger > Monitors > Draw Calls. Assert it fell by the expected factor (for 400 identical crates, from about 400 to a handful). Then check the render-thread or CPU frame time on the same camera path improved; if the count fell but ms did not, calls were not the bottleneck. Compare a screenshot to confirm per-object tint, scale and rotation survived instancing.
 
@@ -6031,6 +6034,7 @@ Built 2026-12-17.
 **References**
 
 - ★ [Batch, Batch, Batch: What Does It Really Mean?](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf) — Matthias Wloka (NVIDIA), 2003. The classic measurement of per-draw-call CPU cost and why batching, instancing and atlasing matter. Numbers are dated, the reasoning still holds.
+- [Animated Crowd Rendering](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering) — Bryan Dudash, 2007 — *GPU Gems 3, chapter 2*. Instanced skinned meshes sample a texture of bone matrices with a different animation and time for each character.
 - [Approaching Zero Driver Overhead in OpenGL](https://gdcvault.com/play/1020791/Approaching-Zero-Driver-Overhead-in) — Cass Everitt, Tim Foley, John McDonald, Graham Sellers, 2014. Multi-draw indirect, persistent buffers and bindless: how modern APIs remove per-draw overhead.
 - [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) — Ulrich Haar, Sebastian Aaltonen (Ubisoft), 2015. Moving culling and draw submission to the GPU, the approach behind Unity's GPU Resident Drawer and Nanite.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *§18.4 Optimization (API calls, batching, instancing)*. Where draw-call cost comes from and the ordering of fixes.
@@ -6515,6 +6519,44 @@ Built 2026-12-17.
 - **Xcode GPU tools** (Apple GPUs): Capture a Metal workload and read the performance timeline, counters (occupancy, limiter, bandwidth) and, on A17 Pro or M3 and later, the shader cost graph and heat maps. Cost: free with Xcode. Good: the only deep view of Apple GPUs, including bandwidth and per-shader cost. Watch out: Apple platforms only; the newest views need recent hardware. [Optimizing GPU performance](https://developer.apple.com/documentation/xcode/optimizing-gpu-performance)
 
 **VR:** Capture on the target headset's own GPU and look at both eyes: with single-pass stereo each draw covers both eyes, so draw counts halve and pixel cost doubles. Check that the eye-buffer size matches your render scale, since a render target larger than planned is a common surprise. The budget is 11.1 ms at 90 Hz and reprojection hides missed frames, so a capture can look fine while the player sees judder.
+
+
+### Multithreading and job systems
+
+*Share the work without making the frame wait*
+
+**Also called:** Web Workers, worker threads, job system, Unity Jobs, Burst, WorkerThreadPool, thread pool, parallel for, task graph, multithreading, data races, double buffering, frame synchronization
+
+
+**Spec:** Profile a single-threaded baseline first. Split a large update into ranges of 64 items to start. Reuse a worker pool and two state buffers. Each job reads the current tick and writes its own range in the next buffer. Run independent main-thread work, wait for the group, then swap once and apply scene changes on the main thread. Add a timeline showing dispatch, each job, the longest wait and the point where the new tick becomes visible. Compare one worker, several workers and the serial loop on identical input.
+
+
+**Symptoms:** moving a game update to a web worker or background thread; one CPU core is busy while the rest are idle; waiting for jobs takes most of the frame; the simulation changes with the worker count; the worker falls further behind every frame
+
+**When not to use it:** When asked to move a slow update to another thread, trace the inner loop first. If every object scans every other object for nearby matches, a worker still pays the quadratic cost plus messaging and synchronization. Replace that scan first with spatial partitioning. Bin positions once per tick in cells as wide as the largest query radius, visit adjacent cells and filter by squared distance for each rule. Measure again before adding workers unless running off the main thread is itself a requirement.
+
+**Check that it worked:** Replay the same input for 1,000 ticks in serial and with different worker counts. Compare each completed tick by stable object ID, exactly for integers and within a stated tolerance for floats. Log p95 frame time, time waiting for results, bytes transferred and the age of the last completed tick. Keep the parallel version only if it improves the target metric without growing the queue or missing the deadline, for example 16.7 ms at 60 Hz.
+
+
+**References**
+
+- ★ [Parallelizing the Naughty Dog Engine Using Fibers](https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine) — Christian Gyrling, 2015. How The Last of Us Remastered divided a frame into jobs on PS4, and how Naughty Dog dealt with locks and memory allocation.
+- [Spatial Partition](https://gameprogrammingpatterns.com/spatial-partition.html) — Robert Nystrom. How a fixed grid cuts down the number of nearby pairs a game has to test. Try this before splitting a proximity search across cores.
+- [Using Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) — MDN contributors. How to launch a worker, send messages and get results back without blocking the page.
+- [Transferable objects](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects) — MDN contributors. What moves when you send an ArrayBuffer in the transfer list and why the sender can no longer read it.
+- [Job system overview](https://docs.unity3d.com/6000.0/Documentation/Manual/job-system-overview.html) — Unity. How the worker pool steals work, what the safety system checks and where Burst fits.
+- [IJobParallelFor](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Jobs.IJobParallelFor.html) — Unity. Independent indices, batch size and a worked example of scheduling early and waiting later.
+- [Tasks System](https://dev.epicgames.com/documentation/en-us/unreal-engine/tasks-systems-in-unreal-engine) — Epic Games. How to launch tasks with prerequisites and why waiting in the middle of a chain wastes parallel work.
+- [WorkerThreadPool](https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html) — Godot Engine. How to split a group task by index and collect it when it finishes.
+- [Thread-safe APIs](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html) — Godot Engine. Which operations on the active scene tree and shared resources to keep off worker threads.
+
+**Engines**
+
+- Unity: In Unity 6 schedule an IJobParallelFor over NativeArray data. Mark inputs [ReadOnly], write only the output at the current index and pass JobHandle dependencies to later jobs. Use Burst for compatible code. Call Complete before reading results on the main thread or reusing the arrays.
+- Unreal: In UE5 use UE::Tasks::Launch with prerequisites to express dependencies. Copy the data the job needs and apply the results to actors on the game thread. Avoid waiting between tasks that can run together.
+- Godot: In Godot 4 use WorkerThreadPool.add_group_task with a callable that takes an index. Preallocate output slots. Keep the active scene tree on the main thread and call wait_for_group_task_completion for every group before consuming its results.
+
+**VR:** Keep pose sampling late. Measure the worst wait before submitting the eyes, since a missed deadline can repeat an entire frame.
 
 
 ## GPU programming

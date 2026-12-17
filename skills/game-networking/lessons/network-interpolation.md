@@ -4,6 +4,8 @@ Also called: snapshot interpolation, entity interpolation, dead reckoning, extra
 
 The upper lane holds the newest received state. The lower lane plays back older snapshots in server timestamp order. Its default target is 150 ms behind live motion, including 50 ms of simulated transit and 100 ms of extra buffering. When the next position arrives too late, the lower robot has nothing left to play back and must guess or stop.
 
+**Read first** [Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/) by Glenn Fiedler. Buffering snapshots and rendering in the past: how much delay you need for a given send rate and packet loss.
+
 ## When to use it
 
 Use for remote motion when updates are sparse or uneven. Treat teleports as discontinuities and clear stale samples.
@@ -52,8 +54,6 @@ Remote players' heads and hands are interpolated the same way; send hand poses a
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 - **Rocket League**: A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online. [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The)
 - **Halo: Reach**: Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair. [I Shot You First: Networking the Gameplay of HALO: REACH](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking)
@@ -61,8 +61,6 @@ When you use this technique, tell the user which of these games or sources it fo
 - **Quake III Arena**: The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending. [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/) (Glenn Fiedler, 2014). Buffering snapshots and rendering in the past: how much delay you need for a given send rate and packet loss.
 - [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve, 2004). Interpolation delay (cl_interp), extrapolation limits, prediction and lag compensation as shipped in the Source engine.
@@ -73,3 +71,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Ch. 8 Improved Latency Handling: Client Side Interpolation). Rendering remote objects slightly in the past to hide jitter.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/network-interpolation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

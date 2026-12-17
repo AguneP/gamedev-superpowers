@@ -4,6 +4,8 @@ Also called: slerp, gimbal lock, Euler angles, rotation interpolation, FQuat, FR
 
 Three angles are easy to read, but a poor way to turn. Blend them one by one and the object swings through directions nobody asked for, and at some angles two of the three axes coincide, so the object can no longer turn every way. A quaternion stores the whole orientation as four numbers that work together. Slerp travels from one to the other on the most direct arc, at an even speed. Both ships in the demo start and end in the same pose, and the trails show how far each nose had to travel.
 
+**Read first** [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) by Ben Eater, Grant Sanderson (3Blue1Brown). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
+
 ## When to use it
 
 Use them for anything that turns freely: ships, cameras, bones, thrown objects, network updates. Plain angles are fine when there is only one, such as a top-down character or a door, and for a first-person camera that keeps yaw and pitch as two numbers.
@@ -42,8 +44,6 @@ Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses i
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) (Ben Eater, Grant Sanderson (3Blue1Brown), 2018). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
 - [Animating Rotation with Quaternion Curves](https://doi.org/10.1145/325165.325242) (Ken Shoemake, 1985). Introduced quaternions to computer graphics and defined slerp.
 - [Quaternions, Interpolation and Animation (DIKU-TR-98/5)](https://web.mit.edu/2.998/www/QuaternionReport1.pdf) (Erik B. Dam, Martin Koch, Martin Lillholm, 1998). Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'.
@@ -52,3 +52,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §2.7 Quaternions). Quaternions derived and used for rotation, with conversion to and from matrices.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/quaternions
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: timewarp, asynchronous timewarp, ATW, asynchronous spacewarp, ASW, 
 
 A VR headset has to show a new image on every refresh, 72 to 120 times a second. When the game misses that deadline, showing the previous image again makes the whole world jump with your head, and that judder is one of the fastest ways to make people sick. Reprojection takes the last finished image and warps it to the newest head pose just before scan-out. Rotation-only warps (timewarp) fix head turns but leave moving objects and positional motion stuttering, and the edges of the warped image have nothing to show. Motion-vector warps (Meta's ASW and AppSW, SteamVR Motion Smoothing, PSVR2 reprojection) also extrapolate moving objects, at the cost of warping artifacts.
 
+**Read first** [The Asynchronous Time Warp for Virtual Reality on Consumer Hardware](https://doi.org/10.1145/2993369.2993375) by J.M.P. van Waveren. The definitive write-up of timewarp: how the compositor re-projects the last frame to the newest head pose, and what it cannot fix.
+
 ## When to use it
 
 Always: every VR title runs on top of the compositor's reprojection. Design for it: keep CPU and GPU under budget, submit depth so positional warps work, and use the platform's deliberate half-rate mode (Application SpaceWarp, PSVR2 60→120 reprojection) when a scene cannot hit full rate.
@@ -43,14 +45,10 @@ Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→12
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [The Asynchronous Time Warp for Virtual Reality on Consumer Hardware](https://doi.org/10.1145/2993369.2993375) (J.M.P. van Waveren, 2016). The definitive write-up of timewarp: how the compositor re-projects the last frame to the newest head pose, and what it cannot fix.
 - [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf) (Alex Vlachos (Valve), 2016). Valve's frame-timing model for VR: adaptive quality to avoid missed frames, and reprojection as the fallback.
@@ -58,3 +56,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Application SpaceWarp (Unity)](https://developers.meta.com/horizon/documentation/unity/unity-asw/) (Meta, 2024). Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/reprojection
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: portals, portal culling, cell and portal, see-through portals, Port
 
 Portal rendering covers two related ideas. For culling, a level is split into cells joined by portals (doorways, windows); starting in the camera's cell, the renderer projects each portal to the screen, shrinks the view to that rectangle, and recurses into the next cell only if anything is left (Luebke & Georges 1995 'Portals and mirrors'). Unlike a PVS it runs at runtime, so it handles doors and changing views exactly. For see-through effects, a portal is a window into another place or a mirror: render the scene again from a virtual camera transformed through the portal, and show it only inside the portal's outline, using a stencil mask or a render texture. Anything between the virtual camera and the portal plane must be clipped, and the clean way is an oblique projection that moves the near plane onto the portal plane (Lengyel 2005). Portal (2007) uses this kind of recursive view with a capped recursion depth, because each level of recursion adds another scene render.
 
+**Read first** [Portals and mirrors: simple, fast evaluation of potentially visible sets](https://doi.org/10.1145/199404.199422) by David Luebke, Chris Georges. Runtime cell-and-portal culling: shrink the view through each portal's screen-space box, and handle mirrors as portals into a reflected cell.
+
 ## When to use it
 
 Indoor levels with clear rooms and doorways (culling), and gameplay or visual effects that need a true view into another space: mirrors, security cameras, portals, magic windows. For shiny floors or water, screen-space or planar reflections are usually cheaper.
@@ -44,8 +46,6 @@ In VR a portal needs two virtual cameras, one per eye, each with its own oblique
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Portals and mirrors: simple, fast evaluation of potentially visible sets](https://doi.org/10.1145/199404.199422) (David Luebke, Chris Georges, 1995). Runtime cell-and-portal culling: shrink the view through each portal's screen-space box, and handle mirrors as portals into a reflected cell.
 - [Visibility preprocessing for interactive walkthroughs](https://doi.org/10.1145/127719.122725) (Seth J. Teller, Carlo H. Séquin, 1991). Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.
 - [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf) (Eric Lengyel, 2005). Turns the near plane into the portal or mirror plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost.
@@ -53,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Rooms and Portals](https://docs.godotengine.org/en/3.5/tutorials/3d/portals/index.html) (Godot Engine contributors, 2022). A full engine implementation of rooms-and-portals culling, with tips on authoring rooms and the caveats for level designers.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/portal-rendering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

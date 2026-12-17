@@ -4,6 +4,8 @@ Also called: flow state, difficulty curve, DDA, dynamic difficulty adjustment, d
 
 Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Because skill grows as they play, difficulty has to rise with it, usually in a sawtooth: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. Dynamic difficulty adjustment (DDA) watches how the player is doing (deaths, damage taken, retries) and nudges supply, enemy accuracy or spawn rate within narrow bounds. It works best when it is invisible and gentle; players who notice the game going easy on them often feel patronised. Explicit difficulty modes and optional challenges let players choose for themselves, which many prefer.
 
+**Read first** [Flow in games (and everything else)](https://doi.org/10.1145/1232743.1232769) by Jenova Chen. Short, readable take on the flow channel and on letting players choose their own difficulty through play (flOw).
+
 ## When to use it
 
 Any game with a skill curve: action, platformers, shooters, racing (rubber-banding). Use DDA for broad audiences and long campaigns; prefer fixed, published difficulty in competitive and mastery-focused games where fairness matters more than comfort.
@@ -44,16 +46,12 @@ Physical effort and fatigue join the difficulty curve: arm stamina, standing tim
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Half-Life 2 (2004)**: Valve playtested HL2 constantly, watching players without helping them. New mechanics (like the gravity gun) were introduced in a safe space and then tested in harder rooms. [Valve's Design Process for Creating Half-Life 2](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf)
 - **Portal (2007)**: Portal grew out of the student game Narbacular Drop and was shaped by weekly playtests. Each test chamber teaches one portal idea before combining it with others, and the story was cut or moved wherever testers missed it. [Integrating Narrative and Design: A Portal Post-Mortem](https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf)
 - **DOOM (2016)**: Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it. [Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 - **Left 4 Dead**: The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Flow in games (and everything else)](https://doi.org/10.1145/1232743.1232769) (Jenova Chen, 2007). Short, readable take on the flow channel and on letting players choose their own difficulty through play (flOw).
 - [The case for dynamic difficulty adjustment in games](https://doi.org/10.1145/1178477.1178573) (Robin Hunicke, 2005). The Hamlet system: watching player state (health, misses) and quietly adjusting supply and enemies, plus the design risks of doing it visibly.
@@ -66,3 +64,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 42 A Rubber-Banding System for Gameplay and Race Management). Adjusting opponents to keep races close without the player noticing.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/flow-and-difficulty
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

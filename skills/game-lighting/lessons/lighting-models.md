@@ -4,6 +4,8 @@ Also called: forward rendering, deferred rendering, Forward+, clustered forward,
 
 Forward shading lights each object as it is drawn: the pixel shader loops over the lights that affect it. It is simple, handles transparency and MSAA, but cost grows with objects times lights, so engines cap lights per object (often 4-8). Deferred shading first writes surface data (albedo, normal, roughness, depth) into a G-buffer, then lights each screen pixel once per light that covers it. Lighting cost no longer depends on scene complexity, but the G-buffer is heavy: 4-5 render targets at about 20 bytes per pixel is roughly 40 MB written and read every frame at 1080p, MSAA is awkward, and transparent objects still need a forward pass. Tiled and clustered shading fix the many-lights problem for both: the screen is split into tiles (and clusters add depth slices), a compute pass builds a short list of lights per cell, and each pixel only loops over its cell's list. Clustered forward (Forward+) is the common modern default because it keeps forward's flexibility with deferred-like scaling to hundreds of lights.
 
+**Read first** [Clustered Deferred and Forward Shading](https://doi.org/10.2312/EGGH/HPG12/087-096) by Ola Olsson, Markus Billeter, Ulf Assarsson. The paper that introduced clustered shading: 3D clusters in view space, light lists per cluster, and why it scales better than 2D tiles when depth varies.
+
 ## When to use it
 
 Forward for small scenes, VR and mobile, where MSAA and bandwidth matter more than light count. Deferred when you need many lights and screen-space effects that read the G-buffer (SSAO, SSR, decals) on desktop or console. Clustered/tiled forward when you want many lights and transparency or MSAA together; it is the default in Unity URP Forward+ and Godot Forward+.
@@ -54,8 +56,6 @@ VR usually favors forward (or clustered forward): MSAA is the cheapest clean ant
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (1993)**: To hit 35 Hz on a 386, DOOM uses 16.16 fixed-point integers and lookup tables (finesine, tantoangle) in place of floating point and trig calls. It fakes lighting by picking a darker palette row (COLORMAP) with distance, and draws monsters as one of 8 sprite angles. [DOOM Open Source Release](https://github.com/id-Software/DOOM)
 - **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
 - **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
@@ -63,8 +63,6 @@ When you use this technique, tell the user which of these games or sources it fo
 - **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Clustered Deferred and Forward Shading](https://doi.org/10.2312/EGGH/HPG12/087-096) (Ola Olsson, Markus Billeter, Ulf Assarsson, 2012). The paper that introduced clustered shading: 3D clusters in view space, light lists per cluster, and why it scales better than 2D tiles when depth varies.
 - [Comprehensible rendering of 3-D shapes](https://doi.org/10.1145/97880.97901) (Takafumi Saito, Tokiichiro Takahashi, 1990). Origin of the G-buffer: storing per-pixel geometric attributes and shading them in a later pass.
@@ -76,3 +74,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md) (Michael Abrash, 1997, Ch. 68: Quake's Lighting Model). Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/lighting-models
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

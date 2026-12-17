@@ -4,6 +4,8 @@ Also called: armor formula, damage reduction, armor penetration, diminishing ret
 
 The damage formula turns attack and defense into health lost. Flat subtraction (damage - armor) is easy to read, but small hits drop to zero and armor is worth far more against many weak hits than against one big hit. Percentage reduction (damage * (1 - reduction)) treats all hits the same, but if reduction grows linearly with armor it reaches 100% and makes things immortal. The common answer is a curve such as reduction = armor / (armor + K): each point gives less percentage than the last, yet effective HP (HP / (1 - reduction) = HP * (1 + armor / K)) grows linearly, so every point of armor keeps the same value in toughness (own arithmetic from the formula). Effective HP is the clearest way to compare defenses. Multiple reduction sources usually stack multiplicatively, so 50% and 50% gives 75%, not 100%.
 
+**Read first** [Game Balance](https://doi.org/10.1201/9781315156422) by Ian Schreiber, Brenda Romero. The balance textbook covering combat math, numeric relationships and how to compare costs and benefits.
+
 ## When to use it
 
 Any game with health and defensive stats: RPGs, action games, MOBAs, shooters with armor. Flat subtraction suits games with few, large, readable numbers (board-game-like tactics). Curved reduction suits games with wide stat ranges and many sources of armor.
@@ -44,8 +46,6 @@ Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) pr
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). The balance textbook covering combat math, numeric relationships and how to compare costs and benefits.
 - [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Comparing items by the HP they save, plus linear vs diminishing-returns relationships.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). Putting a defense stat on the same cost curve as offense.
@@ -53,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [GASDocumentation: Gameplay Effect Execution Calculation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). How damage is computed in Unreal's GAS with an execution calculation that reads attacker and target attributes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/damage-formulas
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

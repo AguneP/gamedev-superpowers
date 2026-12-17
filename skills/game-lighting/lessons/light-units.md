@@ -4,13 +4,15 @@ Also called: lux, lumen, lumens, candela, nits, cd/m2, EV100, exposure value, ph
 
 A light needs a number, and the number needs a unit. A made-up intensity of 3.0 works only in one scene; physical units keep the ratios true. Lumen (lm) is the total light a lamp emits. Candela (cd, lumens per steradian) is what a point light sends in one direction, so a point light's candela is lumens divided by 4 pi. Lux (lm per square meter) is how much light lands on a surface, which is why the sun is given in lux. Nit (cd per square meter) is how bright a surface or the sky looks, so emissive screens and skies use it. Real scenes span a huge range: about 0.25 lux for a full moon, 500 in an office, 1,000 on an overcast day, 100,000 in direct sun. No sensor shows all of that at once, so a physical renderer adds a camera. Its three settings, aperture N, shutter time t and ISO S, fold into one number, EV100 = log2(N squared / t x 100 / S), and the lighting is multiplied by 1 / (1.2 x 2^EV100) before bloom and tone mapping. Color temperature in kelvin sets a light's hue; 6500 K is white, lower is orange, higher is blue. Mixing arbitrary intensities with real ones breaks exposure and bloom.
 
+**Read first** [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) by Sebastien Lagarde, Charles de Rousiers (EA Frostbite). Section 4.3 (light units, EV as a unit, the unit per light type), the photometric background, the color temperature table and section 5.1 (physically based camera, exposure and why lighting is pre-exposed in a float16 buffer). The best single source for the whole lesson.
+
 ## When to use it
 
 Use physical units for realistic or mixed indoor and outdoor games, day and night, and any project that shares lighting rigs between levels or imports lights from Blender or from real references. Fixed exposure plus real units makes a rig reusable: a 500 lux room looks the same in every level. Do not convert a finished stylized game or a single-condition mobile game just for correctness: a handful of tuned intensities with a fixed exposure is simpler, and Godot's own docs warn that physical units do not by themselves make a project look better. Do not use physical units to rescue flat lighting. Use them when the problem is that lights do not agree with each other, bloom fires on the wrong things, or exposure collapses when the sun comes into view. If you keep arbitrary units, still write down the ratios (sun, sky, indoor lamp) and fix the exposure.
 
 ## When not to use it
 
-Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.
+Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Check color maps, normal maps and tone mapping, then use the image-based lighting lesson for reflections and indirect fill. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.
 
 ## Reference design
 
@@ -48,8 +50,6 @@ Use the same exposure for both eyes and avoid auto exposure that pumps when the 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) (Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014). Section 4.3 (light units, EV as a unit, the unit per light type), the photometric background, the color temperature table and section 5.1 (physically based camera, exposure and why lighting is pre-exposed in a float16 buffer). The best single source for the whole lesson.
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). The unit table, point and spot conversions, Krystek's Kelvin formula, EV100 and exposure formulas, pre-exposed lights and the sun and sky illuminance table measured with a light meter.
 - [Lux](https://en.wikipedia.org/wiki/Lux) (Wikipedia contributors, 2026). A sourced illuminance table from starlight (0.0001 lux) to direct sunlight (32,000 to 100,000 lux), and the relations between lumen, candela and lux.
@@ -62,3 +62,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Physical light and camera units](https://docs.godotengine.org/en/stable/tutorials/3d/physical_light_and_camera_units.html) (Godot Engine contributors, 2026). The clearest worked setup of the four steps (project setting, camera, environment, lights) with default values, typical lux and lumen numbers and the trade-offs of using physical units.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/light-units
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

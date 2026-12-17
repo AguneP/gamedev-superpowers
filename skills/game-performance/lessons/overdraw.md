@@ -4,6 +4,8 @@ Also called: transparency cost, alpha blending cost, fill rate, fillrate, quad o
 
 Solid objects hide what is behind them, and the GPU can skip the hidden part. Smoke cannot hide anything. Twenty puffs in front of each other mean that one pixel is calculated twenty times. The corners of a puff look empty, but they cost the same as the middle. The heat map in the demo counts it: the white area, where the puffs pile up, was painted eight times or more.
 
+**Read first** [High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles) by Iain Cantlay (NVIDIA). Render translucent effects at half or quarter resolution and composite, cutting fill cost by 4–16x.
+
 ## When to use it
 
 Look for it when the frame rate falls as the camera enters smoke, grass or fire, or when a menu with many layered panels is slow on a phone. Lowering the resolution is a quick test: if the game speeds up a lot, pixels are the problem.
@@ -42,15 +44,11 @@ VR is almost always fill-rate bound: two high-resolution views, and a mobile GPU
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)
 - **DOOM (1993)**: DOOM walks a BSP tree built offline, so walls come out in front-to-back order. Each wall column it draws is marked as solid, so walls behind it are skipped with no depth buffer. Floors and ceilings are filled afterward from visplanes, and too many of them crashes the game (128 max). [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php)
 - **Quake**: After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those. [Quake's Visible-Surface Determination (Graphics Programming Black Book, Ch. 64)](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles) (Iain Cantlay (NVIDIA), 2007). Render translucent effects at half or quarter resolution and composite, cutting fill cost by 4–16x.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 18 Pipeline Optimization (locating the bottleneck, fill rate), §5.5 Transparency). How to find whether you are pixel-bound and what overdraw costs.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 66 Quake's Hidden-Surface Removal; Ch. 67 Sorted Spans in Action). Sorted spans let Quake draw each world pixel once, a software answer to overdraw.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/overdraw
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

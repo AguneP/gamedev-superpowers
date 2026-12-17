@@ -4,6 +4,8 @@ Also called: XP curve, leveling curve, experience curve, level-up curve, XP tabl
 
 A progression curve sets how much experience (or currency, or materials) each level costs and how much power each level gives. Linear costs make every level feel the same length if income stays flat. Polynomial costs (XP = a * level^2) grow steadily and pair well with income that also grows. Exponential costs (XP = a * b^level) grow so fast that the last levels take far longer than everything before, which is useful as a soft cap but brutal if income does not keep pace. What players feel is time per level: cost divided by income at that level. Designers usually choose the time-per-level they want first, then derive costs from expected income. Schreiber's work frames progression as the gap between the game's challenge and the player's skill plus power.
 
+**Read first** [Level 7: Advancement, Progression and Pacing](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) by Ian Schreiber. Progression as challenge versus skill plus power, and how to pace power growth in PvE and PvP.
+
 ## When to use it
 
 Any game with levels, tiers, ranks or upgrade costs: RPGs, roguelites with meta-progression, battle passes, skill trees, crafting tiers. Also for difficulty ramps that must keep pace with player power.
@@ -44,13 +46,9 @@ Physical effort makes play sessions shorter and more variable in VR, on Quest/st
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Dome Keeper**: Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips. [Dome Keeper — game overview](https://godotengine.org/showcase/dome-keeper/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Level 7: Advancement, Progression and Pacing](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (Ian Schreiber, 2010). Progression as challenge versus skill plus power, and how to pace power growth in PvE and PvP.
 - [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). Book-length treatment, including progression in PvE games and cost and power curves.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 8, Progression Curves & Power Scaling). Compares linear, polynomial and exponential cost-vs-income formulas with worked tables.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/progression-curves
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

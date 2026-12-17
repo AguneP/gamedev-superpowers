@@ -4,6 +4,8 @@ Also called: triplanar, tri-planar, box mapping, box projection, world aligned t
 
 Some meshes have no UVs worth the name: terrain stretched over a cliff, marching-cubes or voxel meshes, caves carved at runtime, procedural rocks. Triplanar mapping skips UVs. Take the world (or object) position and use its coordinates three ways: yz for surfaces that face the x axis, xz for the ones that face up, xy for the ones that face z. Sample the texture three times, then blend the results by how much the surface normal points along each axis. A cliff gets its side projection, a plain gets its top, a slope gets a mix, and nothing stretches because every pixel uses the projection that faces it. The craft is in the blend. The weights are abs(normal) raised to a sharpness power, divided by their sum. Low sharpness smears two textures together over a wide band; high sharpness leaves a visible seam. Three problems keep coming back: cost (three fetches per map, and a material has albedo, normal and packed data), normal maps (a tangent-space normal sampled through a projection must be rotated into that projection's frame, or the lighting is wrong), and repetition, because the tiling shows on large surfaces.
 
+**Read first** [Normal Mapping for a Triplanar Shader (companion shaders)](https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader) by Ben Golus. Ten triplanar normal-mapping shaders side by side (naive, swizzle, UDN, whiteout, GPU Gems 3, reoriented, derivative and tangent-reconstruction variants) with header comments that rank them. The whiteout shader is the one to copy.
+
 ## When to use it
 
 Use it where there are no usable UVs or where UVs would stretch: steep terrain and cliffs, voxel and marching-cubes meshes, runtime-carved caves, procedural or sculpted rocks, and world-aligned detail such as a dirt or brick texture that runs continuously across separate meshes (Godot's docs show exactly this with world triplanar). Blending by up-normal also gives snow or moss on top surfaces. Do not use it on meshes that have good UVs: it costs three fetches per map, throws away authored detail and baked UV2 lighting, and it swims if you project in world space on a moving object. On a budget, switch to biplanar (two fetches), or use one top projection and one side projection. For a flat floor that only ever faces up, plain planar mapping is one fetch and looks identical.
@@ -54,8 +56,6 @@ Three fetches per map hurt on standalone headsets, so use biplanar or a top-plus
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Normal Mapping for a Triplanar Shader (companion shaders)](https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader) (Ben Golus, 2017). Ten triplanar normal-mapping shaders side by side (naive, swizzle, UDN, whiteout, GPU Gems 3, reoriented, derivative and tangent-reconstruction variants) with header comments that rank them. The whiteout shader is the one to copy.
 - [Biplanar mapping](https://iquilezles.org/articles/biplanar/) (Inigo Quilez, 2020). Two fetches instead of three: take the two dominant axes, remap the weights to remove the seam near the diagonals, and compute derivatives before the axis choice to avoid mip lines. Albedo only; the page shows the code and the failure cases.
 - [Triplanar Mapping](https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/) (Jasper Flick (Catlike Coding), 2018). A step-by-step build: projections and mirroring fixes, blend offset and exponent, height-weighted blending, separate top maps, and the swizzle-plus-whiteout normal blend, with the meta-pass trap for lightmaps.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Standard Material 3D and ORM Material 3D (Triplanar Mapping)](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot Engine contributors, 2025). Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/triplanar-mapping
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

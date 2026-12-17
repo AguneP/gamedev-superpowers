@@ -4,6 +4,8 @@ Also called: console history, memory growth, console generations, Moore's law ga
 
 Each hardware generation changed what designers could build. Memory went from 128 bytes on the Atari VCS to 16 GB on the PlayStation 5. Tile backgrounds gave way to polygons, and then to open worlds streamed from disk. The demo stacks main memory or CPU clock on a log scale, where each step up multiplies it by the same amount.
 
+**Read first** [Architecture of Consoles](https://www.copetti.org/writings/consoles/) by Rodrigo Copetti. Detailed, sourced hardware write-ups for each console generation.
+
 ## When not to use it
 
 Don't use the old-hardware numbers as a budget for a modern project, and don't compare clock speeds across generations. Real limits come from profiling the target device. Don't spend time on memory savings until a snapshot shows memory is the problem.
@@ -36,10 +38,10 @@ Standalone headsets share mobile-class memory between both eyes' render targets,
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Architecture of Consoles](https://www.copetti.org/writings/consoles/) (Rodrigo Copetti, Choose a console; see CPU and memory sections). Detailed, sourced hardware write-ups for each console generation.
 - [PlayStation Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/playstation/) (Rodrigo Copetti, 2020, CPU; memory). The 33.87 MHz R3000A, 2 MB of main RAM and the move to hardware polygons.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 3 Fundamentals of Software Engineering for Games). Connects console CPU caches, SIMD, memory hierarchy and GPU evolution to modern engine design.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hardware-generations
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

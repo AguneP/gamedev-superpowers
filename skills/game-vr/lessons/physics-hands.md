@@ -4,6 +4,8 @@ Also called: physical hands, hand physics, hands clip through walls, hand collis
 
 Your real hand can go anywhere, but the virtual one should not pass through a table or a door. Physics hands are rigid bodies that chase the tracked controller with velocity or force every physics step, instead of being teleported onto it. When the path is clear they follow within a frame; when they hit a wall they stop at it and push objects instead of clipping through. The gap between the real and the virtual hand is the price, so games show a faint ghost hand at the controller and snap the physics hand back if the gap grows too large.
 
+**Read first** [Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality](https://doi.org/10.1109/VR.2018.8448284) by Markus Höll, Markus Oberweger, Clemens Arth, Vincent Lepetit. Driving virtual hands with physics so they collide and grasp believably while following tracking.
+
 ## When to use it
 
 Whenever hands touch the world: pushing doors, leaning on tables, swinging weapons that should stop on a shield. Not needed for UI pointers or games whose hands only grab and release.
@@ -43,17 +45,15 @@ Applies equally to Quest, PSVR2 and PC VR. Tracking runs faster than physics on 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Half-Life: Alyx**: Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life. [How height, audio cues, and trust sculpted VR locomotion in Half-Life: Alyx](https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-)
 - **Half-Life: Alyx**: The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming. [VR Design Unpacked: The Incredible Details of 'Half-Life: Alyx'](https://www.roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality](https://doi.org/10.1109/VR.2018.8448284) (Markus Höll, Markus Oberweger, Clemens Arth, Vincent Lepetit, 2018). Driving virtual hands with physics so they collide and grasp believably while following tracking.
 - [XR Grab Interactable: movement type Velocity Tracking](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html) (Unity, 2024). The velocity-tracking approach for held objects, so they collide with the world instead of clipping.
 - [Rigidbody.velocity and continuous collision detection](https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html) (Unity, 2024). Setting velocity in FixedUpdate and using continuous detection for fast-moving hands.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/physics-hands
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

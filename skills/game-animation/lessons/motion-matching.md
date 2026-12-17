@@ -4,6 +4,8 @@ Also called: Motion Matching in UE 5.4 / Pose Search, Pose Search, Pose Search S
 
 Instead of wiring clips into a graph of states and transitions, motion matching keeps long, messy motion-capture takes in a database and asks one question again and again: which frame, anywhere in the data, looks most like what this character is doing now and where the player wants it to go? Every database frame is described by a small feature vector in the character's own frame: foot positions and velocities, hip velocity, and the future path (where the root will be a third, two thirds and one second from now, and which way it faces). At runtime the game builds the same vector from the current pose and the stick input and finds the frame with the smallest weighted distance. If the winner is not the frame already playing, the pose jumps there with a short blend of about 0.1 to 0.3 seconds. Simon Clavet's talk on For Honor (GDC 2016) brought the idea to games. It trades authored logic for data: quality comes from how well the database covers turns, starts and stops (studios script mocap sessions with route plans called dance cards), the weights set responsiveness against smoothness, and the cost grows with database size until you speed up the search.
 
+**Read first** [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road) by Simon Clavet (Ubisoft Montreal). The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault.
+
 ## When to use it
 
 Use it for third-person locomotion with many starts, stops, turns and strafes, where a state machine would need hundreds of hand-made transitions, and when you have (or can capture) 5 to 10 minutes of structured mocap to start with. The more varied the data, the better it looks, and adding clips means adding data, not logic. Do not use it for a small move set, 2D or stylized characters, tight frame-data combat where each attack must run an exact timeline, or any game that cannot afford the memory of a raw pose database. Use a blend space plus stride warping for plain locomotion, a state machine for actions, and Learned Motion Matching only when the database outgrows memory. Motion matching also picks no gameplay events for you, so keep attacks, hitboxes and notifies in authored clips.
@@ -54,8 +56,6 @@ In full-body VR the head and hands come from the headset and controllers, so the
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road) (Simon Clavet (Ubisoft Montreal), 2016). The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault.
 - [Animation Bootcamp: Motion Matching: The Future of Games Animation...Today](https://www.gdcvault.com/play/1023478/Animation-Bootcamp-Motion-Matching-The) (Kristjan Zadziuk (Ubisoft Toronto), 2016). The animator's side: how a team plans a capture so the database covers a character's moves, and what changes in the animator's job. His team is credited with the dance-card idea.
 - [Learned motion matching](https://theorangeduck.com/page/learned-motion-matching) (Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa, 2020). Breaks motion matching into its steps (projector, stepper, decompressor) and replaces each with a small neural network, so memory stays flat as data grows. A clear step-by-step description of the plain algorithm too.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Motion Matching in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine) (Epic Games, 2026). A full reference for the Pose Search plugin: schema channels, database search modes, blend and search-throttle settings, and the advice to use as few channels and samples as possible.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/motion-matching
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

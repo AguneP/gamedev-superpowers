@@ -4,6 +4,8 @@ Also called: PSO, pipeline state object, PSO precaching, PSO cache, shader stutt
 
 Modern graphics APIs need a compiled pipeline state object (shaders plus blend, depth and vertex-layout state) before something can be drawn. If that combination was never compiled on this machine, the CPU compiles it on the spot, which can take from a few to hundreds of milliseconds and shows up as a hitch the first time an effect, material or enemy appears. The fix is to know which pipelines the game uses and compile them ahead of time: during loading, from a recorded cache shipped with the game, or by the platform. Consoles usually ship precompiled pipelines, so this matters most on PC, but the same first-use pattern applies to any lazy shader work.
 
+**Read first** [Setting up PSO Precaching & Bundled PSOs for Unreal Engine](https://tomlooman.com/unreal-engine-psocaching/) by Tom Looman. Step-by-step: why PSO hitches happen, enabling `r.PSOPrecaching`, validating with `stat PSOPrecache` and Insights, then recording (-logPSO) and shipping a bundled PSO cache, with automation tips. Updated through UE 5.8.
+
 ## When to use it
 
 Any PC or console game on DirectX 12, Vulkan or Metal, and Android: the first time a material, effect or vertex layout is drawn, it can stall for tens to hundreds of milliseconds. Consoles avoid most of it with offline compilation, PC does not.
@@ -44,13 +46,9 @@ A shader hitch in VR is a dropped frame that reprojection has to cover, and a lo
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Setting up PSO Precaching & Bundled PSOs for Unreal Engine](https://tomlooman.com/unreal-engine-psocaching/) (Tom Looman, 2023). Step-by-step: why PSO hitches happen, enabling `r.PSOPrecaching`, validating with `stat PSOPrecache` and Insights, then recording (-logPSO) and shipping a bundled PSO cache, with automation tips. Updated through UE 5.8.
 - [PSO Precaching for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine) (Epic Games, 2026). Epic's description of how precaching collects PSOs at load time from the components and materials in a level.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Managing Graphics Pipeline State in Direct3D 12](https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12) (Microsoft, 2026). The API-level definition of a pipeline state object and why switching to a new one is not free.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/shader-compilation-hitches
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

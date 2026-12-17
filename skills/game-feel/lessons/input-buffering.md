@@ -4,6 +4,8 @@ Also called: jump buffering, input queue, early press, buffered input, input len
 
 A player falling toward the ground presses jump just before they touch it. The game checks the button, sees a character in the air and ignores it. From the player's side, the button did not work. A buffer keeps the press for about a tenth of a second and tries again each frame. In the demo both characters get the same early press, and only the bottom one jumps when it lands.
 
+**Read first** [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) by Maddy Thorson. Jump buffering explained alongside coyote time, from a game where both were tuned frame by frame.
+
 ## When to use it
 
 Use it for jumps before landing, attacks pressed near the end of the previous swing, and turns in a maze game pressed before the corner. Fighting games use longer windows to let players chain moves. Skip it for actions that cannot be undone, such as spending a rare item.
@@ -42,16 +44,14 @@ Buttons buffer the same way. For gesture inputs (swing, throw, grab), buffer the
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Celeste**: Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs. [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) (Maddy Thorson, 2020). Jump buffering explained alongside coyote time, from a game where both were tuned frame by frame.
 - [SF Seminar, Hour 9: The Basics of Attacking — Attack Composition](https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en) (Capcom (Shadaloo C.R.I.), 2019). Fighting-game view of startup/active/recovery frames, the timeline that input buffers are designed around.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Input metrics and Response metrics chapters). Why perceived responsiveness depends on accepting input slightly outside the 'correct' moment.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/input-buffering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

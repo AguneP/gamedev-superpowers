@@ -4,6 +4,8 @@ Also called: game mashup, genre mashup, genre blending, remix ideas, brainstormi
 
 Original games rarely appear out of thin air; they come from colliding a familiar foundation with one unexpected twist. Players need enough recognizable grounding to grasp the controls in seconds, paired with one fresh mechanic that rewires every decision: deckbuilding + dungeon crawler (Slay the Spire), pinball + metroidvania (Yoku's Island Express), Sokoban + grammar rules (Baba Is You), or physics portals + first-person shooter (Portal). Structured remix tools — verb × space × twist matrices, SCAMPER prompts, and reverse assumptions — let human designers generate dozens of surprising hooks systematically instead of waiting for lightning to strike.
 
+**Read first** [Atypical Combinations and Scientific Impact](https://doi.org/10.1126/science.1240474) by Brian Uzzi, Satyam Mukherjee, Michael Stringer, Ben Jones. Empirical proof across 17.9M works that breakthroughs mix strong conventional grounding with one atypical pairing.
+
 ## When to use it
 
 Pre-production ideation, game jams, DLC or sequel mechanics, enemy/item design, or when a pitch feels either too derivative or too abstract to explain.
@@ -42,11 +44,11 @@ Strong VR remixes pair a classic physical verb (bowling, archery, climbing) with
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Atypical Combinations and Scientific Impact](https://doi.org/10.1126/science.1240474) (Brian Uzzi, Satyam Mukherjee, Michael Stringer, Ben Jones, 2013, Results: Conventionality and Novelty). Empirical proof across 17.9M works that breakthroughs mix strong conventional grounding with one atypical pairing.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 7, The Game Begins With an Idea). Structured ideation techniques for generating, remixing and filtering original game concepts.
 - [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapters 4–6, Mechanics & Mashups). Exercises for colliding familiar game genres and inverting core assumptions.
 - [A Theory of Fun for Game Design, 2nd ed.](https://www.theoryoffun.com/) (Raph Koster, 2013, Chapters 3–5, What Games Are & Pattern Learning). Explains why players need recognizable patterns before a novel twist feels rewarding rather than confusing.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/combinatorial-ideation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: obstruction, audio occlusion, muffled sound behind walls, low pass 
 
 A sound behind a wall should not be heard as if nothing were there. Occlusion is when the direct path and the reflections are both blocked (the sound is in another room): it gets quieter and loses its high frequencies. Obstruction is when only the direct path is blocked (a pillar between you and the source) but the room's reflections still reach you: the dry sound is muffled while the reverb stays. Games check this with raycasts from the listener to the source, often several rays to get partial values, and drive a volume and low-pass filter per voice. Bigger systems also propagate sound through portals such as doors, so a sound in the next room seems to come from the doorway.
 
+**Read first** [Wwise Spatial Audio: Acoustics (Rooms and Portals, diffraction, obstruction and occlusion)](https://www.audiokinetic.com/en/library/edge/?source=SDK&id=spatial_audio.html) by Audiokinetic. The standard middleware model: rooms and portals for propagation, diffraction around edges, and how obstruction and occlusion map to volume and low-pass.
+
 ## When to use it
 
 Any 3D game where sounds come from behind walls: shooters (footsteps through floors), stealth, horror and VR, where sound position is a big part of presence. Not needed for 2D or for sounds that are already non-diegetic.
@@ -44,14 +46,10 @@ Head tracking makes players lean around corners and expect sound to follow, so s
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
 - **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Wwise Spatial Audio: Acoustics (Rooms and Portals, diffraction, obstruction and occlusion)](https://www.audiokinetic.com/en/library/edge/?source=SDK&id=spatial_audio.html) (Audiokinetic, 2024). The standard middleware model: rooms and portals for propagation, diffraction around edges, and how obstruction and occlusion map to volume and low-pass.
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, 2024). Free, open-source raycast occlusion, transmission through materials, reflections and pathing, with Unity, Unreal, FMOD and Wwise plugins.
@@ -62,3 +60,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Chapters on Geometry Occlusion & Obstruction). Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/sound-occlusion
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

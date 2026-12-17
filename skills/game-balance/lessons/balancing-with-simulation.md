@@ -4,6 +4,8 @@ Also called: game balance, Monte Carlo, DPS, damage per second, TTK, time to kil
 
 Balance is cheaper to check in a model than in playtests. A spreadsheet can list every weapon with damage, rate and cost and compute damage per second, time to kill and value per cost, so outliers jump out. Cost curves put every item on one line of power versus cost and show what is above or below it. When interactions get complex (economies, card games, builds), simulation helps: write a small model of the rules and run thousands of games with simple bot strategies, then look at win rates, game length and resource flow. Research tools such as Machinations diagrams, restricted-play analysis (how much does a strategy win if limited to one option?) and automatic balancing with evolutionary search grew out of this idea. Models do not replace playtests: they find math problems so playtests can focus on feel.
 
+**Read first** [Game Balance](https://doi.org/10.1201/9781315156422) by Ian Schreiber, Brenda Romero. The standard textbook on game balance, with chapters on spreadsheets, cost curves, simulation and analytics.
+
 ## When to use it
 
 Any game with many tunable options: weapons, units, cards, classes, items, economies. Most valuable for competitive and strategy games and live games with frequent balance patches. Small linear games can get away with a spreadsheet alone.
@@ -44,8 +46,6 @@ Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking li
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). The standard textbook on game balance, with chapters on spreadsheets, cost curves, simulation and analytics.
 - [Level 8: Metrics and Statistics](https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/) (Ian Schreiber, 2010). Using data from play and statistics to check balance.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). How to build and use a cost curve in a spreadsheet.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapters 12–14, Probability, Spreadsheets & Monte Carlo Simulation). Shows how to combine spreadsheet models and automated match simulations with human playtesting.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/balancing-with-simulation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

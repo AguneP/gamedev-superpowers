@@ -4,6 +4,8 @@ Also called: dynamic resolution, DRS, resolution scale, screen percentage, r.Scr
 
 The GPU's cost grows with the number of pixels it shades, and pixels grow with the square of the resolution: rendering at 70 % of the width and height shades only 49 % of the pixels. Render scale is that factor. Dynamic resolution changes it every frame from the measured GPU time, dropping it when a heavy scene would miss the deadline and raising it again when there is headroom, so the frame rate holds and sharpness gives way instead. The controller needs hysteresis and smoothing, or the resolution pumps up and down every second, which players notice more than a steady lower resolution. The UI is drawn afterwards at native resolution so text stays sharp.
 
+**Read first** [Dynamic Resolution Rendering](https://www.gamedeveloper.com/business/sponsored-feature-dynamic-resolution-rendering) by Doug Binks (Intel). The classic write-up: render into part of a target with a viewport, pick the scale from GPU time, and keep UI and post-processing at full resolution.
+
 ## When to use it
 
 Whenever the GPU is the bottleneck and the content varies: open worlds, effects-heavy fights, and every VR title, where a missed frame costs more than a softer one. Not useful when the CPU is the bottleneck: fewer pixels do not help there.
@@ -44,14 +46,10 @@ VR adjusts the eye-buffer scale (Meta's Dynamic Resolution, PSVR2 resolution sca
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
 - **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Dynamic Resolution Rendering](https://www.gamedeveloper.com/business/sponsored-feature-dynamic-resolution-rendering) (Doug Binks (Intel), 2011). The classic write-up: render into part of a target with a viewport, pick the scale from GPU time, and keep UI and post-processing at full resolution.
 - [Dynamic Resolution in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine) (Epic Games, 2024). r.DynamicRes.* settings, the frame-time budget it targets, and how it combines with screen percentage and TSR.
@@ -61,3 +59,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Determine Optimal Scalability Settings for Players Hardware](https://tomlooman.com/unreal-engine-optimal-graphics-settings/) (Tom Looman, 2020). How Unreal's built-in hardware benchmark (`SynthBenchmark`, `scalability auto`, `UGameUserSettings::RunHardwareBenchmark`) scores CPU and GPU against a reference of 100 and picks scalability levels, including resolution quality, on first launch.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/render-scale
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

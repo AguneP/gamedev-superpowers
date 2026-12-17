@@ -4,6 +4,8 @@ Also called: bullet through paper, CCD, continuous collision detection, Continuo
 
 A bullet at 400 m/s covers almost 7 meters between two 60 Hz frames. A 20 cm wall fits easily inside that step, so the game checks before it, checks after it and never sees the contact. The dots in the demo are physics steps. The top lane only tests the dots. The bottom lane sweeps the line between them and finds the wall.
 
+**Read first** [Continuous Collision](https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf) by Erin Catto (Box2D). The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).
+
 ## When to use it
 
 Compare the distance per step with the thinnest thing the object can hit. If the distance is larger, you need a sweep. Bullets, thrown weapons, racing cars and falling characters often do. Use a ray for something tiny and a sphere or capsule for something with width.
@@ -42,13 +44,9 @@ Hand-held weapons reach 10+ m/s in a swing and move between frames by more than 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Celeste / TowerFall**: Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls. [Celeste & TowerFall Physics](https://maddymakesgames.com/articles/celeste_and_towerfall_physics)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Continuous Collision](https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf) (Erin Catto (Box2D), 2013). The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.5 Dynamic Intersection Tests (swept spheres, moving AABBs, interval halving)). The exact tests behind a sweep: what to compute when the object moves between frames.
@@ -56,3 +54,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Speculative Contacts — a continuous collision engine approach](https://www.wildbunny.co.uk/blog/2011/03/25/speculative-contacts-an-continuous-collision-engine-approach-part-1/) (Paul Firth, 2011). Clear explanation of speculative contacts, the cheap CCD most engines now offer, with its ghost-collision failure mode.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tunneling
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

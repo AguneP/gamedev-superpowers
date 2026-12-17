@@ -4,6 +4,8 @@ Also called: TAA, temporal anti-aliasing, TSR, temporal super resolution, FSR 2,
 
 A temporal effect reuses work from earlier frames. For each pixel in this frame you ask where that same surface point was last frame, read the old result from there, and blend a little of the new frame into it. That lookup is reprojection, and the per-pixel offset it needs is the motion vector. Because the history image already holds many frames, one extra sample per frame piles up into a lot of data. TAA uses this for anti-aliasing: the camera is nudged by a sub-pixel jitter each frame (a Halton (2,3) sequence of 8 to 16 offsets works well), so each frame samples a different spot inside the pixel and the blend converges on a supersampled image. TSR, FSR 2, DLSS, temporal denoisers, SSR and volumetric fog run the same loop with other inputs. The loop is only correct while the old data still describes the same surface, so the history is checked: clamp or clip it to the range of colors in the current 3x3 neighborhood, usually in YCoCg, and treat newly uncovered pixels (disocclusion) as having no history. A typical blend keeps 90 to 95 percent history. Nearly every temporal bug is one of two things: a pixel with a wrong motion vector, or a rejection step that is too loose (ghosts) or too tight (flicker).
 
+**Read first** [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) by Brian Karis (Epic Games). The talk that defined production TAA: jitter with Halton (2,3), a Blackman-Harris-like reconstruction filter, velocity dilation, YCoCg neighborhood clipping and the anti-flicker and translucency problems. The page links the slides (PPTX) and a comparison video.
+
 ## When to use it
 
 Build or tune this layer when you adopt TAA, a temporal upscaler (TSR, FSR 2, DLSS, XeSS, Unity STP), a temporal denoiser, or any effect that spreads its sampling over several frames, such as SSAO, SSR or volumetric fog. It pays off most in deferred renderers, where MSAA is expensive and the real problem is shading aliasing (specular, thin geometry, alpha test). Do not use it for pixel-art or 2D games with integer scaling: they have no sub-pixel detail to recover. Do not rely on it while most of the screen cannot give a correct motion vector (many alpha-blended effects, vertex-animated meshes, scrolling textures); fix that first, or use MSAA, SMAA or a spatial upscaler (see anti-aliasing and upscaling). In VR, forward MSAA is usually the safer default. If your engine already ships TAA or TSR, switch it on and fix your motion vectors instead of writing a resolver.
@@ -54,8 +56,6 @@ TAA needs a jitter and a history per eye, and head rotation causes constant diso
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) (Brian Karis (Epic Games), 2014). The talk that defined production TAA: jitter with Halton (2,3), a Blackman-Harris-like reconstruction filter, velocity dilation, YCoCg neighborhood clipping and the anti-flicker and translucency problems. The page links the slides (PPTX) and a comparison video.
 - [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.gdcvault.com/play/1022970/Temporal-Reprojection-Anti-Aliasing-in) (Lasse Jon Fuglsang Pedersen (Playdead), 2016). How a shipped game built its TAA step by step: jittered frustum, reprojection, history rejection, disocclusion and trailing artifacts. The Vault page has the abstract; the recording may need a membership.
 - [playdeadgames/temporal](https://github.com/playdeadgames/temporal) (Playdead (Lasse Jon Fuglsang Pedersen), 2016). The INSIDE TAA as readable Unity code. FrustumJitter.cs has the Halton (2,3) patterns, VelocityBuffer.cs and VelocityBuffer.shader build camera and per-object vectors (with previous positions for skinned meshes), and TemporalReprojection.shader has the 3x3 closest-depth dilation, YCoCg and clipping.
@@ -68,3 +68,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 5 Shading Basics (aliasing and antialiasing); Ch. 12 Image-Space Effects (reprojection)). Textbook treatment of temporal antialiasing and reprojection, including why history is rejected and how motion vectors are built.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/temporal-reprojection
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

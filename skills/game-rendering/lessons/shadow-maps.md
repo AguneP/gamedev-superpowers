@@ -4,13 +4,15 @@ Also called: shadow acne, peter panning, cascaded shadow maps, CSM, PCF, PCSS, V
 
 A shadow map renders the scene's depth from the light's point of view. When a pixel is shaded, it is projected into that map: if something closer to the light was stored there, the pixel is in shadow. The map has a finite resolution and depth precision, so a surface can shadow itself in stripes, called shadow acne. A depth bias fixes acne but too much of it detaches shadows from their casters, called peter-panning. Slope-scaled bias and normal offset grow the bias only where the surface is steep to the light, and cascades give the area near the camera more of the map's resolution.
 
+**Read first** [Casting Curved Shadows on Curved Surfaces](https://doi.org/10.1145/965139.807402) by Lance Williams. The original shadow-map paper: render depth from the light and compare.
+
 ## When to use it
 
 For every real-time light that casts shadows. Bake static shadows into lightmaps where possible, and limit the number of shadow-casting lights, since each one renders the scene again.
 
 ## When not to use it
 
-Do not make every light cast shadows: each shadow-casting light renders the scene again. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.
+Do not make every light cast shadows: a point light can render six faces every update. Count shadow views and compare draw calls from the same camera before and after limiting dynamic casters. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.
 
 ## Reference design
 
@@ -59,13 +61,9 @@ Shadow passes render once for both eyes (they depend on the light, not the eye),
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Casting Curved Shadows on Curved Surfaces](https://doi.org/10.1145/965139.807402) (Lance Williams, 1978). The original shadow-map paper: render depth from the light and compare.
 - [Common Techniques to Improve Shadow Depth Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps) (Microsoft, 2020). Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams.
@@ -80,3 +78,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Real-Time Shadows](https://www.routledge.com/Real-Time-Shadows/Eisemann-Schwarz-Assarsson-Wimmer/p/book/9781568814384) (Elmar Eisemann, Michael Schwarz, Ulf Assarsson, Michael Wimmer, 2011, Ch. Shadow Map Aliasing; Ch. Shadow Map Sampling; Ch. Filtered Hard Shadows). Why shadow maps alias, how to place samples (cascades, warping) and how to filter edges.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/shadow-maps
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

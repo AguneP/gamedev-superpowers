@@ -1,6 +1,6 @@
 ---
 name: game-builds
-description: "Read when the user wants to build something ambitious from scratch or learn a game technology by building it: a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or 3D on hardware that should not run it. Gives an ordered plan with checks and the best sources."
+description: "Read before teaching or building a game technology from scratch, such as a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or a software 3D engine. For adding features to a retro game, use game-retro."
 ---
 
 # Build it
@@ -8,6 +8,10 @@ description: "Read when the user wants to build something ambitious from scratch
 Projects that teach by building, in learning order. Each guide is a sequence of steps; every step says what to build, how to check it works, which lessons cover it and which sources teach it best.
 
 Use a guide as a map, not a script. Match the step to where the project is now, build the smallest version that passes the step's check, then move on. When the user is learning, explain the idea behind each step in a sentence before writing the code, and let them try the next step themselves if they want to.
+
+In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+
+Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
 
 | Guide | Level | What it is |
 | --- | --- | --- |

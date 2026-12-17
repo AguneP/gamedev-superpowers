@@ -4,6 +4,8 @@ Also called: GAS, gameplay effects, gameplay tags, attribute sets, cooldown syst
 
 An ability system is a shared framework for actions characters can perform (attack, dash, cast) and for effects that change stats over time (buffs, damage over time, cooldowns). Instead of writing each ability as custom code inside the character, abilities and effects become data-driven objects with common rules for costs, cooldowns, blocking tags and replication. Tags describe state ('Stunned', 'Sprinting') so abilities can check and block each other without knowing about each other. The payoff is consistency and designer control; the cost is a learning curve and boilerplate, so small games often build a simpler 'action system' with the same ideas.
 
+**Read first** [Gameplay Ability System for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine) by Epic Games. Official overview of GAS: abilities, attributes, gameplay effects, tags and the Ability System Component.
+
 ## When to use it
 
 Action games and RPGs with many abilities, buffs and status effects, especially with multiplayer or many designers adding content. A platformer with three moves does not need a framework.
@@ -44,8 +46,6 @@ VR abilities are often triggered by physical gestures rather than buttons, so ke
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Gameplay Ability System for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine) (Epic Games, 2026). Official overview of GAS: abilities, attributes, gameplay effects, tags and the Ability System Component.
 - [GASDocumentation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2026). The community's detailed reference for GAS, including prediction, effect stacking and common pitfalls, with a multiplayer sample.
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). The engine-neutral pattern under data-driven abilities: define kinds of things as data instead of as classes.
@@ -53,3 +53,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Why you should be using GameplayTags in Unreal Engine](https://tomlooman.com/unreal-engine-gameplaytags-data-driven-design/) (Tom Looman, 2021). Hierarchical tags as the shared state language between abilities, items and AI: starting abilities by tag, tag events, and replacing casts.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gameplay-ability-system
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

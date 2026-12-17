@@ -4,6 +4,8 @@ Also called: Live Coding, hot reloading, domain reload, Enter Play Mode Settings
 
 Each time you restart the game to test a change you pay for the build, the launch, the menus and the walk back to the place you were testing. Hot reload removes that loop: the running game picks up the new version of a script, shader, texture or data file and keeps going. It comes in four levels, from easy to hard. Data and assets: watch the file and read it again. Shaders: recompile and swap the pipeline. Scripts: reload the script and keep the objects. Native code: build the game logic as a library that the program reloads, or patch machine code in place. Casey Muratori's Handmade Hero shows the library version in a few hundred lines: a small platform layer owns all game memory and calls into a game library, and when the library file changes it is unloaded and loaded again with the same memory. Bret Victor gives the reason to care: creators need an immediate connection to what they make, and a tweak that shows up in a second gets tried far more often than one that takes a minute. The price is state. Whatever is reloaded must be able to survive being replaced, so keep data apart from code, keep it in memory the loader owns, and be ready to reset what cannot be saved.
 
+**Read first** [Loading Game Code Dynamically (Handmade Hero, Day 21)](https://guide.handmadehero.org/code/day021/) by Casey Muratori. The clearest walk-through of DLL reload: split platform and game code, get functions out of the library, and reload when its file changes. The guide lists each step with timestamps.
+
 ## When to use it
 
 Use data and shader reload from the first week; it costs a day and pays back every day. Add code reload when compile, launch and getting back to the test spot takes more than roughly 10 seconds, and the engine does not already offer it (Unreal has Live Coding, Unity and Godot reload scripts). Skip native-code reload on a small project that rebuilds and relaunches in a few seconds, and never ship file watching in a release build; use a recorded input loop or a saved test scene when the slow part is reaching the situation, not the build.
@@ -54,8 +56,6 @@ Putting a headset on for each test is the slowest loop there is. Keep a desktop 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Loading Game Code Dynamically (Handmade Hero, Day 21)](https://guide.handmadehero.org/code/day021/) (Casey Muratori, 2014). The clearest walk-through of DLL reload: split platform and game code, get functions out of the library, and reload when its file changes. The guide lists each step with timestamps.
 - [Looped Live Code Editing (Handmade Hero, Day 23)](https://guide.handmadehero.org/code/day023/) (Casey Muratori, 2014). Adds the companion trick: press a key to record input and state, loop it, and edit the code while the same few seconds replay, so every change is tested on the same moment.
 - [Inventing on Principle](https://worrydream.com/#!/InventingOnPrinciple) (Bret Victor, 2012). The argument for why immediate feedback changes what you can make, with live-editing demos of a game level and of code. Watch the first twenty minutes.
@@ -66,3 +66,5 @@ Name the source you followed in your reply, so the user can read it.
 - [The Implementation of Rewind in Braid](https://gdcvault.com/play/1012210/Fallout-New-Vegas-Building-a) (Jonathan Blow, 2010). A related problem: restoring the exact game state at any earlier time. It shows what it takes for state to be small, separate and reproducible, which is also what makes reload and replay safe.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hot-reload
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: mip maps, mip mapping, mip levels, mip bias, texture streaming, shi
 
 A floor tile far away may cover one pixel of the screen while its texture has thousands. The GPU reads a few of them and ignores the rest, and as the camera moves it reads different ones, so the floor sparkles. Mipmaps are ready-made smaller copies: half size, quarter size, and so on down to one pixel. The GPU picks the copy that matches. The full set of smaller copies costs only a third more memory.
 
+**Read first** [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) by Lance Williams. The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
+
 ## When to use it
 
 Use them for nearly everything in a 3D scene. Turn them off for interface art, pixel art and lookup tables. Besides looking better, they are faster, because the GPU reads small textures that fit its cache.
@@ -42,8 +44,6 @@ Aliasing and shimmer are far more noticeable in a headset because the head never
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) (Lance Williams, 1983). The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.2 Minification (mipmapping, anisotropic filtering)). How the GPU picks a mip level from screen-space derivatives and what anisotropic filtering adds.
 - [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/) (Ignacio Castaño, 2010). Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip.
@@ -52,3 +52,5 @@ Name the source you followed in your reply, so the user can read it.
 - [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 28 Mipmap-Level Measurement). A way to measure which mip levels are actually sampled, so you can size textures to what is seen.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/mipmaps
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

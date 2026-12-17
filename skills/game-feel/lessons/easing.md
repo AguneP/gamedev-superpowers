@@ -4,6 +4,8 @@ Also called: tweening, tween, easing functions, ease in ease out, easeOutCubic, 
 
 Slide a menu in at constant speed and it looks mechanical, because real things take time to start and stop. An easing curve changes how far along the move is at each moment, without changing how long it lasts. Every row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow.
 
+**Read first** [Motion, Tweening, and Easing (Ch. 7 of Programming Macromedia Flash MX)](http://robertpenner.com/easing/penner_chapter7_tweening.pdf) by Robert Penner. The original definitions of the easing equations every tween library still copies.
+
 ## When to use it
 
 Use it when you know where the move starts, where it ends and how long it takes: menus, doors, pickups, camera cuts, score counters. When the target keeps moving, use a spring or a damped follow instead, because a curve needs a fixed end point.
@@ -42,8 +44,6 @@ Ease UI panels and objects freely, but never ease or tween the player's camera p
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Motion, Tweening, and Easing (Ch. 7 of Programming Macromedia Flash MX)](http://robertpenner.com/easing/penner_chapter7_tweening.pdf) (Robert Penner, 2002). The original definitions of the easing equations every tween library still copies.
 - [Easing Functions Cheat Sheet](https://easings.net/) (Andrey Sitnik, Ivan Solovev, 2024). Visual reference of each curve with formulas; useful to agree on a curve name with designers.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Principle 6: Slow In and Slow Out). Why eased motion reads as natural: the animation principle easing implements.
@@ -51,3 +51,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Animating in C++: Curves and Easing Functions](https://tomlooman.com/unreal-engine-animation-cpp-curves-and-easing-functions/) (Tom Looman, 2025). Builds a small animation subsystem driven by curve assets or by math easing functions (FMath::InterpEaseInOut, EEasingFunc), and covers FRuntimeFloatCurve for curves edited inline.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/easing
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: lockstep, input replay, replays, RTS netcode, deterministic simulat
 
 In deterministic lockstep, every machine runs the same simulation from the same start state and feeds it the same inputs in the same order, so they all compute the same result. Only inputs travel over the network, which makes bandwidth tiny and independent of the number of units, and a replay is just the input log. DOOM (1993) ran its game at a fixed 35 tics per second, swapped one small ticcmd per player per tic, used a fixed random-number table, and replayed demos by feeding recorded ticcmds back in. Age of Empires used the same idea to sync hundreds of units over 28.8k modems, scheduling each command for two communication turns in the future to hide latency (Bettner, 2001). The price: the simulation must be bit-exact on every machine (fixed timestep, seeded RNG, stable iteration order, careful or no floating point), the game waits for the slowest player, and any difference grows into a desync. Games detect desyncs by exchanging a checksum of game state; DOOM compared a value per player each tic and stopped with 'consistency failure'. Rollback netcode such as GGPO keeps the deterministic simulation but predicts remote inputs and re-simulates when the real ones arrive.
 
+**Read first** [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond) by Paul Bettner. How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.
+
 ## When to use it
 
 RTS and other games with many units and few players, fighting games (with rollback), physics puzzles and anything needing compact replays or spectating. Not a good fit for games with many players and join-in-progress, untrusted clients that must not see hidden state, or engines whose physics you cannot make deterministic.
@@ -44,8 +46,6 @@ Lockstep's input delay is felt more in VR, but head and hand tracking should nev
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond) (Paul Bettner, 2001). How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.
 - [DOOM source: d_net.c — lockstep netplay](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c) (id Software, 1997). Peers swap only ticcmds kept in a BACKUPTICS ring buffer; no game tic runs until every player's input for it has arrived.
 - [DOOM source: g_game.c — demos and consistency check](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c) (id Software, 1997). Demos record each tic's ticcmd; in netgames each command carries a consistancy value (player x position or the random index) and a mismatch stops the game with 'consistency failure'.
@@ -55,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (GroundStorm Studios, 2019). Rollback on top of a deterministic simulation: predict remote inputs, run ahead, and re-simulate when the real inputs arrive.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/deterministic-lockstep
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: texture_filter, point sampling, blurry pixel art, bilinear filterin
 
 Draw a 16 pixel robot at 80 pixels and the GPU has to invent the rest. Nearest filtering repeats the closest pixel and keeps hard squares. Linear filtering mixes the four closest and gives a soft picture. Pixel art wants the first and photos want the second. Trouble starts at sizes such as 5.5 times, where nearest makes some squares 5 wide and others 6, and they crawl as the robot moves. The demo starts at 5.5. Look at the eyes, then try 5.
 
+**Read first** [Fundamentals of Texture Mapping and Image Warping](https://www.cs.cmu.edu/~ph/texfund/texfund.pdf) by Paul S. Heckbert. Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate.
+
 ## When to use it
 
 Check it on every import, because most engines default to linear and turn pixel art into a blur. Use nearest also for textures that store data, such as IDs or lookup tables, where a mix of two values means nothing.
@@ -42,13 +44,9 @@ Floors and walls are seen at grazing angles all the time in VR; use anisotropic 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Half-Life 2 (2004)**: Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing. [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Fundamentals of Texture Mapping and Image Warping](https://www.cs.cmu.edu/~ph/texfund/texfund.pdf) (Paul S. Heckbert, 1989). Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate.
 - [Survey of Texture Mapping](https://doi.org/10.1109/MCG.1986.276672) (Paul S. Heckbert, 1986). Short overview of the mapping and filtering choices.
@@ -57,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/texture-filtering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

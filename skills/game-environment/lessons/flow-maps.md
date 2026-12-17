@@ -4,6 +4,8 @@ Also called: flowmap, flow map, advected textures, texture distortion, UV distor
 
 A flow map is a texture whose pixels store a 2D direction instead of a color. The shader reads the direction at each point of a river, lava pool or storm cloud and slides the detail texture along it, so water goes around rocks instead of sliding one way across the whole surface. Sliding forever stretches the texture into streaks, so you slide for a short stretch only (Valve found the distortion looks right for about the first third of the texture), then snap back to the start. The snap would show, so you sample twice with the second copy half a cycle behind, and fade between the two with a triangle wave. Each copy is invisible at its own reset. Two problems remain. The whole surface pulses in step, which a per-pixel noise offset on the time fixes. And the same pattern keeps passing the same point, which a different UV jump on every cycle fixes. Valve's version added 2 texture fetches and 21 instructions over scrolling two normal maps. It shipped in Left 4 Dead 2 and Portal 2, and in playtests of the swamp levels players took 17 percent fewer wrong turns. The map itself is low resolution (about 4 texels per meter there) and is authored with tools, not by hand.
 
+**Read first** [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf) by Alex Vlachos (Valve). The original two-layer flow shader: distort only the first third of UV space, blend two half-phase layers, fix pulsing with noise and repetition with offsets, scale the normal by flow speed, and flow color maps with a different range. Costs, authoring in Houdini and the 17 percent playtest result are in the slides.
+
 ## When to use it
 
 Use it where the direction of motion matters and varies: rivers around rocks, streams, waterfalls pools, lava, mud, oil, drifting cloud layers (HDRP's Cloud Layer takes a flowmap), energy fields. Valve also used it as a gameplay hint, because players follow the current. Do not use it for open sea, where the surface needs real wave geometry (see ocean waves), or for a uniform current, where plain scrolling is enough. A flow map is baked, so it does not react to a boat or a player: for wakes use a dynamic simulation or a render-to-texture of disturbance. If objects float on the water, sample the same data in gameplay code, as Unity's current maps and Unreal's river velocity do, or the surface and the boat disagree.
@@ -54,8 +56,6 @@ Flow-map distortion works in the pixel shader and is the same for both eyes, so 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf) (Alex Vlachos (Valve), 2010). The original two-layer flow shader: distort only the first third of UV space, blend two half-phase layers, fix pulsing with noise and repetition with offsets, scale the normal by flow speed, and flow color maps with a different range. Costs, authoring in Houdini and the 17 percent playtest result are in the slides.
 - [Texture Distortion (Flow, part 2)](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/) (Jasper Flick (Catlike Coding), 2018). A complete Unity implementation step by step: the flow map in RG, the sawtooth and triangle weight, two phases, noise in the alpha channel, UV jump, tiling, flow strength and flow offset, then derivative maps for bumps.
 - [Water Technology of Uncharted](https://gdcvault.com/play/1015517/Water-Technology-of) (Carlos Gonzalez-Ochoa (Naughty Dog), 2012). How a console series used flow maps in production: the water shader (normal mapping, refraction, reflection, flow), flow-based displacement of the surface, the mesh LOD system, and the ocean built for Uncharted 3. The GDC Vault page has the abstract; third-party copies of the slides are on SlideShare.
@@ -65,3 +65,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Godot shading language](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) (Godot Engine contributors, 2025). Uniform hints you need for a flow shader: a sampler2D without source_color stays linear data, hint_normal for the ripple texture, repeat_enable and filter modes, and TIME.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/flow-maps
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

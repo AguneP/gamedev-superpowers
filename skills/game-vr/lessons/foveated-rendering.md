@@ -4,6 +4,8 @@ Also called: FFR, fixed foveated rendering, eye-tracked foveation, ETFR, dynamic
 
 The eye sees sharply only in a few degrees around the point it looks at, and the lenses blur the edges of a headset's view anyway. Foveated rendering shades the center at full rate and the periphery at a lower one, so the GPU spends its time where it shows. Fixed foveation assumes you look straight ahead and is available on almost every standalone headset. Eye-tracked foveation (PSVR2, Quest Pro, Apple Vision Pro, Varjo) moves the sharp region with the gaze and can lower the periphery much further. Done too aggressively, the edges shimmer and look blocky when you glance sideways.
 
+**Read first** [Foveated 3D Graphics](https://doi.org/10.1145/2366145.2366183) by Brian Guenter, Mark Finch, Steven Drucker, Desney Tan, John Snyder. The first rendering system that lowered resolution outside the gaze point and measured how far users let it go.
+
 ## When to use it
 
 On every standalone headset (fixed foveation is cheap and nearly free in quality) and on eye-tracked headsets for large GPU savings. Less useful when the bottleneck is the CPU or the vertex stage: foveation only reduces pixel shading.
@@ -42,13 +44,9 @@ Quest: fixed foveation everywhere, eye-tracked on Quest Pro. PSVR2: eye-tracked 
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Foveated 3D Graphics](https://doi.org/10.1145/2366145.2366183) (Brian Guenter, Mark Finch, Steven Drucker, Desney Tan, John Snyder, 2012). The first rendering system that lowered resolution outside the gaze point and measured how far users let it go.
 - [Towards Foveated Rendering for Gaze-Tracked Virtual Reality](https://doi.org/10.1145/2980179.2980246) (Anjul Patney et al. (NVIDIA), 2016). Why naive foveation shimmers, and contrast-preserving filtering that hides the lower peripheral rate.
@@ -57,3 +55,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Variable Rate Shading: a scalpel in a world of sledgehammers](https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/) (Jacques van Rhyn (Microsoft), 2019). The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/foveated-rendering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

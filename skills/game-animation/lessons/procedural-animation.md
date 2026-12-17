@@ -4,6 +4,8 @@ Also called: procedural walk, procedural locomotion, procedural legs, foot IK, f
 
 Not every motion has to be drawn. A procedural leg has no clip: it holds a foot target on the ground, and when the body drifts far enough from it the foot lifts, arcs to a new target ahead and plants again. Rain World animates its whole cast this way, and Overgrowth mixes a few keyframes with procedural rules. The same thinking fixes keyframed characters on uneven ground. Cast a ray down at each foot, put the foot on the hit point (plus its ankle height, turned to the surface normal), solve the leg with two-bone IK, and lower the pelvis by the larger of the two foot offsets so neither leg over-stretches. Smooth the pelvis, and fade the IK weight with the foot's contact in the clip. Look-at and aim follow one pattern: compute a desired rotation, clamp it to limits, ease toward it. Springs give overlap, the lag and overshoot of tails, ears and heads: a critically damped spring follows its goal, and you set it by half-life (time to cover half the distance) instead of by stiffness and damping numbers. Full-body IK solves hips, spine, arms and legs together from a few effectors. Use code where the world or the player decides the pose, and keep keyframes where performance and appeal matter.
 
+**Read first** [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach) by David Rosen (Wolfire Games). How a small studio gets fluid, interactive animation from a handful of keyframes and simple procedural rules, with examples from Overgrowth, Receiver and Black Shades. Free on GDC Vault.
+
 ## When to use it
 
 Use procedural animation where the world, the player or a physics event decides the pose: legs on rough terrain, creatures with unusual bodies, hands that grab a ledge or a weapon grip, heads and guns that aim, and tails, ears and cloth bones that follow through. Add foot IK to any character that walks on stairs, slopes or props. Keep keyframes for acting: attacks, emotes and cutscenes need timing and appeal that code does not give you. Skip foot IK on flat ground, in top-down or side views where feet are tiny, and on characters far from the camera. Fully procedural locomotion is hard to make attractive, so it fits stylized or strange bodies; for ordinary humans, start from clips and let code correct them. If foot planting on a slope is the only issue, a slope or stride warp may be enough.
@@ -54,8 +56,6 @@ Full-body avatars are a full-body IK problem: head and hands are tracked effecto
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach) (David Rosen (Wolfire Games), 2014). How a small studio gets fluid, interactive animation from a handful of keyframes and simple procedural rules, with examples from Overgrowth, Receiver and Black Shades. Free on GDC Vault.
 - [The Rain World Animation Process](https://www.youtube.com/watch?v=sVntwsrjNe4) (Joar Jakobsson, James Therrien, 2017). A whole bestiary animated by code: creatures built from points and segments, with legs that reach for terrain. A good look at what procedural animation costs the animator and what it buys.
 - [Fitting the World: A Biomechanical Approach to Foot IK](https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical) (Clifford Roche, Carlos Torres-Cros (Ubisoft), 2016). Why reactive foot IK looks sluggish or snappy on Assassin's Creed terrain, and how a predictive, biomechanically modelled solution keeps more of the original animation. Free on GDC Vault.
@@ -67,3 +67,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Inverse Kinematics Returns to Godot 4.6](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/) (Silc Renew, 2025). The new IKModifier3D family (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D) explained by its author, including what 'deterministic' means for IK.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/procedural-animation
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -4,6 +4,8 @@ Also called: SH lighting, spherical harmonics lighting, irradiance map, irradian
 
 Image-based lighting (IBL) treats a picture of the surroundings, usually an HDR cubemap, as a light that wraps around the object. Every texel is a tiny distant light. Summing thousands of texels per pixel is far too slow, so the picture is processed once into two small things. For diffuse light, the whole image collapses into nine spherical harmonic (SH) coefficients per color channel. Ramamoorthi and Hanrahan (2001) showed that a diffuse surface blurs the lighting so much that order-2 SH gives about 1 percent average error, and the irradiance for a normal n becomes a quadratic polynomial in n. For specular light, Karis's split-sum approximation (2013) breaks the integral into two precomputed parts: a prefiltered cubemap whose mip levels get blurrier for rougher surfaces, and a small 2D lookup table that returns a scale and a bias for F0, indexed by roughness and N dot V. At runtime that is two texture fetches and a multiply. The source can be a photographed HDRI, a baked probe or a live sky. What decides whether it looks right is control: the sun must not be counted twice, indoor spaces need local probes instead of the sky, and specular occlusion must stop surfaces from reflecting a sky they cannot see.
 
+**Read first** [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) by Brian Karis (Epic Games). The split-sum approximation in full: the prefiltered cubemap built with GGX importance sampling (n = v = r, cosine weighted), the environment BRDF table in R16G16 and the shader that multiplies the two. Also states which assumption causes the larger error: the lost long reflections at grazing angles.
+
 ## When to use it
 
 Use it for any physically based 3D game: it is the cheapest way to make metals, glass and glossy paint look like they belong in the scene, and it lights characters and props from the sky. Use a distant probe (one sky cubemap plus SH) outdoors and baked local reflection probes indoors, because a sky probe is infinitely far away and shows the sky inside a closet. Do not build the full pipeline for a flat-shaded, toon or pixel-art look or for a 2D game: a two-color hemisphere ambient (sky color on top, ground color below) is enough. If the engine already ships Sky Light, Environment or Reflection Probes, configure those; write your own prefilter only for a custom renderer, a web viewer or a target the engine does not cover. Do not use IBL as the only light for a big interior: add global illumination (lightmaps, probe volumes or Lumen) and specular occlusion.
@@ -24,11 +26,18 @@ Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap
 
 ## Symptoms
 
+- indoor lighting looks flat and dull even with several lights
 - metal looks black or flat gray
 - interiors glow with outdoor sky light
 - bright sparkles in rough reflections when the sky has a sun
 - the character looks pasted on and does not match the environment
 - the sun makes everything too bright because it is counted twice
+
+## Lighting a room
+
+For a flat interior, check the color pipeline before raising light intensities. Mark color maps as sRGB, keep normal and roughness data linear, connect the normal maps and set a fixed exposure and tone curve. Turn off the direct lights. A uniform fill hides the room shape and leaves metals with nothing to reflect. In three.js, prefilter a small lit proxy of the room once with PMREMGenerator.fromScene, assign the result's texture to scene.environment at low intensity and reduce the old ambient fill. Keep the render target until the environment is replaced, then dispose of it. Compare the same view with and without the probe.
+
+Count the actual shadow casters. Each shadowed point light can require six views per update. Keep shadows on the important lights, bake static contributions and compare draw calls from the same camera. Halving map width and height quarters the texels but leaves the draw count alone.
 
 ## Mistakes to avoid
 
@@ -55,9 +64,8 @@ Prefiltered cubemaps do not depend on the viewer, so they cost the same in both 
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) (Brian Karis (Epic Games), 2013). The split-sum approximation in full: the prefiltered cubemap built with GGX importance sampling (n = v = r, cosine weighted), the environment BRDF table in R16G16 and the shader that multiplies the two. Also states which assumption causes the larger error: the lost long reflections at grazing angles.
+- [PMREMGenerator](https://threejs.org/docs/pages/PMREMGenerator.html) (three.js). How to prefilter a scene or HDR texture into reflections for a range of roughness values.
 - [An Efficient Representation for Irradiance Environment Maps](https://graphics.stanford.edu/papers/envmap/) (Ravi Ramamoorthi, Pat Hanrahan, 2001). Why nine SH coefficients are enough for diffuse light (about 1 percent average error, 9 percent worst case) and the closed form with the constants c1 to c5 that fits in a few lines of shader code.
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). A readable, complete IBL chapter: SH irradiance, the DFG table, the four IBL types, specular occlusion and horizon occlusion with shader code, and the units an HDRI needs to be mixed with real lights.
 - [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) (Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014). Section 4.9 covers distant and local probes, capturing probes in luminance units, why strong sources must be removed from an HDRI, and section 4.10.2 explains specular light leaking and the empirical specular occlusion.
@@ -69,3 +77,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Lighting window reference](https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window) (Unity Technologies, 2025). The Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient, Color), Environment Reflections Source and their intensity multipliers.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/image-based-lighting
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

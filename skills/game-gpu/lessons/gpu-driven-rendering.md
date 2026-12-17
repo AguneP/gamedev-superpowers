@@ -4,6 +4,8 @@ Also called: Nanite, indirect draw, multi-draw indirect, ExecuteIndirect, GPU Re
 
 In a normal renderer the CPU decides what to draw. It culls objects, sorts them and sends one draw call each. In a GPU-driven renderer the CPU uploads the scene once and the GPU decides. A compute shader tests every object against the camera and writes the survivors into a buffer. An indirect draw (DrawIndirect, ExecuteIndirect, multi-draw indirect) then reads its arguments from that buffer instead of from the CPU. The CPU cost no longer depends on how many objects are visible. The next step is to cut meshes into clusters of 64 to 128 triangles (meshlets) and cull those too. Occlusion culling uses a Hi-Z pyramid: the depth image shrunk level by level, keeping the farthest surface in each block. Two-phase culling draws what was visible last frame, builds the pyramid from that, then tests everything else against it. Nanite takes the idea to the end: clusters, a hierarchy of detail levels and a software rasterizer for tiny triangles. Ubisoft's 2015 talk reports 1 to 2 orders of magnitude fewer draw calls but only a modest GPU saving, so the main win is the CPU. For a few thousand objects, instancing and CPU culling are enough.
 
+**Read first** [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) by Ulrich Haar, Sebastian Aaltonen (Ubisoft). The talk that named the approach: 64-triangle clusters, object then cluster culling in compute, two-phase Hi-Z occlusion. Read the results slides for honest numbers: 20 to 40% of triangles culled, 1 to 2 orders of magnitude fewer draw calls, and a 250,000-object stress test at 2.3 ms GPU and 0.2 ms CPU on Xbox One.
+
 ## When to use it
 
 Use it when the scene has tens of thousands of instances or very dense meshes, when CPU draw submission or CPU culling is the limit, and when the target has compute shaders and indirect draws (D3D12, Vulkan, Metal, current consoles, desktop WebGPU). Skip it for a few hundred to a few thousand objects, for frames that are GPU-bound on shading or overdraw, and for weak targets such as OpenGL ES 3.0, WebGL2 and old phones. There, use instancing, batching and CPU culling. Inside Unity or Unreal, switch on the engine's version (GPU Resident Drawer, Nanite) before writing your own.
@@ -55,8 +57,6 @@ Cull once for both eyes with a frustum (and Hi-Z) that covers both, then draw ea
 
 ## Sources
 
-Name the source you followed in your reply, so the user can read it.
-
 - [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) (Ulrich Haar, Sebastian Aaltonen (Ubisoft), 2015). The talk that named the approach: 64-triangle clusters, object then cluster culling in compute, two-phase Hi-Z occlusion. Read the results slides for honest numbers: 20 to 40% of triangles culled, 1 to 2 orders of magnitude fewer draw calls, and a 250,000-object stress test at 2.3 ms GPU and 0.2 ms CPU on Xbox One.
 - [A Deep Dive into Nanite Virtualized Geometry](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf) (Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games), 2021). What GPU-driven becomes at the far end: clusters of 128 triangles in a hierarchy of detail levels, two-pass HZB occlusion, a visibility buffer, and a software rasterizer for tiny triangles because hardware setup handles about 4 triangles per clock.
 - [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf) (Jean Geffroy, Axel Gneiting, Yixin Wang (id Software), 2020). A shipped, modest version: a compute prepass culls triangles (backface, frustum, tiny, occlusion), then merges survivors into one indirect index buffer per pipeline state. About 70% of submitted triangles are removed and dense scenes save up to 5 ms. It works because the game keeps few shader variants and is fully bindless.
@@ -69,3 +69,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine) (Epic Games, 2026). What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gpu-driven-rendering
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

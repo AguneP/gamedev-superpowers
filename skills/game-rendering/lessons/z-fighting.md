@@ -4,6 +4,8 @@ Also called: depth fighting, z fighting, flickering surfaces, coplanar, reversed
 
 Put a road marking exactly on the road and it breaks into crawling stripes as the camera moves. The depth buffer stores how far away each pixel is, but only to limited precision. When two surfaces round to the same value, tiny errors pick the winner, and the pick changes every frame. Precision also gets worse with distance: with a 24-bit buffer and the near plane at 0.1 m, surfaces 500 m away need about 15 cm between them. Move the near plane to 0.01 m and they need 1.5 m.
 
+**Read first** [Depth Precision Visualized](https://developer.nvidia.com/content/depth-precision-visualized) by Nathan Reed (NVIDIA). Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes.
+
 ## When to use it
 
 Check for it whenever two surfaces nearly touch: decals, posters, road paint, water meeting a floor, overlapping modular pieces. If the flicker only shows far from the camera, look at the near plane first. If it shows up close, the surfaces really are in the same place.
@@ -43,13 +45,9 @@ Each eye can flicker differently, so z-fighting reads as shimmer and eye strain,
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Portal (2007)**: Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost. [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Depth Precision Visualized](https://developer.nvidia.com/content/depth-precision-visualized) (Nathan Reed (NVIDIA), 2015). Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes.
 - [Tightening the Precision of Perspective Rendering](https://doi.org/10.1080/2151237X.2012.649987) (Paul Upchurch, Mathieu Desbrun, 2012). The formal analysis behind reversed-Z and infinite far planes; shows which matrix forms lose bits.
@@ -59,3 +57,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §6.3 Projection Matrices). Infinite and reversed projection matrices and their effect on depth precision.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/z-fighting
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

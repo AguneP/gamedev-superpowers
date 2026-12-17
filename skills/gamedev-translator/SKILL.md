@@ -1,23 +1,27 @@
 ---
 name: gamedev-translator
-description: "Read first for any game development request: writing a game system, adding a feature, or fixing a problem in a game. Maps the request to the proven technique and the lesson to open, and turns vague complaints (\"it lags\", \"feels off\", \"looks flat\") or guessed fixes (\"add pooling\", \"use ECS\") into the real cause."
+description: "MUST read first for vague game requests, gameplay bugs and proposed fixes in any engine, even familiar ones. Use when a game feels off on another device, lags, looks flat, or the user suggests an optimization. Maps symptoms to lessons and original sources. Skip mechanical edits such as renaming a variable."
 ---
 
 # GameDev translator
 
 People describe what they feel, not what causes it. "It lags" can mean a low frame rate, a network delay, a camera that updates too early or a slow control response. Each one has a different fix. This page turns the request into a cause you can check, then points to the lesson for it.
 
-It is a map, not a process. If the request is a clear bug or a plain code edit, go straight to the code.
+For a plain mechanical edit such as a rename, go straight to the code. For game behavior, inspect the project and read the matching lesson before editing.
 
 ## Translate the request
 
-1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Pooling, threads and ECS only help the last two.
+1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Check the expensive operation before choosing a remedy.
 2. **Let the project answer first.** The code shows the engine, 2D or 3D, online or not, the platform and how many objects there are. These rule out most causes.
 3. **Find the phrase below** and use its checks to tell the causes apart. The request can be in any language, so match the meaning.
 4. **Read the one or two lessons that fit.** Do this even if you know the technique: lessons list starting values, engine traps and when to avoid it.
 5. **Ask only if it changes the answer.** If two causes are still likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
 
-Tell the user the translation in one line, for example: "The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period." Then do the work your own way. Prefer the smallest change that fixes the symptom.
+Tell the user the translation in one line, for example: "The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period." Then make the change.
+
+In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+
+Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
 
 ## What they say, what to check
 
@@ -25,6 +29,8 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 
 ### It lags, stutters or is not smooth
 
+- The game feels different on another device or refresh rate: `game-loop/delta-time`, `game-loop/fixed-timestep`
+- The world takes longer to load as the map grows: `gameplay-systems/chunk-streaming`, `gameplay-systems/async-asset-loading`
 - Only other players stutter, online: `game-networking/network-interpolation`
 - Your own character responds late, online: `game-networking/client-prediction`
 - The frame rate is high but things that move on physics steps jitter: `game-loop/fixed-timestep`
@@ -85,6 +91,7 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 
 ### Things pass through walls
 
+- Bodies vibrate on contact or overlap while pushing. Check who moves them and on which tick: `game-loop/fixed-timestep`, `game-architecture/update-order-and-tick-groups`
 - Fast or thin objects: `game-collision/tunneling`
 - Only at low frame rates: `game-loop/fixed-timestep`, `game-collision/tunneling`
 - VR hands or held objects: `game-vr/physics-hands`
@@ -94,7 +101,7 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 ### It looks ugly, flat or cheap
 
 - Colors look washed out or too dark: `game-textures/gamma-linear`
-- Shadowed areas are flat: `game-lighting/global-illumination`, `game-lighting/ambient-occlusion`
+- Flat lighting indoors or shadows filled with one color: `game-lighting/image-based-lighting`, `game-lighting/global-illumination`, `game-rendering/shadow-maps`
 - Materials look like plastic: `game-textures/pbr-maps`, `game-materials/microfacet-brdf`, `game-lighting/reflections`
 - Models look razor sharp or faceted: `game-art-3d/beveled-edges`, `game-art-3d/flat-smooth-shading`
 - A 2D background has no depth: `game-art-2d/parallax-layers`
@@ -129,6 +136,8 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 
 ### The frame rate is low
 
+- Moving CPU work to workers, threads or jobs: `game-performance/multithreading`, `game-performance/profiling-instrumentation`
+- The update compares every object with every other object: `game-collision/spatial-partitioning`
 - Nobody has measured it yet: `game-performance/profiling-instrumentation`, `game-loop/frame-budget`
 - CPU bound by rendering: `game-performance/draw-calls`, `game-performance/frustum-culling`, `game-performance/occlusion-culling`
 - CPU bound by game logic: `game-loop/time-slicing`, `game-collision/spatial-partitioning`
@@ -174,6 +183,7 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 ### Physics explodes, jitters or stretches
 
 - Orbits, springs or pendulums gain energy and blow up over time: `game-physics/integrators`
+- Bodies vibrate when pushed or overlap walls during movement: `game-loop/fixed-timestep`, `game-architecture/update-order-and-tick-groups`
 - Stacks wobble, chains stretch or joints come apart: `game-physics/constraint-solvers`
 - Fast objects pass through thin walls: `game-collision/tunneling`
 - It behaves differently at different frame rates: `game-loop/fixed-timestep`, `game-loop/delta-time`
@@ -244,7 +254,7 @@ The same symptom can come from very different systems. If the checks above do no
 - [State is lost, duplicated or stale](symptoms/lost-state.md): 7 areas
 - [Memory grows or garbage builds up](symptoms/memory.md): 7 areas
 - [Characters or units get stuck or act oddly](symptoms/stuck-units.md): 5 areas
-- [Players quit, get bored or get lost](symptoms/players-leave.md): 4 areas
+- [Players quit, get bored or get lost](symptoms/players-leave.md): 5 areas
 - [The code is hard to change](symptoms/hard-to-change.md): 5 areas
 
 ## What they want to build
@@ -268,7 +278,7 @@ Starting points, not a checklist. Pick what the request needs now.
 | 3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D) | `game-retro/prerendered-views`, `game-retro/tile-reuse`, `game-retro/ordered-dithering`, `game-retro/palette-tricks`, `game-ideation/creative-constraints` |
 | Stylized, anime or painterly look | `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading`, `game-shaders/tone-mapping` |
 | Physics toys, ragdolls, ropes or vehicles | `game-physics/integrators`, `game-physics/constraint-solvers`, `game-animation/ragdolls`, `game-loop/fixed-timestep`, `game-collision/tunneling` |
-| Huge crowds, swarms or particle counts | `game-gpu/compute-shaders`, `game-gpu/gpu-driven-rendering`, `game-collision/spatial-partitioning`, `game-architecture/data-oriented-design` |
+| Huge crowds, swarms or particle counts | `game-performance/draw-calls`, `game-collision/spatial-partitioning`, `game-gpu/gpu-driven-rendering`, `game-gpu/compute-shaders` |
 | Browser game with 3D or heavy effects | `game-gpu/webgpu`, `game-gpu/compute-shaders`, `game-loop/frame-budget`, `gameplay-systems/async-asset-loading` |
 | Atmospheric outdoor or horror scenes | `game-shaders/atmospheric-scattering`, `game-shaders/volumetric-fog`, `game-shaders/hdr-bloom`, `game-shaders/tone-mapping` |
 | Realistic 3D environments | `game-materials/microfacet-brdf`, `game-lighting/image-based-lighting`, `game-lighting/light-units`, `game-environment/volumetric-clouds`, `game-procgen/procedural-scattering` |

@@ -4,6 +4,8 @@ Also called: sprite atlas, texture packing, texture packer, AtlasTexture, batchi
 
 The GPU draws with one set of textures at a time. Draw a coin, a heart and a coin from three files and it has to switch twice. Put both pictures in one large image and nothing switches, so hundreds of sprites can go out in a single batch. Each sprite only remembers which rectangle of the image is its own. The demo packs the same sprites both ways and counts the draws.
 
+**Read first** [Improve Batching Using Texture Atlases](https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf) by NVIDIA. Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them.
+
 ## When to use it
 
 Use it for interface icons, 2D sprites, fonts, tiles and small props. Group by when things are on screen, for example one atlas per biome, not one for the whole game. A texture array is better for tiling ground textures, which cannot repeat inside an atlas.
@@ -42,17 +44,15 @@ Atlases are fine; prefer texture arrays for tiling 3D materials because atlas pa
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 - **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [Improve Batching Using Texture Atlases](https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf) (NVIDIA, 2004). Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them.
 - [A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing](https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf) (Jukka Jylänki, 2010). Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.5 Texture Atlases and Arrays). Atlas vs texture array trade-offs (arrays avoid bleeding and wrap problems).
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/texture-atlas
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

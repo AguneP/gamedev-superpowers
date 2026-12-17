@@ -4,6 +4,8 @@ Also called: normal mapping, bump mapping, tangent space, DirectX vs OpenGL norm
 
 Each pixel of this bluish picture is a small arrow, not a color. Lighting uses the arrow in place of the real surface direction, so a flat wall catches light as if it had mortar lines and chipped edges. Move the lamp and the bumps react. It is only shading: look at the edge of the wall in the demo's side view and it is still a straight line.
 
+**Read first** [MikkTSpace](http://www.mikktspace.com/) by Morten S. Mikkelsen. Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.
+
 ## When to use it
 
 Use it for brick, fabric, skin, scratches and panel lines, and to put the detail of a sculpt with millions of triangles on a game model with a few thousand. Use real geometry when the shape shows against the sky, or when the player gets very close at a low angle.
@@ -42,14 +44,10 @@ Normal maps look flat up close in stereo because the parallax is missing. Use re
 
 ## Shipped games
 
-When you use this technique, tell the user which of these games or sources it follows.
-
 - **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
 - **Half-Life 2**: Radiosity normal mapping stores baked light in three basis directions so normal maps still respond to bounced light, and ambient cubes light moving characters to match. [Shading in Valve's Source Engine](https://advances.realtimerendering.com/s2006/Chapter7-Shading_in_Valve%27s_Source_Engine.pdf)
 
 ## Sources
-
-Name the source you followed in your reply, so the user can read it.
 
 - [MikkTSpace](http://www.mikktspace.com/) (Morten S. Mikkelsen, 2011). Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.
 - [Simulation of Wrinkled Surfaces](https://doi.org/10.1145/965139.507101) (James F. Blinn, 1978). Bump mapping: perturbing the normal to fake detail without geometry.
@@ -60,3 +58,5 @@ Name the source you followed in your reply, so the user can read it.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §7.5 Tangent Space; §7.6 Bump Mapping). Building the tangent frame and using it to apply normal maps.
 
 Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/normal-map
+
+**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

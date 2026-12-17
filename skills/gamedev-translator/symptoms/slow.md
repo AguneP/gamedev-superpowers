@@ -22,6 +22,7 @@ Each area below can cause this. Match the closest description, then read that le
 
 - spawning many particles spikes the CPU: [Particle system](../../gameplay-systems/lessons/particle-system.md)
 - Instantiate/Destroy shows in the profiler: [Object pooling](../../gameplay-systems/lessons/object-pooling.md)
+- startup gets slower as the world grows: [Chunk streaming](../../gameplay-systems/lessons/chunk-streaming.md)
 
 ## AI & navigation
 
@@ -61,6 +62,7 @@ Each area below can cause this. Match the closest description, then read that le
 - frame time doubles whenever a portal is on screen: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
 - GPU-bound at native resolution; frame rate drops in heavy scenes only: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
 - the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change; stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../../game-performance/lessons/gpu-frame-captures.md)
+- one CPU core is busy while the rest are idle: [Multithreading and job systems](../../game-performance/lessons/multithreading.md)
 
 ## VR
 

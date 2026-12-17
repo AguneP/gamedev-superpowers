@@ -1,6 +1,7 @@
 {
  "draw-calls": {
   "symptoms": [
+   "too many animated characters, enemies or units to draw at the target frame rate",
    "render thread / CPU-bound with a cheap GPU frame",
    "thousands of draw calls for repeated props",
    "SetPass calls high in Unity stats"
@@ -15,6 +16,15 @@
     "venue": "GDC 2003",
     "url": "https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf",
     "why": "The classic measurement of per-draw-call CPU cost and why batching, instancing and atlasing matter. Numbers are dated, the reasoning still holds."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Animated Crowd Rendering",
+    "by": "Bryan Dudash",
+    "year": 2007,
+    "where": "GPU Gems 3, chapter 2",
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering",
+    "why": "Instanced skinned meshes sample a texture of bone matrices with a different animation and time for each character."
    },
    {
     "kind": "talk",
@@ -60,7 +70,7 @@
    "godot": "MultiMeshInstance3D for repeated meshes; the renderer batches 2D automatically."
   },
   "vr": "Use single-pass stereo (Multiview on Quest and other Android headsets, single-pass instanced on PC VR and consoles) so each draw renders both eyes; otherwise draw calls double. Check the stereo rendering mode in each platform's XR plug-in settings, because it is set per provider.",
-  "avoid": "Do not batch or instance anything until a capture shows the CPU render thread is the slow side. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls change nothing. Do not hand-write instancing where the engine already batches (SRP Batcher, Unreal auto-instancing, Godot 2D batching); first find why batches break (Unity Frame Debugger, `stat scenerendering` in Unreal). Do not merge a whole level into one mesh to cut calls, because that defeats culling.",
+  "avoid": "For an unexplained slowdown, look for CPU submission cost in a capture. For a scale target, first count how many draws each object adds across all passes and project that cost to the target. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls alone may not help. Check which draws the engine actually combines. The Unity SRP Batcher reduces setup work and can still issue a draw for each mesh. Inspect the Frame Debugger or use `stat scenerendering` in Unreal. Do not merge a whole level into one mesh to cut calls, because that defeats culling.",
   "verify": "Read the call count at one fixed camera spot before and after: Unity Frame Debugger event count or the Stats window Batches, Unreal `stat scenerendering` (mesh draw calls), Godot Debugger > Monitors > Draw Calls. Assert it fell by the expected factor (for 400 identical crates, from about 400 to a handful). Then check the render-thread or CPU frame time on the same camera path improved; if the count fell but ms did not, calls were not the bottleneck. Compare a screenshot to confirm per-object tint, scale and rotation survived instancing."
  },
  "overdraw": {
