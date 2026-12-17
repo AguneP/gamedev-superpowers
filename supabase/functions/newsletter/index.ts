@@ -34,8 +34,8 @@ function sameText(a: string, b: string) {
   return diff === 0;
 }
 
-async function makeToken(email: string) {
-  const payload = b64url(encoder.encode(JSON.stringify({ e: email, t: Date.now() })));
+async function makeToken(email: string, issuedAt: number) {
+  const payload = b64url(encoder.encode(JSON.stringify({ e: email, t: issuedAt })));
   return `${payload}.${await sign(payload)}`;
 }
 
@@ -84,8 +84,8 @@ async function subscribe(req: Request) {
   if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
     return { ok: false, status: 422, error: 'Enter a valid email address.' };
   }
-  const link = `${env('SUPABASE_URL')}/functions/v1/newsletter?t=${await makeToken(address)}`;
   const hour = Math.floor(Date.now() / 3_600_000);
+  const link = `${env('SUPABASE_URL')}/functions/v1/newsletter?t=${await makeToken(address, hour * 3_600_000)}`;
   const res = await millionsend(
     'POST', '/emails', { from: FROM, to: [address], ...confirmEmail(link) }, await sha256(`${address}:${hour}`),
   );
