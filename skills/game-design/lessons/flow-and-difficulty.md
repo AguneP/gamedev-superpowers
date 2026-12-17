@@ -1,10 +1,16 @@
 # Flow and difficulty curves
 
+Also called: flow state, difficulty curve, DDA, dynamic difficulty adjustment, difficulty spike, Csikszentmihalyi, sawtooth difficulty, difficulty ramp, too hard, pacing, AI director, flow channel.
+
 Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Because skill grows as they play, difficulty has to rise with it, usually in a sawtooth: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. Dynamic difficulty adjustment (DDA) watches how the player is doing (deaths, damage taken, retries) and nudges supply, enemy accuracy or spawn rate within narrow bounds. It works best when it is invisible and gentle; players who notice the game going easy on them often feel patronised. Explicit difficulty modes and optional challenges let players choose for themselves, which many prefer.
 
 ## When to use it
 
 Any game with a skill curve: action, platformers, shooters, racing (rubber-banding). Use DDA for broad audiences and long campaigns; prefer fixed, published difficulty in competitive and mastery-focused games where fairness matters more than comfort.
+
+## When not to use it
+
+Don't add dynamic difficulty to a game with leaderboards, speedruns, ranked or competitive play, or when you have no telemetry to tune it with; a hidden adjustment there is a fairness bug. For a game with a handful of hand-built levels, a tuned sawtooth curve plus explicit difficulty modes and generous checkpoints is usually enough. Never adjust in the middle of a fight.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Shape each level as a sawtooth curve (ramp for 60-120 s, peak, ~20 s recovery), 
 ## Mistakes to avoid
 
 Adjusting mid-fight so players see enemies suddenly miss. Large swings that let skilled players exploit the system by playing badly on purpose. A flat curve with no recovery after peaks. Tuning only with the dev team, who are far more skilled than new players. DDA in a game whose community compares scores or times.
+
+## Check that it worked
+
+Log every adjustment (time, knob, old value, new value) and assert that no knob ever leaves the designed value by more than 15%. Simulate bots at skill 0.3, 0.6 and 0.9 over 100 runs: deaths per encounter should move toward the target (for example 1-3 per boss) and the gap between weak and strong bots should shrink with DDA on. In playtests log deaths per checkpoint and flag any above 3x the median, and plot challenge over time to confirm a recovery stretch of about 20 s after each peak.
 
 ## In VR
 

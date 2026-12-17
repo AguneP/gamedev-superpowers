@@ -1,10 +1,16 @@
 # BSP trees
 
+Also called: BSP, binary space partitioning, BSP tree, Doom renderer, Quake BSP, painter's algorithm, front-to-back order, convex leaves, CSG brushes, geometry brushes, visibility sorting without depth buffer.
+
 A binary space partitioning (BSP) tree cuts space with a plane, then cuts each half again, until every leaf is a simple convex region. Built offline from a level's walls, it answers 'which side of this wall is the camera on?' at every node, and visiting the near side first gives an exact front-to-back order for any viewpoint, with no sorting at runtime. DOOM (1993) used this with no depth buffer: it walked the tree front to back, marked screen columns as solid once a wall covered them (solidsegs), and skipped whole subtrees whose bounding box was already hidden. Quake added a precomputed visibility set per leaf and used separate BSP hulls for collision against brushes; Source and Unreal kept brush-based BSP for level geometry. The cost is that the tree is static: building it splits polygons, rebuilding is slow, and moving objects have to live outside it. As GPUs got depth buffers and levels became mostly meshes, engines moved to bounding volume hierarchies (BVHs) and grids, which handle moving and arbitrary geometry and can be rebuilt every frame.
 
 ## When to use it
 
 Static, mostly planar indoor levels where you need exact visibility order or cheap point-in-region queries: software renderers, retro or tiny-memory targets, CSG level editors, and as the step before computing a PVS. Not for open worlds, dynamic geometry or dense meshes; use a BVH, octree or grid there.
+
+## When not to use it
+
+Don't write a BSP for a game on a modern engine. Unity, Unreal and Godot already cull and collide with BVHs and occlusion systems, and moving objects cannot live in a BSP. Consider it only for a software renderer, a retro-style engine, a CSG level tool, or as a step toward a PVS. It doesn't suit open worlds, dense meshes or procedural, destructible geometry. If you only need to know which room a point is in, a grid or a list of convex rooms is simpler.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Build a 2D BSP tree from a set of wall segments offline: pick a splitter (score 
 ## Mistakes to avoid
 
 Choosing splitters only for balance, which explodes the polygon count through splits. Trying to put moving objects into the tree instead of a separate structure. Building the tree on the fly at load time for big levels and stalling. Using float epsilons inconsistently in classify, so slivers end up on both sides or neither, giving cracks and leaks. Assuming a BSP removes overdraw for free on a GPU, where an early depth pre-pass or occlusion culling is the real fix.
+
+## Check that it worked
+
+Build the tree on a test level and print node count, leaf count, depth and the segment count before and after splitting. A ratio above about 1.5 to 2 means the splitter choice is poor. Assert every leaf is convex, and that point-in-leaf results match a brute-force test for 10,000 random points. From 100 random camera positions, compare the tree's front-to-back order with a sort by distance on non-overlapping walls. Look at the debug view of leaf IDs and traversal order for cracks along split lines.
 
 ## In VR
 

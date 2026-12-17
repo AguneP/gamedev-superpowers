@@ -1,10 +1,16 @@
 # Coyote time
 
+Also called: coyote jump, ledge forgiveness, jump grace period, late jump, ledge grace, platformer jump forgiveness, grace jump, jump forgiveness, edge jump, Wile E. Coyote, jump leniency, coyote.
+
 Players judge a ledge by eye, and their thumbs run a few frames behind. Coyote time forgives that delay: for about a tenth of a second after the feet leave the ground, the game still accepts a jump. In the demo both runners get the same late press. One has already lost the right to jump. The other clears the gap.
 
 ## When to use it
 
 Add it to any game where the player runs and jumps off edges. It covers presses that come late; input buffering covers presses that come early, and most platformers use both. Shorten it or turn it off in a game about exact positions, where leaving the ground is meant to be final.
+
+## When not to use it
+
+Don't add coyote time to a game where leaving the ground is meant to be final, such as a precision platformer built around exact edge jumps, or to flying and swimming movement. If the player already gets odd jump failures while standing, the ground check is flickering (slopes, CharacterController.isGrounded between Move calls); fix that first because coyote time would hide it. Keep the window short, around 0.1 s, rather than raising it until the complaints stop.
 
 ## Reference design
 
@@ -24,6 +30,10 @@ Keep a timer that resets while the player is grounded and counts up in the air. 
 ## Mistakes to avoid
 
 Leaving the timer open after a jump, which gives a free second jump in the air. Letting the ground check still report contact on the takeoff frame, so the timer resets at once. Counting frames instead of seconds, which halves the grace period at 120 fps. Starting the fall animation on the first airborne frame, so a jump that works still looks like a mistake.
+
+## Check that it worked
+
+Log the time between leaving the ground and the jump press for every accepted and rejected jump; presses up to the grace window (for example 100 ms) must be accepted and later ones rejected. Write a test that steps the controller at 30, 60 and 144 fps and asserts the window is the same in milliseconds. Check that a coyote jump cannot fire twice and that jumping resets the timer.
 
 ## In VR
 

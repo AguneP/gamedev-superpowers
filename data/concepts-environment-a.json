@@ -1,0 +1,230 @@
+[
+ {
+  "slug": "volumetric-clouds",
+  "name": "Volumetric clouds",
+  "tagline": "raymarch a slab of noise between two heights and light it like a cloud, not like smoke",
+  "text": "A cloud is a thick, lumpy volume of water droplets, so the renderer marches a ray through a slab of sky, asks how dense the cloud is at each step, and lights what it finds. Density comes from 3D noise. Guerrilla's Horizon Zero Dawn used a 128³ texture of Perlin-Worley noise (Perlin noise dilated by Worley cells, which keeps Perlin's connected shapes and adds billows) for the base shape, and a 32³ Worley texture to erode the edges. A weather map paints where clouds are and which type they are, and a height gradient per type (flat stratus, puffy cumulus, tall cumulonimbus) puts the density at the right altitudes. Lighting has three parts. Beer-Lambert says light falls as exp(-depth). A Henyey-Greenstein phase function brightens the sky toward the sun, which gives the silver lining. A powder term darkens thin edges that face the light, like powdered sugar. The full march cost about 20 ms. Their fix: trace a quarter-resolution buffer, update 1 of every 16 pixels in each 4×4 block per frame, and reproject the rest from the last frame. That brought it to about 2 ms.",
+  "prompt": "Build a cloud pass between 1,500 m and 4,000 m. Textures: 128³ base noise (Perlin-Worley in R, Worley octaves in GBA), 32³ Worley detail, 512² weather map (R coverage, G rain, B type). Per sample: density = base × height gradient(type, h) × coverage, minus detail erosion. Step 3 m + 60 m × distance / 16,384, twice as long until the first hit, stop at transmittance 0.02. Light with 6 samples toward the sun: dual Beer exp(-d) and 0.7·exp(-0.25 d), two Henyey-Greenstein lobes (g 0.6, and 0.89 weighted 0.5), powder 1 - exp(-2d). Trace at half resolution, 1 pixel per 4×4 block per frame in Bayer order, reproject, clamp history to the 3×3 neighborhood. Debug views: coverage, density, steps per pixel, light only, history off.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when clouds are part of the world, not wallpaper: the sun moves, the weather changes, the camera climbs or flies, clouds must shadow the ground, or the horizon is a selling point. Do not use it for a fixed time of day, a flat or stylized sky, ground-only views on mobile or standalone VR, or a budget under about 1 ms. A painted dome or a 2D cloud layer scrolled by a flow map costs one texture fetch. Cloud meshes with a soft alpha and a distortion map gave Sea of Thieves art-directed storm clouds with real silhouettes and no raymarching. If you do raymarch, start at half resolution with one octave of multiple scattering, and spend the saved milliseconds elsewhere."
+   ],
+   [
+    "Implementation example",
+    "```\n// one ray per pixel, run on 1 of 16 pixels per frame; units are meters\nfloat4 TraceClouds(float3 ro, float3 rd, float jitter) {\n  float2 seg = RaySlab(ro, rd, 1500.0, 4000.0);          // enter / exit the layer\n  float T = 1.0; float3 L = 0; float t = seg.x;\n  float cosT = dot(rd, sunDir);\n  for (int i = 0; i < 96 && t < seg.y && T > 0.02; i++) {\n    float ds = 3.0 + 60.0 * t / 16384.0;                 // Nubis: short near, long far\n    float3 p = ro + rd * (t + jitter * ds);\n    float h = saturate((p.y - 1500.0) / 2500.0);\n    float3 w = Weather.Sample(p.xz).rgb;                 // coverage, rain, type\n    float prof = HeightGradient(w.b, h) * w.r;\n    float d = saturate(Base(p) * prof - (1.0 - prof));   // shape\n    d = saturate(d - Detail(p) * (1.0 - h) * 0.3);       // erode the edges\n    if (d > 0.0) {\n      float od = LightDepth(p, sunDir, 6);               // 6 cone samples toward the sun\n      float beer = max(exp(-od), 0.7 * exp(-0.25 * od)); // second term: multiple scattering\n      float phase = max(HG(cosT, 0.6), 0.5 * HG(cosT, 0.89));  // 0.89 = tight silver-lining lobe\n      float powder = lerp(1.0, 2.0 * (1.0 - exp(-2.0 * od)), saturate(1.0 - cosT));\n      float3 E = sunColor * beer * phase * powder + skyAmbient * (1.0 - 0.5 * h);\n      float a = exp(-d * 0.05 * ds);                     // extinction 0.05 / m at d = 1\n      L += T * (1.0 - a) * E;  T *= a;\n    }\n    t += ds * (d > 0.0 ? 1.0 : 2.0);                     // bigger steps through empty sky\n  }\n  return float4(L, 1.0 - T);   // then reproject: history = lerp(clampedHistory, new, 1/16 or 1)\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Every ray starts at the same depth, so the steps show as rings in the sky; offset the start by a blue-noise or per-frame jitter and let temporal accumulation smooth it. Using only Beer's law, so clouds look like dark smoke with a bright rim; add the second, slower Beer term or a multiple-scattering octave, an ambient term, and the powder darkening that depends on the view angle. Reprojecting without clamping the history to the neighborhood, which leaves ghost trails behind moving clouds and fast camera turns; clamp, and reset where the reprojected pixel left the screen. Marching the lighting with full-quality samples at every step; use the cheap noise (no detail erosion) for light samples once transmittance falls below about 0.7, as Horizon did, and stop when it is near zero. A flat slab with no aerial perspective, so the clouds are cut out sharply at the horizon; fade them into the sky color with distance, and use a curved shell if the camera can fly high. Doing it all in low-range color: the sun is thousands of times brighter than the sky, so keep the result in HDR and let the tone mapper handle exposure."
+   ]
+  ],
+  "related": [
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "volumetric-fog",
+    "Volumetric fog and light shafts"
+   ],
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ],
+   [
+    "raymarching-sdf",
+    "Raymarching signed distance fields"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ],
+  "category_id": "environment",
+  "category": "Environment rendering",
+  "num": "174"
+ },
+ {
+  "slug": "ocean-waves",
+  "name": "Ocean waves: Gerstner and FFT",
+  "tagline": "sum a few sharp trochoidal waves, or run an inverse FFT on a wind spectrum for a real sea state",
+  "text": "Real wind waves have sharp crests and wide, flat troughs, because water near the surface moves in circles. A Gerstner (trochoidal) wave copies that: each vertex moves up and down and also back and forth along the wave direction, so points bunch up under the crest. One number sets the sharpness. Steepness k·A (wavenumber times amplitude) is 0 for a plain sine, about 1 for a pointed cusp, and above 1 the crest loops through itself. Sum 4 to 16 waves with different directions and lengths and you have a cheap, analytic ocean that the CPU can also evaluate for boats. The catch is that you pick every wave by hand and the sum looks regular. Tessendorf's ocean (2001) takes the statistical route. Choose a wind, build a random spectrum of wave amplitudes with the Phillips shape, advance every component with the dispersion relation ω = √(g·k), and run an inverse FFT to get heights. More FFTs give slopes and a horizontal displacement for choppy crests. The Jacobian of that displacement drops below zero where a crest folds over, which is where foam goes. A grid of 128 to 512 per side tiles seamlessly, and several patch sizes (cascades) hide the repeat.",
+  "prompt": "Build two oceans behind one interface, height(x, z, t) and normal(x, z, t). Gerstner: 8 waves, wavelengths from 60 m down to 4 m (ratio about 0.7), amplitude = wavelength / 50, directions within ±35° of the wind, ω = √(g·k), steepness Q spread so that the sum of Q·k·A stays under 1. FFT: three cascades of 256² with patch sizes 400 m, 80 m and 16 m, a Phillips or JONSWAP spectrum with a fixed seed, per frame h(k,t) = h0·e^{iωt} + conj(h0(-k))·e^{-iωt}, inverse FFT for height, slope and displacement, displacement scaled by choppiness λ, foam accumulated where the Jacobian is under 0.2 and decayed over time. Debug views: height texture, 3×3 tiled height, Jacobian, one color per cascade.",
+  "sections": [
+   [
+    "When to use it",
+    "Use Gerstner for stylized water, mobile, lakes and bays, and anywhere gameplay needs exact heights on the CPU (boats, buoyancy, networked physics), because the formula is analytic. Use an FFT ocean when the sea state is itself a feature: storms, wind that changes from calm to rough, a horizon full of swell, or a photographic look. Do not build either for a pond, a puddle or a river: scrolling normal maps, or flow maps for rivers, look the same at that scale and cost almost nothing. If you only ever see a few waves from the shore, four Gerstner waves plus a normal map are enough. If your engine ships a water system (HDRP Water, the Unreal Water plugin), start there and replace it only for a missing feature."
+   ],
+   [
+    "Implementation example",
+    "```\n// Gerstner: world position of a surface point that started at xz0 (units: meters, seconds)\nfloat3 Gerstner(float2 xz0, float t, out float3 N, out float J) {\n  float3 p = float3(xz0.x, 0, xz0.y);\n  N = float3(0, 1, 0);  float jxx = 1, jzz = 1, jxz = 0;\n  for (int i = 0; i < WAVES; i++) {\n    float k  = 6.2831853 / wave[i].length;\n    float w  = sqrt(9.81 * k);                       // deep-water dispersion\n    float2 d = wave[i].dir;                          // unit vector\n    float A  = wave[i].amp;\n    float Q  = wave[i].steep / (k * A * WAVES);      // steep 0..1 shared by all waves\n    float ph = k * dot(d, xz0) - w * t + wave[i].phase;\n    p.xz += Q * A * d * cos(ph);                     // pull toward the crest\n    p.y  += A * sin(ph);\n    N.xz -= d * (k * A * cos(ph));\n    N.y  -= Q * k * A * sin(ph);\n    jxx -= Q * k * A * d.x * d.x * sin(ph);  jzz -= Q * k * A * d.y * d.y * sin(ph);\n    jxz -= Q * k * A * d.x * d.y * sin(ph);\n  }\n  N = normalize(N);  J = jxx * jzz - jxz * jxz;      // J < 0: crest folds, spawn foam\n  return p;\n}\n// FFT outline, per cascade (patch size Lp, N x N):\n//  once : h0(k) = (gauss() + i*gauss()) * sqrt(Spectrum(k, wind) / 2)      k = 2*pi*(n, m) / Lp\n//  frame: h(k,t) = h0(k)*e^{i w t} + conj(h0(-k))*e^{-i w t},  w = sqrt(g*|k|)\n//         inverse FFT of h, i*kx*h, i*kz*h          -> height, slopes\n//         inverse FFT of -i*kx/|k|*h, -i*kz/|k|*h   -> displacement D (scale by lambda)\n//         inverse FFT of kx*kx/|k|*h, kz*kz/|k|*h, kx*kz/|k|*h -> dDx/dx, dDz/dz, dDx/dz\n//         J = (1 + l*dDx/dx)*(1 + l*dDz/dz) - (l*dDx/dz)^2 ; foam += J < 0.2 ; foam *= decay\n```"
+   ],
+   [
+    "Common mistakes",
+    "Summing steepness without a limit, so the crests loop and the normals flip; keep the sum of Q·k·A below 1 and print it. Reading the height for a boat at (x, z) by evaluating the wave at (x, z), when the surface point that ends up there started somewhere else: horizontal displacement means you must invert it (a few fixed-point iterations) or the boat floats beside the wave. Using the wrong sign for the choppiness in an FFT ocean, so the troughs sharpen and the crests round off; the sign depends on your FFT convention, so look at a profile and flip it. Letting the tile show: a single patch repeats every few hundred meters and foam makes it obvious, so add cascades with sizes that are not multiples of each other. Evenly spaced wavelengths and nearly equal directions, which make a visible moire pattern; use ratios like 0.7, random phases and spread the directions around the wind. Computing normals from the displaced mesh by finite differences with a coarse grid, so lighting pops when the LOD changes; use the analytic normal or the FFT slopes, and fade the small waves out with distance."
+   ]
+  ],
+  "related": [
+   [
+    "water-shading",
+    "Water shading: depth, refraction, foam and caustics"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ],
+   [
+    "integrators",
+    "Integrators"
+   ]
+  ],
+  "category_id": "environment",
+  "category": "Environment rendering",
+  "num": "175"
+ },
+ {
+  "slug": "water-shading",
+  "name": "Water shading: depth, refraction, foam and caustics",
+  "tagline": "tint by how much water the light crossed, bend what lies behind, and let the shoreline decide where the foam goes",
+  "text": "Water looks like water because of a few cues, and most of them come from one number: how much water the light crossed. Read the scene depth behind the surface, subtract the surface's own depth, and you have a thickness in meters. Feed it to Beer-Lambert per color channel, exp(-absorption × thickness), with red absorbed far faster than blue, and shallow water stays clear while deep water turns blue-green. Refraction bends what you see through the surface: offset the screen position you use to read the scene color by the wave normal. If the offset sample lands on something in front of the water, throw the offset away, or foreground objects smear across the lake. Fresnel mixes reflection and refraction: about 0.02 looking straight down (index of refraction 1.33) and close to 1 at grazing angles, so the sky shows near the horizon and the bed shows at your feet. Foam appears where the thickness is small (shores, rocks, hulls) and on wave crests. Caustics are the bright net on the bed, where the surface focuses sunlight; fake them with a projected, scrolling pattern. The catch is engine plumbing: the water must read an opaque color copy and a depth texture that were captured before it draws.",
+  "prompt": "Write a water fragment shader that reads scene color and scene depth. thickness = (linear scene depth at the refracted UV - linear surface depth) / view-ray z. Refracted UV = screen UV + normal.xy × 0.05 / surface depth; if the scene depth there is smaller than the surface depth, fall back to the plain UV. T = exp(-absorb × thickness) with absorb = (0.4, 0.08, 0.03) per meter; below = sceneColor × T + deepColor × (1 - T). Fresnel F = 0.02 + 0.98 × (1 - N·V)^5; color = lerp(below, reflection, F). Foam = saturate(1 - thickness / 0.4) × noise. Caustics: a scrolling texture multiplied by sun and by exp(-0.15 × depth below the surface). Debug views: thickness, T, F, refraction offset, foreground mask.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for water you can see into: ponds, shores, rivers, shallow bays, pools. The depth read is what makes the shoreline fade, the bed tint and the foam hug the rocks. Do not read scene depth and color for deep open ocean seen from a distance, where nothing below is visible: a color from view angle, sun and a wave-peak mask is enough, and it is how Sea of Thieves blended its deep and sub-surface colors. On mobile and standalone VR skip the color copy and refraction: a depth-faded alpha, or a gradient baked into vertex colors, gives the shore without a full-screen copy. For murky water (swamp, lava, mud) use an opaque material with no refraction at all."
+   ],
+   [
+    "Implementation example",
+    "```\n// transparent water, drawn after the opaque pass; _SceneDepth / _SceneColor were captured before it\nfloat4 WaterFrag(Frag i) {\n  float3 N = WaveNormal(i);                                  // world space\n  float3 V = normalize(_CameraPos - i.worldPos);\n  float surfZ = i.eyeDepth;                                  // linear eye depth of this fragment\n  float2 uv = i.screenUV;\n  float2 uvR = uv + N.xz * 0.05 / max(surfZ, 1.0);            // refracted lookup, fades with distance\n  float sceneZ = LinearEyeDepth(SampleDepth(uvR));\n  if (sceneZ < surfZ) {                                      // sample is in front of the water\n    uvR = uv;  sceneZ = LinearEyeDepth(SampleDepth(uv));     // depth fix: no foreground bleeding\n  }\n  float thickness = (sceneZ - surfZ) / max(i.viewDirVS.z, 0.2);   // along the ray, not the camera axis\n  float3 T = exp(-float3(0.4, 0.08, 0.03) * thickness);      // Beer-Lambert per channel, 1/m\n  float3 below = SampleColor(uvR) * T + _DeepColor * (1.0 - T) * _SunAmbient;\n  float F = 0.02 + 0.98 * pow(1.0 - saturate(dot(N, V)), 5.0);   // Schlick, F0 for IOR 1.33\n  float3 refl = SampleReflection(reflect(-V, N));            // probe, planar or SSR\n  float foam = saturate(1.0 - thickness / 0.4) * Noise(i.worldPos.xz * 0.5 + _Time * 0.05);\n  return float4(lerp(below, refl, F) + foam * _FoamColor, 1.0);\n}\n// caustics: on opaque surfaces under the water, in their own pass or a projector\n// c = Tex(worldXZ * 0.2 + t * 0.03) * Tex(worldXZ * 0.27 - t * 0.04) * 4;   // min() or product of two layers\n// c *= sunShadow * exp(-0.15 * (waterY - worldY)) * step(worldY, waterY);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading depth and color in the wrong place. In URP the Scene Depth node returns 0.5 if the depth texture is off and may not work on an Opaque surface; the Scene Color node samples the opaque texture, a copy made before transparents, so the water cannot see other transparents behind it. Make the water a Transparent material and turn both textures on. Letting the refracted lookup land on a foreground object, so the player's legs or a boat hull are smeared across the water; compare the scene depth at the offset UV with the surface depth and fall back to the straight UV. Foam from depth difference that is thin on steep walls, because the camera-space depth difference shrinks as the surface gets vertical; Roystan's toon water scales the threshold with the surface normal. Measuring thickness along the camera axis instead of along the ray, so the water tints less at the screen edges; divide by the view ray's forward component. Transparency sorting: water does not write depth, so particles, glass and other refractive materials drawn near it can pop or vanish (HDRP water behind a refractive object with a depth prepass disappears). Put water in its own queue and avoid stacking refractive materials. Caustics painted on everything: mask them to surfaces under the water line, fade them with depth, and take the sun shadow into account."
+   ]
+  ],
+  "related": [
+   [
+    "ocean-waves",
+    "Ocean waves: Gerstner and FFT"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "volumetric-fog",
+    "Volumetric fog and light shafts"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ]
+  ],
+  "category_id": "environment",
+  "category": "Environment rendering",
+  "num": "176"
+ },
+ {
+  "slug": "flow-maps",
+  "name": "Flow maps",
+  "tagline": "slide a texture along a painted vector field, with two phase-shifted copies hiding the reset",
+  "text": "A flow map is a texture whose pixels store a 2D direction instead of a color. The shader reads the direction at each point of a river, lava pool or storm cloud and slides the detail texture along it, so water goes around rocks instead of sliding one way across the whole surface. Sliding forever stretches the texture into streaks, so you slide for a short stretch only (Valve found the distortion looks right for about the first third of the texture), then snap back to the start. The snap would show, so you sample twice with the second copy half a cycle behind, and fade between the two with a triangle wave. Each copy is invisible at its own reset. Two problems remain. The whole surface pulses in step, which a per-pixel noise offset on the time fixes. And the same pattern keeps passing the same point, which a different UV jump on every cycle fixes. Valve's version added 2 texture fetches and 21 instructions over scrolling two normal maps. It shipped in Left 4 Dead 2 and Portal 2, and in playtests of the swamp levels players took 17 percent fewer wrong turns. The map itself is low resolution (about 4 texels per meter there) and is authored with tools, not by hand.",
+  "prompt": "Write a flow shader. Flow map: R and G hold the direction (decode × 2 - 1), A holds low-frequency noise; import it linear (not sRGB) and uncompressed. t = time × speed + noise. For phase p in {0, 0.5}: progress = frac(t + p), cycle = floor(t + p), uv_p = uv × tiling - flow × strength × progress + p + jump × cycle, weight_p = 1 - |1 - 2 × progress|. Blend the two samples by weight (the weights sum to 1). For normal maps, unpack, blend, renormalize, and scale the bump by flow speed. For debris or color, shift progress by -0.5. Keep the largest distortion near a third of a tile. Debug views: flow arrows, weights A and B, noise, strength 0.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it where the direction of motion matters and varies: rivers around rocks, streams, waterfalls pools, lava, mud, oil, drifting cloud layers (HDRP's Cloud Layer takes a flowmap), energy fields. Valve also used it as a gameplay hint, because players follow the current. Do not use it for open sea, where the surface needs real wave geometry (see ocean waves), or for a uniform current, where plain scrolling is enough. A flow map is baked, so it does not react to a boat or a player: for wakes use a dynamic simulation or a render-to-texture of disturbance. If objects float on the water, sample the same data in gameplay code, as Unity's current maps and Unreal's river velocity do, or the surface and the boat disagree."
+   ],
+   [
+    "Implementation example",
+    "```\n// returns xy = UV, z = weight; one call per phase\nfloat3 FlowUVW(float2 uv, float2 flow, float time, float phase, float2 jump, float offset) {\n  float t = time + phase;\n  float progress = frac(t);                        // 0..1 inside this layer's cycle\n  float cycle = floor(t);                          // changes at each reset\n  float3 r;\n  r.xy = uv - flow * (progress + offset) + phase + jump * cycle;   // slide against the flow\n  r.z  = 1.0 - abs(1.0 - 2.0 * progress);          // triangle: 0 at the reset, 1 halfway\n  return r;\n}\nfloat3 FlowNormal(float2 uv) {\n  float4 fm   = FlowMap.Sample(linearClamp, uv);   // non-sRGB; rg direction, a noise\n  float2 flow = (fm.rg * 2.0 - 1.0) * _FlowStrength;\n  float  time = _Time * _FlowSpeed + fm.a;         // noise breaks the pulsing\n  float3 a = FlowUVW(uv * _Tiling, flow, time, 0.0, _Jump, 0.0);\n  float3 b = FlowUVW(uv * _Tiling, flow, time, 0.5, _Jump, 0.0);\n  float3 n = UnpackNormal(Ripples.Sample(repeatSampler, a.xy)) * a.z\n           + UnpackNormal(Ripples.Sample(repeatSampler, b.xy)) * b.z;\n  n.xy *= saturate(length(flow) * 4.0);            // slow water gets a calmer surface\n  return normalize(n);\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Importing the flow map as sRGB or with strong block compression: the direction is data, so it must be linear, and DXT1 blockiness turns into visible blocks in the distortion; use an uncompressed or high-quality format. Forgetting to decode × 2 - 1, so every direction points up and right and the water slides one way. A visible reset: the two weights do not sum to 1, the phase offset is not exactly half a cycle, or you blended unpacked normals without renormalizing. Log wA + wB over random times and check it stays at 1. Strength too high, so the texture smears into streaks. Keep the largest distortion near a third of a tile; if you need faster flow, raise the speed or lower the tiling instead. No noise and no jump: all pixels reset on the same frame, which shows as a pulse, and the same pattern repeats at every point. Put noise in the map's alpha and a small jump per cycle. A flow map that is too coarse or has a seam where two tiles meet, so the direction steps at texel edges; paint or generate it at 4 texels per meter or more, and let the speed fall to zero at banks."
+   ]
+  ],
+  "related": [
+   [
+    "ocean-waves",
+    "Ocean waves: Gerstner and FFT"
+   ],
+   [
+    "water-shading",
+    "Water shading: depth, refraction, foam and caustics"
+   ],
+   [
+    "volumetric-clouds",
+    "Volumetric clouds"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ]
+  ],
+  "category_id": "environment",
+  "category": "Environment rendering",
+  "num": "177"
+ }
+]

@@ -1,10 +1,16 @@
 # Value grouping
 
+Also called: value structure, grayscale test, squint test, tonal values, visual hierarchy, focal point, landmark contrast, value study, notan, luminance contrast, desaturate to check contrast.
+
 Value is how light or dark a shape looks. Group background details into a narrow range and reserve a strong light–dark boundary for a landmark. Compare the two scenes in grayscale to check whether the landmark still stands out.
 
 ## When to use it
 
 Use a value study when players walk past an important landmark.
+
+## When not to use it
+
+Don't force a narrow value range onto scenes that depend on colour, or onto styles where many bright lights are the look (neon, high-key). If the player needs several equally important cues (loot, enemies, exits), one strong contrast area is not enough; give some of them colour or motion instead. Don't use value grouping to patch a cluttered composition that needs fewer objects.
 
 ## Reference design
 
@@ -24,6 +30,10 @@ Group scenery into dark, middle and light shapes. Give the exit the strongest lo
 ## Mistakes to avoid
 
 Giving every decorative light the same contrast as the goal.
+
+## Check that it worked
+
+Take a screenshot, convert it to luminance, and shrink it to about 64 px wide. The landmark should still be the one area with the strongest local contrast. Measure the luminance contrast at the landmark's edge against the typical contrast of the background, and aim for at least double. Repeat at day, night and the lowest brightness setting, and with a colour-blindness filter on.
 
 ## In VR
 

@@ -1,0 +1,190 @@
+[
+ {
+  "slug": "ragdolls",
+  "name": "Ragdolls and physical animation",
+  "tagline": "bodies that fall, push back and get up again",
+  "text": "A ragdoll turns a skeleton into a chain of physics bodies: one capsule or box per bone, a joint with angle limits between neighbours, and then gravity and collisions do the work. The classic use is death: stop the animation, hand every bone to the physics engine, and the body falls in a way no clip could cover. Two more modes are just as useful. In a blend, animation is switched off around a knock-down, the body comes to rest, and a get-up clip starts from the pose the ragdoll ended in. In a powered (active) ragdoll, every joint has a motor that pulls its bone toward the pose the animation wants, so the body follows the clip but still gives way when something shoves it. The motor is a PD controller, a spring plus a damper: torque = kp x angle error - kd x angular velocity. Scale the strength down and the character goes limp; scale it up and it is animation again. Stability is the hard part. Keep the masses of connected bodies within about 10:1, give every joint real limits, and step physics at 60 Hz or faster with extra substeps. NaturalMotion's Euphoria went further and synthesised balance and reflexes.",
+  "prompt": "Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, snap the root to the pelvis, blend 0.3 s. Debug view: joint limits and per-bone pose error.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. Do not use one where the pose matters to gameplay (hitboxes, ledge grabs, cover), or expect it to match on every machine in a networked game. Physics is not deterministic across machines, so send the trigger and the start pose, and let each client simulate its own body."
+   ],
+   [
+    "Implementation example",
+    "```\n// powered ragdoll, one joint, every physics step\ntarget = animatedPose.localRotation[bone]\nerr    = rotationVector(target * inverse(joint.localRotation))    // axis * angle\ntorque = kp * err - kd * joint.angularVelocity                    // spring + damper\ntorque = clampLength(torque, maxTorque[bone]) * strength          // 0 = limp, 1 = animated\napplyTorque(child, +torque);  applyTorque(parent, -torque)\n// critical damping for a joint with effective inertia I:  kd = 2 * sqrt(kp * I)\n\n// animated -> ragdoll without a pop: copy pose AND velocity\nfor bone: body[bone].setPose(animated[bone])\n          body[bone].velocity = (animated[bone] - animatedPrev[bone]) / dt\n\n// ragdoll -> get up\nif maxBodySpeed < 0.3 for 0.5 s:\n    clip     = dot(chestForward, up) > 0 ? getUpFaceUp : getUpFaceDown\n    snapshot = captureRagdollPose();  root = pelvisProjectedOnGround()\n    blend(snapshot -> clip.frame0, 0.3 s)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Making connected bodies too different in mass. A light hand on a heavy forearm, or a torso 20 times heavier than a thigh, makes joints stretch and jitter, and more solver iterations only hide it. Leaving the ragdoll bodies free to collide with the character's own movement capsule or with their parent bone, so the body ejects itself or shakes at every joint. Setting joint axes by eye: a joint frame turned 90 degrees gives a knee that bends sideways, so draw the swing and twist limits as a debug view. Driving the motors with a very high gain at a long step, which makes the PD loop itself unstable (keep the motor frequency below half the physics rate, as Jolt's docs state). Switching to ragdoll without copying velocities, so a running character freezes in the air. Choosing the get-up clip from the root direction instead of the chest, or cutting to it in one frame, so the character stands up facing the wrong way or pops."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "physics-hands",
+    "Physics hands"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "secondary-motion",
+    "Secondary motion: spring bones, cloth and hair"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "162"
+ },
+ {
+  "slug": "secondary-motion",
+  "name": "Secondary motion: spring bones, cloth and hair",
+  "tagline": "hair, tails and capes that lag, swing and settle",
+  "text": "Secondary motion is everything that moves because the character moved: a ponytail that swings after a turn, a cape that trails, a tail that overshoots and settles. Animators call it follow-through and overlapping action. In code the cheap version is a damped spring: each point is pulled toward where the animation says it should be, and a damper removes energy, so it lags, overshoots a little and settles. Spring bones run this along a chain of bones. Each tip moves with Verlet integration (next = tail + (tail - previous) x (1 - drag) + a stiffness pull + gravity), then is pushed back to the bone length and out of collision spheres and capsules. Cloth is the same idea on a mesh: particles joined by distance constraints, solved by position-based dynamics (PBD) or its stiffness-independent form, XPBD. Hair uses either cards with a few spring bones, or real strands made of simulated points: in one Frostbite test, about 10,000 strands (240,000 points) took 4.7 ms of physics on a PS4. The rule is the same everywhere. State the response in time, as a half-life in seconds, not as a per-frame blend, and step at a fixed rate, so the motion looks the same at 30 and at 144 fps.",
+  "prompt": "Add a SpringChain component to a bone chain of 3 to 6 bones. Per joint keep tail and previous tail. Run it in a fixed 60 Hz loop. For each joint, root to tip: inertia = (tail - prev) x (1 - drag); pull = parent rotation x rest direction x stiffness x dt; external = gravity x dt + wind x dt; next = tail + inertia + pull + external; restore the bone length from the head; push out of sphere and capsule colliders on head, neck, shoulders and torso, then fix the length again; aim the bone at the tail. Starting values: drag 0.4, stiffness 1.0, gravity 0.2. Add a half-life damper for single values. Debug view: tails, colliders, length error. Reset after teleports.",
+  "sections": [
+   [
+    "When to use it",
+    "Use spring bones for things that hang off bones and should swing: ponytails, tails, ears, scarves, skirts, cape bones, antennas. Use a cloth simulation for large surfaces that the player sees up close and that move unpredictably: capes, long coats, flags. Use strand hair only for hero close-ups on high-end hardware; for everything else cards plus three to five spring bones read as hair. Do not simulate when the motion is always the same: a flag in a cutscene, a cape in a fixed idle loop or far background cloth can be baked into the clip or into vertex animation, which costs nothing at runtime and cannot explode. Do not simulate when a sine wave in the vertex shader already sells the wind."
+   ],
+   [
+    "Implementation example",
+    "```\n// one spring-bone joint, fixed step dt, root to tip (the VRM spring-bone model)\ninertia  = (tail - prevTail) * (1 - drag)\npull     = parentWorldRot * restLocalRot * boneAxis * stiffness * dt\nexternal = (gravityDir * gravityPower + wind) * dt\nnext     = tail + inertia + pull + external\nnext     = head + normalize(next - head) * boneLength          // keep the length\nfor c in colliders:                                              // spheres, capsules\n    d = distance(next, c) - c.radius - jointRadius\n    if d < 0:  next -= c.normal * d;  next = head + normalize(next - head) * boneLength\nprevTail = tail;  tail = next\nbone.rotation = fromTo(boneAxis, tail - head)\n\n// frame-rate independent single value: half-life in seconds, not a blend per frame\nx = lerp(x, goal, 1 - pow(2, -dt / halflife))      // not lerp(x, goal, 0.1)\n\n// fixed step\nacc += realDt;  while acc >= 1/60: step(1/60); acc -= 1/60\n```"
+   ],
+   [
+    "Common mistakes",
+    "Writing the lag as lerp(x, goal, 0.1) every frame: the response is three times slower in seconds at 30 fps than at 90 fps. Use an exact form with a half-life instead. Letting the chain follow the head's world motion, so a teleport or a camera cut whips the hair across the screen. Reset after teleports and evaluate the chain in a centre space that cancels locomotion, as the VRM spec's centre node does. Skipping collision, so capes and hair cut through the shoulders; four to six capsules on the body are enough. Trusting a PBD stiffness slider: the same cloth feels different at another iteration count or frame rate. Use substeps or XPBD compliance, and see the constraint solvers lesson. Letting cloth stretch. Real cloth stretches maybe 0 to 5 percent, so use rigid edge constraints and tune only the bending. Simulating every strand at full rate at any distance. In early Frostbite tests, simulating a tenth of the strands and interpolating the rest gave about a 5x speed-up, so give far hair a few guide strands or turn it off."
+   ]
+  ],
+  "related": [
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "squash-and-stretch",
+    "Squash and stretch"
+   ],
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "163"
+ },
+ {
+  "slug": "facial-animation",
+  "name": "Blend shapes and facial animation",
+  "tagline": "faces from weights: blend shapes, face bones and lip sync",
+  "text": "A face is animated by a handful of numbers, each pushing the mesh toward one pose. A blend shape (morph target) stores the offset of every changed vertex for one pose: jaw open, left brow up, a smile. At runtime the face is the neutral mesh plus the weighted sum of those offsets, with weights usually from 0 to 1. A face-bone rig does the same job with joints that move groups of vertices. Games mix both: bones for big motion such as the jaw and eyes, blend shapes for the fine shapes of lips and brows. To make shapes reusable, studios follow FACS, the Facial Action Coding System, which splits a face into muscle-based action units. Apple's ARKit reports 52 such coefficients from a phone camera (eyeBlinkLeft, jawOpen, mouthSmileRight and so on), and many pipelines use that set so capture, lip sync and sliders can all drive any character. Two shapes together can look wrong, so artists add corrective shapes that switch on only for a combination. Speech adds visemes, mouth shapes that stand for groups of sounds: Meta's lipsync uses 15, Rhubarb uses 6 to 9. Eyes need their own motion, quick jumps called saccades plus blinks. The price is memory: 52 shapes on a 20,000-vertex head is about 12 MB for positions alone.",
+  "prompt": "Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), smoothed with a half-life of about 40 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.",
+  "sections": [
+   [
+    "When to use it",
+    "Use blend shapes for the detail of the face (lips, brows, cheeks, eyelids) and whenever the same weights should come from capture, lip sync and sliders. Use face bones when memory or skinning budgets are tight (mobile, crowds, VR avatars) or the head must scale, stretch or be stylised. Compress shapes into bones for the lowest tier. Use a hybrid of bones, blend shapes and wrinkle maps for hero characters. Do not build a 52-shape face for a character who is small on screen or drawn in 2D: swap 6 to 9 mouth sprites (Rhubarb outputs exactly that) and add a blink. Do not rely on audio-driven lip sync alone for hero cutscenes; use it as a base layer under hand or capture passes."
+   ],
+   [
+    "Implementation example",
+    "```\n// delta blend shapes: face = neutral + sum(weight * delta)\nfor each vertex v: pos[v] = neutral[v] + sum over ACTIVE shapes i of w[i] * delta[i][v]\n// corrective: appears only when both shapes are on\nw[cornerPlusOpen] = w[mouthSmileLeft] * w[jawOpen]\n// viseme -> face weights, smoothed\ntarget = visemeTrack.sample(t)                       // e.g. { oh: 0.8, sil: 0.2 }\nfor shape in mapping: w[shape] = damp(w[shape], mapped(target, shape), halflife = 0.04)\n// eyes\nif t > nextSaccade:  eyeGoal = lookTarget + randomOffset(<= 5 deg);  nextSaccade = t + random(0.5, 2.0)\neyes.rot  = moveToward(eyes.rot, eyeGoal, 600 deg/s)  // fast jump\nhead.rot  = follow(eyes.rot, delay = 0.05 .. 0.1 s)\nif t > nextBlink:    playBlink(0.15);  nextBlink = t + random(3, 5)\n// memory: shapes * affectedVertices * 3 floats * 4 bytes\n// 52 * 20000 * 12 = about 12.5 MB, positions only; normals add as much again\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting weights run unclamped or driving opposite shapes together (jawOpen with mouthClose), which folds the mouth. Clamp, and add correctives. Mixing up left and right: ARKit's names are relative to the face, not to the viewer, and the camera image is mirrored, so test with a one-eye wink. Feeding raw audio visemes straight to the mouth with no smoothing, so it flickers; smooth the weights and let the shape start slightly before the sound. Keeping every shape at every level of detail: far heads should drop shapes or switch to bones, and the GPU cost scales with the shapes that are active, so skip weights at zero. Giving the eyes no saccades or blinks, which makes a dead stare. Letting lip sync and capture write all 52 channels, so the sync wipes out the brows; split upper face and lower face between sources."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "retargeting",
+    "Animation retargeting"
+   ],
+   [
+    "easing",
+    "Easing"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "164"
+ },
+ {
+  "slug": "retargeting",
+  "name": "Animation retargeting",
+  "tagline": "one clip, many bodies, feet still on the ground",
+  "text": "Retargeting plays an animation made for one skeleton on another with different bones, proportions or rest pose. Copying joint rotations by bone name is the easy start, and it works when both rigs share the same bone axes and rest pose. It fails when one rig stands in a T-pose and the other in an A-pose, because the same rotation number then points the limb somewhere else. So a retargeter first agrees on a reference pose and stores each bone's motion as a rotation away from its own rest. Unity's Humanoid avatar maps your bones onto a fixed set and asks for a T-stance; Unreal's IK Retargeter matches chains of bones and lets you edit a retarget pose; Godot maps bones with a BoneMap and the humanoid profile. Rotations are not enough, because positions do not copy: the hips travel in proportion to leg length, and feet must stay planted. So the pelvis motion is scaled by the ratio of hip heights, and IK then places feet and hands where the source touched the world. A character with legs 20 percent longer takes a longer stride. Without IK on the feet, it skates.",
+  "prompt": "Write a retargeter from skeleton S to skeleton T. 1) Bone map: a name table or auto-match for pelvis, spine, neck, head, arms, legs; unmapped bones keep their rest pose and are listed. 2) Retarget pose: put both skeletons in the same reference pose (T or A) and store each bone's global rest rotation. 3) Per frame, root to tip: dWorld = Gs x inverse(GsRest); Gt = dWorld x GtRest; local = inverse(Gt of the parent) x Gt. 4) Pelvis translation x (T hip height / S hip height). 5) Two-bone IK for feet and hands, goal = source contact position x the same ratio, weighted by a contact flag. Debug view: both skeletons side by side, stance foot speed, and an identity test (retarget onto a copy).",
+  "sections": [
+   [
+    "When to use it",
+    "Use retargeting when you buy or capture animation for one rig and need it on several characters of different size: Mixamo or mocap clips onto your own cast, shared locomotion across NPCs, user-made avatars. Do not retarget when one animation set can serve everyone. Give all characters one skeleton and vary the mesh or the bone lengths, which many games do to avoid every retargeting artifact. Do not retarget between bodies so different that a human clip makes no sense (a spider, a horse from a biped), or for contact-heavy actions that must be precise (climbing, prop interactions): re-key those on the target. Bake retargeted clips offline for shipping builds, and keep runtime retargeting for avatars you cannot know in advance."
+   ],
+   [
+    "Implementation example",
+    "```\n// both rigs are first posed in the SAME reference pose (T or A); store global rest rotations\nfunction retargetFrame(srcPose, out):\n  for bone in targetBonesRootFirst:                       // parents before children\n    s = map[bone]                                         // matching source bone, or none\n    if s is none: out.global[bone] = out.global[parent] * tgtRest.local[bone]; continue\n    dWorld = srcPose.global[s] * inverse(srcRest.global[s])   // rotation away from rest, in world axes\n    out.global[bone] = dWorld * tgtRest.global[bone]\n    out.local[bone]  = inverse(out.global[parent]) * out.global[bone]\n  scale = tgtHipHeight / srcHipHeight\n  out.pelvis.position = srcPose.pelvis.position * scale   // only the pelvis copies position\n  for limb in [footL, footR, handL, handR]:\n    goal = srcPose.global[limb.end].position * scale      // same scale as the pelvis, so planted stays planted\n    solveTwoBoneIK(out, limb, goal, weight = srcContactWeight(limb))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Retargeting between a T-pose rig and an A-pose rig without aligning the rest poses: arms hang at 45 degrees off and hands pass through the body. Fix the retarget pose (Unreal's Auto Align) or export both in the same pose. Copying position tracks for every bone, which stretches limbs when proportions differ. Copy only the pelvis or root translation, scaled, and rotations for the rest; Godot's Remove Tracks option Unimportant Positions keeps just Root and Hips. Scaling the pelvis by overall character height instead of hip or leg length, so the stride and the ground height are wrong; Godot's Normalize Position Tracks uses the Hips height for this reason. Hiding foot skate by slowing the clip down instead of using IK or stride warping. Mixing root motion into the pelvis retarget, so the character slides over the ground; keep root motion extraction separate. Leaving extra bones (fingers, twist bones, face, cloth) unmapped without noticing, so they snap to rest."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "root-motion",
+    "Root motion"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
+   ],
+   [
+    "facial-animation",
+    "Blend shapes and facial animation"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "165"
+ }
+]

@@ -1,10 +1,16 @@
 # Time slicing
 
+Also called: amortize, amortized update, stagger updates, round robin updates, work spreading, update intervals, TickInterval, Significance Manager, Animation Budget Allocator, AI LOD, bucketed updates, spread over frames.
+
 Two hundred enemies each choose a target five times a second. If they all think on the same frame, that frame is slow and the next eleven have nothing to do. Split them into groups and let one group think per frame. The total work is the same and the spike is gone. In the demo both crowds make the same number of decisions, and only the bottom graph stays flat.
 
 ## When to use it
 
 Use it for decisions, path requests, visibility checks, spawning and loading: work that can be a few frames late without anyone noticing. Keep input, physics and anything the player is looking at closely on every frame.
+
+## When not to use it
+
+Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. Do not slice when reaction time matters more than cost, such as a guard that must notice the player within 200 ms.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Give each agent a fixed group number and process one group per frame. Keep movem
 ## Mistakes to avoid
 
 Giving agents dt when they only think every sixth frame; pass the time since their last turn. Starting every timer at zero, so all of them fire together again. Splitting one long job by count when its items have very different costs. Making groups so small that a guard needs half a second to notice the player.
+
+## Check that it worked
+
+With 200 agents, log per-frame ms spent in the sliced system for 10 s. Before: a spike every Nth frame. After: the worst frame is no more than about 1.5x the mean. Assert the number of decisions per second is unchanged within 5%, and the longest wait between two turns of any agent is below your reaction limit. Trigger an urgent event (agent shot) and assert it reacts on the next frame. Check that start offsets are spread, with a histogram of the frame each agent next thinks.
 
 ## In VR
 

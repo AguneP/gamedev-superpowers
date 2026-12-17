@@ -1,10 +1,16 @@
 # Behavior trees and utility AI
 
+Also called: BT, utility AI, GOAP, HTN, goal oriented action planning, selector and sequence, AI decision making, blackboard, State Tree, LimboAI, Beehave, Unity Behavior.
+
 A behavior tree is a tree of small tasks that is ticked every frame or a few times a second. Selectors try their children in priority order until one succeeds, sequences run their children in order until one fails, and leaves are conditions (can I see the player?) and actions (move to cover). It reads like a prioritised plan and is easy to debug, because you can watch which branch is running. Utility AI instead scores every possible action from the current situation, such as health, distance and ammo, and picks the highest score, which handles many competing needs smoothly. Both need commitment: without it an NPC whose scores are close flips between two actions every tick.
 
 ## When to use it
 
 Behavior trees for most action-game enemies and companions. Utility AI when the right choice depends on many continuous factors. Finite state machines remain fine for small, fixed sets of states such as animation or door logic.
+
+## When not to use it
+
+Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Use a behavior tree for authored, readable behavior (combat flow, bosses, script
 ## Mistakes to avoid
 
 Ticking the whole tree every frame for hundreds of NPCs instead of event-driven or time-sliced ticks. Huge trees with no subtrees. Utility scores with no commitment, so NPCs dither. Curves that are never visualized, so nobody knows why an action wins.
+
+## Check that it worked
+
+Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz).
 
 ## Variants
 

@@ -1,10 +1,16 @@
 # Garbage collection hitches
 
+Also called: GC spikes, GC stutter, GC alloc, allocations per frame, incremental GC, memory churn, Mono GC, GC pauses, boxing allocations, string garbage, zero allocation, reference cycles.
+
 In engines with a garbage collector, memory for objects that are no longer referenced is reclaimed by a collector that runs periodically. If a lot of garbage has piled up, or the collector has to scan many live objects, a collection can take several milliseconds and cause a visible hitch. The two levers are producing less garbage (pooling, avoiding per-frame allocations) and controlling when and how collection runs: incremental collection spread over frames, or deferring it to quiet moments such as menus or loading.
 
 ## When to use it
 
 Any engine with a garbage-collected scripting layer: Unity (C#), Unreal (UObjects), Godot (C#), plus Lua/JS scripting. Most visible in long sessions, on consoles and on low-memory mobile devices.
+
+## When not to use it
+
+Confirm it is garbage collection first: the profiler shows a GC or CollectGarbage spike, allocation bytes per frame are above zero in steady gameplay, and the hitch repeats every 30-60 s and gets worse over time. A one-time stall the first time something appears is asset loading or shader compilation; pooling or tuning the collector will not fix it. GDScript uses reference counting, so there is no collection spike to chase there (check C# scripts and reference cycles instead). Fix per-frame allocations that the profiler names (string building, LINQ, closures, boxing, new lists) before pooling objects, pool only the types it lists, and never call a full collect during gameplay to clean up.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Keep per-frame managed allocation near zero in gameplay code: reuse buffers and 
 ## Mistakes to avoid
 
 Measuring GC only in short tests, while the hitch appears after minutes. Pooling objects but still allocating in their reset code. Calling a full collect during gameplay to 'clean up'. Building strings every frame for UI that did not change. In Unreal, huge numbers of UObjects that the collector has to walk every time.
+
+## Check that it worked
+
+In a 60 s steady gameplay run, read GC allocation per frame from the profiler (Unity: GC Alloc column or the GC.Alloc recorder) and aim for 0 B in hot loops. Log the collection count (GC.CollectionCount(0) in Unity or C#) before and after a 5 minute session and the frame times, and assert no frame above 2x the median. In Unreal, watch stat uobjects and the GC entries in Insights, and compare the longest GC time before and after. Run the long session, because the hitch can take minutes to appear.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Texture atlas
 
+Also called: sprite atlas, texture packing, texture packer, AtlasTexture, batching sprites, atlas bleeding, Texture2DArray, texture arrays, texture switching, packed textures, TexturePacker.
+
 The GPU draws with one set of textures at a time. Draw a coin, a heart and a coin from three files and it has to switch twice. Put both pictures in one large image and nothing switches, so hundreds of sprites can go out in a single batch. Each sprite only remembers which rectangle of the image is its own. The demo packs the same sprites both ways and counts the draws.
 
 ## When to use it
 
 Use it for interface icons, 2D sprites, fonts, tiles and small props. Group by when things are on screen, for example one atlas per biome, not one for the whole game. A texture array is better for tiling ground textures, which cannot repeat inside an atlas.
+
+## When not to use it
+
+Do not build an atlas until the capture shows texture switches or batches are the cost; with a few dozen sprites, or where the engine already batches by texture (Godot 2D, Unity SRP Batcher), it adds a build step for nothing. Do not pack the whole game into one atlas: group by when things are on screen (one per biome or screen), or one icon keeps everything in memory. Do not atlas 3D tiling textures, which cannot repeat inside an atlas; use a texture array. Remember that a different shader or blend mode between two sprites still breaks the batch.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Pack sprites that appear together into one texture of up to 2048 or 4096 pixels.
 ## Mistakes to avoid
 
 Leaving no padding, so a thin line of the neighbor shows along the edge when the sprite scales. Placing sprites from different screens in one atlas, which keeps it all in memory for a single icon. Expecting one draw call when a different shader or a piece of text sits between the sprites in draw order. Editing the packed image by hand, so the next build erases the change.
+
+## Check that it worked
+
+Count batches at one fixed scene before and after (Unity Frame Debugger events or Stats > Batches, Godot Monitors > Draw Calls) and assert the drop you expect, for example three texture files becoming one batch. Take screenshots at 1x, 0.5x and a fractional scale and check there is no line from a neighbouring sprite on any edge. Print the atlas size (assert 2048 or 4096 at most) and the share of used pixels. Leave the screen and assert texture memory returns to the earlier level. Check each saved rectangle against the original sprite size.
 
 ## In VR
 

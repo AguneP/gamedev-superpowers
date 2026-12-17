@@ -1,10 +1,16 @@
 # Raycasting
 
+Also called: raycast, ray casting, line trace, LineTraceByChannel, hitscan, ray query, Physics.Raycast, intersect_ray, line of sight, ground probe, SphereCast, RaycastCommand.
+
 A raycast answers one question: starting here and going that way, what do I touch first? The answer comes with the point, the distance, the object and the direction its surface faces. One query is enough for an instant-hit gun, a guard checking whether it can see you, a mouse click on a unit, or a foot looking for the floor. In the demo, the top ray hits the shooter itself, because nobody told it what to ignore.
 
 ## When to use it
 
 Use it for hitscan weapons, line of sight, picking with the mouse, ground checks and placing objects. Use an overlap test for an area such as an explosion, and a sweep for something with thickness.
+
+## When not to use it
+
+Don't use one thin ray for something that has width, such as a thrown object, a character ground check or a projectile with a radius; cast a sphere or capsule instead. Don't fire hundreds of physics rays per frame from every agent: stagger them across frames, batch them (RaycastCommand, async traces) or use a cheaper query. On a plain tile or voxel grid skip the physics engine and walk the grid with a DDA loop or just look up the cell.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Cast from the origin along a normalized direction with a maximum distance and a 
 ## Mistakes to avoid
 
 Passing a target position where the function expects a direction. Forgetting the layer filter, so the ray stops on an invisible trigger. Firing from the camera without checking the muzzle, which lets players shoot from behind cover. Using one thin ray under the character's center as the ground check, so they fall while standing on an edge.
+
+## Check that it worked
+
+Build a small test scene with known answers: a wall 10 m away must return distance 10 +/- 0.001 and the wall's normal, and a ray fired from the shooter must never return the shooter (assert hit.collider != self). Also test a miss (the no-hit branch runs), a ray starting inside a collider, and a thin target at 5, 20 and 50 m. Turn on a debug draw that colors rays by hit or miss, and log casts per frame; keep the total under a budget you pick up front (for example 100 casts or 0.5 ms).
 
 ## In VR
 

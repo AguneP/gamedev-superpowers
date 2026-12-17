@@ -1,10 +1,16 @@
 # Fixed timestep
 
+Also called: fixed update, FixedUpdate, physics step, physics tick, timestep, accumulator, fix your timestep, physics interpolation, jittery movement, Time.fixedDeltaTime, physics ticks per second, game loop.
+
 Physics moves in steps, and the size of the step changes the answer. Run the same jump with long frames and with short frames and it peaks at different heights. A fixed timestep keeps the step constant. The game saves up real time and spends it in equal slices, sometimes two in one frame and sometimes none. Whatever is left over tells the renderer how far to blend between the last two states, so motion still looks smooth.
 
 ## When to use it
 
 Use it for physics, character controllers, fighting games, replays and network simulation. Read buttons every frame and hand them to the next step. A menu, a particle effect or a simple puzzle game does not need it.
+
+## When not to use it
+
+Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Add each frame's duration to an accumulator. While it holds at least one step, s
 ## Mistakes to avoid
 
 Having no limit on the steps. A slow frame asks for more steps, which make the next frame slower still, until the game locks up. Drawing only the last state, so motion stutters on a 144 Hz screen. Reading a button press inside the step, where a frame with no steps loses it. Assuming a fixed step makes two machines agree. Floating-point results and update order can still differ.
+
+## Check that it worked
+
+Run the same scripted input for 5 s with simulated frame rates of 30, 60 and 144 fps and assert the jump peak height and the final position match within 1% (identical on the same machine). Force a 500 ms frame and assert steps per frame never exceed the cap of 5 and that the game recovers within a second (no spiral of death). Sample the rendered position at 144 Hz and assert consecutive frames never repeat a position. Press a button on a frame that runs zero steps and assert it is handled in the next step.
 
 ## In VR
 

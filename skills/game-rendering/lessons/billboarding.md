@@ -1,10 +1,16 @@
 # Billboarding
 
+Also called: billboard, billboard sprites, camera-facing, face camera, look at camera, Y-axis billboard, axial billboard, Sprite3D, Label3D, MaterialBillboardComponent, health bar above head, cylindrical billboard.
+
 A health bar is a flat rectangle. Walk around it and it shrinks to a line, then shows its back with the name reversed. A billboard fixes this by turning the rectangle toward the camera every frame. There are two common versions. Text and effects copy the camera's rotation, so they stay flat to the screen. Trees and characters turn only around the vertical axis, so they do not lean back when you look down on them.
 
 ## When to use it
 
 Use it for names, health bars, damage numbers, smoke, sparks and distant trees. Use a real mesh when the player can walk right around the object or look straight down on it, because the turning becomes obvious.
+
+## When not to use it
+
+Don't billboard anything the player can walk around, look straight down on or inspect up close: props, characters in a 3D game, thick foliage. A real mesh, or a sprite with several viewing angles, reads better. Don't build a billboard system for a handful of labels, because the engine already has one (Godot `billboard_mode`, Unity particle render mode, Unreal's widget component in screen space). For hundreds of health bars, use one batched or instanced draw or a screen-space UI layer instead of a script on every label.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ For labels, copy the camera's world rotation to the quad after the camera has mo
 ## Mistakes to avoid
 
 Updating billboards before the camera, which leaves every label one frame behind. Writing a world rotation into the local rotation of a child, so the label inherits the character's turn a second time. Letting a label keep shrinking with distance until nobody can read it. Copying head roll in VR, where tilting your head makes every name tag tilt too.
+
+## Check that it worked
+
+Orbit the camera 360° around a label and look straight down on it, taking a screenshot every 45°: the text must never mirror, and an upright (axial) billboard must stay vertical when the camera looks down. Each frame, after the camera update, log the angle between the billboard's forward and the camera's forward; it should be under 0.01°, and a value that grows with camera speed means the billboard runs one frame late. In VR, roll your head 30° and confirm name tags stay level. Stress test with 500 labels and compare frame time with and without them.
 
 ## In VR
 

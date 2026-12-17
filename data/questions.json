@@ -1683,5 +1683,482 @@
     "why": "Once you know the answer, your brain cannot accurately simulate a newcomer's mental state — silent observation replaces guesswork."
    }
   ]
+ },
+ "integrators": {
+  "question": "Why do physics engines usually move a body with the velocity they just updated (semi-implicit Euler) instead of the old one?",
+  "answers": [
+   "The energy of a spring or orbit only wobbles and never grows, at the same cost as explicit Euler",
+   "It is exact, so the step size no longer matters",
+   "It needs one force evaluation fewer than explicit Euler"
+  ],
+  "why": "Swapping the two lines makes the method symplectic: the error stays bounded instead of adding energy on every step. It is still only an approximation, and it still goes unstable if the step is too long for the stiffness."
+ },
+ "constraint-solvers": {
+  "question": "A rope with a heavy ball stretches, and you can afford 8 solver passes per frame. What usually works best?",
+  "answers": [
+   "Eight substeps with one pass each",
+   "One big step with eight passes",
+   "Shorter links with the same single step"
+  ],
+  "why": "Smaller steps move the ball less between passes, so each pass has less error to fix. The same number of passes spent inside one long step has to undo a whole frame of fall at once."
+ },
+ "asset-pipeline": {
+  "question": "Why does a pipeline decide whether to rebuild an asset by hashing its inputs instead of comparing file modification times?",
+  "answers": [
+   "The hash says whether the result could be different, so unchanged work is skipped even after a branch switch or a re-save, and changed settings or tools still trigger a rebuild",
+   "Hashes are always faster to compute than reading a file's modification time",
+   "Build machines cannot read file times, so a hash is the only option"
+  ],
+  "why": "Modification times change when nothing changed (checkout, copy) and stay the same when the tool or settings changed. A hash of source bytes, settings and importer version tracks exactly what could change the output."
+ },
+ "hot-reload": {
+  "question": "What must be kept alive, outside the code that gets replaced, so a code hot reload can continue the game where it was?",
+  "answers": [
+   "The game state, held in memory that the host program owns and not in the reloaded module",
+   "The compiled functions of the old module, so they can still be called",
+   "A copy of the level reloaded from disk so everything starts fresh"
+  ],
+  "why": "The new module is just new code working on the same data. If state lives inside the module, or points into it, reloading destroys it or leaves dangling pointers."
+ },
+ "debug-visualization": {
+  "question": "Why should a debug shape be drawn from the same data the game logic reads?",
+  "answers": [
+   "A drawing built from a copy can disagree with what the game actually does, so you trust a picture that is wrong",
+   "It uses less memory than keeping a second copy",
+   "Engines refuse to draw shapes that are not part of the game"
+  ],
+  "why": "A debug view is only useful if it shows the truth. If it draws the mesh bounds while physics uses a capsule, you will chase a bug that is not there."
+ },
+ "wave-function-collapse": {
+  "question": "Wave function collapse collapses a cell, and one of its neighbors is left with zero possible tiles. What does that mean?",
+  "answers": [
+   "A contradiction: this partial layout cannot be finished, so restart or backtrack",
+   "That neighbor is finished and the solver can skip it from now on",
+   "That neighbor should be collapsed next because it has the lowest entropy"
+  ],
+  "why": "A cell with no options has no tile that fits its neighbors, so continuing would place an illegal tile. A finished cell has exactly one option left, not zero."
+ },
+ "l-systems": {
+  "question": "In an L-system, what does the turtle do when it reads the character [ in the string?",
+  "answers": [
+   "It saves its position and heading, so a later ] can return to that point and start another branch",
+   "It starts a new, longer round of rewriting",
+   "It turns left by the branching angle"
+  ],
+  "why": "The brackets are a stack: [ pushes the turtle's state and ] pops it. That is how a trunk can sprout side branches and then continue."
+ },
+ "dungeon-generation": {
+  "question": "A cellular automata cave looks great, but on some seeds the exit sits in a pocket the player cannot walk to. What is the right fix?",
+  "answers": [
+   "Flood-fill from the start after carving, then keep or connect only the reachable region and reject seeds that fail",
+   "Run more smoothing passes until the caves are rounder",
+   "Use a smaller seed range so only good seeds are picked"
+  ],
+  "why": "Smoothing makes shapes nicer but never promises one connected region. Only a flood fill from the start proves what the player can reach."
+ },
+ "palette-tricks": {
+  "question": "Why must an index texture use point (nearest) filtering?",
+  "answers": [
+   "Filtering blends neighbouring index values, and the blended number points at an unrelated palette color",
+   "Nearest filtering is faster on every GPU",
+   "Indices are stored in sRGB and filtering corrupts their gamma"
+  ],
+  "why": "An index is a label, not a quantity. The average of slot 3 and slot 9 is slot 6, which is a different color, so any blending produces wrong colors."
+ },
+ "ordered-dithering": {
+  "question": "Why does blue noise usually look better than white noise as a dither threshold?",
+  "answers": [
+   "It has no low-frequency clumps or holes, so every small area averages closer to the target value",
+   "It uses fewer threshold levels, so it is faster to compute",
+   "It never repeats, so the pattern cannot be seen"
+  ],
+  "why": "White noise is random at every scale, so it leaves visible clusters and gaps. Blue noise keeps energy at high frequencies only, which spreads the dots evenly while staying unordered."
+ },
+ "tile-reuse": {
+  "question": "What lets BX3D fit 32 pre-rendered views of an island on an NES cartridge?",
+  "answers": [
+   "All 32 views share one library of 8x8 tiles, so repeated and similar patches are stored once",
+   "Each view is stored as a heavily compressed JPEG that the NES decodes",
+   "The NES renders the views in real time from a small 3D mesh"
+  ],
+  "why": "Each view is stored only as a list of tile choices. Flat areas and dithered gradients reuse the same few tiles across hills and across views, so the library stays small."
+ },
+ "prerendered-views": {
+  "question": "A pre-rendered background shows a table, and a live 3D character walks behind it. What does the renderer need to hide the character correctly?",
+  "answers": [
+   "A depth map or mask baked with the background for that camera angle",
+   "A higher resolution background picture",
+   "A second copy of the character drawn at lower resolution"
+  ],
+  "why": "The picture itself has no depth. Without per-pixel depth or a hand-cut mask, the live character is always drawn on top, and it cannot walk behind anything."
+ },
+ "compute-shaders": {
+  "question": "A compute shader must process 1,000 items with 64 threads per group. How many groups do you dispatch?",
+  "answers": [
+   "16, and the shader exits early for ids of 1,000 and above",
+   "15, because 1,000 / 64 rounds to 15",
+   "1,000, one group per item"
+  ],
+  "why": "ceil(1000 / 64) is 16 groups, which is 1,024 threads. The last 24 threads have no item, so the shader must check the index and return. Rounding down would leave the last 40 items unprocessed."
+ },
+ "gpu-driven-rendering": {
+  "question": "Why does two-phase occlusion culling have a second phase?",
+  "answers": [
+   "Objects hidden last frame may be visible now, so it rebuilds the depth pyramid from what was just drawn and tests the skipped ones",
+   "It draws transparent objects after the opaque ones",
+   "It doubles the resolution of the depth pyramid for small objects"
+  ],
+  "why": "The first phase uses last frame's visibility as a guess for the occluders, which can wrongly hide things that just became visible. The second phase builds the pyramid from the current depth and draws any skipped object that passes."
+ },
+ "webgpu": {
+  "question": "A player opens your WebGPU-only game in Safari on an iPhone that cannot be updated to iOS 26. What happens?",
+  "answers": [
+   "navigator.gpu is missing and the game cannot start unless it has a WebGL2 fallback",
+   "WebGPU works but runs slower",
+   "The browser quietly translates WebGPU calls into WebGL"
+  ],
+  "why": "WebGPU shipped in Safari 26 on iOS 26 and later. Older iOS versions have no WebGPU at all. Browsers on iOS generally use WebKit too, so switching browser app does not help. Games for that audience need a WebGL2 path."
+ },
+ "raymarching-sdf": {
+  "question": "Why can a sphere-tracing ray safely advance by the full distance value returned by the field?",
+  "answers": [
+   "The distance is the radius of empty space around the point, so no surface can be closer along the ray",
+   "The ray direction is normalized, so any step of that length is small enough",
+   "The field is sampled on a fine grid, so surfaces are never missed between samples"
+  ],
+  "why": "A distance field says the nearest surface is at least that far away in every direction, so stepping that far cannot cross a surface. If the field overestimates, that guarantee breaks and rays skip through thin shapes."
+ },
+ "hdr-bloom": {
+  "question": "Why does mip-chain bloom (Jimenez 2014) get a wide soft glow cheaply compared with one big Gaussian blur?",
+  "answers": [
+   "Each smaller mip covers a much wider area per texel, and adding the upsampled levels gives wide tails without a large kernel",
+   "It skips the blur and instead draws a bright sprite behind every pixel above the threshold",
+   "It runs the blur at full resolution but only on the brightest 1 percent of pixels"
+  ],
+  "why": "A texel in a 1/32-size mip spans 32 pixels, so a small filter there blurs a huge area. Summing the upsampled levels builds the long soft falloff of a lens, and the passes get cheaper at each level."
+ },
+ "tone-mapping": {
+  "question": "Why do games usually apply exposure before the tone mapping curve?",
+  "answers": [
+   "Exposure picks which scene brightness becomes middle gray, and the curve then rolls the highlights above it into the displayable range",
+   "The curve only works on values between 0 and 1, so exposure must clamp the image first",
+   "Exposure removes noise so the curve has less detail to compress"
+  ],
+  "why": "Scene values are scene-referred and can be any size. The exposure multiplier decides what brightness becomes mid-gray, and the curve decides how brighter values are compressed. Clamping first would lose the highlight detail the curve is meant to keep."
+ },
+ "color-grading": {
+  "question": "Why must a LUT texture be imported with no compression and sRGB off?",
+  "answers": [
+   "It stores output colors that must come back exactly, so compression or an extra color conversion changes every graded pixel",
+   "A LUT is a normal map, so it needs the normal-map compression",
+   "Compression would make the LUT too large to fit in the cache"
+  ],
+  "why": "The LUT is data: each texel is an answer to 'what color should this input become?'. Lossy compression or an sRGB conversion changes those answers, and the neutral LUT no longer returns the original image."
+ },
+ "toon-shading": {
+  "question": "What does a toon shader do with N dot L that a standard diffuse shader uses directly as brightness?",
+  "answers": [
+   "It thresholds it, or looks it up in a tiny ramp texture, so light becomes a few flat bands",
+   "It multiplies it by a texture so bright areas get more detail",
+   "It squares it so shadows become darker and more contrasty"
+  ],
+  "why": "N dot L says how much the surface faces the light. Standard lighting turns it into a smooth gradient. Toon shading turns it into two or three flat tones with a threshold or a ramp texture, which gives the drawn look."
+ },
+ "outline-rendering": {
+  "question": "Why does an inverted-hull outline tear at the corners of a cube with hard edges, and what fixes it?",
+  "answers": [
+   "Corner vertices are duplicated with different normals, so pushing each along its own normal separates them; use smoothed outline normals",
+   "The depth buffer has too little precision at the corners; use a bigger near plane",
+   "Back faces are culled at 90 degree corners; disable culling"
+  ],
+  "why": "Hard edges are made by splitting vertices so each face has its own normal. Pushing each copy along its own normal moves them apart and opens a gap. Baking averaged normals into a UV or vertex color for the hull pass keeps the shell closed."
+ },
+ "volumetric-fog": {
+  "question": "Why are the depth slices of a froxel fog grid usually spaced exponentially instead of evenly?",
+  "answers": [
+   "Fog near the camera needs fine detail and far fog changes slowly, so more slices are spent near the camera",
+   "3D textures can only be created with exponential sizes",
+   "It makes the cells line up with the shadow map cascades exactly"
+  ],
+  "why": "Even slices would give distant fog far more resolution than it needs and leave the nearby fog blocky. Exponential spacing keeps the cells roughly cubic in view space, spending the budget where the player sees detail."
+ },
+ "atmospheric-scattering": {
+  "question": "Why does the sun look red and orange near the horizon at sunset?",
+  "answers": [
+   "Its light crosses much more air, so blue is scattered out of the beam and mostly red and orange remains",
+   "The sun cools down and gives off redder light at the end of the day",
+   "Dust near the ground reflects only red light toward the viewer"
+  ],
+  "why": "Rayleigh scattering removes short wavelengths much more than long ones, and the path through the atmosphere is longest at the horizon. Dust and haze (Mie scattering) add glow but are not the main reason for the red."
+ },
+ "temporal-reprojection": {
+  "question": "A skinned character plays an animation while the camera stands still, but its vertex shader gives the same position for 'previous' and 'current'. What do you see with TAA on?",
+  "answers": [
+   "A ghost trail behind the moving limbs, because history is read from where the surface never was",
+   "Nothing wrong: with a still camera the history is always valid",
+   "Only thin-line flicker on the character's silhouette"
+  ],
+  "why": "Reprojection reads history at the pixel minus its motion vector. A zero vector reads the pixel's own old location, which now shows the background or the old pose, so stale colors smear until neighborhood clipping removes them. Clipping limits the damage but cannot replace a correct vector."
+ },
+ "gpu-frame-captures": {
+  "question": "You halve the render resolution and GPU time drops by only 10 percent. What does that tell you?",
+  "answers": [
+   "Pixels are not the main limit, so look at vertex work, bandwidth, tiny draws or the CPU",
+   "The capture tool is broken and the numbers cannot be used",
+   "Overdraw is the problem, so reduce particle count"
+  ],
+  "why": "Half the resolution on each side is a quarter of the pixels, so a purely pixel-bound frame would lose about 75 percent of its GPU time. A 10 percent drop means most of the time is spent on work that does not scale with pixels."
+ },
+ "image-based-lighting": {
+  "question": "Why do you usually remove or clamp the sun in an HDRI before using it for image-based lighting?",
+  "answers": [
+   "Its texels are thousands of times brighter than the sky, so they cause sparkles in the prefilter, and a directional light would light the scene a second time with shadows",
+   "Cubemaps cannot store values above 1.0, so the sun would be cut off anyway",
+   "The sun is too small to affect diffuse lighting, so it is a waste of memory"
+  ],
+  "why": "A float cubemap can hold the sun, but a handful of extremely bright texels turn into fireflies when the map is blurred for rough reflections and, with a directional sun light, the sun is counted twice. Painting sky over the disc and lighting the sun separately also gives real shadows."
+ },
+ "area-lights": {
+  "question": "Why does lighting a glossy material with only point lights tend to look like plastic?",
+  "answers": [
+   "A point light's highlight is a tiny dot, not the shape of a real lamp or window, so artists are pushed to raise roughness to fake a bigger highlight and the material stops matching other lighting",
+   "Point lights cannot have a specular color, so everything looks like plastic",
+   "Point lights ignore roughness completely, so every surface gets the same highlight"
+  ],
+  "why": "Karis noticed that artists avoided low roughness values under point lights because the highlight was infinitesimal. That ties the material to one lighting setup. Giving lights a size removes the need to fake it in the material."
+ },
+ "light-units": {
+  "question": "An 800 lumen point light is 1 meter from a wall and faces it. About how many lux reach the wall?",
+  "answers": [
+   "About 64 lux: 800 lm divided by 4 pi is 63.7 cd, and at 1 m the inverse-square law divides by 1",
+   "800 lux, because lumens and lux are the same unit at 1 meter",
+   "About 200 lux, because a point light sends light into only a quarter of the sphere"
+  ],
+  "why": "Luminous intensity in candela is lumens per steradian, so a point light gives lumens / 4 pi. Illuminance in lux is candela divided by the squared distance times the cosine of the angle to the surface normal."
+ },
+ "skeletal-skinning": {
+  "question": "Why does a vertex need the inverse bind matrix of each bone that influences it?",
+  "answers": [
+   "It moves the vertex from the mesh's modeled pose into the bone's own space, so the bone's current transform can carry it",
+   "It normalizes the four weights so they add up to one",
+   "It stores the bone's parent so the vertex shader can walk the hierarchy"
+  ],
+  "why": "The mesh is modeled in the bind pose. The inverse bind matrix undoes each bone's bind transform, and the bone's current model-space transform then moves the vertex to the animated pose. Skip it and the mesh is offset by the bind transform."
+ },
+ "root-motion": {
+  "question": "A character plays a root-motion lunge attack. What should happen to the root bone's travel in the mesh pose?",
+  "answers": [
+   "It is taken off the skeleton each frame and applied to the capsule through the character mover",
+   "It stays on the skeleton so the mesh runs ahead of the capsule",
+   "It is ignored and the code moves the capsule at the walk speed"
+  ],
+  "why": "The mesh must stay on the capsule, so the root's movement is removed from the pose and applied to the collider through the mover. Leaving it in the pose detaches the mesh from its collision; applying it twice makes the character travel twice as far."
+ },
+ "motion-matching": {
+  "question": "In motion matching, how does the game decide which animation frame to play next?",
+  "answers": [
+   "It finds the database frame whose pose features and future-trajectory features are closest to the current pose and the player's intent",
+   "It follows a transition table that says which clip may come after the current clip",
+   "It picks the clip with the highest blend weight in a blend space driven by speed"
+  ],
+  "why": "Motion matching searches a pose database with a weighted distance between a query (current pose plus desired future path) and each stored frame, and jumps to the winner with a short blend. There is no hand-made graph of transitions."
+ },
+ "procedural-animation": {
+  "question": "On a staircase one foot's ground target is 20 cm below the animated foot. What keeps that leg from stretching straight and popping?",
+  "answers": [
+   "Lower the pelvis by the larger foot offset, so the leg that must reach farther can bend while the other foot stays on its step",
+   "Raise the IK weight to 1 so the foot snaps to the target at once",
+   "Stretch the shin bone until the foot reaches the step"
+  ],
+  "why": "A leg has a fixed length. If only the foot moves down, the knee straightens and locks. Lowering the pelvis (smoothly) by the larger offset puts both feet within reach of their targets, and the leg that now has slack bends."
+ },
+ "ragdolls": {
+  "question": "In a powered ragdoll, what does each joint's PD motor do every physics step?",
+  "answers": [
+   "It pulls the bone toward the animated rotation with a spring and a damper, so the body follows the clip but still gives way to collisions",
+   "It copies the animated rotation onto the bone, so physics only adds velocity",
+   "It locks the joint at its limits so the ragdoll cannot fall over"
+  ],
+  "why": "Torque proportional to the angle error (spring) minus the angular velocity (damper) is a soft pull, not a command. The strength sets how soft: low is limp, high is almost the animation. Writing the rotation directly would ignore every collision."
+ },
+ "secondary-motion": {
+  "question": "Why write the lag of a trailing value as lerp(x, goal, 1 - 2^(-dt / halflife)) instead of lerp(x, goal, 0.1) every frame?",
+  "answers": [
+   "The lag takes the same number of seconds at any frame rate, while a fixed blend per frame lags longer at low frame rates",
+   "It makes the value reach the goal exactly in one half-life",
+   "It avoids a square root that would be slow on the GPU"
+  ],
+  "why": "A blend per frame depends on how many frames there are per second. Writing the response as an exact function of dt and a half-life in seconds removes that dependence, and stays stable even at a very long dt."
+ },
+ "facial-animation": {
+  "question": "Why do production face rigs add corrective (combination) blend shapes?",
+  "answers": [
+   "Two shapes added together rarely look like the combined expression, so a corrective switches on only when both weights are high and fixes the overlap",
+   "They make the face use less memory than plain blend shapes",
+   "They let the weights go above 1 without breaking the mouth"
+  ],
+  "why": "Blend shapes add linearly, but real faces do not: a smile with the jaw open pulls differently than either alone. A corrective shape is sculpted for that combination and driven by the product of the two weights, so it only appears when needed."
+ },
+ "retargeting": {
+  "question": "Why do retargeters put both skeletons in the same reference pose (T or A) before copying rotations?",
+  "answers": [
+   "Each bone's motion is stored as a rotation away from its own rest, so if the rest poses differ the same rotation points the limb in a different direction",
+   "Because the animation can only be played on skeletons with the same number of bones",
+   "To make the hips travel the same distance on both skeletons"
+  ],
+  "why": "A rotation is only meaningful relative to the pose it starts from. If the source rests in a T and the target in an A, copying the delta gives arms 45 degrees off. Editing the retarget pose to match makes the deltas mean the same thing."
+ },
+ "microfacet-brdf": {
+  "question": "Why does a rough, fully reflective metal sphere look too dark under a single-scattering GGX model?",
+  "answers": [
+   "Light that bounces between microfacets is discarded by the masking-shadowing term, so energy is lost; a second lobe scaled by (1/E - 1) adds it back",
+   "GGX's long tail spreads the highlight so thin that it fades; the fix is to raise the light intensity on rough materials",
+   "Schlick's Fresnel underestimates reflectance at normal incidence; the fix is to set F0 to 1 on every rough metal"
+  ],
+  "why": "The model counts only the first bounce. On a rough surface many rays hit a neighboring facet and are thrown away by G, but in reality they bounce again and leave. Compensation adds that missing energy and keeps the white furnace test at 1."
+ },
+ "material-lobes": {
+  "question": "When a clear coat sits on a base material, why must the base's reflected light be scaled down by (1 - Fc)?",
+  "answers": [
+   "Whatever the coat reflects never enters the layers below it, so the base must lose that share or the material would create energy",
+   "The coat is tinted, so it absorbs part of the red channel before the light reaches the base",
+   "The base has its own Fresnel term, and counting it twice would double the highlight"
+  ],
+  "why": "Light is conserved: a share Fc bounces off the top interface and only 1 - Fc goes through to the base. Without the scaling a coated surface is brighter than the bare one, which fails a white furnace test."
+ },
+ "subsurface-scattering": {
+  "question": "Why is the screen-space subsurface blur applied to the diffuse lighting only, not to the specular?",
+  "answers": [
+   "Specular is a reflection off the surface and never travels under it, so blurring it only smears the highlight and makes skin look waxy",
+   "Specular is already filtered by the texture mip chain, so blurring it again would double-filter",
+   "Blurring specular would double the memory bandwidth of the pass"
+  ],
+  "why": "Subsurface scattering describes light that enters, spreads and leaves. A mirror-like highlight never enters, so it must stay sharp and be added back after the diffuse is blurred."
+ },
+ "triplanar-mapping": {
+  "question": "In triplanar mapping, why can't you use the tangent-space normal sampled through a projection directly as the world normal?",
+  "answers": [
+   "That normal's z axis points along the projection axis, not along the surface normal, so each sample must be rotated (swizzled) into world space and combined with the surface normal first",
+   "Normal maps only work on meshes that have UVs, so triplanar surfaces cannot use them at all",
+   "The three samples have different lengths, and the lighting only needs them to be normalized once"
+  ],
+  "why": "A tangent-space normal says how to tilt away from the surface, with z meaning 'straight out of the surface'. In a projection that meaning is tied to the projection axis, so you must remap each sample into world space (and flip signs on back faces) before blending."
+ },
+ "height-blending": {
+  "question": "A painted weight of 0.5 puts half sand and half stone on every pixel and the border looks smeared. What does height-based blending change?",
+  "answers": [
+   "It adds each layer's height to its weight and lets the higher layer win, so sand fills the cracks and the stone tops stay clean",
+   "It makes the painted weights sharper everywhere so the border becomes a hard line",
+   "It blurs both layers together so the seam disappears"
+  ],
+  "why": "The height map says which material sits higher at each pixel. Adding it to the painted weight keeps the painted placement but lets the shape of the stones decide the exact border."
+ },
+ "anti-tiling": {
+  "question": "Why does a plain cross-fade between two randomly offset copies of a gravel texture look washed out at the tile borders?",
+  "answers": [
+   "Averaging two unrelated samples shrinks the contrast of the texture, so the borders look grayer than the tile centers",
+   "The GPU always switches to a lower mip level at the border",
+   "Random offsets read outside the texture and return black"
+  ],
+  "why": "Mixing two independent samples pulls values toward the mean and lowers the variance. Heitz and Neyret's histogram-preserving blend, and Mikkelsen's variance-preserving weights, restore that contrast."
+ },
+ "decals": {
+  "question": "A deferred box decal sits on a wall next to a floor. How does the shader decide which pixels get the decal?",
+  "answers": [
+   "It reads the depth buffer to rebuild each pixel's world position, moves it into the box's local space and discards pixels outside the box",
+   "It tests every triangle of the scene against the box on the CPU and builds a new mesh",
+   "It paints the decal on every pixel the box covers on screen and uses the alpha to hide the rest"
+  ],
+  "why": "The box only says which screen pixels to consider. The depth buffer says where each pixel really is, so the shader can tell whether it is inside the box and compute the decal texture coordinates from that position."
+ },
+ "weathering-masks": {
+  "question": "Why does a wet concrete wall look darker, but a polished metal plate does not?",
+  "answers": [
+   "Water soaks into the rough porous surface and light scatters inside and gets absorbed; smooth or metallic surfaces only get a thin glossy water layer on top",
+   "The water on the metal reflects more light away from the camera so it looks dark",
+   "Metals have a higher albedo, which cancels the darkening from water"
+  ],
+  "why": "The darkening comes from subsurface scattering inside porous, rough materials. Lagarde's wet model scales the darkening with porosity and skips metals, so only the roughness drops and the highlight sharpens on them."
+ },
+ "volumetric-clouds": {
+  "question": "Horizon Zero Dawn's cloud march cost about 20 ms. How did Guerrilla get it to about 2 ms?",
+  "answers": [
+   "Trace a quarter-resolution buffer, update 1 of every 16 pixels in each 4×4 block per frame, and reproject the rest from the previous frame",
+   "Replace the 3D noise with a single scrolling 2D cloud texture",
+   "Cut the march to 8 steps and hide the banding with bloom"
+  ],
+  "why": "The march itself stayed expensive. Spreading it over 16 frames and reusing the last frame (about 10 times faster, they said) is what let it ship, at the price of reprojection artifacts that must be handled."
+ },
+ "ocean-waves": {
+  "question": "What does a Gerstner wave do that a plain sine wave does not?",
+  "answers": [
+   "It also moves each vertex sideways toward the crest, so crests sharpen and troughs flatten",
+   "It adds random noise to the height of every vertex",
+   "It runs an inverse FFT of a wind spectrum on the GPU"
+  ],
+  "why": "The horizontal motion bunches the surface points under each crest. The steepness k·A controls it: 0 is a sine, about 1 is a cusp, above 1 the crest loops."
+ },
+ "water-shading": {
+  "question": "A boat hull in front of a lake appears smeared across the water by the refraction. What fixes it?",
+  "answers": [
+   "Compare the scene depth at the offset UV with the water surface depth, and use the un-offset UV when the sample lies in front of the water",
+   "Increase the refraction strength so the smear leaves the screen",
+   "Turn on MSAA for the water material"
+  ],
+  "why": "The offset lookup can land on pixels that are closer to the camera than the water. Those pixels are not under the water, so the shader must reject them and read the straight, un-refracted position instead."
+ },
+ "flow-maps": {
+  "question": "Why does a flow-map shader sample the texture twice, with the second copy half a cycle behind?",
+  "answers": [
+   "Each copy fades to zero weight at its own reset, so the other copy hides the snap back to zero distortion",
+   "To get two different directions per pixel",
+   "To double the apparent speed of the water"
+  ],
+  "why": "Distortion can only grow for a short time before the texture is smeared, so it must restart. Weighting each layer by a triangle wave makes the restart happen while that layer is invisible."
+ },
+ "foliage-wind": {
+  "question": "Why is each bent vertex rescaled to its original distance from the root?",
+  "answers": [
+   "A bending branch swings along an arc, so the tree keeps its length instead of stretching like rubber",
+   "It makes the vertex shader cheaper to run",
+   "It keeps the vertex normals at unit length"
+  ],
+  "why": "Moving a vertex along the wind direction by a plain offset makes it drift away from the trunk and the branch gets longer. Putting it back at its original distance from the root turns the offset into a swing, which is how Crysis limits deformation."
+ },
+ "grass-rendering": {
+  "question": "Why widen the blades when you thin out the grass in the distance?",
+  "answers": [
+   "Fewer, wider blades cover the same ground, so the far field keeps its apparent density",
+   "Wider blades are cheaper to shade than thin blades",
+   "It hides the blade mesh's low vertex count"
+  ],
+  "why": "Coverage is roughly blade count times width. If you drop blades to save work and keep the width, the distant meadow turns thin and see-through. Scaling the width by the inverse of the density (with a cap) keeps the look."
+ },
+ "weather-effects": {
+  "question": "Why do rain, splashes and lens droplets all read the same top-down depth map?",
+  "answers": [
+   "It tells every system whether a point is under cover, so nothing rains indoors and one cheap render serves all of them",
+   "It is the only way to draw rain in a forward renderer",
+   "It makes the rain drops fall at the right speed"
+  ],
+  "why": "A roof test is the same question for every effect. One depth render from above, centred near the camera, replaces a physics ray for each drop and also positions the splashes."
+ },
+ "procedural-scattering": {
+  "question": "Why give each blue-noise point a fixed rank and keep it only when the density exceeds that rank?",
+  "answers": [
+   "Raising the density only adds points and never moves the old ones, so the world stays stable and the same for every player",
+   "It makes the random numbers cheaper to generate",
+   "It guarantees the points never overlap other layers"
+  ],
+  "why": "With a fixed rank per point, a higher density simply admits more of the same points. Painting a denser forest does not reshuffle the trees that were already there, and every machine produces the same result."
+ },
+ "splines": {
+  "question": "A car follows a spline by increasing t at a constant rate, yet it speeds up and slows down. What is the fix?",
+  "answers": [
+   "Build a table of cumulative arc length and look up t from the distance travelled",
+   "Use more control points so the curve is smoother",
+   "Switch from Bezier to Catmull-Rom"
+  ],
+  "why": "The parameter t is not distance. Equal steps in t cover short distances where control points are close and long ones where they are far apart. Measuring the curve's length and inverting it gives equal steps in distance."
  }
 }

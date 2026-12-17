@@ -1,6 +1,12 @@
 # Racing the beam (1977)
 
+Also called: Atari 2600, Atari VCS, TIA, scanline rendering, CRT beam, vertical blank, VBLANK, no frame buffer, 128 bytes of RAM, Atari 2600 programming, NTSC scanlines, WSYNC.
+
 The Atari VCS (later called the 2600) had 128 bytes of RAM. That is far too little to store a picture: even one bit per pixel for 160×192 pixels takes 3,840 bytes. Instead, the CPU rewrote the graphics registers while the TV's electron beam swept across the screen. Each scanline lasted 76 CPU cycles. A program that needed more time per line could only change the graphics every second or third line, which cut vertical detail. The demo slows the beam down and shows the cycle budget for each line.
+
+## When not to use it
+
+Don't emulate a cycle-counted scanline kernel in a modern engine; for a retro look use a post-process or fragment shader that varies per line (palette swaps, wobble). V-Sync in an engine is not 'racing the beam', it just picks when the finished frame is shown. Only count CPU cycles per line if you are writing an emulator or a real 2600 program.
 
 ## Reference design
 
@@ -20,6 +26,10 @@ Model a scanline as 76 CPU cycles, about 22.7 in horizontal blank and 53.3 while
 ## Mistakes to avoid
 
 "The console stored the image and sent it to the TV." On the VCS the image exists only while the beam passes. If the program falls behind, that line shows whatever the registers still hold.
+
+## Check that it worked
+
+Print the budget per line and assert it adds up: 76 cycles, about 22.7 in horizontal blank plus 53.3 visible. Assert the rewrite interval is ceil(W / 76) lines (W = 76 gives 1, 100 gives 2, 200 gives 3) and that vertical detail is 192 divided by that number. For the V-Sync notes, record frame times with it on: they should cluster at multiples of the refresh interval (16.7 ms at 60 Hz) within 1 ms.
 
 ## In VR
 

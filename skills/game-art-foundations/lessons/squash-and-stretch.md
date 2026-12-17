@@ -1,10 +1,16 @@
 # Squash and stretch
 
+Also called: stretch animation, 12 principles of animation, jump squash, elasticity, cartoon animation, volume preservation, jelly scale, bouncy animation, impact deformation, animation principles, morph target squash.
+
 Animators have used this since the 1930s. A falling ball gets longer along its path, flattens when it lands and springs back. The important rule is that it keeps its size: if it gets 30% taller it must get narrower to match, or it looks like it is inflating. Both robots in the demo make the same jump. The top one is a rigid picture and the bottom one feels alive.
 
 ## When to use it
 
 Use it on characters, balls, slimes, pickups and buttons. Use small amounts, around 5%, on realistic characters. Leave it off anything meant to feel hard, such as metal crates or stone, because the stiffness is the message there.
+
+## When not to use it
+
+Don't use it on things meant to feel hard (metal, stone), on realistic characters beyond about 5%, or on objects the player holds in VR. In pixel art with integer scaling, non-integer scales blur and shimmer, so use hand-drawn frames or smear frames. Don't scale the collider to get the effect.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Scale the artwork, never the collider. Stretch along the direction of travel up 
 ## Mistakes to avoid
 
 Scaling the object that holds the collider, so the character falls through the floor or gets stuck in it. Leaving the pivot in the center, which lifts the feet off the ground on every squash. Starting the squash a few frames after contact, when the eye expects it at once. Stretching the face and the text along with the body.
+
+## Check that it worked
+
+Assert that volume is preserved at every frame of the animation: x*y within 0.98-1.02 in 2D, x*y*z in 3D. Assert the collider bounds are identical before and after the squash, that the feet stay on the ground (foot y equals ground y +/- 0.5 px at maximum squash), and that the scale returns to 1 within about 0.15 s. Take screenshots at the maximum stretch and squash and compare with the effect off.
 
 ## In VR
 

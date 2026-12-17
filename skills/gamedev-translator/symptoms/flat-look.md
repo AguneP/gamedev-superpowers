@@ -37,3 +37,37 @@ Each area below can cause this. Match the closest description, then read that le
 
 - objects look like they float above the ground: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - shadowed areas are flat, uniformly dark or a single ambient color; characters look pasted on top of a nicely baked level: [Global illumination](../../game-lighting/lessons/global-illumination.md)
+- metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- metal and plastic look fake under point lights: [Area lights and light shapes](../../game-lighting/lessons/area-lights.md)
+
+## Procedural generation
+
+- trees all look the same or are copy pasted: [L-systems](../../game-procgen/lessons/l-systems.md)
+
+## Retro hardware tricks
+
+- texture memory is dominated by repeated or flat areas: [Tiles, deduplication and tile budgets](../../game-retro/lessons/tile-reuse.md)
+- fixed-camera game looks flat or too expensive to render: [Pre-rendered views and impostors](../../game-retro/lessons/prerendered-views.md)
+
+## Shaders & post-processing
+
+- bright areas are blown out to flat white: [Tone mapping and exposure](../../game-shaders/lessons/tone-mapping.md)
+- the sky looks flat or painted and does not change with the time of day: [Sky and atmospheric scattering](../../game-shaders/lessons/atmospheric-scattering.md)
+
+## Materials & surfaces
+
+- metal and plastic look like the same material: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
+- car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges: [Clear coat, sheen, anisotropy and thin film](../../game-materials/lessons/material-lobes.md)
+- skin looks like plastic or wax; leaves and grass look opaque and flat against the sun: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
+- triplanar normals look flat or lit from the wrong side: [Triplanar mapping](../../game-materials/lessons/triplanar-mapping.md)
+- grass to dirt blend looks smeared and fake: [Height-based material blending](../../game-materials/lessons/height-blending.md)
+- decals look flat and ignore lighting and the normal map: [Decals](../../game-materials/lessons/decals.md)
+- wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../../game-materials/lessons/weathering-masks.md)
+
+## Environment rendering
+
+- clouds look like flat cards or a painted skybox: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)
+- water looks flat or like a scrolling texture: [Ocean waves: Gerstner and FFT](../../game-environment/lessons/ocean-waves.md)
+- water looks like a flat blue transparent plane: [Water shading: depth, refraction, foam and caustics](../../game-environment/lessons/water-shading.md)
+- my grass looks flat and fake from the ground: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)
+- rain looks like flat gray lines; puddles have no ripples or the ripples look fake: [Rain, snow and wet weather](../../game-environment/lessons/weather-effects.md)

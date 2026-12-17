@@ -1,10 +1,16 @@
 # Sound occlusion and obstruction
 
+Also called: obstruction, audio occlusion, muffled sound behind walls, low pass filter walls, sound through walls, Steam Audio, Wwise Spatial Audio, reverb zones, Audio Gameplay Volumes, sound propagation, AudioLowPassFilter, audio raycast.
+
 A sound behind a wall should not be heard as if nothing were there. Occlusion is when the direct path and the reflections are both blocked (the sound is in another room): it gets quieter and loses its high frequencies. Obstruction is when only the direct path is blocked (a pillar between you and the source) but the room's reflections still reach you: the dry sound is muffled while the reverb stays. Games check this with raycasts from the listener to the source, often several rays to get partial values, and drive a volume and low-pass filter per voice. Bigger systems also propagate sound through portals such as doors, so a sound in the next room seems to come from the doorway.
 
 ## When to use it
 
 Any 3D game where sounds come from behind walls: shooters (footsteps through floors), stealth, horror and VR, where sound position is a big part of presence. Not needed for 2D or for sounds that are already non-diegetic.
+
+## When not to use it
+
+Don't add ray-based occlusion to 2D games, to non-diegetic sound (music, UI), or to open outdoor levels with few walls: distance attenuation is enough. In a small game with a few rooms, authored reverb zones and trigger volumes that apply a low-pass can be simpler than raycasts per voice. Only cast for voices that are audible and close enough to matter. If the project already uses Wwise or FMOD with a spatial audio package, use its occlusion rather than writing your own.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ For each audible 3D voice, cast a few rays (center plus offsets) from listener t
 ## Mistakes to avoid
 
 Only lowering the volume, which sounds like distance instead of a wall. Snapping occlusion on and off as the ray grazes a corner. One ray per voice, which flickers at edges. Raycasting every voice every frame. Treating occlusion and obstruction the same, so a pillar kills the room's reverb.
+
+## Check that it worked
+
+Place a source behind a wall, walk the listener from open sight to behind the wall, and log the occlusion value over time. It should change smoothly over about 100 to 200 ms with no flicker as a ray grazes a corner. Record the output and check that at full occlusion the energy above about 1 kHz drops and the level falls by the amount you set (for example 10 to 20 dB). With 100 voices, check in the profiler that ray casts per frame stay low because each voice casts a few times a second. Test a pillar: the direct sound should be muffled while the reverb stays.
 
 ## In VR
 

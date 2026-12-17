@@ -1,10 +1,16 @@
 # Overdraw
 
+Also called: transparency cost, alpha blending cost, fill rate, fillrate, quad overdraw, Shader Complexity, particle overdraw, overdraw heatmap, smoke slow, transparent layers, pixel cost, alpha-tested.
+
 Solid objects hide what is behind them, and the GPU can skip the hidden part. Smoke cannot hide anything. Twenty puffs in front of each other mean that one pixel is calculated twenty times. The corners of a puff look empty, but they cost the same as the middle. The heat map in the demo counts it: the white area, where the puffs pile up, was painted eight times or more.
 
 ## When to use it
 
 Look for it when the frame rate falls as the camera enters smoke, grass or fire, or when a menu with many layered panels is slow on a phone. Lowering the resolution is a quick test: if the game speeds up a lot, pixels are the problem.
+
+## When not to use it
+
+Do not spend time on overdraw before confirming you are pixel-bound: set the render scale to 0.5 or lower the window size, and if GPU time does not fall by a clear margin, overdraw is not your problem. It rarely matters for opaque scenes (early depth tests skip hidden pixels) or for a single smoke puff on desktop. It matters on mobile, with full-screen smoke, grass and layered UI. Cutting the particle count while each particle gets bigger usually makes it worse; shrink or trim the quads instead.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Measure it with the engine's overdraw view. Draw solid objects from front to bac
 ## Mistakes to avoid
 
 Reducing the particle count while making each one larger. Expecting a fully transparent pixel to be free; its shader has usually run already. Using cutout leaves on large planes, with more air than leaf. Counting only draw calls, when one call can paint the whole screen fifty times. Blending the half-resolution smoke back without depth, which leaves a halo around objects.
+
+## Check that it worked
+
+Turn on the overdraw view (Unity Scene view Overdraw or URP Rendering Debugger, Unreal Quad Overdraw and Shader Complexity, Godot debug draw Overdraw) at the worst-case spot, for example standing inside the biggest smoke cloud. No large area should reach 8 layers or more, and typical effects should stay near 4. Measure GPU ms at that same spot before and after, plus at 50% resolution, to prove pixels were the cost. If you added half-resolution smoke, take a screenshot and check for halos around nearby objects.
 
 ## In VR
 

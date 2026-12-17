@@ -1,10 +1,16 @@
 # World scale and IPD
 
+Also called: IPD, interpupillary distance, VR scale, giant feeling, miniature world effect, World to Meters, VR world scale, stereo separation, tracking origin, floor level origin, XR Origin, world_scale.
+
 In VR the player judges size and distance with both eyes: the closer an object, the more the two eyes turn inward to look at it. The engine renders the two views from cameras that are one IPD (interpupillary distance, about 63 mm on average) apart. If the virtual eyes are further apart than the player's real ones, the world looks small, like a dollhouse; if they are closer together, the player feels tiny in a giant world. That is why 1 unit must equal 1 meter in the art, and why the camera rig must not be scaled. The headset's IPD and the tracked floor height come from the runtime, so never hard-code them.
 
 ## When to use it
 
 Always in VR. Deliberate exceptions, like playing as a giant or a mouse, change the world scale (or the camera separation) on purpose and keep it constant.
+
+## When not to use it
+
+Never scale the XR rig or camera to make the player taller or shorter, hard-code an IPD of 64 mm, or add a fixed eye height on top of a floor-level origin. For a giant or a mouse, change the world scale deliberately and keep it constant. If testers say the world looks like a dollhouse or that they feel tiny, the cause is camera separation or art scale, so fix those instead of compensating with the rig.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Author the world at 1 unit = 1 meter, never scale the XR rig or camera to make t
 ## Mistakes to avoid
 
 Scaling the camera rig to fix 'the player is too short'. Importing art in centimetres or inches into a meters engine. Adding a fixed eye height on top of a floor-level origin, so seated or tall players see the world from the wrong height. Hard-coding 64 mm between the cameras.
+
+## Check that it worked
+
+Print at startup: rig scale (assert 1, 1, 1), world scale (Unreal World to Meters 100), tracking origin (floor), and the IPD read from the runtime in mm (assert it is between 50 and 75 and not a constant). Assert camera height equals the tracked head height within 2 cm for a standing and a seated session. Measure imported asset bounds: a door should be about 2 m and a table about 0.75 m within 5%. In the headset, stand next to a known 1.8 m reference object.
 
 ## In VR
 

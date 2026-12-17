@@ -1,10 +1,16 @@
 # Anti-aliasing
 
+Also called: AA, MSAA, FXAA, SMAA, TAA, SSAA, jaggies, aliasing, jagged edges, supersampling, DLAA, shimmering edges.
+
 A pixel can only be one color, so a thin line or a polygon edge that covers half a pixel becomes a staircase, and when the camera moves those steps crawl and flicker. Supersampling renders more samples per pixel and averages them, which is the reference result and expensive. MSAA tests coverage at several points per pixel but shades once, so it is cheap for geometric edges and does nothing for shader aliasing. Post-process filters such as FXAA and SMAA blur detected edges, and temporal AA (TAA) jitters the camera every frame and accumulates samples over time, which removes most aliasing but can ghost and blur in motion.
 
 ## When to use it
 
 Always pick one AA method deliberately. MSAA for forward and VR renderers, temporal methods for deferred renderers with many small details, post-process AA when budgets are tiny.
+
+## When not to use it
+
+Do not stack AA methods (for example TAA plus FXAA plus an upscaler). Do not use MSAA on a deferred renderer expecting it to fix shader, specular or alpha-tested foliage aliasing; it does not. Do not use TAA where motion vectors are missing for animated objects, or in pixel-art and 2D games with integer scaling, which need no AA. Do not apply post-process AA to text and UI. If textures shimmer, check mipmaps and anisotropic filtering before changing AA; if highlights shimmer, filter the normal and roughness maps.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ In VR use 4× MSAA (forward rendering) and keep thin geometry and specular highl
 ## Mistakes to avoid
 
 Judging AA on still screenshots. TAA without motion vectors on animated objects, which ghost. Sharpening hard enough to bring the crawl back. Post-process AA on text and UI. Expecting MSAA to fix shimmering specular or alpha-tested foliage (use alpha to coverage).
+
+## Check that it worked
+
+Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wires, foliage) and compute the mean frame-to-frame difference on edge pixels for each method; lower means less crawl. Ghosting test: move a high-contrast object across a dark background and measure the trail behind it, which should be only a few pixels. Zoom into UI text in a screenshot to confirm it is sharp. Print the active AA settings and assert exactly one method is on (in VR, 4x MSAA). Log the GPU ms of the AA pass.
 
 ## Variants
 

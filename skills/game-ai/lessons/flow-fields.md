@@ -1,10 +1,16 @@
 # Flow fields
 
+Also called: vector field pathfinding, Dijkstra map, integration field, RTS crowd pathfinding, Supreme Commander flowfield, crowd navigation, flowfield, many units pathfinding, cost field, swarm pathfinding, tower defense pathfinding, vector field.
+
 When hundreds of units head for the same place, running A* for each one wastes time and makes them queue along the same narrow line. A flow field turns the problem around: run one search outward from the goal over the whole grid (a Dijkstra or breadth-first integration field), then store at each cell the direction to the cheapest neighbor. Every unit just reads the arrow under its feet, so the cost no longer grows with the number of units. Add local steering (separation, avoidance) on top so units do not overlap, and recompute only the sectors that change when a wall or door changes.
 
 ## When to use it
 
 RTS armies, zombie hordes, crowds and tower defense: many agents, few destinations. For a handful of units with different goals, plain A* per unit is simpler and cheaper.
+
+## When not to use it
+
+Don't use a flow field for a handful of units or when each unit has its own goal; A* or the engine's navmesh agents are simpler and cheaper. Under a few hundred agents sharing one goal, navmesh agents with avoidance are often fast enough, so measure first. A grid field also fits poorly in 3D flight or stacked multi-level spaces. Don't rebuild a large map's field every frame.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Use a flow field when many units share a goal: build a cost grid, compute an int
 ## Mistakes to avoid
 
 Recomputing the whole field every frame. Units stacking on one cell because there is no separation steering. Diagonal moves that cut through wall corners. Using a flow field for one unit with a unique goal, where A* is cheaper. Rebuilding the whole map when one door opens instead of the affected sectors.
+
+## Check that it worked
+
+Benchmark 100, 1,000 and 5,000 units heading to one goal, with per-unit A* and with the field, and print milliseconds per frame for building the field and for steering. Field build time should depend on grid size, not unit count. Draw the arrows and cost values in a debug view and check every walkable cell points to a lower-cost neighbour and none cut across wall corners. Open and close a door and log how many cells are recomputed; only the affected sector should be. After 30 seconds, count units that are stuck on one cell or oscillating.
 
 ## In VR
 

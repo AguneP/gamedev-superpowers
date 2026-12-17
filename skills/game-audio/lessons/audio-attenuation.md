@@ -1,10 +1,16 @@
 # Audio attenuation
 
+Also called: distance falloff, rolloff, inverse distance, 3D audio, spatial audio, spatial blend, Sound Attenuation, min max distance, HRTF, AudioStreamPlayer3D, inverse square law, 6 dB per doubling.
+
 Sound gets quieter with distance: in open air every doubling of the distance costs about 6 dB, which is an inverse-distance curve, not a straight line. Engines model it with a minimum distance, inside which the sound stays at full volume, a rolloff curve, and a maximum distance where it is culled. A linear curve keeps far sounds too loud and then cuts them off abruptly. Distance also removes high frequencies, so a low-pass filter that closes with distance (and behind walls) makes far sounds read as far. Spatialisation then pans the sound, or applies HRTFs in VR, so the player can point at it.
 
 ## When to use it
 
 For every 3D sound. UI, music and the player's own voice-over stay 2D.
+
+## When not to use it
+
+Keep UI, music, narration and the player's own voice 2D; do not give them distance curves. Do not build custom curves and raycast occlusion for a small 2D game, where a pan and a distance volume are enough, or when the engine default already sounds right. Occlusion raycasts cost per sound: do them only for audible sounds and at 5 to 10 Hz, not every frame for every voice.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance mat
 ## Mistakes to avoid
 
 Linear rolloff for everything. One min/max distance for all sounds. Attaching the listener to the camera in third person, so sounds pan around the camera instead of the character. No voice limit, so 50 quiet sounds eat the mix. Occlusion done with a hard mute.
+
+## Check that it worked
+
+Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, rotate the camera only and assert the panning does not change.
 
 ## In VR
 

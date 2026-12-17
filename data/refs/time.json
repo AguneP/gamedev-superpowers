@@ -34,7 +34,7 @@
    },
    {
     "book": "gea3",
-    "where": "Chapter 'The Game Loop and Real-Time Simulation' (measuring and clamping time)",
+    "where": "Ch. 8 The Game Loop and Real-Time Simulation (measuring and clamping time)",
     "why": "How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling."
    }
   ],
@@ -43,7 +43,9 @@
    "unreal": "DeltaSeconds in Tick. FMath::FInterpTo/VInterpTo take dt but are not exactly frame-rate independent at low frame rates; for exact smoothing use the exp form.",
    "godot": "`delta` in _process / _physics_process. Use `lerp(a, b, 1.0 - exp(-k * delta))`."
   },
-  "vr": "Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/120, Valve Index up to 144, PSVR2 90/120), and runtimes can drop to half rate with reprojection when frames are missed. Code that assumed 60 fps breaks in a VR port: tie every per-frame constant to delta time and test at the lowest and highest rate you ship."
+  "vr": "Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/120, Valve Index up to 144, PSVR2 90/120), and runtimes can drop to half rate with reprojection when frames are missed. Code that assumed 60 fps breaks in a VR port: tie every per-frame constant to delta time and test at the lowest and highest rate you ship.",
+  "avoid": "Do not multiply by dt for one-time changes (a jump impulse, a shot, a spawn), for mouse or touch movement (it already reports distance), or in a turn-based or tick-based game. Do not rely on a variable dt for physics, replays or anything that must give the same result every run: use a fixed timestep there. Smoothing written as lerp(a, b, 0.1) or lerp(a, b, k * dt) is still frame-rate dependent; use 1 - exp(-rate * dt). A game that is locked to one fixed update rate and has no frame-rate variation can skip it, but the habit costs nothing.",
+  "verify": "Write a test that runs the movement for 2 s of game time with fake dt values of 1/30, 1/60, 1/144 and 1/240 and assert the final positions agree within 1%. Do the same for smoothing, a fade and a timer, and assert the elapsed time is the same. Inject one 0.5 s frame and assert dt is capped near 0.1 and nothing tunnels through a wall. Cap the real game at 30 fps for a minute and check that speeds look unchanged."
  },
  "frame-budget": {
   "symptoms": [
@@ -55,7 +57,7 @@
    {
     "first": true,
     "book": "gea3",
-    "where": "Chapters on tools for debugging/development (profiling) and the game loop",
+    "where": "Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop",
     "why": "How a real engine splits a frame, measures it and budgets each subsystem."
    },
    {
@@ -121,7 +123,9 @@
    "unreal": "`stat unit` / `stat unitgraph` (Game, Draw, GPU, RHIT), `stat gpu`, Unreal Insights with -trace=default,counters. `DumpTicks` lists every ticking actor and component. Add your own scopes with SCOPE_CYCLE_COUNTER or SCOPED_NAMED_EVENT. Profile a packaged build, not the editor.",
    "godot": "Debugger > Profiler and Visual Profiler; Performance.get_monitor() for in-game overlays."
   },
-  "vr": "Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device."
+  "vr": "Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device.",
+  "avoid": "The budget is a planning tool, not a technique, so do not use it to justify shaving a system that is already under its share while the other side (CPU or GPU) is the one finishing last. Do not use a single 16.7 ms for every platform; set one per target, and give phones less than their peak for heat. An average under budget does not rule out hitches: periodic spikes need their own diagnosis (garbage collection, loading, shader compilation). Do not chase 120 fps in a turn-based or puzzle game where 30 or 60 is plenty.",
+  "verify": "On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms and check it sums to the budget; report which side is slower and re-measure the same scene after each change."
  },
  "time-slicing": {
   "symptoms": [
@@ -191,7 +195,9 @@
    "unreal": "PrimaryActorTick.TickInterval per tier, chosen by the Significance Manager (`stat significancemanager`, `ShowDebug SignificanceManager`). Animation Budget Allocator plugin caps skeletal animation cost with `a.Budget.BudgetMs`. AsyncLineTraceByChannel / AsyncSweepByChannel return results next frame. `DumpTicks` to find what is ticking.",
    "godot": "Distribute work with `Engine.get_physics_frames() % N`; NavigationServer queries can run on threads."
   },
-  "vr": "Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice everything that isn't tied to the player's hands or head; keep held-object physics every frame."
+  "vr": "Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice everything that isn't tied to the player's hands or head; keep held-object physics every frame.",
+  "avoid": "Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. Do not slice when reaction time matters more than cost, such as a guard that must notice the player within 200 ms.",
+  "verify": "With 200 agents, log per-frame ms spent in the sliced system for 10 s. Before: a spike every Nth frame. After: the worst frame is no more than about 1.5x the mean. Assert the number of decisions per second is unchanged within 5%, and the longest wait between two turns of any agent is below your reaction limit. Trigger an urgent event (agent shot) and assert it reacts on the next frame. Check that start offsets are spread, with a histogram of the frame each agent next thinks."
  },
  "fixed-timestep": {
   "symptoms": [
@@ -265,6 +271,8 @@
    "unreal": "Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.",
    "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+)."
   },
-  "vr": "Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jittery. Either run physics at the display rate (e.g. fixedDeltaTime = 1/90 or 1/120) or interpolate, and test with fast swings."
+  "vr": "Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jittery. Either run physics at the display rate (e.g. fixedDeltaTime = 1/90 or 1/120) or interpolate, and test with fast swings.",
+  "avoid": "Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.",
+  "verify": "Run the same scripted input for 5 s with simulated frame rates of 30, 60 and 144 fps and assert the jump peak height and the final position match within 1% (identical on the same machine). Force a 500 ms frame and assert steps per frame never exceed the cap of 5 and that the game recovers within a second (no spiral of death). Sample the rendered position at 144 Hz and assert consecutive frames never repeat a position. Press a button on a frame that runs zero steps and assert it is handled in the next step."
  }
 }

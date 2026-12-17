@@ -1,6 +1,6 @@
 # GameDev Superpowers — Game development references
 
-Built 2026-12-16.
+Built 2026-12-17.
 
 
 ## Origins of video games
@@ -10,15 +10,23 @@ Built 2026-12-16.
 
 *Games began as physics simulations on laboratory equipment*
 
+**Also called:** Tennis for Two, Spacewar!, OXO, oscilloscope game, William Higinbotham, Steve Russell, Brookhaven, history of video games, early computer games, Bertie the Brain, Nimrod, 1950s games
+
+
 **Spec:** Integrate the ball every step: v += g·dt, v −= k·|v|·v·dt for drag, p += v·dt. Bounce on the ground by flipping vertical velocity and multiplying by a restitution below 1. Draw into a buffer that fades a little each frame to imitate phosphor persistence. Compare a continuous update (many small steps) with 15 Hz sampling.
 
 
 **Symptoms:** 
 
+**When not to use it:** Don't write your own ball integrator in a project that already uses the engine's rigidbody physics, unless the arc must be exactly the same on every run or machine (artillery, golf, replays). For a teaching demo or a retro look it is fine; for ordinary props let the engine do it. Never apply drag as velocity *= 0.99 per frame, because it depends on frame rate.
+
+**Check that it worked:** Step the same throw at dt = 1/15, 1/60 and 1/240 and compare where it lands: with semi-implicit Euler the 1/60 and 1/240 results should differ by under 2%. After each bounce the apex height should shrink by the restitution squared (e.g. e = 0.8 gives 0.64 of the previous height, +/- 2%). Run the same simulation twice with a fixed step and assert the positions are bit-identical.
+
+
 **References**
 
-- ★ [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) — Brookhaven National Laboratory,  — *How Did He Do It?*. Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
-- [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) — Computer History Museum,  — *Whole page*. Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.
+- ★ [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) — Brookhaven National Laboratory — *How Did He Do It?*. Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
+- [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) — Computer History Museum — *Whole page*. Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.
 
 **Engines**
 
@@ -33,15 +41,23 @@ Built 2026-12-16.
 
 *No CPU and no software. The rules were built from logic chips.*
 
+**Also called:** Pong, Atari Pong, Computer Space, Space Invaders, Breakout, discrete logic, TTL logic, hardwired games, Galaxian, Magnavox Odyssey, paddle bounce angle, 1970s arcade
+
+
 **Spec:** Split the paddle into N equal segments. On contact, compute the hit offset from the paddle's center, convert it to a segment index, and map that index to an outgoing angle between −60° and +60°. Keep the ball's speed constant. Compare with a mirror reflection, where the angle never changes.
 
 
 **Symptoms:** Rallies repeat the same bounce; Player can't aim the ball
 
+**When not to use it:** Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.
+
+**Check that it worked:** Simulate 1,000 hits at random offsets and assert the outgoing angle stays within -60 to +60 degrees and rises steadily with the offset, that the ball's speed is unchanged within 0.1%, and that the vertical speed never falls below a minimum so the ball cannot go flat. Then run a bot that aims for a corner: it should reach the target within one segment. Compare mean rally length with a mirror bounce, which should be endless for the same bot.
+
+
 **References**
 
 - ★ [Pong — World Video Game Hall of Fame](https://www.museumofplay.org/games/pong/) — The Strong National Museum of Play, 2015 — *Whole page*. Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey.
-- [Timeline of Computer History: 1972](https://www.computerhistory.org/timeline/1972/) — Computer History Museum,  — *1972 entries*. Dates for the Odyssey and Pong in the wider computing timeline.
+- [Timeline of Computer History: 1972](https://www.computerhistory.org/timeline/1972/) — Computer History Museum — *1972 entries*. Dates for the Odyssey and Pong in the wider computing timeline.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) — Steve Swink, 2008 — *Chapter 10, Game Feel in Asteroids & Classic Arcade Controls*. Shows how simple mechanical input-to-angle curves created lasting skill expression on early hardware.
 
 **Engines**
@@ -57,10 +73,18 @@ Built 2026-12-16.
 
 *With no frame buffer, the program drew the picture one scanline at a time*
 
+**Also called:** Atari 2600, Atari VCS, TIA, scanline rendering, CRT beam, vertical blank, VBLANK, no frame buffer, 128 bytes of RAM, Atari 2600 programming, NTSC scanlines, WSYNC
+
+
 **Spec:** Model a scanline as 76 CPU cycles, about 22.7 in horizontal blank and 53.3 while 160 pixels are drawn. Given W cycles of work per line, the kernel can rewrite graphics every ceil(W / 76) lines. Draw an 8-pixel-wide sprite from a per-line bitmap and show how vertical resolution drops as W grows.
 
 
 **Symptoms:** Screen tearing; Horizontal line where two frames meet
+
+**When not to use it:** Don't emulate a cycle-counted scanline kernel in a modern engine; for a retro look use a post-process or fragment shader that varies per line (palette swaps, wobble). V-Sync in an engine is not 'racing the beam', it just picks when the finished frame is shown. Only count CPU cycles per line if you are writing an emulator or a real 2600 program.
+
+**Check that it worked:** Print the budget per line and assert it adds up: 76 cycles, about 22.7 in horizontal blank plus 53.3 visible. Assert the rewrite interval is ceil(W / 76) lines (W = 76 gives 1, 100 gives 2, 200 gives 3) and that vertical detail is 192 divided by that number. For the V-Sync notes, record frame times with it on: they should cluster at multiples of the refresh interval (16.7 ms at 60 Hz) within 1 ms.
+
 
 **References**
 
@@ -80,15 +104,23 @@ Built 2026-12-16.
 
 *Store the level as tile numbers, and let the video chip draw moving objects on top*
 
+**Also called:** NES, PPU, tilemap, hardware sprites, sprite limit, background tiles, nametable, CHR ROM, sprite flicker, 8x8 tiles, Famicom, TileMapLayer
+
+
 **Spec:** Store the background as a 2D array of tile indices into a tile set, and draw by looking up each cell. For sprites, walk each scanline, take the first 8 sprites in priority order that cover it and skip the rest. Rotate the starting index each frame to spread the dropout across sprites.
 
 
 **Symptoms:** Sprites flicker when many share a row; Sprites vanish on crowded lines
 
+**When not to use it:** Don't use a tilemap for free-form, rotated or per-pixel destructible worlds; use sprites, meshes or a pixel simulation. Don't copy the 8-sprites-per-line limit or the flicker unless the person asks for retro authenticity, and then make it a toggle. If the engine has a tilemap component, use it instead of a hand-written array and draw loop.
+
+**Check that it worked:** Assert the map holds width x height indices, and that changing one index redraws only that cell. For the sprite limit, put 12 sprites on one scanline: no frame may show more than 8 of them, and over 60 frames with rotating priority each sprite should appear in about two thirds of frames (8/12). Check draw calls for a 100 x 100 tile map in the frame debugger or stats overlay; with chunked rendering it should be a handful.
+
+
 **References**
 
 - ★ [NES Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) — Rodrigo Copetti, 2019 — *Graphics: tiles, background layer and sprites*. Memory sizes, nametables, tiles and the sprite limits explained with diagrams.
-- [PPU sprite evaluation](https://www.nesdev.org/wiki/PPU_sprite_evaluation) — NESdev Wiki,  — *Whole page*. Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag.
+- [PPU sprite evaluation](https://www.nesdev.org/wiki/PPU_sprite_evaluation) — NESdev Wiki — *Whole page*. Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag.
 
 **Engines**
 
@@ -103,10 +135,18 @@ Built 2026-12-16.
 
 *One ray per screen column turned a flat grid into a 3D view*
 
+**Also called:** Wolfenstein 3D, DDA algorithm, digital differential analyzer, ray casting engine, pseudo 3D, 2.5D, Doom-style raycaster, fisheye correction, grid raycasting, column rendering, Catacomb 3D, Lode Vandevenne tutorial
+
+
 **Spec:** For each screen column x, build a ray direction dir + plane × (2x / width − 1). Step through the grid with DDA until the ray enters a wall cell. Compute the perpendicular distance and draw a strip of height screenHeight / distance. Shade walls hit on the x side differently from walls hit on the y side.
 
 
 **Symptoms:** Walls bend outward at the screen edges; Fisheye walls
+
+**When not to use it:** Don't use column raycasting when you need slopes, floors at different heights, rooms above rooms, looking up and down, or VR; use the engine's 3D renderer. Don't write a software raycaster in an engine that already has 3D unless the point is a retro look or learning. A per-pixel CPU loop at 1080p is too slow, so render at a low resolution such as 320 x 200 or use a shader.
+
+**Check that it worked:** Put a wall at a known perpendicular distance d and assert the strip height equals screenHeight / d within 1 px. Face a flat wall head-on: with the correction on, all column heights must be equal within 1 px; with it off the center must differ visibly from the edges (a quick way to catch fisheye). Compare 10,000 random DDA ray results with a brute-force grid test, and log CPU time per frame at the chosen resolution (aim for under 2 ms).
+
 
 **References**
 
@@ -127,16 +167,24 @@ Built 2026-12-16.
 
 *Console memory grew about 134 million times between 1977 and 2020*
 
+**Also called:** console history, memory growth, console generations, Moore's law games, Atari to PS5, RAM history, NES memory, PlayStation 5 specs, retro hardware specs, memory budget history, 8-bit 16-bit era, console memory
+
+
 **Spec:** Plot each platform's main memory and CPU clock against its release year on a logarithmic axis. Convert memory into a familiar budget, such as how many 64×64 RGBA8 textures fit. Note that clock speed alone ignores cores, caches and instructions per cycle.
 
 
 **Symptoms:** 
 
+**When not to use it:** Don't use the old-hardware numbers as a budget for a modern project, and don't compare clock speeds across generations. Real limits come from profiling the target device. Don't spend time on memory savings until a snapshot shows memory is the problem.
+
+**Check that it worked:** Add assertions for the conversions: a 64 x 64 RGBA8 texture is 16,384 bytes, so 128 bytes holds none and 16 GB holds 1,048,576. Capture a memory snapshot on the target device (not only the editor) and keep peak use below about 80% of that device's RAM. Log the largest categories (textures, meshes, audio) so the next saving goes where the bytes are.
+
+
 **References**
 
-- ★ [Architecture of Consoles](https://www.copetti.org/writings/consoles/) — Rodrigo Copetti,  — *Choose a console; see CPU and memory sections*. Detailed, sourced hardware write-ups for each console generation.
+- ★ [Architecture of Consoles](https://www.copetti.org/writings/consoles/) — Rodrigo Copetti — *Choose a console; see CPU and memory sections*. Detailed, sourced hardware write-ups for each console generation.
 - [PlayStation Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/playstation/) — Rodrigo Copetti, 2020 — *CPU; memory*. The 33.87 MHz R3000A, 2 MB of main RAM and the move to hardware polygons.
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Chapter 3, Fundamentals of Software Engineering & Hardware Architecture*. Connects console CPU caches, SIMD, memory hierarchy and GPU evolution to modern engine design.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 3 Fundamentals of Software Engineering for Games*. Connects console CPU caches, SIMD, memory hierarchy and GPU evolution to modern engine design.
 
 **Engines**
 
@@ -154,10 +202,18 @@ Built 2026-12-16.
 
 *Tight limits spark original mechanics*
 
+**Also called:** game jam, limitations breed creativity, one button game, Ludum Dare, Global Game Jam, 48 hour jam, design constraints, creative limits, constraint-based design, jam theme, blank page problem
+
+
 **Spec:** Pick 2–3 hard constraints before opening the engine (for example: max 2 inputs, 4 colors, 1 core verb, 10-second loop, 1 screen), write them at the top of the project brief, refuse any feature that breaks a constraint during the prototype week, and test at least three distinct mechanics inside that same box before loosening a single limit.
 
 
 **Symptoms:** Blank-page paralysis; Scope explodes before a prototype exists; Pitch doc keeps growing without playable code
+
+**When not to use it:** Don't impose tight constraints on a project that already has a defined scope, a working core loop or a team in production; there they just block features people need. They fit the start of a project or a jam. If a request clearly breaks the constraints in the brief, say so and ask which one wins instead of silently dropping either. Vague limits ('make it cozy') cannot be checked, so don't use them.
+
+**Check that it worked:** Write the constraints as a numbered list at the top of the brief, each one countable (for example at most 2 input actions, 4 palette colors, 1 screen). Add a check that counts them: the number of actions in the input map, and the number of unique colors in a screenshot. Prototype at least 3 different mechanics inside the box. In a playtest, ask 3 new players to describe the core verb in one sentence after 2 minutes of play; at least 2 should get it right.
+
 
 **References**
 
@@ -181,10 +237,18 @@ Built 2026-12-16.
 
 *Find the fun before polishing the art*
 
+**Also called:** graybox, greybox, blockout, whitebox, paper prototype, prototype first, find the fun, core loop prototype, throwaway prototype, gray boxing, Modeling Mode, CSG blockout
+
+
 **Spec:** Timebox every new mechanic prototype to 1–3 days using untextured primitives, zero menus, and hot-reloadable tuning values; define one falsifiable fun question beforehand; playtest with 2–3 people who did not build it; and either cut it or iterate on the core loop before commissioning a single final art asset.
 
 
 **Symptoms:** Weeks of art spent on a dull core loop; Team refuses to cut an unfun feature; First playtest happens right before milestone
+
+**When not to use it:** Don't graybox a mechanic that is a known quantity (a standard jump, an inventory) or a question that only real content can answer, such as the emotional tone of a story or a 50-hour progression. It also doesn't suit a team already in late production. Never let the prototype grow into the shipped code; its job is to be thrown away.
+
+**Check that it worked:** Before you start, write one fun question and a kill criterion, for example 'at least 2 of 3 new players restart the level on their own'. Timebox it: the commit history should span 3 days or less and the project should hold no imported art. Playtest with 3 people who did not build it and log time to first success, number of retries and how long each session lasts before they stop. Decide cut or iterate from those numbers and not from your own feeling.
+
 
 **References**
 
@@ -208,10 +272,18 @@ Built 2026-12-16.
 
 *New genres come from colliding two familiar verbs*
 
+**Also called:** game mashup, genre mashup, genre blending, remix ideas, brainstorming game ideas, idea generation, mechanic mashup, verb collision, game idea generator, genre fusion, SCAMPER
+
+
 **Spec:** Build a 3-column remix matrix (Core Verb × Genre Space × Rule Twist), generate at least 20 raw pairings without filtering, score each for familiarity (can a player grasp it in 10 seconds?) and twist depth (does the twist change strategy every minute?), and pick the top two to graybox.
 
 
 **Symptoms:** Game feels like a generic clone; Pitch has too many unrelated twists; Two genres feel stapled together instead of unified
+
+**When not to use it:** Don't run a remix matrix when the core mechanic is already chosen, or when the request is for a specific game or a known clone. It is a tool for getting unstuck on a pitch, not for adding features to a design that works. Don't stack more than one twist on a familiar base, or players can no longer read the game.
+
+**Check that it worked:** Keep a table with at least 20 raw pairings, each scored 1-5 for familiarity (graspable in 10 seconds) and twist depth (changes decisions every minute). Graybox the top two only. Show a new player 30 seconds of play and ask them to state the rule; at least 4 of 5 should get it. Then count the distinct strategies 5 players use in 5 minutes; if the twist is real you should see at least 3.
+
 
 **References**
 
@@ -235,10 +307,18 @@ Built 2026-12-16.
 
 *Simple overlapping rules create stories you never scripted*
 
+**Also called:** systemic design, emergence, emergent gameplay, immersive sim, chemistry engine, Breath of the Wild physics, elemental interactions, interaction matrix, multiplicative gameplay, sandbox systems, gameplay tags for materials
+
+
 **Spec:** Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire, Electricity, Wind), write a compact interaction matrix where every pair has a visible, consistent rule, apply those rules uniformly to player tools, enemies and environment props alike, and build puzzles with a goal rather than a single hardcoded solution.
 
 
 **Symptoms:** Puzzles have only one rigid solution; Players complain props feel decorative; Every interaction requires bespoke level scripting
+
+**When not to use it:** Don't build a systemic interaction matrix for a linear, authored or short game, or for a one-off puzzle where a scripted solution is enough. With fewer than about 3 material tags or 10 interactive objects the rules never multiply into anything. Online games also pay a sync cost for chain reactions, and a solo developer should cap the first version at 4 tags and 8 rules.
+
+**Check that it worked:** Write a test that loops over every pair of tags (N tags give N x N pairs) and asserts each has a defined result, even if the result is 'nothing', and that none throws. Stress the chain reactions: ignite a field of 500 flammable objects and assert the reaction ends within a bounded number of ticks and frame time stays under 16.6 ms. In a playtest, ask players to predict the result before trying it (aim for 80% correct) and count how many different solutions they find for one puzzle (at least 3).
+
 
 **References**
 
@@ -262,10 +342,18 @@ Built 2026-12-16.
 
 *Separate generating from judging — and take walks*
 
+**Also called:** brainstorming, divergent thinking, convergent thinking, incubation, creative block, take a walk, ideation phases, diverge then converge, creative process, defer judgment, scratch scene for experiments
+
+
 **Spec:** Run ideation in three timed blocks: 20 minutes of pure divergence (target 15+ sketches or mechanics with zero criticism allowed), a mandatory incubation break away from the desk (a 15-minute walk or overnight sleep), and a 20-minute convergence pass that scores candidates against your constraints and picks two to prototype.
 
 
 **Symptoms:** Brainstorms die on the first critique; Staring at the same stuck design doc for hours; Every prototype looks like a small tweak of the first idea
+
+**When not to use it:** This is a process for creative blocks, not for implementation work. Don't run a long ideation session when the person asked for a specific feature or a bug fix; give 2-3 quick options and move on. An agent cannot incubate, so when a real break is needed hand the decision back to the human instead of faking it in one sitting.
+
+**Check that it worked:** Keep a log of the three blocks with timestamps: 20 minutes of divergence with at least 15 ideas and an empty score column, a break of at least 15 minutes (a gap in the log), then 20 minutes of convergence. The convergence table must score every idea against the written constraints and end with exactly two picks to prototype. If divergence produced fewer than 15 ideas or a pick was made before the break, redo that block.
+
 
 **References**
 
@@ -289,10 +377,18 @@ Built 2026-12-16.
 
 *Watch players silently, fix the problem not their solution*
 
+**Also called:** playtest, kill your darlings, think aloud, usability testing, user testing, designer blindness, friction heatmap, telemetry, silent observation, cut features, player observation, playtest notes
+
+
 **Spec:** Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions.
 
 
 **Symptoms:** Designer has to explain controls during tests; Testers get stuck in a room that seemed obvious; Beloved side feature slows down the whole game
+
+**When not to use it:** Don't playtest with teammates or anyone who has seen the build, and don't playtest a build that crashes or has no core loop yet; smoke-test it first. With only 1-2 testers use the session to find confusion, not to judge difficulty numbers. Telemetry heatmaps from fewer than about 5 sessions are noise, and a tester's suggested fix is not a diagnosis.
+
+**Check that it worked:** Run 5 fresh players and record time to first success and every confusion event (a hesitation over 5 seconds, or the same wrong input 3 or more times) with a timestamp. Flag any spot where 3 or more of the 5 hit the same problem. With telemetry, log deaths per checkpoint and flag any above 3x the median. After the fix, run 5 new players and compare the same numbers; cut a feature that still fails after two targeted revisions.
+
 
 **References**
 
@@ -319,10 +415,18 @@ Built 2026-12-16.
 
 *Introduce, practise, twist, test*
 
+**Also called:** tutorial design, onboarding, introduce develop twist conclude, kishotenketsu, level design teaching, Mario 3D Land, safe introduction, learn by doing, no-text tutorial, environmental teaching, mechanic introduction, tutorial level
+
+
 **Spec:** Build each mechanic's first appearance as introduce (no fail state, ~30 s), develop (2-3 uses with mild risk), twist (combine with one earlier mechanic or change the context), conclude (a short test with a checkpoint just before); bring it back in later levels at increasing gaps, keep any text prompt to a single verb + button shown only after the player hesitates for ~5 s, and track first-attempt success per step in playtests.
 
 
 **Symptoms:** players forget a mechanic two levels later; tutorial completion is high but later deaths cluster on that mechanic; players skip tutorial text; playtesters solve a puzzle by accident and cannot repeat it; the first real use of a mechanic causes a wall of deaths
+
+**When not to use it:** Don't build the four-step teaching sequence for mechanics players already know (jump, shoot, open a door) or in sandbox and narrative games without a skill to master. In a very short game one room can introduce and test the mechanic. Check telemetry first to confirm players fail on this mechanic; if they fail elsewhere, more teaching won't help, and text pop-ups are not a fix.
+
+**Check that it worked:** Tag every segment with a mechanic ID and a step (introduce, develop, twist, conclude) and log first-attempt success per step. Starting targets, to adjust per game: introduce 90% or more, develop 75%, twist 50%, conclude 60%. Log every time a player hesitates over 5 seconds. Run 5 players who have never seen the game and change the level (not the text) wherever 3 or more fail the same step.
+
 
 **References**
 
@@ -349,10 +453,18 @@ Built 2026-12-16.
 
 *Show it coming, then make it hurt*
 
+**Also called:** wind-up, attack telegraph, anticipation, enemy tells, boss tells, fair attacks, reaction time, ground marker, AOE indicator, attack warning, Anim Notify State, attack tokens
+
+
 **Spec:** Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.
 
 
 **Symptoms:** players say they got hit by nothing; deaths cluster on one enemy type; players mash dodge constantly instead of reacting; hard mode feels unfair rather than hard; players cannot tell which enemy is about to attack
+
+**When not to use it:** Don't lengthen wind-ups for attacks that are meant to be unavoidable or are only chip damage, or in games where raw reflex is the skill, such as bullet hells; show projectile positions clearly instead. In a fighting game the frame data is the design, so don't add 400 ms to fast moves. Before changing timings, check that the complaint is not really a hitbox out of sync with the animation or an attacker that is off screen.
+
+**Check that it worked:** Write a test that loops over all attack data and fails if the time from the first tell frame to the first damage frame is under the minimum (400 ms by default, 250 ms for fast jabs on hard) or if the hitbox turns on before the anticipation ends. Log that gap in milliseconds per attack in a real run, at 30, 60 and 144 fps. In playtests, count how many players are hit by each attack on their third encounter; flag any attack that still hits more than 70%.
+
 
 **References**
 
@@ -377,10 +489,18 @@ Built 2026-12-16.
 
 *Under 100 ms it feels like you did it*
 
+**Also called:** input lag, input latency, response time, NVIDIA Reflex, Anti-Lag, frame queue, maxQueuedFrames, vsync lag, controller lag, click to photon, end-to-end latency, OneFrameThreadLag
+
+
 **Spec:** Budget input-to-photon latency below ~50 ms for action games and ~100 ms for everything else (≤20 ms motion-to-photon in VR), poll input as late as possible in the frame, cap the render queue to one frame in flight, start a local audio/visual response on the same frame as the input even when the authoritative result comes later, and measure the full chain with a 240 fps camera or a hardware latency tester at every milestone.
 
 
 **Symptoms:** controls feel floaty or heavy; players press buttons twice; rhythm inputs feel off on TVs; online shooting feels unresponsive; the game feels worse at the same frame rate after an engine update
+
+**When not to use it:** Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.
+
+**Check that it worked:** Measure end to end: record the screen and the controller with a 240 fps camera, or log the input event timestamp and the frame where the response first draws. Report the median and 95th percentile over 100 presses, before and after each change, on the same hardware and display. Targets: under 50 ms for action games, under 100 ms for the rest, 20 ms or less motion-to-photon in VR. Log frame time next to it to be sure the change did not just lower the frame rate.
+
 
 **References**
 
@@ -394,9 +514,9 @@ Built 2026-12-16.
 
 **Engines**
 
-- Unity: Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames; enable low-latency modes (NVIDIA Reflex plugin) where available.
+- Unity: Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames (it only takes effect on Direct3D 11, Direct3D 12 and Vulkan; other graphics APIs ignore it); enable low-latency modes (NVIDIA Reflex plugin) where available.
 - Unreal: Use stat unit/Insights for frame stages, r.OneFrameThreadLag and the Reflex/Anti-Lag plugins to cut queueing; trigger Gameplay Cues locally for instant feedback.
-- Godot: Disable V-Sync or use mailbox mode for testing, set display/window/vsync and rendering max_frames_in_flight-style options per backend; play feedback in _input rather than waiting for physics.
+- Godot: For testing, set display/window/vsync/vsync_mode to Disabled or Mailbox. The renderer's frame queue is rendering/rendering_device/vsync/frame_queue_size (default 2) and the swapchain depth is swapchain_image_count (default 3); lowering them trades throughput for latency on the RenderingDevice renderers. Play feedback in _input rather than waiting for physics.
 
 **VR:** Head motion must update within ~20 ms or the world swims and makes people sick; hand feedback (haptics on contact) also needs to be immediate, so trigger it locally on collision rather than after game logic resolves.
 
@@ -407,10 +527,18 @@ Built 2026-12-16.
 
 *Every extra option costs decision time*
 
+**Also called:** Hick-Hyman law, choice overload, decision time, menu design, progressive disclosure, too many options, paradox of choice, cognitive load, menu depth, reduce choices, working memory, Miller's law
+
+
 **Spec:** Keep time-pressured choices (combat wheels, quick menus) to 4-8 options in stable positions, order other menus by frequency of use with the default focused, group long lists into chunks of 3-5 under clear headings, and move rarely used settings behind an 'Advanced' level; introduce new abilities one at a time and measure time-to-first-action in playtests.
 
 
 **Symptoms:** new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat; playtesters ask what to do after a long tutorial; dialogue timers expire before players read the choices
+
+**When not to use it:** Don't cut options from menus aimed at expert players of strategy, crafting or RPG games; hide them behind search, filters or tabs instead of removing them. Don't redesign a menu that has fewer than about 7 items, or one with no time pressure such as a shop. The law covers choosing among known options, so a long unfamiliar list needs search more than fewer items.
+
+**Check that it worked:** Count the items on every screen and assert time-pressured menus have 8 or fewer and long lists are grouped in chunks of 3-5. Log time from menu open to selection and misclicks for at least 5 players, before and after the change; the median time should drop. Count new abilities unlocked in the first 10 minutes, which should stay at 2-3, and check that the default focus is the most common action.
+
 
 **References**
 
@@ -436,10 +564,18 @@ Built 2026-12-16.
 
 *Big, close targets are fast; small, far ones are slow*
 
+**Also called:** Fitts law, Fitt's law, target size, aim assist, aim snapping, hit area, touch target size, button size, bullet magnetism, sticky aim, UI hit target, infinite screen edges
+
+
 **Spec:** Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.
 
 
 **Symptoms:** players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies; aim assist feels like the game is playing itself; mouse players complain about aim assist
+
+**When not to use it:** Don't tune for Fitts's law where there is no pointer: pure keyboard or gamepad focus navigation depends on neighbor order, not distance. Don't add aim assist to mouse play or to competitive and cross-play modes without asking, because it changes fairness. Turn-based games with big buttons usually need nothing. Enlarging an enemy's hit area changes difficulty, so check that it still looks fair.
+
+**Check that it worked:** Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch) or 2 degrees of visual angle (TV and VR); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: expect a modest gain (about 10-25% more hits, not near 100%) and no change for mouse.
+
 
 **References**
 
@@ -464,10 +600,18 @@ Built 2026-12-16.
 
 *Hard enough to need you, easy enough to win*
 
+**Also called:** flow state, difficulty curve, DDA, dynamic difficulty adjustment, difficulty spike, Csikszentmihalyi, sawtooth difficulty, difficulty ramp, too hard, pacing, AI director, flow channel
+
+
 **Spec:** Shape each level as a sawtooth curve (ramp for 60-120 s, peak, ~20 s recovery), keep a rolling skill estimate from the last 5-10 encounters (deaths, damage taken per minute, retries), let DDA move only a few hidden knobs (health-pickup rate, enemy accuracy, spawn delay) by at most ±15% from the designed value at checkpoints rather than mid-fight, log every adjustment, and always ship explicit difficulty modes alongside it.
 
 
 **Symptoms:** new players quit in the first level; experienced players are bored for hours; difficulty spikes at one boss; players notice the game going easy on them; players die on purpose to get an easier fight
+
+**When not to use it:** Don't add dynamic difficulty to a game with leaderboards, speedruns, ranked or competitive play, or when you have no telemetry to tune it with; a hidden adjustment there is a fairness bug. For a game with a handful of hand-built levels, a tuned sawtooth curve plus explicit difficulty modes and generous checkpoints is usually enough. Never adjust in the middle of a fight.
+
+**Check that it worked:** Log every adjustment (time, knob, old value, new value) and assert that no knob ever leaves the designed value by more than 15%. Simulate bots at skill 0.3, 0.6 and 0.9 over 100 runs: deaths per encounter should move toward the target (for example 1-3 per boss) and the gap between weak and strong bots should shrink with DDA on. In playtests log deaths per checkpoint and flag any above 3x the median, and plot challenge over time to confirm a recovery stretch of about 20 s after each peak.
+
 
 **References**
 
@@ -496,10 +640,18 @@ Built 2026-12-16.
 
 *The bigger the gamble, the better it should pay*
 
+**Also called:** push your luck, loss aversion, prospect theory, gamble, high risk high reward, risk vs reward, stakes, risky choices, greed mechanic, double or nothing, risk reward tradeoff
+
+
 **Spec:** Make the risky option's expected value at least ~1.5-2× the safe option's to overcome loss aversion, show the stake and the payoff explicitly before commitment, let players bank partial progress (checkpoints, cash-out), compute near misses from real outcomes only (never inflate their frequency), and log how often each option is chosen to check both are viable.
 
 
 **Symptoms:** players always pick the safe option; the optional challenge room is never entered; one strategy dominates every run; players quit after one big loss; players feel cheated by near misses
+
+**When not to use it:** Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 70% of the time, it pays too much; don't raise it further just because the design says 2x.
+
+**Check that it worked:** Simulate both options for 10,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 15%, raise its payoff; if over 85%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1%, and that near-miss events are counted from real outcomes only.
+
 
 **References**
 
@@ -525,10 +677,18 @@ Built 2026-12-16.
 
 *When rewards arrive shapes how people play*
 
+**Also called:** variable ratio schedule, fixed ratio schedule, operant conditioning, Skinner box, intermittent reinforcement, daily rewards, login rewards, compulsion loop, variable rewards, reward timing, reinforcement schedule
+
+
 **Spec:** Give each drop table a base chance p and a pity rule: after each miss add p·0.5 to the chance (capped at 1) and guarantee the drop after ceil(2.5/p) misses, reset on a hit; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.
 
 
 **Symptoms:** players stop after getting the rare item and never return; forum threads about 200-kill dry streaks; players save-scum chests; engagement spikes only right before a guaranteed reward; complaints that drops feel rigged
+
+**When not to use it:** Don't use random drops for items the player must have to finish the game; use a fixed or visible progress counter. Skip pity timers on cosmetic or throwaway drops, and in a very short game players will see everything anyway. Do not add randomized rewards sold for real money without asking: they are regulated in several countries and need published odds. In an online game roll on the server, not the client.
+
+**Check that it worked:** Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate must match the design, and the longest miss streak must never exceed the guarantee, ceil(2.5/p). For p = 0.05 pure random leaves about 7.7% of players with nothing after 50 tries (0.95^50); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI.
+
 
 **References**
 
@@ -557,10 +717,18 @@ Built 2026-12-16.
 
 *Speed that builds up and fades out*
 
+**Also called:** movement smoothing, ground friction, MoveTowards, braking deceleration, momentum, ice sliding, snappy movement, floaty movement, air control, MaxAcceleration, move_toward, slippery controls
+
+
 **Spec:** Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Each frame, step the velocity toward the requested speed by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.
 
 
 **Symptoms:** movement feels icy; movement feels robotic or too twitchy; turning around is sluggish
+
+**When not to use it:** Don't add acceleration where the player expects exact, instant positions: grid movement, bullet hells, or menu cursors. Don't use it for VR walking or turning, where visible acceleration causes sickness. If the character feels different at different frame rates, fix the delta time handling first instead of changing the numbers.
+
+**Check that it worked:** Record velocity over time for a full press and release. Time to reach 90% of top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that reversing direction is faster than starting from rest and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change.
+
 
 **References**
 
@@ -582,10 +750,18 @@ Built 2026-12-16.
 
 *Movement that speeds up and slows down*
 
+**Also called:** tweening, tween, easing functions, ease in ease out, easeOutCubic, Penner easing, DOTween, LitMotion, smoothstep, ease-in-out, UI animation curves, inbetweening
+
+
 **Spec:** Compute progress as elapsed time over duration, clamped to 0 to 1. Pass it through a curve, then blend from the stored start to the stored end. Use ease-out for things that appear, because they react at once, and ease-in for things that leave. Keep interface moves between 0.15 and 0.3 s.
 
 
 **Symptoms:** UI motion feels mechanical; tweens start or stop abruptly; overshoot looks wrong
+
+**When not to use it:** Don't ease a move whose target keeps changing, such as a following camera or a health bar chasing a value; use a damped follow or spring. Don't use curves that overshoot on bounded values like opacity or fill amount. Never ease or tween the player's camera in VR, and don't make frequent menus wait over 0.3 s for a pretty curve.
+
+**Check that it worked:** Write a unit test: curve(0) = 0 and curve(1) = 1 within 1e-6, monotonic for non-overshooting curves, and clamped for t outside 0-1. Print the position at 10 equal time slices to see the shape. Measure real duration from start to the last frame at 30 and 144 fps and check it equals the setting within one frame. Reverse the move halfway and assert the position never jumps by more than 1 px between frames.
+
 
 **References**
 
@@ -610,10 +786,18 @@ Built 2026-12-16.
 
 *A grace period after you leave the ledge*
 
+**Also called:** coyote jump, ledge forgiveness, jump grace period, late jump, ledge grace, platformer jump forgiveness, grace jump, jump forgiveness, edge jump, Wile E. Coyote, jump leniency, coyote
+
+
 **Spec:** Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, so one ledge never grants two jumps.
 
 
 **Symptoms:** players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten
+
+**When not to use it:** Don't add coyote time to a game where leaving the ground is meant to be final, such as a precision platformer built around exact edge jumps, or to flying and swimming movement. If the player already gets odd jump failures while standing, the ground check is flickering (slopes, CharacterController.isGrounded between Move calls); fix that first because coyote time would hide it. Keep the window short, around 0.1 s, rather than raising it until the complaints stop.
+
+**Check that it worked:** Log the time between leaving the ground and the jump press for every accepted and rejected jump; presses up to the grace window (for example 100 ms) must be accepted and later ones rejected. Write a test that steps the controller at 30, 60 and 144 fps and asserts the window is the same in milliseconds. Check that a coyote jump cannot fire twice and that jumping resets the timer.
+
 
 **References**
 
@@ -636,10 +820,18 @@ Built 2026-12-16.
 
 *Remember a press that came slightly early*
 
+**Also called:** jump buffering, input queue, early press, buffered input, input leniency, pre-input, fighting game command buffer, action queuing, buffer window, press too early, input forgiveness, jump buffer
+
+
 **Spec:** On a press, store the action and the time. Each frame, if the action is allowed and the press is less than 0.1 s old, perform it and clear the buffer. Keep one slot per action, or only the latest press for combat. Clear everything when the player is hurt, dies or opens a menu.
 
 
 **Symptoms:** inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering
+
+**When not to use it:** Don't buffer actions that cannot be undone, such as spending a rare item or confirming a purchase, and don't use one long window for every action. If the real problem is input lag, measure that first; a buffer hides it but doesn't fix it. Turn-based games and menus don't need it.
+
+**Check that it worked:** Test with presses at 0, 50, 100 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action.
+
 
 **References**
 
@@ -662,10 +854,18 @@ Built 2026-12-16.
 
 *Let the player move before the camera does*
 
+**Also called:** dead zone, soft zone, Cinemachine, Framing Transposer, Position Composer, camera follow, camera lag, drag margins, camera smoothing, 2D camera follow, look-ahead, platformer camera
+
+
 **Spec:** Give the camera a rectangle 25% as wide as the view. Each frame, measure how far the player is past each edge and move the camera by that amount. Then add look-ahead, smoothing and level limits in that order. Use a taller zone for a platformer, so ordinary jumps do not move the view.
 
 
 **Symptoms:** camera jitters with every small movement; player can't see ahead in the direction of travel
+
+**When not to use it:** Don't use a dead zone in fast runners or any game that needs to look ahead; push the view ahead of the player instead. Don't use it for third-person orbit cameras in 3D (use a spring arm or lag) or for VR cameras. If the picture jitters because the camera updates before the player moves in the frame, fix the update order first.
+
+**Check that it worked:** Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths.
+
 
 **References**
 
@@ -688,10 +888,18 @@ Built 2026-12-16.
 
 *A short freeze that lets a hit land*
 
+**Also called:** hitstop, hit pause, hit freeze, impact frames, freeze frames, hitlag, hit lag, frame freeze, juice, game feel, CustomTimeDilation, weighty hits
+
+
 **Spec:** When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier attacks. Store the remaining pause on each character and count it down with real time. Keep reading input and buffering it during the pause. Leave particles, audio, camera and UI running, and let the target tremble by a pixel or two.
 
 
 **Symptoms:** hits feel weightless; players can't tell whether an attack connected; combat feels floaty
+
+**When not to use it:** Don't add hit stop to rapid-fire weapons, to attacks that hit many targets at once, or to ranged shooters where every shot would stutter. In an online game freeze only the visuals unless both sides agree on the pause, or the simulations drift apart. If a hit feels weak, check sound, flash and knockback before adding a freeze. Never freeze anything the player holds in VR.
+
+**Check that it worked:** Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms even when hits overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare.
+
 
 **References**
 
@@ -715,10 +923,18 @@ Built 2026-12-16.
 
 *A camera jolt that grows with the hit*
 
+**Also called:** camera shake, trauma, trauma-based shake, Perlin noise shake, Cinemachine Impulse, UCameraShakeBase, camera impulse, shake camera, screenshake, camera jolt, FastNoiseLite shake, CameraShake
+
+
 **Spec:** Store trauma between 0 and 1. Add 0.2 to 0.3 for light hits and 0.6 or more for explosions, and drain about 1 per second. Each frame, offset the camera by trauma squared times a maximum offset times smooth noise, with a separate noise channel for x, y and roll. Apply the offset after the camera has found its normal position, and scale it with a player setting that goes down to zero.
 
 
 **Symptoms:** shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent
+
+**When not to use it:** Don't shake the camera in VR; shake the object or use haptics instead. Don't shake for ordinary shots or footsteps, since constant shake hides the moments that matter, and don't ship it without a setting that goes to zero. If the shake makes shots miss, the game is aiming with the shaken camera; separate the aim camera from the view first.
+
+**Check that it worked:** Write tests: at trauma 0 the offset is exactly 0; at trauma 1 it never exceeds the maximum offset; trauma 0.3 gives 0.09 of the full effect (trauma squared); trauma drains to 0 within about 1 s of the last hit. After the shake ends the camera must be back within 0.001 units of its true position. Sample noise by time, not by frame, and check the offset curve over time matches at 30 and 144 fps. Set the accessibility slider to 0 and assert zero offset.
+
 
 **References**
 
@@ -741,10 +957,18 @@ Built 2026-12-16.
 
 *A moment of safety after taking damage*
 
+**Also called:** i-frames, iframes, mercy invincibility, invulnerability, invuln frames, damage immunity, post-hit invincibility, dodge roll i-frames, grace period after hit, blinking sprite, knockback invincibility, SetCanBeDamaged
+
+
 **Spec:** When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. Pits and scripted deaths ignore the timer.
 
 
 **Symptoms:** player dies instantly from overlapping hits; damage ticks every frame while touching an enemy
+
+**When not to use it:** Don't give enemies a shared invincibility timer from every hit, since a weak hit then blocks a strong one; track what each swing already hit instead. Don't use it for continuous damage such as lava or poison, where a damage tick rate is the right tool. In games with one-hit deaths or no health there is nothing to protect.
+
+**Check that it worked:** Stand the player in a spike for 3 seconds and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends.
+
 
 **References**
 
@@ -770,10 +994,18 @@ Built 2026-12-16.
 
 *How much XP each level costs shapes how long the game feels*
 
+**Also called:** XP curve, leveling curve, experience curve, level-up curve, XP table, exponential XP, power curve, level scaling, grind length, time to level, CurveTable, AnimationCurve progression
+
+
 **Spec:** Choose a target minutes-per-level curve first (e.g. 5 min at level 2 rising to 60 min at the cap). Model expected income per minute at each level from content (enemies per minute, XP per enemy, quest XP). Derive cost(level) = target_minutes(level) * income(level). Fit a simple formula (polynomial or piecewise) to those values, store it as a data curve, and plot time per level, cumulative time and power per level. Validate against playtest telemetry and adjust the target curve, not the raw costs.
 
 
 **Symptoms:** players quit at a specific level where time per level suddenly jumps; early levels fly by so fast that unlocks overwhelm the player; max-level players outnumber everyone else within weeks; content at the player's level is too easy or too hard; players grind old content because it gives better XP per minute
+
+**When not to use it:** Don't pick a formula (especially an exponential) before you have decided how many minutes each level should take. Don't add a level system at all to a short or skill-based game; a 2-hour game rarely needs 50 levels, and unlocking abilities may work better. In roguelikes where power comes from gear or choices made inside a run, tune the run, not the level costs. Don't tune from a spreadsheet alone once playtest logs exist.
+
+**Check that it worked:** Print time per level (cost divided by income at that level) and cumulative hours for every level, and compare with the target curve; flag any level more than about 20% off. Compare the last level's time with the median of the previous five: a ratio above 3 is a cliff. Plot cost, time per level and power per level on one chart. Check against a bot run or playtest log that real minutes per level match the model within about 25%.
+
 
 **References**
 
@@ -797,10 +1029,18 @@ Built 2026-12-16.
 
 *Money flows in, money must flow out, or prices explode*
 
+**Also called:** game economy, virtual economy, inflation, currency sink, money sink, faucet and drain, resource sinks, gold inflation, economy balance, currency flow, hyperinflation in games
+
+
 **Spec:** Model the economy as a graph of resources with faucets, sinks, converters and stocks. For each faucet and sink, estimate the expected rate per player-hour at each stage of progression and log the real rates in telemetry (gold in, gold out, by source and sink). Target a small positive net that matches the cost curve of the next upgrade. Prefer sinks that players choose (upgrades, cosmetics, convenience) over punishing ones. Review the money supply per active player weekly in live games, and add sinks before raising faucets.
 
 
 **Symptoms:** late-game players have millions of gold and nothing to spend it on; player market prices keep rising patch after patch; new players cannot afford anything in trading hubs; rewards stop motivating because the currency is worthless; players hoard consumables instead of using them
+
+**When not to use it:** Don't build a full faucet and sink model with telemetry and live tuning for a short single-player game with one currency and fixed prices. A table of total earnable currency against total purchasable cost is enough. In a game with no trading, a growing stockpile usually means there is nothing to buy, so add things worth buying rather than punishing sinks like repair fees or taxes. Skip the inflation maths unless players trade with each other or the game runs for months.
+
+**Check that it worked:** Route every gain and loss of currency through one function and log source, amount and running balance. Simulate 1, 5 and 20 hours of play with a script or bot and plot the balance: the median should stay within one to three upgrade costs of the next purchase and should not climb forever. Add a conservation check: total earned minus total spent must equal the balance. In a multiplayer game, report money supply per active player per day and the share held by the top 1% of players.
+
 
 **References**
 
@@ -825,10 +1065,18 @@ Built 2026-12-16.
 
 *Weighted random drops, with guards against brutal bad luck*
 
+**Also called:** drop tables, drop rate, weighted random, pity timer, bad luck protection, gacha, random drops, loot drops, soft pity, weighted loot roll, FRandomStream, RNG streaks
+
+
 **Spec:** Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.
 
 
 **Symptoms:** forum threads about 'cursed' accounts that never drop an item; a crit or stun lands three times in a row and the fight feels unfair; observed drop rates in telemetry differ from the design document; players farm the same boss for hours with no reward; a tweak to one table changes drops elsewhere
+
+**When not to use it:** Don't add pity or PRD to drops where variance is the point (common trash loot, cosmetic rolls) or where players don't farm for the item. Don't use pity on real-money loot boxes to drive spending. Under about 100 entries a cumulative-weight scan is fast enough, so skip the alias method. In multiplayer, keep the rolls and pity counters on the server, not the client.
+
+**Check that it worked:** Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2% of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 45; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.
+
 
 **References**
 
@@ -854,10 +1102,18 @@ Built 2026-12-16.
 
 *Subtract, divide or curve: armor math decides who survives*
 
+**Also called:** armor formula, damage reduction, armor penetration, diminishing returns armor, damage mitigation, defense stat, flat vs percent reduction, damage calculation, UGameplayEffectExecutionCalculation, effective health, armor scaling
+
+
 **Spec:** Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K chosen so that 'typical mid-game armor' gives about 50% reduction. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.
 
 
 **Symptoms:** some enemies take 0 damage from fast weapons; stacking defensive items makes a character immortal; players say armor is useless past a point (they are reading the percentage, not effective HP); tooltips show different numbers from what is dealt; one stat dominates every build
+
+**When not to use it:** Don't use the armor / (armor + K) curve in a game with a few large, readable numbers (board-game tactics, small-stat RPGs) where players do the maths in their heads; flat subtraction reads better there. Don't add penetration, several multiplier stages and a long operation order when there is one damage type and one armor stat. Don't choose K before you know typical mid-game armor. If you already use GAS or another damage framework, plug the formula into its existing calculation rather than adding a second calculator.
+
+**Check that it worked:** Unit test a table of inputs: armor equal to K gives exactly 50% reduction, armor 0 gives full damage, and huge armor still gives at least the minimum clamp. Assert effective HP equals HP × (1 + armor / K) at several armor values. Sweep raw damage 1 to 10,000 against armor 0 to 10 × K and check damage taken rises with raw damage and falls with armor. Stack two 50% reductions and expect 75%. Call the tooltip function and the real damage path on 100 random inputs and assert the results match.
+
 
 **References**
 
@@ -880,10 +1136,18 @@ Built 2026-12-16.
 
 *Base, then adds, then multipliers: the order is the design*
 
+**Also called:** buffs and debuffs, stat stacking, modifier stack, additive vs multiplicative, attributes, FGameplayAttributeData, stat calculation, percent increase, increased vs more, RPG stats, buff stacking, dirty flag stats
+
+
 **Spec:** Represent each stat as base value plus a list of modifiers {source, op (Add, AddPercent, Multiply, Override), value, stackGroup, priority}. Compute final = clamp(((base + sum(Add)) * (1 + sum(AddPercent)) * product(Multiply)), min, max); Override wins if present (highest priority). Stack rules per stackGroup: Stack, Refresh, HighestOnly. Mark stats dirty when modifiers change and recompute lazily. Removing a modifier removes it by source handle. Tooltips call the same function.
 
 
 **Symptoms:** move speed slowly drifts after many buffs are applied and removed; tooltips disagree with actual numbers; one build hits damage numbers far beyond anything else because multipliers chain; the same buff from several sources stacks when it should not; removing an item leaves part of its bonus behind
+
+**When not to use it:** Don't build a modifier stack with sources, stack groups and priorities when the game has a handful of fixed stats and one or two buffs; a base value and a multiplier will do. If the project already uses GAS or another attribute system, extend it instead of writing a parallel one. Don't add dirty flags and lazy recompute until the profiler shows recompute cost; for tens of stats, recompute when a modifier changes.
+
+**Check that it worked:** Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.
+
 
 **References**
 
@@ -907,10 +1171,18 @@ Built 2026-12-16.
 
 *Test thousands of fights in a spreadsheet before one playtest*
 
+**Also called:** game balance, Monte Carlo, DPS, damage per second, TTK, time to kill, cost curve, spreadsheet balancing, headless simulation, playtest bots, balance spreadsheet, power per cost
+
+
 **Spec:** Keep all tuning numbers in a single source of truth (data assets exported to or imported from a spreadsheet). In the sheet compute DPS, time-to-kill against reference enemies, effective HP and value per cost, and flag rows more than 10-15% off the cost curve. Build a headless simulation of the core rules (no rendering) that can run 10,000 matches with simple bot policies in seconds. Report win rates per option, game length distributions and resource flows. Run it in CI on every balance change and fail if any option's win rate leaves a set band.
 
 
 **Symptoms:** each balance patch introduces a new dominant option; nobody can say why an item costs what it costs; playtests spend hours finding math problems a sheet would catch in seconds; the spreadsheet and the game disagree on a weapon's damage; win rates for one class swing wildly between patches
+
+**When not to use it:** Don't build a simulator for a game with a handful of options, one linear path, or a design that depends on feel (platformers, fixed-level puzzles); a spreadsheet of DPS and time-to-kill plus playtests is enough. Don't simulate while the rules are still changing, because the sim gets rewritten with them. If your bots play far worse than people, the win rates mislead, so test the bots on a case with known balance first.
+
+**Check that it worked:** Run 10,000 headless matches with a fixed seed and print win rate per option with a confidence interval; set a band such as 45% to 55% and fail the run outside it. Prove the sim can see imbalance: add a deliberately overpowered option (+50% damage) and confirm its win rate stands out. Check determinism by running the same seed twice and comparing results. Compare average game length and resource flow with playtest or telemetry, aiming within about 15%, and record how long 10,000 matches take.
+
 
 **References**
 
@@ -938,14 +1210,22 @@ Built 2026-12-16.
 
 *Can you recognize a pose with all the detail removed?*
 
+**Also called:** silhouette test, character silhouette, readable shapes, shape language, readability at small size, thumbnail test, black fill test, pose clarity, visual readability, negative space pose
+
+
 **Spec:** Compare the same key pose as a solid shape at gameplay size and at thumbnail size. Keep a visible gap between the hand and the torso at the smallest size.
 
 
 **Symptoms:** Character pose is hard to read; Arms disappear against the body
 
+**When not to use it:** Don't spend a silhouette pass on characters that are always seen small, from one angle, or that are told apart by colour (top-down crowds, background NPCs). Don't force it on a style that relies on interior detail or colour on purpose, such as 16 px pixel art or flat-colour icons. Treat the check as a gate for heroes, enemies and pickups the player must identify fast, not a reason to redraw every asset. If a shape fails at gameplay size, fix the pose or outline rather than adding rim lights or outlines to rescue it.
+
+**Check that it worked:** Fill the sprite or model with one flat colour and render it at gameplay size, then at 64 px and 32 px tall, from every camera angle the game uses (side, three-quarter, overhead). Measure the narrowest gap between hand and torso at the smallest size: it should be at least 2 px, and you should repeat the measurement from overhead. Put all enemy types in one image and compute the overlap (intersection over union) between each pair of masks; below about 0.7 means they can be told apart. Ask someone to name each shape from the 32 px image.
+
+
 **References**
 
-- ★ [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) — Valve,  — *Silhouette*. See how large shapes distinguish characters at game scale.
+- ★ [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) — Valve — *Silhouette*. See how large shapes distinguish characters at game scale.
 - [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) — Jason Mitchell, Moby Francke, Dhabih Eng, 2007 — *Section 2, Art direction & silhouette readability*. How Valve designed every class silhouette to read instantly across the map before color or detail.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) — Frank Thomas, Ollie Johnston, 1981 — *Chapter 3, Staging*. Disney's classic rule of staging actions in clear silhouette so the eye reads intent in a fraction of a second.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) — Richard Williams, 2001 — *Poses & Silhouettes*. Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action.
@@ -965,14 +1245,22 @@ Built 2026-12-16.
 
 *Make the exit easy to spot even in grayscale*
 
+**Also called:** value structure, grayscale test, squint test, tonal values, visual hierarchy, focal point, landmark contrast, value study, notan, luminance contrast, desaturate to check contrast
+
+
 **Spec:** Group scenery into dark, middle and light shapes. Give the exit the strongest local contrast and test the scene without color.
 
 
 **Symptoms:** Exit blends into scenery; Players miss the objective
 
+**When not to use it:** Don't force a narrow value range onto scenes that depend on colour, or onto styles where many bright lights are the look (neon, high-key). If the player needs several equally important cues (loot, enemies, exits), one strong contrast area is not enough; give some of them colour or motion instead. Don't use value grouping to patch a cluttered composition that needs fewer objects.
+
+**Check that it worked:** Take a screenshot, convert it to luminance, and shrink it to about 64 px wide. The landmark should still be the one area with the strongest local contrast. Measure the luminance contrast at the landmark's edge against the typical contrast of the background, and aim for at least double. Repeat at day, night and the lowest brightness setting, and with a colour-blindness filter on.
+
+
 **References**
 
-- ★ [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) — Valve,  — *Value and contrast*. Compare large value groups and areas of emphasis.
+- ★ [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) — Valve — *Value and contrast*. Compare large value groups and areas of emphasis.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) — James Gurney, 2010 — *Chapter 2, Light and Form & Value Grouping*. James Gurney's classic demonstration that clear light/dark value masses carry readability before color.
 - [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) — Jason Mitchell, Moby Francke, Dhabih Eng, 2007 — *Section 2, Value & luminance hierarchy*. Shows how keeping backgrounds in muted mid-values makes characters and objectives pop immediately.
 - [Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception](https://doi.org/10.1126/science.3283936) — Margaret Livingstone, David Hubel, 1988 — *Magnocellular vs parvocellular pathways*. Explains why human vision reads depth, motion and figure-ground primarily from luminance contrast rather than hue.
@@ -992,10 +1280,18 @@ Built 2026-12-16.
 
 *Change the shape to show speed and impact*
 
+**Also called:** stretch animation, 12 principles of animation, jump squash, elasticity, cartoon animation, volume preservation, jelly scale, bouncy animation, impact deformation, animation principles, morph target squash
+
+
 **Spec:** Scale the artwork, never the collider. Stretch along the direction of travel up to 1.3 at top speed, flatten it to 0.7 at touchdown and recover over about 0.15 s. In 2D, give the other axis one divided by the stretch. In 3D, give the other two axes one divided by its square root. Put the pivot at the feet.
 
 
 **Symptoms:** landings feel stiff; fast objects look static; characters feel rigid
+
+**When not to use it:** Don't use it on things meant to feel hard (metal, stone), on realistic characters beyond about 5%, or on objects the player holds in VR. In pixel art with integer scaling, non-integer scales blur and shimmer, so use hand-drawn frames or smear frames. Don't scale the collider to get the effect.
+
+**Check that it worked:** Assert that volume is preserved at every frame of the animation: x*y within 0.98-1.02 in 2D, x*y*z in 3D. Assert the collider bounds are identical before and after the squash, that the feet stay on the ground (foot y equals ground y +/- 0.5 px at maximum squash), and that the scale returns to 1 within about 0.15 s. Take screenshots at the maximum stretch and squash and compare with the effect off.
+
 
 **References**
 
@@ -1022,15 +1318,23 @@ Built 2026-12-16.
 
 *Keep every texel the same width on screen*
 
+**Also called:** pixel perfect, Pixel Perfect Camera, integer scaling, nearest neighbor scaling, uneven pixels, pixel art scaling, non-integer scaling, pixel shimmer, integer stretch scale, crisp pixels, viewport stretch mode, pixel snapping
+
+
 **Spec:** Use nearest sampling. For a viewport that fits the base image, take the floor of the smaller width and height ratios, then center the integer-scaled result.
 
 
 **Symptoms:** Pixel art shimmers; Sprite outlines have uneven widths
 
+**When not to use it:** Don't force integer scaling for games that are not pixel art (filtered 3D, high-resolution or vector art). Don't force it when window sizes are unknown and the black bars would be large, as on many phones and ultrawide monitors. Rotated or smoothly scaled sprites and sub-pixel camera moves are part of some looks and conflict with it. In those cases scale to fit with filtering, or render at a larger internal resolution.
+
+**Check that it worked:** Write a function that picks the scale and assert the results for a 320×180 base across common window sizes: 1280×720 gives 4, 1366×768 gives 4, 1920×1080 gives 6, 2560×1440 gives 8, 3440×1440 gives 8. Assert the centred image's offsets are whole pixels. Screenshot a one-pixel-wide line at each size and print the output width of every source column; they must all equal the scale factor. Move the camera by fractional amounts and check nothing shimmers, snapping the camera to whole source pixels if it does.
+
+
 **References**
 
-- ★ [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) — Godot contributors,  — *Integer scaling*. See examples of uneven pixel sizes and integer scaling.
-- [2D Pixel Perfect](https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest) — Unity Technologies,  — *Overview & Assets Pixels Per Unit*. Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer.
+- ★ [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) — Godot contributors — *Integer scaling*. See examples of uneven pixel sizes and integer scaling.
+- [2D Pixel Perfect](https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest) — Unity Technologies — *Overview & Assets Pixels Per Unit*. Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Chapter 6, Magnification & Point Sampling*. Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints.
 
 **Engines**
@@ -1046,10 +1350,18 @@ Built 2026-12-16.
 
 *Show drawings one after another from one image*
 
+**Also called:** flipbook, frame animation, AnimatedSprite2D, SpriteFrames, Paper2D Flipbook, SubUV, Texture Sheet Animation, animation frames, cell animation, sprite animation, hframes vframes, run cycle
+
+
 **Spec:** Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code.
 
 
 **Symptoms:** animation speed changes with frame rate; wrong frame shown at sheet edges; frames bleed into each other
+
+**When not to use it:** Do not use flipbook frames for a character with many outfits or one that must aim in any direction; a 2D skeleton avoids redrawing every combination. Do not write your own animator when the engine has one (AnimatedSprite2D, Animator, Paper2D flipbook): use it and check that its speed comes from a clock. Do not give pixel art 24 or more drawings per second; 8 to 12 usually looks better. It does not apply to 3D characters.
+
+**Check that it worked:** Log the cell index against time at simulated refresh rates of 30, 60 and 144 Hz for 2 s and assert the cell at time t is floor(t * rate) modulo the cell count at every rate. Assert one loop takes cells / rate seconds within one frame. Switch animation and assert it starts at cell 0. Inject a 100 ms hitch and assert a footstep event still fires exactly once per loop. Overlay all cells in one screenshot and check the feet stay within 1 px of each other and no neighbour pixels leak in at 1.5x scale.
+
 
 **References**
 
@@ -1071,14 +1383,22 @@ Built 2026-12-16.
 
 *Create depth by scrolling distant scenery more slowly*
 
+**Also called:** parallax scrolling, Parallax2D, ParallaxBackground, background layers, scroll scale, 2D depth illusion, multi-layer scrolling, parallax background, infinite scrolling background, camera-relative scrolling
+
+
 **Spec:** Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.
 
 
 **Symptoms:** Background looks flat; Scrolling backdrop jumps at the seam
 
+**When not to use it:** Don't add parallax to a game with a fixed single screen, or to a 3D game with a perspective camera, where real depth already makes distant things move less. Keep it to about three to five layers: each full-screen layer adds overdraw, which matters on mobile and the web. Skip it where the background has to line up with gameplay, such as platforms or collision drawn in the art.
+
+**Check that it worked:** Move the camera a known distance (for example 1,000 px) in a test and assert each layer moved distance × its factor; print the offsets. Scroll past the wrap point of every strip by ten times its width and screenshot the wrap points to check there is no gap. Run at 30 and 144 fps with a smoothed camera follow, and check the layer offsets use this frame's camera position (no one-frame lag). Test a 21:9 window to make sure enough copies are drawn to cover the width.
+
+
 **References**
 
-- ★ [2D parallax](https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html) — Godot contributors,  — *Scroll scale and repeat size*. Connect relative motion with seamless repetition.
+- ★ [2D parallax](https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html) — Godot contributors — *Scroll scale and repeat size*. Connect relative motion with seamless repetition.
 - [Motion Parallax as an Independent Cue for Depth Perception](https://doi.org/10.1068/p080125) — Brian Rogers, Maureen Graham, 1979 — *Experiments 1 & 2*. Classic vision study proving relative layer velocity alone generates a strong perception of 3D depth.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) — James Gurney, 2010 — *Atmospheric Perspective*. Shows how combining slower motion with reduced contrast and cooler haze separates far parallax planes.
 
@@ -1093,6 +1413,190 @@ Built 2026-12-16.
 **Why it works (brain):** Relative motion across depth layers (motion parallax) acts as a strong, independent monocular cue for 3D depth — producing convincing depth perception comparable to binocular stereopsis even on a flat screen. — [Motion Parallax as an Independent Cue for Depth Perception](https://doi.org/10.1068/p080125), Brian Rogers, Maureen Graham, 1979
 
 
+## Retro hardware tricks
+
+
+### Indexed color and palette tricks
+
+*Store which color, not what color, and one table swaps, cycles or limits the whole picture*
+
+**Also called:** palette swap, palette cycling, color cycling, indexed palette, CLUT, recolor sprites, 256 colors, palette shader, per-tile palettes, NES palette, limited palette, sprite recolor shader
+
+
+**Spec:** Build an indexed-color renderer. Store the picture as a W x H array of byte indices and a palette of up to 256 RGB entries; output = palette[index]. Add three operations that only touch the palette: swap (render the same indices with palette B), cycle(first, last, speed) that rotates a range each frame with fractional steps blended between neighbours, and a color-limit check (max colors per 16x16 area). For the GPU version keep the index in a nearest-filtered R8 texture and the palette in a 256x1 RGBA texture, sampled at (index + 0.5) / 256. Add a debug view that shows the raw indices as grayscale and tints the ranges that are cycling.
+
+
+**Symptoms:** need enemy or team variants without drawing new sprites; recoloring sprites duplicates the whole sprite sheet; want animated water, sky or fire without frame animation; want a limited-color retro look; pixel art colors turn muddy after filtering or compression
+
+**When not to use it:** Do not build a palette pipeline for a game that only needs a tint or a few recolors: multiply by a color or rotate hue in the shader and keep ordinary full-color textures. Indexed art costs you filtering (you cannot mipmap, compress or smooth the index texture), pushes every color decision through the palette, and cycling needs art drawn for it. If the request is only 'make it look like an NES game', a post-process pass that quantizes to N colors gives the look without converting any asset.
+
+**Check that it worked:** Render one sprite with two palettes and assert the index image is byte-identical (hash it) while the outputs differ. For cycling, render frame 0 and frame N where N is one full cycle length and assert the two frames match exactly. Print the count of distinct palette entries used per frame and assert it stays under your limit (256, or 13 for an NES-style scene). On the GPU path, dump the index texture to PNG and diff it with the source: any difference means filtering or compression touched it.
+
+
+**References**
+
+- ★ [8 Bit & '8 Bitish' Graphics-Outside the Box](https://www.youtube.com/watch?v=aMcJ1Jvtef0) — Mark Ferrari, 2016. The artist who made color cycling a craft shows how he drew waterfalls, rain and clouds as one still image with one palette, and how to plan the cycled ranges.
+- [Old School Color Cycling with HTML5](https://www.effectgames.com/effect/article-Old_School_Color_Cycling_with_HTML5.html) — Joseph Huckaby, 2010. A full 8-bit cycling engine in a browser canvas, with Ferrari's scenes, and the BlendShift trick that fades colors between steps for smoother motion.
+- [canvascycle](https://github.com/jhuckaby/canvascycle) — Joseph Huckaby, 2010. The source of the engine: shows how to keep the indexed image and re-render only the pixels that belong to a cycling range.
+- [PPU palettes](https://www.nesdev.org/wiki/PPU_palettes) — NESdev Wiki contributors — *Whole page*. Palette RAM layout: 4 background and 4 sprite palettes of 4 colors each, one shared backdrop color, and how the 6-bit entries pick from 64 output colors.
+- [PPU attribute tables](https://www.nesdev.org/wiki/PPU_attribute_tables) — NESdev Wiki contributors — *Whole page*. Why the NES colors the background in 16x16 pixel blocks: one 2-bit palette choice per quadrant, packed 4 to a byte for each 32x32 area.
+- [MMC5](https://www.nesdev.org/wiki/MMC5) — NESdev Wiki contributors — *Extended attribute mode (ExRAM mode 1)*. The mapper BX3D relies on: in extended attribute mode every 8x8 background tile carries its own palette choice and its own 4 KB CHR bank number.
+- [Palette Swapping With Shaders](https://pvigier.github.io/2019/10/06/palette-swapping-with-shaders.html) — Pierre Vigier, 2019. A working shader version: prepare a grayscale index image, store palettes as rows of a texture and swap them at runtime.
+- [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) — Benj Edwards, 2026 — *How BX3D draws River Fork*. A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+
+**Engines**
+
+- Unity: No built-in palette swap. In Shader Graph (URP or HDRP) sample the index texture with Filter Mode Point, Compression None and sRGB off, then use Sample Texture 2D on the palette at ((index * 255) + 0.5) / 256. Pick the palette row per renderer with a MaterialPropertyBlock; a separate Material per palette breaks batching. The URP Color Lookup volume override is a screen-wide palette snap, not per-sprite.
+- Unreal: Build a Material with a Texture Sample for the index (Filter Nearest, Mip Gen Settings NoMipmaps, an uncompressed Compression Settings such as UserInterface2D, sRGB off) whose red channel feeds the UV of a second Texture Sample on the palette. Drive the palette row with a Scalar Parameter on a Material Instance Dynamic, or with Custom Primitive Data so instances stay batched.
+- Godot: Write a canvas_item shader with `uniform sampler2D palette : filter_nearest;` and read the index from COLOR.r, then `texture(palette, vec2((idx * 255.0 + 0.5) / 256.0, row))`. Set the sprite texture filter to Nearest and import the index image without compression or mipmaps. One ShaderMaterial per palette is fine for dozens of sprites; for hundreds, pack the palettes into one texture and pass the row some other way.
+
+**Technique family** (Palette tricks, oldest or cheapest first.)
+
+- **Palette swap** (1970s): Draw the same indices with a different palette to make a variant. Cost: One extra palette, a few bytes. Good: Many enemy and team variants for free. Watch out: Every variant shares the same shapes and shading. [Palette Swapping With Shaders](https://pvigier.github.io/2019/10/06/palette-swapping-with-shaders.html)
+- **Per-area palettes (NES)** (1983): Each 16x16 pixel block picks one of 4 background palettes of 4 colors. Cost: 2 bits per block. Good: Many colors on screen from a tiny attribute table. Watch out: Art must be drawn to the 16x16 grid or colors clash at the edges. [PPU attribute tables](https://www.nesdev.org/wiki/PPU_attribute_tables)
+- **Palette cycling** (1980s-1990s): Rotate a range of palette entries each frame so painted gradients appear to move. Cost: A few bytes written per frame. Good: Water, fire and clouds with no frame animation. Watch out: Needs art planned for it; one palette for the whole picture. [Old School Color Cycling with HTML5](https://www.effectgames.com/effect/article-Old_School_Color_Cycling_with_HTML5.html)
+- **Per-tile palettes (MMC5)** (1990): Every 8x8 tile carries its own palette choice in extra memory. Cost: 1 byte per tile of extra RAM. Good: Smooth shading and far fewer palette clashes. Watch out: Needs the mapper chip. [MMC5](https://www.nesdev.org/wiki/MMC5)
+- **Palette lookup shader** (today): Index in a nearest-filtered texture, colors in a small palette texture. Cost: One extra texture read. Good: Runtime recolors, grading and color limits on any GPU. Watch out: No filtering, mips or compression on the index texture. [Palette Swapping With Shaders](https://pvigier.github.io/2019/10/06/palette-swapping-with-shaders.html)
+
+**VR:** A palette lookup costs almost nothing in a fragment shader, but a nearest-filtered index texture aliases in a headset where the image is always moving. Use it on flat panels or in deliberately stylized worlds, and keep cycling on large smooth ranges so it does not shimmer.
+
+
+### Dithering: ordered, error diffusion and blue noise
+
+*Trade a few more pixels for more shades, and keep the pattern still when the camera moves*
+
+**Also called:** Bayer matrix, Bayer dithering, Floyd-Steinberg, error diffusion, blue noise, dither pattern, dither, screen-door transparency, alpha hash, color banding, debanding, Return of the Obra Dinn
+
+
+**Spec:** Write a dither post-process with a mode switch: off, Bayer 4x4, Bayer 8x8, blue noise (a tileable 64x64 or 128x128 texture) and, for stills only, Floyd-Steinberg. Input is a float image in 0..1, output is quantized to N levels per channel (N from 2 to 16). Ordered form: out = floor(v * (N - 1) + threshold[x mod S, y mod S]) / (N - 1), with the threshold map in 0..1. Add a toggle that anchors the map to screen pixels or offsets it by an object or world coordinate. Add two debug views: the quantization error, and the difference between two frames with the camera moved by one pixel.
+
+
+**Symptoms:** gradients show visible bands in fog, sky or dark scenes; want a 1-bit or limited-palette look in a 3D game; dither pattern swims or shimmers when the camera moves; alpha transparency needs sorting and looks wrong; LOD switch pops and needs a cross-fade without blending
+
+**When not to use it:** Do not dither to get smooth shading on a modern display: it adds a pattern that shimmers when the camera moves and fights temporal anti-aliasing. If the goal is only to hide banding, add blue or triangular noise of about one step before the final 8-bit rounding, or render in higher precision. If the goal is transparency, try alpha blending with a sort or order-independent technique first. Choose visible dithering only when it is part of the art direction, such as a 1-bit or retro look, and budget time for making it stable.
+
+**Check that it worked:** Render two frames with the camera panned by one pixel and count the output pixels that changed. For an anchored pattern on a flat shaded wall, the changed fraction should be near the fraction of source pixels that changed; a swimming pattern changes most of the dithered pixels (log the fraction, and treat under 5% on a flat wall as a pass). To check banding, render a black-to-white gradient across 1024 pixels at 8 bits with and without noise and print the longest run of identical values; dithering should break runs down to 1 or 2 pixels. Average a 64x64 dithered gray patch and assert it is within 1% of the input value.
+
+
+**References**
+
+- ★ [Ditherpunk: the article I wish I had about monochrome image dithering](https://surma.dev/things/ditherpunk/) — Surma, 2021. The clearest walk through thresholding, white noise, Bayer, blue noise and error diffusion with working code and side-by-side images, built around how Obra Dinn does it.
+- [Return of the Obra Dinn devlog: dithering](https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742) — Lucas Pope, 2017. The game developer's own account: an 8x8 Bayer matrix and a 128x128 blue noise field, why a fixed screen pattern swims under camera motion, and the compromises made to hold it still. The forum may refuse automated fetches; it opens in a normal browser.
+- [Free blue noise textures](https://momentsingraphics.de/BlueNoise.html) — Christoph Peters, 2016. Ready-made tileable blue noise textures, the void-and-cluster method that makes them, and where they help in a renderer.
+- [Banding in Games: A Noisy Rant](http://loopit.dk/banding_in_games.pdf) — Mikkel Gjoel, 2016. Where banding in 8-bit games comes from and how a small triangular noise before the final rounding removes it.
+- [Dithering part three: real world 2D quantization dithering](https://www.bartwronski.com/2016/10/30/dithering-part-three-real-world-2d-quantization-dithering/) — Bart Wronski, 2016. Compares ordered, blue-noise and error-diffusion dithers for real image quantization, with the cost and the artefacts of each.
+- [Joel Yliluoma's arbitrary-palette positional dithering algorithm](https://bisqwit.iki.fi/story/howto/dither/jy/) — Joel Yliluoma, 2011. How to do ordered dithering when the palette is not evenly spaced, such as the fixed colors of old consoles, and why it stays stable between frames.
+- [Dither node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Dither-Node.html) — Unity Technologies, 2024. The built-in screen-space Bayer dither, used both to hide banding and to fake transparency on opaque objects.
+- [Standard Material 3D and ORM Material 3D: Alpha Hash](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) — Godot contributors, 2025. Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows.
+
+**Engines**
+
+- Unity: Shader Graph has a Dither node (screen-space Bayer) for alpha clip and screen-door fades. In Unity 6 URP, the camera Dithering option adds noise before the 8-bit output to reduce banding, and the URP asset Quality section has LOD Cross Fade with a Bayer or Blue Noise dithering type. Dithered looks need Point filtering and a pixel-perfect render scale or the pattern blurs.
+- Unreal: Materials have the DitherTemporalAA node and a Dithered LOD Transition option, and Masked materials can use dithered opacity; these only look smooth with TAA or TSR running, and look grainy with anti-aliasing off. A 1-bit or palette-dither look is a post process material that thresholds against a Bayer or blue noise texture sampled at screen pixel coordinates.
+- Godot: BaseMaterial3D Transparency > Alpha Hash is dithered transparency, and Distance Fade has Pixel Dither and Object Dither modes. Project Settings > Rendering > Anti Aliasing > Quality > Use Debanding (Viewport.use_debanding) adds dither to hide banding. For stylized 1-bit looks, run a canvas_item or spatial post-process shader on the screen texture, with the viewport scaled by whole numbers.
+
+**Technique family** (Dither methods, oldest or simplest first.)
+
+- **Ordered (Bayer matrix)** (1973): Compare each pixel with a small tiled threshold matrix. Cost: One lookup per pixel, fully parallel. Good: Stable between frames, fast, looks deliberate. Watch out: A visible crosshatch, repetitive at low levels. [Ordered dithering](https://en.wikipedia.org/wiki/Ordered_dithering)
+- **Error diffusion (Floyd-Steinberg)** (1976): Round a pixel and push the error to its unvisited neighbours. Cost: Serial pass over the image. Good: Best look on still images. Watch out: Boils when the image changes; cannot run per pixel in parallel. [Floyd-Steinberg dithering](https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering)
+- **Blue noise mask** (1993): Compare with a precomputed texture whose noise has no low frequencies. Cost: One texture read. Good: No grid, no clumps, as cheap as ordered. Watch out: Needs a tileable texture; looks grainy at low levels. [Free blue noise textures](https://momentsingraphics.de/BlueNoise.html)
+- **Arbitrary-palette ordered dither** (2011): Mix the two or three nearest palette colors with a threshold map when levels are not evenly spaced. Cost: A few palette searches per pixel. Good: Works with fixed console palettes and stays stable. Watch out: Slower than uniform quantization. [Joel Yliluoma's arbitrary-palette positional dithering algorithm](https://bisqwit.iki.fi/story/howto/dither/jy/)
+
+**VR:** A pattern fixed to the display swims against the world every time the head moves, and the dots are tiny in a headset. Anchor the pattern to the world or the object, keep dots at least 2 to 3 pixels apart, and prefer dithered transparency only with MSAA or TAA on, since stereo shimmer is very visible.
+
+
+### Tiles, deduplication and tile budgets
+
+*Cut the picture into 8x8 tiles, keep each distinct tile once, and store the picture as a list of tile numbers*
+
+**Also called:** tile deduplication, tile dedup, tile budget, NES tile limit, tileset compression, tile hashing, Streaming Virtual Textures, virtual texturing, vector quantization, flip-aware tiles, shared tile library
+
+
+**Spec:** Write a tile packer. Input is an RGBA image, a tile size T (default 8) and a budget B (default 256). Quantize to the target palette first. Cut into T x T tiles. For each tile, test its 4 flips against a hash map of the library; on a hit store {index, flipX, flipY}, otherwise append it to the library. While the library is larger than B, merge the two most similar tiles (sum of squared pixel difference, weighted by how often each is used) into the more frequent one and remap the tilemap. Output the tilemap, the library, and a debug image that colors tiles by use count and outlines merged ones. Print tiles before dedup, after exact dedup, after flips, after merging, and PSNR against the input.
+
+
+**Symptoms:** tileset or atlas has hundreds of near-identical tiles; level art does not fit the tile or memory budget; texture memory is dominated by repeated or flat areas; pre-rendered or baked images are too big to ship; want a retro tile-limited look built from a modern image
+
+**When not to use it:** Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.
+
+**Check that it worked:** After packing print four counts: tiles before dedup, unique after exact dedup, after flip dedup, and after the budget merge, and assert the final library is at or under the budget (for example 256). Rebuild the image from tilemap plus library and print PSNR against the input; on flat art, 35 dB or more is hard to tell apart and under 28 dB shows blocks. Save the difference image. Print total bytes (library plus map) against the raw bitmap to prove the saving is real.
+
+
+**References**
+
+- ★ [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) — Benj Edwards, 2026 — *How BX3D draws River Fork*. A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+- [PPU nametables](https://www.nesdev.org/wiki/PPU_nametables) — NESdev Wiki contributors — *Whole page*. A screen is 960 tile numbers (32 x 30) plus a 64-byte attribute table: the tilemap that every tile-reuse trick starts from.
+- [PPU pattern tables](https://www.nesdev.org/wiki/PPU_pattern_tables) — NESdev Wiki contributors — *Whole page*. How a tile is stored (16 bytes, 2 bits per pixel) and why one table holds exactly 256 of them, which is the budget retro artists fit to.
+- [MMC5](https://www.nesdev.org/wiki/MMC5) — NESdev Wiki contributors — *Extended attribute mode (ExRAM mode 1)*. The mapper BX3D relies on: in extended attribute mode every 8x8 background tile carries its own palette choice and its own 4 KB CHR bank number.
+- [nes3d: displays 3D shapes on the NES](https://github.com/vidstige/nes3d) — Samuel Carlsson (vidstige), 2025. A smaller open example of the same idea: render frames offline, tile them, find and merge similar tiles, adjust them to fit, then let the NES arrange the tiles per frame.
+- [Tile compression](https://www.nesdev.org/wiki/Tile_compression) — NESdev Wiki contributors — *Whole page*. How real NES games compressed tile data (run-length, LZ and others), and why CHR ROM cannot be compressed but CHR RAM can.
+- [Cinepak](https://en.wikipedia.org/wiki/Cinepak) — Wikipedia contributors — *Technology*. The 1990s video codec BX3D credits as inspiration: it stores small blocks as indices into a codebook of up to 256 entries, which is tile merging under a budget.
+- [Sparse Virtual Textures](https://silverspaceship.com/src/svt/) — Sean Barrett, 2008. The modern descendant: a huge texture is split into pages, a page table maps the view to the pages actually resident, and a shader does the lookup.
+- [Virtual Texturing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine) — Epic Games, 2025. How Streaming and Runtime Virtual Textures are enabled and used in a shipping engine.
+
+**Engines**
+
+- Unity: Tilemap with a Tile Palette stores a grid of Tile assets, and a Sprite Atlas packs their sprites; Tilemap Renderer in Chunk mode batches them. There is no built-in tile deduper: write an editor import step that writes the library texture and the Tile assets. Streaming Virtual Texturing exists for large textures; check the support table for your render pipeline before relying on it.
+- Unreal: Paper2D Tile Set and Tile Map assets store tiles once and a grid of indices; flips are per-cell flags. For large 3D textures use Streaming Virtual Textures (enable virtual texture support in Project Settings > Rendering > Virtual Textures, then tick Virtual Texture Streaming on the texture) or Runtime Virtual Textures.
+- Godot: TileMapLayer with a TileSet (Godot 4.3 and later) already stores each tile once in an atlas source and each cell as a reference; per-cell flip and transpose flags are the alternative tile flags (TileSetAtlasSource.TRANSFORM_FLIP_H, TRANSFORM_FLIP_V, TRANSFORM_TRANSPOSE). Godot has no virtual texturing, so very large textures need manual chunking.
+
+**Technique family** (Ways to reuse tiles, from exact to lossy.)
+
+- **Exact dedup** (1980s): Hash each tile and store each distinct one once. Cost: One hash per tile. Good: Lossless, trivial to verify. Watch out: Finds little in noisy or painted art. [PPU nametables](https://www.nesdev.org/wiki/PPU_nametables)
+- **Flip-aware dedup** (1980s): Treat a tile and its mirror as one library entry plus flip flags. Cost: 4 hash tests per tile. Good: Up to 4 times fewer tiles for symmetric art. Watch out: Wrong for baked directional light. [nes3d](https://github.com/vidstige/nes3d)
+- **Budget merge (vector quantization)** (1990s): Merge the most similar tiles until the library fits the budget. Cost: Quadratic similarity search, offline. Good: Hits a hard budget with controlled error. Watch out: Lossy; blocks appear if the budget is too tight. [Cinepak](https://en.wikipedia.org/wiki/Cinepak)
+- **Shared library across views** (2026): Many images share one tile library so repeats across images cost nothing. Cost: Offline codec and a large tile pool. Good: 32 views of a 3D scene in one cartridge. Watch out: Needs per-tile banks or palettes to exceed 256 tiles. [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/)
+- **Virtual texture pages** (2008): Split a huge texture into pages and keep only the visible ones resident, found through a page table. Cost: Indirection read plus streaming. Good: Enormous unique textures in small memory. Watch out: Streaming latency and a more complex pipeline. [Sparse Virtual Textures](https://silverspaceship.com/src/svt/)
+
+**VR:** Stereo depth makes repeated tiles obvious on large nearby surfaces. Break repetition with a macro variation texture or decals, and prefer texture arrays or atlases with padding, since tile edges bleed at the low mips distant VR surfaces use.
+
+
+### Pre-rendered views and impostors
+
+*Render the expensive 3D offline, then play back the picture that matches the current angle*
+
+**Also called:** impostors, octahedral impostors, imposters, prerendered backgrounds, pre-rendered backgrounds, fixed camera, Resident Evil backgrounds, Donkey Kong Country, sprite rotation sets, Amplify Impostors, Impostor Baker, BX3D
+
+
+**Spec:** Build a view-based impostor. Offline: render an object from N x N directions on an octahedral grid (start with 8 x 8 = 64 frames), saving color, alpha, normal and depth for each frame into one atlas. Runtime: map the camera direction in object space onto the grid, pick the three nearest frames, blend them by barycentric weights, and shift each by its depth to reduce ghosting. Add a slider for N from 2 to 16 and an overlay that colors the frames being blended. Add a lighting mode that uses the stored normals with a runtime light. Print atlas bytes, frames per object, and the largest angle between any direction and its nearest frame.
+
+
+**Symptoms:** distant trees or buildings cost too many triangles; objects pop when switching from mesh to billboard; want film-quality 3D on hardware that cannot render it live; character must walk behind scenery in a pre-rendered background; fixed-camera game looks flat or too expensive to render
+
+**When not to use it:** Do not pre-render if the camera is free and can come close, or if the scene changes: moving lights, destruction and animated characters each multiply the number of views. Count the free variables first: angles x light states x animation frames x scales. If that product passes a few hundred frames, or the camera will get within about two object-sizes of the thing, use real meshes with a LOD chain and keep impostors only for far copies. A single pre-rendered background with live 3D characters on top is the smaller step.
+
+**Check that it worked:** Render the real object and the view-based version from 100 random camera directions at the same size, log mean and worst PSNR, and aim for a mean above 30 dB at the switch distance. Print the largest angle between a random direction and its nearest stored frame, and the atlas size in bytes. Orbit slowly and plot the frame-to-frame pixel difference: popping shows as a spike at view boundaries. For a background with depth, walk a test character through the scene and assert it is hidden exactly where the depth map is closer than the character.
+
+
+**References**
+
+- ★ [Impostor Baker Plugin in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine) — Epic Games, 2026. A shipping pipeline in plain words: full-sphere and hemisphere impostors, a 12 x 12 frame grid for distant foliage, three-frame blending and the cost compared with billboard cards.
+- [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) — Benj Edwards, 2026 — *How BX3D draws River Fork*. A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+- [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) — Ryan Brucks, 2018. The article that popularized the octahedral layout in games: mapping a direction to a frame grid, blending nearby frames, and baking depth and normals so impostors can be lit and parallaxed.
+- [An Adventure in Pre-Rendered Backgrounds](https://www.jmeiners.com/pre-rendered-backgrounds/) — Justin Meiners and Hunter Rasmussen, 2017. A builder's account of the Resident Evil method with modern tools: matching the camera, rendering depth so live characters can hide behind scenery, shadows and reflections.
+- [QuickTime VR: an image-based approach to virtual environment navigation](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/chen95.pdf) — Shenchang Eric Chen, 1995. The classic case for replacing real-time 3D with stored images: panoramas for places and multi-view object movies for things, with the view picked from the user's angle.
+- [Donkey Kong Country](https://en.wikipedia.org/wiki/Donkey_Kong_Country) — Wikipedia contributors — *Development*. How Rare used Silicon Graphics workstations to render 3D models and converted them into SNES sprites on stock hardware.
+- [Godot Octahedral Impostors](https://github.com/wojtekpil/Godot-Octahedral-Impostors) — Wojciech Pilarski (wojtekpil). A readable open-source bake and render implementation for Godot, useful to port to any engine.
+- [Amplify Impostors](https://wiki.amplify.pt/index.php?title=Unity_Products:Amplify_Impostors) — Amplify Creations. A Unity bake tool's own settings: spherical, octahedron and hemi-octahedron layouts, and the frame count and texture size choices.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 13 Beyond Polygons: Fixed-View Rendering, Sprites and Layers*. Where the standard reference puts pre-rendered backgrounds, sprites and layered impostors among the ways to replace geometry with images.
+
+**Engines**
+
+- Unity: There is no built-in impostor baker. Amplify Impostors (Asset Store) bakes spherical, octahedral and hemi-octahedral impostors, and you assign the impostor as the last LOD in a LODGroup. For a fixed-camera game, render the background with a camera matching your game camera's field of view and write the stored depth from a fragment shader (SV_Depth) so live objects sort against it. Test the transition in the Scene view's LOD debugging.
+- Unreal: The Impostor Baker plugin (Mesh category, built in) bakes Full Sphere or Upper Hemisphere impostors, and Epic uses 12 XY frames (144 total) for distant foliage in Fortnite. Unreal 5.5 and later add GBuffer baking without a material switch, channel packing, presets and a batch renderer. Nanite covers most geometry cases, but impostors still help far foliage and non-Nanite platforms. For fixed cameras use a Scene Capture or Movie Render Queue pass and a depth post process to place live characters.
+- Godot: No built-in baker; the community Godot-Octahedral-Impostors add-on bakes and renders octahedral impostors. Swap meshes for impostors with GeometryInstance3D visibility ranges (visibility_range_begin and visibility_range_end, with the fade mode set), or write your own LOD node. For fixed-camera backgrounds, draw a texture behind a SubViewport and compare against a depth texture in a spatial shader so characters hide behind scenery.
+
+**Technique family** (View-based techniques, from one picture to many.)
+
+- **Pre-rendered sprites** (1994): Render a model offline and ship it as sprite frames. Cost: Memory per frame and per angle. Good: Film-quality look on weak hardware. Watch out: Fixed animation and fixed angles. [Donkey Kong Country](https://en.wikipedia.org/wiki/Donkey_Kong_Country)
+- **Rotation sets (Doom-style)** (1993): Store 8 angles of a sprite and pick one from the viewer's angle; mirrored views are shared. Cost: 8 images per animation frame. Good: Cheap and readable. Watch out: Pops between 8 angles, no vertical angle. [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/)
+- **Fixed-camera backgrounds** (1993-1996): One pre-rendered picture per camera angle, with depth or masks for occlusion. Cost: One image and mask per camera. Good: Cinematic quality with a tiny real-time budget. Watch out: No free camera. [An Adventure in Pre-Rendered Backgrounds](https://www.jmeiners.com/pre-rendered-backgrounds/)
+- **Octahedral impostors** (2018): N x N views on an octahedral map, three nearest blended, with depth and normals. Cost: N x N frames per object. Good: One quad stands in for a whole tree at any angle. Watch out: Blurry up close; memory grows with N squared. [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors)
+- **Shared-tile view codec (BX3D)** (2026): 32 views of a scene that share one tile library; the runtime only picks tiles and scales a sprite. Cost: Offline bake and tile library. Good: Interactive 3D on hardware with no 3D. Watch out: A fixed set of angles and positions. [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/)
+
+**VR:** A flat impostor card has no depth cue, and stereo makes it obvious up close, so keep the switch distance larger than in a flat game and use impostors only far away. Pre-rendered backgrounds work for fixed panoramas the head cannot walk through, as stereo panoramas, but any head translation breaks them.
+
+
 ## 3D modeling
 
 
@@ -1100,16 +1604,24 @@ Built 2026-12-16.
 
 *Build a reusable wall kit that snaps together without seams*
 
+**Also called:** modular level kit, snap grid, kitbashing, grid snapping, pivot placement, modular walls, modular assets, seams between meshes, gaps between walls, wall pieces, modular architecture kit, ProBuilder
+
+
 **Spec:** Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.
 
 
 **Symptoms:** Seams between wall pieces; Modular tiles overlap
 
+**When not to use it:** Don't build a modular kit for a one-off scene, a small game with a few unique rooms, or organic, irregular spaces: unique meshes are faster there. Kits suit walls, floors, corridors and trims, not hero props. If the pieces don't share a pivot corner and scale yet, fix that before making more of them. Start with five to ten pieces and a test room, then grow the kit.
+
+**Check that it worked:** Write a script that loads every kit mesh and prints its bounds in world units, flagging any size that is not a whole multiple of the grid unit (tolerance 0.001) or any pivot that is not at the agreed corner. Build a test room with a straight run of 20 pieces and every corner type, and assert the gap between neighbouring bounds is 0 ± 0.001. Put a bright unlit colour behind the walls and take a screenshot to expose gaps and light leaks. Import a 1 m reference piece and confirm it measures 1 m after export scale.
+
+
 **References**
 
-- ★ [Architectural Modeling Guidelines](https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite) — Epic Games,  — *Grid dimensions and pivots*. See how a production kit defines consistent building dimensions.
+- ★ [Architectural Modeling Guidelines](https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite) — Epic Games — *Grid dimensions and pivots*. See how a production kit defines consistent building dimensions.
 - [Skyrim's Modular Approach to Level Design](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html) — Joel Burgess, 2013 — *Grid footprints, pivots & kit discipline*. Bethesda's classic GDC breakdown of building hundreds of dungeons from disciplined modular kits.
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Chapter 16, World Editor & Level Assembly*. Explains how engine world builders snap, instance and stream modular environment pieces.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Section 15.4 The Game World Editor*. Explains how engine world builders snap, instance and stream modular environment pieces.
 
 **Engines**
 
@@ -1124,16 +1636,24 @@ Built 2026-12-16.
 
 *Give a hard corner a strip of surface that can catch light*
 
+**Also called:** bevel, chamfer, edge highlights, weighted normals, hard surface bevel, beveled corners, rounded edges, bevel modifier, edge catching light, bevel width and segments, CG sharp edges look
+
+
 **Spec:** Compare a sharp copy and a beveled copy under a moving light. Choose the smallest width that reads at the target distance, then add segments only where the profile looks faceted.
 
 
 **Symptoms:** Hard edges look razor sharp; Prop corners never catch highlights
 
+**When not to use it:** Don't bevel meshes that are seen small or far away, in flat-shaded low-poly styles, or on mobile where extra segments cost triangles. A normal map baked from a high-poly mesh, or custom normals (smooth by angle, weighted normals), can give the same highlight without geometry. Don't add segments when the bevel is narrower than a pixel at gameplay distance, and skip hidden faces and interior edges.
+
+**Check that it worked:** Put a sharp copy and a beveled copy side by side under a moving light and capture frames at gameplay distance. Compute the bevel width in pixels (width × focal length in pixels / distance) and check it is at least 1 to 2 px. Log triangle counts before and after and compare the increase with your budget. Check each LOD: the highlight should fade out in far LODs without a visible pop. Rotate the light 360° and look for pinched or dark patches at the corners.
+
+
 **References**
 
-- ★ [Bevel Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html) — Blender Foundation,  — *Width and segments*. Compare the size of the cut with the number of faces across it.
+- ★ [Bevel Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html) — Blender Foundation — *Width and segments*. Compare the size of the cut with the number of faces across it.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Chapter 9, Microfacet Specular Highlights & Normal Curvature*. Explains why curved bevels catch continuous specular highlights whereas mathematical 90° edges vanish between samples.
-- [Normals (Split & Weighted Normals)](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html) — Blender Foundation,  — *Custom split & weighted normals*. Shows how a 1-segment bevel plus face-weighted normals gives clean rounded edges without baking a normal map.
+- [Normals (Split & Weighted Normals)](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html) — Blender Foundation — *Custom split & weighted normals*. Shows how a 1-segment bevel plus face-weighted normals gives clean rounded edges without baking a normal map.
 
 **Engines**
 
@@ -1148,14 +1668,22 @@ Built 2026-12-16.
 
 *Change how light crosses a mesh without changing its outline*
 
+**Also called:** smooth normals, Gouraud shading, Phong shading, faceted look, low poly look, shade smooth, hard edges, vertex normals, smoothing groups, split normals, recalculate normals, faceted vs smooth
+
+
 **Spec:** Compare flat and interpolated normals on identical geometry. Inspect the contour against a plain background before increasing mesh density.
 
 
 **Symptoms:** Round mesh looks faceted; Smooth shading still has angular outline
 
+**When not to use it:** Don't use smooth shading or a normal map to fix an angular silhouette: the outline stays faceted, so add geometry or accept the style. Don't smooth a hard-surface mesh across its whole surface, which gives dark smudges at sharp corners; use an angle threshold (about 30° to 60°), smoothing groups or split normals. For a deliberate low-poly look, keep flat shading and don't smooth it to "clean it up".
+
+**Check that it worked:** Render the same mesh with flat and smooth normals under one light, with a wireframe toggle, and confirm the silhouette is identical in both; if the outline is the problem, it needs geometry. Compare vertex counts after import, because splitting normals duplicates vertices, and check the increase against your budget. Rotate a light 360° around the mesh, capture eight frames and look for dark creases where faces meet at less than about 60°. Compare the import settings (import normals against calculated normals) side by side.
+
+
 **References**
 
-- ★ [Shading](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html) — Blender Foundation,  — *Shade Smooth and Shade Flat*. See how normals affect shading while geometry stays fixed.
+- ★ [Shading](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html) — Blender Foundation — *Shade Smooth and Shade Flat*. See how normals affect shading while geometry stays fixed.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Chapter 5, Shading Basics (Gouraud & Phong Normal Interpolation)*. Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) — Eric Lengyel, 2019 — *Chapter 7, Shading & Surface Normals*. Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries.
 
@@ -1172,10 +1700,18 @@ Built 2026-12-16.
 
 *Which part of the picture goes where*
 
+**Also called:** UVs, UV unwrap, unwrapping, UV coordinates, UV channels, texture coordinates, UV seams, texel density, UV islands, texture stretching, UV layout, xatlas
+
+
 **Spec:** Cut seams where people will not look: under arms, along hard edges, on the underside. Keep the same number of texture pixels per meter across the model, so one part is not sharp and another blurry. Leave at least 4 pixels between islands in a 1024 texture. Use a second, non-overlapping set for lightmaps.
 
 
 **Symptoms:** texture is stretched or blurry on some faces; visible seams; lightmap artifacts or bleeding
+
+**When not to use it:** Do not hand-unwrap walls, floors, terrain or modular pieces: project the texture from world position or tile it. Do not spend careful unwrapping on small, distant or flat-colored props, where a single palette texture or vertex colors do the job. Do not mirror islands that carry text or asymmetric marks. Lightmaps need their own second, non-overlapping UV set; do not reuse the texture UVs if islands overlap.
+
+**Check that it worked:** Apply a checkerboard texture and screenshot the model from several angles: squares should look the same size everywhere with no stretching. Compute texel density (pixels per meter) per island and assert it is within about 20% of the target. Assert UVs lie inside 0 to 1 unless the mesh is meant to tile, that gaps between islands are at least 4 px at 1024, and that the lightmap set has zero overlap. Put a lettered marker texture on the mesh and check it is not upside down or mirrored.
+
 
 **References**
 
@@ -1201,10 +1737,18 @@ Built 2026-12-16.
 
 *Quieter with distance, the right way*
 
+**Also called:** distance falloff, rolloff, inverse distance, 3D audio, spatial audio, spatial blend, Sound Attenuation, min max distance, HRTF, AudioStreamPlayer3D, inverse square law, 6 dB per doubling
+
+
 **Spec:** Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility.
 
 
 **Symptoms:** far sounds are too loud then cut off suddenly; cannot tell how far away an enemy is by sound; sounds behind walls sound like they are in the room; too many sounds play at once and the mix turns to mush
+
+**When not to use it:** Keep UI, music, narration and the player's own voice 2D; do not give them distance curves. Do not build custom curves and raycast occlusion for a small 2D game, where a pan and a distance volume are enough, or when the engine default already sounds right. Occlusion raycasts cost per sound: do them only for audible sounds and at 5 to 10 Hz, not every frame for every voice.
+
+**Check that it worked:** Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, rotate the camera only and assert the panning does not change.
+
 
 **References**
 
@@ -1228,10 +1772,18 @@ Built 2026-12-16.
 
 *Walls should muffle, not just mute*
 
+**Also called:** obstruction, audio occlusion, muffled sound behind walls, low pass filter walls, sound through walls, Steam Audio, Wwise Spatial Audio, reverb zones, Audio Gameplay Volumes, sound propagation, AudioLowPassFilter, audio raycast
+
+
 **Spec:** For each audible 3D voice, cast a few rays (center plus offsets) from listener to source a few times a second, turn the fraction blocked into an occlusion value, smooth it over about 100 to 200 ms, and map it to volume and low-pass cutoff (for example 20 kHz open to about 1 kHz fully occluded). Treat obstruction separately: muffle only the direct path and keep the reverb send. Use the middleware's occlusion parameter (Wwise, FMOD, MetaSounds) and per-material absorption, and route through door portals for room-to-room sound.
 
 
 **Symptoms:** you hear enemies clearly through solid walls; a sound behind a pillar is as loud as one in plain view; audio jumps abruptly when walking around a corner; sounds in another room seem to come through the wall instead of the doorway; dozens of raycasts per sound every frame show up in the profiler
+
+**When not to use it:** Don't add ray-based occlusion to 2D games, to non-diegetic sound (music, UI), or to open outdoor levels with few walls: distance attenuation is enough. In a small game with a few rooms, authored reverb zones and trigger volumes that apply a low-pass can be simpler than raycasts per voice. Only cast for voices that are audible and close enough to matter. If the project already uses Wwise or FMOD with a spatial audio package, use its occlusion rather than writing your own.
+
+**Check that it worked:** Place a source behind a wall, walk the listener from open sight to behind the wall, and log the occlusion value over time. It should change smoothly over about 100 to 200 ms with no flicker as a ray grazes a corner. Record the output and check that at full occlusion the energy above about 1 kHz drops and the level falls by the amount you set (for example 10 to 20 dB). With 100 voices, check in the profiler that ray casts per frame stay low because each voice casts a few times a second. Test a pillar: the direct sound should be muffled while the reverb stays.
+
 
 **References**
 
@@ -1256,10 +1808,18 @@ Built 2026-12-16.
 
 *Fifty explosions, eight you can hear*
 
+**Also called:** voice management, polyphony, max polyphony, virtual voices, voice stealing, Sound Concurrency, audio ducking, sidechain ducking, too many sounds at once, audio mud, audio channel limit, FMOD virtual voices
+
+
 **Spec:** Give every event a priority, a max instance count with a steal mode (oldest, quietest or furthest), and a minimum audible distance; cap total real voices per platform (e.g. 32 to 64), let the middleware virtualise inaudible voices instead of stopping them, and keep dialogue and player feedback in a protected high-priority bus. Duck music and ambience under dialogue with a side-chain. Profile voice counts in the worst battle, not in a quiet test scene.
 
 
 **Symptoms:** sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix; audio CPU spikes when many emitters are in range; looping sounds restart from the beginning when you return to them
+
+**When not to use it:** Don't build a voice manager for a small game that never plays more than a dozen sounds at once; the engine's default limits are enough. Per-event instance limits on a few repeated sounds (footsteps, impacts, UI clicks) fix most problems, so add those first. In Godot there is no global virtual voice system, so keep it to max_polyphony and a small pool of players rather than a new system. Never let the limiter steal dialogue or the player's own feedback sounds.
+
+**Check that it worked:** Log real and virtual voice counts every frame in the worst scene (a big fight, an explosion, a physics pile-up) and check the peak stays under your cap (for example 32 to 64 real voices). Spawn 100 copies of one sound and confirm no more than its instance limit play, using the steal mode you chose. Check a looping ambience that went virtual resumes at the right position, not from the start. In a stress test with 200 simultaneous sounds, confirm dialogue and the player's weapon sound are never stolen.
+
 
 **References**
 
@@ -1284,10 +1844,18 @@ Built 2026-12-16.
 
 *The score follows the fight*
 
+**Also called:** dynamic music, interactive music, vertical layering, horizontal resequencing, music stems, music transitions, FMOD, Wwise, Quartz, MetaSounds, AudioStreamInteractive, beat sync
+
+
 **Spec:** Drive music from a small set of smoothed game parameters (intensity 0 to 1, state such as explore/combat/victory). Use synced stems for intensity changes (fade layers over 1 to 4 s), and switch sections only on the next bar or beat with authored transitions and stingers. Add hold times and hysteresis (combat music stays at least 8 s after the last enemy). Build it in middleware (Wwise interactive music, FMOD transition markers, Unreal Quartz/MetaSounds, Godot AudioStreamInteractive) so the composer can tune it without code.
 
 
 **Symptoms:** combat music cuts in mid-phrase with a jarring jump; the same loop repeats until players mute the music; music stays intense long after the fight ends; layers drift out of sync with each other; transitions land off the beat
+
+**When not to use it:** Don't build an adaptive system for a short game, a single mood, cutscenes or arcade loops: a few tracks with crossfades at scene changes are enough. Without a composer to author stems and transitions, layers made from generic loops sound worse than linear music. For a small project, start with two states (explore, combat) and one stinger instead of a full stem matrix. Don't drive music from a raw gameplay value without smoothing.
+
+**Check that it worked:** Log every music change with a timestamp, bar and beat position, and the reason. Assert section changes land on a bar boundary (time modulo bar length within about 20 ms). Flip the intensity input ten times a second for 60 seconds and check the music changes state no more than once per hold time (for example 8 s). Start all stems from one scheduled call and measure drift after 5 minutes; they should stay within a few milliseconds. Record the output and look for clicks or gaps at each transition.
+
 
 **References**
 
@@ -1315,17 +1883,25 @@ Built 2026-12-16.
 
 *Move by seconds, not by frames*
 
+**Also called:** dt, deltaTime, frame-rate independent, framerate independence, movement speed differs on fast monitors, time step, Time.deltaTime, frame independent movement, lerp smoothing, exponential smoothing, unscaledDeltaTime, FInterpTo
+
+
 **Spec:** Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.
 
 
 **Symptoms:** game runs faster on faster machines; smoothing/follow speed changes with frame rate; objects teleport after a hitch
+
+**When not to use it:** Do not multiply by dt for one-time changes (a jump impulse, a shot, a spawn), for mouse or touch movement (it already reports distance), or in a turn-based or tick-based game. Do not rely on a variable dt for physics, replays or anything that must give the same result every run: use a fixed timestep there. Smoothing written as lerp(a, b, 0.1) or lerp(a, b, k * dt) is still frame-rate dependent; use 1 - exp(-rate * dt). A game that is locked to one fixed update rate and has no frame-rate variation can skip it, but the habit costs nothing.
+
+**Check that it worked:** Write a test that runs the movement for 2 s of game time with fake dt values of 1/30, 1/60, 1/144 and 1/240 and assert the final positions agree within 1%. Do the same for smoothing, a fade and a timer, and assert the elapsed time is the same. Inject one 0.5 s frame and assert dt is capped near 0.1 and nothing tunnels through a wall. Cap the real game at 30 fps for a minute and check that speeds look unchanged.
+
 
 **References**
 
 - ★ [Lerp smoothing is broken](https://www.youtube.com/watch?v=LSNQuFEDOyQ) — Freya Holmér, 2024. Shows why `lerp(a, b, k)` per frame depends on frame rate and derives the exact fix: `lerp(a, b, 1 - exp(-decay * dt))`.
 - [Improved Lerp Smoothing](https://www.gamedeveloper.com/programming/improved-lerp-smoothing-) — Scott Lembcke (Howling Moon Software), 2018. Written version of the same derivation, with the 'fraction remaining after one second' parameterisation designers like.
 - [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/) — Glenn Fiedler, 2004. Explains why variable dt is fine for rendering and simple motion but not for physics, and leads into the fixed timestep.
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Chapter 'The Game Loop and Real-Time Simulation' (measuring and clamping time)*. How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 8 The Game Loop and Real-Time Simulation (measuring and clamping time)*. How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling.
 
 **Engines**
 
@@ -1340,10 +1916,18 @@ Built 2026-12-16.
 
 *Physics that ticks at a steady rate*
 
+**Also called:** fixed update, FixedUpdate, physics step, physics tick, timestep, accumulator, fix your timestep, physics interpolation, jittery movement, Time.fixedDeltaTime, physics ticks per second, game loop
+
+
 **Spec:** Add each frame's duration to an accumulator. While it holds at least one step, such as 1/60 s, save the previous state, simulate one step and subtract it. Draw a blend of the previous and current state using the leftover fraction. Limit the steps per frame to about five and drop the rest.
 
 
 **Symptoms:** physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
+
+**When not to use it:** Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.
+
+**Check that it worked:** Run the same scripted input for 5 s with simulated frame rates of 30, 60 and 144 fps and assert the jump peak height and the final position match within 1% (identical on the same machine). Force a 500 ms frame and assert steps per frame never exceed the cap of 5 and that the game recovers within a second (no spiral of death). Sample the rendered position at 144 Hz and assert consecutive frames never repeat a position. Press a button on a frame that runs zero steps and assert it is handled in the next step.
+
 
 **References**
 
@@ -1369,14 +1953,22 @@ Built 2026-12-16.
 
 *How much time one frame can spend*
 
+**Also called:** frame time, ms per frame, 60 fps budget, 16.6 ms, stat unit, stat unitgraph, FrameTimingManager, frame rate, FPS drops, frame pacing, frame time spikes, performance budget
+
+
 **Spec:** Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.
 
 
 **Symptoms:** frame rate drops but you don't know why; optimizing something didn't help; CPU and GPU both look busy
 
+**When not to use it:** The budget is a planning tool, not a technique, so do not use it to justify shaving a system that is already under its share while the other side (CPU or GPU) is the one finishing last. Do not use a single 16.7 ms for every platform; set one per target, and give phones less than their peak for heat. An average under budget does not rule out hitches: periodic spikes need their own diagnosis (garbage collection, loading, shader compilation). Do not chase 120 fps in a turn-based or puzzle game where 30 or 60 is plenty.
+
+**Check that it worked:** On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms and check it sums to the budget; report which side is slower and re-measure the same scene after each change.
+
+
 **References**
 
-- ★ [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Chapters on tools for debugging/development (profiling) and the game loop*. How a real engine splits a frame, measures it and budgets each subsystem.
+- ★ [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop*. How a real engine splits a frame, measures it and budgets each subsystem.
 - [Myths and Misconceptions of Frame Pacing](https://www.youtube.com/watch?v=n0zT8YSSFzw) — Alen Ladavac (Croteam), 2019. Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.
 - [Tracy Profiler](https://github.com/wolfpld/tracy) — Bartosz Taudul, 2025. Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame.
 - [Unity Manual — Profiler overview](https://docs.unity3d.com/Manual/Profiler.html) — Unity, 2024. Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code.
@@ -1400,10 +1992,18 @@ Built 2026-12-16.
 
 *Spread heavy work over several frames*
 
+**Also called:** amortize, amortized update, stagger updates, round robin updates, work spreading, update intervals, TickInterval, Significance Manager, Animation Budget Allocator, AI LOD, bucketed updates, spread over frames
+
+
 **Spec:** Give each agent a fixed group number and process one group per frame. Keep movement, animation and collision running every frame for everyone. Size the groups so the largest one fits the budget, then check that the longest wait for a turn is still acceptable. Let urgent events, such as being shot, skip the queue.
 
 
 **Symptoms:** spikes when many AI agents think on the same frame; pathfinding requests cause hitches; cost scales with agent count
+
+**When not to use it:** Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. Do not slice when reaction time matters more than cost, such as a guard that must notice the player within 200 ms.
+
+**Check that it worked:** With 200 agents, log per-frame ms spent in the sliced system for 10 s. Before: a spike every Nth frame. After: the worst frame is no more than about 1.5x the mean. Assert the number of decisions per second is unchanged within 5%, and the longest wait between two turns of any agent is below your reaction limit. Trigger an urgent event (agent shot) and assert it reacts on the next frame. Check that start offsets are spread, with a histogram of the frame each agent next thinks.
+
 
 **References**
 
@@ -1431,10 +2031,18 @@ Built 2026-12-16.
 
 *One shape deals damage, another receives it*
 
+**Also called:** hit box, hurt box, fighting game collision boxes, attack collider, damage collider, weapon collider, melee hit detection, active frames, frame data, hitbox layers, swing hit detection, multi-hit prevention
+
+
 **Spec:** Give each attack three phases counted in frames: startup, active and recovery. Enable the hitbox only while active. Test it against hurtboxes on the other team. Remember who was hit in this swing and skip them until the next one starts. Use a separate shape to keep bodies from overlapping.
 
 
 **Symptoms:** attacks hit during wind-up or recovery; one swing hits the same enemy many times; hits register on sprite overlap that looks wrong
+
+**When not to use it:** Don't build startup, active and recovery frame data for a game where damage comes from projectiles or touch only, such as a shoot 'em up or a puzzle game; one collider per object is enough there. Don't give every enemy in a crowd per-limb hurtboxes unless the game has weak spots; one capsule is cheaper and easier to tune. In physics-driven VR melee, gate damage on impact speed instead of animation frames.
+
+**Check that it worked:** Add a debug toggle that draws all hitboxes and hurtboxes, and keep it. Then write a test that swings at a dummy 100 times and asserts exactly one hit per target per swing, and that damage is only dealt on frames inside the active window (for example frames startup+1 to startup+active). Interrupt a swing on every frame of its animation and assert the hitbox is off by the next frame. Log the frame of each hit so you can compare the real active window with the design.
+
 
 **References**
 
@@ -1456,10 +2064,18 @@ Built 2026-12-16.
 
 *Ask what lies along a line*
 
+**Also called:** raycast, ray casting, line trace, LineTraceByChannel, hitscan, ray query, Physics.Raycast, intersect_ray, line of sight, ground probe, SphereCast, RaycastCommand
+
+
 **Spec:** Cast from the origin along a normalized direction with a maximum distance and a filter that lists which layers count. Exclude the object that fires. Take the nearest hit and handle the case where there is none. For anything wider than a point, cast a sphere or a capsule.
 
 
 **Symptoms:** hitscan hits the shooter; impact effects appear at the wrong spot; raycasts miss thin or fast targets
+
+**When not to use it:** Don't use one thin ray for something that has width, such as a thrown object, a character ground check or a projectile with a radius; cast a sphere or capsule instead. Don't fire hundreds of physics rays per frame from every agent: stagger them across frames, batch them (RaycastCommand, async traces) or use a cheaper query. On a plain tile or voxel grid skip the physics engine and walk the grid with a DDA loop or just look up the cell.
+
+**Check that it worked:** Build a small test scene with known answers: a wall 10 m away must return distance 10 +/- 0.001 and the wall's normal, and a ray fired from the shooter must never return the shooter (assert hit.collider != self). Also test a miss (the no-hit branch runs), a ray starting inside a collider, and a thin target at 5, 20 and 50 m. Turn on a debug draw that colors rays by hit or miss, and log casts per frame; keep the total under a budget you pick up front (for example 100 casts or 0.5 ms).
+
 
 **References**
 
@@ -1487,10 +2103,18 @@ Built 2026-12-16.
 
 *A fast object skips through a thin wall*
 
+**Also called:** bullet through paper, CCD, continuous collision detection, ContinuousDynamic, speculative CCD, projectiles pass through walls, fast objects through walls, swept collision, sweep test, thin wall, continuous_cd, falling through the floor
+
+
 **Spec:** Sweep fast objects instead of testing positions: cast a ray or shape from the previous position to the next one and stop at the first hit. Where a sweep is not possible, sub-step until each move is shorter than half the size of the object. Enable continuous collision detection on fast rigidbodies.
 
 
 **Symptoms:** bullets or fast objects pass through walls; thin colliders are ignored at high speed; it only happens at low frame rates
+
+**When not to use it:** Don't turn on continuous detection for every body, and don't thicken walls and hope. First compute speed x step time for the fastest object (for example speed * Time.fixedDeltaTime) and compare it with the thinnest collider it can meet; if the step is under about half that thickness, normal detection is fine and CCD only costs time. Instant-hit weapons should use a raycast, not a fast rigidbody, and a game that moves things one tile or pixel at a time has nothing to tunnel through.
+
+**Check that it worked:** Write a test that fires a body at the thinnest wall in the scene at 2x and 10x the game's top speed, at fixed steps of 1/30, 1/60 and 1/144 s, 100 runs each, and assert that zero runs end on the far side. Log speed * dt next to the wall thickness for the fastest objects; the ratio should stay under 0.5 for bodies without CCD. Compare physics time in the profiler with CCD on and off for N fast bodies (try 50 and 500) to confirm you only enabled it where it was needed.
+
 
 **References**
 
@@ -1512,10 +2136,18 @@ Built 2026-12-16.
 
 *Only compare things that are close together*
 
+**Also called:** uniform grid, spatial hash, spatial hashing, quadtree, octree, BVH, bounding volume hierarchy, sweep and prune, broad phase, k-d tree, neighbor queries, O(n^2) collision
+
+
 **Spec:** Divide the world into square cells at least as wide as the largest object or search radius. Each step, put every object into its cell, then test each one against that cell and its eight neighbors. Skip pairs you have already tested. The grid only suggests pairs; run the real collision test on them.
 
 
 **Symptoms:** collision or proximity checks scale as N²; 'find enemies near me' is slow; frame time grows with object count
+
+**When not to use it:** Don't add a grid or tree below roughly 50 objects, or when the profiler does not show the pair loop as the hot spot; brute force is as fast there and has no cell-size bugs. Physics colliders already sit in the engine's own broad phase, so a custom grid only makes sense for logic-only queries such as boids, AI sensing or bullet-vs-enemy checks outside the physics engine. If object sizes differ by more than about 10x, a single uniform grid performs badly and a quadtree or BVH is the better pick.
+
+**Check that it worked:** Print the number of pair tests per frame before and after: with 200 objects brute force is 19,900 and the grid should be a small fraction of that. Add a test that runs both methods on 1,000 random frames (include negative coordinates and objects sitting exactly on cell borders) and asserts that the sets of colliding pairs are identical. Then stress it with 1,000, 5,000 and 20,000 objects and record frame time; it should grow roughly linearly with N, not quadratically.
+
 
 **References**
 
@@ -1549,6 +2181,484 @@ Built 2026-12-16.
 **VR:** Same as flat games. Useful for hand-proximity queries (what can I grab?) that run every frame for both hands.
 
 
+## Physics engines
+
+
+### Numerical integration
+
+*Why engines move with the new velocity, not the old one*
+
+**Also called:** Euler integration, semi-implicit Euler, symplectic Euler, Verlet, velocity Verlet, RK4, Runge-Kutta, explicit Euler, physics instability, energy gain, springs explode, custom_integrator
+
+
+**Spec:** Build an integrator test bench: a unit mass on a spring (x'' = -w^2 x, w = 2*pi rad/s, x0 = 1, v0 = 0) stepped at dt = 1/60 for 10 s. Put four step functions behind one interface: explicit Euler, semi-implicit Euler (v += a*dt; x += v*dt), velocity Verlet and RK4. Log the energy 0.5*v^2 + 0.5*w^2*x^2 after every step and print the final drift and the worst drift per method. Make the rate a parameter and rerun at 120, 60, 30 and 15 Hz. Then use semi-implicit Euler in the game's own step, driven by a fixed-timestep loop, and keep the energy check as a unit test. Add a debug overlay that plots energy over time.
+
+
+**Symptoms:** a spring or pendulum swings higher every cycle; objects gain energy and fly apart; an orbit spirals outward; the simulation explodes when i make a spring stiffer; motion changes when i change the physics rate
+
+**When not to use it:** Do not write your own integrator, or try to swap the engine's, for ordinary rigid bodies. Unity, Unreal, Godot, Box2D and Jolt already use a semi-implicit scheme at a fixed step, and the bugs players see (tunneling, jitter, stacking) come from contacts and the step, not from the integrator. Write your own for ropes, cloth, hair and other Verlet effects, for deterministic or rollback simulation where you must control every operation, and for projectiles that have an exact formula. If a stiff spring explodes, lower the stiffness or the step before changing the method, and never use explicit Euler for springs.
+
+**Check that it worked:** Simulate an undamped spring (period 1 s, x0 = 1) for 10 s at 60 Hz and log E = 0.5*v^2 + 0.5*k*x^2. Semi-implicit Euler should end within 1% of the starting energy and never wobble more than about 6%; velocity Verlet and RK4 should stay within 0.3%; explicit Euler ends near 700 times the start, which is the failing case to keep as a regression test. Then rerun at 120, 60, 30 and 15 Hz and plot the final drift against the step, and compare the position after 10 s at two physics rates against the exact cosine.
+
+
+**References**
+
+- ★ [Integration Basics](https://gafferongames.com/post/integration_basics/) — Glenn Fiedler (Gaffer On Games), 2004. The shortest path from F = ma to working code: explicit Euler, semi-implicit Euler and RK4 on the same spring, with the energy gain and the phase drift visible in the plots.
+- [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) — Thomas Jakobsen (IO Interactive), 2001. The Hitman paper that made Verlet integration the default for ropes, cloth and ragdolls: position-only state, velocity implied by the last position, and a stability argument that needs no mathematics.
+- [Numerical Methods](https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf) — Erin Catto (Blizzard), 2015. The Box2D author compares explicit, implicit and semi-implicit Euler with eigenvalue plots, shows where each goes unstable, and explains why semi-implicit Euler is the cheap, stable default.
+- [Physically Based Modeling: Principles and Practice, Differential Equation Basics](https://www.cs.cmu.edu/~baraff/sigcourse/notesb.pdf) — Andrew Witkin and David Baraff, 1997. The classic course notes on how a physical system becomes a differential equation, Euler's method and why the step size matters. The companion chapter on implicit methods covers what to do for very stiff systems.
+- [Geometric numerical integration illustrated by the Stormer-Verlet method](https://doi.org/10.1017/S0962492902000144) — Ernst Hairer, Christian Lubich, Gerhard Wanner, 2003. The mathematics behind 'energy only wobbles': symplectic methods keep a nearby energy exactly, so errors do not accumulate. Read the introduction, skip the proofs.
+- [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/) — Glenn Fiedler (Gaffer On Games), 2010. What decides whether a fixed step and a clean integrator give the same result on two machines: compilers, instruction sets and operation order. Read it before promising determinism.
+- [Box2D documentation: Simulation](https://box2d.org/documentation/md_simulation.html) — Erin Catto, 2024. States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys.
+- [Box2D v3 solver.c: integrate velocities, then positions](https://github.com/erincatto/box2d/blob/main/src/solver.c) — Erin Catto, 2024. A shipping engine's loop: b2IntegrateVelocitiesTask applies gravity and damping first, b2IntegratePositionsTask then moves bodies with the new velocity.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 13 Collision and Rigid Body Dynamics*. Places the integrator inside a full engine: the rigid body step, why the step is fixed and what the engine does when it cannot keep up.
+
+**Engines**
+
+- Unity: PhysX steps at Time.fixedDeltaTime (Project Settings > Time > Fixed Timestep, default 0.02 s = 50 Hz), and you cannot swap its integrator. To run your own, make the body kinematic and move it with Rigidbody.MovePosition from FixedUpdate, or set Physics.simulationMode to Script and call Physics.Simulate(dt) yourself. Set Rigidbody.interpolation = Interpolate on anything the camera follows.
+- Unreal: Chaos steps with the game tick, or with fixed sub-steps when Project Settings > Physics > Simulation > Substepping is on (Max Substep Delta Time, Max Substeps), or at a true fixed rate with Tick Physics Async and its Async Fixed Time Step Size. The integrator is not replaceable. For your own integration, move a kinematic body from the physics-thread custom-physics callback (FBodyInstance::AddCustomPhysics) so it runs once per sub-step.
+- Godot: Physics runs in _physics_process at physics/common/physics_ticks_per_second (default 60). A RigidBody2D or RigidBody3D with custom_integrator = true skips the built-in integration, and _integrate_forces(state) lets you write velocity and transform yourself. Jolt has been available as a built-in 3D engine since 4.4; GodotPhysics3D and Jolt both step at the project rate.
+
+**Technique family** (The methods below, oldest first. All of them read the same forces; they differ in what they do with them.)
+
+- **Explicit (forward) Euler** (1768): Move with the old velocity, then update the velocity. Cost: 1 force evaluation per step. Good: Simplest possible code.. Watch out: Adds energy every step; unstable for springs at any step size.. [Physically Based Modeling: Differential Equation Basics](https://www.cs.cmu.edu/~baraff/sigcourse/notesb.pdf)
+- **Verlet / velocity Verlet** (1967): Derive velocity from the last two positions, or average the old and new acceleration. Cost: 1 force evaluation per step. Good: Second order, symplectic, and constraints become position projections.. Watch out: Velocity is implied, so velocity-based friction and damping need care.. [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf)
+- **Semi-implicit (symplectic) Euler** (1950s): Update velocity first, then move with the new velocity. Cost: 1 force evaluation per step. Good: Energy wobbles but does not grow; the default of game engines.. Watch out: First order, so orbits and swings drift out of phase.. [Numerical Methods](https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf)
+- **Runge-Kutta 4 (RK4)** (1901): Sample the forces four times across the step and blend them. Cost: 4 force evaluations per step. Good: Very accurate at small steps on smooth motion.. Watch out: Slowly loses energy, costs four times as much, and does not mix well with contacts.. [Integration Basics](https://gafferongames.com/post/integration_basics/)
+- **Implicit (backward) Euler** (1990s in graphics): Solve for the state at the end of the step, using forces evaluated there. Cost: a linear solve per step. Good: Stable at any step, so it suits very stiff cloth.. Watch out: Damps motion heavily and needs a solver, so it is rare in rigid body engines.. [Physically Based Modeling: Implicit Methods for Differential Equations](https://www.cs.cmu.edu/~baraff/sigcourse/notese.pdf)
+
+**VR:** A physics hand pulled toward a tracked controller by a stiff spring is the stress test from this lesson: it explodes when the step is long relative to the spring. Step physics at the headset rate (90 or 120 Hz) or soften the spring, and keep interpolation on for rendering.
+
+
+### Constraints and solvers
+
+*Why ropes stretch, stacks jitter and small steps beat many iterations*
+
+**Also called:** PBD, XPBD, position based dynamics, sequential impulses, Gauss-Seidel, substepping, TGS, solver iterations, PhysX, Havok, Jolt Physics, Box2D
+
+
+**Spec:** Build a 2D rope solver test. Rope: 14 particles joined by distance constraints, pinned at one end, a ball 15 times heavier at the other, gravity 900 px/s^2, 60 Hz frames. Per substep of length h: add gravity to the velocity, move the particles, run N Gauss-Seidel passes of the distance constraint weighted by inverse mass, then set velocity = (new - old) / h. Expose substeps S and passes N, keep S*N fixed, and log the peak stretch for S = 1, 2, 4, 8. Debug view: color links by strain. Then add XPBD compliance (alpha / h^2) so the stiffness no longer changes with S or N, and for box stacks add warm starting with accumulated impulses.
+
+
+**Symptoms:** ropes or chains stretch like rubber; stacked boxes jitter or slowly sink; joints drift apart or separate under load; a heavy object on a light one explodes or drags it through; cloth is too stretchy unless i add many iterations; stiffness changes when i change the frame rate
+
+**When not to use it:** Do not write your own solver for ordinary rigid bodies, stacks, ragdolls or vehicles. Use the engine's, and raise its solver iterations or substeps and lower the mass ratios first; that fixes most stretching and jitter. Write your own position-based solver only for ropes, chains, cloth, hair or stylized effects, or when you need determinism or rollback and the engine cannot give it. If you do, start with substeps and one iteration, not many iterations in one big step, and add XPBD compliance if the feel must not change with the frame rate.
+
+**Check that it worked:** Hang a rope of 14 links with a ball 15 times heavier at 60 Hz and log the peak strain, (total length / rest length) - 1. With a budget of 4 passes, 4 substeps of 1 pass should peak under about 5%, and 1 step of 4 passes should be several times worse. Stack 10 boxes of 1 m at 60 Hz, let them settle and log the top box for 10 s: it should sleep or move under 1 mm per second with no sideways drift, and a 1 cm jitter means the stack lacks warm starting or substeps. Rerun at 30 and 120 Hz and check the stretch stays in the same range.
+
+
+**References**
+
+- ★ [Fast and Simple Physics using Sequential Impulses](https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf) — Erin Catto (Blizzard), 2006. The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides.
+- [Understanding Constraints](https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf) — Erin Catto (Blizzard), 2014. Derives constraints from first principles, runs the solver on small examples, and measures convergence against mass ratio: the source of the rule that heavy-on-light needs far more iterations.
+- [Solver2D](https://box2d.org/posts/2024/02/solver2d/) — Erin Catto, 2024. Eight solvers (PGS, soft step, TGS, XPBD) run on the same scenes, with what each one gets right and wrong. The best single comparison of the options, and it explains why Box2D v3 moved to substeps.
+- [Position Based Dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) — Matthias Muller, Bruno Heidelberger, Marcus Hennix, John Ratcliff, 2007. The method: predict positions, project constraints, derive velocities from the displacement. Covers distance, bending, collision and volume constraints for cloth and soft bodies.
+- [XPBD: Position-Based Simulation of Compliant Constrained Dynamics](https://matthias-research.github.io/pages/publications/XPBD.pdf) — Miles Macklin, Matthias Muller, Nuttapong Chentanez, 2016. Removes the dependence of PBD stiffness on step and iteration count by adding a compliance term. The update fits in a few lines and gives constraint forces as a side effect.
+- [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf) — Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Muller, 2019. Shows that n substeps with one iteration each beat one step with n iterations at the same cost, with cloth and rigid body figures you can compare at a glance.
+- [Ten Minute Physics (XPBD, cloth and rigid body tutorials)](https://matthias-research.github.io/pages/tenMinutePhysics/index.html) — Matthias Muller, 2022. Short videos with runnable JavaScript for each step: tutorial 09 introduces XPBD, 14 builds a stable cloth, 22 a rigid body simulator with position-based dynamics.
+- [Detailed Rigid Body Simulation with Extended Position Based Dynamics](https://matthias-research.github.io/pages/publications/PBDBodies.pdf) — Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim, 2020. Everything needed for a full rigid body solver on substeps: contacts, joints, friction and soft-body interaction, with the pseudocode.
+- [Box2D v3 solver.c: warm start, solve, relax, restitution](https://github.com/erincatto/box2d/blob/main/src/solver.c) — Erin Catto, 2024. A shipping substep solver: the stage order inside each substep and how contact and joint constraints are walked color by color.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 13 Collision and Rigid Body Dynamics*. Where constraints and the solver sit in the whole engine, from contact points to joints.
+
+**Engines**
+
+- Unity: Project Settings > Physics: Default Solver Iterations (6) and Default Solver Velocity Iterations (1), and Solver Type, Projected Gauss Seidel (default) or Temporal Gauss Seidel, which handles high mass ratios better. Rigidbody.solverIterations and solverVelocityIterations override them for one body. Lowering Fixed Timestep acts as substepping. For long chains or robot arms use ArticulationBody. There is no built-in rope, and the Obi asset is an XPBD solver for ropes and cloth.
+- Unreal: Chaos exposes solver iteration counts (Project Settings > Physics > Simulation, plus Position Solver Iteration Count and Velocity Solver Iteration Count per body under Physics > Advanced) and Physics Substepping. CableComponent has Solver Iterations and Substep Time for ropes. Chaos Cloth has Iteration Count and Subdivision Count, which is substeps. Constraint components have a Projection option that snaps joints back when they drift.
+- Godot: GodotPhysics3D: physics/3d/solver/solver_iterations (default 16), with a 2D counterpart. Jolt: physics/jolt_physics_3d/simulation/velocity_steps (default 10) and position_steps (default 2). Raising physics_ticks_per_second also substeps. SoftBody3D has simulation_precision (default 5) for cloth and rope. A chain of RigidBody3D and PinJoint3D stretches under load, so for ropes use a Verlet script.
+
+**Technique family** (Constraint solvers for games, oldest first. They are close relatives: all of them visit constraints one at a time and repeat.)
+
+- **Relaxation on Verlet particles** (2001): Move positions so each constraint holds, repeat a few times; velocity is implied. Cost: 1 pass is often enough for cloth. Good: Tiny code and it does not blow up.. Watch out: Stiffness depends on the iteration count, and rigid bodies need extra care.. [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf)
+- **Sequential impulses (projected Gauss-Seidel)** (2005): Apply an impulse per constraint to fix velocities, repeat, keep accumulated impulses, warm start. Cost: 4 to 10 iterations per step. Good: Stable stacks and good friction; the standard in Box2D, Bullet and PhysX.. Watch out: Needs many iterations for high mass ratios and long chains.. [Fast and Simple Physics using Sequential Impulses](https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf)
+- **Position based dynamics (PBD)** (2007): Predict positions, project every constraint onto them, derive velocity from the move. Cost: a few iterations per step. Good: Unconditionally stable and easy to extend to cloth, soft bodies and fluids.. Watch out: Stiffness changes with iteration count and time step.. [Position Based Dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf)
+- **XPBD** (2016): PBD with a compliance and a running Lagrange multiplier per constraint. Cost: same as PBD. Good: Stiffness in physical units that does not depend on step or iterations, and constraint forces.. Watch out: Still converges slowly with large mass ratios unless substepped.. [XPBD](https://matthias-research.github.io/pages/publications/XPBD.pdf)
+- **Small steps (substepping, TGS)** (2019): Replace n iterations with n substeps of one iteration each. Cost: same constraint work, more integration work. Good: Less stretch, less damping and better stability at the same cost.. Watch out: Collision detection usually runs once per frame, so fast bodies still need care.. [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf)
+- **Soft step (Box2D v3)** (2024): Substeps with soft constraints, then a relax pass and a restitution pass. Cost: 4 substeps by default. Good: Stiff joints and stable stacks without Baumgarte jitter.. Watch out: More stages to understand than plain PGS.. [Solver2D](https://box2d.org/posts/2024/02/solver2d/)
+
+**VR:** A physics hand pulled to a tracked controller is a light body on a heavy driver, and a held object pressed into a wall is a huge impulse. Cap the force the hand joint can apply, keep mass ratios between held objects and hands low, and prefer more substeps over more iterations at 90 or 120 Hz.
+
+
+## Animation
+
+
+### Skeletal animation and skinning
+
+*Bones move, vertices follow: how a pose becomes a deformed mesh*
+
+**Also called:** linear blend skinning, LBS, smooth skinning, skeletal subspace deformation, dual quaternion skinning, DQS, GPU skinning, compute skinning, skin weights, bone influences, bind pose, inverse bind matrix, candy wrapper effect, SkinnedMeshRenderer, Skeletal Mesh, Skeleton3D, Skin Cache, ACL, Animation Compression Library, keyframe reduction, animation compression
+
+
+**Spec:** Build a CPU reference skinner with a debug viewer. Data: skeleton as parent-before-child arrays with a local bind pose; per vertex 4 joint indices and 4 weights (sorted, normalized); inverseBind[j] = inverse(modelBind[j]). Each frame: sample the clip to local translation/rotation/scale (lerp, and nlerp with a sign flip when dot < 0), accumulate to model space, skin[j] = model[j] * inverseBind[j], v' = sum(w_i * skin[j_i] * v). Add a toggle for dual quaternion skinning. Add three tests: the bind pose must reproduce the mesh within 1e-5, a 180-degree forearm twist must print the minimum wrist radius for both methods, and a clip-compression test that reports the largest skin-space error. Then port the same math to a vertex shader.
+
+
+**Symptoms:** character's forearm collapses like a candy wrapper when it twists; elbows and knees pinch or lose volume when bent; skinned mesh explodes or shrinks to the origin; animation files are too big or eat too much memory; skinned characters are expensive on the cpu or gpu
+
+**When not to use it:** Do not skin what does not bend: armor plates, weapons and props parent to one bone. Do not write dual quaternion skinning just because a forearm looks thin; first check the weights and add twist bones, since most engines ship only linear blend skinning and a custom skinner loses their GPU skin cache, batching and tooling. Do not raise the influence count for everyone: more weights make vertices bigger and skinning slower, so give hero faces and hands 8 and keep crowds at 1 or 2. For hundreds of identical background characters, bake the clips into a vertex animation texture instead.
+
+**Check that it worked:** Test three things. With every bone at its bind transform, skinned vertices must equal the mesh within 1e-5 and each weight set must sum to 1 within 1e-3 (this catches wrong inverse binds and bone order). Twist a forearm bone 180 degrees and print the smallest wrist-vertex distance to the axis: linear blend drops half-weighted vertices to about 0, dual quaternion stays above 95% of the rest radius. Skin the compressed and the raw clip at every frame and assert the largest vertex difference is under 1 mm for hero characters (3 mm for background ones), and log skinning time per 1000 vertices.
+
+
+**References**
+
+- ★ [Skinning with dual quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html) — Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan, 2007. The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix.
+- [Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)](https://skinning.org/) — Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis, 2014. Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition.
+- [Real-time skeletal skinning with optimized centers of rotation](https://doi.org/10.1145/2897824.2925959) — Binh Huy Le, Jessica K. Hodgins, 2016. A fix for the candy wrapper that keeps the weights and the shader nearly unchanged, with a precomputed center of rotation for each vertex. Useful when dual quaternion bulging bothers you.
+- [Understanding Slerp, Then Not Using It](http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/) — Jonathan Blow, 2004. Why animation systems blend rotations with a normalized lerp (nlerp) instead of slerp: nearly the same path, much cheaper, and what an animation blend actually needs.
+- [glTF 2.0 Specification: Skins](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) — Khronos Group, 2021. The cleanest written definition of joints, inverse bind matrices and JOINTS_0 / WEIGHTS_0 vertex attributes, with at most 4 influences per set. Read the Skins section before writing an importer.
+- [Animation Compression: Table of Contents](https://nfrechette.github.io/2016/10/21/anim_compression_toc) — Nicholas Frechette, 2016. A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone.
+- [Animation Compression Library (ACL)](https://github.com/nfrechette/acl) — Nicholas Frechette, 2017. Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size.
+- [Skeletal Mesh Rendering Paths in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine) — Epic Games, 2026. How a real engine skins: GPU vertex shader, compute Skin Cache, Deformer Graph, bone limits per section, default versus unlimited bone influences.
+- [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) — Randima Fernando (ed.), 2004 — *Ch. 4 Animation in the "Dawn" Demo*. A complete early GPU skinning walkthrough, including how bone matrices reach the vertex shader and how it combines with blend shapes.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 12 Animation Systems*. Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer.
+
+**Engines**
+
+- Unity: SkinnedMeshRenderer. Weights per vertex: Project Settings > Quality > Skin Weights is a global cap (One, Two or Four Bones, or Auto for more than four), the component's Quality overrides it, and the model importer's Skin Weights decides what the mesh stores. Player Settings > Other Settings > Rendering > GPU Skinning picks CPU, GPU or GPU (Batched) deformation (PlayerSettings.meshDeformation; GPU Batched is the default and needs compute shaders). Clip import > Animation > Anim. Compression offers Off, Keyframe Reduction or Optimal, with rotation (degrees), position and scale (percent) error limits. No built-in dual quaternion skinning. Update When Offscreen is off by default, so check the bounds if a mesh pops at the screen edge.
+- Unreal: Skeletal Mesh with three render paths: GPUSkinVertexFactory (vertex shader), the Skin Cache (compute shader, Project Settings > Engine > Rendering > Optimizations > Support Compute Skin Cache) and Deformer Graph. The default is 4 or 8 influences per vertex depending on platform. Turn on Unlimited Bone Influences under Project Settings > Engine > Rendering > Skinning (editor restart, then reimport meshes; capped at 12 in practice) and lower it per mesh with the Bone Influence Limit in LOD Build Settings (0 uses the project default). Mobile caps bones per section at 75 by default. Enable the Animation Compression Library plugin; the docs recommend its ACL codec for most projects.
+- Godot: MeshInstance3D with a Skeleton3D and a Skin resource that holds the bind poses. Meshes carry 4 bone weights per vertex, or 8 when the array format sets ARRAY_FLAG_USE_8_BONE_WEIGHTS. Skeleton3D.show_rest_only previews the rest pose, and SkeletonModifier3D nodes run after the AnimationMixer, so IK and look-at sit on top of the clip. There is no built-in dual quaternion skinning.
+
+**Technique family** (How a vertex follows the skeleton, from the cheapest and oldest to the newest. Almost every shipped game uses the second row, with the later rows as add-ons or replacements for the joints that need them.)
+
+- **Rigid skinning** (1990s): Every vertex follows exactly one bone, like a puppet made of stiff parts. Cost: Cheapest: one matrix per vertex, no weights to store.. Good: Fast, trivial, fine for robots, armor and low-poly or stylized figures.. Watch out: Cracks and kinks at every joint; skin never stretches.. [Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)](https://skinning.org/)
+- **Linear blend skinning** (late 1980s): Move each vertex by the weighted average of its bones' matrices (4 weights is the norm). Cost: Cheap: 4 matrix-vector products per vertex, 12 floats per bone.. Good: Simple, supported everywhere, easy to author and compress.. Watch out: Candy-wrapper collapse on twists and lost volume on strong bends.. [Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)](https://skinning.org/)
+- **Pose space deformation** (2000): Keep linear blend skinning and add sculpted corrective shapes that fade in as joints reach certain poses. Cost: Medium: extra blend-shape work per frame and authoring time per joint.. Good: Artist-controlled muscle bulges and fixed elbows, shoulders and wrists.. Watch out: Needs authoring per pose; every extra joint adds a shape set.. [Pose space deformation](https://doi.org/10.1145/344779.344862)
+- **Dual quaternion skinning** (2007): Blend each bone as a unit dual quaternion (a rotation and a translation together), then normalize. Cost: Similar to linear blend: 8 floats per bone instead of 12, a few more instructions per vertex.. Good: No candy wrapper, volume kept on twists, easy to drop into a vertex shader.. Watch out: Bulges near strongly bent joints and cannot carry bone scale or shear.. [Skinning with dual quaternions](https://doi.org/10.1145/1230100.1230107)
+- **Optimized centers of rotation** (2016): Precompute a center of rotation for each vertex from its weights and blend rotations around it. Cost: One extra float3 per vertex and a slightly heavier shader.. Good: Removes candy wrapper and most bulging while keeping scale and the usual weights.. Watch out: Precompute step, custom shader, little engine support out of the box.. [Real-time skeletal skinning with optimized centers of rotation](https://doi.org/10.1145/2897824.2925959)
+
+**VR:** Tight frame budgets (11.1 ms at 90 Hz) make skinned vertices count. Vertex-shader skinning repeats for every pass that draws the mesh (depth, shadows, both eyes unless single-pass stereo), while a compute skin cache skins once per frame. Keep the hands you see up close at full quality and cut weights and bones on everything else.
+
+
+### Root motion and motion warping
+
+*Who owns the capsule: the animation or the code*
+
+**Also called:** Apply Root Motion, Animator root motion, OnAnimatorMove, in-place animation, root bone motion, root motion extraction, Root Motion Mode, Root Motion from Montages Only, Root Motion Source, Motion Warping (Unreal), Skew Warp, Animator.MatchTarget, Stride Warping, animation-driven movement, foot sliding, foot skate, root_motion_track, RootMotionView
+
+
+**Spec:** Put two characters side by side playing the same walk. One is in-place with code-driven speed, the other uses root motion. Extract the root delta each frame as inverse(rootPrev) * rootNow, in the root's local space, handle the loop wrap (end - prev, then first - start), and zero the root bone so the mesh stays on the capsule. Feed delta / dt to the character mover as a desired velocity so collision and slopes still apply. Add motion warping: a clip window [t0, t1] with a named target, scale the root delta by remaining distance / remaining clip distance (clamp 0.5 to 1.5) and yaw toward the target. Debug view: capsule path, root bone path, planted-foot speed, and the warp scale over time.
+
+
+**Symptoms:** feet slide on the ground when the character walks; animation and collider drift apart; attack animation should move the character forward but it stays in place; vault or mantle never lines up with the ledge; root motion character desyncs or rubber-bands in multiplayer
+
+**When not to use it:** Do not give the clip the capsule for player locomotion in a fast action, platformer or shooter game: the start-up and stop frames add 100 to 400 ms of delay, and cancelling them looks broken, so keep code-driven movement and fix sliding with playback rate, stride warping or motion matching. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.
+
+**Check that it worked:** Walk a straight 10 m with each method and log the planted foot's world speed during stance: assert it stays under 5 cm/s (root motion should give under 2 cm/s). Log input-to-motion latency, the frames from stick press until the capsule has moved 5 cm: code-driven should be under 3 frames, and a root-motion start should be reported with its number so you can compare it to your design target of about 100 ms. Test warping with 20 random targets between 0.5 and 1.5 times the authored distance: assert final position error under 1 cm, yaw error under 1 degree, and the per-frame warp scale within the clamp. In a networked test with 100 ms ping, count server corrections during a root-motion move: it should be zero in normal play, and the final client and server positions should differ by under 2 cm.
+
+
+**References**
+
+- ★ [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement) — Daniel Holden, 2021. The best explanation of the trade-off: a code-driven simulation object against the data-driven character, and the options (sync, adjust, clamp, foot lock) with working code and a web demo.
+- [Motion warping](https://doi.org/10.1145/218380.218422) — Andrew Witkin, Zoran Popovic, 1995. The original idea: edit a clip with a small set of warped constraints so it still looks like itself but hits new targets. Every engine's motion warping descends from it.
+- [Footskate cleanup for motion capture editing](https://doi.org/10.1145/545261.545277) — Lucas Kovar, John Schreiner, Michael Gleicher, 2002. Why feet slide when clips are edited or driven by code, and a method to detect contacts and pin the feet again.
+- [Root Motion in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine) — Epic Games, 2026. Enable Root Motion, Root Lock options and the Root Motion Mode choices, and a warning that the graph update moves to the game thread.
+- [Motion Warping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-warping-in-unreal-engine) — Epic Games, 2026. The Motion Warping component, warp windows in montages (Skew Warp, Scale) and a worked punch example that warps to a target point.
+- [Understanding Networked Movement in the Character Movement Component](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine) — Epic Games, 2026. How montage root motion and Root Motion Sources travel through saved moves and corrections, and the warning that you must make sure the montages play on every machine.
+- [How Root Motion works](https://docs.unity3d.com/6000.0/Documentation/Manual/RootMotion.html) — Unity, 2026. Body transform versus root transform, and what Bake Into Pose and Based Upon change in the clip settings.
+- [Using AnimationTree: Root motion](https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html) — Godot Engine, 2026. Pick a root bone track, then read position, rotation and scale deltas from the AnimationTree each frame.
+- [Pose Warping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine) — Epic Games, 2026. Orientation Warping and Stride Warping change the pose to match the capsule, the middle path between in-place and fully data-driven movement.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 12 Animation Systems*. How engines extract and apply the root transform and where the animation update sits relative to physics.
+
+**Engines**
+
+- Unity: Animator > Apply Root Motion (Animator.applyRootMotion): the Animator moves the GameObject by the root delta each frame. To route it through a CharacterController or Rigidbody, implement OnAnimatorMove() on the same GameObject as the Animator and apply animator.deltaPosition and deltaRotation yourself; this replaces the automatic move, and it runs after the state machine and before OnAnimatorIK. Clip import settings (Root Transform Rotation, Position (Y), Position (XZ), Bake Into Pose, Based Upon) decide what counts as root motion. Animator.MatchTarget moves a body part to a position over a normalized time window on humanoid clips, the built-in warp. Nothing replicates animator root motion for you.
+- Unreal: Enable Root Motion on each sequence or montage, then pick Root Motion Mode in the Animation Blueprint Class Defaults: No Root Motion Extraction, Ignore Root Motion, Root Motion from Everything or Root Motion from Montages Only. The last two move the graph update to the game thread. Enable the Motion Warping plugin, add the Motion Warping component, put a Motion Warping notify state (Skew Warp or Scale) in the montage, give it a Warp Target Name and call Add or Update Warp Target from Blueprint. The Character Movement Component replicates root motion from montages and from Root Motion Sources, and root motion overrides normal movement physics while it plays. Pose Warping (Stride and Orientation Warping, Animation Warping plugin) keeps locomotion in the code-driven family.
+- Godot: AnimationMixer.root_motion_track (set it on the AnimationTree) names the root bone's position, rotation or scale track. The track is cancelled visually, and you read get_root_motion_position(), get_root_motion_rotation() and get_root_motion_scale() every frame, then apply them to a CharacterBody3D (divide by delta for a velocity and call move_and_slide). root_motion_local changes how translation is extracted before blending, and the RootMotionView node draws the motion. There is no built-in motion warping node.
+
+**Technique family** (Who decides how far the character moves, and how the two sides are made to agree. Rows run from fully code-driven to fully data-driven, with the correction methods between them.)
+
+- **In-place clip, code speed** (1990s): The root stays still and code moves the capsule; the playback rate is matched to the speed. Cost: Cheapest: no extraction, no root bone data.. Good: Instant response and full control of speed, turning and acceleration.. Watch out: Feet slide whenever code speed and clip stride disagree.. [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement)
+- **Root motion** (1990s): The clip's root travel is extracted each frame and drives the capsule through the mover. Cost: Cheap per frame, but in Unreal moves the graph update to the game thread.. Good: Feet plant, exact lunges, vaults and rolls, no tuning of speed constants.. Watch out: The capsule obeys the clip, so start-ups and stops cost input latency; harder to network.. [Root Motion in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine)
+- **Motion warping** (1995): Scale or skew the root delta inside a marked window so the clip ends exactly on a target. Cost: Cheap: a scale and a rotation per frame.. Good: One mantle or attack clip fits many distances and targets.. Watch out: Looks wrong beyond roughly 0.5 to 1.5 times the authored distance.. [Motion warping](https://doi.org/10.1145/218380.218422)
+- **Stride and orientation warping** (2020s): Keep the capsule code-driven and change the pose: stretch the stride and twist the legs to the capsule's speed and direction. Cost: Cheap: IK on legs and a spine twist per frame.. Good: Fills gaps in animation coverage and kills most foot sliding without touching input feel.. Watch out: Visible stretching if pushed too far; the clips need root motion data to read the speed from.. [Pose Warping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine)
+- **Damped adjustment** (2021): Let capsule and character move on their own and pull the character toward the capsule with a half-life damper, limited by the character's velocity. Cost: Cheap: one damper for position and one for rotation.. Good: Keeps responsiveness and avoids snapping; tunable per axis.. Watch out: Some foot sliding remains, and the two half-lives need tuning.. [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement)
+
+**VR:** Never let root motion move the local player's camera or tracking origin. The headset owns the head; apply root motion, if at all, to a remote or third-person avatar body, or you move the world under the player and cause sickness.
+
+
+### Motion matching
+
+*Ask the mocap database which frame looks like now and where you want to go*
+
+**Also called:** Motion Matching in UE 5.4 / Pose Search, Pose Search, Pose Search Schema, Pose Search Database, Motion Matching node, Game Animation Sample Project, Learned Motion Matching, LMM, Kinematica, MxM, Motion Matching for Unity, inertialization, inertial blending, pose database, dance cards, feature vector animation, PCAKDTree
+
+
+**Spec:** Implement motion matching on a mocap database sampled at 30 to 60 fps. Per frame store a feature vector in character space: left and right foot position, foot velocity, hip velocity, and future root position and facing (2D) at +0.33, +0.67 and +1.0 s. Normalize each feature group by its standard deviation, then scale by a weight (start: foot position 0.75, foot velocity 1, hip velocity 1, trajectory position 1, trajectory direction 1.5). Every 0.1 s build the query from the current pose and a predicted trajectory (spring-smoothed stick input), find the nearest frame (brute force first, bounding boxes or a KD-tree after profiling), skip it if within 0.2 s of the playing frame, else transition with inertialization (half-life 0.1 s). Draw the query trajectory and the matched one.
+
+
+**Symptoms:** state machine for locomotion has hundreds of transitions; character pops or slides when starting, stopping and turning; adding a new locomotion animation means rewiring transitions; mocap locomotion looks great in the clip but stiff in game; character cannot turn sharply or stop on a dime without a canned animation
+
+**When not to use it:** Do not start here for a small move set, a 2D or stylized game, or frame-data combat: a blend space with a state machine is simpler, cheaper and exactly timed. Do not adopt it without mocap or another source of clean, varied locomotion data, because sparse data pops. Do not expect it to replace gameplay logic (attacks, hitboxes and notifies still belong in authored clips and a state machine), and if the only complaint is foot sliding, try stride warping first. The database is raw pose data, so a console or mobile memory budget may call for Learned Motion Matching or a smaller database.
+
+**Check that it worked:** Log search cost in microseconds at database sizes of 10, 30 and 60 minutes (brute force over 100,000 frames of 27 floats is about 2.7 million multiply-adds per search, so budget 0.1 to 0.2 ms per character at 10 Hz and accelerate beyond that). During a steady straight walk assert at most 1 transition per second, a mean predicted-trajectory error under 0.25 m one second ahead, and planted-foot speed under 5 cm/s. Assert the time from stick press to 90% of target speed fits your design number (for example 0.25 s). Flag every search whose best cost exceeds the 95th percentile of the database's own match costs: those are coverage holes to capture.
+
+
+**References**
+
+- ★ [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road) — Simon Clavet (Ubisoft Montreal), 2016. The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault.
+- [Animation Bootcamp: Motion Matching: The Future of Games Animation...Today](https://www.gdcvault.com/play/1023478/Animation-Bootcamp-Motion-Matching-The) — Kristjan Zadziuk (Ubisoft Toronto), 2016. The animator's side: how a team plans a capture so the database covers a character's moves, and what changes in the animator's job. His team is credited with the dance-card idea.
+- [Learned motion matching](https://theorangeduck.com/page/learned-motion-matching) — Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa, 2020. Breaks motion matching into its steps (projector, stepper, decompressor) and replaces each with a small neural network, so memory stays flat as data grows. A clear step-by-step description of the plain algorithm too.
+- [Motion-Matching (Learned Motion Matching example)](https://github.com/orangeduck/Motion-Matching) — Daniel Holden, 2021. A small C++ and raylib implementation you can read in an afternoon: the 27-value feature vector, feature weights, bounding-box search acceleration, 0.1 s search timer and inertialization are all in controller.cpp and database.h.
+- [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement) — Daniel Holden, 2021. Shows how a motion-matched character and its simulation capsule stay together, and why the trajectory you feed the search must come from a simulation with the same acceleration as the data.
+- [Inertialization: High-Performance Animation Transitions in 'Gears of War'](https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation) — David Bollo (Microsoft), 2018. The blending method motion matching depends on: a decaying offset from the old pose instead of evaluating two animations, with the maths for vectors and quaternions. Free on GDC Vault.
+- [Dead Blending](https://www.theorangeduck.com/page/dead-blending) — Daniel Holden, 2023. A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails.
+- [Motion graphs](https://doi.org/10.1145/566654.566605) — Lucas Kovar, Michael Gleicher, Frederic Pighin, 2002. The offline ancestor: build a graph of allowed transitions between mocap clips and walk it. Read it to see what motion matching replaced with a runtime search.
+- [Motion Matching in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine) — Epic Games, 2026. A full reference for the Pose Search plugin: schema channels, database search modes, blend and search-throttle settings, and the advice to use as few channels and samples as possible.
+
+**Engines**
+
+- Unity: Unity 6 has no built-in motion matching. Kinematica, Unity's own experimental package, only has preview releases (0.8.0-preview in its docs), and I could not confirm an official replacement. Third-party options exist, such as the open-source JLPM22/MotionMatching. To build your own: store features in NativeArrays, search with Burst jobs, and feed poses through the Playables API or Animation Jobs; IK from Animation Rigging runs on top. Animator transitions cannot do inertialization, so add it in the job.
+- Unreal: Enable the Pose Search plugin. Create a Pose Search Schema (it starts with a Trajectory channel and a Pose channel on the foot bones; more channels, such as Heading and Group, add cost and memory; set Sample Rate and the Data Preprocessor, where Normalize divides each feature by its deviation), then a Pose Search Database of animation assets with a Pose Search Mode: Brute Force, PCAKDTree (the optimized mode, set Number of Principal Components) or VPTree (experimental). In the AnimGraph use the Motion Matching node with a Pose History node. Tune Blend Time, Search Throttle Time, Pose Reselect History and Use Inertial Blend. Motion Trajectory comes from the character's movement. The Game Animation Sample Project is the reference setup.
+- Godot: No built-in motion matching in Godot 4. A community GDExtension, GuilhermeGSousa/godot-motion-matching, is listed in the Asset Library, and you can write your own: keep features in a PackedFloat32Array, search in C# or GDExtension, and write bone poses to Skeleton3D from a SkeletonModifier3D or an AnimationTree custom node. Inertialization is not built in.
+
+**Technique family** (Ways to choose the next pose from captured motion, from the offline graph to the learned versions. Each row keeps the idea of reusing mocap and changes where the decision is made.)
+
+- **Motion graphs** (2002): Build a graph of allowed transitions between mocap clips offline, then walk it to follow a path. Cost: Offline graph building; cheap at runtime.. Good: Realistic motion from real data with few authored transitions.. Watch out: Transitions fixed in advance; slow to react to sudden input.. [Motion graphs](https://doi.org/10.1145/566654.566605)
+- **Motion fields** (2010): Treat the database as a field of reachable poses with a precomputed value function, so the character can react to any control in real time. Cost: Heavy precomputation and memory.. Good: Reactive control straight from raw capture, an early step toward matching.. Watch out: Complex to build and tune.. [Motion fields for interactive character locomotion](https://doi.org/10.1145/1882261.1866160)
+- **Motion matching** (2016): Search the database every few frames for the frame whose pose and future path best fit the query, then blend there. Cost: A nearest-neighbor search per character every 0.1 s; memory grows with the database.. Good: No transition logic, very responsive, quality grows with data.. Watch out: Needs lots of well-covered data; hard to art-direct a single frame.. [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road)
+- **Phase-functioned neural network** (2017): A neural network whose weights change with the gait phase predicts the next pose from the controls. Cost: Small runtime and memory, long training.. Good: Compact and smooth on rough terrain.. Watch out: A black box that is hard to edit, and new data means new training.. [Phase-functioned neural networks for character control](https://doi.org/10.1145/3072959.3073663)
+- **Learned motion matching** (2020): Keep the matching behavior but replace the database search and storage with three small networks. Cost: Network training offline; flat runtime memory.. Good: Scales to huge databases with the flexibility of motion matching.. Watch out: A training pipeline, and a little less exact than the database.. [Learned motion matching](https://doi.org/10.1145/3386569.3392440)
+
+**VR:** In full-body VR the head and hands come from the headset and controllers, so there is no desired future trajectory to match and no pose should override tracking. Use motion matching on remote avatars' legs, driven by predicted head velocity, and never on the local camera.
+
+
+### Procedural animation and foot placement
+
+*Motion computed by code: feet that find the ground and parts that lag behind*
+
+**Also called:** procedural walk, procedural locomotion, procedural legs, foot IK, foot placement, leg IK, pelvis offset, Full Body IK, FBIK, PBIK, Animation Rigging, Control Rig, IK Rig, look at, aim constraint, Multi-Aim Constraint, Two Bone IK, OnAnimatorIK, Stride Warping, Slope Warping, spring bones, critically damped spring, second-order dynamics
+
+
+**Spec:** Build a stepping leg rig and a foot-IK pass for a keyframed walk. Stepping: each foot has a planted world position; home is under the hip plus velocity * 0.15 s. When the planted foot is farther than 0.4 * leg length from home, and the opposite foot is planted, step: move along a curve from old to new target over 0.2 to 0.35 s with a 0.1 m lift. Foot IK: ray from foot + up * 0.5 down 1.0 m, target = hit point + normal * ankle height, align the foot to the normal, two-bone IK, pelvis offset = min(offsets, 0) damped with half-life 0.1 s, IK weight 0 in the air. Add a half-life spring for a tail or head. Draw targets, rays and planted flags.
+
+
+**Symptoms:** feet float or sink on stairs and slopes; character on uneven terrain with legs stretched straight; i need legs that step to the ground for a creature with no walk clips; tail, ears or head follow too stiffly or with no overshoot; head or gun should aim at a target without snapping
+
+**When not to use it:** Do not use procedural motion for acting beats like attacks, emotes and cutscenes; code gives you correct motion, not appealing motion. Skip foot IK on flat ground, in top-down or side views, and on distant characters; each foot costs a ray and a solve every frame, so limit it by distance and importance in crowds. Do not make a humanoid walk fully procedurally if you can afford clips: start with keyframes and correct them with IK. If feet floating on slopes is the only problem, a slope or stride warp is smaller than a full IK pass.
+
+**Check that it worked:** Build a test course with flat ground, a 30 degree slope, 20 cm stairs and a 15 cm bump, and for each planted foot log ankle height above the ground (error under 2 cm), world speed (under 5 cm/s) and pelvis height change per frame (under 2 cm at 60 fps, so no pops). Assert the hip-to-ankle distance stays under 99% of leg length, so no knee locks straight. For stepping, assert at least one foot is planted on every frame up to your design speed and that steps per metre vary by under 10%. For springs, record the step response (a critically damped spring with half-life 0.15 s covers half the distance in 0.15 s with no overshoot), and measure IK cost per character with 50 characters on screen.
+
+
+**References**
+
+- ★ [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach) — David Rosen (Wolfire Games), 2014. How a small studio gets fluid, interactive animation from a handful of keyframes and simple procedural rules, with examples from Overgrowth, Receiver and Black Shades. Free on GDC Vault.
+- [The Rain World Animation Process](https://www.youtube.com/watch?v=sVntwsrjNe4) — Joar Jakobsson, James Therrien, 2017. A whole bestiary animated by code: creatures built from points and segments, with legs that reach for terrain. A good look at what procedural animation costs the animator and what it buys.
+- [Fitting the World: A Biomechanical Approach to Foot IK](https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical) — Clifford Roche, Carlos Torres-Cros (Ubisoft), 2016. Why reactive foot IK looks sluggish or snappy on Assassin's Creed terrain, and how a predictive, biomechanically modelled solution keeps more of the original animation. Free on GDC Vault.
+- [IK Rig: Procedural Pose Animation](https://gdcvault.com/play/1022984/IK-Rig-Procedural-Pose) — Alexander Bereznyak (Ubisoft), 2016. A runtime IK system that reshapes base animations for uneven terrain, props, other characters and character state. Shows where procedural pose editing goes when it is a whole system.
+- [Spring-It-On: The Game Developer's Spring-Roll-Call](https://www.theorangeduck.com/page/spring-roll-call) — Daniel Holden, 2021. Dampers and springs derived step by step, with exact (timestep-safe) code, half-life parameters and uses in animation and camera work. Copy the critically damped spring from here.
+- [Giving Personality to Procedural Animations using Math](https://www.youtube.com/watch?v=KPoeNZZ6H4s) — t3ssel8r, 2022. A visual walk through a second-order system for secondary motion: frequency, damping and response, and how those three numbers turn a stiff follow into a character with personality.
+- [Control Rig Full-Body IK in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine) — Epic Games, 2026. Setting up the position-based Full Body IK node: root, bone settings with limits and preferred angles, and effectors for head, hands and feet.
+- [Animation Rigging](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html) — Unity, 2026. Constraints that add procedural motion on top of clips: Two Bone IK, Chain IK, Multi-Aim, Damped Transform and more, built on C# Animation Jobs.
+- [Inverse Kinematics Returns to Godot 4.6](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/) — Silc Renew, 2025. The new IKModifier3D family (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D) explained by its author, including what 'deterministic' means for IK.
+
+**Engines**
+
+- Unity: Humanoid rigs: tick IK Pass on the Animator layer and use OnAnimatorIK with SetIKPositionWeight, SetIKPosition, SetIKRotation and SetLookAtPosition for feet, hands and head. For any rig, the Animation Rigging package (1.3.x): add a Rig Builder to the Animator object, a Rig with constraints such as Two Bone IK, Chain IK, Multi-Aim (look-at), Damped Transform (spring-like follow) and Override Transform. They run as C# Animation Jobs after the Animator, so they sit on top of the clip. There is no built-in stepping or full-body solver, so write the stepping logic yourself and drive IK targets.
+- Unreal: Control Rig has a Full Body IK node (position-based, usually rooted at the pelvis, with per-bone limits and effectors for head, hands and feet). In the AnimGraph use Two Bone IK or Leg IK nodes (the Game Animation Sample Project uses a Leg IK node for uneven ground). The Animation Warping plugin adds Orientation Warping, Stride Warping and Slope Warping; the docs mark Slope Warping as still in development. IK Rig assets drive runtime IK and retargeting. For overlap use physics-driven nodes in your own AnimGraph, covered in the secondary-motion lesson.
+- Godot: Godot 4.6 and later: SkeletonModifier3D nodes under a Skeleton3D, after the AnimationTree. TwoBoneIK3D (needs a pole target) for legs and arms; ChainIK3D types (IterateIK3D family with FABRIK3D, CCDIK3D and JacobianIK3D, plus SplineIK3D); LookAtModifier3D with angle limits and a duration and ease for smooth turns; SpringBoneSimulator3D for tails, hair and cloth bones. Each modifier has an influence property for blending. SkeletonIK3D is deprecated. Foot raycasts belong in _physics_process with a RayCast3D or the direct space state.
+
+**Technique family** (Ways to put feet on the ground, from the smallest fix to a full solver. The cheapest rows correct clips; the last rows replace them.)
+
+- **Raycast + two-bone foot IK** (2000s): Ray down from each foot, set an IK target on the hit, solve the leg, and offset the pelvis. Cost: Cheap: one ray and one two-bone solve per foot per frame.. Good: Simple, supported everywhere, fixes floating and sinking on stairs and slopes.. Watch out: Reactive: knees can pop, and it fights the clip when weights are wrong.. [Inverse Kinematics (Unity Humanoid)](https://docs.unity3d.com/6000.0/Documentation/Manual/InverseKinematics.html)
+- **Procedural stepping** (2010s): Hold foot targets in the world and step to a new one when the body moves too far from it. Cost: Cheap: no clips, a few targets and curves per leg.. Good: Works for any number of legs and any terrain; very responsive.. Watch out: Hard to make appealing; the animator has little control.. [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach)
+- **Slope and stride warping** (2020s): Warp the animated pose, stretching the stride to the capsule speed and tilting the feet to the floor normal. Cost: Cheap: IK on the legs and a pelvis shift.. Good: Keeps the animator's pose and fills gaps in animation coverage.. Watch out: Limited range; Unreal's Slope Warping is documented as still in development.. [Pose Warping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine)
+- **Predictive foot IK** (2016): Predict where the foot will land from the animation and the terrain ahead, and shape the leg motion with a biomechanical model. Cost: Medium: look-ahead queries and a custom solver.. Good: Less snapping and sluggishness; keeps more of the clip's detail.. Watch out: Needs tuning per rig and more engineering than reactive IK.. [Fitting the World: A Biomechanical Approach to Foot IK](https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical)
+- **Full-body IK** (2020s): Solve pelvis, spine, arms and legs together from effectors for the head, hands and feet. Cost: Highest: an iterative solve over the whole body.. Good: Natural whole-body response to targets, from a few effectors.. Watch out: Costly per character and harder to tune than limb IK.. [Control Rig Full-Body IK in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine)
+
+**VR:** Full-body avatars are a full-body IK problem: head and hands are tracked effectors, hips and feet are estimated. Run stepping and foot placement on the avatar's body, but never let IK or springs move the local player's head or camera. The tracked head is the truth. Smooth remote avatars with half-life springs to hide network jitter.
+
+
+### Ragdolls and physical animation
+
+*Bodies that fall, push back and get up again*
+
+**Also called:** ragdoll physics, active ragdoll, powered ragdoll, physics-based animation, physical animation, Physical Animation component, Physics Asset, PhysicalBone3D, PhysicalBoneSimulator3D, Euphoria, NaturalMotion, Gang Beasts, pose matching, get-up animation, partial ragdoll, hit reaction, Ragdoll Wizard, ConfigurableJoint, PD controller
+
+
+**Spec:** Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, snap the root to the pelvis, blend 0.3 s. Debug view: joint limits and per-bone pose error.
+
+
+**Symptoms:** ragdoll jitters or stretches at the joints; character pops to a different pose when it turns into a ragdoll; dead body twists into impossible poses; character snaps or faces the wrong way when it gets up; i want the animation to stay but get pushed by physics
+
+**When not to use it:** Do not build a powered ragdoll just to get hit flinches or a feeling of weight: an additive hit clip, a short IK offset or a procedural shake gives most of it with no instability. Do not ragdoll a body whose pose gameplay depends on, or one that must match on every machine. If you only need the body to fall at death, switch to a plain ragdoll at that moment and skip the motors and the get-up logic.
+
+**Check that it worked:** Log the largest joint anchor gap each step (stay under 1 cm) and the largest body speed (after a 3 m drop nothing should pass about 15 m/s without an impulse). Drop the ragdoll from 2 m onto flat ground at 60 and 120 Hz: every body should be under 0.05 m/s or asleep within 5 s, with no limb folded past a limit. For a powered ragdoll, plot the mean angle between each body and its animated bone: under about 5 degrees at strength 1 while idle, rising when you shove it, and back under 5 degrees within 0.5 s of the shove.
+
+
+**References**
+
+- ★ [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) — Thomas Jakobsen (IO Interactive), 2001. The Hitman paper behind game ragdolls: bodies as Verlet particles tied by distance constraints, solved by relaxation, giving 'unique death animations' that react to the level. Section 6 extends it to articulated bodies with angle limits.
+- [Jolt Physics: Ragdoll.h](https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h) — Jorrit Rouwe, 2026. A shipping ragdoll API in one header: SetPose and GetPose, DriveToPoseUsingKinematics, DriveToPoseUsingMotors (previous and current pose give the target velocity too), DisableParentChildCollisions, CalculateConstraintPriorities and Stabilize.
+- [Jolt Physics documentation: constraint motors](https://jrouwe.github.io/JoltPhysics/) — Jorrit Rouwe, 2026. Defines the motor force as stiffness x position error + damping x velocity error, offers a frequency and damping-ratio form, and warns that a frequency above half the simulation rate is unstable. The numbers to start a powered ragdoll from.
+- [Stable Proportional-Derivative Controllers](https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf) — Jie Tan, Karen Liu, Greg Turk, 2011. Why high-gain PD joints explode at large steps, and a reformulation that uses the next step's position and velocity so gains can be arbitrarily high. Read it when your motors need to be stiff.
+- [SIMBICON: Simple Biped Locomotion Control](https://www.cs.ubc.ca/~van/papers/Simbicon.htm) — KangKang Yin, Kevin Loken, Michiel van de Panne, 2007. A small state machine of target poses, each joint tracking its target with a PD controller, plus balance feedback on the swing hip. The clearest account of how a pose-following body stays on its feet; gains kp = 300 and kd = 30 are given.
+- [Creating and applying a Physical Animation Profile](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine) — Epic Games, 2026. Epic's own recipe for a powered ragdoll: assign bodies to a profile, start from 1000, 100, 1000, 100, 0, 0, then apply it below a bone together with Set All Bodies Below Simulate Physics.
+- [Configurable Joint (Unity manual)](https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/joints-section/create-configurable-joint/class-configurable-joint) — Unity Technologies, 2026. The joint to build a Unity powered ragdoll from: Target Rotation, Rotation Drive Mode, Position Spring, Position Damper, Maximum Force and Projection Mode, with the note that Target Rotation is relative to the attached body.
+- [Ragdoll System (Godot manual)](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html) — Godot Engine contributors, 2026. Create Physical Skeleton, PhysicalBone3D joints and partial ragdolls with PhysicalBoneSimulator3D, including the default pin joint that 'crumples' until you set cone and hinge limits.
+- [Hairibar.Ragdoll: powered ragdolls for Unity](https://github.com/hairibar/Hairibar.Ragdoll) — Aitor Iribar, 2021. A readable open-source powered ragdoll: an animated Target and a physical Ragdoll, forces each step to follow, alpha from physics to animation, and a README listing the real problems (shock stability, collision vibration, snapping on switch) and the fixes.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 12 Animation Systems and Ch. 13 Collision and Rigid Body Dynamics*. Places ragdolls between the animation pipeline and the physics engine: how a pose becomes bodies and joints, and how the result is blended back.
+
+**Engines**
+
+- Unity: GameObject > 3D Object > Ragdoll opens the Ragdoll Builder: Auto-Fill needs a Humanoid avatar, and it adds a Rigidbody, Character Joint and collider to each bone. For a powered ragdoll use ConfigurableJoint instead: Rotation Drive Mode Slerp (or X and YZ), Position Spring, Position Damper, Maximum Force, and write Target Rotation in FixedUpdate. Target Rotation is relative to the joint's own frame, the usual bug. Raise Rigidbody.solverIterations on the bones (project defaults: Physics.defaultSolverIterations 6, velocity iterations 1), set Projection Mode to Position and Rotation if joints drift, and raise Rigidbody.maxAngularVelocity (default 7). ArticulationBody has a Spherical joint its manual calls well suited to humanoid limbs, with Stiffness, Damping and Force limit drives.
+- Unreal: The Physics Asset Editor holds the capsule bodies and constraints. The Physics Constraint Reference gives Swing 1, Swing 2 and Twist Motion (Free, Limited, Locked) with Soft Constraint, Stiffness and Damping, Disable Collision, and Enable Shock Propagation, which Epic suggests for ragdolls. For a pose-following body, add a Physical Animation Profile in the Physics Asset (Epic's starting values 1000, 100, 1000, 100, 0, 0), then call Apply Physical Animation Profile Below on a PhysicalAnimationComponent and Set All Bodies Below Simulate Physics on the bone you want physical (spine_01 in Epic's example). Set the mesh's collision preset so it does not collide with Pawns, or it ejects itself from the capsule. Angular motors on the constraint (Angular Drive Mode, Target Orientation, Strength, Max Force) are the lower-level option.
+- Godot: Select the Skeleton3D and choose Create Physical Skeleton: you get a PhysicalBoneSimulator3D with one PhysicalBone3D per bone, whose default joint is an unconstrained pin that the manual says leads to crumpling, so set Cone or Hinge per limb and fit the collision shapes. Call physical_bones_start_simulation() on the PhysicalBoneSimulator3D, or pass an array of bone names for a partial ragdoll, and physical_bones_stop_simulation() to end it; the same calls on Skeleton3D are deprecated. The modifier's influence (default 1.0) blends animation and physics. Use physical_bones_add_collision_exception with the character body's RID. Godot has no built-in pose-driving motor, so a powered ragdoll needs your own PD loop.
+
+**Technique family** (Ways to put physics into a character, from the cheapest to the most ambitious.)
+
+- **Passive ragdoll** (2001): Stop the animation and give every bone to the physics engine; joints have angle limits. Hitman built it from Verlet particles and distance constraints. Cost: one body and one joint per bone. Good: Falls and tumbles on any surface with no authored clip.. Watch out: No control: it goes limp and cannot stand up or hold a pose.. [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf)
+- **Partial ragdoll and blend** (common practice): Simulate only some bones, or fade the physics in and out, so a hit shoves the upper body and the legs keep animating. Cost: a passive ragdoll plus a blend weight. Good: Cheap hit reactions with real contact and a way back to animation.. Watch out: The seam between animated and simulated bones needs tuning.. [Ragdoll System (Godot manual)](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html)
+- **Powered ragdoll (joint motors)** (common practice): Each joint has a motor with a spring and a damper that drives the bone toward the animated pose. Cost: one motor per joint, a few more solver iterations. Good: Body follows the animation and yields to the world; strength is one slider.. Watch out: Too stiff and it explodes; too soft and it sags. No balance of its own.. [Jolt Physics documentation: constraint motors](https://jrouwe.github.io/JoltPhysics/)
+- **Behaviour synthesis (Euphoria)** (2006): Simulate the body with muscles and a motor 'nervous system' and synthesise reactions on the fly instead of playing clips. Cost: proprietary middleware and a controller per behaviour. Good: Unique stumbles, grabs and falls every time.. Watch out: Hard to art-direct and tune, and closed source.. [Euphoria (software)](https://en.wikipedia.org/wiki/Euphoria_(software))
+- **Stable PD tracking** (2011): Compute the PD torque from the next step's state so gains can be very high without exploding. Cost: a small linear solve per character. Good: Stiff, accurate pose tracking at normal game time steps.. Watch out: Needs an articulated-body or reduced-coordinate solver to get the full benefit.. [Stable Proportional-Derivative Controllers](https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf)
+- **Learned controllers (DeepMimic)** (2018): Train a policy with reinforcement learning to imitate motion clips under physics, with balance and recovery learned. Cost: hours of training and a small network at runtime. Good: Robust, balanced motion that recovers from pushes and follows a task.. Watch out: Heavy tooling and little hand control after training.. [DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills](https://xbpeng.github.io/projects/DeepMimic/index.html)
+
+**VR:** Never move the player's own camera with a ragdoll or a get-up clip: it is a fast way to cause nausea. Ragdoll NPCs and remote avatars freely. For the player's own hands, use physics hands instead of a full-body ragdoll.
+
+
+### Secondary motion: spring bones, cloth and hair
+
+*Hair, tails and capes that lag, swing and settle*
+
+**Also called:** spring bone, jiggle bone, jiggle physics, Dynamic Bone, Magica Cloth, Magica Cloth 2, SpringBoneSimulator3D, VRM spring bone, UniVRM, KawaiiPhysics, AnimDynamics, Rigid Body node, Chaos Cloth, Panel Cloth, Unity Cloth, Verlet chain, TressFX, Groom, hair cards, strand hair, follow-through, overlapping action, damped spring, cape physics
+
+
+**Spec:** Add a SpringChain component to a bone chain of 3 to 6 bones. Per joint keep tail and previous tail. Run it in a fixed 60 Hz loop. For each joint, root to tip: inertia = (tail - prev) x (1 - drag); pull = parent rotation x rest direction x stiffness x dt; external = gravity x dt + wind x dt; next = tail + inertia + pull + external; restore the bone length from the head; push out of sphere and capsule colliders on head, neck, shoulders and torso, then fix the length again; aim the bone at the tail. Starting values: drag 0.4, stiffness 1.0, gravity 0.2. Add a half-life damper for single values. Debug view: tails, colliders, length error. Reset after teleports.
+
+
+**Symptoms:** hair and capes do not move when the character moves; hair or cape clips through the shoulders; cloth looks stiff at low frame rate and floppy at high frame rate; ponytail whips around after a teleport or camera cut; cloth stretches like rubber
+
+**When not to use it:** If a flag or a banner only needs to look windy, use a vertex-shader wave before any simulation, and bake what is always the same. If hair needs only to sway, use cards and three to five spring bones before strands. Do not use cloth where a spring bone chain on a skirt or cape is enough. Do not simulate far-away characters; fade to the animation pose.
+
+**Check that it worked:** Hit the character with a scripted 0.2 s turn at 30, 60 and 144 fps and record the tip angle for 2 s: the time to settle within 5 percent of rest should agree within about 10 percent across frame rates, or the chain is not frame-rate independent. Log the worst length error per chain (under 1 percent of the bone length) and count collider penetrations over a walk, run and spin test (zero). Profile it: a spring chain should cost microseconds, one cloth panel well under 0.5 ms, and strand hair is the item to budget.
+
+
+**References**
+
+- ★ [Spring-It-On: The Game Developer's Spring-Roll-Call](https://theorangeduck.com/page/spring-roll-call) — Daniel Holden, 2021. Exact, frame-rate-independent solutions for dampers and springs (the half-life form 1 - 2^(-dt/halflife), critically damped and under-damped springs), with code and plots. The cleanest base for any lag-and-settle effect.
+- [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) — Thomas Jakobsen (IO Interactive), 2001. Verlet integration, constraint relaxation and the Hitman cloth: stick constraints between particles, one iteration per frame, and a square-root-free approximation. About fifty lines gets a working cape.
+- [VRMC_springBone-1.0](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md) — VRM Consortium, 2023. A standard spring-bone model with named parameters (stiffness, gravityPower, gravityDir, dragForce, hitRadius), sphere and capsule colliders, a centre node, and a reference Verlet update you can copy.
+- [XPBD: Position-Based Simulation of Compliant Constrained Dynamics](http://mmacklin.com/xpbd.pdf) — Miles Macklin, Matthias Muller, Nuttapong Chentanez, 2016. Fixes the long-standing problem that PBD stiffness depends on the time step and iteration count, by adding a compliance term. Read the abstract and introduction to see why cloth tuned at 60 Hz stops feeling right at 120.
+- [Ten Minute Physics 14: The secret of cloth simulation (notes and demo)](https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf) — Matthias Muller, 2022. The notes and live demo (14-cloth.html): cloth barely stretches, so use zero-compliance XPBD edge constraints, leave bending as the one parameter, and build it in about 150 lines.
+- [Strand-based Hair Rendering in Frostbite](https://www.advances.realtimerendering.com/s2019/hair_presentation_final.pdf) — Sebastian Tafuri (EA Frostbite), 2019. Cards versus strands in a shipping engine: points and constraints on a grid, measured costs (10,000 strands, 240,000 points, 4.7 ms physics on PS4), and the plan to simulate only a fraction of the strands.
+- [AMD TressFX](https://gpuopen.com/tressfx/) — AMD GPUOpen, 2017. AMD's open-source GPU hair library (MIT): bone skinning for strand roots, signed-distance-field collision, shock propagation and local shape constraints, with an Unreal Engine patch.
+- [Panel Cloth Editor overview (Chaos Cloth)](https://dev.epicgames.com/documentation/en-us/unreal-engine/panel-cloth-editor-overview) — Epic Games, 2026. Epic's current cloth authoring path: a Dataflow graph, XPBD cloth constraints and level-set collision, from UE 5.3 on.
+- [SpringBoneSimulator3D (Godot class reference)](https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html) — Godot Engine contributors, 2026. Godot's built-in spring bones: chains from a root to an end bone, per-joint stiffness, drag and gravity, collision children, external force for wind, and the warning about scaled skeletons.
+- [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) — Frank Thomas, Ollie Johnston, 1981 — *The principles of follow-through and overlapping action*. Where the idea comes from: parts of a body stop at different times, and loose parts drag, overshoot and settle. Read it to know what the simulation should look like before tuning numbers.
+
+**Engines**
+
+- Unity: The Cloth component works only with a Skinned Mesh Renderer (adding it to a Mesh Renderer replaces it). Settings: Stretching and Bending Stiffness, Damping, External and Random Acceleration, World Velocity Scale, World Acceleration Scale, Solver Frequency (iterations per second), Use Virtual Particles. Paint Max Distance and Surface Penetration in the Edit Constraints tool. Collision is one-way and only against sphere, capsule and conical-capsule colliders (a pair of Sphere Colliders), and self-collision uses vertices, not triangles. Unity has no built-in spring bones: use an asset (Dynamic Bone, Magica Cloth 2), a VRM 1.0 spring-bone implementation, or the Animation Rigging package's Damped Transform constraint for a simple lagging follow. Hair is cards plus spring bones.
+- Unreal: Cloth: Chaos Cloth authored as a Panel Cloth / Chaos Cloth Asset in a Dataflow graph (UE 5.3 and later), with XPBD cloth constraints and level-set collision; the 5.7 forum post still calls the Dataflow cloth editor beta. Bones: the AnimDynamics node (one per chain; Linear and Angular Damping Override default 0.7, Gravity Scale, Enable Wind and Wind Scale, Planar and Spherical limits, Simulation Space; set Num Solver Iterations Pre Update to about four times Post), which does not do real collision, or the Rigid Body node, which uses the Physics Asset. The KawaiiPhysics plugin adds sphere, capsule and plane collision and wind (UE 5.3 to 5.9, MIT). Hair: Groom assets support strands and cards; AMD's TressFX 5.0 patch exists for source builds of 5.4.
+- Godot: SpringBoneSimulator3D (a SkeletonModifier3D, Godot 4.4 and later): give each setting a root and an end bone (branching chains are not supported), then stiffness, drag and gravity, with curves to shape them along the chain; set_individual_config must be on for per-joint values. center_from (world origin, node or bone) cancels locomotion, and external_force acts as constant wind. Add SpringBoneCollisionSphere3D, Capsule3D or Plane3D as children. Keep the Skeleton3D and bones at scale 1, because a scaled simulator will likely not behave. Cloth on a skinned character is not built in; most projects use spring-bone chains or baked animation.
+
+**Technique family** (Ways to make things lag and swing, from the cheapest to the most expensive.)
+
+- **Damped spring on a value** (classic): Pull a value or bone toward its goal with a spring and a damper, in closed form so the step size does not matter. Cost: a few multiplies per value. Good: Cheapest follow-through; exact at any dt; easy to tune with a half-life.. Watch out: One value at a time; no collision and no chain behaviour.. [Spring-It-On: The Game Developer's Spring-Roll-Call](https://theorangeduck.com/page/spring-roll-call)
+- **Verlet spring-bone chain** (2001): Each tip moves by Verlet integration with drag, a pull to the rest pose and gravity, then is clamped to the bone length and pushed out of colliders. Cost: microseconds per chain. Good: Hair, tails and skirts that swing, overshoot and collide with the body.. Watch out: Chains only; stiffness depends on the step unless it is fixed.. [VRMC_springBone-1.0](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md)
+- **PBD cloth** (2006): Move particles directly and project distance and bending constraints, a few passes per step; velocity comes from the position change. Cost: particles x constraints x iterations. Good: Stable and simple; collisions are projections.. Watch out: Stiffness depends on iteration count and step.. [Position based dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf)
+- **XPBD cloth** (2016): PBD with a compliance term (alpha / dt squared) so stiffness is a physical number. Cost: like PBD plus one multiplier per constraint. Good: Same cloth at any step or iteration count; constraint forces available.. Watch out: Still needs substeps for big mass ratios and fast collisions.. [XPBD: Position-Based Simulation of Compliant Constrained Dynamics](http://mmacklin.com/xpbd.pdf)
+- **Hair cards with bones** (common practice): Clumps of fibres as 2D strips, with a few spring bones or a baked clip for movement. Cost: a few hundred triangles; a few bones. Good: Cheap and art-directable on every platform.. Watch out: Looks flat up close; cards need hand work.. [Strand-based Hair Rendering in Frostbite](https://www.advances.realtimerendering.com/s2019/hair_presentation_final.pdf)
+- **Strand hair simulation** (2017 to 2019): Simulate each strand as points with constraints (and a grid for friction and volume), and render strands as thin geometry. Cost: milliseconds: 4.7 ms physics and 4.5 ms render for 10,000 long strands on PS4. Good: Movie-like hair with real collisions and wind.. Watch out: Costly; needs LODs, guide hairs and high-end hardware.. [AMD TressFX](https://gpuopen.com/tressfx/)
+
+**VR:** In VR the camera is the head, so hair near the face reacts to every head turn and a stray collider can fill your view. Run the simulation at the display rate (90 or 120 Hz), keep colliders away from the camera near plane, and disable or fade the simulation for the hair you never see on your own avatar. Mirrors and remote avatars are where it pays off.
+
+
+### Blend shapes and facial animation
+
+*Faces from weights: blend shapes, face bones and lip sync*
+
+**Also called:** morph targets, blend shapes, blendshapes, shape keys, FACS, action units, ARKit blendshapes, ARKit 52, Live Link Face, MetaHuman Animator, MetaHuman, RigLogic, DNA file, visemes, lip sync, Oculus Lipsync, Meta Lipsync, Rhubarb Lip Sync, JALI, Preston Blair mouth shapes, corrective shapes, combination shapes, pose space deformation, saccades, eye look-at, XRFaceModifier3D, facial rig
+
+
+**Spec:** Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), smoothed with a half-life of about 40 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.
+
+
+**Symptoms:** mouth does not match the voice lines; face looks dead or the eyes just stare; smile and jaw open together look broken; facial animation uses too much memory; iphone face capture drives the wrong eye
+
+**When not to use it:** Do not build 52 blend shapes for a face that is a few dozen pixels tall, for pixel-art or 2D characters (swap mouth sprites) or for a crowd (use face bones or a texture-based face). Do not use runtime audio lip sync as the only source for a hero close-up; layer it under hand-made or captured brows, eyes and head motion. If you only need talking, a single jawOpen driven by the audio volume is better than a badly mapped viseme set.
+
+**Check that it worked:** Set all 52 weights to 0 and check the mesh equals the neutral shape within 1e-5. Set each weight to 1 alone and compare with the sculpt (worst vertex error under 0.1 mm). Sweep jawOpen from 0 to 1 together with mouthClose and look for self-intersection. For lip sync, feed a recording of 'ba ba ba' and plot the closed-lips viseme (PP) against the waveform: the lips should be closed within about 50 ms of each 'b'. Count blinks over 60 s of idle (about 12 to 20) and saccades. Print blend shape memory per character and keep it under a budget, for example 10 to 20 MB for a hero and under 1 MB for a crowd member.
+
+
+**References**
+
+- ★ [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf) — J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng, 2014. The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042.
+- [ARFaceAnchor.BlendShapeLocation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) — Apple, 2026. The reference list of the 52 ARKit coefficients (eyes 14, mouth and jaw 27, brows, cheeks and nose 10, tongue 1), each 0.0 neutral to 1.0 maximum, with left and right relative to the face. The de facto standard set for capture and lip sync.
+- [Facial Action Coding System](https://www.paulekman.com/facial-action-coding-system/) — Paul Ekman Group, 2002. What FACS is: an anatomical system that breaks visible facial movement into action units. Animators and computer scientists use it as the vocabulary for shapes and capture. The manual itself is first published 1978 and revised 2002.
+- [Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation](https://doi.org/10.1145/344779.344862) — J.P. Lewis, Matt Cordner, Nickson Fong, 2000. The origin of corrective shapes driven by pose: extra sculpted shapes that switch on near a given pose or weight combination, used for joints and for faces.
+- [JALI: An Animator-Centric Viseme Model for Expressive Lip Synchronization](https://www.dgp.toronto.edu/~elf/JALISIG16.pdf) — Pif Edwards, Chris Landreth, Eugene Fiume, Karan Singh, 2016. Lip sync from an audio track and a transcript by modelling jaw and lip as two separate controls on a FACS-based rig, so the same phoneme can look different when whispered or shouted. The paper behind most modern procedural lip sync.
+- [Cyberpunk 2077: a new look at JALI tech for facial animation](https://80.lv/articles/cyberpunk-2077-a-new-look-at-jali-tech-for-facial-animation) — Arti Sergeev (80.lv), 2020. A shipped-game account of audio-driven facial animation: it quotes the Cyberpunk 2077 team on using JALI to animate dialogue. The SIGGRAPH 2020 talk 'JALI-Driven Expressive Facial Animation and Multilingual Speech in Cyberpunk 2077' (DOI 10.1145/3388767.3407339) has the detail.
+- [Oculus Lipsync: viseme reference](https://developers.meta.com/horizon/documentation/unity/audio-ovrlipsync-viseme-reference/) — Meta, 2026. The 15-viseme set and the phonemes each covers (sil, PP, FF, TH, DD, kk, CH, SS, nn, RR, aa, E, ih, oh, ou). Note: Meta's Unreal page puts the Lipsync plugin at end of life and points to the Movement SDK, which delivers the same 15 visemes.
+- [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) — Daniel S. Wolf, 2015. Command-line lip sync for 2D and simple 3D: a WAV or Ogg file in, a timed list of 6 to 9 mouth shapes (A to H, X) out as TSV, XML or JSON. English by default; a phonetic recogniser works for other languages.
+- [Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters](https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf) — Javier von der Pahlen, Jorge Jimenez, Etienne Danvoye, Paul Debevec, Graham Fyffe, Oleg Alexander, 2014. How a scanned blendshape face was compressed for a game: the blendshape animation fitted to about 70 bones and a 3,000-point mesh, with stress-driven maps for wrinkles on top. A model for trading shapes for bones.
+- [MetaHuman Animator](https://dev.epicgames.com/documentation/metahuman/metahuman-animator-in-unreal-engine) — Epic Games, 2026. Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth. Results arrive as animation curves on an Animation Sequence or Level Sequence.
+
+**Engines**
+
+- Unity: SkinnedMeshRenderer.SetBlendShapeWeight(index, weight) uses a 0 to 100 scale (0 no influence, 100 full), unlike ARKit's 0 to 1, so scale on the way in. Export from your DCC with blend shapes enabled (FBX: Enable exporting blend shapes for deformed models); runtime meshes use Mesh.AddBlendShapeFrame with delta arrays the size of the vertex count for positions, normals and tangents (normals and tangents may be null). Mesh deformation can run on the GPU: PlayerSettings.meshDeformation offers CPU, GPU and GPUBatched, which groups many meshes and blend shapes into fewer compute dispatches and suits high-end hardware. Phone capture arrives through AR Foundation's ARKit face tracking. For eyes use the Animator's look-at IK or the Animation Rigging package's Multi-Aim Constraint.
+- Unreal: Morph targets are driven by animation curves that share the morph target's name, or by the Set Morph Target node. MetaHuman faces combine joints, blend shapes and animated wrinkle maps, evaluated from a DNA file: its Behavior layer computes corrective expressions, joint transforms, blend shape channel weights and animated map weights at runtime. MetaHuman Animator solves facial animation from real-time mono video, a webcam, a phone running Live Link Face, or audio, and offline from iPhone TrueDepth or stereo head-camera depth data. Epic's MetaHuman DNA Calibration repository states that it is not updated for characters created in UE 5.6 and stays compatible with 5.5 or earlier.
+- Godot: MeshInstance3D.set_blend_shape_value(index, value) and find_blend_shape_by_name(name) drive shapes; imported glTF morph targets arrive as blend shapes, and ArrayMesh.blend_shape_mode defaults to relative. XRFaceModifier3D (marked experimental) drives a face mesh from an XRFaceTracker by blend shape name, supporting Unified Expressions, ARKit and SRanipal names; XRFaceTracker itself stores 143 Unified Expressions entries. Aim eyes with LookAtModifier3D. There is no built-in lip sync, so feed visemes (for example Rhubarb's output) to the weights yourself.
+
+**Technique family** (Ways to deform a face, from the long-standing basics to the full hybrids of today.)
+
+- **Face bones (joints)** (classic): Joints around the mouth, brows and eyelids move groups of vertices by skinning. Cost: a few dozen to a few hundred joints. Good: Tiny memory, fast, and works with any animation system and with scaling.. Watch out: Hard to get fine, sculpted shapes; needs careful skin weights.. [Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters](https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf)
+- **Delta blend shapes** (classic): Store the offset of the changed vertices for each pose and add the weighted sum to the neutral mesh. Cost: memory grows with shapes x vertices; GPU time with active shapes. Good: Exactly the sculpted shape; weights are easy to capture, mix and retarget.. Watch out: Linear: combinations look wrong without correctives.. [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf)
+- **Corrective and combination shapes** (2000): Extra shapes that switch on near a pose or when several weights are high together. Cost: dozens to hundreds of extra shapes. Good: Fixes the overlaps of linear blending.. Watch out: Authoring effort grows fast with combinations.. [Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation](https://doi.org/10.1145/344779.344862)
+- **Blend shapes compressed to bones** (2013): Fit the scanned blendshape animation to a small bone rig, and keep the fine detail in blended wrinkle maps. Cost: about 70 bones and a 3,000-point mesh for Digital Ira. Good: Fits a game budget and keeps the scanned look.. Watch out: An offline solve; loses what the bones cannot express.. [Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters](https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf)
+- **Audio-driven visemes (JALI)** (2016): Generate jaw and lip animation from the audio and a transcript on a FACS-based rig. Cost: an offline or real-time solve per line. Good: Lip sync for every language and every line with little animator work.. Watch out: Reads as generic without a pass for eyes, brows and head.. [JALI: An Animator-Centric Viseme Model for Expressive Lip Synchronization](https://www.dgp.toronto.edu/~elf/JALISIG16.pdf)
+- **FACS-style capture set (ARKit 52)** (2017): A fixed set of 52 named coefficients that a phone camera reports each frame. Cost: a phone with a depth camera; one weight per shape. Good: One standard that capture, lip sync and many avatar formats share.. Watch out: 52 shapes are coarse for hero faces; left and right are relative to the face.. [ARFaceAnchor.BlendShapeLocation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation)
+- **Hybrid joints, shapes and maps (MetaHuman)** (2021): A rig description that evaluates correctives, joint transforms, blend shape weights and animated map weights from a few controls. Cost: a runtime rig evaluation per face. Good: Hero quality with solved capture from a phone or a head camera.. Watch out: Heavy; tied to Epic's tools and licence.. [MetaHuman DNA Calibration: DNA](https://github.com/EpicGames/MetaHuman-DNA-Calibration/blob/main/docs/dna.md)
+
+**VR:** Headsets with face tracking expose weights that map straight onto blend shapes (Godot's XRFaceTracker, OpenXR face tracking extensions). Meta's Movement SDK can deliver the 15 visemes from audio alone through the XR_META_face_tracking_visemes extension, according to Meta's Unreal page. Faces are seen at arm's length in mirrors, so spend the budget on the eyes and mouth corners and give crowd avatars a bone-only or few-shape face.
+
+
+### Animation retargeting
+
+*One clip, many bodies, feet still on the ground*
+
+**Also called:** retargeting, animation retargeting, motion retargeting, IK Retargeter, IK Rig, Humanoid avatar, Mecanim, Avatar, BoneMap, SkeletonProfileHumanoid, RetargetModifier3D, retarget pose, T-pose, A-pose, Mixamo, foot sliding, foot skate, stride warping, Rest Fixer, bone mapping, Animation Rigging
+
+
+**Spec:** Write a retargeter from skeleton S to skeleton T. 1) Bone map: a name table or auto-match for pelvis, spine, neck, head, arms, legs; unmapped bones keep their rest pose and are listed. 2) Retarget pose: put both skeletons in the same reference pose (T or A) and store each bone's global rest rotation. 3) Per frame, root to tip: dWorld = Gs x inverse(GsRest); Gt = dWorld x GtRest; local = inverse(Gt of the parent) x Gt. 4) Pelvis translation x (T hip height / S hip height). 5) Two-bone IK for feet and hands, goal = source contact position x the same ratio, weighted by a contact flag. Debug view: both skeletons side by side, stance foot speed, and an identity test (retarget onto a copy).
+
+
+**Symptoms:** retargeted animation makes the arms cross the body; feet slide or skate after retargeting; character is in an A-pose but the animation expects a T-pose; animation from one character looks wrong on a taller or shorter one; feet sink into the floor on another skeleton
+
+**When not to use it:** Do not retarget at runtime if you can bake: characters of one family can share a skeleton and differ in mesh and bone scale, which needs no retargeter. Do not expect retargeting to fix poor source animation or to carry a human clip onto a body with very different anatomy; re-author those. If the height difference is under about 10 to 15 percent, scale the character and let foot IK handle the rest.
+
+**Check that it worked:** Identity test: retarget a skeleton onto an exact copy and check every bone rotation matches within 0.001 degrees. Rest test: feed the source's rest pose and check the target shows its own rest pose. Scale test: a copy of the rig scaled 1.5x must reproduce the clip with positions scaled 1.5x. Contact test: for frames where the source ankle is planted (speed under 5 cm/s), measure the target ankle's world speed; aim for a mean under 2 cm/s and a maximum under 5 cm/s, and print it with the IK on and off to see the gain. Check that no foot sinks more than 1 cm below the ground, and raise only the left hand to check the sides.
+
+
+**References**
+
+- ★ [IK Rig Animation Retargeting in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine) — Epic Games, 2026. The most complete practical guide: an IK Rig per skeleton with retarget chains and a pelvis, an IK Retargeter asset, and editing the Retarget Pose with Auto Align to cancel T-pose versus A-pose differences.
+- [Retargeting Operation Stack](https://dev.epicgames.com/documentation/en-us/unreal-engine/retargeting-operation-stack-in-unreal-engine) — Epic Games, 2026. The newer, more explicit structure: ops for Pelvis Motion, FK Chains (rotation and translation modes), Run IK Rig, Pin Bones, Stretch Chains, Pole Vector Alignment and Root Motion, showing each step a retargeter needs.
+- [Retarget humanoid animation (Unity manual)](https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting) — Unity Technologies, 2026. Unity's Humanoid workflow: set Animation Type to Humanoid, create the avatar from the model in a T-stance, then play the same Animator Controller on another humanoid.
+- [Configuring the Avatar (Unity manual)](https://docs.unity.com/en-us/engine/current/manual/assets-and-media/asset-types/models/importing/configuringthe-avatar) — Unity Technologies, 2026. The mapping rules: at least 15 bones, Automap, Enforce T-Pose, the 'Character not in T-Pose' warning, Copy From Other Avatar, and Muscles and Settings.
+- [Retargeting 3D Skeletons (Godot manual)](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html) — Godot Engine contributors, 2026. Godot's import-time workflow: a BoneMap with SkeletonProfileHumanoid, Remove Tracks options, and the Rest Fixer (Normalize Position Tracks, Overwrite Axis, Fix Silhouette).
+- [RetargetModifier3D (Godot class reference)](https://docs.godotengine.org/en/stable/classes/class_retargetmodifier3d.html) — Godot Engine contributors, 2026. Runtime retargeting as a SkeletonModifier3D: a profile, an enable mask for position, rotation and scale, use_global_pose and copy_bone_skin_scale.
+- [Retargetting Motion to New Characters](https://graphics.cs.wisc.edu/Papers/1998/Gle98/) — Michael Gleicher, 1998. The foundational paper: adapt a motion to a figure with the same structure but different segment lengths by keeping features such as foot plants as constraints and solving a spacetime problem that keeps the frequency content of the original.
+- [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/) — Lucas Kovar, John Schreiner, Michael Gleicher, 2002. Fixes skating after editing or retargeting: it satisfies footplant constraints exactly with smooth changes, needs no nonlinear optimisation, and lets leg length change slightly. The algorithm behind many game foot-lock fixes.
+- [Animation Rigging: constraint components](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/ConstraintComponents.html) — Unity Technologies, 2025. The IK constraints you layer on a retargeted pose in Unity: Two Bone IK, Chain IK, Multi-Aim, Override Transform and Damped Transform.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 12 Animation Systems*. Covers skeletons, local and global poses, blending and retargeting inside a full animation pipeline, so you can see where retargeting sits in an engine.
+
+**Engines**
+
+- Unity: Humanoid avatar: set Animation Type to Humanoid, Avatar Definition Create From This Model, then Configure. The model needs at least 15 bones and should be in a T-stance; Mapping > Automap and Pose > Enforce T-Pose help; Copy From Other Avatar reuses a mapping. Clips are stored relative to the body transform (the mass centre), and the clip inspector's Root Transform options (Bake Into Pose, Based Upon) control root motion. Avatar masks limit which body parts a layer drives. For feet, enable IK Pass on the Animator layer and set positions in OnAnimatorIK, or add a Two Bone IK Constraint from the Animation Rigging package. Generic rigs are not retargeted: their clips only play on the same bone hierarchy.
+- Unreal: Create an IK Rig per skeleton (retarget chains, Set Pelvis, optional IK goals), then an IK Retargeter asset with source and target IK Rigs. Edit the Retarget Pose: Auto Align offers Align All Bones, Align Selected and Align Selected and Children, with Direction, Local Rotation Axes, Global Rotation Axes or Mesh methods; Snap Character to Ground. FK Chains (5.7 docs): Rotation Mode Interpolated, One to One, One to One Reversed, None; Translation Mode None, Globally Scaled, Absolute, Stretch Bone Length Uniformly, Stretch Bone Length Non-Uniformly, Orient and Scale. Pelvis translation has Scale Horizontal and Scale Vertical; IK goals have Blend to Source. The 5.7 docs describe an op stack (Pelvis Motion, FK Chains, Run IK Rig, Pin Bones, Stretch Chains, Root Motion and more); older 5.x show similar settings in other panels, so check your version. Retarget Pose From Mesh is the runtime anim node.
+- Godot: Godot 4: in the advanced import dialog select the Skeleton3D and set Retarget > bone_map to a BoneMap using SkeletonProfileHumanoid (56 bones in the groups Body, Face, LeftHand and RightHand; root_bone Root, scale_base_bone Hips); auto-mapping fills most of it, and mismatches show in red. Rest Fixer: Apply Node Transforms, Normalize Position Tracks (scales position tracks by the Hips height), Overwrite Axis, Fix Silhouette. Remove Tracks: Except Bone Transform, Unimportant Positions, Unmapped Bones. At runtime use RetargetModifier3D and TwoBoneIK3D (SkeletonIK3D is deprecated).
+
+**Technique family** (Ways to reuse an animation on another body, from the oldest research to what engines ship.)
+
+- **Spacetime constraints** (1998): Solve for a new motion over the whole clip that keeps features such as foot plants as constraints and the shape of the original signal. Cost: an offline optimisation per clip. Good: Preserves what matters in the motion for a figure with different segment lengths.. Watch out: Offline and slow; for the same structure with different proportions.. [Retargetting Motion to New Characters](https://graphics.cs.wisc.edu/Papers/1998/Gle98/)
+- **Footskate cleanup** (2002): After retargeting or editing, adjust the pose with IK so planted feet are exactly still, with only smooth changes. Cost: a pass of IK per frame. Good: Removes foot skate cheaply and works in real time.. Watch out: Fixes contacts only; does not fix wrong poses.. [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/)
+- **Humanoid avatar mapping (Unity)** (Unity 4): Map your bones to a fixed humanoid set once; any humanoid clip plays on any humanoid avatar, relative to the body transform. Cost: one avatar setup per character. Good: Almost no setup for humanoids; shared clips across the cast.. Watch out: Humanoids only, a T-stance model, and little control over how proportions are handled.. [Retarget humanoid animation (Unity manual)](https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting)
+- **IK Rig chain retargeting (Unreal)** (UE 5.0): Describe each skeleton as chains and a pelvis, edit a retarget pose, and set per-chain rotation, translation and IK modes. Cost: an IK Rig per skeleton and one retargeter asset per pair. Good: Works on any skeleton, not only humanoids, with IK goals for feet and hands.. Watch out: More settings to tune per chain.. [IK Rig Animation Retargeting in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine)
+- **BoneMap and profile (Godot)** (Godot 4): Map bones to a humanoid profile at import, fix rest poses and normalise position tracks, or retarget at runtime with a modifier. Cost: a BoneMap per skeleton. Good: Free, built into the import pipeline; also works at runtime.. Watch out: Humanoid profile; extra bones and unusual rigs need manual work.. [Retargeting 3D Skeletons (Godot manual)](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html)
+
+**VR:** Headset and controllers give only the head and two hands, so the body is solved by IK from three points, and the avatar must fit the player: scale it to the player's hip height and arm span instead of retargeting body clips, and let IK pin the hands to the controllers. Retarget the clips you play (gestures, emotes) offline into the avatar's skeleton.
+
+
 ## Gameplay systems
 
 
@@ -1556,10 +2666,18 @@ Built 2026-12-16.
 
 *Be in one state at a time*
 
+**Also called:** FSM, state pattern, HFSM, hierarchical state machine, StateTree, state graph, AnimationNodeStateMachine, game states, character states, player states, enum states, state transitions
+
+
 **Spec:** Define the states, and for each one a table from event to next state. Change state through one function that runs the old state's exit code, switches and runs the new state's enter code. Ignore events with no entry. Put timers inside the state that owns them so they reset on entry. Log every change.
 
 
 **Symptoms:** boolean flags like isJumping && !isAttacking everywhere; impossible state combinations; behavior bugs on transitions
+
+**When not to use it:** Do not build a state machine for something with one or two modes (a boolean is enough), or for independent things such as walking and aiming, which are two small machines. Do not drive gameplay from the engine's animation state machine (Animator, AnimationTree); keep animation and logic apart. Past about ten states, or when many states share behaviour, switch to nested states or a behavior tree rather than adding a framework first. The signal that you need one: several flags (isJumping, isAttacking) combined with if-statements that can reach impossible mixes.
+
+**Check that it worked:** Test every state against every event and assert the expected next state, including events that must be ignored. Fuzz 10,000 random events and assert exactly one state is active at all times and enters minus exits is never more than one. Hurt the character mid-attack and assert the hitbox is off afterwards (cleanup lives in exit code). Re-enter a state and assert its timer is back at zero. Log every transition and read one run to check none are surprising.
+
 
 **References**
 
@@ -1582,10 +2700,18 @@ Built 2026-12-16.
 
 *One set of rules for every action*
 
+**Also called:** GAS, gameplay effects, gameplay tags, attribute sets, cooldown system, buff system, ability cooldown, mana cost, Lyra, GameplayAbility, GameplayCues, ability component
+
+
 **Spec:** Model every action as data: an ability with activation requirements (required and blocking tags, cost, cooldown), and effects that add or remove tags and change attributes over time. Check activation in one place, apply costs and cooldowns as effects, and let states such as Stunned or Dead block abilities through tags rather than through if-statements scattered across classes. Predict activation on the client in multiplayer and let the server confirm.
 
 
 **Symptoms:** every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts; buffs stack or expire wrongly when several apply at once; multiplayer abilities desync or feel laggy because prediction was added per ability
+
+**When not to use it:** Do not adopt a full framework (Unreal's GAS plugin, or a hand-built tag and effect system) for a game with fewer than about 10 abilities, no stacking buffs, one player and no designers authoring content. Signals that a plain approach is enough: each ability is one method, cooldown is a single float, and 'can I act' is one bool such as isStunned. Move to tags and effects when the same 'can the player act' check is copied into three or more places, buffs must be removed cleanly, or you need client prediction in multiplayer. Even then build the smallest slice you need (tags plus cooldown and cost) before the rest.
+
+**Check that it worked:** Write unit tests with a fake clock: grant an ability, add a blocking tag such as Stunned and assert activation fails with cost unchanged; try activation with too little resource and assert the attribute is not spent; activate, advance time to cooldown minus 0.01 s and assert it is still blocked, then at plus 0.01 s assert it works. Apply a buff and remove it and assert the attribute returns exactly to its base value. Save and load in the middle of a cooldown and assert the remaining time survives. For multiplayer, test with 150 ms latency and 2% loss and assert a server-rejected activation rolls back on the client.
+
 
 **References**
 
@@ -1608,10 +2734,18 @@ Built 2026-12-16.
 
 *Feet that land on the ground*
 
+**Also called:** blend tree, blend space, inverse kinematics, foot IK, foot placement, two bone IK, FABRIK, Animation Rigging, Control Rig, AnimationTree, foot sliding
+
+
 **Spec:** Drive locomotion with a 1D or 2D blend space on speed (and direction), with clips that share foot timing (synchronized by normalized time); on top, run two-bone foot IK: raycast from above each foot to the ground, set the IK target to hit point + foot height and align to the hit normal, lower the pelvis by the larger foot offset, and fade IK weight out when the foot is in the air or the character is moving fast.
 
 
 **Symptoms:** feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking; hands do not touch the weapon grip
+
+**When not to use it:** Do not add foot IK for flat ground, a side-view or top-down camera where feet are small or hidden, or characters far from the camera. Each foot costs a raycast and a solve every frame, so limit it by distance or significance for crowds rather than running it for 100 NPCs. Do not blend clips whose footfalls do not line up by lengthening the blend; fix the clips or sync them by normalized time. The signal that you need IK is feet floating or sinking on stairs and slopes.
+
+**Check that it worked:** Walk a test course with stairs, a 30 degree slope and flat ground. Log the gap between each planted foot and the ground and assert it is under about 2 cm, the planted foot's world speed is under about 5 cm/s, and the pelvis height changes smoothly (no frame-to-frame jump above a small threshold). Sweep speed from walk to run and assert footfall phases of the blended clips differ by under about 0.05 of a cycle. Assert IK weight is zero while airborne. Measure IK cost per character at 50 characters.
+
 
 **References**
 
@@ -1626,7 +2760,7 @@ Built 2026-12-16.
 
 - Unity: Animator blend trees; Animator IK pass (OnAnimatorIK, SetIKPosition) or the Animation Rigging package (Two Bone IK constraint).
 - Unreal: Blend Spaces and the AnimGraph; Control Rig or Leg IK / Two Bone IK nodes; IK Rig for retargeting.
-- Godot: AnimationTree with BlendSpace1D/2D; SkeletonIK3D or the newer IK modifiers (TwoBoneIK3D).
+- Godot: AnimationTree with BlendSpace1D/2D; IKModifier3D nodes since 4.6 (TwoBoneIK3D for legs and arms, plus ChainIK3D, FABRIK3D and others); SkeletonIK3D is deprecated.
 
 **VR:** Full-body avatars are driven by IK from the head and hands (and estimated legs); use the same foot IK for remote avatars, and never let IK move the local player's camera.
 
@@ -1635,10 +2769,18 @@ Built 2026-12-16.
 
 *Many small sprites from one set of rules*
 
+**Also called:** particles, emitter, VFX Graph, Niagara, Shuriken, GPUParticles3D, CPUParticles, Cascade, particle effects, fire smoke sparks, VFX, ParticleProcessMaterial
+
+
 **Spec:** Describe an effect with data: rate, lifetime range, starting speed and angle range, gravity, drag, and curves for size and opacity over life. Keep particles in a fixed array and reuse the dead ones. Carry the fraction of unspawned particles to the next frame, so the rate does not depend on frame rate. Set a maximum count for each effect.
 
 
 **Symptoms:** effects allocate every frame; spawning many particles spikes the CPU; effects look uniform and fake
+
+**When not to use it:** Do not write your own particle system when the engine has one; configure it. Use an animated sprite for one explosion that must look identical each time, and real physics objects for debris the player can touch. Do not move to GPU particles (VFX Graph, Niagara GPU) for a few hundred particles: the CPU system is simpler and supports collisions. If an effect is slow because of big transparent sprites, adding or removing particles will not help; that is overdraw, so check the overdraw view and test at 50% resolution before changing counts.
+
+**Check that it worked:** Log the live particle count over time and assert the peak stays under the maximum you set. Run at 30 fps and 120 fps for 5 s and assert the number of particles spawned is equal within 2%. Fire 20 effects at once and check p99 frame time stays under budget, with GPU ms at the worst moment compared before and after. Take a screenshot of the effect at 1, 25, 50 and 100% of its life to check the size and opacity curves.
+
 
 **References**
 
@@ -1653,6 +2795,15 @@ Built 2026-12-16.
 - Unreal: Niagara: CPU or GPU sim per emitter; Fixed Bounds on GPU emitters; Scalability settings per platform. For many short bursts, push events into a Niagara Data Channel instead of spawning a component per effect.
 - Godot: GPUParticles3D (GPU) or CPUParticles3D; ParticleProcessMaterial curves for size/colour over life.
 
+**Technique family** (A particle effect has two separate choices: where the simulation runs and what each particle is drawn as. The rows start with the simulation and then go through the rendering options.)
+
+- **CPU particles** (1983 →): Each frame the CPU spawns, ages and moves particles in a pool, then uploads their positions to draw as billboards. Cost: low for hundreds to a few thousand; CPU time and upload grow with the count. Good: full control: collision with the game world, events and gameplay hooks, easy to debug. Watch out: the count is capped by CPU time and the per-frame upload. [Particle Systems — A Technique for Modeling a Class of Fuzzy Objects](https://doi.org/10.1145/357318.357320)
+- **GPU particles** (2014 (compute)): Keep particle state in GPU buffers. A compute shader spawns, integrates and collides particles against the depth buffer, sorts them with a bitonic sort, and draws them with indirect arguments. Cost: low CPU cost; GPU time grows with the count, into tens of thousands and beyond. Good: very large counts with almost no CPU work, and depth-buffer collision. Watch out: the CPU cannot easily read the state back for gameplay; the world is only seen through depth; sorting for blending costs. [Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems](https://gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX)
+- **Soft particles** (2007): In the sprite's pixel shader, read the scene depth and fade alpha by the gap between the sprite and the surface behind it, so the quad does not cut a hard line through the floor. Cost: low; one depth read per particle pixel. Good: smoke and fog meet walls and floors without visible quad edges. Watch out: needs readable scene depth (often a copy); does not reduce overdraw; large sprites that intersect each other still show lines. [Soft Particles](https://developer.download.nvidia.com/whitepapers/2007/SDK10/SoftParticles_hi.pdf)
+- **Flipbook with motion-vector blending** (2010s →): Play a sprite sheet of a baked simulation. Between two frames, warp each one along stored motion vectors and cross-fade, so a sheet with few frames still moves smoothly. In Unity's VFX Graph this is the Flipbook Motion Blend UV mode. Cost: low; a few texture samples per pixel and memory for the sheet and the vectors. Good: film-quality fire, smoke and explosions at low runtime cost, smooth with fewer frames. Watch out: a fixed look that does not react to wind, lights or gameplay; needs a bake pipeline for the vectors. [Flipbook Player Block (Visual Effect Graph)](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-FlipbookPlayer.html)
+- **Mesh particles** (2010s →): Each particle draws a small 3D mesh (debris, shards, leaves, rocks) instead of a billboard, instanced from the same particle data. Cost: medium; triangles multiplied by the particle count. Good: correct perspective, rotation, depth and shadows; reads as solid objects. Watch out: much heavier than sprites per particle; needs its own LOD or a low count. [Output Particle Mesh Context](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Context-OutputParticleMesh.html)
+- **Lit particles (six-way lighting)** (2023, Unity VFX Graph): Bake smoke lighting from six directions into textures. At runtime, weight them by the scene's light directions, so a flat sprite shades like a volume under moving lights. Cost: low to medium; extra texture samples per pixel and a baking step. Good: smoke, dust and clouds react to lights from any side without simulating a volume. Watch out: diffuse only (reflection probes do not affect it); a bake per effect; not real shadowing. [Realistic smoke lighting with 6-way lighting in VFX Graph](https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph)
+
 **VR:** Particles are flat quads; stereo makes that obvious when they are close. Use soft particles, mesh particles near the camera, and keep big translucent particles out of the player's face (fill cost x2).
 
 
@@ -1660,16 +2811,24 @@ Built 2026-12-16.
 
 *Reuse objects to avoid creating new ones*
 
+**Also called:** pooling, object pool, ObjectPool, bullet pool, spawn pool, recycling objects, avoid Instantiate, avoid Destroy, queue_free, pre-spawn, instantiate hitches, actor pooling
+
+
 **Spec:** Create the expected maximum at load time. To spawn, take an inactive object, reset every field and activate it. To despawn, deactivate it and return it. Decide what happens when the pool is empty: skip the spawn, take over the oldest object, or grow and log a warning. Record the highest count used so you can size the pool.
 
 
 **Symptoms:** GC spikes when many things spawn; Instantiate/Destroy shows in the profiler; frame hitches during combat
 
+**When not to use it:** Pooling fixes repeated short garbage-collection or instantiate spikes during play: things created and destroyed many times a second, such as bullets, hit effects and damage numbers. It does not fix a one-time freeze on first use or at load time. That is asset loading (large textures, scenes, meshes read when first needed), where async loading and preloading fix it, or shader compilation, where a warm-up fixes it. A pool of objects whose assets are not loaded stalls just the same. Tell them apart: if the stall happens only the first time and the profiler shows load, deserialize or texture upload, do not pool; if it repeats and the profiler shows GC.Alloc growth, Instantiate or Destroy cost or GC spikes, pool. Also skip it for things made once per level, for C++ or Rust code with no collector pause, and for spawn rates of a few per second.
+
+**Check that it worked:** Run a stress test at your highest expected spawn rate (for example 500 spawns per second) for 60 s. After warm-up, assert Instantiate calls are 0, GC allocation per frame is near 0 B and no frame is above 2x the median. Compare GC collection count and allocated bytes per minute before and after. Log the pool's high-water mark and assert it never exceeds the pool size and 'pool empty' events are 0 in normal play. Correctness test: return an object twice and assert it is ignored, and compare every field of a reused object against a fresh one.
+
+
 **References**
 
 - ★ [Game Programming Patterns](https://gameprogrammingpatterns.com/object-pool.html) — Robert Nystrom, 2014 — *Object Pool chapter*. Free-list pools, fragmentation, what to do when the pool is empty, and when NOT to pool.
 - [ObjectPool<T>](https://docs.unity3d.com/ScriptReference/Pool.ObjectPool_1.html) — Unity Scripting API, 2024. Built-in pool with create/get/release/destroy callbacks and a max size.
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Memory management chapter (pool allocators)*. Engine-level pool allocators and why fixed-size blocks avoid fragmentation.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Section 6.2 Memory Management (pool allocators)*. Engine-level pool allocators and why fixed-size blocks avoid fragmentation.
 - [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) — Tom Looman, 2026. Working actor pool: monster corpses (`ARogueMonsterCorpse`) are pre-spawned during the load screen and parked, and game code asks the pool for one instead of spawning.
 - [Taking back control of Garbage Collection in Unreal Engine](https://tomlooman.com/unreal-engine-garbage-collection-subsystem/) — Tom Looman, 2026. Explains why pooling matters in Unreal beyond spawn cost: every destroyed actor or temporary UObject is garbage the collector must later process, which shows up as a GC hitch.
 
@@ -1686,10 +2845,18 @@ Built 2026-12-16.
 
 *The same number always builds the same world*
 
+**Also called:** Perlin noise, simplex noise, value noise, FastNoiseLite, FBM, fractal noise, octaves, Worley noise, cellular noise, random seed, PRNG, world seed
+
+
 **Spec:** Build every value from the seed and the coordinates, not from a shared stream of random numbers. Add three to five octaves of 2D noise, doubling the frequency and halving the strength each time, and divide by the total strength. Save the seed and a version number for the generator. Give terrain, trees and loot their own seeds derived from the main one.
 
 
 **Symptoms:** the same seed gives a different world; worlds look blobby or repetitive; generation differs between platforms
+
+**When not to use it:** Do not use noise for levels, landmarks, quests or anything that must be exactly authored: noise makes ground, so place important things by hand. Do not use an engine's unseeded noise (Mathf.PerlinNoise, FMath::PerlinNoise) when the world must be reproduced from a seed; offset the input or use a seeded generator. If maps are hand-made and nothing is saved by seed, there is no reason to add it. If generation is slow, that is a job for chunking, time slicing or jobs, not a different noise.
+
+**Check that it worked:** Generate the world twice with seed 42, including once in a fresh process, and assert the heightmap hashes match; a different seed must give a different hash. Generate chunk (3,5) first and again after generating others, and assert identical hashes (order independence). Keep a golden hash for seed 42 per generator version in the repo so a change without a version bump fails. Fire an unrelated random call (a particle effect) and assert the map hash does not change. Assert samples at integer coordinates are not all zero, and render a heightmap image to check for coastlines with three to five octaves.
+
 
 **References**
 
@@ -1716,10 +2883,18 @@ Built 2026-12-16.
 
 *Load it before you need it, off the main thread*
 
+**Also called:** Addressables, soft references, TSoftObjectPtr, hard references, AssetReference, LoadAsync, FStreamableManager, load_threaded_request, background loading, asset manager, hard reference chain, loading screen
+
+
 **Spec:** Reference big or optional assets (meshes, textures, sounds, ability VFX, other levels) with soft references or addressable keys, never hard ones from always-loaded objects. Request them asynchronously ahead of need (on entering a trigger, on menu hover, when an enemy type is about to spawn), show a placeholder or delay the feature until the handle completes, and release handles when done. Audit the dependency chain of your core classes with the engine's size map or reference viewer.
 
 
 **Symptoms:** opening one menu or spawning one item freezes the game for a moment; memory use is far higher than what is on screen; the load screen gets longer every time content is added; an asset pops in late or appears untextured after being requested; deleting an unused asset breaks references in unrelated levels
+
+**When not to use it:** Do not turn a small game into soft references and handle management if everything fits in memory and the load screen is under a few seconds: load it all up front. Keep hard references for what is always resident (player, core UI). Check that the freeze really is loading before building this: it stalls on first use only, and the capture shows Resources.Load, LoadObject, a synchronous scene or texture load or a texture upload on the main thread. If the stall comes back on every use it is garbage collection or instantiation, and if the assets are already loaded but the first draw of a new material still stalls it is shader compilation. Neither is fixed by async loading.
+
+**Check that it worked:** Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait.
+
 
 **References**
 
@@ -1742,14 +2917,22 @@ Built 2026-12-16.
 
 *Load the world around the player*
 
+**Also called:** world streaming, open world loading, level streaming, World Partition, streaming sources, additive scenes, infinite world, chunk loading, Minecraft chunks, load radius hysteresis, Data Layers, Level Streaming Volumes
+
+
 **Spec:** Split the world into equal chunks. Each time the player enters a new chunk, request every chunk inside the load radius, nearest first, and release those beyond a radius at least one chunk larger. Read files in the background, then spend at most 1 or 2 ms per frame adding finished chunks to the scene.
 
 
 **Symptoms:** hitches when crossing area borders; memory grows the further the player travels; load/unload thrashing at a boundary
 
+**When not to use it:** Do not stream a world that loads in a couple of seconds or fits in memory on your lowest device: use one scene and a loading screen, because streaming makes saves, AI and quests handle places that are not loaded. Do not hand-write it in Unreal when World Partition covers the case. If the hitch comes from creating hundreds of objects in the frame a chunk arrives, smaller chunks do not fix it; spread the instantiation over frames. A freeze when a big texture or scene first loads is asset loading, so use async loading and preloading for that.
+
+**Check that it worked:** Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived.
+
+
 **References**
 
-- ★ [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Chapter on resources and the file system (streaming, world chunks, memory management for streaming)*. How shipped engines lay out world chunks, async I/O and memory pools for streaming.
+- ★ [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 7 Resources and the File System (streaming, world chunks)*. How shipped engines lay out world chunks, async I/O and memory pools for streaming.
 - [Streaming in Sunset Overdrive's Open World](https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s) — Elan Ruskin (Insomniac Games), 2015. A real move from levels to an open world: streaming layout, memory budgets and what went wrong.
 - [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and) — Adrian Bentley (Sucker Punch Productions), 2021. Console streaming at scale: data layout, build pipeline and load prioritisation.
 - [Half Tile Offset Streaming World Grids](https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/) — Alan Wolfe, 2017. A neat trick that reduces how many tiles you must keep loaded around the player.
@@ -1768,10 +2951,18 @@ Built 2026-12-16.
 
 *Versioned, atomic, and never corrupted*
 
+**Also called:** save system, save and load, serialization, savegame, PlayerPrefs, persistence, atomic save, save file corruption, save versioning, USaveGame, persistentDataPath, autosave
+
+
 **Spec:** Save an explicit, versioned data structure (not a dump of live objects): a version number, then only the state that matters, with stable IDs for world objects. Write to a temporary file and rename it over the old one (or keep two slots) so a crash or power loss mid-write never destroys the last good save; add a checksum. On load, migrate old versions step by step. Save asynchronously, and use the platform's save API on consoles.
 
 
 **Symptoms:** opened chests or killed bosses reset after loading; a patch breaks existing saves; loading a save shows the default state for a frame before the saved state pops in; saving causes a visible hitch; a crash or power loss during save corrupts the file
+
+**When not to use it:** Do not build versioned migrations, slots, checksums and stable-ID registries for a game with no lasting progress (arcade, single session, jam game): a high score and settings go in PlayerPrefs, ConfigFile or one small JSON file. Do not serialize the live scene or engine objects to avoid writing a data structure; any code change breaks old saves. Add each extra only when the game needs it: a version number from day one, atomic write (temp file then rename) once the save holds more than a few values, stable IDs once the world has objects that change.
+
+**Check that it worked:** Round trip test: save, load, save again and assert both files are byte-identical (or the same hash). Keep a fixture save file from each shipped version in the repo and assert the current build loads and migrates every one. Simulate a crash by truncating the temp file mid-write and assert the previous save still loads, and corrupt one byte and assert the checksum rejects it. Time the save on the main thread: it should stay below one frame (16 ms) or run async with no frame above 2x the median.
+
 
 **References**
 
@@ -1793,10 +2984,18 @@ Built 2026-12-16.
 
 *Fractions stored in plain integers: fast on old CPUs, identical on every machine*
 
+**Also called:** fixed point, fixed-point arithmetic, 16.16, fixed_t, FRACBITS, Q16.16, integer math determinism, cross-platform determinism, float vs fixed, FixedMath, deterministic floats
+
+
 **Spec:** Introduce a Fixed type for all simulation state: int64 storage with 32 fractional bits (or int32 with 16 if range allows), operators +,-,* (128-bit or split multiply, then >> FRAC with rounding), / (pre-shift, check divide-by-zero), comparisons, saturating variants, and conversions from float only at load time or for display. Provide sin/cos via a 4096-entry table with interpolation, sqrt via integer Newton steps, and atan2 via table. Add unit tests that compare with double precision over the expected range and a fuzz test for overflow. Ban float in the simulation module with a lint rule.
 
 
 **Symptoms:** objects teleport or wrap around when they go far from the origin; slow movement stops completely because small steps round to 0; replays diverge only between platforms or compiler settings; jittery rotation from a coarse sine table; audio crackles or clips after gain changes in integer DSP code
+
+**When not to use it:** Don't use fixed-point for rendering, UI, audio effects, or any code whose results never need to match across machines; floats are simpler and fast. If the game isn't lockstep, rollback or replay-critical, or ships on one platform and build, a float simulation with a fixed timestep and a seeded RNG is usually deterministic enough, but test it. Look for an existing library before writing your own.
+
+**Check that it worked:** Unit test every operation against double precision over the expected range, and require an error below one unit of the last place (2^-16 for 16.16). Run a fuzz test of millions of random pairs that compares results with a wider type to catch overflow. Test edge cases: multiplying maximum values, divide by zero, negative rounding, sqrt(0), atan2(0, 0). Run the same simulation on two platforms (for example Windows x64 and Android ARM) and compare the state hash after 100,000 ticks. Search the simulation module for float and double: the count should be 0.
+
 
 **References**
 
@@ -1815,6 +3014,239 @@ Built 2026-12-16.
 **VR:** Rendering in VR should stay in floats, but if a VR game uses lockstep or rollback, cross-play between Quest (ARM), PC VR (x86) and PSVR2 (x86) is exactly the case where float results can differ. Keep the shared simulation in fixed point and quantize tracked head and hand poses into it at a known precision.
 
 
+## Procedural generation
+
+
+### Wave function collapse
+
+*Fill a grid cell by cell so every neighbor fits*
+
+**Also called:** WFC, tiled model, overlapping model, constraint solving tiles, Maxim Gumin, model synthesis, procedural tile placement, Townscaper, texture synthesis, adjacency rules, entropy cell, Paul Merrell
+
+
+**Spec:** Build the simple tiled model on a 24 by 24 grid. Give each tile one socket label per side; two tiles may touch only if the facing labels match. Add a weight per tile. Each cell stores a bitmask of the tiles still allowed. Loop: pick the undecided cell with the lowest weighted entropy (add a tiny seeded random number to break ties), collapse it by weighted random choice, then propagate with a queue: shrink each neighbor to the tiles that still have a partner, and queue any neighbor that changed. If a cell reaches zero options, restart with the next seed, up to 50 tries. Debug view: shade each cell by its option count and flash contradictions red. Log the restart rate over 1000 seeds.
+
+
+**Symptoms:** generated levels look random and not designed; tile edges do not line up or seams show between pieces; the generator sometimes fails or never finishes; output looks like the sample but has no overall layout; i need a tile kit assembled into varied layouts
+
+**When not to use it:** Do not use WFC when the level needs a guaranteed layout: a route from entrance to exit, locked doors, a boss room. It only checks neighbors, so it can build a tidy map with no way through. If you only need borders that match, use a bitmask autotile lookup. If you need a skeleton, build a graph or BSP first, fix those tiles, and let WFC fill the details. Also start with a tiny tileset: 100 or more tiles with sparse adjacency fail often and are hard to debug.
+
+**Check that it worked:** Generate 1000 seeds at the real grid size and log the first-try contradiction rate and the number of restarts; a good start is under 5% first-try failures and every seed finishing within 50 restarts. After each run, check every neighboring pair against the adjacency table and expect 0 violations. Run the same seed twice and expect identical output. If the level needs a route, flood-fill from the entrance and print how many seeds reach the exit (target 1000 of 1000, or force it with fixed tiles).
+
+
+**References**
+
+- ★ [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) — Maxim Gumin, 2016. The original implementation and a short README with the exact algorithm (observe the lowest entropy cell, collapse, propagate), the simple tiled and overlapping models, and many example tilesets.
+- [Wave Function Collapse in Bad North](https://www.youtube.com/watch?v=0bcZb-SsnrA) — Oskar Stålberg, 2018. How a shipped game built island dioramas from a hand-made tileset, and what he changed to make the output playable.
+- [Wave Function Collapse Explained](https://www.boristhebrave.com/2020/04/13/wave-function-collapse-explained/) — Boris the Brave, 2020. Builds WFC up from mini sudokus and constraint programming, so you see why it is a solver and not magic.
+- [Wave Function Collapse tips and tricks](https://www.boristhebrave.com/2020/02/08/wave-function-collapse-tips-and-tricks/) — Boris the Brave, 2020. Practical advice for games: tileset design, fixed tiles, big tiles and a path constraint for the global structure WFC lacks.
+- [Infinite procedurally generated city with the Wave Function Collapse algorithm](https://marian42.de/article/wfc/) — Marian Kleineberg, 2019. A 3D, infinite, chunked WFC with a walk-through of slots, modules, propagation and how contradictions at chunk borders are handled.
+- [The Wavefunction Collapse Algorithm explained very clearly](https://robertheaton.com/2018/12/17/wavefunction-collapse-algorithm/) — Robert Heaton, 2018. A gentle, step-by-step walk-through with small diagrams, including what happens when the solver gets stuck.
+- [Example-based model synthesis](https://doi.org/10.1145/1230100.1230119) — Paul Merrell, 2007. The earlier technique that WFC reimplements, aimed at 3D models. Read it to see which ideas are old and which are Gumin's.
+- [WaveFunctionCollapse is constraint solving in the wild](https://doi.org/10.1145/3102071.3110566) — Isaac Karth, Adam M. Smith, 2017. Places WFC in the constraint solving literature, so you can reuse known tricks such as better ordering and backtracking.
+- [How Townscaper Works: A Story Four Games in the Making](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making) — Tommy Thompson, 2021. Follows Stålberg from Bad North to Townscaper and shows how the same idea moved from a square grid to irregular grids.
+
+**Engines**
+
+- Unity: No built-in WFC. Write it on plain arrays: a ulong bitmask per cell holds up to 64 tiles, and Unity.Mathematics math.countbits gives the option count. Use Unity.Mathematics.Random(seed), not UnityEngine.Random. Place the result with Tilemap.SetTilesBlock or instantiate prefabs. Boris the Brave's DeBroglie library and Tessera asset are third-party options. Jobs and Burst help on big grids.
+- Unreal: No built-in WFC node in Unreal Engine 5. Write it in C++ with TArray<uint64> bitmasks and FRandomStream(Seed), then spawn the result as Instanced Static Mesh instances or feed it into a custom PCG Framework node. Plugins exist on Fab; check that they accept a seed and expose the contradiction count before relying on one.
+- Godot: No built-in solver. GDScript handles about 30 by 30 cells; move to C# or GDExtension beyond that. Write results with TileMapLayer.set_cell (Godot 4.3+; TileMap is deprecated). TileSet terrains only match neighbors you have already placed, they do not solve. Use RandomNumberGenerator with a fixed seed.
+
+**Technique family** (Constraint solvers for tile worlds, from the research ancestor to the versions made for games.)
+
+- **Model synthesis** (2007): Fills a 3D model from an example, one block at a time, using adjacency rules learned from the example. Cost: Fast on small blocks. Good: Scales to large models because each block is solved on its own. Watch out: Fixed fill order; contradictions are handled by re-solving a block. [Example-based model synthesis](https://doi.org/10.1145/1230100.1230119)
+- **Simple tiled WFC** (2016): You list the tiles and which ones may touch. Always pick the cell with the lowest entropy, collapse it, propagate. Cost: Cheap per step. Good: Full control from the tileset; the model most games use. Watch out: Local rules only; you must write the adjacency data. [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse)
+- **Overlapping WFC** (2016): Cuts an example image into N by N patterns, and lets two patterns touch if they agree where they overlap. Cost: Heavier: many more patterns. Good: No rules to write; works from one picture. Watch out: Hard to steer; can copy the example too closely. [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse)
+- **WFC with global constraints** (2020): Adds fixed tiles and a path constraint that forces chosen tiles to form one connected region. Cost: Extra checks after each step. Good: Gives the guaranteed route plain WFC cannot. Watch out: More failures, more restarts. [Wave Function Collapse tips and tricks](https://www.boristhebrave.com/2020/02/08/wave-function-collapse-tips-and-tricks/)
+
+**VR:** A long solve is a hitch, and in VR a hitch is a comfort problem. Solve on a worker thread, or one chunk ahead of the player. Tile kits also keep door and wall sizes consistent, which keeps rooms at believable human scale.
+
+
+### L-systems
+
+*Grow branching shapes by rewriting a string*
+
+**Also called:** Lindenmayer systems, L-system trees, turtle graphics, procedural trees, procedural plants, branching structures, fractal plants, string rewriting, grammar growth, space colonization, SpeedTree, procedural vegetation
+
+
+**Spec:** Write expand(axiom, rules, n) that builds a new string by replacing every character in one pass (never edit the string while reading it), and a turtle that reads the result with a stack. Start with axiom F, rule F -> F[+F]F[-F]F, angle 25.7 degrees, 4 iterations, and halve the segment length at each iteration so the plant keeps its size. Symbols: F draw forward, f move without drawing, + and - turn, [ push position and heading, ] pop. Stop expanding if the string passes 200,000 characters. Add 10% seeded jitter on every turn. Debug view: show iteration, string length and segment count, and a toggle that colors segments by depth.
+
+
+**Symptoms:** trees all look the same or are copy pasted; branches look hand drawn and not grown; i need many different plants or trees without modeling each; the plant generator gets slow at higher iterations; branches pass through each other
+
+**When not to use it:** Do not use an L-system when you need one specific, art-directed tree or a plant that must match a concept sketch; rules are hard to steer and the artist will fight them. Do not grow plants at runtime for a whole forest either: bake a few dozen variants and instance them. If the branches must fill a canopy shape or avoid walls, switch to space colonization before you add more rules. And if the need is only rotated and scaled copies of a few trees, scattering with random scale and rotation is simpler.
+
+**Check that it worked:** Print the string length and segment count after each iteration and check they follow the expected growth (for F -> F[+F]F[-F]F, 5 times more F per round) and stay under your cap, such as 200,000 characters. Assert that brackets balance and the stack is empty at the end. Time one generation plus mesh build and keep it under a frame budget you choose, or move it to load time. Draw the same seed twice and compare vertex hashes (target: identical), then generate 20 seeds and check by screenshot that no two silhouettes match and none self-intersects more than a small amount.
+
+
+**References**
+
+- ★ [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf) — Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990. The book on L-systems, free from the authors. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
+- [Mathematical models for cellular interactions in development I. Filaments with one-sided inputs](https://doi.org/10.1016/0022-5193(68)90079-9) — Aristid Lindenmayer, 1968. The original paper that introduced the rewriting system, for filaments of cells and not yet for drawing plants.
+- [Graphical applications of L-systems](https://algorithmicbotany.org/papers/graphical.gi86.pdf) — Przemyslaw Prusinkiewicz, 1986. Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.
+- [Modeling Trees with a Space Colonization Algorithm](https://algorithmicbotany.org/papers/colonization.egwnp2007.html) — Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz, 2007. The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about.
+- [Self-organizing tree models for image synthesis](https://doi.org/10.1145/1531326.1531364) — Wojciech Palubicki et al., 2009. Trees that grow from buds competing for light and space, with controls for pruning and bending. The step beyond pure rewriting.
+- [L-System manual](https://paulbourke.net/fractals/lsys/) — Paul Bourke, 1991. A short user manual with many rule sets to copy: snowflakes, ferns, bushes and the numbers (angle, iterations) for each.
+- [The Nature of Code, 2nd ed.](https://natureofcode.com/autonomous-agents/) — Daniel Shiffman, 2024 — *Ch. 8 Fractals (L-systems section)*. An approachable code walk-through of an L-system with a turtle, in p5.js you can run in the browser.
+- [SpeedTree](https://www.speedtree.com/) — Interactive Data Visualization, 2024. The tool most shipped game trees come from. A useful reference for what production trees need (wind, LODs, billboards) that a rewriting system alone does not give you.
+- [Procedural Content Generation in Games, Ch. 5 Grammars and L-systems with applications to vegetation and levels](https://pcgbook.com/) — Julian Togelius, Noor Shaker, Joris Dormans, 2016. A textbook chapter that puts L-systems next to other grammars, including how they were used for levels.
+
+**Engines**
+
+- Unity: No L-system component. Build the string in C#, then turn it into one Mesh (a tube per segment) or a LineRenderer for debugging. The built-in Tree Editor (GameObject > 3D Object > Tree) is hand-edited, not rule-based. For a forest, bake one Mesh per species and draw it with GPU instancing. Unity.Mathematics.Random(seed) keeps it repeatable.
+- Unreal: No L-system node. Generate in C++ with FRandomStream, build a ProceduralMeshComponent or a UStaticMesh at build time, and scatter finished trees with the PCG Framework or Procedural Foliage. SpeedTree assets import directly and bring wind, LODs and billboards that a generated mesh will lack.
+- Godot: No built-in L-system. For 2D, draw the segments in a Node2D's _draw() or fill a Line2D; for 3D, build an ArrayMesh once and draw many copies with MultiMeshInstance3D. Use RandomNumberGenerator with a fixed seed.
+
+**Technique family** (Ways to grow plants by rules, from simplest to most realistic.)
+
+- **Plain L-system** (1968): Rewrite a string with fixed rules, then draw it with a turtle. Cost: Cheap, but the string grows exponentially. Good: Tiny to write; self-similar shapes come out for free. Watch out: Looks rigid; hard to steer toward a given shape. [Mathematical models for cellular interactions in development I](https://doi.org/10.1016/0022-5193(68)90079-9)
+- **Stochastic and parametric L-systems** (1990): Choose between rules at random, and give letters numbers such as length, width and age. Cost: Slightly more bookkeeping. Good: Each plant differs; taper and growth stages become easy. Watch out: More knobs to tune. [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf)
+- **Space colonization** (2007): Scatter attractor points where the foliage should be; branches grow toward the nearest ones and the points they reach are removed. Cost: Nearest-point search each step. Good: Fills a target shape and avoids obstacles. Watch out: No built-in self-similarity; needs a spatial grid for speed. [Modeling Trees with a Space Colonization Algorithm](https://algorithmicbotany.org/papers/colonization.egwnp2007.html)
+- **Self-organizing tree models** (2009): Buds compete for light and space; strong branches grow and weak ones die. Cost: Heaviest of the four. Good: Most natural shapes, with pruning and bending controls. Watch out: Many parameters and a complex implementation. [Self-organizing tree models for image synthesis](https://doi.org/10.1145/1531326.1531364)
+
+**VR:** A tree you walk up to is seen close and in stereo, so tubes need real thickness and enough sides to look round, and flat billboards give the trick away. Bake the plant once into a mesh with LODs and not at runtime.
+
+
+### Dungeon and level generation
+
+*Carve rooms and tunnels, then prove the player can finish*
+
+**Also called:** procedural dungeon, roguelike level generation, cellular automata caves, drunkard's walk, BSP dungeon, room and corridor, procedural levels, random level generator, Spelunky level generation, flood fill, PCG, procedural content generation
+
+
+**Spec:** Generate a 60 by 40 grid of floor and wall cells from a seed. Implement three carvers: BSP (split until leaves are about 10 by 8, put a room at 70% of each leaf, join sibling rooms with an L-shaped corridor), cellular automata (45% random walls, then 4 smoothing passes with the 5-wall rule) and a drunkard walk (stop at 40% floor). After carving, run a breadth-first flood fill from the start cell and keep the largest region. Put the exit at the cell with the longest path from the start. If the region is under 35% of the grid or the path is under 30 steps, retry, up to 20 attempts. Debug view: unreachable floor in red, the start-to-exit path highlighted, and the floor percentage and region count printed.
+
+
+**Symptoms:** generated levels have unreachable rooms or an exit that is walled off; caves split into disconnected islands; generated levels feel random and have no pacing; levels are all dead ends with no loops or shortcuts; roguelike levels need to be generated but must always be finishable
+
+**When not to use it:** Do not use a random carver when the level must teach, pace difficulty or deliver a puzzle with keys, locks and bosses: random shapes carry no intent. Build the mission graph first (start, key, lock, exit, optional loops) and fit rooms to it, or stitch hand-authored rooms along a guaranteed path as Spelunky does. For a short game with a handful of levels, hand-made maps cost less than a generator plus its validators, and they play better. Never ship any carver without a reachability check.
+
+**Check that it worked:** Generate 1000 seeds and flood-fill each from the start. Assert that every floor cell you keep and the exit are reachable, and log the failure rate: target 0 after repair, and under 10% of attempts rejected before repair. Print the start-to-exit path length and its minimum, median and maximum over all seeds (target: no seed below the minimum you chose, for example 30 steps). If the game has keys and locks, simulate a playthrough that picks up keys and opens locks, and assert it reaches the exit on every seed. Add a debug overlay that colors unreachable floor red.
+
+
+**References**
+
+- ★ [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/) — Darius Kazemi, 2013. A working copy of Spelunky that shows how a 4 by 4 grid of rooms gets a guaranteed solution path first, and the rest of the rooms second.
+- [Dungeon Generation in Unexplored](https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/) — Boris the Brave, 2021. How the graph rewriting rules of Unexplored build lock-and-key dungeons, with the rule examples.
+- [Unexplored's Secret: 'Cyclic Dungeon Generation'](https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-) — Tommy Thompson, 2021. A readable account of Joris Dormans's cycles: why loops make better levels than trees and how the locked-door pattern is built.
+- [Generating Missions and Spaces for Adaptable Play Experiences](https://doi.org/10.1109/TCIAIG.2011.2149523) — Joris Dormans, Sander Bakkes, 2011. The research behind cyclic generation: a mission graph first, then a space built to fit it.
+- [Rooms and Mazes: A Procedural Dungeon Generator](https://journal.stuffwithstuff.com/2014/12/21/rooms-and-mazes/) — Bob Nystrom, 2014. Places rooms, grows mazes around them and then connects regions on purpose, with a connectivity step you can copy.
+- [Basic BSP Dungeon generation](https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation) — RogueBasin. The binary space partition method step by step, with the choice of split and the way rooms get joined.
+- [Cellular Automata Method for Generating Random Cave-Like Levels](https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels) — RogueBasin. The 4-5 rule for caves, and a section on the isolated cave problem with flood fill as the fix.
+- [Random Walk Cave Generation](https://www.roguebasin.com/index.php?title=Random_Walk_Cave_Generation) — RogueBasin, 2014. The drunkard walk: how long to walk and how to stop, and what the shapes look like.
+- [Procedural Content Generation in Games, Ch. 3 Constructive generation methods for dungeons and levels](https://pcgbook.com/) — Noor Shaker, Antonios Liapis, Julian Togelius, Ricardo Lopes, Rafael Bidarra, 2016. A free textbook chapter that compares the carving methods and shows how to combine them.
+- [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) — Derek Yu, 2016 — *the chapters on prototyping and procedural room design*. Derek Yu on how room templates, a guaranteed path and systemic traps made the levels both readable and surprising.
+
+**Engines**
+
+- Unity: Keep the grid in a plain int[,] or NativeArray<byte> and carve there. Write it to a Tilemap with SetTilesBlock, with a RuleTile for the borders. Run the flood fill on your array, not on tiles read back from the Tilemap. Use Unity.Mathematics.Random(seed) per level. If enemies need to walk it, build the navigation surface after carving (AI Navigation package, NavMeshSurface.BuildNavMesh).
+- Unreal: Generate on a grid in C++ with FRandomStream, then spawn room meshes as Instanced Static Mesh instances, or feed the grid into the PCG Framework. For AI set Project Settings > Navigation Mesh > Runtime Generation to Dynamic, so the navmesh rebuilds after spawning. Your grid flood fill stays the authority on reachability.
+- Godot: Use TileMapLayer (Godot 4.3+; TileMap is deprecated) with set_cell, and keep your own array for the flood fill. AStarGrid2D gives a ready reachability check: get_id_path returns an empty array when there is no route. Use set_cells_terrain_connect to draw borders after carving, and RandomNumberGenerator with a seed per level.
+
+**Technique family** (Ways to lay out a level, from the oldest carvers to graph-first design.)
+
+- **BSP rooms** (classic): Split the map in halves again and again, put a room in each leaf, join sibling rooms with corridors. Cost: Cheap, linear in the number of rooms. Good: Tidy rooms; connected by construction when every pair of siblings is joined. Watch out: Looks like a grid; no loops unless you add them. [Basic BSP Dungeon generation](https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation)
+- **Cellular automata caves** (classic): Fill with about 45% random walls, then smooth with a neighbor-count rule. Cost: Cheap; a few passes over the grid. Good: Organic cave shapes in a few lines. Watch out: Can leave disconnected islands. [Cellular Automata Method for Generating Random Cave-Like Levels](https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels)
+- **Drunkard walk** (classic): A digger takes random steps and clears each cell it visits until enough floor exists. Cost: Cheap, but needs many steps. Good: Winding tunnels; always one connected region. Watch out: Uneven density; can wander into a corner. [Random Walk Cave Generation](https://www.roguebasin.com/index.php?title=Random_Walk_Cave_Generation)
+- **Guaranteed path plus room templates** (2008): Walk a path through a grid of rooms from top to bottom first, then fill the rest with authored room templates. Cost: Needs a library of hand-made rooms. Good: Always finishable and still hand-made in feel. Watch out: A fixed room grid limits the shapes. [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/)
+- **Cyclic graph grammar** (2017): Build a mission graph out of loops with rewrite rules, then turn each node into a room. Cost: Needs a rule set and a tool to author it. Good: Keys, locks and shortcuts by design; levels have pacing. Watch out: Real design work up front. [Dungeon Generation in Unexplored](https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/)
+
+**VR:** Room-scale play needs corridors wide enough for the player body plus a controller swing, so check minimum width in the same pass as connectivity. Sharp bends and cramped caves are also uncomfortable with smooth locomotion.
+
+
+### Procedural scattering and biomes
+
+*Place trees, rocks and grass by rules and masks so the world fills itself*
+
+**Also called:** PCG framework, Poisson disk sampling, blue noise scatter, procedural foliage, biome generation, ecotope, Whittaker diagram, vegetation scatter, density map, foliage painter, mass place trees
+
+
+**Spec:** Scatter per tile (64 m), with layers in order: trees, bushes, rocks, grass. For each layer, take world-anchored blue-noise points with spacing r (trees 4 m, bushes 1.5 m, rocks 2 m, grass 0.3 m) over the tile plus a margin of r, each point carrying a fixed rank in 0-1. Density(p) = smoothstep(slope) * smoothstep(height) * biome(temperature, moisture) * (1 - roadMask) * lowFreqNoise. Keep a point if density(p) > rank. Reject it if it is within r_a + r_b of a kept point from a bigger layer. Yaw, scale and variant come from hash(worldSeed, layerId, pointId). Output one instance buffer per tile and layer. Debug view: points colored by layer, a density heat map, and counts per tile.
+
+
+**Symptoms:** my forest looks random and clumpy; trees overlap each other or sit on roads; the world changes when i come back from another direction; i need to fill a huge map without placing every tree by hand; biomes have hard straight edges
+
+**When not to use it:** Do not scatter anything the player must find or rely on; pin it by hand and subtract it from the masks. Do not build a biome graph for a small, fixed level. If you only need variety on a handful of props, hand-place with a few random yaw and scale values. And do not use the engine's unseeded random function anywhere in the pipeline, because the world will differ for each player and each streaming order.
+
+**Check that it worked:** Generate tile A then tile B, then B then A, and diff the instance lists: they must be identical, and a 2 x 2 block generated at once must match four separate tiles, seams included. Check the minimum distance between any two points of the same layer with a grid: it must be at least r within 1 percent. Raise the density of a layer from 0.2 to 1.0 in steps: the count must rise and no existing point may move. Time one tile on the target hardware and keep it under 2 ms off the main thread.
+
+
+**References**
+
+- ★ [GPU-Based Procedural Placement in Horizon Zero Dawn](https://www.guerrilla-games.com/read/gpu-based-procedural-placement-in-horizon-zero-dawn) — Jaap van Muijden (Guerrilla), 2017. How a shipped open world places all its nature: artist-painted world data, ecotopes, density maps, a dither pattern with thresholds to discretize density into objects, and layered dithering to avoid collisions. The deck gives the numbers (500+ assets, 100,000+ objects, about 250 microseconds, about 4 MB per km2).
+- [Fast Poisson Disk Sampling in Arbitrary Dimensions](https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf) — Robert Bridson, 2007. Two pages, the whole algorithm: a background grid with cells of r over the dimension, an active list, and k = 30 candidates in the annulus between r and 2r. It is O(n) and works in any dimension.
+- [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) — Amit Patel (Red Blob Games), 2015. Elevation and moisture noise turned into biomes with a lookup table, the banding problem of using elevation alone, and why the Whittaker triangle can be stretched into a square for a table or a GPU texture.
+- [Biome](https://en.wikipedia.org/wiki/Biome) — Wikipedia contributors, 2026. Background on the Whittaker biome classification (temperature and precipitation) that the lookup tables approximate.
+- [Procedural World Generation of 'Far Cry 5'](https://www.gdcvault.com/play/1025557/Procedural-World-Generation-of-Far) — Etienne Carrier (Ubisoft), 2018. Ubisoft's procedural tools for 100 square km: biomes, terrain texturing, freshwater networks and cliff rocks, with tools that fill space automatically and allow fine tuning. I could only verify the public abstract, not the slides.
+- [Procedural Content Generation Overview for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview-for-unreal-engine) — Epic Games, 2026. The PCG framework's vocabulary: points with density, bounds and seed, the graph, the Surface Sampler, Transform Points and Static Mesh Spawner nodes, and the PCG component's Seed and Is Partitioned settings.
+- [Using PCG Generation Modes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-pcg-generation-modes-in-unreal-engine) — Epic Games, 2026. Partitioned, Hierarchical and Runtime Generation: a large grid for trees and boulders, a small grid for grass and stones, and how it ties into World Partition.
+- [Add trees to the terrain](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Trees.html) — Unity Technologies, 2026. Paint Trees and Mass Place Trees, Tree Density and spacing, and how trees are billboarded beyond a distance; the built-in baseline before you write your own scatter.
+- [Optimization using MultiMeshes](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) — Godot Engine contributors, 2026. How to draw thousands of scattered instances with one node in Godot, including the transform and custom data buffers your scatter writes.
+
+**Engines**
+
+- Unity: Unity 6 has no PCG framework in the core editor. The Terrain tools cover the baseline: Paint Trees with Mass Place Trees and Tree Density, detail painting with a Noise Seed and Noise Spread, and Terrain Settings for Tree Distance, Billboard Start, Fade Length and Max Mesh Trees (SpeedTree trees use the LOD group instead). For custom scatter, generate Poisson or blue-noise points in Burst jobs with Unity.Mathematics.Random seeded from a hash of the tile, then draw with Graphics.RenderMeshInstanced per tile, or add GameObjects and let the GPU Resident Drawer (URP, Forward+) instance them.
+- Unreal: Use the Procedural Content Generation Framework plugin (enable it, plus the Geometry Script Interop plugin to sample static meshes): a PCG Graph on a PCG Component or PCG Volume. A typical chain is Surface Sampler on the Landscape, density from landscape layers or textures, filtering and self-pruning (remove overlapping points using bounds), Transform Points for yaw and scale, then Static Mesh Spawner. The component's Seed changes the result. Turn on Is Partitioned, and use Hierarchical Generation with a large grid for trees and a small one for grass; Runtime Generation builds around the player. The PCG Biome Core and Sample plugins are experimental, so check your engine version before shipping with them.
+- Godot: No built-in scatter. Generate points in GDScript, C# or a compute shader with RandomNumberGenerator (seed set to a hash of the tile) and write them into a MultiMesh: instance_count, then set_instance_transform per point, or fill the buffer array in one call. Use one MultiMeshInstance3D per tile and layer so tiles are culled and streamed as a unit, and GeometryInstance3D visibility_range_end for distance. For trees you need collision, instance a StaticBody3D only inside a physics ring around the player.
+
+**Technique family** (Ways to turn a density map into points, from the cheapest to the most structured.)
+
+- **Dart throwing** (1986): Pick random points and reject any that fall within r of an existing one. Cost: Slow as the domain fills, because most darts miss.. Good: Simple, and gives true Poisson-disk statistics.. Watch out: Gets very slow near saturation and is awkward to make tile-safe.. [Fast Poisson Disk Sampling in Arbitrary Dimensions](https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf)
+- **Grid and active list (Bridson)** (2007): Keep a grid of cells of size r over the dimension; grow from an active list by trying k = 30 points in the annulus r to 2r. Cost: O(n) time and memory.. Good: Fast, simple, works in any dimension.. Watch out: Inherently sequential and order-dependent, so tile borders need care.. [Fast Poisson Disk Sampling in Arbitrary Dimensions](https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf)
+- **Threshold-ranked blue noise** (2017): Pre-generate a tileable pattern in which each point has a threshold; keep the point where density exceeds it, scaled to the object's footprint. Cost: A texture lookup and a compare per point; runs fully parallel on the GPU.. Good: Density changes only add points; deterministic and stable at tile borders.. Watch out: Needs a good pattern per footprint and layered tests to avoid collisions between sizes.. [GPU-Based Procedural Placement in Horizon Zero Dawn](https://www.guerrilla-games.com/read/gpu-based-procedural-placement-in-horizon-zero-dawn)
+- **Rule graph (PCG)** (2023): A node graph of samplers, attribute filters, pruning and spawners, partitioned into a grid and generated at runtime. Cost: Depends on the graph and the partition sizes.. Good: Artists can edit rules and see results live; hierarchical grids for different object sizes.. Watch out: A large framework to learn, parts still experimental.. [Using PCG Generation Modes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-pcg-generation-modes-in-unreal-engine)
+
+**VR:** Stereo rendering doubles instanced draw work, so keep per-tile instance counts lower than on a flat screen. Fade-in and pop-in of scattered objects are very noticeable with depth cues: dither or fade over a few metres, and keep a hysteresis so objects at the radius do not flicker.
+
+
+### Splines: Bezier, Catmull-Rom and arc length
+
+*Smooth curves through points, walked at constant speed*
+
+**Also called:** Bezier curve, cubic Bezier, Hermite spline, Catmull-Rom, centripetal Catmull-Rom, B-spline, NURBS, arc length parameterization, constant speed along a curve, rotation minimizing frame, parallel transport frame, Frenet frame, SplineComponent, Path3D, SplineContainer
+
+
+**Spec:** Implement a Bezier segment (p0, h0, h1, p1) with eval(t) and tangent(t). Build splines from knots with Bezier handles, or from Catmull-Rom points converted to handles with centripetal knots (knot gap = |P(i+1) - P(i)|^0.5). Per segment build a 16-sample arc-length table of cumulative lengths, and distanceToT(s) with a binary search plus a linear lerp. Carry a rotation-minimizing frame along the table samples with the double-reflection step, starting from up = (0,1,0). Extrude a road: every 1 m along the curve place the cross-section in that frame, with the road UV v = distance / width. Add a closed-loop flag. Debug view: ticks every 1 m, the frames, and a curvature comb.
+
+
+**Symptoms:** the car speeds up and slows down along my path; my camera path has kinks or loops at some points; the road mesh twists or flips along the curve; i need a road, river or rail that designers can edit; the curve overshoots between control points
+
+**When not to use it:** Do not reach for splines for a straight corridor, a grid-aligned path or a pathfinder route; a polyline is simpler and exact. Do not use Catmull-Rom for a path that must not overshoot. Do not use Frenet frames for orientation. If you only need an easing curve for a value, use cubic Bezier easing and skip the arc-length table, because a 1D curve has no speed problem.
+
+**Check that it worked:** Walk the spline in 1 m steps for 1000 steps and print the straight-line distance between consecutive samples: the maximum error from 1 m must be under 1 percent; compare with stepping t evenly, which should show a clearly larger spread. Check every joint: position difference under 1e-4 and tangent angle difference under 0.5 degrees. On a 3D test curve with an inflection, print the twist of the normal between consecutive frames: it must stay under 0.5 degrees per step with the rotation-minimizing frame, while the Frenet frame jumps. Feed Catmull-Rom points spaced 1 m and 10 m apart: the centripetal version must have no self-intersection and a bounded overshoot, the uniform one will not.
+
+
+**References**
+
+- ★ [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds) — Freya Holmér, 2022. A 74-minute illustrated course: Bezier curves and splines, parametric C0 to C3 and geometric G1 and G2 continuity, curvature combs, cusps, Hermite, Cardinal and Catmull-Rom, B-splines and where each is used.
+- [A Primer on Bézier Curves](https://pomax.github.io/bezierinfo/) — Mike 'Pomax' Kamermans, 2011. The free reference with interactive figures: evaluation, flattening, arc length with Legendre-Gauss quadrature, Frenet versus rotation-minimizing frames with code, and Catmull-Rom to Bezier conversion.
+- [On the Parameterization of Catmull-Rom Curves](http://www.cemyuksel.com/research/catmullrom_param/catmullrom.pdf) — Cem Yuksel, Scott Schaefer, John Keyser, 2009. Proves that centripetal parameterization is the only choice in the uniform-to-chordal family that guarantees no cusps and no self-intersections inside a segment.
+- [Computation of rotation minimizing frames](https://doi.org/10.1145/1330511.1330513) — Wenping Wang, Bert Jüttler, Dayue Zheng, Yang Liu, 2008. The double reflection method for rotation-minimizing frames: a short, accurate step from one frame to the next, better than the projection and rotation methods it replaces.
+- [Mathfs](https://github.com/FreyaHolmer/Mathfs) — Freya Holmér, 2020. A C# math library that implements the curves from the video (Bezier, Hermite, Catmull-Rom, B-spline, NURBS) in clean, readable code, handy as a reference to test your own against.
+- [About Splines (com.unity.splines)](https://docs.unity3d.com/Packages/com.unity.splines@2.8/manual/index.html) — Unity Technologies, 2026. Unity's Splines package: Bezier knots with tangent modes, SplineContainer evaluation and length, SplineAnimate, Spline Extrude (Circle, Square, Road) and samples for roads and prefab placement.
+- [USplineComponent](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Components/USplineComponent?application_version=5.5) — Epic Games, 2026. Spline queries by distance (location, rotation, transform and up vector at distance along the spline), the length, closed loops, and the reparameterization table steps per segment.
+- [Landscape Splines in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine) — Epic Games, 2026. Roads and paths that carve the landscape and place meshes along the curve, with tangent editing and auto-rotating control points.
+- [Curve3D](https://docs.godotengine.org/en/stable/classes/class_curve3d.html) — Godot Engine contributors, 2026. Bezier points with in and out handles and tilt, baking at bake_interval, sampling by distance (sample_baked, sample_baked_with_rotation), baked up vectors; pair it with PathFollow3D.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 17 Curves and Curved Surfaces*. The rendering-side view: Bezier, B-spline and subdivision basics, evaluation cost and how the same math is used for surfaces.
+
+**Engines**
+
+- Unity: Add the Splines package (com.unity.splines, Unity 2022.3 and later). A SplineContainer holds Bezier splines whose knots have a TangentMode: AutoSmooth (tangents from the neighbor knots, close to Catmull-Rom), Linear, Mirrored, Continuous or Broken. Evaluate(spline index, t, out position, tangent, up) uses normalized t; use the PathIndexUnit.Distance conversion (ConvertIndexUnit) or SplineAnimate with its Speed method for constant speed. CalculateLength gives the length. Spline Extrude builds Circle, Square or Road meshes from a spline. Only Bezier is provided (EvaluateNurbs is a utility).
+- Unreal: USplineComponent: point types such as Curve, Linear, Constant, Curve Clamped and Curve Custom Tangent; query by distance with GetLocationAtDistanceAlongSpline, GetRotationAtDistanceAlongSpline, GetTransformAtDistanceAlongSpline and GetUpVectorAtDistanceAlongSpline, and GetSplineLength; ReparamStepsPerSegment sets the arc-length table resolution. Pass bUseConstantVelocity when sampling by time so the speed is steady. USplineMeshComponent bends a mesh between two points and tangents (ForwardAxis, SplineUpDir) for roads and rails; Landscape Splines carve the terrain and place meshes along roads. Roll comes from the control point rotation.
+- Godot: Path3D holds a Curve3D (Bezier points with in and out handles and tilt). The curve is baked at bake_interval (default 0.2 m): sample_baked(offset) and sample_baked_with_rotation(offset, cubic, apply_tilt) take the offset as a distance along the curve, so a PathFollow3D's progress (meters) moves at constant speed. Set rotation_mode to ROTATION_ORIENTED, which uses the up vectors baked when Curve3D.up_vector_enabled is on; tilt_enabled adds the per-point tilt as roll. Use loop for closed paths. For roads, extrude a polygon along the path with CSGPolygon3D in Path mode or write the sweep yourself.
+
+**Technique family** (Kinds of curve piece, from the simplest to the smoothest.)
+
+- **Linear (polyline)** (classic): Straight segments between knots. Cost: Lowest.. Good: Exact, trivial arc length, no overshoot.. Watch out: Corners: velocity jumps at every knot (only C0).. [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds)
+- **Cubic Bezier** (1960s): Two endpoints and two handles; the curve starts toward one handle and arrives from the other. Cost: A few multiplies per sample; arc length needs a table or numeric integration.. Good: Visible, direct control; joins are G1 when handles are collinear; no overshoot beyond the hull.. Watch out: Does not pass through its handles; C2 across a spline loses local control.. [A Primer on Bézier Curves](https://pomax.github.io/bezierinfo/)
+- **Hermite** (classic): Endpoints plus tangent (velocity) vectors; the same curves as Bezier with a different description. Cost: Same as Bezier.. Good: Natural for animation curves where you set speed directly.. Watch out: Tangent magnitudes are easy to get wrong.. [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds)
+- **Catmull-Rom (uniform or cardinal)** (1974): Passes through every point; tangents come from neighboring points. Cost: Same as Bezier after conversion.. Good: Only points to author; good for camera and rail paths.. Watch out: With unevenly spaced points it overshoots and can make loops and cusps.. [On the Parameterization of Catmull-Rom Curves](http://www.cemyuksel.com/research/catmullrom_param/catmullrom.pdf)
+- **Centripetal Catmull-Rom** (2009): Catmull-Rom with knot spacing equal to the square root of the distance between points. Cost: A square root per segment.. Good: No cusps or self-intersections inside a segment, little overshoot.. Watch out: Still C1 only, and can still bulge where points are very uneven.. [On the Parameterization of Catmull-Rom Curves](http://www.cemyuksel.com/research/catmullrom_param/catmullrom.pdf)
+- **Uniform cubic B-spline** (classic): Smooth basis functions that give C2 continuity; the curve does not pass through its control points. Cost: Similar to Bezier.. Good: Smoother than Bezier and Catmull-Rom; strong local control.. Watch out: Control points are not on the curve, which is harder for designers.. [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds)
+
+**VR:** A camera or platform riding a spline is a comfort risk. Keep the speed profile smooth (ease the distance, not t), match curvature (G2) so lateral acceleration does not jump, and never roll or turn the headset view with the rail; bank only the vehicle and give the player a fixed reference such as a cockpit.
+
+
 ## AI & navigation
 
 
@@ -1822,10 +3254,18 @@ Built 2026-12-16.
 
 *How an NPC picks what to do next*
 
+**Also called:** BT, utility AI, GOAP, HTN, goal oriented action planning, selector and sequence, AI decision making, blackboard, State Tree, LimboAI, Beehave, Unity Behavior
+
+
 **Spec:** Use a behavior tree for authored, readable behavior (combat flow, bosses, scripted roles) with conditions as decorators that can abort lower-priority branches; use utility scoring where many needs compete (survival NPCs, squad tactics), with response curves per input, a bonus for the current action (~10–25 %) and a minimum time before re-deciding; log or visualize the active branch or the scores in a debug view.
 
 
 **Symptoms:** NPC flips between two actions every frame; AI logic is a huge if/else nobody can change; cannot tell why the NPC chose an action; AI tick is expensive with many NPCs
+
+**When not to use it:** Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.
+
+**Check that it worked:** Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz).
+
 
 **References**
 
@@ -1860,10 +3300,18 @@ Built 2026-12-16.
 
 *Small pushes that add up to natural movement*
 
+**Also called:** Reynolds steering, boids, flocking, seek and flee, obstacle avoidance, RVO, ORCA, crowd avoidance, local avoidance, separation alignment cohesion, Detour Crowd, NavMeshAgent avoidance
+
+
 **Spec:** Each step, compute the desired velocity for each behavior, subtract the current velocity, weight and add the results, and limit the total. Scale the desired speed down inside the arrival radius. Push away from neighbors closer than about two body widths. Limit the final speed, and turn the model toward its velocity slowly.
 
 
 **Symptoms:** units overshoot and orbit their target; groups clump into one point; movement looks robotic on paths
+
+**When not to use it:** Do not use steering alone for movement in mazes, corridors or tile maps with walls: it only sees what is nearby and gets stuck in dead ends. Use a path (A* or navmesh) and add steering only for local avoidance. If the engine's own agents (NavMeshAgent, Detour crowd, NavigationAgent avoidance) already look right, do not write your own. Hand-written steering fits flocks, fish, missiles and units on open ground. With only a few units and turn-based movement it adds nothing.
+
+**Check that it worked:** Assert no unit exceeds its speed limit and no velocity is NaN, including a test with two units on exactly the same spot. Arrival test: the unit reaches the goal radius, ends below 0.05 speed and flips direction fewer than three times near the target. With 100 units run 10 s and assert the smallest pairwise distance stays near one body width or more. Put a unit between a wall and its goal and assert it still moves. At 500 units check the neighbour search uses a grid and the step stays within budget. Draw the desired and steering vectors for a screenshot.
+
 
 **References**
 
@@ -1887,10 +3335,18 @@ Built 2026-12-16.
 
 *Find a short route around obstacles*
 
+**Also called:** A-star, A star, Dijkstra, NavMesh, navigation mesh, Recast and Detour, JPS, jump point search, NavMeshAgent, NavigationServer3D, AStarGrid2D, AI Navigation
+
+
 **Spec:** Keep the tiles to visit in a priority queue ordered by cost so far plus estimate. Use Manhattan distance for four directions and octile distance for eight. Store where each tile was reached from, stop when the goal comes out of the queue, and walk back through those links. Limit the number of searches per frame.
 
 
 **Symptoms:** paths are slow to compute; units take ugly zig-zag paths; search explores the whole map
+
+**When not to use it:** Do not write A* when the engine has navigation (navmesh, AStarGrid2D, Detour): use that first. Do not search on open ground with no walls (walk straight), and do not run one search per unit when hundreds of units share a goal (use a flow field). Do not search every frame for unreachable goals or for every unit at once; cap searches per frame. Signs that you need your own: units on a tile map or waypoint graph with different goals and no engine navmesh.
+
+**Check that it worked:** On 100 random grids compare your path length to a plain Dijkstra and assert they are equal, never longer. For an unreachable goal assert it returns 'no path' quickly, within a node cap and about 1 ms. On a 256 by 256 worst-case map print nodes expanded and ms per search, and assert it fits the budget or is sliced across frames. With 200 units assert searches per frame stay under the cap. Check a path does not cut between two diagonal walls and that closing a door triggers a repath.
+
 
 **References**
 
@@ -1921,10 +3377,18 @@ Built 2026-12-16.
 
 *One map of arrows, a thousand units*
 
+**Also called:** vector field pathfinding, Dijkstra map, integration field, RTS crowd pathfinding, Supreme Commander flowfield, crowd navigation, flowfield, many units pathfinding, cost field, swarm pathfinding, tower defense pathfinding, vector field
+
+
 **Spec:** Use a flow field when many units share a goal: build a cost grid, compute an integration field with a Dijkstra or BFS from the goal, derive a direction per cell (pointing to the lowest-cost neighbor, with corner-cutting rules), and let each unit sample the direction with bilinear blending, combined with separation steering. Cache fields per goal, split large maps into sectors with a high-level portal graph, and update only dirty sectors.
 
 
 **Symptoms:** hundreds of units each running A* stall the frame; units in a big group bunch up and get stuck on each other; a crowd follows one line in single file; pathfinding cost grows with unit count instead of with goal count; units jitter at junctions between path segments
+
+**When not to use it:** Don't use a flow field for a handful of units or when each unit has its own goal; A* or the engine's navmesh agents are simpler and cheaper. Under a few hundred agents sharing one goal, navmesh agents with avoidance are often fast enough, so measure first. A grid field also fits poorly in 3D flight or stacked multi-level spaces. Don't rebuild a large map's field every frame.
+
+**Check that it worked:** Benchmark 100, 1,000 and 5,000 units heading to one goal, with per-unit A* and with the field, and print milliseconds per frame for building the field and for steering. Field build time should depend on grid size, not unit count. Draw the arrows and cost values in a debug view and check every walkable cell points to a lower-cost neighbour and none cut across wall corners. Open and close a door and log how many cells are recomputed; only the affected sector should be. After 30 seconds, count units that are stuck on one cell or oscillating.
+
 
 **References**
 
@@ -1950,10 +3414,18 @@ Built 2026-12-16.
 
 *Build objects from small parts instead of a deep class tree*
 
+**Also called:** composition over inheritance, favor composition, component-based design, component pattern, deep class hierarchy, has-a vs is-a, UActorComponent, MonoBehaviour components, prefab variants, RequireComponent, inheritance vs composition
+
+
 **Spec:** Model game objects as a container plus attached components. Each component has a single responsibility, exposes a narrow interface, and finds siblings once at init (cache the reference, never search every frame). Prefer a shallow inheritance depth (at most 2 levels below the engine base class). Shared behaviors that cut across types (damageable, interactable, grabbable) are components or interfaces, not base classes. Configuration comes from data assets so designers can make variants without new classes.
 
 
 **Symptoms:** a new enemy type needs copy-pasted code from two existing classes; base classes full of flags like canFly, isPickup, isDestructible; changing a base class breaks unrelated objects; one script file is thousands of lines and every bug fix touches it; designers wait on programmers for every new object variant
+
+**When not to use it:** Don't split a class into components when it has one owner and one behaviour, or for a few unique objects such as a boss or a menu: one readable script is better. If the real problem is a deep inheritance tree, flatten it to two levels; don't replace it with thirty tiny components. If you have many thousands of similar objects, per-object overhead is the issue and ECS or data-oriented code is the answer, not more composition. Engines like Unity, Unreal and Godot already are component systems, so don't build another on top.
+
+**Check that it worked:** Build one object that never existed in the old class tree (a damageable door, a flying pickup) using only prefabs or scenes and zero new classes; if it needs code, the split is not finished. Search the code for GetComponent, GetNode or FindComponent calls inside Update: the count should be 0 after caching at init. Check inheritance depth with grep or a small script: no more than 2 levels below the engine base class. Remove each component in turn in a test scene and confirm the others still run without null errors, or that a hard dependency is declared (for example RequireComponent).
+
 
 **References**
 
@@ -1977,10 +3449,18 @@ Built 2026-12-16.
 
 *Announce that something happened without knowing who cares*
 
+**Also called:** observer pattern, pub/sub, publish subscribe, signals, delegates, UnityEvent, multicast delegate, message bus, event channel, ScriptableObject event channel, event aggregator, Gameplay Message Subsystem
+
+
 **Spec:** Provide typed events (one struct per event, no string names). Local, object-owned events use direct observers (delegates/signals); cross-system events go through a typed event bus. Every subscription is tied to an owner and removed automatically when the owner is destroyed. Support both immediate dispatch and a queued mode drained once per frame at a fixed point; gameplay-to-UI/audio/analytics events default to queued. Guard against re-entrancy and log a warning if an event is raised while it is already dispatching. Add a debug window listing subscribers per event type and the last N events raised.
 
 
 **Symptoms:** null reference errors from callbacks on objects that were already destroyed; a sound or achievement fires twice, or not at all, depending on load order; nobody can say what happens when the player dies without stepping through a debugger; stack overflow from an event handler that triggers the same event; memory keeps growing across level loads
+
+**When not to use it:** Don't add a global bus for two objects that already know each other, for request and response, or for anything whose order matters: a direct call is clearer. With fewer than about five listeners, a plain C# event, delegate or Godot signal on the owner is easier to debug than a bus. Keep it out of tight loops (per bullet, per frame) because dispatch and allocation add up. Add a typed bus only when UI, audio, analytics and achievements all need the same gameplay events and you don't want gameplay to know about them.
+
+**Check that it worked:** Add a debug count per event type: times raised, listeners called, current subscriber count. Load and leave a scene 10 times and check the subscriber count returns to its starting value; if it grows, something never unsubscribes. Destroy a listener, raise the event, and confirm there is no exception. Log dispatch depth during a 5-minute play session and assert it never goes above 1 (no event raised while another dispatches). Check the profiler for allocation per raise; it should be 0 bytes for struct events.
+
 
 **References**
 
@@ -2004,10 +3484,18 @@ Built 2026-12-16.
 
 *Turn actions into data you can queue, undo, replay and send*
 
+**Also called:** undo redo, undo stack, command queue, input commands, rebindable controls, key rebinding, action queue, macro recording, ICommandData, Enhanced Input, Unity Input System, EditorUndoRedoManager
+
+
 **Spec:** Route all gameplay-changing input through commands. A command is a small serializable struct with a type, target ID, parameters and the simulation tick it applies to. Input maps device actions to commands; AI and network produce the same commands. A command processor validates and executes them in tick order. For editor tools, each command implements Do and Undo (or stores a before-state) and is pushed on an undo stack; new commands clear the redo stack. Record the command stream plus initial state and RNG seed so a session can be replayed exactly.
 
 
 **Symptoms:** replays slowly diverge from what happened; rebinding controls requires changing gameplay code; AI uses different code paths than the player and behaves inconsistently; undo leaves objects slightly off from where they started; network desyncs that cannot be reproduced locally
+
+**When not to use it:** Don't wrap every input in a command object for a simple action game where the controller reads input and moves a character, and nothing needs undo, replay or networking. Remapping alone can be done with the engine's input action system. Don't turn continuous analog input into one command per frame unless you need to record or send it; sample it into one input struct per tick instead. If state is small, saving and restoring a snapshot is simpler than writing an Undo method for each action.
+
+**Check that it worked:** Record the command stream, seed and starting state of a 60-second session, replay it in a fresh run, and compare a state hash every 60 ticks; the first mismatch tells you the tick where the replay drifts. For undo, apply 100 random commands, undo them all and assert the state equals the starting snapshot exactly, then redo all and assert it equals the final state. Serialize every command type to bytes and back and assert equality. Confirm the undo stack has a size cap and that a new command clears the redo stack.
+
 
 **References**
 
@@ -2030,10 +3518,18 @@ Built 2026-12-16.
 
 *How code finds audio, saves and analytics without global singletons*
 
+**Also called:** singleton, singletons, DI container, IoC, inversion of control, Zenject, VContainer, autoload, GameInstanceSubsystem, composition root, global manager, AudioManager.Instance
+
+
 **Spec:** Define each shared service as an interface (IAudio, ISaveStore, IAnalytics, IPlatform). Register concrete implementations at a single composition root at boot, chosen per platform and build type, with a null implementation as the fallback so a missing service logs once instead of crashing. Gameplay objects receive services through constructor or init injection; if the engine controls construction, resolve once in an init method and cache. No static Instance fields for gameplay services. Tests register fakes.
 
 
 **Symptoms:** NullReferenceException on Instance because a scene loaded in a different order; a test or tool cannot run without starting the whole game; porting to a new platform means editing dozens of files that call platform APIs; state from the previous level leaks through a static manager; nobody knows which classes use the save system
+
+**When not to use it:** Don't add a DI container or locator to a small project with a handful of managers. A bootstrap scene or autoload that passes references to the scenes that need them is enough. Don't replace a singleton just for style: if it has one implementation, never gets swapped and causes no test or load-order trouble, leave it. Reflection-based containers cost startup time and can break under IL2CPP stripping or on AOT-only consoles. Inside one feature, use plain serialized references.
+
+**Check that it worked:** Write a test that boots the core scene with fake services (null audio, in-memory save, no platform SDK) and runs 300 ticks with no errors. Search gameplay code for static `.Instance` or global service access; the count should fall to 0 for the services you moved. Register the services in two different orders and assert the game behaves the same. Log the time the composition root takes (a few milliseconds is expected), and remove one service to check it logs once and falls back to the null version instead of crashing.
+
 
 **References**
 
@@ -2057,10 +3553,18 @@ Built 2026-12-16.
 
 *Numbers and content live in data files, not in code*
 
+**Also called:** ScriptableObject, ScriptableObjects, data assets, UPrimaryDataAsset, Data Tables, DataTable, custom Resources, config files, externalized data, designer-tunable values, JSON config, data-driven content
+
+
 **Spec:** Define each content type with a schema (fields, types, ranges, references) as an engine data asset or a typed record imported from a spreadsheet/JSON. Code reads only from these definitions; no tuning numbers in code. Runtime instances hold a reference to their definition plus their own mutable state; never write to shared definitions at runtime. Validate all data on import and in CI (ranges, missing references, duplicate IDs) and fail with the asset name and field. Support hot reload in development. Give every definition a stable ID used by saves and networking.
 
 
 **Symptoms:** every balance change needs a programmer and a rebuild; the same numbers appear as magic constants in many scripts; a value tweaked in Play Mode is still changed after stopping (Unity); saves break when an item is renamed; a broken data row is found only when a player reaches that content
+
+**When not to use it:** Don't move values into data files when there are only a few of them, no designer will edit them, and they are tied to code (three enemies, one weapon). A custom schema, importer or spreadsheet pipeline for a jam-sized game costs more than constants in code. Keep rules and algorithms in code; only values and content belong in data. Don't grow the format into a scripting language: if a row needs conditions and loops, write code and reference it by name.
+
+**Check that it worked:** Write a validator that loads every definition and fails with the asset name and field for a missing reference, duplicate ID or out-of-range value; run it in CI and prove it by feeding it a deliberately broken file. Hash all definitions before and after a 5-minute play session in the editor to catch runtime writes to shared data. Rename a definition's display name, load an old save and confirm it still resolves through the stable ID. Add a new item by editing data only, with no code change, as the acceptance test.
+
 
 **References**
 
@@ -2084,10 +3588,18 @@ Built 2026-12-16.
 
 *Who runs first each frame decides whether things lag a frame behind*
 
+**Also called:** execution order, script execution order, LateUpdate, TickGroup, PrimaryActorTick, DefaultExecutionOrder, process_priority, camera lags one frame, one frame behind, PlayerLoop, UpdateBefore UpdateAfter, tick prerequisites
+
+
 **Spec:** Define explicit update phases: Input, PreSimulation, FixedSimulation (physics, 0..n steps), Simulation, Animation/IK, PostAnimation (attachments, weapons on hands), Camera, UI, Render. Every system declares its phase and any dependency on other systems; the scheduler sorts by phase then dependency. Things that follow other things (cameras, held items, UI anchors) run after what they follow. Prefer a few manager-driven loops over thousands of per-object update callbacks. Add a debug overlay that prints the resolved order.
 
 
 **Symptoms:** camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; behavior differs between editor and build, or between runs; physics objects stutter against a smoothly moving camera; the profiler shows many small Update calls taking a large share of the frame
+
+**When not to use it:** Don't build a custom scheduler or add Script Execution Order entries across hundreds of scripts to cure one jitter bug. Most order bugs are one of three things: the camera updates before what it follows, physics results are read in the wrong phase, or frame-rate dependent motion is mixed into the fixed step. Fixing those is usually a few lines using the engine's own phases (Update/LateUpdate/FixedUpdate, Unreal tick groups and prerequisites, Godot process priority). Only move to manager-driven loops if per-object update calls show up in the profiler.
+
+**Check that it worked:** Log a frame number and timestamp from the player, held item and camera updates: in every frame the camera must run after the player and attachments. Measure the follow error, the distance between the position the camera used this frame and the target's final position this frame; it should be 0 (or under 1 mm). Record a held item's offset from the hand while strafing at full speed; it should stay constant. Repeat the test at 30 and 144 fps and check the camera-to-target offset varies by less than one pixel.
+
 
 **References**
 
@@ -2112,10 +3624,18 @@ Built 2026-12-16.
 
 *Entities are IDs, components are plain data, systems are loops*
 
+**Also called:** ECS, Unity DOTS, DOTS, Mass Entity, MassEntity, flecs, EnTT, Bevy ECS, archetypes, IComponentData, IJobEntity, entities and components
+
+
 **Spec:** Implement an archetype-style ECS: entities are 32-bit index + 32-bit generation IDs; each archetype owns a table with one tightly packed array per component type plus an entity array; a query caches the list of matching archetypes and iterates their arrays linearly. Structural changes (add/remove component, create/destroy) during iteration go into a command buffer that is played back at a sync point after the system finishes. Systems declare read/write access per component so a scheduler can run non-conflicting systems in parallel. Ship a debug view listing archetypes, entity counts and per-system time.
 
 
 **Symptoms:** frame time grows linearly with unit count and the profiler shows cache misses in Update calls; thousands of near-identical objects each with their own script and Update; hitches when many entities change type at once (adding/removing components); crashes or skipped entities when systems destroy things while iterating; stale handle bugs: a dead enemy's ID now controls a newly spawned one
+
+**When not to use it:** Don't convert to ECS to fix a slowdown until a profiler shows the cost is spread across many similar objects. With under a few thousand entities the usual cause is one expensive loop (an O(n²) search, a per-frame allocation) that a local fix removes. ECS also fights engines built around scene nodes (Godot nodes, Unity GameObjects with MonoBehaviours) unless you use the engine's own ECS. Offer it as a later step when entity counts reach tens of thousands, and keep the player, UI and bosses in the normal object model.
+
+**Check that it worked:** Before converting, capture the slow frame in the profiler (Unity Profiler, Unreal Insights, Godot profiler) and write down the top cost; after, run a stress test at 1k, 10k and 100k entities and print milliseconds per system per frame. Cost should grow about linearly and the per-entity time should be clearly lower than the old version. Run old and new for 600 ticks with the same seed and compare a hash of final positions to prove behaviour matches. Count structural changes per frame (should be near zero in steady state), and test stale handles: destroy an entity, spawn another into the same slot, and assert the old ID is rejected.
+
 
 **References**
 
@@ -2140,10 +3660,18 @@ Built 2026-12-16.
 
 *Lay out data the way the loop reads it*
 
+**Also called:** DOD, SoA, AoS, structure of arrays, array of structs, cache locality, cache misses, cache friendly code, Burst compiler, C# Job System, data locality, hot cold splitting
+
+
 **Spec:** When a system updates thousands of similar things per frame, store the fields it needs in contiguous arrays (or ECS components grouped by archetype), iterate linearly, keep hot and cold data apart, avoid per-element allocation and virtual dispatch, and use the engine's job system and burst/SIMD compilation for the loop. Profile cache misses and time per entity before and after; keep ordinary object code for one-off gameplay logic.
 
 
 **Symptoms:** frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops; thousands of MonoBehaviour/Actor ticks dominate the frame; hard to multithread because every object touches every other; adding a feature means deep inheritance changes
+
+**When not to use it:** Don't restructure code into arrays and jobs until a profile of a release build shows one loop over thousands of similar elements dominating the frame with cache misses or allocations. Code that runs once per frame, UI, menus and unique gameplay logic should stay readable object code. Below a few thousand items the cause is often an allocation or an O(n²) lookup, which a local fix removes. In engines built around nodes or MonoBehaviours, apply it only to the hot loop (MultiMesh, servers, Burst jobs).
+
+**Check that it worked:** Profile an optimised build (release, IL2CPP or equivalent), not the editor in debug. Record milliseconds for the system at 1k, 10k and 100k elements before and after; per-element time should fall and scale about linearly. Check that garbage allocated inside the loop is 0 bytes per frame, and look at cache-miss counters if your platform tool exposes them (for example VTune or perf). Run old and new versions for 600 ticks with the same seed and compare the results to make sure behaviour did not change.
+
 
 **References**
 
@@ -2164,6 +3692,132 @@ Built 2026-12-16.
 **VR:** VR has to render two views at 72–120 Hz (11 ms or less per frame), so moving simulation (crowds, debris, physics props) into tight data-oriented jobs often decides whether a scene holds frame rate on Quest. Keep per-hand and per-eye data in flat arrays too, because the same transforms run twice.
 
 
+## Tools & pipeline
+
+
+### Asset pipelines and baking
+
+*Do the slow work once, offline, and never rebuild what did not change*
+
+**Also called:** asset cooking, cook, asset import, texture compression, Derived Data Cache, DDC, Asset Database, AssetPostprocessor, block compression, BCn, ASTC, import settings
+
+
+**Spec:** Build a small asset pipeline: sources/ to build/. Each asset type has an importer with a version number. For every output compute key = hash(source bytes + import settings + importer version + hashes of its dependencies) and store the result in a cache folder under that key; if the key exists, skip the work. Keep a dependency graph so editing one texture rebuilds that texture and the atlas that packs it, not the whole world. Write outputs deterministically: sorted lists, no timestamps, fixed seeds. Add an --explain flag that prints why each asset rebuilt, and log wall time and rebuilt count at the end. Start with textures and one baked table, and add lightmap or navmesh bakes only when their cost shows up in the profiler.
+
+
+**Symptoms:** every small art change triggers a long rebuild; build time keeps growing as assets are added; the same commit builds to different files on two machines; lightmap or navmesh bakes take hours so nobody rebakes; a texture looks right in the editor but is huge or wrong in the build
+
+**When not to use it:** Do not build a custom pipeline for a small project whose engine already imports and caches assets: use the engine's importer, a texture-size budget and a .gitignore for generated files. Do not bake what is cheap at load or what changes during play, such as dynamic lights or generated levels. Do not add a shared content-addressed cache or distributed builds until a no-change rebuild is measurably slow, and check first whether the slow step is the one you were about to bake.
+
+**Check that it worked:** Run the build twice with no changes and assert that the second run rebuilds 0 assets and finishes in under about 5 seconds (log the rebuilt count and wall time). Touch one source texture and assert that only that texture and the atlases that include it rebuild. Build the same commit in two clean folders and compare the output hashes; they must be identical. Run --explain after a change and check that it names the changed input.
+
+
+**References**
+
+- ★ [Asset Systems and Scalability](https://guide.handmadehero.org/hmcon/2016/03/) — Chris Butcher (Bungie), with Casey Muratori, 2016. A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need.
+- [Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond](https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s) — Bungie, 2018. A dependency-graph pipeline used for local iteration by hundreds of creators and for shipping builds and patches. The GDC Vault page has the overview; the recording may need a Vault membership.
+- [Accelerating player builds with an incremental build pipeline](https://unity.com/blog/engine-platform/accelerating-player-builds-with-incremental-build-pipeline) — Jonas Echterhoff (Unity), 2022. How Unity turned a list of build steps into a graph of inputs and outputs so a second build with no changes is close to instant.
+- [Using Derived Data Cache in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine) — Epic Games, 2026. Epic's disposable, shareable cache of compiled shaders, compressed textures and other derived data, and how a team shares it over a network.
+- [Cooking Content and Creating Chunks in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/cooking-content-and-creating-chunks-in-unreal-engine) — Epic Games, 2026. What cooking does to a project and how Primary Asset rules split cooked content into .pak chunks for DLC and patches.
+- [Import process](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html) — Godot Engine contributors, 2026. A small, readable pipeline: source next to an .import file, outputs in a hidden folder, and automatic reimport when the source's checksum changes.
+- [Managing assets with the Asset Database](https://docs.unity3d.com/6000.0/Documentation/Manual/AssetDatabase.html) — Unity Technologies, 2026. How Unity keeps source assets and their imported counterparts in sync, and what a refresh does.
+- [meshoptimizer](https://github.com/zeux/meshoptimizer) — Arseny Kapoulkine, 2026. The library many pipelines use as a mesh step: indexing, vertex cache and overdraw ordering, quantization and simplification. The README gives the order the passes should run in.
+- [Understanding BCn Texture Compression Formats](https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/) — Nathan Reed, 2012. What BC1 to BC7 store and which one to pick for color, normals and masks, the most common texture step in a pipeline.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Section 1.7 Tools and the Asset Pipeline; Ch. 7 Resources and the File System*. The asset conditioning pipeline in a shipped engine, and how the runtime resource manager consumes what it produces.
+
+**Engines**
+
+- Unity: Sources live in Assets/ and the Asset Database imports them into the Library/ folder, which is a cache you can delete. The Texture Importer sets compression per platform (BCn formats on desktop, ASTC on mobile) and the model importer has mesh compression and optimization options. Bakes: Progressive Lightmapper, Adaptive Probe Volumes (URP/HDRP), and NavMesh Surface from the AI Navigation package. Unity Accelerator shares imports across a team, and Unity 6 builds players incrementally from a build graph. Commit the .meta files; changing an import setting reimports every asset that uses it.
+- Unreal: Cooking converts content to a platform's formats (Package Project, Project Launcher or the cook commandlet); iterative cooks (-iterate) reuse packages that did not change. The Derived Data Cache stores shader, texture and mesh data keyed by content, is disposable, and is shared through Zen Storage Server or Cloud DDC; cooked builds do not use it. Primary Asset rules and labels split content into chunks and .pak files. Bakes are under Build: lighting (Lightmass or GPU Lightmass), navigation and reflection captures. A fresh machine has a cold DDC and a slow first open, so seed it from a shared cache.
+- Godot: Files under res:// are imported automatically: an .import file next to the source (commit it) and results in res://.godot/imported/, redone when the source's MD5 changes. The Import dock sets compression, and VRAM compression for desktop (S3TC/BPTC) and mobile (ETC2/ASTC) is enabled in Project Settings under Rendering > Textures. Bakes: LightmapGI, VoxelGI, occluder baking and NavigationRegion3D.bake_navigation_mesh(). Load imported assets with ResourceLoader, not FileAccess, or the exported game breaks; add a .gdignore file to folders that should not be imported.
+
+**VR:** Standalone headsets need ASTC textures, smaller meshes and baked lighting, while PC VR can take BCn and more detail. Keep one set of sources and let the pipeline write per-platform outputs instead of keeping two art sets. Bake as much lighting as you can, because the 8 to 14 ms frame budget leaves little room for dynamic light.
+
+
+### Hot reload and live tuning
+
+*Change code, shaders, data and art while the game keeps running*
+
+**Also called:** Live Coding, hot reloading, domain reload, Enter Play Mode Settings, iteration time, live tuning, @tool scripts, tweak values at runtime, shader hot reload, edit and continue, script reload
+
+
+**Spec:** Add live reload in this order. 1) Data: watch the tuning files, re-parse and validate on change, apply the new values to live objects, and keep the old values and log an error if the file is broken. 2) Shaders and textures: rebuild the resource on change and swap it at a frame boundary. 3) Code: split into a small host that owns memory and a game module with update(state, input, dt) and render(state); when the module file changes, unload, load, and keep calling with the same state pointer. Add a hotkey that records input for a few seconds and loops it, so a change can be tested on the same moment again. Show 'reloaded <file> in N ms' on screen.
+
+
+**Symptoms:** i restart the game for every small tweak; each test needs a long build and a walk back to the same spot; tuning feels like guessing because every try takes a minute; entering play mode takes many seconds; a value changed in play mode is still changed (or lost) after stopping
+
+**When not to use it:** Do not start with code hot reload: a data-file watcher and shader reload give most of the gain in a day, and engines that offer code reload (Unreal Live Coding, Unity and Godot script reload) should be used before you build your own. Skip native-code reload when a full rebuild and relaunch takes under about 10 seconds, or when the slow part is reaching the situation, where an input recording or a saved test scene helps more. Never leave file watching or reload hooks in release builds.
+
+**Check that it worked:** Edit one value in a tuning file while the game runs and assert the running object uses it within 1 second with no restart (log 'reloaded tuning.json in N ms' and read the field). Feed a broken file and assert the old values stay active and an error is logged. For code reload, keep a counter in the game state, reload the module three times and assert the counter keeps counting and the state pointer is unchanged. Time the loop from saving a file to seeing the change on screen and record it: a few seconds for code, under one second for data.
+
+
+**References**
+
+- ★ [Loading Game Code Dynamically (Handmade Hero, Day 21)](https://guide.handmadehero.org/code/day021/) — Casey Muratori, 2014. The clearest walk-through of DLL reload: split platform and game code, get functions out of the library, and reload when its file changes. The guide lists each step with timestamps.
+- [Looped Live Code Editing (Handmade Hero, Day 23)](https://guide.handmadehero.org/code/day023/) — Casey Muratori, 2014. Adds the companion trick: press a key to record input and state, loop it, and edit the code while the same few seconds replay, so every change is tested on the same moment.
+- [Inventing on Principle](https://worrydream.com/#!/InventingOnPrinciple) — Bret Victor, 2012. The argument for why immediate feedback changes what you can make, with live-editing demos of a game level and of code. Watch the first twenty minutes.
+- [Using Live Coding to recompile Unreal Engine Applications at Runtime](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime) — Epic Games, 2026. How Unreal patches C++ while the editor or a packaged desktop build runs, and the limits: no consoles or mobile, and constructor defaults in .cpp files do not reach existing instances.
+- [Live++: hot-reload for C and C++](https://liveplusplus.tech/) — Molecular Matters, 2026. The tool behind Unreal's Live Coding, usable in any C or C++ game: it compiles changes in the background and patches the machine code of the running executable.
+- [Configuring how Unity enters Play mode](https://docs.unity3d.com/6000.0/Documentation/Manual/configurable-enter-play-mode.html) — Unity Technologies, 2026. The two things Unity does on entering Play mode (domain reload and scene reload), the setting that turns them off, and what you must reset by hand afterwards.
+- [Overview of debugging tools (Debug menu, Synchronize Script Changes)](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html) — Godot Engine contributors, 2026. Godot's Debug menu options for a running project, including reloading edited scripts in the running game.
+- [The Implementation of Rewind in Braid](https://gdcvault.com/play/1012210/Fallout-New-Vegas-Building-a) — Jonathan Blow, 2010. A related problem: restoring the exact game state at any earlier time. It shows what it takes for state to be small, separate and reproducible, which is also what makes reload and replay safe.
+
+**Engines**
+
+- Unity: Unity reloads the scripting domain when scripts recompile and when entering Play mode. Project Settings > Editor > Enter Play Mode Settings can turn off domain reload and scene reload for much faster entry, but static fields and static event subscribers then keep their values between runs and must be reset by hand (for example in a method marked [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]). Preferences > General > Script Changes While Playing chooses what happens when you edit code during play. Keep tuning values in serialized fields or ScriptableObjects so they survive a reload; changed assets and shaders are hot reloaded by an Asset Database refresh. Edits to a ScriptableObject in Play mode stay after you stop.
+- Unreal: Live Coding (Ctrl+Alt+F11) is on by default, patches C++ in the editor, in Play In Editor and in a packaged desktop build, and is not available on consoles or mobile. Change default values in the header, because values set in the .cpp constructor do not update existing instances. Enable Reinstancing stays on so changes to class layout reach live objects, and the older Hot Reload remains only as a fallback. For data, reimport Data Tables or edit cvars from the console while playing, and use recompileshaders changed to refresh shaders; Blueprints recompile without leaving Play In Editor.
+- Godot: In a project started from the editor, the Debug menu has Synchronize Script Changes (edited scripts are reloaded in the running game) and Synchronize Scene Changes. A @tool script runs in the editor itself. ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE) re-reads a changed resource file. For native code, a GDExtension can be marked reloadable in its .gdextension file (Godot 4.2 and later), so a rebuilt library loads without closing the editor. After a reload, check that state not stored in exported properties survived.
+
+**Technique family** (Ways to change a running game, from the cheapest and safest to the most powerful.)
+
+- **Data and shader reload** (2014): Watch the file, parse it again, validate it, apply the values or rebuild the resource and swap it at a frame boundary. Cost: A file watcher and a validator; about a day. Good: Works in any engine, safe because code is not touched. Watch out: Changes values, not behavior. [Refreshing the Asset Database](https://docs.unity3d.com/6000.0/Documentation/Manual/AssetDatabaseRefreshing.html)
+- **Script reload** (2014): The engine reloads edited scripts in the running game and keeps the objects. Cost: Built in; keep state in serialized or exported fields. Good: No extra tooling, logic changes without a restart. Watch out: Non-serialized state can reset or go stale; engine rules differ. [Overview of debugging tools](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html)
+- **Game code in a reloadable library** (2014): A host program owns memory and calls update and render in a game library; unload and load the library when its file changes. Cost: Plan the split at the start; state must be plain data. Good: A small, fully understood mechanism for native code. Watch out: Pointers into the old library break; layout changes need a restart. [Loading Game Code Dynamically](https://guide.handmadehero.org/code/day021/)
+- **Binary patching** (2020): Compile changes in the background and patch machine code in the running executable. Cost: A tool license or an engine that includes it. Good: Edit any C++ file without restructuring the game. Watch out: Some changes (layout, constructors) need special handling; desktop only. [Live++: hot-reload for C and C++](https://liveplusplus.tech/)
+- **Record and loop input** (2014): Record input for a few seconds and replay it in a loop while you edit, so every change is tested on the same moment. Cost: Needs state you can copy and a deterministic update. Good: Turns a hard-to-reach situation into a one-key test. Watch out: Breaks if the update is not deterministic. [Looped Live Code Editing](https://guide.handmadehero.org/code/day023/)
+
+**VR:** Putting a headset on for each test is the slowest loop there is. Keep a desktop simulator for most work, and when you do test in the headset (for example over a PC link), reload data, shaders and scripts while it stays on. Keep comfort and interaction values such as vignette strength, snap-turn angle and grab distance in files or a world-space panel you can change while wearing it.
+
+
+### Debug drawing and in-game tools
+
+*Make the invisible visible: draw hitboxes, rays, paths and numbers in the running game*
+
+**Also called:** debug draw, gizmos, Debug.DrawLine, DrawDebugLine, Gameplay Debugger, Visual Logger, in-game console, Dear ImGui, debug overlay, cheat console, OnDrawGizmos, Visible Collision Shapes
+
+
+**Spec:** Add a debug layer. (1) A DebugDraw API: line, ray, box, sphere, arrow and text3D, each with color and optional duration; commands go in a per-frame list, are drawn after the scene (depth test optional) and are then cleared. (2) One flag per system (physics, AI, navigation, network) toggled by cvar or menu; when off, calls return immediately. (3) For each system, draw what it actually reads: hitboxes, velocity, ground-check ray, nav path, current target. (4) A ring buffer of the last 2 to 5 seconds of a few values (position, speed) drawn as a trail and a small plot. (5) An overlay with a console for cvars and a few sliders. Compile it all out of shipping builds.
+
+
+**Symptoms:** i cannot tell why the attack did not hit; the enemy takes a strange route and nobody knows why; the jump feels wrong but i cannot see the arc; a ground check or raycast fails only sometimes; networked objects look right but hits do not register
+
+**When not to use it:** Do not build a tool before you have the question: one Debug.DrawLine or an on-screen number is enough for a single hidden value, and engines already ship collision, navigation and physics views, so turn those on first. Do not build an ImGui editor for data a text file could hold. Do not keep debug draws in shipping builds. Do not trust a view you have not checked against the game: if it is drawn from different data than the system reads, it lies.
+
+**Check that it worked:** Toggle each debug category in an automated test and compare two screenshots: the debug color (for example pure magenta) must appear only when the category is on, and the rest of the frame must be identical. Assert that the drawn hitbox bounds equal the bounds the physics query uses, as numbers and not by eye. Measure frame time with the category off and with the code compiled out; the difference must be within noise, under about 0.1 ms. Record a jump and log peak height and time to apex, then compare them with the design values.
+
+
+**References**
+
+- ★ [Dear ImGui](https://github.com/ocornut/imgui) — Omar Cornut, 2026. The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs.
+- [Immediate-Mode Graphical User Interfaces](https://caseymuratori.com/blog_0001) — Casey Muratori, 2005. The original explanation of the immediate-mode idea: no widget objects to create and keep in sync, just a call per frame. The same idea drives debug draw.
+- [In-Game Debugging and Visualization Tools](https://gdcvault.com/play/1016125/contactUs) — David "Rez" Graham (Electronic Arts), 2012. Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership.
+- [Out of Sight, Out of Mind: Improving Visualization of AI Info](https://gdcvault.com/play/1020590/Out-of-Sight-Out-of) — Bill Merrill (Turtle Rock) and Mika Vehkala (Guerrilla Games), 2014. AI debugging moves from 'what' to 'why' and 'why not'. Two studios show how to put the reasons on screen instead of in logs.
+- [Physics for Game Programmers: Debugging Physics](https://gdcvault.com/play/1020064/Physics-for-Game-Programmers-Debugging) — Sergiy Migdalskiy (Valve), 2014. Building a physics debugger: what to draw (contacts, normals, bounds) and how to record and step simulation to find a bad frame.
+- [Visual Logger in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/visual-logger-in-unreal-engine) — Epic Games, 2026. Record visual state with UE_VLOG during play and scrub through it afterwards, a good model for bugs that happen once.
+- [Using the Gameplay Debugger in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-gameplay-debugger-in-unreal-engine) — Epic Games, 2026. A category-based runtime overlay for AI, Behavior Tree, EQS, perception and navmesh data that also works on networked clients.
+- [Debug.DrawLine](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Debug.DrawLine.html) — Unity Technologies, 2026. The simplest debug draw: a line in world space with color, duration and depth test, shown in the Scene view and in the Game view when gizmo drawing is on.
+- [Overview of debugging tools](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html) — Godot Engine contributors, 2026. Godot's Debug menu toggles for a running project: visible collision shapes, paths, navigation and avoidance.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) — Jason Gregory (Naughty Dog), 2018 — *Ch. 10 Tools for Debugging and Development*. Logging, debug drawing, in-game menus and consoles, debug cameras and cheats, written from experience shipping games.
+
+**Engines**
+
+- Unity: Debug.DrawLine and Debug.DrawRay take a color, a duration and a depth-test flag and appear in the Scene view, and in the Game view when gizmo drawing is on. OnDrawGizmos and OnDrawGizmosSelected draw per component, and Handles draw editor tools; all of these are editor-time tools. Window > Analysis > Physics Debugger shows colliders and contacts, and the Rendering Debugger (URP/HDRP) has views for overdraw, lighting and more. For drawing and UI inside a build, use a community package or Dear ImGui through a binding.
+- Unreal: DrawDebugLine, DrawDebugSphere, DrawDebugString and the other functions in DrawDebugHelpers.h take a persistent flag and a lifetime, and they are compiled out when ENABLE_DRAW_DEBUG is 0 (Shipping). The Gameplay Debugger (apostrophe key, EnableGDT cheat) overlays AI, Behavior Tree, EQS, perception and NavMesh data, and the Visual Logger (UE_VLOG, Windows > Developer Tools > Visual Logger) records visual data to scrub later. Console commands such as show collision and the stat commands cover the rest, and cvars let you toggle your own categories.
+- Godot: When you run from the editor, the Debug menu has Visible Collision Shapes, Visible Paths, Visible Navigation and Visible Avoidance. For your own drawing in 2D use _draw() with draw_line and draw_circle plus queue_redraw(); in 3D use an ImmediateMesh in a MeshInstance3D, a Label3D for text, or a community add-on such as DebugDraw3D. Performance.add_custom_monitor adds your own plots to the Monitors tab, and OS.is_debug_build() guards debug-only code. The Debug menu options exist only when launched from the editor.
+
+**VR:** Screen-space overlays do not work in a headset. Draw debug shapes in world space with depth, and put numbers and graphs on world-locked or wrist-attached panels at a readable size, about one to two meters away. Keep the draws cheap, because extra lines in both eyes cost fill rate and can hide the frame-rate problem you are looking for; show the frame-time graph on the same panel.
+
+
 ## 3D graphics
 
 
@@ -2171,10 +3825,18 @@ Built 2026-12-16.
 
 *The direction a surface points*
 
+**Also called:** surface normal, normal vector, face normal, slope limit, floor angle, ground check, reflect vector, ImpactNormal, get_floor_normal, walkable slope, wall or floor, flipped normals
+
+
 **Spec:** Read the normal from every ground and collision query. Treat a surface as walkable when the dot product of the normal and the up axis is at least the cosine of the steepest allowed slope, 0.71 for 45 degrees. Reflect velocity around the normal for bounces, and remove the part of the velocity that points into it for wall slides.
 
 
 **Symptoms:** bounces go the wrong way; character can walk up walls or slides off gentle slopes; lighting looks faceted or inverted
+
+**When not to use it:** Don't write normal-recalculation or shader code before checking the import settings: most normal problems are fixed in the mesh or the import (recalculate or smooth by angle, flip faces, apply scale). Don't hand-roll slope checks with a dot product when the character controller already exposes a floor angle and floor normal (Godot `floor_max_angle`, Unreal walkable floor angle, Unity `slopeLimit`); set that and test it. On stairs and noisy mesh colliders a single ray's normal flickers, so use a capsule or sphere cast, or several rays, before trusting it.
+
+**Check that it worked:** Look at the normals directly: output `n * 0.5 + 0.5` as a colour from a debug material, or use the engine's view (Unreal Buffer Visualization > World Normal, Godot Debug Draw > Normal Buffer). Faces that point inward show up as the wrong colour or as dark, unlit patches. Write a unit test for the slope check at 44° and 46° with a 45° limit, one that must be walkable and one that must not. Assert that normals have length 1 ± 0.0001 after transforming a non-uniformly scaled mesh, and that a mirrored (negative-scale) mesh still lights correctly with backface culling on.
+
 
 **References**
 
@@ -2197,10 +3859,18 @@ Built 2026-12-16.
 
 *A small program that colors one pixel at a time*
 
+**Also called:** pixel shader, Shader Graph, ShaderLab, HLSL, GLSL, spatial shader, canvas_item, Material Editor, per-pixel shader, Custom node, uniform, Godot shading language
+
+
 **Spec:** Write the effect as a function of the UV coordinate and a time value. Pass speed, scale and colors in as uniforms so an artist can change them without a recompile. Keep UVs in 0 to 1, animate by offsetting them, and use smoothstep where a hard edge would show jagged pixels.
 
 
 **Symptoms:** effect needs per-pixel animation (dissolve, scrolling, tint); GPU time dominated by pixel cost; effect looks different at other resolutions
+
+**When not to use it:** Don't write a custom fragment shader when a material setting, a texture, a sprite animation or vertex colours give the same look. If the value changes slowly across the surface, compute it in the vertex shader instead. Be careful on mobile, WebGL and VR, where fragment cost grows with resolution and overdraw: a full-screen effect that reads several textures may not fit the budget. If the engine already has a node graph or built-in feature for the effect (Shader Graph, Unreal material nodes, Godot's visual shader or a built-in outline option), start there before hand-written HLSL or GLSL.
+
+**Check that it worked:** Render the effect at fixed time values (for example 0 and 1.25) and compare against saved reference screenshots: the same time must give the same pixels. Measure cost with the engine's GPU tools (Unity Frame Debugger and GPU profiler, or RenderDoc; Unreal `stat gpu` and the Shader Complexity view; Godot's Visual Profiler and the Overdraw debug draw) at the lowest target resolution with the effect covering the whole screen, and compare frame time with the shader on and off. Check the time wrap: let the game run past the wrap point and confirm there is no visible jump in the animation.
+
 
 **References**
 
@@ -2223,10 +3893,18 @@ Built 2026-12-16.
 
 *Rotation without the strange detours*
 
+**Also called:** slerp, gimbal lock, Euler angles, rotation interpolation, FQuat, FRotator, LookRotation, eulerAngles, rotation representation, axis-angle, nlerp, shortest rotation path
+
+
 **Spec:** Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.
 
 
 **Symptoms:** rotation flips or spins the long way when interpolating; gimbal lock at ±90° pitch; accumulated rotations drift and skew
+
+**When not to use it:** Don't convert a project to quaternions just because they are the textbook answer. A top-down or side-scrolling character, a door or a turret that turns around one axis is simpler and easier to tune as a single angle. A first-person camera should keep yaw and pitch as two clamped numbers and build the rotation from them each frame. Unity, Unreal and Godot already store orientation as quaternions, so only code that reads and rewrites Euler angles every frame needs to change. Don't write your own quaternion class.
+
+**Check that it worked:** After 10,000 small incremental updates, assert the quaternion length is 1 within 1e-5. Slerp between poses 170° and 190° apart, and between q and -q (the same orientation), sampling 10 steps: the total angle travelled must be 180° or less, and the angle between consecutive samples must stay within 1% of equal. Run a gimbal test with pitch at exactly 90° while yaw sweeps; the orientation must change smoothly with no flip or jump in the forward vector. Check multiplication order with a known case, such as yaw 90° then pitch 90°, and compare the resulting forward vector to the expected one.
+
 
 **References**
 
@@ -2250,10 +3928,18 @@ Built 2026-12-16.
 
 *A flat picture that always turns to face you*
 
+**Also called:** billboard, billboard sprites, camera-facing, face camera, look at camera, Y-axis billboard, axial billboard, Sprite3D, Label3D, MaterialBillboardComponent, health bar above head, cylindrical billboard
+
+
 **Spec:** For labels, copy the camera's world rotation to the quad after the camera has moved this frame. For trees and character sprites, take the direction to the camera, remove its vertical part and turn around the up axis only. In VR, turn toward the head position and ignore head roll.
 
 
 **Symptoms:** health bars or name tags unreadable from some angles; trees made of quads look flat or turn edge-on; sprites roll strangely
+
+**When not to use it:** Don't billboard anything the player can walk around, look straight down on or inspect up close: props, characters in a 3D game, thick foliage. A real mesh, or a sprite with several viewing angles, reads better. Don't build a billboard system for a handful of labels, because the engine already has one (Godot `billboard_mode`, Unity particle render mode, Unreal's widget component in screen space). For hundreds of health bars, use one batched or instanced draw or a screen-space UI layer instead of a script on every label.
+
+**Check that it worked:** Orbit the camera 360° around a label and look straight down on it, taking a screenshot every 45°: the text must never mirror, and an upright (axial) billboard must stay vertical when the camera looks down. Each frame, after the camera update, log the angle between the billboard's forward and the camera's forward; it should be under 0.01°, and a value that grows with camera speed means the billboard runs one frame late. In VR, roll your head 30° and confirm name tags stay level. Stress test with 500 labels and compare frame time with and without them.
+
 
 **References**
 
@@ -2275,10 +3961,18 @@ Built 2026-12-16.
 
 *Flicker where two surfaces share the same depth*
 
+**Also called:** depth fighting, z fighting, flickering surfaces, coplanar, reversed-Z, depth precision, near plane, decal flicker, logarithmic depth, depth buffer precision, polygon offset, Z-buffer fighting
+
+
 **Spec:** Push the camera's near plane out until something close to the player gets clipped, then come back a little. Do this before shortening the far plane, which matters far less. Delete hidden duplicate faces. For decals, use the renderer's depth bias, or lift them a few millimeters along the surface normal. For very large worlds, use a reversed floating-point depth buffer.
 
 
 **Symptoms:** two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera
+
+**When not to use it:** Don't reach for reversed-Z, logarithmic depth or a custom depth buffer before you know the flicker only starts far from the camera and the near plane is already as far out as gameplay allows. Pushing the near plane out is the cheap fix, and it is usually enough. Unity URP/HDRP, Unreal 5 and Godot 4.3+ already use reversed-Z, so flicker that shows up at short range in those engines means two coplanar surfaces, not a precision problem: delete or merge the duplicate faces. Don't bias or offset a decal to hide flicker between two meshes you could simply remove one of.
+
+**Check that it worked:** Put the camera at 1, 50, 200 and 500 m from the suspect surfaces, take a screenshot at each, and note the distance where the flicker starts. For a standard 24-bit buffer the smallest resolvable gap is about distance² / (near × 16,777,216), so log near, far and your farthest play distance and check the gap you need is larger than that. After the fix, hold the camera still, capture two consecutive frames at each distance and diff them: any changed pixels in the overlap area mean it still fights. Also check that the raised near plane does not clip the player's weapon, hands or a wall they stand against.
+
 
 **References**
 
@@ -2302,10 +3996,18 @@ Built 2026-12-16.
 
 *Smooth edges without blurring everything*
 
+**Also called:** AA, MSAA, FXAA, SMAA, TAA, SSAA, jaggies, aliasing, jagged edges, supersampling, DLAA, shimmering edges
+
+
 **Spec:** In VR use 4× MSAA (forward rendering) and keep thin geometry and specular highlights under control; on flat screens with deferred rendering use TAA or the engine's temporal upscaler with a sharpening pass and motion vectors on everything that moves; never stack several AA methods; check thin geometry (fences, wires, foliage) in motion, not in screenshots.
 
 
 **Symptoms:** jagged, crawling edges when the camera moves; thin wires and fences flicker; image is blurry or ghosts behind moving objects; foliage shimmers
+
+**When not to use it:** Do not stack AA methods (for example TAA plus FXAA plus an upscaler). Do not use MSAA on a deferred renderer expecting it to fix shader, specular or alpha-tested foliage aliasing; it does not. Do not use TAA where motion vectors are missing for animated objects, or in pixel-art and 2D games with integer scaling, which need no AA. Do not apply post-process AA to text and UI. If textures shimmer, check mipmaps and anisotropic filtering before changing AA; if highlights shimmer, filter the normal and roughness maps.
+
+**Check that it worked:** Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wires, foliage) and compute the mean frame-to-frame difference on edge pixels for each method; lower means less crawl. Ghosting test: move a high-contrast object across a dark background and measure the trail behind it, which should be only a few pixels. Zoom into UI text in a screenshot to confirm it is sharp. Print the active AA settings and assert exactly one method is on (in VR, 4x MSAA). Log the GPU ms of the AA pass.
+
 
 **References**
 
@@ -2341,10 +4043,18 @@ Built 2026-12-16.
 
 *A depth picture from the light*
 
+**Also called:** shadow acne, peter panning, cascaded shadow maps, CSM, PCF, PCSS, VSM, virtual shadow maps, shadow bias, soft shadows, ray-traced shadows, shadow cascades
+
+
 **Spec:** Use cascaded shadow maps for the sun (3–4 cascades fitted to the view, stabilised against camera rotation), a small constant depth bias plus slope-scaled bias and a normal offset of ~1 texel, PCF or a similar soft filter, and tune bias against the worst case: grazing light on flat ground and thin objects touching the floor.
 
 
 **Symptoms:** stripes or moiré on lit surfaces (shadow acne); shadows float away from objects (peter-panning); blocky, jagged shadow edges; shadow edges shimmer when the camera turns
+
+**When not to use it:** Do not make every light cast shadows: each shadow-casting light renders the scene again. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.
+
+**Check that it worked:** Build a test scene: low sun (5 to 10 degrees) on flat ground, a thin box lying on the floor and a character standing on it. Screenshot it and check there are no stripes (acne) and that shadows touch their casters (no visible gap at contact). Turn the camera slowly through 360 degrees and compare frames: shadow edges must not crawl or shimmer when the camera only rotates. Use the cascade colour or split debug view to check the splits. Log the shadow-pass GPU ms and the shadow-casting light count per frame, and assert them against your budget.
+
 
 **References**
 
@@ -2366,13 +4076,17 @@ Built 2026-12-16.
 - Unreal: Virtual Shadow Maps (default with Nanite) or cascaded shadow maps; Shadow Bias / Shadow Slope Bias per light. For VSM cost, find invalidations with the Shadow Casters view mode and cut moving casters and WPO (World Position Offset Disable Distance).
 - Godot: DirectionalLight3D: shadow_bias, shadow_normal_bias, directional_shadow_mode (PSSM 2/4 splits).
 
-**Technique family** (All of these start from Williams' depth map; the variants fight the same two problems, aliasing and hard edges.)
+**Technique family** (Most variants start from Williams' depth map and fight its two problems, aliasing and hard edges; capsule, distance-field, contact and cloud shadows add cheaper occlusion where a depth map is too coarse or too costly.)
 
 - **Basic shadow map** (1978): Render depth from the light, then compare each pixel's distance to the light against it. Cost: one extra depth pass per light. Good: simple, works with any geometry. Watch out: jagged edges, acne and peter-panning without bias tuning. [Casting Curved Shadows on Curved Surfaces](https://doi.org/10.1145/965139.807402)
 - **PCF** (1987): Do the depth comparison at several nearby texels and average the results, not the depths. Cost: low per extra tap. Good: soft-looking, anti-aliased edges. Watch out: uniform softness: contact points are as blurry as far edges. [Rendering antialiased shadows with depth maps](https://doi.org/10.1145/37402.37435)
 - **Cascaded shadow maps** (2006 →): Split the view frustum by distance and give each slice its own shadow map, so texel density follows the camera. Cost: one depth pass per cascade. Good: sharp shadows near the camera over large outdoor views. Watch out: visible seams between cascades; shimmering unless snapped to texels. [Cascaded Shadow Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps)
 - **Variance shadow maps** (2006): Store depth and depth², and use Chebyshev's inequality to estimate how much of a filtered region is lit, so the map itself can be blurred and mip-mapped. Cost: low to filter. Good: cheap wide blurs, hardware filtering. Watch out: light bleeding where shadows overlap. [Variance shadow maps](https://doi.org/10.1145/1111411.1111440)
 - **PCSS (contact-hardening)** (2005, NVIDIA): Search the shadow map for blockers to estimate the penumbra width, then run PCF with that width. Cost: medium. Good: hard at contact, soft far away, like real area lights. Watch out: the blocker search is costly and noisy at large sizes. [Percentage-closer soft shadows](https://doi.org/10.1145/1187112.1187153)
+- **Capsule shadows** (2010s →, Unreal Engine 4): Stand in for a character with a few capsules taken from its physics asset, and shade soft occlusion from those capsules per pixel. No shadow map is rendered. Cost: low; grows with the number of capsules and the pixels they cover. Good: very soft shadows that ground characters in indirectly lit areas, where shadow maps give nothing. Watch out: only spheres and capsules, so no crisp shape; Unreal skips it for lights that use Virtual Shadow Maps. [Capsule Shadows Overview in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/capsule-shadows-overview-in-unreal-engine)
+- **Distance-field shadows** (2015, Unreal Engine 4): March from each pixel toward the light through per-mesh signed distance fields. The closest distance the ray passes to an occluder also gives a cone estimate, so area-light penumbras cost nothing extra. Cost: medium; grows with the number of fields along each ray. Good: soft area shadows far from the camera, with no cascades and no shadow-map resolution to tune. Watch out: only meshes with a distance field; small details are lost at the field's resolution; fields take memory. [Dynamic Occlusion with Signed Distance Fields](https://advances.realtimerendering.com/s2015/DynamicOcclusionWithSignedDistanceFields.pdf)
+- **Cloud shadows** (2010s →): Darken the sun with the shadow of the clouds. Either project a scrolling cloud-density texture along the light direction, or sample a shadow map made from the cloud layer itself (Unreal's volumetric clouds use a ray-marched shadow or a cascaded Beer shadow map). Cost: very low for a scrolling texture; low to medium for a cloud shadow map. Good: large moving shadows that make the sky and weather readable from the ground. Watch out: a projected texture does not match the sky unless you drive both from the same data; sun only, and ignores scene geometry. [Volumetric Cloud Component in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine)
+- **Contact shadows** (2019, Days Gone (sunlight)): For each pixel, march a short ray toward the light through the depth buffer. If the ray passes behind something visible, the pixel is shadowed. Add it on top of shadow maps. Cost: low to medium; one short ray march per pixel and light. Good: fine detail and tight contact points that no shadow-map resolution can hold. Watch out: only sees what is on screen, so hidden or off-screen casters leave no shadow; thin objects leak; short range. [Inside Bend: Screen Space Shadows](https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/)
 - **Virtual shadow maps** (2021, Unreal Engine 5): One huge virtual shadow map (16k × 16k per light) split into pages that are only rendered where the screen needs them, and cached between frames. Cost: medium, scales with what changes. Good: consistent high resolution, pairs with dense Nanite geometry. Watch out: invalidations from moving lights or geometry are expensive. [Virtual Shadow Maps](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine)
 - **Ray-traced shadows** (2018 →): Cast a ray from each pixel toward the light (several, for area lights) and denoise. Cost: high. Good: exact contact hardening, no bias or resolution problems. Watch out: needs RT hardware and a denoiser. [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2)
 
@@ -2383,10 +4097,18 @@ Built 2026-12-16.
 
 *Split the level by its own walls once, and every view gets a free draw order*
 
+**Also called:** BSP, binary space partitioning, BSP tree, Doom renderer, Quake BSP, painter's algorithm, front-to-back order, convex leaves, CSG brushes, geometry brushes, visibility sorting without depth buffer
+
+
 **Spec:** Build a 2D BSP tree from a set of wall segments offline: pick a splitter (score = splits*8 + |front-back|), split any segment that straddles it, recurse until each leaf is convex. Store per node the plane and a bounding box per child. At runtime, traverse from the camera: visit the near child first, test the far child's box against the view frustum and a 1D 'covered columns' array, and stop once every screen column is covered. Use the same tree for point-in-leaf queries and segment-vs-world collision. Keep moving objects in a separate BVH or grid. Show a debug view of leaf ids and traversal order.
 
 
 **Symptoms:** level compile takes minutes and the polygon count doubles after building; thin cracks or 'hall of mirrors' smearing where walls meet; moving doors or platforms need special-case code to draw and collide; the camera sees through walls at certain angles (leaks); editing one wall forces a full rebuild of the level
+
+**When not to use it:** Don't write a BSP for a game on a modern engine. Unity, Unreal and Godot already cull and collide with BVHs and occlusion systems, and moving objects cannot live in a BSP. Consider it only for a software renderer, a retro-style engine, a CSG level tool, or as a step toward a PVS. It doesn't suit open worlds, dense meshes or procedural, destructible geometry. If you only need to know which room a point is in, a grid or a list of convex rooms is simpler.
+
+**Check that it worked:** Build the tree on a test level and print node count, leaf count, depth and the segment count before and after splitting. A ratio above about 1.5 to 2 means the splitter choice is poor. Assert every leaf is convex, and that point-in-leaf results match a brute-force test for 10,000 random points. From 100 random camera positions, compare the tree's front-to-back order with a sort by distance on non-overlapping walls. Look at the debug view of leaf IDs and traversal order for cracks along split lines.
+
 
 **References**
 
@@ -2413,10 +4135,18 @@ Built 2026-12-16.
 
 *Pack many small pictures into one*
 
+**Also called:** sprite atlas, texture packing, texture packer, AtlasTexture, batching sprites, atlas bleeding, Texture2DArray, texture arrays, texture switching, packed textures, TexturePacker
+
+
 **Spec:** Pack sprites that appear together into one texture of up to 2048 or 4096 pixels. Save each sprite's rectangle and its original size. Repeat the edge pixels of each sprite outward by 2 pixels or more, and by more if you use mipmaps. Draw everything that shares the atlas, the shader and the blend mode in one batch.
 
 
 **Symptoms:** hundreds of draw calls for sprites or UI; batches break between sprites; edges bleed neighboring sprites
+
+**When not to use it:** Do not build an atlas until the capture shows texture switches or batches are the cost; with a few dozen sprites, or where the engine already batches by texture (Godot 2D, Unity SRP Batcher), it adds a build step for nothing. Do not pack the whole game into one atlas: group by when things are on screen (one per biome or screen), or one icon keeps everything in memory. Do not atlas 3D tiling textures, which cannot repeat inside an atlas; use a texture array. Remember that a different shader or blend mode between two sprites still breaks the batch.
+
+**Check that it worked:** Count batches at one fixed scene before and after (Unity Frame Debugger events or Stats > Batches, Godot Monitors > Draw Calls) and assert the drop you expect, for example three texture files becoming one batch. Take screenshots at 1x, 0.5x and a fractional scale and check there is no line from a neighbouring sprite on any edge. Print the atlas size (assert 2048 or 4096 at most) and the share of used pixels. Leave the screen and assert texture memory returns to the earlier level. Check each saved rectangle against the original sprite size.
+
 
 **References**
 
@@ -2437,10 +4167,18 @@ Built 2026-12-16.
 
 *How a picture looks when it changes size*
 
+**Also called:** texture_filter, point sampling, blurry pixel art, bilinear filtering, trilinear filtering, anisotropic filtering, AF, nearest vs linear, sampler state, pixelated textures, Filter Mode Point, nearest neighbor
+
+
 **Spec:** Choose the filter per texture. For pixel art use nearest, no mipmaps, no compression, and scale by whole numbers. For painted or photographed textures use linear with mipmaps. When pixel art must scale by a fraction, draw it at the whole number below with nearest, then stretch the result with linear.
 
 
 **Symptoms:** pixel art looks blurry; textures look blocky up close; floors smear at grazing angles
+
+**When not to use it:** Do not change filter settings on textures that already look right. Check them where they are wrong: pixel art often arrives with the default linear filter and goes blurry, so set point (nearest) with no mipmaps and no compression. Do not use nearest for painted or photographic 3D textures; distant shimmer there is a mipmap and anisotropic filtering job, not a filter-mode job. Do not blame the filter for pixel art that shimmers while moving; snap the position to the art grid. For a fractional scale, draw at the whole number below with nearest, then stretch.
+
+**Check that it worked:** Print the filter mode, mipmap and compression setting of each pixel-art texture and assert point, off, none. Screenshot the sprite at 5x and at 5.5x and assert at 5x each source pixel is a block of equal size and the set of colors in the screenshot is a subset of the source palette (no blended colors). Move the sprite in 0.1 px steps for 2 s and assert no new colors appear.
+
 
 **References**
 
@@ -2463,10 +4201,18 @@ Built 2026-12-16.
 
 *Smaller copies for distant surfaces*
 
+**Also called:** mip maps, mip mapping, mip levels, mip bias, texture streaming, shimmering textures, sparkling distant textures, texture aliasing, Mipmap Streaming, mip chain, texture memory, mipmapping
+
+
 **Spec:** Generate mipmaps for every texture on a 3D surface. Blend between levels with trilinear filtering. Turn on anisotropic filtering, 4x or 8x, for floors, roads and walls seen at an angle. Average color textures in linear light, and renormalize the normal maps at each level.
 
 
 **Symptoms:** distant textures sparkle or shimmer; moire patterns on fences or tiles; UI looks blurry (mips on by mistake)
+
+**When not to use it:** Do not turn on mipmaps for UI, pixel art, lookup or data textures, or a 2D game with a fixed camera where textures are always seen at 1:1: they cost about a third more memory for nothing. If a road looks blurry at a low angle, turn on anisotropic filtering first rather than removing mipmaps or using a negative bias. Shimmer on geometry edges or specular highlights is aliasing, not a mipmap problem. For cutout leaves and fences, preserve coverage or they thin out with distance.
+
+**Check that it worked:** Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, count opaque pixels at 1 m and at 100 m and assert coverage is within about 10%.
+
 
 **References**
 
@@ -2492,10 +4238,18 @@ Built 2026-12-16.
 
 *Do the light math on light, not on pixel values*
 
+**Also called:** sRGB, linear color space, gamma correction, linear workflow, gamma 2.2, color space, washed out lighting, dark midtones, sRGB texture, gamma space, blending too dark
+
+
 **Spec:** Use the engine's linear color space; mark albedo, emissive and UI color textures as sRGB and every data texture (normal, roughness, metallic, AO, masks, flow) as linear; light, blend and filter in linear; output through tonemapping and the sRGB transfer once at the end; and pick colors in the color picker's sRGB but feed them to shaders as linear.
 
 
 **Symptoms:** colors look washed out or too dark; lighting looks harsh with dark midtones and blown highlights; overlapping lights make a bright ring; normal maps look wrong (imported as sRGB); colors look different from the mockup
+
+**When not to use it:** Do not switch a 2D-only or unlit project to a linear workflow just because 3D projects do it: a game that never lights anything and only draws sprites can stay in gamma space. Some old targets cannot do linear (very old mobile OpenGL ES or WebGL 1); there, stay in gamma and compensate. Do not change the color space mid-project without retuning, because every color changes. If the image looks too dark or too bright, check texture sRGB flags and double conversions before touching lights.
+
+**Check that it worked:** Blend test: draw a 50% white over black with a linear pipeline and assert the output pixel is about 188 in sRGB (128 would mean gamma-space blending). Round trip test: draw a mid-gray unlit texture and assert the output pixel equals the source within 1; a different value means a double conversion. Script a list of all textures and assert that those named normal, ORM, mask, roughness or metallic have sRGB off and all color textures have it on. Compare two overlapping lights in a screenshot: the overlap should be brighter but not blown out.
+
 
 **References**
 
@@ -2521,10 +4275,18 @@ Built 2026-12-16.
 
 *Describe the material, and let light do the rest*
 
+**Also called:** PBR, physically based rendering, metallic roughness, metallic smoothness, ORM texture, roughness map, metallic map, albedo, base color map, mask map, specular glossiness, metalness workflow
+
+
 **Spec:** Make a base color map with no shadows or highlights, a roughness map, a metalness map with hardly any values between 0 and 1, and a normal map. Mark the base color as sRGB and the rest as linear data. Store the grayscale maps together, one per color channel. Always give the scene something to reflect, from an environment map or a probe.
 
 
 **Symptoms:** metal looks like plastic; materials look different under each light; baked shadows in textures
+
+**When not to use it:** Do not build a full set of maps for flat, cartoon, pixel or unlit styles, or for small and distant props where one roughness value and a base color are enough. On mobile and web, pack grayscale maps into channels to save memory. Do not paint partial metalness except at transitions. If a metal looks black, the scene has nothing to reflect (add a probe or environment map); changing the maps will not fix it.
+
+**Check that it worked:** Assert import flags: base color sRGB on, roughness, metalness and AO sRGB off. Check the metalness histogram: over 95% of pixels at 0.05 or below, or 0.95 or above. Check base color has no pixel below about 30 or above about 240 in sRGB. Render the material on a sphere under three lights (noon, indoor, night probe) and take screenshots; none should look broken. Invert the roughness map once and confirm shiny and dull swap, to prove which convention the engine uses.
+
 
 **References**
 
@@ -2547,10 +4309,18 @@ Built 2026-12-16.
 
 *Painted light that makes a flat wall look rough*
 
+**Also called:** normal mapping, bump mapping, tangent space, DirectX vs OpenGL normal, green channel flip, Flip Green Channel, bump map, fake surface detail, tangent space normal, normal map compression, lighting detail on flat surfaces
+
+
 **Spec:** Use a tangent-space normal map for detail smaller than a few centimeters. Import it as data, not as an sRGB color. Convert each pixel from 0 to 1 into -1 to 1, normalize it, and rotate it by the surface's tangent, bitangent and normal. Check which way green points, since OpenGL and DirectX disagree.
 
 
 **Symptoms:** bumps look inverted; seams visible on mirrored UVs; lighting looks wrong after baking
+
+**When not to use it:** Do not use a normal map for detail that shows in the silhouette against the sky, or for surfaces the player sees very close at a low angle; use real geometry there. Skip it on flat, unlit or pixel-art styles, on 2D sprites without dynamic lights, and on tiny or distant props where the detail is below a pixel. If the lighting looks wrong after adding one, check the import (linear, normal map type) and the green channel direction before repainting the map.
+
+**Check that it worked:** Print the import settings and assert texture type Normal map, sRGB off. Render with a flat normal map (128, 128, 255) and compare to no map; the images should match. Move a light in a circle, take four screenshots, and check that bumps are lit on the side facing the lamp; dents where bumps should be mean the green channel is flipped. Check the seams of the model with the real UVs for hard edges. Compare texture memory against your budget.
+
 
 **References**
 
@@ -2575,10 +4345,18 @@ Built 2026-12-16.
 
 *One gray image, a whole landscape*
 
+**Also called:** heightmap, terrain heightmap, displacement mapping, parallax occlusion mapping, POM, parallax mapping, tessellation, Landscape, Terrain3D, relief mapping, height field, BumpOffset
+
+
 **Spec:** Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.
 
 
 **Symptoms:** terrain looks like stair steps or terraces up close; lighting on terrain is flat or faceted along the triangle grid; bricks and cobbles look painted on at grazing angles; parallax surfaces swim or flatten when seen edge-on; terrain uses too much memory or too many triangles in the distance
+
+**When not to use it:** Don't use parallax or POM on surfaces seen head-on or from far away, or when shader cost is tight (mobile, VR): a normal map looks the same and costs far less. Don't use a height-field terrain for caves, overhangs or tunnels; model those as separate meshes or use voxels. Never use an 8-bit height map for terrain. For a small, hand-built level an authored mesh may be simpler than a height field, and tessellation or displacement should wait until you know the engine version's support is stable on your target platforms.
+
+**Check that it worked:** Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders.
+
 
 **References**
 
@@ -2612,10 +4390,18 @@ Built 2026-12-16.
 
 *Store how far each pixel is from the edge, and the edge stays sharp at any size*
 
+**Also called:** SDF, distance field, SDF fonts, TextMesh Pro SDF, MSDF, multichannel signed distance field, Valve SDF text, distance field text, mesh distance fields, Generate Mesh Distance Fields, distance field shadows
+
+
 **Spec:** Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = range * (screen size of one atlas texel), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.
 
 
 **Symptoms:** text looks blurry or blocky when the camera gets close; rounded corners on letters and icons that should be sharp; outlines that are cut off or uneven; shimmering text edges on world-space UI as it moves; neighboring glyphs leak into each other as faint lines
+
+**When not to use it:** Don't use SDFs for photographic or highly detailed images, for features thinner than one texel of the field, or when fixed-size HUD text at a single resolution works as a plain bitmap font. Don't generate your own when TextMesh Pro, Godot's MSDF font import or UI Toolkit already do it. A single-channel SDF rounds sharp corners, so use MSDF for square icons and angular type. Skip mesh distance fields if you don't need the soft shadows or AO they feed: they cost memory and build time.
+
+**Check that it worked:** Render the same glyph or icon at 8 px, 32 px and 512 px on screen, rotated, and in perspective, and compare each with a vector reference render: edges should stay crisp and, for MSDF, corners sharp. Draw all glyphs with the widest outline and glow you use and check the effect does not clip (the distance range is large enough) and neighbours do not bleed (padding is enough). Check the shader uses fwidth or screen pixel range rather than a fixed smoothstep width. Compare atlas memory against a bitmap alternative, and confirm the atlas is not block-compressed in a way that adds error at the 0.5 edge.
+
 
 **References**
 
@@ -2636,6 +4422,381 @@ Built 2026-12-16.
 **VR:** VR text is viewed at changing distances and angles, with the headset's lenses magnifying it, so bitmap fonts blur or shimmer quickly. SDF or MSDF text keeps edges sharp with one small atlas, which also saves memory on standalone headsets like Quest. Use fwidth-based edges to limit shimmer, and keep text in world space large enough to read on every headset, including PC VR and PSVR2.
 
 
+## Materials & surfaces
+
+
+### Microfacet BRDF: GGX, Fresnel and energy
+
+*The specular model inside every PBR shader, and the two fixes real engines add to it*
+
+**Also called:** GGX, Trowbridge-Reitz, Cook-Torrance, Smith G, Schlick Fresnel, F0, NDF, specular BRDF, multiple scattering, multiscatter, energy compensation, white furnace test, specular anti-aliasing, geometric specular AA, Normal Curvature To Roughness, screen space roughness limiter
+
+
+**Spec:** Write one shared shading include with D_GGX, a height-correlated Smith visibility V and Schlick Fresnel. Inputs: baseColor, metallic, perceptualRoughness, reflectance (default 0.5). Use alpha = r*r, with r clamped to at least 0.045 (0.089 in half precision). f0 = lerp(0.16 * reflectance^2, baseColor, metallic); diffuse = baseColor * (1 - metallic). Bake a 32x32 table of the specular albedo E over (NoV, r) once, and multiply the specular lobe by 1 + f0 * (1/E - 1). Add specular AA: kernel = 2 * 0.159 * fwidth(h.xy / |h.z|)^2, clamped to 0.18, added to alpha^2. Debug views: a row of white-furnace spheres (roughness 0 to 1) and a toggle that shows D, V and F separately.
+
+
+**Symptoms:** rough metal looks dark and muddy next to polished metal; specular highlights sparkle or crawl on glossy normal-mapped surfaces; the highlight on a very smooth surface is a single hot pixel or vanishes; the roughness slider does nothing for half its range and then jumps; metal and plastic look like the same material
+
+**When not to use it:** Do not reach for this in toon, pixel or flat-shaded looks where highlights are drawn rather than computed; a ramp or a hard highlight is cheaper and easier to art-direct. Do not add multi-scatter compensation to every material by reflex: for dielectrics it adds about 6 percent at most and costs a lookup, so enable it for metals and rough specular only. Do not add specular AA when the game already runs TAA and has no glossy normal-mapped surfaces. Do not use this model for cloth, hair or skin.
+
+**Check that it worked:** Run three checks. White furnace: render spheres with base color 1, metallic 1 and roughness 0, 0.25, 0.5, 0.75 and 1 in a uniform white environment with tone mapping off, and print each sphere's mean; with compensation every mean should be within 3 percent of 1.0, and without it the roughness 1 sphere should read well below 1 (Kulla and Conty report close to 60 percent missing). Normalization: integrate D(h) * cos(theta_h) over the hemisphere numerically for alpha 0.1, 0.5 and 1; each should come out within 1 percent of 1. Sparkle: rotate a roughness 0.15 sphere with a high-frequency normal map for 120 frames and record the per-pixel standard deviation of highlight luminance; specular AA should cut it by at least half while the mean highlight brightness moves less than 10 percent (starting thresholds).
+
+
+**References**
+
+- ★ [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) — Romain Guy, Mathias Agopian (Google), 2018. The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first.
+- [Microfacet Models for Refraction through Rough Surfaces](https://www.graphics.cornell.edu/~bjw/microfacetbsdf.pdf) — Bruce Walter, Stephen Marschner, Hongsong Li, Kenneth Torrance, 2007. The paper that brought GGX to graphics. Read it for the plain review of microfacet theory and the argument for GGX's long tail over Beckmann.
+- [Physically-Based Shading at Disney](https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf) — Brent Burley (Walt Disney Animation Studios), 2012. Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.
+- [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) — Brian Karis (Epic Games), 2013. A shipped game's decisions one by one: GGX, Schlick-Smith with k = alpha/2, Schlick Fresnel with a Spherical Gaussian power, and the warning that the roughness remap for G is for analytic lights only.
+- [Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs](https://jcgt.org/published/0003/02/03/) — Eric Heitz, 2014. Why the height-correlated Smith G is the right partner for GGX and why G1(l) * G1(v) over-darkens. The paper also shows where multiple scattering is lost.
+- [Background: Physics and Math of Shading](https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf) — Naty Hoffman, 2013. The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers.
+- [Revisiting Physically Based Shading at Imageworks](https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf) — Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks), 2017. Shows the white furnace loss (close to 60 percent at roughness 1) and the (1 - E) energy-compensation lobe built from a precomputed albedo table. The speaker notes carry the reasoning.
+- [Practical multiple scattering compensation for microfacet models](https://blog.selfshadow.com/publications/turquin/ms_comp_final.pdf) — Emmanuel Turquin (Industrial Light & Magic), 2019. The cheapest compensation: scale the single-scatter lobe by 1 + F0 * (1/E - 1). Compares it with Kulla-Conty and Heitz's stochastic reference, with furnace tests.
+- [Stable Geometric Specular Antialiasing with Projected-Space NDF Filtering](https://jcgt.org/published/0010/02/02/) — Yusuke Tokuyoshi, Anton S. Kaplanyan, 2021. A complete HLSL listing for roughness filtering from half-vector derivatives, with the constants (variance 1/(2 pi), clamp 0.18) and the grazing-angle failure of earlier versions.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 9 Physically Based Shading*. Fresnel, microfacet theory, multiple scattering and the BRDF models in one consistent notation, with the engineering trade-offs.
+
+**Engines**
+
+- Unity: HDRP and URP Lit use Smoothness, which is 1 minus perceptual roughness, so invert a roughness map. HDRP Mask Map packs R metallic, G occlusion, B detail mask, A smoothness. The Metallic workflow fixes dielectric F0 near 4 percent; HDRP's Specular Color Material Type sets it directly. HDRP Lit has Surface Options > Geometric Specular AA with Screen Space Variance (0 to 1) and Threshold; the docs list no defaults, so read them in the Inspector. I found no equivalent switch in the URP Lit reference. The docs do not say whether multi-scatter compensation is on, so run the white furnace test below.
+- Unreal: Default Lit takes Base Color, Metallic, Specular (default 0.5, about 4 percent reflectivity; leave it unless you are doing gems) and Roughness (0 mirror, 1 matte). The Material details panel has Normal Curvature To Roughness (normal_curvature_to_roughness in the Python API), a flag that changes roughness from screen-space normal changes; I found no page describing the exact filter, so compare with and without it. Substrate (Beta in the 5.9 docs; on by default in new projects since 5.7) drops Metallic and Specular for Diffuse Albedo, F0, F90 and Roughness on the Slab node, with dielectric F0 around 0.02 to 0.06 and conductors above 0.5. Substrate has a helper node that converts Base Color, Specular and Metallic.
+- Godot: StandardMaterial3D: roughness (default 1.0), metallic, and metallic_specular (default 0.5), which scales dielectric specular strength. Specular Mode defaults to SchlickGGX, Diffuse Mode to Burley. Specular AA lives in Project Settings > Rendering > Anti Aliasing > Screen Space Roughness Limiter: enabled by default, amount 0.25, limit 0.18, Forward+ and Mobile only, and the docs say TAA reduces specular aliasing more than the limiter does.
+
+**Technique family** (Ways to stop specular sparkle, oldest first. They fix different causes, so they stack.)
+
+- **Roughness clamp** (ad hoc): Never let roughness go below a floor, so a highlight cannot shrink below about a pixel. Cost: Free.. Good: Removes the divide-by-zero and the one-pixel hot spot on point lights.. Watch out: Does nothing for normal-map variance and caps how mirror-like a surface can look.. [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html)
+- **Toksvig** (2004): In a mip of a normal map the averaged normal gets shorter where the normals disagree; use that shortening to lower the specular power. Cost: One extra lookup or a baked gloss map.. Good: Cheap, and it fixes sparkle that comes from normal maps.. Watch out: Only sees normal maps, not geometry; written for Blinn-Phong power, so the mapping to GGX needs care.. [Mipmapping Normal Maps](https://developer.download.nvidia.com/whitepapers/2006/Mipmapping_Normal_Maps.pdf)
+- **Kaplanyan et al. NDF filtering** (2016): Treat the pixel footprint as a Gaussian in slope space, estimate it from screen-space derivatives of the half vector, and convolve it with the NDF. Cost: A few derivatives and some ALU per pixel.. Good: Handles geometry and normals together, is temporally stable, and works with deferred shading.. Watch out: Derivative estimates break at grazing angles and near edges, and over-blur without a clamp.. [Filtering Distributions of Normals for Shading Antialiasing](https://research.nvidia.com/sites/default/files/pubs/2016-06_Filtering-Distributions-of/NDFFiltering.pdf)
+- **Projected-space filtering** (2019-2021): Filter in projected half-vector space instead of slope space, which keeps the kernel stable near silhouettes and at grazing angles; the practical version is a few lines. Cost: About the same as Kaplanyan 2016, with less code.. Good: Far fewer rim artifacts; simple clamped kernel (variance 1/(2 pi), clamp 0.18).. Watch out: Still an estimate; the paper notes the non-axis-aligned version can flicker in animation.. [Stable Geometric Specular Antialiasing with Projected-Space NDF Filtering](https://jcgt.org/published/0010/02/02/)
+- **Temporal AA** (any): Jitter the camera and average many shaded frames, so sparkle averages out over time. Cost: A full-screen pass, history buffers and motion vectors.. Good: Also cleans up edges and other shader aliasing, and works on any BRDF.. Watch out: Ghosting and softness, and a single frame can still sparkle; Godot's docs say it beats the roughness limiter.. [ProjectSettings (Godot 4)](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html)
+
+**VR:** Sparkle that differs between the two eyes is very noticeable and tiring, so keep specular AA on and the light roughness clamp in place. MSAA does not help: Godot's docs state it has no effect on shader-induced aliasing.
+
+
+### Clear coat, sheen, anisotropy and thin film
+
+*Extra specular lobes for car paint, velvet, brushed metal and soap bubbles*
+
+**Also called:** clear coat, clearcoat, lacquer, car paint, coat, sheen, fuzz, cloth shading, velvet, Charlie, Ashikhmin, anisotropy, anisotropic GGX, brushed metal, flow map, iridescence, thin film, goniochromatic, layered materials, albedo scaling, Substrate, Standard Surface, OpenPBR, KHR_materials_clearcoat, KHR_materials_sheen, KHR_materials_anisotropy, KHR_materials_iridescence
+
+
+**Spec:** Extend the material with four optional layers, each off by default so the cost is opt-in: clear coat (strength, roughness), sheen (color, roughness), anisotropy (strength, rotation, tangent from the mesh or a flow map) and iridescence (strength, film IOR 1.3, thickness 100 to 400 nm). Evaluate top first: coat, then sheen, then base. Coat: GGX with F0 0.04 and Kelemen visibility, Fc = F_Schlick(0.04, NoVc) * strength, and scale everything under it by (1 - Fc). Sheen: Charlie D, with the base scaled by 1 - max3(sheenColor) * E(NoV) from a small lookup. Anisotropy: alpha_t = lerp(alpha, 1, strength^2), alpha_b = alpha. Add a furnace test per layer and a debug view that shows each lobe alone.
+
+
+**Symptoms:** car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges; brushed metal highlight is a round dot instead of a streak; need a soap bubble, oil slick or beetle shell color shift with angle; adding a coat or sheen layer makes the material brighter than the original
+
+**When not to use it:** Do not add a lobe because the material name sounds like it needs one. If the surface shows one highlight and no second reflection, rim glow, stretched streak or color shift, plain GGX is right. A wet look is usually a roughness drop and a darker albedo, not a coat. Hair needs a strand model, not anisotropy on a card. On low-end targets, replace sheen and iridescence with a ramp indexed by N dot V, and keep clear coat to hero materials.
+
+**Check that it worked:** Per-layer furnace test: with base albedo 1 and a uniform white environment, print the maximum pixel value for coat strength 0, 0.5 and 1, then the same for sheen color 0, 0.5 and 1; no value may exceed 1.0 (plus 0.02), and strength 0 must match the bare material to within 1/255. Anisotropy: set strength 0 and require identical output to the isotropic path; set it to 1 on a flat quad under a point light and measure the highlight's extent along the tangent and the bitangent, which should differ by a factor above 3 at roughness 0.3. Iridescence: render a sphere with film thickness 400 nm, IOR 1.3, and print the hue at N dot V 1.0, 0.6 and 0.2; at least two of the three should differ by 30 degrees or more (starting thresholds).
+
+
+**References**
+
+- ★ [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) — Romain Guy, Mathias Agopian (Google), 2018. Read the clear coat, anisotropic and cloth model sections of the main document: Kelemen visibility, the 0.04 coat with the base scaled by (1 - Fc), the base F0 recomputed through the coat's IOR of 1.5, Burley's anisotropic NDF, and the bent reflection vector for image-based lighting.
+- [OpenPBR Surface specification](https://academysoftwarefoundation.github.io/OpenPBR/) — Academy Software Foundation (Autodesk, Adobe and partners), 2024. The formal vocabulary for layers: slabs stacked vertically and mixed horizontally, with coat, fuzz and thin film. States the albedo-scaling formula f = f_coat + (1 - E_coat) * f_base and says plainly what it ignores (inter-reflection, absorption in the coat).
+- [KHR_materials_clearcoat](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_clearcoat) — Khronos Group, 2020. A small, implementable spec: coat F0 0.04, Fresnel from the coat normal's N dot V, the base weighted by one minus that, with both factors defaulting to 0 and an optional coat normal.
+- [KHR_materials_sheen](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_sheen) — Khronos Group, 2019. The Charlie distribution and visibility terms in code, the albedo-scaling formula with its lookup E(x), the cheaper N dot V only variant, and the rule that clear coat layers above sheen.
+- [KHR_materials_anisotropy](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_anisotropy) — Khronos Group, 2023. Strength and rotation parameters, a direction texture (red and green) with strength in blue, the rule alpha_t = mix(alpha, 1, strength squared), and the requirement that meshes carry real tangents.
+- [KHR_materials_iridescence](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_iridescence) — Khronos Group, 2022. Thin-film parameters with usable defaults (film IOR 1.3, thickness 100 to 400 nm), how a thickness map drives them, and how the base is weighted to stay energy conserving.
+- [Production Friendly Microfacet Sheen BRDF](https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf) — Alejandro Conty Estevez, Christopher Kulla (Sony Pictures Imageworks), 2017. The exponentiated-sinusoid distribution (Charlie), a fitted shadowing term, albedo-scaling layering, and one non-physical tweak for a softer terminator. Four pages.
+- [A Practical Extension to Microfacet Theory for the Modeling of Varying Iridescence](https://belcour.github.io/blog/research/publication/2017/05/01/brdf-thin-film.html) — Laurent Belcour, Pascal Barla, 2017. How to anti-alias thin-film interference so an RGB renderer can show it, and how to plug it into microfacet Fresnel. The project page links the paper, code and slides.
+- [Overview of Substrate Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine) — Epic Games, 2025. Unreal's layering model: Slab BSDF with fuzz, anisotropy and second roughness, Vertical Layer for coats, Horizontal Blend for mixes, the Thin-Film helper, and the warning that Substrate Add is not energy plausible.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 9 Physically Based Shading*. The sections on cloth, wave-optics (thin film) models and layered materials, with the reasoning behind albedo scaling.
+
+**Engines**
+
+- Unity: HDRP Lit: Surface Options > Material Type is Standard, Anisotropy, Iridescence, Subsurface Scattering, Translucent or Specular Color. Coat Mask (0 to 1, default 0) is the only documented clear coat input, so check the Inspector before promising a separate coat roughness. Anisotropy has an Anisotropy slider, Anisotropy Map and Tangent Map; Iridescence has Iridescence Mask and a Layer Thickness map (the value 1 is 3 micrometers) with a remap range. For cloth, HDRP has Fabric Shader Graphs and presets (HDRP > Fabric > Cotton/Wool for diffuse fabrics with a Fuzz Map, Silk for anisotropic ones). URP: Lit has none of these; Complex Lit adds a Clear Coat checkbox with Mask and Smoothness only. For sheen, anisotropy or iridescence in URP, write a Shader Graph.
+- Unreal: Legacy shading models: Clear Coat adds Clear Coat and Clear Coat Roughness inputs (plus an optional second bottom normal); Cloth adds Fuzz Color and a Cloth mask; Anisotropy and Tangent inputs (anisotropy range -1 to 1) are on the material root. No built-in iridescence in the legacy path. Substrate (Beta in the 5.9 docs; on by default in new projects since 5.7) replaces these with a Slab BSDF: Anisotropy, Fuzz Roughness, Fuzz Amount, Fuzz Color, Second Roughness and weight, F0 and F90; a Substrate Thin-Film node computes F0 and F90 from film parameters; Vertical Layer stacks a coat over a base; Simple Clear Coat is the quick legacy-style node. Substrate Add is not energy plausible, so avoid it for physical layers.
+- Godot: BaseMaterial3D / StandardMaterial3D has Clearcoat (clearcoat_enabled, clearcoat 1.0 and clearcoat_roughness 0.5 once on; the docs call it a smaller specular blob added on top), Anisotropy (anisotropy_enabled, strength, flowmap; aligned to tangent space and best with flowmaps) and Rim (rim_enabled, rim, rim_tint) for fuzzy fabrics that scatters light and responds to lights, unlike an emission rim. There is no sheen BRDF or iridescence in the material; write a ShaderMaterial for them.
+
+**Technique family** (Ways to combine a coat with the layer under it, simplest first.)
+
+- **Add the lobes** (any): Sum the base and the coat lobes with no scaling. Cost: Free.. Good: Trivial, and a fine art-directed choice when only the look matters.. Watch out: Creates energy: the coated surface is brighter than the bare one. Unreal's docs call this operator not physically plausible.. [Overview of Substrate Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine)
+- **Albedo scaling** (2001 onward): Scale the base by (1 - E_coat), the directional reflectance of the coat, usually from a small lookup. Cost: A lookup or a closed-form Fresnel per lobe.. Good: Energy conserving and passes the furnace test; used by Standard Surface, glTF and OpenPBR.. Watch out: Ignores light bouncing between coat and base and absorption inside the coat.. [OpenPBR Surface specification](https://academysoftwarefoundation.github.io/OpenPBR/)
+- **Albedo scaling with a corrected base** (2018): As above, and recompute the base's F0 through the coat's IOR of 1.5 so the interface under the coat is not too reflective. Cost: A few extra ALU for the F0 remap.. Good: Matches how a coated dielectric darkens and loses contrast.. Watch out: Leaves out the roughening of the base seen through the coat, which Filament notes it skips.. [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html)
+- **Slabs and layer operators (Substrate)** (2022-): Describe matter as slabs, stack them with Vertical Layer, mix them with Horizontal Blend, and let the renderer evaluate the closures. Cost: Memory per pixel (80 bytes by default) and extra closures per material.. Good: Arbitrary stacks such as varnish over colored paint over metal, with energy conservation built in.. Watch out: Beta in the 5.9 docs, costs more than a fixed shading model, and complex stacks can be simplified at runtime.. [Overview of Substrate Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine)
+
+**VR:** View-dependent lobes (sheen, iridescence, coat Fresnel) differ per eye, which adds a convincing depth cue. High-frequency anisotropy or flow maps crawl as the head moves, so keep them smooth. On standalone headsets every layer is extra fetches and registers; bake sheen or iridescence into a view-angle ramp instead.
+
+
+### Subsurface scattering and translucency
+
+*Light that goes in here and comes out over there*
+
+**Also called:** SSS, subsurface scattering, sub-surface scattering, translucency, transmission, BSSRDF, diffusion profile, Diffusion Profile, Subsurface Profile, separable SSS, screen-space SSS, SSSSS, pre-integrated skin, normalized diffusion, Burley diffusion, wrap lighting, half lambert, fast translucency, back lighting, thin translucency, Two Sided Foliage, thickness map, skin shading, Preintegrated Skin
+
+
+**Spec:** Add subsurface as an opt-in material flag. Render diffuse and specular lighting into separate buffers, with a mask for SSS pixels. After lighting, blur the diffuse buffer only: two separable passes, 7 to 11 samples each, weights from Burley's profile R(r) = (e^(-r/d) + e^(-r/3d)) / (8 pi d r), d per RGB channel in centimeters (start skin at 0.5 in red, half that in green, a quarter in blue). Scale the radius by 1/depth, drop a tap when linear depth differs from the center by more than the kernel width, and renormalize. Add specular back unblurred. For thin parts add transmission: pow(saturate(dot(V, -normalize(L + N * 0.2))), 4) * thinness (1 where thin). Debug views: SSS mask, thinness, blur radius in pixels.
+
+
+**Symptoms:** skin looks like plastic or wax; ears and fingers do not glow when lit from behind; leaves and grass look opaque and flat against the sun; bright halo around a character's silhouette or ears after the skin blur; marble, candle or jade looks like painted stone
+
+**When not to use it:** Do not enable screen-space SSS for the whole scene or for distant characters; below about a pixel of kernel radius it costs a full-screen pass for no visible change. Do not use it on transparent materials or stylized characters. For leaves and grass use wrap lighting or fast translucency; for a soft toon look use a colored shadow ramp. If your skin looks wrong, check specular, roughness and normal maps before adding more scattering.
+
+**Check that it worked:** Four numbers. Energy: blur a flat white SSS plane lit by a directional light and compare the mean of a 128 by 128 region before and after; the ratio should be within 1 percent of 1.0. Halo: put an SSS head 0.5 m in front of a bright red wall and compare red in the head's silhouette pixels (within 3 pixels of the edge) before and after the blur; with depth weights on, the change should stay under 3 percent of the unblurred value, and noticeably more with them off. Specular: the specular buffer must be bit-identical before and after the pass. Transmission: the term must read 0 (within 0.01) when the light is on the camera side of a thin plane and clearly above 0 when it is behind; log the SSS pixel count at 1, 5 and 20 meters and expect it to drop to 0 where the radius falls under a pixel.
+
+
+**References**
+
+- ★ [Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time](http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf) — Evgenii Golubev (Unity), 2018. The whole shipped pipeline in one deck with speaker notes: importance-sampled Burley profile, depth-aware bilateral weights, thin versus thick transmission, a sample-count LOD (none, 21, 55) and per-pixel rotation. The notes explain each step.
+- [Separable Subsurface Scattering](http://www.iryoku.com/separable-sss/) — Jorge Jimenez, Karoly Zsolnai, Adrian Jarabo, Christian Freude, Thomas Auzinger, Xian-Chun Wu, Javier von der Pahlen, Michael Wimmer, Diego Gutierrez, 2015. Two 1D convolutions and about seven samples per pixel, under half a millisecond, with source code and a demo. The easiest high-quality SSS to add to an existing renderer.
+- [Extending the Disney BRDF to a BSDF with Integrated Subsurface Scattering](https://blog.selfshadow.com/publications/s2015-shading-course/burley/s2015_pbs_disney_bsdf_notes.pdf) — Brent Burley (Walt Disney Animation Studios), 2015. Source of normalized diffusion: R(r) = (e^(-r/d) + e^(-r/3d)) / (8 pi d r), a profile that integrates to 1 so base color stays the albedo and artists only set a scatter distance per channel.
+- [Pre-Integrated Skin Shading](https://www.slideshare.net/slideshow/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course/13966747) — Eric Penner (Electronic Arts), 2011. A skin look with no blur pass: diffuse lighting pre-blurred with a skin profile into a lookup indexed by N.L and curvature, plus per-channel bent normals for small bumps and a pre-integrated shadow term. Needs no extra pass or G-buffer channels.
+- [Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look](https://colinbarrebrisebois.com/2011/03/07/gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurface-scattering-look/) — Colin Barre-Brisebois, Marc Bouchard (DICE), 2011. The Frostbite 2 trick used in Battlefield 3: about 13 ALU, a baked local-thickness map made from ambient occlusion with inverted normals, and a pow() of the view against a light vector bent by the normal. The follow-up post explains how to bake the map.
+- [Real-Time Realistic Skin Translucency](http://www.iryoku.com/translucency/) — Jorge Jimenez, David Whelan, Veronica Sundstedt, Diego Gutierrez, 2010. Turns a screen-space SSS pipeline into one that also transmits light through thin skin, using the shadow map to estimate thickness and a profile lookup. Includes a short HLSL listing.
+- [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) — Hubert Nguyen (ed.), 2007 — *Ch. 14 Advanced Techniques for Realistic Real-Time Skin Rendering*. d'Eon and Luebke's texture-space sum-of-six-Gaussians skin: the reference for what the screen-space methods approximate, with the profile theory and shadow-map transmittance.
+- [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) — Randima Fernando (ed.), 2004 — *Ch. 16 Real-Time Approximations to Subsurface Scattering*. Simon Green's wrap lighting and the reasoning for why scattering softens lighting and shifts shadow edges toward red. The cheapest rung of the ladder.
+- [Skin and diffusive surfaces (subsurface scattering) in HDRP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/skin-and-diffusive-surfaces-subsurface-scattering.html) — Unity Technologies, 2025. How the HDRP setup works: the Diffusion Profile asset, Texturing Mode, thin versus thick Transmission Mode, the High Quality option and the frame settings that must be on.
+- [Subsurface Profile Shading Model](https://dev.epicgames.com/documentation/en-us/unreal-engine/subsurface-profile-shading-model-in-unreal-engine) — Epic Games, 2025. Unreal's screen-space SSS: Scatter Radius, Falloff Color, Boundary Color Bleed, the Enable Burley option with Mean Free Path and Transmission settings, and the console variables for scale and sample set.
+
+**Engines**
+
+- Unity: HDRP only. On the Lit material set Material Type to Subsurface Scattering (blur plus transmission) or Translucent (transmission only, no blur) and assign a Diffusion Profile asset (Assets > Create > Rendering > HDRP Diffusion Profile); with no profile HDRP does no SSS. Profile fields: Scattering Color, Multiplier, Max Radius, World Scale (1 unit = 1 meter), Texturing Mode (Post-Scatter, or Pre- and Post-Scatter), Dual Lobe settings, and for transmission Transmission Mode (Thick Object uses shadow maps, Thin Object is for leaves), Transmission Tint and Min-Max Thickness (mm). Material inputs: Subsurface Mask, Thickness Map and Thickness. Enable SSS and Transmission in the HDRP Asset and Frame Settings; the High Quality option costs about 2.5 times more. SSS materials do not use Metallic. URP has no SSS, so use wrap lighting or a Shader Graph with the fast translucency formula.
+- Unreal: Shading models: Subsurface (Opacity plus Subsurface Color; cheap, no blur), Preintegrated Skin (same inputs, tuned for skin), Subsurface Profile (screen-space; asset with Scatter Radius, Subsurface Color, Falloff Color, Boundary Color Bleed, plus a Burley Normalized group with Enable Burley, Mean Free Path Color and Distance, and a Transmission group; Burley requires Temporal AA, and Metallic is unavailable) and Two Sided Foliage (Subsurface Color sets how much light passes through leaves). Opacity masks the SSS strength. Console: r.SSS.Scale, r.SSS.SampleSet, r.SSS.Checkerboard, ShowFlag.VisualizeSSS 1. Substrate (Beta in the 5.9 docs) puts SSS on the Slab: SSS MFP, SSS MFP Scale, and profile, wrapped or simple-volume types.
+- Godot: StandardMaterial3D, Forward+ renderer only (not Mobile or Compatibility): Subsurface Scattering group with subsurf_scatter_enabled, subsurf_scatter_strength (default 0), a strength texture and subsurf_scatter_skin_mode (tuned for skin). Transmittance: subsurf_scatter_transmittance_enabled with color, depth (0.1) and boost. Back Lighting (backlight_enabled, backlight color) for leaves, grass and ears. Project Settings > Rendering > Environment > Subsurface Scattering: quality (1), scale (0.05) and depth_scale (0.01); high scale values show sample artifacts and a large depth scale lets light leak across depth gaps. The cheap route in any renderer is Diffuse Mode = Lambert Wrap.
+
+**Technique family** (Ways to fake subsurface scattering, oldest first. Several of them stack: wrap lighting or a profile blur for reflectance, a thickness trick for transmission.)
+
+- **Wrap lighting** (2004): Let diffuse continue past the terminator: max(0, (N.L + w) / (1 + w)), optionally with a red shift in a lookup. Cost: One extra add and divide, no extra pass.. Good: Free, and it softens lighting well enough for foliage and background characters.. Watch out: No real blur and no transmission; the look is the same at every distance.. [Real-Time Approximations to Subsurface Scattering](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-16-real-time-approximations-subsurface-scattering)
+- **Texture-space diffusion** (2007): Unwrap the model into texture space, blur the lighting there with a sum of six Gaussians, and read it back when shading. Cost: Several full-resolution blur passes per character plus extra render targets.. Good: Reference-level skin for hero characters, and a shadow-map transmittance step.. Watch out: Needs clean unique UVs and a stretch correction; cost scales with character count, not screen size.. [Advanced Techniques for Realistic Real-Time Skin Rendering](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin)
+- **Pre-integrated skin** (2011): Pre-blur the diffuse response into a lookup indexed by N.L and curvature, and use per-channel bent normals for small bumps. Cost: One 2D lookup and a curvature estimate from derivatives.. Good: No extra pass or buffer, so it suits forward renderers, mobile and VR.. Watch out: Blurs only along lighting gradients, not across texture detail, and curvature estimates can be noisy.. [Pre-Integrated Skin Shading](https://www.slideshare.net/slideshow/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course/13966747)
+- **Fast translucency** (2011): Light the back of a thin object using a baked local-thickness map and a view-versus-bent-light-vector term. Cost: About 13 ALU per light and one thickness fetch.. Good: Cheap enough to use everywhere; great for leaves, ears and wax.. Watch out: Handles transmission only, and the thickness map is baked per mesh rather than computed.. [Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look](https://colinbarrebrisebois.com/2011/03/07/gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurface-scattering-look/)
+- **Separable screen-space SSS** (2015): Approximate the 2D scattering profile with one separable kernel: two 1D blurs of the diffuse lighting in the image. Cost: Two passes, about seven samples per pixel, under 0.5 ms per the paper.. Good: Fits into a deferred or forward+ pipeline as a post-process with one kernel for all pixels.. Watch out: Screen space: no transmission by itself, and halos at depth edges without depth-aware weights.. [Separable Subsurface Scattering](http://www.iryoku.com/separable-sss/)
+- **Burley normalized diffusion (screen space)** (2018): Use the one-parameter normalized diffusion profile with an importance-sampled, per-pixel-rotated kernel and bilateral weights. Cost: 21 or 55 samples by screen footprint, in a compute shader (21 on PS4).. Good: One scatter distance per channel, keeps base color as the albedo, and covers thin and thick transmission.. Watch out: More samples than the separable kernel, and the per-pixel rotation noise wants TAA (Unreal's docs say Burley requires it).. [Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time](http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf)
+
+**VR:** A screen-space pass runs per eye and faces are viewed close, so the kernel covers many pixels: cap its radius in pixels and its sample count. On standalone headsets use wrap lighting or a pre-integrated lookup, which need no extra pass or buffer.
+
+
+### Triplanar mapping
+
+*Texture a surface by projecting along x, y and z, so it needs no UVs*
+
+**Also called:** triplanar, tri-planar, box mapping, box projection, world aligned texture, world-aligned texture, WorldAlignedTexture, WorldAlignedNormal, Triplanar node, biplanar, RoundCube mapping, autotexture, planar projection, UV-free texturing, uv1_triplanar, stochastic triplanar, terrain texturing
+
+
+**Spec:** Add a triplanar function: inputs position (world or object), normal, texture set, tile size in meters, sharpness. Build uvX = p.zy, uvY = p.xz, uvZ = p.xy, flipping u by the sign of the matching normal component so grain and text do not mirror on back faces. Weights w = pow(abs(n), sharpness), w /= w.x + w.y + w.z; start sharpness at 4 (2 for soft soil, 8 for rock). Blend albedo, normal and packed data by w. For normals use the whiteout blend: add the surface normal's matching components, multiply z, swizzle to world space, normalize after blending. Use world position for terrain, object position for moving props. Add a debug view that colors pixels by dominant axis, and a checker toggle.
+
+
+**Symptoms:** texture stretches on cliffs and steep terrain; voxel or marching-cubes mesh has no UVs to texture with; terrain texture streaks down vertical faces; triplanar normals look flat or lit from the wrong side; visible seam or muddy band where two projections meet
+
+**When not to use it:** Do not use triplanar on meshes with good authored UVs: you pay three fetches per map and lose baked UV2 lighting and unique detail. Do not use world-space projection on moving or rotating props, where the texture swims; use object space. Do not triplanar a surface that only ever faces up; plain planar is one fetch. On mobile or standalone VR choose biplanar (two fetches) or a top-plus-side pair, and drop the normal map on far LODs.
+
+**Check that it worked:** Four tests. Weights: for 100,000 random unit normals check that w.x + w.y + w.z is 1 within 1e-5 and that the three weights are equal at (1,1,1)/sqrt(3). Flat normal map: feed a constant (0,0,1) tangent normal and require the blended world normal to equal the geometric normal within 1 degree for all normals; the naive and swizzle-only versions fail this. Seams: render a checker on a sphere and compare adjacent pixels across the blend band; no step larger than one texel color change, and in biplanar mode an edge detector should find no one-pixel lines. Cost: confirm in a frame capture that a triplanar material issues 3 samples per map (2 for biplanar) and note the frame time against the UV version (starting thresholds).
+
+
+**References**
+
+- ★ [Normal Mapping for a Triplanar Shader (companion shaders)](https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader) — Ben Golus, 2017. Ten triplanar normal-mapping shaders side by side (naive, swizzle, UDN, whiteout, GPU Gems 3, reoriented, derivative and tangent-reconstruction variants) with header comments that rank them. The whiteout shader is the one to copy.
+- [Biplanar mapping](https://iquilezles.org/articles/biplanar/) — Inigo Quilez, 2020. Two fetches instead of three: take the two dominant axes, remap the weights to remove the seam near the diagonals, and compute derivatives before the axis choice to avoid mip lines. Albedo only; the page shows the code and the failure cases.
+- [Triplanar Mapping](https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/) — Jasper Flick (Catlike Coding), 2018. A step-by-step build: projections and mirroring fixes, blend offset and exponent, height-weighted blending, separate top maps, and the swizzle-plus-whiteout normal blend, with the meta-pass trap for lightmaps.
+- [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) — Hubert Nguyen (ed.), 2007 — *Ch. 1 Generating Complex Procedural Terrains Using the GPU (Section 1.5)*. The classic GPU terrain texturing: three planar projections weighted by the normal with a tightened blend, (abs(n) - 0.2) * 7 then normalized, and a note that a 10 to 20 degree blend zone works well.
+- [Blending in Detail](https://blog.selfshadow.com/publications/blending-in-detail/) — Colin Barre-Brisebois, Stephen Hill, 2012. Compares linear, overlay, partial-derivative, whiteout, UDN and reoriented normal mapping on real maps. Triplanar normals are a blend problem, so this tells you which blend loses the least.
+- [Stochastic Texture Filtering](https://arxiv.org/abs/2305.05810) — Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr, 2023. Section 4.3 notes that triplanar mapping can be sampled stochastically: choose one projection with probability proportional to its weight and let temporal accumulation or DLSS remove the noise. The general idea is in Section 2.2.
+- [Triplanar Node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Triplanar-Node.html) — Unity Technologies, 2025. Inputs and settings of Shader Graph's node in Unity 6: Texture, Sampler, Position, Normal, Tile and Blend, a Default or Normal type, and the Input Space and Normal Output Space options.
+- [Texturing Material Functions in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/texturing-material-functions-in-unreal-engine) — Epic Games, 2025. Reference for WorldAlignedTexture, WorldAlignedNormal, WorldCoordinate3Way and LocalAlignedTexture: inputs, outputs and the transition contrast control.
+- [UE5 Triplanar Deep Dive: From WorldAlignedTexture to High-Quality Normals (Part 1)](https://80.lv/articles/ue5-triplanar-deep-dive-from-worldalignedtexture-to-high-quality-normals-part-1) — Alina Ledeneva (80 Level), 2025. Why a naive triplanar normal in Unreal lights a sphere like a cube, how to remap each projection's normal into world space, and why to normalize after blending and handle object scale for local space.
+- [Standard Material 3D and ORM Material 3D (Triplanar Mapping)](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) — Godot Engine contributors, 2025. Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes.
+
+**Engines**
+
+- Unity: Shader Graph (Unity 6, Shader Graph 17): Triplanar node with inputs Texture, Sampler, Position, Normal, Tile and Blend (a value of 0 weights all planes equally; higher favors the plane the normal faces), Type Default or Normal, Input Space defaulting to AbsoluteWorld and, for Normal type, Normal Output Space defaulting to Tangent. It samples three times per node, so use one node per map. HDRP Lit: Base UV Mapping can be set to Triplanar (or Planar), and Detail UV Mapping follows it; tiling and offset are in object space there. I found no triplanar option in the URP Lit reference, so use Shader Graph. Trap: custom triplanar shaders need a meta pass or they bake as black albedo.
+- Unreal: Material functions: WorldAlignedTexture (TextureObject, TextureSize in world units, WorldPosition, an up-axis input and a projection transition contrast; outputs XY Texture, Z Texture and XYZ Texture), WorldAlignedNormal (outputs XY, XYZ, XYZFlatTop and Z), WorldCoordinate3Way (three textures with blend exponent and multiplier inputs, plus a Normal input) and LocalAlignedTexture (projects in local space). Landscape: the Landscape Layer Coords node has Mapping Type TCMT Auto, XY, XZ or YZ, and XZ and YZ are the ones recommended for side-projected textures. Per the 80 Level article, the simple normal blend can light a sphere like a cube; Unreal's WorldAlignedNormal_HighQuality is the accurate and costlier one, so check which your function uses.
+- Godot: StandardMaterial3D (UV1 and UV2): Triplanar (uv1_triplanar, default off), Sharpness (uv1_triplanar_sharpness, default 1.0; lower blends softer, higher sharper, so raise it), and World Triplanar (uv1_world_triplanar). By default triplanar is computed in object local space; World Triplanar switches to world space so one texture continues across meshes. For terrain or custom blending write a spatial shader; Visual Shader also has a triplanar texture parameter node.
+
+**Technique family** (Ways to texture without UVs, oldest first. Cost counts texture fetches per map.)
+
+- **Triplanar blend** (2007): Project along x, y and z, then blend by abs(normal) with a tightened range such as (w - 0.2) * 7, clamped and normalized. Cost: 3 fetches per map.. Good: Simple, no UVs, no stretching on any slope.. Watch out: Three times the fetches, a soft band where projections meet, and tiling shows on big surfaces.. [Generating Complex Procedural Terrains Using the GPU](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu)
+- **Triplanar with whiteout normals** (2017): Swizzle each projection's tangent normal into world space, add the surface normal's matching components, multiply z, then normalize after blending. Cost: 3 fetches per map and a few ALU per normal.. Good: Correct lighting on all faces, and a flat normal map leaves the surface normal unchanged.. Watch out: Still three fetches, and you need to handle signs on back faces and object scale.. [Normal Mapping for a Triplanar Shader (companion shaders)](https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader)
+- **Height-aware blend** (2018): Modulate the blend weights with each texture's height, so the higher part of a rock or dirt texture wins the transition. Cost: 3 fetches per map plus a height read.. Good: Transitions follow the material (cracks and ridges), not a smooth gradient.. Watch out: Needs height data for every texture and a tuned blend offset; the tutorial says it works best with an offset.. [Triplanar Mapping](https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/)
+- **Biplanar** (2020): Use only the two dominant projections, remap their weights so the blend vanishes at the diagonals, and feed derivatives in explicitly. Cost: 2 fetches per map plus some selection ALU.. Good: One third fewer fetches and looks close to triplanar at sharpness 8.. Watch out: Abrupt changes at the (1,1,1) diagonals, and the derivative handling is easy to get wrong.. [Biplanar mapping](https://iquilezles.org/articles/biplanar/)
+- **Stochastic single-sample triplanar** (2023): Pick one projection per pixel with probability proportional to its weight and take a single sample, relying on temporal accumulation to average the noise. Cost: 1 fetch per map plus a random number per pixel.. Good: The cheapest of all, and it stays correct on average.. Watch out: Noisy in a single frame, so it needs TAA or DLSS-style accumulation and a good noise source such as blue noise.. [Stochastic Texture Filtering](https://arxiv.org/abs/2305.05810)
+
+**VR:** Three fetches per map hurt on standalone headsets, so use biplanar or a top-plus-side pair there. Triplanar weights depend only on position and normal, not on the eye, so there is no extra per-eye swimming; the risk is shimmer from wrong mips at axis switches, which the gradient fix removes.
+
+
+### Height-based material blending
+
+*Let the stones poke through the sand instead of cross-fading*
+
+**Also called:** height blend, height lerp, heightmap-based blending, texture splatting, splat map, terrain layer blending, LB Height Blend, Landscape Layer Blend, Enable Height-based Blend, HeightMask, vertex color blending, material blending, depth blending, Terrain Lit, index map terrain
+
+
+**Spec:** Add height blending to the terrain or layered-material shader. Per layer you have albedo, normal, roughness and a height in the albedo alpha (0 to 1, centered near 0.5). Weights come from a splat map (RGBA = 4 layers) and sum to 1. Per pixel: s_i = height_i * heightStrength + weight_i; m = max(s_i) - window; w_i = max(s_i - m, 0); w_i /= (sum(w_i) + 1e-4). Start with heightStrength 0.5 and window 0.2, and expose both. Blend albedo, normal and roughness with the same w_i, then renormalize the normal. Add two debug views: the winning layer as a flat color, and w_i as RGB.
+
+
+**Symptoms:** terrain texture transitions look like a blurry cross-fade; sand fades over the rocks instead of settling between them; grass to dirt blend looks smeared and fake; a vertex color blend between two materials looks like a low-opacity overlay; the border between two terrain layers is a straight soft line that ignores the stone shapes
+
+**When not to use it:** Skip it for flat or stylized materials with no relief, for far terrain where the border is a few pixels wide, and for materials that have no real height map (a gray copy of the albedo makes noisy borders). Do not choose a plain lerp to save time: the Unity sample could not measure a cost difference between simple and height blending, so cost is not the reason. The real reasons to skip are missing height data and too many layers, because every extra layer adds texture samples.
+
+**Check that it worked:** Render the debug view that shows the winning layer as a flat color next to the normal output, and check at a sand-to-rock border that the border follows the stone shapes and not a straight soft line. Check that a pixel painted at weight 1 for one layer shows only that layer (the other three w_i must be exactly 0). Print the sum of w_i before normalizing and count pixels where it is under 0.001: it should be 0. Compare GPU time with a plain lerp on the target device; expect no measurable change when height is in the albedo alpha, and one extra sample per layer when it is a separate texture.
+
+
+**References**
+
+- ★ [Advanced Terrain Texture Splatting](https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting) — Andrey Mishkinis, 2013. The four-line height blend this lesson is built on, shown step by step from a plain weighted sum to the version with a depth window (0.2). Short enough to read in five minutes.
+- [Terrain Texture Compositing by Blending in the Frame-Buffer ("Splatting" Textures)](https://www.cbloom.com/3d/techdocs/splatting.txt) — Charles Bloom, 2000. The original description of splatting: high-resolution tiling layers painted per terrain tile with automatic transitions, and why that beats one giant texture. Gives you the vocabulary for splat maps.
+- [Terrain Shaders sample: Performance Comparison](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html) — Unity Technologies, 2026. Measured costs of 4-layer terrain shaders. Its finding is the reason to use height blending: simple and height blending differ too little to measure, while the look differs a lot.
+- [Terrain Shaders sample: Layers](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Layers.html) — Unity Technologies, 2026. Per-layer texture sample counts and the layer limits (HDRP up to 8 painted layers; URP can use more but each set of 4 costs another pass).
+- [Terrain Layers](https://docs.unity3d.com/6000.0/Documentation/Manual/class-TerrainLayer.html) — Unity Technologies, 2026. The Mask Map channel layout (R metallic, G occlusion, B height, A smoothness), channel remapping, and the Enable Height-based Blend option on the Terrain Lit material.
+- [Landscape Materials](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-materials-in-unreal-engine) — Epic Games, 2026. The Landscape Layer Blend node with its Weight, Alpha and Height blend types, and the black-spot trap when every layer uses Height Blend.
+- [Shader Design (Terrain3D)](https://terrain3d.readthedocs.io/en/latest/docs/shader_design.html) — Cory Petkovsek, Roope Palmroos and contributors, 2026. A Godot terrain shader explained line by line: splat maps versus an index map of two texture IDs and a blend value per vertex, with measured lookups and VRAM, and where height blending is applied.
+- [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine) — Epic Games, 2026. How Unreal caches the shaded landscape in a virtual texture so road splines and decal-like materials can write into it, the usual answer to blending props into terrain.
+
+**Engines**
+
+- Unity: Built-in Terrain with the Terrain Lit shader (URP and HDRP): give each Terrain Layer a Mask Map (R metallic, G occlusion, B height, A smoothness) and turn on Enable Height-based Blend on the Terrain Lit material; with it off, the per-layer Opacity as Density option appears instead. Use Channel Remapping on the mask map to stretch the height range. For custom control the Shader Graph Terrain Shaders sample (Shader Graph 17.3, Unity 6.3) has Blend Layers Alpha plus a HeightMask node and array-texture shaders that need only 6 samples for 4 layers. Painted layers: up to 8 in HDRP; URP adds a pass for each set of 4.
+- Unreal: Landscape material: add one Landscape Layer Blend node and set each layer's Blend Type to LB Weight Blend, LB Alpha Blend or LB Height Blend; the Height input shows up on LB Height Blend layers, so wire it to the height channel of that layer's texture. If every layer is LB Height Blend, areas with no weight can render black and normals can become (0,0,0); make one layer LB Alpha Blend (Epic's example is a Soil layer) or paint a non-zero base. To blend placed meshes and road splines into the landscape, write them into a Runtime Virtual Texture with the Runtime Virtual Texture Output node instead of overlaying geometry.
+- Godot: StandardMaterial3D has no height blending. The Terrain3D plugin (C++ GDExtension for Godot 4) does it: put height in the albedo alpha and roughness in the normal alpha of each texture set (up to 32 sets); without a height texture there is no height blending. It stores a base ID, an overlay ID and a blend value per vertex rather than a splat map, and Terrain3DMaterial.displacement_sharpness (default 0.5) softens the transition. For your own material, use a spatial shader with a Texture2DArray (sampler2DArray), vertex color or a splat texture as weights, and the formula above.
+
+**Technique family** (Ways to blend terrain and kit layers, cheapest and oldest first. All use per-layer weights from a splat map, vertex colors or an index map.)
+
+- **Linear splat blend** (2000): Multiply each layer by its painted weight and add. Splatting paints high-resolution tiling layers with automatic alpha transitions. Cost: One multiply-add per layer.. Good: Trivial, order independent, supported everywhere.. Watch out: Every border is a smooth cross-fade; stones look evenly dusted.. [Terrain Texture Compositing by Blending in the Frame-Buffer](https://www.cbloom.com/3d/techdocs/splatting.txt)
+- **Height blend with a window** (2013): Add each layer's height to its weight, keep layers within a small window of the top one, renormalize. Cost: A few extra math ops per layer; no extra texture sample if the height is in the albedo alpha. Unity could not measure a difference from a lerp.. Good: Natural borders where relief decides the edge; same painted data.. Watch out: Needs good height maps; a window that is too small gives noisy borders; zero-weight layers can leak if the height is not scaled down.. [Advanced Terrain Texture Splatting](https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting)
+- **Index map with height blending** (2020s): Store two texture IDs and a blend value per grid point, interpolate the four neighbors in the shader, and apply height blending to the result. Cost: 5 to 20 lookups per pixel depending on distance; far fewer bytes than a splat map (32 layers in 36 MB on a 4k terrain, against 512 MB for splat maps).. Good: Dozens of layers cheaply, and a smaller memory footprint.. Watch out: Only two textures per vertex (more come from interpolating four neighbors); harder to paint with Photoshop-style tools; custom shader.. [Shader Design (Terrain3D)](https://terrain3d.readthedocs.io/en/latest/docs/shader_design.html)
+
+**VR:** Height blending is a per-pixel effect and holds up in stereo; the cost is the extra samples in both eyes. In VR the player looks at the ground up close, so keep the blend on near layers and drop parallax and extra layers first when the budget is tight.
+
+
+### Hiding texture tiling
+
+*Make a small repeating texture look like it never repeats*
+
+**Also called:** texture tiling, tile breakup, tiling breakup, detiling, de-tiling, anti-tile, stochastic texturing, stochastic sampling, procedural stochastic texturing, hex tiling, hextile, texture bombing, histogram-preserving blending, macro variation, macro texture, detail texture, texture repetition, no-tile texture, randomized texture tiling
+
+
+**Spec:** Write sampleNoTile(tex, uv) and use it in the ground and wall shaders behind a quality switch. Mode 0 is a plain sample. Mode 1 samples twice with offsets chosen by a low-frequency noise (Quilez technique 3, 2 fetches). Mode 2 is hex tiling, 3 fetches: per hex cell, hash to a random offset (and a rotation of up to 180 degrees); weights from the hex barycentric coordinates raised to a contrast power (start 0.6), then a variance-preserving blend toward the texture's mean color. Always sample with textureGrad using derivatives of the original uv so mipmaps stay continuous. Rotate normal-map vectors back by the same angle. Debug views: tint each hex cell, and a flat checker test texture.
+
+
+**Symptoms:** i can see the texture repeating on the ground from far away; the terrain shows a grid of bright and dark blobs; large floors or walls look like wallpaper; the texture is seamless but the repetition still shows; randomizing uv offsets made visible lines appear at the tile borders
+
+**When not to use it:** Do not start with hex or histogram-preserving sampling. A bigger tile size, one macro-variation overlay, layers at different tile rates and some props or decals remove most visible repetition for a fraction of the cost, and Unity's own guide lists these first. Skip stochastic sampling on structured textures (bricks, planks, tiles, text) where it breaks straight lines, and on mobile where 3 samples per layer is too much. If a texture is a unique hand-made asset, use a bigger texture or trim sheet instead.
+
+**Check that it worked:** First render a flat numbered or checker test texture on the surface to see tile borders and rotation directly, and confirm there is no thin line at any border (compare neighboring pixels across a border; a mip bug shows as a 1-pixel bright line). Then take a screenshot of open ground at the farthest visible distance with the technique on and off, and compute the autocorrelation of the luminance: the peak at the tile period should drop by at least half (a starting threshold, not a law). Record GPU time: expect the sample count to rise by the number of extra fetches, 2x or 3x.
+
+
+**References**
+
+- ★ [Texture repetition](https://iquilezles.org/articles/texturerepetition/) — Inigo Quilez, 2015. Three runnable ways to hide tiling with their costs (4, 9 and 2 texture fetches), the mip and gradient trap, and live Shadertoy links. The best place to start.
+- [High-Performance By-Example Noise using a Histogram-Preserving Blending Operator](https://eheitzresearch.wordpress.com/722-2/) — Eric Heitz and Fabrice Neyret, 2018. Shows why linear blending of random patches loses contrast and how a histogram-preserving blend fixes it, on a triangle grid with 3 patches per pixel. Claims more than 20 times faster than earlier by-example noise.
+- [Procedural Stochastic Textures by Tiling and Blending](https://eheitzresearch.wordpress.com/738-2/) — Thomas Deliot and Eric Heitz, 2019. The practical version: three 1D histogram transforms instead of a slow 3D solver, a lookup table that fixes color drift in mip levels, and a note on compressed formats.
+- [Practical Real-Time Hex-Tiling](https://www.jcgt.org/published/0011/03/05/paper.pdf) — Morten S. Mikkelsen, 2022. Hex tiling that samples the original texture with no precomputation, with a simple blend that is a good fit for normal maps, and the trade-off for color textures.
+- [hextile-demo](https://github.com/mmikk/hextile-demo) — Morten S. Mikkelsen, 2022. MIT-licensed reference code (hextiling.h) and a variant for large worlds that keeps fractional precision far from the origin, plus the warning about normal maps that do not tile as height maps.
+- [Chapter 20. Texture Bombing](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-20-texture-bombing) — R. Steven Glanville, 2004. The classic: a grid of cells, each with a random placement of a small image, and how to limit the work to 9 or even 4 cell lookups per pixel.
+- [Terrain Shaders sample: Problems and Solutions](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Solutions.html) — Unity Technologies, 2026. Rotation, procedural and hex break-up with sample counts, plus the cheap non-shader fixes: bigger scale, different tile rate per layer, and props that interrupt empty ground.
+- [Terrain Shaders sample: Performance Comparison](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html) — Unity Technologies, 2026. Relative GPU cost of the same terrain with simple, rotation, procedural and hex break-up (hex is about 3 to 4 times the cost of the basic shader).
+- [Terrain3DMaterial](https://terrain3d.readthedocs.io/en/latest/api/class_terrain3dmaterial.html) — Terrain3D contributors, 2026. Godot's ready-made options: macro variation noise, dual scaling by camera distance, and the per-texture detiling settings on the texture asset.
+- [Free tool: Hextile for Houdini and Unreal Engine](https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/) — Jim Thacker, CG Channel, 2023. Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look.
+
+**Engines**
+
+- Unity: Unity 6 has no stochastic sampling in the standard Lit shaders. The Shader Graph Terrain Shaders sample (Shader Graph 17.3, Unity 6.3) has three tile break-up layer types: Rotation (2 samples per texture, the second rotated 90 degrees and blended by a mask), Procedural (2 samples, procedural mask) and Hex (3 samples with random offset, rotation and scale per hex). Per layer in CNM packing Hex takes 9 samples, Rotation 7, Procedural 6 and Simple 3; in the cheaper CSNOH packing 6, 5, 4 and 2. The Unity Labs procedural-stochastic-texturing package adds a Sample Procedural Texture 2D node (histogram-preserving) but is an archived fork built on Shader Graph 6.7, so expect to port it.
+- Unreal: I found no built-in stochastic or anti-tiling node in the UE 5.9 material expression docs. Common routes: multiply a large-scale macro texture or noise into Base Color, use Mohsen Tabasi's free MIT-licensed Hextile HLSL shader for Unreal (an implementation of Mikkelsen's paper), or write the sampling in a Custom node with explicit gradients. For terrain, interrupt repetition with decals and with road or spline meshes written into a Runtime Virtual Texture.
+- Godot: No built-in anti-tiling in StandardMaterial3D. In a spatial shader use textureGrad() (available in Godot 4) with derivatives of the original uv and port the Quilez or hex code almost line for line. The Terrain3D plugin offers Terrain3DMaterial.macro_variation_enabled (two noise patterns at different scales and colors), dual_scaling_enabled (one texture gets a second scale by camera distance), and per-texture detiling_rotation and detiling_shift on Terrain3DTextureAsset. Godot's own decal docs also recommend Decal nodes to break up repetition.
+
+**Technique family** (Ways to hide tiling, cheapest and oldest first. Fetch counts are per texture map and per layer.)
+
+- **Macro variation and detail textures** (classic): Multiply a low-contrast large-scale texture or noise into the base color, and add a high-frequency detail texture up close. Cost: 1 extra fetch for the macro layer and 1 for the detail layer.. Good: Cheap, art-directable, works in every engine.. Watch out: Hides large-scale repetition but not a distinctive feature repeating on the base texture.. [Terrain Shaders sample: Problems and Solutions](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Solutions.html)
+- **Texture bombing** (2004): Divide uv space into cells and place a small image at a random spot in each cell, compositing neighbors. Cost: 4 to 9 cell lookups per pixel.. Good: Scatter of discrete features (flowers, stains, pebbles) with no visible grid.. Watch out: Needs images with transparent edges; not for continuous textures.. [Chapter 20. Texture Bombing](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-20-texture-bombing)
+- **Random tile offset and blend variants** (2015): Quilez's three recipes: a random offset or mirror per tile blended across borders, nine voronoi-weighted copies, or two offset copies mixed by low-frequency noise. Cost: 4, 9 or 2 fetches.. Good: Short code, no preprocessing, works on any tiling texture.. Watch out: Linear blends soften contrast; derivative handling needs care.. [Texture repetition](https://iquilezles.org/articles/texturerepetition/)
+- **Histogram-preserving by-example noise** (2018): Blend 3 random patches per triangle of a grid after converting the texture to Gaussian values, then convert back, so contrast and color distribution are preserved. Cost: 3 fetches of the texture plus lookups of the precomputed transform textures.. Good: Best fidelity for stochastic textures (moss, sand, bark), about 20 times faster than earlier methods.. Watch out: Needs a precomputation step and engine integration; the original solver is slow.. [High-Performance By-Example Noise using a Histogram-Preserving Blending Operator](https://eheitzresearch.wordpress.com/722-2/)
+- **Practical stochastic textures** (2019): Replaces the 3D transform by three 1D transforms, adds a prefiltered lookup table for mip levels and supports compressed formats. Cost: Same sampling as above, much cheaper precomputation.. Good: Practical for production; shipped as a Unity Shader Graph node prototype.. Watch out: Still needs the precomputed transform textures and a custom node.. [Procedural Stochastic Textures by Tiling and Blending](https://eheitzresearch.wordpress.com/738-2/)
+- **Histogram-preserving blending for randomized tiling** (2019): Brent Burley's formulation per color channel with exponentiated blend weights that reduce ghosting and avoid lengthy precomputation. Cost: Random tiling with a few fetches plus per-channel math.. Good: Preserves contrast and structured detail better than a linear blend.. Watch out: More math per pixel than a simple blend.. [On Histogram-Preserving Blending for Randomized Texture Tiling](https://www.jcgt.org/published/0008/04/02/paper.pdf)
+- **Practical hex tiling** (2022): Three hex tiles per pixel with random offset and rotation, blended with a variance-preserving weight that works on the original texture. Cost: 3 fetches per map. In Unity's sample the hex terrain shader costs 3 to 4 times its basic shader.. Good: No precomputation; random rotation is especially good for normal maps.. Watch out: Crazy-paving look on regular patterns; some color quality trade-off compared with the histogram method.. [Practical Real-Time Hex-Tiling](https://www.jcgt.org/published/0011/03/05/paper.pdf)
+
+**VR:** Break-up shaders add 2 to 3 times the texture fetches in both eyes, and the ground you stand on is the most scrutinized surface. Spend the budget on the nearest ground and use macro variation farther out. Test head motion for shimmer: wrong gradients make the tile borders crawl.
+
+
+### Decals
+
+*Stick a texture onto surfaces that already exist: bullet holes, grime, road paint*
+
+**Also called:** deferred decals, DBuffer decals, screen-space decals, projected decals, box decals, decal projector, mesh decals, forward decals, clustered decals, tiled decals, Decal Renderer Feature, Decal Actor, bullet holes, blood splatter, decal atlas, Decal node, Runtime Virtual Texture
+
+
+**Spec:** Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. Draw the box; in the pixel shader rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.
+
+
+**Symptoms:** bullet holes or grime need to go onto any surface, including curved and moving ones; my decal flickers or z-fights with the wall; the decal stretches on steep or curved surfaces; decals look flat and ignore lighting and the normal map; frame time rises when many decals overlap or one decal covers the screen; i need to hide the seam between two materials or break up a repeating texture
+
+**When not to use it:** If the detail never changes, bake it into the texture, a trim sheet or a mesh instead; that costs nothing at runtime. Do not use projected decals on skinned characters, on transparent surfaces or in a mobile tile-based renderer with a tight budget unless you know the engine path supports it. For roads and long strips on known geometry, a mesh decal or spline mesh is cheaper and cleaner than a stack of boxes. For a few bullet holes in a small game, a pooled quad with a depth bias is enough.
+
+**Check that it worked:** Draw the decal boxes in wireframe and an overdraw heat map. Check that a decal that touches no surface produces zero pixels, and that moving the box by 1 meter moves the mark without a seam. Print the number of active decals per frame (should be at or under the cap) and the screen fraction covered by the largest box; under about 25 percent is a good starting target. Put a decal on a wall that meets a floor at 90 degrees and confirm the angle fade removes the stretched part on the floor. Capture GPU time with 0, 64 and 256 decals; expect it to grow roughly with covered pixels, not with the count.
+
+
+**References**
+
+- ★ [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) — Adrian Courrèges, 2016. A frame-by-frame breakdown that shows decals stored in an atlas and applied while meshes are rendered, with lights, decals and cubemaps listed per cluster (up to 256 of each).
+- [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf) — Tiago Sousa and Jean Geffroy (id Software), 2016. The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster.
+- [Screen Space Decals in Warhammer 40,000: Space Marine](https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854) — Pope Kim (Relic Entertainment), 2012. The shipped-game version of deferred box decals: the depth-rebuild steps, and the problems they hit (blending normals and specular power in the G-buffer, dynamic objects, side stretching, clipped decals, performance).
+- [Blending in Detail](https://blog.selfshadow.com/publications/blending-in-detail/) — Colin Barré-Brisebois and Stephen Hill, 2012. Why adding normal maps linearly fails and the few lines of reoriented normal mapping that do it right. Use it for the normal part of any decal.
+- [Decal Renderer Feature reference (URP)](https://docs.unity3d.com/6000.0/Documentation/Manual/urp/renderer-feature-decal-reference.html) — Unity Technologies, 2026. Technique Automatic, DBuffer or Screen Space, which surface data each writes (Albedo, Albedo Normal, Albedo Normal MAOS), and their limits (no OpenGL ES for DBuffer, a depth-normal prepass that hurts tile-based GPUs).
+- [Decal Projector reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/decal-projector-reference.html) — Unity Technologies, 2026. Decal Layers, Angle Fade (needs Decal Layers), Start Fade and Draw Distance, Affects Transparent and its shared atlas, and the limits for emissive decals.
+- [Using decals](https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html) — Godot Engine contributors, 2026. Every Decal node parameter (Normal Fade, Upper and Lower Fade, Distance Fade, Cull Mask, Sorting Offset), per-renderer limits, and performance advice.
+- [Decal Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine) — Epic Games, 2026. The Deferred Decal material domain, Decal Response options, DBuffer textures, and the cost notes (depth prepass, no DBuffer on mobile).
+- [Using Mesh Decals in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine) — Epic Games, 2026. Decal materials applied to real meshes, so they wrap edges and follow splines; sorted by depth, with no artist sort order.
+
+**Engines**
+
+- Unity: URP: add the Decal Renderer Feature to the Renderer asset, then put Decal Projector components in the scene with a Shader Graph material of the Decal type. Technique is Automatic, DBuffer or Screen Space. DBuffer writes Albedo, Albedo Normal or Albedo Normal MAOS (it can also change metallic, smoothness and occlusion), needs a depth-normal prepass and does not work on OpenGL ES or on particles and terrain details. Screen Space reconstructs normals from depth (Normal Blend Low, Medium, High = 1, 3 or 5 depth samples) and is recommended for tile-based mobile GPUs. Decals do not project onto transparent surfaces, and the SRP Batcher is not used, so use one atlas and GPU instancing. HDRP adds Decal Layers, Angle Fade (needs Decal Layers) and Affects Transparent (its textures share one atlas).
+- Unreal: A Decal Actor with a material whose Material Domain is Deferred Decal (Blend Mode Translucent or Alpha Composite). Decal Response chooses which of Color, Normal and Roughness it writes; DBuffer decals write into small buffers before the base pass, need the depth prepass and are not supported on mobile. The Decal Actor has Fade Screen Size, Fade Start Delay, Fade Duration and Sort Order (higher renders on top). Mesh decals apply a decal material to a static or skeletal mesh with no projection, so they follow splines and wrap edges, but they sort by depth with no artist sort order. For roads and landscape detail consider Runtime Virtual Texturing, which caches the result instead of drawing it every frame. Substrate needs DBuffer decals on, per the decal docs.
+- Godot: Decal node (Godot 4). Albedo, Normal, ORM and Emission textures; Albedo Mix 0 for normal and ORM-only decals such as footsteps or wet puddles; Normal Fade (0.0 to 0.999) against stretching, Upper and Lower Fade, Distance Fade, Cull Mask, and Sorting Offset for overlapping order. Decals cannot change height or use custom shaders. Forward+ clusters decals together with lights and probes (default limit 512 clustered elements, Max Clustered Elements). Mobile and Compatibility allow 8 decals per mesh; Compatibility allows 64 per view (Max Decals). Rendering > Textures > Decals > Filter controls decal filtering.
+
+**Technique family** (Ways to put detail onto existing surfaces, oldest first.)
+
+- **Mesh decals** (classic): Extra triangles laid just above the surface (or cut from it), drawn with blending. In Unreal they use a decal material on real meshes. Cost: One draw and the pixels of its triangles per decal; extra geometry to build.. Good: Exact fit, wraps edges and follows splines, works in any renderer and gets full lighting.. Watch out: Z-fighting without an offset, built per surface, awkward on moving or skinned geometry.. [Using Mesh Decals in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine)
+- **Deferred (screen-space) box decals** (2012): Rasterize a box, rebuild the position from the depth buffer, reject pixels outside the box and write into the G-buffer before lighting. Cost: Box overdraw plus a depth read per covered pixel; light once per pixel no matter how many decals.. Good: Any receiver geometry, no mesh work, one lighting pass.. Watch out: Needs a deferred renderer or depth and normals; packed G-buffers make normal and specular blending hard; stretches on steep surfaces; skinned characters need masking.. [Screen Space Decals in Warhammer 40,000: Space Marine](https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854)
+- **DBuffer decals** (2010s): Decals render into a small decal buffer before the opaque pass; opaque materials blend it in while shading. Cost: A depth prepass, the decal buffer's memory and bandwidth, and box overdraw.. Good: Works with forward and deferred, affects normals, roughness and occlusion cleanly.. Watch out: Not on OpenGL ES or mobile in some engines; less efficient on tile-based GPUs.. [Decal Renderer Feature reference (URP)](https://docs.unity3d.com/6000.0/Documentation/Manual/urp/renderer-feature-decal-reference.html)
+- **Clustered or tiled forward decals** (2016): Decals are put in per-cluster lists, kept in an atlas, and each pixel loops over its decals while shading the material. Cost: A per-pixel loop in every material shader; id Tech 6 allows up to 256 decals per cluster.. Good: One pass, no box overdraw, MSAA friendly, works for forward renderers.. Watch out: Branching and register pressure in the material shader; hard limits per cluster.. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
+- **Virtual texture decals** (2020s): Roads, splines and decal-like materials are written once into a cached landscape texture instead of drawn every frame. Cost: A page cache in memory and the render cost of each page when it is updated.. Good: Runtime cost does not depend on decal count; fits landscapes.. Watch out: Limited by texture resolution and by landscape coverage; setup is heavier.. [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine)
+
+**VR:** Projected decals reconstruct from the depth buffer, so with single-pass stereo each eye must read its own depth. Keep decal counts and screen coverage low because the cost is per eye. Close up in VR a flat decal on a curved surface or one without a normal map is obvious, so give hero decals normals and angle fade.
+
+
+### Weathering: wear, dirt, wetness and snow
+
+*Drive dirt, edge wear, rain and snow from a few masks instead of repainting every asset*
+
+**Also called:** procedural wear, edge wear, cavity dirt, wet surfaces, wetness shader, puddles, rain wetness, snow accumulation, procedural snow, moss mask, smart material, smart mask, curvature mask, dirt mask, dynamic weather materials, material layering, world aligned blend, up vector blend
+
+
+**Spec:** Build a weathering layer applied after the base material. Inputs per pixel: curvature (0.5 flat), AO, height (0 low, 1 high), shading normal in world space, world position; globals dirt, wet and snow in 0 to 1. Edge wear = smoothstep(0.55, 0.75, curvature + (noise - 0.5) * 0.3) * dirt. Cavity grime = (1 - AO)^2 * dirt. Wet: porosity = smoothstep(0.4, 0.8, roughness) * (1 - metallic); albedo *= lerp(1, lerp(1, 0.2, porosity), wet); roughness *= lerp(1, lerp(1, 0.2, porosity), 0.5 * wet); pool = saturate((wet * 0.6 - height) * 8): flat normal, roughness 0.02. Snow = smoothstep(0.55, 0.85, N.up + noise) * snow. Debug: one grayscale view per mask.
+
+
+**Symptoms:** dirt and wear need to appear on any asset without hand painting each one; i want rain to make the world wet and leave puddles; snow should cover only the tops of objects and not the undersides; wet surfaces look like plastic or are too dark everywhere, even on metal; the edges of my props look too clean and brand new
+
+**When not to use it:** If the conditions do not change at runtime, bake the weathering into the textures (a Substance smart material or generator): it is cheaper, art-directable and exact. Do not use screen-space curvature for edge wear on low-poly assets; bake it. Do not run all four effects on every pixel of a mobile game: turn on only the ones that change (usually wetness or snow), and use a decal or a vertex color blend for the rest. If a prop is rotated at will and should look the same from every side, a world-up snow mask will put snow on the wrong face.
+
+**Check that it worked:** Add one debug view per mask (edge wear, cavity, wet, pool, snow) in grayscale, and check each on a cube, a sphere and a rotated prop. Check that at wet = 1 and porosity 1 the albedo is multiplied by 0.2 (Lagarde's chosen floor; his measured data spans 0.2 to 1.0), that a metal albedo does not change, and that puddle pixels have roughness near 0.02 and a flat normal. At snow = 1 the faces with normal.y below 0.5 must be unchanged, and a surface under a roof must stay clear. Compare GPU time with all effects on and with all at 0; the branch for amount 0 should cost close to nothing if you skip it.
+
+
+**References**
+
+- ★ [Water drop 3b - Physically based wet surfaces](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/) — Sébastien Lagarde, 2013. The key reading for wetness: why porous rough materials darken and smooth ones do not, the porosity factor lerp(1, 0.2, porosity), the roughness change, ignoring metals, and thin water layers and puddles. Numbers and code included.
+- [Water drop 2b - Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/) — Sébastien Lagarde, 2013. Dry, wet, drenched and puddle regions; puddles painted in vertex color alpha or taken from the height map (black means low, water collects); flattening the normal as water gets deeper.
+- [Water drop 1 - Observe rainy world](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/) — Sébastien Lagarde, 2012. Photo reference of how real wet worlds look (reflections, water collecting in low spots, Fresnel on water layers). Look before you tune numbers.
+- [Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2](https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech) — Daniel Barrero (Relic Entertainment), 2013. Procedural snow on world objects from the up vector and the pixel normal (so normal maps count), how to control the amount, edge fading and virtual extrusion, and why painting snow into every texture does not scale.
+- [Real-time Rendering of Accumulated Snow](https://ep.liu.se/ecp/013/007/ecp01307.pdf) — Per Ohlsson and Stefan Seipel, 2004. A shadow-map-like depth test from above decides how much snow a surface gets, modified by slope, so sheltered surfaces stay clear. The idea behind a shelter mask.
+- [Metal Edge Wear generator](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear) — Adobe (Substance 3D Painter), 2026. How a production tool builds an edge wear mask: baked curvature, ambient occlusion, position and world-space normal, plus grunge noise. Copy the inputs and the parameters (Curvature Weight, AO masking, contrast).
+- [Mask Editor generator](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/mask-editor) — Adobe (Substance 3D Painter), 2026. A general mask builder that combines textures, AO, curvature, world-space normal, position gradient and thickness. A good map of which baked inputs a weathering mask can use.
+- [Utility Material Expressions (Distance Field nodes)](https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine) — Epic Games, 2026. DistanceToNearestSurface and DistanceFieldGradient, which give a runtime contact and cavity signal for any mesh (they need Generate Mesh Distance Fields in the project settings).
+- [Spatial shaders](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) — Godot Engine contributors, 2026. NORMAL, INV_VIEW_MATRIX and the world_vertex_coords render mode, which is what you need to get a world-space up mask in a Godot shader.
+
+**Engines**
+
+- Unity: No built-in weathering node in Lit or Terrain Lit that I could find; build it as a Shader Graph subgraph using the Normal Vector node (World space) and the Position node (World space) with a noise node. Use baked curvature and AO packed into a mask texture or vertex colors. Wet or dirty patches can also come from decals: URP DBuffer Surface Data Albedo Normal MAOS changes base color, normal, metallic, smoothness and occlusion, so a decal can darken and gloss a spot. For terrain the Shader Graph Terrain Shaders sample has an Altitude Mask and a Terrain Angle Mask (white on flat, black on steep) that drive snow and rock automatically.
+- Unreal: In a material, take the Pixel Normal in world space and use its Z (Unreal is Z-up) for the up mask; Absolute World Position drives height. DistanceToNearestSurface and DistanceFieldGradient give contact and cavity masks for any mesh when Generate Mesh Distance Fields is on. Paint masks with mesh vertex color, or write wetness into a Runtime Virtual Texture over the landscape. Water over a base layer can be built with Substrate's vertical layering; the UE 5.9 docs page marks Substrate as Beta. Landscape Layer Blend can drive the wet and snowy variants of a layer.
+- Godot: StandardMaterial3D has no wetness or snow. In a spatial fragment shader, NORMAL is in view space; the world normal is (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, and render_mode world_vertex_coords gives world-space vertex data in vertex(). Use that .y for the up mask. Decal nodes can carry wetness: set Albedo Mix to 0 for normal and ORM-only decals such as puddles and footprints. Terrain3D has an Auto Shader that picks textures by slope and height, and its world-normal blend adjustment lets a normal map shape an overlay.
+
+**Technique family** (Where the mask comes from, from simplest to most dynamic.)
+
+- **Painted vertex or texture masks** (classic): Artists paint wear, dirt or puddle locations into vertex colors or a mask texture and the shader blends dry and weathered parameters. Cost: One extra channel; no runtime math beyond a lerp.. Good: Full art control, cheap, works on any hardware.. Watch out: Hand work for each asset and level; static.. [Water drop 2b - Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/)
+- **Baked curvature and AO generators** (2010s): Bake curvature, AO, position and world-space normal maps from the mesh, then build wear and dirt masks from them with a generator or smart material, and bake the result into the texture set or keep the mask. Cost: Free at runtime if baked into the textures; one mask texture if kept.. Good: Accurate edges and cavities, art directable, the standard in tools.. Watch out: Tied to the mesh and its UVs; kit pieces reused in new places get wrong grime; static.. [Metal Edge Wear generator](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear)
+- **World-space normal and height masks** (2013): Compare the pixel normal with the world up vector for snow, dust and moss, add noise, optionally read a height map for puddles or a top-down depth for shelter. Cost: A dot product, a few noise samples and a lerp.. Good: Works on any mesh with no authoring and can change at runtime.. Watch out: Looks the same everywhere without noise; ignores shelter unless you add it; wrong on freely rotated props.. [Company of Heroes 2 Rendering Tech](https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech)
+- **Distance-field contact masks** (2020s): Read the distance to the nearest surface from a global distance field to darken grime where objects meet the ground or each other. Cost: One global distance field lookup per pixel; needs the field generated.. Good: Works for any mesh and any placement, with no baking.. Watch out: Coarse, low resolution; only in engines that provide the distance field.. [Utility Material Expressions (Distance Field nodes)](https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine)
+- **Accumulated state (rain simulation, RVT)** (2013): Keep a wetness or snow amount that rises and falls over time and per area, then apply the dry-to-wet blend with that amount. Cost: A global value costs nothing; a per-area texture costs one fetch and an update pass.. Good: Rain that builds up, puddles that dry slowly, snow that melts.. Watch out: Needs a design for state and storage; spatial resolution is limited.. [Water drop 3b - Physically based wet surfaces](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/)
+
+**VR:** Wet and snowy looks depend on highlights and reflections that differ per eye, so check puddle reflections (probes or screen-space) in stereo; a screen-space-only puddle can look wrong in a headset. Keep the noise that breaks masks in world space so it does not swim between eyes.
+
+
 ## Lighting & ray tracing
 
 
@@ -2643,10 +4804,18 @@ Built 2026-12-16.
 
 *How many lights can touch one pixel before the frame dies*
 
+**Also called:** forward rendering, deferred rendering, Forward+, clustered forward, tiled deferred, G-buffer, many lights, visibility buffer, light culling, MegaLights, tiled shading, light limit per object
+
+
 **Spec:** Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 screen tiles x 24 exponential depth slices), run a compute pass each frame that tests every visible light's bounding sphere against each cluster and writes a compact light-index list, then in the pixel shader find the cluster from screen position and view depth and loop only over its lights. Give every light a finite range so culling works, keep a per-cluster cap (e.g. 64) and show a heatmap debug view of lights per cluster.
 
 
 **Symptoms:** frame time jumps when a few more point lights are added; lights pop on and off as objects move between them; objects only receive the 4-8 nearest lights; MSAA does not work with the deferred path; high GPU bandwidth even with simple materials
+
+**When not to use it:** Don't change the rendering path (forward, deferred, clustered) unless a profile shows light count or G-buffer bandwidth as the cost; switching can break custom shaders, MSAA and transparency. With fewer than about 8 dynamic lights, or on mobile and standalone VR, plain forward is usually right. Don't write your own clustered renderer inside Unity, Unreal or Godot; use the engine's Forward+ or deferred path.
+
+**Check that it worked:** Measure frame time at 10, 50, 200 and 500 dynamic lights from the same camera position on the target GPU: clustered cost should grow slowly, plain forward roughly linearly. Turn on the engine's light-count debug view and check that the maximum lights per cluster stays under the cap (for example 64) and that no light has an unbounded range. Compare screenshots of the old and new path with the same lights; they should match except for the known differences.
+
 
 **References**
 
@@ -2680,10 +4849,18 @@ Built 2026-12-16.
 
 *Darkening the corners light cannot reach*
 
+**Also called:** AO, SSAO, HBAO, HBAO+, GTAO, XeGTAO, SAO, screen-space ambient occlusion, ground truth AO, contact darkening, distance field ambient occlusion, RTAO
+
+
 **Spec:** Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise with a depth-aware spatial blur and temporal accumulation. Multiply AO only into indirect diffuse and specular occlusion, not direct lights.
 
 
 **Symptoms:** objects look like they float above the ground; dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; AO gets much stronger when the camera moves close; sunlit surfaces look dirty
+
+**When not to use it:** Don't add screen-space AO to flat-shaded or heavily stylized scenes, or on top of baked AO, because corners get double dark. On mobile and standalone VR it is often too expensive; bake it. Don't turn on ray-traced AO when ray-traced GI or Lumen is already in the frame. If the picture looks flat, look at the lighting and the contrast before adding AO.
+
+**Check that it worked:** Switch to the AO-only debug view and check the values: white on open surfaces, dark only in creases. Compare a directly lit area with AO on and off; the pixel difference must stay under 1% because AO only darkens ambient light. Take screenshots at 1 m and 5 m from the same crease to confirm the radius is in world units, and measure the AO pass at 1080p on the target GPU (aim for 1 ms or less).
+
 
 **References**
 
@@ -2700,13 +4877,16 @@ Built 2026-12-16.
 - Unreal: Screen-space AO in the post-process volume; Lumen provides its own short-range occlusion when enabled. Hardware ray-traced AO exists but is mostly replaced by Lumen.
 - Godot: SSAO and SSIL in the Environment resource (Forward+ only); LightmapGI can bake AO for static meshes.
 
-**Technique family** (Every AO method answers the same question (how much of the sky above this point is blocked?) with a different trade between cost, stability and what it can see.)
+**Technique family** (AO methods from baked to ray-traced, plus the AO-derived terms (bent normals, specular occlusion, micro-shadowing) that stop occluded areas from glowing.)
 
 - **Baked AO** (1998 →): Computed offline by tracing rays, stored in lightmaps or in a texture channel of each asset. Cost: free at run time. Good: exact, noise-free. Watch out: static only: moving objects neither receive nor cast it. [An ambient light illumination model](https://doi.org/10.1007/978-3-7091-6453-2_5)
+- **Bent normals** (2002 →): Store the average unoccluded direction next to the occlusion value, and use it instead of the surface normal when looking up diffuse sky or probe light. Cost: low; one extra vector from the bake or AO pass. Good: ambient light takes the color of the open sky, not of the occluded side, and leaks less. Watch out: only for ambient light, never direct light; needs the extra data stored or output; mixing with normal maps needs care. [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion)
 - **SSAO** (2007, Crytek): For each pixel, test a handful of random points in a sphere around it against the depth buffer; the fraction behind the depth is the occlusion. Cost: low. Good: any scene, no precomputation. Watch out: gray self-occlusion on flat walls, dark halos around objects, only sees what is on screen. [Finding next gen: CryEngine 2](https://doi.org/10.1145/1281500.1281671)
 - **HBAO / HBAO+** (2008, NVIDIA): March the depth buffer in several directions to find the horizon angle in each; the sky above the horizons is open. Cost: medium. Good: far fewer artifacts than sphere sampling, crisper contact shadows. Watch out: still screen-space; HBAO+ trades some quality for speed with interleaved sampling. [Image-space horizon-based ambient occlusion](https://doi.org/10.1145/1401032.1401061)
 - **SAO (scalable AO)** (2012, NVIDIA): Alchemy-style obscurance that reads a mip-mapped depth buffer, so wide radii cost the same as small ones. Cost: low–medium. Good: large radius at a fixed cost. Watch out: an obscurance approximation, not a physically weighted integral. [Scalable Ambient Obscurance](https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance)
+- **Specular occlusion** (2014, Frostbite): Turn the AO value into a specular occlusion that also depends on roughness and view angle, then multiply reflection-probe light by it. Plain AO is too wide for a glossy lobe. Cost: a few operations in the lighting shader; no extra pass. Good: stops reflection probes from glowing inside crevices, using AO you already have. Watch out: an empirical fit, not physical; on very smooth surfaces SSR or ray-traced reflections are a better answer. [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf)
 - **GTAO** (2016, Activision): Horizon-based, but the inner integral is solved analytically and cosine-weighted, so it matches a ray-traced reference; spread over frames with temporal and spatial filtering. Adds a multi-bounce fit and specular occlusion. Cost: medium. Good: close to ground truth, stable, the current default in many engines. Watch out: screen-space: off-screen and hidden occluders are still missing. [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion)
+- **Micro-shadowing** (2016, Naughty Dog): Treat the baked AO value as a cone angle. When the light arrives lower than the edge of that cone, fade the direct light out softly, mostly near the light terminator. Cost: a few operations in the material or lighting shader. Good: fills small cracks that the low-poly mesh and normal map cannot shadow, so direct light looks less flat. Watch out: approximate: AO plus a normal is not enough data, as the authors say; it needs consistent AO maps. [The Technical Art of Uncharted 4](https://www.advances.realtimerendering.com/other/2016/naughty_dog/NaughtyDog_TechArt_Final.pdf)
 - **XeGTAO** (2021, Intel): An open-source, documented GTAO implementation with bent normals and a denoiser, ready to drop into an engine. Cost: medium. Good: readable reference code with tuning notes. Watch out: same screen-space limits as GTAO. [XeGTAO](https://github.com/GameTechDev/XeGTAO)
 - **Distance-field AO** (2014, Unreal Engine 4): Cone-trace precomputed signed distance fields of meshes instead of the depth buffer, so occluders behind the camera still count. Cost: medium. Good: sees off-screen geometry, soft large-scale occlusion. Watch out: only static, rigid meshes; small details are lost at distance-field resolution. [Distance Field Ambient Occlusion](https://dev.epicgames.com/documentation/en-us/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine)
 - **Ray-traced AO** (2018 →): Short rays against the scene's BVH, one or a few per pixel, then a denoiser. Cost: high. Good: correct for off-screen and hidden geometry, moving objects included. Watch out: needs RT hardware and a denoiser; noise and ghosting if under-sampled. [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2)
@@ -2720,10 +4900,18 @@ Built 2026-12-16.
 
 *Probes, screen space or rays: pick where it breaks*
 
+**Also called:** reflection probes, reflection captures, SSR, screen space reflections, planar reflections, cubemap reflections, box projection, parallax-corrected cubemaps, Lumen Reflections, ray-traced reflections, mirror rendering, stochastic SSR
+
+
 **Spec:** Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.
 
 
 **Symptoms:** reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky; a reflection slides across the floor as the player walks; a mirror shows nothing behind the player
+
+**When not to use it:** Don't turn on screen-space or ray-traced reflections everywhere. Matte surfaces (roughness above about 0.4) look the same with a probe, and mobile and VR usually can't afford more than probes. Use planar reflections only for a single flat mirror or water surface, since each one costs a second render. In a mostly matte level, well-placed box-projected probes are enough.
+
+**Check that it worked:** Set up a reflective floor with an object just off screen and compare SSR on and off: count pixels in the reflective area with luminance under 0.01, which should be 0 (no black holes where rays fail). Pitch the camera down and sweep objects across the screen edge to check the reflection fades instead of cutting. Measure each technique's GPU time separately, and compare a probe's average brightness with the room's lighting; they should be within about 2x.
+
 
 **References**
 
@@ -2749,8 +4937,10 @@ Built 2026-12-16.
 - **Parallax-corrected probes** (2012): Intersect the reflected ray with a proxy box around the probe before the lookup, so the reflection lines up with the room. Cost: low. Good: convincing interiors from baked probes. Watch out: only correct for box-like rooms; static content. [Image-based Lighting approaches and parallax-corrected cubemap](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/)
 - **Planar reflections** (1990s →): Render the scene a second time from a camera mirrored in the plane. Cost: high (a second scene render). Good: exact for one flat surface such as water or a mirror. Watch out: one plane per extra render; doubles draw calls.
 - **Screen-space reflections** (2011 →): March the reflected ray through the depth buffer and reuse the color where it hits. Cost: medium. Good: dynamic, contact-correct reflections of what is on screen. Watch out: anything off screen or hidden is missing; needs a probe fallback. [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/)
+- **Hi-Z screen-space reflections** (2014): Build a max-depth mip chain of the depth buffer. The ray takes large steps through empty space and drops to finer mips only near a surface. The chapter also cone-traces the color pyramid for glossy blur. Cost: medium; the mip build plus fewer samples per ray than a linear march. Good: long rays stay affordable, and rough surfaces get blurrier reflections with distance. Watch out: same screen-space gaps as plain SSR; the fast tracer and the cone tracer want different step patterns. [Hi-Z Screen-Space Cone-Traced Reflections](https://doi.org/10.1201/b16721-13)
 - **Stochastic SSR** (2015, Frostbite): Importance-sample rough reflections with a few rays per pixel, reuse neighbors' rays and filter over time. Cost: medium. Good: glossy reflections that match the material roughness. Watch out: screen-space limits remain; temporal noise. [Stochastic Screen-Space Reflections](https://advances.realtimerendering.com/s2015/index.html)
 - **Ray-traced reflections** (2018 →): Trace reflection rays against the BVH, shade the hits, and denoise; often hybrid with SSR first. Cost: high. Good: off-screen and hidden objects reflect correctly. Watch out: shading the hit points is expensive; needs simplified materials and a denoiser. [Hybrid Rendering for Real-Time Ray Tracing](https://media.contentapi.ea.com/content/dam/ea/seed/presentations/2019-ray-tracing-gems-chapter-25-barre-brisebois-et-al.pdf)
+- **Hybrid SSR with ray-traced fallback** (2018 →): Trace the screen first, which is cheap and exact for what is visible. Rays that miss or leave the screen continue in the world (hardware rays or distance fields), and probes catch what is left. Lumen works this way. Cost: high but adaptive; expensive rays only where screen traces fail. Good: off-screen and hidden surfaces appear, and on-screen detail stays sharp. Watch out: visible seams where the tracers disagree; needs ray-tracing hardware or distance fields, plus denoising and tuning. [Lumen Technical Details in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine)
 
 **VR:** SSR is risky in VR: each eye sees different on-screen content, so reflections can differ between eyes and break stereo fusion. Prefer parallax-corrected probes and baked reflections; on standalone, a few low-resolution probes are the realistic budget. Planar or ray-traced mirrors cost a full extra view per eye.
 
@@ -2761,10 +4951,18 @@ Built 2026-12-16.
 
 *Light that bounces before it reaches the eye*
 
+**Also called:** GI, indirect lighting, bounce lighting, light probes, Adaptive Probe Volumes, Lumen, SDFGI, VoxelGI, DDGI, voxel cone tracing, color bleeding, irradiance volumes
+
+
 **Spec:** Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for walls, less for distant terrain), place light probes on a grid in playable space (denser near light transitions, ~1-2 m apart) so dynamic objects receive bounce light, and only use a dynamic GI system (DDGI probes with distance-based visibility, Lumen or SDFGI) if lights or geometry change at runtime. Budget dynamic GI at a fixed ms cost, update a subset of probes per frame, and hide the multi-frame lag with hysteresis around 0.95-0.98.
 
 
 **Symptoms:** shadowed areas are flat, uniformly dark or a single ambient color; characters look pasted on top of a nicely baked level; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second; lightmap bakes take hours and every change needs a rebake
+
+**When not to use it:** Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting changes at runtime, or on mobile, standalone VR and low-end PCs; bake lightmaps and probes instead. Don't bake for levels built at runtime or generated procedurally. Don't enable two GI systems at once, because their results add up.
+
+**Check that it worked:** Read the GI pass time in the GPU profiler and compare it with a budget you set (for example 3 ms on the target GPU). Capture screenshots with GI on and off from a fixed camera. Switch a light off and record how many frames pass until a nearby wall's brightness settles within 5%. Check for leaks by sampling the lighting just behind a thin wall (it should be near zero) and use the lightmap density debug view to confirm the texel density, about 10-20 per meter.
+
 
 **References**
 
@@ -2789,9 +4987,12 @@ Built 2026-12-16.
 - **Lightmaps (radiosity / baked)** (1984 →): Solve light bouncing offline and store the result in textures on static surfaces. Cost: free at run time, long bakes. Good: high quality, cheap to display, the VR and mobile default. Watch out: static lights and geometry; memory for the maps. [Modeling the interaction of light between diffuse surfaces](https://doi.org/10.1145/964965.808601)
 - **Irradiance volumes / light probes** (1998 →): Store incoming light at points in space so moving objects can pick up baked bounce light. Cost: low. Good: dynamic objects match the baked world. Watch out: leaks through thin walls, coarse. [The irradiance volume](https://doi.org/10.1109/38.656788)
 - **Spherical-harmonic probes** (2001): Compress each probe's lighting into 9 spherical-harmonic coefficients that are cheap to evaluate per pixel. Cost: very low. Good: smooth, tiny storage. Watch out: only low-frequency light; no sharp bounces. [An efficient representation for irradiance environment maps](https://doi.org/10.1145/383259.383317)
+- **Screen-space GI (SSGI)** (2009 →): Treat the lit screen as the whole scene. Gather bounced light from nearby on-screen pixels or short depth-buffer rays, and add it to the lighting you already have. Cost: medium; usually run at half resolution and denoised. Good: fully dynamic with no bake, colored bounce from anything visible, any geometry. Watch out: only sees the screen, so the lighting changes when the camera turns or a bright surface leaves the frame; noisy. [Approximating dynamic global illumination in image space](https://doi.org/10.1145/1507149.1507161)
 - **Voxel cone tracing** (2011): Voxelize the scene into a mip-mapped 3D texture and trace a few wide cones through it per pixel. Cost: high memory and voxelization cost. Good: fully dynamic diffuse and glossy bounce. Watch out: light leaks, voxel resolution limits. [Interactive Indirect Illumination Using Voxel Cone Tracing](https://doi.org/10.1111/j.1467-8659.2011.02063.x)
 - **DDGI (ray-traced probes)** (2019, NVIDIA): A probe grid updated every frame with a few rays per probe, storing distance too so probes behind walls are ignored. Cost: medium. Good: dynamic, leak-resistant, scalable. Watch out: still low-frequency; needs probe placement care. [Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields](https://jcgt.org/published/0008/02/01/)
+- **Surfel GI** (2021, EA SEED / Frostbite): Spawn small discs (surfels) on surfaces as they come into view. Each one keeps accumulating light from a few rays per frame, and pixels gather from nearby surfels. Cost: medium to high; hardware ray tracing with a set ray budget. Good: no pre-computation, no special UVs; handles skinned characters and large scenes. Watch out: indirect diffuse only in the shipped version; needs hardware ray tracing; lighting lags behind fast changes. [Global Illumination Based on Surfels](https://www.advances.realtimerendering.com/s2021/SIGGRAPH%20Advances%202021%20-%20Surfel%20GI.pdf)
 - **Lumen** (2022, Unreal Engine 5): A hybrid: screen traces first, then signed distance fields or hardware rays, with a surface cache and radiance caching. Cost: high, scalable. Good: dynamic GI and reflections without baking. Watch out: noise and lag after fast lighting changes; heavy on low-end hardware. [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/index.html)
+- **Radiance cache (world-space probes)** (2022 (GI-1.0, Brixelizer GI)): Two caches. Probes on visible surfaces give screen-sized detail, and a world-space cache (a spatial hash of cells) stores incoming light for the rays they shoot. Lumen and AMD's GI-1.0 both build on screen-space radiance caching. Cost: medium; 3.5-4.2 ms at 1080p on a Radeon RX 6900 XT in the GI-1.0 paper. Good: responsive and leak-resistant, and the rays are shared across pixels and frames. Watch out: two caches, hashing and denoising to build and tune; needs a way to trace the scene, and lagging cache updates after lighting changes. [GI-1.0: A Fast and Scalable Two-level Radiance Caching Scheme for Real-time Global Illumination](https://arxiv.org/abs/2310.19855)
 - **Path-traced GI** (2023 → (e.g. Cyberpunk 2077 RT Overdrive)): Trace full light paths per pixel with resampling (ReSTIR) and heavy denoising. Cost: very high. Good: closest to ground truth, unified lighting. Watch out: top-end GPUs only; relies on upscaling and frame generation. [RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further](https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/)
 
 **VR:** On standalone headsets bake everything: lightmaps plus probes are the only GI that fits a mobile GPU at 72-90 Hz. On PC VR or PSVR2, dynamic GI must be rendered for both eyes at high resolution; prefer baked lighting and reserve dynamic GI for low-frequency probe updates spread over many frames.
@@ -2803,10 +5004,18 @@ Built 2026-12-16.
 
 *Pay for bounce light once at build time, read it back as a texture forever*
 
+**Also called:** light baking, Lightmass, GPU Lightmass, Progressive Lightmapper, LightmapGI, lightmap UV, lightmap resolution, static lighting, Bakery, lightmapping, radiosity bake, Generate Lightmap UVs
+
+
 **Spec:** Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, charts padded by at least 2 texels at the target resolution, texel density matched within 2x across the scene), pack into atlases, path-trace each texel with N bounces and denoise. At runtime sample the lightmap with UV2 for static objects and add realtime direct light only where needed. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.
 
 
 **Symptoms:** dark lines or light leaks along mesh seams and corners; blocky or blurry shadows that vary from wall to wall; moving characters look too bright or too dark against the level; shadows remain where a moved object used to be; bake times of hours for a small edit
+
+**When not to use it:** Don't bake lightmaps for scenes with a time-of-day cycle, destructible or player-built levels, mostly moving geometry, or huge open worlds where memory and bake time explode; use realtime GI, probes or a few dynamic lights. In a small stylised game with simple lighting, unlit or vertex-lit materials may look the same with no UV2 work. If you only target desktop and console and the engine has realtime GI, try that before committing to a bake workflow. Never ship a bake without checked lightmap UVs.
+
+**Check that it worked:** Use the engine's checkers: Unity Scene view Global Illumination modes (UV Overlap, Texel Validity, UV Charts), Unreal's Lightmap Density view mode. Check texel density is within 2x across the scene, charts have at least 2 texels of padding, and no lightmap UVs overlap; fail the build otherwise. Log total atlas memory against your budget, and record bake time. Screenshot with lightmaps on and off to find seams, black patches and light leaks, and stand a dynamic character in baked shadow and in baked sun to check the probes match.
+
 
 **References**
 
@@ -2831,10 +5040,18 @@ Built 2026-12-16.
 
 *Rays are cheap to cast, expensive to shade*
 
+**Also called:** RTX, DXR, DirectX Raytracing, hardware ray tracing, BLAS, TLAS, acceleration structure, Vulkan ray tracing, RT cores, RayTracingAccelerationStructure, inline ray queries, two-level BVH
+
+
 **Spec:** Add hybrid ray-traced shadows: keep rasterised G-buffer, build one BLAS per static mesh at load (prefer fast trace), refit skinned meshes each frame with full rebuilds every N frames, rebuild the TLAS each frame, and in a compute pass use inline ray queries (RayQuery) from each pixel toward one jittered point on the light with ACCEPT_FIRST_HIT_AND_END_SEARCH. Trace at 1 ray per pixel, mark alpha-tested geometry non-opaque only where needed, then denoise. Log BLAS build time, TLAS build time and trace time separately.
 
 
 **Symptoms:** GPU frame time spikes when many skinned characters appear; ray-traced shadows look noisy or speckled; frame time scales with how many rough reflective surfaces are on screen; foliage makes ray tracing much slower; acne or dark speckles on surfaces with RT shadows
+
+**When not to use it:** Don't add ray tracing for consoles' base mode, mobile, standalone VR, or GPUs without RT hardware, or when baked lighting already looks right. In Godot there is no built-in hardware ray tracing, so use SDFGI or VoxelGI. In Unity it is HDRP only, and HDRP is in maintenance mode (no new features planned), so don't start a new project around it without telling the person.
+
+**Check that it worked:** Log BLAS build, TLAS build, trace and denoise times separately in the GPU profiler and compare the total with a budget you agree on first (for example 3 ms at 1080p, 60 fps). Render a flat plane with only the ray-traced shadow visible: no speckles (acne) should show. Capture RT on and off from a fixed camera. Compare refitting skinned meshes with full rebuilds, and report rays per pixel.
+
 
 **References**
 
@@ -2849,7 +5066,7 @@ Built 2026-12-16.
 
 **Engines**
 
-- Unity: HDRP only: enable DXR in the HDRP asset and use ray-traced shadows, reflections, AO and GI overrides; the RayTracingAccelerationStructure API is available for custom passes.
+- Unity: HDRP only: enable DXR in the HDRP asset and use ray-traced shadows, reflections, AO and GI overrides; the RayTracingAccelerationStructure API is available for custom passes. Since Unity 6.5 HDRP is in maintenance mode (no new features planned) and URP has no ray-traced overrides.
 - Unreal: Enable Support Hardware Ray Tracing; Lumen can use it for GI and reflections, plus ray-traced shadows and translucency. Use ProfileGPU and ray tracing debug views to find costly instances.
 - Godot: No built-in hardware ray tracing in the stable release at time of writing; SDFGI and VoxelGI give ray-traced-style effects through software tracing of distance fields and voxels.
 
@@ -2860,10 +5077,18 @@ Built 2026-12-16.
 
 *Random paths, averaged until the noise goes away*
 
+**Also called:** Monte Carlo path tracing, Monte Carlo rendering, unbiased rendering, RTXDI, ReSTIR, ReSTIR GI, RTX Remix, offline renderer, progressive rendering, reference renderer, ground truth rendering, Path Tracer viewport
+
+
 **Spec:** Write a path tracer for the reference/photo mode: per pixel, trace a camera ray, at each hit do next-event estimation to one light chosen by power (with MIS against BRDF sampling), sample the next direction from the BRDF, apply Russian roulette after 3 bounces, accumulate progressively while the camera is still, and reset on any change. For real-time, use ReSTIR DI for direct lighting with temporal and spatial reuse at 1 spp, and feed the result plus albedo, normal, depth and motion vectors to a denoiser.
 
 
 **Symptoms:** image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; small bright lights are lost in noise; frame time is fine but the denoised image is blurry or smeared; scenes with many lights are much noisier than scenes with one
+
+**When not to use it:** Don't ship a path tracer as the main real-time mode, and don't write one in-house when the engine has one (Unreal Path Tracer, Unity HDRP Path Tracing, Blender Cycles); HDRP is in maintenance mode, so don't expect new features. Use it as a reference for tuning raster or baked lighting, and for photo modes. It is out of reach for VR and consoles' main mode.
+
+**Check that it worked:** Run a convergence test: render at 16, 64, 256 and 1024 samples and measure error against a 4096-sample reference; each 4x in samples should halve the error. Run a white-furnace test: a white diffuse sphere in a uniform white environment must render as 1.0 within 0.01. Assert that accumulation resets when the camera or a light moves, and count fireflies (pixels over 10x the median).
+
 
 **References**
 
@@ -2888,10 +5113,18 @@ Built 2026-12-16.
 
 *Reuse last frame's samples without dragging its ghosts*
 
+**Also called:** denoiser, NRD, NVIDIA Real-Time Denoisers, SVGF, ReBLUR, OptiX denoiser, OIDN, Open Image Denoise, DLSS Ray Reconstruction, ray reconstruction, temporal accumulation, noisy ray tracing
+
+
 **Spec:** Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history where depth or normal differ beyond thresholds, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping; clamp history to the neighborhood color box to limit ghosting; remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.
 
 
 **Symptoms:** ghost trails behind moving characters in reflections or GI; a light switches off but the room fades to dark over a second; noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls; textures look smeared on surfaces with ray-traced lighting
+
+**When not to use it:** Don't denoise images that already have plenty of samples (offline renders, baked lighting), and don't hand-write a denoiser when the engine or a vendor library (NRD, DLSS Ray Reconstruction, OIDN) is available; write your own only for simple signals such as shadows or AO. In VR, temporal denoising causes ghosting and eye differences, so prefer low-noise sources. Don't run TAA or an upscaler on the noisy image before the denoiser.
+
+**Check that it worked:** Render a 1-sample frame, the same frame denoised, and a 1024-sample reference. The denoised image's error against the reference (RMSE or SSIM) should be well below the noisy image's, for example under a quarter. Move a light at constant speed and count the frames until a pixel's brightness is within 10% of its target, to measure lag and trails. Check texture detail is unchanged (compare sharpness in a textured area before and after) and that the pass costs 1-3 ms.
+
 
 **References**
 
@@ -2908,7 +5141,836 @@ Built 2026-12-16.
 - Unreal: Lumen and ray-traced effects have built-in denoisers; the NVIDIA DLSS plugin adds Ray Reconstruction, and the NRD/RTXDI branches and plugins expose NVIDIA's denoisers.
 - Godot: No ray-traced denoiser is needed for its built-in GI; SDFGI and VoxelGI use temporal and spatial filtering internally, and TAA/FSR2 handle general temporal noise.
 
+**Technique family** (A ray tracer gives about one noisy sample per pixel. The denoisers differ in what they trust to fill the gap: neighbors, the previous frame, or a trained network.)
+
+- **Spatial bilateral / à-trous** (2010): Blur the noisy lighting with a filter that stops at edges in depth, normal and color. The à-trous trick doubles the spacing between taps on each pass, so a few passes cover a wide area cheaply. Cost: low to medium; about five full-screen passes. Good: stateless: no motion vectors, no history, so no ghosting. Watch out: blurs detail and contact shadows; blotchy at one sample per pixel; blurs textures if the albedo is not separated. [Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering](https://jo.dreggn.org/home/2010_atrous.pdf)
+- **SVGF** (2017): Accumulate over time with motion vectors, estimate per-pixel variance from the history, then run à-trous passes that blur more where variance is high. Cost: medium; a temporal pass plus about five spatial passes. Good: clean diffuse light and soft shadows from about one sample per pixel, and the filter adapts to the noise level. Watch out: ghosting and lag when lights or objects move; blurs sharp specular; blotchy right after disocclusion. [Spatiotemporal variance-guided filtering: real-time reconstruction for path-traced global illumination](https://doi.org/10.1145/3105762.3105770)
+- **A-SVGF** (2018): Estimate temporal gradients by re-shading a few pixels with the previous frame's random numbers. Where lighting has changed, shorten the history. Cost: medium; SVGF plus a gradient estimation pass. Good: much less lag and ghosting when lights move, while static areas stay stable. Watch out: the renderer must cooperate by controlling its random numbers and re-shading samples; more complex than SVGF. [Gradient Estimation for Real-time Adaptive Temporal Filtering](https://doi.org/10.1145/3233301)
+- **ReLAX / ReBLUR (NVIDIA NRD)** (2020s, NVIDIA): Production denoisers. ReLAX is à-trous based and was designed for RTXDI signals, ReBLUR is a recurrent blur, and SIGMA handles shadows. They take normals, roughness, motion and hit distance, and denoise each signal on its own. Cost: medium; several passes per signal. Good: ready to drop in, with variants for diffuse, specular, occlusion and shadow signals. Watch out: each signal needs its own packed inputs and tuning; fine detail can smear under motion. [NVIDIA Real-time Denoising (NRD) library](https://github.com/NVIDIA-RTX/NRD)
+- **Neural denoisers (OIDN)** (2010s →): A trained network filters the noisy image, guided by albedo and normal buffers. It handles anything from one sample per pixel to nearly converged. Intel's Open Image Denoise is the common library. Cost: high; a full network per frame, with a fast quality mode for previews. Good: the cleanest result from very few samples, with no hand-tuned filters and no vendor lock. Watch out: usually too heavy for a game frame; it filters a single frame, so temporal stability is up to you. [Intel Open Image Denoise](https://www.openimagedenoise.org/)
+- **DLSS Ray Reconstruction** (2023, NVIDIA): One neural network replaces the hand-tuned denoisers and does the upscaling in the same step, trained on more data than DLSS 3. Cost: tensor-core time on RTX GPUs. Good: NVIDIA reports higher-quality ray-traced lighting than hand-tuned denoisers, with one component to integrate. Watch out: NVIDIA RTX only and a closed network you cannot tune; it still needs clean motion vectors, depth, normals and the noisy inputs. [Generate Groundbreaking Ray-Traced Images with Next-Generation NVIDIA DLSS](https://developer.nvidia.com/blog/?p=69920)
+
 **VR:** Temporal denoisers are dangerous in VR: head motion causes constant disocclusion, ghosting is very visible, and differences between the two eyes' denoised results break stereo. If you trace anything in VR, denoise both eyes consistently, keep history short and prefer signals that are already low-noise (baked or probe-based).
+
+
+### Image-based lighting
+
+*Light a scene from a picture of the world around it*
+
+**Also called:** SH lighting, spherical harmonics lighting, irradiance map, irradiance environment map, ambient probe, light probe, Sky Light, skylight, Reflection Probe, Reflection Capture, HDRI, HDRI Sky, environment map, cubemap lighting, split-sum approximation, prefiltered environment map, radiance map, BRDF LUT, DFG LUT, specular occlusion, Environment Lighting, ambient light (Godot), skybox lighting
+
+
+**Spec:** Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap and clamp or remove the sun; project to 9 SH coefficients per channel and evaluate irradiance with the Ramamoorthi constants (0.429043, 0.511664, 0.743125, 0.886227, 0.247708); prefilter the cubemap with GGX importance sampling (1024 samples, N=V=R, cosine weighted) into about 6 mips, mip = roughness x (mips - 1); bake a 128x128 RG16F split-sum table over (NoV, roughness). Shade: diffuse = albedo / pi x irradianceSH(n) x ao; specular = prefiltered(R, roughness) x (F0 x lut.x + lut.y) x specularAO. Add debug views for the irradiance, each prefiltered mip, and a chrome and a white sphere.
+
+
+**Symptoms:** metal looks black or flat gray; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the character looks pasted on and does not match the environment; the sun makes everything too bright because it is counted twice
+
+**When not to use it:** Skip IBL in flat, toon, pixel-art and 2D games where a two-color hemisphere ambient does the job. Do not use one global sky probe inside rooms; use baked local probes or a GI system plus specular occlusion. If the engine already has a Sky Light, Environment or Reflection Probe system, set it up instead of writing a prefilter. For a day and night cycle prefer a procedural sky with a re-captured probe (spread over several frames) over a library of fixed HDRIs.
+
+**Check that it worked:** White furnace test: put a white Lambertian sphere (albedo 1) in a constant environment of radiance 1.0; the SH diffuse output must be 1.0 within 0.01, which checks the constants and the divide by pi. Repeat with a specular-only sphere (F0 = 1): it should stay within about 5 percent of 1.0 for roughness up to 0.3 and fall at high roughness unless you add multiple-scattering compensation, so log the curve. Compare irradianceSH against a brute-force cubemap convolution for 64 random normals: average error under 3 percent (the paper reports about 1 percent average, 9 percent worst case). Log the brightest environment texel before and after clamping; it must be finite and below 65504. Render a closed box lit only by the outdoor probe: with specular occlusion on, its interior should be below 1 percent of the exterior luminance.
+
+
+**References**
+
+- ★ [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) — Brian Karis (Epic Games), 2013. The split-sum approximation in full: the prefiltered cubemap built with GGX importance sampling (n = v = r, cosine weighted), the environment BRDF table in R16G16 and the shader that multiplies the two. Also states which assumption causes the larger error: the lost long reflections at grazing angles.
+- [An Efficient Representation for Irradiance Environment Maps](https://graphics.stanford.edu/papers/envmap/) — Ravi Ramamoorthi, Pat Hanrahan, 2001. Why nine SH coefficients are enough for diffuse light (about 1 percent average error, 9 percent worst case) and the closed form with the constants c1 to c5 that fits in a few lines of shader code.
+- [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) — Romain Guy, Mathias Agopian (Google), 2018. A readable, complete IBL chapter: SH irradiance, the DFG table, the four IBL types, specular occlusion and horizon occlusion with shader code, and the units an HDRI needs to be mixed with real lights.
+- [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) — Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014. Section 4.9 covers distant and local probes, capturing probes in luminance units, why strong sources must be removed from an HDRI, and section 4.10.2 explains specular light leaking and the empirical specular occlusion.
+- [Image-based Lighting approaches and parallax-corrected cubemap](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/) — Sebastien Lagarde, 2012. The practical side of local probes: infinite versus local cubemaps, typical sizes (64 or 128 per face for specular, 8 or 16 for irradiance), blend weights from influence volumes and box projection.
+- [Stupid Spherical Harmonics (SH) Tricks](https://www.ppsloan.org/publications/StupidSH36.pdf) — Peter-Pike Sloan, 2008. What ringing (Gibbs) is, why SH lighting can go negative next to a bright source, and how a windowing function trades ringing against blur.
+- [Specular IBL](https://learnopengl.com/PBR/IBL/Specular-IBL) — Joey de Vries, 2017. A step-by-step build in OpenGL: a 128x128 prefilter map with 5 mips, 1024 Hammersley samples, the 512x512 BRDF table and the fixes for seams and bright dots. The easiest place to start coding.
+- [Rendering Synthetic Objects into Real Scenes: Bridging Traditional and Image-Based Graphics with Global Illumination and High Dynamic Range Photography](https://www.pauldebevec.com/Research/IBL/) — Paul Debevec, 1998. The origin of lighting with HDR photographs of a mirrored ball. The probe gallery shows real dynamic range: Grace Cathedral spans about 200,000 to 1.
+- [Sky Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-lights-in-unreal-engine) — Epic Games, 2026. Source Type, Real Time Capture, Cubemap Resolution, lower-hemisphere handling and the occlusion settings, including the note that Lumen computes sky occlusion itself.
+- [Lighting window reference](https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window) — Unity Technologies, 2025. The Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient, Color), Environment Reflections Source and their intensity multipliers.
+
+**Engines**
+
+- Unity: Window > Rendering > Lighting > Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient or Color) with an Intensity Multiplier (0 to 8, default 1), and Environment Reflections Source (Skybox with a Resolution, or a Custom cubemap) with its own Intensity Multiplier. Reflection Probe component: Type Baked, Custom or Realtime, plus Resolution, HDR, Importance, Intensity and Box Projection. In URP, Probe Blending and Box Projection must also be enabled in the URP Asset (Lighting > Reflection Probes). Adaptive Probe Volumes store SH L1 or L2 (SH Bands in the URP Asset); L2 is the 9-coefficient version. HDRP: add a Visual Environment and an HDRI Sky override; its Intensity Mode is Exposure, Multiplier or Lux.
+- Unreal: Sky Light actor: Source Type is SLS Captured Scene or SLS Specified Cubemap (Cubemap, Source Cubemap Angle); Real Time Capture recaptures the sky every frame but needs a Sky Atmosphere, Volumetric Cloud or an IsSky-tagged mesh, or the light is black; Cubemap Resolution; Lower Hemisphere Is Solid Color (advanced). Intensity Scale multiplies pixel values in cd/m2. Occlusion Max Distance, Min Occlusion and Occlusion Tint belong to Distance Field Ambient Occlusion on movable Sky Lights; with Lumen GI on, Lumen computes the sky occlusion instead. Reflection Capture actors (Sphere with Influence Radius, Box with Box Transition Distance, Brightness): at most 341 per world (100 on mobile), resolution set by Reflection Capture Resolution in Project Settings (128 default), and they only contribute when Lumen is not providing indirect lighting. A Sky Light gives no local reflections because its cubemap is infinitely far away.
+- Godot: WorldEnvironment > Environment > Background mode Sky with a Sky resource; its sky_material is PanoramaSkyMaterial (use .hdr or .exr), ProceduralSkyMaterial or PhysicalSkyMaterial. Ambient Light source: Background, Disabled, Color or Sky (Sky Contribution 1.0 by default, plus Energy); Reflected Light source: Background, Disabled or Sky. Sky.radiance_size defaults to 256 (up to 2048) and process_mode is Automatic, Quality, Incremental or Real-Time (the fast real-time filter needs 256). In the Import dock, Process > HDR Clamp Exposure removes sparkles caused by an unclipped sun. ReflectionProbe node: update_mode Once (default) or Always, Box Projection, Interior, Ambient mode, Intensity; up to 4 probes blend at a point, Forward+ allows 64 by default, Mobile 8 per mesh, Compatibility 2.
+
+**Technique family** (Environment lighting grew from a flat ambient color to prefiltered probes and probe volumes. Pick the cheapest row that still matches your art and your levels.)
+
+- **Ambient color or hemisphere gradient** (classic): One sky color for normals pointing up and one ground color for normals pointing down, blended by n.y. Cost: almost free. Good: stable, fast, art-directable; fine for stylized and mobile games. Watch out: no directional detail and no reflections; everything looks evenly lit. [Lighting window reference](https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window)
+- **Irradiance cubemap** (before 2001): Convolve the environment with a cosine lobe once, store it as a tiny cubemap (32x32 per face in LearnOpenGL's example) and look it up by the normal. Cost: very low (one fetch). Good: exact diffuse lighting for the baked environment. Watch out: extra texture and bake step; one cubemap per probe. [Diffuse irradiance](https://learnopengl.com/PBR/IBL/Diffuse-irradiance)
+- **Spherical harmonics (order 2)** (2001): Project the environment onto 9 coefficients per channel and evaluate a quadratic polynomial of the normal. Cost: very low (27 floats, no texture). Good: about 1 percent average error for diffuse, easy to blend and to store per object or per probe. Watch out: diffuse only; can ring and go negative next to a very bright source. [An Efficient Representation for Irradiance Environment Maps](https://graphics.stanford.edu/papers/envmap/)
+- **Prefiltered specular cubemap with split-sum table** (2013): Store the environment blurred for each roughness in the mips and look up scale and bias for F0 in a 2D table. Cost: low (two fetches). Good: believable glossy and rough reflections of the whole sky from one cubemap. Watch out: assumes n = v = r, so reflections lose their long stretch at grazing angles; only correct at the capture point. [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf)
+- **Local parallax-corrected probes** (2012): Capture a cubemap inside a room and intersect the reflection ray with a proxy box before the lookup; blend neighbors by influence volumes. Cost: low to medium. Good: reflections and ambient light that match the room instead of the sky. Watch out: box-shaped rooms only; static unless recaptured; placement work. [Image-based Lighting approaches and parallax-corrected cubemap](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/)
+- **Dynamic sky capture** (2014): Render a physical sky into a cubemap on demand, convert to luminance and prefilter it, spreading the work over frames. Cost: medium. Good: image-based light that follows time of day and weather. Watch out: the sun must be handled separately; update lag and prefilter cost. [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf)
+
+**VR:** Prefiltered cubemaps do not depend on the viewer, so they cost the same in both eyes, but wrong parallax on a local probe is easy to see in stereo: use box projection and place probes close to the room they describe. Smooth surfaces shimmer if the prefiltered mips are too sharp, so cap the base resolution (128 per face is common) and keep roughness above a small floor. On standalone headsets bake probes and SH instead of recapturing every frame.
+
+
+### Area lights and light shapes
+
+*Real lights have size, so highlights and shadows should too*
+
+**Also called:** area light, Rect Light, rectangle light, Rectangular Area Light, tube light, capsule light, disc light, sphere light, AreaLight3D, Source Radius, Source Length, representative point, LTC, linearly transformed cosines, polygonal lights, soft box, IES profile, IES light, photometric light, light cookie, gobo, light function, emissive mesh light, emissive lighting
+
+
+**Spec:** Add sphere, tube and rectangle lights next to point and spot. Sphere: closest point on the sphere to the reflection ray, c = L + centerToRay x saturate(radius / |centerToRay|); widen roughness a' = saturate(a + radius / (2 x dist)); multiply specular by (a / a')^2. Tube: closest point on the segment, multiply by a / a'. Rectangle: fetch a 3x3 matrix from a 64x64 table by (roughness, sqrt(1 - NoV)), transform the corners, clip to the horizon, sum the edge integrals; diffuse uses the identity matrix. Keep inverse-square falloff and set intensity in lumens so resizing does not change brightness. Debug view: draw each light's shape and its representative point.
+
+
+**Symptoms:** highlights on glossy surfaces are tiny dots or missing; metal and plastic look fake under point lights; a window or tube light should reflect as a rectangle or a line; a bigger light changes the brightness of the whole room; emissive mesh glows but lights nothing around it
+
+**When not to use it:** Do not use real-time area lights where a baked light, an emissive mesh in a lightmap bake or a soft point light would look the same: mobile, standalone VR, stylized games and static interiors. Do not reach for LTC when you only need a nicer highlight: a sphere light with the representative point is a few instructions and covers lamps and bulbs. If the problem is soft shadows rather than highlight shape, change the shadow technique (PCSS, ray-traced or baked shadows), not the light shape.
+
+**Check that it worked:** Render a glossy sphere (roughness 0.1) and a mirror floor under a sphere light with radius 0.05 m, 0.5 m and 2 m at constant lumens: the highlight must grow in size while its peak gets dimmer, and the diffuse brightness of the room must stay within 5 percent. With nits as the unit the diffuse brightness must grow with the area. Compare a rectangle light against 4096 uniformly sampled points on the same rectangle for roughness 0.1, 0.3 and 0.7: the average per-pixel error should be a few percent for LTC. Check horizon behavior by sliding the light below the shading plane: the pixel value must fall smoothly to 0 with no flicker. In a debug view, draw the representative point for each pixel and confirm it stays on the light's surface.
+
+
+**References**
+
+- ★ [Real-Time Polygonal-Light Shading with Linearly Transformed Cosines](https://eheitzresearch.wordpress.com/415-2/) — Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt, 2016. The paper behind real-time rectangle lights: fit a GGX lobe with a transformed cosine, apply the inverse transform to the polygon and integrate a clamped cosine analytically. Slides, supplemental material and a WebGL demo are linked from the page.
+- [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) — Brian Karis (Epic Games), 2013. The Area Lights section lists the requirements for a good method, shows why widening the specular lobe fails for GGX, and derives the representative point method with its energy normalization for sphere and tube lights. Also the windowed inverse-square falloff.
+- [Real-Time Area Lighting: a Journey from Research to Production](https://blog.selfshadow.com/publications/s2016-advances/) — Stephen Hill, Eric Heitz, 2016. What went wrong between the paper and a shipped renderer: numerical stability of the lookup tables, horizon clipping, a cheaper clipped form factor, textured lights and the cost (about 0.9 ms on a PS4 at 1080p).
+- [Real-Time Line- and Disk-Light Shading](https://blog.selfshadow.com/publications/s2017-shading-course/) — Eric Heitz, Stephen Hill, 2017. Extends LTC to line (tube) and disk lights; slides and code are linked from the course page.
+- [ltc_code: LTC reference implementation and WebGL demos](https://github.com/selfshadow/ltc_code) — Stephen Hill, Eric Heitz, 2017. The fitting code and the WebGL quad, line and disk demos. The quad shader shows the whole runtime: a 64x64 lookup by roughness and sqrt(1 - NoV), two textures, horizon clipping and edge integrals.
+- [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) — Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014. Section 4.7 on area light units (lumens versus nits), 4.5 on photometric (IES) lights and 4.8 on emissive surfaces, with the sphere, disk, tube and rectangle conversion formulas.
+- [Light component reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/reference-light-component.html) — Unity Technologies, 2025. The Rectangle, Tube and Disc shapes (Tube realtime only, Disc baked only), area light units, IES Profile, Cookie and the Display Emissive Mesh option.
+- [Rectangular Area Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/rectangular-area-lights-in-unreal-engine) — Epic Games, 2026. Source Width and Height, Barn Door Angle and Length, Source Texture, and the rule that intensity is averaged over the surface, so a larger light needs more of it.
+- [Using IES Light Profiles in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-ies-light-profiles-in-unreal-engine) — Epic Games, 2026. How to assign an IES texture, Use IES Intensity versus the light's own Intensity, and which light types accept a profile.
+- [3D lights and shadows](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) — Godot Engine contributors, 2026. The AreaLight3D node added in Godot 4.7: size, energy normalization, textured area lights, renderer limits and a candid list of its approximations.
+
+**Engines**
+
+- Unity: HDRP: Light > Shape > Area with Rectangle (Size X and Y), Tube (Length, realtime only) or Disc (Radius, baked only); intensity in lumen, nits or EV100; IES Profile and Cookie on Rectangle; Display Emissive Mesh for Rectangle and Tube makes a mesh that matches the light. HDRP's real-time area lighting builds on LTC (the ltc_code repository credits Unity's linear-light work). URP has Area lights (Rectangle or Disc) as baked-only: Mode is set to Baked automatically and light cookies are not supported for them, so use point or spot lights with cookies for real-time and bake the rest. URP Light Cookie: 2D texture for Directional and Spot, cubemap for Point.
+- Unreal: Rect Light: Source Width and Height (default 64), Barn Door Angle (default 88, no effect) and Length, Source Texture, Attenuation Radius, always inverse-squared falloff. Point and Spot lights have Source Radius, Soft Source Radius and Source Length for specular shape and soft shadows; there is no separate tube light actor, so use Source Length on a point light. IES: Light Profiles > IES Texture on Point, Spot and Rect lights with Use IES Intensity and IES Intensity Scale; the page prefers IES over a light function because it costs little. Light Function Material (material domain Light Function) works on Directional, Point, Spot and Rect lights with Light Function Scale, Fade Distance and Disabled Brightness; it needs Movable or Stationary lights. Emissive: Use Emissive for Static Lighting for baked light, and under Lumen small emissive meshes are culled from the Lumen Scene, so only screen traces see them; the Lumen Technical Details page points to the Emissive Light Source setting in the Details panel as the fix.
+- Godot: AreaLight3D arrived in Godot 4.7 and is in 4.8: a rectangle with area_size (meters), area_range, area_attenuation (2.0 is inverse square), area_normalize_energy (true by default, so a larger area is dimmer), an optional area_texture that shows up in reflections, and PCSS soft shadows driven by light_size (0 turns them off). It is the most expensive light: in Forward+ one visible area light adds a cost to every rendered object, and in Compatibility it casts no shadows and cannot be textured. OmniLight3D and SpotLight3D have light_size for soft shadows and light_projector for cookies. Before 4.7, use emissive materials plus VoxelGI, SDFGI or LightmapGI.
+
+**Technique family** (From a dot to a shape: how real-time engines handle lights that have size, from cheapest to most accurate.)
+
+- **Point and spot (punctual)** (classic): A single position; intensity from the inverse-square law plus cone angles for spots. Cost: very low. Good: cheap, stable, the base of every renderer. Watch out: highlight the size of a pixel and hard shadow edges; materials look like plastic. [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf)
+- **Representative point (sphere and tube)** (2013): Move the light to the point of the shape nearest the reflection ray and divide out the added energy. Cost: low. Good: keeps the BRDF unchanged, bulbs and tubes with real highlight shapes, cheap enough for many lights. Watch out: only simple shapes; highlights are approximate; no shadows. [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf)
+- **Linearly Transformed Cosines (polygons)** (2016): Fit the BRDF with a transformed cosine from a lookup table, transform the polygon by the inverse and integrate analytically. Cost: medium (about 0.9 ms on a PS4 at 1080p for diffuse plus specular). Good: noise-free, accurate for rectangles and polygons, also handles textured lights. Watch out: no shadows; needs lookup tables and horizon clipping; GGX only. [Real-Time Polygonal-Light Shading with Linearly Transformed Cosines](https://eheitzresearch.wordpress.com/415-2/)
+- **LTC lines and disks** (2017): Extend the same fit to line segments and disks, with a closed form for the line. Cost: low to medium. Good: proper tube and disk lights without sampling. Watch out: still no shadows. [Real-Time Line- and Disk-Light Shading](https://blog.selfshadow.com/publications/s2017-shading-course/)
+- **Baked area light or emissive mesh in GI** (offline): Let the lightmapper or GI system treat bright surfaces as light sources and store the result. Cost: free at runtime. Good: exact soft shadows and bounce light, any shape. Watch out: static: cannot move or change brightness at runtime without a dynamic GI system. [3D lights and shadows](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html)
+
+**VR:** Rectangle lights cost a lot per pixel and you render twice, so on standalone headsets bake them into lightmaps. On PC VR keep to a few hero area lights, and prefer sphere or tube lights with the representative point. Specular highlights from bright lights alias and shimmer in a headset; wide area lights and roughness above 0.1 calm them down.
+
+
+### Physical light units, color temperature and exposure
+
+*Give every light a real unit and the camera a real exposure*
+
+**Also called:** lux, lumen, lumens, candela, nits, cd/m2, EV100, exposure value, physical camera, photometric units, physical light units, Use Physical Light Units, Light Units, Intensity Units, color temperature, Kelvin, white balance, sunny 16, f-stop, ISO, exposure triangle
+
+
+**Spec:** Make lights and camera physical. Units: directional = lux, point and spot = lumens (candela = lm / 4 pi for a point light), area and emissive = nits, sky = nits. Camera: aperture, shutter, ISO; EV100 = log2(N^2 / t x 100 / S); exposure = 1 / (1.2 x 2^EV100); multiply lighting by exposure before bloom and tone mapping, or pre-expose the lights so half floats do not overflow. Color: Kelvin to linear RGB with Krystek's formula, divided by the value at 6500 K so 6500 K is white. Provide presets: sun 100000 lx, overcast 1000, office 500, moon 0.25, bulb 800 lm. Debug overlay: EV100, exposure scale and the luminance at screen center; a 0.18 gray card in sun at EV100 14.6 must read about 0.19.
+
+
+**Symptoms:** the indoor scene is pitch black with the outdoor camera settings; the sun is far too bright or the room lamps are invisible; bloom covers everything or nothing after changing a light; lights imported from another tool have the wrong brightness; warm lights look white or the whole scene turns blue
+
+**When not to use it:** Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.
+
+**Check that it worked:** Print EV100, the exposure scale and the luminance at screen center every frame. Check the worked example: a 0.18-albedo card facing a 100,000 lux sun at f/16, 1/100 s, ISO 100 (EV100 14.64) must give a linear pixel of 0.19 plus or minus 0.02 before the tone curve; the same card under 500 lux gives about 0.001, so that scene needs EV100 near 8.5. Change aperture by one stop: the pixel value must double or halve. Convert an 800 lm point light to candela (63.7 cd) and measure illuminance on a facing wall: 63.7 lux at 1 m and 15.9 lux at 2 m. For color temperature, 6500 K must output (1, 1, 1) within 0.02 and 2700 K must have R > G > B with B/R below 0.25. Log the maximum scene luminance after pre-exposure; it must stay below 65504 in half-float buffers.
+
+
+**References**
+
+- ★ [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) — Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014. Section 4.3 (light units, EV as a unit, the unit per light type), the photometric background, the color temperature table and section 5.1 (physically based camera, exposure and why lighting is pre-exposed in a float16 buffer). The best single source for the whole lesson.
+- [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) — Romain Guy, Mathias Agopian (Google), 2018. The unit table, point and spot conversions, Krystek's Kelvin formula, EV100 and exposure formulas, pre-exposed lights and the sun and sky illuminance table measured with a light meter.
+- [Lux](https://en.wikipedia.org/wiki/Lux) — Wikipedia contributors, 2026. A sourced illuminance table from starlight (0.0001 lux) to direct sunlight (32,000 to 100,000 lux), and the relations between lumen, candela and lux.
+- [Exposure value](https://en.wikipedia.org/wiki/Exposure_value) — Wikipedia contributors, 2026. The definition of EV, EV100 for typical scenes (sunny 16 is about EV 15, offices 7 to 8), the ISO 2720 calibration constants K = 12.5 and C = 250, and the ISO correction.
+- [Candela per square metre](https://en.wikipedia.org/wiki/Candela_per_square_metre) — Wikipedia contributors, 2026. Luminance (nits) of displays: the sRGB monitor target of 80 nits, SDR grading at 100, desktop LCDs at 200 to 300 and HDR screens from about 400 to 2,500.
+- [Daylight](https://en.wikipedia.org/wiki/Daylight) — Wikipedia contributors, 2026. Illuminance for a full moon on a clear night (about 0.25 lux), a typical overcast midday (1,000 to 2,000 lux) and other natural light levels.
+- [Physical Light Units (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Physical-Light-Units.html) — Unity Technologies, 2025. HDRP's units (candela, lumen, lux, nits, EV100), 1 Unity unit = 1 meter and a table of typical values for sun, sky, rooms and lamps.
+- [Using Physical Lighting Units in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-physical-lighting-units-in-unreal-engine) — Epic Games, 2026. Units per light type, the Light Units project default (candelas), the conversions between unitless and physical values, and tips for the white-screen problem.
+- [Auto Exposure in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-exposure-in-unreal-engine) — Epic Games, 2026. Metering modes, the manual exposure formulas (EV100 from aperture, shutter and ISO), Min and Max EV100, histogram percentages and the project setting that extends the luminance range.
+- [Physical light and camera units](https://docs.godotengine.org/en/stable/tutorials/3d/physical_light_and_camera_units.html) — Godot Engine contributors, 2026. The clearest worked setup of the four steps (project setting, camera, environment, lights) with default values, typical lux and lumen numbers and the trade-offs of using physical units.
+
+**Engines**
+
+- Unity: HDRP: Light > Emission > Intensity. Directional lights are in lux only; Point and Spot in lumen, candela, lux or EV100; Area in lumen, nits or EV100. Light Appearance > Filter and Temperature adds a Kelvin Temperature. Exposure override modes: Fixed, Automatic, Automatic Histogram, Curve Mapping and Use Physical Camera, all in EV100. 1 Unity unit is 1 meter. URP has no physical units: Intensity is unitless (defaults 0.5 for Directional, 1 for Point, Spot and Area), no physical camera and no auto exposure, but its lights also have Light Appearance > Filter and Temperature. In URP keep a written table of ratios and a fixed exposure.
+- Unreal: Project Settings > Rendering > Default Settings > Light Units sets the default (Candelas); each Point, Spot and Rect light has Intensity Units Unitless, Candelas, Lumens, EV or Nits (units other than Unitless need Inverse Squared Falloff; Rect always uses it). Directional Light Intensity is in lux; Sky Light Intensity Scale multiplies pixel values in cd/m2; emissive materials are cd/m2 with Use Emissive for Static Lighting for baking. Light Use Temperature and Temperature (K, 6500 = D65). Post Process Volume > Exposure: Metering Mode Auto Exposure Histogram (default), Basic or Manual; Manual uses Apply Physical Camera Exposure with Aperture, Shutter Speed and ISO; Min and Max EV100 apply once Extend default luminance range in Auto Exposure settings is on. Epic's formula is Exposure = 1 / 2^(EV100 + compensation) without Frostbite's 1.2 factor, so compare EV differences between engines, not absolute values.
+- Godot: Project Settings > Rendering > Lights And Shadows > Use Physical Light Units (enable Advanced, restart). Then Light3D gets light_intensity_lux (DirectionalLight3D) or light_intensity_lumens (OmniLight3D, SpotLight3D, AreaLight3D) and light_temperature in kelvin (6500 K is white); Environment gets background_intensity in nits (default 30000, roughly a midday sky). CameraAttributesPhysical: exposure_aperture 16, exposure_shutter_speed 100 (1/100 s), sensitivity in ISO, auto exposure min and max in EV100 (-8 and 10 by default; auto exposure needs Forward+). Physical camera units force depth of field. Without a CameraAttributes resource the editor viewport can look extremely bright. Godot treats the area outside a spot cone as a perfect absorber, so changing the cone angle does not change the brightness.
+
+**VR:** Use the same exposure for both eyes and avoid auto exposure that pumps when the player looks at a window: in a headset, sudden full-view brightness changes are uncomfortable. Pre-expose lights on standalone headsets so everything can run in half precision, and remember that the display is much dimmer than the sun, so the exposure for outdoors must map the bright range into the display's limits without crushing interiors.
+
+
+## Shaders & post-processing
+
+
+### Raymarching signed distance fields
+
+*Draw shapes from a distance formula instead of triangles*
+
+**Also called:** sphere tracing, ray marching, Shadertoy, distance function, SDF shapes, Inigo Quilez, signed distance function, implicit surfaces, metaballs, volumetric raymarching, Mandelbulb, Full Screen Pass Renderer Feature
+
+
+**Spec:** Write a full-screen fragment shader raymarcher. Build the camera ray from uv, field of view and a camera matrix. map(p) returns the minimum of 3-5 SDF primitives (sphere, box, rounded box, plane), with a smooth minimum (k = 0.3) between two of them. March at most 96 steps: t += map(ro + rd * t); stop when d < 0.001 * t or t > 60. Normal: tetrahedron method, four samples, epsilon 0.0005. Shade with Lambert, a soft shadow (32 steps toward the light, res = min(res, 8 * h / t)) and AO (five samples along the normal from 0.02 to 0.12). Add debug views: step count as a heat map, normals, and distance. Log the maximum step count per frame.
+
+
+**Symptoms:** i want a blobby shape that blends smoothly into another; need a shape that triangles cannot make without huge meshes; i want soft shadows or ao from a procedural shape; raymarched scene is slow or noisy at the edges; ray stops short or skips through thin parts of my distance field
+
+**When not to use it:** Do not raymarch ordinary props, characters or levels; triangles are cheaper, filtered, skinned and supported by every tool in the engine. Do not use it for scenes with hundreds of separate primitives unless you add a spatial structure to skip most of them. If you only need blobby metaballs, a particle or marching-cubes mesh may be cheaper. If you only need soft shadows or AO for meshes, use the engine's distance field shadows or baked AO.
+
+**Check that it worked:** Add a heat-map debug view of step count per pixel and log the maximum and mean; with the starting values the mean should stay under about 30 and the maximum should hit the 96 cap only at silhouette edges. Time the pass with a GPU timer at the target resolution and compare it with the same view at half resolution. Render the normals view and check smooth colors with no seams where two shapes blend. Toggle shadows and AO and compare screenshots: the contact area under objects should darken and the penumbra should widen with distance.
+
+
+**References**
+
+- ★ [Distance functions](https://iquilezles.org/articles/distfunctions/) — Inigo Quilez, 2011. The standard list of SDF formulas for spheres, boxes, tori and more, plus union, subtraction, intersection, repetition and twisting. Copy the primitives from here.
+- [Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces](https://doi.org/10.1007/s003710050084) — John C. Hart, 1996. The original method: step by the distance value so you never overshoot a surface, and why that needs a Lipschitz-bounded field.
+- [Smooth minimum](https://iquilezles.org/articles/smin/) — Inigo Quilez, 2013. Eight ways to blend two distances (exponential, root, polynomial, circular). Shows what each does to the blend shape and why the polynomial one is the usual pick.
+- [Soft shadows in raymarched SDFs](https://iquilezles.org/articles/rmshadows/) — Inigo Quilez, 2010. Soft shadows from the closest approach of a shadow ray, and an improved version that uses the previous step to remove banding at corners.
+- [Normals for an SDF](https://iquilezles.org/articles/normalsSDF/) — Inigo Quilez, 2015. The gradient as a normal: six-sample central difference versus the four-sample tetrahedron trick, and a loop that stops compilers from inlining the scene four times.
+- [Raymarching distance fields](https://iquilezles.org/articles/raymarchingdf/) — Inigo Quilez, 2008. A short history of the technique with links to real-time examples and the Shadertoy scenes that popularized it.
+- [Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4](https://advances.realtimerendering.com/s2015/AlexEvans_SIGGRAPH-2015-sml.pdf) — Alex Evans (Media Molecule), 2015. Why a shipped game kept an SDF edit list as the model and dropped direct raymarching for point splatting. Honest about what did not work.
+- [GPU-Based Clay Simulation and Ray-Tracing Tech in Claybook](https://gdcvault.com/play/1025030/Advanced-Graphics-Techniques-Tutorial-GPU) — Sebastian Aaltonen (Second Order), 2018. A shipped game whose whole world is a 3D SDF that is simulated, edited and ray traced at 60 fps on consoles. The vault page is the abstract; the full talk is behind a login.
+- [Coding Adventure: Ray Marching](https://www.youtube.com/watch?v=Cp5WWtMoeKg) — Sebastian Lague, 2019. A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading.
+
+**Engines**
+
+- Unity: No built-in raymarcher. In Unity 6 URP, write a Fullscreen Shader Graph or HLSL material and run it with the Full Screen Pass Renderer Feature (Injection Point: After Rendering Post Processing, or before transparents if you write depth). In HDRP use a Fullscreen Custom Pass in a Custom Pass Volume. For soft shadows from mesh distance fields there is nothing built in; write the loop yourself.
+- Unreal: Use a Custom node (HLSL) in a Post Process material or on a material applied to a cube or sphere proxy. For engine-side distance fields, enable Generate Mesh Distance Fields (r.GenerateMeshDistanceFields) and use the DistanceToNearestSurface and DistanceFieldGradient material nodes, or Distance Field Shadows and DFAO. Do not rebuild those with your own loop for meshes.
+- Godot: A spatial shader on a QuadMesh (see the advanced post-processing tutorial for reconstructing view rays from the depth texture) or a canvas_item shader on a ColorRect for a 2D-style scene. Write DEPTH from the hit distance so meshes sort correctly. Godot's own SDFGI uses an SDF of the scene for GI, but that is not exposed as a user API; write map() yourself. In 4.3+ a CompositorEffect can run the same loop as a compute shader.
+
+**VR:** Raymarch from each eye's own camera origin and ray directions, never from a single center eye, or the stereo depth is wrong. Cost doubles with two eyes, so on Quest-class hardware keep raymarched areas small, cap steps near 32-48 and write depth so they sort with meshes.
+
+
+### HDR rendering and bloom
+
+*Keep light brighter than white, then let it glow*
+
+**Also called:** glow, HDR, high dynamic range, Kawase blur, emissive glow, bloom threshold, WorldEnvironment glow, overexposed glow, lens glow, convolution bloom, Gaussian blur bloom, bloom post-processing
+
+
+**Spec:** Add an HDR bloom pass before tone mapping. Render the scene to an RGBA16F or R11G11B10F target. Downsample it through 6 mips with the 13-tap filter (weights 0.125 center, 0.0625 and 0.03125 rings), weighting the first level by 1 / (1 + luma) to suppress fireflies. Upsample from the smallest mip with a 3x3 tent filter, adding each level into the next with a radius of 1 texel. Composite: color = mix(scene, bloom, 0.05). Expose intensity, a soft threshold (0 by default) and a tint. Add a debug view that shows the bloom texture alone and a log of the maximum scene luminance and the pass time.
+
+
+**Symptoms:** bright lights and the sun do not glow; bloom makes the whole image washed out or foggy; bright pixels flicker or sparkle with bloom on; bloom looks like a hard-edged halo or pops on and off; lights look the same brightness as white walls
+
+**When not to use it:** Do not turn up bloom to fix flat or dull lighting; fix exposure and lighting first. Do not bloom a clipped LDR image, where every white pixel glows the same. Skip it for pixel art and crisp UI-heavy looks, and where a few additive sprites for the sun or a laser are cheaper. If only emissive objects should glow, keep global intensity at 3-8 percent and give those materials values above 1 instead.
+
+**Check that it worked:** Read back the HDR buffer (or a 1x1 downsample) and log the maximum luminance and the fraction of pixels above 1.0; a scene with a visible sun should have a maximum far above 1, otherwise bloom has nothing to work with. Compare screenshots with bloom on and off: with intensity 0 the output must equal the baseline exactly, and with the mix blend the mean frame luminance should change by less than about 2 percent. Move a single 1-pixel emitter at value 10000 across the screen for 120 frames and confirm the brightest bloom pixel does not jump between frames. Time the pass with a GPU timer; at 1080p on a desktop GPU it should stay under about 1 ms.
+
+
+**References**
+
+- ★ [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) — Jorge Jimenez (Activision), 2014. The mip-chain bloom used by most engines today: progressive downsample with a firefly-safe weighting, tent upsample, low blend strength and no threshold. The page links the slides (a large PPTX).
+- [Physically Based Bloom](https://learnopengl.com/Guest-Articles/2022/Phys.-Based-Bloom) — LearnOpenGL guest article, 2022. Code and the exact filter weights for the Jimenez method: the 13-tap downsample (0.125, 0.0625, 0.03125 groups), Karis average on the first mip, and the 3x3 tent upsample.
+- [Bloom](https://learnopengl.com/Advanced-Lighting/Bloom) — Joey de Vries, 2016. The classic version: extract bright pixels with a threshold, blur with a two-pass Gaussian, add back in HDR. Easier to read, more expensive for a wide glow.
+- [HDR](https://learnopengl.com/Advanced-Lighting/HDR) — Joey de Vries, 2016. Why a floating-point framebuffer (RGBA16F) is needed, what clipping does to bright scenes, and the first tone mapping operators and exposure.
+- [Frame Buffer Postprocessing Effects in DOUBLE-S.T.E.A.L (Wreckless)](https://www.gdcvault.com/play/1022664/Frame-Buffer-Postprocessing-Effects-in) — Masaki Kawase (Bunkasha Games), 2003. The origin of the cheap repeated small blur, glare and star filters used in console-era bloom. The vault page is the listing; transcripts of the slides circulate.
+- [An investigation of fast real-time GPU-based image blur algorithms](https://www.intel.com/content/www/us/en/developer/articles/technical/an-investigation-of-fast-real-time-gpu-based-image-blur-algorithms.html) — Filip Strugar (Intel), 2014. Measures Kawase blur against Gaussian: a five-pass Kawase approximates a 35x35 Gaussian at a fraction of the cost, and explains how the offsets are chosen.
+- [Real-Time Glow, GPU Gems chapter 21](https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow) — Greg James, John O'Rorke, 2004. A shipped-game glow (Tron 2.0): render glowing objects to a small texture, blur it separably at a fraction of the resolution, and add it back.
+- [Bloom in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/bloom-in-unreal-engine) — Epic Games, 2025. The Standard and Convolution methods, Intensity, Threshold (-1 lets every pixel contribute), per-level size and tint, and the dirt mask.
+- [Bloom in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom) — Unity Technologies, 2025. Threshold, Intensity, Scatter, Tint, Clamp, Downscale, Max Iterations and lens dirt in Unity 6 URP.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 12 Image-Space Effects (bloom and lens flares)*. Where bloom sits among the other post effects and why it works on HDR values.
+
+**Engines**
+
+- Unity: URP: turn on HDR in the URP Asset (Quality > HDR, HDR Precision 32 bit by default, 64 bit if you see banding) and add a Bloom override to a Volume. Properties: Threshold (default 0.9, in gamma space), Intensity (default 0, so nothing happens until you raise it), Scatter (0.7), Tint, Clamp (65472), High Quality Filtering, Downscale, Max Iterations (6) and Lens Dirt. HDRP: Bloom override with Threshold, Intensity, Scatter, Tint, Lens Dirt, and advanced Resolution (Quarter or Half), High Quality Prefiltering and High Quality Filtering.
+- Unreal: Post Process Volume > Bloom. Method is Standard (a six-level chain, with per-level Size and Tint) or Convolution (a texture kernel, for cinematics and high end). Set Threshold to -1 to let every pixel contribute, which gives the thresholdless look; the default is 1. Intensity and the Dirt Mask are on the same panel. Scene color is already HDR in UE5, so emissive materials with values above 1 glow; judge bloom after setting exposure.
+- Godot: WorldEnvironment > Environment > Glow: glow_enabled, glow_intensity (0.3), glow_strength (1.0), glow_bloom (0.0, adds bloom from the whole image), glow_blend_mode (Screen by default, plus Additive, Softlight, Replace and Mix), glow_levels/1 to /7 (which mips contribute), glow_hdr_threshold (1.0), glow_hdr_scale (2.0) and glow_hdr_luminance_cap (12.0). Forward+ and Mobile only for the full set; the Compatibility renderer has a simpler glow since 4.3 with fixed Screen blend. For 2D glow enable Viewport use_hdr_2d (4.2+, Forward+ and Mobile).
+
+**Technique family** (Ways to blur the bright parts of the image, from cheapest to most flexible.)
+
+- **Kawase blur** (2003): Repeat a four-tap blur with growing offsets, using the GPU's bilinear filter to average more pixels per tap. Cost: A handful of cheap passes at reduced resolution.. Good: Fast, no large kernels, easy on old hardware.. Watch out: Passes and offsets are tuned by eye; glow shape is less controllable.. [Frame Buffer Postprocessing Effects in DOUBLE-S.T.E.A.L (Wreckless)](https://www.gdcvault.com/play/1022664/Frame-Buffer-Postprocessing-Effects-in)
+- **Threshold plus separable Gaussian** (2004): Extract the bright pixels, blur them horizontally then vertically at reduced resolution, and add them back. Cost: Two passes per blur at 1/4 resolution plus a bright pass.. Good: Simple, art-directable through the threshold, runs anywhere.. Watch out: A wide glow needs a large kernel or many iterations; the threshold can pop.. [Real-Time Glow](https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow)
+- **Downsample and upsample mip chain** (2014): Filter down through half-size mips and add the tent-filtered levels back up, with no threshold and a low blend strength. Cost: About 12 small passes, cheap because the mips shrink fast.. Good: Wide, smooth, energy-conserving glow with no pop; used by most engines today.. Watch out: Less control over the glow shape; needs firefly protection.. [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare)
+
+**VR:** Bloom is a full-screen pass per eye, so a six-mip chain doubles in cost and is memory-bandwidth heavy on mobile GPUs. On standalone headsets use few mips at low resolution or skip it and use emissive sprites. Make sure the effect runs for both eyes (single-pass stereo can break post effects) and that the glow is not offset between eyes.
+
+
+### Tone mapping and exposure
+
+*Squeeze a huge range of light into what a screen can show*
+
+**Also called:** ACES, AgX, Reinhard, Filmic, Khronos PBR Neutral, auto exposure, eye adaptation, Hable, Uncharted 2 tonemap, tonemapper, HDR to LDR, middle gray
+
+
+**Spec:** Add a tone mapping pass as the last step of lighting, before color grading and the sRGB encode. Inputs: the linear HDR buffer, a scalar exposure and a mode switch. Implement four curves in one shader: clamp, Reinhard, Hable (A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, white 11.2) and the ACES fit (a=2.51, b=0.03, c=2.43, d=0.59, e=0.14). Compute exposure as 0.18 / average luminance, with the average taken from a log-luminance histogram of 64 bins that ignores the darkest and brightest 5 percent, clamped to a sane range, and smooth it with adapted += (target - adapted) * (1 - exp(-dt * 1.5)). Add a split-screen debug view that compares two curves and prints the exposure value.
+
+
+**Symptoms:** bright areas are blown out to flat white; the image looks washed out and gray; bright blue or red lights change color when they get brighter; the scene is too dark or too bright when the player walks from inside to outside; colors in the engine do not match the texture painted in the art tool
+
+**When not to use it:** Do not switch tone mapper to hide lights that are far too bright or dim; fix light units and exposure first. Do not add auto exposure to a game where the player must read the same brightness everywhere (competitive shooters, puzzle games with fixed palettes); use fixed exposure and a neutral curve. If your colors must match concept art or UI swatches exactly, use None or Neutral instead of an ACES-style curve, and apply the tone mapper to the 3D view only.
+
+**Check that it worked:** Render a linear gray ramp from 0 to 16 plus patches at 0.18, 1 and 16, and log the output of each curve: Reinhard gives about 0.15, 0.5 and 0.94, and the Narkowicz ACES fit gives about 0.27, 0.80 and 1.0, all monotonic. Render a pure blue patch at 1, 4, 16 and 64 and compute its output hue; with ACES-style curves it drifts toward purple, with Neutral or AgX it should stay within about 10 degrees. For auto exposure, step a constant scene's brightness by 8x and log the exposure value per frame: it should reach 90 percent of its target in 1 to 2 seconds with no oscillation, and stay within 1 percent frame to frame in a still scene.
+
+
+**References**
+
+- ★ [Filmic Tonemapping Operators](http://filmicworlds.com/blog/filmic-tonemapping-operators/) — John Hable, 2010. The clearest introduction, with the Uncharted 2 curve and its constants (A=0.15 to F=0.30, white point 11.2, exposure bias 2) and a Reinhard comparison in shader code.
+- [ACES Filmic Tone Mapping Curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/) — Krzysztof Narkowicz, 2016. The five-constant ACES fit used in many engines, its error, and the warning that a luminance-only fit over-saturates brights. Pre-exposure so that 1.0 lands near 0.8.
+- [Uncharted 2: HDR Lighting](https://gdcvault.com/play/1012351/Uncharted-2-HDR) — John Hable (Naughty Dog), 2010. The shipped-game context for the filmic curve: linear lighting, why clipping and Reinhard disappoint, and how the curve ties to the look of the game.
+- [Khronos PBR Neutral Tone Mapper](https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral) — Khronos Group, 2024. A short specification and GLSL sample: a small offset, then compression only above 0.76 with a little desaturation, so base colors survive. Built for product and e-commerce rendering.
+- [AgX](https://github.com/sobotka/AgX) — Troy Sobotka, 2023. The OpenColorIO configuration and LUTs for AgX, the display transform that replaced Filmic as Blender's default in 4.0 and was added to Godot in 4.4. Designed to keep hue stable as colors go to white.
+- [Automatic Exposure](https://knarkowicz.wordpress.com/2016/01/09/automatic-exposure/) — Krzysztof Narkowicz, 2016. Key-value exposure, a histogram that skips the darkest and brightest pixels, and exposure compensation, with the numbers he used.
+- [Automatic Exposure Using a Luminance Histogram](https://bruop.github.io/exposure/) — Bruno Opsenica, 2019. A full compute-shader implementation: a 256-bin log2 histogram, the EV100 formulas, and time-smoothed adaptation.
+- [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine) — Epic Games, 2025. Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because bright blues drift to purple with ACES-style curves.
+- [Tonemapping in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/tonemapping) — Unity Technologies, 2025. The three modes in Unity 6 URP: None, Neutral and ACES, plus the HDR output options.
+- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) — Godot Engine contributors, 2025. Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
+
+**Engines**
+
+- Unity: URP: add a Tonemapping override to a Volume with Mode None, Neutral or ACES (Neutral keeps colors closest to the textures). In the URP Asset, Grading Mode High Dynamic Range grades before tonemapping and Low Dynamic Range after. URP has no automatic exposure, so use a fixed camera exposure or write a histogram pass. HDRP: Tonemapping modes None, Neutral, ACES, Custom (Toe and Shoulder strength, length and angle, Gamma) and External (a lookup texture), plus an Exposure override with Fixed, Automatic, Automatic Histogram, Curve Mapping and Use Physical Camera.
+- Unreal: Post Process Volume: Film Slope, Toe, Shoulder, Black Clip and White Clip are the filmic tonemapper (defaults 0.88, 0.55, 0.26, 0, 0.04). Tone Curve Amount, Blue Correction and Expand Gamut tune the ACES-style behavior; set Tone Curve Amount and Expand Gamut to 0 to turn the curve off. Exposure: Metering Mode Auto Exposure Histogram (default), Auto Exposure Basic or Manual, Min and Max Brightness (EV100 when Extend Default Luminance Range is on), Exposure Compensation, Speed Up and Speed Down, Low Percent and High Percent for the histogram. Lens > Local Exposure (Bilateral or Fusion) can lift shadows and compress highlights.
+- Godot: WorldEnvironment > Environment > Tonemap: tonemap_mode Linear, Reinhard, Filmic, ACES or AgX (AgX arrived in 4.4), tonemap_exposure (1.0) and tonemap_white (1.0; the docs suggest at least 6.0 for photoreal looks; AgX uses tonemap_agx_white instead). Auto exposure lives on CameraAttributes: auto_exposure_enabled, auto_exposure_scale (0.4) and auto_exposure_speed (0.5), with min and max sensitivity on CameraAttributesPractical or min and max exposure value on CameraAttributesPhysical. Auto exposure needs Forward+. Check the Compatibility renderer separately: it has no HDR buffer.
+
+**Technique family** (Common curves, oldest first, then the exposure stages that feed them.)
+
+- **Reinhard** (2002): x / (1 + x) on each channel or on luminance; never clips. Cost: One divide.. Good: Trivial, smooth highlight roll-off.. Watch out: Flat contrast and grayed color, and the white point never quite reaches 1.. [HDR](https://learnopengl.com/Advanced-Lighting/HDR)
+- **Hable filmic (Uncharted 2)** (2010): A rational curve with a toe, a linear middle and a shoulder, normalized by a white point. Cost: A few multiplies per channel.. Good: Deeper darks and a pleasing highlight shoulder; shipped in a AAA game.. Watch out: Six constants to tune by eye; per-channel hue shifts.. [Filmic Tonemapping Operators](http://filmicworlds.com/blog/filmic-tonemapping-operators/)
+- **ACES fit** (2016): A five-constant curve fitted to the ACES reference rendering and output transform. Cost: A few multiplies per channel.. Good: Contrasty, cinematic, and available everywhere.. Watch out: Hue shifts on bright saturated colors; luminance-only fits oversaturate.. [ACES Filmic Tone Mapping Curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/)
+- **AgX** (2023): A display transform that works in a wide gamut with a sigmoid and keeps hue closer as colors approach white. Cost: A matrix, a curve and a matrix; or a small LUT.. Good: Neutral, hue-stable highlights; Blender and Godot default or option.. Watch out: Lower saturation and contrast than ACES unless you add a look.. [AgX](https://github.com/sobotka/AgX)
+- **Khronos PBR Neutral** (2024): Subtract a small offset, then compress only values above a start point and desaturate a little. Cost: A few operations.. Good: Keeps base colors almost exactly, so product and stylized colors survive.. Watch out: Less cinematic; the highlight compression is simple.. [Khronos PBR Neutral Tone Mapper](https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral)
+- **Eye adaptation (histogram auto exposure)** (2010s →): Build a log-luminance histogram of the frame in a compute pass (64 bins in Unreal), ignore the darkest and brightest slices, average the rest, and move the exposure toward that target over time. Cost: low; one compute pass and a tiny buffer. Good: robust to small bright lights and dark corners that fool a plain average; clamps and speeds are easy to expose to artists. Watch out: averages the whole frame, so small important areas can be too dark or too bright; slow adaptation reads as lag. [Automatic Exposure Using a Luminance Histogram](https://bruop.github.io/exposure/)
+- **Local exposure** (2016 →): Let exposure vary across the image instead of using one value: lift dark regions and hold back bright ones, guided by a blurred luminance map. Unreal's Local Exposure adds artist controls for highlights and shadows on top of the global exposure. Cost: low to medium; a blurred luminance map and one full-screen pass. Good: a dark room and a bright window both stay readable in the same frame, without a flat curve. Watch out: halos around strong edges and a flat, HDR-photo look if pushed; one more setting to keep consistent with the art direction. [Localized tonemapping – is global exposure and global tonemapping operator enough for video games?](https://bartwronski.com/2016/08/29/localized-tonemapping/)
+
+**VR:** Give both eyes the same exposure value; different adaptation per eye is uncomfortable. Adapt slowly and avoid sudden full-view brightness jumps, which are more jarring in a headset than on a monitor. On standalone headsets prefer a cheap fixed curve baked into the shader or a fixed exposure over a histogram pass.
+
+
+### Color grading with LUTs
+
+*Set the mood of the whole image with one small 3D texture*
+
+**Also called:** LUT, lookup table, 3D LUT, color correction, Lift Gamma Gain, Color Lookup, split toning, color wheels, look development, film look, colour grading, LUT texture
+
+
+**Spec:** Add a LUT grading step. Load a 32x32x32 LUT stored as a 1024x32 strip (neutral version exported from the engine; linear filtering, clamp, no mipmaps, no compression, sRGB off). In the shader clamp the color to 0 to 1, pick the blue slice, read the two neighboring slices at the red and green position (offset by half a texel so you sample texel centers), and mix them by the fractional slice. Apply after tone mapping and before the sRGB encode. Expose an intensity that mixes ungraded and graded color. Add a debug that outputs the neutral LUT as an input and shows the maximum difference from the input, and a split screen with and without grading.
+
+
+**Symptoms:** i want a cold teal look or a warm look for one level without changing every material; colors change when i apply a lut; lut makes dark areas band; different areas need different color moods; my artist wants to grade the game in photoshop
+
+**When not to use it:** Do not use a LUT to patch exposure, a wrong tone mapper or mismatched light colors; fix those upstream. If you only need global saturation, contrast or a tint, use the engine's adjustment sliders instead of maintaining a LUT. Do not grade gameplay colors out of existence: team colors, pickups and hazards must stay distinct. Offer a strength slider or an off switch for accessibility.
+
+**Check that it worked:** Feed a neutral LUT through the pipeline and compare the output with the input on a gradient and a gray ramp: the maximum difference per channel should be at most 1 of 255 (one 8-bit level). Render a dark ramp from 0 to 0.1 through the real LUT and count distinct output levels; a 16-point LUT or an 8-bit LUT on HDR input shows steps that a 32-point LUT does not. Compare screenshots with intensity 0 against the ungraded baseline and they must be identical. Confirm the LUT texture import settings (sRGB off, no compression, no mipmaps, clamp) by re-running the neutral test after every reimport.
+
+
+**References**
+
+- ★ [Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) — Jeremy Selan, 2005. Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values.
+- [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite) — Alex Fry (DICE), 2017. How a shipped engine moved grading to HDR: a 33x33x33 LUT with a perceptual (PQ) input encoding in a 10-bit format, instead of an 8-bit LUT applied after tone mapping.
+- [Cinematic Color: From Your Monitor to the Big Screen](https://cinematiccolor.org/) — Jeremy Selan, 2012. The film-industry explanation of scene-referred color, log encodings and LUTs that the game techniques descend from. Read it for the vocabulary colorists use.
+- [ACEScct: A Quasi-Logarithmic Encoding of ACES Data for use within Color Grading Systems](https://docs.acescentral.com/encodings/acescct/) — Academy Color Encoding System, 2016. The log encoding that colorists grade in because it makes lift, gamma and gain behave like they do on film. Includes the exact transfer function constants.
+- [Using Look-up Tables for Color Grading](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-lookup-tables-for-color-grading-in-unreal-engine) — Epic Games, 2025. A 16x16x16 neutral LUT unwrapped to 256x16, the Color Grading LUT property on a Post Process Volume, and the warning that LUT corrections do not carry over to HDR displays.
+- [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine) — Epic Games, 2025. The slider-based alternative: Global, Shadows, Midtones and Highlights grading in scene-referred linear space, before the tone mapper.
+- [Color Lookup override reference for URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/color-lookup) — Unity Technologies, 2025. The Lookup Texture and Contribution properties in Unity 6 URP.
+- [Create an LUT in Adobe Photoshop (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/LUT-Authoring-Photoshop.html) — Unity Technologies, 2025. A concrete authoring workflow: export a log-encoded neutral image, grade it in Photoshop, export a 32-point CUBE file, and use it in the External tonemapping mode.
+- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) — Godot Engine contributors, 2025. Godot's Adjustments (brightness, contrast, saturation) and Color Correction with a 1D or 3D LUT applied after tonemapping, and how to import a 3D LUT texture.
+
+**Engines**
+
+- Unity: URP: add Color Lookup to a Volume (Lookup Texture, Contribution), plus Color Adjustments, Lift Gamma Gain, Shadows Midtones Highlights, Split Toning and Color Curves for slider grading. In the URP Asset, Grading Mode High Dynamic Range grades before tonemapping and Low Dynamic Range after; LUT Size defaults to 32. Import LUT strips with sRGB off, no compression and mipmaps off, and test with the neutral LUT. HDRP: Tonemapping Mode External takes a log-encoded Lookup Texture (a CUBE exported from Photoshop with a 32-point grid) plus Contribution. Per-area grading: put overrides in local Volumes with Blend Distance, Weight and Priority.
+- Unreal: Post Process Volume > Color Grading has Global, Shadows, Midtones and Highlights wheels (scene-referred, before tone mapping). Under Misc, Color Grading LUT takes a 16x16x16 LUT unwrapped to 256x16 (start from the neutral RGBTable16x1.png in Epic's example) and Color Grading LUT Intensity scales it. The LUT runs in LDR on the final sRGB image, after tone mapping, and does not carry over to HDR displays. For per-area looks use Post Process Volumes with Priority, Blend Radius, Blend Weight and Infinite Extent (Unbound).
+- Godot: WorldEnvironment > Environment > Adjustments: adjustment_enabled, adjustment_brightness, adjustment_contrast, adjustment_saturation (all 1.0) and adjustment_color_correction, which takes a Texture2D, a Texture3D or a GradientTexture1D in the standard dynamic range. They apply after tonemapping. Import a 3D LUT as Texture3D with the horizontal and vertical slice counts set. There is no volume blending: one WorldEnvironment per scene, a Camera3D Environment overrides it, so blend areas by tweening Environment properties from script.
+
+**Technique family** (Where in the chain the grade is applied changes what it can do.)
+
+- **Slider grading before the tone mapper** (2012): Lift, gamma, gain, contrast and saturation applied to scene-referred linear color. Cost: A few multiplies per pixel.. Good: Works on HDR values, easy to animate and to tune in the editor.. Watch out: Hard to match a look from a photo editor.. [Cinematic Color](https://cinematiccolor.org/)
+- **8-bit 3D LUT after tone mapping** (2005): Grade the final display image with a small 3D cube authored in a photo editor. Cost: One 3D texture read.. Good: Simple, artist-friendly, cheap everywhere.. Watch out: Display-referred only; bands in darks; may not apply on HDR displays.. [Using Lookup Tables to Accelerate Color Transformations](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color)
+- **HDR LUT with a perceptual or log encoding** (2017): Encode scene colors with a log or PQ curve, look up a 33-point cube in 10-bit precision, then tone map for the display. Cost: One 3D texture read plus an encode.. Good: Works across SDR and HDR displays and keeps precision in the darks.. Watch out: More pipeline complexity; LUTs must be authored in the matching space.. [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite)
+
+**VR:** A LUT is one texture read per pixel and is fine on standalone headsets. Apply the same LUT to both eyes at the same point of the chain. Heavy vignette-like grading and crushed blacks look worse in a headset, where lenses already darken the edges; keep the grade moderate and test with the headset's real display.
+
+
+### Toon and cel shading
+
+*Turn smooth light into a few flat, drawn-looking tones*
+
+**Also called:** cel shading, NPR, non-photorealistic rendering, anime shading, ramp texture, toon ramp, celshade, stylized shading, Toon BSDF, diffuse_toon, posterize, banded lighting
+
+
+**Spec:** Write a toon surface shader. Compute ndl = dot(N, L) * 0.5 + 0.5 with a main light direction. Shade with a two-band step: shade = smoothstep(0.5 - w, 0.5 + w, ndl + shadowBias) where w = fwidth(ndl) for clean anti-aliased edges. Mix a shadow tint (albedo times a cool color, never black) with the lit albedo. Add a hard specular blob (smoothstep on dot(N, H), threshold about 0.98), a rim term (1 - dot(N, V) over 0.65, masked by ndl) and an optional ramp texture (Clamp, no mipmaps) selected by a toggle. Read a vertex-color channel as per-vertex shadow bias. Debug views: raw ndl grayscale, band count, and shadow bias.
+
+
+**Symptoms:** i want my 3d game to look like a hand-drawn cartoon or anime; toon shadow edges are jagged or noisy on a character's face; the shadow color looks dirty or muddy; toon bands shimmer when the light moves; a toon look fights with bloom and realistic lighting
+
+**When not to use it:** Do not apply toon shading as a post filter on a photoreal PBR scene; textures, GI and bloom will fight it. Do not hard-code bands on raw low-poly normals if the character has a face; you will fight noisy shadow shapes forever. If you only want a softer painted look, use a low-contrast ramp texture with a gentle edge instead of two hard bands. If you do not have art time to author normals and shadow thresholds, restrict the style to props and simple characters.
+
+**Check that it worked:** Render a debug view of N dot L as grayscale next to the toon result and check that the band edge lies where ndl crosses your threshold. Count distinct luminance levels in the lit result of a sphere: with two bands plus a specular blob and rim you should see about 4 distinct tones and no gradient pixels except in an edge at most 2 pixels wide. Rotate the light through 360 degrees over 120 frames and count pixels that flip band per frame: it should be smooth, with no flicker. Zoom to 800 percent on a band edge to confirm there is no stair-stepping. Check that the darkest shadow channel stays above about 0.05 so shadows are tinted, not black.
+
+
+**References**
+
+- ★ [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E) — Junya Christopher Motomura (Arc System Works), 2015. How a 3D game was made to look hand-drawn: artist control over lighting and shadow shapes, no reliance on normal maps, outlines and limited animation. The GDC Vault listing is gdcvault.com/play/1022031.
+- [Guilty Gear Xrd: the 3D that looks like 2D (GDC 2015 coverage)](https://game.watch.impress.co.jp/docs/news/20150307_691725.html) — Game Watch Japan, 2015. Japanese report on the talk: no normal-map shading, keyframe-only animation, and separate, hand-tuned lighting so faces stay clean. A readable check on what the talk claims.
+- [A non-photorealistic lighting model for automatic technical illustration](https://doi.org/10.1145/280814.280950) — Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen, 1998. Shading with a warm-to-cool tone shift instead of dark and light, plus edge lines. The idea behind tinted, not-black shadow colors.
+- [Stylized rendering techniques for scalable real-time 3D animation](https://doi.org/10.1145/340916.340918) — Adam Lake, Carl Marshall, Mark Harris, Marc Blackstein, 2000. Early real-time cel shading with a 1D lighting ramp and pencil-sketch variants, with notes on how to make them run on hardware.
+- [Toon Shader](https://roystan.net/articles/toon-shader/) — Roystan, 2018. A step-by-step Unity (Built-in pipeline) toon shader: two-band light, specular, rim, and receiving shadows. Easy to port to Shader Graph or another engine.
+- [Unity Toon Shader (UTS)](https://github.com/Unity-Technologies/com.unity.toonshader) — Unity Technologies Japan, 2024. A maintained Unity package for anime-style shading on Built-in, URP and HDRP, useful to compare with your own and as a working reference for hard shadows and rim.
+- [Spatial shader reference](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) — Godot Engine contributors, 2025. render_mode diffuse_toon and specular_toon, and the light() function whose LIGHT, ATTENUATION, DIFFUSE_LIGHT and SPECULAR_LIGHT you override to write your own ramp.
+- [Get Main Light Direction node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.5/manual/Main-Light-Direction-Node.html) — Unity Technologies, 2025. The Shader Graph node that returns the world-space direction of the main light, the input for N dot L in a custom toon graph.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 15 Non-Photorealistic Rendering*. A survey of toon shading, outlines and stylization with the math behind each.
+
+**Engines**
+
+- Unity: Shader Graph in URP or HDRP: use the Main Light Direction node, a Dot Product with the normal, a Step, Smoothstep or Posterize node or a ramp via Sample Texture 2D, and for shadows and extra lights a Custom Function node calling GetMainLight (URP) or the custom lighting sample sub graphs (a LightToon core model that posterizes lighting). The Unity Toon Shader package (com.unity.toonshader) supports Built-in, URP and HDRP and is a quick start. Keep lit shading inside the render pipeline's lighting, or use an unlit graph with your own shadow sampling.
+- Unreal: Substrate has a Toon BSDF node with a toon profile (shown as experimental in the 5.x API docs, so check your engine version). Otherwise use an Unlit material that computes N dot L against a light vector fed through a Material Parameter Collection, with a point-filtered, clamped ramp texture; this loses engine shadows, which you can restore by thresholding a shadow term. A Post Process Material can quantize the lit image but cannot re-light it, so it is the weaker choice.
+- Godot: Spatial shader: render_mode diffuse_toon, specular_toon; or Standard Material 3D with Diffuse Mode and Specular Mode set to Toon (a hard cut whose smoothing follows roughness). For a ramp write a light() function: compute the ramp coordinate from NORMAL and LIGHT, then add to DIFFUSE_LIGHT and SPECULAR_LIGHT per light; it runs once per light per pixel.
+
+**Technique family** (Ways to turn a lighting value into a stylized tone, simplest first.)
+
+- **Warm-cool shading** (1998): Replace dark-to-light with a shift from a cool tone to a warm tone, with edge lines on top. Cost: A dot product and a mix.. Good: Shows shape without losing color in shadow; good for technical drawings.. Watch out: Not a flat cel look by itself.. [A non-photorealistic lighting model for automatic technical illustration](https://doi.org/10.1145/280814.280950)
+- **Ramp texture cel shading** (2000): Use N dot L as the coordinate into a small 1D texture of two or three painted tones. Cost: One texture read.. Good: Artists change the look by repainting a texture; easy to author per material.. Watch out: Needs clamped, mip-free sampling; bands follow raw normals.. [Stylized rendering techniques for scalable real-time 3D animation](https://doi.org/10.1145/340916.340918)
+- **Artist-controlled toon lighting** (2014): Take control of lighting, shadow thresholds and shadow shapes from artists with hand-edited inputs rather than relying on physical normals. Cost: Cheap to run, costly in art time.. Good: Matches hand-drawn frames closely, even with an animated 3D face.. Watch out: Every character needs tuned data; no automatic result.. [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E)
+
+**VR:** Flat tones are cheap and read well on small, high-density headset panels, so toon is a good fit for standalone headsets. Compute the rim light from each eye's own view vector, never the head center, or the rim differs between eyes. Without textured detail the depth cues shrink, so keep real shadows and good outlines.
+
+
+### Outlines
+
+*Draw a line around the shape, four ways, each with a catch*
+
+**Also called:** inverted hull, outline shader, edge detection, Sobel, jump flood, JFA, object outline, selection outline, stencil outline, CustomDepth stencil, post process outline, toon outline
+
+
+**Spec:** Implement an outline system with two modes. Mode A, inverted hull: a second pass with front faces culled, vertices pushed along a smoothed outline normal (stored in a UV or vertex color) by width * distance to camera * tan(fov / 2), width read from the vertex-color alpha (default 0.5, 0 means no line), flat line color. Mode B, screen space: render linear depth and view normals, run a 3x3 Roberts cross on each, threshold depth with a bias that grows with the angle between the surface and the view, and normals at 0.4. Debug views: edge mask only, depth edge only, normal edge only, and pixel width at three distances.
+
+
+**Symptoms:** i want an ink outline around my 3d characters; inverted hull outline has gaps at hard edges; screen-space outline draws lines across the floor at grazing angles; outline width changes with camera distance; i need a thick selection outline that stays the same width
+
+**When not to use it:** Do not run a full-screen Sobel on a realistic scene unless you want every texture detail and lighting edge drawn. Do not use jump flood for a 1 to 3 pixel line; an inverted hull or a Roberts cross is cheaper. If you only need to highlight a selected object, mask it and outline the mask instead of filtering depth and normals everywhere. If a hull has gaps on hard edges, fix the normals, not the width.
+
+**Check that it worked:** Show the edge mask alone (white lines on black) and compare it with the shaded view. Measure line width in pixels at 1, 5 and 20 meters: with distance scaling it should stay within about 1 pixel of the target. Place a cube with hard edges and check the hull has no gaps; place a large floor viewed at about 85 degrees and confirm there are zero false edge pixels on it. For jump flood, log the pass count (about log2 of the width in pixels) and time the effect with a GPU timer at 1080p; it should stay under about 1 ms. Render with the effect on and off and diff the screenshots to confirm only the edge pixels change.
+
+
+**References**
+
+- ★ [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) — Arc System Works, 2025. The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
+- [The Quest for Very Wide Outlines (An Exploration of GPU Silhouette Rendering)](https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9) — Ben Golus, 2020. Compares inverted hull, mask searching and blur approaches and arrives at jump flood for wide, even outlines in Unity. Medium blocks some fetchers, so open it in a browser.
+- [JumpFloodOutline shader (gist)](https://gist.github.com/bgolus/a18c1a3fc9af2d73cc19169a809eb195) — Ben Golus, 2020. The shader and stencil passes behind the article: a seed pass, the log2(width) flood passes and the final distance-based line.
+- [Jump flooding in GPU with applications to Voronoi diagram and distance transform](https://doi.org/10.1145/1111411.1111431) — Guodong Rong, Tiow-Seng Tan, 2006. The original jump flooding algorithm: propagate nearest-seed positions with steps of N/2, N/4 ... 1, so the cost depends on the log of the width.
+- [Comprehensible rendering of 3-D shapes](https://doi.org/10.1145/97879.97901) — Takafumi Saito, Tokiichiro Takahashi, 1990. The origin of rendering depth and normals into buffers (G-buffers) and detecting edges from them, the basis of every screen-space outline.
+- [Image precision silhouette edges](https://doi.org/10.1145/300523.300539) — Ramesh Raskar, Michael Cohen, 1999. Silhouette lines by drawing back faces offset toward the viewer, the idea behind the inverted-hull outline, with the cases where it fails.
+- [Outline Shader](https://roystan.net/articles/outline-shader/) — Roystan, 2018. A Unity post-process outline built on a Roberts cross over depth and over normals, with a threshold that adapts to the view angle to avoid grazing-angle artifacts. Built-in pipeline era but the math carries over.
+- [Full Screen Pass Renderer Feature reference for URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) — Unity Technologies, 2025. Pass Material, Injection Point and the Requirements options (Depth, Normal, Color) that give a full-screen shader the buffers an edge filter needs.
+- [Post Process Materials in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-materials-in-unreal-engine) — Epic Games, 2025. SceneTexture inputs, Blendable Location, and CustomDepth and CustomDepth Stencil, the building blocks for stencil and edge-detection outlines.
+- [BaseMaterial3D](https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html) — Godot Engine contributors, 2025. Grow and Grow Amount for the inverted-hull outline, and the 4.5 stencil properties (stencil_mode Outline, stencil_outline_thickness, stencil_color) with their limits.
+
+**Engines**
+
+- Unity: URP (Unity 6): for an inverted hull, add a Render Objects Renderer Feature or a second material whose pass uses Cull Front and expands vertices along normals. For screen space, create a Fullscreen Shader Graph and run it with the Full Screen Pass Renderer Feature (Injection Point Before Rendering Post Processing, Requirements Depth and Normal; use the Scene Depth node and the URP Sample Buffer node). HDRP: a Fullscreen Custom Pass in a Custom Pass Volume reads depth and normals. The Scene Depth node needs the depth texture enabled in the URP Asset.
+- Unreal: Project Settings > Rendering > Custom Depth-Stencil Pass: Enabled with Stencil. On each actor turn on Render CustomDepth Pass and set a CustomDepth Stencil Value (0 to 255). In a Post Process Material, read SceneTexture:CustomDepth and CustomStencil, offset the UV in four to eight directions and compare to draw an edge; set the Blendable Location to match where you want the line relative to tone mapping (the available locations differ between 5.x versions). For a full-scene edge filter, read SceneDepth and Normal the same way.
+- Godot: Inverted hull: BaseMaterial3D Grow enabled with a Grow Amount on a material whose Cull Mode is Front, set as the next_pass of the base material. From 4.5, stencil outlines: stencil_mode Outline with stencil_color and stencil_outline_thickness on a next_pass material (needs smooth-shaded connected faces). Screen space: a QuadMesh with a spatial shader sampling hint_depth_texture and, in Forward+, hint_normal_roughness_texture (see the advanced post-processing tutorial; write POSITION = vec4(VERTEX.xy, 1.0, 1.0) in 4.3 and later). A CompositorEffect can run the same filter as compute.
+
+**Technique family** (Four ways to draw an outline, from cheapest to most flexible.)
+
+- **Inverted hull** (1999): Draw back faces of a slightly enlarged copy in the line color. Cost: One extra draw per object.. Good: Cheap, clean silhouette, stereo friendly, artist-controllable width.. Watch out: Gaps at hard edges, no inner lines, width varies with distance.. [Image precision silhouette edges](https://doi.org/10.1145/300523.300539)
+- **Edge detection on depth and normals** (1990): Render depth and normals, then mark pixels where neighbors differ a lot. Cost: One full-screen pass with 4 to 9 texture reads per buffer.. Good: Every edge and crease, no mesh work, works for the whole world.. Watch out: Grazing-angle false lines, noisy with normal maps, width in pixels only.. [Comprehensible rendering of 3-D shapes](https://doi.org/10.1145/97879.97901)
+- **Jump flood outlines** (2020): Flood the nearest edge position across the screen in about log2(width) passes and draw a line by distance. Cost: 5 to 10 full-screen passes at any width.. Good: Even, very wide lines and glows at constant cost.. Watch out: Needs an object mask; more passes and memory than a hull.. [The Quest for Very Wide Outlines](https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9)
+- **Hull with painted controls** (2014): Inverted hull whose width and depth push come from vertex colors, with inner lines from UVs and textures. Cost: Hull cost plus authoring time.. Good: Hand-drawn quality lines with per-vertex control.. Watch out: Every character needs painted data.. [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng)
+
+**VR:** Screen-space outlines must be computed per eye with that eye's depth, and thin one-pixel lines shimmer in a headset unless you use MSAA or a thicker, fixed-angle width. Inverted hulls render correctly in stereo. Wide jump flood outlines cost extra passes per eye; keep them for selection highlights on a few objects.
+
+
+### Volumetric fog and light shafts
+
+*Let the air itself catch the light*
+
+**Also called:** god rays, crepuscular rays, volumetric lighting, froxel, froxels, light scattering, height fog, Exponential Height Fog, FogVolume, volumetric light, godrays, sunbeams
+
+
+**Spec:** Build a froxel volumetric fog. Create two RGBA16F 3D textures of 160x90x64 (scatter RGB, extinction A), with exponential depth slices out to 64 m. Per frame in compute: (1) per froxel, jitter the sample position with a Halton sequence, compute world position, density = 0.02 to 0.05 per meter times a height falloff, albedo 0.9; (2) add the sun with its shadow cascades times a Henyey-Greenstein phase (g = 0.2); (3) blend with the reprojected history (about 90 percent history); (4) integrate front to back with S = (Ls - Ls * exp(-sigma * dz)) / sigma and a running transmittance; (5) in the composite, color = color * T + S. Debug views: one slice, density only, history on and off.
+
+
+**Symptoms:** i want visible light shafts through a window or trees; fog does not react to my lights or shadows; volumetric fog shows visible slices or flickers; volumetric fog costs too many milliseconds; god rays disappear when the sun leaves the screen
+
+**When not to use it:** Do not use froxel fog for plain distance haze; exponential height fog costs almost nothing. Do not enable shadows for many point lights inside the volume. For one fixed shaft through a window, a soft additive cone or card is cheaper and easier to control. If the sun is always on screen, a screen-space radial blur may be all you need. On weak hardware, plan to bake or fake the fog.
+
+**Check that it worked:** Test the extinction first: with a uniform density of 0.05 per meter and no lights, a white surface 10 meters away should show a transmittance of exp(-0.5), about 0.607, so its pixel value should be within 2 percent of 0.607 times the unfogged value. Raise the density to 10 per meter and confirm no pixel exceeds the light radiance times albedo (energy conservation). Freeze the camera and measure frame-to-frame brightness noise with jitter on: it should be under about 1 percent after the temporal blend. Time the passes with a GPU timer at 1080p and compare 8 and 16 pixel tiles; plan for about 1 to 3 ms at 8 pixels on a desktop GPU.
+
+
+**References**
+
+- ★ [Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering](https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf) — Bartlomiej Wronski (Ubisoft Montreal), 2014. The froxel method as shipped in Assassin's Creed IV: grid sizes, exponential depth, shadow sampling, the integration pass and the costs (about 1.1 ms). Temporal reprojection is described as an extension after the game.
+- [Physically Based and Unified Volumetric Rendering in Frostbite](https://www.slideshare.net/slideshow/physically-based-and-unified-volumetric-rendering-in-frostbite/51840934) — Sébastien Hillaire (DICE), 2015. A physically based version: scattering, absorption, albedo and phase parameters, 8x8-pixel froxels, Halton jitter with a temporal filter, and the energy-conserving slice integral. PS4 costs at 900p are given for 8x8 and 16x16 tiles. The original deck is a PPTX on the course page.
+- [Volumetric Light Scattering as a Post-Process (GPU Gems 3, ch. 13)](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process) — Kenny Mitchell, 2007. The screen-space radial blur toward the light, with decay, weight, exposure and density parameters, and its limit: the light has to be on screen.
+- [Volumetric Fog in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine) — Epic Games, 2025. Exponential Height Fog's Volumetric Fog options (View Distance, Scattering Distribution, Albedo, Extinction Scale), per-light Volumetric Scattering Intensity and Cast Volumetric Shadow, and the GridSizeZ quality knob.
+- [Using Light Shafts in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-light-shafts-in-unreal-engine) — Epic Games, 2025. The cheaper screen-space light shafts on a directional light: Occlusion and Bloom settings, and the limit that the sun can be only slightly off screen.
+- [Fog Volume override reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/fog-volume-override-reference.html) — Unity Technologies, 2025. Volumetric Fog toggle, Albedo, Volumetric Fog Distance, Anisotropy, Denoising Mode, Slice Distribution Uniformity and the Balance and Manual control modes in HDRP.
+- [Local Volumetric Fog reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/local-volumetric-fog-volume-reference.html) — Unity Technologies, 2025. Fog boxes with Blend Distance, Size, a 3D Density Mask Texture, Blending Mode and Priority for mist banks and local effects.
+- [Volumetric fog and fog volumes](https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html) — Godot Engine contributors, 2025. Environment volumetric fog (density, albedo, anisotropy, length, temporal reprojection), FogVolume nodes with FogMaterial, per-light fog energy, and the Forward+ requirement.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 14 Volumetric and Translucency Rendering*. The theory of absorption, scattering and phase functions that froxel fog implements, and how it relates to participating media in games.
+
+**Engines**
+
+- Unity: HDRP: add a Fog override to a Volume and enable Volumetric Fog; set Albedo, Volumetric Fog Distance, Anisotropy, Denoising Mode (None, Reprojection, Gaussian or Both) and Slice Distribution Uniformity (0 is exponential). Fog Control Mode Balance exposes a Volumetric Fog Budget and a Resolution Depth Ratio; Manual exposes Screen Resolution Percentage and Volume Slice Count. Add Local Volumetric Fog objects for banks of mist, and use each light's volumetric settings. URP in Unity 6 has no official volumetric fog; community packages exist, so check their license and Unity version before relying on one.
+- Unreal: Exponential Height Fog > Volumetric Fog: enable it, set View Distance, Scattering Distribution (anisotropy), Albedo, Emissive and Extinction Scale. Lights have Volumetric Scattering Intensity and Cast Volumetric Shadow (point and spot lights with shadows cost about three times more). Cvars (5.4 source defaults): r.VolumetricFog.GridPixelSize 16, r.VolumetricFog.GridSizeZ 64 (128 at the highest scalability), r.VolumetricFog.HistoryWeight 0.9. Local Fog Volume actors add mist banks. For a cheaper sun shaft use the Directional Light's Light Shaft Occlusion and Light Shaft Bloom.
+- Godot: Forward+ only. Environment > Volumetric Fog: volumetric_fog_enabled, density (0.05), albedo, emission, anisotropy (0.2), length (64), detail_spread (2.0), gi_inject, ambient_inject, sky_affect, and temporal_reprojection_enabled with amount 0.9. Add FogVolume nodes (Ellipsoid, Cone, Cylinder, Box or World) with a FogMaterial for local fog, even negative density to carve holes. Light3D light_volumetric_fog_energy controls how much each light feeds the fog. Project Settings rendering/environment/volumetric_fog/volume_size and volume_depth (64 each) set the froxel resolution.
+
+**Technique family** (Ways to get light shafts and fog, cheapest first.)
+
+- **Exponential height fog** (2006): Fog density falls off exponentially with height. Integrate it in closed form along each view ray, in the pixel shader, with no volume and no ray march. Cost: a few operations per pixel. Good: smooth, noise-free distance and valley fog for almost nothing; the cheapest fog that still looks like fog. Watch out: one global layer: no local density, no light shafts, no shadows in the fog, no per-light scattering. [Real-time Atmospheric Effects in Games](https://advances.realtimerendering.com/s2006/Wenzel-Real-time_Atmospheric_Effects_in_Games.pdf)
+- **Screen-space radial blur** (2007): Blur the bright, unoccluded sky pixels along rays toward the light's screen position. Cost: One full-screen pass with tens of samples per pixel.. Good: Cheap and works on old hardware.. Watch out: Needs the light on screen; no real density or shadowed local fog.. [Volumetric Light Scattering as a Post-Process](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process)
+- **Froxel volume (compute)** (2014): A 3D grid in the view frustum holds density and in-scattered light; integrate along depth and sample from surfaces. Cost: About 1 ms on 2013 consoles in AC IV.. Good: Works for any number of lights, shadows and local density, fully dynamic.. Watch out: Coarse grid needs jitter and temporal filtering; memory and tuning.. [Volumetric Fog](https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf)
+- **Physically based unified volumes** (2015): Describe all participating media (fog, smoke, particles) with scattering, absorption and phase, and put them in one froxel grid. Cost: About 0.8 to 3 ms on PS4 at 900p, depending on tile size.. Good: Energy conserving, artist parameters match physical ones, particles and fog share lighting.. Watch out: More setup; cost scales with grid resolution.. [Physically Based and Unified Volumetric Rendering in Frostbite](https://www.slideshare.net/slideshow/physically-based-and-unified-volumetric-rendering-in-frostbite/51840934)
+
+**VR:** A froxel grid is computed per eye or for a wide shared frustum, so the cost doubles or the grid gets coarser. Use larger tiles and fewer slices on mobile VR or bake the shafts. Temporal reprojection artifacts (ghosting, shimmer) are more visible and more uncomfortable in a headset; keep history blending conservative and test with fast head turns.
+
+
+### Sky and atmospheric scattering
+
+*A sky that turns blue at noon and red at dusk because it is simulated*
+
+**Also called:** Rayleigh scattering, Mie scattering, Physically Based Sky, SkyAtmosphere, procedural sky, sky shader, sunset colors, Bruneton, Hillaire, aerial perspective, PhysicalSkyMaterial, blue sky simulation
+
+
+**Spec:** Write a sky shader with single scattering. Use Earth values: ground radius 6360 km, atmosphere top 6460 km, Rayleigh scattering (5.802, 13.558, 33.1) per Mm, Mie scattering 3.996 per Mm and extinction 4.44 per Mm, scale heights 8 km and 1.2 km, Mie g = 0.8. For each view ray intersect the atmosphere sphere, march 16 samples, and from each sample march 8 toward the sun for optical depth. Use the Rayleigh phase 3/(16 pi) (1 + cos^2) and a Cornette-Shanks or Henyey-Greenstein phase for Mie. Output HDR sun-lit radiance, then tone map. Add a debug slider for sun elevation and a print of the zenith and horizon colors. Next step: bake the light march into a 256x64 transmittance texture.
+
+
+**Symptoms:** the sky looks flat or painted and does not change with the time of day; sunsets look wrong or never turn red; distant mountains do not fade into haze; the sky is the wrong color near the horizon; i want a planet seen from space with a glowing atmosphere
+
+**When not to use it:** Do not build a physical atmosphere for a game with a fixed time of day, a stylized palette, or a ceiling the player never looks past; paint or bake a sky and match the light color to it. Do not run a nested per-pixel march at full resolution every frame; precompute transmittance and a sky-view texture. If you only need a sunset mood, key a few colors to sun elevation first and see whether that is already enough.
+
+**Check that it worked:** Render the sky at sun elevations of 90, 30, 10, 0 and -6 degrees and log the zenith and horizon colors: at noon the zenith should have blue greater than green greater than red; near 0 degrees the horizon toward the sun should be orange or red and the zenith darker. For Earth coefficients, the sun-to-ground transmittance at the zenith without ozone should be near (0.95, 0.89, 0.76). Render a gray ramp from zenith to horizon and look for banding. Time the sky and any lookup-texture updates with a GPU timer; on a desktop GPU the sky should cost well under 0.5 ms.
+
+
+**References**
+
+- ★ [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf) — Sébastien Hillaire, 2020. The method behind Unreal's SkyAtmosphere. Table 1 gives Earth coefficients, and the four lookup textures (transmittance, multiple scattering, sky view, aerial perspective) show how it stays near 0.3 ms on a PC GPU.
+- [UnrealEngineSkyAtmosphere](https://github.com/sebh/UnrealEngineSkyAtmosphere) — Sébastien Hillaire, 2020. A small DirectX 11 project with the shaders from the paper, so you can read the working code and compare it with Bruneton's method and a path tracer.
+- [Precomputed Atmospheric Scattering](https://doi.org/10.1111/j.1467-8659.2008.01245.x) — Eric Bruneton, Fabrice Neyret, 2008. Precomputes single and multiple scattering into lookup tables, giving correct twilight, aerial perspective and Earth shadows from any viewpoint. The basis of most engine skies for a decade.
+- [Precomputed Atmospheric Scattering: a New Implementation](https://ebruneton.github.io/precomputed_atmospheric_scattering/) — Eric Bruneton, 2017. Clean reference code and a WebGL demo of the 2008 method with ozone added. The constants file shows real scale heights and texture sizes.
+- [Display of the Earth taking into account atmospheric scattering](https://doi.org/10.1145/166117.166140) — Tomoyuki Nishita, Takao Sirai, Katsumi Tadamura, Eihachiro Nakamae, 1993. The first graphics paper to compute sky color from single scattering through a layered atmosphere. Everything after it is a faster or more accurate version of this idea.
+- [Coding Adventure: Atmosphere](https://www.youtube.com/watch?v=DxfEbulyFcY) — Sebastian Lague, 2020. A 22-minute build of an atmosphere shader for a planet, showing the idea of optical depth and why precomputing it into a texture helps. Good before reading the papers.
+- [Simulating the Colors of the Sky](https://www.scratchapixel.com/lessons/procedural-generation-virtual-worlds/simulating-sky/simulating-colors-of-the-sky.html) — Scratchapixel, 2022. A step-by-step tutorial with C++ code for Nishita-style single scattering: Rayleigh, Mie, optical depth, aerial perspective and light shafts. Note that its constants differ slightly from Hillaire's.
+- [Why Is the Sky Blue?](https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue) — NOAA NESDIS, 2025. A short, reliable explanation of why blue scatters more and why long paths at sunset leave red. Use it to check your own explanation of what the shader should do.
+- [Sky Atmosphere component](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine) — Epic Games, 2025. Every artist-facing parameter of the engine implementation, with Earth-like values, and how it combines with height fog and clouds.
+
+**Engines**
+
+- Unity: HDRP: set Visual Environment > Sky Type to Physically Based Sky, then tune the Physically Based Sky volume override (Air Density R/G/B, Air Tint, Air Maximum Altitude, Aerosol Density, Aerosol Anisotropy, Ozone Density Dimmer and the ozone layer height and width). URP in Unity 6 has no physically based sky; use the Skybox/Procedural material (Atmosphere Thickness, Sun Size, Sky Tint, Exposure) in Lighting > Environment, or a custom skybox shader. Rotate the main Directional Light to move the sun.
+- Unreal: Add a SkyAtmosphere actor and check Atmosphere Sun Light on the Directional Light (Atmosphere Sun Light Index 0 is the sun, 1 the moon). Tune Ground Radius and Atmosphere Height (in km), Rayleigh and Mie Exponential Distribution, Mie Anisotropy (0.8 is Earth-like), Multi Scattering Factor, Ground Albedo and Aerial Perspective View Distance Scale. Add a Sky Light with Real Time Capture so ambient light follows the sky. For Exponential Height Fog to blend with the sky, enable Support Sky Atmosphere Affecting Height Fog in project settings. Cvars: r.SkyAtmosphere.FastSkyLUT and r.SkyAtmosphere.SampleCountMax.
+- Godot: Set the WorldEnvironment's Environment background to Sky, give it a Sky resource, and use PhysicalSkyMaterial (rayleigh_coefficient, rayleigh_color, mie_coefficient, mie_eccentricity, turbidity, sun_disk_scale, energy_multiplier) for an Earth-like sky, or ProceduralSkyMaterial (sky_top_color, sky_horizon_color, sun_angle_max, sun_curve) for a simple art-directable gradient. Both follow the DirectionalLight3D direction for the sun. Environment fog_aerial_perspective blends fog toward the sky color for distant haze. Godot has no multiple-scattering or planet-scale atmosphere built in; write a sky shader for that.
+
+**Technique family** (Sky renderers differ in how much of the scattering they solve at runtime and how much they store in textures, oldest first.)
+
+- **Single scattering** (1993): March each view ray, attenuate sunlight to each sample with the optical depth, and scatter once toward the eye. Cost: Slow per pixel unless optical depth is tabulated.. Good: Simple, gives blue sky, red sunsets and aerial perspective.. Watch out: No multiple scattering, so shadowed air and deep twilight look too dark.. [Display of the Earth taking into account atmospheric scattering](https://doi.org/10.1145/166117.166140)
+- **Precomputed scattering tables** (2008): Precompute single and multiple scattering into 2D and 4D textures; at runtime one or two lookups give the sky color. Cost: Cheap per frame; the precompute is slow and fixes the atmosphere.. Good: Correct twilight, multiple scattering, aerial perspective from any altitude.. Watch out: Changing the atmosphere means re-running a heavy precompute.. [Precomputed Atmospheric Scattering](https://doi.org/10.1111/j.1467-8659.2008.01245.x)
+- **Small runtime lookup textures** (2020): Rebuild four small textures every frame: transmittance, an isotropic multiple-scattering approximation, a sky-view lat-long texture and an aerial-perspective volume. Cost: About 0.3 ms on a PC GPU in the paper.. Good: Parameters can change at runtime, scales from mobile to high end, works from ground to space.. Watch out: Multiple scattering is an approximation; the sky-view texture needs care near the horizon.. [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf)
+- **Aerial perspective volume** (2020): A small camera-aligned 3D texture holds in-scattered light and transmittance (32 × 32 screen cells and 32 depth slices over 32 km by default). Opaque objects and particles read it by depth instead of marching the atmosphere. Cost: tiny; one low-resolution volume per frame and a single lookup per pixel. Good: distant objects get the right haze color and fade, from the same atmosphere as the sky. Watch out: coarse depth slices and a fixed range; local fog and light-shaft scattering are not part of it. [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf)
+
+**VR:** Compute the lookup textures once per frame from the head position and sample them from both eyes; the sky is far away, so there is little stereo difference. On standalone headsets a baked sky cubemap or a gradient keyed to sun height is usually the right choice. Avoid banding in the sky by dithering, because VR lenses magnify smooth gradients.
+
+
+## Environment rendering
+
+
+### Volumetric clouds
+
+*Raymarch a slab of noise between two heights and light it like a cloud, not like smoke*
+
+**Also called:** Volumetric Clouds (HDRP volume override), Volumetric Cloud component (Unreal), Volumetric Advanced Material Output, cloudscapes, Nubis, Perlin-Worley noise, raymarched clouds, cloud map, beer-powder, sky clouds
+
+
+**Spec:** Build a cloud pass between 1,500 m and 4,000 m. Textures: 128³ base noise (Perlin-Worley in R, Worley octaves in GBA), 32³ Worley detail, 512² weather map (R coverage, G rain, B type). Per sample: density = base × height gradient(type, h) × coverage, minus detail erosion. Step 3 m + 60 m × distance / 16,384, twice as long until the first hit, stop at transmittance 0.02. Light with 6 samples toward the sun: dual Beer exp(-d) and 0.7·exp(-0.25 d), two Henyey-Greenstein lobes (g 0.6, and 0.89 weighted 0.5), powder 1 - exp(-2d). Trace at half resolution, 1 pixel per 4×4 block per frame in Bayer order, reproject, clamp history to the 3×3 neighborhood. Debug views: coverage, density, steps per pixel, light only, history off.
+
+
+**Symptoms:** clouds look like flat cards or a painted skybox; clouds look like smoke or cotton wool, dark in the middle; no silver lining around the sun on the clouds; cloud raymarch costs too many milliseconds; clouds shimmer or leave ghost trails when the camera turns
+
+**When not to use it:** Do not raymarch clouds when the player stays on the ground at one time of day, on mobile or standalone VR, or when the style is flat or painted. A dome texture or a cloud layer with a flow map costs one texture fetch, and cloud meshes (Sea of Thieves shipped art-directed storms without raymarching) give real silhouettes and parallax for a few draws. Add volumetric clouds when clouds follow weather and time of day, the camera flies or climbs through them, or they must cast shadows. Even then, start with one octave of multiple scattering and a half-resolution trace.
+
+**Check that it worked:** Print the GPU time of the cloud pass at your target resolution: aim for 2 ms or less (Horizon about 2 ms, Frostbite 1.60 ms at 1080p on Xbox One). Hold the camera still for 16 frames, which is one full 4×4 cycle, and compare with a one-frame full-resolution trace: the mean absolute difference should be under about 2 percent. Then spin the camera at about 90 degrees per second and check that ghost trails fade within 16 frames. Show a heat map of steps per pixel and confirm that empty sky exits early (a handful of steps) while cloud centers stop on the transmittance cutoff.
+
+
+**References**
+
+- ★ [The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn](https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf) — Andrew Schneider and Nathan Vos (Guerrilla), 2015. The original recipe, with the speaker notes: Perlin-Worley 128³ and Worley 32³ textures, a curl-noise texture, height gradients per cloud type, Beer's law plus Henyey-Greenstein plus the powdered-sugar term, 64 to 128 steps with 6 cone samples toward the sun, 20 ms naive and about 2 ms with 1-in-16 temporal updates.
+- [Nubis: Authoring Real-Time Volumetric Cloudscapes with the Decima Engine](https://advances.realtimerendering.com/s2017/Nubis%20-%20Authoring%20Realtime%20Volumetric%20Cloudscapes%20with%20the%20Decima%20Engine%20-%20Final%20.pdf) — Andrew Schneider (Guerrilla), 2017. The lighting model as an attenuation model with three probabilities: two Henyey-Greenstein lobes combined with max() for the silver lining, two Beer terms combined with max() for multiple scattering, and an in-scatter term for dark edges and bases. Also how artists author cloud types and weather maps.
+- [Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf) — Andrew Schneider (Guerrilla), 2022. The vertical profile model for skies (density = profile × coverage, then erode with noise), the distance-based step size (3 m near, plus 60 m at 16,384 m), a multiple-scattering term in the direct light, and the envelope model for clouds you can fly through.
+- [Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds](https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf) — Andrew Schneider (Guerrilla), 2023. Where it goes next: clouds modeled or grown with fluid simulation into voxel grids (BC4-compressed at 0.5 byte per voxel), then sampled at render time, plus cone-step and distance-step marching that cut one test scene from 4.2 ms to 1.3 ms.
+- [Physically Based Sky, Atmosphere and Cloud Rendering in Frostbite](https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/s2016-pbs-frostbite-sky-clouds-new.pdf) — Sébastien Hillaire (EA Frostbite), 2016. The physically based version: one participating medium for clouds, Wrenninge's octave sum for multiple scattering (keep a ≤ b so energy is conserved), random sample offsets blended by an exponential moving average, and Xbox One costs (0.91 ms at 720p, 1.60 ms at 1080p, worst case).
+- [Creating the Atmospheric World of Red Dead Redemption 2: A Complete and Integrated Solution](https://advances.realtimerendering.com/s2019/slides_public_release.pptx) — Fabian Bauer (Rockstar Games), 2019. A shipped open-world version: a 512² R16G16 cloud map over 32 km, an altitude lookup, 3D noise plus 2D displacement, phase g = 0.8, a 768² cloud shadow map, and a half-resolution march that casts 1 ray in 4 with blue-noise offsets and a clamped reprojection.
+- [Coding Adventure: Clouds](https://www.youtube.com/watch?v=4QOcCGI6xOU) — Sebastian Lague, 2019. A friendly build-it-from-scratch walk-through in Unity: marching a box, density from 3D noise, light marching, phase function and jitter, with each term switched on in turn so you see what it adds.
+- [Volumetric Clouds Volume Override reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/volumetric-clouds-volume-override-reference.html) — Unity Technologies, 2025. Cloud Control modes (Simple, Advanced, Manual), the cloud map and lookup table channels, Num Primary Steps, Num Light Steps, Temporal Accumulation Factor, Powder Effect Intensity, Multi Scattering and cloud shadows.
+- [Volumetric Cloud Component in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine) — Epic Games, 2025. The material-driven cloud volume, multiple-scattering octaves, ray-marched versus Beer shadow maps, sky light capture, and r.VolumetricRenderTarget.Mode 0, 1 and 2 (quarter or half resolution trace plus reconstruction).
+- [Sky shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/sky_shader.html) — Godot Engine contributors, 2025. The sky shader passes (cubemap, half-resolution, quarter-resolution, full) with a clouds-at-low-resolution example, and why expensive sky code must not run in the radiance cubemap pass every frame.
+
+**Engines**
+
+- Unity: HDRP only: add a Volumetric Clouds override to a Volume (and make sure the feature is on in the HDRP asset and camera frame settings). Cloud Control: Simple (presets Sparse, Cloudy, Overcast, Storm Clouds or Custom, with density, erosion and ambient occlusion curves over height), Advanced (cumulus, alto stratus, cumulonimbus and rain maps) or Manual (your own cloud map and lookup table; red is coverage, green is rain). Set Bottom Altitude and Altitude Range, then trade quality for cost with Num Primary Steps (linear cost), Num Light Steps (steeper), Temporal Accumulation Factor and Ghosting Reduction. Powder Effect Intensity and Multi Scattering are the two lighting terms of this lesson. The clouds behave like transparent objects in the Before Refraction queue, are off in planar and realtime reflection probes by default, and MSAA gives darker edges. The separate Cloud Layer override is a 2D texture scrolled by wind or a flowmap, good for distant clouds. I found no built-in volumetric clouds for URP in Unity 6; use a Renderer Feature or a third-party package and check its Unity version.
+- Unreal: Place a Volumetric Cloud actor with Sky Atmosphere and a Sky Light set to Real Time Capture. The look comes from a cloud material (Material Domain Volume) with a Volumetric Advanced Material Output node: multiple-scattering octaves (the docs advise one for games; raise Contribution and lower Occlusion for the same look), eccentricity, and Ray March Volume Shadow. Shadows are ray-marched (sharp, short range) or Beer Shadow Maps (cascaded, cheaper, recommended by the docs on console-class hardware); turn on Cast Cloud Shadows on the sun. r.VolumetricRenderTarget.Mode 0 traces at quarter resolution, reconstructs at half and upsamples to full, the same idea as Horizon; Mode 1 traces at half; Mode 2 is sharp and fast but clouds do not intersect opaque meshes. Cost knobs: r.VolumetricCloud.ViewRaySampleMaxCount, SampleMinCount, DistanceToSampleMaxCount, and the component's Trace Sample Count Scale.
+- Godot: Godot 4 has no volumetric clouds. Route 1: a sky shader (shader_type sky) that marches the slab per pixel; add render_mode use_half_res_pass or use_quarter_res_pass and run the cloud code in AT_HALF_RES_PASS or AT_QUARTER_RES_PASS, which is the docs' own clouds example, and skip it in AT_CUBEMAP_PASS or the radiance cubemap pays for it too. Route 2: a CompositorEffect (4.3 and later, Forward+) with a compute pass and your own history texture. Density source: NoiseTexture3D filled by FastNoiseLite (make it seamless; a Cellular noise gives the Worley part), or a baked 3D texture. FogVolume nodes cover low mist, not sky clouds.
+
+**Technique family** (Ways to put clouds in the sky, cheapest first.)
+
+- **Sky dome or cloud layer texture** (classic): Paint the clouds on a dome or a 2D layer, scroll it with the wind or distort it with a flow map. Cost: One texture fetch per sky pixel.. Good: Almost free, fully art-directed, fine on mobile and VR.. Watch out: No depth, no flying through, no response to weather or to the sun beyond a tint.. [Understand clouds (HDRP Cloud Layer)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/understand-clouds.html)
+- **Cloud meshes with soft shading** (2018): Hand-built cloud geometry with a distortion map for a fluffy look, wrapped around the player and thinned or thickened by a weather map. Cost: Ordinary mesh draws; no raymarch.. Good: Real silhouettes and parallax, strong art direction (storms, skull-shaped clouds).. Watch out: Shapes are authored, so new cloud types and weather need new content.. [The Technical Art of Sea of Thieves](https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf)
+- **Raymarched noise layer** (2015): March a slab with Perlin-Worley density, weather map and height gradients; Beer, phase and powder lighting; temporal update. Cost: About 20 ms naive, about 2 ms with 1-in-16 temporal updates.. Good: Fully dynamic coverage, type and time of day; 20 MB of memory for the whole sky.. Watch out: Needs reprojection and tuning; ghosting and noise are the price.. [The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn](https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf)
+- **Multiple-scattering clouds in a unified atmosphere** (2016): Treat clouds as one participating medium, sum octaves of scattering, share transmittance with the sky and fog. Cost: 0.91 ms at 720p and 1.60 ms at 1080p on Xbox One in the worst case (half-resolution main view).. Good: Energy conserving; clouds, sky, aerial perspective and shadows agree.. Watch out: Single constant-height slab; octave sum cannot do side or back scattering well.. [Physically Based Sky, Atmosphere and Cloud Rendering in Frostbite](https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/s2016-pbs-frostbite-sky-clouds-new.pdf)
+- **Vertical profile and envelope models** (2022): Describe a cloud by a density profile over height (skies) or an envelope (near clouds), then add noise, with distance-based step sizes. Cost: One test scene went from 4.2 ms to 1.3 ms with cone-step and distance-step marching.. Good: Skies, fly-through clouds and VFX from one lighting model.. Watch out: Needs an authoring tool and discipline to keep the profiles consistent.. [Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf)
+- **Voxel clouds** (2023): Model or grow clouds (even with fluid simulation) in voxel grids, compress them, and sample them while marching. Cost: Memory heavy: BC4 compression is 0.5 byte per voxel.. Good: True 3D shapes, hero clouds that look different from every side.. Watch out: Large data and an offline pipeline; not for a whole procedural sky.. [Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds](https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf)
+
+**VR:** A raymarched cloud depends on the view, so each eye needs its own trace or a shared one, and the temporal reprojection that makes it affordable is also the most visible artifact in a headset: ghosting and shimmer on head turns. Clouds are far away, so stereo disparity is tiny; a half-resolution trace per eye with fewer steps, or one shared view, is usually enough. Many VR titles keep a 2D sky layer instead.
+
+
+### Ocean waves: Gerstner and FFT
+
+*Sum a few sharp trochoidal waves, or run an inverse FFT on a wind spectrum for a real sea state*
+
+**Also called:** Water plugin, Water Body Ocean, Water Waves Asset, HDRP Water System, FFT ocean, Tessendorf waves, Gerstner waves, trochoidal waves, Phillips spectrum, JONSWAP, wave cascades, NVIDIA WaveWorks, ocean shader
+
+
+**Spec:** Build two oceans behind one interface, height(x, z, t) and normal(x, z, t). Gerstner: 8 waves, wavelengths from 60 m down to 4 m (ratio about 0.7), amplitude = wavelength / 50, directions within ±35° of the wind, ω = √(g·k), steepness Q spread so that the sum of Q·k·A stays under 1. FFT: three cascades of 256² with patch sizes 400 m, 80 m and 16 m, a Phillips or JONSWAP spectrum with a fixed seed, per frame h(k,t) = h0·e^{iωt} + conj(h0(-k))·e^{-iωt}, inverse FFT for height, slope and displacement, displacement scaled by choppiness λ, foam accumulated where the Jacobian is under 0.2 and decayed over time. Debug views: height texture, 3×3 tiled height, Jacobian, one color per cascade.
+
+
+**Symptoms:** water looks flat or like a scrolling texture; waves look like smooth sine hills with no sharp crests; ocean tiling pattern is visible from far away; boat floats beside the visible wave crest; i want a stormy ocean with foam on the crests
+
+**When not to use it:** Do not build an FFT ocean for a pond, a lake seen from the shore, a river (use flow maps) or any camera that sees only a few waves: four Gerstner waves plus a scrolling normal map look the same there and cost almost nothing. Prefer Gerstner over FFT when you need exact CPU heights for floating objects in networked physics, a stylized look, or mobile hardware. Use FFT when the sea state is a feature: storms, wind-driven changes from calm to rough, a horizon full of swell. If the engine already ships water (HDRP Water, the Unreal Water plugin), take it and replace it only for a missing feature.
+
+**Check that it worked:** For Gerstner, print the sum of Q·k·A (it must be under 1) and the minimum Jacobian over a 1 km patch. Then take 100 random world points, find the surface height there with your CPU buoyancy code, and compare it with the rendered vertex height at that point: the error should be under 1 cm. For FFT, unit-test your transform against a direct DFT on a random 16×16 spectrum (max error under 1e-4) and check that the imaginary part of the height field is under 1e-5. Tile the height texture 3×3 and confirm there is no seam; add the cascades if you can see a repeat in a 100 m flyover.
+
+
+**References**
+
+- ★ [Simulating Ocean Water](https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf) — Jerry Tessendorf, 2001. The source of the FFT ocean: Gerstner waves first, then the Phillips spectrum, the dispersion relation, grid sizes (128 to 512 usually enough; 2048 for film), the choppy displacement and the Jacobian test for folded crests.
+- [Effective Water Simulation from Physical Models (GPU Gems, ch. 1)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) — Mark Finch, 2004. Sum of sines and Gerstner waves on the GPU: the Q steepness parameter (0 is a sine, 1/(wA) is a sharp crest), the artist-friendly Q/(wA × numWaves), analytic normals and tangents, and how many waves to spend.
+- [Waves (Flow, part 3)](https://catlikecoding.com/unity/tutorials/flow/waves/) — Jasper Flick (Catlike Coding), 2018. A readable Unity build of sine, then Gerstner waves: why each point also moves sideways, direction control, combining several waves, and recomputing normals.
+- [The Technical Art of Sea of Thieves](https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf) — Nigel Ang, Andrew Catling, Francesco Cifariello Ciardi, Valentine Kozin, 2018. A shipped game on Tessendorf's FFT: water color from view angle, sun and a wave-peak mask from the FFT chop, foam at peaks and where objects cut the surface, calm, normal and stormy foam settings, and Snell's window from below.
+- [Empirical Directional Wave Spectra for Computer Graphics](https://doi.org/10.1145/2791261.2791267) — Christopher J. Horvath, 2015. The spectra that replaced Phillips in modern ocean shaders: JONSWAP and TMA with wind, fetch and depth, plus directional spread and swell. The ACM site blocks bots, so open it in a browser.
+- [Wakes, Explosions and Lighting: Interactive Water Simulation in Atlas](https://www.youtube.com/watch?v=Dqld965-Vv0) — Mark Mihelich, 2019. A game FFT ocean combined with interactive wakes and a physically based water BSDF; the Godot ocean below follows its lighting model.
+- [Ocean waves simulation with Fast Fourier transform](https://www.youtube.com/watch?v=kGEqaX4Y4bQ) — Jump Trajectory, 2020. A clear Unity walk-through of the GPU FFT ocean: spectrum, dispersion, butterfly passes, cascades and foam. The code is on GitHub as gasgiant/FFT-Ocean.
+- [GodotOceanWaves](https://github.com/2Retr0/GodotOceanWaves) — 2Retr0, 2024. A complete Godot 4 FFT ocean in compute shaders: JONSWAP and TMA spectra, directional spread and swell, Stockham FFT, cascades with an update-rate control, Jacobian foam and spray particles. The README explains each choice.
+- [Water system simulation (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-water-system-simulation.html) — Unity Technologies, 2025. Swell and ripple bands, distant and local wind, Chaos as the inverse of directionality, Patch versus Grid, and scripting queries for buoyancy.
+- [Simulating Waves Using the Water Waves Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine) — Epic Games, 2025. The Gerstner model in the Water plugin: Num Waves, wavelength and amplitude ranges with falloff, wind angle and spread, small and large wave steepness, and where to add your own wave model.
+
+**Engines**
+
+- Unity: HDRP: enable Water in the HDRP asset's Quality settings and in the Frame Settings (camera, realtime and baked reflection), add a Water Rendering override to a Volume, then GameObject > Water Surface > Ocean, Sea or Lake. It simulates three bands (two swells and ripples), driven by Distant Wind Speed (swell) and Local Wind Speed (ripples), with Chaos (0 follows the wind completely, 1 ignores it) and a Patch size per band. The docs do not name the algorithm; patches per band behave like FFT cascades. Cost knobs are Simulation Resolution (Quality > HDRP), Triangle Size, tessellation and each band's Fade Range. For buoyancy call WaterSurface.ProjectPointOnWaterSurface; accurate results need CPU Simulation in the HDRP asset, which repeats the GPU simulation on the CPU. Limits: no baked lighting on water, MSAA is incompatible, TAA and DLSS ghost because there are no motion vectors, and no breaking waves on shorelines. URP in Unity 6 has no built-in water that I found; write Gerstner in Shader Graph or use a third-party package such as Crest.
+- Unreal: Enable the Water plugin (Edit > Plugins) and place a Water Body Ocean, Lake or River (spline-based, designed to work with a Landscape). Waves come from a Water Waves Asset; the built-in model is Gerstner, with Num Waves, Seed, Randomness, min and max wavelength and amplitude with falloffs, Dominant Wind Angle and Angular Spread, and Small and Large Wave Steepness. The docs advise macro waves on the mesh and micro detail from normal maps in the material, since mesh tessellation is limited. Other models, FFT included, can be added as a wave generator in Blueprint or C++. r.Water.WaterMesh.ShowWireframe 1 shows the water mesh LODs. Sea of Thieves implemented its own FFT ocean inside Unreal Engine.
+- Godot: Godot 4 has no ocean node. Gerstner: a spatial shader that offsets VERTEX in vertex() and writes NORMAL from the analytic sum, on a subdivided PlaneMesh (or a clipmap), with wave parameters as uniforms; evaluate the same function in GDScript or C# for boats. FFT: compute shaders through RenderingDevice, so Forward+ or Mobile only (the Compatibility renderer has no compute); 2Retr0's GodotOceanWaves (Godot 4.3) is a worked example with cascades, Jacobian foam and spray.
+
+**Technique family** (Ways to move a water surface, cheapest first.)
+
+- **Scrolling normal maps** (classic): Keep the mesh flat and slide one or two normal maps across it in different directions. Cost: One or two texture fetches.. Good: Works everywhere; right for ponds, puddles and distant sea.. Watch out: The silhouette stays flat; no big waves; the tiling shows.. [Waves (Flow, part 3)](https://catlikecoding.com/unity/tutorials/flow/waves/)
+- **Sum of sines** (2004): Add a handful of sine waves in the vertex shader and take the normal from their derivatives. Cost: A few sin and cos per vertex per wave.. Good: Cheap, analytic, readable on the CPU.. Watch out: Round crests; looks like pond ripples at storm scale.. [Effective Water Simulation from Physical Models (GPU Gems, ch. 1)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models)
+- **Gerstner waves** (2004): Move each point in a circle: up and down plus toward the crest, with a steepness control; sum 4 to 16. Cost: The same sum plus a horizontal term; needs a subdivided or tessellated mesh.. Good: Sharp crests, analytic normals and foam test, exact buoyancy; shipped as the default Unreal Water model.. Watch out: Hand-tuned and regular; loops if the steepness sums above 1.. [Effective Water Simulation from Physical Models (GPU Gems, ch. 1)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models)
+- **FFT ocean** (2001): Generate a random wave spectrum from the wind and run an inverse FFT each frame for height, slope and choppy displacement. Cost: Several 2D inverse FFTs per frame (height, slopes, displacement); grids of 128 to 512 per side are typical.. Good: Wind and sea state drive the look; natural variety; Jacobian foam.. Watch out: Tiles; needs compute; reading heights back on the CPU is awkward.. [Simulating Ocean Water](https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf)
+- **Cascaded FFT with empirical spectra** (2015): Sum several FFT patches of different sizes, using JONSWAP or TMA spectra with directional spread. Cost: One FFT set per cascade; an update-rate control can run the cascades below frame rate.. Good: No visible tiling at a distance; calm to storm from wind, fetch and depth.. Watch out: More memory and tuning; cascades must be sized so their waves do not interfere.. [Empirical Directional Wave Spectra for Computer Graphics](https://doi.org/10.1145/2791261.2791267)
+
+**VR:** Ocean normals and foam are seen at eye level from every angle, so keep high-frequency detail in the normal map and fade it with distance to avoid shimmer on the horizon. Run the simulation once per frame and share the textures between both eyes. If the player stands on a deck that rides the waves, damp the vertical and roll motion of the camera, or the heave becomes a comfort problem.
+
+
+### Water shading: depth, refraction, foam and caustics
+
+*Tint by how much water the light crossed, bend what lies behind, and let the shoreline decide where the foam goes*
+
+**Also called:** Single Layer Water, SingleLayerWater shading model, refraction, depth fade, Scene Depth node, Scene Color node, opaque texture, grab pass, shore foam, water caustics, underwater post process, Fresnel water
+
+
+**Spec:** Write a water fragment shader that reads scene color and scene depth. thickness = (linear scene depth at the refracted UV - linear surface depth) / view-ray z. Refracted UV = screen UV + normal.xy × 0.05 / surface depth; if the scene depth there is smaller than the surface depth, fall back to the plain UV. T = exp(-absorb × thickness) with absorb = (0.4, 0.08, 0.03) per meter; below = sceneColor × T + deepColor × (1 - T). Fresnel F = 0.02 + 0.98 × (1 - N·V)^5; color = lerp(below, reflection, F). Foam = saturate(1 - thickness / 0.4) × noise. Caustics: a scrolling texture multiplied by sun and by exp(-0.15 × depth below the surface). Debug views: thickness, T, F, refraction offset, foreground mask.
+
+
+**Symptoms:** water looks like a flat blue transparent plane; no color change with water depth; objects in front of the water get distorted by the refraction; shoreline has a hard edge with no foam; i want caustics on the pool floor
+
+**When not to use it:** Do not read the scene color and depth for deep ocean seen from far away, for opaque murky water, or for stylized water that is meant to be flat: a depth-fade alpha or a color gradient gives the shoreline for the price of one texture fetch. Skip refraction first when you must cut cost, since it needs a color copy of the whole frame; keep the depth tint, which is nearly free. Use the engine's own water (HDRP Water, Unreal Single Layer Water) rather than rebuilding it, unless you need a look it cannot do.
+
+**Check that it worked:** Add a debug view of thickness in meters. Submerge a 1 m cube so its top is 0.5 m below the surface: the top face should print 0.5 ± 0.05 when looking straight down. Place a pole in front of the water, turn the depth fix off and on, and count the pole-colored pixels outside its silhouette in a screenshot: with the fix on that count should be 0. Print Fresnel at 0° (0.02 ± 0.005) and at 85° (above 0.5). With absorb = (0.4, 0.08, 0.03), the red channel of the transmitted color at 5 m should be under 15 percent of its surface value and blue above 85 percent.
+
+
+**References**
+
+- ★ [Looking Through Water (Flow, part 4)](https://catlikecoding.com/unity/tutorials/flow/looking-through-water/) — Jasper Flick (Catlike Coding), 2018. The whole chain in Unity: making the surface transparent, sampling the depth texture, subtracting the surface depth, underwater fog, fake refraction, and the foreground check that stops objects in front of the water from being refracted.
+- [Rendering Water Caustics (GPU Gems, ch. 2)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics) — Juan Guardado and Daniel Sánchez-Crespo, 2004. An aesthetics-first caustics method: shoot a ray from each point of a fine mesh up to the wave, refract it with Snell's law (index 1.33), and use its angle to the sun as the brightness. Cheap, convincing, not physically exact.
+- [WebGL Water](https://madebyevan.com/webgl-water/) — Evan Wallace, 2011. A small demo with a heightfield water simulation, raytraced reflection and refraction and real-time caustics. Its linked write-up explains the light-space mesh method; the page itself is the working reference.
+- [Unity Toon Water Shader Tutorial](https://roystan.net/articles/toon-water/) — Erik Roystan Ross, 2019. Depth-based color, shoreline foam from the depth difference, and the fix for foam that is too thin on steep or vertical surfaces using the normals buffer. The art style is toon, the technique is general.
+- [Single Layer Water Shading Model in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/single-layer-water-shading-model-in-unreal-engine) — Epic Games, 2025. A production water pass: scattering, absorption, PhaseG and Color Scale Behind Water, refraction by reading lit scene color and depth after the base pass, downsampled refraction reads, and the mobile fallback.
+- [Capabilities of the water system (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-capabilities-of-the-water-system.html) — Unity Technologies, 2025. What HDRP water supports and where it breaks: refraction, foam, caustics and underwater view, plus the transparency traps (no correct display behind another refractive object, MSAA and TAA caveats).
+- [Customize caustics in the water system (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-caustics-in-the-water-system.html) — Unity Technologies, 2025. Caustics from a chosen simulation band, Virtual Plane Distance, Caustics Resolution, a decal projector for caustics above water, and how a shorter Absorption Distance makes them fade.
+- [Scene Depth node (Shader Graph)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Depth-Node.html) — Unity Technologies, 2025. Linear 01, Raw and Eye sampling modes, and the URP rule that the depth texture must be enabled or the node returns 0.5.
+- [Scene Color node (Shader Graph)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Color-Node.html) — Unity Technologies, 2025. In URP the node reads the opaque texture, a copy of the color buffer before transparents; the surface must be Transparent or in a queue after the opaques.
+- [Screen-reading shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html) — Godot Engine contributors, 2025. hint_screen_texture and hint_depth_texture, how to rebuild the position below a pixel with INV_PROJECTION_MATRIX, and why the depth texture is not linear.
+
+**Engines**
+
+- Unity: HDRP: the Water System already does depth absorption, refraction, scattering, foam and caustics. Appearance > Refraction (Absorption Distance, Maximum Distance), Scattering colors, Caustics (Simulation Band, Virtual Plane Distance, Caustics Resolution), Foam, and Underwater (Volume Bounds, or Volume Depth for an ocean). It treats water as a refractive transparent object in the Default queue, so it does not show correctly behind another refractive transparent, and Transparent Depth Prepass on a transparent object makes the water behind it disappear. URP: in Shader Graph set Surface Type Transparent, enable Depth Texture and Opaque Texture in the URP asset, and use Scene Depth (Eye mode gives meters) and Scene Color. If the URP depth texture is off, Scene Depth returns 0.5.
+- Unreal: Use the Single Layer Water shading model: Blend Mode Opaque or Masked, Shading Model SingleLayerWater, and the Single Layer Water Material node inputs Scattering Coefficients, Absorption Coefficients, PhaseG and Color Scale Behind Water. It runs in its own pass after the base pass and deferred lighting, reads the lit scene color and depth below the surface for refraction, and adds SSR and reflection captures. An optional downsample of scene color and depth makes refraction cheaper and a little blurry. On mobile and low-end desktop it falls back to a plain translucent material with no volume integration or SSR. The Water plugin's content folder includes a caustics example.
+- Godot: Spatial shader with uniform sampler2D hint_screen_texture and hint_depth_texture (Godot 4). The depth is not linear: rebuild the position with INV_PROJECTION_MATRIX as in the docs and take the difference to the surface. Transparent materials do not write depth and are sorted by the mesh instance's position, so a big water plane sorts badly against other transparent objects; adjust sorting_offset or sorting_use_aabb_center on the mesh instance. Foam and caustics are plain shader code. Check the docs for the depth range of the Compatibility renderer before reusing a Forward+ shader.
+
+**Technique family** (Ways to make a water surface see-through, cheapest first.)
+
+- **Alpha-blended surface** (classic): Draw the water as a semi-transparent tinted surface. Cost: One transparent draw.. Good: Works on any hardware.. Watch out: The same tint at every depth; no refraction; the shoreline is a hard line.. [Looking Through Water (Flow, part 4)](https://catlikecoding.com/unity/tutorials/flow/looking-through-water/)
+- **Depth-tinted blend** (classic): Read the scene depth, subtract the surface depth, and fade and tint by thickness as if it were fog. Cost: One depth read; needs the depth texture.. Good: Shores fade, deep water darkens, foam can follow the same value.. Watch out: Nothing bends; sorting traps with other transparents.. [Looking Through Water (Flow, part 4)](https://catlikecoding.com/unity/tutorials/flow/looking-through-water/)
+- **Opaque-texture refraction** (classic): Also read a copy of the opaque scene color at a UV offset by the wave normal, with a foreground depth check. Cost: A color copy of the frame plus one fetch.. Good: A convincing bent view of the bed and the shore.. Watch out: Cannot see other transparents behind the water; needs the depth check.. [Scene Color node (Shader Graph)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Color-Node.html)
+- **Single-layer water pass** (2019): Render water as an opaque material in its own pass after lighting, with scattering and absorption from the depth and lit color below. Cost: An extra pass; optional downsampled color and depth for refraction.. Good: Physically based absorption and scattering, SSR and shadows on the water.. Watch out: One layer only; mobile uses a simpler fallback.. [Single Layer Water Shading Model in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/single-layer-water-shading-model-in-unreal-engine)
+- **Underwater volume** (2022): Draw the view from below as a full-screen effect: an analytic absorption formula, or the volumetric fog buffer when it is on. Cost: A full-screen pass while the camera is under water.. Good: A seamless waterline; light shafts below the surface when volumetric fog is on.. Watch out: Needs volume bounds for finite water; some custom-mesh limits.. [Underwater view (HDRP water system)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-underwater-view.html)
+
+**VR:** Planar reflections and a full-resolution scene color copy are costly per eye, so many VR titles use a depth-faded alpha and a reflection probe or sky color instead. Screen-space refraction offsets break stereo comfort when they disagree between eyes at the screen edge, so fade the offset out toward the border. Keep foam and caustic patterns in world space so both eyes agree.
+
+
+### Flow maps
+
+*Slide a texture along a painted vector field, with two phase-shifted copies hiding the reset*
+
+**Also called:** flowmap, flow map, advected textures, texture distortion, UV distortion, river shader, lava shader, current map, Water Body River velocity
+
+
+**Spec:** Write a flow shader. Flow map: R and G hold the direction (decode × 2 - 1), A holds low-frequency noise; import it linear (not sRGB) and uncompressed. t = time × speed + noise. For phase p in {0, 0.5}: progress = frac(t + p), cycle = floor(t + p), uv_p = uv × tiling - flow × strength × progress + p + jump × cycle, weight_p = 1 - |1 - 2 × progress|. Blend the two samples by weight (the weights sum to 1). For normal maps, unpack, blend, renormalize, and scale the bump by flow speed. For debris or color, shift progress by -0.5. Keep the largest distortion near a third of a tile. Debug views: flow arrows, weights A and B, noise, strength 0.
+
+
+**Symptoms:** river water scrolls in one direction and ignores rocks and bends; scrolling texture looks like a sliding sheet, not flowing water; flowing texture visibly resets or pulses every few seconds; texture gets stretched and smeared when i distort it with a flow map; lava or mud needs to flow around obstacles
+
+**When not to use it:** Do not use a flow map for open sea (use real wave geometry), for a uniform current (scroll the UV), for water the player disturbs (a baked map cannot react: use a render-to-texture ripple or a wake simulation on top), or when the surface is seen from so far away that scrolling normals look identical. A single scrolled normal map is the smaller thing to try first; reach for flow when the direction changes across the surface and the player notices it.
+
+**Check that it worked:** Set the flow strength to 0 and the surface must show a static, non-popping texture. Log wA + wB for 1,000 random times and check they stay within 0.001 of 1. Capture frames just before and after a reset, with noise off: the mean absolute difference should be under 2 percent of the full range. With the noise off, all pixels reset together, so a plot of the mean brightness over time should show a peak at 1 / cycle; with noise on, that peak should drop. Draw the flow vectors as arrows over the surface and check they follow the banks and go around obstacles.
+
+
+**References**
+
+- ★ [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf) — Alex Vlachos (Valve), 2010. The original two-layer flow shader: distort only the first third of UV space, blend two half-phase layers, fix pulsing with noise and repetition with offsets, scale the normal by flow speed, and flow color maps with a different range. Costs, authoring in Houdini and the 17 percent playtest result are in the slides.
+- [Texture Distortion (Flow, part 2)](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/) — Jasper Flick (Catlike Coding), 2018. A complete Unity implementation step by step: the flow map in RG, the sawtooth and triangle weight, two phases, noise in the alpha channel, UV jump, tiling, flow strength and flow offset, then derivative maps for bumps.
+- [Water Technology of Uncharted](https://gdcvault.com/play/1015517/Water-Technology-of) — Carlos Gonzalez-Ochoa (Naughty Dog), 2012. How a console series used flow maps in production: the water shader (normal mapping, refraction, reflection, flow), flow-based displacement of the surface, the mesh LOD system, and the ocean built for Uncharted 3. The GDC Vault page has the abstract; third-party copies of the slides are on SlideShare.
+- [Create a current in the water system (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-create-a-current-in-the-water-system.html) — Unity Technologies, 2025. Unity's version: a current map with direction in R and G and influence in B, neutral value (1, 0.5, 1), linear import, and the rule that a current can't stop and keeps a constant speed, unlike a general flow map.
+- [Cloud Layer Volume Override reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/cloud-layer-volume-override-reference.html) — Unity Technologies, 2025. Distortion modes None, Horizontal and Flowmap: a texture that moves a 2D cloud layer, the same technique applied to the sky.
+- [Water Body Actors in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-body-actors-in-unreal-engine) — Epic Games, 2025. Rivers have no waves; velocity values on the spline are written to a flow map that drives the surface, and you can query depth and flow from gameplay. Visualize Water Velocity shows the arrows.
+- [Godot shading language](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) — Godot Engine contributors, 2025. Uniform hints you need for a flow shader: a sampler2D without source_color stays linear data, hint_normal for the ripple texture, repeat_enable and filter modes, and TIME.
+
+**Engines**
+
+- Unity: HDRP: the Water System has current maps for rivers and seas (Simulation > Current Map; R and G are the direction, B the influence, linear import, neutral value (1, 0.5, 1)); they differ from flow maps in that the current cannot stop and has constant speed. The Cloud Layer override has a Flowmap distortion mode for 2D clouds. For everything else (lava, mud, custom water) build the shader in Shader Graph with a Sample Texture 2D, Fraction, Absolute and Lerp, or write HLSL; import the flow map with sRGB off.
+- Unreal: Water Body River actors have no waves: the velocity on each spline point is written to a flow map that drives the surface, and Visualize Water Velocity shows it. For lava, mud or custom materials I found no general flow-map node in the docs, so build it in the Material Editor with TexCoord, Frac, Floor, Abs, Lerp and a linear (sRGB off) texture, or a material function of your own; use a Panner only for the uniform-current case.
+- Godot: No flow-map node. Write a spatial shader: uniform sampler2D flow_map (without source_color, so it stays linear), the ripple texture with hint_normal and repeat_enable, TIME for the clock, and the two-phase blend from this lesson. Set the flow map's import to no compression or VRAM compressed with care, since block artifacts show in the distortion.
+
+**Technique family** (Ways to make a surface look as if it moves, simplest first.)
+
+- **Scrolling UVs** (classic): Add time to the UV, in one direction for the whole surface. Cost: Free.. Good: Fine for a uniform current or a conveyor.. Watch out: Moves like a rigid sheet; ignores rocks and bends; the tile repeats.. [Texture Distortion (Flow, part 2)](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/)
+- **Single-layer flow map** (1995): Offset the UV by the flow vector times a repeating progress value. Cost: One fetch for the map and one for the texture.. Good: Direction varies across the surface.. Watch out: A visible snap at every reset; the texture smears as the distortion grows.. [Texture Distortion (Flow, part 2)](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/)
+- **Two-phase flow map** (2010): Blend two layers half a cycle apart with a triangle-wave weight; add noise to the time and offsets per cycle. Cost: Two extra fetches and about 21 instructions compared with scrolling two normal maps.. Good: No visible reset; water flows around obstacles; shipped at 360 and low-end PC cost.. Watch out: Pulsing and repetition unless the noise and the jump are added; distortion limited to about a third of a tile.. [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf)
+- **Flow with jump, offset and derivative maps** (2018): Add a UV jump per cycle, flow strength and flow offset controls, and bumps from height-derivative maps. Cost: The same two phases; derivative maps replace normal maps.. Good: Longer apparent loop time, tunable look, good bump filtering.. Watch out: More parameters to tune; Unity tutorial code, not an engine feature.. [Texture Distortion (Flow, part 2)](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/)
+- **Engine current maps and spline velocity** (2022): The engine owns the vector field and uses it for the surface, floating objects and effects. Cost: Part of the engine's water simulation cost.. Good: The same data moves the water and the boats.. Watch out: Engine-specific; HDRP's current cannot stop and has constant speed.. [Create a current in the water system (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-create-a-current-in-the-water-system.html)
+
+**VR:** Flow-map distortion works in the pixel shader and is the same for both eyes, so it is stereo-safe and cheap. Watch parallax: flat flowing normals on a flat surface read as a painted texture up close, so add height or small waves where the player can lean over the water.
+
+
+### Foliage wind animation
+
+*Bend trunk, branches and leaves in the vertex shader, one layer at a time*
+
+**Also called:** vertex wind, WPO wind, World Position Offset wind, Pivot Painter, Pivot Painter 2, SpeedTree wind, main bending, detail bending, vegetation animation, tree sway, leaf flutter, Wind Zone
+
+
+**Spec:** Write one vertex function with three additive layers and read the weights from the mesh: vertex color R = height weight (0 at the root, 1 at the top), G = per-leaf phase, B = leaf weight; UV1 or a baked texture = branch pivot. Trunk: offset = windDir * strength * h^2 * 0.5 m. Branch: rotate about the pivot by sin(time*1.1 + phase) * 0.25 rad * strength, then re-normalize the vertex to its original distance from the root. Leaf: add normal * sin(time*4 + leafPhase) * 0.03 m * leafWeight. Phase = hash of the instance origin. Strength = global wind * a gust texture at worldXZ*0.02 - windDir*time*0.05. Use the same code in shadow and motion-vector passes. Debug view: layer weights as RGB.
+
+
+**Symptoms:** trees look stiff and dead; all the trees sway in sync; branches stretch or leaves detach when the wind is strong; the shadows of the trees do not move with the leaves; foliage smears or ghosts with temporal anti-aliasing
+
+**When not to use it:** Do not build a three-layer wind system for a game whose trees are few, far away or low-poly: one sine lean about the root with a per-instance phase is enough and nobody will miss the rest. Do not use vertex wind where the wind has to touch gameplay, ropes or physics; keep a CPU wind field and sample it. For hero trees, use SpeedTree or Pivot Painter data instead of hand-painting weights. If you are on Nanite meshes in Unreal, WPO wind has a real culling cost, so look at Nanite skinning first.
+
+**Check that it worked:** Print the distance of every vertex from the root before and after bending for wind strengths from 0 to the maximum: the ratio must stay within 1 percent of 1.0, and the trunk base must not move at all. Place 100 instances in one wind and log the top-vertex offsets: their standard deviation must be well above zero, or the trees are in sync. Turn on the motion-vector buffer and the shadow map: leaves must show non-zero vectors and the shadow must move with them, with no ghost trail behind the leaves under temporal anti-aliasing. Fly the camera to the screen edge with the wind at maximum and confirm no tree pops out of view.
+
+
+**References**
+
+- ★ [Chapter 16. Vegetation Procedural Animation and Shading in Crysis](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis) — Tiago Sousa (Crytek), 2007. The clearest short account of layered vertex wind: main bending from height and a wind vector, detail bending from painted vertex colors, triangle-wave approximations of sine, and the length-preserving rescale. Includes the shader listings.
+- [Pivot Painter Tool 2.0 in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pivot-painter-tool-2-0-in-unreal-engine) — Epic Games, 2026. How per-branch pivots, axes and hierarchy depth are baked into textures, the import settings that keep the data intact (no mipmaps, sRGB off, nearest filter), the four wind levels in the foliage material function, and the optimization advice.
+- [Nanite Foliage](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage) — Epic Games, 2026. Why WPO wind is a poor match for Nanite (conservative cluster bounds, extra programmable raster bins) and the alternative: wind through a bone hierarchy with Nanite Skinning and the experimental Dynamic Wind plugin.
+- [Wind overview (SpeedTree Runtime SDK)](https://docs.unity3d.com/speedtree-runtime-sdk/manual/wind-overview.html) — SpeedTree (Unity Technologies), 2026. How a shipping middleware does it: per-vertex wind weights and noise offsets, a rolling-wind noise texture, and a small CPU state machine that uploads a few control variables to a constant buffer.
+- [Games wind (SpeedTree Modeler)](https://docs.unity3d.com/speedtree-modeler/manual/wind-games.html) — SpeedTree (Unity Technologies), 2026. The wind controls artists tune: constant strength, gust frequency, and the rule that shared motion should be slower than branch motion, which should be slower than leaf motion.
+- [Blowing from the West: Simulating Wind in 'Ghost of Tsushima'](https://gdcvault.com/play/1027350/Blowing-from-the-West-Simulating) — Bill Rockenbeck (Sucker Punch), 2021. A wind field that drives cloth, particles and millions of grass blades at game scale. Only the abstract is public; the Game Developer write-up below summarizes the wind-volume idea.
+- [Using vorticles to simulate wind in Ghost of Tsushima](https://gamedeveloper.com/design/using-vorticles-to-simulate-wind-in-i-ghost-of-tsushima-i-) — Game Developer staff, 2021. A readable summary of the talk: heuristics over fluid dynamics, a single authored wind vector outside the Guiding Wind, and small wind volumes (circular vortices and linear gusts) for local swirl.
+- [Built-in shader support for motion vectors in URP](https://docs.unity3d.com/Manual/urp/features/motion-vectors-shader-support.html) — Unity Technologies, 2026. Shader Graph vertex animation gets motion vectors only through the Additional Motion Vectors setting (Time-Based or Custom), and Time-Based breaks if the animation depends on parameters that change between frames.
+- [Shading language: global uniforms](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) — Godot Engine contributors, 2026. Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from.
+
+**Engines**
+
+- Unity: Imported SpeedTree assets (.st, .st9) and Terrain trees bend with a Wind Zone component (Directional mode for global wind, Main for strength, Turbulence for random variation); Spherical mode is for local effects. URP ships SpeedTree shaders, and Shader Graph has SpeedTree 8 sub graphs. For your own foliage build the sway in Shader Graph's Vertex Position and set wind from one script with a Global-scope property (Shader.SetGlobalVector, SetGlobalTexture). Give the material motion vectors via Additional Motion Vectors; Time-Based only works if the animation uses parameters that do not change between frames, so a gust parameter that changes every frame needs the Custom option.
+- Unreal: In the material, drive World Position Offset. Pivot Painter 2.0 (a 3ds Max script, export textures with no mipmaps, sRGB off, Nearest) feeds the PivotPainter2FoliageShader material function, which exposes four Wind Settings, one per hierarchy depth; share one master material instance so only the needed levels run. Set Max WPO Displacement or the foliage is culled wrongly. A Material Parameter Collection is the usual place for global wind direction and strength. For Nanite foliage, the Nanite Foliage project setting, Nanite Skinning and the experimental Dynamic Wind plugin replace WPO; Epic marks Nanite Foliage as still maturing, so check the 5.x notes for your version.
+- Godot: No built-in foliage wind. Write a spatial shader: in vertex() read the painted weights from COLOR, UV2 or a texture and move VERTEX; use NODE_POSITION_WORLD (or INSTANCE_CUSTOM for MultiMesh) for the per-instance phase. Declare wind as global uniforms (Project Settings > Shader Globals) and change them with RenderingServer.global_shader_parameter_set so every material updates at once. The shadow pass runs the same vertex() function, so shadows follow the motion. Set GeometryInstance3D.custom_aabb larger than the mesh so swaying leaves are not culled early.
+
+**Technique family** (Ways to move foliage in the wind, from the cheapest to the most authored.)
+
+- **Whole-object sway** (classic): One sine lean of the entire instance about its root, with a per-instance phase. Cost: A few instructions per vertex.. Good: Dirt cheap and enough for distant trees, prototypes and low-poly styles.. Watch out: Everything moves as one rigid piece; leaves never flutter.. [Chapter 16. Vegetation Procedural Animation and Shading in Crysis](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis)
+- **Painted vertex-color layers** (2007): Main bending from height and a wind vector plus detail bending from weights painted in vertex colors (edge stiffness, per-leaf phase, leaf stiffness). Cost: Tens of vertex instructions, no extra textures.. Good: Layered motion with only the mesh as data, and it runs on instancing.. Watch out: Weights must be painted per asset; branches cannot rotate about a real joint.. [Chapter 16. Vegetation Procedural Animation and Shading in Crysis](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis)
+- **Authored wind packages (SpeedTree)** (2000s): Wind weights, noise offsets and gust state authored in the modeler and exported with the tree; a noise texture gives rolling wind. Cost: Moderate vertex shader plus a small CPU state update.. Good: Artist-tunable per tree, tested on thousands of shipped games.. Watch out: Tied to the SpeedTree export and its shaders.. [Wind overview (SpeedTree Runtime SDK)](https://docs.unity3d.com/speedtree-runtime-sdk/manual/wind-overview.html)
+- **Baked pivot hierarchy (Pivot Painter)** (2010s): Each branch and leaf piece stores its pivot, axis and hierarchy depth in textures, so every level rotates about its true joint. Cost: A few texture fetches and one pass per hierarchy level, up to four.. Good: Believable branch motion on any modeled tree; thousands of sub-objects.. Watch out: Needs the 3ds Max export and exact import settings; costly with every level on.. [Pivot Painter Tool 2.0 in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pivot-painter-tool-2-0-in-unreal-engine)
+- **Skinned wind (Nanite Skinning)** (UE 5.x): Wind drives a bone hierarchy and the foliage is skinned, so culling bounds come from the skinning matrices instead of a worst-case WPO bound. Cost: Epic quotes about 0.1 ms on the GPU for 100,000 bones.. Good: Keeps Nanite's tight culling and fixed-function rasterizer.. Watch out: Unreal-only, needs bone data per mesh, and parts of the Nanite Foliage stack are experimental.. [Nanite Foliage](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage)
+
+**VR:** Both eyes must see the same wind, so use one shared clock and global parameters, never per-eye time. High-frequency leaf flutter shimmers and aliases more in a headset: fade the leaf layer out earlier (try 20 to 30 m) and keep the motion slow and low in amplitude.
+
+
+### Grass rendering and interaction
+
+*Draw a field of blades from tiny instanced data, thin it with distance, bend it with wind and feet*
+
+**Also called:** GPU grass, instanced grass, procedural grass, grass blades, grass shader, interactive grass, grass trample, foliage renderer, Landscape Grass, Terrain details
+
+
+**Spec:** Build blades as instanced ribbons. One blade mesh with 7 vertices, vertex color = (t along blade, side -1/+1). Per blade: position, yaw, height 0.4-0.9 m, width 0.02-0.04 m, bend, hash. Vertex shader evaluates a cubic Bezier from root to tip and offsets by side * width. A compute shader runs per tile: candidate position from a hash of the cell, frustum test, keep if hash01 < densityAtDistance(d) (1.0 up to 10 m falling to 0.1 at 60 m, stable per blade), width *= min(1/density, 4), then append. Trample: a 64 m top-down render texture (512 px, RG16F) centred on the player, snapped to texels, decaying by half every 3 s; the blade bends by trample.xy * t^2. Debug view: blade count, color by LOD, the trample texture.
+
+
+**Symptoms:** my grass looks flat and fake from the ground; grass costs too many milliseconds; grass disappears or turns see-through in the distance; i want the player to leave a trail in the grass; grass blades vanish when seen edge-on
+
+**When not to use it:** Do not draw per-blade grass in a top-down, isometric or far-camera game: ground texture plus instanced clumps looks identical and costs a fraction. On weak mobile GPUs or an integrated GPU, cap yourself to terrain details or cross-quad cards. If grass never moves or the player never walks through it, skip trample and interaction entirely. And do not tie gameplay to blade visibility; keep a coverage map for stealth.
+
+**Check that it worked:** Print blades after culling, vertices drawn and draw calls per frame: the draw count should stay in the single digits and blades should fall as the camera rises or looks at the sky. Capture the GPU time for the grass passes at the target resolution and set a budget (start with 1.5 to 3 ms for the whole field on your lowest target); halve the density and the time should drop roughly in proportion, or overdraw is the real cost. Stand still and screenshot twice: the pixel difference with wind off must be zero (no random flicker). Walk a circle in the field, then check the trample texture: the trail should fade over the chosen half-life and not swim when you move.
+
+
+**References**
+
+- ★ [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y) — Eric Wohllaib (Sucker Punch), 2021. The original 26-minute talk: how acres of grass fit in memory and time, how single blades are rendered and animated, and how thousands of blades are made to look like a natural field.
+- [Modern Foliage Rendering](https://www.youtube.com/watch?v=jw00MbIJcrk) — Acerola, 2021. An 11-minute walk through instanced grass: why geometry grass is affordable, compute-shader generation, frustum and distance culling. The code is on GitHub (GarrettGunnell/Grass, MIT).
+- [Unity-Grass](https://cainrademan.github.io/Unity-Grass/) — Cain Rademan, 2022. A Unity implementation of the Tsushima approach with the tricks written out: cubic Bezier blades of 15 vertices, Voronoi clumps, more vertices toward the tip, curved normals, normal blending at distance and view-space thickening.
+- [GodotGrass](https://github.com/2Retr0/GodotGrass) — 2Retr0, 2024. The same approach in Godot with MultiMeshInstance3D: tile-based LOD, clumping from cellular noise, scrolling-noise wind, and honest notes on what costs the most (shadows) and what pops (tile LOD).
+- [Responsive Real-Time Grass Rendering for General 3D Scenes](https://cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG) — Klemens Jahrmann, Michael Wimmer, 2017. Grass blades with a spring-like physical model (recovery, gravity, wind, collision spheres), indirect draws, and per-blade orientation, distance and occlusion culling that removed about three quarters of the blades without a visible loss in density.
+- [Shader Graph Grass](https://nedmakesgames.github.io/blog/shader-graph-grass) — NedMakesGames, 2021. A URP Shader Graph grass series; part 2 adds trampling through a renderer feature that writes a top-down push texture.
+- [Creating Interactive Grass in Unreal Engine 4](https://www.kodeco.com/6314-creating-interactive-grass-in-unreal-engine-4?page=1) — Tommy Tran, 2018. Interaction in Unreal: a scene capture and particles build a vector field that bends the grass away from the player.
+- [Grass and other details (Terrain)](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Grass.html) — Unity Technologies, 2026. The built-in route: Instanced Mesh detail mode, Grass mesh and Grass Texture modes, noise seed and spread, and the density and distance settings.
+- [Grass Quick Start in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine) — Epic Games, 2026. Landscape Grass Types, Grass Varieties and the Landscape Grass Output node that spawns instances from landscape layers.
+- [MultiMeshInstance3D](https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html) — Godot Engine contributors, 2026. The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format.
+
+**Engines**
+
+- Unity: Terrain detail painting is the built-in path: Add Detail Mesh with Use GPU Instancing is the recommended mode and works in every render pipeline; Grass mesh and Grass Texture modes get Wind Settings for Grass (Speed, Size, Bending) from Terrain Settings, plus Detail Distance and Detail Density Scale. For per-blade grass use a compute shader and Graphics.RenderPrimitivesIndirect (or the older Graphics.DrawProceduralIndirect that Rademan's repo uses) with an append buffer; the GPU Resident Drawer in URP (Forward+ required) instances ordinary GameObjects but is not a blade generator. Trample: an orthographic camera or a renderer feature writes the push texture.
+- Unreal: Landscape Grass Type assets with Grass Varieties, fed by the Landscape Grass Output node in the landscape material, generate hierarchical instances per landscape component. Use the PerInstanceFadeAmount material node together with the variety's start and end cull distances, and the Grass Density setting for scalability. Interaction: a SceneCapture top-down or a Niagara system writing into a render target, sampled by the grass material's World Position Offset (the Kodeco tutorial shows the vector field). For millions of blades with custom culling, a Niagara GPU system or the PCG framework with Runtime Generation is the modern route.
+- Godot: No built-in grass. Use one MultiMeshInstance3D per tile (positions from the CPU, or computed in the vertex shader from INSTANCE_ID) so tiles are culled and LOD-switched as a unit; set visible_instance_count for density and GeometryInstance3D visibility_range_begin, visibility_range_end and visibility_range_fade_mode for distance fade. Wind and trample come from global uniforms and a texture from a top-down SubViewport. Blade-level GPU culling needs a RenderingDevice compute pass, and MultiMesh does not take an indirect count, so expect per-tile culling only.
+
+**Technique family** (Ways to draw grass, from the cheapest to the most detailed.)
+
+- **Textured ground and cross-quad cards** (classic): Grass is a texture on the terrain plus patches of alpha-tested quads, often crossed or billboarded. Cost: Very low geometry, but overdraw grows with density.. Good: Runs on anything; fine when seen from a distance.. Watch out: Flat from the side, popping when cards turn, hard alpha edges.. [Instant Animated Grass](https://www.cg.tuwien.ac.at/research/publications/2007/Habel_2007_IAG/Habel_2007_IAG-Preprint.pdf)
+- **Fragment-shader slices** (2007): Implicit billboards ray-traced front to back in a fragment shader, with texture-driven wind and turbulence. Cost: Depends on pixels covered, not on grass density or terrain size.. Good: Parallax and occlusion for short dense lawns, easy to add as a material.. Watch out: Suits short grass at grazing angles; tall individual blades are out of reach.. [Instant Animated Grass](https://www.cg.tuwien.ac.at/research/publications/2007/Habel_2007_IAG/Habel_2007_IAG-Preprint.pdf)
+- **Tessellated geometry blades** (2013): Each blade is real geometry; the tessellation shader adds detail and LOD. Cost: Hardware tessellation cost, plus instancing for patches.. Good: Whole fields as geometry with correct parallax.. Watch out: Tessellation is a poor fit on many modern GPUs and platforms.. [Interactive Grass Rendering Using Real-Time Tessellation](https://www.cg.tuwien.ac.at/research/publications/2013/JAHRMANN-2013-IGR/JAHRMANN-2013-IGR-paper.pdf)
+- **Blades with physics and culling** (2017): Blades on any 3D surface with a spring-like model for wind, gravity, recovery and collision spheres; culling by orientation, distance and occlusion. Cost: Physical model under 1 ms in the paper's scenes; the culling removes roughly three quarters of the blades.. Good: Real interaction and natural density at the same time.. Watch out: More moving parts: patches, indirect draws, a physics pass.. [Responsive Real-Time Grass Rendering for General 3D Scenes](https://cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG)
+- **GPU-generated procedural blades** (2021): A compute shader generates and culls the blades each frame; a vertex shader bends a Bezier ribbon; clumps and normal tricks make it read as a field. Cost: Millions of blades, budgeted in a few milliseconds; memory only for survivors.. Good: The look of Ghost of Tsushima: lit, animated individual blades.. Watch out: Needs compute and indirect draws; shadows and edge-on aliasing take care.. [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y)
+
+**VR:** Per-blade geometry is drawn for both eyes, so halve your near density budget and fade in the full-detail ring over a shorter radius. Grass shimmer and edge-on thinning are more visible in a headset, so lean on cheap anti-aliasing (alpha-to-coverage or MSAA-friendly solid blades) and avoid high-contrast specular.
+
+
+### Rain, snow and wet weather
+
+*One weather state drives particles, splashes, puddles and wetness, and stops at the roof*
+
+**Also called:** rain system, rain particles, wetness, wet surfaces, puddles, rain ripples, lens droplets, camera rain, snow accumulation, weather manager, dynamic weather, lightning
+
+
+**Spec:** Add a WeatherState (rainIntensity 0-1, wetness 0-1, snowCover 0-1, windDir), updated per frame and published as global shader parameters. Wetness rises about 0.1 per second in rain and falls about 0.02 per second after. Rain: one GPU particle emitter in a 30 x 20 x 30 m box that follows the camera, streak quads 0.02 x 0.5 m, 8 m/s, count 3000 * rainIntensity. Roof test: a 256 x 256 top-down depth map of 20 x 20 m near the camera; kill a particle if the map surface is above it. Splashes: each frame sample N random cells of that map and spawn a splash sprite. Shading: diffuse *= lerp(1, 0.3, wet); gloss = min(gloss * lerp(1, 2.5, wet), 1). Debug view: depth map, wetness curve, live particle count.
+
+
+**Symptoms:** rain falls through the roof or inside buildings; rain looks like flat gray lines; the world does not look wet when it rains; puddles have no ripples or the ripples look fake; rain particles are too expensive
+
+**When not to use it:** Do not build a dynamic weather system for a game that has one fixed weather: bake the wet look into the materials and use a single looping particle effect. Do not run a physics ray for every drop, and do not make every asset wet-aware by hand. If the camera is far from the ground, a scrolling rain texture on a camera-attached cylinder is cheaper and nearly as good. Keep the water simulation out of the first version: ripples from a tiled texture are enough.
+
+**Check that it worked:** Stand under a roof and print the live rain particle count, the splash count and the lens-droplet spawn count: all three must be 0 while the same values outside are non-zero. Log wetness through a 60-second storm followed by 120 s of clear: it should rise smoothly to near 1.0 and fall back below 0.1 without a step, with puddles draining after the surface dries. Compare GPU time with rain at intensity 0 and at 1 on your lowest target and keep the difference under your budget (start at 1 ms). Capture the top-down depth map to confirm it follows the camera and covers the area around the player.
+
+
+**References**
+
+- ★ [Water drop 2a – Dynamic rain and its effects](https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/) — Sébastien Lagarde (Dontnod), 2012. The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code.
+- [Water drop 2b – Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/) — Sébastien Lagarde (Dontnod), 2013. Wet level, puddles from vertex-color paint and heightmaps, flood levels, procedural ripples that need enough water, rain fog, and the table that ties light, moderate and heavy rain to every parameter.
+- [Water drop 1 – Observe rainy world](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/) — Sébastien Lagarde (Dontnod), 2012. Photos and observations of what rain actually does to a city, which is the checklist for what your system must show.
+- [Artist-Directable Real-Time Rain Rendering in City Environments](https://advances.realtimerendering.com/s2006/Chapter3-Artist-Directable_Real-Time_Rain_Rendering_in_City_Environments.pdf) — Natalya Tatarchuk (ATI), 2006. The ToyShop demo: particle rain and image-space rain, splashes, puddles, wet reflections, misty glow, and lightning lightmaps prerendered from several directions. Lagarde's posts build on it.
+- [Simulating Tropical Weather in Far Cry 6](https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6) — Colin Weick, Emily Zhou (Ubisoft), 2022. The production side: weather presets, an hourly forecast per region, a weather manager with overrides, static wetness masked by a wetness shadow map, dynamic wetness by ray casts, puddles as terrain decals, and fixing clouds, fog and lighting together.
+- [Weather (Shader Graph Production Ready sample)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Shader-Graph-Sample-Production-Ready-Weather.html) — Unity Technologies, 2026. Ready-made rain and snow sub graphs: puddles, rain ripples, drips, drops, a Wet sub graph that darkens and smooths by permeability, a Snow sub graph, and the performance trade-offs of each.
+- [GPUParticlesCollisionHeightField3D](https://docs.godotengine.org/en/stable/classes/class_gpuparticlescollisionheightfield3d.html) — Godot Engine contributors, 2026. A real-time heightmap collider that follows the camera, designed for rain and snow, with its limit stated: it cannot represent overhangs such as interiors.
+- [Collide with Depth Buffer Block (VFX Graph)](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-CollideWithDepthBuffer.html) — Unity Technologies, 2026. Particles collide with a camera's depth buffer, which Unity recommends for fast particles such as sparks or rain drops where precision matters less.
+- [GPU Raytracing Collisions in Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-raytracing-collisions-in-niagara-for-unreal-engine) — Epic Games, 2026. Explains why the older depth-buffer collision is cheap but inaccurate (particles vanish when they leave the screen) and the experimental ray-traced option with a fallback to global distance fields.
+
+**Engines**
+
+- Unity: VFX Graph for rain and snow: a Spawn context in a box that follows the camera, GPU particles with the Collide with Depth Buffer block against a top-down camera for splashes and roof tests (the camera must be enabled). Shader Graph ships a Production Ready weather sample with Rain, Rain Floor, Rain Props, Rain Rocks, Wet and Snow sub graphs; its drips and drops are world-space projected, so use them on static objects only. Publish _Wetness and _Rain with Shader.SetGlobalFloat from one WeatherState script. HDRP and URP both work; the lens-droplet sub graphs target a post-process.
+- Unreal: Niagara for particles: a GPU emitter attached to the camera, with the Collision module on Depth Buffer (cheap, screen-only) or the experimental GPU ray traces (DirectX 12, hardware RT, falls back to global distance fields). A SceneCapture2D looking down (scene depth) gives the roof mask for materials. Publish wetness, rain and snow through a Material Parameter Collection and sample it in the master material, where wetness lowers base color and raises smoothness. For regional weather, use a manager Blueprint with presets and a forecast, as in the Far Cry 6 write-up.
+- Godot: GPUParticles3D in a box that follows the camera, with GPUParticlesCollisionHeightField3D (Resolution 256 to 4096, update mode when moved or always) as the floor and roof collider. Set ParticleProcessMaterial.collision_mode to Hide On Contact and add a sub-emitter at collision (SUB_EMITTER_AT_COLLISION) for the splash. The heightfield cannot represent overhangs, so interiors need a separate mask, for example volumes that stop the emitter. Set GPUParticles3D.visibility_aabb to cover the box, and drive wetness with global shader parameters (RenderingServer.global_shader_parameter_set) that every material reads.
+
+**Technique family** (Ways to draw falling rain, from the cheapest to the most physical.)
+
+- **Scrolling streak texture on a cone or cylinder** (2000s): Several layers of a pre-blurred raindrop texture on a mesh attached to the camera, scaled and scrolled at different speeds. Cost: Constant, whatever the rain strength (about 1.7 ms on PS3 in Remember Me).. Good: Predictable cost, no particles to manage.. Watch out: Little depth, tiling, and it needs a depth test to hide drops behind objects.. [Water drop 2a – Dynamic rain and its effects](https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/)
+- **Full-screen rain post-process** (2005): A screen quad with layered projective textures at different depths, as in the ToyShop demo. Cost: One full-screen pass.. Good: Simple to add as a post effect.. Watch out: Falls apart when the camera looks down, because drops fall parallel to the ground.. [Artist-Directable Real-Time Rain Rendering in City Environments](https://advances.realtimerendering.com/s2006/Chapter3-Artist-Directable_Real-Time_Rain_Rendering_in_City_Environments.pdf)
+- **Camera-box GPU particles** (2010s): Stretched quads in a box that follows the camera, wind-driven, with depth-buffer or heightfield collision for splashes. Cost: Scales with intensity: more rain means more particles.. Good: Real depth and parallax, reacts to wind.. Watch out: Needs a roof test and a particle budget.. [Water drop 2a – Dynamic rain and its effects](https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/)
+- **Full weather state machine** (2022): Presets, a forecast per region and one manager that drives clouds, fog, rain, wetness and lightning together. Cost: Mostly production and tuning; each effect is cheap on its own.. Good: Weather transitions that make sense across the whole look of the game.. Watch out: Many interlocking systems to polish together.. [Simulating Tropical Weather in Far Cry 6](https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6)
+
+**VR:** Lens droplets and screen-space rain are wrong in a headset: there is no lens. Keep rain as world particles near the player, skip camera-droplet post effects, and prefer fewer, larger streaks. Rain at the edge of vision is easily noticed in peripheral flicker, so keep the particle box small and fade it out smoothly.
 
 
 ## Performance
@@ -2918,10 +5980,18 @@ Built 2026-12-16.
 
 *Measure first, then name what you measured*
 
+**Also called:** profiler, Unreal Insights, Tracy, Unity Profiler, ProfilerMarker, performance profiling, SCOPE_CYCLE_COUNTER, Memory Profiler, Superluminal, CPU profiling, bottleneck, Profile Analyzer
+
+
 **Spec:** Profile a packaged development build on the target device with vsync off and a repeatable capture path (a flythrough or a replay). First find the bound thread (game, render, GPU) with the frame-time overview, then add named scopes around every game system (AI, abilities, UI, spawning) and counters for the things that scale (active AI, projectiles, draw calls). Track the worst frames and the 99th percentile, not the average, and keep the captures so before/after comparisons are real.
 
 
 **Symptoms:** frame drops but nobody can say which system causes them; the profiler shows one large Tick or Update block with nothing named inside; an optimization 'helped' in the editor but changed nothing on device; numbers differ wildly between runs because vsync or editor overhead is still on; memory grows over a session and there is no per-system breakdown
+
+**When not to use it:** Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
+
+**Check that it worked:** Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. A change that does not move p99 on device did not help.
+
 
 **References**
 
@@ -2945,10 +6015,18 @@ Built 2026-12-16.
 
 *Fewer, larger orders for the GPU*
 
+**Also called:** batching, instancing, GPU instancing, SRP Batcher, static batching, dynamic batching, MultiMeshInstance3D, HISM, Instanced Static Mesh, Frame Debugger, RenderMeshInstanced, draw call count
+
+
 **Spec:** Group objects by mesh and material and draw each group with one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.
 
 
 **Symptoms:** render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props; SetPass calls high in Unity stats
+
+**When not to use it:** Do not batch or instance anything until a capture shows the CPU render thread is the slow side. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls change nothing. Do not hand-write instancing where the engine already batches (SRP Batcher, Unreal auto-instancing, Godot 2D batching); first find why batches break (Unity Frame Debugger, `stat scenerendering` in Unreal). Do not merge a whole level into one mesh to cut calls, because that defeats culling.
+
+**Check that it worked:** Read the call count at one fixed camera spot before and after: Unity Frame Debugger event count or the Stats window Batches, Unreal `stat scenerendering` (mesh draw calls), Godot Debugger > Monitors > Draw Calls. Assert it fell by the expected factor (for 400 identical crates, from about 400 to a handful). Then check the render-thread or CPU frame time on the same camera path improved; if the count fell but ms did not, calls were not the bottleneck. Compare a screenshot to confirm per-object tint, scale and rotation survived instancing.
+
 
 **References**
 
@@ -2972,10 +6050,18 @@ Built 2026-12-16.
 
 *Painting the same pixel again and again*
 
+**Also called:** transparency cost, alpha blending cost, fill rate, fillrate, quad overdraw, Shader Complexity, particle overdraw, overdraw heatmap, smoke slow, transparent layers, pixel cost, alpha-tested
+
+
 **Spec:** Measure it with the engine's overdraw view. Draw solid objects from front to back. For transparent effects, use fewer and larger textures with more detail in them, cut the sprite's shape close to the visible part, and fade them out near the camera. Draw heavy smoke at half resolution and blend it back.
 
 
 **Symptoms:** GPU-bound when smoke or particles fill the screen; frame drops when close to transparent effects; fill rate bound on high resolutions
+
+**When not to use it:** Do not spend time on overdraw before confirming you are pixel-bound: set the render scale to 0.5 or lower the window size, and if GPU time does not fall by a clear margin, overdraw is not your problem. It rarely matters for opaque scenes (early depth tests skip hidden pixels) or for a single smoke puff on desktop. It matters on mobile, with full-screen smoke, grass and layered UI. Cutting the particle count while each particle gets bigger usually makes it worse; shrink or trim the quads instead.
+
+**Check that it worked:** Turn on the overdraw view (Unity Scene view Overdraw or URP Rendering Debugger, Unreal Quad Overdraw and Shader Complexity, Godot debug draw Overdraw) at the worst-case spot, for example standing inside the biggest smoke cloud. No large area should reach 8 layers or more, and typical effects should stay near 4. Measure GPU ms at that same spot before and after, plus at 50% resolution, to prove pixels were the cost. If you added half-resolution smoke, take a screenshot and check for halos around nearby objects.
+
 
 **References**
 
@@ -2999,10 +6085,18 @@ Built 2026-12-16.
 
 *Do not draw what the camera cannot see*
 
+**Also called:** view frustum culling, camera frustum, culling, bounding box test, bounding sphere, AABB, objects disappearing at edge, custom_aabb, updateWhenOffscreen, extra_cull_margin, culling bounds, off-screen culling
+
+
 **Spec:** Leave the engine's culling on. Make sure each object's bounds cover everything it can show, including animation, particles and vertices moved by a shader. Split very large meshes so parts of them can be skipped. Test shadow casters against the light's view, because something behind you can still throw a shadow in front of you.
 
 
 **Symptoms:** skinned or procedural objects pop out at screen edges; lots of off-screen objects still rendered; culling cost itself is high
+
+**When not to use it:** Do not write your own frustum culling in Unity, Unreal or Godot for normal meshes: it is on by default, and a second pass only adds cost. Write one only for something the engine cannot see into: instanced crowds, GPU particles or a custom renderer. Never turn culling off to fix an object that vanishes at the screen edge; the bounds are too small (animation, vertex shader or particles move it outside). This is not occlusion culling: objects hidden behind a wall are still inside the frustum.
+
+**Check that it worked:** Unit test the box or sphere against the six planes: fully inside, fully outside, straddling one plane, a huge object whose centre is outside but whose edge crosses the view. Straddling must count as visible. For 10,000 random objects compare your result with a brute-force reference and assert zero false negatives (nothing culled that is actually visible). Turn the camera away and assert the drawn count falls to near zero. For animated or shader-displaced meshes, place them one pixel inside the screen edge and assert they are drawn, with the bounds gizmo on.
+
 
 **References**
 
@@ -3027,10 +6121,18 @@ Built 2026-12-16.
 
 *Simpler models for things far away*
 
+**Also called:** LOD, HLOD, LODGroup, Mesh LOD, LOD crossfade, discrete LOD, continuous LOD, distance LOD, mesh simplification, decimation, LOD popping, visibility ranges
+
+
 **Spec:** Make two to four versions, each with a half to a quarter of the triangles before it. Choose by the share of the screen the object covers, not by distance alone, so zoom and field of view are included. Switch back at a slightly larger size than you switch down, about 10%, to stop flicker. Fade between versions where the swap is visible.
 
 
 **Symptoms:** too many triangles in the distance; visible popping between LODs; LODs flicker at a threshold distance
+
+**When not to use it:** Do not add LODs to a fixed camera, a small room, or objects that never appear small. Skip them for meshes under a few hundred triangles, and in Unreal for static meshes with Nanite on, which does it itself. LODs only cut vertex and triangle work (and bone or material cost if you lower those): if the capture shows you are CPU-bound on draw calls or pixel-bound (see overdraw and render scale), LODs will not change frame time. Check the triangle count and GPU vertex time first.
+
+**Check that it worked:** At one fixed camera spot (for example 100 rocks spread near to far), log the triangle count and GPU ms with LODs off and on; the triangle count should fall by the ratio you designed (for instance 1,280 to 80 to 20 per rock far away) and the GPU time should follow. Take a screenshot at each switch distance and compare against the higher LOD; the difference should be small. Oscillate the camera distance about 3% around each threshold for 5 s and count LOD changes: with hysteresis of about 10% you should see one or two, not dozens. Check that shadows use the same LOD.
+
 
 **References**
 
@@ -3049,6 +6151,15 @@ Built 2026-12-16.
 - Unreal: Static Mesh LOD Screen Size and auto LOD generation; Nanite for most static geometry; HLOD for distant clusters. For skeletal meshes: Update Rate Optimization (bEnableUpdateRateOptimizations), VisibilityBasedAnimTickOption, and the Animation Budget Allocator.
 - Godot: Automatic mesh LOD on import (lod_bias), visibility ranges (HLOD) with fade.
 
+**Technique family** (LOD variants differ in what they swap for the full model and how smooth the swap is. The cheap ones swap meshes by distance, and the heavy ones change how the whole scene is stored.)
+
+- **Discrete LOD meshes** (1976 →): Keep two to four simpler versions of each model and switch by projected screen size, with a margin so it does not flicker at the boundary. Cost: low; extra meshes in memory and one size test per object. Good: simple, predictable, works everywhere, and also cuts bones, materials and animation cost. Watch out: visible pops at the switch; every LOD is another asset to make and keep. [Hierarchical geometric models for visible surface algorithms](https://doi.org/10.1145/360349.360354)
+- **Cross-fade / dithered transitions** (2010s →): Draw both LODs during the switch and blend them with a fade value the engine passes to the shader, typically as a dither pattern so nothing needs sorting. Unity's LOD Group has a Cross Fade mode for this. Cost: low to medium; two LODs drawn during the overlap, extra shader variants. Good: hides the pop of discrete LODs without changing the assets. Watch out: a dither shows without TAA or an upscaler; double cost while fading; shadow casters must fade the same way. [Make LOD transitions smooth in LOD Group](https://docs.unity3d.com/Manual/lod/lod-transitions-lod-group.html)
+- **Impostors** (1995 →): Replace a distant object (a tree, a building) with a textured quad, or a set of captured views chosen by view direction. A cluster can be baked into one image. Cost: very low per object; two triangles and a texture lookup, plus memory for the views. Good: forests and crowds at far distances for almost nothing; batches well. Watch out: flat: parallax errors up close; lighting is baked into the views unless normals and depth are captured; pops between views. [Visual navigation of large environments using textured clusters](https://doi.org/10.1145/199404.199420)
+- **HLOD (merged proxy meshes)** (2001 →): Merge a cluster of nearby objects into one simplified mesh and one material that replaces all of them at a distance. Unreal's World Partition HLOD layers do this and also stand in for streaming cells that are not loaded. Cost: low at runtime; a bake step and storage for the proxies. Good: cuts draw calls as well as triangles, which per-object LODs cannot. Watch out: must be rebuilt when the content changes; merged materials lose detail; a visible switch from the cluster to the objects. [HLODs for faster display of large static and dynamic environments](https://doi.org/10.1145/364338.364376)
+- **Progressive meshes (continuous LOD)** (1996 →): Store a coarse base mesh plus an ordered list of vertex splits. Apply as many as the budget allows, so the mesh can have any triangle count, even per view. Cost: medium; applying splits and updating buffers each frame. Good: no discrete steps, no pops, and an exact budget per object. Watch out: per-frame mesh changes fight static GPU buffers and instancing; awkward with skinning, UV seams and hard edges; rarely used in games. [Progressive Meshes](https://doi.org/10.1145/237170.237216)
+- **Virtualized geometry (Nanite)** (2021, Unreal Engine 5): Cut meshes into small clusters in a hierarchy. Each frame, pick clusters whose error is about a pixel, cull on the GPU, and draw tiny triangles with a software rasterizer. Cost: high fixed cost that stays roughly flat as scene detail grows. Good: no LOD authoring and no pops, film-detail meshes, and detail scales with the screen. Watch out: supports a limited set of mesh and material types, so keep another LOD path for the rest; large data; a baseline cost on low-end GPUs. [Nanite: A Deep Dive](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf)
+
 **VR:** Pick LODs by per-eye screen size, and use dithered cross-fade: popping is much more noticeable in a headset. Large LOD bias for distant objects is cheap because VR resolution falls off at the periphery with foveation.
 
 
@@ -3056,10 +6167,18 @@ Built 2026-12-16.
 
 *Skip what is behind the wall*
 
+**Also called:** Umbra, HZB, Hi-Z, hierarchical Z buffer, occlusion queries, hardware occlusion queries, software occlusion, GPU occlusion culling, OccluderInstance3D, Cull Distance Volume, occluders, hidden object culling
+
+
 **Spec:** Enable occlusion culling where large opaque occluders hide many objects (cities, interiors, terrain ridges): mark big static walls, buildings and terrain as occluders, small props only as occludees, bake visibility for static levels or use GPU hierarchical-Z culling for dynamic ones, and confirm with the engine's culling visualization and draw-call counts that it removes more than it costs.
 
 
 **Symptoms:** draw calls stay high in interiors and cities even though little is visible; frame time does not drop when looking at a wall; objects pop in when a door opens
+
+**When not to use it:** Skip it in open fields, space scenes, top-down cameras and small levels: little is hidden, so the test only adds cost. Signals: with the system toggled, the draw count barely changes in your busiest views. Do not mark every small prop as an occluder, only big opaque walls, buildings and terrain. A baked system does not fit procedurally generated or fully dynamic levels (use runtime hierarchical-Z culling there), and it does nothing for a GPU pixel bottleneck or CPU script cost.
+
+**Check that it worked:** Pick three to five fixed camera spots inside the densest area and record draw calls and CPU or GPU frame time with occlusion on and off. It is worth keeping only if net frame time is lower, not just the draw count. Use the engine view (Unreal `r.VisualizeOccludedPrimitives 1` and FreezeRendering, Godot's occlusion buffer debug draw, Unity's occlusion visualization). Take a screenshot with it on and off from the same spot: a pixel difference means something visible was culled. Walk through and open a door to check nothing pops in.
+
 
 **References**
 
@@ -3093,10 +6212,18 @@ Built 2026-12-16.
 
 *Work out offline which rooms can ever see which, then skip the rest for free*
 
+**Also called:** PVS, precomputed visibility, Precomputed Visibility Volumes, visibility cells, Quake vis, portal flooding, Teller and Sequin, baked visibility, visibility sets, Occlusion Areas, offline visibility
+
+
 **Spec:** Add baked PVS: divide static geometry into convex cells (or reuse BSP leaves), find portals between neighboring cells, and for each cell flood outward through portals, keeping a portal only if a separating-plane or sampled ray test shows a line of sight through the whole chain. Store one bit per (cell, cell), compressed per row. At runtime: find the camera cell, fetch its row, and cull objects whose cell bit is 0 before frustum culling. Make doors toggle portals at runtime, rebake automatically on level save, and add a debug view that tints visible cells.
 
 
 **Symptoms:** the frame cost barely drops when walking into a small closed room; objects pop in at doorways or around corners; everything vanishes when the camera leaves the playable area; bake times grow to hours on large levels; a newly added wall does not hide anything until the next bake
+
+**When not to use it:** Don't bake a PVS for open worlds, procedural or destructible levels, or levels with moving walls, and don't bother when the engine's runtime occlusion already keeps frame time in budget. Desktop and console targets with GPU occlusion culling rarely need it; it matters for mobile, standalone VR and old hardware. First measure how much hidden geometry you actually draw. Never use a PVS as exact line of sight for gameplay.
+
+**Check that it worked:** Log draw calls and triangle counts at 20 fixed camera positions with the PVS on and off: they should drop clearly at indoor positions and stay about the same in open spots. At each position compare a render with culling on against one with culling off; any object present only in the unculled image is a leak. Put the camera outside every cell (noclip, cutscene) and check it falls back to drawing everything. Record bake time and data size and compare them with your budget.
+
 
 **References**
 
@@ -3109,7 +6236,7 @@ Built 2026-12-16.
 
 **Engines**
 
-- Unity: Window > Rendering > Occlusion Culling: mark static occluders and occludees, bake, and check the visualization. Use Occlusion Areas to limit where the camera can be. URP and HDRP also offer GPU occlusion culling for dynamic content.
+- Unity: Window > Rendering > Occlusion Culling: mark static occluders and occludees, bake, and check the visualization. Use Occlusion Areas to limit where the camera can be. In Unity 6 URP, GPU occlusion culling handles dynamic content (enable the GPU Resident Drawer, which needs Forward+, then GPU Occlusion in the Universal Renderer); HDRP exposes a similar option.
 - Unreal: Place Precomputed Visibility Volumes over playable space and build lighting; mainly worth it on low-end targets. Desktop and console rely on runtime occlusion queries by default.
 - Godot: No baked PVS in Godot 4; it uses OccluderInstance3D occluders rasterised on the CPU with Embree at runtime. Godot 3.x had a Rooms and Portals system that filled a similar role.
 
@@ -3120,10 +6247,18 @@ Built 2026-12-16.
 
 *Look through a doorway or a mirror by rendering only what fits through it*
 
+**Also called:** portals, portal culling, cell and portal, see-through portals, Portal game, Rooms and Portals, SceneCapture2D, render-to-texture portal, oblique near plane, doorway rendering, stencil portal, Luebke and Georges
+
+
 **Spec:** Implement see-through portals: for each visible portal (frustum test plus screen size above a threshold), compute virtualCam = otherPortal.world * inverse(thisPortal.world) * mainCam.world, build an oblique projection whose near plane is the destination portal plane, and render into either a stencil-masked region of the main target or a render texture sampled in screen space on the portal mesh. Recurse to depth 2 at most, drawing a flat fallback color at the limit. Also cull the scene through cells and portals: clip the view rectangle by each portal's screen bounds and only recurse into neighbors whose rectangle is non-empty.
 
 
 **Symptoms:** objects behind a mirror or portal show up inside it; frame time doubles whenever a portal is on screen; a flash or black frame when walking through a portal; distant geometry seen through a portal flickers; facing portals freeze the game or show garbage at the deepest level
+
+**When not to use it:** Don't render a second camera for every window or mirror. Each see-through portal re-renders the scene, so keep to one or two on screen, and use cheaper fakes for decoration: a cubemap, a planar or screen-space reflection, or a painted interior. For culling, skip runtime portal culling if baked occlusion culling or the engine's own occlusion works. Cap recursion at depth 2. On mobile VR, two eyes multiplied by recursion rarely fits the budget.
+
+**Check that it worked:** Count scene renders per frame (Unity Frame Debugger, RenderDoc, Unreal `stat scenerendering`, Godot's render monitors) and check it equals 1 plus visible portals × depth, and falls when portals are off screen or tiny. Walk through a portal slowly and capture every frame: no one-frame flash, no object visible from behind the destination plane, and velocity rotated to match. Put two portals facing each other and confirm recursion stops at the cap and draws the fallback colour. Look for z-fighting in far geometry while the oblique projection is active.
+
 
 **References**
 
@@ -3146,10 +6281,18 @@ Built 2026-12-16.
 
 *Shade fewer pixels when the frame is late*
 
+**Also called:** dynamic resolution, DRS, resolution scale, screen percentage, r.ScreenPercentage, resolution scaling, Scaling 3D, adaptive resolution, dynamic resolution scaling, ScalableBufferManager, lower resolution rendering
+
+
 **Spec:** Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and bias texture mip selection by log2(renderScale) so textures do not blur.
 
 
 **Symptoms:** GPU-bound at native resolution; frame rate drops in heavy scenes only; image sharpness pumps up and down; textures look blurrier at lower resolution; UI text blurry after lowering resolution
+
+**When not to use it:** Do not add dynamic resolution to a CPU-bound game: set the scale to 0.5 and if frame time hardly drops, pixels are not the bottleneck. If GPU time is steady and a fixed scale or a settings slider already meets the budget on your lowest device, skip the controller. Pixel-art and 2D games should use integer scaling, not a fractional scale. Never drive it from fps or CPU time, and never scale the UI with the scene.
+
+**Check that it worked:** First check that GPU time responds: at scale 0.7 only 49% of the pixels are shaded, so a pixel-bound frame should drop clearly; under 20% means another bottleneck. Run a 60 s stress scene with spikes and log render scale and GPU ms per frame. Assert GPU ms stays under about 90% of the budget, the scale never goes below your minimum (for example 0.6), and the scale reverses direction no more than a few times per minute (no pumping). Take a screenshot and check that the UI is still sharp at native resolution.
+
 
 **References**
 
@@ -3173,10 +6316,18 @@ Built 2026-12-16.
 
 *Render small, show big, keep the detail*
 
+**Also called:** DLSS, FSR, XeSS, TSR, TAAU, FSR 2, FSR 3, NIS, STP, temporal upscaling, super resolution, Temporal Super Resolution
+
+
 **Spec:** Feed the upscaler the low-resolution color, depth, per-pixel motion vectors for everything that moves (skinned meshes, particles, scrolling UVs), the sub-pixel jitter (Halton sequence) and a reactive mask for transparent effects; apply a negative mip bias of log2(renderScale); upscale before post-processing that should run at output resolution and before the UI; reset history on camera cuts; and offer quality presets (Quality ≈ 67 %, Balanced ≈ 58 %, Performance 50 %) on PC.
 
 
 **Symptoms:** image blurry after lowering resolution; ghosting or smearing behind moving objects or particles; thin lines and fences break up when upscaled; textures look blurrier with upscaling on; trails after a camera cut
+
+**When not to use it:** Do not add an upscaler if you already render at native resolution within budget, if the game is pixel art or 2D, or if the CPU is the bottleneck. Do not choose a temporal upscaler when most of your content lacks motion vectors (vertex-animated meshes, many alpha-blended effects, scrolling textures) until you have fixed that: use spatial upscaling or accept the ghosting. In VR prefer spatial or the platform's option. Never stack two upscalers or run one together with separate TAA.
+
+**Check that it worked:** Compare GPU ms at native resolution and at about 0.67 scale with the upscaler on: expect a large drop. Take native and upscaled screenshots of the same frame and compare crops of thin wires, text and foliage. Test ghosting by strafing past an animated character, particles and a scrolling texture while capturing frames, looking for trails behind them. After a camera cut, assert the first frame shows no blend of the old view. Print the mip bias and check it equals log2(renderScale), about -0.58 at 0.67.
+
 
 **References**
 
@@ -3207,10 +6358,18 @@ Built 2026-12-16.
 
 *Compile it during loading, not during the explosion*
 
+**Also called:** PSO, pipeline state object, PSO precaching, PSO cache, shader stutter, shader compilation stutter, first-time stutter, shader warmup, ShaderVariantCollection, GraphicsStateCollection, ubershaders, pipeline cache
+
+
 **Spec:** Collect every pipeline state the game uses (record during playtests or use the engine's PSO precaching), ship that cache, and compile it during loading screens or the first boot with a progress bar. Precache the states for effects that appear for the first time mid-game (first explosion, first boss, weather). Keep material permutations under control, and as a fallback draw with a simpler or ubershader variant until the specialised one is ready instead of stalling the frame.
 
 
 **Symptoms:** a hitch the first time an explosion, spell or new material appears, then smooth afterwards; first run after install or driver update stutters much more than later runs; hitches line up with new enemy types or areas, not with load on the CPU or GPU; stutter reports on PC that QA on a warm machine never sees; long 'compiling shaders' wait at startup or on the first level load
+
+**When not to use it:** Tell it apart from the other hitches this way: shader compilation happens only the first time a material, effect or vertex layout is drawn, is smooth the second time, and comes back after you clear the shader or driver cache. The capture shows CPU time inside pipeline or shader creation on the render thread (in Unity, a marker such as Shader.CreateGPUProgram), not file reads. If the hitch repeats on every spawn it is garbage collection or instantiation, and if the first use stalls on file reads or texture uploads it is asset loading; a warm-up will fix neither. Skip building a warm-up system on consoles that ship precompiled pipelines, on OpenGL ES or WebGL targets, or in a game with a handful of materials that shows no first-use stall on a cold cache.
+
+**Check that it worked:** Clear the shader and driver cache (or use a fresh machine), then run a script that triggers every effect, enemy and material once, logging frame time in ms. Assert that no frame is above 2x the median, and that the number of pipeline compilations during gameplay is zero after the loading screen (Unreal: stat PSOPrecache and r.PSOPrecache.Validation=2; Unity: no CreateGPUProgram markers in the Profiler after warm-up). Repeat the same run after a driver update or cache wipe, because a warm dev machine hides the problem.
+
 
 **References**
 
@@ -3234,10 +6393,18 @@ Built 2026-12-16.
 
 *Stop making trash every frame*
 
+**Also called:** GC spikes, GC stutter, GC alloc, allocations per frame, incremental GC, memory churn, Mono GC, GC pauses, boxing allocations, string garbage, zero allocation, reference cycles
+
+
 **Spec:** Keep per-frame managed allocation near zero in gameplay code: reuse buffers and lists, pool spawned objects, avoid string building, boxing, closures and LINQ in hot paths. Turn on the engine's incremental or time-sliced collection, collect explicitly at natural pauses (loading, menus), and track GC allocations per frame and collection time in the profiler as a budget like any other.
 
 
 **Symptoms:** a regular hitch every 30-60 seconds with no visible cause; hitches get worse the longer a session lasts or the more enemies die; the profiler shows GC or CollectGarbage spikes; heavy per-frame allocations from string building, LINQ or temporary arrays; spawning and destroying many short-lived objects such as projectiles or effects
+
+**When not to use it:** Confirm it is garbage collection first: the profiler shows a GC or CollectGarbage spike, allocation bytes per frame are above zero in steady gameplay, and the hitch repeats every 30-60 s and gets worse over time. A one-time stall the first time something appears is asset loading or shader compilation; pooling or tuning the collector will not fix it. GDScript uses reference counting, so there is no collection spike to chase there (check C# scripts and reference cycles instead). Fix per-frame allocations that the profiler names (string building, LINQ, closures, boxing, new lists) before pooling objects, pool only the types it lists, and never call a full collect during gameplay to clean up.
+
+**Check that it worked:** In a 60 s steady gameplay run, read GC allocation per frame from the profiler (Unity: GC Alloc column or the GC.Alloc recorder) and aim for 0 B in hot loops. Log the collection count (GC.CollectionCount(0) in Unity or C#) before and after a 5 minute session and the frame times, and assert no frame above 2x the median. In Unreal, watch stat uobjects and the GC entries in Insights, and compare the longest GC time before and after. Run the long session, because the hitch can take minutes to appear.
+
 
 **References**
 
@@ -3255,6 +6422,230 @@ Built 2026-12-16.
 **VR:** A 5-10 ms GC pause misses one or more VR frames. Defer full collections to loading screens and menu fades, and keep gameplay allocations near zero.
 
 
+### Temporal reprojection and motion vectors
+
+*Reuse last frame's pixels, and know exactly when not to*
+
+**Also called:** TAA, temporal anti-aliasing, TSR, temporal super resolution, FSR 2, DLSS, STP, motion vectors, velocity buffer, history buffer, sub-pixel jitter, Halton sequence, neighborhood clamping, variance clipping, YCoCg, disocclusion, ghosting
+
+
+**Spec:** Implement the shared temporal layer. 1) Jitter: each frame add a Halton (2,3) offset (index mod 8 or 16, minus 0.5, in pixels) to the projection matrix, and keep the unjittered matrices for motion vectors. 2) Velocity: write an RG16F screen-space vector (current minus previous position, jitter removed) for every visible mesh using last frame's model matrix and last frame's skinned or animated vertex positions; derive camera-only motion for everything else from depth. 3) Resolve: take the velocity from the closest-depth pixel of the 3x3, read history at uv - velocity, clip it to the 3x3 YCoCg box (mean +/- 1 sigma), blend 5-10% new. Reset history on cuts and off-screen reads. Add debug views for velocity length and for clip amount.
+
+
+**Symptoms:** ghost trails behind moving characters, particles or foliage; the whole image smears when i turn the camera; thin lines and wires flicker or crawl with temporal AA on; objects moved by a vertex shader leave a blurry streak; a few frames of the old scene show after a camera cut or teleport
+
+**When not to use it:** Do not write your own temporal resolver if the engine already ships TAA, TSR, STP or FSR 2: enable it and spend the time making motion vectors correct. Skip temporal techniques in pixel-art, 2D and integer-scaled games, in VR titles that already run clean on forward MSAA, and in scenes where most surfaces cannot produce a correct vector. If you only need smoother edges on a static or slow game, SMAA or MSAA is smaller, has no ghosting and needs no motion vectors.
+
+**Check that it worked:** Add a debug view that prints motion vector length in pixels. With a static camera and a static scene the maximum should stay under about 0.05 px once jitter is removed, and a constant pan across a flat wall should show one smooth value; animated characters, particles and scrolling surfaces should each differ from their background. Ghost test: move a bright 32 px square at 10 px per frame across black, capture the frame, and measure the trail behind it, which should be no more than about 2-3 px; disable its vector and confirm the trail grows, proving the test can fail. Flicker test: hold the camera still on a fence for 120 frames and check that the mean absolute difference between consecutive resolved frames stays within a few levels of 255. Log the share of pixels where history was clipped: in a still scene it should settle near the share of edge pixels, and above about 30 percent means jitter or velocity is wrong.
+
+
+**References**
+
+- ★ [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) — Brian Karis (Epic Games), 2014. The talk that defined production TAA: jitter with Halton (2,3), a Blackman-Harris-like reconstruction filter, velocity dilation, YCoCg neighborhood clipping and the anti-flicker and translucency problems. The page links the slides (PPTX) and a comparison video.
+- [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.gdcvault.com/play/1022970/Temporal-Reprojection-Anti-Aliasing-in) — Lasse Jon Fuglsang Pedersen (Playdead), 2016. How a shipped game built its TAA step by step: jittered frustum, reprojection, history rejection, disocclusion and trailing artifacts. The Vault page has the abstract; the recording may need a membership.
+- [playdeadgames/temporal](https://github.com/playdeadgames/temporal) — Playdead (Lasse Jon Fuglsang Pedersen), 2016. The INSIDE TAA as readable Unity code. FrustumJitter.cs has the Halton (2,3) patterns, VelocityBuffer.cs and VelocityBuffer.shader build camera and per-object vectors (with previous positions for skinned meshes), and TemporalReprojection.shader has the 3x3 closest-depth dilation, YCoCg and clipping.
+- [An Excursion in Temporal Supersampling](https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf) — Marco Salvi (NVIDIA), 2016. Slides with speaker notes on why history must be rejected, neighborhood clipping, and variance clipping (an AABB built from the local mean and standard deviation, scale about 1). Also shows how a wider window helps stochastic noise at the price of ghosting.
+- [A Survey of Temporal Antialiasing Techniques](https://doi.org/10.1111/cgf.14018) — Lei Yang, Shiqiu Liu, Marco Salvi, 2020. The one survey that covers the whole pipeline: sampling, history reprojection, history rectification and the artifacts each step causes. Read it to see the options behind every choice in this lesson.
+- [Temporal AA and the Quest for the Holy Trail](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/) — Emilio Lopez (redorav), 2022. A practical walk through the causes of ghosting and the fixes in the order you would add them: camera reprojection, unjittered velocity, color clamping, dilation, rejection, transparency, camera cuts.
+- [FidelityFX Super Resolution 2 (FSR2) technique guide](https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/) — AMD GPUOpen, 2026. What a modern temporal upscaler requires from your engine: Halton (2,3) jitter with a phase count tied to the upscale ratio, motion vectors at render resolution, a reactive mask for particles and alpha-blended objects, and a reset flag for camera jump cuts.
+- [Temporal Super Resolution in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine) — Epic Games, 2026. Epic's current temporal pipeline: velocity requirements (vertex deformation, translucency), the r.TSR.History.* and r.TSR.Resurrection.* settings, and the r.TSR.Visualize debug views.
+- [Motion vectors in URP](https://docs.unity.com/en-us/engine/6000.0/manual/cameras/urp/motion-vectors/motion-vectors) — Unity, 2026. How URP makes camera and per-object motion vectors, the MotionVectors shader pass, the Mesh Renderer Motion Vectors option and the _MotionVectorTexture you can read from your own passes.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 5 Shading Basics (aliasing and antialiasing); Ch. 12 Image-Space Effects (reprojection)*. Textbook treatment of temporal antialiasing and reprojection, including why history is rejected and how motion vectors are built.
+
+**Engines**
+
+- Unity: URP: Camera > Rendering > Anti-aliasing > Temporal Anti-aliasing (TAA), with Quality and Contrast Adaptive Sharpening, and Base Blend Factor, Jitter Scale, Mip Bias and Variance Clamp Scale under Advanced Properties. TAA cannot be combined with MSAA, Camera Stacking or Dynamic Resolution; STP forces TAA. URP runs a motion vector pass only when a feature such as TAA or motion blur asks for one; per-object vectors need a MotionVectors pass in the shader and Mesh Renderer > Additional Settings > Motion Vectors set to Per Object Motion (Camera Motion Only skips the pass; Force No Motion writes zeros). URP does not support motion vectors for transparent materials, so fast alpha-blended effects ghost. HDRP: Frame Settings > Motion Vectors with Opaque Object Motion and Transparent Object Motion (transparent is off by default). Read the result as _MotionVectorTexture, or find the motion vector pass in the Frame Debugger and view its render target.
+- Unreal: r.AntiAliasingMethod 4 is TSR (default), 2 is the older TAA, which still exposes r.TemporalAASamples (default 8; allowed 4, 8, 16, 32, 64), r.TemporalAACurrentFrameWeight (default 0.04, so 96% history) and r.TemporalAAFilterSize (default 1.0). Velocity settings live under Project Settings > Rendering > Optimizations: the Velocity Pass option (r.VelocityOutputPass 0 depth pass, 1 base pass, 2 after base pass) and 'Output velocities due to vertex deformation' (on by default), which gives skinned meshes and World Position Offset animation their previous-frame positions. By default translucent materials never write velocity; the TSR page describes the material option, and the Previous Frame Switch node covers custom previous-frame math. Debug: Show > Visualize > Motion Blur (arrows), Reprojection and Temporal Upscaler, `vis SceneVelocity`, and r.TSR.Visualize 0-7 (0 accumulated sample count, 1 parallax disocclusion, 2-5 history reject, clamp and resurrection masks).
+- Godot: Forward+ only: Project Settings > Rendering > Anti Aliasing > Quality > Use TAA (default off), or Viewport.use_taa. Godot's docs say motion vectors cover camera and object motion, and that particles and skinned meshes may show artifacts. TAA applies a -0.5 texture mipmap bias. FSR 2.2 (Scaling 3D > Mode, since 4.2, Forward+ only) provides its own temporal AA and makes the Use TAA setting ignored. To see the vectors, set Viewport > Debug Draw to Motion Vectors (Viewport.DEBUG_DRAW_MOTION_VECTORS, Forward+ only), which draws vector lines over the image. Mobile and Compatibility renderers have no TAA.
+
+**Technique family** (Ways to decide whether last frame's pixel is still good, from none at all to variance-based clipping. Each step removes a ghost or flicker problem the previous one had.)
+
+- **Plain exponential history** (baseline): Blend 5-10% of the new frame into the reprojected history with no check at all. Cost: one texture read and a lerp. Good: perfectly stable on still images. Watch out: any wrong vector, disocclusion or lighting change leaves a long trail. [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html)
+- **Neighborhood clamp** (2011-2012): Restrict history to the min/max of the current 3x3 neighborhood, assuming the true result is a blend of the neighbors. Cost: 8 extra reads. Good: kills most ghosts cheaply. Watch out: colors pile up in box corners and show 3x3 artifacts; thin features flicker. [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html)
+- **YCoCg clip toward the box** (2014): Use a rounded neighborhood in YCoCg and clip the line from history to the box instead of clamping each channel. Cost: small extra math over a clamp. Good: no corner buildup, cleaner chroma, shipped in UE4. Watch out: still resets on frames where a thin feature misses the neighborhood, so it flickers. [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html)
+- **Variance clipping** (2016): Build the box from the neighborhood's mean and standard deviation (scale about 1) and clip against it. Cost: two moments per pixel, which can be prefiltered over larger windows. Good: fewer outliers, so fewer ghosts at the same stability. Watch out: needs a representative neighborhood; heavy aliasing still causes flicker. [An Excursion in Temporal Supersampling](https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf)
+- **Dilated velocity plus clipping (INSIDE)** (2016): Take the velocity from the closest-depth pixel of the 3x3, so moving silhouettes keep their anti-aliasing, then clip in YCoCg and weight feedback by luminance difference. Cost: 9 depth reads and a velocity pass. Good: clean edges on moving objects, simple enough to read in one shader. Watch out: closest depth still picks the wrong vector at thin gaps and transparent objects. [playdeadgames/temporal](https://github.com/playdeadgames/temporal)
+
+**VR:** TAA needs a jitter and a history per eye, and head rotation causes constant disocclusion, so ghosting is visible at close range (Playdead's code simply turns jitter off when stereo is enabled). Most forward VR titles use 4x MSAA. If you use a temporal upscaler, test both eyes, confirm the motion vectors include head rotation, and reset history on recenter.
+
+
+### GPU frame captures
+
+*Stop the frame, sort the events by cost, then fix the top one*
+
+**Also called:** RenderDoc, PIX, PIX on Windows, Nsight Graphics, GPU Trace, Radeon GPU Profiler, RGP, Xcode GPU Frame Capture, Metal debugger, Frame Debugger, ProfileGPU, GPU Visualizer, GPU timestamp queries, quad overdraw, GPU-bound, peak performance percentage
+
+
+**Spec:** Produce a GPU cost report before changing code. 1) In a development or profiling build (not the editor), vsync off, log CPU ms and GPU ms over 300 frames. 2) Repeat at render scale 1.0, 0.75 and 0.5 and compute pixelBound = (gpu1.0 - gpu0.5) / (0.75 * gpu1.0). 3) Put debug markers around every pass, then capture one frame at the worst spot with the engine's frame debugger, RenderDoc, PIX, Nsight, RGP or Xcode. 4) Tabulate the top 5 events by GPU ms: percent of frame, render-target size and format, draw count. 5) Name the likely limiter, propose one change, apply it and re-measure in the running game.
+
+
+**Symptoms:** the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change; a render target or shadow map is bigger than i expected; stat unit shows the gpu near the frame time and i need to know why
+
+**When not to use it:** Do not capture when the CPU is the limiter: if frame time does not change with resolution and the CPU thread is the longest bar, use the CPU profiler and look at draw calls instead. If the engine's built-in GPU stats (stat gpu, the Visual Profiler, the GPU Usage module) already name the one pass over budget, fix that first and skip the full capture. A single-frame capture cannot explain a hitch that happens once a minute; record a timeline trace over many frames for those.
+
+**Check that it worked:** Run the resolution test and print GPU ms at 1.0, 0.75 and 0.5 scale plus your pixelBound score: above about 0.6 means pixel-bound, under 0.2 means pixels are not the limit. Capture the worst frame twice and check that the top pass is within about 5 percent of itself between captures; if not, clocks or capture overhead are drifting. After the change, measure in the running game, not the capture: the target pass's GPU ms should fall by roughly what you predicted and total GPU ms by about the same amount (within 10 percent). Put the top 5 passes before and after in one table in your report.
+
+
+**References**
+
+- ★ [RenderDoc Quick Start](https://renderdoc.org/docs/getting_started/quick_start.html) — Baldur Karlsson, 2026. The shortest path from nothing to a capture: launch the app from the tool, press the capture key (F12 or Print Screen), and the default layout (Event Browser, Texture Viewer, Pipeline State, Mesh Viewer) opens on that frame.
+- [RenderDoc Event Browser](https://renderdoc.org/docs/window/event_browser.html) — Baldur Karlsson, 2026. The event list with its marker hierarchy and bookmarks, and the timer button that adds a Duration column so you can sort by GPU time.
+- [RenderDoc Texture Viewer](https://renderdoc.org/docs/window/texture_viewer.html) — Baldur Karlsson, 2026. How to look at any render target after any event, plus the overlays that expose waste: Quad Overdraw (Pass or Draw), Triangle Size, Depth Test, Wireframe and Clear before Pass.
+- [GPU Captures - PIX on Windows](https://devblogs.microsoft.com/pix/gpu-captures/) — Microsoft, 2026. Direct3D 12 GPU captures: the Events view, Collect Timing Data (replays the capture several times and averages), start-of-pipe and end-of-pipe durations, the timeline lanes, counters and the pixel cost visualizer.
+- [The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload](https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/) — Louis Bavoil (NVIDIA), 2019. A decision procedure for any capture: list GPU units by percent of peak, keep the top few, remove work from a unit above about 80 percent, and look for idle or stalls when nothing is above 60 percent.
+- [Optimizing VK/VKR and DX12/DXR Applications Using Nsight Graphics: GPU Trace Advanced Mode Metrics](https://developer.nvidia.com/blog/optimizing-vk-vkr-and-dx12-dxr-applications-using-nsight-graphics-gpu-trace-advanced-mode-metrics/) — Louis Bavoil (NVIDIA), 2020. What GPU Trace shows on a live frame: throughput percent per unit, GPU Active percent and warp occupancy, and the extra stall-reason metrics in Advanced Mode.
+- [AMD Radeon GPU Profiler](https://gpuopen.com/manuals/rgp_manual/rgp_manual-index/) — AMD GPUOpen, 2026. Captures from the Radeon Developer Panel for D3D12 and Vulkan on Radeon GPUs, with an Overview tab (barriers, most expensive events, pipelines) and an Events tab with Event Timing, wavefront occupancy and instruction timing.
+- [Optimizing GPU performance](https://developer.apple.com/documentation/xcode/optimizing-gpu-performance) — Apple, 2026. Xcode's Metal GPU tools: the performance timeline with vertex, fragment and compute tracks, the counters (occupancy, limiter, bandwidth) and, on A17 Pro and M3 or later, the shader cost graph and heat maps.
+- [Timing (Direct3D 12 Graphics)](https://learn.microsoft.com/en-us/windows/win32/direct3d12/timing) — Microsoft, 2026. The official recipe for GPU timestamps: timestamp queries resolved into a buffer, GetTimestampFrequency to convert ticks to seconds, GetClockCalibration to line them up with CPU time, and SetStablePowerState for steadier numbers.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) — Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018 — *Ch. 18 Pipeline Optimization*. Profiling and debugging tools, and a general method for finding which pipeline stage limits a frame.
+
+**Engines**
+
+- Unity: Window > Analysis > Frame Debugger steps through draw events and shows each event's render target (render target and channel selectors), keywords, textures and, for the SRP Batcher, a 'Batch cause' field explaining why a draw was not batched; the docs describe state and render targets, not GPU timings. For time: the Profiler GPU Usage module (Play mode or a build, not the Editor; D3D11, D3D12 and OpenGL, not Metal or Vulkan, and not with Graphics Jobs) and FrameTimingManager (turn on Player Settings > Other Settings > Rendering > Frame Timing Stats for release builds; results arrive four frames late). For a full capture right-click the Game or Scene tab > Load RenderDoc and use its capture button (or launch with -load-renderdoc); for Metal build the Xcode project and use Xcode's frame capture. URP's Rendering Debugger (Window > Analysis > Rendering Debugger) has an Overdraw checkbox, and in a device build its Display Stats has a Bottlenecks table (CPU, GPU, Present Limited, Balanced).
+- Unreal: `stat unit` shows Frame, Game, Draw, GPU and RHIT: GPU near Frame means GPU-bound, Draw near Frame means the render thread. `stat gpu` needs r.GPUStatsEnabled 1. `ProfileGPU` captures one frame and opens the GPU Visualizer (r.ProfileGPU.ShowUI, default 1; the results always go to the log); in Test builds it needs bAllowProfileGPUInTest (older engines: ALLOW_PROFILEGPU_IN_TEST). Unreal Insights > Timing Insights shows CPU and GPU tracks over many frames. The RenderDoc plugin ships with the engine and is enabled by default: use the RenderDoc Capture button in the viewport, -AttachRenderDoc on the command line, or Project Settings > Plugins > RenderDoc > Auto attach on startup. r.DumpGPU.* (used in Epic's TSR docs) dumps a frame's passes for inspection. View mode Shader Complexity is Alt+8. Set r.ShowMaterialDrawEvents 0 when you want accurate timings; for RGP run -d3d12 with D3D12.EmitRgpFrameMarkers=1 (GPUOpen guide).
+- Godot: Debugger > Visual Profiler > Start shows a CPU framegraph and a GPU framegraph by render category, in ms or percent of the target frame time; it works with Forward+, Mobile and Compatibility except Compatibility on macOS. For your own log call RenderingServer.viewport_set_measure_render_time(viewport_rid, true), then read viewport_get_measured_render_time_gpu(viewport_rid) (0.0 until enabled). Viewport.debug_draw has DEBUG_DRAW_OVERDRAW and DEBUG_DRAW_WIREFRAME. Godot's GPU optimization page tests fill rate by turning V-Sync off and comparing fps in a large and a tiny window. I found no official Godot page on RenderDoc; you can start the Godot executable from RenderDoc with --path and --rendering-driver vulkan (or d3d12, opengl3) and --rendering-method forward_plus. RenderDoc lists Vulkan, D3D11, D3D12 and OpenGL, so a Metal driver needs Xcode instead.
+
+**Technique family** (Where to start looking at a GPU frame, from the tool already in your engine to the vendor profiler that reads hardware counters.)
+
+- **Engine frame debuggers and GPU stats** (start here): Step through draw events and render targets in the editor, and read per-pass GPU time from the engine's own tools (Unity Frame Debugger and GPU Usage, Unreal stat gpu and ProfileGPU, Godot Visual Profiler). Cost: built in, no capture. Good: names things in your engine's terms and answers 'which pass?' in a minute. Watch out: editor overhead, and little hardware detail. [Frame Debugger window](https://docs.unity.com/en-us/engine/6000.0/manual/analysis/graphics-performance-profiling/profiling/frame-debugger-window)
+- **RenderDoc** (cross-vendor): Capture one frame of Vulkan, D3D11, D3D12, OpenGL or OpenGL ES (Windows, Linux, Android, Switch) and inspect events, textures, pipeline state, overlays and timings. Cost: free; replay overhead. Good: one tool for most PC and Android APIs, best for seeing what was drawn and why. Watch out: no Metal; counters need AMD or NVIDIA support, and per-event durations are replay timings. [RenderDoc Quick Start](https://renderdoc.org/docs/getting_started/quick_start.html)
+- **PIX on Windows** (D3D12 on Windows): Capture and replay Direct3D 12 frames, collect averaged timing data, and read start-of-pipe and end-of-pipe durations on a timeline with counters. Cost: free; D3D12 only for GPU captures. Good: accurate event timing, good timeline of queues, pixel cost view. Watch out: D3D12 only; vendor counters are shallower than the vendor's own tool. [GPU Captures - PIX on Windows](https://devblogs.microsoft.com/pix/gpu-captures/)
+- **Nsight Graphics GPU Trace** (NVIDIA GPUs): Profile live frames and rank GPU units by percent of peak throughput, with GPU Active percent, occupancy and stall reasons. Cost: free; NVIDIA GPUs; Direct3D, Vulkan, OpenGL, OpenXR. Good: tells you which hardware unit limits a range, using the peak-performance method. Watch out: NVIDIA only, and the metrics need some hardware knowledge. [The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload](https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/)
+- **Radeon GPU Profiler** (AMD GPUs): Capture D3D12 or Vulkan frames from the Radeon Developer Panel and read Event Timing, wavefront occupancy, barriers and instruction timing. Cost: free; Radeon RDNA GPUs; D3D12 and Vulkan. Good: shows barriers and waits between events, which other tools hide. Watch out: AMD only; D3D11 and OpenGL are not supported. [AMD Radeon GPU Profiler](https://gpuopen.com/manuals/rgp_manual/rgp_manual-index/)
+- **Xcode GPU tools** (Apple GPUs): Capture a Metal workload and read the performance timeline, counters (occupancy, limiter, bandwidth) and, on A17 Pro or M3 and later, the shader cost graph and heat maps. Cost: free with Xcode. Good: the only deep view of Apple GPUs, including bandwidth and per-shader cost. Watch out: Apple platforms only; the newest views need recent hardware. [Optimizing GPU performance](https://developer.apple.com/documentation/xcode/optimizing-gpu-performance)
+
+**VR:** Capture on the target headset's own GPU and look at both eyes: with single-pass stereo each draw covers both eyes, so draw counts halve and pixel cost doubles. Check that the eye-buffer size matches your render scale, since a render target larger than planned is a common surprise. The budget is 11.1 ms at 90 Hz and reprojection hides missed frames, so a capture can look fine while the player sees judder.
+
+
+## GPU programming
+
+
+### Compute shaders
+
+*Run one small job on thousands of items at once, without drawing anything*
+
+**Also called:** GPGPU, ComputeShader, dispatch, thread groups, workgroups, compute kernel, GraphicsBuffer, ComputeBuffer, RenderingDevice compute, HLSL compute, warp and wavefront, structured buffer
+
+
+**Spec:** Build a compute pass that updates 100,000 particles. Keep position and velocity in storage buffers (structure of arrays). Kernel: workgroup size 64, one thread per particle, an early return when id >= n, fixed dt, no other branches. Dispatch ceil(n / 64) groups. Add a second kernel that counts living particles with a sum in shared memory and one atomic add per group. Draw straight from the same buffer so nothing returns to the CPU. Debug build only: rerun the first 1,000 particles on the CPU each frame and print the largest difference, print the pass time in ms from GPU timestamps, and add a key that cycles group sizes 32, 64, 128 and 256.
+
+
+**Symptoms:** a cpu loop over tens of thousands of particles, agents or vertices dominates the frame; data already lives on the gpu but is copied to the cpu and back every frame; game hitches on the frame a compute result is read back; compute shader gives right results with some item counts and garbage with others; compute pass is slower than the cpu loop it replaced
+
+**When not to use it:** Do not move a job to compute if the CPU needs the answer this frame. A blocking readback stalls the pipeline, and an async one is 2 or 3 frames old, which is fine for a particle count and wrong for hit detection or AI decisions. Do not dispatch for a few hundred items, for work with a long sequential dependency, or for code that is mostly branches per item. A CPU job loop, SIMD or a plain fragment shader is simpler and just as fast there. If the output is a full-screen texture and each pixel is independent, write a fragment shader first.
+
+**Check that it worked:** Write the kernel's CPU twin and compare both on a small input. Use sizes 1, 63, 64, 65 and 1,000 to catch tail bugs: integers must match exactly, floats within about 1e-5 relative. Time the pass with GPU timestamps (WebGPU timestamp-query, RenderDoc, PIX, Unity Profiler or ProfileGPU) and compare it with the CPU loop in milliseconds. Count readbacks in the hot path; the number should be 0 per frame. Try group sizes 32, 64, 128 and 256 and log each; if all land within about 5% of each other, the kernel is limited by memory, not thread count.
+
+
+**References**
+
+- ★ [A trip through the Graphics Pipeline 2011, part 13: Compute Shaders](https://fgiesen.wordpress.com/2011/10/09/a-trip-through-the-graphics-pipeline-2011-part-13/) — Fabian Giesen, 2011. The clearest plain-language account of threads as SIMD lanes, warps, thread groups, shared memory and barriers, and why a barrier is cheap inside one group. Written for D3D11 but still true.
+- [Using Shared Memory in CUDA C/C++](https://developer.nvidia.com/blog/using-shared-memory-cuda-cc/) — Mark Harris (NVIDIA), 2013. What shared memory is, how banks work and why two threads hitting the same bank take turns, and why a barrier inside divergent code is a bug. CUDA words, same ideas as every API.
+- [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) — Hubert Nguyen (ed.), 2007 — *Ch. 39 Parallel Prefix Sum (Scan) with CUDA*. The scan (running sum) is the tool behind stream compaction, sorting and building lists on the GPU. Shows the naive O(n log n) version, the work-efficient one with 2(n-1) adds, and bank conflicts. Hardware numbers are from 2007.
+- [Compute Shader Overview](https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-compute-shader) — Microsoft, 2025. Official D3D11 limits: up to 1,024 threads per group, Z at most 64, at most 65,535 groups per dispatch dimension, and atomics. Unity compute shaders follow this model.
+- [WebGPU Shading Language (WGSL)](https://www.w3.org/TR/WGSL/) — W3C GPU for the Web Working Group, 2026. The compute rules in a web shader language: the workgroup_size attribute, var<workgroup> memory, workgroupBarrier and the atomic built-ins. Short enough to read in an afternoon.
+- [WebGPU Compute Shader Basics](https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders.html) — Gregg Tavares and contributors (WebGPU Fundamentals), 2022. A hands-on first kernel. Explains workgroup size (the general advice is 64), why plain writes from many threads race, and the copy-to-a-mappable-buffer dance needed to read a result.
+- [RDNA Performance Guide](https://gpuopen.com/learn/rdna-performance-guide/) — AMD GPUOpen, 2023. Vendor advice for compute: waves are 32 or 64 lanes wide, use a workgroup size that is a multiple of 64, shared memory has 32 banks, and shape thread groups so a wave reads a contiguous block of memory.
+- [Optimizing GPU occupancy and resource usage with large thread groups](https://gpuopen.com/learn/optimizing-gpu-occupancy-resource-usage-large-thread-groups/) — Sebastian Aaltonen, 2017. Why a bigger group is not always faster: registers and shared memory are shared by all resident groups, so a hungry 1,024-thread kernel can limit a core to a single resident group. Numbers are from GCN hardware.
+- [AsyncGPUReadback](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rendering.AsyncGPUReadback.html) — Unity, 2025. The engine-side answer to the readback stall: copy GPU data back without stopping either side, at the price of a few frames of latency. Same trade in every API.
+- [Using compute shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/compute_shaders.html) — Godot Engine, 2026. A complete small example with GLSL, local_size, a storage buffer, a dispatch and a readback. Also warns about mobile driver bugs and long dispatches that trigger a Windows driver reset.
+
+**Engines**
+
+- Unity: A .compute asset written in HLSL: #pragma kernel, [numthreads(64,1,1)] and SV_DispatchThreadID. Create data with GraphicsBuffer (or ComputeBuffer), bind it with SetBuffer, and run ComputeShader.Dispatch or CommandBuffer.DispatchCompute. In URP's Render Graph add a compute pass. ComputeShader.GetKernelThreadGroupSizes reports the size a kernel was compiled with, so compute the group count from it. Read back with AsyncGPUReadback.Request, never GetData in gameplay. Compute needs D3D11/12 (SM 5.0), Metal, Vulkan, OpenGL 4.3 or OpenGL ES 3.1. On the WebGPU target there is no RWBuffer (use RWStructuredBuffer), no async compute and no synchronous readback.
+- Unreal: Write a global shader (FGlobalShader, a .usf file, SHADER_USE_PARAMETER_STRUCT) and run it as a Render Dependency Graph pass: FComputeShaderUtils::AddPass with a group count from FComputeShaderUtils::GetGroupCount. RDG tracks barriers and drops passes nobody reads. Add ERDGPassFlags::AsyncCompute to overlap with graphics, and avoid FRHICommandListImmediate inside passes, which blocks parallel execution. For gameplay effects, use Niagara and set the emitter Sim Target to GPUComputeSim; GPU particles are not readable by gameplay code except through an async FRHIGPUBufferReadback.
+- Godot: Compute runs through RenderingDevice: a .glsl file that starts with #[compute] and #version 450 and declares layout(local_size_x = 64) in. Create a buffer with storage_buffer_create, dispatch with compute_list_dispatch and add compute_list_add_barrier between dependent dispatches. It only works on the Forward+ and Mobile renderers, so not in the Compatibility renderer and not in web exports. Read with buffer_get_data (blocks) or buffer_get_data_async; the docs advise waiting at least 2 or 3 frames before syncing.
+
+**VR:** Run compute that serves both eyes (skinning, particles, culling) once per frame, not once per eye. At 90 Hz the whole frame is about 11 ms, so print each pass in milliseconds and consider async compute where the platform has it.
+
+
+### GPU-driven rendering
+
+*Let the gpu decide what to draw, so the cpu cost stops growing with the scene*
+
+**Also called:** Nanite, indirect draw, multi-draw indirect, ExecuteIndirect, GPU Resident Drawer, BatchRendererGroup, meshlets, mesh shaders, virtualized geometry, GPU culling, cluster culling, two-phase occlusion
+
+
+**Spec:** Add a GPU culling path beside the CPU path, behind a toggle. Upload per-instance bounding spheres and mesh ids once, and update only objects that moved. Each frame: reset the per-mesh draw arguments, run a 64-thread compute pass that tests the frustum and then last frame's Hi-Z pyramid, append survivors with one atomic add into a fixed slot range per mesh, and issue one indirect draw per mesh (or a single multi-draw). Build the Hi-Z from the finished depth and run a second pass over objects that were skipped. Debug view: tint objects by visible or culled, a freeze-culling mode with a second free camera, and an on-screen submitted-versus-visible count read two frames late.
+
+
+**Symptoms:** render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing; frame time is dominated by triangles smaller than a pixel; dense city or forest scene runs out of draw call budget
+
+**When not to use it:** Do not go GPU-driven for a few hundred or a few thousand objects. CPU frustum culling with instancing is simpler, debuggable on every platform (GLES, WebGL, old phones) and often just as fast. It also does not help a frame that is bound by shading or overdraw, and Ubisoft's own numbers show a small GPU gain in the geometry passes (under 10%); the win is draw calls on the CPU. Do not write virtualized geometry yourself; use Nanite where it is available. Do not use it where transparency sorting or per-object shader state dominates, because indirect draws share one pipeline state.
+
+**Check that it worked:** Print two numbers per frame: instances submitted and instances visible after culling, read back two frames late in a debug build only. In a dense street, expect visible to be well under submitted (for example below 20%), and CPU render-thread time to drop. Time the cull and pyramid passes with GPU timestamps: tens of thousands of instances should take a few tenths of a millisecond (Ubisoft measured 0.28 and 0.26 ms for 250,000 objects on Xbox One) and must cost less than the draws they remove. Add a freeze-culling toggle and fly a second camera to check nothing visible is dropped. Flip between the CPU and GPU path and diff the screenshots; they should match.
+
+
+**References**
+
+- ★ [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) — Ulrich Haar, Sebastian Aaltonen (Ubisoft), 2015. The talk that named the approach: 64-triangle clusters, object then cluster culling in compute, two-phase Hi-Z occlusion. Read the results slides for honest numbers: 20 to 40% of triangles culled, 1 to 2 orders of magnitude fewer draw calls, and a 250,000-object stress test at 2.3 ms GPU and 0.2 ms CPU on Xbox One.
+- [A Deep Dive into Nanite Virtualized Geometry](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf) — Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games), 2021. What GPU-driven becomes at the far end: clusters of 128 triangles in a hierarchy of detail levels, two-pass HZB occlusion, a visibility buffer, and a software rasterizer for tiny triangles because hardware setup handles about 4 triangles per clock.
+- [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf) — Jean Geffroy, Axel Gneiting, Yixin Wang (id Software), 2020. A shipped, modest version: a compute prepass culls triangles (backface, frustum, tiny, occlusion), then merges survivors into one indirect index buffer per pipeline state. About 70% of submitted triangles are removed and dense scenes save up to 5 ms. It works because the game keeps few shader variants and is fully bindless.
+- [Indirect drawing](https://learn.microsoft.com/en-us/windows/win32/direct3d12/indirect-drawing) — Microsoft, 2025. ExecuteIndirect in D3D12: command signatures, what the GPU may change per command (draw arguments, vertex and index buffers, root constants), and the alignment rules that cause silent bugs.
+- [GPU Driven Rendering (legacy chapter)](https://vkguide.dev/docs/gpudriven/gpu_driven_engines/) — Victor Blanco (vkguide.dev), 2020. A step-by-step Vulkan build of indirect draws, atomicAdd in a compute culling shader, and a depth pyramid from the previous frame. The author marks it legacy, but the structure is the one to copy.
+- [Hierarchical-Z map based occlusion culling](https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/) — Daniel Rakos (RasterGrid), 2010. The original recipe: build the depth mip chain with max reduction, pick the mip so the object's screen rectangle covers about 2x2 texels, compare the nearest depth. Took about 0.2 ms to build on a 2010 GPU. A migrated post, so double-check small details.
+- [Introduction to Turing Mesh Shaders](https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/) — Christoph Kubisch (NVIDIA), 2018. Meshlets in hardware: up to 64 vertices and 126 primitives each, and a task shader that culls whole meshlets before the mesh shader runs. Explains why those numbers fit the index packing.
+- [meshoptimizer](https://github.com/zeux/meshoptimizer) — Arseny Kapoulkine, 2026. Open-source builder of meshlets with bounding cones for backface cluster culling, and the recommended sizes. Build clusters offline with it instead of writing your own.
+- [Reducing rendering work on the CPU: GPU Resident Drawer (URP)](https://docs.unity3d.com/Manual/urp/gpu-resident-drawer.html) — Unity, 2026. What Unity 6 does for you: Mesh Renderers go through BatchRendererGroup as instanced batches, with optional GPU occlusion culling. Lists the requirements and the platforms that are left out.
+- [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine) — Epic Games, 2026. What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw.
+
+**Engines**
+
+- Unity: Unity 6 URP: turn on the GPU Resident Drawer in the URP Asset (Forward+ or Deferred+, not OpenGL ES; it hands Mesh Renderers to BatchRendererGroup) and tick GPU Occlusion on the Universal Renderer. Compatibility Mode in the Render Graph settings must be off. Set BatchRendererGroup Variants to Keep All, which lengthens builds. Exclude an object with the Disallow GPU Driven Rendering component. For your own pipeline use a GraphicsBuffer filled with GraphicsBuffer.IndirectDrawIndexedArgs and Graphics.RenderPrimitivesIndexedIndirect; the Frame Debugger shows what was drawn.
+- Unreal: Nanite is the engine's GPU-driven path. Enable Nanite Support on a Static Mesh (recent 5.x also has Nanite skeletal meshes) and the engine builds clusters, culls with a two-pass HZB and picks detail itself. Check the Nanite page for limits before committing: translucent materials, morph targets, limited World Position Offset and some rendering modes were unsupported in the docs read for this lesson. Use the viewport Nanite Visualization modes, and r.Nanite 0 to compare against the classic path. Non-Nanite meshes still use GPU Scene and instancing (ISM/HISM components).
+- Godot: Godot 4's stock renderer has no GPU-driven culling or Nanite equivalent. Culling runs on the CPU (frustum, plus optional baked occluders with OccluderInstance3D) and MultiMeshInstance3D is the instancing tool. A custom pipeline on RenderingDevice can use compute_list_dispatch_indirect and draw_list_draw_indirect, but then you own the whole render path. For big scenes prefer MultiMesh, visibility ranges and mesh LOD.
+
+**Technique family** (Steps from cheapest to most ambitious. Each one keeps the previous ones and moves more of the decisions onto the GPU.)
+
+- **Indirect draw with GPU-written arguments** (2012-2015): Compute fills a buffer of draw arguments and one call (ExecuteIndirect, multi-draw indirect) draws them. Cost: A compute pass, a buffer, and a pipeline state shared by the whole batch.. Good: The CPU no longer touches per-object draws.. Watch out: Needs compute and indirect support, and one shader state per batch.. [Indirect drawing](https://learn.microsoft.com/en-us/windows/win32/direct3d12/indirect-drawing)
+- **Object and cluster culling** (2015): Test instance bounds, then 64-triangle clusters, and write only survivors. Cost: Two small compute passes and cluster data per mesh.. Good: Removes 20 to 40% of triangles in Assassin's Creed Unity.. Watch out: Meshes must be split into clusters offline.. [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf)
+- **Two-phase Hi-Z occlusion** (2015): Draw last frame's visible set, build a depth pyramid, then test the rest against it. Cost: A pyramid build and a second cull pass, about 0.06 ms for the pyramid on Xbox One.. Good: No occluder authoring, and it works on moving geometry.. Watch out: Sudden camera cuts make the first phase poor.. [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf)
+- **Triangle culling and merging** (2016): A compute prepass drops backfacing, off-screen, tiny and hidden triangles and writes one compacted index buffer per pipeline state. Cost: One compute dispatch per geometry set, and bindless resources.. Good: About 70% of submitted triangles removed in DOOM Eternal, up to 5 ms saved.. Watch out: Requires few shader variants.. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
+- **Meshlets with task and mesh shaders** (2018): Cluster culling moves into the pipeline: a task shader culls meshlets, a mesh shader emits their triangles. Cost: Re-authored geometry (64 vertices, 126 primitives) and hardware that supports mesh shaders.. Good: Culling without an extra buffer round trip.. Watch out: Not available on older GPUs and most phones.. [Introduction to Turing Mesh Shaders](https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/)
+- **Virtualized geometry (Nanite)** (2021): A hierarchy of clusters picks detail per cluster by screen size, with a software rasterizer for tiny triangles and a visibility buffer. Cost: A heavy offline build, streaming, and a modern GPU.. Good: Cost follows screen pixels, not scene complexity.. Watch out: Limits on materials and deformation; not a fit for every platform.. [A Deep Dive into Nanite Virtualized Geometry](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf)
+
+**VR:** Cull once for both eyes with a frustum (and Hi-Z) that covers both, then draw each eye from the same visible list. Last frame's depth is less reliable under fast head turns at 90 Hz, so keep the second phase.
+
+
+### WebGPU for games
+
+*Compute, storage buffers and explicit pipelines in the browser, with a fallback for everyone else*
+
+**Also called:** WebGL, WebGL2, browser games, WGSL, web export, WebAssembly, wasm, Dawn, wgpu, Three.js WebGPU, browser compute shaders, HTML5 games
+
+
+**Spec:** Add a WebGPU renderer path with a WebGL2 fallback. At startup feature-detect navigator.gpu, request an adapter and device (ask for timestamp-query only if the adapter lists it), log adapter info, features and key limits, and register device.lost and uncapturederror handlers. Build shader modules, pipelines (createRenderPipelineAsync) and bind groups during loading, not per frame. Move one heavy job, for example 100,000 particles, to a compute pass with workgroup_size(64) and draw from the same storage buffer. Debug overlay: backend in use, GPU pass time averaged over 120 frames, and a ?webgl=1 flag that forces the fallback.
+
+
+**Symptoms:** webgl2 build is cpu-bound by draw calls and state changes; a web game needs compute shaders for particles, culling or simulation; navigator.gpu is undefined on some players' devices; game works in chrome but shows a black canvas in safari or firefox; webgpu works on my machine but fails on a phone or a lan address
+
+**When not to use it:** Do not require WebGPU if your audience includes iPhones that cannot update to iOS 26, Linux desktops, Firefox on Linux or Android, or Android phones with unlisted GPUs. Ship a WebGL2 path, or at least detect it and show a clear message. Do not choose it for a 2D or light 3D game that already holds 60 fps in WebGL2; there is no gain. Do not write raw WebGPU when Three.js, Babylon.js, PlayCanvas or your engine export already target it and fall back for you.
+
+**Check that it worked:** At startup log navigator.gpu, adapter.info, the feature list and the limits you rely on (maxStorageBufferBindingSize, maxComputeInvocationsPerWorkgroup, maxBindGroups), and print which backend is running. Force the fallback with a URL flag and check the same scene loads. Test on Chrome, Safari, Firefox and one real phone, over https. Compare passes before and after a change with timestamp-query (when the adapter has it) and with the CPU frame time in the Performance panel; use the median of at least 100 frames, because Chrome rounds timestamps to 100 microseconds. Fail loudly on device.lost and uncapturederror.
+
+
+**References**
+
+- ★ [WebGPU Fundamentals](https://webgpufundamentals.org/) — Gregg Tavares and contributors, 2022. The best step-by-step tutorial: triangle, uniforms, textures, compute, then techniques. It includes lessons on timing with timestamps, compatibility mode, and optional features and limits. Read the basics and compute lessons first.
+- [WebGPU (W3C Candidate Recommendation Draft)](https://www.w3.org/TR/webgpu/) — W3C GPU for the Web Working Group, 2026. The authority on limits (default maxComputeInvocationsPerWorkgroup 256, workgroup storage 16,384 bytes, 65,535 workgroups per dimension), features such as timestamp-query, and the error model. Use it to look up what you may rely on.
+- [WebGPU Best Practices](https://toji.dev/webgpu-best-practices/) — Brandon Jones (Toji), 2023. Practical advice from a Chrome WebGPU engineer: buffer uploads, bind groups, render bundles, indirect draws, device loss. The indirect draws article has the measured cost of many small argument buffers.
+- [From WebGL to WebGPU](https://developer.chrome.com/docs/web-platform/webgpu/from-webgl-to-webgpu) — François Beaufort (Google Chrome), 2023. A short list of what changes for a WebGL developer: immutable pipelines, command encoders, asynchronous errors, WGSL, clip-space depth 0 to 1, manual mipmaps, and storage buffers of at least 128 MB against 64 KB uniform buffers.
+- [WebGPU Implementation Status](https://github.com/gpuweb/gpuweb/wiki/Implementation-Status) — GPU for the Web Community Group, 2026. The per-browser, per-OS table the working group keeps current: Chrome 113 on desktop, Android 12+ from 121, Linux Intel from 144; Firefox 141 on Windows and macOS from 145/147; Safari 26. Check it before promising a platform.
+- [Can I use: WebGPU](https://caniuse.com/webgpu) — caniuse, 2026. Usage share (about 88% in November 2026, including partial support) and version history. Its Firefox and Android rows disagree with the working group's table, so treat it as a rough guide and test.
+- [Three.js Shading Language (TSL)](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language) — Three.js contributors, 2026. Three.js's JavaScript shader language, compiled to WGSL or GLSL, so one material works on WebGPURenderer and its automatic WebGL2 fallback. Also covers compute nodes.
+- [WebGPU support in Babylon.js](https://doc.babylonjs.com/setup/support/webGPU) — Babylon.js, 2024. WebGPUEngine has shipped since Babylon 5.0 (May 2022), runs side by side with WebGL, and has compute shaders; core shaders were rewritten in WGSL in 2024. The status page lists the remaining gaps.
+- [WebGPU out of experimental in Unity 6.6](https://discussions.unity.com/t/webgpu-out-of-experimental-in-unity-6-6/1734694) — Unity Web Graphics team, 2026. Unity's own statement (August 2026): as of 6000.6 WebGPU is fully supported, still opt-in, falls back to WebGL2 if WebGL2 stays in the Graphics APIs list, and needs a secure context. Names the new device filtering.
+- [Unreal Engine 5.9 Release Notes: Web Platform (Experimental)](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes) — Epic Games, 2026. Epic's wording for its first web target: experimental, WebAssembly plus WebGPU, code-based projects only, no Nanite, virtual shadow maps or hardware ray tracing, and a Chromium 133 / iOS 27 floor.
+
+**Engines**
+
+- Unity: Unity 6.1 added WebGPU as experimental. Unity says it left experimental in 6000.6 (forum post, August 2026), and the 6.2 manual still labels it experimental, so check the manual for your version. It is opt-in: in Player Settings, Other Settings, Graphics APIs, add WebGPU and drag it above WebGL 2, which stays as the fallback. WebGPU needs a secure context; a build from file:// or plain http falls back to WebGL 2 silently. Limits in the manual: no async compute, no synchronous readback (use AsyncGPUReadback), no wave intrinsics or Int64, and RWStructuredBuffer instead of RWBuffer.
+- Unreal: Experimental. Unreal Engine 5.9 adds a Web platform on WebAssembly and WebGPU. Epic's release notes say code-based projects only, a mobile deferred tier for desktop and a mobile forward tier for phones, no Nanite, Virtual Shadow Maps or hardware ray tracing, and minimums of Chromium 133 and iOS 27. Treat it as a prototype target. Before 5.9 Epic had no web export (per Epic forum posts, HTML5 support moved out of the engine in 4.24); Pixel Streaming is the established way to put UE in a browser. Re-check the 5.9 notes: third-party coverage disagrees on whether Blueprint-only projects work.
+- Godot: Not supported. Godot 4 web export is WebGL 2 through the Compatibility renderer only. The export docs (Godot 4.8) say Godot does not support WebGPU, which Forward+ and Mobile would need on the web, and the proposal godot-proposals #6646 is still open. Community forks exist but are not official. So RenderingDevice compute does not exist in web builds; use the Compatibility renderer and keep effects within WebGL 2.
+
+**VR:** I could not verify the late-2026 state of WebXR together with WebGPU, so check the Immersive Web and Chrome Platform Status pages before planning a VR game on WebGPU. WebGL2 with WebXR is the proven path. Compute can still help a 90 Hz budget (about 11 ms a frame) on the desktop.
+
+
 ## Multiplayer
 
 
@@ -3262,10 +6653,18 @@ Built 2026-12-16.
 
 *Show the past smoothly, guess the present carefully*
 
+**Also called:** snapshot interpolation, entity interpolation, dead reckoning, extrapolation, jitter buffer, interpolation delay, rollback netcode, GGPO, netcode rollback, NetworkTransform, smoothing remote players, choppy remote players
+
+
 **Spec:** Buffer snapshots by server timestamp. Subtract transit and a jitter allowance from estimated server time once. Blend the two positions around that target and use spherical interpolation for rotations. If the newer sample is missing, hold or extrapolate briefly. This demo caps prediction at 250 ms.
 
 
 **Symptoms:** other players jitter or teleport; remote players move smoothly but are hard to hit; characters slide past corners and snap back; movement is choppy at 20 Hz send rate
+
+**When not to use it:** Do not interpolate the local player: it makes your own character lag behind input, so use prediction there. Snapshot interpolation does not fit deterministic lockstep or rollback games, where every peer simulates the same state. If updates arrive every frame on a LAN or in a small co-op game, the engine's own smoothing (NetworkTransform interpolation, character movement smoothing) is enough; do not write a buffer unless remote objects visibly stutter. Remote objects that snap at 10-30 Hz updates are the signal to interpolate. Shots that feel late are a lag-compensation problem, not an interpolation one.
+
+**Check that it worked:** Run with simulated 150 ms latency, 30 ms jitter and 2% loss at a 20 Hz send rate. Record a remote entity's position every rendered frame for 10 s and assert the largest frame-to-frame step is under 2x the median step (no snapping). Count frames with an empty buffer (extrapolating) and assert they are under 1%, and that extrapolation never exceeds the cap (250 ms). Assert the render delay equals your configured value within one frame. Teleport an entity and assert nothing is blended across the jump.
+
 
 **References**
 
@@ -3297,10 +6696,18 @@ Built 2026-12-16.
 
 *Move now, let the server correct you later*
 
+**Also called:** prediction and reconciliation, server reconciliation, input prediction, rubber banding, CharacterMovementComponent prediction, Mover plugin, Network Prediction, netfox, resimulation, predicted ghosts, server correction, lag hiding
+
+
 **Spec:** Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (about 200 ms).
 
 
 **Symptoms:** your own character responds a ping-length after you press a key; you snap back or rubber-band when the server corrects you; you shot right at someone but the hit did not count; movement feels fine on LAN but terrible at 100 ms; client and server disagree on doors, lifts or physics objects
+
+**When not to use it:** Don't add prediction and reconciliation to turn-based, lockstep or local-only games, or when latency is so low (about 50 ms or less) that waiting for the server feels fine. If the engine already predicts (Unreal's CharacterMovementComponent, Netcode for Entities predicted ghosts), use it and write your own only for custom movement. Predict only the local player; other players are interpolated. If your movement runs through a physics engine that is not deterministic on a fixed step, prediction will correct constantly.
+
+**Check that it worked:** Run client and server with simulated latency of 50, 100 and 200 ms and about 2% packet loss, using the transport's network simulator or Unreal's `Net PktLag` and `Net PktLoss` console commands. Log the difference between predicted and server position at every acknowledgement: with identical code it should be near zero on open ground, and corrections per minute should be rare. Assert the same input sequence gives identical state on client and server. Check the smoothing: no single-frame position jump over about 5 cm at 60 fps, and press-to-motion delay of one frame at every ping.
+
 
 **References**
 
@@ -3319,7 +6726,7 @@ Built 2026-12-16.
 **Engines**
 
 - Unity: Netcode for Entities: predicted ghosts (GhostAuthoringComponent > Predicted), PredictedSimulationSystemGroup, IInputComponentData with automatic rollback/resimulation; Netcode for GameObjects has no built-in prediction.
-- Unreal: CharacterMovementComponent client prediction via FSavedMove_Character and ServerMove/ClientAdjustPosition; Network Prediction plugin or Mover (UE 5.4+) for custom pawns.
+- Unreal: CharacterMovementComponent client prediction via FSavedMove_Character and ServerMove/ClientAdjustPosition; Network Prediction plugin or the Mover plugin (UE 5.4+, still marked experimental) for custom pawns.
 - Godot: No built-in prediction: buffer numbered inputs, replay on server snapshot from MultiplayerSynchronizer/RPCs, or use a community addon such as netfox.
 
 **VR:** The local head and hands are never predicted or corrected by the server; they always follow tracking. Predict only locomotion and held objects, and correct with gentle blending, because a server snap that moves the camera can cause motion sickness.
@@ -3329,10 +6736,18 @@ Built 2026-12-16.
 
 *What should a late joiner see?*
 
+**Also called:** RPC, remote procedure call, NetworkVariable, RepNotify, replicated variables, late joiner, Netcode for GameObjects, MultiplayerSynchronizer, MultiplayerSpawner, replication, server RPC, state synchronization
+
+
 **Spec:** Send an open request with a gate ID. Validate the sender and range on the server, set the open flag once and initialize each observer from that flag. Test joining before and after the change.
 
 
 **Symptoms:** gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch
+
+**When not to use it:** Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.
+
+**Check that it worked:** Join-late test: on the host open the gate, then connect a second client and assert it reads gate.open == true on the first frame after spawn (log the value). Send a request from a wrong sender or from out of range and assert the server ignores it and the flag is unchanged. Deliver the same request twice and assert the final state equals one delivery. Repeat with network emulation of 150 ms latency and 2% loss and assert all peers converge within about one second of the last change.
+
 
 **References**
 
@@ -3353,10 +6768,18 @@ Built 2026-12-16.
 
 *Check the shot against what the shooter actually saw*
 
+**Also called:** server rewind, hit registration, hitreg, favor the shooter, backwards reconciliation, shot behind cover, peeker's advantage, hitbox history, unlagged, Source engine lag compensation, rewind hitboxes, ping advantage
+
+
 **Spec:** Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND (e.g. 200 ms). Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.
 
 
 **Symptoms:** players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt; high-ping players dominate or are useless, depending on the build; hitboxes in a debug view trail behind the character models
+
+**When not to use it:** Don't add server rewind for slow projectiles simulated on the server, long-windup melee, single-player or lockstep games, or when latency is so low (LAN, under 30 to 50 ms) that nobody complains about hit registration. If your netcode stack already provides it (Photon Fusion, Netcode for Entities), use that instead of writing your own history. Never trust a hit reported by the client. Cap the rewind, and reduce or drop compensation for very high pings.
+
+**Check that it worked:** Test with a moving target: a bot strafes at constant speed on the server, and a client with simulated 100 ms and 200 ms ping shoots at what it sees; aimed shots at the visible centre should register at about 95% or better. Log the rewind amount for every shot and assert it never exceeds MAX_REWIND (for example 200 ms). Draw rewound and current hitboxes in a debug overlay and compare with the client's rendered pose at the stamped time. Confirm a 500 ms client is clamped, and that positions are restored after every shot (compare before and after).
+
 
 **References**
 
@@ -3379,10 +6802,18 @@ Built 2026-12-16.
 
 *Send only the buttons, and every machine computes the same game*
 
+**Also called:** lockstep, input replay, replays, RTS netcode, deterministic simulation, desync, out of sync, determinism, input delay netcode, Age of Empires networking, Photon Quantum, peer-to-peer lockstep
+
+
 **Spec:** Make the simulation deterministic and network it by inputs: fixed tick (e.g. 30 Hz) separate from rendering, one seeded PRNG owned by the simulation, no wall-clock or frame-time reads, stable iteration order (sorted ids, no hash-map order), and integer or fixed-point maths for anything that affects state. Each tick, gather local input, send it scheduled for tick + D (input delay 2-6 ticks, adapted to measured RTT), and step only when all players' inputs for that tick are present. Every N ticks hash the full game state and exchange hashes; on mismatch, stop and dump both states. Record the input log as the replay format.
 
 
 **Symptoms:** players see different outcomes of the same battle; a replay plays back correctly at first, then units walk into walls; the whole game stutters when one player's connection hiccups; desyncs only between PC builds from different compilers or CPUs; input feels delayed by a fixed amount even on a LAN
+
+**When not to use it:** Don't use lockstep for games with many players, join-in-progress, hidden information that clients must not see, or physics and animation you can't make deterministic (built-in PhysX, Chaos, Unity's Animator). With few players and moderate state, server-authoritative sync plus client prediction is much easier. Don't use floats in the simulation and hope for the best: use fixed-point or restrict to one build and one CPU type. Adding determinism to an existing game with a built-in physics engine is a rewrite, not a patch.
+
+**Check that it worked:** Run two instances with the same seed and inputs, checksum the full game state every tick (or every 10 ticks), and stop on the first mismatching tick with a state dump. Run it for 100,000 ticks, then across debug and release builds, different machines and different CPUs. Replay a recorded input log in a fresh process and compare the final hash with the live run. Fuzz it: random inputs with random frame stalls on one client must still give matching hashes. Search the simulation code for banned APIs: delta time, system time, unseeded random, hash-map iteration, float maths.
+
 
 **References**
 
@@ -3407,10 +6838,18 @@ Built 2026-12-16.
 
 *Which entities need an update?*
 
+**Also called:** relevancy, area of interest, AOI, network culling, NetCullDistanceSquared, Replication Graph, Iris, NetworkShow, NetworkHide, visibility filter, bandwidth reduction, network LOD
+
+
 **Spec:** Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.
 
 
 **Symptoms:** bandwidth spikes in crowds; players pop in near a boundary; replication graph sends too much
+
+**When not to use it:** Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.
+
+**Check that it worked:** Log outbound bytes per client per second with N entities spread over the world (try 1,000), once with broadcasting and once filtered. In the crowded area assert each client stays under your budget, and the sent entity count equals the number inside the radius plus your gameplay rules. Walk an observer back and forth over the edge for 30 s and assert no more than about two spawn or despawn events per crossing (wider exit radius works). Assert a newly revealed entity arrives with its full baseline on the same tick. Repeat with 150 ms latency and 2% loss.
+
 
 **References**
 
@@ -3421,7 +6860,7 @@ Built 2026-12-16.
 **Engines**
 
 - Unity: In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.
-- Unreal: Start with actor relevancy and NetCullDistanceSquared. Profile Replication Graph for large actor counts.
+- Unreal: Start with actor relevancy and NetCullDistanceSquared. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).
 - Godot: Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells.
 
 **VR:** Group the head and hands of a remote avatar so they appear together. Keep tracking local.
@@ -3431,10 +6870,18 @@ Built 2026-12-16.
 
 *Cross a zone without losing authority*
 
+**Also called:** seamless zone transfer, zone handoff, server meshing, sharding, cross-server travel, seamless travel, MMO zone borders, cell borders, authority handoff, world server handover, SpatialOS, zone load balancing
+
+
 **Spec:** Stage a snapshot at B while A owns the player. Freeze at an agreed tick, apply the final delta and atomically change the owner and epoch. Reject stale writes and resume from the next input.
 
 
 **Symptoms:** freeze at zone border; server handoff duplicates inventory; seamless travel stalls
+
+**When not to use it:** Do not build a multi-server handoff protocol for a game that runs in one server process, uses lobbies and matches, or changes areas behind a loading screen; a scene change that saves state through a session service is enough. Signals that you need it: one continuous world split across several server processes, and players crossing the border during play. Start with the loading screen version and add early preparation only when the measured pause at the border is unacceptable.
+
+**Check that it worked:** Simulate a crossing at 150 ms latency and 2% loss and measure the pause, from the last tick simulated on A to the first accepted input on B. Report it for a cold transfer and for one prepared early, and assert the prepared one stays under your limit (for example 500 ms). Send a stale write with the old epoch to A after the transfer and assert it is rejected and state is unchanged. Kill B mid-transfer and assert the player resumes with exactly one owner. Run 1,000 random transfers with random drops and assert no duplicated or lost entities and rewards.
+
 
 **References**
 
@@ -3455,10 +6902,18 @@ Built 2026-12-16.
 
 *Recover a session after the host leaves*
 
+**Also called:** host leaves, host disconnect, migrate host, peer-to-peer session recovery, HostMigrationToken, Photon Fusion, session recovery, player-hosted games, listen server host quits, host quit, new host
+
+
 **Spec:** Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.
 
 
 **Symptoms:** host quits and match ends; progress rolls back after disconnect; two hosts after reconnect
+
+**When not to use it:** Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.
+
+**Check that it worked:** In a three-peer test, kill the host process abruptly (no clean disconnect) between checkpoints. Assert exactly one successor is elected within a limit (for example 5 s), no two peers believe they are host, and a hash of world state at the same tick is equal on all peers after replay. Assert each external purchase or reward is issued once, not again on replay. Run it 100 times with random kill ticks, under 150 ms latency and 2% loss.
+
 
 **References**
 
@@ -3482,10 +6937,18 @@ Built 2026-12-16.
 
 *Move the player without moving their stomach*
 
+**Also called:** motion sickness, VR sickness, simulator sickness, cybersickness, snap turning, teleport locomotion, teleportation, tunneling vignette, comfort vignette, locomotion, smooth locomotion, vection
+
+
 **Spec:** Ship comfort options on by default and let players turn them off: snap turn (30° or 45° steps, no animation) with smooth turn as an option, a movement vignette that fades in with speed, teleport as a locomotion choice with a fade under 0.2 s, constant-speed movement with instant starts and stops, no camera bob, and never rotate, shake or move the camera without player input.
 
 
 **Symptoms:** players feel sick after a few minutes of moving; turning with the stick makes people nauseous; playtesters close their eyes during cutscenes
+
+**When not to use it:** Do not add vignette and snap-turn machinery to a game with no artificial locomotion and no camera movement, such as a seated game with fixed viewpoint or room-scale-only walking; there is nothing to soften. If you have smooth movement, smooth turning, vehicles or camera animation, add options and leave them on by default. Never ease the snap turn, never keep the vignette always on, and never move the camera without input (no head bob, no moving cutscenes). Do not make teleport the only choice if the game needs continuous movement.
+
+**Check that it worked:** Unit test: one snap turn changes yaw by exactly the step (30 or 45 degrees) in a single frame, and the head's world position moves less than 1 cm (the rig rotates around the head). Assert vignette strength is 0 at rest, rises with speed with no frame-to-frame jump above a small limit, and returns to 0 within about 0.5 s after stopping. Assert the teleport fade is 0.2 s or less, movement speed is constant, and the rig only rotates or moves on player input. Playtest 15 minutes with people prone to motion sickness and record a 0-10 discomfort score every 5 minutes.
+
 
 **References**
 
@@ -3509,10 +6972,18 @@ Built 2026-12-16.
 
 *How big the world looks to two eyes*
 
+**Also called:** IPD, interpupillary distance, VR scale, giant feeling, miniature world effect, World to Meters, VR world scale, stereo separation, tracking origin, floor level origin, XR Origin, world_scale
+
+
 **Spec:** Author the world at 1 unit = 1 meter, never scale the XR rig or camera to make the player bigger or smaller (scale the world deliberately instead, and only as a design choice), use the runtime's eye poses for the IPD, use the floor-level tracking origin so the player's real height is used, and check doors (2 m), tables (0.75 m) and steps in the headset with a known reference object.
 
 
 **Symptoms:** the world looks like a dollhouse; player feels like a giant or a child; objects look the wrong distance away; seated and tall players see the floor at the wrong height
+
+**When not to use it:** Never scale the XR rig or camera to make the player taller or shorter, hard-code an IPD of 64 mm, or add a fixed eye height on top of a floor-level origin. For a giant or a mouse, change the world scale deliberately and keep it constant. If testers say the world looks like a dollhouse or that they feel tiny, the cause is camera separation or art scale, so fix those instead of compensating with the rig.
+
+**Check that it worked:** Print at startup: rig scale (assert 1, 1, 1), world scale (Unreal World to Meters 100), tracking origin (floor), and the IPD read from the runtime in mm (assert it is between 50 and 75 and not a constant). Assert camera height equals the tracked head height within 2 cm for a standing and a seated session. Measure imported asset bounds: a door should be about 2 m and a table about 0.75 m within 5%. In the headset, stand next to a known 1.8 m reference object.
+
 
 **References**
 
@@ -3535,10 +7006,18 @@ Built 2026-12-16.
 
 *Hands that stop at the wall*
 
+**Also called:** physical hands, hand physics, hands clip through walls, hand collision, ConfigurableJoint hands, Boneworks, physics-based hand interaction, VR grabbing, grab interaction, Physics Handle, hand presence
+
+
 **Spec:** Drive each hand as a rigid body toward the controller pose with velocity tracking in FixedUpdate (linear velocity = delta / dt, capped; angular velocity from the rotation delta), enable continuous collision detection, keep the rendered hand on the physics body, show a ghost at the tracked pose when the gap exceeds ~3 cm, and teleport the body to the controller if the gap exceeds ~30 cm or it gets stuck.
 
 
 **Symptoms:** hands go through walls and tables; held weapons pass through shields and enemies; pushing a door with the hand does nothing; hand jitters or explodes when pressed into geometry
+
+**When not to use it:** Do not use physics hands for UI pointers or games where hands only grab and release; kinematic hands are enough and cannot launch props. Do not drive the hand with transform.position, and do not fix jitter or tunnelling by raising the force: use velocity tracking in the fixed step with a cap and continuous collision detection. Budget for it on mobile VR with many rigid bodies. If nothing in the world can be pushed or blocked, skip it.
+
+**Check that it worked:** Push the hand into a wall and assert penetration stays under 1 cm and the ghost hand shows when the gap exceeds 3 cm. Swing toward a thin wall at 10 m/s, 1,000 times, and assert zero tunnelling. Hit a 1 kg prop and assert the speed it gets is under your cap. Move the controller 40 cm away and assert the hand snaps back within one frame. Log the hand-to-controller gap each physics step; the median in free motion should be under 1 cm. Check the held object does not collide with the holding hand.
+
 
 **References**
 
@@ -3559,10 +7038,18 @@ Built 2026-12-16.
 
 *Vibration that says something*
 
+**Also called:** vibration, rumble, force feedback, controller vibration, haptic feedback, Meta Haptics SDK, DualSense haptics, adaptive triggers, SendHapticImpulse, PlayHapticEffect, trigger_haptic_pulse, tactile feedback
+
+
 **Spec:** Route all haptics through one service: UI clicks are a single 15 ms pulse at 0.3 amplitude, impacts scale amplitude with impact speed (clamped 0.1–1.0) and last 20–60 ms, continuous contacts update amplitude every frame from force or velocity, only one effect per hand plays at a time with priority by strength, and every effect has an intensity setting (including off) in the options.
 
 
 **Symptoms:** haptics feel like a cheap buzz; players cannot tell a light tap from a heavy hit; controller vibrates constantly and players turn it off
+
+**When not to use it:** Do not play haptics for ambient events the player did not cause, do not vibrate both hands for a one-handed action, and do not stack effects on one motor. Skip a custom waveform pipeline in a small project: a pulse with amplitude and a 20 to 60 ms length covers most needs. Hand tracking and some headsets have no motors, so check support and skip quietly. Always give an intensity setting, including off.
+
+**Check that it worked:** Unit test the haptic service with a fake device: a UI click sends one 15 ms pulse at 0.3 amplitude; impacts at speeds from 0.1 to 10 m/s give amplitude that rises with speed and stays within 0.1 to 1.0; only one effect per hand plays and the stronger wins; a one-handed action sends nothing to the other hand; intensity set to 0 sends zero calls. Log amplitude and duration over 5 minutes of play and assert no maximum-amplitude buzz lasts longer than about 100 ms. Then check feel on the device, since the editor does not vibrate.
+
 
 **References**
 
@@ -3586,10 +7073,18 @@ Built 2026-12-16.
 
 *Both eyes in one draw*
 
+**Also called:** single pass instanced, multiview, instanced stereo, OVR_multiview, mobile multiview, stereo instancing, multi-pass stereo, stereo rendering mode, double draw calls VR, SPI, UNITY_VERTEX_OUTPUT_STEREO, render both eyes
+
+
 **Spec:** Use single-pass instanced (multiview) stereo, make every custom shader stereo-aware (use the engine's stereo macros for eye index and matrices), render post-processing into texture arrays per eye, and check every custom effect in both eyes in the headset or with the stereo preview.
 
 
 **Symptoms:** CPU render thread doubles in VR; a custom shader only shows in one eye; post effect is offset or missing in the right eye; draw calls twice as high as the flat build
+
+**When not to use it:** Do not leave multi-pass on as the answer to one-eye shader bugs: switch to it only to confirm the bug is a missing stereo macro, then fix the shader. Do not enable single-pass on hardware or APIs that do not support it. It only cuts CPU and draw cost, so check the CPU render time before switching modes to chase a GPU problem. Do not judge draw calls in the flat editor view; measure in the headset.
+
+**Check that it worked:** Print the active stereo rendering mode at startup (assert Single Pass Instanced or Multiview) and log draw calls and CPU render-thread ms per frame in the headset, then compare with multi-pass on the same scene; expect roughly half the draw calls. Capture both eyes for every custom shader and post effect and assert each eye shows the effect. Put a marker that only the right eye should show in a screen-space effect and check it appears in the right eye and not the left.
+
 
 **References**
 
@@ -3611,10 +7106,18 @@ Built 2026-12-16.
 
 *Full detail only where you look*
 
+**Also called:** FFR, fixed foveated rendering, eye-tracked foveation, ETFR, dynamic foveation, VRS, variable rate shading, foveation, fragment density map, gaze-tracked rendering, Tier 2 VRS
+
+
 **Spec:** Enable foveated rendering through the platform's API (variable rate shading, fragment density maps or the vendor's foveation levels), start at the medium level, use eye-tracked foveation where the headset has it, keep text and HUD out of the low-rate rings, and verify by capturing the shading-rate image and by glancing at the edges in the headset for shimmer.
 
 
 **Symptoms:** GPU-bound in VR even though the scene is simple; blocky or shimmering pixels at the edge of the headset view; standalone headset too hot or dropping frames on fill-rate heavy scenes
+
+**When not to use it:** Do not expect a gain when the frame is CPU-bound or vertex-bound: foveation only reduces pixel shading. Quick test: lower the render resolution; if GPU time does not fall clearly, foveation will not help either. Do not set it to the highest level without checking the edges inside the headset, and keep text and HUD out of the low-rate rings. Full-resolution post-processing can erase the saving. Use eye-tracked foveation only where the headset has eye tracking and the player allows it; otherwise use fixed.
+
+**Check that it worked:** On a fixed path in the headset, log GPU ms with foveation off, low, medium and high, and CPU ms too. Assert GPU time falls at each step and CPU time is unchanged, and pick the lowest level that meets the budget. Capture the shading-rate image to see the rings. Take a headset video while glancing sideways and check for shimmer or blockiness, and read text placed in the periphery.
+
 
 **References**
 
@@ -3639,10 +7142,18 @@ Built 2026-12-16.
 
 *An old frame, turned to where your head is now*
 
+**Also called:** timewarp, asynchronous timewarp, ATW, asynchronous spacewarp, ASW, Application SpaceWarp, AppSW, motion smoothing, SteamVR motion smoothing, judder, missed frames VR, late latching
+
+
 **Spec:** Treat reprojection as a safety net, not a frame rate: budget every frame to finish under the display refresh (11.1 ms at 90 Hz, 8.3 ms at 120 Hz) with ~1 ms spare, submit the predicted head pose and depth (and motion vectors where the platform supports it) with every frame, and track missed and reprojected frames in your performance capture. If the game cannot hold the rate, drop to a half-rate mode the platform reprojects deliberately (e.g. 60→120 Hz) rather than missing frames at random.
 
 
 **Symptoms:** the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine; black or smeared edges at the side of the view during fast turns; wobbly, warping edges around hands and moving objects
+
+**When not to use it:** Do not use reprojection, SpaceWarp or motion smoothing as the fix for a scene that is too slow; it is a safety net, and the half-rate modes add warping artifacts. Turn a half-rate mode on only after optimizing and still missing full rate. Do not write your own timewarp on top of OpenXR; the compositor does it. Reprojection hides missed frames, so the frame counter can look fine while the player sees judder: check the runtime's missed-frame counters, not an fps readout. Submit real depth with correct near and far planes, or the warp artifacts get worse.
+
+**Check that it worked:** On the headset, record CPU and GPU ms per frame for 60 s over a representative path. Assert p99 stays below the refresh budget minus about 1 ms (about 10 ms at 90 Hz, 7.3 ms at 120 Hz). Read the runtime's missed or reprojected frame counter (OVR Metrics Tool, SteamVR frame timing, PSVR2 performance HUD) and assert it is zero in steady play and stays at a handful per minute at worst. Confirm in the runtime log that depth submission is on. If you use a half-rate mode, record video of a fast-moving object and look for warping.
+
 
 **References**
 
@@ -3654,7 +7165,7 @@ Built 2026-12-16.
 **Engines**
 
 - Unity: XR Plug-in Management + OpenXR/Oculus/PS5 XR provider handles pose prediction and submission. Enable depth submission; on Quest use Application SpaceWarp (URP, motion-vector pass) for deliberate half rate. Profile with the OVR Metrics Tool or the PSVR2 performance HUD, not the editor fps.
-- Unreal: OpenXR plugin submits depth (vr.EnableDepthLayer / XR depth submission) and predicts poses. Quest: enable Application SpaceWarp in the MetaXR plugin. Use `stat unit` / `stat gpu` and the headset's frame-timing tools for missed frames.
+- Unreal: OpenXR plugin submits depth (xr.OpenXRAllowDepthLayer / XR depth submission) and predicts poses. Quest: enable Application SpaceWarp in the MetaXR plugin. Use `stat unit` / `stat gpu` and the headset's frame-timing tools for missed frames.
 - Godot: OpenXR handles prediction and submission; enable 'Submit Depth Buffer' in the OpenXR settings. Use the runtime's tools (OVR Metrics, SteamVR frame timing) to see reprojected frames.
 
 **VR:** Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→120 Hz reprojection is a supported mode; native 90/120 must hold the rate. SteamVR: Motion Smoothing kicks in automatically when frames are missed; the Frame Timing graph shows reprojected frames.

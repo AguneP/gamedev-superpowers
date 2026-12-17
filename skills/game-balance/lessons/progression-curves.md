@@ -1,10 +1,16 @@
 # Progression curves
 
+Also called: XP curve, leveling curve, experience curve, level-up curve, XP table, exponential XP, power curve, level scaling, grind length, time to level, CurveTable, AnimationCurve progression.
+
 A progression curve sets how much experience (or currency, or materials) each level costs and how much power each level gives. Linear costs make every level feel the same length if income stays flat. Polynomial costs (XP = a * level^2) grow steadily and pair well with income that also grows. Exponential costs (XP = a * b^level) grow so fast that the last levels take far longer than everything before, which is useful as a soft cap but brutal if income does not keep pace. What players feel is time per level: cost divided by income at that level. Designers usually choose the time-per-level they want first, then derive costs from expected income. Schreiber's work frames progression as the gap between the game's challenge and the player's skill plus power.
 
 ## When to use it
 
 Any game with levels, tiers, ranks or upgrade costs: RPGs, roguelites with meta-progression, battle passes, skill trees, crafting tiers. Also for difficulty ramps that must keep pace with player power.
+
+## When not to use it
+
+Don't pick a formula (especially an exponential) before you have decided how many minutes each level should take. Don't add a level system at all to a short or skill-based game; a 2-hour game rarely needs 50 levels, and unlocking abilities may work better. In roguelikes where power comes from gear or choices made inside a run, tune the run, not the level costs. Don't tune from a spreadsheet alone once playtest logs exist.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Choose a target minutes-per-level curve first (e.g. 5 min at level 2 rising to 6
 ## Mistakes to avoid
 
 Picking a formula because it looks nice instead of starting from time per level. Exponential costs with linear income, making the last few levels take longer than the rest of the game. Rewards that shrink relative to cost, so late levels feel empty. Power growth that outpaces enemy scaling, trivializing content (or the reverse, making leveling pointless). Not accounting for catch-up content and boosts, which flatten the curve for some players. Tuning only from spreadsheets without telemetry on real play speed.
+
+## Check that it worked
+
+Print time per level (cost divided by income at that level) and cumulative hours for every level, and compare with the target curve; flag any level more than about 20% off. Compare the last level's time with the median of the previous five: a ratio above 3 is a cliff. Plot cost, time per level and power per level on one chart. Check against a bot run or playtest log that real minutes per level match the model within about 25%.
 
 ## In VR
 

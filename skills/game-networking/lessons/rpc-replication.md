@@ -1,10 +1,16 @@
 # RPCs & replicated state
 
+Also called: RPC, remote procedure call, NetworkVariable, RepNotify, replicated variables, late joiner, Netcode for GameObjects, MultiplayerSynchronizer, MultiplayerSpawner, replication, server RPC, state synchronization.
+
 A remote procedure call (RPC) asks another machine to run code. Replicated state describes what is true now. Move the join time past the gate opening. Even reliable delivery to everyone connected at that instant leaves the newcomer with a closed gate.
 
 ## When to use it
 
 Use requests for intent, state for persistent consequences and transient events for sounds. A new observer needs the current gate pose, even if it missed every animation.
+
+## When not to use it
+
+Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Send an open request with a gate ID. Validate the sender and range on the server
 ## Mistakes to avoid
 
 A toggle can undo itself on retry. Set an explicit value. Avoid depending on a property arriving before an RPC in the same tick.
+
+## Check that it worked
+
+Join-late test: on the host open the gate, then connect a second client and assert it reads gate.open == true on the first frame after spawn (log the value). Send a request from a wrong sender or from out of range and assert the server ignores it and the flag is unchanged. Deliver the same request twice and assert the final state equals one delivery. Repeat with network emulation of 150 ms latency and 2% loss and assert all peers converge within about one second of the last change.
 
 ## In VR
 

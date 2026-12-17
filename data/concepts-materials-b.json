@@ -1,0 +1,242 @@
+[
+ {
+  "slug": "height-blending",
+  "name": "Height-based material blending",
+  "tagline": "let the stones poke through the sand instead of cross-fading",
+  "text": "A normal terrain blend multiplies each layer by a painted weight and adds the results. Where the weights are half and half you get half sand and half stone on every pixel, so the border looks like a smeared photo. Real sand does not dust a stone evenly: it settles in the cracks and leaves the tops clean. Height-based blending fakes that with the height map each material already has. Instead of using the painted weight alone, add the layer's height to it at that pixel and let the layer that sits higher win, with a small window so the edge does not turn into noise. Andrey Mishkinis's version: take the highest (height + weight), subtract a window of about 0.2, give every layer max(height + weight - that value, 0) as its new weight, and divide by the sum. The painted weights still decide where each material lives; the heights decide the shape of the border. The weights usually come from a splat map, as Charles Bloom described in 2000: one RGBA texture holds four layers. The height rides in the alpha channel of the albedo, so it costs no extra texture read. Unity's own terrain sample measured plain blending and height blending and could not tell the cost apart, while the look is far better.",
+  "prompt": "Add height blending to the terrain or layered-material shader. Per layer you have albedo, normal, roughness and a height in the albedo alpha (0 to 1, centered near 0.5). Weights come from a splat map (RGBA = 4 layers) and sum to 1. Per pixel: s_i = height_i * heightStrength + weight_i; m = max(s_i) - window; w_i = max(s_i - m, 0); w_i /= (sum(w_i) + 1e-4). Start with heightStrength 0.5 and window 0.2, and expose both. Blend albedo, normal and roughness with the same w_i, then renormalize the normal. Add two debug views: the winning layer as a flat color, and w_i as RGB.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it wherever two materials meet and one should sit on or between the other: sand and cobbles, soil and gravel, moss on rock, snow in gaps, grass over dirt, and painted vertex-color blends on kit meshes. It needs a usable height map per material, which most PBR scans and Substance materials already have. Do not use it for flat painted or stylized layers with no relief, for far terrain where the border is a few pixels wide (a plain lerp or the cheap base map is enough), or when a material has no real height data. A grayscale copy of the albedo as height gives noisy, ugly borders. In those cases keep a normal lerp and break the border up with noise instead."
+   ],
+   [
+    "Implementation example",
+    "```\n// 4 layers: t.rgb = albedo, t.a = height 0..1; w = splat weights (sum 1)\nvec3 heightBlend4(vec4 t0, vec4 t1, vec4 t2, vec4 t3, vec4 w,\n                  float heightStrength, float window) {\n  vec4 s = vec4(t0.a, t1.a, t2.a, t3.a) * heightStrength + w;  // height + painted weight\n  float m = max(max(s.x, s.y), max(s.z, s.w)) - window;        // top of the visible slab\n  vec4 b = max(s - m, 0.0);                                    // layers below the window drop out\n  b /= (b.x + b.y + b.z + b.w + 1e-4);                         // renormalize\n  return t0.rgb * b.x + t1.rgb * b.y + t2.rgb * b.z + t3.rgb * b.w;\n}\n// Reuse b for normal, roughness and AO. Mishkinis's original is heightStrength = 1, window = 0.2.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting a zero-weight layer win: with heightStrength 1 a layer painted at 0 can still beat a layer painted at 1 when its height is high, so pure areas show ghost patches; scale the height down (0.3 to 0.6) so a full painted weight always wins. Packing the height into the alpha of a texture format that has no alpha (BC1 or DXT1), which silently drops it; use BC7, BC3 or ASTC. Giving every material a different average height so one layer always wins; remap each height map so it spans 0 to 1 around a mid gray. Forgetting to renormalize, which leaves dark seams. Blending the heights before mipmapping and then raising the contrast to fix the distance, which shimmers; mip-averaged heights flatten and the blend falls back to a lerp, which is fine. Using more layers than the area needs: every layer is more samples."
+   ]
+  ],
+  "related": [
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "anti-tiling",
+    "Hiding texture tiling"
+   ],
+   [
+    "triplanar-mapping",
+    "Triplanar mapping"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "weathering-masks",
+    "Weathering: wear, dirt, wetness and snow"
+   ]
+  ],
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "num": "170"
+ },
+ {
+  "slug": "anti-tiling",
+  "name": "Hiding texture tiling",
+  "tagline": "make a small repeating texture look like it never repeats",
+  "text": "A tiling texture is cheap because it is small, and that is also why you can see it: the same patch of gravel every four meters becomes a grid of bright and dark blobs from a distance, and the eye finds a grid at once. Start with the cheap fixes. Add a low-contrast macro texture or noise at ten to fifty times the size so brightness drifts across tiles, and add a detail texture for close range. If repetition still shows, change how the texture is sampled. Texture bombing (Glanville, GPU Gems 2004) drops randomly placed copies into grid cells. Inigo Quilez gives three recipes: a random offset and mirror per tile blended at the borders (4 fetches), nine voronoi-weighted copies (9), or two offset copies mixed by low-frequency noise (2). A plain cross-fade of random patches washes out contrast, because averaging two unrelated samples shrinks variance; Heitz and Neyret (2018) fixed this with a histogram-preserving blend. Mikkelsen's hex tiling (2022) blends three hex tiles, samples the original texture and keeps contrast with a variance-preserving weight. Costs add up: Unity measured its hex terrain shader at about four times the cost of its basic one.",
+  "prompt": "Write sampleNoTile(tex, uv) and use it in the ground and wall shaders behind a quality switch. Mode 0 is a plain sample. Mode 1 samples twice with offsets chosen by a low-frequency noise (Quilez technique 3, 2 fetches). Mode 2 is hex tiling, 3 fetches: per hex cell, hash to a random offset (and a rotation of up to 180 degrees); weights from the hex barycentric coordinates raised to a contrast power (start 0.6), then a variance-preserving blend toward the texture's mean color. Always sample with textureGrad using derivatives of the original uv so mipmaps stay continuous. Rotate normal-map vectors back by the same angle. Debug views: tint each hex cell, and a flat checker test texture.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it on big surfaces seen from far away or at a grazing angle: terrain, roads, floors, big walls, rock faces. Pick the cheapest fix that works, in this order: a larger texture or a lower tile rate, a macro variation overlay plus a detail texture, layers painted at different tile rates with props and decals on top, a 2-sample offset or rotation blend, then hex or histogram-preserving sampling. Do not use hex or stochastic sampling on structured textures such as bricks, planks, floor tiles, wood grain or text: it breaks straight lines into broken crazy paving. Use unique textures, trim sheets or decals there. On mobile, skip the multi-sample techniques and rely on macro variation and decals."
+   ],
+   [
+    "Implementation example",
+    "```\n// Cheap, 2 fetches (after Inigo Quilez, \"technique 3\"). Derivatives come from the ORIGINAL uv.\nvec4 sampleNoTile(sampler2D tex, sampler2D variation, vec2 uv) {\n  vec2 dx = dFdx(uv), dy = dFdy(uv);\n  float k = texture(variation, uv * 0.005).x * 8.0;     // low-frequency noise 0..8\n  float i = floor(k), f = fract(k);\n  vec2 offA = sin(vec2(3.0, 7.0) * (i + 0.0));          // any hash works\n  vec2 offB = sin(vec2(3.0, 7.0) * (i + 1.0));\n  vec4 a = textureGrad(tex, uv + offA, dx, dy);\n  vec4 b = textureGrad(tex, uv + offB, dx, dy);\n  return mix(a, b, smoothstep(0.2, 0.8, f));\n}\n// Hex tiling, 3 fetches (Mikkelsen 2022): c_i = textureGrad(tex, rotate(uv, r_i) * s_i + o_i, dx, dy)\n// with random r_i, s_i, o_i per hex cell, weights w_i from the hex grid raised to a contrast power, then\n// color = mean + sum(w_i * (c_i - mean)) / sqrt(sum(w_i * w_i));   // variance-preserving; see the paper\n```"
+   ],
+   [
+    "Common mistakes",
+    "Sampling the shifted copies with automatic derivatives: the random offsets break the uv continuity, the GPU picks the wrong mip level at tile borders and you get thin bright lines; use textureGrad with derivatives of the original uv. Cross-fading random patches linearly, which ghosts and loses contrast at every border. Rotating a normal map without rotating the normals back, so lighting tilts per tile; Mikkelsen also notes the average normal of the map must sit close to straight up, or the tilt shows. Using different random offsets for albedo, normal and roughness so the layers disagree. Hashing large world coordinates in 32-bit floats, which loses precision far from the origin (Mikkelsen provides a variant for this) and aliases at distance. Hex tiling a brick wall."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "height-blending",
+    "Height-based material blending"
+   ],
+   [
+    "triplanar-mapping",
+    "Triplanar mapping"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "decals",
+    "Decals"
+   ]
+  ],
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "num": "171"
+ },
+ {
+  "slug": "decals",
+  "name": "Decals",
+  "tagline": "stick a texture onto surfaces that already exist: bullet holes, grime, road paint",
+  "text": "A decal is a small texture that changes how existing surfaces look: bullet holes, blood, scorch marks, graffiti, footprints, grime, painted road lines. The oldest way is a mesh decal, a few triangles laid just above the surface. It is exact on flat floors, but it z-fights and must be built per surface. The flexible way is projection. Draw a box where the decal should go. For every pixel inside the box's screen area, read the scene depth, rebuild the world position, move it into the box's local space, and throw the pixel away if it lies outside the box. Otherwise the local x and y are the texture coordinates. This is a deferred, or screen-space, decal. It lands on any geometry under the box, with no mesh work. It can write into the G-buffer before lighting, or into a small decal buffer (DBuffer) that opaque materials read, which also works in forward renderers. Doom (2016) did it differently: decals sit in a texture atlas and in the same clusters as the lights, and each pixel loops over its decals while shading. The main cost is overdraw: a big box covering the screen is expensive even if it is mostly transparent. Normals must be blended properly, and decals stretch on steep surfaces, so fade them by angle.",
+  "prompt": "Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. Draw the box; in the pixel shader rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.",
+  "sections": [
+   [
+    "When to use it",
+    "Use decals for detail that is placed at runtime or reused over many surfaces: bullet holes, blood, scorches, tire tracks, footprints, puddles, grime, painted markings, and for hiding seams between materials or breaking up repeated textures. Choose the type by the receiver: projected box decals (deferred or DBuffer) for arbitrary or moving surfaces; clustered or tiled decals when the renderer is forward; mesh decals for roads, cables and trim on known geometry, because they wrap edges and follow splines. If the detail is static, bake it into the texture or use a trim sheet instead: it costs nothing at runtime. Do not project decals onto skinned characters or transparent surfaces unless the engine says it supports it; mask them out with layers, stencil or a cull mask."
+   ],
+   [
+    "Implementation example",
+    "```\n// Pixel shader of the decal box, before lighting (deferred / DBuffer)\nfloat depth  = SceneDepth.Load(pixel);\nfloat3 wpos  = WorldFromDepth(pixel, depth);\nfloat3 lpos  = mul(worldToDecal, float4(wpos, 1)).xyz;     // the box spans -0.5 .. 0.5\nclip(0.5 - abs(lpos));                                      // outside the box: no decal\nfloat3 N     = WorldNormal(pixel);                          // from the G-buffer or from depth\nfloat cosA   = dot(N, -decalForward);\nfloat angle  = smoothstep(cos(radians(70)), cos(radians(50)), cosA);   // angle fade\nfloat2 uv    = lerp(atlasMin, atlasMax, lpos.xy + 0.5);\nfloat4 d     = DecalAtlas.SampleGrad(uv, gradX, gradY);     // gradients from the plane, not from depth edges\nfloat a      = d.a * opacity * angle * distanceFade;\nalbedo       = lerp(albedo, d.rgb, a);\nN            = normalize(lerp(N, DecalNormalToWorld(d), a));   // or reoriented normal mapping\nroughness    = lerp(roughness, d.roughness, a);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Projecting onto everything inside the box, including characters and props that should not be marked; use layers, a stencil bit or a cull mask. Making the box far deeper than the surface, which hits the wrong geometry behind a wall and also costs overdraw; keep the projection depth short. Stretching on steep or curved surfaces; reject or fade where the surface normal is far from the decal direction (Pope Kim's team did this for side stretching). Blending normal maps by plain averaging, which flattens detail; use a proper method such as reoriented normal mapping, and remember that a G-buffer with highly accurate normal encoding may not allow blending at all. Letting overlapping decals flicker because their order depends on camera distance; set an explicit sort order or sorting offset. Using ddx and ddy of a UV rebuilt from depth, which creates wrong mip lines at depth edges."
+   ]
+  ],
+  "related": [
+   [
+    "z-fighting",
+    "Z-fighting"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "anti-tiling",
+    "Hiding texture tiling"
+   ],
+   [
+    "weathering-masks",
+    "Weathering: wear, dirt, wetness and snow"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ]
+  ],
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "num": "172"
+ },
+ {
+  "slug": "weathering-masks",
+  "name": "Weathering: wear, dirt, wetness and snow",
+  "tagline": "drive dirt, edge wear, rain and snow from a few masks instead of repainting every asset",
+  "text": "Surfaces change with what has happened to them: paint chips off edges, dirt collects in cavities, rain darkens and glosses porous materials and fills the low spots, and snow lands on whatever faces the sky. You can drive all four from a few masks and a blend, so one asset works in every weather. The masks come from geometry. Curvature (convex edges, concave creases) gives edge wear and cavity grime. Ambient occlusion marks crevices and undersides. The world-space up component of the normal, dot(N, up), says what faces the sky, so snow, moss and dust go where it is high. A height map says where water pools. Break each mask with noise so it never looks clean, then use it to blend between two parameter sets, dry and weathered. For wetness, darken the albedo of porous, rough materials, lower the roughness, and flatten the normal in puddles; metals and smooth materials are not darkened (Lagarde). Snow is a separate material, lerped in with an up mask, and thinned toward edges. Baked masks are exact but fixed; runtime masks are dynamic but coarser.",
+  "prompt": "Build a weathering layer applied after the base material. Inputs per pixel: curvature (0.5 flat), AO, height (0 low, 1 high), shading normal in world space, world position; globals dirt, wet and snow in 0 to 1. Edge wear = smoothstep(0.55, 0.75, curvature + (noise - 0.5) * 0.3) * dirt. Cavity grime = (1 - AO)^2 * dirt. Wet: porosity = smoothstep(0.4, 0.8, roughness) * (1 - metallic); albedo *= lerp(1, lerp(1, 0.2, porosity), wet); roughness *= lerp(1, lerp(1, 0.2, porosity), 0.5 * wet); pool = saturate((wet * 0.6 - height) * 8): flat normal, roughness 0.02. Snow = smoothstep(0.55, 0.85, N.up + noise) * snow. Debug: one grayscale view per mask.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for reusable assets in a world whose conditions change (rain, seasons, snow), for modular kits that should not look new and identical, and for props that need an aged look without a unique texture each. Pick the source of each mask: baked curvature and AO for edge wear and grime on static meshes, painted vertex colors for art direction, world-space normal and height for snow, dust and moss, and a height or vertex mask for puddles. If the weather is fixed in your game, bake it into the textures instead (Lagarde's Remember Me used ready-made wet textures because its rain was static: fit the feature to the game). Do not run an expensive runtime mask when a baked texture does the same job, and do not use world-up masks on objects that rotate freely and should look the same from any side."
+   ],
+   [
+    "Implementation example",
+    "```\n// after the base material is evaluated (linear color space)\nfloat n = noise3(worldPos * 2.0);                                   // 0..1, world space so it does not swim\nfloat edge   = smoothstep(0.55, 0.75, curvature + (n - 0.5) * 0.3) * dirt;\nfloat cavity = pow(1.0 - ao, 2.0) * dirt;\nalbedo = lerp(albedo, albedo * 0.35, saturate(cavity));            // grime\nalbedo = lerp(albedo, metalColor, edge);  roughness = lerp(roughness, 0.4, edge);   // worn paint\n// wet, after Lagarde: porous things darken, everything gets glossier\nfloat porosity = smoothstep(0.4, 0.8, roughness) * (1.0 - metallic);\nfloat factor   = lerp(1.0, 0.2, porosity);\nalbedo    *= lerp(1.0, factor, wet);\nroughness *= lerp(1.0, factor, 0.5 * wet);\nfloat pool = saturate((wet * 0.6 - height) * 8.0);                 // low spots fill first\nnormal = normalize(lerp(normal, geomNormal, pool));  roughness = lerp(roughness, 0.02, pool);\n// snow on up-facing, unsheltered surfaces\nfloat snowMask = smoothstep(0.55, 0.85, normalWS.y + (n - 0.5) * 0.2) * snow * (1.0 - sheltered);\nsurface = lerp(surface, snowSurface, snowMask);                    // albedo, roughness, flat normal\n```"
+   ],
+   [
+    "Common mistakes",
+    "Darkening every surface the same amount, metals and smooth materials included; the darkening comes from water soaking into rough porous material, so scale it by porosity, skip metal, and work in linear color (Lagarde criticises games that apply one factor to every surface). Snow from the vertex normal only, which ignores normal-map detail (the CoH2 talk uses the pixel normal) and snows under roofs; add a shelter mask, for example a top-down depth map. Making snow a pure color swap: it also needs its own roughness, a flatter normal and a thinner edge, because real snow melts back from edges first. Estimating curvature from screen-space derivatives for edge wear, which changes with resolution and distance and fails at silhouettes; bake it for static meshes. Reusing baked AO on kit pieces placed in new spots, so grime shows in the wrong seams. Puddles with no reflections, which read as dark paint."
+   ]
+  ],
+  "related": [
+   [
+    "height-blending",
+    "Height-based material blending"
+   ],
+   [
+    "decals",
+    "Decals"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "triplanar-mapping",
+    "Triplanar mapping"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF"
+   ],
+   [
+    "material-lobes",
+    "Material lobes"
+   ]
+  ],
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "num": "173"
+ }
+]

@@ -1,10 +1,16 @@
 # Spatial partitioning
 
+Also called: uniform grid, spatial hash, spatial hashing, quadtree, octree, BVH, bounding volume hierarchy, sweep and prune, broad phase, k-d tree, neighbor queries, O(n^2) collision.
+
 To find which of 200 objects touch, the simple way compares every pair: 19,900 checks per frame. With 1,000 objects it is almost half a million. Most of those pairs are on opposite sides of the map. Lay a grid over the map and note which square each object is in. Now an object only looks at its own square and the ones that touch it. Move the pointer over the demo to see which neighbors one firefly has to check.
 
 ## When to use it
 
 Use a grid when objects are many, of similar size and move a lot, such as bullets or a crowd. Use a quadtree or a bounding volume tree when sizes vary widely or the world has large empty areas. Below about 50 objects, comparing every pair is often just as fast. Physics engines already do this for their own colliders.
+
+## When not to use it
+
+Don't add a grid or tree below roughly 50 objects, or when the profiler does not show the pair loop as the hot spot; brute force is as fast there and has no cell-size bugs. Physics colliders already sit in the engine's own broad phase, so a custom grid only makes sense for logic-only queries such as boids, AI sensing or bullet-vs-enemy checks outside the physics engine. If object sizes differ by more than about 10x, a single uniform grid performs badly and a quadtree or BVH is the better pick.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Divide the world into square cells at least as wide as the largest object or sea
 ## Mistakes to avoid
 
 Making cells smaller than the objects, so a touching pair sits two cells apart and is missed. Making them so large that everything shares one cell, which brings the slow version back. Allocating new lists for every cell every frame. Rounding toward zero, which merges the cells on both sides of the origin; use floor for negative positions.
+
+## Check that it worked
+
+Print the number of pair tests per frame before and after: with 200 objects brute force is 19,900 and the grid should be a small fraction of that. Add a test that runs both methods on 1,000 random frames (include negative coordinates and objects sitting exactly on cell borders) and asserts that the sets of colliding pairs are identical. Then stress it with 1,000, 5,000 and 20,000 objects and record frame time; it should grow roughly linearly with N, not quadratically.
 
 ## Variants
 

@@ -1,10 +1,16 @@
 # Reward schedules and drops
 
+Also called: variable ratio schedule, fixed ratio schedule, operant conditioning, Skinner box, intermittent reinforcement, daily rewards, login rewards, compulsion loop, variable rewards, reward timing, reinforcement schedule.
+
 A reward schedule is the rule that decides when a player gets something: every time, every Nth time, or at random. Fixed schedules are predictable; players pause after each reward and push hard just before the next. Variable schedules, where each attempt has some chance, produce steady, persistent play, which is why random loot is so compelling. Pure randomness also produces long dry streaks that feel unfair, so most games add a pity timer (bad-luck protection): the chance rises with every miss and resets on a hit, or a guaranteed drop arrives after N tries. Variable rewards bought with real money (loot boxes) behave like gambling for some players and are regulated in several countries. Use the same tools to make play feel generous, not to extract spending.
 
 ## When to use it
 
 Loot, crafting materials, rare enemy spawns, critical hits, daily rewards and any repeated action with a chance of success. Prefer fixed, visible progress (XP bars, shard counters) for things players must get to finish the game.
+
+## When not to use it
+
+Don't use random drops for items the player must have to finish the game; use a fixed or visible progress counter. Skip pity timers on cosmetic or throwaway drops, and in a very short game players will see everything anyway. Do not add randomized rewards sold for real money without asking: they are regulated in several countries and need published odds. In an online game roll on the server, not the client.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Give each drop table a base chance p and a pity rule: after each miss add p·0.5
 ## Mistakes to avoid
 
 Pure random drops for a required item, so some players grind ten times longer than others. Rerollable RNG (save-scum) that makes the system a reload loop. Hidden odds. Stacking many low-probability gates in a row. Making the reward itself tiny so the schedule does all the work.
+
+## Check that it worked
+
+Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate must match the design, and the longest miss streak must never exceed the guarantee, ceil(2.5/p). For p = 0.05 pure random leaves about 7.7% of players with nothing after 50 tries (0.95^50); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI.
 
 ## In VR
 

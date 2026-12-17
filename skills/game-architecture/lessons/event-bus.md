@@ -1,10 +1,16 @@
 # Event bus and observer
 
+Also called: observer pattern, pub/sub, publish subscribe, signals, delegates, UnityEvent, multicast delegate, message bus, event channel, ScriptableObject event channel, event aggregator, Gameplay Message Subsystem.
+
 The observer pattern lets one object announce an event (enemy died, door opened) and any number of listeners react, without the sender knowing who they are. In engines this is delegates, C# events, UnityEvents, Unreal multicast delegates and Godot signals. An event bus or event channel goes one step further: a shared hub where senders publish by event type and listeners subscribe by type, so the two sides never reference each other at all. This keeps achievements, audio, UI and analytics from being wired into gameplay code. The cost is that control flow becomes invisible: it is hard to see who reacts to an event, in what order, and whether a listener fires again inside another event. Immediate events run inside the sender's call; queued events are stored and dispatched later at a known point in the frame, which avoids re-entrancy and spreads work but adds a frame of delay.
 
 ## When to use it
 
 Use for one-to-many notifications across systems that should not know each other: UI, audio, VFX, achievements, analytics, tutorials. Do not use it for request/response, for logic that needs a guaranteed order, or for tight per-frame data flow; call the function directly or use a query instead.
+
+## When not to use it
+
+Don't add a global bus for two objects that already know each other, for request and response, or for anything whose order matters: a direct call is clearer. With fewer than about five listeners, a plain C# event, delegate or Godot signal on the owner is easier to debug than a bus. Keep it out of tight loops (per bullet, per frame) because dispatch and allocation add up. Add a typed bus only when UI, audio, analytics and achievements all need the same gameplay events and you don't want gameplay to know about them.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Provide typed events (one struct per event, no string names). Local, object-owne
 ## Mistakes to avoid
 
 Forgetting to unsubscribe, so destroyed objects keep receiving events (leaks or null-reference crashes, very common with C# events and lambdas). Relying on listener order. Events that raise other events in a long invisible chain ('event spaghetti') nobody can debug. Using string event names with typos that fail silently. Using the bus for things that should be a direct call, which hides real dependencies. Raising events from worker threads into main-thread listeners.
+
+## Check that it worked
+
+Add a debug count per event type: times raised, listeners called, current subscriber count. Load and leave a scene 10 times and check the subscriber count returns to its starting value; if it grows, something never unsubscribes. Destroy a listener, raise the event, and confirm there is no exception. Log dispatch depth during a 5-minute play session and assert it never goes above 1 (no event raised while another dispatches). Check the profiler for allocation per raise; it should be 0 bytes for struct events.
 
 ## In VR
 

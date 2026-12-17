@@ -1,10 +1,16 @@
 # Frustum culling
 
+Also called: view frustum culling, camera frustum, culling, bounding box test, bounding sphere, AABB, objects disappearing at edge, custom_aabb, updateWhenOffscreen, extra_cull_margin, culling bounds, off-screen culling.
+
 A camera sees a pyramid of space with its tip cut off, called the frustum. Anything outside it cannot appear on screen, so there is no reason to send it to the GPU. The test is cheap because it does not look at the mesh. It checks a simple sphere or box around the object against the six sides of the pyramid. In the demo the top version still draws every red object outside the yellow view.
 
 ## When to use it
 
 It is on by default in the main engines, so your work is to give it good data. Write your own for custom renderers, instanced crowds or GPU particles. It does not help with objects hidden behind a wall; that is occlusion culling.
+
+## When not to use it
+
+Do not write your own frustum culling in Unity, Unreal or Godot for normal meshes: it is on by default, and a second pass only adds cost. Write one only for something the engine cannot see into: instanced crowds, GPU particles or a custom renderer. Never turn culling off to fix an object that vanishes at the screen edge; the bounds are too small (animation, vertex shader or particles move it outside). This is not occlusion culling: objects hidden behind a wall are still inside the frustum.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Leave the engine's culling on. Make sure each object's bounds cover everything i
 ## Mistakes to avoid
 
 Fixing a character that disappears at the edge of the screen by turning culling off, when its bounds are too small. Testing only the center point, which removes large objects that are half visible. Stopping AI or timers for objects that are not drawn. Merging props across the whole level into one mesh whose bounds are always in view.
+
+## Check that it worked
+
+Unit test the box or sphere against the six planes: fully inside, fully outside, straddling one plane, a huge object whose centre is outside but whose edge crosses the view. Straddling must count as visible. For 10,000 random objects compare your result with a brute-force reference and assert zero false negatives (nothing culled that is actually visible). Turn the camera away and assert the drawn count falls to near zero. For animated or shader-displaced meshes, place them one pixel inside the screen edge and assert they are drawn, with the bounds gizmo on.
 
 ## In VR
 

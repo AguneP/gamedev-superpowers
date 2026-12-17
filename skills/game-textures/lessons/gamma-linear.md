@@ -1,10 +1,16 @@
 # Gamma and linear color
 
+Also called: sRGB, linear color space, gamma correction, linear workflow, gamma 2.2, color space, washed out lighting, dark midtones, sRGB texture, gamma space, blending too dark.
+
 Image files and screens store color in sRGB, which spends more of its values on dark tones because eyes are more sensitive there. A stored value of 128 is not half the light of 255, it is about a fifth. If lighting, blending and gradients are computed on those stored values, two lights add up too dark at the middle and too bright where they overlap, and blending and mipmaps darken edges. A linear workflow converts color textures from sRGB to linear when they are read, does all lighting in linear values, and converts back to sRGB only for the display. Data textures such as normal, roughness and masks are already linear and must not be converted.
 
 ## When to use it
 
 Always for 3D rendering. Gamma-space workflows only survive on very old hardware or in purely 2D games that never light anything.
+
+## When not to use it
+
+Do not switch a 2D-only or unlit project to a linear workflow just because 3D projects do it: a game that never lights anything and only draws sprites can stay in gamma space. Some old targets cannot do linear (very old mobile OpenGL ES or WebGL 1); there, stay in gamma and compensate. Do not change the color space mid-project without retuning, because every color changes. If the image looks too dark or too bright, check texture sRGB flags and double conversions before touching lights.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Use the engine's linear color space; mark albedo, emissive and UI color textures
 ## Mistakes to avoid
 
 Normal maps or masks imported as sRGB. Converting twice (texture flagged sRGB and a manual pow(2.2) in the shader). Blending UI in linear and then tweaking colors by eye to compensate. Comparing colors between a gamma-space mockup and a linear engine.
+
+## Check that it worked
+
+Blend test: draw a 50% white over black with a linear pipeline and assert the output pixel is about 188 in sRGB (128 would mean gamma-space blending). Round trip test: draw a mid-gray unlit texture and assert the output pixel equals the source within 1; a different value means a double conversion. Script a list of all textures and assert that those named normal, ORM, mask, roughness or metallic have sRGB off and all color textures have it on. Compare two overlapping lights in a screenshot: the overlap should be brighter but not blown out.
 
 ## In VR
 

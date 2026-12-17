@@ -1,10 +1,16 @@
 # Teaching through level design
 
+Also called: tutorial design, onboarding, introduce develop twist conclude, kishotenketsu, level design teaching, Mario 3D Land, safe introduction, learn by doing, no-text tutorial, environmental teaching, mechanic introduction, tutorial level.
+
 Players learn mechanics better by doing than by reading. A common structure is the four-step stage that Koichi Hayashida described for Super Mario 3D Land: introduce a mechanic safely, develop it with a little more pressure, twist it by combining it with something else or changing context, then conclude with a final test. The safe introduction lets the player discover the rule themselves; the twist checks they understood it rather than memorised one layout. Spreading a mechanic across several levels, with gaps between, makes it stick far better than one long tutorial. When something is not learned, change the level so the lesson is visible, rather than adding more text.
 
 ## When to use it
 
 Any mechanic the player must master: movement abilities, enemy types, puzzles, tools. Also onboarding a new control scheme. Less useful for narrative-only or sandbox games, where players set their own goals.
+
+## When not to use it
+
+Don't build the four-step teaching sequence for mechanics players already know (jump, shoot, open a door) or in sandbox and narrative games without a skill to master. In a very short game one room can introduce and test the mechanic. Check telemetry first to confirm players fail on this mechanic; if they fail elsewhere, more teaching won't help, and text pop-ups are not a fix.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Build each mechanic's first appearance as introduce (no fail state, ~30 s), deve
 ## Mistakes to avoid
 
 Teaching everything in a front-loaded tutorial and never revisiting it. Introducing a mechanic where failure is lethal. Twists that rely on a rule the player was never shown. Text boxes that interrupt play to explain what the level already shows. Testing only with people who already know the game.
+
+## Check that it worked
+
+Tag every segment with a mechanic ID and a step (introduce, develop, twist, conclude) and log first-attempt success per step. Starting targets, to adjust per game: introduce 90% or more, develop 75%, twist 50%, conclude 60%. Log every time a player hesitates over 5 seconds. Run 5 players who have never seen the game and change the level (not the text) wherever 3 or more fail the same step.
 
 ## In VR
 

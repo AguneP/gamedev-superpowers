@@ -1,10 +1,16 @@
 # Balancing with spreadsheets and simulation
 
+Also called: game balance, Monte Carlo, DPS, damage per second, TTK, time to kill, cost curve, spreadsheet balancing, headless simulation, playtest bots, balance spreadsheet, power per cost.
+
 Balance is cheaper to check in a model than in playtests. A spreadsheet can list every weapon with damage, rate and cost and compute damage per second, time to kill and value per cost, so outliers jump out. Cost curves put every item on one line of power versus cost and show what is above or below it. When interactions get complex (economies, card games, builds), simulation helps: write a small model of the rules and run thousands of games with simple bot strategies, then look at win rates, game length and resource flow. Research tools such as Machinations diagrams, restricted-play analysis (how much does a strategy win if limited to one option?) and automatic balancing with evolutionary search grew out of this idea. Models do not replace playtests: they find math problems so playtests can focus on feel.
 
 ## When to use it
 
 Any game with many tunable options: weapons, units, cards, classes, items, economies. Most valuable for competitive and strategy games and live games with frequent balance patches. Small linear games can get away with a spreadsheet alone.
+
+## When not to use it
+
+Don't build a simulator for a game with a handful of options, one linear path, or a design that depends on feel (platformers, fixed-level puzzles); a spreadsheet of DPS and time-to-kill plus playtests is enough. Don't simulate while the rules are still changing, because the sim gets rewritten with them. If your bots play far worse than people, the win rates mislead, so test the bots on a case with known balance first.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Keep all tuning numbers in a single source of truth (data assets exported to or 
 ## Mistakes to avoid
 
 Spreadsheet numbers drifting from the game data because they are copied by hand. Simulations whose bots play so badly that win rates say nothing about real players. Balancing everything to exactly equal, which removes interesting choices. Trusting averages and missing combos or edge cases that break the game. Using only the model and skipping playtests, so the math is right but the game feels bad. Ignoring telemetry once the game is live.
+
+## Check that it worked
+
+Run 10,000 headless matches with a fixed seed and print win rate per option with a confidence interval; set a band such as 45% to 55% and fail the run outside it. Prove the sim can see imbalance: add a deliberately overpowered option (+50% damage) and confirm its win rate stands out. Check determinism by running the same seed twice and comparing results. Compare average game length and resource flow with playtest or telemetry, aiming within about 15%, and record how long 10,000 matches take.
 
 ## In VR
 

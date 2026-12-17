@@ -1,10 +1,16 @@
 # Interpolation and extrapolation (netcode)
 
+Also called: snapshot interpolation, entity interpolation, dead reckoning, extrapolation, jitter buffer, interpolation delay, rollback netcode, GGPO, netcode rollback, NetworkTransform, smoothing remote players, choppy remote players.
+
 The upper lane holds the newest received state. The lower lane plays back older snapshots in server timestamp order. Its default target is 150 ms behind live motion, including 50 ms of simulated transit and 100 ms of extra buffering. When the next position arrives too late, the lower robot has nothing left to play back and must guess or stop.
 
 ## When to use it
 
 Use for remote motion when updates are sparse or uneven. Treat teleports as discontinuities and clear stale samples.
+
+## When not to use it
+
+Do not interpolate the local player: it makes your own character lag behind input, so use prediction there. Snapshot interpolation does not fit deterministic lockstep or rollback games, where every peer simulates the same state. If updates arrive every frame on a LAN or in a small co-op game, the engine's own smoothing (NetworkTransform interpolation, character movement smoothing) is enough; do not write a buffer unless remote objects visibly stutter. Remote objects that snap at 10-30 Hz updates are the signal to interpolate. Shots that feel late are a lag-compensation problem, not an interpolation one.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Buffer snapshots by server timestamp. Subtract transit and a jitter allowance fr
 ## Mistakes to avoid
 
 Setting the remote transform directly from each packet. An interpolation delay shorter than the send interval plus jitter, so the buffer keeps running dry. Extrapolating forever. Interpolating the local player (it then lags behind the input). Using local receive time instead of server time stamps.
+
+## Check that it worked
+
+Run with simulated 150 ms latency, 30 ms jitter and 2% loss at a 20 Hz send rate. Record a remote entity's position every rendered frame for 10 s and assert the largest frame-to-frame step is under 2x the median step (no snapping). Count frames with an empty buffer (extrapolating) and assert they are under 1%, and that extrapolation never exceeds the cap (250 ms). Assert the render delay equals your configured value within one frame. Teleport an entity and assert nothing is blended across the jump.
 
 ## Variants
 

@@ -1,10 +1,16 @@
 # Divergence, convergence & incubation
 
+Also called: brainstorming, divergent thinking, convergent thinking, incubation, creative block, take a walk, ideation phases, diverge then converge, creative process, defer judgment, scratch scene for experiments.
+
 Trying to invent new ideas and critique them in the same sentence is like driving with one foot on the gas and the other on the brake. Strong creative work splits the process into distinct phases: diverge first (generate volume rapidly, defer judgment, explore weird dead ends), incubate (step away from the screen for a walk, shower or overnight break so remote associations surface), and then converge ruthlessly with clear criteria. Judging idea #1 right away traps you on the first decent local hill while far better designs sit one valley over.
 
 ## When to use it
 
 Whenever a creative session stalls on a mediocre first draft, during design reviews that turn prematurely negative, or when solving a gnarly level-design or narrative knot.
+
+## When not to use it
+
+This is a process for creative blocks, not for implementation work. Don't run a long ideation session when the person asked for a specific feature or a bug fix; give 2-3 quick options and move on. An agent cannot incubate, so when a real break is needed hand the decision back to the human instead of faking it in one sitting.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Run ideation in three timed blocks: 20 minutes of pure divergence (target 15+ sk
 ## Mistakes to avoid
 
 Opening a brainstorm by debating feasibility and edge cases on idea #1. Staring at a broken design doc for six straight hours hoping brute force will unlock a fresh angle. Never converging — endlessly collecting moodboards and ideas without committing to a prototype.
+
+## Check that it worked
+
+Keep a log of the three blocks with timestamps: 20 minutes of divergence with at least 15 ideas and an empty score column, a break of at least 15 minutes (a gap in the log), then 20 minutes of convergence. The convergence table must score every idea against the written constraints and end with exactly two picks to prototype. If divergence produced fewer than 15 ideas or a pick was made before the break, redo that block.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Render scale and dynamic resolution
 
+Also called: dynamic resolution, DRS, resolution scale, screen percentage, r.ScreenPercentage, resolution scaling, Scaling 3D, adaptive resolution, dynamic resolution scaling, ScalableBufferManager, lower resolution rendering.
+
 The GPU's cost grows with the number of pixels it shades, and pixels grow with the square of the resolution: rendering at 70 % of the width and height shades only 49 % of the pixels. Render scale is that factor. Dynamic resolution changes it every frame from the measured GPU time, dropping it when a heavy scene would miss the deadline and raising it again when there is headroom, so the frame rate holds and sharpness gives way instead. The controller needs hysteresis and smoothing, or the resolution pumps up and down every second, which players notice more than a steady lower resolution. The UI is drawn afterwards at native resolution so text stays sharp.
 
 ## When to use it
 
 Whenever the GPU is the bottleneck and the content varies: open worlds, effects-heavy fights, and every VR title, where a missed frame costs more than a softer one. Not useful when the CPU is the bottleneck: fewer pixels do not help there.
+
+## When not to use it
+
+Do not add dynamic resolution to a CPU-bound game: set the scale to 0.5 and if frame time hardly drops, pixels are not the bottleneck. If GPU time is steady and a fixed scale or a settings slider already meets the budget on your lowest device, skip the controller. Pixel-art and 2D games should use integer scaling, not a fractional scale. Never drive it from fps or CPU time, and never scale the UI with the scene.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Render the 3D scene into a viewport of renderScale × the output size and upscal
 ## Mistakes to avoid
 
 Scaling linearly with the time ratio, forgetting that cost goes with the square of the scale. One threshold for up and down, so the resolution oscillates. Reacting to CPU time or fps. Scaling the UI with the scene. No minimum, so a stress spike turns the image to mush. Leaving dynamic resolution on while profiling, which hides the cost you are measuring.
+
+## Check that it worked
+
+First check that GPU time responds: at scale 0.7 only 49% of the pixels are shaded, so a pixel-bound frame should drop clearly; under 20% means another bottleneck. Run a 60 s stress scene with spikes and log render scale and GPU ms per frame. Assert GPU ms stays under about 90% of the budget, the scale never goes below your minimum (for example 0.6), and the scale reverses direction no more than a few times per minute (no pumping). Take a screenshot and check that the UI is still sharp at native resolution.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Portal rendering
 
+Also called: portals, portal culling, cell and portal, see-through portals, Portal game, Rooms and Portals, SceneCapture2D, render-to-texture portal, oblique near plane, doorway rendering, stencil portal, Luebke and Georges.
+
 Portal rendering covers two related ideas. For culling, a level is split into cells joined by portals (doorways, windows); starting in the camera's cell, the renderer projects each portal to the screen, shrinks the view to that rectangle, and recurses into the next cell only if anything is left (Luebke & Georges 1995 'Portals and mirrors'). Unlike a PVS it runs at runtime, so it handles doors and changing views exactly. For see-through effects, a portal is a window into another place or a mirror: render the scene again from a virtual camera transformed through the portal, and show it only inside the portal's outline, using a stencil mask or a render texture. Anything between the virtual camera and the portal plane must be clipped, and the clean way is an oblique projection that moves the near plane onto the portal plane (Lengyel 2005). Portal (2007) uses this kind of recursive view with a capped recursion depth, because each level of recursion adds another scene render.
 
 ## When to use it
 
 Indoor levels with clear rooms and doorways (culling), and gameplay or visual effects that need a true view into another space: mirrors, security cameras, portals, magic windows. For shiny floors or water, screen-space or planar reflections are usually cheaper.
+
+## When not to use it
+
+Don't render a second camera for every window or mirror. Each see-through portal re-renders the scene, so keep to one or two on screen, and use cheaper fakes for decoration: a cubemap, a planar or screen-space reflection, or a painted interior. For culling, skip runtime portal culling if baked occlusion culling or the engine's own occlusion works. Cap recursion at depth 2. On mobile VR, two eyes multiplied by recursion rarely fits the budget.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Implement see-through portals: for each visible portal (frustum test plus screen
 ## Mistakes to avoid
 
 Clipping with a user clip plane only on some shaders, so objects behind the destination portal leak into the view. Forgetting the oblique near plane hurts depth precision, giving z-fighting far away. Unlimited recursion when two portals face each other. Rendering portals that are tiny on screen at full cost. Teleporting the player through a portal without also transforming velocity, and showing a one-frame flash when the camera crosses the portal plane because the near plane clips the portal mesh.
+
+## Check that it worked
+
+Count scene renders per frame (Unity Frame Debugger, RenderDoc, Unreal `stat scenerendering`, Godot's render monitors) and check it equals 1 plus visible portals × depth, and falls when portals are off screen or tiny. Walk through a portal slowly and capture every frame: no one-frame flash, no object visible from behind the destination plane, and velocity rotated to match. Put two portals facing each other and confirm recursion stops at the cap and draws the fallback colour. Look for z-fighting in far geometry while the oblique projection is active.
 
 ## In VR
 

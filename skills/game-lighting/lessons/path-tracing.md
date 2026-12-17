@@ -1,10 +1,16 @@
 # Path tracing
 
+Also called: Monte Carlo path tracing, Monte Carlo rendering, unbiased rendering, RTXDI, ReSTIR, ReSTIR GI, RTX Remix, offline renderer, progressive rendering, reference renderer, ground truth rendering, Path Tracer viewport.
+
 Path tracing solves lighting by following random light paths from the camera: hit a surface, pick a random bounce direction, repeat, and add up the light found along the way. Averaging many paths per pixel converges to the correct image, with all bounces, soft shadows, glossy reflections and color bleeding. The catch is noise: the error falls with 1/sqrt(N), so halving the noise needs 4x the samples. Offline renderers use hundreds to thousands of samples per pixel; real-time games get about 1-2. Importance sampling picks directions where light is likely (towards bright lights, along the BRDF lobe), and multiple importance sampling (MIS) combines strategies safely. ReSTIR goes further: each pixel keeps a small reservoir of candidate light samples and reuses good candidates from its own history and its neighbors, which makes millions of lights tractable at 1 sample per pixel. Even so, the output is far too noisy to show, so real-time path tracing always ends in a denoiser, often combined with upscaling.
 
 ## When to use it
 
 As a ground-truth reference to tune raster lighting against, for photo modes, and for high-end PC 'full RT' modes with a strong denoiser. Not for consoles' main mode or VR unless the scene is tiny.
+
+## When not to use it
+
+Don't ship a path tracer as the main real-time mode, and don't write one in-house when the engine has one (Unreal Path Tracer, Unity HDRP Path Tracing, Blender Cycles); HDRP is in maintenance mode, so don't expect new features. Use it as a reference for tuning raster or baked lighting, and for photo modes. It is out of reach for VR and consoles' main mode.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Write a path tracer for the reference/photo mode: per pixel, trace a camera ray,
 ## Mistakes to avoid
 
 Uniform hemisphere sampling, which wastes most rays on dark directions. Picking lights uniformly in scenes with one sun and 500 dim lamps. Fireflies from rare high-energy paths that the denoiser smears into blobs. Forgetting to reset accumulation when the camera or lights change. Comparing a 1 spp path tracer to raster without a denoiser and concluding it cannot work.
+
+## Check that it worked
+
+Run a convergence test: render at 16, 64, 256 and 1024 samples and measure error against a 4096-sample reference; each 4x in samples should halve the error. Run a white-furnace test: a white diffuse sphere in a uniform white environment must render as 1.0 within 0.01. Assert that accumulation resets when the camera or a light moves, and count fireflies (pixels over 10x the median).
 
 ## In VR
 

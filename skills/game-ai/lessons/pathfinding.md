@@ -1,10 +1,16 @@
 # A* pathfinding
 
+Also called: A-star, A star, Dijkstra, NavMesh, navigation mesh, Recast and Detour, JPS, jump point search, NavMeshAgent, NavigationServer3D, AStarGrid2D, AI Navigation.
+
 A* explores a map outward from the start, but it does not explore evenly. For each tile it adds the distance walked so far to a guess of the distance left, and it opens the lowest total first. The guess pulls the search toward the goal. Dijkstra, the top map in the demo, has no guess and spreads in all directions. Both find the shortest route as long as the guess is never too high.
 
 ## When to use it
 
 Use it for units that go to different places on a grid, a set of waypoints or a navigation mesh. When hundreds of units share one goal, a flow field is cheaper. On open ground with no walls, walk straight there. Most engines ship a navigation mesh, so use that first.
+
+## When not to use it
+
+Do not write A* when the engine has navigation (navmesh, AStarGrid2D, Detour): use that first. Do not search on open ground with no walls (walk straight), and do not run one search per unit when hundreds of units share a goal (use a flow field). Do not search every frame for unreachable goals or for every unit at once; cap searches per frame. Signs that you need your own: units on a tile map or waypoint graph with different goals and no engine navmesh.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Keep the tiles to visit in a priority queue ordered by cost so far plus estimate
 ## Mistakes to avoid
 
 Using an estimate that is too high, such as Manhattan distance on a map with diagonal moves, which can return a longer path. Letting units cut between two diagonal walls. Searching the whole map each time a goal is unreachable, every frame, for every unit. Following tile centers exactly, so units walk in zigzags; smooth the path first. Never recomputing when a door closes.
+
+## Check that it worked
+
+On 100 random grids compare your path length to a plain Dijkstra and assert they are equal, never longer. For an unreachable goal assert it returns 'no path' quickly, within a node cap and about 1 ms. On a 256 by 256 worst-case map print nodes expanded and ms per search, and assert it fits the budget or is sliced across frames. With 200 units assert searches per frame stay under the cap. Check a path does not cut between two diagonal walls and that closing a door triggers a repath.
 
 ## Variants
 

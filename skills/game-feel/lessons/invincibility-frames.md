@@ -1,10 +1,16 @@
 # Invincibility frames
 
+Also called: i-frames, iframes, mercy invincibility, invulnerability, invuln frames, damage immunity, post-hit invincibility, dodge roll i-frames, grace period after hit, blinking sprite, knockback invincibility, SetCanBeDamaged.
+
 Touch a spike for a sixth of a second and the game checks the collision ten times. If every check takes health, one mistake costs the whole bar. Invincibility frames end that: the first hit counts, then the character ignores damage for a moment and has time to move away. The blinking sprite tells the player they are safe. Dodge rolls use the same idea, with the safe window placed at the start of the roll.
 
 ## When to use it
 
 Use it for players in action games and for anything that can stand inside a hazard. Give most enemies no timer, or quick weapons will feel weak; remember which targets each swing already hit instead. Shorten the window on harder settings.
+
+## When not to use it
+
+Don't give enemies a shared invincibility timer from every hit, since a weak hit then blocks a strong one; track what each swing already hit instead. Don't use it for continuous damage such as lava or poison, where a damage tick rate is the right tool. In games with one-hit deaths or no health there is nothing to protect.
 
 ## Reference design
 
@@ -24,6 +30,10 @@ When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while
 ## Mistakes to avoid
 
 Stopping the blink before the protection ends, or after it. The player trusts what they see, so both must use one timer. Leaving the character inside the hazard when the window closes, which makes a slow version of the same bug. Giving an enemy one shared timer, so a weak hit blocks a strong one. Flashing the whole screen at high contrast, which can trigger seizures.
+
+## Check that it worked
+
+Stand the player in a spike for 3 seconds and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends.
 
 ## In VR
 

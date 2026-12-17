@@ -1,10 +1,16 @@
 # Data-driven design
 
+Also called: ScriptableObject, ScriptableObjects, data assets, UPrimaryDataAsset, Data Tables, DataTable, custom Resources, config files, externalized data, designer-tunable values, JSON config, data-driven content.
+
 Data-driven design means that what makes a sword different from an axe (damage, speed, mesh, sound, rarity) lives in data, not in a new class. Code defines the kinds of things and the rules; data defines the instances. Designers can then add and tune content without a programmer and without a rebuild, and with hot reload they can tweak values while the game runs. In engines this is ScriptableObjects in Unity, Data Assets and Data Tables in Unreal, Resources in Godot, plus pipelines that import spreadsheets, JSON or CSV. Nystrom's Type Object pattern is the core idea: one class for 'monster' plus a data record per breed. The trade-off is that bad data is now a runtime bug, so validation, clear schemas and good error messages become part of the system.
 
 ## When to use it
 
 Use for anything designers tune or add a lot of: weapons, enemies, items, abilities, loot tables, dialogue, levels, difficulty settings, economy numbers. Keep core rules and algorithms in code. Do not build a scripting language in data unless you truly need one.
+
+## When not to use it
+
+Don't move values into data files when there are only a few of them, no designer will edit them, and they are tied to code (three enemies, one weapon). A custom schema, importer or spreadsheet pipeline for a jam-sized game costs more than constants in code. Keep rules and algorithms in code; only values and content belong in data. Don't grow the format into a scripting language: if a row needs conditions and loops, write code and reference it by name.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Define each content type with a schema (fields, types, ranges, references) as an
 ## Mistakes to avoid
 
 Writing to a shared definition at runtime (in Unity, changing a ScriptableObject in Play Mode persists in the editor and leaks between instances). No validation, so a typo in a spreadsheet crashes a build days later. Referencing definitions by display name instead of stable ID, breaking saves when names change. Designing a data format so flexible it becomes an untested programming language. Loading every definition and everything it references at startup, hurting memory and load times.
+
+## Check that it worked
+
+Write a validator that loads every definition and fails with the asset name and field for a missing reference, duplicate ID or out-of-range value; run it in CI and prove it by feeding it a deliberately broken file. Hash all definitions before and after a 5-minute play session in the editor to catch runtime writes to shared data. Rename a definition's display name, load an old save and confirm it still resolves through the stable ID. Add a new item by editing data only, with no code change, as the acceptance test.
 
 ## In VR
 

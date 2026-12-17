@@ -1,6 +1,12 @@
 # Arcades and hardwired games (1971–1978)
 
+Also called: Pong, Atari Pong, Computer Space, Space Invaders, Breakout, discrete logic, TTL logic, hardwired games, Galaxian, Magnavox Odyssey, paddle bounce angle, 1970s arcade.
+
 The first arcade video games were circuit boards, not programs. Engineers wired counters and logic gates together, and every rule cost chips and board space. Pong's paddle shows the trade. Rather than bouncing like a mirror, it is split into segments, and the segment the ball touches sets the outgoing angle. A few gates gave players a way to aim. The demo compares a mirror bounce with a segmented paddle.
+
+## When not to use it
+
+Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.
 
 ## Reference design
 
@@ -20,6 +26,10 @@ Split the paddle into N equal segments. On contact, compute the hit offset from 
 ## Mistakes to avoid
 
 "A mirror bounce is the realistic choice, so it is the right one." A mirror bounce lets a rally repeat forever, and the player cannot aim. A rule that gives players control beats physical accuracy.
+
+## Check that it worked
+
+Simulate 1,000 hits at random offsets and assert the outgoing angle stays within -60 to +60 degrees and rises steadily with the offset, that the ball's speed is unchanged within 0.1%, and that the vertical speed never falls below a minimum so the ball cannot go flat. Then run a bot that aims for a corner: it should reach the target within one segment. Compare mean rally length with a mirror bounce, which should be endless for the same bot.
 
 ## In VR
 

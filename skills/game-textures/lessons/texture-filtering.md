@@ -1,10 +1,16 @@
 # Texture filtering
 
+Also called: texture_filter, point sampling, blurry pixel art, bilinear filtering, trilinear filtering, anisotropic filtering, AF, nearest vs linear, sampler state, pixelated textures, Filter Mode Point, nearest neighbor.
+
 Draw a 16 pixel robot at 80 pixels and the GPU has to invent the rest. Nearest filtering repeats the closest pixel and keeps hard squares. Linear filtering mixes the four closest and gives a soft picture. Pixel art wants the first and photos want the second. Trouble starts at sizes such as 5.5 times, where nearest makes some squares 5 wide and others 6, and they crawl as the robot moves. The demo starts at 5.5. Look at the eyes, then try 5.
 
 ## When to use it
 
 Check it on every import, because most engines default to linear and turn pixel art into a blur. Use nearest also for textures that store data, such as IDs or lookup tables, where a mix of two values means nothing.
+
+## When not to use it
+
+Do not change filter settings on textures that already look right. Check them where they are wrong: pixel art often arrives with the default linear filter and goes blurry, so set point (nearest) with no mipmaps and no compression. Do not use nearest for painted or photographic 3D textures; distant shimmer there is a mipmap and anisotropic filtering job, not a filter-mode job. Do not blame the filter for pixel art that shimmers while moving; snap the position to the art grid. For a fractional scale, draw at the whole number below with nearest, then stretch.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Choose the filter per texture. For pixel art use nearest, no mipmaps, no compres
 ## Mistakes to avoid
 
 Mixing pixel art of different scales on one screen. Moving the sprite by fractions of a pixel and blaming the filter for the shimmer; round the position to the art's own grid. Expecting linear filtering to calm a distant floor, when that is the job of mipmaps. Compressing pixel art as if it were a photo, which adds colored dirt around edges.
+
+## Check that it worked
+
+Print the filter mode, mipmap and compression setting of each pixel-art texture and assert point, off, none. Screenshot the sprite at 5x and at 5.5x and assert at 5x each source pixel is a block of equal size and the set of colors in the screenshot is a subset of the source palette (no blended colors). Move the sprite in 0.1 px steps for 2 s and assert no new colors appear.
 
 ## In VR
 

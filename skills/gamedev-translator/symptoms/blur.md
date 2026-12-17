@@ -29,8 +29,21 @@ Each area below can cause this. Match the closest description, then read that le
 
 - image sharpness pumps up and down; textures look blurrier at lower resolution; UI text blurry after lowering resolution: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
 - image blurry after lowering resolution; ghosting or smearing behind moving objects or particles; textures look blurrier with upscaling on; trails after a camera cut: [Upscaling: spatial and temporal](../../game-performance/lessons/upscaling.md)
+- ghost trails behind moving characters, particles or foliage; the whole image smears when i turn the camera; objects moved by a vertex shader leave a blurry streak: [Temporal reprojection and motion vectors](../../game-performance/lessons/temporal-reprojection.md)
 
 ## VR
 
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
 - black or smeared edges at the side of the view during fast turns: [Reprojection and missed frames](../../game-vr/lessons/reprojection.md)
+
+## Materials & surfaces
+
+- bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
+- terrain texture transitions look like a blurry cross-fade; grass to dirt blend looks smeared and fake: [Height-based material blending](../../game-materials/lessons/height-blending.md)
+
+## Environment rendering
+
+- clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)
+- texture gets stretched and smeared when i distort it with a flow map: [Flow maps](../../game-environment/lessons/flow-maps.md)
+- foliage smears or ghosts with temporal anti-aliasing: [Foliage wind animation](../../game-environment/lessons/foliage-wind.md)
+- i want the player to leave a trail in the grass: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)

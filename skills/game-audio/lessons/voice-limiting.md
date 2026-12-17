@@ -1,10 +1,16 @@
 # Voice limiting and priority
 
+Also called: voice management, polyphony, max polyphony, virtual voices, voice stealing, Sound Concurrency, audio ducking, sidechain ducking, too many sounds at once, audio mud, audio channel limit, FMOD virtual voices.
+
 Hardware and middleware can only mix a limited number of sounds at once, and long before that limit the mix turns to mud. Voice management decides which sounds actually play. Each sound gets a priority and a per-event instance limit (no more than three of the same gunshot), and when the budget is full the quietest or least important voice is stolen or made virtual: it keeps its position and time but uses no mixer channel, and comes back if it becomes important again. A newer idea is loudness-based mixing: DICE's HDR audio in Battlefield picks a loudness window so the loudest sounds of the moment set what is audible, and quieter ones drop out until the battle calms down.
 
 ## When to use it
 
 Any game that can trigger many sounds at once: shooters, RTS, hordes, physics-heavy scenes, particle hits. Even small games need instance limits on footsteps, impacts and UI clicks.
+
+## When not to use it
+
+Don't build a voice manager for a small game that never plays more than a dozen sounds at once; the engine's default limits are enough. Per-event instance limits on a few repeated sounds (footsteps, impacts, UI clicks) fix most problems, so add those first. In Godot there is no global virtual voice system, so keep it to max_polyphony and a small pool of players rather than a new system. Never let the limiter steal dialogue or the player's own feedback sounds.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Give every event a priority, a max instance count with a steal mode (oldest, qui
 ## Mistakes to avoid
 
 No instance limits, so twenty overlapping footsteps phase and clip. Stopping voices instead of virtualising them, so loops restart from the beginning when you return. Stealing the player's own feedback sounds. Ranking by priority only and ignoring distance. Testing voice counts in a quiet scene.
+
+## Check that it worked
+
+Log real and virtual voice counts every frame in the worst scene (a big fight, an explosion, a physics pile-up) and check the peak stays under your cap (for example 32 to 64 real voices). Spawn 100 copies of one sound and confirm no more than its instance limit play, using the steal mode you chose. Check a looping ambience that went virtual resumes at the right position, not from the start. In a stress test with 200 simultaneous sounds, confirm dialogue and the player's weapon sound are never stolen.
 
 ## In VR
 

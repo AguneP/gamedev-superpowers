@@ -1,10 +1,16 @@
 # Finite state machine
 
+Also called: FSM, state pattern, HFSM, hierarchical state machine, StateTree, state graph, AnimationNodeStateMachine, game states, character states, player states, enum states, state transitions.
+
 A character with separate flags for jumping, attacking and running has eight combinations, and some of them make no sense. A state machine keeps one current state and a list of allowed moves out of it. From running you can jump or attack; from jumping you can land. If a button asks for something that is not on the list, nothing happens. In the demo the top robot uses three switches and ends up in mixes such as jumping and running at once.
 
 ## When to use it
 
 Use it for characters, doors, menus, match phases and enemies with a handful of modes. With more than about ten states, or with behavior shared by many, use nested states or a behavior tree. If two things are independent, such as walking and aiming, use two small machines.
+
+## When not to use it
+
+Do not build a state machine for something with one or two modes (a boolean is enough), or for independent things such as walking and aiming, which are two small machines. Do not drive gameplay from the engine's animation state machine (Animator, AnimationTree); keep animation and logic apart. Past about ten states, or when many states share behaviour, switch to nested states or a behavior tree rather than adding a framework first. The signal that you need one: several flags (isJumping, isAttacking) combined with if-statements that can reach impossible mixes.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Define the states, and for each one a table from event to next state. Change sta
 ## Mistakes to avoid
 
 Keeping the old flags next to the machine, which brings the impossible combinations back. Changing state in the middle of an update and then running the rest of the old state's code. Putting cleanup, such as turning a hitbox off, in one transition and not in the exit code, so it is skipped when the character is hurt. Adding a state for every combination of walk and weapon.
+
+## Check that it worked
+
+Test every state against every event and assert the expected next state, including events that must be ignored. Fuzz 10,000 random events and assert exactly one state is active at all times and enters minus exits is never more than one. Hurt the character mid-attack and assert the hitbox is off afterwards (cleanup lives in exit code). Re-enter a state and assert its timer is back at zero. Log every transition and read one run to check none are surprising.
 
 ## In VR
 

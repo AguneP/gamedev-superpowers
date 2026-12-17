@@ -9,7 +9,7 @@
    {
     "first": true,
     "book": "gea3",
-    "where": "Chapter on resources and the file system (streaming, world chunks, memory management for streaming)",
+    "where": "Ch. 7 Resources and the File System (streaming, world chunks)",
     "why": "How shipped engines lay out world chunks, async I/O and memory pools for streaming."
    },
    {
@@ -53,7 +53,9 @@
    "unreal": "World Partition with streaming sources and per-grid Loading Range; Data Layers; HLOD for what is unloaded. Level Streaming Volumes for older setups.",
    "godot": "ResourceLoader.load_threaded_request() then load_threaded_get(); add/remove chunk scenes as children."
   },
-  "vr": "A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching."
+  "vr": "A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching.",
+  "avoid": "Do not stream a world that loads in a couple of seconds or fits in memory on your lowest device: use one scene and a loading screen, because streaming makes saves, AI and quests handle places that are not loaded. Do not hand-write it in Unreal when World Partition covers the case. If the hitch comes from creating hundreds of objects in the frame a chunk arrives, smaller chunks do not fix it; spread the instantiation over frames. A freeze when a big texture or scene first loads is asset loading, so use async loading and preloading for that.",
+  "verify": "Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived."
  },
  "steering-behaviors": {
   "symptoms": [
@@ -111,7 +113,9 @@
    "unreal": "UCrowdFollowingComponent (Detour Crowd) or RVO Avoidance on CharacterMovementComponent; Mass AI for large crowds.",
    "godot": "NavigationAgent3D with avoidance_enabled (RVO); use velocity_computed for the safe velocity."
   },
-  "vr": "Enemies that steer into the player's personal space feel threatening in VR. Add a comfort radius (≈0.5–1 m) to separation from the player."
+  "vr": "Enemies that steer into the player's personal space feel threatening in VR. Add a comfort radius (≈0.5–1 m) to separation from the player.",
+  "avoid": "Do not use steering alone for movement in mazes, corridors or tile maps with walls: it only sees what is nearby and gets stuck in dead ends. Use a path (A* or navmesh) and add steering only for local avoidance. If the engine's own agents (NavMeshAgent, Detour crowd, NavigationAgent avoidance) already look right, do not write your own. Hand-written steering fits flocks, fish, missiles and units on open ground. With only a few units and turn-based movement it adds nothing.",
+  "verify": "Assert no unit exceeds its speed limit and no velocity is NaN, including a test with two units on exactly the same spot. Arrival test: the unit reaches the goal radius, ends below 0.05 speed and flips direction fewer than three times near the target. With 100 units run 10 s and assert the smallest pairwise distance stays near one body width or more. Put a unit between a wall and its goal and assert it still moves. At 500 units check the neighbour search uses a grid and the step stays within budget. Draw the desired and steering vectors for a screenshot."
  },
  "particle-system": {
   "symptoms": [
@@ -158,7 +162,9 @@
    "unreal": "Niagara: CPU or GPU sim per emitter; Fixed Bounds on GPU emitters; Scalability settings per platform. For many short bursts, push events into a Niagara Data Channel instead of spawning a component per effect.",
    "godot": "GPUParticles3D (GPU) or CPUParticles3D; ParticleProcessMaterial curves for size/colour over life."
   },
-  "vr": "Particles are flat quads; stereo makes that obvious when they are close. Use soft particles, mesh particles near the camera, and keep big translucent particles out of the player's face (fill cost x2)."
+  "vr": "Particles are flat quads; stereo makes that obvious when they are close. Use soft particles, mesh particles near the camera, and keep big translucent particles out of the player's face (fill cost x2).",
+  "avoid": "Do not write your own particle system when the engine has one; configure it. Use an animated sprite for one explosion that must look identical each time, and real physics objects for debris the player can touch. Do not move to GPU particles (VFX Graph, Niagara GPU) for a few hundred particles: the CPU system is simpler and supports collisions. If an effect is slow because of big transparent sprites, adding or removing particles will not help; that is overdraw, so check the overdraw view and test at 50% resolution before changing counts.",
+  "verify": "Log the live particle count over time and assert the peak stays under the maximum you set. Run at 30 fps and 120 fps for 5 s and assert the number of particles spawned is equal within 2%. Fire 20 effects at once and check p99 frame time stays under budget, with GPU ms at the worst moment compared before and after. Take a screenshot of the effect at 1, 25, 50 and 100% of its life to check the size and opacity curves."
  },
  "state-machine": {
   "symptoms": [
@@ -212,7 +218,9 @@
    "unreal": "StateTree for gameplay/AI logic; Animation Blueprint state machines for animation only.",
    "godot": "No built-in gameplay FSM; a node-per-state pattern is common. AnimationTree has an AnimationNodeStateMachine for animation."
   },
-  "vr": "Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a classic place for an explicit FSM; most grab bugs are missing transitions."
+  "vr": "Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a classic place for an explicit FSM; most grab bugs are missing transitions.",
+  "avoid": "Do not build a state machine for something with one or two modes (a boolean is enough), or for independent things such as walking and aiming, which are two small machines. Do not drive gameplay from the engine's animation state machine (Animator, AnimationTree); keep animation and logic apart. Past about ten states, or when many states share behaviour, switch to nested states or a behavior tree rather than adding a framework first. The signal that you need one: several flags (isJumping, isAttacking) combined with if-statements that can reach impossible mixes.",
+  "verify": "Test every state against every event and assert the expected next state, including events that must be ignored. Fuzz 10,000 random events and assert exactly one state is active at all times and enters minus exits is never more than one. Hurt the character mid-attack and assert the hitbox is off afterwards (cleanup lives in exit code). Re-enter a state and assert its timer is back at zero. Log every transition and read one run to check none are surprising."
  },
  "pathfinding": {
   "symptoms": [
@@ -267,7 +275,9 @@
    "unreal": "Recast/Detour NavMesh (UNavigationSystemV1::FindPathToLocationSynchronously or async); Mass for crowds.",
    "godot": "NavigationServer3D / NavigationAgent3D for meshes; AStarGrid2D for grids, with diagonal_mode and heuristics built in."
   },
-  "vr": "Teleport locomotion can use the same NavMesh to validate targets, so players can't teleport into places the AI can't reach."
+  "vr": "Teleport locomotion can use the same NavMesh to validate targets, so players can't teleport into places the AI can't reach.",
+  "avoid": "Do not write A* when the engine has navigation (navmesh, AStarGrid2D, Detour): use that first. Do not search on open ground with no walls (walk straight), and do not run one search per unit when hundreds of units share a goal (use a flow field). Do not search every frame for unreachable goals or for every unit at once; cap searches per frame. Signs that you need your own: units on a tile map or waypoint graph with different goals and no engine navmesh.",
+  "verify": "On 100 random grids compare your path length to a plain Dijkstra and assert they are equal, never longer. For an unreachable goal assert it returns 'no path' quickly, within a node cap and about 1 ms. On a 256 by 256 worst-case map print nodes expanded and ms per search, and assert it fits the budget or is sliced across frames. With 200 units assert searches per frame stay under the cap. Check a path does not cut between two diagonal walls and that closing a door triggers a repath."
  },
  "object-pooling": {
   "symptoms": [
@@ -293,7 +303,7 @@
    },
    {
     "book": "gea3",
-    "where": "Memory management chapter (pool allocators)",
+    "where": "Section 6.2 Memory Management (pool allocators)",
     "why": "Engine-level pool allocators and why fixed-size blocks avoid fragmentation."
    },
    {
@@ -320,7 +330,9 @@
    "unreal": "No generic actor pool; write one (hide, disable collision and tick, park at a fixed spot) and pre-spawn during loading. Project Orion has a reference implementation. Pooling also cuts garbage for the UObject GC. Niagara has its own component pooling (Pooling Method on spawn).",
    "godot": "Manual pools: remove_child / add_child or set process_mode = DISABLED and hide, instead of queue_free()."
   },
-  "vr": "A GC spike is a dropped frame in the headset. Pool projectiles, impact effects, decals and audio sources, and pre-warm pools during loading screens."
+  "vr": "A GC spike is a dropped frame in the headset. Pool projectiles, impact effects, decals and audio sources, and pre-warm pools during loading screens.",
+  "avoid": "Pooling fixes repeated short garbage-collection or instantiate spikes during play: things created and destroyed many times a second, such as bullets, hit effects and damage numbers. It does not fix a one-time freeze on first use or at load time. That is asset loading (large textures, scenes, meshes read when first needed), where async loading and preloading fix it, or shader compilation, where a warm-up fixes it. A pool of objects whose assets are not loaded stalls just the same. Tell them apart: if the stall happens only the first time and the profiler shows load, deserialize or texture upload, do not pool; if it repeats and the profiler shows GC.Alloc growth, Instantiate or Destroy cost or GC spikes, pool. Also skip it for things made once per level, for C++ or Rust code with no collector pause, and for spawn rates of a few per second.",
+  "verify": "Run a stress test at your highest expected spawn rate (for example 500 spawns per second) for 60 s. After warm-up, assert Instantiate calls are 0, GC allocation per frame is near 0 B and no frame is above 2x the median. Compare GC collection count and allocated bytes per minute before and after. Log the pool's high-water mark and assert it never exceeds the pool size and 'pool empty' events are 0 in normal play. Correctness test: return an object twice and assert it is ignored, and compare every field of a reused object against a fresh one."
  },
  "seeded-noise": {
   "symptoms": [
@@ -403,6 +415,8 @@
    "unreal": "FRandomStream(Seed) for deterministic randoms; FMath::PerlinNoise2D/3D (unseeded, offset input).",
    "godot": "FastNoiseLite with .seed, .fractal_octaves; RandomNumberGenerator with .seed (don't use the global randi())."
   },
-  "vr": "No VR-specific concern, but deterministic generation also makes multiplayer and bug reproduction easier."
+  "vr": "No VR-specific concern, but deterministic generation also makes multiplayer and bug reproduction easier.",
+  "avoid": "Do not use noise for levels, landmarks, quests or anything that must be exactly authored: noise makes ground, so place important things by hand. Do not use an engine's unseeded noise (Mathf.PerlinNoise, FMath::PerlinNoise) when the world must be reproduced from a seed; offset the input or use a seeded generator. If maps are hand-made and nothing is saved by seed, there is no reason to add it. If generation is slow, that is a job for chunking, time slicing or jobs, not a different noise.",
+  "verify": "Generate the world twice with seed 42, including once in a fresh process, and assert the heightmap hashes match; a different seed must give a different hash. Generate chunk (3,5) first and again after generating others, and assert identical hashes (order independence). Keep a golden hash for seed 42 per generator version in the repo so a change without a version bump fails. Fire an unrelated random call (a particle effect) and assert the map hash does not change. Assert samples at integer coordinates are not all zero, and render a heightmap image to check for coastlines with three to five octaves."
  }
 }

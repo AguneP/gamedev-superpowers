@@ -1,0 +1,98 @@
+[
+ {
+  "slug": "temporal-reprojection",
+  "name": "Temporal reprojection and motion vectors",
+  "tagline": "reuse last frame's pixels, and know exactly when not to",
+  "text": "A temporal effect reuses work from earlier frames. For each pixel in this frame you ask where that same surface point was last frame, read the old result from there, and blend a little of the new frame into it. That lookup is reprojection, and the per-pixel offset it needs is the motion vector. Because the history image already holds many frames, one extra sample per frame piles up into a lot of data. TAA uses this for anti-aliasing: the camera is nudged by a sub-pixel jitter each frame (a Halton (2,3) sequence of 8 to 16 offsets works well), so each frame samples a different spot inside the pixel and the blend converges on a supersampled image. TSR, FSR 2, DLSS, temporal denoisers, SSR and volumetric fog run the same loop with other inputs. The loop is only correct while the old data still describes the same surface, so the history is checked: clamp or clip it to the range of colors in the current 3x3 neighborhood, usually in YCoCg, and treat newly uncovered pixels (disocclusion) as having no history. A typical blend keeps 90 to 95 percent history. Nearly every temporal bug is one of two things: a pixel with a wrong motion vector, or a rejection step that is too loose (ghosts) or too tight (flicker).",
+  "prompt": "Implement the shared temporal layer. 1) Jitter: each frame add a Halton (2,3) offset (index mod 8 or 16, minus 0.5, in pixels) to the projection matrix, and keep the unjittered matrices for motion vectors. 2) Velocity: write an RG16F screen-space vector (current minus previous position, jitter removed) for every visible mesh using last frame's model matrix and last frame's skinned or animated vertex positions; derive camera-only motion for everything else from depth. 3) Resolve: take the velocity from the closest-depth pixel of the 3x3, read history at uv - velocity, clip it to the 3x3 YCoCg box (mean +/- 1 sigma), blend 5-10% new. Reset history on cuts and off-screen reads. Add debug views for velocity length and for clip amount.",
+  "sections": [
+   [
+    "When to use it",
+    "Build or tune this layer when you adopt TAA, a temporal upscaler (TSR, FSR 2, DLSS, XeSS, Unity STP), a temporal denoiser, or any effect that spreads its sampling over several frames, such as SSAO, SSR or volumetric fog. It pays off most in deferred renderers, where MSAA is expensive and the real problem is shading aliasing (specular, thin geometry, alpha test). Do not use it for pixel-art or 2D games with integer scaling: they have no sub-pixel detail to recover. Do not rely on it while most of the screen cannot give a correct motion vector (many alpha-blended effects, vertex-animated meshes, scrolling textures); fix that first, or use MSAA, SMAA or a spatial upscaler (see anti-aliasing and upscaling). In VR, forward MSAA is usually the safer default. If your engine already ships TAA or TSR, switch it on and fix your motion vectors instead of writing a resolver."
+   ],
+   [
+    "Implementation example",
+    "```\n// CPU, once per frame\nj = ( halton(2, frame % 16 + 1) - 0.5,  halton(3, frame % 16 + 1) - 0.5 )   // pixels\nprojJittered = proj;  projJittered[2][0] += 2*j.x / width;  projJittered[2][1] += 2*j.y / height  // signs depend on your matrix convention\n// motion vector pass: use the UNJITTERED matrices, and last frame's deformed vertex\ncur  = viewProj     * model     * skinnedPos(boneMatrices)\nprev = prevViewProj * prevModel * skinnedPos(prevBoneMatrices)\nvelocity = (cur.xy / cur.w - prev.xy / prev.w) * 0.5                       // uv units, current minus previous\n// resolve pass\nv      = velocity at the closest-depth pixel of the 3x3\nhist   = toYCoCg( sample(historyTex, uv - v) )\nn      = 3x3 neighbors of the current color, in YCoCg\nmu, sd = mean(n), stddev(n)\nhist   = clipToBox(hist, mu, mu - sd, mu + sd)        // move toward mu until inside the box\nalpha  = 0.1                                          // 0.04 .. 0.12; more new data if history was clipped far\nout    = lerp(hist, toYCoCg(current), alpha)\nif (offscreen(uv - v) || cameraCut) out = toYCoCg(current)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Leaving the jitter in the motion vectors. Build velocity from the unjittered view-projection matrices (current and previous); with jitter left in, a perfectly still scene gets a small nonzero vector that changes every frame and the image shimmers or streaks. Giving skinned, cloth or vertex-animated meshes the same position for 'previous' and 'current'. The vertex shader needs last frame's bone matrices or deformed positions (Playdead's INSIDE code keeps previous positions in a second vertex stream); without them the character's vector holds only camera motion and it drags a ghost. Forgetting everything that is not an opaque mesh: particles, alpha-blended effects, decals, UI, procedural wind and textures that scroll by UV offset. Karis lists procedural animation, scrolling textures and almost-opaque translucency as the hard cases. Write vectors where you can; otherwise draw the object after the temporal resolve or give it a reactive mask that lowers the history weight. Tuning rejection by eye on one scene. A wide clip box (large variance scale) keeps still images stable but leaves ghosts; a tight one removes ghosts but lets thin lines flicker, because their history is clipped away on frames where the neighbors miss them. Salvi's slides start from a scale of 1. Clamping in RGB instead of clipping in YCoCg. A plain min/max clamp piles colors into box corners and shows 3x3 box artifacts; Karis moved to YCoCg, a rounded neighborhood and clipping the line from history toward the box. Averaging bright HDR values also lets one hot pixel dominate, so weight samples by 1/(1+luma) or tone-map before the blend. Not resetting history after a camera cut, teleport or resolution change, and not rejecting history that lands off screen, so the old scene bleeds into the first frames. And forgetting the mip bias: jitter plus the temporal blend recovers detail only if textures are sampled sharper than normal (Godot applies -0.5 with TAA)."
+   ]
+  ],
+  "related": [
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "upscaling",
+    "Upscaling: spatial and temporal"
+   ],
+   [
+    "denoising",
+    "Ray tracing denoisers"
+   ],
+   [
+    "debug-visualization",
+    "Debug drawing and in-game tools"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "153"
+ },
+ {
+  "slug": "gpu-frame-captures",
+  "name": "GPU frame captures",
+  "tagline": "stop the frame, sort the events by cost, then fix the top one",
+  "text": "A GPU frame capture records every graphics command of one frame, plus the data those commands used, so a tool can replay the frame and let you stop at any event. You get the event list (draws, dispatches and copies, grouped into passes by debug markers), the render targets after each event, the pipeline state, the textures and buffers, and, with timing on, how long each event took on the GPU. A CPU profiler cannot show this: the GPU runs behind the CPU on its own queue. Start with two cheap tests. Compare CPU and GPU frame time (stat unit, Frame Timing, the debugger's stats). Then lower the render resolution: at 50 percent scale a purely pixel-bound frame sheds about 75 percent of its time, while a frame that barely changes is limited by something else (vertices, bandwidth, tiny draws, the CPU). Then capture the worst spot, sort events by duration and read the top five: target sizes, overdraw, redundant copies. Vendor tools add hardware counters. NVIDIA's peak-performance method ranks GPU units by percent of peak: above 80 percent on the top unit means remove work from that unit; below 60 percent everywhere means the GPU is stalled or starved. Captured times include replay overhead, so rank passes with them and confirm every change in the running game.",
+  "prompt": "Produce a GPU cost report before changing code. 1) In a development or profiling build (not the editor), vsync off, log CPU ms and GPU ms over 300 frames. 2) Repeat at render scale 1.0, 0.75 and 0.5 and compute pixelBound = (gpu1.0 - gpu0.5) / (0.75 * gpu1.0). 3) Put debug markers around every pass, then capture one frame at the worst spot with the engine's frame debugger, RenderDoc, PIX, Nsight, RGP or Xcode. 4) Tabulate the top 5 events by GPU ms: percent of frame, render-target size and format, draw count. 5) Name the likely limiter, propose one change, apply it and re-measure in the running game.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a capture once you know or suspect the GPU is the limiter: frame time follows GPU time, stat unit shows GPU near Frame, or lowering render scale raises the frame rate. It answers 'which pass is expensive?' before you touch a shader, and it finds the classic waste: a render target that is 4K when it should be 1080p, redundant full-screen copies, a shadow map drawn twice, hundreds of tiny draws. Do not use a one-frame capture when the CPU thread is the longest bar (use the CPU profiler, see profiling and draw calls), or for occasional hitches from shader compilation, GC or streaming; those need a timeline over many frames, such as Unreal Insights or a PIX timing capture. Do not capture on a machine unlike your target: a fast desktop GPU hides the bandwidth problem of a phone or headset. On consoles you need the platform holder's own tools."
+   ],
+   [
+    "Implementation example",
+    "```\n// A. in-game GPU timers: one timestamp pair per pass\npool = timestampPools[frameIndex % 3]            // ring of 3, never read the frame still in flight\nscope(name):  writeTimestamp(pool, slot)          // before the pass\n              ...record the pass...\n              writeTimestamp(pool, slot + 1)      // after the pass\nendFrame():   resolveQueries(pool, readbackBuf)\n// read the results 2-3 frames later so the CPU never waits for the GPU\nms = (tEnd - tBegin) * tickPeriodNs / 1e6         // Vulkan: limits.timestampPeriod; D3D12: ticks / GetTimestampFrequency()\n// B. bottleneck triage the agent runs\nfor s in [1.0, 0.75, 0.5]:\n    setRenderScale(s); warmup(60); gpu[s] = median(gpuMs over 300 frames)\npixelBound = (gpu[1.0] - gpu[0.5]) / (0.75 * gpu[1.0])      // 1.0 means purely pixel-bound\nif cpuMs > gpu[1.0]:   report('CPU-bound: use the CPU profiler')\nelif pixelBound > 0.6: report('pixel-bound: check overdraw, shader cost, render-target size')\nelif pixelBound < 0.2: report('not pixel-bound: check vertex work, bandwidth, barriers, tiny draws')\nelse:                  report('mixed: fix the top pass first, then retest')\n```"
+   ],
+   [
+    "Common mistakes",
+    "Trusting milliseconds from a capture taken in the editor, with validation layers or the debug runtime on, or with the engine's own draw-event overhead enabled. Capture a development or profiling build and use the numbers to rank passes, not as final truth. Reading the CPU time of a draw call as GPU time. On D3D12 and Vulkan the GPU cost comes from timestamps written on the GPU timeline, not from how long the API call took. Leaving events unnamed. Without markers (PIX events, Vulkan debug utils labels, glPushDebugGroup) the list is thousands of anonymous draws; name every pass and every big feature so the tree reads like your frame graph. Capturing an easy frame, or capturing once. Take the worst spot, take it twice, and expect GPU clock changes to move timings; lock clocks where the platform allows it (D3D12 has SetStablePowerState for development machines) and change only one thing between captures. Optimizing the longest bar without checking it is on the critical path. A pass that overlaps with work on another queue (async compute) may cost nothing; read the timeline lanes in PIX or RGP before you decide. Treating an overlay as cost. A quad overdraw overlay counts shaded 2x2 pixel quads and small triangles waste work there, but only the event's own duration says whether it matters."
+   ]
+  ],
+  "related": [
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "render-scale",
+    "Render scale and dynamic resolution"
+   ],
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "154"
+ }
+]

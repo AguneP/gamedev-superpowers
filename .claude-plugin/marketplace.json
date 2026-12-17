@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "gamedev-superpowers",
-      "description": "Game development knowledge for coding agents: 129 techniques with specs, engine notes and sources.",
+      "description": "Game development knowledge for coding agents: 182 techniques with specs, engine notes, checks and sources, plus 11 from-scratch build guides.",
       "source": "./"
     }
   ]

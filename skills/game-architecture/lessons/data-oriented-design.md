@@ -1,10 +1,16 @@
 # Data-oriented design and ECS
 
+Also called: DOD, SoA, AoS, structure of arrays, array of structs, cache locality, cache misses, cache friendly code, Burst compiler, C# Job System, data locality, hot cold splitting.
+
 A CPU is fast at arithmetic but slow at fetching memory that is not already in its cache. Object-oriented code often scatters the data one loop needs across many heap objects, so each update waits on memory. Data-oriented design starts from the data: put the fields one system reads next to each other in arrays (structure of arrays), process them in tight loops with no virtual calls, and the hardware prefetcher keeps the cache full. Entity Component System (ECS) frameworks build this in: entities are IDs, components are plain data stored in packed chunks by archetype, and systems are loops over the components they need. That is how V Rising runs about 1,600 systems over a persistent open world.
 
 ## When to use it
 
 Large counts of similar entities: projectiles, crowds, particles, physics bodies, building pieces, AI agents; and any loop that shows memory stalls in the profiler. Overkill for UI, menus and unique gameplay scripts, where readability beats cache layout.
+
+## When not to use it
+
+Don't restructure code into arrays and jobs until a profile of a release build shows one loop over thousands of similar elements dominating the frame with cache misses or allocations. Code that runs once per frame, UI, menus and unique gameplay logic should stay readable object code. Below a few thousand items the cause is often an allocation or an O(n²) lookup, which a local fix removes. In engines built around nodes or MonoBehaviours, apply it only to the hot loop (MultiMesh, servers, Burst jobs).
 
 ## Reference design
 
@@ -27,6 +33,10 @@ When a system updates thousands of similar things per frame, store the fields it
 ## Mistakes to avoid
 
 Converting everything to ECS, including code that runs once per frame and gains nothing. Structural changes (adding or removing components) inside hot loops, which move entities between chunks. Storing big rarely-used fields next to hot ones. Measuring with a debug build, where the gains do not show. Keeping references between entities as pointers instead of IDs.
+
+## Check that it worked
+
+Profile an optimised build (release, IL2CPP or equivalent), not the editor in debug. Record milliseconds for the system at 1k, 10k and 100k elements before and after; per-element time should fall and scale about linearly. Check that garbage allocated inside the loop is 0 bytes per frame, and look at cache-miss counters if your platform tool exposes them (for example VTune or perf). Run old and new versions for 600 ticks with the same seed and compare the results to make sure behaviour did not change.
 
 ## In VR
 

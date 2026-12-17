@@ -1,10 +1,16 @@
 # Shadow maps
 
+Also called: shadow acne, peter panning, cascaded shadow maps, CSM, PCF, PCSS, VSM, virtual shadow maps, shadow bias, soft shadows, ray-traced shadows, shadow cascades.
+
 A shadow map renders the scene's depth from the light's point of view. When a pixel is shaded, it is projected into that map: if something closer to the light was stored there, the pixel is in shadow. The map has a finite resolution and depth precision, so a surface can shadow itself in stripes, called shadow acne. A depth bias fixes acne but too much of it detaches shadows from their casters, called peter-panning. Slope-scaled bias and normal offset grow the bias only where the surface is steep to the light, and cascades give the area near the camera more of the map's resolution.
 
 ## When to use it
 
 For every real-time light that casts shadows. Bake static shadows into lightmaps where possible, and limit the number of shadow-casting lights, since each one renders the scene again.
+
+## When not to use it
+
+Do not make every light cast shadows: each shadow-casting light renders the scene again. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.
 
 ## Reference design
 
@@ -27,15 +33,23 @@ Use cascaded shadow maps for the sun (3–4 cascades fitted to the view, stabili
 
 One huge shadow map stretched over the whole level. Fixing acne with a large constant bias only. Cascades that crawl and shimmer because they are not snapped to texels. Every light casting shadows by default.
 
+## Check that it worked
+
+Build a test scene: low sun (5 to 10 degrees) on flat ground, a thin box lying on the floor and a character standing on it. Screenshot it and check there are no stripes (acne) and that shadows touch their casters (no visible gap at contact). Turn the camera slowly through 360 degrees and compare frames: shadow edges must not crawl or shimmer when the camera only rotates. Use the cascade colour or split debug view to check the splits. Log the shadow-pass GPU ms and the shadow-casting light count per frame, and assert them against your budget.
+
 ## Variants
 
-All of these start from Williams' depth map; the variants fight the same two problems, aliasing and hard edges.
+Most variants start from Williams' depth map and fight its two problems, aliasing and hard edges; capsule, distance-field, contact and cloud shadows add cheaper occlusion where a depth map is too coarse or too costly.
 
 - **Basic shadow map** (1978): Render depth from the light, then compare each pixel's distance to the light against it. Cost: one extra depth pass per light. Good: simple, works with any geometry. Watch out: jagged edges, acne and peter-panning without bias tuning.
 - **PCF** (1987): Do the depth comparison at several nearby texels and average the results, not the depths. Cost: low per extra tap. Good: soft-looking, anti-aliased edges. Watch out: uniform softness: contact points are as blurry as far edges.
 - **Cascaded shadow maps** (2006 →): Split the view frustum by distance and give each slice its own shadow map, so texel density follows the camera. Cost: one depth pass per cascade. Good: sharp shadows near the camera over large outdoor views. Watch out: visible seams between cascades; shimmering unless snapped to texels.
 - **Variance shadow maps** (2006): Store depth and depth², and use Chebyshev's inequality to estimate how much of a filtered region is lit, so the map itself can be blurred and mip-mapped. Cost: low to filter. Good: cheap wide blurs, hardware filtering. Watch out: light bleeding where shadows overlap.
 - **PCSS (contact-hardening)** (2005, NVIDIA): Search the shadow map for blockers to estimate the penumbra width, then run PCF with that width. Cost: medium. Good: hard at contact, soft far away, like real area lights. Watch out: the blocker search is costly and noisy at large sizes.
+- **Capsule shadows** (2010s →, Unreal Engine 4): Stand in for a character with a few capsules taken from its physics asset, and shade soft occlusion from those capsules per pixel. No shadow map is rendered. Cost: low; grows with the number of capsules and the pixels they cover. Good: very soft shadows that ground characters in indirectly lit areas, where shadow maps give nothing. Watch out: only spheres and capsules, so no crisp shape; Unreal skips it for lights that use Virtual Shadow Maps.
+- **Distance-field shadows** (2015, Unreal Engine 4): March from each pixel toward the light through per-mesh signed distance fields. The closest distance the ray passes to an occluder also gives a cone estimate, so area-light penumbras cost nothing extra. Cost: medium; grows with the number of fields along each ray. Good: soft area shadows far from the camera, with no cascades and no shadow-map resolution to tune. Watch out: only meshes with a distance field; small details are lost at the field's resolution; fields take memory.
+- **Cloud shadows** (2010s →): Darken the sun with the shadow of the clouds. Either project a scrolling cloud-density texture along the light direction, or sample a shadow map made from the cloud layer itself (Unreal's volumetric clouds use a ray-marched shadow or a cascaded Beer shadow map). Cost: very low for a scrolling texture; low to medium for a cloud shadow map. Good: large moving shadows that make the sky and weather readable from the ground. Watch out: a projected texture does not match the sky unless you drive both from the same data; sun only, and ignores scene geometry.
+- **Contact shadows** (2019, Days Gone (sunlight)): For each pixel, march a short ray toward the light through the depth buffer. If the ray passes behind something visible, the pixel is shadowed. Add it on top of shadow maps. Cost: low to medium; one short ray march per pixel and light. Good: fine detail and tight contact points that no shadow-map resolution can hold. Watch out: only sees what is on screen, so hidden or off-screen casters leave no shadow; thin objects leak; short range.
 - **Virtual shadow maps** (2021, Unreal Engine 5): One huge virtual shadow map (16k × 16k per light) split into pages that are only rendered where the screen needs them, and cached between frames. Cost: medium, scales with what changes. Good: consistent high resolution, pairs with dense Nanite geometry. Watch out: invalidations from moving lights or geometry are expensive.
 - **Ray-traced shadows** (2018 →): Cast a ray from each pixel toward the light (several, for area lights) and denoise. Cost: high. Good: exact contact hardening, no bias or resolution problems. Watch out: needs RT hardware and a denoiser.
 

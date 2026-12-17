@@ -1,10 +1,16 @@
 # Command pattern
 
+Also called: undo redo, undo stack, command queue, input commands, rebindable controls, key rebinding, action queue, macro recording, ICommandData, Enhanced Input, Unity Input System, EditorUndoRedoManager.
+
 A command is an action turned into an object: 'move unit 7 to (12, 4)' or 'jump'. Instead of input code calling player.jump() directly, it creates a command and hands it to whoever executes it. That small change gives a lot: you can remap controls by swapping which command a button makes; the same commands can come from a player, an AI or the network; you can store them to undo and redo (each command knows how to reverse itself, or you store the state it changed); and you can record the stream of commands to replay a match or a bug. Deterministic replays and lockstep networking both rest on this idea: if the simulation is deterministic and you have the same starting state, seed and command list, you get the same game.
 
 ## When to use it
 
 Use for undo/redo in editors and puzzle or strategy games, input remapping, replays and kill-cams, turn-based and RTS games, lockstep or rollback networking, and AI that should drive the same interface as the player. Overkill for a simple action game where input directly drives a character controller and nothing needs recording.
+
+## When not to use it
+
+Don't wrap every input in a command object for a simple action game where the controller reads input and moves a character, and nothing needs undo, replay or networking. Remapping alone can be done with the engine's input action system. Don't turn continuous analog input into one command per frame unless you need to record or send it; sample it into one input struct per tick instead. If state is small, saving and restoring a snapshot is simpler than writing an Undo method for each action.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Route all gameplay-changing input through commands. A command is a small seriali
 ## Mistakes to avoid
 
 Commands that hold live object references instead of IDs, so they cannot be saved, sent or replayed. Undo implemented by reversing math that is not exactly reversible (floats, clamping); store the old value instead. Replays that drift because something outside the command stream (frame-rate-dependent physics, unseeded random, iteration over unordered sets) affects the simulation. Undo stacks with no size cap. Making every tiny UI action a command.
+
+## Check that it worked
+
+Record the command stream, seed and starting state of a 60-second session, replay it in a fresh run, and compare a state hash every 60 ticks; the first mismatch tells you the tick where the replay drifts. For undo, apply 100 random commands, undo them all and assert the state equals the starting snapshot exactly, then redo all and assert it equals the final state. Serialize every command type to bytes and back and assert equality. Confirm the undo stack has a size cap and that a new command clears the redo stack.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Service locator and dependency injection
 
+Also called: singleton, singletons, DI container, IoC, inversion of control, Zenject, VContainer, autoload, GameInstanceSubsystem, composition root, global manager, AudioManager.Instance.
+
 Most games have services many objects need: audio, save system, analytics, input, online platform. The quick fix is a singleton (AudioManager.Instance), but singletons are hidden global state: any code can touch them, they make load order fragile, and they are hard to replace in tests or per platform. A service locator is a registry: services are registered once at startup and code asks the locator for an interface (IAudio). You can swap implementations (a null audio service for tests, a platform-specific save service) in one place. Dependency injection (DI) goes further: objects receive what they need through their constructor or fields, set up by a composition root or container, so dependencies are visible and nothing reaches out to a global. Engines offer their own versions: Unreal subsystems, Godot autoloads, Unity frameworks like VContainer or Zenject.
 
 ## When to use it
 
 Use a locator or injection for cross-cutting services that differ by platform, build or test (save, achievements, platform services, audio backend, analytics). Plain direct references are better for things inside one feature. A singleton is acceptable only for truly global, stateless, engine-level utilities. Full DI containers pay off in larger codebases and teams; small projects can use a simple locator.
+
+## When not to use it
+
+Don't add a DI container or locator to a small project with a handful of managers. A bootstrap scene or autoload that passes references to the scenes that need them is enough. Don't replace a singleton just for style: if it has one implementation, never gets swapped and causes no test or load-order trouble, leave it. Reflection-based containers cost startup time and can break under IL2CPP stripping or on AOT-only consoles. Inside one feature, use plain serialized references.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Define each shared service as an interface (IAudio, ISaveStore, IAnalytics, IPla
 ## Mistakes to avoid
 
 Calling the locator everywhere, which is just a singleton with extra steps and still hides dependencies. Services that depend on each other in a cycle at startup. Resolving services every frame instead of caching. Static singletons that survive scene reloads with stale state. Huge DI container setups with reflection costs on platforms with AOT compilation (IL2CPP, consoles) or slow startup. No null fallback, so a missing service crashes far from the cause.
+
+## Check that it worked
+
+Write a test that boots the core scene with fake services (null audio, in-memory save, no platform SDK) and runs 300 ticks with no errors. Search gameplay code for static `.Instance` or global service access; the count should fall to 0 for the services you moved. Register the services in two different orders and assert the game behaves the same. Log the time the composition root takes (a few milliseconds is expected), and remove one service to check it logs once and falls back to the null version instead of crashing.
 
 ## In VR
 

@@ -1,0 +1,291 @@
+{
+ "foliage-wind": {
+  "symptoms": [
+   "trees look stiff and dead",
+   "all the trees sway in sync",
+   "branches stretch or leaves detach when the wind is strong",
+   "the shadows of the trees do not move with the leaves",
+   "foliage smears or ghosts with temporal anti-aliasing"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "book-chapter",
+    "title": "Chapter 16. Vegetation Procedural Animation and Shading in Crysis",
+    "by": "Tiago Sousa (Crytek)",
+    "year": 2007,
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis",
+    "why": "The clearest short account of layered vertex wind: main bending from height and a wind vector, detail bending from painted vertex colors, triangle-wave approximations of sine, and the length-preserving rescale. Includes the shader listings."
+   },
+   {
+    "kind": "docs",
+    "title": "Pivot Painter Tool 2.0 in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pivot-painter-tool-2-0-in-unreal-engine",
+    "why": "How per-branch pivots, axes and hierarchy depth are baked into textures, the import settings that keep the data intact (no mipmaps, sRGB off, nearest filter), the four wind levels in the foliage material function, and the optimization advice."
+   },
+   {
+    "kind": "docs",
+    "title": "Nanite Foliage",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage",
+    "why": "Why WPO wind is a poor match for Nanite (conservative cluster bounds, extra programmable raster bins) and the alternative: wind through a bone hierarchy with Nanite Skinning and the experimental Dynamic Wind plugin."
+   },
+   {
+    "kind": "docs",
+    "title": "Wind overview (SpeedTree Runtime SDK)",
+    "by": "SpeedTree (Unity Technologies)",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/speedtree-runtime-sdk/manual/wind-overview.html",
+    "why": "How a shipping middleware does it: per-vertex wind weights and noise offsets, a rolling-wind noise texture, and a small CPU state machine that uploads a few control variables to a constant buffer."
+   },
+   {
+    "kind": "docs",
+    "title": "Games wind (SpeedTree Modeler)",
+    "by": "SpeedTree (Unity Technologies)",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/speedtree-modeler/manual/wind-games.html",
+    "why": "The wind controls artists tune: constant strength, gust frequency, and the rule that shared motion should be slower than branch motion, which should be slower than leaf motion."
+   },
+   {
+    "kind": "talk",
+    "title": "Blowing from the West: Simulating Wind in 'Ghost of Tsushima'",
+    "by": "Bill Rockenbeck (Sucker Punch)",
+    "year": 2021,
+    "venue": "GDC 2021",
+    "url": "https://gdcvault.com/play/1027350/Blowing-from-the-West-Simulating",
+    "why": "A wind field that drives cloth, particles and millions of grass blades at game scale. Only the abstract is public; the Game Developer write-up below summarizes the wind-volume idea."
+   },
+   {
+    "kind": "article",
+    "title": "Using vorticles to simulate wind in Ghost of Tsushima",
+    "by": "Game Developer staff",
+    "year": 2021,
+    "url": "https://gamedeveloper.com/design/using-vorticles-to-simulate-wind-in-i-ghost-of-tsushima-i-",
+    "why": "A readable summary of the talk: heuristics over fluid dynamics, a single authored wind vector outside the Guiding Wind, and small wind volumes (circular vortices and linear gusts) for local swirl."
+   },
+   {
+    "kind": "docs",
+    "title": "Built-in shader support for motion vectors in URP",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/Manual/urp/features/motion-vectors-shader-support.html",
+    "why": "Shader Graph vertex animation gets motion vectors only through the Additional Motion Vectors setting (Time-Based or Custom), and Time-Based breaks if the animation depends on parameters that change between frames."
+   },
+   {
+    "kind": "docs",
+    "title": "Shading language: global uniforms",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html",
+    "why": "Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from."
+   }
+  ],
+  "engines": {
+   "unity": "Imported SpeedTree assets (.st, .st9) and Terrain trees bend with a Wind Zone component (Directional mode for global wind, Main for strength, Turbulence for random variation); Spherical mode is for local effects. URP ships SpeedTree shaders, and Shader Graph has SpeedTree 8 sub graphs. For your own foliage build the sway in Shader Graph's Vertex Position and set wind from one script with a Global-scope property (Shader.SetGlobalVector, SetGlobalTexture). Give the material motion vectors via Additional Motion Vectors; Time-Based only works if the animation uses parameters that do not change between frames, so a gust parameter that changes every frame needs the Custom option.",
+   "unreal": "In the material, drive World Position Offset. Pivot Painter 2.0 (a 3ds Max script, export textures with no mipmaps, sRGB off, Nearest) feeds the PivotPainter2FoliageShader material function, which exposes four Wind Settings, one per hierarchy depth; share one master material instance so only the needed levels run. Set Max WPO Displacement or the foliage is culled wrongly. A Material Parameter Collection is the usual place for global wind direction and strength. For Nanite foliage, the Nanite Foliage project setting, Nanite Skinning and the experimental Dynamic Wind plugin replace WPO; Epic marks Nanite Foliage as still maturing, so check the 5.x notes for your version.",
+   "godot": "No built-in foliage wind. Write a spatial shader: in vertex() read the painted weights from COLOR, UV2 or a texture and move VERTEX; use NODE_POSITION_WORLD (or INSTANCE_CUSTOM for MultiMesh) for the per-instance phase. Declare wind as global uniforms (Project Settings > Shader Globals) and change them with RenderingServer.global_shader_parameter_set so every material updates at once. The shadow pass runs the same vertex() function, so shadows follow the motion. Set GeometryInstance3D.custom_aabb larger than the mesh so swaying leaves are not culled early."
+  },
+  "vr": "Both eyes must see the same wind, so use one shared clock and global parameters, never per-eye time. High-frequency leaf flutter shimmers and aliases more in a headset: fade the leaf layer out earlier (try 20 to 30 m) and keep the motion slow and low in amplitude.",
+  "avoid": "Do not build a three-layer wind system for a game whose trees are few, far away or low-poly: one sine lean about the root with a per-instance phase is enough and nobody will miss the rest. Do not use vertex wind where the wind has to touch gameplay, ropes or physics; keep a CPU wind field and sample it. For hero trees, use SpeedTree or Pivot Painter data instead of hand-painting weights. If you are on Nanite meshes in Unreal, WPO wind has a real culling cost, so look at Nanite skinning first.",
+  "verify": "Print the distance of every vertex from the root before and after bending for wind strengths from 0 to the maximum: the ratio must stay within 1 percent of 1.0, and the trunk base must not move at all. Place 100 instances in one wind and log the top-vertex offsets: their standard deviation must be well above zero, or the trees are in sync. Turn on the motion-vector buffer and the shadow map: leaves must show non-zero vectors and the shadow must move with them, with no ghost trail behind the leaves under temporal anti-aliasing. Fly the camera to the screen edge with the wind at maximum and confirm no tree pops out of view."
+ },
+ "grass-rendering": {
+  "symptoms": [
+   "my grass looks flat and fake from the ground",
+   "grass costs too many milliseconds",
+   "grass disappears or turns see-through in the distance",
+   "i want the player to leave a trail in the grass",
+   "grass blades vanish when seen edge-on"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Procedural Grass in 'Ghost of Tsushima'",
+    "by": "Eric Wohllaib (Sucker Punch)",
+    "year": 2021,
+    "venue": "GDC 2021, Advanced Graphics Summit",
+    "url": "https://www.youtube.com/watch?v=Ibe1JBF5i5Y",
+    "why": "The original 26-minute talk: how acres of grass fit in memory and time, how single blades are rendered and animated, and how thousands of blades are made to look like a natural field."
+   },
+   {
+    "kind": "video",
+    "title": "Modern Foliage Rendering",
+    "by": "Acerola",
+    "year": 2021,
+    "url": "https://www.youtube.com/watch?v=jw00MbIJcrk",
+    "why": "An 11-minute walk through instanced grass: why geometry grass is affordable, compute-shader generation, frustum and distance culling. The code is on GitHub (GarrettGunnell/Grass, MIT)."
+   },
+   {
+    "kind": "code",
+    "title": "Unity-Grass",
+    "by": "Cain Rademan",
+    "year": 2022,
+    "url": "https://cainrademan.github.io/Unity-Grass/",
+    "why": "A Unity implementation of the Tsushima approach with the tricks written out: cubic Bezier blades of 15 vertices, Voronoi clumps, more vertices toward the tip, curved normals, normal blending at distance and view-space thickening."
+   },
+   {
+    "kind": "code",
+    "title": "GodotGrass",
+    "by": "2Retr0",
+    "year": 2024,
+    "url": "https://github.com/2Retr0/GodotGrass",
+    "why": "The same approach in Godot with MultiMeshInstance3D: tile-based LOD, clumping from cellular noise, scrolling-noise wind, and honest notes on what costs the most (shadows) and what pops (tile LOD)."
+   },
+   {
+    "kind": "paper",
+    "title": "Responsive Real-Time Grass Rendering for General 3D Scenes",
+    "by": "Klemens Jahrmann, Michael Wimmer",
+    "year": 2017,
+    "venue": "I3D 2017",
+    "doi": "10.1145/3023368.3023380",
+    "url": "https://cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG",
+    "why": "Grass blades with a spring-like physical model (recovery, gravity, wind, collision spheres), indirect draws, and per-blade orientation, distance and occlusion culling that removed about three quarters of the blades without a visible loss in density."
+   },
+   {
+    "kind": "video",
+    "title": "Shader Graph Grass",
+    "by": "NedMakesGames",
+    "year": 2021,
+    "url": "https://nedmakesgames.github.io/blog/shader-graph-grass",
+    "why": "A URP Shader Graph grass series; part 2 adds trampling through a renderer feature that writes a top-down push texture."
+   },
+   {
+    "kind": "article",
+    "title": "Creating Interactive Grass in Unreal Engine 4",
+    "by": "Tommy Tran",
+    "year": 2018,
+    "url": "https://www.kodeco.com/6314-creating-interactive-grass-in-unreal-engine-4?page=1",
+    "why": "Interaction in Unreal: a scene capture and particles build a vector field that bends the grass away from the player."
+   },
+   {
+    "kind": "docs",
+    "title": "Grass and other details (Terrain)",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Grass.html",
+    "why": "The built-in route: Instanced Mesh detail mode, Grass mesh and Grass Texture modes, noise seed and spread, and the density and distance settings."
+   },
+   {
+    "kind": "docs",
+    "title": "Grass Quick Start in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine",
+    "why": "Landscape Grass Types, Grass Varieties and the Landscape Grass Output node that spawns instances from landscape layers."
+   },
+   {
+    "kind": "docs",
+    "title": "MultiMeshInstance3D",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html",
+    "why": "The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format."
+   }
+  ],
+  "engines": {
+   "unity": "Terrain detail painting is the built-in path: Add Detail Mesh with Use GPU Instancing is the recommended mode and works in every render pipeline; Grass mesh and Grass Texture modes get Wind Settings for Grass (Speed, Size, Bending) from Terrain Settings, plus Detail Distance and Detail Density Scale. For per-blade grass use a compute shader and Graphics.RenderPrimitivesIndirect (or the older Graphics.DrawProceduralIndirect that Rademan's repo uses) with an append buffer; the GPU Resident Drawer in URP (Forward+ required) instances ordinary GameObjects but is not a blade generator. Trample: an orthographic camera or a renderer feature writes the push texture.",
+   "unreal": "Landscape Grass Type assets with Grass Varieties, fed by the Landscape Grass Output node in the landscape material, generate hierarchical instances per landscape component. Use the PerInstanceFadeAmount material node together with the variety's start and end cull distances, and the Grass Density setting for scalability. Interaction: a SceneCapture top-down or a Niagara system writing into a render target, sampled by the grass material's World Position Offset (the Kodeco tutorial shows the vector field). For millions of blades with custom culling, a Niagara GPU system or the PCG framework with Runtime Generation is the modern route.",
+   "godot": "No built-in grass. Use one MultiMeshInstance3D per tile (positions from the CPU, or computed in the vertex shader from INSTANCE_ID) so tiles are culled and LOD-switched as a unit; set visible_instance_count for density and GeometryInstance3D visibility_range_begin, visibility_range_end and visibility_range_fade_mode for distance fade. Wind and trample come from global uniforms and a texture from a top-down SubViewport. Blade-level GPU culling needs a RenderingDevice compute pass, and MultiMesh does not take an indirect count, so expect per-tile culling only."
+  },
+  "vr": "Per-blade geometry is drawn for both eyes, so halve your near density budget and fade in the full-detail ring over a shorter radius. Grass shimmer and edge-on thinning are more visible in a headset, so lean on cheap anti-aliasing (alpha-to-coverage or MSAA-friendly solid blades) and avoid high-contrast specular.",
+  "avoid": "Do not draw per-blade grass in a top-down, isometric or far-camera game: ground texture plus instanced clumps looks identical and costs a fraction. On weak mobile GPUs or an integrated GPU, cap yourself to terrain details or cross-quad cards. If grass never moves or the player never walks through it, skip trample and interaction entirely. And do not tie gameplay to blade visibility; keep a coverage map for stealth.",
+  "verify": "Print blades after culling, vertices drawn and draw calls per frame: the draw count should stay in the single digits and blades should fall as the camera rises or looks at the sky. Capture the GPU time for the grass passes at the target resolution and set a budget (start with 1.5 to 3 ms for the whole field on your lowest target); halve the density and the time should drop roughly in proportion, or overdraw is the real cost. Stand still and screenshot twice: the pixel difference with wind off must be zero (no random flicker). Walk a circle in the field, then check the trample texture: the trail should fade over the chosen half-life and not swim when you move."
+ },
+ "weather-effects": {
+  "symptoms": [
+   "rain falls through the roof or inside buildings",
+   "rain looks like flat gray lines",
+   "the world does not look wet when it rains",
+   "puddles have no ripples or the ripples look fake",
+   "rain particles are too expensive"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "Water drop 2a – Dynamic rain and its effects",
+    "by": "Sébastien Lagarde (Dontnod)",
+    "year": 2012,
+    "url": "https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/",
+    "why": "The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code."
+   },
+   {
+    "kind": "article",
+    "title": "Water drop 2b – Dynamic rain and its effects",
+    "by": "Sébastien Lagarde (Dontnod)",
+    "year": 2013,
+    "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/",
+    "why": "Wet level, puddles from vertex-color paint and heightmaps, flood levels, procedural ripples that need enough water, rain fog, and the table that ties light, moderate and heavy rain to every parameter."
+   },
+   {
+    "kind": "article",
+    "title": "Water drop 1 – Observe rainy world",
+    "by": "Sébastien Lagarde (Dontnod)",
+    "year": 2012,
+    "url": "https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/",
+    "why": "Photos and observations of what rain actually does to a city, which is the checklist for what your system must show."
+   },
+   {
+    "kind": "paper",
+    "title": "Artist-Directable Real-Time Rain Rendering in City Environments",
+    "by": "Natalya Tatarchuk (ATI)",
+    "year": 2006,
+    "venue": "SIGGRAPH 2006 Course 26, Advances in Real-Time Rendering",
+    "url": "https://advances.realtimerendering.com/s2006/Chapter3-Artist-Directable_Real-Time_Rain_Rendering_in_City_Environments.pdf",
+    "why": "The ToyShop demo: particle rain and image-space rain, splashes, puddles, wet reflections, misty glow, and lightning lightmaps prerendered from several directions. Lagarde's posts build on it."
+   },
+   {
+    "kind": "article",
+    "title": "Simulating Tropical Weather in Far Cry 6",
+    "by": "Colin Weick, Emily Zhou (Ubisoft)",
+    "year": 2022,
+    "url": "https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6",
+    "why": "The production side: weather presets, an hourly forecast per region, a weather manager with overrides, static wetness masked by a wetness shadow map, dynamic wetness by ray casts, puddles as terrain decals, and fixing clouds, fog and lighting together."
+   },
+   {
+    "kind": "docs",
+    "title": "Weather (Shader Graph Production Ready sample)",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Shader-Graph-Sample-Production-Ready-Weather.html",
+    "why": "Ready-made rain and snow sub graphs: puddles, rain ripples, drips, drops, a Wet sub graph that darkens and smooths by permeability, a Snow sub graph, and the performance trade-offs of each."
+   },
+   {
+    "kind": "docs",
+    "title": "GPUParticlesCollisionHeightField3D",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/classes/class_gpuparticlescollisionheightfield3d.html",
+    "why": "A real-time heightmap collider that follows the camera, designed for rain and snow, with its limit stated: it cannot represent overhangs such as interiors."
+   },
+   {
+    "kind": "docs",
+    "title": "Collide with Depth Buffer Block (VFX Graph)",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-CollideWithDepthBuffer.html",
+    "why": "Particles collide with a camera's depth buffer, which Unity recommends for fast particles such as sparks or rain drops where precision matters less."
+   },
+   {
+    "kind": "docs",
+    "title": "GPU Raytracing Collisions in Niagara",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-raytracing-collisions-in-niagara-for-unreal-engine",
+    "why": "Explains why the older depth-buffer collision is cheap but inaccurate (particles vanish when they leave the screen) and the experimental ray-traced option with a fallback to global distance fields."
+   }
+  ],
+  "engines": {
+   "unity": "VFX Graph for rain and snow: a Spawn context in a box that follows the camera, GPU particles with the Collide with Depth Buffer block against a top-down camera for splashes and roof tests (the camera must be enabled). Shader Graph ships a Production Ready weather sample with Rain, Rain Floor, Rain Props, Rain Rocks, Wet and Snow sub graphs; its drips and drops are world-space projected, so use them on static objects only. Publish _Wetness and _Rain with Shader.SetGlobalFloat from one WeatherState script. HDRP and URP both work; the lens-droplet sub graphs target a post-process.",
+   "unreal": "Niagara for particles: a GPU emitter attached to the camera, with the Collision module on Depth Buffer (cheap, screen-only) or the experimental GPU ray traces (DirectX 12, hardware RT, falls back to global distance fields). A SceneCapture2D looking down (scene depth) gives the roof mask for materials. Publish wetness, rain and snow through a Material Parameter Collection and sample it in the master material, where wetness lowers base color and raises smoothness. For regional weather, use a manager Blueprint with presets and a forecast, as in the Far Cry 6 write-up.",
+   "godot": "GPUParticles3D in a box that follows the camera, with GPUParticlesCollisionHeightField3D (Resolution 256 to 4096, update mode when moved or always) as the floor and roof collider. Set ParticleProcessMaterial.collision_mode to Hide On Contact and add a sub-emitter at collision (SUB_EMITTER_AT_COLLISION) for the splash. The heightfield cannot represent overhangs, so interiors need a separate mask, for example volumes that stop the emitter. Set GPUParticles3D.visibility_aabb to cover the box, and drive wetness with global shader parameters (RenderingServer.global_shader_parameter_set) that every material reads."
+  },
+  "vr": "Lens droplets and screen-space rain are wrong in a headset: there is no lens. Keep rain as world particles near the player, skip camera-droplet post effects, and prefer fewer, larger streaks. Rain at the edge of vision is easily noticed in peripheral flicker, so keep the particle box small and fade it out smoothly.",
+  "avoid": "Do not build a dynamic weather system for a game that has one fixed weather: bake the wet look into the materials and use a single looping particle effect. Do not run a physics ray for every drop, and do not make every asset wet-aware by hand. If the camera is far from the ground, a scrolling rain texture on a camera-attached cylinder is cheaper and nearly as good. Keep the water simulation out of the first version: ripples from a tiled texture are enough.",
+  "verify": "Stand under a roof and print the live rain particle count, the splash count and the lens-droplet spawn count: all three must be 0 while the same values outside are non-zero. Log wetness through a 60-second storm followed by 120 s of clear: it should rise smoothly to near 1.0 and fall back below 0.1 without a step, with puddles draining after the surface dries. Compare GPU time with rain at intensity 0 and at 1 on your lowest target and keep the difference under your budget (start at 1 ms). Capture the top-down depth map to confirm it follows the camera and covers the area around the player."
+ }
+}

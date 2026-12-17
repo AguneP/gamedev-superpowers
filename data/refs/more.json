@@ -73,7 +73,9 @@
    "unreal": "Character movement smooths simulated proxies (NetworkSmoothingMode = Exponential/Linear); Network Prediction plugin for custom pawns.",
    "godot": "MultiplayerSynchronizer replicates state; interpolate in _process from buffered snapshots (no built-in buffer)."
   },
-  "vr": "Remote players' heads and hands are interpolated the same way; send hand poses at a steady rate and smooth them, since jittery remote hands are very visible in VR."
+  "vr": "Remote players' heads and hands are interpolated the same way; send hand poses at a steady rate and smooth them, since jittery remote hands are very visible in VR.",
+  "avoid": "Do not interpolate the local player: it makes your own character lag behind input, so use prediction there. Snapshot interpolation does not fit deterministic lockstep or rollback games, where every peer simulates the same state. If updates arrive every frame on a LAN or in a small co-op game, the engine's own smoothing (NetworkTransform interpolation, character movement smoothing) is enough; do not write a buffer unless remote objects visibly stutter. Remote objects that snap at 10-30 Hz updates are the signal to interpolate. Shots that feel late are a lag-compensation problem, not an interpolation one.",
+  "verify": "Run with simulated 150 ms latency, 30 ms jitter and 2% loss at a 20 Hz send rate. Record a remote entity's position every rendered frame for 10 s and assert the largest frame-to-frame step is under 2x the median step (no snapping). Count frames with an empty buffer (extrapolating) and assert they are under 1%, and that extrapolation never exceeds the cap (250 ms). Assert the render delay equals your configured value within one frame. Teleport an entity and assert nothing is blended across the jump."
  },
  "behavior-trees": {
   "symptoms": [
@@ -163,7 +165,9 @@
    "unreal": "Behavior Trees + Blackboard with decorators and services; State Tree for newer projects; Utility AI via the experimental plugin or custom.",
    "godot": "No built-in BT; LimboAI and Beehave are the common addons."
   },
-  "vr": "In VR the player is close to NPCs and watches them for longer, so decision dithering and robotic switching are more visible; add commitment and blend animations between actions."
+  "vr": "In VR the player is close to NPCs and watches them for longer, so decision dithering and robotic switching are more visible; add commitment and blend animations between actions.",
+  "avoid": "Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.",
+  "verify": "Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz)."
  },
  "animation-blending-ik": {
   "symptoms": [
@@ -232,9 +236,11 @@
   "engines": {
    "unity": "Animator blend trees; Animator IK pass (OnAnimatorIK, SetIKPosition) or the Animation Rigging package (Two Bone IK constraint).",
    "unreal": "Blend Spaces and the AnimGraph; Control Rig or Leg IK / Two Bone IK nodes; IK Rig for retargeting.",
-   "godot": "AnimationTree with BlendSpace1D/2D; SkeletonIK3D or the newer IK modifiers (TwoBoneIK3D)."
+   "godot": "AnimationTree with BlendSpace1D/2D; IKModifier3D nodes since 4.6 (TwoBoneIK3D for legs and arms, plus ChainIK3D, FABRIK3D and others); SkeletonIK3D is deprecated."
   },
-  "vr": "Full-body avatars are driven by IK from the head and hands (and estimated legs); use the same foot IK for remote avatars, and never let IK move the local player's camera."
+  "vr": "Full-body avatars are driven by IK from the head and hands (and estimated legs); use the same foot IK for remote avatars, and never let IK move the local player's camera.",
+  "avoid": "Do not add foot IK for flat ground, a side-view or top-down camera where feet are small or hidden, or characters far from the camera. Each foot costs a raycast and a solve every frame, so limit it by distance or significance for crowds rather than running it for 100 NPCs. Do not blend clips whose footfalls do not line up by lengthening the blend; fix the clips or sync them by normalized time. The signal that you need IK is feet floating or sinking on stairs and slopes.",
+  "verify": "Walk a test course with stairs, a 30 degree slope and flat ground. Log the gap between each planted foot and the ground and assert it is under about 2 cm, the planted foot's world speed is under about 5 cm/s, and the pelvis height changes smoothly (no frame-to-frame jump above a small threshold). Sweep speed from walk to run and assert footfall phases of the blended clips differ by under about 0.05 of a cycle. Assert IK weight is zero while airborne. Measure IK cost per character at 50 characters."
  },
  "audio-attenuation": {
   "symptoms": [
@@ -287,7 +293,9 @@
    "unreal": "Sound Attenuation assets (Natural Sound falloff, Attenuation Shape, Focus, Low Pass by distance, Occlusion); MetaSounds for custom curves.",
    "godot": "AudioStreamPlayer3D: attenuation_model = Inverse Distance, unit_size, max_distance, attenuation_filter_cutoff_hz (distance low-pass)."
   },
-  "vr": "Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put the listener on the head, and make close sounds near-field so a whisper at the ear sounds close."
+  "vr": "Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put the listener on the head, and make close sounds near-field so a whisper at the ear sounds close.",
+  "avoid": "Keep UI, music, narration and the player's own voice 2D; do not give them distance curves. Do not build custom curves and raycast occlusion for a small 2D game, where a pan and a distance volume are enough, or when the engine default already sounds right. Occlusion raycasts cost per sound: do them only for audible sounds and at 5 to 10 Hz, not every frame for every voice.",
+  "verify": "Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, rotate the camera only and assert the panning does not change."
  },
  "shadow-maps": {
   "symptoms": [
@@ -383,7 +391,9 @@
    "unreal": "Virtual Shadow Maps (default with Nanite) or cascaded shadow maps; Shadow Bias / Shadow Slope Bias per light. For VSM cost, find invalidations with the Shadow Casters view mode and cut moving casters and WPO (World Position Offset Disable Distance).",
    "godot": "DirectionalLight3D: shadow_bias, shadow_normal_bias, directional_shadow_mode (PSSM 2/4 splits)."
   },
-  "vr": "Shadow passes render once for both eyes (they depend on the light, not the eye), but on Quest each cascade is expensive: use one or two cascades, short shadow distance and baked shadows for static geometry."
+  "vr": "Shadow passes render once for both eyes (they depend on the light, not the eye), but on Quest each cascade is expensive: use one or two cascades, short shadow distance and baked shadows for static geometry.",
+  "avoid": "Do not make every light cast shadows: each shadow-casting light renders the scene again. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.",
+  "verify": "Build a test scene: low sun (5 to 10 degrees) on flat ground, a thin box lying on the floor and a character standing on it. Screenshot it and check there are no stripes (acne) and that shadows touch their casters (no visible gap at contact). Turn the camera slowly through 360 degrees and compare frames: shadow edges must not crawl or shimmer when the camera only rotates. Use the cascade colour or split debug view to check the splits. Log the shadow-pass GPU ms and the shadow-casting light count per frame, and assert them against your budget."
  },
  "anti-aliasing": {
   "symptoms": [
@@ -464,7 +474,9 @@
    "unreal": "r.AntiAliasingMethod: 4 TSR (default), 2 TAA, 1 FXAA, 3 MSAA (forward renderer only, typical for VR), 5 SMAA (experimental since UE 5.7; r.Mobile.AntiAliasing=5 on mobile).",
    "godot": "Project Settings → Rendering → Anti Aliasing: MSAA 2D/3D, Screen Space AA (FXAA/SMAA), TAA."
   },
-  "vr": "VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs and ghosts with head motion; tile-based mobile GPUs resolve MSAA almost for free."
+  "vr": "VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs and ghosts with head motion; tile-based mobile GPUs resolve MSAA almost for free.",
+  "avoid": "Do not stack AA methods (for example TAA plus FXAA plus an upscaler). Do not use MSAA on a deferred renderer expecting it to fix shader, specular or alpha-tested foliage aliasing; it does not. Do not use TAA where motion vectors are missing for animated objects, or in pixel-art and 2D games with integer scaling, which need no AA. Do not apply post-process AA to text and UI. If textures shimmer, check mipmaps and anisotropic filtering before changing AA; if highlights shimmer, filter the normal and roughness maps.",
+  "verify": "Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wires, foliage) and compute the mean frame-to-frame difference on edge pixels for each method; lower means less crawl. Ghosting test: move a high-contrast object across a dark background and measure the trail behind it, which should be only a few pixels. Zoom into UI text in a screenshot to confirm it is sharp. Print the active AA settings and assert exactly one method is on (in VR, 4x MSAA). Log the GPU ms of the AA pass."
  },
  "gamma-linear": {
   "symptoms": [
@@ -532,7 +544,9 @@
    "unreal": "Linear by default; texture sRGB checkbox (off for masks, normal maps use the Normalmap compression).",
    "godot": "Linear lighting by default in 3D; import flags for sRGB vs normal/roughness maps."
   },
-  "vr": "Same rules; on Quest make sure the eye buffers use an sRGB format so the compositor does not apply the curve twice."
+  "vr": "Same rules; on Quest make sure the eye buffers use an sRGB format so the compositor does not apply the curve twice.",
+  "avoid": "Do not switch a 2D-only or unlit project to a linear workflow just because 3D projects do it: a game that never lights anything and only draws sprites can stay in gamma space. Some old targets cannot do linear (very old mobile OpenGL ES or WebGL 1); there, stay in gamma and compensate. Do not change the color space mid-project without retuning, because every color changes. If the image looks too dark or too bright, check texture sRGB flags and double conversions before touching lights.",
+  "verify": "Blend test: draw a 50% white over black with a linear pipeline and assert the output pixel is about 188 in sRGB (128 would mean gamma-space blending). Round trip test: draw a mid-gray unlit texture and assert the output pixel equals the source within 1; a different value means a double conversion. Script a list of all textures and assert that those named normal, ORM, mask, roughness or metallic have sRGB off and all color textures have it on. Compare two overlapping lights in a screenshot: the overlap should be brighter but not blown out."
  },
  "occlusion-culling": {
   "symptoms": [
@@ -674,7 +688,9 @@
    "unreal": "On by default (hardware queries / HZB; Nanite uses two-pass HZB). Cut query count with a Cull Distance Volume or per-primitive Min/Max Draw Distance on small props (non-Nanite only), plus level streaming and HLOD. `r.VisualizeOccludedPrimitives 1`, `FreezeRendering` to inspect.",
    "godot": "OccluderInstance3D + Bake Occluders, enabled in Project Settings (Embree-based software raster)."
   },
-  "vr": "One occlusion result can serve both eyes if the test uses a combined frustum; on Quest prefer baked occlusion, since GPU readback latency is costly."
+  "vr": "One occlusion result can serve both eyes if the test uses a combined frustum; on Quest prefer baked occlusion, since GPU readback latency is costly.",
+  "avoid": "Skip it in open fields, space scenes, top-down cameras and small levels: little is hidden, so the test only adds cost. Signals: with the system toggled, the draw count barely changes in your busiest views. Do not mark every small prop as an occluder, only big opaque walls, buildings and terrain. A baked system does not fit procedurally generated or fully dynamic levels (use runtime hierarchical-Z culling there), and it does nothing for a GPU pixel bottleneck or CPU script cost.",
+  "verify": "Pick three to five fixed camera spots inside the densest area and record draw calls and CPU or GPU frame time with occlusion on and off. It is worth keeping only if net frame time is lower, not just the draw count. Use the engine view (Unreal `r.VisualizeOccludedPrimitives 1` and FreezeRendering, Godot's occlusion buffer debug draw, Unity's occlusion visualization). Take a screenshot with it on and off from the same spot: a pixel difference means something visible was culled. Walk through and open a door to check nothing pops in."
  },
  "render-scale": {
   "symptoms": [
@@ -746,7 +762,9 @@
    "unreal": "r.ScreenPercentage; r.DynamicRes.OperationMode 2 with r.DynamicRes.MinScreenPercentage / MaxScreenPercentage and r.DynamicRes.FrameTimeBudget. On PC, UGameUserSettings::RunHardwareBenchmark then ApplyHardwareBenchmarkResults picks starting scalability levels.",
    "godot": "Project Settings → Rendering → Scaling 3D → Scale; set Viewport.scaling_3d_scale at runtime from your own GPU-time controller."
   },
-  "vr": "VR adjusts the eye-buffer scale (Meta's Dynamic Resolution, PSVR2 resolution scaling, SteamVR's per-app resolution) because a missed frame costs far more than a softer one; drive it from GPU time against the 11.1 ms (90 Hz) or 8.3 ms (120 Hz) budget and keep head-locked UI on compositor layers at native resolution."
+  "vr": "VR adjusts the eye-buffer scale (Meta's Dynamic Resolution, PSVR2 resolution scaling, SteamVR's per-app resolution) because a missed frame costs far more than a softer one; drive it from GPU time against the 11.1 ms (90 Hz) or 8.3 ms (120 Hz) budget and keep head-locked UI on compositor layers at native resolution.",
+  "avoid": "Do not add dynamic resolution to a CPU-bound game: set the scale to 0.5 and if frame time hardly drops, pixels are not the bottleneck. If GPU time is steady and a fixed scale or a settings slider already meets the budget on your lowest device, skip the controller. Pixel-art and 2D games should use integer scaling, not a fractional scale. Never drive it from fps or CPU time, and never scale the UI with the scene.",
+  "verify": "First check that GPU time responds: at scale 0.7 only 49% of the pixels are shaded, so a pixel-bound frame should drop clearly; under 20% means another bottleneck. Run a 60 s stress scene with spikes and log render scale and GPU ms per frame. Assert GPU ms stays under about 90% of the budget, the scale never goes below your minimum (for example 0.6), and the scale reverses direction no more than a few times per minute (no pumping). Take a screenshot and check that the UI is still sharp at native resolution."
  },
  "upscaling": {
   "symptoms": [
@@ -818,6 +836,8 @@
    "unreal": "TSR is the default (r.AntiAliasingMethod 4) with r.ScreenPercentage; DLSS, FSR and XeSS via vendor plugins. Translucency needs 'Output Velocity' or a reactive mask.",
    "godot": "Scaling 3D Mode: Bilinear, FSR 1.0 (spatial) or FSR 2.2 (temporal); mip bias applied automatically."
   },
-  "vr": "Temporal upscalers are rarely used in VR: constant head motion makes ghosting obvious and the history fights reprojection. VR titles usually combine a modest render scale with MSAA, foveated rendering and, at most, a spatial upscale or the compositor's own sharpening."
+  "vr": "Temporal upscalers are rarely used in VR: constant head motion makes ghosting obvious and the history fights reprojection. VR titles usually combine a modest render scale with MSAA, foveated rendering and, at most, a spatial upscale or the compositor's own sharpening.",
+  "avoid": "Do not add an upscaler if you already render at native resolution within budget, if the game is pixel art or 2D, or if the CPU is the bottleneck. Do not choose a temporal upscaler when most of your content lacks motion vectors (vertex-animated meshes, many alpha-blended effects, scrolling textures) until you have fixed that: use spatial upscaling or accept the ghosting. In VR prefer spatial or the platform's option. Never stack two upscalers or run one together with separate TAA.",
+  "verify": "Compare GPU ms at native resolution and at about 0.67 scale with the upscaler on: expect a large drop. Take native and upscaled screenshots of the same frame and compare crops of thin wires, text and foliage. Test ghosting by strafing past an animated character, particles and a scrolling texture while capturing frames, looking for trails behind them. After a camera cut, assert the first frame shows no blend of the old view. Print the mip bias and check it equals log2(renderScale), about -0.58 at 0.67."
  }
 }

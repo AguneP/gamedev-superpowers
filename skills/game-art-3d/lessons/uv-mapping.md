@@ -1,10 +1,16 @@
 # UV mapping
 
+Also called: UVs, UV unwrap, unwrapping, UV coordinates, UV channels, texture coordinates, UV seams, texel density, UV islands, texture stretching, UV layout, xatlas.
+
 Cut a cardboard box along its edges and you can lay it flat. UV mapping does that to a 3D model: it unfolds the surface onto a flat picture. Every corner of the mesh stores two numbers, U across and V up, that point to a spot on the image, and the GPU fills in the rest between corners. Drag the corners in the demo and watch the crate's picture slide and stretch.
 
 ## When to use it
 
 Every textured model needs UVs. Unwrap characters and unique props with care. For walls and terrain, project the texture from world position instead, so it tiles across pieces and there is nothing to unwrap. Let islands overlap on purpose when two sides can share the same pixels, such as a pair of boots.
+
+## When not to use it
+
+Do not hand-unwrap walls, floors, terrain or modular pieces: project the texture from world position or tile it. Do not spend careful unwrapping on small, distant or flat-colored props, where a single palette texture or vertex colors do the job. Do not mirror islands that carry text or asymmetric marks. Lightmaps need their own second, non-overlapping UV set; do not reuse the texture UVs if islands overlap.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Cut seams where people will not look: under arms, along hard edges, on the under
 ## Mistakes to avoid
 
 Finding the texture upside down in another program; programs disagree on whether V counts up or down, so flip it. Giving the back of a crate as much space as its front. Mirroring a side that has text on it. Overlapping islands in the lightmap set, which prints one wall's shadow on another. Checking the result with the final texture; a checkerboard shows stretching at once.
+
+## Check that it worked
+
+Apply a checkerboard texture and screenshot the model from several angles: squares should look the same size everywhere with no stretching. Compute texel density (pixels per meter) per island and assert it is within about 20% of the target. Assert UVs lie inside 0 to 1 unless the mesh is meant to tile, that gaps between islands are at least 4 px at 1024, and that the lightmap set has zero overlap. Put a lettered marker texture on the mesh and check it is not upside down or mirrored.
 
 ## In VR
 

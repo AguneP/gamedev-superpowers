@@ -1,0 +1,86 @@
+[
+ {
+  "slug": "integrators",
+  "name": "Numerical integration",
+  "tagline": "why engines move with the new velocity, not the old one",
+  "text": "A physics engine knows where a body is and how fast it moves, and it has to guess where the body will be one step later. The integrator is that guess. Explicit Euler moves the body with the old velocity, then updates the velocity. On a spring it adds a little energy every step, so the swing grows until the scene flies apart. Semi-implicit (symplectic) Euler swaps two lines: update the velocity first, then move with the new one. It costs the same, yet the energy only wobbles around the true value and never grows. Box2D does exactly this. Verlet stores the previous position instead of a velocity, is just as stable, and makes constraints easy. RK4 is far more accurate per step, but it needs four force evaluations, does not conserve energy and is awkward once contacts appear. Games rarely need accuracy. They need a method that stays calm at a long step, and a step that never changes. Pair semi-implicit Euler with a fixed timestep and the same inputs give the same motion. At one swing per second and 60 steps per second, explicit Euler multiplies the energy by about 690 in 10 seconds. Once the step is a large fraction of the swing period, even the good methods go wrong.",
+  "prompt": "Build an integrator test bench: a unit mass on a spring (x'' = -w^2 x, w = 2*pi rad/s, x0 = 1, v0 = 0) stepped at dt = 1/60 for 10 s. Put four step functions behind one interface: explicit Euler, semi-implicit Euler (v += a*dt; x += v*dt), velocity Verlet and RK4. Log the energy 0.5*v^2 + 0.5*w^2*x^2 after every step and print the final drift and the worst drift per method. Make the rate a parameter and rerun at 120, 60, 30 and 15 Hz. Then use semi-implicit Euler in the game's own step, driven by a fixed-timestep loop, and keep the energy check as a unit test. Add a debug overlay that plots energy over time.",
+  "sections": [
+   [
+    "When to use it",
+    "Look at the integrator when something gains energy: a spring that swings higher each cycle, an orbit that spirals out, a pendulum that never settles, or a stiff joint that explodes when the step gets longer. Write your own step for rope, cloth, hair and orbit toys (semi-implicit Euler or Verlet), for projectiles with a closed form, and for deterministic simulations where you must control every operation. Do not replace the integrator inside a physics engine to fix jitter or tunneling. Those come from contacts and from the step size, and RK4 will not cure them."
+   ],
+   [
+    "Implementation example",
+    "```\n// semi-implicit Euler: the step most engines use\nfunction step(b, dt) {\n  b.v += (b.force / b.mass + gravity) * dt;   // velocity first\n  b.x += b.v * dt;                            // then move with the NEW velocity\n}\n// explicit Euler swaps those two lines and gains energy every step\n\n// velocity Verlet: one force call per step, second order\nx += v * dt + 0.5 * a * dt * dt;\naNew = force(x) / mass;\nv += 0.5 * (a + aNew) * dt;  a = aNew;\n\n// the test: total energy of an undamped spring\nE = 0.5 * m * v * v + 0.5 * k * x * x;\n// semi-implicit at 60 Hz: wobbles about 5%, ends within 1% after 10 whole swings\n// explicit Euler at 60 Hz: ends near 700x the start\n```"
+   ],
+   [
+    "Common mistakes",
+    "Updating the position before the velocity, which is explicit Euler and quietly adds energy. Using a variable delta time, so the same input gives different motion on different machines and a fixed spring can pass its stability limit on a slow frame. Reaching for RK4 because it is more accurate, then finding that it loses energy at long steps and costs four force evaluations per body. Judging the energy by one instant, when semi-implicit Euler's energy wobbles within every swing and has to be averaged over a swing. Adding damping to hide an explosion instead of lowering the stiffness or the step. Mixing a Verlet particle's position-only state with code that writes velocities, so the two disagree."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ],
+   [
+    "tunneling",
+    "Tunneling"
+   ]
+  ],
+  "category_id": "physics",
+  "category": "Physics engines",
+  "num": "130"
+ },
+ {
+  "slug": "constraint-solvers",
+  "name": "Constraints and solvers",
+  "tagline": "why ropes stretch, stacks jitter and small steps beat many iterations",
+  "text": "A constraint is a rule the simulation must keep true: this joint stays attached, this box does not sink into the floor, this rope link keeps its length. A solver looks for the motion that obeys all the rules at once. It cannot do that in one go, because fixing one rule breaks its neighbours, so it visits the rules one at a time, round after round, until the errors are small. In sequential impulses (Box2D, Bullet, PhysX) each visit changes velocities with an impulse, and the impulses of the last frame are reused as a head start, which is called warm starting. In position-based dynamics (PBD) each visit moves positions directly. That is simple and hard to blow up, but how stiff things feel depends on the iteration count. XPBD fixes this by adding a compliance, a softness in physical units. Heavy bodies on light ones converge slowly: in Catto's test a mass ratio of 10 needed about 50 iterations. The best fix is usually not more iterations but smaller steps. The same budget spent as eight substeps with one iteration each stretches a rope far less than one step with eight iterations. Stacks, ropes, chains and cloth all follow this pattern.",
+  "prompt": "Build a 2D rope solver test. Rope: 14 particles joined by distance constraints, pinned at one end, a ball 15 times heavier at the other, gravity 900 px/s^2, 60 Hz frames. Per substep of length h: add gravity to the velocity, move the particles, run N Gauss-Seidel passes of the distance constraint weighted by inverse mass, then set velocity = (new - old) / h. Expose substeps S and passes N, keep S*N fixed, and log the peak stretch for S = 1, 2, 4, 8. Debug view: color links by strain. Then add XPBD compliance (alpha / h^2) so the stiffness no longer changes with S or N, and for box stacks add warm starting with accumulated impulses.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the engine's joints and contacts for rigid bodies, ragdolls and vehicles. They already contain years of work on stacking, friction and sleeping. Write your own position-based solver for ropes, chains, cloth, hair, grapple lines and tentacles, where it is about fifty lines and the engine's joints stretch or cost too much, and for simulations that need determinism or a stylized feel. When something stretches or jitters, spend the budget in this order: more substeps, a lower mass ratio between connected bodies, more iterations, and only then softer or stiffer constraints."
+   ],
+   [
+    "Implementation example",
+    "```\n// XPBD rope, one frame: substeps, each with ONE pass\nh = dt / substeps\nrepeat substeps:\n  for p in particles:  p.prev = p.x;  p.v += g*h;  p.x += p.v*h\n  for c in constraints: c.lambda = 0\n  repeat iterations:                          // usually 1\n    for c in constraints:                     // distance a-b, rest length L\n      d = |b.x - a.x|;  C = d - L;  n = (b.x - a.x) / d\n      alpha = c.compliance / (h*h)            // 0 = rigid\n      dl = (-C - alpha*c.lambda) / (a.w + b.w + alpha)\n      a.x -= a.w*dl*n;  b.x += b.w*dl*n;  c.lambda += dl\n  for p in particles:  p.v = (p.x - p.prev) / h\n// w = inverse mass; pinned points have w = 0\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raising the iteration count to fix stretch when the real problem is a huge step or a mass ratio above about 10 to 1, so the cost grows and the rope still stretches. Clamping the impulse of each iteration instead of the accumulated impulse of the whole step, which makes resting contacts jitter. Skipping warm starting, so a stack has to re-solve its weight from zero every frame and slowly sinks. Tuning PBD stiffness at one frame rate and iteration count, then shipping at another, where the same rope feels twice as stiff or half as stiff. Solving constraints in a fixed order every frame, which pulls chains and stacks to one side, and forgetting that the order matters for convergence. Letting a player-driven body pull a light object through a stiff joint with no force limit."
+   ]
+  ],
+  "related": [
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "tunneling",
+    "Tunneling"
+   ],
+   [
+    "physics-hands",
+    "Physics hands"
+   ]
+  ],
+  "category_id": "physics",
+  "category": "Physics engines",
+  "num": "131"
+ }
+]

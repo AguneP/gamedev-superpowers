@@ -1,10 +1,16 @@
 # Risk and reward
 
+Also called: push your luck, loss aversion, prospect theory, gamble, high risk high reward, risk vs reward, stakes, risky choices, greed mechanic, double or nothing, risk reward tradeoff.
+
 Good decisions in games trade safety for payoff: stay back and play safe, or push in for a bigger reward. For that choice to matter, the riskier option has to pay noticeably more, because people weigh losses about twice as heavily as equal gains. A risk that is only fairly paid looks like a bad deal. Push-your-luck mechanics (bank now or keep going) and near misses (losing by a hair) keep players engaged because almost winning feels like progress. The same effects drive gambling, so a fair design shows the odds, lets players bank progress, and does not fake near misses.
 
 ## When to use it
 
 Combat (aggressive play for bonuses), roguelike room choices, wagering mechanics, extraction shooters, optional challenges, and any decision where safety competes with reward.
+
+## When not to use it
+
+Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 70% of the time, it pays too much; don't raise it further just because the design says 2x.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Make the risky option's expected value at least ~1.5-2× the safe option's to ov
 ## Mistakes to avoid
 
 Risky options that pay only slightly more, so nobody takes them. Losses that wipe out hours of progress with no banking. Hidden odds. Engineered near misses (displaying a near-win that the roll did not produce). Rewards so big for risk that safe play is pointless.
+
+## Check that it worked
+
+Simulate both options for 10,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 15%, raise its payoff; if over 85%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1%, and that near-miss events are counted from real outcomes only.
 
 ## In VR
 

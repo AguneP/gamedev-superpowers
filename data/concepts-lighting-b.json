@@ -1,0 +1,196 @@
+[
+ {
+  "slug": "image-based-lighting",
+  "name": "Image-based lighting",
+  "tagline": "light a scene from a picture of the world around it",
+  "text": "Image-based lighting (IBL) treats a picture of the surroundings, usually an HDR cubemap, as a light that wraps around the object. Every texel is a tiny distant light. Summing thousands of texels per pixel is far too slow, so the picture is processed once into two small things. For diffuse light, the whole image collapses into nine spherical harmonic (SH) coefficients per color channel. Ramamoorthi and Hanrahan (2001) showed that a diffuse surface blurs the lighting so much that order-2 SH gives about 1 percent average error, and the irradiance for a normal n becomes a quadratic polynomial in n. For specular light, Karis's split-sum approximation (2013) breaks the integral into two precomputed parts: a prefiltered cubemap whose mip levels get blurrier for rougher surfaces, and a small 2D lookup table that returns a scale and a bias for F0, indexed by roughness and N dot V. At runtime that is two texture fetches and a multiply. The source can be a photographed HDRI, a baked probe or a live sky. What decides whether it looks right is control: the sun must not be counted twice, indoor spaces need local probes instead of the sky, and specular occlusion must stop surfaces from reflecting a sky they cannot see.",
+  "prompt": "Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap and clamp or remove the sun; project to 9 SH coefficients per channel and evaluate irradiance with the Ramamoorthi constants (0.429043, 0.511664, 0.743125, 0.886227, 0.247708); prefilter the cubemap with GGX importance sampling (1024 samples, N=V=R, cosine weighted) into about 6 mips, mip = roughness x (mips - 1); bake a 128x128 RG16F split-sum table over (NoV, roughness). Shade: diffuse = albedo / pi x irradianceSH(n) x ao; specular = prefiltered(R, roughness) x (F0 x lut.x + lut.y) x specularAO. Add debug views for the irradiance, each prefiltered mip, and a chrome and a white sphere.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for any physically based 3D game: it is the cheapest way to make metals, glass and glossy paint look like they belong in the scene, and it lights characters and props from the sky. Use a distant probe (one sky cubemap plus SH) outdoors and baked local reflection probes indoors, because a sky probe is infinitely far away and shows the sky inside a closet. Do not build the full pipeline for a flat-shaded, toon or pixel-art look or for a 2D game: a two-color hemisphere ambient (sky color on top, ground color below) is enough. If the engine already ships Sky Light, Environment or Reflection Probes, configure those; write your own prefilter only for a custom renderer, a web viewer or a target the engine does not cover. Do not use IBL as the only light for a big interior: add global illumination (lightmaps, probe volumes or Lumen) and specular occlusion."
+   ],
+   [
+    "Implementation example",
+    "```\n// L[0..8] = RGB SH coefficients in the order L00, L1-1, L10, L11, L2-2, L2-1, L20, L21, L22,\n// projected from the HDRI with the sun removed. Result is irradiance E (divide by PI for Lambert).\nvec3 irradianceSH(vec3 n) {   // Ramamoorthi & Hanrahan 2001, eq. 13\n  const float c1 = 0.429043, c2 = 0.511664, c3 = 0.743125, c4 = 0.886227, c5 = 0.247708;\n  return c1 * L[8] * (n.x*n.x - n.y*n.y) + c3 * L[6] * n.z*n.z + c4 * L[0] - c5 * L[6]\n       + 2.0 * c1 * (L[4]*n.x*n.y + L[7]*n.x*n.z + L[5]*n.y*n.z)\n       + 2.0 * c2 * (L[3]*n.x + L[1]*n.y + L[2]*n.z);\n}\nvec3 shadeIBL(vec3 n, vec3 v, vec3 albedo, vec3 f0, float rough, float ao) {\n  vec3  r   = reflect(-v, n);\n  float NoV = clamp(dot(n, v), 1e-4, 1.0);\n  vec3 diffuse = albedo / PI * max(irradianceSH(n), 0.0) * ao;       // albedo is black for metals\n  vec3 pre     = textureLod(prefiltered, r, rough * (MIPS - 1.0)).rgb; // GGX-convolved sky\n  vec2 dfg     = texture(dfgLut, vec2(NoV, rough)).rg;               // split-sum scale, bias\n  float sAO    = clamp(pow(NoV + ao, exp2(-16.0 * rough - 1.0)) - 1.0 + ao, 0.0, 1.0); // Lagarde\n  float hor    = min(1.0 + dot(r, n), 1.0); hor *= hor;               // matters with normal maps\n  return diffuse + pre * (f0 * dfg.x + dfg.y) * sAO * hor;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using an 8-bit sky image: the sun is stored as 1.0, the same as a white wall, so there are no real highlights and the lighting is flat; use .hdr or .exr floats. Leaving the sun in the HDRI and also adding a directional light: the sun lights the scene twice (on a clear morning Filament's measured table gives about 100,000 lux from the sun and 20,000 from the sky, so diffuse comes out roughly 1.8 times too bright) and the copy inside the cubemap casts no shadow. Paint nearby sky over the sun disc, or clamp it, and let the directional light carry it. Converting an unclipped HDRI to half floats: values above 65504 become infinity and the infinities spread through every mip; clamp first. One global sky probe used indoors, so rooms glow with sky light; replace it with local probes or GI and apply specular occlusion, and apply occlusion only to indirect light. A prefilter with too few samples or no source-mip sampling shows bright dots, and cubemap seams show on rough surfaces; enable seamless filtering and sample a blurred source mip. SH ringing: a bright sun in the data makes the reconstruction go negative on the far side, so clamp irradiance at zero, remove the sun from the data or window the coefficients."
+   ]
+  ],
+  "related": [
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "light-units",
+    "Physical light units, color temperature and exposure"
+   ]
+  ],
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "num": "155"
+ },
+ {
+  "slug": "area-lights",
+  "name": "Area lights and light shapes",
+  "tagline": "real lights have size, so highlights and shadows should too",
+  "text": "A point light has no size. On a smooth surface its highlight is a dot as small as one pixel and its shadow edge is razor sharp, which is why scenes lit only by points look like plastic. Real lights have area: a window, a fluorescent tube, a screen. An area light spreads its emission over a shape, so the highlight takes the shape of the light and glossy surfaces show a recognizable reflection. Two real-time methods dominate. The representative point method (Karis, 2013) keeps the usual BRDF and only moves the light: for each pixel it picks the point on the sphere or tube nearest to the reflection ray, shades as if the light were there, then divides out the extra energy so a bigger light is not brighter by accident. Linearly Transformed Cosines, or LTC (Heitz, Dupuy, Hill and Neubelt, 2016), approximate each GGX lobe with a cosine lobe bent by a 3x3 matrix stored in a small lookup table indexed by roughness and view angle. Apply the inverse matrix to the light's corners and the lighting integral turns into a noise-free polygon formula made of edge integrals. The authors reported about 0.9 ms on a PS4 at 1080p for diffuse plus specular. Neither method gives correct shadows.",
+  "prompt": "Add sphere, tube and rectangle lights next to point and spot. Sphere: closest point on the sphere to the reflection ray, c = L + centerToRay x saturate(radius / |centerToRay|); widen roughness a' = saturate(a + radius / (2 x dist)); multiply specular by (a / a')^2. Tube: closest point on the segment, multiply by a / a'. Rectangle: fetch a 3x3 matrix from a 64x64 table by (roughness, sqrt(1 - NoV)), transform the corners, clip to the horizon, sum the edge integrals; diffuse uses the identity matrix. Keep inverse-square falloff and set intensity in lumens so resizing does not change brightness. Debug view: draw each light's shape and its representative point.",
+  "sections": [
+   [
+    "When to use it",
+    "Use sphere and tube lights for bulbs, lamps, neon and fluorescent tubes: they are cheap enough for dozens in view. Use rectangle lights (LTC) for windows, TVs, softboxes and signs, where the shape of the highlight is part of the look; budget them as hero lights, not hundreds. Use IES profiles for real fixtures, such as a downlight or a street lamp, where the angular pattern matters, and cookies, gobos or light functions for patterns such as window blinds, foliage shadows or a flickering fire. Do not use real-time area lights on mobile or standalone VR: bake them into lightmaps, or fake them with a spot light plus a cookie and a soft source radius. Do not expect real-time area light shadows to be exact: LTC and the representative point give no shadows at all, and engines approximate them as a point light or with a shadow map; use baked light for soft large shadows. For a flat or toon look the shape of a highlight is art-directed anyway, so a point light and a painted highlight are enough."
+   ],
+   [
+    "Shapes, profiles, cookies and emissive meshes",
+    "Point and spot lights are punctual: only a position, a direction and cone angles. Sphere, tube (capsule), disk and rectangle lights have size. Frostbite converts every area light to luminance (nits) for shading: a sphere of radius 15 cm that emits 1500 lm has a luminance of about 1688 nits. Set the intensity of an area light in lumens if you want the room to keep its brightness when the light grows (highlights then get bigger and dimmer), or in nits if you want a screen or a lit panel to keep its surface brightness (the room gets brighter as it grows). An IES profile stores candela per angle for a real fixture, measured as if the lamp were a tiny point, so apply it to point and spot lights only. A cookie or light function multiplies the light by a texture or material. An emissive mesh looks bright but, by itself, lights nothing: it needs global illumination or a real light placed with it. Frostbite documents that its emissive surfaces produce only color and bloom, not light, and added a tool to place matching area lights; Godot says emission does not affect nearby objects unless baked or screen-space indirect lighting is enabled."
+   ],
+   [
+    "Implementation example",
+    "```\n// Sphere light, representative point (Karis 2013). L = lightCenter - P, r = reflect(-V, N)\nvec3 centerToRay = dot(L, r) * r - L;\nvec3 closest     = L + centerToRay * clamp(radius / length(centerToRay), 0.0, 1.0);\nfloat a  = roughness * roughness;\nfloat a2 = clamp(a + radius / (2.0 * length(L)), 0.0, 1.0);   // widened lobe\nfloat energy = (a / a2) * (a / a2);                            // sphere; tube uses a / a2\nvec3 Ls = normalize(closest);\nspecular = ggx(N, V, Ls, a) * energy * radiance * max(dot(N, Ls), 0.0);\ndiffuse  = lambert * radiance * max(dot(N, normalize(L)), 0.0);  // sphere above horizon = point light\n\n// Rectangle light, LTC (Heitz et al. 2016), reference shader from selfshadow/ltc_code\nvec2 uv = vec2(roughness, sqrt(1.0 - NoV)) * LUT_SCALE + LUT_BIAS;   // LUT_SIZE = 64\nvec4 t1 = texture(ltc_1, uv), t2 = texture(ltc_2, uv);\nmat3 Minv = mat3(vec3(t1.x, 0, t1.y), vec3(0, 1, 0), vec3(t1.z, 0, t1.w));\nvec3 spec = LTC_Evaluate(N, V, P, Minv, corners);   // transform, clip to horizon, edge integrals\nspec *= F0 * t2.x + (1.0 - F0) * t2.y;               // magnitude and Fresnel from the second table\nvec3 diff = LTC_Evaluate(N, V, P, mat3(1.0), corners); // identity matrix = clamped cosine\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lowering roughness to fake a bigger highlight on a point light, which couples the material to one lighting setup and breaks in the next scene; give the light a size instead. Skipping the energy normalization in the representative point method, so a bigger sphere or tube is much brighter than a small one with the same lumens. Forgetting to clip a rectangle to the horizon, which makes pixels near the light go dark or flicker; also forgetting that an area light behind the surface or one-sided lights facing away must contribute nothing. Treating an emissive mesh as a light and wondering why nothing around it is lit: without GI, a screen-space effect or a lightmap bake it only changes its own pixels. Applying an IES profile to a large mesh or area light; the profile was measured for a point source and the pattern will be wrong. Expecting real-time area lights to cast exact shadows, and putting dozens of rectangle lights in a Forward+ scene: in Godot, one visible area light adds a cost to every object on screen."
+   ]
+  ],
+  "related": [
+   [
+    "image-based-lighting",
+    "Image-based lighting"
+   ],
+   [
+    "light-units",
+    "Physical light units, color temperature and exposure"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ]
+  ],
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "num": "156"
+ },
+ {
+  "slug": "light-units",
+  "name": "Physical light units, color temperature and exposure",
+  "tagline": "give every light a real unit and the camera a real exposure",
+  "text": "A light needs a number, and the number needs a unit. A made-up intensity of 3.0 works only in one scene; physical units keep the ratios true. Lumen (lm) is the total light a lamp emits. Candela (cd, lumens per steradian) is what a point light sends in one direction, so a point light's candela is lumens divided by 4 pi. Lux (lm per square meter) is how much light lands on a surface, which is why the sun is given in lux. Nit (cd per square meter) is how bright a surface or the sky looks, so emissive screens and skies use it. Real scenes span a huge range: about 0.25 lux for a full moon, 500 in an office, 1,000 on an overcast day, 100,000 in direct sun. No sensor shows all of that at once, so a physical renderer adds a camera. Its three settings, aperture N, shutter time t and ISO S, fold into one number, EV100 = log2(N squared / t x 100 / S), and the lighting is multiplied by 1 / (1.2 x 2^EV100) before bloom and tone mapping. Color temperature in kelvin sets a light's hue; 6500 K is white, lower is orange, higher is blue. Mixing arbitrary intensities with real ones breaks exposure and bloom.",
+  "prompt": "Make lights and camera physical. Units: directional = lux, point and spot = lumens (candela = lm / 4 pi for a point light), area and emissive = nits, sky = nits. Camera: aperture, shutter, ISO; EV100 = log2(N^2 / t x 100 / S); exposure = 1 / (1.2 x 2^EV100); multiply lighting by exposure before bloom and tone mapping, or pre-expose the lights so half floats do not overflow. Color: Kelvin to linear RGB with Krystek's formula, divided by the value at 6500 K so 6500 K is white. Provide presets: sun 100000 lx, overcast 1000, office 500, moon 0.25, bulb 800 lm. Debug overlay: EV100, exposure scale and the luminance at screen center; a 0.18 gray card in sun at EV100 14.6 must read about 0.19.",
+  "sections": [
+   [
+    "When to use it",
+    "Use physical units for realistic or mixed indoor and outdoor games, day and night, and any project that shares lighting rigs between levels or imports lights from Blender or from real references. Fixed exposure plus real units makes a rig reusable: a 500 lux room looks the same in every level. Do not convert a finished stylized game or a single-condition mobile game just for correctness: a handful of tuned intensities with a fixed exposure is simpler, and Godot's own docs warn that physical units do not by themselves make a project look better. Do not use physical units to rescue flat lighting. Use them when the problem is that lights do not agree with each other, bloom fires on the wrong things, or exposure collapses when the sun comes into view. If you keep arbitrary units, still write down the ratios (sun, sky, indoor lamp) and fix the exposure."
+   ],
+   [
+    "Reference values",
+    "Illuminance (lux): starlight 0.0001, full moon about 0.25 (Wikipedia lists 0.05 to 0.3), family living room 50, office 320 to 500, overcast day 1,000 to 2,000, full daylight in shade 10,000 to 25,000, direct sunlight 32,000 to 100,000. Frostbite measured a clear March day in California at about 100,000 lux from the sun and 20,000 to 25,000 from the sky. Light output: a candle is about 12.6 lm, a household bulb 800 lm (Filament), a ceiling lamp 400 to 800 lm, a street light 1,000 to 40,000 lm in Unity's table. Watts measure power used, not light: efficacy is 14 to 35 lm/W for incandescent and 28 to 100 lm/W for LED (Filament). Display luminance: an sRGB monitor targets 80 nits, SDR grading 100, desktop LCDs 200 to 300, HDR screens about 400 to 2,500. A clear sky is around 8,000 nits and an overcast sky around 2,000 (Frostbite); the sun's disc is about a billion nits (Filament; Wikipedia gives 1.6 billion). Color temperature: candle 1,850 K, household tungsten 2,500 to 2,900 K, sun at noon 5,000 to 5,400 K, daylight 5,500 to 6,500 K, overcast sky 6,000 to 7,500 K, shade 7,000 to 8,000 K."
+   ],
+   [
+    "Implementation example",
+    "```\nfloat ev100(float N, float t, float S) { return log2(N * N / t * 100.0 / S); }\nfloat exposureScale(float ev) { return 1.0 / (1.2 * exp2(ev)); }      // Lmax = 1.2 * 2^EV100\n\nvec3  kelvin(float T) {   // Krystek 1985, about 1000-15000 K, divided by 6500 K so that is white\n  float u = (0.860117757 + 1.54118254e-4*T + 1.28641212e-7*T*T) / (1.0 + 8.42420235e-4*T + 7.08145163e-7*T*T);\n  float v = (0.317398726 + 4.22806245e-5*T + 4.20481691e-8*T*T) / (1.0 - 2.89741816e-5*T + 1.61456053e-7*T*T);\n  float d = 2.0*u - 8.0*v + 4.0;  vec2 xy = vec2(3.0*u, 2.0*v) / d;\n  vec3 XYZ = vec3(xy.x / xy.y, 1.0, (1.0 - xy.x - xy.y) / xy.y);\n  return max(XYZ_TO_LINEAR_SRGB * XYZ, 0.0);   // then / kelvinRaw(6500.0)\n}\n\nfloat pointCandela(float lumens) { return lumens / (4.0 * PI); }       // 800 lm -> 63.7 cd\nfloat lux(float cd, float dist, float NoL) { return cd / (dist * dist) * NoL; }   // 63.7 lx at 1 m\nvec3  Lo(vec3 albedo, vec3 E) { return albedo / PI * E; }               // nits, Lambertian\ncolor = Lo(albedo, E) * exposureScale(ev);      // then bloom, tone mapping\n\n// 0.18 card in sun: 0.18 / PI * 100000 = 5730 nits; f/16, 1/100 s, ISO 100 -> EV100 14.64 -> x3.26e-5 = 0.19\n// 0.5 wall at 500 lx: 80 nits -> 0.0026 on the same camera (black); needs EV100 near 8.5 for about 0.18\n// 200 nit in-game screen: 0.0065 at EV100 14.6 (invisible), 0.46 at EV100 8.5 (bright)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Mixing physical-unit lights with arbitrary-unit ones in one scene, so one of them is invisible or blown out; convert the whole rig or none of it. Leaving the camera at the outdoor exposure indoors: with f/16, 1/100 s and ISO 100 a 500 lux office reads as black; set EV100 per area or enable auto exposure with sane limits. Setting bloom thresholds in raw luminance: bloom must run on exposed values, or after pre-exposure, otherwise a 1.0 threshold means nothing at 100,000 nits and everything at 0.5 nit. Overflowing half floats: the sun's disc is about a billion nits and half floats stop at 65504, so pre-expose the lights or clamp the sun. Treating Kelvin as an sRGB color. It is a chromaticity: convert to linear RGB, normalize so 6500 K is white, and multiply with the light color; do not also warm the camera white balance by the same amount. Spot light units differ by convention: with a reflector model the same lumens squeezed into a narrower cone are brighter, while with an absorber model (Godot, and one of Filament's two options) the cone size does not change brightness. Check which one your engine uses before moving a rig between engines."
+   ]
+  ],
+  "related": [
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "image-based-lighting",
+    "Image-based lighting"
+   ],
+   [
+    "area-lights",
+    "Area lights and light shapes"
+   ],
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ]
+  ],
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "num": "157"
+ }
+]

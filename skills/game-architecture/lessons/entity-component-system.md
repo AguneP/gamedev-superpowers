@@ -1,10 +1,16 @@
 # Entity Component System (ECS)
 
+Also called: ECS, Unity DOTS, DOTS, Mass Entity, MassEntity, flecs, EnTT, Bevy ECS, archetypes, IComponentData, IJobEntity, entities and components.
+
 In an ECS an entity is just an ID. Components are plain data structs attached to that ID (Position, Velocity, Health), with no methods. Systems are functions that run every frame over all entities that have a given set of components, for example 'move everything with Position and Velocity'. Because data of one type sits together in memory, systems stream through arrays instead of chasing pointers, which is far kinder to the CPU cache and easy to spread over threads. There are two main storage designs. Archetype ECS (Unity Entities, Unreal Mass, Bevy, flecs) groups entities with the exact same component set into tables or chunks; iteration is very fast, but adding or removing a component moves the entity to another table. Sparse-set ECS (EnTT) keeps one array per component type; adding and removing is cheap, but queries over many components do more lookups. ECS pays off when you have thousands of similar things; for a few dozen unique, hand-scripted objects the classic object model is usually simpler.
 
 ## When to use it
 
 Use for large numbers of similar simulated things: crowds, projectiles, particles that need gameplay logic, RTS units, boids, destructible debris. Also good when you need deterministic, easily serialized state (networking, rollback). Avoid as the only model for a small number of bespoke objects (bosses, UI, the player rig) where per-object scripting is clearer; hybrid setups are normal.
+
+## When not to use it
+
+Don't convert to ECS to fix a slowdown until a profiler shows the cost is spread across many similar objects. With under a few thousand entities the usual cause is one expensive loop (an O(n²) search, a per-frame allocation) that a local fix removes. ECS also fights engines built around scene nodes (Godot nodes, Unity GameObjects with MonoBehaviours) unless you use the engine's own ECS. Offer it as a later step when entity counts reach tens of thousands, and keep the player, UI and bosses in the normal object model.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Implement an archetype-style ECS: entities are 32-bit index + 32-bit generation 
 ## Mistakes to avoid
 
 Putting logic or references to other objects inside components, which brings back pointer chasing. Adding and removing tag components every frame in an archetype ECS, which moves entities between tables constantly. Creating or destroying entities in the middle of a query without a command buffer. Converting a whole small game to ECS for speed it never needed. Very fine-grained components that every system needs together, so you gain nothing but query overhead. Reusing entity IDs without a generation counter, so stale handles point at a new entity.
+
+## Check that it worked
+
+Before converting, capture the slow frame in the profiler (Unity Profiler, Unreal Insights, Godot profiler) and write down the top cost; after, run a stress test at 1k, 10k and 100k entities and print milliseconds per system per frame. Cost should grow about linearly and the per-entity time should be clearly lower than the old version. Run old and new for 600 ticks with the same seed and compare a hash of final positions to prove behaviour matches. Count structural changes per frame (should be near zero in steady state), and test stale handles: destroy an entity, spawn another into the same slot, and assert the old ID is rejected.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Hit stop
 
+Also called: hitstop, hit pause, hit freeze, impact frames, freeze frames, hitlag, hit lag, frame freeze, juice, game feel, CustomTimeDilation, weighty hits.
+
 A fast sword passes through its target in two or three frames, and players barely see the two touch. Hit stop holds both characters still at the moment of contact, for a little under a tenth of a second. That pause reads as weight. Sparks, sound and the interface keep going, so the game looks like it hit something and not like it stuttered. In the demo both swings are identical, and only the bottom one stops.
 
 ## When to use it
 
 Use it for melee hits, parries, heavy landings and finishing blows. Keep it very short, or leave it out, for rapid-fire weapons and for anything that hits many targets at once. In an online game, freeze only the visuals unless the simulation agrees on the pause.
+
+## When not to use it
+
+Don't add hit stop to rapid-fire weapons, to attacks that hit many targets at once, or to ranged shooters where every shot would stutter. In an online game freeze only the visuals unless both sides agree on the pause, or the simulations drift apart. If a hit feels weak, check sound, flash and knockback before adding a freeze. Never freeze anything the player holds in VR.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier att
 ## Mistakes to avoid
 
 Setting the global time scale to zero, then waiting on a timer that is frozen too. Restarting the pause on every frame the blade overlaps, which locks both fighters in place. Giving a light jab and a hammer the same pause, so neither one feels heavy. Dropping the button the player pressed during the freeze, which breaks combos.
+
+## Check that it worked
+
+Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms even when hits overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare.
 
 ## In VR
 

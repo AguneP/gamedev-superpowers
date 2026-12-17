@@ -23,3 +23,29 @@ Each area below can cause this. Match the closest description, then read that le
 - dark lines or light leaks along mesh seams and corners; moving characters look too bright or too dark against the level: [Lightmaps (baked lighting)](../../game-lighting/lessons/lightmaps.md)
 - small bright lights are lost in noise: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - a light switches off but the room fades to dark over a second: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
+- interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- a window or tube light should reflect as a rectangle or a line; a bigger light changes the brightness of the whole room; emissive mesh glows but lights nothing around it: [Area lights and light shapes](../../game-lighting/lessons/area-lights.md)
+- the sun is far too bright or the room lamps are invisible; lights imported from another tool have the wrong brightness: [Physical light units, color temperature and exposure](../../game-lighting/lessons/light-units.md)
+
+## Retro hardware tricks
+
+- gradients show visible bands in fog, sky or dark scenes: [Dithering: ordered, error diffusion and blue noise](../../game-retro/lessons/ordered-dithering.md)
+
+## Shaders & post-processing
+
+- bright lights and the sun do not glow; bloom makes the whole image washed out or foggy; bright pixels flicker or sparkle with bloom on; lights look the same brightness as white walls: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
+- bright areas are blown out to flat white; the image looks washed out and gray; bright blue or red lights change color when they get brighter; the scene is too dark or too bright when the player walks from inside to outside: [Tone mapping and exposure](../../game-shaders/lessons/tone-mapping.md)
+- lut makes dark areas band: [Color grading with LUTs](../../game-shaders/lessons/color-grading.md)
+- i want a planet seen from space with a glowing atmosphere: [Sky and atmospheric scattering](../../game-shaders/lessons/atmospheric-scattering.md)
+
+## Materials & surfaces
+
+- rough metal looks dark and muddy next to polished metal: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
+- velvet or cloth looks like hard plastic with no glow at the edges; adding a coat or sheen layer makes the material brighter than the original: [Clear coat, sheen, anisotropy and thin film](../../game-materials/lessons/material-lobes.md)
+- ears and fingers do not glow when lit from behind; bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
+- the terrain shows a grid of bright and dark blobs: [Hiding texture tiling](../../game-materials/lessons/anti-tiling.md)
+- wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../../game-materials/lessons/weathering-masks.md)
+
+## Environment rendering
+
+- clouds look like smoke or cotton wool, dark in the middle: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)

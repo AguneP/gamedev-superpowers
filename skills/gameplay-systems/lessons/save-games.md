@@ -1,10 +1,16 @@
 # Save games
 
+Also called: save system, save and load, serialization, savegame, PlayerPrefs, persistence, atomic save, save file corruption, save versioning, USaveGame, persistentDataPath, autosave.
+
 A save system writes the parts of game state that matter (player progress, world changes, settings) to disk and restores them later. The hard parts are choosing what to save (only changed or marked state, not every object), identifying objects so saved data finds its owner again, and loading in the right order before gameplay starts. Versioning matters too: saves must keep working after patches that add or remove fields. Write atomically (temp file, then rename) so a crash during save does not corrupt the only copy.
 
 ## When to use it
 
 Any game with progress. Console certification requires handling failed and interrupted saves, and live games that patch need version migration from day one.
+
+## When not to use it
+
+Do not build versioned migrations, slots, checksums and stable-ID registries for a game with no lasting progress (arcade, single session, jam game): a high score and settings go in PlayerPrefs, ConfigFile or one small JSON file. Do not serialize the live scene or engine objects to avoid writing a data structure; any code change breaks old saves. Add each extra only when the game needs it: a version number from day one, atomic write (temp file then rename) once the save holds more than a few values, stable IDs once the world has objects that change.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Save an explicit, versioned data structure (not a dump of live objects): a versi
 ## Mistakes to avoid
 
 Serializing engine objects directly, so any code change breaks old saves. No version number, so migration is impossible. Overwriting the only save in place. Saving on the main thread, which hitches. Saving object pointers or spawn indices instead of stable IDs. Never testing loading a save from an old build.
+
+## Check that it worked
+
+Round trip test: save, load, save again and assert both files are byte-identical (or the same hash). Keep a fixture save file from each shipped version in the repo and assert the current build loads and migrates every one. Simulate a crash by truncating the temp file mid-write and assert the previous save still loads, and corrupt one byte and assert the checksum rejects it. Time the save on the main thread: it should stay below one frame (16 ms) or run async with no frame above 2x the median.
 
 ## In VR
 

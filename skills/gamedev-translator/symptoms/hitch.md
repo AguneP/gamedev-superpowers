@@ -41,3 +41,7 @@ Each area below can cause this. Match the closest description, then read that le
 ## Multiplayer
 
 - freeze at zone border; seamless travel stalls: [Server transfer](../../game-networking/lessons/server-transfer.md)
+
+## GPU programming
+
+- game hitches on the frame a compute result is read back: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)

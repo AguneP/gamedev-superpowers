@@ -1,10 +1,16 @@
 # Hitbox and hurtbox
 
+Also called: hit box, hurt box, fighting game collision boxes, attack collider, damage collider, weapon collider, melee hit detection, active frames, frame data, hitbox layers, swing hit detection, multi-hit prevention.
+
 The shape that hurts people and the shape that can be hurt are different things. A hitbox follows the fist or the blade and exists only for the few frames when the attack is dangerous. A hurtbox covers the body and is almost always there. Damage happens when an active hitbox touches someone else's hurtbox. Keeping them apart lets you make a sword a little generous and a dodge a little forgiving without touching the artwork.
 
 ## When to use it
 
 Use separate shapes in fighting games, melee combat and shooters with weak spots. A puzzle game or a simple shoot 'em up can use one shape per object. For the player, a hurtbox smaller than the sprite feels fair, and for attacks a hitbox slightly larger does.
+
+## When not to use it
+
+Don't build startup, active and recovery frame data for a game where damage comes from projectiles or touch only, such as a shoot 'em up or a puzzle game; one collider per object is enough there. Don't give every enemy in a crowd per-limb hurtboxes unless the game has weak spots; one capsule is cheaper and easier to tune. In physics-driven VR melee, gate damage on impact speed instead of animation frames.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Give each attack three phases counted in frames: startup, active and recovery. E
 ## Mistakes to avoid
 
 Using the sprite's rectangle, with its empty corners and its long scarf. Clearing the list of victims every frame, so one swing hits three times. Leaving the hitbox on when the attack is interrupted. Building all of this with no way to draw the boxes on screen, when that view is how you will find every other bug.
+
+## Check that it worked
+
+Add a debug toggle that draws all hitboxes and hurtboxes, and keep it. Then write a test that swings at a dummy 100 times and asserts exactly one hit per target per swing, and that damage is only dealt on frames inside the active window (for example frames startup+1 to startup+active). Interrupt a swing on every frame of its animation and assert the hitbox is off by the next frame. Log the frame of each hit so you can compare the real active window with the design.
 
 ## In VR
 

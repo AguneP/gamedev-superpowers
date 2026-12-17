@@ -1,10 +1,16 @@
 # Upscaling: spatial and temporal
 
+Also called: DLSS, FSR, XeSS, TSR, TAAU, FSR 2, FSR 3, NIS, STP, temporal upscaling, super resolution, Temporal Super Resolution.
+
 Once the scene is rendered below output resolution, something has to fill in the missing pixels. A bilinear stretch just blends neighbors, so the image goes soft and thin details break up. Spatial upscalers (FSR 1, NIS) work from that one frame: they find edges, stretch along them rather than across, and sharpen, which is cheap and looks crisper but cannot invent detail that was never sampled. Temporal upscalers (DLSS, FSR 2 and 3, XeSS, Unreal's TSR, Unity's STP, PS5 Pro's PSSR) move the camera by a different sub-pixel offset every frame and accumulate the samples into a full-resolution history, moved along by motion vectors, so over a few frames a still image recovers close to native detail. Their weak points are ghosting and smearing wherever motion vectors are missing or wrong.
 
 ## When to use it
 
 Whenever you render below output resolution. Temporal upscaling is the default on PC and console; use spatial upscaling where temporal is too expensive or its ghosting is unacceptable, which includes most VR.
+
+## When not to use it
+
+Do not add an upscaler if you already render at native resolution within budget, if the game is pixel art or 2D, or if the CPU is the bottleneck. Do not choose a temporal upscaler when most of your content lacks motion vectors (vertex-animated meshes, many alpha-blended effects, scrolling textures) until you have fixed that: use spatial upscaling or accept the ghosting. In VR prefer spatial or the platform's option. Never stack two upscalers or run one together with separate TAA.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Feed the upscaler the low-resolution color, depth, per-pixel motion vectors for 
 ## Mistakes to avoid
 
 Missing motion vectors on animated objects, particles or scrolling textures, which then smear. No jitter, so the history has nothing new to add. No mip bias, so textures stay blurry. Forgetting to reset history on cuts. Over-sharpening, which brings back aliasing. Running the upscaler after the UI or after film grain.
+
+## Check that it worked
+
+Compare GPU ms at native resolution and at about 0.67 scale with the upscaler on: expect a large drop. Take native and upscaled screenshots of the same frame and compare crops of thin wires, text and foliage. Test ghosting by strafing past an animated character, particles and a scrolling texture while capturing frames, looking for trails behind them. After a camera cut, assert the first frame shows no blend of the old view. Print the mip bias and check it equals log2(renderScale), about -0.58 at 0.67.
 
 ## Variants
 

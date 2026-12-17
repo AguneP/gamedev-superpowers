@@ -1,10 +1,16 @@
 # Normals
 
+Also called: surface normal, normal vector, face normal, slope limit, floor angle, ground check, reflect vector, ImpactNormal, get_floor_normal, walkable slope, wall or floor, flipped normals.
+
 A normal is an arrow of length one that sticks straight out of a surface. A lamp overhead lights a floor because the floor's normal points at it, and leaves the underside of a table dark because that normal points away. Movement code reads the same arrow. If it points mostly up you can stand there, and if it points sideways you have hit a wall. In the demo the top hill has its normals reversed, so it is lit from the wrong side and no part of it counts as ground.
 
 ## When to use it
 
 You need normals for lighting, slope checks, bounces, wall slides, and for placing footprints, bullet holes or grass flush with the ground. Average the normals at shared corners for a smooth shape, and keep one normal per face for a hard-edged one.
+
+## When not to use it
+
+Don't write normal-recalculation or shader code before checking the import settings: most normal problems are fixed in the mesh or the import (recalculate or smooth by angle, flip faces, apply scale). Don't hand-roll slope checks with a dot product when the character controller already exposes a floor angle and floor normal (Godot `floor_max_angle`, Unreal walkable floor angle, Unity `slopeLimit`); set that and test it. On stairs and noisy mesh colliders a single ray's normal flickers, so use a capsule or sphere cast, or several rays, before trusting it.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Read the normal from every ground and collision query. Treat a surface as walkab
 ## Mistakes to avoid
 
 Scaling a mesh unevenly and rotating its normals like ordinary points, which tilts them; use the inverse transpose of the matrix and normalize again. Comparing a normal in local space with a direction in world space. Forgetting to normalize after averaging or interpolating. Mirroring a mesh with a negative scale and leaving its faces inside out.
+
+## Check that it worked
+
+Look at the normals directly: output `n * 0.5 + 0.5` as a colour from a debug material, or use the engine's view (Unreal Buffer Visualization > World Normal, Godot Debug Draw > Normal Buffer). Faces that point inward show up as the wrong colour or as dark, unlit patches. Write a unit test for the slope check at 44° and 46° with a 45° limit, one that must be walkable and one that must not. Assert that normals have length 1 ± 0.0001 after transforming a non-uniformly scaled mesh, and that a mirrored (negative-scale) mesh still lights correctly with backface culling on.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Playtesting & killing your darlings
 
+Also called: playtest, kill your darlings, think aloud, usability testing, user testing, designer blindness, friction heatmap, telemetry, silent observation, cut features, player observation, playtest notes.
+
 Once you have built a level or mechanic, you suffer from designer blindness: you can no longer experience it as a newcomer. The fastest cure is silent observation — put a fresh player in front of your build, ask them to think aloud, and resist every urge to explain the controls or defend a choice. Watch where their eyes linger, where they hesitate, and what they misread. Players are uncanny at pointing to real friction, even when their suggested fix is wrong. And when a clever gimmick you spent a week crafting confuses players or drags down pacing, killing that darling almost always makes the rest of the game shine.
 
 ## When to use it
 
 Continuously from the first graybox through beta — especially whenever a team argues in circles about whether a puzzle, UI flow or difficulty spike is "obvious".
+
+## When not to use it
+
+Don't playtest with teammates or anyone who has seen the build, and don't playtest a build that crashes or has no core loop yet; smoke-test it first. With only 1-2 testers use the session to find confusion, not to judge difficulty numbers. Telemetry heatmaps from fewer than about 5 sessions are noise, and a tester's suggested fix is not a diagnosis.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Run 15-minute silent playtests every week with people who have not seen the buil
 ## Mistakes to avoid
 
 Hovering over testers and saying "oh, you're supposed to press Q there" — which destroys the only fresh-eyes data you will ever get from that person. Implementing a tester's literal redesign instead of diagnosing the underlying confusion. Keeping a beloved side mechanic out of pride after repeated tests show players ignore or resent it.
+
+## Check that it worked
+
+Run 5 fresh players and record time to first success and every confusion event (a hesitation over 5 seconds, or the same wrong input 3 or more times) with a timestamp. Flag any spot where 3 or more of the 5 hit the same problem. With telemetry, log deaths per checkpoint and flag any above 3x the median. After the fix, run 5 new players and compare the same numbers; cut a feature that still fails after two targeted revisions.
 
 ## In VR
 

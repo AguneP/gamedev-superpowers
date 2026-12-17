@@ -53,3 +53,11 @@ Each area below can cause this. Match the closest description, then read that le
 ## Multiplayer
 
 - players see different outcomes of the same battle; desyncs only between PC builds from different compilers or CPUs: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
+
+## Physics engines
+
+- joints drift apart or separate under load: [Constraints and solvers](../../game-physics/lessons/constraint-solvers.md)
+
+## Animation
+
+- animation and collider drift apart; root motion character desyncs or rubber-bands in multiplayer: [Root motion and motion warping](../../game-animation/lessons/root-motion.md)

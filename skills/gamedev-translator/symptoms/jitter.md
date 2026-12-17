@@ -25,6 +25,10 @@ Each area below can cause this. Match the closest description, then read that le
 
 - camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; physics objects stutter against a smoothly moving camera: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
 
+## Performance
+
+- a few frames of the old scene show after a camera cut or teleport: [Temporal reprojection and motion vectors](../../game-performance/lessons/temporal-reprojection.md)
+
 ## Multiplayer
 
 - other players jitter or teleport; characters slide past corners and snap back; movement is choppy at 20 Hz send rate: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
@@ -35,3 +39,12 @@ Each area below can cause this. Match the closest description, then read that le
 
 - hand jitters or explodes when pressed into geometry: [Physics hands](../../game-vr/lessons/physics-hands.md)
 - the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine: [Reprojection and missed frames](../../game-vr/lessons/reprojection.md)
+
+## Physics engines
+
+- stacked boxes jitter or slowly sink: [Constraints and solvers](../../game-physics/lessons/constraint-solvers.md)
+
+## Animation
+
+- ragdoll jitters or stretches at the joints: [Ragdolls and physical animation](../../game-animation/lessons/ragdolls.md)
+- ponytail whips around after a teleport or camera cut: [Secondary motion: spring bones, cloth and hair](../../game-animation/lessons/secondary-motion.md)

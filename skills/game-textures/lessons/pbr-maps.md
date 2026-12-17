@@ -1,10 +1,16 @@
 # PBR maps
 
+Also called: PBR, physically based rendering, metallic roughness, metallic smoothness, ORM texture, roughness map, metallic map, albedo, base color map, mask map, specular glossiness, metalness workflow.
+
 Older games painted shine and shadow into the picture, and it looked wrong as soon as the lamp moved. A PBR material stores facts in their place. One image holds the color with no lighting in it. One says how rough each spot is, from polished to chalky. One says whether it is metal. The renderer combines those with the light that is actually there, so the same paint works at noon and in a cave.
 
 ## When to use it
 
 Use it when materials must look right under changing light, and when several artists need to agree on what a value means. Flat, cartoon or pixel styles can skip it. Even then, separating color from shading is a useful habit.
+
+## When not to use it
+
+Do not build a full set of maps for flat, cartoon, pixel or unlit styles, or for small and distant props where one roughness value and a base color are enough. On mobile and web, pack grayscale maps into channels to save memory. Do not paint partial metalness except at transitions. If a metal looks black, the scene has nothing to reflect (add a probe or environment map); changing the maps will not fix it.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Make a base color map with no shadows or highlights, a roughness map, a metalnes
 ## Mistakes to avoid
 
 Painting rust at half metal; rust is not metal, so it is 0 next to bare steel at 1. Using very dark base colors, when even coal reflects about 4%. Judging metal in a scene with nothing around it, where it looks black. Feeding a smoothness map into a roughness slot, which swaps shiny and dull. Giving a surface one roughness value everywhere, so it looks like plastic.
+
+## Check that it worked
+
+Assert import flags: base color sRGB on, roughness, metalness and AO sRGB off. Check the metalness histogram: over 95% of pixels at 0.05 or below, or 0.95 or above. Check base color has no pixel below about 30 or above about 240 in sRGB. Render the material on a sphere under three lights (noon, indoor, night probe) and take screenshots; none should look broken. Invert the roughness map once and confirm shiny and dull swap, to prove which convention the engine uses.
 
 ## In VR
 

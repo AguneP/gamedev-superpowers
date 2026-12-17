@@ -1,10 +1,16 @@
 # Acceleration and friction
 
+Also called: movement smoothing, ground friction, MoveTowards, braking deceleration, momentum, ice sliding, snappy movement, floaty movement, air control, MaxAcceleration, move_toward, slippery controls.
+
 Set a character's speed directly from the stick and every change of direction takes a single frame. It is precise, but it has no weight. Acceleration moves the current speed toward the speed the player asked for, a little each frame. The time it takes is the feel: 0.1 s is snappy, half a second is ice. Most platformers stop faster than they start and turn around fastest of all. The graphs in the demo show both versions of the same input.
 
 ## When to use it
 
 Use it for any character or vehicle the player steers. Use nearly instant response where exact positions matter, as in a grid game or a bullet hell. Use long times for ships, sleds and ice. Change the times first and the top speed second, because the times do most of the work.
+
+## When not to use it
+
+Don't add acceleration where the player expects exact, instant positions: grid movement, bullet hells, or menu cursors. Don't use it for VR walking or turning, where visible acceleration causes sickness. If the character feels different at different frame rates, fix the delta time handling first instead of changing the numbers.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Define movement by top speed, time to reach it and time to stop, then compute th
 ## Mistakes to avoid
 
 Multiplying the velocity by 0.9 each frame as friction, which stops the character sooner at a higher frame rate. Adding a push and a separate speed limit that fight each other, so a boost pad gets canceled on the next frame. Using the same low rate to turn around as to start, which makes the character feel stuck. Tuning with a gamepad and never trying a keyboard.
+
+## Check that it worked
+
+Record velocity over time for a full press and release. Time to reach 90% of top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that reversing direction is faster than starting from rest and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change.
 
 ## In VR
 

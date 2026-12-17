@@ -1,0 +1,392 @@
+{
+ "skeletal-skinning": {
+  "symptoms": [
+   "character's forearm collapses like a candy wrapper when it twists",
+   "elbows and knees pinch or lose volume when bent",
+   "skinned mesh explodes or shrinks to the origin",
+   "animation files are too big or eat too much memory",
+   "skinned characters are expensive on the cpu or gpu"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Skinning with dual quaternions",
+    "by": "Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan",
+    "year": 2007,
+    "venue": "I3D 2007",
+    "doi": "10.1145/1230100.1230107",
+    "url": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
+    "why": "The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix."
+   },
+   {
+    "kind": "paper",
+    "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
+    "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis",
+    "year": 2014,
+    "url": "https://skinning.org/",
+    "why": "Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition."
+   },
+   {
+    "kind": "paper",
+    "title": "Real-time skeletal skinning with optimized centers of rotation",
+    "by": "Binh Huy Le, Jessica K. Hodgins",
+    "year": 2016,
+    "venue": "SIGGRAPH 2016",
+    "doi": "10.1145/2897824.2925959",
+    "why": "A fix for the candy wrapper that keeps the weights and the shader nearly unchanged, with a precomputed center of rotation for each vertex. Useful when dual quaternion bulging bothers you."
+   },
+   {
+    "kind": "article",
+    "title": "Understanding Slerp, Then Not Using It",
+    "by": "Jonathan Blow",
+    "year": 2004,
+    "url": "http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/",
+    "why": "Why animation systems blend rotations with a normalized lerp (nlerp) instead of slerp: nearly the same path, much cheaper, and what an animation blend actually needs."
+   },
+   {
+    "kind": "docs",
+    "title": "glTF 2.0 Specification: Skins",
+    "by": "Khronos Group",
+    "year": 2021,
+    "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+    "why": "The cleanest written definition of joints, inverse bind matrices and JOINTS_0 / WEIGHTS_0 vertex attributes, with at most 4 influences per set. Read the Skins section before writing an importer."
+   },
+   {
+    "kind": "article",
+    "title": "Animation Compression: Table of Contents",
+    "by": "Nicholas Frechette",
+    "year": 2016,
+    "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc",
+    "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone."
+   },
+   {
+    "kind": "code",
+    "title": "Animation Compression Library (ACL)",
+    "by": "Nicholas Frechette",
+    "year": 2017,
+    "url": "https://github.com/nfrechette/acl",
+    "why": "Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size."
+   },
+   {
+    "kind": "docs",
+    "title": "Skeletal Mesh Rendering Paths in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine",
+    "why": "How a real engine skins: GPU vertex shader, compute Skin Cache, Deformer Graph, bone limits per section, default versus unlimited bone influences."
+   },
+   {
+    "book": "gpugems",
+    "where": "Ch. 4 Animation in the \"Dawn\" Demo",
+    "why": "A complete early GPU skinning walkthrough, including how bone matrices reach the vertex shader and how it combines with blend shapes."
+   },
+   {
+    "book": "gea3",
+    "where": "Ch. 12 Animation Systems",
+    "why": "Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer."
+   }
+  ],
+  "engines": {
+   "unity": "SkinnedMeshRenderer. Weights per vertex: Project Settings > Quality > Skin Weights is a global cap (One, Two or Four Bones, or Auto for more than four), the component's Quality overrides it, and the model importer's Skin Weights decides what the mesh stores. Player Settings > Other Settings > Rendering > GPU Skinning picks CPU, GPU or GPU (Batched) deformation (PlayerSettings.meshDeformation; GPU Batched is the default and needs compute shaders). Clip import > Animation > Anim. Compression offers Off, Keyframe Reduction or Optimal, with rotation (degrees), position and scale (percent) error limits. No built-in dual quaternion skinning. Update When Offscreen is off by default, so check the bounds if a mesh pops at the screen edge.",
+   "unreal": "Skeletal Mesh with three render paths: GPUSkinVertexFactory (vertex shader), the Skin Cache (compute shader, Project Settings > Engine > Rendering > Optimizations > Support Compute Skin Cache) and Deformer Graph. The default is 4 or 8 influences per vertex depending on platform. Turn on Unlimited Bone Influences under Project Settings > Engine > Rendering > Skinning (editor restart, then reimport meshes; capped at 12 in practice) and lower it per mesh with the Bone Influence Limit in LOD Build Settings (0 uses the project default). Mobile caps bones per section at 75 by default. Enable the Animation Compression Library plugin; the docs recommend its ACL codec for most projects.",
+   "godot": "MeshInstance3D with a Skeleton3D and a Skin resource that holds the bind poses. Meshes carry 4 bone weights per vertex, or 8 when the array format sets ARRAY_FLAG_USE_8_BONE_WEIGHTS. Skeleton3D.show_rest_only previews the rest pose, and SkeletonModifier3D nodes run after the AnimationMixer, so IK and look-at sit on top of the clip. There is no built-in dual quaternion skinning."
+  },
+  "vr": "Tight frame budgets (11.1 ms at 90 Hz) make skinned vertices count. Vertex-shader skinning repeats for every pass that draws the mesh (depth, shadows, both eyes unless single-pass stereo), while a compute skin cache skins once per frame. Keep the hands you see up close at full quality and cut weights and bones on everything else.",
+  "avoid": "Do not skin what does not bend: armor plates, weapons and props parent to one bone. Do not write dual quaternion skinning just because a forearm looks thin; first check the weights and add twist bones, since most engines ship only linear blend skinning and a custom skinner loses their GPU skin cache, batching and tooling. Do not raise the influence count for everyone: more weights make vertices bigger and skinning slower, so give hero faces and hands 8 and keep crowds at 1 or 2. For hundreds of identical background characters, bake the clips into a vertex animation texture instead.",
+  "verify": "Test three things. With every bone at its bind transform, skinned vertices must equal the mesh within 1e-5 and each weight set must sum to 1 within 1e-3 (this catches wrong inverse binds and bone order). Twist a forearm bone 180 degrees and print the smallest wrist-vertex distance to the axis: linear blend drops half-weighted vertices to about 0, dual quaternion stays above 95% of the rest radius. Skin the compressed and the raw clip at every frame and assert the largest vertex difference is under 1 mm for hero characters (3 mm for background ones), and log skinning time per 1000 vertices."
+ },
+ "root-motion": {
+  "symptoms": [
+   "feet slide on the ground when the character walks",
+   "animation and collider drift apart",
+   "attack animation should move the character forward but it stays in place",
+   "vault or mantle never lines up with the ledge",
+   "root motion character desyncs or rubber-bands in multiplayer"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "Code vs Data Driven Displacement",
+    "by": "Daniel Holden",
+    "year": 2021,
+    "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement",
+    "why": "The best explanation of the trade-off: a code-driven simulation object against the data-driven character, and the options (sync, adjust, clamp, foot lock) with working code and a web demo."
+   },
+   {
+    "kind": "paper",
+    "title": "Motion warping",
+    "by": "Andrew Witkin, Zoran Popovic",
+    "year": 1995,
+    "venue": "SIGGRAPH 1995",
+    "doi": "10.1145/218380.218422",
+    "why": "The original idea: edit a clip with a small set of warped constraints so it still looks like itself but hits new targets. Every engine's motion warping descends from it."
+   },
+   {
+    "kind": "paper",
+    "title": "Footskate cleanup for motion capture editing",
+    "by": "Lucas Kovar, John Schreiner, Michael Gleicher",
+    "year": 2002,
+    "venue": "Symposium on Computer Animation 2002",
+    "doi": "10.1145/545261.545277",
+    "why": "Why feet slide when clips are edited or driven by code, and a method to detect contacts and pin the feet again."
+   },
+   {
+    "kind": "docs",
+    "title": "Root Motion in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine",
+    "why": "Enable Root Motion, Root Lock options and the Root Motion Mode choices, and a warning that the graph update moves to the game thread."
+   },
+   {
+    "kind": "docs",
+    "title": "Motion Warping in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-warping-in-unreal-engine",
+    "why": "The Motion Warping component, warp windows in montages (Skew Warp, Scale) and a worked punch example that warps to a target point."
+   },
+   {
+    "kind": "docs",
+    "title": "Understanding Networked Movement in the Character Movement Component",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine",
+    "why": "How montage root motion and Root Motion Sources travel through saved moves and corrections, and the warning that you must make sure the montages play on every machine."
+   },
+   {
+    "kind": "docs",
+    "title": "How Root Motion works",
+    "by": "Unity",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/RootMotion.html",
+    "why": "Body transform versus root transform, and what Bake Into Pose and Based Upon change in the clip settings."
+   },
+   {
+    "kind": "docs",
+    "title": "Using AnimationTree: Root motion",
+    "by": "Godot Engine",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+    "why": "Pick a root bone track, then read position, rotation and scale deltas from the AnimationTree each frame."
+   },
+   {
+    "kind": "docs",
+    "title": "Pose Warping in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine",
+    "why": "Orientation Warping and Stride Warping change the pose to match the capsule, the middle path between in-place and fully data-driven movement."
+   },
+   {
+    "book": "gea3",
+    "where": "Ch. 12 Animation Systems",
+    "why": "How engines extract and apply the root transform and where the animation update sits relative to physics."
+   }
+  ],
+  "engines": {
+   "unity": "Animator > Apply Root Motion (Animator.applyRootMotion): the Animator moves the GameObject by the root delta each frame. To route it through a CharacterController or Rigidbody, implement OnAnimatorMove() on the same GameObject as the Animator and apply animator.deltaPosition and deltaRotation yourself; this replaces the automatic move, and it runs after the state machine and before OnAnimatorIK. Clip import settings (Root Transform Rotation, Position (Y), Position (XZ), Bake Into Pose, Based Upon) decide what counts as root motion. Animator.MatchTarget moves a body part to a position over a normalized time window on humanoid clips, the built-in warp. Nothing replicates animator root motion for you.",
+   "unreal": "Enable Root Motion on each sequence or montage, then pick Root Motion Mode in the Animation Blueprint Class Defaults: No Root Motion Extraction, Ignore Root Motion, Root Motion from Everything or Root Motion from Montages Only. The last two move the graph update to the game thread. Enable the Motion Warping plugin, add the Motion Warping component, put a Motion Warping notify state (Skew Warp or Scale) in the montage, give it a Warp Target Name and call Add or Update Warp Target from Blueprint. The Character Movement Component replicates root motion from montages and from Root Motion Sources, and root motion overrides normal movement physics while it plays. Pose Warping (Stride and Orientation Warping, Animation Warping plugin) keeps locomotion in the code-driven family.",
+   "godot": "AnimationMixer.root_motion_track (set it on the AnimationTree) names the root bone's position, rotation or scale track. The track is cancelled visually, and you read get_root_motion_position(), get_root_motion_rotation() and get_root_motion_scale() every frame, then apply them to a CharacterBody3D (divide by delta for a velocity and call move_and_slide). root_motion_local changes how translation is extracted before blending, and the RootMotionView node draws the motion. There is no built-in motion warping node."
+  },
+  "vr": "Never let root motion move the local player's camera or tracking origin. The headset owns the head; apply root motion, if at all, to a remote or third-person avatar body, or you move the world under the player and cause sickness.",
+  "avoid": "Do not give the clip the capsule for player locomotion in a fast action, platformer or shooter game: the start-up and stop frames add 100 to 400 ms of delay, and cancelling them looks broken, so keep code-driven movement and fix sliding with playback rate, stride warping or motion matching. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.",
+  "verify": "Walk a straight 10 m with each method and log the planted foot's world speed during stance: assert it stays under 5 cm/s (root motion should give under 2 cm/s). Log input-to-motion latency, the frames from stick press until the capsule has moved 5 cm: code-driven should be under 3 frames, and a root-motion start should be reported with its number so you can compare it to your design target of about 100 ms. Test warping with 20 random targets between 0.5 and 1.5 times the authored distance: assert final position error under 1 cm, yaw error under 1 degree, and the per-frame warp scale within the clamp. In a networked test with 100 ms ping, count server corrections during a root-motion move: it should be zero in normal play, and the final client and server positions should differ by under 2 cm."
+ },
+ "motion-matching": {
+  "symptoms": [
+   "state machine for locomotion has hundreds of transitions",
+   "character pops or slides when starting, stopping and turning",
+   "adding a new locomotion animation means rewiring transitions",
+   "mocap locomotion looks great in the clip but stiff in game",
+   "character cannot turn sharply or stop on a dime without a canned animation"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Motion Matching and The Road to Next-Gen Animation",
+    "by": "Simon Clavet (Ubisoft Montreal)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
+    "why": "The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault."
+   },
+   {
+    "kind": "talk",
+    "title": "Animation Bootcamp: Motion Matching: The Future of Games Animation...Today",
+    "by": "Kristjan Zadziuk (Ubisoft Toronto)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://www.gdcvault.com/play/1023478/Animation-Bootcamp-Motion-Matching-The",
+    "why": "The animator's side: how a team plans a capture so the database covers a character's moves, and what changes in the animator's job. His team is credited with the dance-card idea."
+   },
+   {
+    "kind": "paper",
+    "title": "Learned motion matching",
+    "by": "Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa",
+    "year": 2020,
+    "venue": "SIGGRAPH 2020",
+    "doi": "10.1145/3386569.3392440",
+    "url": "https://theorangeduck.com/page/learned-motion-matching",
+    "why": "Breaks motion matching into its steps (projector, stepper, decompressor) and replaces each with a small neural network, so memory stays flat as data grows. A clear step-by-step description of the plain algorithm too."
+   },
+   {
+    "kind": "code",
+    "title": "Motion-Matching (Learned Motion Matching example)",
+    "by": "Daniel Holden",
+    "year": 2021,
+    "url": "https://github.com/orangeduck/Motion-Matching",
+    "why": "A small C++ and raylib implementation you can read in an afternoon: the 27-value feature vector, feature weights, bounding-box search acceleration, 0.1 s search timer and inertialization are all in controller.cpp and database.h."
+   },
+   {
+    "kind": "article",
+    "title": "Code vs Data Driven Displacement",
+    "by": "Daniel Holden",
+    "year": 2021,
+    "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement",
+    "why": "Shows how a motion-matched character and its simulation capsule stay together, and why the trajectory you feed the search must come from a simulation with the same acceleration as the data."
+   },
+   {
+    "kind": "talk",
+    "title": "Inertialization: High-Performance Animation Transitions in 'Gears of War'",
+    "by": "David Bollo (Microsoft)",
+    "year": 2018,
+    "venue": "GDC 2018",
+    "url": "https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation",
+    "why": "The blending method motion matching depends on: a decaying offset from the old pose instead of evaluating two animations, with the maths for vectors and quaternions. Free on GDC Vault."
+   },
+   {
+    "kind": "article",
+    "title": "Dead Blending",
+    "by": "Daniel Holden",
+    "year": 2023,
+    "url": "https://www.theorangeduck.com/page/dead-blending",
+    "why": "A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails."
+   },
+   {
+    "kind": "paper",
+    "title": "Motion graphs",
+    "by": "Lucas Kovar, Michael Gleicher, Frederic Pighin",
+    "year": 2002,
+    "venue": "SIGGRAPH 2002",
+    "doi": "10.1145/566654.566605",
+    "why": "The offline ancestor: build a graph of allowed transitions between mocap clips and walk it. Read it to see what motion matching replaced with a runtime search."
+   },
+   {
+    "kind": "docs",
+    "title": "Motion Matching in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine",
+    "why": "A full reference for the Pose Search plugin: schema channels, database search modes, blend and search-throttle settings, and the advice to use as few channels and samples as possible."
+   }
+  ],
+  "engines": {
+   "unity": "Unity 6 has no built-in motion matching. Kinematica, Unity's own experimental package, only has preview releases (0.8.0-preview in its docs), and I could not confirm an official replacement. Third-party options exist, such as the open-source JLPM22/MotionMatching. To build your own: store features in NativeArrays, search with Burst jobs, and feed poses through the Playables API or Animation Jobs; IK from Animation Rigging runs on top. Animator transitions cannot do inertialization, so add it in the job.",
+   "unreal": "Enable the Pose Search plugin. Create a Pose Search Schema (it starts with a Trajectory channel and a Pose channel on the foot bones; more channels, such as Heading and Group, add cost and memory; set Sample Rate and the Data Preprocessor, where Normalize divides each feature by its deviation), then a Pose Search Database of animation assets with a Pose Search Mode: Brute Force, PCAKDTree (the optimized mode, set Number of Principal Components) or VPTree (experimental). In the AnimGraph use the Motion Matching node with a Pose History node. Tune Blend Time, Search Throttle Time, Pose Reselect History and Use Inertial Blend. Motion Trajectory comes from the character's movement. The Game Animation Sample Project is the reference setup.",
+   "godot": "No built-in motion matching in Godot 4. A community GDExtension, GuilhermeGSousa/godot-motion-matching, is listed in the Asset Library, and you can write your own: keep features in a PackedFloat32Array, search in C# or GDExtension, and write bone poses to Skeleton3D from a SkeletonModifier3D or an AnimationTree custom node. Inertialization is not built in."
+  },
+  "vr": "In full-body VR the head and hands come from the headset and controllers, so there is no desired future trajectory to match and no pose should override tracking. Use motion matching on remote avatars' legs, driven by predicted head velocity, and never on the local camera.",
+  "avoid": "Do not start here for a small move set, a 2D or stylized game, or frame-data combat: a blend space with a state machine is simpler, cheaper and exactly timed. Do not adopt it without mocap or another source of clean, varied locomotion data, because sparse data pops. Do not expect it to replace gameplay logic (attacks, hitboxes and notifies still belong in authored clips and a state machine), and if the only complaint is foot sliding, try stride warping first. The database is raw pose data, so a console or mobile memory budget may call for Learned Motion Matching or a smaller database.",
+  "verify": "Log search cost in microseconds at database sizes of 10, 30 and 60 minutes (brute force over 100,000 frames of 27 floats is about 2.7 million multiply-adds per search, so budget 0.1 to 0.2 ms per character at 10 Hz and accelerate beyond that). During a steady straight walk assert at most 1 transition per second, a mean predicted-trajectory error under 0.25 m one second ahead, and planted-foot speed under 5 cm/s. Assert the time from stick press to 90% of target speed fits your design number (for example 0.25 s). Flag every search whose best cost exceeds the 95th percentile of the database's own match costs: those are coverage holes to capture."
+ },
+ "procedural-animation": {
+  "symptoms": [
+   "feet float or sink on stairs and slopes",
+   "character on uneven terrain with legs stretched straight",
+   "i need legs that step to the ground for a creature with no walk clips",
+   "tail, ears or head follow too stiffly or with no overshoot",
+   "head or gun should aim at a target without snapping"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Animation Bootcamp: An Indie Approach to Procedural Animation",
+    "by": "David Rosen (Wolfire Games)",
+    "year": 2014,
+    "venue": "GDC 2014",
+    "url": "https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach",
+    "why": "How a small studio gets fluid, interactive animation from a handful of keyframes and simple procedural rules, with examples from Overgrowth, Receiver and Black Shades. Free on GDC Vault."
+   },
+   {
+    "kind": "talk",
+    "title": "The Rain World Animation Process",
+    "by": "Joar Jakobsson, James Therrien",
+    "year": 2017,
+    "venue": "GDC Animation Bootcamp",
+    "url": "https://www.youtube.com/watch?v=sVntwsrjNe4",
+    "why": "A whole bestiary animated by code: creatures built from points and segments, with legs that reach for terrain. A good look at what procedural animation costs the animator and what it buys."
+   },
+   {
+    "kind": "talk",
+    "title": "Fitting the World: A Biomechanical Approach to Foot IK",
+    "by": "Clifford Roche, Carlos Torres-Cros (Ubisoft)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical",
+    "why": "Why reactive foot IK looks sluggish or snappy on Assassin's Creed terrain, and how a predictive, biomechanically modelled solution keeps more of the original animation. Free on GDC Vault."
+   },
+   {
+    "kind": "talk",
+    "title": "IK Rig: Procedural Pose Animation",
+    "by": "Alexander Bereznyak (Ubisoft)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://gdcvault.com/play/1022984/IK-Rig-Procedural-Pose",
+    "why": "A runtime IK system that reshapes base animations for uneven terrain, props, other characters and character state. Shows where procedural pose editing goes when it is a whole system."
+   },
+   {
+    "kind": "article",
+    "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
+    "by": "Daniel Holden",
+    "year": 2021,
+    "url": "https://www.theorangeduck.com/page/spring-roll-call",
+    "why": "Dampers and springs derived step by step, with exact (timestep-safe) code, half-life parameters and uses in animation and camera work. Copy the critically damped spring from here."
+   },
+   {
+    "kind": "video",
+    "title": "Giving Personality to Procedural Animations using Math",
+    "by": "t3ssel8r",
+    "year": 2022,
+    "url": "https://www.youtube.com/watch?v=KPoeNZZ6H4s",
+    "why": "A visual walk through a second-order system for secondary motion: frequency, damping and response, and how those three numbers turn a stiff follow into a character with personality."
+   },
+   {
+    "kind": "docs",
+    "title": "Control Rig Full-Body IK in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine",
+    "why": "Setting up the position-based Full Body IK node: root, bone settings with limits and preferred angles, and effectors for head, hands and feet."
+   },
+   {
+    "kind": "docs",
+    "title": "Animation Rigging",
+    "by": "Unity",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html",
+    "why": "Constraints that add procedural motion on top of clips: Two Bone IK, Chain IK, Multi-Aim, Damped Transform and more, built on C# Animation Jobs."
+   },
+   {
+    "kind": "article",
+    "title": "Inverse Kinematics Returns to Godot 4.6",
+    "by": "Silc Renew",
+    "year": 2025,
+    "url": "https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/",
+    "why": "The new IKModifier3D family (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D) explained by its author, including what 'deterministic' means for IK."
+   }
+  ],
+  "engines": {
+   "unity": "Humanoid rigs: tick IK Pass on the Animator layer and use OnAnimatorIK with SetIKPositionWeight, SetIKPosition, SetIKRotation and SetLookAtPosition for feet, hands and head. For any rig, the Animation Rigging package (1.3.x): add a Rig Builder to the Animator object, a Rig with constraints such as Two Bone IK, Chain IK, Multi-Aim (look-at), Damped Transform (spring-like follow) and Override Transform. They run as C# Animation Jobs after the Animator, so they sit on top of the clip. There is no built-in stepping or full-body solver, so write the stepping logic yourself and drive IK targets.",
+   "unreal": "Control Rig has a Full Body IK node (position-based, usually rooted at the pelvis, with per-bone limits and effectors for head, hands and feet). In the AnimGraph use Two Bone IK or Leg IK nodes (the Game Animation Sample Project uses a Leg IK node for uneven ground). The Animation Warping plugin adds Orientation Warping, Stride Warping and Slope Warping; the docs mark Slope Warping as still in development. IK Rig assets drive runtime IK and retargeting. For overlap use physics-driven nodes in your own AnimGraph, covered in the secondary-motion lesson.",
+   "godot": "Godot 4.6 and later: SkeletonModifier3D nodes under a Skeleton3D, after the AnimationTree. TwoBoneIK3D (needs a pole target) for legs and arms; ChainIK3D types (IterateIK3D family with FABRIK3D, CCDIK3D and JacobianIK3D, plus SplineIK3D); LookAtModifier3D with angle limits and a duration and ease for smooth turns; SpringBoneSimulator3D for tails, hair and cloth bones. Each modifier has an influence property for blending. SkeletonIK3D is deprecated. Foot raycasts belong in _physics_process with a RayCast3D or the direct space state."
+  },
+  "vr": "Full-body avatars are a full-body IK problem: head and hands are tracked effectors, hips and feet are estimated. Run stepping and foot placement on the avatar's body, but never let IK or springs move the local player's head or camera. The tracked head is the truth. Smooth remote avatars with half-life springs to hide network jitter.",
+  "avoid": "Do not use procedural motion for acting beats like attacks, emotes and cutscenes; code gives you correct motion, not appealing motion. Skip foot IK on flat ground, in top-down or side views, and on distant characters; each foot costs a ray and a solve every frame, so limit it by distance and importance in crowds. Do not make a humanoid walk fully procedurally if you can afford clips: start with keyframes and correct them with IK. If feet floating on slopes is the only problem, a slope or stride warp is smaller than a full IK pass.",
+  "verify": "Build a test course with flat ground, a 30 degree slope, 20 cm stairs and a 15 cm bump, and for each planted foot log ankle height above the ground (error under 2 cm), world speed (under 5 cm/s) and pelvis height change per frame (under 2 cm at 60 fps, so no pops). Assert the hip-to-ankle distance stays under 99% of leg length, so no knee locks straight. For stepping, assert at least one foot is planted on every frame up to your design speed and that steps per metre vary by under 10%. For springs, record the step response (a critically damped spring with half-life 0.15 s covers half the distance in 0.15 s with no overshoot), and measure IK cost per character with 50 characters on screen."
+ }
+}

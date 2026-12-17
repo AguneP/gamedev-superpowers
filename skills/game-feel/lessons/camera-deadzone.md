@@ -1,10 +1,16 @@
 # Camera deadzone
 
+Also called: dead zone, soft zone, Cinemachine, Framing Transposer, Position Composer, camera follow, camera lag, drag margins, camera smoothing, 2D camera follow, look-ahead, platformer camera.
+
 A camera locked to the player copies every small step and hop, and the whole world jitters with it. A dead zone is an invisible box around the center of the view. Inside it the player moves and the camera rests. Push against a side of the box and the view follows by the same amount. In the demo both players fidget in place, and only the top view shakes with them.
 
 ## When to use it
 
 Use it in side-scrollers and top-down games where the player makes many small moves. Skip it when the player needs to see as far as possible in the direction they face, as in a fast runner; there, push the view ahead of the player instead.
+
+## When not to use it
+
+Don't use a dead zone in fast runners or any game that needs to look ahead; push the view ahead of the player instead. Don't use it for third-person orbit cameras in 3D (use a spring arm or lag) or for VR cameras. If the picture jitters because the camera updates before the player moves in the frame, fix the update order first.
 
 ## Reference design
 
@@ -24,6 +30,10 @@ Give the camera a rectangle 25% as wide as the view. Each frame, measure how far
 ## Mistakes to avoid
 
 Making the zone so wide that the player runs at the edge of the screen and cannot see what is coming. Moving the camera before the player in the frame, which adds one frame of lag and visible shaking. Limiting the target to the level but not the final camera position, so the view still shows the empty area outside. Leaving the camera off center when the player stands still for a long time.
+
+## Check that it worked
+
+Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths.
 
 ## In VR
 

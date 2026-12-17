@@ -1,10 +1,16 @@
 # Loot tables and pity systems
 
+Also called: drop tables, drop rate, weighted random, pity timer, bad luck protection, gacha, random drops, loot drops, soft pity, weighted loot roll, FRandomStream, RNG streaks.
+
 A loot table is a list of possible drops with weights; roll a random number and pick the entry whose weight range contains it. Tables can nest (roll rarity first, then an item of that rarity) and can include 'nothing'. Pure randomness has long streaks: at a 25% chance, the chance of missing 10 times in a row is about 5.6% (own arithmetic), so many players will hit that. Pity systems fix the tail. A hard pity guarantees the item after N failures. A soft pity raises the chance with each failure. The pseudo-random distribution (PRD) from Warcraft III and Dota 2 starts low and adds a constant C after every miss, resetting on a hit; for a 25% nominal chance C is about 8.5%, which keeps the average but makes streaks rare. Players also judge randomness badly: they expect short runs to look like the long-run average, so true randomness often feels unfair.
 
 ## When to use it
 
 Drops, chests, crits and procs, gacha banners, card packs, random rewards. Use PRD or pity for effects players notice streaks in (crits, stuns, rare drops they farm for). Use true randomness when variance itself is the fun and outcomes are small.
+
+## When not to use it
+
+Don't add pity or PRD to drops where variance is the point (common trash loot, cosmetic rolls) or where players don't farm for the item. Don't use pity on real-money loot boxes to drive spending. Under about 100 entries a cumulative-weight scan is fast enough, so skip the alias method. In multiplayer, keep the rolls and pity counters on the server, not the client.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Implement loot as data-defined weighted tables (entries: item or sub-table, weig
 ## Mistakes to avoid
 
 Using a nominal rate as the PRD constant, which lowers the real rate (C must be solved for, not copied). Pity counters not saved, so they reset on relog. Weights that do not add up the way designers think after adding entries. Hidden or misleading published odds, which in some regions breaks rules on loot box disclosure. Shared global RNG streams so one system's rolls change another's (bad for testing and determinism). Using pity on loot boxes bought with real money to drive spending; that links to problem-gambling concerns.
+
+## Check that it worked
+
+Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2% of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 45; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.
 
 ## In VR
 

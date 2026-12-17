@@ -1,10 +1,16 @@
 # Economy sinks and faucets
 
+Also called: game economy, virtual economy, inflation, currency sink, money sink, faucet and drain, resource sinks, gold inflation, economy balance, currency flow, hyperinflation in games.
+
 A game economy is a set of flows. Faucets create resources (enemy drops, quest rewards, daily login gold). Sinks destroy them (repair costs, consumables, crafting fees, taxes, upgrades). Converters turn one resource into another, and stocks are what players hold. If faucets outpace sinks, players pile up currency, prices in player markets rise (inflation) and rewards stop feeling rewarding. If sinks outpace faucets, players feel squeezed and grind. In multiplayer games with trading, the totals across all players matter; Castronova's early study of EverQuest and later work on EVE Online and other MMOs show these economies behave like real ones. A good design maps every source and sink, estimates flows per player-hour, and keeps the long-run net close to what progression needs.
 
 ## When to use it
 
 Any game with currencies, crafting materials, trading, shops or upgrade costs: RPGs, MMOs, survival, base builders, live-service and free-to-play games. Even a single-player game benefits from a source/sink map to avoid late-game currency that has nothing to buy.
+
+## When not to use it
+
+Don't build a full faucet and sink model with telemetry and live tuning for a short single-player game with one currency and fixed prices. A table of total earnable currency against total purchasable cost is enough. In a game with no trading, a growing stockpile usually means there is nothing to buy, so add things worth buying rather than punishing sinks like repair fees or taxes. Skip the inflation maths unless players trade with each other or the game runs for months.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Model the economy as a graph of resources with faucets, sinks, converters and st
 ## Mistakes to avoid
 
 Adding new faucets (events, rewards) without matching sinks. Sinks that only bite new players, while rich veterans are untouched. Fixed sinks that become trivial as income scales (a 100-gold repair when players earn 10,000 per hour). Trading that lets bots convert time into currency and flood the market. Balancing with averages only, ignoring the top 1% who hold most of the money. Removing currency abruptly, which players experience as theft.
+
+## Check that it worked
+
+Route every gain and loss of currency through one function and log source, amount and running balance. Simulate 1, 5 and 20 hours of play with a script or bot and plot the balance: the median should stay within one to three upgrade costs of the next purchase and should not climb forever. Add a conservation check: total earned minus total spent must equal the balance. In a multiplayer game, report money supply per active player per day and the share held by the top 1% of players.
 
 ## In VR
 

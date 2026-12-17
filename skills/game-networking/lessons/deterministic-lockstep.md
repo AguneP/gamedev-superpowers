@@ -1,10 +1,16 @@
 # Deterministic lockstep and input replays
 
+Also called: lockstep, input replay, replays, RTS netcode, deterministic simulation, desync, out of sync, determinism, input delay netcode, Age of Empires networking, Photon Quantum, peer-to-peer lockstep.
+
 In deterministic lockstep, every machine runs the same simulation from the same start state and feeds it the same inputs in the same order, so they all compute the same result. Only inputs travel over the network, which makes bandwidth tiny and independent of the number of units, and a replay is just the input log. DOOM (1993) ran its game at a fixed 35 tics per second, swapped one small ticcmd per player per tic, used a fixed random-number table, and replayed demos by feeding recorded ticcmds back in. Age of Empires used the same idea to sync hundreds of units over 28.8k modems, scheduling each command for two communication turns in the future to hide latency (Bettner, 2001). The price: the simulation must be bit-exact on every machine (fixed timestep, seeded RNG, stable iteration order, careful or no floating point), the game waits for the slowest player, and any difference grows into a desync. Games detect desyncs by exchanging a checksum of game state; DOOM compared a value per player each tic and stopped with 'consistency failure'. Rollback netcode such as GGPO keeps the deterministic simulation but predicts remote inputs and re-simulates when the real ones arrive.
 
 ## When to use it
 
 RTS and other games with many units and few players, fighting games (with rollback), physics puzzles and anything needing compact replays or spectating. Not a good fit for games with many players and join-in-progress, untrusted clients that must not see hidden state, or engines whose physics you cannot make deterministic.
+
+## When not to use it
+
+Don't use lockstep for games with many players, join-in-progress, hidden information that clients must not see, or physics and animation you can't make deterministic (built-in PhysX, Chaos, Unity's Animator). With few players and moderate state, server-authoritative sync plus client prediction is much easier. Don't use floats in the simulation and hope for the best: use fixed-point or restrict to one build and one CPU type. Adding determinism to an existing game with a built-in physics engine is a rewrite, not a patch.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Make the simulation deterministic and network it by inputs: fixed tick (e.g. 30 
 ## Mistakes to avoid
 
 Reading delta time, system time or an unseeded random function inside the simulation. Iterating a hash map or set whose order differs between machines. Letting UI, audio or particles call the gameplay RNG and shift its sequence. Trusting floats to match across compilers, CPU instruction sets or optimization flags. Running physics or animation that feeds back into gameplay outside the locked step. Checking for desyncs too rarely to find where they began.
+
+## Check that it worked
+
+Run two instances with the same seed and inputs, checksum the full game state every tick (or every 10 ticks), and stop on the first mismatching tick with a state dump. Run it for 100,000 ticks, then across debug and release builds, different machines and different CPUs. Replay a recorded input log in a fresh process and compare the final hash with the live run. Fuzz it: random inputs with random frame stalls on one client must still give matching hashes. Search the simulation code for banned APIs: delta time, system time, unseeded random, hash-map iteration, float maths.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Input buffering
 
+Also called: jump buffering, input queue, early press, buffered input, input leniency, pre-input, fighting game command buffer, action queuing, buffer window, press too early, input forgiveness, jump buffer.
+
 A player falling toward the ground presses jump just before they touch it. The game checks the button, sees a character in the air and ignores it. From the player's side, the button did not work. A buffer keeps the press for about a tenth of a second and tries again each frame. In the demo both characters get the same early press, and only the bottom one jumps when it lands.
 
 ## When to use it
 
 Use it for jumps before landing, attacks pressed near the end of the previous swing, and turns in a maze game pressed before the corner. Fighting games use longer windows to let players chain moves. Skip it for actions that cannot be undone, such as spending a rare item.
+
+## When not to use it
+
+Don't buffer actions that cannot be undone, such as spending a rare item or confirming a purchase, and don't use one long window for every action. If the real problem is input lag, measure that first; a buffer hides it but doesn't fix it. Turn-based games and menus don't need it.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ On a press, store the action and the time. Each frame, if the action is allowed 
 ## Mistakes to avoid
 
 Checking whether the button is held, not when it was pressed, so holding jump makes the character hop forever. Keeping the window so long that an old press fires after the player changed their mind. Forgetting to clear the buffer during a cutscene or a stun. Reading input only in the physics step, which can miss a quick tap between two steps.
+
+## Check that it worked
+
+Test with presses at 0, 50, 100 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action.
 
 ## In VR
 

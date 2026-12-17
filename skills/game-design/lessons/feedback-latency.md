@@ -1,10 +1,16 @@
 # Feedback latency
 
+Also called: input lag, input latency, response time, NVIDIA Reflex, Anti-Lag, frame queue, maxQueuedFrames, vsync lag, controller lag, click to photon, end-to-end latency, OneFrameThreadLag.
+
 When a press is followed by a response within about a tenth of a second, people feel they caused it directly; longer gaps feel like the game reacting, and beyond about a second their attention drifts. In fast games, every stage adds delay: input polling, the game update, rendering, the display and the monitor itself. A game can feel sluggish at a high frame rate if the pipeline is deep. Give an immediate local response to every input (a sound, a flash, an animation starting) even when the real result is decided later, for example by a server. Measure end-to-end latency with a high-speed camera or a latency tester rather than guessing.
 
 ## When to use it
 
 Every interactive game, most critically in rhythm, fighting, shooting and VR. Also for UI: menus that respond within 100 ms feel instant; loading actions longer than ~1 s need a progress indicator.
+
+## When not to use it
+
+Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.
 
 ## Reference design
 
@@ -12,9 +18,9 @@ This is the complete version. Build the parts this game needs at its current sca
 
 Budget input-to-photon latency below ~50 ms for action games and ~100 ms for everything else (≤20 ms motion-to-photon in VR), poll input as late as possible in the frame, cap the render queue to one frame in flight, start a local audio/visual response on the same frame as the input even when the authoritative result comes later, and measure the full chain with a 240 fps camera or a hardware latency tester at every milestone.
 
-- **Unity:** Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames; enable low-latency modes (NVIDIA Reflex plugin) where available.
+- **Unity:** Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames (it only takes effect on Direct3D 11, Direct3D 12 and Vulkan; other graphics APIs ignore it); enable low-latency modes (NVIDIA Reflex plugin) where available.
 - **Unreal:** Use stat unit/Insights for frame stages, r.OneFrameThreadLag and the Reflex/Anti-Lag plugins to cut queueing; trigger Gameplay Cues locally for instant feedback.
-- **Godot:** Disable V-Sync or use mailbox mode for testing, set display/window/vsync and rendering max_frames_in_flight-style options per backend; play feedback in _input rather than waiting for physics.
+- **Godot:** For testing, set display/window/vsync/vsync_mode to Disabled or Mailbox. The renderer's frame queue is rendering/rendering_device/vsync/frame_queue_size (default 2) and the swapchain depth is swapchain_image_count (default 3); lowering them trades throughput for latency on the RenderingDevice renderers. Play feedback in _input rather than waiting for physics.
 
 ## Symptoms
 
@@ -27,6 +33,10 @@ Budget input-to-photon latency below ~50 ms for action games and ~100 ms for eve
 ## Mistakes to avoid
 
 Waiting for the server before showing any response. Triple buffering and long render queues in a fast game. Measuring only frame time, not end-to-end latency. Playing hit sounds only when damage is confirmed. Testing on a low-latency dev monitor when players use TVs with 50+ ms of processing.
+
+## Check that it worked
+
+Measure end to end: record the screen and the controller with a 240 fps camera, or log the input event timestamp and the frame where the response first draws. Report the median and 95th percentile over 100 presses, before and after each change, on the same hardware and display. Targets: under 50 ms for action games, under 100 ms for the rest, 20 ms or less motion-to-photon in VR. Log frame time next to it to be sure the change did not just lower the frame rate.
 
 ## In VR
 

@@ -1,13 +1,13 @@
 # GameDev Superpowers
 
-129 game development techniques, each with a playable demo, an implementation spec, notes for Unity, Unreal and Godot, and the talk, paper or source code it came from.
+182 game development techniques, each with a playable demo, an implementation spec, when not to use it, how to check it worked, notes for Unity, Unreal and Godot, and the talk, paper or source code it came from.
 
 ![A coding agent turns "the jump feels unfair" into the coyote time lesson, then a tour of the demos](media/showcase.gif)
 
 Use it two ways:
 
-- **Learn it yourself** on the [website](https://gamedevsuperpowers.com/): a course in 20 chapters, a symptom finder, 50 case studies from shipped games and [GameDev Daily](https://gamedevsuperpowers.com/daily/), five game tech questions a day.
-- **Give it to your coding agent** as a plugin with 20 skills and a translator that turns "it feels bad" into a likely cause. The agent opens the lesson that matches the task. There are no hooks and no required steps.
+- **Learn it yourself** on the [website](https://gamedevsuperpowers.com/): a course in 29 chapters, [11 projects to build from scratch](https://gamedevsuperpowers.com/build/) (from a game loop to 3D on hardware that should not run it), a symptom finder, 50 case studies from shipped games and [GameDev Daily](https://gamedevsuperpowers.com/daily/), five game tech questions a day.
+- **Give it to your coding agent** as a plugin with 29 skills, a translator that turns "it feels bad" into a likely cause, build guides, and per-engine recipes for checking that a change worked (`game-verify`). The agent opens the lesson that matches the task. There are no hooks and no required steps.
 
 ## Install the plugin
 
@@ -55,7 +55,7 @@ The translator is a map, not a process. It works in any language and leaves plai
 | `web/src/` | Homepage (Astro) |
 | `web/public/handbook/` | Handbook app and its demos |
 | `evals/` | Test requests that compare an agent with and without the plugin |
-| `tools/` | Build scripts, link checker and browser tests |
+| `tools/` | Build scripts, link checker, browser tests and `demo_shot.py`, which renders a demo to a PNG so you or an agent can look at it |
 | `media/showcase/` | The animation above, made with HyperFrames |
 
 ## Develop

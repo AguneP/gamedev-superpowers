@@ -60,8 +60,35 @@ Each area below can cause this. Match the closest description, then read that le
 - the frame cost barely drops when walking into a small closed room: [Potentially visible sets (PVS)](../../game-performance/lessons/potentially-visible-sets.md)
 - frame time doubles whenever a portal is on screen: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
 - GPU-bound at native resolution; frame rate drops in heavy scenes only: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
+- the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change; stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../../game-performance/lessons/gpu-frame-captures.md)
 
 ## VR
 
 - CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../../game-vr/lessons/single-pass-stereo.md)
 - GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
+
+## Retro hardware tricks
+
+- distant trees or buildings cost too many triangles; fixed-camera game looks flat or too expensive to render: [Pre-rendered views and impostors](../../game-retro/lessons/prerendered-views.md)
+
+## GPU programming
+
+- a cpu loop over tens of thousands of particles, agents or vertices dominates the frame; data already lives on the gpu but is copied to the cpu and back every frame; compute pass is slower than the cpu loop it replaced: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)
+- render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing; frame time is dominated by triangles smaller than a pixel; dense city or forest scene runs out of draw call budget: [GPU-driven rendering](../../game-gpu/lessons/gpu-driven-rendering.md)
+- webgl2 build is cpu-bound by draw calls and state changes; navigator.gpu is undefined on some players' devices: [WebGPU for games](../../game-gpu/lessons/webgpu.md)
+
+## Shaders & post-processing
+
+- raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../../game-shaders/lessons/raymarching-sdf.md)
+
+## Animation
+
+- skinned characters are expensive on the cpu or gpu: [Skeletal animation and skinning](../../game-animation/lessons/skeletal-skinning.md)
+
+## Materials & surfaces
+
+- frame time rises when many decals overlap or one decal covers the screen: [Decals](../../game-materials/lessons/decals.md)
+
+## Environment rendering
+
+- rain particles are too expensive: [Rain, snow and wet weather](../../game-environment/lessons/weather-effects.md)

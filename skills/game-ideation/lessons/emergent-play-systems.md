@@ -1,10 +1,16 @@
 # Systemic toys & emergence
 
+Also called: systemic design, emergence, emergent gameplay, immersive sim, chemistry engine, Breath of the Wild physics, elemental interactions, interaction matrix, multiplicative gameplay, sandbox systems, gameplay tags for materials.
+
 In a scripted puzzle, key A opens door A and every other experiment fails silently. In a systemic game, objects carry shared physical or elemental properties — wood burns, metal conducts, water extinguishes fire and spreads electricity, wind pushes smoke and gliders — so a handful of consistent rules multiply into hundreds of unscripted solutions. Players remember the stories they invented themselves far longer than cutscenes you wrote for them. The art is keeping the rule matrix small and legible enough that players can predict what will happen before they try it.
 
 ## When to use it
 
 Immersive sims, roguelikes, sandboxes, action-adventures, survival craft and puzzle games where player creativity and replayability are the heart of the experience.
+
+## When not to use it
+
+Don't build a systemic interaction matrix for a linear, authored or short game, or for a one-off puzzle where a scripted solution is enough. With fewer than about 3 material tags or 10 interactive objects the rules never multiply into anything. Online games also pay a sync cost for chain reactions, and a solo developer should cap the first version at 4 tags and 8 rules.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire
 ## Mistakes to avoid
 
 Special-casing boss rooms so systemic rules suddenly stop working when players try clever tricks. Adding 30 overlapping systems with opaque rules so outcomes feel random instead of learnable. Forgetting visual and audio feedback (smoke, sparks, sizzle) that explains why a chain reaction happened.
+
+## Check that it worked
+
+Write a test that loops over every pair of tags (N tags give N x N pairs) and asserts each has a defined result, even if the result is 'nothing', and that none throws. Stress the chain reactions: ignite a field of 500 flammable objects and assert the reaction ends within a bounded number of ticks and frame time stays under 16.6 ms. In a playtest, ask players to predict the result before trying it (aim for 80% correct) and count how many different solutions they find for one puzzle (at least 3).
 
 ## In VR
 

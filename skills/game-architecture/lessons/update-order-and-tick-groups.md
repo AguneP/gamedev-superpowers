@@ -1,10 +1,16 @@
 # Update order and tick groups
 
+Also called: execution order, script execution order, LateUpdate, TickGroup, PrimaryActorTick, DefaultExecutionOrder, process_priority, camera lags one frame, one frame behind, PlayerLoop, UpdateBefore UpdateAfter, tick prerequisites.
+
 Every frame the engine calls update on many objects, and the order matters. If the camera updates before the player moves, the camera shows last frame's position and the view jitters. If a weapon reads the hand position before animation and IK run, the weapon trails the hand by a frame. Engines give you phases: input, fixed physics steps, gameplay update, animation, late update, rendering. Unity has Update, FixedUpdate and LateUpdate plus Script Execution Order; Unreal has tick groups (PrePhysics, DuringPhysics, PostPhysics, PostUpdateWork) and tick prerequisites between actors; Godot has _process and _physics_process with priorities. A good architecture decides on purpose which phase each system belongs to, and makes data flow one way: input to simulation to animation to camera to render.
 
 ## When to use it
 
 Always, but it matters most for cameras, attachments, characters with IK, physics-driven objects and anything that reads another object's transform. Decide it early; untangling it later is painful.
+
+## When not to use it
+
+Don't build a custom scheduler or add Script Execution Order entries across hundreds of scripts to cure one jitter bug. Most order bugs are one of three things: the camera updates before what it follows, physics results are read in the wrong phase, or frame-rate dependent motion is mixed into the fixed step. Fixing those is usually a few lines using the engine's own phases (Update/LateUpdate/FixedUpdate, Unreal tick groups and prerequisites, Godot process priority). Only move to manager-driven loops if per-object update calls show up in the profiler.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Define explicit update phases: Input, PreSimulation, FixedSimulation (physics, 0
 ## Mistakes to avoid
 
 Cameras in Update instead of after movement and animation, causing jitter. Relying on the order objects happen to be created or loaded, which changes between editor and build. Reading physics results in the same phase they are written. Thousands of tiny per-object Update calls with high per-call overhead. Using script execution order or tick prerequisites as a band-aid on hundreds of scripts instead of fixing data flow. Mixing frame-rate dependent movement into the fixed physics step or the other way round.
+
+## Check that it worked
+
+Log a frame number and timestamp from the player, held item and camera updates: in every frame the camera must run after the player and attachments. Measure the follow error, the distance between the position the camera used this frame and the target's final position this frame; it should be 0 (or under 1 mm). Record a held item's offset from the hand while strafing at full speed; it should stay constant. Repeat the test at 30 and 144 fps and check the camera-to-target offset varies by less than one pixel.
 
 ## In VR
 

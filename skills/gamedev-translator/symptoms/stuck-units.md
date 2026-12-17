@@ -19,6 +19,10 @@ Each area below can cause this. Match the closest description, then read that le
 
 - character can walk up walls or slides off gentle slopes: [Normals](../../game-rendering/lessons/normals.md)
 
+## Performance
+
+- stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../../game-performance/lessons/gpu-frame-captures.md)
+
 ## Multiplayer
 
 - a replay plays back correctly at first, then units walk into walls: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)

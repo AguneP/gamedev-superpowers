@@ -1,10 +1,16 @@
 # Comfort: vignette, snap turn, teleport
 
+Also called: motion sickness, VR sickness, simulator sickness, cybersickness, snap turning, teleport locomotion, teleportation, tunneling vignette, comfort vignette, locomotion, smooth locomotion, vection.
+
 Moving the virtual camera while the body sits still is what makes many players sick: the eyes report motion and the inner ear does not. The strongest trigger is motion in the edges of the view, and continuous turning is worse than moving forward. Comfort options remove that conflict: a vignette darkens the periphery while the player moves, snap turn rotates in instant steps of 30 or 45 degrees instead of a smooth spin, and teleport replaces travel with a short fade or blink. Acceleration matters as much as speed, so keep movement at constant speed and never take camera control away from the head.
 
 ## When to use it
 
 In every VR title with artificial locomotion. Store comfort settings per player, expose them in the first menu, and test with people who are prone to motion sickness, not only with the team.
+
+## When not to use it
+
+Do not add vignette and snap-turn machinery to a game with no artificial locomotion and no camera movement, such as a seated game with fixed viewpoint or room-scale-only walking; there is nothing to soften. If you have smooth movement, smooth turning, vehicles or camera animation, add options and leave them on by default. Never ease the snap turn, never keep the vignette always on, and never move the camera without input (no head bob, no moving cutscenes). Do not make teleport the only choice if the game needs continuous movement.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Ship comfort options on by default and let players turn them off: snap turn (30Â
 ## Mistakes to avoid
 
 Rotating the rig around its origin instead of the player's head, which also slides them sideways. Smoothly easing the snap turn, which turns it back into vection. A vignette that is always on or snaps on and off. Head bob, camera shake and cutscenes that move the camera. Turning comfort features off by default to make the trailer look smoother.
+
+## Check that it worked
+
+Unit test: one snap turn changes yaw by exactly the step (30 or 45 degrees) in a single frame, and the head's world position moves less than 1 cm (the rig rotates around the head). Assert vignette strength is 0 at rest, rises with speed with no frame-to-frame jump above a small limit, and returns to 0 within about 0.5 s after stopping. Assert the teleport fade is 0.2 s or less, movement speed is constant, and the rig only rotates or moves on player input. Playtest 15 minutes with people prone to motion sickness and record a 0-10 discomfort score every 5 minutes.
 
 ## In VR
 

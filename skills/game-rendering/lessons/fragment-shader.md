@@ -1,10 +1,16 @@
 # Fragment shader
 
+Also called: pixel shader, Shader Graph, ShaderLab, HLSL, GLSL, spatial shader, canvas_item, Material Editor, per-pixel shader, Custom node, uniform, Godot shading language.
+
 When the GPU draws a triangle, it finds every pixel the triangle covers and runs your fragment shader for each one. The program cannot see its neighbors. It knows its own position on the surface, a few shared values such as the time, and any textures you give it, and it returns a color. Patterns come from that position alone: feed it into a sine and you get stripes, feed it into a distance and you get circles.
 
 ## When to use it
 
 Use one when the look can be calculated per pixel: scrolling water, dissolves, outlines, heat haze, damage flashes, gradients. Move the calculation to the vertex shader when the result changes slowly across the surface, because there are usually far fewer vertices than pixels.
+
+## When not to use it
+
+Don't write a custom fragment shader when a material setting, a texture, a sprite animation or vertex colours give the same look. If the value changes slowly across the surface, compute it in the vertex shader instead. Be careful on mobile, WebGL and VR, where fragment cost grows with resolution and overdraw: a full-screen effect that reads several textures may not fit the budget. If the engine already has a node graph or built-in feature for the effect (Shader Graph, Unreal material nodes, Godot's visual shader or a built-in outline option), start there before hand-written HLSL or GLSL.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Write the effect as a function of the UV coordinate and a time value. Pass speed
 ## Mistakes to avoid
 
 Judging cost by the number of lines. A short shader that covers the screen and reads eight textures costs more than a long one on a small prop. Letting time grow for hours, until the number is so large that the animation stutters; wrap it at a whole cycle. Branching on a texture value and expecting both sides to be free. Leaving out a fallback material for devices where the shader fails to compile.
+
+## Check that it worked
+
+Render the effect at fixed time values (for example 0 and 1.25) and compare against saved reference screenshots: the same time must give the same pixels. Measure cost with the engine's GPU tools (Unity Frame Debugger and GPU profiler, or RenderDoc; Unreal `stat gpu` and the Shader Complexity view; Godot's Visual Profiler and the Overdraw debug draw) at the lowest target resolution with the effect covering the whole screen, and compare frame time with the shader on and off. Check the time wrap: let the game run past the wrap point and confirm there is no visible jump in the animation.
 
 ## In VR
 

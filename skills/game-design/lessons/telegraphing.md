@@ -1,10 +1,16 @@
 # Telegraphing attacks
 
+Also called: wind-up, attack telegraph, anticipation, enemy tells, boss tells, fair attacks, reaction time, ground marker, AOE indicator, attack warning, Anim Notify State, attack tokens.
+
 A telegraph is the warning before an attack: a wind-up pose, a glow, a sound, a ground marker. It makes damage feel fair, because a hit the player could have avoided is a lesson, while one they could not see is a cheat. Reacting takes time: a quarter of a second just to respond to a simple light, more when the player must choose which way to dodge. So the gap between the first clear warning and the damage frame has to be longer than that, and longer still for new players, crowds of enemies or attacks from off-screen. Strong telegraphs differ from everything else in one basic feature (color, a sudden pause, a distinct sound) so they stand out without searching. Difficulty can then come from shorter windows, feints and overlapping attacks, not from hidden information.
 
 ## When to use it
 
 Melee and ranged enemy attacks, boss patterns, environmental hazards (falling rocks, lasers), and any player-avoidable damage. Less needed for chip damage the player cannot avoid by design.
+
+## When not to use it
+
+Don't lengthen wind-ups for attacks that are meant to be unavoidable or are only chip damage, or in games where raw reflex is the skill, such as bullet hells; show projectile positions clearly instead. In a fighting game the frame data is the design, so don't add 400 ms to fast moves. Before changing timings, check that the complaint is not really a hitbox out of sync with the animation or an attacker that is off screen.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Give every damaging attack an anticipation phase of at least 400 ms (250 ms for 
 ## Mistakes to avoid
 
 Wind-ups shorter than reaction time (under ~250 ms) for avoidable attacks. Tells that are the same color or sound as normal idle animation. Several enemies attacking at once with no attack-token limit. Telegraph and hitbox out of sync after animation retiming. Off-screen attacks with no audio cue.
+
+## Check that it worked
+
+Write a test that loops over all attack data and fails if the time from the first tell frame to the first damage frame is under the minimum (400 ms by default, 250 ms for fast jabs on hard) or if the hitbox turns on before the anticipation ends. Log that gap in milliseconds per attack in a real run, at 30, 60 and 144 fps. In playtests, count how many players are hit by each attack on their third encounter; flag any attack that still hits more than 70%.
 
 ## In VR
 

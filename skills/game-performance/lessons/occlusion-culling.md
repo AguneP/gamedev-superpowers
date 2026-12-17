@@ -1,10 +1,16 @@
 # Occlusion culling
 
+Also called: Umbra, HZB, Hi-Z, hierarchical Z buffer, occlusion queries, hardware occlusion queries, software occlusion, GPU occlusion culling, OccluderInstance3D, Cull Distance Volume, occluders, hidden object culling.
+
 Frustum culling removes what is outside the camera's view, but in a city or an interior most of what is inside the view is hidden behind closer walls. Occlusion culling finds those hidden objects and skips them. Baked systems (Umbra in Unity, precomputed visibility in Unreal) cut the level into cells and store what each cell can see. Runtime systems test object bounds against a depth buffer of the big occluders, often a low-resolution hierarchical Z built on the GPU or the previous frame's depth. The test itself costs time, so it pays off where large occluders hide many objects.
 
 ## When to use it
 
 In dense scenes with large occluders. Skip it in open fields, space scenes and top-down cameras, where little is hidden and the test only adds cost.
+
+## When not to use it
+
+Skip it in open fields, space scenes, top-down cameras and small levels: little is hidden, so the test only adds cost. Signals: with the system toggled, the draw count barely changes in your busiest views. Do not mark every small prop as an occluder, only big opaque walls, buildings and terrain. A baked system does not fit procedurally generated or fully dynamic levels (use runtime hierarchical-Z culling there), and it does nothing for a GPU pixel bottleneck or CPU script cost.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Enable occlusion culling where large opaque occluders hide many objects (cities,
 ## Mistakes to avoid
 
 Marking every small prop as an occluder, which bloats the bake and the test. Expecting it to help in an open landscape. Forgetting to rebake after moving walls. Doors and moving occluders treated as static, so objects pop in when the door opens.
+
+## Check that it worked
+
+Pick three to five fixed camera spots inside the densest area and record draw calls and CPU or GPU frame time with occlusion on and off. It is worth keeping only if net frame time is lower, not just the draw count. Use the engine view (Unreal `r.VisualizeOccludedPrimitives 1` and FreezeRendering, Godot's occlusion buffer debug draw, Unity's occlusion visualization). Take a screenshot with it on and off from the same spot: a pixel difference means something visible was culled. Walk through and open a door to check nothing pops in.
 
 ## In VR
 

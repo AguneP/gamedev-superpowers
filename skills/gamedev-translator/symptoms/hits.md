@@ -31,3 +31,11 @@ Each area below can cause this. Match the closest description, then read that le
 - remote players move smoothly but are hard to hit: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
 - you shot right at someone but the hit did not count: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
 - players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt: [Lag compensation (server rewind)](../../game-networking/lessons/lag-compensation.md)
+
+## Tools & pipeline
+
+- i cannot tell why the attack did not hit; networked objects look right but hits do not register: [Debug drawing and in-game tools](../../game-tools/lessons/debug-visualization.md)
+
+## Animation
+
+- attack animation should move the character forward but it stays in place: [Root motion and motion warping](../../game-animation/lessons/root-motion.md)

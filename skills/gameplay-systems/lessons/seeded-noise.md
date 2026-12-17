@@ -1,10 +1,16 @@
 # Seeded noise
 
+Also called: Perlin noise, simplex noise, value noise, FastNoiseLite, FBM, fractal noise, octaves, Worley noise, cellular noise, random seed, PRNG, world seed.
+
 Two ideas work together here. A seed makes randomness repeatable: start from 42 and you get the same world today, tomorrow and on your friend's machine, so a save file can store one number in place of a whole map. Noise makes randomness smooth: nearby points get similar values, which gives hills where pure random numbers would give static. Add a few layers, each finer and weaker than the last, and coastlines appear.
 
 ## When to use it
 
 Use it for terrain, caves, clouds, forests, star fields, and for small variation such as rotated rocks. The same trick gives daily challenges, where everyone plays one map. Design the important places by hand, because noise makes ground and not landmarks.
+
+## When not to use it
+
+Do not use noise for levels, landmarks, quests or anything that must be exactly authored: noise makes ground, so place important things by hand. Do not use an engine's unseeded noise (Mathf.PerlinNoise, FMath::PerlinNoise) when the world must be reproduced from a seed; offset the input or use a seeded generator. If maps are hand-made and nothing is saved by seed, there is no reason to add it. If generation is slow, that is a job for chunking, time slicing or jobs, not a different noise.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Build every value from the seed and the coordinates, not from a shared stream of
 ## Mistakes to avoid
 
 Calling the engine's global random function somewhere in the generator, so one new particle effect changes the map. Changing the generator after release without a version, which moves the mountains under the player's house. Sampling noise only at whole numbers, where many versions return zero. Generating chunks from a running random stream, so the world depends on the direction you walked.
+
+## Check that it worked
+
+Generate the world twice with seed 42, including once in a fresh process, and assert the heightmap hashes match; a different seed must give a different hash. Generate chunk (3,5) first and again after generating others, and assert identical hashes (order independence). Keep a golden hash for seed 42 per generator version in the repo so a change without a version bump fails. Fire an unrelated random call (a particle effect) and assert the map hash does not change. Assert samples at integer coordinates are not all zero, and render a heightmap image to check for coastlines with three to five octaves.
 
 ## In VR
 

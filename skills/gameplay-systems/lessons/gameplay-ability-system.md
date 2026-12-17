@@ -1,10 +1,16 @@
 # Ability systems: tags, costs, cooldowns
 
+Also called: GAS, gameplay effects, gameplay tags, attribute sets, cooldown system, buff system, ability cooldown, mana cost, Lyra, GameplayAbility, GameplayCues, ability component.
+
 An ability system is a shared framework for actions characters can perform (attack, dash, cast) and for effects that change stats over time (buffs, damage over time, cooldowns). Instead of writing each ability as custom code inside the character, abilities and effects become data-driven objects with common rules for costs, cooldowns, blocking tags and replication. Tags describe state ('Stunned', 'Sprinting') so abilities can check and block each other without knowing about each other. The payoff is consistency and designer control; the cost is a learning curve and boilerplate, so small games often build a simpler 'action system' with the same ideas.
 
 ## When to use it
 
 Action games and RPGs with many abilities, buffs and status effects, especially with multiplayer or many designers adding content. A platformer with three moves does not need a framework.
+
+## When not to use it
+
+Do not adopt a full framework (Unreal's GAS plugin, or a hand-built tag and effect system) for a game with fewer than about 10 abilities, no stacking buffs, one player and no designers authoring content. Signals that a plain approach is enough: each ability is one method, cooldown is a single float, and 'can I act' is one bool such as isStunned. Move to tags and effects when the same 'can the player act' check is copied into three or more places, buffs must be removed cleanly, or you need client prediction in multiplayer. Even then build the smallest slice you need (tags plus cooldown and cost) before the rest.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Model every action as data: an ability with activation requirements (required an
 ## Mistakes to avoid
 
 Checking stun, silence and death separately inside every ability, so one is always forgotten. Cooldowns stored as ad-hoc timers that save games and network replication miss. Effects that modify attributes permanently with no way to remove them. Adopting a full framework (like Unreal's GAS) for a game with five actions.
+
+## Check that it worked
+
+Write unit tests with a fake clock: grant an ability, add a blocking tag such as Stunned and assert activation fails with cost unchanged; try activation with too little resource and assert the attribute is not spent; activate, advance time to cooldown minus 0.01 s and assert it is still blocked, then at plus 0.01 s assert it works. Apply a buff and remove it and assert the attribute returns exactly to its base value. Save and load in the middle of a cooldown and assert the remaining time survives. For multiplayer, test with 150 ms latency and 2% loss and assert a server-rejected activation rolls back on the client.
 
 ## In VR
 

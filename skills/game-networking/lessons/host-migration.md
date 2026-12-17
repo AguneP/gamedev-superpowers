@@ -1,10 +1,16 @@
 # Host migration
 
+Also called: host leaves, host disconnect, migrate host, peer-to-peer session recovery, HostMigrationToken, Photon Fusion, session recovery, player-hosted games, listen server host quits, host quit, new host.
+
 When a player-host disconnects, the replacement may have only a checkpoint. Compare the last confirmed tick with the last saved tick. A retained input log can close the gap if the simulation replays deterministically.
 
 ## When to use it
 
 Use for player-hosted sessions that must survive a departure. Decide which state can roll back and which transactions need separate durable storage.
+
+## When not to use it
+
+Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Elect one successor through a session service, invalidate the old lease, restore
 ## Mistakes to avoid
 
 A snapshot held only by the departing host cannot help. Replicate checkpoints before failure. A replay also needs random seeds, timers and a contiguous history. Never reissue external purchases during replay.
+
+## Check that it worked
+
+In a three-peer test, kill the host process abruptly (no clean disconnect) between checkpoints. Assert exactly one successor is elected within a limit (for example 5 s), no two peers believe they are host, and a hash of world state at the same tick is equal on all peers after replay. Assert each external purchase or reward is issued once, not again on replay. Run it 100 times with random kill ticks, under 150 ms latency and 2% loss.
 
 ## In VR
 

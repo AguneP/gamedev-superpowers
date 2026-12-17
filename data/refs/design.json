@@ -88,7 +88,9 @@
    "unreal": "Store difficulty curves as Curve Float/CurveTable assets and knobs as GameplayAbility attributes; log with the Analytics plugin or Insights trace events.",
    "godot": "Curve resources for the designed ramp, an autoload DifficultyDirector holding the skill estimate, and a CSV/JSON log written to user:// for playtests."
   },
-  "vr": "Physical effort and fatigue join the difficulty curve: arm stamina, standing time and motion comfort limit how long a peak can last, so recovery stretches need to be longer and actually restful."
+  "vr": "Physical effort and fatigue join the difficulty curve: arm stamina, standing time and motion comfort limit how long a peak can last, so recovery stretches need to be longer and actually restful.",
+  "avoid": "Don't add dynamic difficulty to a game with leaderboards, speedruns, ranked or competitive play, or when you have no telemetry to tune it with; a hidden adjustment there is a fairness bug. For a game with a handful of hand-built levels, a tuned sawtooth curve plus explicit difficulty modes and generous checkpoints is usually enough. Never adjust in the middle of a fight.",
+  "verify": "Log every adjustment (time, knob, old value, new value) and assert that no knob ever leaves the designed value by more than 15%. Simulate bots at skill 0.3, 0.6 and 0.9 over 100 runs: deaths per encounter should move toward the target (for example 1-3 per boss) and the gap between weak and strong bots should shrink with DDA on. In playtests log deaths per checkpoint and flag any above 3x the median, and plot challenge over time to confirm a recovery stretch of about 20 s after each peak."
  },
  "reward-schedules": {
   "symptoms": [
@@ -156,7 +158,9 @@
    "unreal": "Loot tables in DataTables (row = item, weight); FRandomStream seeded per table; pity counters on the PlayerState or SaveGame object.",
    "godot": "Drop tables as Resources with exported weights; RandomNumberGenerator with a stored seed/state per table; counters saved in ConfigFile or a save Resource."
   },
-  "vr": "Rewards in VR are physical: picking up and inspecting a drop takes seconds and arm movement, so fewer, more tangible rewards with strong haptic and audio confirmation work better than showers of small pickups."
+  "vr": "Rewards in VR are physical: picking up and inspecting a drop takes seconds and arm movement, so fewer, more tangible rewards with strong haptic and audio confirmation work better than showers of small pickups.",
+  "avoid": "Don't use random drops for items the player must have to finish the game; use a fixed or visible progress counter. Skip pity timers on cosmetic or throwaway drops, and in a very short game players will see everything anyway. Do not add randomized rewards sold for real money without asking: they are regulated in several countries and need published odds. In an online game roll on the server, not the client.",
+  "verify": "Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate must match the design, and the longest miss streak must never exceed the guarantee, ceil(2.5/p). For p = 0.05 pure random leaves about 7.7% of players with nothing after 50 tries (0.95^50); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI."
  },
  "telegraphing": {
   "symptoms": [
@@ -215,7 +219,9 @@
    "unreal": "Anim Notify States for the anticipation and active windows; Gameplay Cues for the flash and sound; Gameplay Ability System tags to limit simultaneous attackers.",
    "godot": "AnimationPlayer method-call and property tracks toggle the hitbox and tell effects on exact frames; an attack-token autoload limits concurrent attackers."
   },
-  "vr": "Attacks can come from any direction and the player's body is the hitbox, so add spatial audio tells and peripheral cues for attacks outside the view, and give longer wind-ups because physical dodges are slower than a button."
+  "vr": "Attacks can come from any direction and the player's body is the hitbox, so add spatial audio tells and peripheral cues for attacks outside the view, and give longer wind-ups because physical dodges are slower than a button.",
+  "avoid": "Don't lengthen wind-ups for attacks that are meant to be unavoidable or are only chip damage, or in games where raw reflex is the skill, such as bullet hells; show projectile positions clearly instead. In a fighting game the frame data is the design, so don't add 400 ms to fast moves. Before changing timings, check that the complaint is not really a hitbox out of sync with the animation or an attacker that is off screen.",
+  "verify": "Write a test that loops over all attack data and fails if the time from the first tell frame to the first damage frame is under the minimum (400 ms by default, 250 ms for fast jabs on hard) or if the hitbox turns on before the anticipation ends. Log that gap in milliseconds per attack in a real run, at 30, 60 and 144 fps. In playtests, count how many players are hit by each attack on their third encounter; flag any attack that still hits more than 70%."
  },
  "fitts-law": {
   "symptoms": [
@@ -278,7 +284,9 @@
    "unreal": "UMG buttons with padding and minimum desired size; aim assist by scaling look input in the PlayerController's input processing when a target is inside a cone.",
    "godot": "Control nodes with custom_minimum_size and larger focus/click rects; scale look input in _unhandled_input based on angle to the nearest target."
   },
-  "vr": "Pointing with a hand ray amplifies hand jitter with distance, so targets must be measured in visual angle, not pixels; keep UI within arm's reach and use direct touch for small items."
+  "vr": "Pointing with a hand ray amplifies hand jitter with distance, so targets must be measured in visual angle, not pixels; keep UI within arm's reach and use direct touch for small items.",
+  "avoid": "Don't tune for Fitts's law where there is no pointer: pure keyboard or gamepad focus navigation depends on neighbor order, not distance. Don't add aim assist to mouse play or to competitive and cross-play modes without asking, because it changes fairness. Turn-based games with big buttons usually need nothing. Enlarging an enemy's hit area changes difficulty, so check that it still looks fair.",
+  "verify": "Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch) or 2 degrees of visual angle (TV and VR); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: expect a modest gain (about 10-25% more hits, not near 100%) and no change for mouse."
  },
  "hicks-law-choice": {
   "symptoms": [
@@ -350,7 +358,9 @@
    "unreal": "CommonUI activatable widgets and tab lists for layered menus; telemetry via the Analytics plugin on menu selections.",
    "godot": "TabContainer/FoldableContainer for disclosure, focus_neighbor settings to give a stable default focus; log selection times to a CSV during playtests."
   },
-  "vr": "Reading text in a headset is slower and menus float in space, so keep choices fewer and larger, place them in a fixed comfortable arc, and prefer physical selection (reaching, grabbing) over long lists."
+  "vr": "Reading text in a headset is slower and menus float in space, so keep choices fewer and larger, place them in a fixed comfortable arc, and prefer physical selection (reaching, grabbing) over long lists.",
+  "avoid": "Don't cut options from menus aimed at expert players of strategy, crafting or RPG games; hide them behind search, filters or tabs instead of removing them. Don't redesign a menu that has fewer than about 7 items, or one with no time pressure such as a shop. The law covers choosing among known options, so a long unfamiliar list needs search more than fewer items.",
+  "verify": "Count the items on every screen and assert time-pressured menus have 8 or fewer and long lists are grouped in chunks of 3-5. Log time from menu open to selection and misclicks for at least 5 players, before and after the change; the median time should drop. Count new abilities unlocked in the first 10 minutes, which should stay at 2-3, and check that the default focus is the most common action."
  },
  "teaching-through-level-design": {
   "symptoms": [
@@ -431,7 +441,9 @@
    "unreal": "Data Layers or level instances per segment for quick reordering; log step outcomes via the Analytics plugin; graybox with Modeling Tools.",
    "godot": "One scene per segment instanced into a level; an autoload logs per-step attempts; CSG nodes for grayboxing."
   },
-  "vr": "Players must learn the body movements themselves (reaching, throwing, climbing) as well as the rules, so the introduce step needs more time and real physical safety, and diegetic demonstrations work better than floating text."
+  "vr": "Players must learn the body movements themselves (reaching, throwing, climbing) as well as the rules, so the introduce step needs more time and real physical safety, and diegetic demonstrations work better than floating text.",
+  "avoid": "Don't build the four-step teaching sequence for mechanics players already know (jump, shoot, open a door) or in sandbox and narrative games without a skill to master. In a very short game one room can introduce and test the mechanic. Check telemetry first to confirm players fail on this mechanic; if they fail elsewhere, more teaching won't help, and text pop-ups are not a fix.",
+  "verify": "Tag every segment with a mechanic ID and a step (introduce, develop, twist, conclude) and log first-attempt success per step. Starting targets, to adjust per game: introduce 90% or more, develop 75%, twist 50%, conclude 60%. Log every time a player hesitates over 5 seconds. Run 5 players who have never seen the game and change the level (not the text) wherever 3 or more fail the same step."
  },
  "risk-reward": {
   "symptoms": [
@@ -499,7 +511,9 @@
    "unreal": "Reward tables in DataTables or CurveTables; log choices with the Analytics plugin and review in Insights or an external dashboard.",
    "godot": "Exported Resource fields for stakes and payoffs; log choices and outcomes to a CSV in user:// for balance review."
   },
-  "vr": "Physical risk feels stronger in VR (heights, enemies at arm's length), so perceived danger is higher than the numbers suggest; keep real comfort risks (sudden falls, forced motion) out of the gamble."
+  "vr": "Physical risk feels stronger in VR (heights, enemies at arm's length), so perceived danger is higher than the numbers suggest; keep real comfort risks (sudden falls, forced motion) out of the gamble.",
+  "avoid": "Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 70% of the time, it pays too much; don't raise it further just because the design says 2x.",
+  "verify": "Simulate both options for 10,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 15%, raise its payoff; if over 85%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1%, and that near-miss events are counted from real outcomes only."
  },
  "feedback-latency": {
   "symptoms": [
@@ -576,10 +590,12 @@
    }
   ],
   "engines": {
-   "unity": "Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames; enable low-latency modes (NVIDIA Reflex plugin) where available.",
+   "unity": "Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames (it only takes effect on Direct3D 11, Direct3D 12 and Vulkan; other graphics APIs ignore it); enable low-latency modes (NVIDIA Reflex plugin) where available.",
    "unreal": "Use stat unit/Insights for frame stages, r.OneFrameThreadLag and the Reflex/Anti-Lag plugins to cut queueing; trigger Gameplay Cues locally for instant feedback.",
-   "godot": "Disable V-Sync or use mailbox mode for testing, set display/window/vsync and rendering max_frames_in_flight-style options per backend; play feedback in _input rather than waiting for physics."
+   "godot": "For testing, set display/window/vsync/vsync_mode to Disabled or Mailbox. The renderer's frame queue is rendering/rendering_device/vsync/frame_queue_size (default 2) and the swapchain depth is swapchain_image_count (default 3); lowering them trades throughput for latency on the RenderingDevice renderers. Play feedback in _input rather than waiting for physics."
   },
-  "vr": "Head motion must update within ~20 ms or the world swims and makes people sick; hand feedback (haptics on contact) also needs to be immediate, so trigger it locally on collision rather than after game logic resolves."
+  "vr": "Head motion must update within ~20 ms or the world swims and makes people sick; hand feedback (haptics on contact) also needs to be immediate, so trigger it locally on collision rather than after game logic resolves.",
+  "avoid": "Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.",
+  "verify": "Measure end to end: record the screen and the controller with a 240 fps camera, or log the input event timestamp and the frame where the response first draws. Report the median and 95th percentile over 100 presses, before and after each change, on the same hardware and display. Targets: under 50 ms for action games, under 100 ms for the rest, 20 ms or less motion-to-photon in VR. Log frame time next to it to be sure the change did not just lower the frame rate."
  }
 }

@@ -1,0 +1,2441 @@
+{
+ "teachers": [
+  {
+   "name": "Inigo Quilez",
+   "url": "https://iquilezles.org/",
+   "what": "Writes short, dense articles on computer graphics maths with working shader code and pictures, and builds the shapes and scenes in the articles.",
+   "best_for": "raymarching, signed distance functions, procedural noise, shader art"
+  },
+  {
+   "name": "Sebastian Lague",
+   "url": "https://www.youtube.com/@SebastianLague",
+   "what": "Builds a technique from an empty project on camera in the 'Coding Adventure' videos, and shows the mistakes along the way.",
+   "best_for": "ray tracing and marching, fluid simulation, procedural terrain"
+  },
+  {
+   "name": "Fabien Sanglard",
+   "url": "https://fabiensanglard.net/",
+   "what": "Reads and explains the source code and hardware of shipped games, and wrote a book on the Wolfenstein 3D engine.",
+   "best_for": "how classic engines worked, raycasting, software rendering history"
+  },
+  {
+   "name": "Dmitry Sokolov (tinyrenderer)",
+   "url": "https://github.com/ssloy/tinyrenderer",
+   "what": "Teaches the graphics pipeline by having you write a renderer in about 500 lines with no libraries.",
+   "best_for": "software rasterizers, shaders from first principles"
+  },
+  {
+   "name": "Casey Muratori (Handmade Hero)",
+   "url": "https://guide.handmadehero.org/",
+   "what": "Wrote a complete game with no libraries in recorded episodes, with an episode guide, and teaches performance-aware programming in a separate course.",
+   "best_for": "engine fundamentals, platform layers, performance-aware code"
+  },
+  {
+   "name": "Glenn Fiedler (Gaffer On Games)",
+   "url": "https://gafferongames.com/",
+   "what": "Writes careful articles with code on game loops, physics integration and network state, each built on the one before.",
+   "best_for": "fixed timestep, integrators, networked physics, snapshot interpolation"
+  },
+  {
+   "name": "Amit Patel (Red Blob Games)",
+   "url": "https://www.redblobgames.com/",
+   "what": "Writes interactive pages where you drag the parameters and see the result, on maps, grids, pathfinding and noise.",
+   "best_for": "procedural maps, grids, pathfinding, algorithm intuition"
+  },
+  {
+   "name": "Peter Shirley (Ray Tracing in One Weekend)",
+   "url": "https://raytracing.github.io/",
+   "what": "A three-book series that builds a path tracer step by step, with each step ending in an image you can compare.",
+   "best_for": "path tracing, sampling, learning rendering by building"
+  },
+  {
+   "name": "Matthias Müller (Ten Minute Physics)",
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/",
+   "what": "Short lessons with runnable web demos on simulation, written by a researcher in real-time physics.",
+   "best_for": "position-based dynamics, cloth, fluids, soft bodies"
+  },
+  {
+   "name": "Erin Catto (Box2D)",
+   "url": "https://box2d.org/",
+   "what": "Publishes the slides, articles and source code of the most used 2D physics engine, with the reasoning behind each solver choice.",
+   "best_for": "rigid body solvers, constraints, collision, physics engine design"
+  },
+  {
+   "name": "Gabriel Gambetta",
+   "url": "https://www.gabrielgambetta.com/",
+   "what": "Explains client-server game networking with small interactive demos, one idea per page.",
+   "best_for": "client prediction, entity interpolation, lag compensation"
+  },
+  {
+   "name": "Bob Nystrom (Game Programming Patterns)",
+   "url": "https://gameprogrammingpatterns.com/",
+   "what": "Wrote a free online book on the code patterns that real games use, each with a problem, an example and the cost of the pattern. His other free book builds two programming language interpreters.",
+   "best_for": "game architecture, game loop, object pools, state machines, procedural dungeons"
+  },
+  {
+   "name": "Freya Holmér",
+   "url": "https://acegikmo.com/",
+   "what": "Explains maths for games with custom animations, for example in the videos on Bézier curves and the continuity of splines.",
+   "best_for": "curves and splines, vector maths, shader maths"
+  },
+  {
+   "name": "Acerola",
+   "url": "https://www.youtube.com/@Acerola_t",
+   "what": "A graphics programmer who explains shader and rendering techniques in videos and shows the code, including a video on how a blur runs in microseconds.",
+   "best_for": "post-processing, shaders, graphics performance"
+  },
+  {
+   "name": "Masahiro Sakurai (Masahiro Sakurai on Creating Games)",
+   "url": "https://www.youtube.com/@sora_sakurai_en",
+   "what": "The director of Kirby and Smash Bros. talks about design and development decisions from those games in short, subtitled videos.",
+   "best_for": "game design, feel, scope and production"
+  },
+  {
+   "name": "SIGGRAPH: Advances in Real-Time Rendering in Games",
+   "url": "https://advances.realtimerendering.com/",
+   "what": "A yearly course where studios present the rendering techniques of their shipped games, with slides collected on one site.",
+   "best_for": "production rendering techniques, clouds, global illumination, character rendering"
+  },
+  {
+   "name": "GDC Vault",
+   "url": "https://gdcvault.com/",
+   "what": "An archive of talks from the Game Developers Conference, many of them postmortems and technical deep dives from the developers themselves.",
+   "best_for": "postmortems, netcode, animation, AI, tools, design talks"
+  },
+  {
+   "name": "NESdev Wiki",
+   "url": "https://www.nesdev.org/wiki/Nesdev_Wiki",
+   "what": "A community reference for the NES hardware with pages on the graphics chip, memory, mappers and programming guides.",
+   "best_for": "NES and Famicom hardware, retro constraints, tile graphics"
+  },
+  {
+   "name": "WebGPU Fundamentals",
+   "url": "https://webgpufundamentals.org/",
+   "what": "A free course that teaches WebGPU from first principles with live examples, including compute shaders.",
+   "best_for": "WebGPU, WGSL, compute shaders"
+  },
+  {
+   "name": "Scratchapixel",
+   "url": "https://www.scratchapixel.com/",
+   "what": "A free online book that derives the maths and the code of rasterization and ray tracing from the ground up.",
+   "best_for": "rasterization, ray tracing, perspective, interpolation"
+  }
+ ],
+ "builds": [
+  {
+   "slug": "game-loop-arcade",
+   "name": "A game loop and a tiny arcade game",
+   "tagline": "build the loop, input, collision and juice of a Breakout-style game with no engine",
+   "level": "beginner",
+   "time": "a weekend",
+   "why": "An engine hides the loop, the input timing and the collision order. Writing them yourself shows you why a game runs at the wrong speed on a fast monitor, why a fast ball goes through a thin wall and why a plain game feels dead until you add feedback. Every later build in this track reuses the loop you write here.",
+   "result": "A playable Breakout-style game in one HTML file that runs at the same speed on 30, 60 and 144 Hz displays, with screen shake, hit stop and particles, and no per-frame allocations.",
+   "prereqs": [],
+   "steps": [
+    {
+     "title": "Run a loop and move a square",
+     "do": "Make a canvas page. Draw a square and move it every frame from the time elapsed since the last frame, using requestAnimationFrame.",
+     "check": "Set the speed to 300 px/s. The square crosses a 600 px canvas in 2.0 s (within 0.05 s) on a 60 Hz display and again when you throttle the tab to 30 fps in the browser's dev tools.",
+     "lessons": [
+      "delta-time"
+     ],
+     "sources": [
+      {
+       "title": "Anatomy of a video game",
+       "by": "MDN contributors",
+       "year": null,
+       "url": "https://developer.mozilla.org/en-US/docs/Games/Anatomy",
+       "kind": "article",
+       "why": "Shows what a game loop does in a browser and why requestAnimationFrame replaces a hand-made timer."
+      },
+      {
+       "title": "Window: requestAnimationFrame() method",
+       "by": "MDN contributors",
+       "year": null,
+       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+       "kind": "article",
+       "why": "The exact contract of the callback and the timestamp it receives."
+      }
+     ]
+    },
+    {
+     "title": "Fix the timestep",
+     "do": "Update the game at a fixed 60 Hz with an accumulator and draw as fast as the display allows. Clamp the frame time so a long pause does not trigger hundreds of updates. Interpolate the drawn position between the last two updates.",
+     "check": "Count updates for 10 s: 600 (plus or minus 1) on any display rate. Hide the tab for 5 s and show it again: at most the clamp's worth of updates run in the first frame, and the square does not jump.",
+     "lessons": [
+      "fixed-timestep",
+      "delta-time",
+      "frame-budget"
+     ],
+     "sources": [
+      {
+       "title": "Fix Your Timestep!",
+       "by": "Glenn Fiedler",
+       "year": 2004,
+       "url": "https://gafferongames.com/post/fix_your_timestep/",
+       "kind": "article",
+       "why": "The accumulator pattern step by step, with the reason each simpler loop fails."
+      },
+      {
+       "title": "Game Loop (Game Programming Patterns)",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://gameprogrammingpatterns.com/game-loop.html",
+       "kind": "book",
+       "why": "Compares the loop variants and what each one costs."
+      }
+     ]
+    },
+    {
+     "title": "Read input once per update",
+     "do": "Keep a keyboard state table. Record pressed and released edges as events and consume them at the start of each update, so a quick tap between two updates is never lost. Move a paddle with it.",
+     "check": "Hold a key for exactly 1 s: the log shows about 60 held updates and one pressed edge. Tap a key so briefly that it goes down and up within one frame: the paddle still moves for that update.",
+     "lessons": [
+      "feedback-latency",
+      "input-buffering"
+     ],
+     "sources": [
+      {
+       "title": "2D breakout game using pure JavaScript",
+       "by": "MDN contributors",
+       "year": null,
+       "url": "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript",
+       "kind": "course",
+       "why": "A complete, readable Breakout in plain JavaScript that you can compare your input code to."
+      },
+      {
+       "title": "Command (Game Programming Patterns)",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://gameprogrammingpatterns.com/command.html",
+       "kind": "book",
+       "why": "Why separating input from the action it triggers pays off later for replays and rebinding."
+      }
+     ]
+    },
+    {
+     "title": "Collide with a ball, walls and bricks",
+     "do": "Add a ball, a paddle and a grid of bricks. Test circle against rectangle, resolve along the axis of least penetration and reflect the velocity. Move the ball in small sub-steps if it is fast.",
+     "check": "Fire the ball at the maximum speed at a 4 px wall from 1,000 random angles and positions: 0 times does it pass through. Run a 10-minute auto-play bot: the ball never ends up inside a brick.",
+     "lessons": [
+      "tunneling",
+      "hitbox-hurtbox",
+      "raycasting"
+     ],
+     "sources": [
+      {
+       "title": "2D collision detection",
+       "by": "MDN contributors",
+       "year": null,
+       "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection",
+       "kind": "article",
+       "why": "The standard overlap tests for rectangles and circles with small code samples."
+      },
+      {
+       "title": "2D breakout game using pure JavaScript",
+       "by": "MDN contributors",
+       "year": null,
+       "url": "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript",
+       "kind": "course",
+       "why": "Brick, ball and paddle collision in a full game, for comparison."
+      }
+     ]
+    },
+    {
+     "title": "Add juice",
+     "do": "Add screen shake that decays, a 2-3 frame hit stop on brick hits, a squash on the paddle, easing on the score counter and a short particle burst per brick. Add a sound per event.",
+     "check": "Shake returns to an exact offset of 0 within 300 ms and lasts the same time at 30 and 120 fps (within one frame). Record a 5 s clip with juice off and on: three people pick the one with juice as 'better to play'.",
+     "lessons": [
+      "screen-shake",
+      "hit-stop",
+      "squash-and-stretch",
+      "easing",
+      "particle-system"
+     ],
+     "sources": [
+      {
+       "title": "The art of screenshake",
+       "by": "Jan Willem Nijman (Vlambeer)",
+       "year": 2013,
+       "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+       "kind": "talk",
+       "why": "A live demo that adds one feedback effect at a time to a dull shooter and shows what each one adds."
+      },
+      {
+       "title": "Juice it or lose it",
+       "by": "Martin Jonasson and Petri Purho",
+       "year": 2012,
+       "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg",
+       "kind": "talk",
+       "why": "The same idea on Breakout, with the exact order of effects."
+      }
+     ]
+    },
+    {
+     "title": "Pool and profile",
+     "do": "Reuse particle and bullet objects from a pool instead of creating them. Record a performance profile of a stress test with 500 particles.",
+     "check": "In the browser's performance recording the heap line stays flat (no sawtooth) during the stress test and no frame takes longer than 8 ms on your machine.",
+     "lessons": [
+      "object-pooling",
+      "garbage-collection-hitches",
+      "profiling-instrumentation"
+     ],
+     "sources": [
+      {
+       "title": "Object Pool (Game Programming Patterns)",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://gameprogrammingpatterns.com/object-pool.html",
+       "kind": "book",
+       "why": "How a pool works, why it avoids fragmentation and when it is not worth it."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add a second game mode driven by the same loop, such as a vertical shooter with enemy waves.",
+    "Record input per update and replay a whole run bit for bit from the log.",
+    "Add gamepad support and show the input latency of keyboard against pad.",
+    "Port the loop to another language or runtime and keep the same step counts."
+   ]
+  },
+  {
+   "slug": "platformer-that-feels-great",
+   "name": "A platformer that feels great",
+   "tagline": "tune movement, jump forgiveness and camera until a plain box feels good to control",
+   "level": "beginner",
+   "time": "a week",
+   "why": "Platformer feel comes from a handful of numbers and small forgiving rules, and you cannot judge them by reading about them. Building the box first, with no art, lets you feel what each rule adds and shows that feel is engineering you can test, not talent.",
+   "result": "A one-screen-to-scrolling platformer with a controllable box: tuned run and jump, coyote time, input buffering, corner correction, a deadzone camera, a state machine and three short rooms, all driven by an automated input test.",
+   "prereqs": [
+    "game-loop-arcade"
+   ],
+   "steps": [
+    {
+     "title": "Move a box through tiles without tunneling",
+     "do": "Build a tile map and a box with integer pixel positions and a fractional remainder. Move one axis at a time and stop at the first solid tile. Add gravity.",
+     "check": "Standing on the floor, the box reports a velocity of 0 and its position does not change over 10 s. Walk into a wall at 60 px/s and at 600 px/s: both stop flush with the wall (gap of 0 px).",
+     "lessons": [
+      "fixed-timestep",
+      "tunneling",
+      "hitbox-hurtbox"
+     ],
+     "sources": [
+      {
+       "title": "Celeste & TowerFall Physics",
+       "by": "Maddy Thorson",
+       "year": 2020,
+       "url": "https://www.maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html",
+       "kind": "article",
+       "why": "The exact movement method of Celeste and TowerFall: remainders, one axis at a time and integer positions."
+      }
+     ]
+    },
+    {
+     "title": "Tune acceleration and friction",
+     "do": "Use separate numbers for ground acceleration, ground friction, turn-around deceleration and air control. Log speed against time.",
+     "check": "From rest the box reaches 95% of top speed in the time you chose (for example 0.12 s). Reversing direction takes less time than stopping. Write down the three numbers you picked.",
+     "lessons": [
+      "acceleration-and-friction"
+     ],
+     "sources": [
+      {
+       "title": "Platformer Toolkit",
+       "by": "Mark Brown (Game Maker's Toolkit)",
+       "year": null,
+       "url": "https://gmtk.itch.io/platformer-toolkit",
+       "kind": "code",
+       "why": "A set of sliders that lets you feel each movement number on a live character."
+      },
+      {
+       "title": "Celeste & TowerFall Physics",
+       "by": "Maddy Thorson",
+       "year": 2020,
+       "url": "https://www.maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html",
+       "kind": "article",
+       "why": "Shows how a small set of constants drives movement in a shipped game."
+      }
+     ]
+    },
+    {
+     "title": "Derive a jump from height and time",
+     "do": "Choose jump height and time to the top and compute gravity and launch speed from them. Add a stronger gravity when falling and cut the jump when the button is released early.",
+     "check": "The apex is 4 tiles (within 1 px) when the button is held. A tap reaches at most 1.5 tiles. The same jump reaches the same apex when you run the loop at 30, 60 and 144 fps.",
+     "lessons": [
+      "fixed-timestep",
+      "acceleration-and-friction"
+     ],
+     "sources": [
+      {
+       "title": "Math for Game Programmers: Building a Better Jump",
+       "by": "Kyle Pittman",
+       "year": 2016,
+       "url": "https://www.youtube.com/watch?v=hG9SzQxaCm8",
+       "kind": "talk",
+       "why": "Derives gravity and initial speed from height and time, and why a symmetric arc feels floaty."
+      },
+      {
+       "title": "Platformer Toolkit",
+       "by": "Mark Brown (Game Maker's Toolkit)",
+       "year": null,
+       "url": "https://gmtk.itch.io/platformer-toolkit",
+       "kind": "code",
+       "why": "Lets you compare jump shapes by feel."
+      }
+     ]
+    },
+    {
+     "title": "Forgive the player",
+     "do": "Add coyote time (about 6 frames after leaving a ledge), an input buffer (about 6 frames before landing) and corner correction that nudges the box around a ledge it clips by a few pixels.",
+     "check": "An automated test presses jump 5 frames after walking off a ledge and the jump works; at 8 frames it does not. Pressing jump 5 frames before landing makes the box jump the moment it lands. A 2 px corner clip no longer stops the jump.",
+     "lessons": [
+      "coyote-time",
+      "input-buffering"
+     ],
+     "sources": [
+      {
+       "title": "Platformer Toolkit",
+       "by": "Mark Brown (Game Maker's Toolkit)",
+       "year": null,
+       "url": "https://gmtk.itch.io/platformer-toolkit",
+       "kind": "code",
+       "why": "Has coyote time and jump buffering as adjustable settings so you can feel the difference."
+      },
+      {
+       "title": "State (Game Programming Patterns)",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://gameprogrammingpatterns.com/state.html",
+       "kind": "book",
+       "why": "A clean structure for the character states that these rules sit in."
+      }
+     ]
+    },
+    {
+     "title": "Build a camera that helps",
+     "do": "Follow the box with a deadzone, look ahead in the direction of travel and move vertically only when the box lands. Clamp to the room. If you use pixel art, snap the camera to whole pixels.",
+     "check": "While the box moves inside the deadzone the camera moves 0 px. When the box stands still the camera is still for at least 60 frames. Walking right makes the box sit left of center by the look-ahead distance.",
+     "lessons": [
+      "camera-deadzone",
+      "pixel-scaling",
+      "update-order-and-tick-groups"
+     ],
+     "sources": [
+      {
+       "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+       "by": "Itay Keren",
+       "year": 2015,
+       "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+       "kind": "article",
+       "why": "Surveys the camera methods used in side-scrollers and explains when each one fits."
+      }
+     ]
+    },
+    {
+     "title": "Add states and feedback",
+     "do": "Move the character logic into a state machine (idle, run, jump, fall, wall slide). Add a squash on landing, dust, a one-frame hit stop on pickups and sprite animation driven by state.",
+     "check": "A unit test lists every state transition and finds none that is not in your diagram. The landing squash returns to scale 1.0 within 150 ms.",
+     "lessons": [
+      "state-machine",
+      "squash-and-stretch",
+      "sprite-sheet-animation",
+      "hit-stop"
+     ],
+     "sources": [
+      {
+       "title": "State (Game Programming Patterns)",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://gameprogrammingpatterns.com/state.html",
+       "kind": "book",
+       "why": "The State pattern, including why boolean flags break down."
+      },
+      {
+       "title": "Masahiro Sakurai on Creating Games",
+       "by": "Masahiro Sakurai",
+       "year": 2022,
+       "url": "https://www.youtube.com/@sora_sakurai_en",
+       "kind": "video",
+       "why": "Videos from the Sakurai channel on how animation, hit stop and responsiveness are tuned for feel in the games it covers."
+      }
+     ]
+    },
+    {
+     "title": "Teach the mechanic in three rooms",
+     "do": "Build three short rooms that teach and then test one mechanic, such as a double jump or a wall slide. Give the build to three people without telling them the controls.",
+     "check": "Each tester clears room 1 in under 2 minutes without help. Write down every place a tester died more than twice and change the room.",
+     "lessons": [
+      "teaching-through-level-design",
+      "playtesting-and-kill-your-darlings",
+      "rapid-prototyping"
+     ],
+     "sources": [
+      {
+       "title": "Platformer Toolkit",
+       "by": "Mark Brown (Game Maker's Toolkit)",
+       "year": null,
+       "url": "https://gmtk.itch.io/platformer-toolkit",
+       "kind": "code",
+       "why": "A reference for which movement options make levels easier or harder."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add a dash with a short lock-out and test that it cannot be buffered into a wall.",
+    "Record inputs and add a ghost replay of your best run.",
+    "Add moving platforms the player rides, using the remainder method.",
+    "Write the whole feel test suite as a headless run with scripted input."
+   ]
+  },
+  {
+   "slug": "wolfenstein-raycaster",
+   "name": "A Wolfenstein-style raycaster",
+   "tagline": "3D corridors from a 2D grid, one ray per screen column",
+   "level": "intermediate",
+   "time": "a weekend",
+   "why": "A raycaster is the shortest road from a flat map to a first-person view. You write the projection yourself and see why walls bend near the screen edge, why the 1992 hardware could do it and how depth sorting works with one array.",
+   "result": "A textured first-person maze with floor, ceiling and depth-correct sprites that runs at 60 fps at 640x400 in a browser.",
+   "prereqs": [
+    "game-loop-arcade"
+   ],
+   "steps": [
+    {
+     "title": "Map, player and a top-down debug view",
+     "do": "Create a 24x24 grid map, a player with position and direction, movement with wall collision and a 2D debug view that draws the map and the player.",
+     "check": "You can walk along every wall of the test map without entering a wall, and rotate 360 degrees returning to the same direction vector within 1e-6.",
+     "lessons": [
+      "debug-visualization",
+      "hitbox-hurtbox"
+     ],
+     "sources": [
+      {
+       "title": "Raycasting (Lode's Computer Graphics Tutorial)",
+       "by": "Lode Vandevenne",
+       "year": 2004,
+       "url": "https://lodev.org/cgtutor/raycasting.html",
+       "kind": "article",
+       "why": "The map format and player setup used by the rest of the tutorial."
+      }
+     ]
+    },
+    {
+     "title": "Cast a ray per column with a grid walk",
+     "do": "For each screen column, build a ray from the camera and the camera plane and step it through the grid cell by cell (the DDA method) until it hits a wall. Draw the rays on your debug view.",
+     "check": "In a square room with the camera at the center, the four wall hit distances along the axes are equal (within 1e-6). Every ray in the debug view ends on a wall cell, none inside one.",
+     "lessons": [
+      "raycasting",
+      "raycast-rendering"
+     ],
+     "sources": [
+      {
+       "title": "Raycasting (Lode's Computer Graphics Tutorial)",
+       "by": "Lode Vandevenne",
+       "year": 2004,
+       "url": "https://lodev.org/cgtutor/raycasting.html",
+       "kind": "article",
+       "why": "The grid walk in detail with a diagram of the step variables."
+      },
+      {
+       "title": "Super Fast Ray Casting in Tiled Worlds using DDA",
+       "by": "javidx9 (OneLoneCoder)",
+       "year": 2021,
+       "url": "https://www.youtube.com/watch?v=NbSee-XM7WA",
+       "kind": "video",
+       "why": "A video build of the same algorithm that shows each ray step by step."
+      }
+     ]
+    },
+    {
+     "title": "Turn distance into wall height",
+     "do": "Use the distance perpendicular to the camera plane, not the length of the ray, and draw a vertical strip of height proportional to its inverse. Shade one wall side darker.",
+     "check": "A straight wall seen face-on has a perfectly straight top edge: every column's height is within 1 px of the next. Switching to the ray length makes it bow, which shows the fisheye error you removed.",
+     "lessons": [
+      "raycast-rendering"
+     ],
+     "sources": [
+      {
+       "title": "Raycasting (Lode's Computer Graphics Tutorial)",
+       "by": "Lode Vandevenne",
+       "year": 2004,
+       "url": "https://lodev.org/cgtutor/raycasting.html",
+       "kind": "article",
+       "why": "Explains the perpendicular distance and why it removes the fisheye effect."
+      },
+      {
+       "title": "Ray-Casting Tutorial",
+       "by": "F. Permadi",
+       "year": 1996,
+       "url": "https://permadi.com/1996/05/ray-casting-tutorial-table-of-contents/",
+       "kind": "article",
+       "why": "Derives the projection with trigonometry for comparison."
+      }
+     ]
+    },
+    {
+     "title": "Texture the walls",
+     "do": "Compute where along the wall the ray hit, pick a texture column from it and sample the texture for each pixel in the strip. Use a different texture per wall type.",
+     "check": "A 64x64 test texture with an arrow reads correctly (not mirrored) on all four wall orientations. A wall seen from close up shows no gaps between texture columns.",
+     "lessons": [
+      "texture-filtering",
+      "pixel-scaling"
+     ],
+     "sources": [
+      {
+       "title": "Raycasting (Lode's Computer Graphics Tutorial)",
+       "by": "Lode Vandevenne",
+       "year": 2004,
+       "url": "https://lodev.org/cgtutor/raycasting.html",
+       "kind": "article",
+       "why": "Texture coordinate calculation and the mirroring fix for two of the wall sides."
+      }
+     ]
+    },
+    {
+     "title": "Draw floor, ceiling and sprites with a depth array",
+     "do": "Fill the floor and ceiling by casting per row. Store the wall distance for each column in an array. Draw sprites as billboards sorted far to near and skip every column where the wall is nearer.",
+     "check": "A sprite behind a pillar is hidden in exactly the columns where the wall distance is less than the sprite distance and visible in the others. Sprites do not flicker order when you walk around them.",
+     "lessons": [
+      "billboarding",
+      "z-fighting"
+     ],
+     "sources": [
+      {
+       "title": "Raycasting II: Floor and Ceiling",
+       "by": "Lode Vandevenne",
+       "year": 2004,
+       "url": "https://lodev.org/cgtutor/raycasting2.html",
+       "kind": "article",
+       "why": "Casts the floor and ceiling per row."
+      },
+      {
+       "title": "Raycasting III: Sprites",
+       "by": "Lode Vandevenne",
+       "year": 2004,
+       "url": "https://lodev.org/cgtutor/raycasting3.html",
+       "kind": "article",
+       "why": "Sprite projection and sorting with a one-dimensional depth buffer."
+      }
+     ]
+    },
+    {
+     "title": "Make it fast and compare it with the original",
+     "do": "Write pixels to one typed array, avoid allocations in the loop and measure. Then read how the original game did the same work with fixed-point math and compare.",
+     "check": "At 640x400 the frame takes under 8 ms at the 95th percentile on your machine over 60 s. You can explain in two sentences one thing the 1992 version did differently from yours.",
+     "lessons": [
+      "fixed-point-math",
+      "profiling-instrumentation",
+      "frame-budget"
+     ],
+     "sources": [
+      {
+       "title": "Game Engine Black Book: Wolfenstein 3D",
+       "by": "Fabien Sanglard",
+       "year": 2018,
+       "url": "https://fabiensanglard.net/gebbwolf3d/",
+       "kind": "book",
+       "why": "A detailed study of how Wolfenstein 3D rendered and what limits shaped it."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add doors that slide open and block rays while closed.",
+    "Add a minimap that shows only the cells the player has seen.",
+    "Port the renderer to run at 320x200 with a 256-color palette and a fixed-point DDA.",
+    "Add enemies that use a flow field for movement."
+   ]
+  },
+  {
+   "slug": "software-rasterizer",
+   "name": "A software rasterizer",
+   "tagline": "draw 3D triangles yourself, pixel by pixel, with no graphics API",
+   "level": "intermediate",
+   "time": "a week",
+   "why": "A GPU hides the edge test, depth test and interpolation behind one draw call. Writing them yourself shows what every shader receives and why perspective needs a divide per pixel. It also makes the pipeline names (clip space, viewport, fill rule) mean something concrete.",
+   "result": "A C, C++, Rust or JavaScript program that loads an OBJ model and renders it with depth testing, perspective, textures and lighting into an image, in under 50 ms for an 800x800 frame.",
+   "prereqs": [
+    "wolfenstein-raycaster"
+   ],
+   "steps": [
+    {
+     "title": "Lines into an image file",
+     "do": "Create a pixel buffer and write it to an image file. Draw lines with Bresenham's algorithm and draw the edges of a loaded model as a wireframe.",
+     "check": "Draw lines from the image center to 64 points on a circle: each line has exactly max(|dx|, |dy|) + 1 pixels and there are no gaps in steep or shallow cases. The wireframe of the head model is recognisable.",
+     "lessons": [
+      "debug-visualization"
+     ],
+     "sources": [
+      {
+       "title": "tinyrenderer: Bresenham's line drawing",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/bresenham/",
+       "kind": "course",
+       "why": "Builds the line algorithm in several improving versions, then draws the wireframe model."
+      }
+     ]
+    },
+    {
+     "title": "Fill triangles with barycentric coordinates",
+     "do": "Loop over the triangle's bounding box and test each pixel with edge functions or barycentric coordinates. Follow a fill rule so shared edges are not drawn twice.",
+     "check": "Render a quad as two triangles: every pixel inside is written exactly once and none is missed (count writes in a debug buffer). Fill the model with random colors per triangle.",
+     "lessons": [
+      "normals"
+     ],
+     "sources": [
+      {
+       "title": "tinyrenderer: Triangle rasterization",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/rasterization/",
+       "kind": "course",
+       "why": "Fills triangles with a bounding box and the sweep and edge tests."
+      },
+      {
+       "title": "tinyrenderer: Barycentric coordinates",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/barycentric/",
+       "kind": "course",
+       "why": "The barycentric coordinates primer that the fill and later interpolation rely on."
+      },
+      {
+       "title": "Triangle rasterization in practice",
+       "by": "Fabian Giesen",
+       "year": 2013,
+       "url": "https://fgiesen.wordpress.com/2013/02/08/triangle-rasterization-in-practice/",
+       "kind": "article",
+       "why": "Edge functions, sub-pixel precision and the top-left fill rule, with the reasons for each."
+      }
+     ]
+    },
+    {
+     "title": "Hide what is behind: depth buffer and culling",
+     "do": "Add a depth buffer and a back-face test. Light each triangle with a flat color from its normal and a light direction.",
+     "check": "The head model matches the reference image in the tutorial with no holes. Swapping the order of triangles gives an identical image (pixel difference 0 at equal depth excluded).",
+     "lessons": [
+      "normals",
+      "flat-smooth-shading"
+     ],
+     "sources": [
+      {
+       "title": "tinyrenderer: Hidden faces removal",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/z-buffer/",
+       "kind": "course",
+       "why": "Adds the z-buffer so near triangles cover far ones."
+      }
+     ]
+    },
+    {
+     "title": "Add the camera: matrices, perspective and viewport",
+     "do": "Build model, view and projection matrices and a viewport transform. Draw a rotating cube and the model from a moving camera.",
+     "check": "A vertex at (0, 0, -z) lands at the screen center. Parallel cube edges converge. Project one vertex by hand and compare: the result is within 0.5 px of your code.",
+     "lessons": [
+      "quaternions",
+      "normals"
+     ],
+     "sources": [
+      {
+       "title": "tinyrenderer: Better camera",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/camera/",
+       "kind": "course",
+       "why": "Derives the camera, perspective and viewport matrices in order."
+      },
+      {
+       "title": "Coordinate Systems (LearnOpenGL)",
+       "by": "Joey de Vries",
+       "year": null,
+       "url": "https://learnopengl.com/Getting-started/Coordinate-Systems",
+       "kind": "article",
+       "why": "Names the spaces between model and screen and shows where each matrix sits."
+      }
+     ]
+    },
+    {
+     "title": "Texture with perspective-correct interpolation",
+     "do": "Interpolate texture coordinates divided by depth and divide again per pixel. Sample with nearest and bilinear filtering and add mipmaps.",
+     "check": "A checkerboard on a ground plane receding to the horizon has straight lines (affine interpolation bends them). A line drawn across a textured quad's diagonal stays straight. Distant checks do not shimmer with mipmaps on.",
+     "lessons": [
+      "uv-mapping",
+      "texture-filtering",
+      "mipmaps"
+     ],
+     "sources": [
+      {
+       "title": "tinyrenderer: More data! (textures)",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/textures/",
+       "kind": "course",
+       "why": "Loads textures and per-vertex UVs into the renderer."
+      },
+      {
+       "title": "Perspective Correct Interpolation and Vertex Attributes",
+       "by": "Scratchapixel",
+       "year": null,
+       "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/perspective-correct-interpolation-vertex-attributes.html",
+       "kind": "article",
+       "why": "Explains why affine interpolation fails and the divide that fixes it."
+      },
+      {
+       "title": "An Overview of the Rasterization Algorithm",
+       "by": "Scratchapixel",
+       "year": null,
+       "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html",
+       "kind": "article",
+       "why": "The whole pipeline in one place, to check your stages against."
+      }
+     ]
+    },
+    {
+     "title": "Add shaders",
+     "do": "Define a vertex and fragment function interface. Write Gouraud and Phong shading, then normal mapping. Optional: a shadow map from the light's view and a toon shading variant.",
+     "check": "Phong shows a specular highlight that Gouraud misses on a coarse sphere. The head's normal-mapped render matches the tutorial reference. If you add shadows, the shadow edge moves when you change the bias, and acne appears at bias 0.",
+     "lessons": [
+      "fragment-shader",
+      "normal-map",
+      "shadow-maps",
+      "toon-shading"
+     ],
+     "sources": [
+      {
+       "title": "tinyrenderer: Shading",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/shading/",
+       "kind": "course",
+       "why": "Moves lighting into a shader-like function with flat, Gouraud and Phong variants."
+      },
+      {
+       "title": "tinyrenderer: Tangent space normal mapping",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/tangent/",
+       "kind": "course",
+       "why": "Tangent-space normal mapping on the head model."
+      },
+      {
+       "title": "tinyrenderer: Shadow mapping",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/shadow/",
+       "kind": "course",
+       "why": "Shadow mapping with a second render from the light."
+      },
+      {
+       "title": "tinyrenderer: Bonus: toon shading",
+       "by": "Dmitry Sokolov",
+       "year": null,
+       "url": "https://haqr.eu/tinyrenderer/toon/",
+       "kind": "course",
+       "why": "A bonus lesson that turns the same shader interface into a toon look."
+      }
+     ]
+    },
+    {
+     "title": "Make it fast",
+     "do": "Profile the inner loop. Skip empty bounding box rows, step edge functions incrementally, run tiles on several threads or workers.",
+     "check": "Render the head at 800x800 in under 50 ms on one core. Write the per-stage time table (transform, setup, fill) and say which stage dominates.",
+     "lessons": [
+      "profiling-instrumentation",
+      "frame-budget",
+      "anti-aliasing"
+     ],
+     "sources": [
+      {
+       "title": "Triangle rasterization in practice",
+       "by": "Fabian Giesen",
+       "year": 2013,
+       "url": "https://fgiesen.wordpress.com/2013/02/08/triangle-rasterization-in-practice/",
+       "kind": "article",
+       "why": "Incremental edge evaluation and the cost of the inner loop."
+      },
+      {
+       "title": "Scratchapixel",
+       "by": "Scratchapixel",
+       "year": null,
+       "url": "https://www.scratchapixel.com/",
+       "kind": "course",
+       "why": "Further lessons on the full pipeline and clipping."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add near-plane clipping so triangles crossing the camera do not disappear.",
+    "Add 4x supersampling and compare the edge quality to MSAA-style coverage.",
+    "Add a tile-based binning pass and measure the speed-up.",
+    "Run your own shader interface on a second renderer (WebGPU) and compare the images."
+   ]
+  },
+  {
+   "slug": "ray-tracer",
+   "name": "A ray tracer and path tracer",
+   "tagline": "light bouncing around a scene, by following rays backward from the camera",
+   "level": "intermediate",
+   "time": "a week",
+   "why": "Path tracing is the simplest correct model of light in a renderer, and you can write the first version in an afternoon. It gives you the vocabulary (albedo, importance sampling, noise) that real-time ray tracing and denoising lessons assume, and a reference to check every faster approximation against.",
+   "result": "A path tracer that renders spheres, glass, a Cornell box with a light, and a bounding volume hierarchy for about 1,000 objects, with a measured noise curve.",
+   "prereqs": [
+    "software-rasterizer"
+   ],
+   "steps": [
+    {
+     "title": "Rays, camera and a sphere",
+     "do": "Write a vector type, a ray, a camera and ray-sphere intersection. Color the image by the surface normal.",
+     "check": "The normal-colored sphere matches the book's figure. The center pixel is about (128, 128, 255).",
+     "lessons": [
+      "ray-tracing",
+      "normals"
+     ],
+     "sources": [
+      {
+       "title": "Ray Tracing in One Weekend",
+       "by": "Peter Shirley, Trevor David Black, Steve Hollasch",
+       "year": 2025,
+       "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+       "kind": "book",
+       "why": "Builds exactly this in its first chapters, with the image to compare."
+      }
+     ]
+    },
+    {
+     "title": "Diffuse bounces and gamma",
+     "do": "Sample antialiasing within each pixel. Scatter diffuse rays in a cosine-weighted way, limit depth, apply a small minimum distance and gamma correct on output.",
+     "check": "Shadow acne is gone with your minimum distance (test with 0 and 0.001 and see both). A 50% gray sphere under a uniform sky has the same color as the book's figure.",
+     "lessons": [
+      "gamma-linear",
+      "path-tracing"
+     ],
+     "sources": [
+      {
+       "title": "Ray Tracing in One Weekend",
+       "by": "Peter Shirley, Trevor David Black, Steve Hollasch",
+       "year": 2025,
+       "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+       "kind": "book",
+       "why": "Diffuse materials, shadow acne and gamma in order."
+      }
+     ]
+    },
+    {
+     "title": "Metal, glass and a camera",
+     "do": "Add reflection, refraction with Schlick's reflectance and a camera with field of view and defocus blur.",
+     "check": "A white furnace test: a diffuse sphere with albedo 1 inside a uniform white sky is invisible against the sky (pixel difference under 1%). A glass sphere shows an upside-down image.",
+     "lessons": [
+      "reflections",
+      "ray-tracing"
+     ],
+     "sources": [
+      {
+       "title": "Ray Tracing in One Weekend",
+       "by": "Peter Shirley, Trevor David Black, Steve Hollasch",
+       "year": 2025,
+       "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+       "kind": "book",
+       "why": "Metals, dielectrics and camera models."
+      },
+      {
+       "title": "Physically Based Rendering: From Theory to Implementation",
+       "by": "Matt Pharr, Wenzel Jakob, Greg Humphreys",
+       "year": null,
+       "url": "https://pbr-book.org/",
+       "kind": "book",
+       "why": "The background on why these formulas are physically right."
+      }
+     ]
+    },
+    {
+     "title": "Speed up with a BVH",
+     "do": "Put objects into a bounding volume hierarchy and test rays against boxes first.",
+     "check": "A scene of 500 spheres renders at least 5 times faster than the brute-force version and the images are identical (difference 0).",
+     "lessons": [
+      "spatial-partitioning",
+      "profiling-instrumentation"
+     ],
+     "sources": [
+      {
+       "title": "Ray Tracing: The Next Week",
+       "by": "Peter Shirley, Trevor David Black, Steve Hollasch",
+       "year": 2025,
+       "url": "https://raytracing.github.io/books/RayTracingTheNextWeek.html",
+       "kind": "book",
+       "why": "Builds the BVH and shows the speed-up on a large scene."
+      }
+     ]
+    },
+    {
+     "title": "Textures, lights and the Cornell box",
+     "do": "Add image and noise textures, emissive materials, quads and the Cornell box.",
+     "check": "Render the Cornell box with 10, 40, 160 and 640 samples per pixel and compute the error against a very high sample reference. The error falls roughly as 1 divided by the square root of the sample count: each 4x in samples roughly halves it.",
+     "lessons": [
+      "path-tracing",
+      "global-illumination"
+     ],
+     "sources": [
+      {
+       "title": "Ray Tracing: The Next Week",
+       "by": "Peter Shirley, Trevor David Black, Steve Hollasch",
+       "year": 2025,
+       "url": "https://raytracing.github.io/books/RayTracingTheNextWeek.html",
+       "kind": "book",
+       "why": "Covers textures, lights and the Cornell box scene."
+      }
+     ]
+    },
+    {
+     "title": "Sample the lights",
+     "do": "Replace purely random bounces with importance sampling toward the light and combine the two with the correct weights.",
+     "check": "The Cornell box with light sampling reaches the same error as the unbiased version with at least 4 times fewer samples. The average image brightness is unchanged (within 1%), which shows no bias.",
+     "lessons": [
+      "path-tracing",
+      "denoising"
+     ],
+     "sources": [
+      {
+       "title": "Ray Tracing: The Rest of Your Life",
+       "by": "Peter Shirley, Trevor David Black, Steve Hollasch",
+       "year": 2025,
+       "url": "https://raytracing.github.io/books/RayTracingTheRestOfYourLife.html",
+       "kind": "book",
+       "why": "Introduces probability density functions and sampling toward lights."
+      },
+      {
+       "title": "Coding Adventure: Ray Tracing",
+       "by": "Sebastian Lague",
+       "year": 2023,
+       "url": "https://www.youtube.com/watch?v=Qz0KTGYJtUk",
+       "kind": "video",
+       "why": "A visual build of a path tracer from scratch, good to see the same ideas run live."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add a spatial denoiser and compare it with more samples at equal time.",
+    "Render triangle meshes and loaded OBJ files with the BVH.",
+    "Move the tracer to WebGPU compute and compare the speed.",
+    "Add a physically based microfacet material from the book's chapters."
+   ]
+  },
+  {
+   "slug": "sdf-raymarcher",
+   "name": "An SDF raymarcher",
+   "tagline": "a whole 3D scene from one distance function in a fragment shader",
+   "level": "intermediate",
+   "time": "a weekend",
+   "why": "A raymarcher has no meshes, no vertex buffers and almost no API. You describe a shape as a function that returns the distance to it and a few lines of shader turn it into pictures with smooth blends, soft shadows and fog. It is the fastest way to learn how shaders think about space and why distance fields show up everywhere in games.",
+   "result": "A WebGL2 page that renders a lit scene of blended shapes with soft shadows, ambient occlusion, a fractal-noise landscape and fog, with a debug view of the marching step count.",
+   "prereqs": [
+    "ray-tracer"
+   ],
+   "steps": [
+    {
+     "title": "Run a full-screen fragment shader",
+     "do": "Create a WebGL2 page (or use an online shader editor of your choice) with one full-screen triangle and a fragment shader that receives the resolution and time. Reload the shader whenever the file is saved, and draw the UV coordinates as color.",
+     "check": "The red channel runs from 0 on the left to 1 on the right and the green channel from 0 at the bottom to 1 at the top (read the corner pixels). Resizing the window keeps the picture undistorted. Saving the file with a typo shows the compile error and keeps the last good picture on screen.",
+     "lessons": [
+      "fragment-shader",
+      "raymarching-sdf",
+      "hot-reload"
+     ],
+     "sources": [
+      {
+       "title": "The Book of Shaders",
+       "by": "Patricio Gonzalez Vivo and Jen Lowe",
+       "year": 2015,
+       "url": "https://thebookofshaders.com/",
+       "kind": "book",
+       "why": "Teaches shader coordinates, color and shaping functions from zero."
+      },
+      {
+       "title": "Ray Marching for Dummies!",
+       "by": "The Art of Code",
+       "year": 2018,
+       "url": "https://www.youtube.com/watch?v=PGtv-dBi2wE",
+       "kind": "video",
+       "why": "Starts from a blank shader and builds a raymarcher on top of it."
+      }
+     ]
+    },
+    {
+     "title": "March a ray to a sphere",
+     "do": "Write the distance to a sphere, then loop: move along the ray by the distance and stop when it is below a small epsilon or the ray is too far. Color hits white.",
+     "check": "A unit sphere at distance 3 from the camera is hit at t = 2.000 (within 0.001) in the center pixel, which you can print by drawing t as a color. The loop count at the center is under 10.",
+     "lessons": [
+      "raymarching-sdf",
+      "signed-distance-fields"
+     ],
+     "sources": [
+      {
+       "title": "Raymarching distance fields",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/raymarchingdf/",
+       "kind": "article",
+       "why": "The reasoning and bounds behind marching distance fields."
+      },
+      {
+       "title": "Ray Marching and Signed Distance Functions",
+       "by": "Jamie Wong",
+       "year": 2016,
+       "url": "https://jamie-wong.com/2016/07/15/ray-marching-signed-distance-functions/",
+       "kind": "article",
+       "why": "Builds the sphere-tracing loop and normals step by step with code."
+      },
+      {
+       "title": "Coding Adventure: Ray Marching",
+       "by": "Sebastian Lague",
+       "year": 2019,
+       "url": "https://www.youtube.com/watch?v=Cp5WWtMoeKg",
+       "kind": "video",
+       "why": "A video build from an empty scene, useful to see the ideas run live."
+      }
+     ]
+    },
+    {
+     "title": "Compute normals and light the scene",
+     "do": "Estimate the normal from differences of the distance function and add a directional light with a Lambert term and a sky color.",
+     "check": "At the center hit of the unit sphere the normal is (0, 0, 1) within 0.001. The normal-as-color picture of the sphere is smooth with no banding.",
+     "lessons": [
+      "normals",
+      "gamma-linear"
+     ],
+     "sources": [
+      {
+       "title": "Normals for an SDF",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/normalsSDF/",
+       "kind": "article",
+       "why": "Compares the gradient methods and their cost."
+      },
+      {
+       "title": "Ray Marching and Signed Distance Functions",
+       "by": "Jamie Wong",
+       "year": 2016,
+       "url": "https://jamie-wong.com/2016/07/15/ray-marching-signed-distance-functions/",
+       "kind": "article",
+       "why": "Phong lighting on the marched hit point."
+      }
+     ]
+    },
+    {
+     "title": "Model with primitives and blends",
+     "do": "Add a plane, a box and a rounded shape from a function library. Combine them with union, subtraction and a smooth minimum. Repeat space to make a field of objects and twist one shape.",
+     "check": "Render a scene of five shapes with one smooth blend where the blend radius changes the neck width as you drag it. The step-count debug view (heat map) never reaches the loop limit inside the visible shapes.",
+     "lessons": [
+      "signed-distance-fields",
+      "debug-visualization"
+     ],
+     "sources": [
+      {
+       "title": "Distance functions",
+       "by": "Inigo Quilez",
+       "year": 2013,
+       "url": "https://iquilezles.org/articles/distfunctions/",
+       "kind": "article",
+       "why": "A catalogue of the distance functions and the operators that combine them."
+      },
+      {
+       "title": "Smooth minimum",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/smin/",
+       "kind": "article",
+       "why": "Smooth blending of two shapes and the variants that exist."
+      }
+     ]
+    },
+    {
+     "title": "Add soft shadows and ambient occlusion",
+     "do": "March a second ray toward the light and keep the smallest ratio of distance to travelled length for a penumbra. Add ambient occlusion by sampling the distance field along the normal.",
+     "check": "The shadow of a pole is sharp at its base and widens with distance from the pole. Moving the sharpness constant from 8 to 64 narrows the penumbra. Creases between shapes become darker with occlusion on and not with it off.",
+     "lessons": [
+      "shadow-maps",
+      "ambient-occlusion"
+     ],
+     "sources": [
+      {
+       "title": "Soft shadows in raymarched SDFs",
+       "by": "Inigo Quilez",
+       "year": 2010,
+       "url": "https://iquilezles.org/articles/rmshadows/",
+       "kind": "article",
+       "why": "The soft shadow trick and its artifacts, with the improved formula."
+      }
+     ]
+    },
+    {
+     "title": "Make a landscape with noise and fog",
+     "do": "Add a height field from fractal noise as the ground distance (an approximate one), tint it by height and slope, and blend the color toward the sky with distance by an exponential fog.",
+     "check": "In a constant-density test the fog factor at the distance 1 divided by density is about 0.37 (e to the power minus 1). The same seed gives the same terrain on a second run.",
+     "lessons": [
+      "seeded-noise",
+      "height-maps",
+      "volumetric-fog",
+      "atmospheric-scattering"
+     ],
+     "sources": [
+      {
+       "title": "fBM",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/fbm/",
+       "kind": "article",
+       "why": "Fractal noise: why octaves, lacunarity and gain give natural shapes."
+      },
+      {
+       "title": "Terrain raymarching",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/terrainmarching/",
+       "kind": "article",
+       "why": "Marching and shading a procedural terrain in a shader."
+      }
+     ]
+    },
+    {
+     "title": "Measure and bound the cost",
+     "do": "Show the step count as a heat map, add a bounding sphere around complex objects, raise the epsilon with distance and measure the time.",
+     "check": "At 1080p the scene runs at 60 fps on the machine you test (write the GPU name). The bounding sphere cuts the average step count in the busy area by at least 30%, shown in the heat map.",
+     "lessons": [
+      "frame-budget",
+      "debug-visualization",
+      "overdraw"
+     ],
+     "sources": [
+      {
+       "title": "Raymarching distance fields",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/raymarchingdf/",
+       "kind": "article",
+       "why": "The reasoning behind the distance bound, which is why step counts rise near surfaces at grazing angles."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add reflections and a second bounce with a fixed loop limit.",
+    "Render text or a logo as a distance field and blend it into the scene.",
+    "Add a camera path with easing and record a loop.",
+    "Port the same scene to a WebGPU compute shader and compare the time."
+   ]
+  },
+  {
+   "slug": "procedural-world",
+   "name": "A procedural world",
+   "tagline": "noise terrain, endless chunks, dungeons and tile-constraint levels from a seed",
+   "level": "intermediate",
+   "time": "a week",
+   "why": "Procedural generation fails in specific ways: the same seed gives different results, chunk borders do not meet and generated levels turn out disconnected. Building each generator, with a test that checks the failure, teaches the discipline that makes it shippable.",
+   "result": "A seeded world with a noise terrain, chunks that stream around the player with no visible seams, a dungeon generator whose levels are always connected and a tile-constraint map generator that never breaks its own rules.",
+   "prereqs": [
+    "game-loop-arcade"
+   ],
+   "steps": [
+    {
+     "title": "Seeded noise you can trust",
+     "do": "Write a hash-based value or gradient noise from an integer seed, then fractal noise from octaves. Do not use the platform's random number generator inside the noise.",
+     "check": "Hash the output array of a 256x256 height map. The hash is identical on two runs and in two browsers or platforms. A different seed gives a different hash. The histogram of heights is not flat (a sanity check on octave count).",
+     "lessons": [
+      "seeded-noise"
+     ],
+     "sources": [
+      {
+       "title": "Making maps with noise functions",
+       "by": "Amit Patel (Red Blob Games)",
+       "year": 2022,
+       "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+       "kind": "article",
+       "why": "Noise, octaves, redistribution and island shaping in interactive form."
+      },
+      {
+       "title": "fBM",
+       "by": "Inigo Quilez",
+       "year": null,
+       "url": "https://iquilezles.org/articles/fbm/",
+       "kind": "article",
+       "why": "The fractal sum and the parameters that matter."
+      }
+     ]
+    },
+    {
+     "title": "Turn noise into a map",
+     "do": "Map height and a second noise for moisture to biomes, set a water level and draw the map. Add an island mask if you want a bounded map.",
+     "check": "Choose 30% water: the generated map has 30% water cells within 2 percentage points on 20 different seeds. Draw a map with the same seed twice and compare pixels: 0 differences.",
+     "lessons": [
+      "height-maps",
+      "seeded-noise"
+     ],
+     "sources": [
+      {
+       "title": "Making maps with noise functions",
+       "by": "Amit Patel (Red Blob Games)",
+       "year": 2022,
+       "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+       "kind": "article",
+       "why": "Biomes from elevation and moisture, with a live playground."
+      },
+      {
+       "title": "Procedural Landmass Generation (E01: Introduction)",
+       "by": "Sebastian Lague",
+       "year": 2016,
+       "url": "https://www.youtube.com/watch?v=wbpMiKiSKm8",
+       "kind": "video",
+       "why": "A video build of noise-based terrain meshes in a game engine."
+      }
+     ]
+    },
+    {
+     "title": "Stream chunks around the player",
+     "do": "Make a chunk a pure function of the seed and its coordinates. Load a radius of chunks around the player, generate over several frames and unload far chunks.",
+     "check": "Walk 10 km in a straight line: the number of loaded chunks never exceeds (2r+1) squared and memory is flat. Heights on both sides of every chunk border are equal (difference 0). Generating chunks in a different order gives identical bytes.",
+     "lessons": [
+      "chunk-streaming",
+      "async-asset-loading",
+      "time-slicing"
+     ],
+     "sources": [
+      {
+       "title": "Minecraft terrain generation in a nutshell",
+       "by": "Henrik Kniberg",
+       "year": 2022,
+       "url": "https://www.youtube.com/watch?v=CSa5O6knuwI",
+       "kind": "video",
+       "why": "How a voxel game builds terrain from several layered noise maps."
+      },
+      {
+       "title": "Meshing in a Minecraft Game",
+       "by": "Mikola Lysenko (0 FPS)",
+       "year": 2012,
+       "url": "https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/",
+       "kind": "article",
+       "why": "Meshing voxel chunks and how many faces each method makes."
+      }
+     ]
+    },
+    {
+     "title": "Mesh the chunks cheaply",
+     "do": "Turn each chunk into a mesh and merge neighbouring faces or add distance rings of lower detail. Cull chunks outside the camera view.",
+     "check": "On a flat test chunk the merged mesh has at least 5 times fewer triangles than one cube per voxel and the rendered image is identical. Chunk edges show no cracks between detail levels.",
+     "lessons": [
+      "level-of-detail",
+      "frustum-culling"
+     ],
+     "sources": [
+      {
+       "title": "Meshing in a Minecraft Game",
+       "by": "Mikola Lysenko (0 FPS)",
+       "year": 2012,
+       "url": "https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/",
+       "kind": "article",
+       "why": "Compares per-voxel, culled and greedy meshing with face counts."
+      }
+     ]
+    },
+    {
+     "title": "Generate a dungeon that is always connected",
+     "do": "Place random non-overlapping rooms, fill the space between them with maze corridors and connect regions with doors. Remove dead ends if you want loops.",
+     "check": "On 1,000 seeds a flood fill from the start reaches 100% of the floor cells every time, and each dungeon generates in under 10 ms.",
+     "lessons": [
+      "dungeon-generation",
+      "pathfinding"
+     ],
+     "sources": [
+      {
+       "title": "Rooms and Mazes: A Procedural Dungeon Generator",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://journal.stuffwithstuff.com/2014/12/21/rooms-and-mazes/",
+       "kind": "article",
+       "why": "A full, readable algorithm with the connectivity step explained."
+      }
+     ]
+    },
+    {
+     "title": "Generate tiles with wave function collapse",
+     "do": "Define tiles and their allowed neighbours by edge labels. Collapse the cell with the lowest entropy, propagate the constraints and restart on contradiction.",
+     "check": "A validator checks all four sides of every cell: 0 mismatching edges in 1,000 generated 32x32 maps. Report the contradiction rate; it is below 20% for your tile set, or you change the tile set.",
+     "lessons": [
+      "wave-function-collapse",
+      "seeded-noise"
+     ],
+     "sources": [
+      {
+       "title": "WaveFunctionCollapse",
+       "by": "Maxim Gumin",
+       "year": 2016,
+       "url": "https://github.com/mxgmn/WaveFunctionCollapse",
+       "kind": "code",
+       "why": "The original implementation and the simple-tiled and overlapping models."
+      },
+      {
+       "title": "Wave Function Collapse Explained",
+       "by": "Boris the Brave",
+       "year": 2020,
+       "url": "https://www.boristhebrave.com/2020/04/13/wave-function-collapse-explained/",
+       "kind": "article",
+       "why": "Explains the algorithm, the common bugs and how constraints propagate."
+      },
+      {
+       "title": "The Wavefunction Collapse Algorithm explained very clearly",
+       "by": "Robert Heaton",
+       "year": 2018,
+       "url": "https://robertheaton.com/2018/12/17/wavefunction-collapse-algorithm/",
+       "kind": "article",
+       "why": "A short walk through collapse and propagation with a small example."
+      }
+     ]
+    },
+    {
+     "title": "Grow plants and place props",
+     "do": "Place trees and rocks with a blue-noise or minimum-distance rule. Grow tree shapes from a small L-system and vary them by seed.",
+     "check": "No two props are closer than the minimum distance you set across 10,000 placements. A tree generated from the same seed and the same rules is identical (vertex hash).",
+     "lessons": [
+      "l-systems",
+      "seeded-noise",
+      "object-pooling"
+     ],
+     "sources": [
+      {
+       "title": "Making maps with noise functions",
+       "by": "Amit Patel (Red Blob Games)",
+       "year": 2022,
+       "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+       "kind": "article",
+       "why": "Has a section on placing trees so they are spaced naturally."
+      },
+      {
+       "title": "Mapgen4 Procedural Map Generator",
+       "by": "Amit Patel (Red Blob Games)",
+       "year": null,
+       "url": "https://www.redblobgames.com/maps/mapgen4/",
+       "kind": "article",
+       "why": "A full interactive map generator to compare your result with."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add rivers by flowing water downhill from the noise map.",
+    "Save only the player's edits and regenerate the rest from the seed.",
+    "Run generation on a worker thread and measure the main-thread frame time.",
+    "Use your generator as the level source for the platformer or the raycaster."
+   ]
+  },
+  {
+   "slug": "2d-physics-engine",
+   "name": "A 2D physics engine",
+   "tagline": "integrators, collision, impulses and joints, written from scratch",
+   "level": "advanced",
+   "time": "a month",
+   "why": "Physics engines are full of choices that only matter once you break them: the integrator drifts, a stack sinks, a pile jitters. Writing one yourself, with a test for each failure, shows what an engine solves for you and which settings to change when your own game misbehaves.",
+   "result": "A 2D engine with circles and boxes, a broad and narrow phase, friction and restitution, a sequential impulse solver with warm starting, joints and a deterministic stepping mode, plus a test suite that proves each property.",
+   "prereqs": [
+    "game-loop-arcade"
+   ],
+   "steps": [
+    {
+     "title": "Integrate motion and compare integrators",
+     "do": "Simulate a pendulum or spring with explicit Euler, semi-implicit Euler, Verlet and RK4 at a fixed step. Plot the total energy over time.",
+     "check": "Undamped pendulum, 60 s at 120 Hz: semi-implicit Euler's energy stays within 5% of the start and does not trend upward. Explicit Euler grows by more than 10 times. RK4 stays within 0.1%.",
+     "lessons": [
+      "integrators",
+      "fixed-timestep"
+     ],
+     "sources": [
+      {
+       "title": "Integration Basics",
+       "by": "Glenn Fiedler",
+       "year": 2004,
+       "url": "https://gafferongames.com/post/integration_basics/",
+       "kind": "article",
+       "why": "Explicit, semi-implicit Euler and RK4 with the energy behaviour of each."
+      },
+      {
+       "title": "Spring Physics",
+       "by": "Glenn Fiedler",
+       "year": 2004,
+       "url": "https://gafferongames.com/post/spring_physics/",
+       "kind": "article",
+       "why": "Springs and damping as a test case for an integrator."
+      }
+     ]
+    },
+    {
+     "title": "Add rigid bodies with rotation",
+     "do": "Give each body mass, inertia, orientation and angular velocity. Build circles and boxes and apply forces at points.",
+     "check": "A body in free flight with spin keeps its linear momentum and angular momentum within 1e-6 of the start over 10,000 steps. A box spun about its center rotates at a constant rate.",
+     "lessons": [
+      "integrators",
+      "quaternions"
+     ],
+     "sources": [
+      {
+       "title": "Physics in 3D",
+       "by": "Glenn Fiedler",
+       "year": 2004,
+       "url": "https://gafferongames.com/post/physics_in_3d/",
+       "kind": "article",
+       "why": "Linear and angular motion, inertia and rotation integration."
+      },
+      {
+       "title": "How to Create a Custom 2D Physics Engine: The Basics and Impulse Resolution",
+       "by": "Randy Gaul",
+       "year": 2013,
+       "url": "https://code.tutsplus.com/how-to-create-a-custom-2d-physics-engine-the-basics-and-impulse-resolution--gamedev-6331t",
+       "kind": "article",
+       "why": "Rigid body structure and impulse math in a 2D engine tutorial."
+      }
+     ]
+    },
+    {
+     "title": "Detect collisions",
+     "do": "Add a broad phase with a uniform grid or sort-and-sweep and a narrow phase for circle-circle, circle-box and box-box (separating axis) that returns normal, depth and contact points.",
+     "check": "On 1,000 random box pairs the SAT result matches a brute-force sampled overlap test. With 2,000 bodies the broad phase returns the same pair set as the O(n squared) loop and runs at least 10 times faster.",
+     "lessons": [
+      "spatial-partitioning",
+      "hitbox-hurtbox",
+      "tunneling"
+     ],
+     "sources": [
+      {
+       "title": "Spatial Partition (Game Programming Patterns)",
+       "by": "Bob Nystrom",
+       "year": 2014,
+       "url": "https://gameprogrammingpatterns.com/spatial-partition.html",
+       "kind": "book",
+       "why": "How a grid or tree reduces pair tests."
+      },
+      {
+       "title": "box2d-lite: a small 2D physics engine",
+       "by": "Erin Catto",
+       "year": 2006,
+       "url": "https://github.com/erincatto/box2d-lite",
+       "kind": "code",
+       "why": "A compact, readable box-box collision with contact generation."
+      },
+      {
+       "title": "ImpulseEngine: a simple 2D impulse-based physics engine for education",
+       "by": "Randy Gaul",
+       "year": null,
+       "url": "https://github.com/RandyGaul/ImpulseEngine",
+       "kind": "code",
+       "why": "A small educational engine with the same pieces, to compare against."
+      }
+     ]
+    },
+    {
+     "title": "Resolve with impulses, friction and restitution",
+     "do": "Compute an impulse along the normal from relative velocity, restitution and masses, then a friction impulse clamped by the Coulomb limit. Correct a little penetration each step.",
+     "check": "Drop a ball from 1 m with restitution 0.5: the first bounce reaches 0.25 m within 5%. A box on a 30 degree ramp slides with friction 0.4 and stays still with friction 0.7.",
+     "lessons": [
+      "constraint-solvers"
+     ],
+     "sources": [
+      {
+       "title": "How to Create a Custom 2D Physics Engine: The Basics and Impulse Resolution",
+       "by": "Randy Gaul",
+       "year": 2013,
+       "url": "https://code.tutsplus.com/how-to-create-a-custom-2d-physics-engine-the-basics-and-impulse-resolution--gamedev-6331t",
+       "kind": "article",
+       "why": "The impulse math and friction in a worked tutorial."
+      },
+      {
+       "title": "Sequential Impulses (GDC 2006)",
+       "by": "Erin Catto",
+       "year": 2006,
+       "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf",
+       "kind": "talk",
+       "why": "The sequential impulse idea in the form Box2D uses."
+      }
+     ]
+    },
+    {
+     "title": "Solve resting contact with iterations and warm starting",
+     "do": "Accumulate and clamp impulses per contact, iterate over all contacts several times and carry the impulses of the last step into the next one (warm starting).",
+     "check": "A stack of 10 boxes stays within 1 cm of its start for 60 s with at most 10 iterations per step and warm starting on. With warm starting off, measure and record the sinking or jitter.",
+     "lessons": [
+      "constraint-solvers"
+     ],
+     "sources": [
+      {
+       "title": "Understanding Constraints (GDC 2014)",
+       "by": "Erin Catto",
+       "year": 2014,
+       "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf",
+       "kind": "talk",
+       "why": "Explains constraints, Jacobians and why iteration with accumulated impulses works."
+      },
+      {
+       "title": "Solver2D",
+       "by": "Erin Catto",
+       "year": 2024,
+       "url": "https://box2d.org/posts/2024/02/solver2d/",
+       "kind": "article",
+       "why": "Compares the solver families on the same test scenes with numbers and videos."
+      }
+     ]
+    },
+    {
+     "title": "Add joints and constraints",
+     "do": "Add distance, revolute and rope joints as constraints in the same solver. Build a chain and a simple ragdoll.",
+     "check": "A pendulum on a revolute joint keeps its length within 0.1% over 60 s. A chain of 10 links under its own weight stretches by under 2% with 10 iterations. Try a position-based version of the same chain and compare the stretch.",
+     "lessons": [
+      "constraint-solvers",
+      "integrators"
+     ],
+     "sources": [
+      {
+       "title": "Understanding Constraints (GDC 2014)",
+       "by": "Erin Catto",
+       "year": 2014,
+       "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf",
+       "kind": "talk",
+       "why": "Shows how joints become constraint rows."
+      },
+      {
+       "title": "Advanced Character Physics",
+       "by": "Thomas Jakobsen",
+       "year": 2001,
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf",
+       "kind": "paper",
+       "why": "A simple position-based method for ropes and ragdolls."
+      },
+      {
+       "title": "Ten Minute Physics",
+       "by": "Matthias Müller",
+       "year": null,
+       "url": "https://matthias-research.github.io/pages/tenMinutePhysics/",
+       "kind": "course",
+       "why": "Short video lessons and runnable demos of position-based constraints."
+      }
+     ]
+    },
+    {
+     "title": "Make it deterministic and shippable",
+     "do": "Step with a fixed time step, sort bodies and contacts in a stable order and add sleeping for resting bodies. Hash the world state each step.",
+     "check": "Run the same scripted input twice for 10,000 steps: the world hash is equal at every step. Sleeping cuts the step time of a resting pile by at least 80%.",
+     "lessons": [
+      "fixed-timestep",
+      "deterministic-lockstep",
+      "fixed-point-math",
+      "profiling-instrumentation"
+     ],
+     "sources": [
+      {
+       "title": "Deterministic Lockstep",
+       "by": "Glenn Fiedler",
+       "year": 2014,
+       "url": "https://gafferongames.com/post/deterministic_lockstep/",
+       "kind": "article",
+       "why": "What determinism requires from a simulation and where it fails."
+      },
+      {
+       "title": "Box2D documentation: Simulation (sleeping and determinism)",
+       "by": "Erin Catto",
+       "year": null,
+       "url": "https://box2d.org/documentation/md_simulation.html",
+       "kind": "article",
+       "why": "States how a shipped engine handles sleeping and determinism across threads and platforms."
+      },
+      {
+       "title": "Box2D documentation: FAQ (determinism)",
+       "by": "Erin Catto",
+       "year": null,
+       "url": "https://box2d.org/documentation/md_faq.html",
+       "kind": "article",
+       "why": "Says exactly when Box2D results are reproducible and when they are not."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add continuous collision for fast bodies and test it against the tunneling case.",
+    "Replace the solver with a position-based one (extended PBD) and compare stack stability.",
+    "Add polygon shapes and a convex hull builder.",
+    "Port the engine to run 10,000 circles on the GPU in the particle build."
+   ]
+  },
+  {
+   "slug": "networked-multiplayer",
+   "name": "Networked multiplayer with prediction and rollback",
+   "tagline": "a game that stays responsive at 150 ms ping, with an optional rollback mode",
+   "level": "advanced",
+   "time": "a month",
+   "why": "Netcode is a stack of tricks that each hide one kind of latency, and each trick breaks if the one below it is wrong. Building the stack in order with a fake bad network lets you see what each layer fixes, so you can diagnose the lag that real players report.",
+   "result": "An authoritative server and browser clients with a lag simulator, snapshot interpolation, client prediction with reconciliation, server-side lag compensation and a deterministic two-player rollback mode, with a soak test.",
+   "prereqs": [
+    "platformer-that-feels-great"
+   ],
+   "steps": [
+    {
+     "title": "Authoritative server and a bad-network simulator",
+     "do": "Run the simulation on a server and send only inputs from clients. Add a proxy that delays, jitters and drops packets by settings you choose.",
+     "check": "At 100 ms round trip the first version shows your own movement about 100 ms late (measure it). Two clients end at the same positions as the server within 0.01 units after 60 s of scripted input.",
+     "lessons": [
+      "rpc-replication",
+      "feedback-latency"
+     ],
+     "sources": [
+      {
+       "title": "Client-Server Game Architecture",
+       "by": "Gabriel Gambetta",
+       "year": null,
+       "url": "https://www.gabrielgambetta.com/client-server-game-architecture.html",
+       "kind": "article",
+       "why": "Why the server is authoritative and the cost it adds in latency."
+      },
+      {
+       "title": "What Every Programmer Needs To Know About Game Networking",
+       "by": "Glenn Fiedler",
+       "year": 2010,
+       "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/",
+       "kind": "article",
+       "why": "Choosing UDP-like and TCP-like behaviour and what real networks do to packets."
+      }
+     ]
+    },
+    {
+     "title": "Send snapshots at a fixed rate",
+     "do": "Tick the server at 60 Hz and send snapshots at 20 Hz. Send quantized positions and deltas against the last acknowledged snapshot.",
+     "check": "Measure bytes per second per client with 8 players: under 4 KB/s. A client that drops 10% of packets still recovers the full state from the next snapshot.",
+     "lessons": [
+      "interest-management",
+      "network-interpolation"
+     ],
+     "sources": [
+      {
+       "title": "Snapshot Interpolation",
+       "by": "Glenn Fiedler",
+       "year": 2014,
+       "url": "https://gafferongames.com/post/snapshot_interpolation/",
+       "kind": "article",
+       "why": "Snapshot format, buffering and the interpolation window."
+      },
+      {
+       "title": "State Synchronization",
+       "by": "Glenn Fiedler",
+       "year": 2015,
+       "url": "https://gafferongames.com/post/state_synchronization/",
+       "kind": "article",
+       "why": "Delta compression and priority for state sync."
+      }
+     ]
+    },
+    {
+     "title": "Interpolate remote players",
+     "do": "Render other players about 100 ms in the past between two snapshots. Buffer enough snapshots to cover jitter and extrapolate only for a short time.",
+     "check": "With 20 Hz snapshots, 5% loss and 30 ms jitter the largest jump of a remote player's drawn position in one frame is at most 1.5 times its speed times the frame time. No teleports appear in a 10 minute log.",
+     "lessons": [
+      "network-interpolation"
+     ],
+     "sources": [
+      {
+       "title": "Entity Interpolation",
+       "by": "Gabriel Gambetta",
+       "year": null,
+       "url": "https://www.gabrielgambetta.com/entity-interpolation.html",
+       "kind": "article",
+       "why": "Entity interpolation with the time offset reasoning."
+      },
+      {
+       "title": "Snapshot Interpolation",
+       "by": "Glenn Fiedler",
+       "year": 2014,
+       "url": "https://gafferongames.com/post/snapshot_interpolation/",
+       "kind": "article",
+       "why": "The same technique with buffering and clock handling."
+      }
+     ]
+    },
+    {
+     "title": "Predict your own movement and reconcile",
+     "do": "Apply your inputs immediately on the client, tag each input with a sequence number, keep the unacknowledged ones and replay them on top of every server state.",
+     "check": "At 150 ms round trip your own character moves on the frame after the key press (under 17 ms). With no loss and the same simulation code the number of corrections over 60 s is 0. When you inject a server push of 1 unit the error is gone in under 200 ms.",
+     "lessons": [
+      "client-prediction",
+      "fixed-timestep",
+      "command-pattern"
+     ],
+     "sources": [
+      {
+       "title": "Client-Side Prediction and Server Reconciliation",
+       "by": "Gabriel Gambetta",
+       "year": null,
+       "url": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
+       "kind": "article",
+       "why": "The prediction and reconciliation loop with a live explanation."
+      },
+      {
+       "title": "Overwatch Gameplay Architecture and Netcode",
+       "by": "Timothy Ford (Blizzard)",
+       "year": 2017,
+       "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+       "kind": "talk",
+       "why": "How a shipped shooter structured its prediction and tick rate."
+      }
+     ]
+    },
+    {
+     "title": "Compensate lag for shooting",
+     "do": "Keep a history of hitboxes on the server. When a shot arrives, rewind targets to the time the shooter saw them, test the hit and return to the present.",
+     "check": "A scripted bot fires 100 shots at a moving target that is on its crosshair on screen at 150 ms ping: at least 95 are hits with rewind and the count is clearly lower without it (record both). A shot behind a wall that closed before it was fired is not a hit.",
+     "lessons": [
+      "lag-compensation",
+      "hitbox-hurtbox"
+     ],
+     "sources": [
+      {
+       "title": "Lag Compensation",
+       "by": "Gabriel Gambetta",
+       "year": null,
+       "url": "https://www.gabrielgambetta.com/lag-compensation.html",
+       "kind": "article",
+       "why": "Server rewind explained with the fairness trade-off."
+      },
+      {
+       "title": "Overwatch Gameplay Architecture and Netcode",
+       "by": "Timothy Ford (Blizzard)",
+       "year": 2017,
+       "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+       "kind": "talk",
+       "why": "Shows how a shipped shooter handles prediction and hit registration under latency."
+      }
+     ]
+    },
+    {
+     "title": "Optional: rollback for two players",
+     "do": "Make the simulation deterministic. Send only inputs between two peers, predict the remote input as 'same as last frame', roll back and resimulate when the real input differs.",
+     "check": "With 100 ms round trip and 3 frames of local input delay the state hashes of both peers are equal at every confirmed frame for 10 minutes. A rollback of 7 frames resimulates in under 4 ms.",
+     "lessons": [
+      "deterministic-lockstep",
+      "fixed-point-math",
+      "frame-budget"
+     ],
+     "sources": [
+      {
+       "title": "GGPO: Rollback Networking SDK for Peer-to-Peer Games",
+       "by": "Tony Cannon",
+       "year": null,
+       "url": "https://www.ggpo.net/",
+       "kind": "article",
+       "why": "The idea and API of the rollback library for fighting games."
+      },
+      {
+       "title": "Netcode [p1]: delay-based and rollback netcode",
+       "by": "Infil",
+       "year": 2019,
+       "url": "https://words.infil.net/w02-netcode.html",
+       "kind": "article",
+       "why": "Explains delay-based against rollback netcode with examples."
+      },
+      {
+       "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+       "by": "Michael Stallone (NetherRealm Studios)",
+       "year": 2018,
+       "url": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+       "kind": "talk",
+       "why": "How a large game fit rollback in a 16 ms frame."
+      }
+     ]
+    },
+    {
+     "title": "Soak and break it",
+     "do": "Run 8 bots for 10 minutes with 200 ms, 10% loss and 50 ms jitter. Add a visual debug overlay of server state, predicted state and corrections.",
+     "check": "No desync, crash or stuck player in the soak run. The overlay shows each correction as a line and you can explain at least one of them.",
+     "lessons": [
+      "debug-visualization",
+      "profiling-instrumentation"
+     ],
+     "sources": [
+      {
+       "title": "Introduction to Networked Physics",
+       "by": "Glenn Fiedler",
+       "year": 2014,
+       "url": "https://gafferongames.com/post/introduction_to_networked_physics/",
+       "kind": "article",
+       "why": "An overview of the three ways to network a physics simulation and why each works or fails."
+      },
+      {
+       "title": "Deterministic Lockstep",
+       "by": "Glenn Fiedler",
+       "year": 2014,
+       "url": "https://gafferongames.com/post/deterministic_lockstep/",
+       "kind": "article",
+       "why": "Where determinism breaks across machines."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add interest management so far players are sent less often.",
+    "Add client-side hit confirmation that the server can override.",
+    "Run the server on a cheap VPS and play with a friend across a continent.",
+    "Add a replay system from the recorded inputs."
+   ]
+  },
+  {
+   "slug": "gpu-particles-webgpu",
+   "name": "A GPU particle system and simulation in WebGPU",
+   "tagline": "a million particles updated by compute shaders, with neighbour search",
+   "level": "advanced",
+   "time": "a week",
+   "why": "Compute shaders move the work and the data to the GPU and change how you think about loops, memory and synchronisation. A particle system is the best first target: it is parallel by nature, easy to check on the CPU and it grows into flocking and fluids.",
+   "result": "A WebGPU page that simulates and draws one million particles with emission, forces and collisions with a distance field, plus a neighbour-grid flocking mode with per-pass GPU timings.",
+   "prereqs": [
+    "sdf-raymarcher",
+    "2d-physics-engine"
+   ],
+   "steps": [
+    {
+     "title": "Get a WebGPU device and a triangle",
+     "do": "Request an adapter and device, configure a canvas and draw a colored triangle with a render pipeline written in WGSL.",
+     "check": "The triangle shows at 60 fps and the console shows no validation errors. Print the adapter limits you will rely on (storage buffer size, workgroup size).",
+     "lessons": [
+      "webgpu",
+      "fragment-shader"
+     ],
+     "sources": [
+      {
+       "title": "WebGPU Fundamentals",
+       "by": "Gregg Tavares and contributors",
+       "year": null,
+       "url": "https://webgpufundamentals.org/webgpu/lessons/webgpu-fundamentals.html",
+       "kind": "course",
+       "why": "Builds the first WebGPU program and explains every object."
+      },
+      {
+       "title": "Your first WebGPU app",
+       "by": "Google Codelabs",
+       "year": null,
+       "url": "https://codelabs.developers.google.com/your-first-webgpu-app",
+       "kind": "course",
+       "why": "A guided build of a GPU-driven grid simulation."
+      },
+      {
+       "title": "Tour of WGSL",
+       "by": "Google",
+       "year": null,
+       "url": "https://google.github.io/tour-of-wgsl/",
+       "kind": "article",
+       "why": "A short tour of the shading language."
+      }
+     ]
+    },
+    {
+     "title": "Draw many particles from a storage buffer",
+     "do": "Store positions in a storage buffer and draw 10,000 instanced quads that read their position by instance index.",
+     "check": "10,000 quads draw in a single draw call (check the call count) at 60 fps. Changing one position in the buffer moves exactly one quad.",
+     "lessons": [
+      "webgpu",
+      "draw-calls"
+     ],
+     "sources": [
+      {
+       "title": "WebGPU Storage Buffers",
+       "by": "Gregg Tavares and contributors",
+       "year": null,
+       "url": "https://webgpufundamentals.org/webgpu/lessons/webgpu-storage-buffers.html",
+       "kind": "course",
+       "why": "Storage buffers and how a shader reads per-instance data."
+      }
+     ]
+    },
+    {
+     "title": "Move them with a compute shader",
+     "do": "Write a compute pass that integrates position and velocity with gravity and double-buffer or update in place. Raise the count to one million.",
+     "check": "Read back 100 particles after 100 steps and compare with a CPU reference: the difference is under 1e-4. One million particles run at 60 fps on a discrete GPU (write your GPU name).",
+     "lessons": [
+      "compute-shaders",
+      "integrators"
+     ],
+     "sources": [
+      {
+       "title": "WebGPU Compute Shader Basics",
+       "by": "Gregg Tavares and contributors",
+       "year": null,
+       "url": "https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders.html",
+       "kind": "course",
+       "why": "Workgroups, dispatch sizes and reading results back."
+      },
+      {
+       "title": "WebGPU Samples: particles",
+       "by": "WebGPU Samples contributors",
+       "year": null,
+       "url": "https://webgpu.github.io/webgpu-samples/?sample=particles",
+       "kind": "code",
+       "why": "A sample that simulates and draws many particles on the GPU."
+      }
+     ]
+    },
+    {
+     "title": "Emit, kill and recycle",
+     "do": "Give each particle a lifetime. Respawn dead particles at an emitter with a per-particle random seed, or keep a free list using an atomic counter.",
+     "check": "The live count stays within 1% of your target emission rate over 60 s. The particle ages in a readback sample show a uniform spread between 0 and the lifetime.",
+     "lessons": [
+      "particle-system",
+      "object-pooling",
+      "compute-shaders"
+     ],
+     "sources": [
+      {
+       "title": "WebGPU Compute Shaders: Image Histogram",
+       "by": "Gregg Tavares and contributors",
+       "year": null,
+       "url": "https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders-histogram.html",
+       "kind": "course",
+       "why": "Atomics and shared memory in a compute pass, the same tools a free list needs."
+      },
+      {
+       "title": "WebGPU Shading Language",
+       "by": "W3C GPU for the Web Working Group",
+       "year": null,
+       "url": "https://www.w3.org/TR/WGSL/",
+       "kind": "paper",
+       "why": "The reference for atomic types and memory scopes."
+      }
+     ]
+    },
+    {
+     "title": "Collide with a distance field",
+     "do": "Sample an analytic distance function of the scene (the same one from your raymarcher), push particles out of it and reflect their velocity.",
+     "check": "In a readback of 10,000 particles after 10 s, none is inside the shape (the smallest distance is at least 0). The visual shows particles sliding over the shape instead of passing through.",
+     "lessons": [
+      "signed-distance-fields",
+      "tunneling"
+     ],
+     "sources": [
+      {
+       "title": "Distance functions",
+       "by": "Inigo Quilez",
+       "year": 2013,
+       "url": "https://iquilezles.org/articles/distfunctions/",
+       "kind": "article",
+       "why": "Distance functions to reuse as the collision shape."
+      }
+     ]
+    },
+    {
+     "title": "Find neighbours with a grid",
+     "do": "Bin particles into a uniform grid with counting and a prefix sum, then let each particle read only nearby cells. Use it for boids first, then try fluid pressure.",
+     "check": "20,000 boids run at 60 fps. The grid search finds the same neighbour counts as an O(n squared) check on a 2,000 particle test and is at least 10 times faster at 20,000.",
+     "lessons": [
+      "spatial-partitioning",
+      "steering-behaviors",
+      "compute-shaders"
+     ],
+     "sources": [
+      {
+       "title": "WebGPU Samples: computeBoids",
+       "by": "WebGPU Samples contributors",
+       "year": null,
+       "url": "https://webgpu.github.io/webgpu-samples/?sample=computeBoids",
+       "kind": "code",
+       "why": "A compute flocking sample to read and compare."
+      },
+      {
+       "title": "Fast N-Body Simulation with CUDA (GPU Gems 3, chapter 31)",
+       "by": "Lars Nyland, Mark Harris, Jan Prins",
+       "year": 2007,
+       "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-31-fast-n-body-simulation-cuda",
+       "kind": "article",
+       "why": "How to tile an all-pairs force computation through shared memory."
+      },
+      {
+       "title": "Coding Adventure: Simulating Fluids",
+       "by": "Sebastian Lague",
+       "year": 2023,
+       "url": "https://www.youtube.com/watch?v=rSKMYc1CQHE",
+       "kind": "video",
+       "why": "Grid-based neighbour search in a particle fluid with a clear walk through."
+      }
+     ]
+    },
+    {
+     "title": "Measure and polish",
+     "do": "Time each pass with timestamp queries if the device supports them. Add additive blending and a tone mapped bloom. Check the draw order and overdraw.",
+     "check": "A table lists GPU milliseconds for each pass and the sum is within a frame budget of 16.6 ms at 1080p. Turning off blending cuts the draw pass time, and you can read that in your table.",
+     "lessons": [
+      "frame-budget",
+      "overdraw",
+      "hdr-bloom",
+      "tone-mapping",
+      "gpu-driven-rendering"
+     ],
+     "sources": [
+      {
+       "title": "WebGPU Samples: particles",
+       "by": "WebGPU Samples contributors",
+       "year": null,
+       "url": "https://webgpu.github.io/webgpu-samples/?sample=particles",
+       "kind": "code",
+       "why": "A reference for how a sample organises its passes."
+      },
+      {
+       "title": "WebGPU Timing Performance",
+       "by": "Gregg Tavares and contributors",
+       "year": null,
+       "url": "https://webgpufundamentals.org/webgpu/lessons/webgpu-timing.html",
+       "kind": "course",
+       "why": "How to request and read timestamp queries, which is an optional device feature."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Draw indirectly so the GPU decides how many particles to render.",
+    "Add a smoothed-particle fluid with pressure and viscosity.",
+    "Make the particles react to a depth buffer from your renderer.",
+    "Run the same simulation on a phone and compare the budget."
+   ]
+  },
+  {
+   "slug": "3d-where-it-shouldnt-run",
+   "name": "Capstone: 3D where it shouldn't run",
+   "tagline": "render a scene offline, squeeze it into a tile budget and play it back on tiny hardware",
+   "level": "advanced",
+   "time": "a month",
+   "why": "BX3D shows that a hard limit can become a design tool: pre-render the views, share one small library of tiles between them and let a tiny runtime pick tiles by camera angle. Building a copy of the pipeline ties together palettes, dithering, tile reuse, rendering and a budget, and shows that 3D is a set of tricks that you choose, not one technique.",
+   "result": "A pipeline that renders N views of a 3D scene with Three.js, quantizes and dithers them to a small palette, cuts them into 8x8 tiles and deduplicates them into a fixed tile budget. A web canvas runtime then picks tiles by camera angle and composites a scaled sprite with occlusion, and optionally the same data runs as a ROM on an emulated NES.",
+   "prereqs": [
+    "software-rasterizer",
+    "wolfenstein-raycaster"
+   ],
+   "steps": [
+    {
+     "title": "Write the budget before the code",
+     "do": "Read the BX3D page and the NES memory pages and write a script or sheet that prints your budget: screen size in tiles, bytes per tile, tiles in the library, views, palette limits and sprite limits. Pick your own numbers for views and library size.",
+     "check": "Your script prints the checkable facts from the sources: 32 x 30 = 960 background tiles on screen, 16 bytes per tile, 4 background palettes with 3 colors each plus one shared backdrop color, 8 sprites per scanline. A 1,024-tile library is 16,384 bytes and 32 uncompressed 960-entry tile maps are 30,720 bytes. Decide N views and a library size and write them down.",
+     "lessons": [
+      "tiles-and-sprites",
+      "hardware-generations",
+      "creative-constraints"
+     ],
+     "sources": [
+      {
+       "title": "BX3D Engine for NES",
+       "by": "Benj Edwards",
+       "year": 2026,
+       "url": "https://www.bxfoundry.com/bx3d/",
+       "kind": "article",
+       "why": "The target to copy: 32 views, one shared tile library, per-tile palettes on the MMC5 mapper and a sprite in 16 sizes."
+      },
+      {
+       "title": "PPU pattern tables",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/PPU_pattern_tables",
+       "kind": "article",
+       "why": "Tile format: 16 bytes per tile in two bit planes, and the two 256-tile pattern tables."
+      },
+      {
+       "title": "PPU palettes",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/PPU_palettes",
+       "kind": "article",
+       "why": "Palette layout: four background and four sprite palettes, 64 system colors."
+      },
+      {
+       "title": "PPU attribute tables",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/PPU_attribute_tables",
+       "kind": "article",
+       "why": "How a plain NES assigns palettes by 16x16 pixel areas and how the MMC5 can go finer."
+      },
+      {
+       "title": "CHR ROM vs. CHR RAM",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/CHR_ROM_vs._CHR_RAM",
+       "kind": "article",
+       "why": "CHR ROM against CHR RAM and the 8 KiB visible at once."
+      },
+      {
+       "title": "MMC5",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/MMC5",
+       "kind": "article",
+       "why": "The extended attribute mode that gives each tile its own palette and bank."
+      }
+     ]
+    },
+    {
+     "title": "Render N views offline with Three.js",
+     "do": "Build a small scene (an island, a room or a character on a hill). Put a camera on a circle around a target at N equal angles with fixed lighting and render each view to a 256x240 PNG from a browser page. Keep a depth image of each view for later.",
+     "check": "You have exactly N PNGs of 256x240. View 0 and a render at 360 degrees are identical (difference 0). The difference between neighbouring views is smaller than between opposite views.",
+     "lessons": [
+      "prerendered-views",
+      "asset-pipeline",
+      "normals"
+     ],
+     "sources": [
+      {
+       "title": "three.js documentation",
+       "by": "three.js authors",
+       "year": null,
+       "url": "https://threejs.org/docs/",
+       "kind": "article",
+       "why": "The renderer, camera and render target classes you need to produce the frames and the depth."
+      },
+      {
+       "title": "BX3D Engine for NES",
+       "by": "Benj Edwards",
+       "year": 2026,
+       "url": "https://www.bxfoundry.com/bx3d/",
+       "kind": "article",
+       "why": "Shows the target look: shaded hills seen from a fixed set of angles."
+      },
+      {
+       "title": "Breathing Earth: an action RPG prototype for the NES",
+       "by": "Benj Edwards (BX Foundry)",
+       "year": 2026,
+       "url": "https://www.bxfoundry.com/breathing-earth-nes/",
+       "kind": "article",
+       "why": "An earlier project of the same author that uses the same pre-rendered tile idea."
+      },
+      {
+       "title": "Light Field Rendering",
+       "by": "Marc Levoy and Pat Hanrahan",
+       "year": 1996,
+       "url": "https://graphics.stanford.edu/papers/light/",
+       "kind": "paper",
+       "why": "The research idea that a scene can be stored as a set of pre-rendered views and looked up at run time."
+      }
+     ]
+    },
+    {
+     "title": "Quantize to a legal palette",
+     "do": "Choose a small set of NES-style palettes with a clustering method such as median cut or k-means. Assign each 8x8 tile one palette of 3 colors plus the backdrop and map every pixel to the nearest allowed color.",
+     "check": "A validator reports 0 violations: every 8x8 tile has at most 4 colors, all from one of your 4 palettes, and every color is on the system color list. Print the mean color error before and after.",
+     "lessons": [
+      "palette-tricks",
+      "gamma-linear"
+     ],
+     "sources": [
+      {
+       "title": "Color quantization",
+       "by": "Wikipedia contributors",
+       "year": null,
+       "url": "https://en.wikipedia.org/wiki/Color_quantization",
+       "kind": "article",
+       "why": "Describes median cut, octrees and k-means and why quantization is paired with dithering."
+      },
+      {
+       "title": "PPU palettes",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/PPU_palettes",
+       "kind": "article",
+       "why": "The palette structure to respect and the system colors to choose from."
+      },
+      {
+       "title": "PPU attribute tables",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/PPU_attribute_tables",
+       "kind": "article",
+       "why": "Why plain hardware shares a palette over 16x16 pixels, which matters if you do not use the MMC5."
+      }
+     ]
+    },
+    {
+     "title": "Dither with an ordered pattern",
+     "do": "Add a Bayer threshold matrix to each pixel before choosing the nearest palette color. Anchor the pattern to screen position so it does not move between views.",
+     "check": "A horizontal gray ramp shows at least 8 distinct apparent levels between two palette colors with a 4x4 matrix. In regions where two neighbouring views have the same source pixels, the dithered output is identical (0 differing pixels).",
+     "lessons": [
+      "ordered-dithering",
+      "palette-tricks"
+     ],
+     "sources": [
+      {
+       "title": "Ditherpunk: the article I wish I had about monochrome image dithering",
+       "by": "Surma",
+       "year": 2021,
+       "url": "https://surma.dev/things/ditherpunk/",
+       "kind": "article",
+       "why": "Walks through threshold and Bayer dithering with working code and pictures."
+      },
+      {
+       "title": "Ordered dithering",
+       "by": "Wikipedia contributors",
+       "year": null,
+       "url": "https://en.wikipedia.org/wiki/Ordered_dithering",
+       "kind": "article",
+       "why": "States the matrix construction and why ordered dithering is stable across frames."
+      }
+     ]
+    },
+    {
+     "title": "Cut into tiles and deduplicate within the budget",
+     "do": "Cut every view into 8x8 tiles, merge identical ones and then merge similar ones with the smallest error first until the shared library fits your budget. Store each view as a map of tile indices. Do not count flipped matches as reuse, because background tiles on a standard NES cannot be flipped.",
+     "check": "Make a table of library size (256, 512, 1,024 tiles) against mean pixel error and the total bytes of library plus maps. Pick the budget at the knee of the curve. Rebuild every view from library and maps alone: no missing tile index and the error equals your table.",
+     "lessons": [
+      "tile-reuse",
+      "texture-atlas"
+     ],
+     "sources": [
+      {
+       "title": "BX3D Engine for NES",
+       "by": "Benj Edwards",
+       "year": 2026,
+       "url": "https://www.bxfoundry.com/bx3d/",
+       "kind": "article",
+       "why": "All views share one library of 8x8 tiles, and light and dark pixel patterns give the gradients."
+      },
+      {
+       "title": "nes3d: displays 3D shapes on the NES",
+       "by": "Samuel Carlsson (vidstige)",
+       "year": 2018,
+       "url": "https://github.com/vidstige/nes3d",
+       "kind": "code",
+       "why": "An earlier project that merges similar tiles and reduces colors to code 3D shapes on the NES."
+      },
+      {
+       "title": "CHR ROM vs. CHR RAM",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/CHR_ROM_vs._CHR_RAM",
+       "kind": "article",
+       "why": "What the CHR memory limits mean for the library you can show at once."
+      },
+      {
+       "title": "MMC5",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/MMC5",
+       "kind": "article",
+       "why": "How bank selection per tile lets a mapper show more than 256 distinct tiles on screen."
+      }
+     ]
+    },
+    {
+     "title": "Write the web canvas runtime",
+     "do": "Load only the library and the maps, not the PNGs. Turn the camera angle into a view index, turn the player position into a window in that view's map and draw the tiles to a small canvas scaled up by an integer factor.",
+     "check": "The runtime output is pixel-identical (difference 0) to your offline rebuild for all N views. Turning the camera through 360 degrees visits every view with no gap. It runs at 60 fps and prints the payload size in bytes.",
+     "lessons": [
+      "fixed-timestep",
+      "tile-reuse",
+      "pixel-scaling",
+      "chunk-streaming"
+     ],
+     "sources": [
+      {
+       "title": "BX3D Engine for NES",
+       "by": "Benj Edwards",
+       "year": 2026,
+       "url": "https://www.bxfoundry.com/bx3d/",
+       "kind": "article",
+       "why": "Explains what the console tracks per frame: position, ground height and camera direction, and how they select tiles."
+      },
+      {
+       "title": "nes3d: displays 3D shapes on the NES",
+       "by": "Samuel Carlsson (vidstige)",
+       "year": 2018,
+       "url": "https://github.com/vidstige/nes3d",
+       "kind": "code",
+       "why": "A working reference for decoding tile data into a displayed 3D shape."
+      }
+     ]
+    },
+    {
+     "title": "Add a scaled sprite with occlusion",
+     "do": "Pre-render a character in 16 sizes. Pick the size from the distance to the camera. Use the depth image you saved to hide the parts of the sprite that sit behind the scenery.",
+     "check": "At three positions in each of 8 views, the hidden part of the sprite matches a per-pixel depth test against the original render: fewer than 1% of the sprite's pixels differ. Walking behind a hill hides the sprite gradually from the bottom up.",
+     "lessons": [
+      "billboarding",
+      "tiles-and-sprites",
+      "debug-visualization"
+     ],
+     "sources": [
+      {
+       "title": "BX3D Engine for NES",
+       "by": "Benj Edwards",
+       "year": 2026,
+       "url": "https://www.bxfoundry.com/bx3d/",
+       "kind": "article",
+       "why": "The character is a sprite in 16 sizes and the part behind a hill is hidden."
+      },
+      {
+       "title": "PPU OAM",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/PPU_OAM",
+       "kind": "article",
+       "why": "The sprite limits (64 sprites, 8x8 or 8x16, 8 per scanline) your compositing has to live within."
+      }
+     ]
+    },
+    {
+     "title": "Optional: run it as a ROM",
+     "do": "Write the runtime in C with the cc65 tools. Start with one view and a fixed palette in an emulator, then switch views by the controller and add the camera angle. Use a mapper with per-tile palettes only after the plain version runs.",
+     "check": "The ROM boots in Mesen and shows view 0 matching your web screenshot (pixel difference limited to the palette mapping). Over 600 frames in the emulator the frame counter increments exactly once per frame while cycling through all N views.",
+     "lessons": [
+      "racing-the-beam",
+      "tiles-and-sprites",
+      "fixed-point-math"
+     ],
+     "sources": [
+      {
+       "title": "Programming guide",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/Programming_guide",
+       "kind": "course",
+       "why": "The index to the pages for setup, the PPU, scrolling, mappers and tools."
+      },
+      {
+       "title": "How to Program an NES game in C",
+       "by": "Doug Fraker",
+       "year": null,
+       "url": "https://nesdoug.com/",
+       "kind": "course",
+       "why": "A step-by-step course for writing NES games in C with the cc65 tools."
+      },
+      {
+       "title": "cc65 documentation",
+       "by": "cc65 contributors",
+       "year": null,
+       "url": "https://cc65.github.io/doc/",
+       "kind": "article",
+       "why": "How the compiler, assembler and linker work and which memory configurations exist."
+      },
+      {
+       "title": "NMI",
+       "by": "NESdev Wiki",
+       "year": null,
+       "url": "https://www.nesdev.org/wiki/NMI",
+       "kind": "article",
+       "why": "What the vertical blank interrupt does and the time budget inside it."
+      },
+      {
+       "title": "Mesen documentation",
+       "by": "Sour (Mesen)",
+       "year": null,
+       "url": "https://www.mesen.ca/docs/",
+       "kind": "article",
+       "why": "Documentation of the emulator and its debugging tools."
+      }
+     ]
+    }
+   ],
+   "stretch": [
+    "Add vertical camera angles so the scene can be viewed from above and from below.",
+    "Build a shared gradient library that can render any object, as the BX3D page describes for its later demos.",
+    "Add animated water or clouds by swapping a few tile indices per frame.",
+    "Compare your tile count and error with the approach in the nes3d project on the same scene.",
+    "Make the pipeline an agent skill that takes any Three.js scene and outputs a ROM."
+   ]
+  }
+ ]
+}

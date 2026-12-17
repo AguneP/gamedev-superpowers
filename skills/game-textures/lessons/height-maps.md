@@ -1,10 +1,16 @@
 # Height maps
 
+Also called: heightmap, terrain heightmap, displacement mapping, parallax occlusion mapping, POM, parallax mapping, tessellation, Landscape, Terrain3D, relief mapping, height field, BumpOffset.
+
 A height map is a grayscale image where each pixel stores how high the surface is. Games use it two ways. For terrain, a grid mesh is pushed up by the height at every vertex, which gives hills and valleys from a single texture, cheap collision and easy LOD by sampling the grid more coarsely far away. For surface detail, the height is used per pixel: parallax mapping shifts the texture lookup along the view direction, and parallax occlusion mapping (POM) ray-marches through the height so bricks and cobbles hide each other at grazing angles. Precision matters: an 8-bit map has only 256 steps, which shows up as terraces on large terrain, so terrain uses 16-bit maps.
 
 ## When to use it
 
 Terrain and large outdoor ground; displacement on rocks, walls and floors seen up close or at grazing angles; any time an artist wants to paint shape instead of modeling it. Skip POM on surfaces seen head-on or from far away, where a normal map looks the same for a fraction of the cost.
+
+## When not to use it
+
+Don't use parallax or POM on surfaces seen head-on or from far away, or when shader cost is tight (mobile, VR): a normal map looks the same and costs far less. Don't use a height-field terrain for caves, overhangs or tunnels; model those as separate meshes or use voxels. Never use an 8-bit height map for terrain. For a small, hand-built level an authored mesh may be simpler than a height field, and tessellation or displacement should wait until you know the engine version's support is stable on your target platforms.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resoluti
 ## Mistakes to avoid
 
 Using an 8-bit height map for terrain, which gives visible stair steps. Taking normals from the triangle mesh instead of the height field, so lighting shows the grid. Cracks between LOD levels. A fixed POM sample count, which either costs too much head-on or swims at grazing angles. Forgetting that POM does not change the silhouette or the collision.
+
+## Check that it worked
+
+Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders.
 
 ## Variants
 

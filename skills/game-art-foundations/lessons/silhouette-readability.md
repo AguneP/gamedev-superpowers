@@ -1,10 +1,16 @@
 # Silhouette readability
 
+Also called: silhouette test, character silhouette, readable shapes, shape language, readability at small size, thumbnail test, black fill test, pose clarity, visual readability, negative space pose.
+
 Fill a character with one dark color. The outline and the holes between limbs now carry the whole pose. A bent arm against a jacket disappears. Move the elbow out and the wedge of sky tells you where the arm goes.
 
 ## When to use it
 
 Block in a character or a new animation before spending time on costume details.
+
+## When not to use it
+
+Don't spend a silhouette pass on characters that are always seen small, from one angle, or that are told apart by colour (top-down crowds, background NPCs). Don't force it on a style that relies on interior detail or colour on purpose, such as 16 px pixel art or flat-colour icons. Treat the check as a gate for heroes, enemies and pickups the player must identify fast, not a reason to redraw every asset. If a shape fails at gameplay size, fix the pose or outline rather than adding rim lights or outlines to rescue it.
 
 ## Reference design
 
@@ -24,6 +30,10 @@ Compare the same key pose as a solid shape at gameplay size and at thumbnail siz
 ## Mistakes to avoid
 
 Checking only the front view. A clear gap can close from an overhead camera.
+
+## Check that it worked
+
+Fill the sprite or model with one flat colour and render it at gameplay size, then at 64 px and 32 px tall, from every camera angle the game uses (side, three-quarter, overhead). Measure the narrowest gap between hand and torso at the smallest size: it should be at least 2 px, and you should repeat the measurement from overhead. Put all enemy types in one image and compute the overlap (intersection over union) between each pair of masks; below about 0.7 means they can be told apart. Ask someone to name each shape from the 32 px image.
 
 ## In VR
 

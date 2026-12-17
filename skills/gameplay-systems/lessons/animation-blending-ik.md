@@ -1,10 +1,16 @@
 # Animation blending and IK
 
+Also called: blend tree, blend space, inverse kinematics, foot IK, foot placement, two bone IK, FABRIK, Animation Rigging, Control Rig, AnimationTree, foot sliding.
+
 Animation blending mixes two or more clips by weight, such as walk and run by the character's speed, so speed changes do not pop from one pose to another. A blend tree or blend space picks the weights from parameters every frame, and crossfades smooth the change between unrelated clips. Clips are authored on flat ground, so on stairs and slopes the feet float or sink. Inverse kinematics fixes that: it starts from where the foot must be, found by a raycast down to the ground, and solves the hip, knee and ankle angles to reach it, while the pelvis lowers to let the lower foot touch.
 
 ## When to use it
 
 Blending for every locomotion set and for transitions between actions. Foot IK for any character that walks on uneven ground; hand IK for holding weapons with two hands and touching handles or walls.
+
+## When not to use it
+
+Do not add foot IK for flat ground, a side-view or top-down camera where feet are small or hidden, or characters far from the camera. Each foot costs a raycast and a solve every frame, so limit it by distance or significance for crowds rather than running it for 100 NPCs. Do not blend clips whose footfalls do not line up by lengthening the blend; fix the clips or sync them by normalized time. The signal that you need IK is feet floating or sinking on stairs and slopes.
 
 ## Reference design
 
@@ -14,7 +20,7 @@ Drive locomotion with a 1D or 2D blend space on speed (and direction), with clip
 
 - **Unity:** Animator blend trees; Animator IK pass (OnAnimatorIK, SetIKPosition) or the Animation Rigging package (Two Bone IK constraint).
 - **Unreal:** Blend Spaces and the AnimGraph; Control Rig or Leg IK / Two Bone IK nodes; IK Rig for retargeting.
-- **Godot:** AnimationTree with BlendSpace1D/2D; SkeletonIK3D or the newer IK modifiers (TwoBoneIK3D).
+- **Godot:** AnimationTree with BlendSpace1D/2D; IKModifier3D nodes since 4.6 (TwoBoneIK3D for legs and arms, plus ChainIK3D, FABRIK3D and others); SkeletonIK3D is deprecated.
 
 ## Symptoms
 
@@ -26,6 +32,10 @@ Drive locomotion with a 1D or 2D blend space on speed (and direction), with clip
 ## Mistakes to avoid
 
 Blending clips with different stride timing (feet cross and slide). Raycasting from the animated foot, which is already under the ground. Forgetting to lower the pelvis, so one leg over-stretches. Running foot IK at full weight while jumping. No damping, so the feet jitter on noisy collision.
+
+## Check that it worked
+
+Walk a test course with stairs, a 30 degree slope and flat ground. Log the gap between each planted foot and the ground and assert it is under about 2 cm, the planted foot's world speed is under about 5 cm/s, and the pelvis height changes smoothly (no frame-to-frame jump above a small threshold). Sweep speed from walk to run and assert footfall phases of the blended clips differ by under about 0.05 of a cycle. Assert IK weight is zero while airborne. Measure IK cost per character at 50 characters.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Interest management
 
+Also called: relevancy, area of interest, AOI, network culling, NetCullDistanceSquared, Replication Graph, Iris, NetworkShow, NetworkHide, visibility filter, bandwidth reduction, network LOD.
+
 Compute a separate set of relevant entities for each connection. The ring tracks one observer. Bright columns are inside its area of interest. Increase the radius and compare payload per second with broadcasting every entity.
 
 ## When to use it
 
 Use when world size grows faster than what one player can interact with. Keep party status and global objectives on separate channels.
+
+## When not to use it
+
+Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.
 
 ## Reference design
 
@@ -13,7 +19,7 @@ This is the complete version. Build the parts this game needs at its current sca
 Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.
 
 - **Unity:** In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.
-- **Unreal:** Start with actor relevancy and NetCullDistanceSquared. Profile Replication Graph for large actor counts.
+- **Unreal:** Start with actor relevancy and NetCullDistanceSquared. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).
 - **Godot:** Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells.
 
 ## Symptoms
@@ -25,6 +31,10 @@ Query nearby cells, filter by distance and gameplay rules, then send a baseline 
 ## Mistakes to avoid
 
 A single threshold can repeatedly spawn and remove entities. Use a wider exit radius. The demo isolates one threshold and assumes 40 payload bytes per entity per tick, excluding headers and initial baselines.
+
+## Check that it worked
+
+Log outbound bytes per client per second with N entities spread over the world (try 1,000), once with broadcasting and once filtered. In the crowded area assert each client stays under your budget, and the sent entity count equals the number inside the radius plus your gameplay rules. Walk an observer back and forth over the edge for 30 s and assert no more than about two spawn or despawn events per crossing (wider exit radius works). Assert a newly revealed entity arrives with its full baseline on the same tick. Repeat with 150 ms latency and 2% loss.
 
 ## In VR
 

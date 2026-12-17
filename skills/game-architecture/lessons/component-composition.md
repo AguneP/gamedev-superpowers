@@ -1,10 +1,16 @@
 # Component composition over inheritance
 
+Also called: composition over inheritance, favor composition, component-based design, component pattern, deep class hierarchy, has-a vs is-a, UActorComponent, MonoBehaviour components, prefab variants, RequireComponent, inheritance vs composition.
+
 The old way to model game objects was a deep class tree: GameObject, then Actor, then Character, then Enemy, then FlyingEnemy. It breaks as soon as you want something that sits in two branches, like a flying enemy that is also a pickup, or a door that can be damaged. Composition flips this: an object is a container, and behavior comes from the components you attach (Renderer, Collider, Health, AIController). Each component does one job and talks to others through small interfaces or messages. Designers can make new kinds of objects by combining parts, often without code. Unity's GameObject and MonoBehaviour, Unreal's Actor and ActorComponent, and Godot's node tree are all versions of this. It is not the same as ECS: here components usually still have methods and live inside their object; ECS goes further and splits data from behavior.
 
 ## When to use it
 
 Default for gameplay objects in Unity, Unreal and Godot. Use inheritance only for true 'is-a' relationships that will never need mixing, and keep it shallow. Move to ECS for very large counts of similar entities.
+
+## When not to use it
+
+Don't split a class into components when it has one owner and one behaviour, or for a few unique objects such as a boss or a menu: one readable script is better. If the real problem is a deep inheritance tree, flatten it to two levels; don't replace it with thirty tiny components. If you have many thousands of similar objects, per-object overhead is the issue and ECS or data-oriented code is the answer, not more composition. Engines like Unity, Unreal and Godot already are component systems, so don't build another on top.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Model game objects as a container plus attached components. Each component has a
 ## Mistakes to avoid
 
 God components that do everything (PlayerController with 3,000 lines). Components calling GetComponent or tree searches every frame instead of caching. Hidden ordering dependencies between components on the same object. Rebuilding a class hierarchy out of component base classes. Tight coupling where a component reaches into another's private fields. Too many tiny components that cost more in overhead and wiring than they save.
+
+## Check that it worked
+
+Build one object that never existed in the old class tree (a damageable door, a flying pickup) using only prefabs or scenes and zero new classes; if it needs code, the split is not finished. Search the code for GetComponent, GetNode or FindComponent calls inside Update: the count should be 0 after caching at init. Check inheritance depth with grep or a small script: no more than 2 levels below the engine base class. Remove each component in turn in a test scene and confirm the others still run without null errors, or that a hard dependency is declared (for example RequireComponent).
 
 ## In VR
 

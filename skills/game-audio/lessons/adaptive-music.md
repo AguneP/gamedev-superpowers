@@ -1,10 +1,16 @@
 # Adaptive music
 
+Also called: dynamic music, interactive music, vertical layering, horizontal resequencing, music stems, music transitions, FMOD, Wwise, Quartz, MetaSounds, AudioStreamInteractive, beat sync.
+
 Linear music cannot know when a fight starts or ends. Adaptive music changes with the game state using two main tools. Vertical layering (vertical remixing) plays several synced stems and fades layers in and out, for example adding drums and brass as combat intensity rises. Horizontal resequencing switches between sections, but only at musical boundaries (the next bar or beat) and with transition segments or stingers so the change sounds composed. The game sends one or two parameters (intensity, danger, location) and the music system decides when and how to move, with hysteresis so it does not flip between calm and combat every few seconds.
 
 ## When to use it
 
 Games where pacing changes a lot: combat versus exploration, stealth detection, boss phases, open worlds with regions. Linear cutscenes and short arcade loops often do better with plain tracks.
+
+## When not to use it
+
+Don't build an adaptive system for a short game, a single mood, cutscenes or arcade loops: a few tracks with crossfades at scene changes are enough. Without a composer to author stems and transitions, layers made from generic loops sound worse than linear music. For a small project, start with two states (explore, combat) and one stinger instead of a full stem matrix. Don't drive music from a raw gameplay value without smoothing.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Drive music from a small set of smoothed game parameters (intensity 0 to 1, stat
 ## Mistakes to avoid
 
 Crossfading sections at arbitrary times, which breaks the beat. Driving music directly from a raw value that flickers, so combat music starts and stops every second. Stems that drift out of sync because they are started separately. Changing music for every small event until it feels random. No silence: constant music stops meaning anything.
+
+## Check that it worked
+
+Log every music change with a timestamp, bar and beat position, and the reason. Assert section changes land on a bar boundary (time modulo bar length within about 20 ms). Flip the intensity input ten times a second for 60 seconds and check the music changes state no more than once per hold time (for example 8 s). Start all stems from one scheduled call and measure drift after 5 minutes; they should stay within a few milliseconds. Record the output and look for clicks or gaps at each transition.
 
 ## In VR
 

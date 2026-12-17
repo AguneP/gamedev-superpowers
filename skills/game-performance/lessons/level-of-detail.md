@@ -1,10 +1,16 @@
 # Level of detail
 
+Also called: LOD, HLOD, LODGroup, Mesh LOD, LOD crossfade, discrete LOD, continuous LOD, distance LOD, mesh simplification, decimation, LOD popping, visibility ranges.
+
 A rock with 1,280 triangles looks great at your feet. A hundred meters away it covers ten pixels, and the GPU still works through every triangle. Keep two or three simpler versions and swap them as the rock gets smaller on screen. In the demo the rocks go from 1,280 to 80 to 20 triangles, and with the wireframe turned off the change is hard to spot.
 
 ## When to use it
 
 Use it for trees, rocks, buildings, characters and anything that appears both near and far. Reduce more than triangles: use fewer bones, cheaper materials and slower animation updates. A small room or a fixed camera rarely needs it. Unreal's Nanite does this automatically for supported meshes.
+
+## When not to use it
+
+Do not add LODs to a fixed camera, a small room, or objects that never appear small. Skip them for meshes under a few hundred triangles, and in Unreal for static meshes with Nanite on, which does it itself. LODs only cut vertex and triangle work (and bone or material cost if you lower those): if the capture shows you are CPU-bound on draw calls or pixel-bound (see overdraw and render scale), LODs will not change frame time. Check the triangle count and GPU vertex time first.
 
 ## Reference design
 
@@ -25,6 +31,21 @@ Make two to four versions, each with a half to a quarter of the triangles before
 ## Mistakes to avoid
 
 Switching on one exact value, so the model flickers when the camera breathes. Simplifying until the outline changes, which the eye notices before anything else. Keeping the full set of bones on a character ten pixels tall. Making the first step too late, so the expensive version is used almost everywhere. Using a different version for the shadow than for the object, which leaves dark patches on its surface.
+
+## Check that it worked
+
+At one fixed camera spot (for example 100 rocks spread near to far), log the triangle count and GPU ms with LODs off and on; the triangle count should fall by the ratio you designed (for instance 1,280 to 80 to 20 per rock far away) and the GPU time should follow. Take a screenshot at each switch distance and compare against the higher LOD; the difference should be small. Oscillate the camera distance about 3% around each threshold for 5 s and count LOD changes: with hysteresis of about 10% you should see one or two, not dozens. Check that shadows use the same LOD.
+
+## Variants
+
+LOD variants differ in what they swap for the full model and how smooth the swap is. The cheap ones swap meshes by distance, and the heavy ones change how the whole scene is stored.
+
+- **Discrete LOD meshes** (1976 →): Keep two to four simpler versions of each model and switch by projected screen size, with a margin so it does not flicker at the boundary. Cost: low; extra meshes in memory and one size test per object. Good: simple, predictable, works everywhere, and also cuts bones, materials and animation cost. Watch out: visible pops at the switch; every LOD is another asset to make and keep.
+- **Cross-fade / dithered transitions** (2010s →): Draw both LODs during the switch and blend them with a fade value the engine passes to the shader, typically as a dither pattern so nothing needs sorting. Unity's LOD Group has a Cross Fade mode for this. Cost: low to medium; two LODs drawn during the overlap, extra shader variants. Good: hides the pop of discrete LODs without changing the assets. Watch out: a dither shows without TAA or an upscaler; double cost while fading; shadow casters must fade the same way.
+- **Impostors** (1995 →): Replace a distant object (a tree, a building) with a textured quad, or a set of captured views chosen by view direction. A cluster can be baked into one image. Cost: very low per object; two triangles and a texture lookup, plus memory for the views. Good: forests and crowds at far distances for almost nothing; batches well. Watch out: flat: parallax errors up close; lighting is baked into the views unless normals and depth are captured; pops between views.
+- **HLOD (merged proxy meshes)** (2001 →): Merge a cluster of nearby objects into one simplified mesh and one material that replaces all of them at a distance. Unreal's World Partition HLOD layers do this and also stand in for streaming cells that are not loaded. Cost: low at runtime; a bake step and storage for the proxies. Good: cuts draw calls as well as triangles, which per-object LODs cannot. Watch out: must be rebuilt when the content changes; merged materials lose detail; a visible switch from the cluster to the objects.
+- **Progressive meshes (continuous LOD)** (1996 →): Store a coarse base mesh plus an ordered list of vertex splits. Apply as many as the budget allows, so the mesh can have any triangle count, even per view. Cost: medium; applying splits and updating buffers each frame. Good: no discrete steps, no pops, and an exact budget per object. Watch out: per-frame mesh changes fight static GPU buffers and instancing; awkward with skinning, UV seams and hard edges; rarely used in games.
+- **Virtualized geometry (Nanite)** (2021, Unreal Engine 5): Cut meshes into small clusters in a hierarchy. Each frame, pick clusters whose error is about a pixel, cull on the GPU, and draw tiny triangles with a software rasterizer. Cost: high fixed cost that stays roughly flat as scene detail grows. Good: no LOD authoring and no pops, film-detail meshes, and detail scales with the screen. Watch out: supports a limited set of mesh and material types, so keep another LOD path for the rest; large data; a baseline cost on low-end GPUs.
 
 ## In VR
 

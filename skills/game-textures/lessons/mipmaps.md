@@ -1,10 +1,16 @@
 # Mipmaps
 
+Also called: mip maps, mip mapping, mip levels, mip bias, texture streaming, shimmering textures, sparkling distant textures, texture aliasing, Mipmap Streaming, mip chain, texture memory, mipmapping.
+
 A floor tile far away may cover one pixel of the screen while its texture has thousands. The GPU reads a few of them and ignores the rest, and as the camera moves it reads different ones, so the floor sparkles. Mipmaps are ready-made smaller copies: half size, quarter size, and so on down to one pixel. The GPU picks the copy that matches. The full set of smaller copies costs only a third more memory.
 
 ## When to use it
 
 Use them for nearly everything in a 3D scene. Turn them off for interface art, pixel art and lookup tables. Besides looking better, they are faster, because the GPU reads small textures that fit its cache.
+
+## When not to use it
+
+Do not turn on mipmaps for UI, pixel art, lookup or data textures, or a 2D game with a fixed camera where textures are always seen at 1:1: they cost about a third more memory for nothing. If a road looks blurry at a low angle, turn on anisotropic filtering first rather than removing mipmaps or using a negative bias. Shimmer on geometry edges or specular highlights is aliasing, not a mipmap problem. For cutout leaves and fences, preserve coverage or they thin out with distance.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Generate mipmaps for every texture on a 3D surface. Blend between levels with tr
 ## Mistakes to avoid
 
 Blaming mipmaps for a blurry road; turn on anisotropic filtering first. Forcing sharper levels with a negative bias, which brings the sparkle back. Using them on leaves and fences without care: the cutout gets thinner at each level and trees go bald in the distance. Packing an atlas with tight gaps, so neighbors mix at small sizes.
+
+## Check that it worked
+
+Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, count opaque pixels at 1 m and at 100 m and assert coverage is within about 10%.
 
 ## In VR
 

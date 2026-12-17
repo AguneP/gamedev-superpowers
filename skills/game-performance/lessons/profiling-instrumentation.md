@@ -1,10 +1,16 @@
 # Profiling and instrumentation
 
+Also called: profiler, Unreal Insights, Tracy, Unity Profiler, ProfilerMarker, performance profiling, SCOPE_CYCLE_COUNTER, Memory Profiler, Superluminal, CPU profiling, bottleneck, Profile Analyzer.
+
 Profiling means measuring where frame time and memory actually go before changing anything. Instrumentation is adding named timing scopes and counters to your own code so it shows up in the profiler next to the engine's work. Without it, game code appears as one big 'Tick' block and you end up optimizing by guessing. Profile a release-like build on target hardware with vsync off, find which thread is the bottleneck, then go deeper.
 
 ## When to use it
 
 Always, before optimizing anything, and continuously in CI or nightly builds on target hardware. Especially when a hitch has no obvious cause, or when an 'optimization' needs proving.
+
+## When not to use it
+
+Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Profile a packaged development build on the target device with vsync off and a r
 ## Mistakes to avoid
 
 Profiling in the editor, where editor overhead swamps game cost. Leaving vsync on, so every frame looks like 16.7 ms. Looking at the average frame time and missing the hitches. Optimizing the system you suspect instead of the one the capture shows. Instrumenting so finely that the markers themselves cost time.
+
+## Check that it worked
+
+Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. A change that does not move p99 on device did not help.
 
 ## In VR
 

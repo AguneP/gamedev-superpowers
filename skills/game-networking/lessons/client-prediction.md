@@ -1,10 +1,16 @@
 # Client-side prediction and reconciliation
 
+Also called: prediction and reconciliation, server reconciliation, input prediction, rubber banding, CharacterMovementComponent prediction, Mover plugin, Network Prediction, netfox, resimulation, predicted ghosts, server correction, lag hiding.
+
 In an online game the server owns the truth, but a round trip to it takes 50 to 200 ms. If the player waited for the server before moving, every input would feel late. Client-side prediction runs the player's own movement locally the instant the input is pressed and sends the input to the server with a sequence number. When the server's authoritative state comes back, the client rewinds to it, replays every input the server has not seen yet, and only then shows the result, which is reconciliation. If the prediction was right the correction is invisible; if not, the error is smoothed away over a few frames instead of snapping. Lag compensation is the server-side partner: when checking a shot, the server rewinds other players to where the shooter saw them.
 
 ## When to use it
 
 Any online game where a player controls a character through a server with noticeable latency: shooters, action games, physics-light platformers. Not needed for turn-based games, or for local multiplayer and lockstep RTS, where everyone waits for the same inputs anyway.
+
+## When not to use it
+
+Don't add prediction and reconciliation to turn-based, lockstep or local-only games, or when latency is so low (about 50 ms or less) that waiting for the server feels fine. If the engine already predicts (Unreal's CharacterMovementComponent, Netcode for Entities predicted ghosts), use it and write your own only for custom movement. Predict only the local player; other players are interpolated. If your movement runs through a physics engine that is not deterministic on a fixed step, prediction will correct constantly.
 
 ## Reference design
 
@@ -13,7 +19,7 @@ This is the complete version. Build the parts this game needs at its current sca
 Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (about 200 ms).
 
 - **Unity:** Netcode for Entities: predicted ghosts (GhostAuthoringComponent > Predicted), PredictedSimulationSystemGroup, IInputComponentData with automatic rollback/resimulation; Netcode for GameObjects has no built-in prediction.
-- **Unreal:** CharacterMovementComponent client prediction via FSavedMove_Character and ServerMove/ClientAdjustPosition; Network Prediction plugin or Mover (UE 5.4+) for custom pawns.
+- **Unreal:** CharacterMovementComponent client prediction via FSavedMove_Character and ServerMove/ClientAdjustPosition; Network Prediction plugin or the Mover plugin (UE 5.4+, still marked experimental) for custom pawns.
 - **Godot:** No built-in prediction: buffer numbered inputs, replay on server snapshot from MultiplayerSynchronizer/RPCs, or use a community addon such as netfox.
 
 ## Symptoms
@@ -27,6 +33,10 @@ Predict only the local player (movement, firing, cooldowns), never other players
 ## Mistakes to avoid
 
 Predicting with different code or a different tick rate than the server, so every update is a correction. Snapping to the corrected position instead of smoothing it. Predicting other players, which makes them teleport. Running the simulation on variable frame time. No cap on lag-compensation rewind, so high-ping players hit people who are already behind cover.
+
+## Check that it worked
+
+Run client and server with simulated latency of 50, 100 and 200 ms and about 2% packet loss, using the transport's network simulator or Unreal's `Net PktLag` and `Net PktLoss` console commands. Log the difference between predicted and server position at every acknowledgement: with identical code it should be near zero on open ground, and corrections per minute should be rare. Assert the same input sequence gives identical state on client and server. Check the smoothing: no single-frame position jump over about 5 cm at 60 fps, and press-to-motion delay of one frame at every ping.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Draw calls
 
+Also called: batching, instancing, GPU instancing, SRP Batcher, static batching, dynamic batching, MultiMeshInstance3D, HISM, Instanced Static Mesh, Frame Debugger, RenderMeshInstanced, draw call count.
+
 Before the GPU draws anything, the CPU has to say what: this mesh, this material, at this place. Each order has a cost, and 400 crates mean 400 orders. Instancing sends one: this crate, at these 400 places. The GPU draws the same triangles, and the CPU is free to do something else. Both villages in the demo are identical, and the counter shows the difference.
 
 ## When to use it
 
 Use it when the CPU side of rendering is slow: forests, crowds, bullets, modular buildings. Look at a frame capture before starting. If the GPU is the slow side because of pixels or triangles, fewer calls will change nothing.
+
+## When not to use it
+
+Do not batch or instance anything until a capture shows the CPU render thread is the slow side. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls change nothing. Do not hand-write instancing where the engine already batches (SRP Batcher, Unreal auto-instancing, Godot 2D batching); first find why batches break (Unity Frame Debugger, `stat scenerendering` in Unreal). Do not merge a whole level into one mesh to cut calls, because that defeats culling.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Group objects by mesh and material and draw each group with one instanced call, 
 ## Mistakes to avoid
 
 Merging a whole city into one mesh, so it is all drawn even when you see one door. Changing a color through the material, which creates a copy and breaks the group. Uploading transforms for thousands of static objects every frame. Reading advice about a fixed safe number of calls; it depends on the platform, the API and what changes between calls.
+
+## Check that it worked
+
+Read the call count at one fixed camera spot before and after: Unity Frame Debugger event count or the Stats window Batches, Unreal `stat scenerendering` (mesh draw calls), Godot Debugger > Monitors > Draw Calls. Assert it fell by the expected factor (for 400 identical crates, from about 400 to a handful). Then check the render-thread or CPU frame time on the same camera path improved; if the count fell but ms did not, calls were not the bottleneck. Compare a screenshot to confirm per-object tint, scale and rotation survived instancing.
 
 ## In VR
 

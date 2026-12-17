@@ -1,10 +1,16 @@
 # Steering behaviors
 
+Also called: Reynolds steering, boids, flocking, seek and flee, obstacle avoidance, RVO, ORCA, crowd avoidance, local avoidance, separation alignment cohesion, Detour Crowd, NavMeshAgent avoidance.
+
 Each unit decides the velocity it would like to have, compares it with the one it has and pushes toward the difference, up to a limit. That one step gives smooth curves in place of sharp turns. Other wishes are more pushes: slow down near the goal, stay away from neighbors, go around a rock. Add them together and a group moves like a group. In the demo the top robots run at full speed into one point, and the bottom ones brake and spread out.
 
 ## When to use it
 
 Use it for crowds, flocks, fish, homing missiles and cars that should move smoothly over open ground. Combine it with a path or a flow field where there are walls, because steering only sees what is nearby and gets stuck in a dead end.
+
+## When not to use it
+
+Do not use steering alone for movement in mazes, corridors or tile maps with walls: it only sees what is nearby and gets stuck in dead ends. Use a path (A* or navmesh) and add steering only for local avoidance. If the engine's own agents (NavMeshAgent, Detour crowd, NavigationAgent avoidance) already look right, do not write your own. Hand-written steering fits flocks, fish, missiles and units on open ground. With only a few units and turn-based movement it adds nothing.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Each step, compute the desired velocity for each behavior, subtract the current 
 ## Mistakes to avoid
 
 Giving every behavior full strength, so two of them cancel out and the unit freezes between a wall and its goal. Let the urgent one win. Dividing by a distance of zero when two units stand on the same spot. Checking every unit against every other one. Turning the model to its exact velocity when it is nearly still, which makes it twitch.
+
+## Check that it worked
+
+Assert no unit exceeds its speed limit and no velocity is NaN, including a test with two units on exactly the same spot. Arrival test: the unit reaches the goal radius, ends below 0.05 speed and flips direction fewer than three times near the target. With 100 units run 10 s and assert the smallest pairwise distance stays near one body width or more. Put a unit between a wall and its goal and assert it still moves. At 500 units check the neighbour search uses a grid and the step stays within budget. Draw the desired and steering vectors for a screenshot.
 
 ## In VR
 

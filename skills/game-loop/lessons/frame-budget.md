@@ -1,10 +1,16 @@
 # Frame budget
 
+Also called: frame time, ms per frame, 60 fps budget, 16.6 ms, stat unit, stat unitgraph, FrameTimingManager, frame rate, FPS drops, frame pacing, frame time spikes, performance budget.
+
 A 60 Hz screen asks for a new picture every 16.7 ms. At 90 Hz it is 11.1 ms, and at 120 Hz it is 8.3. Everything the game does for one picture has to fit in that time. Miss it by a little and, with ordinary VSync, the old picture stays up for one more refresh, so a frame that takes 17 ms can look as bad as one that takes 30. Add work in the demo until a bar crosses the line.
 
 ## When to use it
 
 Set the budget at the start of a project and check it every week, not at the end. Set it per platform: a phone also has to stay cool for half an hour, so it can use much less than its peak speed. In VR a missed frame can make people ill, so leave more room.
+
+## When not to use it
+
+The budget is a planning tool, not a technique, so do not use it to justify shaving a system that is already under its share while the other side (CPU or GPU) is the one finishing last. Do not use a single 16.7 ms for every platform; set one per target, and give phones less than their peak for heat. An average under budget does not rule out hitches: periodic spikes need their own diagnosis (garbage collection, loading, shader compilation). Do not chase 120 fps in a turn-based or puzzle game where 30 or 60 is plenty.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Pick a target frame time and split it between systems, leaving about 10% free. M
 
 Trusting average FPS, which hides the one slow frame per second that players feel. Timing the draw calls on the CPU and calling it GPU time; the GPU does that work later. Measuring inside the editor, or in an empty level. Adding up CPU and GPU times, when they run side by side and the slower one sets the pace.
 
+## Check that it worked
+
+On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms and check it sums to the budget; report which side is slower and re-measure the same scene after each change.
+
 ## In VR
 
 Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device.
@@ -40,7 +50,7 @@ Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing on
 
 ## Sources
 
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapters on tools for debugging/development (profiling) and the game loop). How a real engine splits a frame, measures it and budgets each subsystem.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop). How a real engine splits a frame, measures it and budgets each subsystem.
 - [Myths and Misconceptions of Frame Pacing](https://www.youtube.com/watch?v=n0zT8YSSFzw) (Alen Ladavac (Croteam), 2019). Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.
 - [Tracy Profiler](https://github.com/wolfpld/tracy) (Bartosz Taudul, 2025). Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame.
 - [Unity Manual — Profiler overview](https://docs.unity3d.com/Manual/Profiler.html) (Unity, 2024). Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code.

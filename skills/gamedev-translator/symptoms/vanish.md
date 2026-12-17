@@ -42,3 +42,26 @@ Each area below can cause this. Match the closest description, then read that le
 ## VR
 
 - a custom shader only shows in one eye; post effect is offset or missing in the right eye: [Single-pass stereo](../../game-vr/lessons/single-pass-stereo.md)
+
+## Retro hardware tricks
+
+- LOD switch pops and needs a cross-fade without blending: [Dithering: ordered, error diffusion and blue noise](../../game-retro/lessons/ordered-dithering.md)
+- objects pop when switching from mesh to billboard: [Pre-rendered views and impostors](../../game-retro/lessons/prerendered-views.md)
+
+## Shaders & post-processing
+
+- bloom looks like a hard-edged halo or pops on and off: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
+- god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../../game-shaders/lessons/volumetric-fog.md)
+
+## Animation
+
+- character pops or slides when starting, stopping and turning: [Motion matching](../../game-animation/lessons/motion-matching.md)
+- character pops to a different pose when it turns into a ragdoll: [Ragdolls and physical animation](../../game-animation/lessons/ragdolls.md)
+
+## Materials & surfaces
+
+- the highlight on a very smooth surface is a single hot pixel or vanishes: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
+
+## Environment rendering
+
+- grass disappears or turns see-through in the distance; grass blades vanish when seen edge-on: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)

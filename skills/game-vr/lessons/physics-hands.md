@@ -1,10 +1,16 @@
 # Physics hands
 
+Also called: physical hands, hand physics, hands clip through walls, hand collision, ConfigurableJoint hands, Boneworks, physics-based hand interaction, VR grabbing, grab interaction, Physics Handle, hand presence.
+
 Your real hand can go anywhere, but the virtual one should not pass through a table or a door. Physics hands are rigid bodies that chase the tracked controller with velocity or force every physics step, instead of being teleported onto it. When the path is clear they follow within a frame; when they hit a wall they stop at it and push objects instead of clipping through. The gap between the real and the virtual hand is the price, so games show a faint ghost hand at the controller and snap the physics hand back if the gap grows too large.
 
 ## When to use it
 
 Whenever hands touch the world: pushing doors, leaning on tables, swinging weapons that should stop on a shield. Not needed for UI pointers or games whose hands only grab and release.
+
+## When not to use it
+
+Do not use physics hands for UI pointers or games where hands only grab and release; kinematic hands are enough and cannot launch props. Do not drive the hand with transform.position, and do not fix jitter or tunnelling by raising the force: use velocity tracking in the fixed step with a cap and continuous collision detection. Budget for it on mobile VR with many rigid bodies. If nothing in the world can be pushed or blocked, skip it.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Drive each hand as a rigid body toward the controller pose with velocity trackin
 ## Mistakes to avoid
 
 Moving the hand with transform.position (it tunnels and pushes nothing). Driving the body in Update instead of the fixed step. Using huge forces with no cap, so the hand launches props across the room. Letting the held object collide with the hand holding it. Forgetting the player's body: a hand pressed into a wall can push the whole rig.
+
+## Check that it worked
+
+Push the hand into a wall and assert penetration stays under 1 cm and the ghost hand shows when the gap exceeds 3 cm. Swing toward a thin wall at 10 m/s, 1,000 times, and assert zero tunnelling. Hit a 1 kg prop and assert the speed it gets is under your cap. Move the controller 40 cm away and assert the hand snaps back within one frame. Log the hand-to-controller gap each physics step; the median in free motion should be under 1 cm. Check the held object does not collide with the holding hand.
 
 ## In VR
 

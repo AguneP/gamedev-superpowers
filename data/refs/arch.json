@@ -78,7 +78,9 @@
    "unreal": "Mass Entity plugin (MassEntity, MassGameplay): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.",
    "godot": "No built-in ECS. Use servers directly (PhysicsServer3D, RenderingServer with MultiMesh) for thousands of things, or a GDExtension wrapper around flecs or EnTT. For most Godot games, nodes plus pooling are enough."
   },
-  "vr": "VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90-120 Hz on PSVR2), so ECS is useful for crowds, debris and projectiles, especially on standalone mobile CPUs. Keep the player rig, hands and grabbed objects in the regular object model: they are few and need tight per-frame ordering with tracking data."
+  "vr": "VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90-120 Hz on PSVR2), so ECS is useful for crowds, debris and projectiles, especially on standalone mobile CPUs. Keep the player rig, hands and grabbed objects in the regular object model: they are few and need tight per-frame ordering with tracking data.",
+  "avoid": "Don't convert to ECS to fix a slowdown until a profiler shows the cost is spread across many similar objects. With under a few thousand entities the usual cause is one expensive loop (an O(n²) search, a per-frame allocation) that a local fix removes. ECS also fights engines built around scene nodes (Godot nodes, Unity GameObjects with MonoBehaviours) unless you use the engine's own ECS. Offer it as a later step when entity counts reach tens of thousands, and keep the player, UI and bosses in the normal object model.",
+  "verify": "Before converting, capture the slow frame in the profiler (Unity Profiler, Unreal Insights, Godot profiler) and write down the top cost; after, run a stress test at 1k, 10k and 100k entities and print milliseconds per system per frame. Cost should grow about linearly and the per-entity time should be clearly lower than the old version. Run old and new for 600 ticks with the same seed and compare a hash of final positions to prove behaviour matches. Count structural changes per frame (should be near zero in steady state), and test stale handles: destroy an entity, spawn another into the same slot, and assert the old ID is rejected."
  },
  "component-composition": {
   "symptoms": [
@@ -150,7 +152,9 @@
    "unreal": "Actor + UActorComponent/USceneComponent. Put reusable behavior (health, interaction, inventory) in components rather than deep AActor subclasses; GAS itself is delivered as a component.",
    "godot": "Nodes are the components: add child nodes (Area3D, a Health node with a script) and save combinations as scenes. Talk upward with signals and downward with direct calls."
   },
-  "vr": "Interactables are a good fit for composition on every headset: a Grabbable, a Usable trigger action and a Haptic feedback component can be mixed onto any prop. Keep the hand/controller abstraction (Quest/standalone, PC VR runtimes via OpenXR, PSVR2) in one input component so props never ask which platform they run on."
+  "vr": "Interactables are a good fit for composition on every headset: a Grabbable, a Usable trigger action and a Haptic feedback component can be mixed onto any prop. Keep the hand/controller abstraction (Quest/standalone, PC VR runtimes via OpenXR, PSVR2) in one input component so props never ask which platform they run on.",
+  "avoid": "Don't split a class into components when it has one owner and one behaviour, or for a few unique objects such as a boss or a menu: one readable script is better. If the real problem is a deep inheritance tree, flatten it to two levels; don't replace it with thirty tiny components. If you have many thousands of similar objects, per-object overhead is the issue and ECS or data-oriented code is the answer, not more composition. Engines like Unity, Unreal and Godot already are component systems, so don't build another on top.",
+  "verify": "Build one object that never existed in the old class tree (a damageable door, a flying pickup) using only prefabs or scenes and zero new classes; if it needs code, the split is not finished. Search the code for GetComponent, GetNode or FindComponent calls inside Update: the count should be 0 after caching at init. Check inheritance depth with grep or a small script: no more than 2 levels below the engine base class. Remove each component in turn in a test scene and confirm the others still run without null errors, or that a hard dependency is declared (for example RequireComponent)."
  },
  "event-bus": {
   "symptoms": [
@@ -222,7 +226,9 @@
    "unreal": "DECLARE_DYNAMIC_MULTICAST_DELEGATE for Blueprint-visible events, native multicast delegates for C++. Gameplay Message Subsystem (Lyra) acts as a tag-based event bus. Use AddUObject/AddDynamic so bindings die with the object.",
    "godot": "Signals on nodes for local events; an autoload EventBus node with signals for global ones. Connections to freed objects are removed automatically, but use CONNECT_ONE_SHOT or disconnect explicitly for temporary listeners; call_deferred for queued behavior."
   },
-  "vr": "Haptics, audio and UI feedback often listen to gameplay events; if they run a frame late through a queue, the delay is usually fine for UI but should stay inside about one frame for touch feedback (hand hits, grabs) on Quest/standalone, PC VR and PSVR2 alike. Route platform-specific feedback (controller haptics, PSVR2 headset rumble) through one listener so gameplay code stays platform-neutral."
+  "vr": "Haptics, audio and UI feedback often listen to gameplay events; if they run a frame late through a queue, the delay is usually fine for UI but should stay inside about one frame for touch feedback (hand hits, grabs) on Quest/standalone, PC VR and PSVR2 alike. Route platform-specific feedback (controller haptics, PSVR2 headset rumble) through one listener so gameplay code stays platform-neutral.",
+  "avoid": "Don't add a global bus for two objects that already know each other, for request and response, or for anything whose order matters: a direct call is clearer. With fewer than about five listeners, a plain C# event, delegate or Godot signal on the owner is easier to debug than a bus. Keep it out of tight loops (per bullet, per frame) because dispatch and allocation add up. Add a typed bus only when UI, audio, analytics and achievements all need the same gameplay events and you don't want gameplay to know about them.",
+  "verify": "Add a debug count per event type: times raised, listeners called, current subscriber count. Load and leave a scene 10 times and check the subscriber count returns to its starting value; if it grows, something never unsubscribes. Destroy a listener, raise the event, and confirm there is no exception. Log dispatch depth during a 5-minute play session and assert it never goes above 1 (no event raised while another dispatches). Check the profiler for allocation per raise; it should be 0 bytes for struct events."
  },
  "command-pattern": {
   "symptoms": [
@@ -285,7 +291,9 @@
    "unreal": "Enhanced Input actions feed gameplay; GAS abilities act like commands with activation and cancel. Editor undo uses FScopedTransaction plus Modify(). Replays use the DemoNetDriver (records network traffic rather than commands).",
    "godot": "InputMap actions produce commands in _unhandled_input; UndoRedo (or EditorUndoRedoManager in plugins) for undo; store commands as Resources or Dictionaries for save and replay."
   },
-  "vr": "VR input is continuous (6DoF hand poses every frame), so commands work best for discrete actions (grab, release, fire, teleport) while poses are streamed or sampled per tick. For replays and multiplayer on Quest/standalone, PC VR and PSVR2, record poses at a fixed tick rate alongside discrete commands, and keep one platform-neutral command set fed by each platform's input layer."
+  "vr": "VR input is continuous (6DoF hand poses every frame), so commands work best for discrete actions (grab, release, fire, teleport) while poses are streamed or sampled per tick. For replays and multiplayer on Quest/standalone, PC VR and PSVR2, record poses at a fixed tick rate alongside discrete commands, and keep one platform-neutral command set fed by each platform's input layer.",
+  "avoid": "Don't wrap every input in a command object for a simple action game where the controller reads input and moves a character, and nothing needs undo, replay or networking. Remapping alone can be done with the engine's input action system. Don't turn continuous analog input into one command per frame unless you need to record or send it; sample it into one input struct per tick instead. If state is small, saving and restoring a snapshot is simpler than writing an Undo method for each action.",
+  "verify": "Record the command stream, seed and starting state of a 60-second session, replay it in a fresh run, and compare a state hash every 60 ticks; the first mismatch tells you the tick where the replay drifts. For undo, apply 100 random commands, undo them all and assert the state equals the starting snapshot exactly, then redo all and assert it equals the final state. Serialize every command type to bytes and back and assert equality. Confirm the undo stack has a size cap and that a new command clears the redo stack."
  },
  "service-locator-and-dependency-injection": {
   "symptoms": [
@@ -357,7 +365,9 @@
    "unreal": "Use UGameInstanceSubsystem, UWorldSubsystem or ULocalPlayerSubsystem instead of static singletons; they are created and destroyed with their owner and fetched via GetSubsystem<T>(). Online services go through the Online Subsystem interfaces.",
    "godot": "Autoloads act as a service locator; keep them thin and hand references to scenes in an init method or via exported properties. Use platform checks (OS.has_feature) at the autoload to pick implementations."
   },
-  "vr": "VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR/OpenXR, PSVR2), each with its own entitlement, achievements, save and haptics APIs. Put each behind an interface registered at boot so gameplay code is identical across platforms, and give every service a null version so the game still runs in the editor without a headset."
+  "vr": "VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR/OpenXR, PSVR2), each with its own entitlement, achievements, save and haptics APIs. Put each behind an interface registered at boot so gameplay code is identical across platforms, and give every service a null version so the game still runs in the editor without a headset.",
+  "avoid": "Don't add a DI container or locator to a small project with a handful of managers. A bootstrap scene or autoload that passes references to the scenes that need them is enough. Don't replace a singleton just for style: if it has one implementation, never gets swapped and causes no test or load-order trouble, leave it. Reflection-based containers cost startup time and can break under IL2CPP stripping or on AOT-only consoles. Inside one feature, use plain serialized references.",
+  "verify": "Write a test that boots the core scene with fake services (null audio, in-memory save, no platform SDK) and runs 300 ticks with no errors. Search gameplay code for static `.Instance` or global service access; the count should fall to 0 for the services you moved. Register the services in two different orders and assert the game behaves the same. Log the time the composition root takes (a few milliseconds is expected), and remove one service to check it logs once and falls back to the null version instead of crashing."
  },
  "update-order-and-tick-groups": {
   "symptoms": [
@@ -438,7 +448,9 @@
    "unreal": "Set PrimaryActorTick.TickGroup per actor/component and AddTickPrerequisiteActor/Component for dependencies. Cameras update after pawns in the player camera manager; disable ticking on actors that do not need it.",
    "godot": "Use _physics_process for movement and physics, _process for visuals; process_priority and process_physics_priority (lower runs first) to order nodes. Cameras that follow can use physics interpolation in Godot 4."
   },
-  "vr": "In VR the headset and controller poses are updated late in the frame (late latching or a pre-render pose update) on Quest/standalone, PC VR and PSVR2. Anything attached to hands or head (held items, hand UI, laser pointers) must read the pose after that update, or it will visibly lag or swim against the hand. Keep physics-driven hands in the fixed step and rendering-only attachments after the final pose."
+  "vr": "In VR the headset and controller poses are updated late in the frame (late latching or a pre-render pose update) on Quest/standalone, PC VR and PSVR2. Anything attached to hands or head (held items, hand UI, laser pointers) must read the pose after that update, or it will visibly lag or swim against the hand. Keep physics-driven hands in the fixed step and rendering-only attachments after the final pose.",
+  "avoid": "Don't build a custom scheduler or add Script Execution Order entries across hundreds of scripts to cure one jitter bug. Most order bugs are one of three things: the camera updates before what it follows, physics results are read in the wrong phase, or frame-rate dependent motion is mixed into the fixed step. Fixing those is usually a few lines using the engine's own phases (Update/LateUpdate/FixedUpdate, Unreal tick groups and prerequisites, Godot process priority). Only move to manager-driven loops if per-object update calls show up in the profiler.",
+  "verify": "Log a frame number and timestamp from the player, held item and camera updates: in every frame the camera must run after the player and attachments. Measure the follow error, the distance between the position the camera used this frame and the target's final position this frame; it should be 0 (or under 1 mm). Record a held item's offset from the hand while strafing at full speed; it should stay constant. Repeat the test at 30 and 144 fps and check the camera-to-target offset varies by less than one pixel."
  },
  "data-driven-design": {
   "symptoms": [
@@ -510,7 +522,9 @@
    "unreal": "UPrimaryDataAsset for definitions (works with the Asset Manager for async loading), Data Tables and Curve Tables from CSV/JSON for tabular numbers; IsDataValid for validation.",
    "godot": "Custom Resource scripts with @export fields, saved as .tres; resource_local_to_scene or duplicate() when an instance must change its copy."
   },
-  "vr": "VR builds often need per-platform tuning: lower particle counts or draw distance on Quest/standalone than on PC VR or PSVR2, and comfort defaults (snap turn angles, vignette strength). Keep these in data per platform profile so the same gameplay code ships everywhere and testers can tune in-headset with hot reload instead of rebuilding."
+  "vr": "VR builds often need per-platform tuning: lower particle counts or draw distance on Quest/standalone than on PC VR or PSVR2, and comfort defaults (snap turn angles, vignette strength). Keep these in data per platform profile so the same gameplay code ships everywhere and testers can tune in-headset with hot reload instead of rebuilding.",
+  "avoid": "Don't move values into data files when there are only a few of them, no designer will edit them, and they are tied to code (three enemies, one weapon). A custom schema, importer or spreadsheet pipeline for a jam-sized game costs more than constants in code. Keep rules and algorithms in code; only values and content belong in data. Don't grow the format into a scripting language: if a row needs conditions and loops, write code and reference it by name.",
+  "verify": "Write a validator that loads every definition and fails with the asset name and field for a missing reference, duplicate ID or out-of-range value; run it in CI and prove it by feeding it a deliberately broken file. Hash all definitions before and after a 5-minute play session in the editor to catch runtime writes to shared data. Rename a definition's display name, load an old save and confirm it still resolves through the stable ID. Add a new item by editing data only, with no code change, as the acceptance test."
  },
  "economy-sinks-and-faucets": {
   "symptoms": [
@@ -587,7 +601,9 @@
    "unreal": "Store prices and rewards in Data Tables/Curve Tables; track currency as a GAS attribute or a save-game struct; send telemetry events through the Analytics plugin.",
    "godot": "Economy numbers in Resources or JSON; an autoload Economy node that is the only place currency changes, so every faucet and sink can be logged in one spot."
   },
-  "vr": "VR sessions are often shorter and more physical than flatscreen ones, on Quest/standalone, PC VR and PSVR2 alike, so tune faucets per session rather than per long grind, and avoid sinks that require lots of menu shopping in a headset; diegetic sinks (repairing a weapon at a bench, paying a hand-held toll) fit better."
+  "vr": "VR sessions are often shorter and more physical than flatscreen ones, on Quest/standalone, PC VR and PSVR2 alike, so tune faucets per session rather than per long grind, and avoid sinks that require lots of menu shopping in a headset; diegetic sinks (repairing a weapon at a bench, paying a hand-held toll) fit better.",
+  "avoid": "Don't build a full faucet and sink model with telemetry and live tuning for a short single-player game with one currency and fixed prices. A table of total earnable currency against total purchasable cost is enough. In a game with no trading, a growing stockpile usually means there is nothing to buy, so add things worth buying rather than punishing sinks like repair fees or taxes. Skip the inflation maths unless players trade with each other or the game runs for months.",
+  "verify": "Route every gain and loss of currency through one function and log source, amount and running balance. Simulate 1, 5 and 20 hours of play with a script or bot and plot the balance: the median should stay within one to three upgrade costs of the next purchase and should not climb forever. Add a conservation check: total earned minus total spent must equal the balance. In a multiplayer game, report money supply per active player per day and the share held by the top 1% of players."
  },
  "progression-curves": {
   "symptoms": [
@@ -655,7 +671,9 @@
    "unreal": "Curve Float or Curve Table assets (importable from CSV); GAS attributes can scale by level using scalable floats tied to curve tables.",
    "godot": "Curve resources or an exported Array in a Resource; a small @tool script can draw time per level in the editor."
   },
-  "vr": "Physical effort makes play sessions shorter and more variable in VR, on Quest/standalone, PC VR and PSVR2, so measure progression in minutes of active play and aim for meaningful milestones within one 20-40 minute session rather than relying on long grinds."
+  "vr": "Physical effort makes play sessions shorter and more variable in VR, on Quest/standalone, PC VR and PSVR2, so measure progression in minutes of active play and aim for meaningful milestones within one 20-40 minute session rather than relying on long grinds.",
+  "avoid": "Don't pick a formula (especially an exponential) before you have decided how many minutes each level should take. Don't add a level system at all to a short or skill-based game; a 2-hour game rarely needs 50 levels, and unlocking abilities may work better. In roguelikes where power comes from gear or choices made inside a run, tune the run, not the level costs. Don't tune from a spreadsheet alone once playtest logs exist.",
+  "verify": "Print time per level (cost divided by income at that level) and cumulative hours for every level, and compare with the target curve; flag any level more than about 20% off. Compare the last level's time with the median of the previous five: a ratio above 3 is a cliff. Plot cost, time per level and power per level on one chart. Check against a bot run or playtest log that real minutes per level match the model within about 25%."
  },
  "loot-tables-and-pity": {
   "symptoms": [
@@ -727,7 +745,9 @@
    "unreal": "Data Tables for entries, FRandomStream for seeded rolls, pity counters in the SaveGame or player state on the server for multiplayer.",
    "godot": "Resources for tables, RandomNumberGenerator with an explicit seed per source; RandomNumberGenerator.rand_weighted for simple weighted picks."
   },
-  "vr": "Physical rewards (opening a chest with your hands, a weapon that visibly drops) have more impact in VR on Quest/standalone, PC VR and PSVR2, so streaks of nothing feel worse; use pity on wanted drops. Keep roll results server- or host-authoritative in multiplayer, never on the client that grabs the chest."
+  "vr": "Physical rewards (opening a chest with your hands, a weapon that visibly drops) have more impact in VR on Quest/standalone, PC VR and PSVR2, so streaks of nothing feel worse; use pity on wanted drops. Keep roll results server- or host-authoritative in multiplayer, never on the client that grabs the chest.",
+  "avoid": "Don't add pity or PRD to drops where variance is the point (common trash loot, cosmetic rolls) or where players don't farm for the item. Don't use pity on real-money loot boxes to drive spending. Under about 100 entries a cumulative-weight scan is fast enough, so skip the alias method. In multiplayer, keep the rolls and pity counters on the server, not the client.",
+  "verify": "Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2% of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 45; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit."
  },
  "damage-formulas": {
   "symptoms": [
@@ -790,7 +810,9 @@
    "unreal": "UGameplayEffectExecutionCalculation in GAS for damage (captures attacker and target attributes), with a Damage meta-attribute applied in PostGameplayEffectExecute.",
    "godot": "A DamageInfo Resource or Dictionary passed through a single autoload or static function; Health nodes apply the result and emit signals."
   },
-  "vr": "Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) produce hit strengths from swing speed and hit location, so damage inputs vary much more than button-press damage. Clamp and curve velocity-based damage, keep a minimum, and be careful with flat subtraction, which can make light but valid swings do nothing."
+  "vr": "Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) produce hit strengths from swing speed and hit location, so damage inputs vary much more than button-press damage. Clamp and curve velocity-based damage, keep a minimum, and be careful with flat subtraction, which can make light but valid swings do nothing.",
+  "avoid": "Don't use the armor / (armor + K) curve in a game with a few large, readable numbers (board-game tactics, small-stat RPGs) where players do the maths in their heads; flat subtraction reads better there. Don't add penetration, several multiplier stages and a long operation order when there is one damage type and one armor stat. Don't choose K before you know typical mid-game armor. If you already use GAS or another damage framework, plug the formula into its existing calculation rather than adding a second calculator.",
+  "verify": "Unit test a table of inputs: armor equal to K gives exactly 50% reduction, armor 0 gives full damage, and huge armor still gives at least the minimum clamp. Assert effective HP equals HP × (1 + armor / K) at several armor values. Sweep raw damage 1 to 10,000 against armor 0 to 10 × K and check damage taken rises with raw damage and falls with armor. Stack two 50% reductions and expect 75%. Call the tooltip function and the real damage path on 100 random inputs and assert the results match."
  },
  "stat-modifiers": {
   "symptoms": [
@@ -862,7 +884,9 @@
    "unreal": "GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; use Modifier Magnitude Calculations or Execution Calculations when you need a custom order.",
    "godot": "A Stat Resource holding base and an Array of modifier Resources, emitting a changed signal after recompute; base values exported in data Resources."
   },
-  "vr": "In VR some 'stats' are physical, such as weapon weight, grip strength or swing speed limits in physics-hand games on Quest/standalone, PC VR and PSVR2. Run them through the same modifier pipeline so a strength buff changes both damage and how heavy a weapon feels, and clamp physics-affecting stats tightly to avoid unstable joints."
+  "vr": "In VR some 'stats' are physical, such as weapon weight, grip strength or swing speed limits in physics-hand games on Quest/standalone, PC VR and PSVR2. Run them through the same modifier pipeline so a strength buff changes both damage and how heavy a weapon feels, and clamp physics-affecting stats tightly to avoid unstable joints.",
+  "avoid": "Don't build a modifier stack with sources, stack groups and priorities when the game has a handful of fixed stats and one or two buffs; a base value and a multiplier will do. If the project already uses GAS or another attribute system, extend it instead of writing a parallel one. Don't add dirty flags and lazy recompute until the profiler shows recompute cost; for tens of stats, recompute when a modifier changes.",
+  "verify": "Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp."
  },
  "balancing-with-simulation": {
   "symptoms": [
@@ -939,6 +963,8 @@
    "unreal": "Data Tables and Curve Tables round-trip with CSV; run headless sims with a commandlet or automation tests; Gauntlet for larger automated runs.",
    "godot": "Resources exported to CSV/JSON; run simulations headless with godot --headless --script for CI."
   },
-  "vr": "Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking limits and how hard it is to aim while moving differ from flatscreen, and also between Quest/standalone, PC VR and PSVR2 controllers. Use the model for the math, then check time-to-kill and accuracy assumptions with in-headset telemetry on each target platform."
+  "vr": "Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking limits and how hard it is to aim while moving differ from flatscreen, and also between Quest/standalone, PC VR and PSVR2 controllers. Use the model for the math, then check time-to-kill and accuracy assumptions with in-headset telemetry on each target platform.",
+  "avoid": "Don't build a simulator for a game with a handful of options, one linear path, or a design that depends on feel (platformers, fixed-level puzzles); a spreadsheet of DPS and time-to-kill plus playtests is enough. Don't simulate while the rules are still changing, because the sim gets rewritten with them. If your bots play far worse than people, the win rates mislead, so test the bots on a case with known balance first.",
+  "verify": "Run 10,000 headless matches with a fixed seed and print win rate per option with a confidence interval; set a band such as 45% to 55% and fail the run outside it. Prove the sim can see imbalance: add a deliberately overpowered option (+50% damage) and confirm its win rate stands out. Check determinism by running the same seed twice and comparing results. Compare average game length and resource flow with playtest or telemetry, aiming within about 15%, and record how long 10,000 matches take."
  }
 }

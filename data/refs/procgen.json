@@ -1,0 +1,288 @@
+{
+ "wave-function-collapse": {
+  "symptoms": [
+   "generated levels look random and not designed",
+   "tile edges do not line up or seams show between pieces",
+   "the generator sometimes fails or never finishes",
+   "output looks like the sample but has no overall layout",
+   "i need a tile kit assembled into varied layouts"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "code",
+    "title": "WaveFunctionCollapse",
+    "by": "Maxim Gumin",
+    "year": 2016,
+    "venue": "GitHub (mxgmn/WaveFunctionCollapse)",
+    "url": "https://github.com/mxgmn/WaveFunctionCollapse",
+    "why": "The original implementation and a short README with the exact algorithm (observe the lowest entropy cell, collapse, propagate), the simple tiled and overlapping models, and many example tilesets."
+   },
+   {
+    "kind": "talk",
+    "title": "Wave Function Collapse in Bad North",
+    "by": "Oskar Stålberg",
+    "year": 2018,
+    "venue": "Everything Procedural Conference 2018",
+    "url": "https://www.youtube.com/watch?v=0bcZb-SsnrA",
+    "why": "How a shipped game built island dioramas from a hand-made tileset, and what he changed to make the output playable."
+   },
+   {
+    "kind": "article",
+    "title": "Wave Function Collapse Explained",
+    "by": "Boris the Brave",
+    "year": 2020,
+    "url": "https://www.boristhebrave.com/2020/04/13/wave-function-collapse-explained/",
+    "why": "Builds WFC up from mini sudokus and constraint programming, so you see why it is a solver and not magic."
+   },
+   {
+    "kind": "article",
+    "title": "Wave Function Collapse tips and tricks",
+    "by": "Boris the Brave",
+    "year": 2020,
+    "url": "https://www.boristhebrave.com/2020/02/08/wave-function-collapse-tips-and-tricks/",
+    "why": "Practical advice for games: tileset design, fixed tiles, big tiles and a path constraint for the global structure WFC lacks."
+   },
+   {
+    "kind": "article",
+    "title": "Infinite procedurally generated city with the Wave Function Collapse algorithm",
+    "by": "Marian Kleineberg",
+    "year": 2019,
+    "url": "https://marian42.de/article/wfc/",
+    "why": "A 3D, infinite, chunked WFC with a walk-through of slots, modules, propagation and how contradictions at chunk borders are handled."
+   },
+   {
+    "kind": "article",
+    "title": "The Wavefunction Collapse Algorithm explained very clearly",
+    "by": "Robert Heaton",
+    "year": 2018,
+    "url": "https://robertheaton.com/2018/12/17/wavefunction-collapse-algorithm/",
+    "why": "A gentle, step-by-step walk-through with small diagrams, including what happens when the solver gets stuck."
+   },
+   {
+    "kind": "paper",
+    "title": "Example-based model synthesis",
+    "by": "Paul Merrell",
+    "year": 2007,
+    "venue": "I3D 2007",
+    "doi": "10.1145/1230100.1230119",
+    "why": "The earlier technique that WFC reimplements, aimed at 3D models. Read it to see which ideas are old and which are Gumin's."
+   },
+   {
+    "kind": "paper",
+    "title": "WaveFunctionCollapse is constraint solving in the wild",
+    "by": "Isaac Karth, Adam M. Smith",
+    "year": 2017,
+    "venue": "FDG 2017",
+    "doi": "10.1145/3102071.3110566",
+    "why": "Places WFC in the constraint solving literature, so you can reuse known tricks such as better ordering and backtracking."
+   },
+   {
+    "kind": "article",
+    "title": "How Townscaper Works: A Story Four Games in the Making",
+    "by": "Tommy Thompson",
+    "year": 2021,
+    "url": "https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making",
+    "why": "Follows Stålberg from Bad North to Townscaper and shows how the same idea moved from a square grid to irregular grids."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in WFC. Write it on plain arrays: a ulong bitmask per cell holds up to 64 tiles, and Unity.Mathematics math.countbits gives the option count. Use Unity.Mathematics.Random(seed), not UnityEngine.Random. Place the result with Tilemap.SetTilesBlock or instantiate prefabs. Boris the Brave's DeBroglie library and Tessera asset are third-party options. Jobs and Burst help on big grids.",
+   "unreal": "No built-in WFC node in Unreal Engine 5. Write it in C++ with TArray<uint64> bitmasks and FRandomStream(Seed), then spawn the result as Instanced Static Mesh instances or feed it into a custom PCG Framework node. Plugins exist on Fab; check that they accept a seed and expose the contradiction count before relying on one.",
+   "godot": "No built-in solver. GDScript handles about 30 by 30 cells; move to C# or GDExtension beyond that. Write results with TileMapLayer.set_cell (Godot 4.3+; TileMap is deprecated). TileSet terrains only match neighbors you have already placed, they do not solve. Use RandomNumberGenerator with a fixed seed."
+  },
+  "vr": "A long solve is a hitch, and in VR a hitch is a comfort problem. Solve on a worker thread, or one chunk ahead of the player. Tile kits also keep door and wall sizes consistent, which keeps rooms at believable human scale.",
+  "avoid": "Do not use WFC when the level needs a guaranteed layout: a route from entrance to exit, locked doors, a boss room. It only checks neighbors, so it can build a tidy map with no way through. If you only need borders that match, use a bitmask autotile lookup. If you need a skeleton, build a graph or BSP first, fix those tiles, and let WFC fill the details. Also start with a tiny tileset: 100 or more tiles with sparse adjacency fail often and are hard to debug.",
+  "verify": "Generate 1000 seeds at the real grid size and log the first-try contradiction rate and the number of restarts; a good start is under 5% first-try failures and every seed finishing within 50 restarts. After each run, check every neighboring pair against the adjacency table and expect 0 violations. Run the same seed twice and expect identical output. If the level needs a route, flood-fill from the entrance and print how many seeds reach the exit (target 1000 of 1000, or force it with fixed tiles)."
+ },
+ "l-systems": {
+  "symptoms": [
+   "trees all look the same or are copy pasted",
+   "branches look hand drawn and not grown",
+   "i need many different plants or trees without modeling each",
+   "the plant generator gets slow at higher iterations",
+   "branches pass through each other"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "book-chapter",
+    "title": "The Algorithmic Beauty of Plants",
+    "by": "Przemyslaw Prusinkiewicz, Aristid Lindenmayer",
+    "year": 1990,
+    "venue": "Springer; free PDF from algorithmicbotany.org, Ch. 1 Graphical modeling using L-systems",
+    "url": "https://algorithmicbotany.org/papers/abop/abop.pdf",
+    "why": "The book on L-systems, free from the authors. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each."
+   },
+   {
+    "kind": "paper",
+    "title": "Mathematical models for cellular interactions in development I. Filaments with one-sided inputs",
+    "by": "Aristid Lindenmayer",
+    "year": 1968,
+    "venue": "Journal of Theoretical Biology",
+    "doi": "10.1016/0022-5193(68)90079-9",
+    "why": "The original paper that introduced the rewriting system, for filaments of cells and not yet for drawing plants."
+   },
+   {
+    "kind": "paper",
+    "title": "Graphical applications of L-systems",
+    "by": "Przemyslaw Prusinkiewicz",
+    "year": 1986,
+    "venue": "Graphics Interface 1986",
+    "url": "https://algorithmicbotany.org/papers/graphical.gi86.pdf",
+    "why": "Where the turtle interpretation comes in: how a string becomes lines and branches on the screen."
+   },
+   {
+    "kind": "paper",
+    "title": "Modeling Trees with a Space Colonization Algorithm",
+    "by": "Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz",
+    "year": 2007,
+    "venue": "Eurographics Workshop on Natural Phenomena 2007",
+    "url": "https://algorithmicbotany.org/papers/colonization.egwnp2007.html",
+    "why": "The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about."
+   },
+   {
+    "kind": "paper",
+    "title": "Self-organizing tree models for image synthesis",
+    "by": "Wojciech Palubicki et al.",
+    "year": 2009,
+    "venue": "SIGGRAPH 2009",
+    "doi": "10.1145/1531326.1531364",
+    "why": "Trees that grow from buds competing for light and space, with controls for pruning and bending. The step beyond pure rewriting."
+   },
+   {
+    "kind": "docs",
+    "title": "L-System manual",
+    "by": "Paul Bourke",
+    "year": 1991,
+    "url": "https://paulbourke.net/fractals/lsys/",
+    "why": "A short user manual with many rule sets to copy: snowflakes, ferns, bushes and the numbers (angle, iterations) for each."
+   },
+   {
+    "book": "nature2",
+    "where": "Ch. 8 Fractals (L-systems section)",
+    "why": "An approachable code walk-through of an L-system with a turtle, in p5.js you can run in the browser."
+   },
+   {
+    "kind": "docs",
+    "title": "SpeedTree",
+    "by": "Interactive Data Visualization",
+    "year": 2024,
+    "url": "https://www.speedtree.com/",
+    "why": "The tool most shipped game trees come from. A useful reference for what production trees need (wind, LODs, billboards) that a rewriting system alone does not give you."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Procedural Content Generation in Games, Ch. 5 Grammars and L-systems with applications to vegetation and levels",
+    "by": "Julian Togelius, Noor Shaker, Joris Dormans",
+    "year": 2016,
+    "url": "https://pcgbook.com/",
+    "why": "A textbook chapter that puts L-systems next to other grammars, including how they were used for levels."
+   }
+  ],
+  "engines": {
+   "unity": "No L-system component. Build the string in C#, then turn it into one Mesh (a tube per segment) or a LineRenderer for debugging. The built-in Tree Editor (GameObject > 3D Object > Tree) is hand-edited, not rule-based. For a forest, bake one Mesh per species and draw it with GPU instancing. Unity.Mathematics.Random(seed) keeps it repeatable.",
+   "unreal": "No L-system node. Generate in C++ with FRandomStream, build a ProceduralMeshComponent or a UStaticMesh at build time, and scatter finished trees with the PCG Framework or Procedural Foliage. SpeedTree assets import directly and bring wind, LODs and billboards that a generated mesh will lack.",
+   "godot": "No built-in L-system. For 2D, draw the segments in a Node2D's _draw() or fill a Line2D; for 3D, build an ArrayMesh once and draw many copies with MultiMeshInstance3D. Use RandomNumberGenerator with a fixed seed."
+  },
+  "vr": "A tree you walk up to is seen close and in stereo, so tubes need real thickness and enough sides to look round, and flat billboards give the trick away. Bake the plant once into a mesh with LODs and not at runtime.",
+  "avoid": "Do not use an L-system when you need one specific, art-directed tree or a plant that must match a concept sketch; rules are hard to steer and the artist will fight them. Do not grow plants at runtime for a whole forest either: bake a few dozen variants and instance them. If the branches must fill a canopy shape or avoid walls, switch to space colonization before you add more rules. And if the need is only rotated and scaled copies of a few trees, scattering with random scale and rotation is simpler.",
+  "verify": "Print the string length and segment count after each iteration and check they follow the expected growth (for F -> F[+F]F[-F]F, 5 times more F per round) and stay under your cap, such as 200,000 characters. Assert that brackets balance and the stack is empty at the end. Time one generation plus mesh build and keep it under a frame budget you choose, or move it to load time. Draw the same seed twice and compare vertex hashes (target: identical), then generate 20 seeds and check by screenshot that no two silhouettes match and none self-intersects more than a small amount."
+ },
+ "dungeon-generation": {
+  "symptoms": [
+   "generated levels have unreachable rooms or an exit that is walled off",
+   "caves split into disconnected islands",
+   "generated levels feel random and have no pacing",
+   "levels are all dead ends with no loops or shortcuts",
+   "roguelike levels need to be generated but must always be finishable"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "Spelunky Generator Lessons",
+    "by": "Darius Kazemi",
+    "year": 2013,
+    "url": "https://tinysubversions.com/spelunkyGen/",
+    "why": "A working copy of Spelunky that shows how a 4 by 4 grid of rooms gets a guaranteed solution path first, and the rest of the rooms second."
+   },
+   {
+    "kind": "article",
+    "title": "Dungeon Generation in Unexplored",
+    "by": "Boris the Brave",
+    "year": 2021,
+    "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+    "why": "How the graph rewriting rules of Unexplored build lock-and-key dungeons, with the rule examples."
+   },
+   {
+    "kind": "article",
+    "title": "Unexplored's Secret: 'Cyclic Dungeon Generation'",
+    "by": "Tommy Thompson",
+    "year": 2021,
+    "url": "https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-",
+    "why": "A readable account of Joris Dormans's cycles: why loops make better levels than trees and how the locked-door pattern is built."
+   },
+   {
+    "kind": "paper",
+    "title": "Generating Missions and Spaces for Adaptable Play Experiences",
+    "by": "Joris Dormans, Sander Bakkes",
+    "year": 2011,
+    "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+    "doi": "10.1109/TCIAIG.2011.2149523",
+    "why": "The research behind cyclic generation: a mission graph first, then a space built to fit it."
+   },
+   {
+    "kind": "article",
+    "title": "Rooms and Mazes: A Procedural Dungeon Generator",
+    "by": "Bob Nystrom",
+    "year": 2014,
+    "url": "https://journal.stuffwithstuff.com/2014/12/21/rooms-and-mazes/",
+    "why": "Places rooms, grows mazes around them and then connects regions on purpose, with a connectivity step you can copy."
+   },
+   {
+    "kind": "docs",
+    "title": "Basic BSP Dungeon generation",
+    "by": "RogueBasin",
+    "url": "https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation",
+    "why": "The binary space partition method step by step, with the choice of split and the way rooms get joined."
+   },
+   {
+    "kind": "docs",
+    "title": "Cellular Automata Method for Generating Random Cave-Like Levels",
+    "by": "RogueBasin",
+    "url": "https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels",
+    "why": "The 4-5 rule for caves, and a section on the isolated cave problem with flood fill as the fix."
+   },
+   {
+    "kind": "docs",
+    "title": "Random Walk Cave Generation",
+    "by": "RogueBasin",
+    "year": 2014,
+    "url": "https://www.roguebasin.com/index.php?title=Random_Walk_Cave_Generation",
+    "why": "The drunkard walk: how long to walk and how to stop, and what the shapes look like."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Procedural Content Generation in Games, Ch. 3 Constructive generation methods for dungeons and levels",
+    "by": "Noor Shaker, Antonios Liapis, Julian Togelius, Ricardo Lopes, Rafael Bidarra",
+    "year": 2016,
+    "url": "https://pcgbook.com/",
+    "why": "A free textbook chapter that compares the carving methods and shows how to combine them."
+   },
+   {
+    "book": "spelunky",
+    "where": "the chapters on prototyping and procedural room design",
+    "why": "Derek Yu on how room templates, a guaranteed path and systemic traps made the levels both readable and surprising."
+   }
+  ],
+  "engines": {
+   "unity": "Keep the grid in a plain int[,] or NativeArray<byte> and carve there. Write it to a Tilemap with SetTilesBlock, with a RuleTile for the borders. Run the flood fill on your array, not on tiles read back from the Tilemap. Use Unity.Mathematics.Random(seed) per level. If enemies need to walk it, build the navigation surface after carving (AI Navigation package, NavMeshSurface.BuildNavMesh).",
+   "unreal": "Generate on a grid in C++ with FRandomStream, then spawn room meshes as Instanced Static Mesh instances, or feed the grid into the PCG Framework. For AI set Project Settings > Navigation Mesh > Runtime Generation to Dynamic, so the navmesh rebuilds after spawning. Your grid flood fill stays the authority on reachability.",
+   "godot": "Use TileMapLayer (Godot 4.3+; TileMap is deprecated) with set_cell, and keep your own array for the flood fill. AStarGrid2D gives a ready reachability check: get_id_path returns an empty array when there is no route. Use set_cells_terrain_connect to draw borders after carving, and RandomNumberGenerator with a seed per level."
+  },
+  "vr": "Room-scale play needs corridors wide enough for the player body plus a controller swing, so check minimum width in the same pass as connectivity. Sharp bends and cramped caves are also uncomfortable with smooth locomotion.",
+  "avoid": "Do not use a random carver when the level must teach, pace difficulty or deliver a puzzle with keys, locks and bosses: random shapes carry no intent. Build the mission graph first (start, key, lock, exit, optional loops) and fit rooms to it, or stitch hand-authored rooms along a guaranteed path as Spelunky does. For a short game with a handful of levels, hand-made maps cost less than a generator plus its validators, and they play better. Never ship any carver without a reachability check.",
+  "verify": "Generate 1000 seeds and flood-fill each from the start. Assert that every floor cell you keep and the exit are reachable, and log the failure rate: target 0 after repair, and under 10% of attempts rejected before repair. Print the start-to-exit path length and its minimum, median and maximum over all seeds (target: no seed below the minimum you chose, for example 30 steps). If the game has keys and locks, simulate a playthrough that picks up keys and opens locks, and assert it reaches the exit on every seed. Add a debug overlay that colors unreachable floor red."
+ }
+}

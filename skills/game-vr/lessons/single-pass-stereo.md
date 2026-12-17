@@ -1,10 +1,16 @@
 # Single-pass stereo
 
+Also called: single pass instanced, multiview, instanced stereo, OVR_multiview, mobile multiview, stereo instancing, multi-pass stereo, stereo rendering mode, double draw calls VR, SPI, UNITY_VERTEX_OUTPUT_STEREO, render both eyes.
+
 A VR frame has two views, one per eye, and drawing the scene twice doubles every draw call and every state change on the CPU. Single-pass stereo draws both eyes at once: each draw is issued once with two instances (or through a multiview extension), and the vertex shader picks the left or right eye matrix and render-target slice for each. The CPU cost of a frame becomes about the same as a flat game, which is why it is the default on Quest and PSVR2. Shaders and post effects must be written to support it, or they render into one eye only.
 
 ## When to use it
 
 In every VR title. Multi-pass is a fallback for old hardware or for debugging a shader that is broken in one eye.
+
+## When not to use it
+
+Do not leave multi-pass on as the answer to one-eye shader bugs: switch to it only to confirm the bug is a missing stereo macro, then fix the shader. Do not enable single-pass on hardware or APIs that do not support it. It only cuts CPU and draw cost, so check the CPU render time before switching modes to chase a GPU problem. Do not judge draw calls in the flat editor view; measure in the headset.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Use single-pass instanced (multiview) stereo, make every custom shader stereo-aw
 ## Mistakes to avoid
 
 A custom shader without the stereo macros: it renders in one eye only or at the wrong depth in the other. Screen-space effects that sample the whole texture instead of their eye's slice. Comparing draw calls in the editor's flat view and assuming the headset matches.
+
+## Check that it worked
+
+Print the active stereo rendering mode at startup (assert Single Pass Instanced or Multiview) and log draw calls and CPU render-thread ms per frame in the headset, then compare with multi-pass on the same scene; expect roughly half the draw calls. Capture both eyes for every custom shader and post effect and assert each eye shows the effect. Put a marker that only the right eye should show in a screen-space effect and check it appears in the right eye and not the left.
 
 ## In VR
 

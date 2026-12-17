@@ -59,7 +59,9 @@
    "unreal": "Instanced Static Mesh / HISM components; auto-instancing of identical static meshes; Nanite for high-poly geometry. `stat scenerendering` for draw counts.",
    "godot": "MultiMeshInstance3D for repeated meshes; the renderer batches 2D automatically."
   },
-  "vr": "Use single-pass stereo (Multiview on Quest and other Android headsets, single-pass instanced on PC VR and consoles) so each draw renders both eyes; otherwise draw calls double. Check the stereo rendering mode in each platform's XR plug-in settings, because it is set per provider."
+  "vr": "Use single-pass stereo (Multiview on Quest and other Android headsets, single-pass instanced on PC VR and consoles) so each draw renders both eyes; otherwise draw calls double. Check the stereo rendering mode in each platform's XR plug-in settings, because it is set per provider.",
+  "avoid": "Do not batch or instance anything until a capture shows the CPU render thread is the slow side. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls change nothing. Do not hand-write instancing where the engine already batches (SRP Batcher, Unreal auto-instancing, Godot 2D batching); first find why batches break (Unity Frame Debugger, `stat scenerendering` in Unreal). Do not merge a whole level into one mesh to cut calls, because that defeats culling.",
+  "verify": "Read the call count at one fixed camera spot before and after: Unity Frame Debugger event count or the Stats window Batches, Unreal `stat scenerendering` (mesh draw calls), Godot Debugger > Monitors > Draw Calls. Assert it fell by the expected factor (for 400 identical crates, from about 400 to a handful). Then check the render-thread or CPU frame time on the same camera path improved; if the count fell but ms did not, calls were not the bottleneck. Compare a screenshot to confirm per-object tint, scale and rotation survived instancing."
  },
  "overdraw": {
   "symptoms": [
@@ -116,7 +118,9 @@
    "unreal": "Optimization Viewmodes > Shader Complexity and Quad Overdraw; Niagara Sub UV cutout (Bounding Geometry) to trim sprites.",
    "godot": "Viewport debug draw > Overdraw."
   },
-  "vr": "VR is almost always fill-rate bound: two high-resolution views, and a mobile GPU on standalone headsets. Fixed foveated rendering (Quest, most PC runtimes) or eye-tracked foveation (PSVR2, Quest Pro, Varjo) helps; still keep large translucent planes and screen-filling particles away from the camera."
+  "vr": "VR is almost always fill-rate bound: two high-resolution views, and a mobile GPU on standalone headsets. Fixed foveated rendering (Quest, most PC runtimes) or eye-tracked foveation (PSVR2, Quest Pro, Varjo) helps; still keep large translucent planes and screen-filling particles away from the camera.",
+  "avoid": "Do not spend time on overdraw before confirming you are pixel-bound: set the render scale to 0.5 or lower the window size, and if GPU time does not fall by a clear margin, overdraw is not your problem. It rarely matters for opaque scenes (early depth tests skip hidden pixels) or for a single smoke puff on desktop. It matters on mobile, with full-screen smoke, grass and layered UI. Cutting the particle count while each particle gets bigger usually makes it worse; shrink or trim the quads instead.",
+  "verify": "Turn on the overdraw view (Unity Scene view Overdraw or URP Rendering Debugger, Unreal Quad Overdraw and Shader Complexity, Godot debug draw Overdraw) at the worst-case spot, for example standing inside the biggest smoke cloud. No large area should reach 8 layers or more, and typical effects should stay near 4. Measure GPU ms at that same spot before and after, plus at 50% resolution, to prove pixels were the cost. If you added half-resolution smoke, take a screenshot and check for halos around nearby objects."
  },
  "frustum-culling": {
   "symptoms": [
@@ -181,7 +185,9 @@
    "unreal": "Automatic (plus HZB occlusion). Fix with Bounds Scale or custom bounds on the component; 'show Bounds' to inspect.",
    "godot": "Automatic. GeometryInstance3D.custom_aabb or extra_cull_margin for shader-displaced meshes."
   },
-  "vr": "Cull against the union of both eye frusta (engines do this in single-pass stereo). Vertex-animated foliage and shader-displaced meshes need enlarged bounds or they pop at the edge of one eye only."
+  "vr": "Cull against the union of both eye frusta (engines do this in single-pass stereo). Vertex-animated foliage and shader-displaced meshes need enlarged bounds or they pop at the edge of one eye only.",
+  "avoid": "Do not write your own frustum culling in Unity, Unreal or Godot for normal meshes: it is on by default, and a second pass only adds cost. Write one only for something the engine cannot see into: instanced crowds, GPU particles or a custom renderer. Never turn culling off to fix an object that vanishes at the screen edge; the bounds are too small (animation, vertex shader or particles move it outside). This is not occlusion culling: objects hidden behind a wall are still inside the frustum.",
+  "verify": "Unit test the box or sphere against the six planes: fully inside, fully outside, straddling one plane, a huge object whose centre is outside but whose edge crosses the view. Straddling must count as visible. For 10,000 random objects compare your result with a brute-force reference and assert zero false negatives (nothing culled that is actually visible). Turn the camera away and assert the drawn count falls to near zero. For animated or shader-displaced meshes, place them one pixel inside the screen edge and assert they are drawn, with the bounds gizmo on."
  },
  "level-of-detail": {
   "symptoms": [
@@ -260,6 +266,8 @@
    "unreal": "Static Mesh LOD Screen Size and auto LOD generation; Nanite for most static geometry; HLOD for distant clusters. For skeletal meshes: Update Rate Optimization (bEnableUpdateRateOptimizations), VisibilityBasedAnimTickOption, and the Animation Budget Allocator.",
    "godot": "Automatic mesh LOD on import (lod_bias), visibility ranges (HLOD) with fade."
   },
-  "vr": "Pick LODs by per-eye screen size, and use dithered cross-fade: popping is much more noticeable in a headset. Large LOD bias for distant objects is cheap because VR resolution falls off at the periphery with foveation."
+  "vr": "Pick LODs by per-eye screen size, and use dithered cross-fade: popping is much more noticeable in a headset. Large LOD bias for distant objects is cheap because VR resolution falls off at the periphery with foveation.",
+  "avoid": "Do not add LODs to a fixed camera, a small room, or objects that never appear small. Skip them for meshes under a few hundred triangles, and in Unreal for static meshes with Nanite on, which does it itself. LODs only cut vertex and triangle work (and bone or material cost if you lower those): if the capture shows you are CPU-bound on draw calls or pixel-bound (see overdraw and render scale), LODs will not change frame time. Check the triangle count and GPU vertex time first.",
+  "verify": "At one fixed camera spot (for example 100 rocks spread near to far), log the triangle count and GPU ms with LODs off and on; the triangle count should fall by the ratio you designed (for instance 1,280 to 80 to 20 per rock far away) and the GPU time should follow. Take a screenshot at each switch distance and compare against the higher LOD; the difference should be small. Oscillate the camera distance about 3% around each threshold for 5 s and count LOD changes: with hysteresis of about 10% you should see one or two, not dozens. Check that shadows use the same LOD."
  }
 }

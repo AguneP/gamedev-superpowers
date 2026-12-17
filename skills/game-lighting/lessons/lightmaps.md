@@ -1,10 +1,16 @@
 # Lightmaps (baked lighting)
 
+Also called: light baking, Lightmass, GPU Lightmass, Progressive Lightmapper, LightmapGI, lightmap UV, lightmap resolution, static lighting, Bakery, lightmapping, radiosity bake, Generate Lightmap UVs.
+
 A lightmap is a texture that stores the lighting on static surfaces, computed offline and sampled at runtime with a second UV set. Because it is baked, it can include expensive effects such as soft shadows and several bounces of indirect light, and the runtime cost is one texture fetch. Quake (1996) stored low-resolution lightmaps per surface and combined them with textures in a surface cache; Source's VRAD compiler bounces light with radiosity, and Half-Life 2 baked three lightmaps per surface, one per basis direction, so normal maps still react to baked light (radiosity normal mapping), and lit moving characters from an ambient cube sampled from the bake. Modern engines bake with path tracers (Unity Progressive Lightmapper, Unreal Lightmass and GPU Lightmass, Godot LightmapGI). The hard parts are UVs and limits: every face needs its own non-overlapping space in the lightmap UVs with padding between charts, texel density must be even, and nothing that moves can change the bake.
 
 ## When to use it
 
 Static or mostly static scenes where lighting quality matters and runtime GI is too expensive: mobile, standalone VR, stylised and architectural scenes, and most games before realtime GI. Avoid for time-of-day cycles, destructible or user-built levels, and huge open worlds where lightmap memory and bake time explode.
+
+## When not to use it
+
+Don't bake lightmaps for scenes with a time-of-day cycle, destructible or player-built levels, mostly moving geometry, or huge open worlds where memory and bake time explode; use realtime GI, probes or a few dynamic lights. In a small stylised game with simple lighting, unlit or vertex-lit materials may look the same with no UV2 work. If you only target desktop and console and the engine has realtime GI, try that before committing to a bake workflow. Never ship a bake without checked lightmap UVs.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Bake indirect lighting for static geometry: generate a second UV set per mesh (n
 ## Mistakes to avoid
 
 Reusing the texture UVs (with mirrored or overlapping charts) as lightmap UVs, so two faces share one texel. Too little padding, so dark texels bleed across seams once mipmapped or filtered. Uneven texel density, giving sharp shadows on one wall and blurry blobs on the next. Baking a scene, then moving a prop, and shipping stale shadows. Forgetting light probes, so dynamic characters look pasted onto a lit level. Lightmap atlases that blow the memory budget on mobile.
+
+## Check that it worked
+
+Use the engine's checkers: Unity Scene view Global Illumination modes (UV Overlap, Texel Validity, UV Charts), Unreal's Lightmap Density view mode. Check texel density is within 2x across the scene, charts have at least 2 texels of padding, and no lightmap UVs overlap; fail the build otherwise. Log total atlas memory against your budget, and record bake time. Screenshot with lightmaps on and off to find seams, black patches and light leaks, and stand a dynamic character in baked shadow and in baked sun to check the probes match.
 
 ## In VR
 

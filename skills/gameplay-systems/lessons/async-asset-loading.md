@@ -1,10 +1,16 @@
 # Soft references and async loading
 
+Also called: Addressables, soft references, TSoftObjectPtr, hard references, AssetReference, LoadAsync, FStreamableManager, load_threaded_request, background loading, asset manager, hard reference chain, loading screen.
+
 A hard reference makes an asset load whenever the thing referencing it loads, so one blueprint or prefab can quietly pull hundreds of megabytes into memory and into the load screen. A soft reference stores only the asset's path; the game loads it on request, usually asynchronously on a background thread, and gets a callback when it is ready. Good loading design decides what must be resident, what is preloaded ahead of need, and what is loaded on demand, and keeps a handle so the asset stays loaded only as long as it is used. Synchronous loads during gameplay are a common source of hitches.
 
 ## When to use it
 
 Any game larger than a prototype: open worlds, level transitions, character customisation, ability VFX and anything spawned on demand. Small games that fit in memory can load everything up front.
+
+## When not to use it
+
+Do not turn a small game into soft references and handle management if everything fits in memory and the load screen is under a few seconds: load it all up front. Keep hard references for what is always resident (player, core UI). Check that the freeze really is loading before building this: it stalls on first use only, and the capture shows Resources.Load, LoadObject, a synchronous scene or texture load or a texture upload on the main thread. If the stall comes back on every use it is garbage collection or instantiation, and if the assets are already loaded but the first draw of a new material still stalls it is shader compilation. Neither is fixed by async loading.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Reference big or optional assets (meshes, textures, sounds, ability VFX, other l
 ## Mistakes to avoid
 
 Hard references from the player or game mode that pull most of the game into memory. Loading synchronously on demand (LoadObject / Resources.Load) in gameplay, which hitches. Requesting the asset at the moment it is needed instead of ahead. Never releasing handles, so memory only grows. Not testing on the slowest storage you ship on.
+
+## Check that it worked
+
+Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait.
 
 ## In VR
 

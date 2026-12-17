@@ -23,3 +23,16 @@ Each area below can cause this. Match the closest description, then read that le
 
 - memory grows over a session and there is no per-system breakdown: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
 - the profiler shows GC or CollectGarbage spikes; heavy per-frame allocations from string building, LINQ or temporary arrays; spawning and destroying many short-lived objects such as projectiles or effects: [Garbage collection hitches](../../game-performance/lessons/garbage-collection-hitches.md)
+
+## Retro hardware tricks
+
+- level art does not fit the tile or memory budget; texture memory is dominated by repeated or flat areas: [Tiles, deduplication and tile budgets](../../game-retro/lessons/tile-reuse.md)
+
+## GPU programming
+
+- compute shader gives right results with some item counts and garbage with others: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)
+
+## Animation
+
+- animation files are too big or eat too much memory: [Skeletal animation and skinning](../../game-animation/lessons/skeletal-skinning.md)
+- facial animation uses too much memory: [Blend shapes and facial animation](../../game-animation/lessons/facial-animation.md)

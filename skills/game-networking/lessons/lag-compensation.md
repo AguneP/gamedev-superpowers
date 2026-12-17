@@ -1,10 +1,16 @@
 # Lag compensation (server rewind)
 
+Also called: server rewind, hit registration, hitreg, favor the shooter, backwards reconciliation, shot behind cover, peeker's advantage, hitbox history, unlagged, Source engine lag compensation, rewind hitboxes, ping advantage.
+
 In a server-authoritative shooter, each client sees other players slightly in the past: their positions arrive with network latency and are then interpolated (Source's default is about 100 ms behind). If the server tested shots against current positions, players would have to lead targets by their ping. Lag compensation fixes this: the server keeps a short history of every player's hitboxes, and when a shot command arrives it rewinds the targets to where the shooter saw them (current time minus latency minus interpolation delay), runs the hit test, then restores them. Bernier described this for Half-Life in 2001, Source exposes it as CLagCompensationManager with one second of history by default, and Overwatch and VALORANT discuss tuning it. The trade-off is that the victim can be hit after reaching cover on their own screen, because the shooter's view was older. Games cap how far back they will rewind and often reduce or drop compensation for very high pings.
 
 ## When to use it
 
 Any client-server game with fast hitscan or short-flight weapons where players aim at moving opponents. Less useful for slow projectiles simulated on the server, melee with long windups, or lockstep games where everyone already sees the same state.
+
+## When not to use it
+
+Don't add server rewind for slow projectiles simulated on the server, long-windup melee, single-player or lockstep games, or when latency is so low (LAN, under 30 to 50 ms) that nobody complains about hit registration. If your netcode stack already provides it (Photon Fusion, Netcode for Entities), use that instead of writing your own history. Never trust a hit reported by the client. Cap the rewind, and reduce or drop compensation for very high pings.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Add server-side lag compensation: every server tick, store each player's hitbox 
 ## Mistakes to avoid
 
 Using the client's claimed hit result instead of a server test (trivial to cheat). Rewinding by ping only and forgetting the client's interpolation delay, so shots land consistently behind. Unlimited rewind, so a player on a 500 ms connection can kill you half a second after you reached cover. Rewinding the world geometry or doors inconsistently with players. Storing history at a different rate or pose than the client renders, so hitboxes do not match the animation the shooter saw.
+
+## Check that it worked
+
+Test with a moving target: a bot strafes at constant speed on the server, and a client with simulated 100 ms and 200 ms ping shoots at what it sees; aimed shots at the visible centre should register at about 95% or better. Log the rewind amount for every shot and assert it never exceeds MAX_REWIND (for example 200 ms). Draw rewound and current hitboxes in a debug overlay and compare with the client's rendered pose at the stamped time. Confirm a 500 ms client is clamped, and that positions are restored after every shot (compare before and after).
 
 ## In VR
 

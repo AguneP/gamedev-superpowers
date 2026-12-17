@@ -1,10 +1,16 @@
 # Forward, deferred and clustered shading
 
+Also called: forward rendering, deferred rendering, Forward+, clustered forward, tiled deferred, G-buffer, many lights, visibility buffer, light culling, MegaLights, tiled shading, light limit per object.
+
 Forward shading lights each object as it is drawn: the pixel shader loops over the lights that affect it. It is simple, handles transparency and MSAA, but cost grows with objects times lights, so engines cap lights per object (often 4-8). Deferred shading first writes surface data (albedo, normal, roughness, depth) into a G-buffer, then lights each screen pixel once per light that covers it. Lighting cost no longer depends on scene complexity, but the G-buffer is heavy: 4-5 render targets at about 20 bytes per pixel is roughly 40 MB written and read every frame at 1080p, MSAA is awkward, and transparent objects still need a forward pass. Tiled and clustered shading fix the many-lights problem for both: the screen is split into tiles (and clusters add depth slices), a compute pass builds a short list of lights per cell, and each pixel only loops over its cell's list. Clustered forward (Forward+) is the common modern default because it keeps forward's flexibility with deferred-like scaling to hundreds of lights.
 
 ## When to use it
 
 Forward for small scenes, VR and mobile, where MSAA and bandwidth matter more than light count. Deferred when you need many lights and screen-space effects that read the G-buffer (SSAO, SSR, decals) on desktop or console. Clustered/tiled forward when you want many lights and transparency or MSAA together; it is the default in Unity URP Forward+ and Godot Forward+.
+
+## When not to use it
+
+Don't change the rendering path (forward, deferred, clustered) unless a profile shows light count or G-buffer bandwidth as the cost; switching can break custom shaders, MSAA and transparency. With fewer than about 8 dynamic lights, or on mobile and standalone VR, plain forward is usually right. Don't write your own clustered renderer inside Unity, Unreal or Godot; use the engine's Forward+ or deferred path.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 scr
 ## Mistakes to avoid
 
 Lights with infinite range, which land in every cluster and defeat culling. Linear depth slices, which waste clusters far away and starve the near range. Using deferred on a bandwidth-limited GPU (mobile, standalone VR) and losing more to G-buffer traffic than you save. Forgetting that transparent objects in a deferred renderer need their own forward lighting path. Measuring with few lights and then shipping a level with 200.
+
+## Check that it worked
+
+Measure frame time at 10, 50, 200 and 500 dynamic lights from the same camera position on the target GPU: clustered cost should grow slowly, plain forward roughly linearly. Turn on the engine's light-count debug view and check that the maximum lights per cluster stays under the cap (for example 64) and that no light has an unbounded range. Compare screenshots of the old and new path with the same lights; they should match except for the known differences.
 
 ## Variants
 

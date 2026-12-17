@@ -36,7 +36,9 @@
     "where": "Chapter 5, Object Replication & Chapter 6, RPCs",
     "why": "Step-by-step C++ design of stateful object replication alongside remote procedure calls."
    }
-  ]
+  ],
+  "avoid": "Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.",
+  "verify": "Join-late test: on the host open the gate, then connect a second client and assert it reads gate.open == true on the first frame after spawn (log the value). Send a request from a wrong sender or from out of range and assert the server ignores it and the flag is unchanged. Deliver the same request twice and assert the final state equals one delivery. Repeat with network emulation of 150 ms latency and 2% loss and assert all peers converge within about one second of the last change."
  },
  "interest-management": {
   "symptoms": [
@@ -46,7 +48,7 @@
   ],
   "engines": {
    "unity": "In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.",
-   "unreal": "Start with actor relevancy and NetCullDistanceSquared. Profile Replication Graph for large actor counts.",
+   "unreal": "Start with actor relevancy and NetCullDistanceSquared. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).",
    "godot": "Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells."
   },
   "vr": "Group the head and hands of a remote avatar so they appear together. Keep tracking local.",
@@ -75,7 +77,9 @@
     "where": "Chapter 10, Scalability & Bandwidth Filtering",
     "why": "Practical techniques for spatial relevancy, update priority queues and packet budgets."
    }
-  ]
+  ],
+  "avoid": "Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.",
+  "verify": "Log outbound bytes per client per second with N entities spread over the world (try 1,000), once with broadcasting and once filtered. In the crowded area assert each client stays under your budget, and the sent entity count equals the number inside the radius plus your gameplay rules. Walk an observer back and forth over the edge for 30 s and assert no more than about two spawn or despawn events per crossing (wider exit radius works). Assert a newly revealed entity arrives with its full baseline on the same tick. Repeat with 150 ms latency and 2% loss."
  },
  "server-transfer": {
   "symptoms": [
@@ -114,7 +118,9 @@
     "where": "Chapter 10, Dedicated Servers & Sharding",
     "why": "Covers server authority handoffs, session state and cross-zone persistence."
    }
-  ]
+  ],
+  "avoid": "Do not build a multi-server handoff protocol for a game that runs in one server process, uses lobbies and matches, or changes areas behind a loading screen; a scene change that saves state through a session service is enough. Signals that you need it: one continuous world split across several server processes, and players crossing the border during play. Start with the loading screen version and add early preparation only when the measured pause at the border is unacceptable.",
+  "verify": "Simulate a crossing at 150 ms latency and 2% loss and measure the pause, from the last tick simulated on A to the first accepted input on B. Report it for a cold transfer and for one prepared early, and assert the prepared one stays under your limit (for example 500 ms). Send a stale write with the old epoch to A after the transfer and assert it is rejected and state is unchanged. Kill B mid-transfer and assert the player resumes with exactly one owner. Run 1,000 random transfers with random drops and assert no duplicated or lost entities and rewards."
  },
  "host-migration": {
   "symptoms": [
@@ -153,6 +159,8 @@
     "where": "Chapter 6, Peer-to-Peer & Host Migration",
     "why": "Explains host election, state snapshots and resuming cleanly after a host disconnects."
    }
-  ]
+  ],
+  "avoid": "Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.",
+  "verify": "In a three-peer test, kill the host process abruptly (no clean disconnect) between checkpoints. Assert exactly one successor is elected within a limit (for example 5 s), no two peers believe they are host, and a hash of world state at the same tick is equal on all peers after replay. Assert each external purchase or reward is issued once, not again on replay. Run it 100 times with random kill ticks, under 150 ms latency and 2% loss."
  }
 }

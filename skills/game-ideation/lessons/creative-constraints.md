@@ -1,10 +1,16 @@
 # Creative constraints
 
+Also called: game jam, limitations breed creativity, one button game, Ludum Dare, Global Game Jam, 48 hour jam, design constraints, creative limits, constraint-based design, jam theme, blank page problem.
+
 A blank canvas feels freeing, yet infinite options usually stall a project in endless pitch revisions. Deliberate creative constraints — one button, four colors, a 64×64 grid, a single room, or a 48-hour jam clock — slash the search space so you stop debating what genre to make and start discovering what makes one interaction sing. Many enduring game mechanics were born from strict hardware or self-imposed limits: Downwell's three-button gunboots, Papers Please's single booth, and Baba Is You's word-tile ruleset all emerged by taking choices away until the core idea had to carry the whole experience.
 
 ## When to use it
 
 At the start of a new project, during game jams, whenever scope creeps out of control, or when a team feels stuck debating too many possibilities.
+
+## When not to use it
+
+Don't impose tight constraints on a project that already has a defined scope, a working core loop or a team in production; there they just block features people need. They fit the start of a project or a jam. If a request clearly breaks the constraints in the brief, say so and ask which one wins instead of silently dropping either. Vague limits ('make it cozy') cannot be checked, so don't use them.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Pick 2–3 hard constraints before opening the engine (for example: max 2 inputs
 ## Mistakes to avoid
 
 Treating constraints as punishment instead of a lens. Adding "just one more button" or "one more system" on day two until the constraint disappears. Picking vague limits ("make it feel cozy") instead of concrete, testable ones ("no combat verbs, 3-minute day cycle").
+
+## Check that it worked
+
+Write the constraints as a numbered list at the top of the brief, each one countable (for example at most 2 input actions, 4 palette colors, 1 screen). Add a check that counts them: the number of actions in the input map, and the number of unique colors in a screenshot. Prototype at least 3 different mechanics inside the box. In a playtest, ask 3 new players to describe the core verb in one sentence after 2 minutes of play; at least 2 should get it right.
 
 ## In VR
 

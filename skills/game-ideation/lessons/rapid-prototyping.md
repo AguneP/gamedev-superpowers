@@ -1,10 +1,16 @@
 # Rapid graybox prototyping
 
+Also called: graybox, greybox, blockout, whitebox, paper prototype, prototype first, find the fun, core loop prototype, throwaway prototype, gray boxing, Modeling Mode, CSG blockout.
+
 The most expensive mistake in game development is building months of art, shaders, menus and lore on top of an unproven core loop. Rapid graybox prototyping separates finding the fun from making it pretty: you assemble a rough playable toy out of untextured boxes and debug lines in a few days, put it in someone's hands, and ask one question — is the 30-second loop compelling on its own? If not, you change the rule or throw the prototype away in an afternoon. Keeping prototypes visually ugly is a deliberate defense against emotional attachment.
 
 ## When to use it
 
 Every new game concept, major gameplay pillar, boss fight, movement controller or level gimmick — before production art, audio or narrative lock it in.
+
+## When not to use it
+
+Don't graybox a mechanic that is a known quantity (a standard jump, an inventory) or a question that only real content can answer, such as the emotional tone of a story or a 50-hour progression. It also doesn't suit a team already in late production. Never let the prototype grow into the shipped code; its job is to be thrown away.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Timebox every new mechanic prototype to 1–3 days using untextured primitives, 
 ## Mistakes to avoid
 
 Polishing shaders, UI or lore during week one so nobody dares cut a dull mechanic. Testing only with yourself (you already know the timing). Skipping the kill criteria and dragging a mediocre prototype straight into full production.
+
+## Check that it worked
+
+Before you start, write one fun question and a kill criterion, for example 'at least 2 of 3 new players restart the level on their own'. Timebox it: the commit history should span 3 days or less and the project should hold no imported art. Playtest with 3 people who did not build it and log time to first success, number of retries and how long each session lasts before they stop. Decide cut or iterate from those numbers and not from your own feeling.
 
 ## In VR
 

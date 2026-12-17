@@ -29,3 +29,11 @@ Each area below can cause this. Match the closest description, then read that le
 - gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch: [RPCs & replicated state](../../game-networking/lessons/rpc-replication.md)
 - server handoff duplicates inventory: [Server transfer](../../game-networking/lessons/server-transfer.md)
 - progress rolls back after disconnect; two hosts after reconnect: [Host migration](../../game-networking/lessons/host-migration.md)
+
+## Tools & pipeline
+
+- a value changed in play mode is still changed (or lost) after stopping: [Hot reload and live tuning](../../game-tools/lessons/hot-reload.md)
+
+## Retro hardware tricks
+
+- recoloring sprites duplicates the whole sprite sheet: [Indexed color and palette tricks](../../game-retro/lessons/palette-tricks.md)

@@ -1,10 +1,16 @@
 # Reflections
 
+Also called: reflection probes, reflection captures, SSR, screen space reflections, planar reflections, cubemap reflections, box projection, parallax-corrected cubemaps, Lumen Reflections, ray-traced reflections, mirror rendering, stochastic SSR.
+
 Glossy and mirror surfaces need to show what is around them. Reflection probes (cube maps) capture the scene from one point into six faces, prefiltered into mip levels for rough surfaces. They are cheap to sample but only correct at the capture point; parallax correction with a box or sphere proxy helps in rooms. Screen-space reflections (SSR) ray-march the depth buffer in the reflected direction. They line up perfectly with on-screen geometry, but anything off-screen, behind an object or facing away from the camera cannot be reflected, so reflections cut off at screen edges and vanish when you look down. SSR must fall back to probes where the ray fails. Ray-traced reflections trace real rays against the scene, so they work off-screen, but each hit needs shading (materials, lights, shadows), which is the expensive part. Common budgets are half resolution, rays only on surfaces below a roughness cutoff, and a denoiser for glossy results.
 
 ## When to use it
 
 Probes always, as the fallback. SSR for wet floors, water and polished surfaces seen at grazing angles in third- or first-person games. Ray-traced reflections for mirrors, glass and off-screen content on RT-capable PC and console hardware.
+
+## When not to use it
+
+Don't turn on screen-space or ray-traced reflections everywhere. Matte surfaces (roughness above about 0.4) look the same with a probe, and mobile and VR usually can't afford more than probes. Use planar reflections only for a single flat mirror or water surface, since each one costs a second render. In a mostly matte level, well-placed box-projected probes are enough.
 
 ## Reference design
 
@@ -28,6 +34,10 @@ Layer reflections: per-room box-projected reflection probes as the base, SSR (hi
 
 SSR with no fallback, leaving black holes where rays fail. A hard cut-off at the screen edge instead of a fade. One global sky cube map used indoors, making interiors glow. Probes captured with the wrong exposure or before lighting is final. Tracing ray-traced reflections on every rough surface where a probe would look the same.
 
+## Check that it worked
+
+Set up a reflective floor with an object just off screen and compare SSR on and off: count pixels in the reflective area with luminance under 0.01, which should be 0 (no black holes where rays fail). Pitch the camera down and sweep objects across the screen edge to check the reflection fades instead of cutting. Measure each technique's GPU time separately, and compare a probe's average brightness with the room's lighting; they should be within about 2x.
+
 ## Variants
 
 Reflection methods trade correctness for cost; shipped games layer several and fall back from one to the next.
@@ -36,8 +46,10 @@ Reflection methods trade correctness for cost; shipped games layer several and f
 - **Parallax-corrected probes** (2012): Intersect the reflected ray with a proxy box around the probe before the lookup, so the reflection lines up with the room. Cost: low. Good: convincing interiors from baked probes. Watch out: only correct for box-like rooms; static content.
 - **Planar reflections** (1990s →): Render the scene a second time from a camera mirrored in the plane. Cost: high (a second scene render). Good: exact for one flat surface such as water or a mirror. Watch out: one plane per extra render; doubles draw calls.
 - **Screen-space reflections** (2011 →): March the reflected ray through the depth buffer and reuse the color where it hits. Cost: medium. Good: dynamic, contact-correct reflections of what is on screen. Watch out: anything off screen or hidden is missing; needs a probe fallback.
+- **Hi-Z screen-space reflections** (2014): Build a max-depth mip chain of the depth buffer. The ray takes large steps through empty space and drops to finer mips only near a surface. The chapter also cone-traces the color pyramid for glossy blur. Cost: medium; the mip build plus fewer samples per ray than a linear march. Good: long rays stay affordable, and rough surfaces get blurrier reflections with distance. Watch out: same screen-space gaps as plain SSR; the fast tracer and the cone tracer want different step patterns.
 - **Stochastic SSR** (2015, Frostbite): Importance-sample rough reflections with a few rays per pixel, reuse neighbors' rays and filter over time. Cost: medium. Good: glossy reflections that match the material roughness. Watch out: screen-space limits remain; temporal noise.
 - **Ray-traced reflections** (2018 →): Trace reflection rays against the BVH, shade the hits, and denoise; often hybrid with SSR first. Cost: high. Good: off-screen and hidden objects reflect correctly. Watch out: shading the hit points is expensive; needs simplified materials and a denoiser.
+- **Hybrid SSR with ray-traced fallback** (2018 →): Trace the screen first, which is cheap and exact for what is visible. Rays that miss or leave the screen continue in the world (hardware rays or distance fields), and probes catch what is left. Lumen works this way. Cost: high but adaptive; expensive rays only where screen traces fail. Good: off-screen and hidden surfaces appear, and on-screen detail stays sharp. Watch out: visible seams where the tracers disagree; needs ray-tracing hardware or distance fields, plus denoising and tuning.
 
 ## In VR
 

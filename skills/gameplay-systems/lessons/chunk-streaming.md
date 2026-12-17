@@ -1,10 +1,16 @@
 # Chunk streaming
 
+Also called: world streaming, open world loading, level streaming, World Partition, streaming sources, additive scenes, infinite world, chunk loading, Minecraft chunks, load radius hysteresis, Data Layers, Level Streaming Volumes.
+
 A huge world does not fit in memory, and the player sees only a small part of it. Cut it into square chunks, load the ones nearby and drop the ones left behind. The cost then depends on how far you can see, not on how big the world is. There is one trap. With a single distance for loading and unloading, a player who paces across a border reloads the same chunks again and again. The bottom map in the demo unloads a little later than it loads, and the problem disappears.
 
 ## When to use it
 
 Use it when the world is too big for memory or takes too long to load in one go. A level that loads in two seconds does not need it. Plan for it early, because saves, AI and quests all have to handle places that are not loaded.
+
+## When not to use it
+
+Do not stream a world that loads in a couple of seconds or fits in memory on your lowest device: use one scene and a loading screen, because streaming makes saves, AI and quests handle places that are not loaded. Do not hand-write it in Unreal when World Partition covers the case. If the hitch comes from creating hundreds of objects in the frame a chunk arrives, smaller chunks do not fix it; spread the instantiation over frames. A freeze when a big texture or scene first loads is asset loading, so use async loading and preloading for that.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Split the world into equal chunks. Each time the player enters a new chunk, requ
 
 Loading in the background, then creating five hundred objects in one frame, which still causes a hitch. Releasing a chunk before its changes are saved. Letting a fast vehicle outrun the loader; load further ahead in the direction of travel. Placing objects far from the origin in single precision, where they start to shake after a few kilometers.
 
+## Check that it worked
+
+Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived.
+
 ## In VR
 
 A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching.
@@ -40,7 +50,7 @@ A stall during a load is felt as the world freezing to the head. Loads must be f
 
 ## Sources
 
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapter on resources and the file system (streaming, world chunks, memory management for streaming)). How shipped engines lay out world chunks, async I/O and memory pools for streaming.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 7 Resources and the File System (streaming, world chunks)). How shipped engines lay out world chunks, async I/O and memory pools for streaming.
 - [Streaming in Sunset Overdrive's Open World](https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s) (Elan Ruskin (Insomniac Games), 2015). A real move from levels to an open world: streaming layout, memory budgets and what went wrong.
 - [Zen of Streaming: Building and Loading 'Ghost of Tsushima'](https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and) (Adrian Bentley (Sucker Punch Productions), 2021). Console streaming at scale: data layout, build pipeline and load prioritisation.
 - [Half Tile Offset Streaming World Grids](https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/) (Alan Wolfe, 2017). A neat trick that reduces how many tiles you must keep loaded around the player.

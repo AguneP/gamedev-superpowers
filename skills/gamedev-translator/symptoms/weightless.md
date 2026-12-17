@@ -30,3 +30,20 @@ Each area below can cause this. Match the closest description, then read that le
 ## VR
 
 - haptics feel like a cheap buzz: [Haptics](../../game-vr/lessons/haptics.md)
+
+## Physics engines
+
+- the simulation explodes when i make a spring stiffer: [Numerical integration](../../game-physics/lessons/integrators.md)
+- stiffness changes when i change the frame rate: [Constraints and solvers](../../game-physics/lessons/constraint-solvers.md)
+
+## Animation
+
+- feet slide on the ground when the character walks: [Root motion and motion warping](../../game-animation/lessons/root-motion.md)
+- mocap locomotion looks great in the clip but stiff in game: [Motion matching](../../game-animation/lessons/motion-matching.md)
+- feet float or sink on stairs and slopes; tail, ears or head follow too stiffly or with no overshoot: [Procedural animation and foot placement](../../game-animation/lessons/procedural-animation.md)
+- cloth looks stiff at low frame rate and floppy at high frame rate: [Secondary motion: spring bones, cloth and hair](../../game-animation/lessons/secondary-motion.md)
+- feet slide or skate after retargeting: [Animation retargeting](../../game-animation/lessons/retargeting.md)
+
+## Environment rendering
+
+- trees look stiff and dead: [Foliage wind animation](../../game-environment/lessons/foliage-wind.md)

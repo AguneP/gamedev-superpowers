@@ -1,10 +1,16 @@
 # Flat and smooth shading
 
+Also called: smooth normals, Gouraud shading, Phong shading, faceted look, low poly look, shade smooth, hard edges, vertex normals, smoothing groups, split normals, recalculate normals, faceted vs smooth.
+
 Flat shading uses one normal direction per face. Smooth shading interpolates vertex normals across each triangle. The shading can look round even when the contour is still made of straight edges. Compare both meshes and toggle the wireframe.
 
 ## When to use it
 
 Use for rounded props or deliberate facets on stylized models.
+
+## When not to use it
+
+Don't use smooth shading or a normal map to fix an angular silhouette: the outline stays faceted, so add geometry or accept the style. Don't smooth a hard-surface mesh across its whole surface, which gives dark smudges at sharp corners; use an angle threshold (about 30° to 60°), smoothing groups or split normals. For a deliberate low-poly look, keep flat shading and don't smooth it to "clean it up".
 
 ## Reference design
 
@@ -24,6 +30,10 @@ Compare flat and interpolated normals on identical geometry. Inspect the contour
 ## Mistakes to avoid
 
 Trying to fix an angular silhouette with smooth shading or a normal map.
+
+## Check that it worked
+
+Render the same mesh with flat and smooth normals under one light, with a wireframe toggle, and confirm the silhouette is identical in both; if the outline is the problem, it needs geometry. Compare vertex counts after import, because splitting normals duplicates vertices, and check the increase against your budget. Rotate a light 360° around the mesh, capture eight frames and look for dark creases where faces meet at less than about 60°. Compare the import settings (import normals against calculated normals) side by side.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Stat systems and modifiers
 
+Also called: buffs and debuffs, stat stacking, modifier stack, additive vs multiplicative, attributes, FGameplayAttributeData, stat calculation, percent increase, increased vs more, RPG stats, buff stacking, dirty flag stats.
+
 Most RPG and action games compute a stat from a base value plus a list of modifiers from gear, buffs, talents and auras. The usual order is: base, plus all flat additions, times the sum of percentage increases, times each separate multiplier, then clamp. The order changes results a lot: +10 then x1.5 gives 15 more than x1.5 then +10 when the base is 20 (own arithmetic). Whether percentages add together ('increased' in Path of Exile, summed 'Multiplicitive' modifiers in Unreal GAS) or multiply each other ('more' multipliers) decides how strong stacking gets. Stacking rules matter too: does the same buff applied twice stack, refresh duration, or keep only the strongest? Keep the base value separate from the current value and recompute the current value from modifiers, never by editing it directly.
 
 ## When to use it
 
 Any game with buffs, gear, talents or auras that change numbers: RPGs, ARPGs, survival, roguelites, MOBAs, shooters with perks. Skip for games with a handful of fixed stats.
+
+## When not to use it
+
+Don't build a modifier stack with sources, stack groups and priorities when the game has a handful of fixed stats and one or two buffs; a base value and a multiplier will do. If the project already uses GAS or another attribute system, extend it instead of writing a parallel one. Don't add dirty flags and lazy recompute until the profiler shows recompute cost; for tens of stats, recompute when a modifier changes.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Represent each stat as base value plus a list of modifiers {source, op (Add, Add
 ## Mistakes to avoid
 
 Editing the current value directly ('speed *= 1.2' on buff start, '/= 1.2' on end), which drifts with rounding and breaks when buffs overlap. Different code paths for tooltips and real calculations. Undocumented order between systems. Letting multiplicative bonuses stack without limit, creating exponential power. No stacking rules, so the same aura from five allies stacks five times. Not recomputing dependent stats when a base stat changes.
+
+## Check that it worked
+
+Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.
 
 ## In VR
 

@@ -94,6 +94,16 @@
      "parallax-layers"
     ]
    },
+   "retro": {
+    "title": "Retro hardware tricks",
+    "description": "Palettes, dithering, tiles and pre-rendered views: tricks born from tight hardware limits that still make small games look rich.",
+    "lessons": [
+     "palette-tricks",
+     "ordered-dithering",
+     "tile-reuse",
+     "prerendered-views"
+    ]
+   },
    "art3d": {
     "title": "3D modeling",
     "description": "Build reusable pieces, shape highlights and unwrap surfaces for paint.",
@@ -139,6 +149,28 @@
      "spatial-partitioning"
     ]
    },
+   "physics": {
+    "title": "Physics engines",
+    "description": "How a physics step works inside: integrators, constraints and solvers, and why simulations explode, jitter or stretch.",
+    "lessons": [
+     "integrators",
+     "constraint-solvers"
+    ]
+   },
+   "animation": {
+    "title": "Animation",
+    "description": "How characters move: skinning, root motion, motion matching, procedural animation, ragdolls, secondary motion, faces and retargeting.",
+    "lessons": [
+     "skeletal-skinning",
+     "root-motion",
+     "motion-matching",
+     "procedural-animation",
+     "ragdolls",
+     "secondary-motion",
+     "facial-animation",
+     "retargeting"
+    ]
+   },
    "systems": {
     "title": "Gameplay systems",
     "description": "Organize behavior, reuse objects, stream worlds and save player progress.",
@@ -153,6 +185,17 @@
      "chunk-streaming",
      "save-games",
      "fixed-point-math"
+    ]
+   },
+   "procgen": {
+    "title": "Procedural generation",
+    "description": "Levels, dungeons, plants and tile worlds made by rules: wave function collapse, L-systems and dungeon generators that stay playable.",
+    "lessons": [
+     "wave-function-collapse",
+     "l-systems",
+     "dungeon-generation",
+     "procedural-scattering",
+     "splines"
     ]
    },
    "ai": {
@@ -177,6 +220,15 @@
      "update-order-and-tick-groups",
      "entity-component-system",
      "data-oriented-design"
+    ]
+   },
+   "tools": {
+    "title": "Tools & pipeline",
+    "description": "Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible.",
+    "lessons": [
+     "asset-pipeline",
+     "hot-reload",
+     "debug-visualization"
     ]
    }
   }
@@ -212,6 +264,20 @@
      "signed-distance-fields"
     ]
    },
+   "materials": {
+    "title": "Materials & surfaces",
+    "description": "How surfaces respond to light and how they are layered and aged: microfacet BRDFs, clear coat and sheen, subsurface scattering, triplanar mapping, blending, anti-tiling, decals and weathering.",
+    "lessons": [
+     "microfacet-brdf",
+     "material-lobes",
+     "subsurface-scattering",
+     "triplanar-mapping",
+     "height-blending",
+     "anti-tiling",
+     "decals",
+     "weathering-masks"
+    ]
+   },
    "light": {
     "title": "Lighting & ray tracing",
     "description": "Shading many lights, bounce light, AO, reflections, ray and path tracing, and denoising.",
@@ -223,7 +289,37 @@
      "lightmaps",
      "ray-tracing",
      "path-tracing",
-     "denoising"
+     "denoising",
+     "image-based-lighting",
+     "area-lights",
+     "light-units"
+    ]
+   },
+   "post": {
+    "title": "Shaders & post-processing",
+    "description": "The look of the image: raymarched shapes, bloom, tone mapping, color grading, toon shading, outlines, fog and skies.",
+    "lessons": [
+     "raymarching-sdf",
+     "hdr-bloom",
+     "tone-mapping",
+     "color-grading",
+     "toon-shading",
+     "outline-rendering",
+     "volumetric-fog",
+     "atmospheric-scattering"
+    ]
+   },
+   "environment": {
+    "title": "Environment rendering",
+    "description": "Water, clouds, wind, grass and weather: the big outdoor systems that make a world feel alive, and how games fake them at 60 fps.",
+    "lessons": [
+     "volumetric-clouds",
+     "ocean-waves",
+     "water-shading",
+     "flow-maps",
+     "foliage-wind",
+     "grass-rendering",
+     "weather-effects"
     ]
    },
    "perf": {
@@ -241,7 +337,18 @@
      "render-scale",
      "upscaling",
      "shader-compilation-hitches",
-     "garbage-collection-hitches"
+     "garbage-collection-hitches",
+     "temporal-reprojection",
+     "gpu-frame-captures"
+    ]
+   },
+   "gpu": {
+    "title": "GPU programming",
+    "description": "Compute shaders, GPU-driven rendering and WebGPU: moving work from the CPU to the GPU, and when it pays off.",
+    "lessons": [
+     "compute-shaders",
+     "gpu-driven-rendering",
+     "webgpu"
     ]
    }
   }

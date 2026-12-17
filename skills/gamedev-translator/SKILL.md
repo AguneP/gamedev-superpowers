@@ -1,6 +1,6 @@
 ---
 name: gamedev-translator
-description: "Start here for any game problem or request, even a question. Finds the cause behind \"it lags\", \"it jitters\", \"it feels bad\" or \"make a platformer\" and opens the right lesson. Also use when the user already chose a fix (\"it's slow, convert it to ECS\") or a first fix did not work (\"still jitters, what else?\")."
+description: "Start here for any game dev problem or request. Turns vague complaints (\"it lags\", \"feels bad\", \"jitters\") and guessed fixes (\"add pooling\", \"convert to ECS\") into the real cause, then opens the right lesson."
 ---
 
 # GameDev translator
@@ -11,7 +11,7 @@ It is a map, not a process. If the request is a clear bug or a plain code edit, 
 
 ## Translate the request
 
-1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step.
+1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Pooling, threads and ECS only help the last two.
 2. **Let the project answer first.** The code shows the engine, 2D or 3D, online or not, the platform and how many objects there are. These rule out most causes.
 3. **Find the phrase below** and use its checks to tell the causes apart. The request can be in any language, so match the meaning.
 4. **Read the one or two lessons that fit.** Do this even if you know the technique: lessons list starting values, engine traps and when to avoid it.
@@ -30,6 +30,7 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 - The frame rate is high but things that move on physics steps jitter: `game-loop/fixed-timestep`
 - The frame rate is high but one object trails another by a frame: `game-architecture/update-order-and-tick-groups`
 - One freeze the first time an effect or enemy appears: `game-performance/shader-compilation-hitches`, `gameplay-systems/async-asset-loading`
+- A freeze every time a menu, shop or screen opens (look for a load() on that path before pooling): `gameplay-systems/async-asset-loading`
 - Short freezes that repeat: `game-performance/garbage-collection-hitches`, `gameplay-systems/object-pooling`
 - Freezes when entering a new area: `gameplay-systems/chunk-streaming`
 - The frame rate is low all the time: `game-performance/profiling-instrumentation`, `game-loop/frame-budget`
@@ -94,11 +95,19 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 
 - Colors look washed out or too dark: `game-textures/gamma-linear`
 - Shadowed areas are flat: `game-lighting/global-illumination`, `game-lighting/ambient-occlusion`
-- Materials look like plastic: `game-textures/pbr-maps`, `game-lighting/reflections`
+- Materials look like plastic: `game-textures/pbr-maps`, `game-materials/microfacet-brdf`, `game-lighting/reflections`
 - Models look razor sharp or faceted: `game-art-3d/beveled-edges`, `game-art-3d/flat-smooth-shading`
 - A 2D background has no depth: `game-art-2d/parallax-layers`
 - Nothing stands out: `game-art-foundations/value-grouping`, `game-art-foundations/silhouette-readability`
 - Motion looks mechanical: `game-feel/easing`, `game-art-foundations/squash-and-stretch`
+- Bright lights clip to flat white, or the whole image looks washed out or gray: `game-shaders/tone-mapping`, `game-shaders/hdr-bloom`
+- Every scene has the same mood, or colors don't feel designed: `game-shaders/color-grading`
+- Metal and glossy objects look dark or dull, as if nothing around them reflects: `game-lighting/image-based-lighting`, `game-lighting/reflections`
+- Skin, wax, leaves or ears look like painted plastic: `game-materials/subsurface-scattering`
+- Car paint, cloth or brushed metal all look like one generic material: `game-materials/material-lobes`
+- Big soft lights look like tiny points, or highlights are pinpricks: `game-lighting/area-lights`
+- Exposure breaks between indoors and outdoors, or light values are guesses: `game-lighting/light-units`, `game-shaders/tone-mapping`
+- Surfaces look brand new, or every prop has the same dirt: `game-materials/weathering-masks`, `game-materials/decals`
 
 ### It flickers or shimmers
 
@@ -108,13 +117,15 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 - Striped or crawling shadows: `game-rendering/shadow-maps`
 - Pixel art: `game-art-2d/pixel-scaling`
 - Objects vanish at the screen edge: `game-performance/frustum-culling`
+- Smooth gradients show bands (sky, fog, dark scenes): `game-retro/ordered-dithering`
+- Highlights on shiny or bumpy surfaces sparkle and crawl: `game-materials/microfacet-brdf`
 
 ### It is blurry
 
 - Pixel art or textures: `game-textures/texture-filtering`, `game-art-2d/pixel-scaling`
 - Text or icons up close: `game-textures/signed-distance-fields`
 - The whole image, after lowering resolution: `game-performance/render-scale`, `game-performance/upscaling`
-- Trails behind moving objects: `game-rendering/anti-aliasing`, `game-performance/upscaling`, `game-lighting/denoising`
+- Trails behind moving objects: `game-performance/temporal-reprojection`, `game-rendering/anti-aliasing`, `game-performance/upscaling`, `game-lighting/denoising`
 
 ### The frame rate is low
 
@@ -125,6 +136,8 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 - GPU bound by resolution: `game-performance/render-scale`, `game-performance/upscaling`
 - GPU bound by lights or shadows: `game-lighting/lighting-models`, `game-rendering/shadow-maps`
 - Too many triangles in the distance: `game-performance/level-of-detail`
+- Thousands of objects or particles and the CPU, not the GPU, is the limit: `game-gpu/gpu-driven-rendering`, `game-gpu/compute-shaders`
+- The GPU is the limit but nobody knows which pass costs the time: `game-performance/gpu-frame-captures`
 
 ### The enemies are dumb or get stuck
 
@@ -158,26 +171,79 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 - Each player sees a different game: `game-networking/deterministic-lockstep`
 - It breaks when the host leaves: `game-networking/host-migration`
 
+### Physics explodes, jitters or stretches
+
+- Orbits, springs or pendulums gain energy and blow up over time: `game-physics/integrators`
+- Stacks wobble, chains stretch or joints come apart: `game-physics/constraint-solvers`
+- Fast objects pass through thin walls: `game-collision/tunneling`
+- It behaves differently at different frame rates: `game-loop/fixed-timestep`, `game-loop/delta-time`
+- Ragdolls jitter, stretch or bend knees backward: `game-animation/ragdolls`
+
+### Generated levels or worlds look bad or samey
+
+- Rooms are disconnected, unreachable or have no purpose: `game-procgen/dungeon-generation`
+- Tiles don't fit their neighbors or need hand fixing: `game-procgen/wave-function-collapse`
+- Plants or trees look artificial: `game-procgen/l-systems`
+- Every seed looks the same, or the same seed gives a different world: `gameplay-systems/seeded-noise`
+- Scattered trees and rocks clump, leave bald patches, or change when tiles load in another order: `game-procgen/procedural-scattering`
+- Generated roads, rails or rivers loop, kink or move at uneven speed: `game-procgen/splines`
+
+### Iteration is slow, or I can't see what is going on
+
+- Every change needs a restart or a long rebuild: `game-tools/hot-reload`
+- Imports or builds take minutes, or assets break only in the build: `game-tools/asset-pipeline`
+- You can't tell what the AI, physics or game state is doing: `game-tools/debug-visualization`
+
+### Textures look stretched, tiled or repeating
+
+- The same pattern repeats across a big floor or terrain: `game-materials/anti-tiling`
+- Textures smear down cliffs and steep faces: `game-materials/triplanar-mapping`
+- Two ground materials meet in a muddy cross-fade: `game-materials/height-blending`
+- Bullet holes or stickers stretch at corners or show through walls: `game-materials/decals`
+
+### Characters move unnaturally
+
+- Feet slide on the ground: `game-animation/root-motion`, `game-animation/retargeting`
+- Feet float or sink on stairs and slopes: `game-animation/procedural-animation`
+- Elbows, shoulders or wrists pinch or collapse when they twist: `game-animation/skeletal-skinning`
+- Turns and stops pop, or lag behind the stick: `game-animation/motion-matching`
+- Hair, tails or capes are stiff, or swing differently at different frame rates: `game-animation/secondary-motion`
+- Bodies jitter, stretch or fold the wrong way when they go limp: `game-animation/ragdolls`
+- Faces look dead, or mouths break when expressions combine: `game-animation/facial-animation`
+- An animation looks wrong on a taller or shorter character: `game-animation/retargeting`
+
+### The outdoors look fake or empty
+
+- Water is a flat colored plane: `game-environment/water-shading`, `game-environment/ocean-waves`
+- The sea looks like one moving tile: `game-environment/ocean-waves`
+- Rivers flow straight through rocks, or the surface snaps back: `game-environment/flow-maps`
+- Clouds are flat painted cards: `game-environment/volumetric-clouds`
+- Trees and grass stand frozen, or all sway together: `game-environment/foliage-wind`
+- Grass looks sparse, ends in a hard line, or costs too much: `game-environment/grass-rendering`
+- Rain falls indoors, or the world never gets wet: `game-environment/weather-effects`
+- Placed trees and rocks clump, leave bald patches or stand on roads: `game-procgen/procedural-scattering`
+- Roads, rails or camera paths speed up, loop or twist: `game-procgen/splines`
+
 ## Trace a symptom across areas
 
 The same symptom can come from very different systems. If the checks above do not settle it, or the first fix did not work, open the page for the symptom. It lists every area that can cause it and the first thing to check.
 
-- [Stutter, jitter or choppy motion](symptoms/jitter.md): 7 areas
-- [Freezes and hitches](symptoms/hitch.md): 8 areas
-- [Low frame rate](symptoms/slow.md): 11 areas
+- [Stutter, jitter or choppy motion](symptoms/jitter.md): 10 areas
+- [Freezes and hitches](symptoms/hitch.md): 9 areas
+- [Low frame rate](symptoms/slow.md): 17 areas
 - [Late, lost or ignored input](symptoms/late-input.md): 5 areas
-- [Flicker, shimmer and noise](symptoms/flicker.md): 7 areas
-- [Blur, smearing and ghosting](symptoms/blur.md): 6 areas
-- [Things pop, vanish or are cut off](symptoms/vanish.md): 8 areas
+- [Flicker, shimmer and noise](symptoms/flicker.md): 11 areas
+- [Blur, smearing and ghosting](symptoms/blur.md): 8 areas
+- [Things pop, vanish or are cut off](symptoms/vanish.md): 13 areas
 - [Things pass through walls or leak](symptoms/pass-through.md): 8 areas
-- [Wrong brightness, color or lighting](symptoms/lighting.md): 3 areas
-- [Looks flat, fake or pasted on](symptoms/flat-look.md): 7 areas
-- [Motion feels stiff, floaty or weightless](symptoms/weightless.md): 6 areas
-- [Hits and damage feel wrong or unfair](symptoms/hits.md): 5 areas
-- [Results differ between runs, machines or players](symptoms/differs.md): 11 areas
-- [State is lost, duplicated or stale](symptoms/lost-state.md): 5 areas
-- [Memory grows or garbage builds up](symptoms/memory.md): 4 areas
-- [Characters or units get stuck or act oddly](symptoms/stuck-units.md): 4 areas
+- [Wrong brightness, color or lighting](symptoms/lighting.md): 7 areas
+- [Looks flat, fake or pasted on](symptoms/flat-look.md): 12 areas
+- [Motion feels stiff, floaty or weightless](symptoms/weightless.md): 9 areas
+- [Hits and damage feel wrong or unfair](symptoms/hits.md): 7 areas
+- [Results differ between runs, machines or players](symptoms/differs.md): 13 areas
+- [State is lost, duplicated or stale](symptoms/lost-state.md): 7 areas
+- [Memory grows or garbage builds up](symptoms/memory.md): 7 areas
+- [Characters or units get stuck or act oddly](symptoms/stuck-units.md): 5 areas
 - [Players quit, get bored or get lost](symptoms/players-leave.md): 4 areas
 - [The code is hard to change](symptoms/hard-to-change.md): 5 areas
 
@@ -191,14 +257,23 @@ Starting points, not a checklist. Pick what the request needs now.
 | Action or fighting combat | `game-collision/hitbox-hurtbox`, `game-design/telegraphing`, `game-feel/hit-stop`, `gameplay-systems/state-machine` |
 | Shooter | `game-collision/raycasting`, `game-collision/tunneling`, `game-design/fitts-law`, `gameplay-systems/object-pooling` |
 | RPG or looter | `game-balance/stat-modifiers`, `game-balance/damage-formulas`, `game-balance/progression-curves`, `game-balance/loot-tables-and-pity` |
-| Roguelike or generated world | `gameplay-systems/seeded-noise`, `game-architecture/data-driven-design`, `game-design/risk-reward` |
+| Roguelike or generated world | `gameplay-systems/seeded-noise`, `game-procgen/dungeon-generation`, `game-procgen/wave-function-collapse`, `game-architecture/data-driven-design` |
 | RTS, tower defense or crowds | `game-ai/pathfinding`, `game-ai/flow-fields`, `game-ai/steering-behaviors`, `game-collision/spatial-partitioning` |
 | Open world | `gameplay-systems/chunk-streaming`, `game-performance/level-of-detail`, `gameplay-systems/async-asset-loading`, `gameplay-systems/save-games` |
 | Online action game | `game-networking/client-prediction`, `game-networking/network-interpolation`, `game-networking/lag-compensation`, `game-loop/fixed-timestep` |
 | Online strategy or fighting game | `game-networking/deterministic-lockstep`, `game-loop/fixed-timestep`, `game-architecture/command-pattern` |
 | VR game | `game-vr/vr-comfort`, `game-vr/world-scale-ipd`, `game-vr/physics-hands`, `game-vr/reprojection` |
-| Retro or pixel art game | `game-art-2d/pixel-scaling`, `game-art-2d/sprite-sheet-animation`, `game-history/tiles-and-sprites`, `game-art-2d/parallax-layers` |
+| Retro or pixel art game | `game-art-2d/pixel-scaling`, `game-art-2d/sprite-sheet-animation`, `game-history/tiles-and-sprites`, `game-retro/palette-tricks`, `game-retro/ordered-dithering` |
 | Game jam or a new idea | `game-ideation/creative-constraints`, `game-ideation/rapid-prototyping`, `game-ideation/combinatorial-ideation` |
+| 3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D) | `game-retro/prerendered-views`, `game-retro/tile-reuse`, `game-retro/ordered-dithering`, `game-retro/palette-tricks`, `game-ideation/creative-constraints` |
+| Stylized, anime or painterly look | `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading`, `game-shaders/tone-mapping` |
+| Physics toys, ragdolls, ropes or vehicles | `game-physics/integrators`, `game-physics/constraint-solvers`, `game-animation/ragdolls`, `game-loop/fixed-timestep`, `game-collision/tunneling` |
+| Huge crowds, swarms or particle counts | `game-gpu/compute-shaders`, `game-gpu/gpu-driven-rendering`, `game-collision/spatial-partitioning`, `game-architecture/data-oriented-design` |
+| Browser game with 3D or heavy effects | `game-gpu/webgpu`, `game-gpu/compute-shaders`, `game-loop/frame-budget`, `gameplay-systems/async-asset-loading` |
+| Atmospheric outdoor or horror scenes | `game-shaders/atmospheric-scattering`, `game-shaders/volumetric-fog`, `game-shaders/hdr-bloom`, `game-shaders/tone-mapping` |
+| Realistic 3D environments | `game-materials/microfacet-brdf`, `game-lighting/image-based-lighting`, `game-lighting/light-units`, `game-environment/volumetric-clouds`, `game-procgen/procedural-scattering` |
+| Third-person character action | `game-animation/root-motion`, `game-animation/motion-matching`, `game-animation/procedural-animation`, `game-animation/secondary-motion` |
+| Ocean, sailing or island game | `game-environment/ocean-waves`, `game-environment/water-shading`, `game-environment/flow-maps`, `game-environment/weather-effects` |
 
 ## Examples
 
@@ -207,6 +282,8 @@ Starting points, not a checklist. Pick what the request needs now.
 | "the jump sucks" | The controller has a strict ground check and no input timer, so presses near ledges and landings are lost. | `game-feel/coyote-time`, `game-feel/input-buffering` |
 | "my game lags when the boss spawns" | One freeze on first appearance, not a low frame rate. Either its shaders compile or its assets load on that frame. | `game-performance/shader-compilation-hitches`, `gameplay-systems/async-asset-loading` |
 | "make the enemies smarter" | Could be routes, movement or decisions. The code has a path but picks its target at random, so it is decisions. | `game-ai/behavior-trees` |
+| "the water looks fake" | The water is one flat tint: no absorption that deepens with depth, no refraction of the bed, no Fresnel reflection, no foam at the shore. | `game-environment/water-shading` |
+| "my character skates around" | Code moves the capsule at a fixed speed while the walk clip strides at another, so planted feet slide. Let the clip drive travel, or match the speeds. | `game-animation/root-motion` |
 
 ## No match
 

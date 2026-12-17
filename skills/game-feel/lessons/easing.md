@@ -1,10 +1,16 @@
 # Easing
 
+Also called: tweening, tween, easing functions, ease in ease out, easeOutCubic, Penner easing, DOTween, LitMotion, smoothstep, ease-in-out, UI animation curves, inbetweening.
+
 Slide a menu in at constant speed and it looks mechanical, because real things take time to start and stop. An easing curve changes how far along the move is at each moment, without changing how long it lasts. Every row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow.
 
 ## When to use it
 
 Use it when you know where the move starts, where it ends and how long it takes: menus, doors, pickups, camera cuts, score counters. When the target keeps moving, use a spring or a damped follow instead, because a curve needs a fixed end point.
+
+## When not to use it
+
+Don't ease a move whose target keeps changing, such as a following camera or a health bar chasing a value; use a damped follow or spring. Don't use curves that overshoot on bounded values like opacity or fill amount. Never ease or tween the player's camera in VR, and don't make frequent menus wait over 0.3 s for a pretty curve.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Compute progress as elapsed time over duration, clamped to 0 to 1. Pass it throu
 ## Mistakes to avoid
 
 Blending from the current position and also advancing the progress, which applies the curve twice. Using a curve that overshoots on a health bar or an opacity, where values past the end make no sense. Making frequent menus wait half a second for a pretty curve. Restarting from the old start point when the player reverses halfway, so the panel jumps.
+
+## Check that it worked
+
+Write a unit test: curve(0) = 0 and curve(1) = 1 within 1e-6, monotonic for non-overshooting curves, and clamped for t outside 0-1. Print the position at 10 equal time slices to see the shape. Measure real duration from start to the last frame at 30 and 144 fps and check it equals the setting within one frame. Reverse the move halfway and assert the position never jumps by more than 1 px between frames.
 
 ## In VR
 

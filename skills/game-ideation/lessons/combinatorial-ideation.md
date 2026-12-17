@@ -1,10 +1,16 @@
 # Combinatorial ideation & remixes
 
+Also called: game mashup, genre mashup, genre blending, remix ideas, brainstorming game ideas, idea generation, mechanic mashup, verb collision, game idea generator, genre fusion, SCAMPER.
+
 Original games rarely appear out of thin air; they come from colliding a familiar foundation with one unexpected twist. Players need enough recognizable grounding to grasp the controls in seconds, paired with one fresh mechanic that rewires every decision: deckbuilding + dungeon crawler (Slay the Spire), pinball + metroidvania (Yoku's Island Express), Sokoban + grammar rules (Baba Is You), or physics portals + first-person shooter (Portal). Structured remix tools — verb × space × twist matrices, SCAMPER prompts, and reverse assumptions — let human designers generate dozens of surprising hooks systematically instead of waiting for lightning to strike.
 
 ## When to use it
 
 Pre-production ideation, game jams, DLC or sequel mechanics, enemy/item design, or when a pitch feels either too derivative or too abstract to explain.
+
+## When not to use it
+
+Don't run a remix matrix when the core mechanic is already chosen, or when the request is for a specific game or a known clone. It is a tool for getting unstuck on a pitch, not for adding features to a design that works. Don't stack more than one twist on a familiar base, or players can no longer read the game.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Build a 3-column remix matrix (Core Verb × Genre Space × Rule Twist), generate
 ## Mistakes to avoid
 
 Combining two genres by stapling two separate minigames together instead of letting their rules interact. Stacking three or four twists at once so players cannot read what the game even is. Copying only surface themes ("sci-fi Mario") instead of remixing verbs.
+
+## Check that it worked
+
+Keep a table with at least 20 raw pairings, each scored 1-5 for familiarity (graspable in 10 seconds) and twist depth (changes decisions every minute). Graybox the top two only. Show a new player 30 seconds of play and ask them to state the rule; at least 4 of 5 should get it. Then count the distinct strategies 5 players use in 5 minutes; if the twist is real you should see at least 3.
 
 ## In VR
 

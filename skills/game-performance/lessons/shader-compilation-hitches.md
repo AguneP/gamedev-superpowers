@@ -1,10 +1,16 @@
 # Shader compilation hitches
 
+Also called: PSO, pipeline state object, PSO precaching, PSO cache, shader stutter, shader compilation stutter, first-time stutter, shader warmup, ShaderVariantCollection, GraphicsStateCollection, ubershaders, pipeline cache.
+
 Modern graphics APIs need a compiled pipeline state object (shaders plus blend, depth and vertex-layout state) before something can be drawn. If that combination was never compiled on this machine, the CPU compiles it on the spot, which can take from a few to hundreds of milliseconds and shows up as a hitch the first time an effect, material or enemy appears. The fix is to know which pipelines the game uses and compile them ahead of time: during loading, from a recorded cache shipped with the game, or by the platform. Consoles usually ship precompiled pipelines, so this matters most on PC, but the same first-use pattern applies to any lazy shader work.
 
 ## When to use it
 
 Any PC or console game on DirectX 12, Vulkan or Metal, and Android: the first time a material, effect or vertex layout is drawn, it can stall for tens to hundreds of milliseconds. Consoles avoid most of it with offline compilation, PC does not.
+
+## When not to use it
+
+Tell it apart from the other hitches this way: shader compilation happens only the first time a material, effect or vertex layout is drawn, is smooth the second time, and comes back after you clear the shader or driver cache. The capture shows CPU time inside pipeline or shader creation on the render thread (in Unity, a marker such as Shader.CreateGPUProgram), not file reads. If the hitch repeats on every spawn it is garbage collection or instantiation, and if the first use stalls on file reads or texture uploads it is asset loading; a warm-up will fix neither. Skip building a warm-up system on consoles that ship precompiled pipelines, on OpenGL ES or WebGL targets, or in a game with a handful of materials that shows no first-use stall on a cold cache.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Collect every pipeline state the game uses (record during playtests or use the e
 ## Mistakes to avoid
 
 Testing only on dev machines whose driver cache is already warm, so hitches never show. Too many material permutations, so the cache never covers them all. Compiling the cache on the main thread during gameplay. Forgetting effects that only appear late in the game. Clearing the shader cache on every patch without recompiling during loading.
+
+## Check that it worked
+
+Clear the shader and driver cache (or use a fresh machine), then run a script that triggers every effect, enemy and material once, logging frame time in ms. Assert that no frame is above 2x the median, and that the number of pipeline compilations during gameplay is zero after the loading screen (Unreal: stat PSOPrecache and r.PSOPrecache.Validation=2; Unity: no CreateGPUProgram markers in the Profiler after warm-up). Repeat the same run after a driver update or cache wipe, because a warm dev machine hides the problem.
 
 ## In VR
 

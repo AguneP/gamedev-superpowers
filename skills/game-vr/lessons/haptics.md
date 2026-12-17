@@ -1,10 +1,16 @@
 # Haptics
 
+Also called: vibration, rumble, force feedback, controller vibration, haptic feedback, Meta Haptics SDK, DualSense haptics, adaptive triggers, SendHapticImpulse, PlayHapticEffect, trigger_haptic_pulse, tactile feedback.
+
 Haptics are the vibration motors in the controllers, and in VR they stand in for touch: they tell the player that the sword hit the shield, the button clicked or the bowstring is under tension. A good haptic is short and specific: a 10 to 30 ms click for UI, an impulse whose amplitude follows the impact speed for collisions, a continuous rumble scaled by the force for grinding or drawing a bow. One long buzz for everything teaches the player nothing and drains attention. Newer controllers (PSVR2 Sense, Quest Touch Pro, DualSense) play detailed waveforms, so design the effect, not only its length.
 
 ## When to use it
 
 For every physical contact the player causes, and for UI confirmation in VR where there is no real button. Keep it off for ambient events the player did not cause.
+
+## When not to use it
+
+Do not play haptics for ambient events the player did not cause, do not vibrate both hands for a one-handed action, and do not stack effects on one motor. Skip a custom waveform pipeline in a small project: a pulse with amplitude and a 20 to 60 ms length covers most needs. Hand tracking and some headsets have no motors, so check support and skip quietly. Always give an intensity setting, including off.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Route all haptics through one service: UI clicks are a single 15 ms pulse at 0.3
 ## Mistakes to avoid
 
 One long, maximum buzz for every event. Effects that ignore how hard the hit was. Several effects stacking on the same motor until it saturates. Vibrating both hands for a one-handed action. No setting to lower or disable haptics, which some players need.
+
+## Check that it worked
+
+Unit test the haptic service with a fake device: a UI click sends one 15 ms pulse at 0.3 amplitude; impacts at speeds from 0.1 to 10 m/s give amplitude that rises with speed and stays within 0.1 to 1.0; only one effect per hand plays and the stronger wins; a one-handed action sends nothing to the other hand; intensity set to 0 sends zero calls. Log amplitude and duration over 5 minutes of play and assert no maximum-amplitude buzz lasts longer than about 100 ms. Then check feel on the device, since the editor does not vibrate.
 
 ## In VR
 

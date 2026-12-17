@@ -29,12 +29,34 @@ Each area below can cause this. Match the closest description, then read that le
 - ray-traced shadows look noisy or speckled; acne or dark speckles on surfaces with RT shadows: [Real-time ray tracing](../../game-lighting/lessons/ray-tracing.md)
 - image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; scenes with many lights are much noisier than scenes with one: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
+- bright sparkles in rough reflections when the sky has a sun: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 
 ## Performance
 
 - LODs flicker at a threshold distance: [Level of detail](../../game-performance/lessons/level-of-detail.md)
 - a flash or black frame when walking through a portal; distant geometry seen through a portal flickers: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
+- thin lines and wires flicker or crawl with temporal AA on: [Temporal reprojection and motion vectors](../../game-performance/lessons/temporal-reprojection.md)
 
 ## VR
 
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
+
+## Retro hardware tricks
+
+- dither pattern swims or shimmers when the camera moves: [Dithering: ordered, error diffusion and blue noise](../../game-retro/lessons/ordered-dithering.md)
+
+## Shaders & post-processing
+
+- raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../../game-shaders/lessons/raymarching-sdf.md)
+- bright pixels flicker or sparkle with bloom on: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
+- toon shadow edges are jagged or noisy on a character's face; toon bands shimmer when the light moves: [Toon and cel shading](../../game-shaders/lessons/toon-shading.md)
+- volumetric fog shows visible slices or flickers: [Volumetric fog and light shafts](../../game-shaders/lessons/volumetric-fog.md)
+
+## Materials & surfaces
+
+- specular highlights sparkle or crawl on glossy normal-mapped surfaces: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
+- my decal flickers or z-fights with the wall: [Decals](../../game-materials/lessons/decals.md)
+
+## Environment rendering
+
+- clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)

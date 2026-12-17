@@ -1,10 +1,16 @@
 # Damage formulas and armor
 
+Also called: armor formula, damage reduction, armor penetration, diminishing returns armor, damage mitigation, defense stat, flat vs percent reduction, damage calculation, UGameplayEffectExecutionCalculation, effective health, armor scaling.
+
 The damage formula turns attack and defense into health lost. Flat subtraction (damage - armor) is easy to read, but small hits drop to zero and armor is worth far more against many weak hits than against one big hit. Percentage reduction (damage * (1 - reduction)) treats all hits the same, but if reduction grows linearly with armor it reaches 100% and makes things immortal. The common answer is a curve such as reduction = armor / (armor + K): each point gives less percentage than the last, yet effective HP (HP / (1 - reduction) = HP * (1 + armor / K)) grows linearly, so every point of armor keeps the same value in toughness (own arithmetic from the formula). Effective HP is the clearest way to compare defenses. Multiple reduction sources usually stack multiplicatively, so 50% and 50% gives 75%, not 100%.
 
 ## When to use it
 
 Any game with health and defensive stats: RPGs, action games, MOBAs, shooters with armor. Flat subtraction suits games with few, large, readable numbers (board-game-like tactics). Curved reduction suits games with wide stat ranges and many sources of armor.
+
+## When not to use it
+
+Don't use the armor / (armor + K) curve in a game with a few large, readable numbers (board-game tactics, small-stat RPGs) where players do the maths in their heads; flat subtraction reads better there. Don't add penetration, several multiplier stages and a long operation order when there is one damage type and one armor stat. Don't choose K before you know typical mid-game armor. If you already use GAS or another damage framework, plug the formula into its existing calculation rather than adding a second calculator.
 
 ## Reference design
 
@@ -27,6 +33,10 @@ Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K chose
 ## Mistakes to avoid
 
 Linear percentage reduction that can reach 100%. Flat subtraction with a wide range of hit sizes, making fast weapons useless against armor. Additive stacking of reductions, so combined items make players immune. Undocumented operation order that differs between systems, so tooltips lie. Showing percentage reduction alone, which makes players think armor has steeply diminishing returns when its value in effective HP is constant. No minimum damage clamp.
+
+## Check that it worked
+
+Unit test a table of inputs: armor equal to K gives exactly 50% reduction, armor 0 gives full damage, and huge armor still gives at least the minimum clamp. Assert effective HP equals HP × (1 + armor / K) at several armor values. Sweep raw damage 1 to 10,000 against armor 0 to 10 × K and check damage taken rises with raw damage and falls with armor. Stack two 50% reductions and expect 75%. Call the tooltip function and the real damage path on 100 random inputs and assert the results match.
 
 ## In VR
 

@@ -1,10 +1,16 @@
 # Quaternions
 
+Also called: slerp, gimbal lock, Euler angles, rotation interpolation, FQuat, FRotator, LookRotation, eulerAngles, rotation representation, axis-angle, nlerp, shortest rotation path.
+
 Three angles are easy to read, but a poor way to turn. Blend them one by one and the object swings through directions nobody asked for, and at some angles two of the three axes coincide, so the object can no longer turn every way. A quaternion stores the whole orientation as four numbers that work together. Slerp travels from one to the other on the most direct arc, at an even speed. Both ships in the demo start and end in the same pose, and the trails show how far each nose had to travel.
 
 ## When to use it
 
 Use them for anything that turns freely: ships, cameras, bones, thrown objects, network updates. Plain angles are fine when there is only one, such as a top-down character or a door, and for a first-person camera that keeps yaw and pitch as two numbers.
+
+## When not to use it
+
+Don't convert a project to quaternions just because they are the textbook answer. A top-down or side-scrolling character, a door or a turret that turns around one axis is simpler and easier to tune as a single angle. A first-person camera should keep yaw and pitch as two clamped numbers and build the rotation from them each frame. Unity, Unreal and Godot already store orientation as quaternions, so only code that reads and rewrites Euler angles every frame needs to change. Don't write your own quaternion class.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Store orientation as a unit quaternion. Combine turns by multiplying, in the ord
 ## Mistakes to avoid
 
 Reading one of the four numbers as if it were an angle. Multiplying in the wrong order, so the ship turns around the world's axis and not its own. Converting to angles, adding a few degrees and converting back every frame. Storing a turn of more than half a circle, when a quaternion only knows the final pose. Keep the speed or the number of turns separately.
+
+## Check that it worked
+
+After 10,000 small incremental updates, assert the quaternion length is 1 within 1e-5. Slerp between poses 170° and 190° apart, and between q and -q (the same orientation), sampling 10 steps: the total angle travelled must be 180° or less, and the angle between consecutive samples must stay within 1% of equal. Run a gimbal test with pitch at exactly 90° while yaw sweeps; the orientation must change smoothly with no flip or jump in the forward vector. Check multiplication order with a known case, such as yaw 90° then pitch 90°, and compare the resulting forward vector to the expected one.
 
 ## In VR
 

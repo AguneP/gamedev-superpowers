@@ -1,10 +1,16 @@
 # Beveled edges
 
+Also called: bevel, chamfer, edge highlights, weighted normals, hard surface bevel, beveled corners, rounded edges, bevel modifier, edge catching light, bevel width and segments, CG sharp edges look.
+
 A mathematically sharp corner jumps from one face direction to another. A bevel cuts across it and adds intermediate directions. Width controls the size of the cut. Segments divide the cut into more faces. Watch the highlight move across the rim.
 
 ## When to use it
 
 Use on close-up props and hard-surface edges that need to catch highlights.
+
+## When not to use it
+
+Don't bevel meshes that are seen small or far away, in flat-shaded low-poly styles, or on mobile where extra segments cost triangles. A normal map baked from a high-poly mesh, or custom normals (smooth by angle, weighted normals), can give the same highlight without geometry. Don't add segments when the bevel is narrower than a pixel at gameplay distance, and skip hidden faces and interior edges.
 
 ## Reference design
 
@@ -24,6 +30,10 @@ Compare a sharp copy and a beveled copy under a moving light. Choose the smalles
 ## Mistakes to avoid
 
 Adding segments when the bevel is too narrow to cover a pixel.
+
+## Check that it worked
+
+Put a sharp copy and a beveled copy side by side under a moving light and capture frames at gameplay distance. Compute the bevel width in pixels (width × focal length in pixels / distance) and check it is at least 1 to 2 px. Log triangle counts before and after and compare the increase with your budget. Check each LOD: the highlight should fade out in far LODs without a visible pop. Rotate the light 360° and look for pinched or dark patches at the corners.
 
 ## In VR
 

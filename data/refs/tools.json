@@ -1,0 +1,287 @@
+{
+ "asset-pipeline": {
+  "symptoms": [
+   "every small art change triggers a long rebuild",
+   "build time keeps growing as assets are added",
+   "the same commit builds to different files on two machines",
+   "lightmap or navmesh bakes take hours so nobody rebakes",
+   "a texture looks right in the editor but is huge or wrong in the build"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Asset Systems and Scalability",
+    "by": "Chris Butcher (Bungie), with Casey Muratori",
+    "year": 2016,
+    "venue": "Handmade Con 2016",
+    "url": "https://guide.handmadehero.org/hmcon/2016/03/",
+    "why": "A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need."
+   },
+   {
+    "kind": "talk",
+    "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
+    "by": "Bungie",
+    "year": 2018,
+    "venue": "GDC 2018",
+    "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s",
+    "why": "A dependency-graph pipeline used for local iteration by hundreds of creators and for shipping builds and patches. The GDC Vault page has the overview; the recording may need a Vault membership."
+   },
+   {
+    "kind": "article",
+    "title": "Accelerating player builds with an incremental build pipeline",
+    "by": "Jonas Echterhoff (Unity)",
+    "year": 2022,
+    "url": "https://unity.com/blog/engine-platform/accelerating-player-builds-with-incremental-build-pipeline",
+    "why": "How Unity turned a list of build steps into a graph of inputs and outputs so a second build with no changes is close to instant."
+   },
+   {
+    "kind": "docs",
+    "title": "Using Derived Data Cache in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine",
+    "why": "Epic's disposable, shareable cache of compiled shaders, compressed textures and other derived data, and how a team shares it over a network."
+   },
+   {
+    "kind": "docs",
+    "title": "Cooking Content and Creating Chunks in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cooking-content-and-creating-chunks-in-unreal-engine",
+    "why": "What cooking does to a project and how Primary Asset rules split cooked content into .pak chunks for DLC and patches."
+   },
+   {
+    "kind": "docs",
+    "title": "Import process",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html",
+    "why": "A small, readable pipeline: source next to an .import file, outputs in a hidden folder, and automatic reimport when the source's checksum changes."
+   },
+   {
+    "kind": "docs",
+    "title": "Managing assets with the Asset Database",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AssetDatabase.html",
+    "why": "How Unity keeps source assets and their imported counterparts in sync, and what a refresh does."
+   },
+   {
+    "kind": "code",
+    "title": "meshoptimizer",
+    "by": "Arseny Kapoulkine",
+    "year": 2026,
+    "url": "https://github.com/zeux/meshoptimizer",
+    "why": "The library many pipelines use as a mesh step: indexing, vertex cache and overdraw ordering, quantization and simplification. The README gives the order the passes should run in."
+   },
+   {
+    "kind": "article",
+    "title": "Understanding BCn Texture Compression Formats",
+    "by": "Nathan Reed",
+    "year": 2012,
+    "url": "https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/",
+    "why": "What BC1 to BC7 store and which one to pick for color, normals and masks, the most common texture step in a pipeline."
+   },
+   {
+    "book": "gea3",
+    "where": "Section 1.7 Tools and the Asset Pipeline; Ch. 7 Resources and the File System",
+    "why": "The asset conditioning pipeline in a shipped engine, and how the runtime resource manager consumes what it produces."
+   }
+  ],
+  "engines": {
+   "unity": "Sources live in Assets/ and the Asset Database imports them into the Library/ folder, which is a cache you can delete. The Texture Importer sets compression per platform (BCn formats on desktop, ASTC on mobile) and the model importer has mesh compression and optimization options. Bakes: Progressive Lightmapper, Adaptive Probe Volumes (URP/HDRP), and NavMesh Surface from the AI Navigation package. Unity Accelerator shares imports across a team, and Unity 6 builds players incrementally from a build graph. Commit the .meta files; changing an import setting reimports every asset that uses it.",
+   "unreal": "Cooking converts content to a platform's formats (Package Project, Project Launcher or the cook commandlet); iterative cooks (-iterate) reuse packages that did not change. The Derived Data Cache stores shader, texture and mesh data keyed by content, is disposable, and is shared through Zen Storage Server or Cloud DDC; cooked builds do not use it. Primary Asset rules and labels split content into chunks and .pak files. Bakes are under Build: lighting (Lightmass or GPU Lightmass), navigation and reflection captures. A fresh machine has a cold DDC and a slow first open, so seed it from a shared cache.",
+   "godot": "Files under res:// are imported automatically: an .import file next to the source (commit it) and results in res://.godot/imported/, redone when the source's MD5 changes. The Import dock sets compression, and VRAM compression for desktop (S3TC/BPTC) and mobile (ETC2/ASTC) is enabled in Project Settings under Rendering > Textures. Bakes: LightmapGI, VoxelGI, occluder baking and NavigationRegion3D.bake_navigation_mesh(). Load imported assets with ResourceLoader, not FileAccess, or the exported game breaks; add a .gdignore file to folders that should not be imported."
+  },
+  "vr": "Standalone headsets need ASTC textures, smaller meshes and baked lighting, while PC VR can take BCn and more detail. Keep one set of sources and let the pipeline write per-platform outputs instead of keeping two art sets. Bake as much lighting as you can, because the 8 to 14 ms frame budget leaves little room for dynamic light.",
+  "avoid": "Do not build a custom pipeline for a small project whose engine already imports and caches assets: use the engine's importer, a texture-size budget and a .gitignore for generated files. Do not bake what is cheap at load or what changes during play, such as dynamic lights or generated levels. Do not add a shared content-addressed cache or distributed builds until a no-change rebuild is measurably slow, and check first whether the slow step is the one you were about to bake.",
+  "verify": "Run the build twice with no changes and assert that the second run rebuilds 0 assets and finishes in under about 5 seconds (log the rebuilt count and wall time). Touch one source texture and assert that only that texture and the atlases that include it rebuild. Build the same commit in two clean folders and compare the output hashes; they must be identical. Run --explain after a change and check that it names the changed input."
+ },
+ "hot-reload": {
+  "symptoms": [
+   "i restart the game for every small tweak",
+   "each test needs a long build and a walk back to the same spot",
+   "tuning feels like guessing because every try takes a minute",
+   "entering play mode takes many seconds",
+   "a value changed in play mode is still changed (or lost) after stopping"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "video",
+    "title": "Loading Game Code Dynamically (Handmade Hero, Day 21)",
+    "by": "Casey Muratori",
+    "year": 2014,
+    "url": "https://guide.handmadehero.org/code/day021/",
+    "why": "The clearest walk-through of DLL reload: split platform and game code, get functions out of the library, and reload when its file changes. The guide lists each step with timestamps."
+   },
+   {
+    "kind": "video",
+    "title": "Looped Live Code Editing (Handmade Hero, Day 23)",
+    "by": "Casey Muratori",
+    "year": 2014,
+    "url": "https://guide.handmadehero.org/code/day023/",
+    "why": "Adds the companion trick: press a key to record input and state, loop it, and edit the code while the same few seconds replay, so every change is tested on the same moment."
+   },
+   {
+    "kind": "talk",
+    "title": "Inventing on Principle",
+    "by": "Bret Victor",
+    "year": 2012,
+    "venue": "CUSEC 2012",
+    "url": "https://worrydream.com/#!/InventingOnPrinciple",
+    "why": "The argument for why immediate feedback changes what you can make, with live-editing demos of a game level and of code. Watch the first twenty minutes."
+   },
+   {
+    "kind": "docs",
+    "title": "Using Live Coding to recompile Unreal Engine Applications at Runtime",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime",
+    "why": "How Unreal patches C++ while the editor or a packaged desktop build runs, and the limits: no consoles or mobile, and constructor defaults in .cpp files do not reach existing instances."
+   },
+   {
+    "kind": "docs",
+    "title": "Live++: hot-reload for C and C++",
+    "by": "Molecular Matters",
+    "year": 2026,
+    "url": "https://liveplusplus.tech/",
+    "why": "The tool behind Unreal's Live Coding, usable in any C or C++ game: it compiles changes in the background and patches the machine code of the running executable."
+   },
+   {
+    "kind": "docs",
+    "title": "Configuring how Unity enters Play mode",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/configurable-enter-play-mode.html",
+    "why": "The two things Unity does on entering Play mode (domain reload and scene reload), the setting that turns them off, and what you must reset by hand afterwards."
+   },
+   {
+    "kind": "docs",
+    "title": "Overview of debugging tools (Debug menu, Synchronize Script Changes)",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+    "why": "Godot's Debug menu options for a running project, including reloading edited scripts in the running game."
+   },
+   {
+    "kind": "talk",
+    "title": "The Implementation of Rewind in Braid",
+    "by": "Jonathan Blow",
+    "year": 2010,
+    "venue": "GDC 2010",
+    "url": "https://gdcvault.com/play/1012210/Fallout-New-Vegas-Building-a",
+    "why": "A related problem: restoring the exact game state at any earlier time. It shows what it takes for state to be small, separate and reproducible, which is also what makes reload and replay safe."
+   }
+  ],
+  "engines": {
+   "unity": "Unity reloads the scripting domain when scripts recompile and when entering Play mode. Project Settings > Editor > Enter Play Mode Settings can turn off domain reload and scene reload for much faster entry, but static fields and static event subscribers then keep their values between runs and must be reset by hand (for example in a method marked [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]). Preferences > General > Script Changes While Playing chooses what happens when you edit code during play. Keep tuning values in serialized fields or ScriptableObjects so they survive a reload; changed assets and shaders are hot reloaded by an Asset Database refresh. Edits to a ScriptableObject in Play mode stay after you stop.",
+   "unreal": "Live Coding (Ctrl+Alt+F11) is on by default, patches C++ in the editor, in Play In Editor and in a packaged desktop build, and is not available on consoles or mobile. Change default values in the header, because values set in the .cpp constructor do not update existing instances. Enable Reinstancing stays on so changes to class layout reach live objects, and the older Hot Reload remains only as a fallback. For data, reimport Data Tables or edit cvars from the console while playing, and use recompileshaders changed to refresh shaders; Blueprints recompile without leaving Play In Editor.",
+   "godot": "In a project started from the editor, the Debug menu has Synchronize Script Changes (edited scripts are reloaded in the running game) and Synchronize Scene Changes. A @tool script runs in the editor itself. ResourceLoader.load(path, \"\", ResourceLoader.CACHE_MODE_REPLACE) re-reads a changed resource file. For native code, a GDExtension can be marked reloadable in its .gdextension file (Godot 4.2 and later), so a rebuilt library loads without closing the editor. After a reload, check that state not stored in exported properties survived."
+  },
+  "vr": "Putting a headset on for each test is the slowest loop there is. Keep a desktop simulator for most work, and when you do test in the headset (for example over a PC link), reload data, shaders and scripts while it stays on. Keep comfort and interaction values such as vignette strength, snap-turn angle and grab distance in files or a world-space panel you can change while wearing it.",
+  "avoid": "Do not start with code hot reload: a data-file watcher and shader reload give most of the gain in a day, and engines that offer code reload (Unreal Live Coding, Unity and Godot script reload) should be used before you build your own. Skip native-code reload when a full rebuild and relaunch takes under about 10 seconds, or when the slow part is reaching the situation, where an input recording or a saved test scene helps more. Never leave file watching or reload hooks in release builds.",
+  "verify": "Edit one value in a tuning file while the game runs and assert the running object uses it within 1 second with no restart (log 'reloaded tuning.json in N ms' and read the field). Feed a broken file and assert the old values stay active and an error is logged. For code reload, keep a counter in the game state, reload the module three times and assert the counter keeps counting and the state pointer is unchanged. Time the loop from saving a file to seeing the change on screen and record it: a few seconds for code, under one second for data."
+ },
+ "debug-visualization": {
+  "symptoms": [
+   "i cannot tell why the attack did not hit",
+   "the enemy takes a strange route and nobody knows why",
+   "the jump feels wrong but i cannot see the arc",
+   "a ground check or raycast fails only sometimes",
+   "networked objects look right but hits do not register"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "code",
+    "title": "Dear ImGui",
+    "by": "Omar Cornut",
+    "year": 2026,
+    "url": "https://github.com/ocornut/imgui",
+    "why": "The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs."
+   },
+   {
+    "kind": "article",
+    "title": "Immediate-Mode Graphical User Interfaces",
+    "by": "Casey Muratori",
+    "year": 2005,
+    "url": "https://caseymuratori.com/blog_0001",
+    "why": "The original explanation of the immediate-mode idea: no widget objects to create and keep in sync, just a call per frame. The same idea drives debug draw."
+   },
+   {
+    "kind": "talk",
+    "title": "In-Game Debugging and Visualization Tools",
+    "by": "David \"Rez\" Graham (Electronic Arts)",
+    "year": 2012,
+    "venue": "GDC 2012",
+    "url": "https://gdcvault.com/play/1016125/contactUs",
+    "why": "Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership."
+   },
+   {
+    "kind": "talk",
+    "title": "Out of Sight, Out of Mind: Improving Visualization of AI Info",
+    "by": "Bill Merrill (Turtle Rock) and Mika Vehkala (Guerrilla Games)",
+    "year": 2014,
+    "venue": "GDC 2014 AI Summit",
+    "url": "https://gdcvault.com/play/1020590/Out-of-Sight-Out-of",
+    "why": "AI debugging moves from 'what' to 'why' and 'why not'. Two studios show how to put the reasons on screen instead of in logs."
+   },
+   {
+    "kind": "talk",
+    "title": "Physics for Game Programmers: Debugging Physics",
+    "by": "Sergiy Migdalskiy (Valve)",
+    "year": 2014,
+    "venue": "GDC 2014",
+    "url": "https://gdcvault.com/play/1020064/Physics-for-Game-Programmers-Debugging",
+    "why": "Building a physics debugger: what to draw (contacts, normals, bounds) and how to record and step simulation to find a bad frame."
+   },
+   {
+    "kind": "docs",
+    "title": "Visual Logger in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visual-logger-in-unreal-engine",
+    "why": "Record visual state with UE_VLOG during play and scrub through it afterwards, a good model for bugs that happen once."
+   },
+   {
+    "kind": "docs",
+    "title": "Using the Gameplay Debugger in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-gameplay-debugger-in-unreal-engine",
+    "why": "A category-based runtime overlay for AI, Behavior Tree, EQS, perception and navmesh data that also works on networked clients."
+   },
+   {
+    "kind": "docs",
+    "title": "Debug.DrawLine",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Debug.DrawLine.html",
+    "why": "The simplest debug draw: a line in world space with color, duration and depth test, shown in the Scene view and in the Game view when gizmo drawing is on."
+   },
+   {
+    "kind": "docs",
+    "title": "Overview of debugging tools",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+    "why": "Godot's Debug menu toggles for a running project: visible collision shapes, paths, navigation and avoidance."
+   },
+   {
+    "book": "gea3",
+    "where": "Ch. 10 Tools for Debugging and Development",
+    "why": "Logging, debug drawing, in-game menus and consoles, debug cameras and cheats, written from experience shipping games."
+   }
+  ],
+  "engines": {
+   "unity": "Debug.DrawLine and Debug.DrawRay take a color, a duration and a depth-test flag and appear in the Scene view, and in the Game view when gizmo drawing is on. OnDrawGizmos and OnDrawGizmosSelected draw per component, and Handles draw editor tools; all of these are editor-time tools. Window > Analysis > Physics Debugger shows colliders and contacts, and the Rendering Debugger (URP/HDRP) has views for overdraw, lighting and more. For drawing and UI inside a build, use a community package or Dear ImGui through a binding.",
+   "unreal": "DrawDebugLine, DrawDebugSphere, DrawDebugString and the other functions in DrawDebugHelpers.h take a persistent flag and a lifetime, and they are compiled out when ENABLE_DRAW_DEBUG is 0 (Shipping). The Gameplay Debugger (apostrophe key, EnableGDT cheat) overlays AI, Behavior Tree, EQS, perception and NavMesh data, and the Visual Logger (UE_VLOG, Windows > Developer Tools > Visual Logger) records visual data to scrub later. Console commands such as show collision and the stat commands cover the rest, and cvars let you toggle your own categories.",
+   "godot": "When you run from the editor, the Debug menu has Visible Collision Shapes, Visible Paths, Visible Navigation and Visible Avoidance. For your own drawing in 2D use _draw() with draw_line and draw_circle plus queue_redraw(); in 3D use an ImmediateMesh in a MeshInstance3D, a Label3D for text, or a community add-on such as DebugDraw3D. Performance.add_custom_monitor adds your own plots to the Monitors tab, and OS.is_debug_build() guards debug-only code. The Debug menu options exist only when launched from the editor."
+  },
+  "vr": "Screen-space overlays do not work in a headset. Draw debug shapes in world space with depth, and put numbers and graphs on world-locked or wrist-attached panels at a readable size, about one to two meters away. Keep the draws cheap, because extra lines in both eyes cost fill rate and can hide the frame-rate problem you are looking for; show the frame-time graph on the same panel.",
+  "avoid": "Do not build a tool before you have the question: one Debug.DrawLine or an on-screen number is enough for a single hidden value, and engines already ship collision, navigation and physics views, so turn those on first. Do not build an ImGui editor for data a text file could hold. Do not keep debug draws in shipping builds. Do not trust a view you have not checked against the game: if it is drawn from different data than the system reads, it lies.",
+  "verify": "Toggle each debug category in an automated test and compare two screenshots: the debug color (for example pure magenta) must appear only when the category is on, and the rest of the frame must be identical. Assert that the drawn hitbox bounds equal the bounds the physics query uses, as numbers and not by eye. Measure frame time with the category off and with the code compiled out; the difference must be within noise, under about 0.1 ms. Record a jump and log peak height and time to apex, then compare them with the design values."
+ }
+}

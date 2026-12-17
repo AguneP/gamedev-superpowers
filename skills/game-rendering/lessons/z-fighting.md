@@ -1,10 +1,16 @@
 # Z-fighting
 
+Also called: depth fighting, z fighting, flickering surfaces, coplanar, reversed-Z, depth precision, near plane, decal flicker, logarithmic depth, depth buffer precision, polygon offset, Z-buffer fighting.
+
 Put a road marking exactly on the road and it breaks into crawling stripes as the camera moves. The depth buffer stores how far away each pixel is, but only to limited precision. When two surfaces round to the same value, tiny errors pick the winner, and the pick changes every frame. Precision also gets worse with distance: with a 24-bit buffer and the near plane at 0.1 m, surfaces 500 m away need about 15 cm between them. Move the near plane to 0.01 m and they need 1.5 m.
 
 ## When to use it
 
 Check for it whenever two surfaces nearly touch: decals, posters, road paint, water meeting a floor, overlapping modular pieces. If the flicker only shows far from the camera, look at the near plane first. If it shows up close, the surfaces really are in the same place.
+
+## When not to use it
+
+Don't reach for reversed-Z, logarithmic depth or a custom depth buffer before you know the flicker only starts far from the camera and the near plane is already as far out as gameplay allows. Pushing the near plane out is the cheap fix, and it is usually enough. Unity URP/HDRP, Unreal 5 and Godot 4.3+ already use reversed-Z, so flicker that shows up at short range in those engines means two coplanar surfaces, not a precision problem: delete or merge the duplicate faces. Don't bias or offset a decal to hide flicker between two meshes you could simply remove one of.
 
 ## Reference design
 
@@ -26,6 +32,10 @@ Push the camera's near plane out until something close to the player gets clippe
 ## Mistakes to avoid
 
 Lowering the near plane to stop the camera clipping into a wall. That trades one bug near the camera for flicker everywhere else, so move the camera instead. Raising the decal bias until the flicker stops, then finding the decal drawn through a thin wall or floating at a low angle. Testing only up close, when the problem grows with the square of the distance.
+
+## Check that it worked
+
+Put the camera at 1, 50, 200 and 500 m from the suspect surfaces, take a screenshot at each, and note the distance where the flicker starts. For a standard 24-bit buffer the smallest resolvable gap is about distance² / (near × 16,777,216), so log near, far and your farthest play distance and check the gap you need is larger than that. After the fix, hold the camera still, capture two consecutive frames at each distance and diff them: any changed pixels in the overlap area mean it still fights. Also check that the raised near plane does not clip the player's weapon, hands or a wall they stand against.
 
 ## In VR
 

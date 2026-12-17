@@ -43,7 +43,9 @@
    "unreal": "BodyInstance > Use CCD (bUseCCD). For kinematic movement use SetActorLocation(..., bSweep=true) or a SweepSingleByChannel.",
    "godot": "RigidBody3D.continuous_cd = true; for bullets, use a RayCast3D or ShapeCast3D along the motion."
   },
-  "vr": "Hand-held weapons reach 10+ m/s in a swing and move between frames by more than their own thickness. Enable CCD on held items and tracked hand colliders, and sweep blade edges between frames for slicing and stabbing."
+  "vr": "Hand-held weapons reach 10+ m/s in a swing and move between frames by more than their own thickness. Enable CCD on held items and tracked hand colliders, and sweep blade edges between frames for slicing and stabbing.",
+  "avoid": "Don't turn on continuous detection for every body, and don't thicken walls and hope. First compute speed x step time for the fastest object (for example speed * Time.fixedDeltaTime) and compare it with the thinnest collider it can meet; if the step is under about half that thickness, normal detection is fine and CCD only costs time. Instant-hit weapons should use a raycast, not a fast rigidbody, and a game that moves things one tile or pixel at a time has nothing to tunnel through.",
+  "verify": "Write a test that fires a body at the thinnest wall in the scene at 2x and 10x the game's top speed, at fixed steps of 1/30, 1/60 and 1/144 s, 100 runs each, and assert that zero runs end on the far side. Log speed * dt next to the wall thickness for the fastest objects; the ratio should stay under 0.5 for bodies without CCD. Compare physics time in the profiler with CCD on and off for N fast bodies (try 50 and 500) to confirm you only enabled it where it was needed."
  },
  "spatial-partitioning": {
   "symptoms": [
@@ -142,7 +144,9 @@
    "unreal": "Chaos already has a broad phase; use OverlapMultiByChannel. For gameplay queries without colliders, a hashed grid or the Mass/Smart Object spatial structures.",
    "godot": "PhysicsDirectSpaceState3D.intersect_shape for physics; your own Dictionary-keyed grid for logic-only entities."
   },
-  "vr": "Same as flat games. Useful for hand-proximity queries (what can I grab?) that run every frame for both hands."
+  "vr": "Same as flat games. Useful for hand-proximity queries (what can I grab?) that run every frame for both hands.",
+  "avoid": "Don't add a grid or tree below roughly 50 objects, or when the profiler does not show the pair loop as the hot spot; brute force is as fast there and has no cell-size bugs. Physics colliders already sit in the engine's own broad phase, so a custom grid only makes sense for logic-only queries such as boids, AI sensing or bullet-vs-enemy checks outside the physics engine. If object sizes differ by more than about 10x, a single uniform grid performs badly and a quadtree or BVH is the better pick.",
+  "verify": "Print the number of pair tests per frame before and after: with 200 objects brute force is 19,900 and the grid should be a small fraction of that. Add a test that runs both methods on 1,000 random frames (include negative coordinates and objects sitting exactly on cell borders) and asserts that the sets of colliding pairs are identical. Then stress it with 1,000, 5,000 and 20,000 objects and record frame time; it should grow roughly linearly with N, not quadratically."
  },
  "raycasting": {
   "symptoms": [
@@ -228,7 +232,9 @@
    "unreal": "World->LineTraceSingleByChannel with FCollisionQueryParams::AddIgnoredActor(shooter). Use a dedicated trace channel (e.g. Weapon).",
    "godot": "get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, mask, [self]))."
   },
-  "vr": "Controller laser pointers, hand-tracking pinch rays and eye-tracked gaze (PSVR2, Quest Pro, Vision Pro) are all raycasts. Smooth the ray direction, not the hit point, and cast from the runtime's aim (pointer) pose, not the grip pose; OpenXR exposes both."
+  "vr": "Controller laser pointers, hand-tracking pinch rays and eye-tracked gaze (PSVR2, Quest Pro, Vision Pro) are all raycasts. Smooth the ray direction, not the hit point, and cast from the runtime's aim (pointer) pose, not the grip pose; OpenXR exposes both.",
+  "avoid": "Don't use one thin ray for something that has width, such as a thrown object, a character ground check or a projectile with a radius; cast a sphere or capsule instead. Don't fire hundreds of physics rays per frame from every agent: stagger them across frames, batch them (RaycastCommand, async traces) or use a cheaper query. On a plain tile or voxel grid skip the physics engine and walk the grid with a DDA loop or just look up the cell.",
+  "verify": "Build a small test scene with known answers: a wall 10 m away must return distance 10 +/- 0.001 and the wall's normal, and a ray fired from the shooter must never return the shooter (assert hit.collider != self). Also test a miss (the no-hit branch runs), a ray starting inside a collider, and a thin target at 5, 20 and 50 m. Turn on a debug draw that colors rays by hit or miss, and log casts per frame; keep the total under a budget you pick up front (for example 100 casts or 0.5 ms)."
  },
  "hitbox-hurtbox": {
   "symptoms": [
@@ -273,6 +279,8 @@
    "unreal": "AnimNotifyState for active frames; inside it sweep between weapon sockets from last to current frame (SweepMultiByChannel) and track hit actors per swing.",
    "godot": "Area2D/Area3D hitbox with monitoring toggled from AnimationPlayer; Hurtbox Area with monitorable; check `area_entered`."
   },
-  "vr": "Physics-driven melee (as in Blade & Sorcery) replaces active frames with velocity: the weapon is always 'out', and damage depends on impact speed and the part that hit. Gate hits by minimum relative velocity and by a per-target cooldown instead of animation frames."
+  "vr": "Physics-driven melee (as in Blade & Sorcery) replaces active frames with velocity: the weapon is always 'out', and damage depends on impact speed and the part that hit. Gate hits by minimum relative velocity and by a per-target cooldown instead of animation frames.",
+  "avoid": "Don't build startup, active and recovery frame data for a game where damage comes from projectiles or touch only, such as a shoot 'em up or a puzzle game; one collider per object is enough there. Don't give every enemy in a crowd per-limb hurtboxes unless the game has weak spots; one capsule is cheaper and easier to tune. In physics-driven VR melee, gate damage on impact speed instead of animation frames.",
+  "verify": "Add a debug toggle that draws all hitboxes and hurtboxes, and keep it. Then write a test that swings at a dummy 100 times and asserts exactly one hit per target per swing, and that damage is only dealt on frames inside the active window (for example frames startup+1 to startup+active). Interrupt a swing on every frame of its animation and assert the hitbox is off by the next frame. Log the frame of each hit so you can compare the real active window with the design."
  }
 }

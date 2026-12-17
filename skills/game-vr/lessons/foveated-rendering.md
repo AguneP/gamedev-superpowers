@@ -1,10 +1,16 @@
 # Foveated rendering
 
+Also called: FFR, fixed foveated rendering, eye-tracked foveation, ETFR, dynamic foveation, VRS, variable rate shading, foveation, fragment density map, gaze-tracked rendering, Tier 2 VRS.
+
 The eye sees sharply only in a few degrees around the point it looks at, and the lenses blur the edges of a headset's view anyway. Foveated rendering shades the center at full rate and the periphery at a lower one, so the GPU spends its time where it shows. Fixed foveation assumes you look straight ahead and is available on almost every standalone headset. Eye-tracked foveation (PSVR2, Quest Pro, Apple Vision Pro, Varjo) moves the sharp region with the gaze and can lower the periphery much further. Done too aggressively, the edges shimmer and look blocky when you glance sideways.
 
 ## When to use it
 
 On every standalone headset (fixed foveation is cheap and nearly free in quality) and on eye-tracked headsets for large GPU savings. Less useful when the bottleneck is the CPU or the vertex stage: foveation only reduces pixel shading.
+
+## When not to use it
+
+Do not expect a gain when the frame is CPU-bound or vertex-bound: foveation only reduces pixel shading. Quick test: lower the render resolution; if GPU time does not fall clearly, foveation will not help either. Do not set it to the highest level without checking the edges inside the headset, and keep text and HUD out of the low-rate rings. Full-resolution post-processing can erase the saving. Use eye-tracked foveation only where the headset has eye tracking and the player allows it; otherwise use fixed.
 
 ## Reference design
 
@@ -25,6 +31,10 @@ Enable foveated rendering through the platform's API (variable rate shading, fra
 ## Mistakes to avoid
 
 Turning it to the highest level and never looking at the periphery in the headset. Putting thin high-contrast detail (text, wires) in the periphery, where it shimmers. Expecting gains in a CPU-bound or vertex-bound frame. Forgetting that post-processing passes at full resolution can erase the saving.
+
+## Check that it worked
+
+On a fixed path in the headset, log GPU ms with foveation off, low, medium and high, and CPU ms too. Assert GPU time falls at each step and CPU time is unchanged, and pick the lowest level that meets the budget. Capture the shading-rate image to see the rings. Take a headset video while glancing sideways and check for shimmer or blockiness, and read text placed in the periphery.
 
 ## In VR
 
