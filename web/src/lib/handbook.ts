@@ -69,6 +69,11 @@ export function getCase(title: string): CaseStudy {
   return study;
 }
 
+export const chapterTitle = (id: string) => data.chapters[id][0];
+export const chapterSummary = (id: string) => data.chapters[id][1];
+export const chapterIds = data.stages.flatMap((stage) => stage.ids);
+export const casesFor = (slug: string) => cases.filter((study) => study.concepts.includes(slug));
+
 export const stages = data.stages.map((stage) => ({
   name: stage.name,
   chapters: stage.ids.map((id) => ({
@@ -98,6 +103,8 @@ const demoModules = new Map(
     ),
   ),
 );
+
+export const findDemoModule = (slug: string) => demoModules.get(slug);
 
 export function getDemoModule(slug: string): string {
   const name = demoModules.get(slug);

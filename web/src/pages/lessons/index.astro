@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { chapterIds, chapterSummary, chapterTitle, lessons, totals } from '../../lib/handbook';
+import { handbookUrl, lessonPageUrl } from '../../lib/site';
+
+const chapters = chapterIds
+  .map((id) => ({ id, title: chapterTitle(id), summary: chapterSummary(id), lessons: lessons.filter(({ category_id }) => category_id === id) }))
+  .filter((chapter) => chapter.lessons.length > 0);
+---
+
+<Base
+  title="All game development lessons | GameDev Superpowers"
+  description={`${totals.lessons} free, interactive lessons on how games work: game feel, physics, rendering, networking, audio, AI, design and more, each with a playable demo and real sources.`}
+>
+  <section class="container index">
+    <header class="index-head">
+      <h1>All {totals.lessons} lessons</h1>
+      <p class="lead">
+        Each lesson explains one technique with a playable demo, starting values, common mistakes and the talks and papers it comes from.
+        Prefer a guided path? Follow the <a href={handbookUrl('learn')}>roadmap</a>.
+      </p>
+    </header>
+    {
+      chapters.map((chapter) => (
+        <section class="chapter" id={chapter.id}>
+          <h2>{chapter.title}</h2>
+          <p class="summary">{chapter.summary}</p>
+          <ul>
+            {chapter.lessons.map((lesson) => (
+              <li>
+                <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                <span>{lesson.tagline}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .index {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .index-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .chapter {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .chapter h2 {
+    font-size: var(--text-title);
+  }
+
+  .summary {
+    max-width: var(--size-prose);
+    color: var(--color-text-muted);
+  }
+
+  .chapter ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .chapter li {
+    display: grid;
+  }
+
+  .chapter span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+</style>

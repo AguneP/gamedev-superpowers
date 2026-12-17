@@ -7,9 +7,11 @@ import { url } from '../lib/site';
 interface Props {
   title: string;
   description: string;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, type = 'website', schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -22,10 +24,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="GameDev Superpowers" />
+    <meta name="twitter:card" content="summary" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
       document.documentElement.dataset.theme = localStorage.getItem('gfg.theme') || 'dark';
     </script>

@@ -1,0 +1,210 @@
+---
+import Button from '../../components/Button.astro';
+import Base from '../../layouts/Base.astro';
+import { casesFor, chapterTitle, findDemoModule, firstSentences, lessons } from '../../lib/handbook';
+import { lessonBody } from '../../lib/markdown';
+import { lessonPageUrl, lessonUrl, url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
+}
+
+const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
+const { intro, rest } = lessonBody(lesson.slug);
+const chapter = chapterTitle(lesson.category_id);
+const siblings = lessons.filter(({ category_id }) => category_id === lesson.category_id);
+const position = siblings.indexOf(lesson);
+const previous = siblings[position - 1];
+const next = siblings[position + 1];
+const studies = casesFor(lesson.slug);
+const demo = findDemoModule(lesson.slug);
+const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + '.';
+const description = firstSentences(lesson.text, 2);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: lesson.name,
+  description,
+  url: canonical,
+  learningResourceType: 'Interactive lesson',
+  educationalLevel: 'Beginner to advanced',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  about: chapter,
+  isPartOf: { '@type': 'Course', name: 'GameDev Superpowers', url: new URL('/lessons/', Astro.site).href },
+  citation: lesson.refs.map((ref) => ({ '@type': 'CreativeWork', name: ref.title, url: ref.url })),
+};
+---
+
+<Base title={`${lesson.name}: ${lesson.tagline} | GameDev Superpowers`} description={description} type="article" schema={schema}>
+  <article class="container lesson">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('lessons/')}>Lessons</a>
+      <span aria-hidden="true">/</span>
+      <a href={url(`lessons/#${lesson.category_id}`)}>{chapter}</a>
+    </nav>
+    <header class="lesson-head">
+      <h1>{lesson.name}</h1>
+      <p class="lead">{tagline}</p>
+    </header>
+    {
+      demo ? (
+        <figure class="demo">
+          <canvas data-demo={lesson.slug} data-module={demo} data-rate="30" width="640" height="380" aria-hidden="true" />
+          <figcaption>
+            <span>A preview of the interactive demo.</span>
+            <Button href={lessonUrl(lesson.slug)} size="small">Play with the demo</Button>
+          </figcaption>
+        </figure>
+      ) : (
+        <Button href={lessonUrl(lesson.slug)} size="small">Open in the interactive handbook</Button>
+      )
+    }
+    <div class="prose" set:html={intro} />
+    <div class="prose" set:html={rest} />
+    {
+      studies.length > 0 && (
+        <section class="studies">
+          <h2>Shipped games</h2>
+          <ul>
+            {studies.map((study) => (
+              <li>
+                <a href={study.url}>{study.title}</a>
+                <span>{[study.game, study.by, study.venue].filter(Boolean).join(', ')}</span>
+                <p>{study.takeaway}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <nav class="pager" aria-label="More lessons">
+      {previous && <a href={lessonPageUrl(previous.slug)}><span>Previous</span>{previous.name}</a>}
+      {next && <a class="next" href={lessonPageUrl(next.slug)}><span>Next</span>{next.name}</a>}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import { mountLessonDemo } from '../../scripts/lesson-demo';
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
+</script>
+
+<style>
+  .lesson {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--size-lesson);
+    padding-top: var(--space-7);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .lesson-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .demo {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .demo canvas {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    image-rendering: pixelated;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .prose {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .prose:empty {
+    display: none;
+  }
+
+  .prose :global(h2),
+  .studies h2 {
+    margin-top: var(--space-4);
+    font-size: var(--text-title);
+  }
+
+  .prose :global(ul) {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    list-style: disc;
+  }
+
+  .studies {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .studies ul {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .studies li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .studies span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .pager {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: space-between;
+    padding-top: var(--space-5);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .pager a {
+    display: grid;
+    gap: var(--space-1);
+    text-decoration: none;
+  }
+
+  .pager .next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .pager span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+</style>

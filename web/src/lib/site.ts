@@ -6,3 +6,4 @@ export const repositoryUrl = `https://github.com/${repository}`;
 export const url = (path = '') => `${base}/${path}`;
 export const handbookUrl = (route = '') => url(`handbook/#/${route}`);
 export const lessonUrl = (slug: string) => handbookUrl(`c/${slug}`);
+export const lessonPageUrl = (slug: string) => url(`lessons/${slug}/`);
