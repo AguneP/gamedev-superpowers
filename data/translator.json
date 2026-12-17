@@ -39,6 +39,14 @@
       ]
     },
     {
+      "says": "Audio crackles, distorts or cuts out",
+      "checks": [
+        ["Crackles, clips or drops sounds during explosions, waves or heavy combat (check the caller scripts for bursts of identical sounds before raising the DSP buffer)", ["voice-limiting"]],
+        ["Sounds carry through walls or stay loud when blocked", ["sound-occlusion"]],
+        ["Distant sounds stay too loud or vanish abruptly", ["audio-attenuation"]]
+      ]
+    },
+    {
       "says": "It is unfair",
       "checks": [
         ["Players do not see the attack coming", ["telegraphing"]],

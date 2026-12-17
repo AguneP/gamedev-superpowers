@@ -74,7 +74,7 @@ Search for a word from the symptom or the technique.
 
 - [Audio attenuation](../game-audio/lessons/audio-attenuation.md): far sounds are too loud then cut off suddenly; cannot tell how far away an enemy is by sound; sounds behind walls sound like they are in the room; too many sounds play at once and the mix turns to mush
 - [Sound occlusion and obstruction](../game-audio/lessons/sound-occlusion.md): you hear enemies clearly through solid walls; a sound behind a pillar is as loud as one in plain view; audio jumps abruptly when walking around a corner; sounds in another room seem to come through the wall instead of the doorway; dozens of raycasts per sound every frame show up in the profiler
-- [Voice limiting and priority](../game-audio/lessons/voice-limiting.md): sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix; audio CPU spikes when many emitters are in range; looping sounds restart from the beginning when you return to them
+- [Voice limiting and priority](../game-audio/lessons/voice-limiting.md): sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix; audio crackles or distorts when many enemies die or explode at once; audio CPU spikes when many emitters are in range; looping sounds restart from the beginning when you return to them
 - [Adaptive music](../game-audio/lessons/adaptive-music.md): combat music cuts in mid-phrase with a jarring jump; the same loop repeats until players mute the music; music stays intense long after the fight ends; layers drift out of sync with each other; transitions land off the beat
 
 ## Game loop & time

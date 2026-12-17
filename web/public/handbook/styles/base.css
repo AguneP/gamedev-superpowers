@@ -156,6 +156,28 @@ input[type='checkbox'] {
   outline-offset: var(--size-focus);
 }
 
+main:focus {
+  outline: none;
+}
+
+.skip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--layer-skip-link);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
 /* Shared controls */
 .lead,
 .meta {
@@ -195,6 +217,12 @@ input[type='checkbox'] {
 
 .button:active {
   transform: translateY(var(--size-hairline));
+}
+
+.button[data-copied] {
+  border-color: var(--color-positive-line);
+  background: var(--color-positive-soft);
+  color: var(--color-positive);
 }
 
 .button.primary {

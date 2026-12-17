@@ -1,13 +1,13 @@
 ---
 name: game-gpu
-description: "Read before writing compute shaders, moving simulation or culling to the GPU, rendering thousands of objects, or targeting WebGPU, in any engine (Godot, Unity, Unreal, three.js, custom), even when the request looks simple. Also when the CPU is the bottleneck because of draw submission or per-object work."
+description: "MUST read before writing compute shaders, moving simulation or culling to the GPU, rendering thousands of game objects, or targeting WebGPU. Also when CPU draw submission or per-object work is the bottleneck. Use even for simple requests."
 ---
 
 # GPU programming
 
 Compute shaders, GPU-driven rendering and WebGPU: moving work from the CPU to the GPU, and when it pays off.
 
-Inspect the project first, including its assets, export notes and platform limits. Read the closest lesson below relative to this skill's directory. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
+Inspect the project first: list the files and read the relevant scripts, settings, assets, export notes and platform limits before answering or editing. Never stop after one config file or ask about details already in the repo. Always read the closest lesson below relative to this skill's directory before replying, even in an empty folder. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
 
 If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
 

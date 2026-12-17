@@ -1791,7 +1791,7 @@ Built 2026-12-17.
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) — Valve, 2024. Free, open-source raycast occlusion, transmission through materials, reflections and pathing, with Unity, Unreal, FMOD and Wwise plugins.
 - ['Gears of War 4', Project Triton: Pre-Computed Environmental Wave Acoustics](https://www.gdcvault.com/play/1024008/) — Nikunj Raghuvanshi, John Tennant (Microsoft Research, Microsoft), 2017. Shipped baked wave acoustics: sound bends around corners and through doorways instead of cutting off on a raycast hit.
 - [Parametric wave field coding for precomputed sound propagation](https://doi.org/10.1145/2601097.2601184) — Nikunj Raghuvanshi, John Snyder, 2014. The research behind Triton: shows how to compress a baked wave simulation into a few parameters per position (occlusion, reverb, decay) that a game can use.
-- [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs) — Stepan Boev (IO Interactive), 2016. A shipped portal-based propagation system that routes sounds through openings across large sandbox levels.
+- [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman) — Stepan Boev (IO Interactive), 2016. A shipped portal-based propagation system that routes sounds through openings across large sandbox levels.
 - [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in) — Jonathan Lanier (Naughty Dog), 2014. How obstruction and occlusion were handled while keeping important dialogue audible, plus a mix that changes with game state.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) — Guy Somberg (ed.), 2016 — *Chapters on Geometry Occlusion & Obstruction*. Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines.
 
@@ -1814,7 +1814,7 @@ Built 2026-12-17.
 **Spec:** Give every event a priority, a max instance count with a steal mode (oldest, quietest or furthest), and a minimum audible distance; cap total real voices per platform (e.g. 32 to 64), let the middleware virtualise inaudible voices instead of stopping them, and keep dialogue and player feedback in a protected high-priority bus. Duck music and ambience under dialogue with a side-chain. Profile voice counts in the worst battle, not in a quiet test scene.
 
 
-**Symptoms:** sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix; audio CPU spikes when many emitters are in range; looping sounds restart from the beginning when you return to them
+**Symptoms:** sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix; audio crackles or distorts when many enemies die or explode at once; audio CPU spikes when many emitters are in range; looping sounds restart from the beginning when you return to them
 
 **When not to use it:** Don't build a voice manager for a small game that never plays more than a dozen sounds at once; the engine's default limits are enough. Per-event instance limits on a few repeated sounds (footsteps, impacts, UI clicks) fix most problems, so add those first. In Godot there is no global virtual voice system, so keep it to max_polyphony and a small pool of players rather than a new system. Never let the limiter steal dialogue or the player's own feedback sounds.
 
@@ -1942,7 +1942,7 @@ Built 2026-12-17.
 
 **Engines**
 
-- Unity: Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Interpolate the visible body for rendering.
+- Unity: Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.
 - Unreal: Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.
 - Godot: _physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+).
 
@@ -3802,7 +3802,7 @@ Built 2026-12-17.
 
 - ★ [Dear ImGui](https://github.com/ocornut/imgui) — Omar Cornut, 2026. The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs.
 - [Immediate-Mode Graphical User Interfaces](https://caseymuratori.com/blog_0001) — Casey Muratori, 2005. The original explanation of the immediate-mode idea: no widget objects to create and keep in sync, just a call per frame. The same idea drives debug draw.
-- [In-Game Debugging and Visualization Tools](https://gdcvault.com/play/1016125/contactUs) — David "Rez" Graham (Electronic Arts), 2012. Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership.
+- [In-Game Debugging and Visualization Tools](https://gdcvault.com/play/1016125/In-Game-Debugging-and-Visualization) — David "Rez" Graham (Electronic Arts), 2012. Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership.
 - [Out of Sight, Out of Mind: Improving Visualization of AI Info](https://gdcvault.com/play/1020590/Out-of-Sight-Out-of) — Bill Merrill (Turtle Rock) and Mika Vehkala (Guerrilla Games), 2014. AI debugging moves from 'what' to 'why' and 'why not'. Two studios show how to put the reasons on screen instead of in logs.
 - [Physics for Game Programmers: Debugging Physics](https://gdcvault.com/play/1020064/Physics-for-Game-Programmers-Debugging) — Sergiy Migdalskiy (Valve), 2014. Building a physics debugger: what to draw (contacts, normals, bounds) and how to record and step simulation to find a bad frame.
 - [Visual Logger in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/visual-logger-in-unreal-engine) — Epic Games, 2026. Record visual state with UE_VLOG during play and scrub through it afterwards, a good model for bugs that happen once.

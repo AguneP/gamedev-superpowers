@@ -46,7 +46,7 @@ Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put 
 ## Shipped games
 
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
-- **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs)
+- **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman)
 
 ## Sources
 

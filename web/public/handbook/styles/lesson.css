@@ -58,6 +58,26 @@
   font-size: var(--text-small);
 }
 
+.lesson-details {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.disclosures-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.disclosures-head h2 {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tiny);
+  letter-spacing: var(--tracking-heading);
+  text-transform: uppercase;
+}
+
 .disclosures > details {
   border-top: var(--size-hairline) solid var(--color-line);
 }
@@ -156,10 +176,13 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--size-hairline) solid var(--color-line);
 }
 
 .steps-nav a {
   text-decoration: none;
+  transition: color var(--duration-fast);
 }
 
 .steps-nav a:hover {

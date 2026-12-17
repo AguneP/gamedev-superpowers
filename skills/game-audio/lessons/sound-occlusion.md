@@ -47,7 +47,7 @@ Head tracking makes players lean around corners and expect sound to follow, so s
 ## Shipped games
 
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
-- **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs)
+- **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman)
 
 ## Sources
 
@@ -55,7 +55,7 @@ Head tracking makes players lean around corners and expect sound to follow, so s
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, 2024). Free, open-source raycast occlusion, transmission through materials, reflections and pathing, with Unity, Unreal, FMOD and Wwise plugins.
 - ['Gears of War 4', Project Triton: Pre-Computed Environmental Wave Acoustics](https://www.gdcvault.com/play/1024008/) (Nikunj Raghuvanshi, John Tennant (Microsoft Research, Microsoft), 2017). Shipped baked wave acoustics: sound bends around corners and through doorways instead of cutting off on a raycast hit.
 - [Parametric wave field coding for precomputed sound propagation](https://doi.org/10.1145/2601097.2601184) (Nikunj Raghuvanshi, John Snyder, 2014). The research behind Triton: shows how to compress a baked wave simulation into a few parameters per position (occlusion, reverb, decay) that a game can use.
-- [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs) (Stepan Boev (IO Interactive), 2016). A shipped portal-based propagation system that routes sounds through openings across large sandbox levels.
+- [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman) (Stepan Boev (IO Interactive), 2016). A shipped portal-based propagation system that routes sounds through openings across large sandbox levels.
 - [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in) (Jonathan Lanier (Naughty Dog), 2014). How obstruction and occlusion were handled while keeping important dialogue audible, plus a mix that changes with game state.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Chapters on Geometry Occlusion & Obstruction). Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines.
 

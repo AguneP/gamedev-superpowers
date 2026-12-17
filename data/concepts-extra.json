@@ -850,6 +850,10 @@
     "Any game that can trigger many sounds at once: shooters, RTS, hordes, physics-heavy scenes, particle hits. Even small games need instance limits on footsteps, impacts and UI clicks."
    ],
    [
+    "Before raising the DSP buffer",
+    "When sound crackles or distorts during a big wave or explosion, inspect the gameplay callers and audio manager before touching DSP buffer settings. Raising the DSP buffer adds latency and only helps audio-thread underruns. If a single event kills dozens of enemies in one frame and each triggers a full-volume copy of the same clip, the summed copies clip past full scale and overrun the real voice cap. Fix that first with a per-clip instance cap, a short cooldown or a combined sound (optionally scaling volume or pitch), and leave the DSP buffer alone unless profiling shows underruns."
+   ],
+   [
     "Implementation example",
     "```\nonPlay(event, pos):\n    if count(event.instances) >= event.maxInstances: steal(event.instances.oldest or quietest)\n    v = Voice(event, pos, priority = event.priority * audibility(pos))\n    if realVoices.count < budget: start(v)\n    else:\n        weakest = realVoices.minBy(priorityTimesVolume)\n        if v.score > weakest.score: virtualise(weakest); start(v) else: makeVirtual(v)\nevery frame: promote virtual voices that became louder than the weakest real one\n```"
    ],

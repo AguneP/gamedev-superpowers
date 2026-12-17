@@ -29,8 +29,13 @@ Give every event a priority, a max instance count with a steal mode (oldest, qui
 - sounds randomly drop out in big fights
 - an important line of dialogue gets cut by footsteps
 - a wall of identical gunshot or impact sounds clips the mix
+- audio crackles or distorts when many enemies die or explode at once
 - audio CPU spikes when many emitters are in range
 - looping sounds restart from the beginning when you return to them
+
+## Before raising the DSP buffer
+
+When sound crackles or distorts during a big wave or explosion, inspect the gameplay callers and audio manager before touching DSP buffer settings. Raising the DSP buffer adds latency and only helps audio-thread underruns. If a single event kills dozens of enemies in one frame and each triggers a full-volume copy of the same clip, the summed copies clip past full scale and overrun the real voice cap. Fix that first with a per-clip instance cap, a short cooldown or a combined sound (optionally scaling volume or pitch), and leave the DSP buffer alone unless profiling shows underruns.
 
 ## Mistakes to avoid
 

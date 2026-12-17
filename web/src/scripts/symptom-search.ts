@@ -68,8 +68,18 @@ export function mountSymptomSearch(root: HTMLElement) {
     return row;
   };
 
+  const syncSuggestions = () => {
+    const query = input.value.trim().toLowerCase();
+    suggestions.forEach((button) => {
+      const active = Boolean(query) && button.textContent?.trim().toLowerCase() === query;
+      button.toggleAttribute('data-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  };
+
   const update = async () => {
     const query = input.value;
+    syncSuggestions();
     const results = rank(await loadEntries(), query);
     if (query !== input.value) return;
     rows = new Map(results.map((entry, index) => [entry.slug, resultRow(entry, index)]));
@@ -81,13 +91,24 @@ export function mountSymptomSearch(root: HTMLElement) {
   const stopDemo = () => {
     userTyped = true;
     clearTimeout(demoTimer);
-    suggestions.forEach((button) => button.removeAttribute('data-active'));
+    syncSuggestions();
   };
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const typeSuggestion = (index: number, length = 0) => {
     const button = suggestions[index];
     const text = button.textContent!;
-    suggestions.forEach((other) => other.toggleAttribute('data-active', other === button));
+    suggestions.forEach((other) => {
+      const active = other === button;
+      other.toggleAttribute('data-active', active);
+      other.setAttribute('aria-pressed', String(active));
+    });
+    if (reducedMotion) {
+      input.value = text;
+      update();
+      return;
+    }
     input.value = text.slice(0, length);
     if (length < text.length) {
       demoTimer = window.setTimeout(typeSuggestion, TYPE_INTERVAL, index, length + 1);
@@ -98,6 +119,14 @@ export function mountSymptomSearch(root: HTMLElement) {
   };
 
   input.addEventListener('input', update);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      stopDemo();
+      input.value = '';
+      update();
+    }
+  });
   input.addEventListener('focus', () => {
     if (!userTyped) input.value = '';
     stopDemo();

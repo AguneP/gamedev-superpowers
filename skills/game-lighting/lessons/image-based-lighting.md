@@ -37,7 +37,7 @@ Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap
 
 For a flat interior, check the color pipeline before raising light intensities. Mark color maps as sRGB, keep normal and roughness data linear, connect the normal maps and set a fixed exposure and tone curve. Turn off the direct lights. A uniform fill hides the room shape and leaves metals with nothing to reflect. In three.js, prefilter a small lit proxy of the room once with PMREMGenerator.fromScene, assign the result's texture to scene.environment at low intensity and reduce the old ambient fill. Keep the render target until the environment is replaced, then dispose of it. Compare the same view with and without the probe.
 
-Count the actual shadow casters. Each shadowed point light can require six views per update. Keep shadows on the important lights, bake static contributions and compare draw calls from the same camera. Halving map width and height quarters the texels but leaves the draw count alone.
+Count the exact shadow casters in the level data—do not guess. Each shadowed point light renders six cube-map views per update, and every mesh with castShadow enabled (such as hundreds of flat floor tiles or wall blocks) multiplies draw calls across all those views. Cut needless shadow cost while you are in the lighting code (disable castShadow on flat floors, or keep shadows only on the nearest or hero point lights), or explicitly state the exact light and view count, the incremental texture/pass cost of your edits, and a concrete draw-call and frame-time check. Halving map width and height quarters texels but leaves the draw count alone.
 
 ## Mistakes to avoid
 

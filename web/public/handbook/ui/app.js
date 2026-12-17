@@ -10,11 +10,21 @@
   const engines = { names: { unity: 'Unity', unreal: 'Unreal', godot: 'Godot' }, current: localStorage.getItem('gfg.engine') || 'unity' };
   const saved = new Set(JSON.parse(localStorage.getItem('gfg.savedLessons') || '[]').filter((slug) => bySlug[slug]));
 
-  $('#theme').addEventListener('click', () => {
+  const themeBtn = $('#theme');
+  function syncThemeLabel() {
+    const { theme } = root.dataset;
+    const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener('click', () => {
     const { theme } = root.dataset;
     const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     root.dataset.theme = isDark ? 'light' : 'dark';
     localStorage.setItem('gfg.theme', root.dataset.theme);
+    syncThemeLabel();
   });
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -133,6 +143,13 @@
   }
 
   tocFilter?.addEventListener('input', filterToc);
+  tocFilter?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && tocFilter.value) {
+      e.preventDefault();
+      tocFilter.value = '';
+      filterToc();
+    }
+  });
   tocToggle?.addEventListener('click', () => {
     const all = [...toc.querySelectorAll('details[data-chapter]')];
     const shouldOpen = !all.every((el) => el.open);
@@ -146,9 +163,16 @@
   toc.addEventListener('click', (e) => {
     if (e.target.closest('a')) closeMenu();
   });
-  const closeMenu = () => document.body.classList.remove('menu-open');
-  $('#menu').addEventListener('click', () => document.body.classList.toggle('menu-open'));
-  $('#scrim').addEventListener('click', closeMenu);
+  const menuBtn = $('#menu');
+  function setMenu(open, restoreFocus = false) {
+    const wasOpen = document.body.classList.contains('menu-open');
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (!open && wasOpen && restoreFocus) menuBtn.focus();
+  }
+  const closeMenu = (restoreFocus = false) => setMenu(false, restoreFocus);
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $('#scrim').addEventListener('click', () => closeMenu(true));
 
   // ---------- pages ----------
   // Each canvas costs memory, so a demo mounts only when it comes near the viewport.
@@ -174,9 +198,12 @@
     Demo.previews.mount();
   }
 
+  let showingResults = false;
   function renderResults(text) {
+    showingResults = true;
     const list = search(text);
-    main.innerHTML = `<header class="page-head"><h1>${list.length ? `Results for “${esc(text)}”` : 'Nothing found'}</h1>
+    const heading = list.length ? `${list.length} ${list.length === 1 ? 'result' : 'results'} for “${esc(text)}”` : 'Nothing found';
+    main.innerHTML = `<header class="page-head"><div class="bar"><h1>${heading}</h1><button class="quiet" type="button" data-clear-search>Clear search</button></div>
       ${list.length ? '' : '<p class="lead">Try describing what you see, such as “flicker” or “hitch”.</p>'}</header>${lessonRows(list)}`;
   }
 
@@ -261,6 +288,7 @@
   // ---------- routing ----------
   const RESOURCES = ['sources', 'symptoms', 'library', 'cases'];
   function route() {
+    showingResults = false;
     const [view, arg, extra] = currentRoute();
     learn.stop();
     Demo.previews.clear();
@@ -307,7 +335,47 @@
         `Reference: ${title} (${[by, year].filter(Boolean).join(', ')}) ${url}`].filter(Boolean).join('\n');
     },
   };
-  const copy = (text) => navigator.clipboard.writeText(text).then(() => toast('Copied'));
+  const COPY_LABELS = { brief: 'Agent brief copied', spec: 'Specification copied', cite: 'Citation copied' };
+  function fallbackCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  }
+  function copy(text, button, message = 'Copied') {
+    const done = () => {
+      toast(message);
+      if (!button) return;
+      button.dataset.label ||= button.textContent;
+      clearTimeout(button._copyTimer);
+      button.textContent = 'Copied';
+      button.setAttribute('data-copied', '');
+      button._copyTimer = setTimeout(() => {
+        button.textContent = button.dataset.label;
+        button.removeAttribute('data-copied');
+      }, 1500);
+    };
+    const fail = () => toast('Copy failed');
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => (fallbackCopy(text) ? done() : fail()));
+    } else if (fallbackCopy(text)) done();
+    else fail();
+  }
+
+  function syncDisclosureToggle() {
+    const btn = main.querySelector('[data-toggle-details]');
+    if (!btn) return;
+    const all = [...main.querySelectorAll('.disclosures > details')];
+    const allOpen = all.length > 0 && all.every((d) => d.open);
+    btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    btn.setAttribute('aria-expanded', String(allOpen));
+  }
 
   function setEngine(key) {
     engines.current = key;
@@ -327,17 +395,28 @@
     button.textContent = on ? 'Saved' : 'Save';
   }
 
+  main.addEventListener('toggle', ({ target }) => {
+    if (target.matches?.('.disclosures > details')) syncDisclosureToggle();
+  }, true);
+
   main.addEventListener('click', ({ target }) => {
     const button = target.closest('button');
     if (!button) return;
     const { dataset } = button;
-    if (dataset.copy) copy(COPY[dataset.copy](bySlug[dataset.slug]));
+    if (dataset.copy) copy(COPY[dataset.copy](bySlug[dataset.slug]), button, COPY_LABELS[dataset.copy]);
+    else if ('clearSearch' in dataset) { q.value = ''; closeSuggestions(); route(); q.focus(); }
+    else if ('toggleDetails' in dataset) {
+      const all = [...main.querySelectorAll('.disclosures > details')];
+      const shouldOpen = !all.every((d) => d.open);
+      all.forEach((d) => { d.open = shouldOpen; });
+      syncDisclosureToggle();
+    }
     else if (dataset.saveLesson) toggleSaved(button);
     else if (dataset.eng) { setEngine(dataset.eng); main.querySelector(`[data-eng="${dataset.eng}"]`).focus(); }
     else if ('reset' in dataset && confirm('Clear quiz results and XP on this device?')) { learn.reset(); route(); }
     else if ('sparkLock' in dataset) { spark.locked[dataset.sparkLock] = !spark.locked[dataset.sparkLock]; refreshSpark(); }
     else if ('sparkRoll' in dataset) { rollSpark(); refreshSpark(); }
-    else if ('sparkCopy' in dataset) copy(`Game idea\n${sparkSlots().map(([label, value]) => `- ${label}: ${value}`).join('\n')}`);
+    else if ('sparkCopy' in dataset) copy(`Game idea\n${sparkSlots().map(([label, value]) => `- ${label}: ${value}`).join('\n')}`, button, 'Idea copied');
   });
   main.addEventListener('change', ({ target }) => { if (target.matches('[data-note-engine]')) setEngine(target.value); });
 
@@ -382,10 +461,21 @@
     choose(options[[...suggestions.children].indexOf(option)]);
   });
   let typing;
-  q.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(suggest, 80); });
+  q.addEventListener('input', () => {
+    clearTimeout(typing);
+    if (!q.value.trim() && showingResults) { closeSuggestions(); route(); return; }
+    typing = setTimeout(suggest, 80);
+  });
   q.addEventListener('focus', suggest);
   q.addEventListener('blur', closeSuggestions);
   q.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (!suggestions.hidden) closeSuggestions();
+      else if (q.value) { q.value = ''; if (showingResults) route(); }
+      else q.blur();
+      return;
+    }
     if (e.key === 'Enter') { e.preventDefault(); clearTimeout(typing); choose(options[selected]); q.blur(); }
     const direction = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (!direction || !options.length) return;
@@ -400,8 +490,8 @@
   document.addEventListener('click', (e) => closeMenus(e.target));
   document.addEventListener('keydown', (e) => {
     const editing = /INPUT|SELECT|TEXTAREA|CANVAS/.test(document.activeElement.tagName);
-    if (e.key === 'Escape') { closeMenu(); closeMenus(); }
-    if (editing) return;
+    if (e.key === 'Escape') { closeMenu(true); closeMenus(); closeSuggestions(); }
+    if (editing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); q.focus(); }
     const direction = { ArrowLeft: 'prev', ArrowRight: 'next' }[e.key];
     if (direction) main.querySelector(`[data-step="${direction}"]`)?.click();

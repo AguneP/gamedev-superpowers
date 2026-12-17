@@ -43,7 +43,7 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
       <div class="filters"><input class="field" type="search" aria-label="Filter ${view}" placeholder="${placeholder}">${extra}
       <select class="field" name="chapter" aria-label="Chapter"><option value="">All chapters</option>${chapterOptions}</select></div>
       <div class="resource-tools">
-      ${symptoms ? ['jitter','hitch','flicker','input','blur'].map(t=>`<button class="quiet" data-term="${t}">${t}</button>`).join('') :
+      ${symptoms ? ['jitter','hitch','flicker','input','blur'].map(t=>`<button class="quiet" type="button" data-term="${t}" aria-pressed="false">${t}</button>`).join('') :
         `<select class="field" aria-label="Sort results" name="sort"><option value="">${view==='cases'?'Featured':'Most cited'}</option><option value="year">Newest first</option><option value="az">A–Z</option></select>`}
       ${books||sources?`<label><input type="checkbox" name="recommended">${books?'Free online':'Best first reads'}</label>`:''}
       <label><input type="checkbox" name="saved">Saved</label>
@@ -86,7 +86,12 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
         <button class="quiet" data-save="${esc(row.key)}" aria-pressed="${saved.has(row.key)}">${saved.has(row.key)?'Saved':'Save'}</button></article>`).join(''));
       shown+=page.length; more.hidden=shown>=filtered.length;
     }
+    function syncTerms() {
+      const current = input.value.trim().toLowerCase();
+      root.querySelectorAll('[data-term]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.term===current)));
+    }
     function filter() {
+      syncTerms();
       terms=input.value.toLowerCase().trim().split(/\s+/);
       filtered=rows.filter(r=>{
         if(get('saved').checked && !saved.has(r.key)) return false;
@@ -107,6 +112,9 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
       append();
     }
     root.addEventListener('input',e=>{ if(!e.target.matches('[data-note-engine]')) filter(); });
+    input.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && input.value) { e.preventDefault(); input.value=''; filter(); }
+    });
     root.addEventListener('click',e=>{
       const b=e.target.closest('button'); if(!b) return;
       if(b===more) return append();
@@ -114,7 +122,7 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
       if(b.hasAttribute('data-clear')) {
         root.querySelectorAll('input,select:not([data-note-engine])').forEach(el=>{el.value='';el.checked=false;}); filter();
       }
-      if(b.dataset.term) {input.value=b.dataset.term; filter();}
+      if(b.dataset.term) { input.value = input.value.trim().toLowerCase()===b.dataset.term ? '' : b.dataset.term; filter(); }
       if(b.dataset.save) {
         const key=b.dataset.save;
         if(saved.has(key)) saved.delete(key); else saved.add(key);

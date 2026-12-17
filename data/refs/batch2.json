@@ -126,7 +126,7 @@
     "by": "Stepan Boev (IO Interactive)",
     "year": 2016,
     "venue": "GDC 2016",
-    "url": "https://www.gdcvault.com/play/1022774/contactUs",
+    "url": "https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman",
     "why": "A shipped portal-based propagation system that routes sounds through openings across large sandbox levels."
    },
    {
@@ -158,6 +158,7 @@
    "sounds randomly drop out in big fights",
    "an important line of dialogue gets cut by footsteps",
    "a wall of identical gunshot or impact sounds clips the mix",
+   "audio crackles or distorts when many enemies die or explode at once",
    "audio CPU spikes when many emitters are in range",
    "looping sounds restart from the beginning when you return to them"
   ],

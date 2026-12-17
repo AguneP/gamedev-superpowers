@@ -9,20 +9,33 @@ const { text } = Astro.props;
 <div class="command">
   <code>{text}</code>
   <button type="button" data-copy={text}>Copy</button>
+  <span class="visually-hidden" role="status" data-copy-status></span>
 </div>
 
 <script>
   const FEEDBACK_DURATION = 1600;
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    let timer = 0;
+
     button.addEventListener('click', async () => {
+      clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(button.dataset.copy!);
         button.textContent = 'Copied';
+        button.dataset.state = 'copied';
+        if (status) status.textContent = 'Copied command to clipboard';
       } catch {
         button.textContent = 'Copy failed';
+        button.dataset.state = 'error';
+        if (status) status.textContent = 'Copy failed';
       }
-      setTimeout(() => (button.textContent = 'Copy'), FEEDBACK_DURATION);
+      timer = window.setTimeout(() => {
+        button.textContent = 'Copy';
+        delete button.dataset.state;
+        if (status) status.textContent = '';
+      }, FEEDBACK_DURATION);
     });
   });
 </script>
@@ -47,14 +60,28 @@ const { text } = Astro.props;
     flex: none;
     min-width: var(--size-button-stable);
     min-height: var(--size-control-small);
-    border: 0;
+    padding-inline: var(--space-3);
+    border: var(--size-hairline) solid transparent;
     border-radius: var(--radius-control);
     background: var(--color-surface-raised);
     font-size: var(--text-small);
     font-weight: var(--weight-medium);
+    transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
   }
 
   button:hover {
     background: var(--color-line);
+  }
+
+  button[data-state='copied'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+  }
+
+  button[data-state='error'] {
+    border-color: var(--color-negative-line);
+    background: var(--color-negative-soft);
+    color: var(--color-negative);
   }
 </style>

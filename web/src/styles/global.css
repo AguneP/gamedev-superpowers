@@ -86,6 +86,10 @@ canvas {
   outline-offset: var(--size-focus);
 }
 
+main:focus {
+  outline: none;
+}
+
 [hidden] {
   display: none !important;
 }

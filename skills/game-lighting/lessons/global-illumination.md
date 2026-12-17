@@ -34,7 +34,7 @@ Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for wa
 
 ## When a room looks flat
 
-Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count six shadow views for each point light that updates a cube shadow map, and reserve those updates for lights whose shadows matter.
+Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count the exact shadowed point lights (six cube views each) and check which meshes have castShadow enabled: disable castShadow on flat floors and reserve cube-shadow updates for the key or nearest lights, comparing draw calls from the same camera.
 
 ## Mistakes to avoid
 

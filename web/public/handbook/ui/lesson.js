@@ -90,7 +90,13 @@ Handbook.lesson = function ({ esc, inline, refHtml, engines, saved }) {
       <div class="demo" data-slug="${c.slug}"></div>
       <div class="lesson-text"><p>${esc(c.text)}</p>${today ? `<p>${esc(today)}</p>` : ''}</div>
       ${engineHtml(c)}
-      <div class="disclosures">${detailsHtml(c)}</div>
+      <section class="lesson-details">
+        <div class="disclosures-head">
+          <h2>Deep dive</h2>
+          <button class="quiet" type="button" data-toggle-details aria-expanded="false">Expand all</button>
+        </div>
+        <div class="disclosures">${detailsHtml(c)}</div>
+      </section>
       ${related.length ? `<p class="related">Related: ${related.map(([slug, name]) => `<a href="#/c/${slug}">${esc(name)}</a>`).join(', ')}</p>` : ''}
       <nav class="steps-nav" aria-label="Lessons">${step(concepts[index - 1], 'prev', 'Previous')}${step(concepts[index + 1], 'next', 'Next')}</nav>
     </article>`;

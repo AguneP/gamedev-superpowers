@@ -12,7 +12,7 @@ const suggestions = ['movement jitters', 'bullets pass through walls', 'frame st
       <label class="visually-hidden" for="symptom">Describe the problem</label>
       <input id="symptom" type="search" placeholder="The camera jitters when I turn" autocomplete="off" />
       <div class="suggestions">
-        {suggestions.map((text) => <button type="button">{text}</button>)}
+        {suggestions.map((text) => <button type="button" aria-pressed="false">{text}</button>)}
       </div>
     </div>
     <div class="results">

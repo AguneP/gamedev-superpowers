@@ -1,13 +1,13 @@
 ---
 name: game-tools
-description: "Read before building editor tools, debug drawing, in-game consoles, hot reload, live tuning or asset pipelines, in any engine (Godot, Unity, Unreal, three.js, custom), even when the request looks simple. Also when iteration is slow or a bug is hard to see."
+description: "MUST read before building game editor tools, debug drawing, in-game consoles, hot reload, live tuning or asset pipelines. Also when iteration is slow or a game bug is hard to see. Use even for simple requests."
 ---
 
 # Tools & pipeline
 
 Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible.
 
-Inspect the project first, including its assets, export notes and platform limits. Read the closest lesson below relative to this skill's directory. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
+Inspect the project first: list the files and read the relevant scripts, settings, assets, export notes and platform limits before answering or editing. Never stop after one config file or ask about details already in the repo. Always read the closest lesson below relative to this skill's directory before replying, even in an empty folder. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
 
 If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
 

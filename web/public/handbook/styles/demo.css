@@ -74,11 +74,19 @@
 
 :is(.demo-more, .options) summary {
   padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
   color: var(--color-text-muted);
   list-style: none;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 
 :is(.demo-more, .options) summary:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.demo-more[open] summary {
+  background: var(--color-surface-raised);
   color: var(--color-text);
 }
 
@@ -196,7 +204,7 @@
   appearance: none;
 }
 
-.demo input[type='range']:hover::-webkit-slider-thumb {
+.demo input[type='range']:is(:hover, :focus-visible)::-webkit-slider-thumb {
   background: var(--color-accent);
 }
 
@@ -209,7 +217,7 @@
   transition: background-color var(--duration-fast);
 }
 
-.demo input[type='range']:hover::-moz-range-thumb {
+.demo input[type='range']:is(:hover, :focus-visible)::-moz-range-thumb {
   background: var(--color-accent);
 }
 

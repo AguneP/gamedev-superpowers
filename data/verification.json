@@ -1388,14 +1388,6 @@
   "blocked": false,
   "page_title": "How High Dynamic Range Audio Makes Battlefield: Bad Company Go BOOM | PPTX"
  },
- "https://www.gdcvault.com/play/1022774/contactUs": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.gdcvault.com/play/1022774/contactUs",
-  "blocked": false,
-  "page_title": "GDC Vault - Sound Propagation in Hitman"
- },
  "10.1145/2601097.2601184": {
   "ok": true,
   "how": "crossref",
@@ -7277,14 +7269,6 @@
   "found_year": 2016,
   "score": 1.0
  },
- "https://gdcvault.com/play/1016125/contactUs": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://gdcvault.com/play/1016125/contactUs",
-  "blocked": false,
-  "page_title": "GDC Vault - In-Game Debugging and Visualization Tools"
- },
  "https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html": {
   "ok": true,
   "how": "http",
@@ -8294,14 +8278,6 @@
   "blocked": false,
   "page_title": "GDC Vault - 'Marvel's Spider-Man': A Technical Postmortem"
  },
- "https://gdcvault.com/play/1027205/contactUs": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://gdcvault.com/play/1027205/contactUs",
-  "blocked": false,
-  "page_title": "GDC Vault - Zen of Streaming: Building and Loading 'Ghost of Tsushima'"
- },
  "https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf": {
   "ok": true,
   "how": "http",
@@ -8750,5 +8726,21 @@
   "final": "https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb",
   "blocked": false,
   "page_title": "Modeling Trees with a Space Colonization Algorithm"
+ },
+ "https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman",
+  "blocked": false,
+  "page_title": "GDC Vault - Sound Propagation in Hitman"
+ },
+ "https://gdcvault.com/play/1016125/In-Game-Debugging-and-Visualization": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1016125/In-Game-Debugging-and-Visualization",
+  "blocked": false,
+  "page_title": "GDC Vault - In-Game Debugging and Visualization Tools"
  }
 }
