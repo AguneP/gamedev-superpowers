@@ -6,6 +6,7 @@ const pages = [
   'symptoms/',
   'case-studies/',
   'daily/',
+  'newsletter/',
   'handbook/',
   ...lessons.map(({ slug }) => `lessons/${slug}/`),
   ...symptomFamilies.map(({ slug }) => `symptoms/${slug}/`),

@@ -1,0 +1,63 @@
+---
+import Newsletter from '../../components/Newsletter.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+---
+
+<Base
+  title="Newsletter | GameDev Superpowers"
+  description="Get an email when new game development lessons, case studies and agent plugin skills ship. Confirmed sign-up, no tracking pixels, one-click unsubscribe."
+>
+  <section class="container page">
+    <h1>Get new lessons by email</h1>
+    <p class="lead">One email when new lessons, case studies and plugin skills ship on GameDev Superpowers. Nothing else.</p>
+    <p class="notice" data-link-notice hidden></p>
+    <Newsletter id="newsletter-page" />
+    <ul class="facts">
+      <li>We send a link first. You are only subscribed after you open it.</li>
+      <li>No tracking pixels and no link tracking.</li>
+      <li>Every email has a one-click unsubscribe link.</li>
+      <li>Rather not use email? Everything new also lands in <a href={url('lessons/')}>the lessons</a> and on <a href="https://github.com/gamedev-superpowers/gamedev-superpowers">GitHub</a>.</li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const notices: Record<string, string> = {
+    expired: 'That confirmation link has expired or is not valid. Enter your email again and we will send a new one.',
+    failed: 'We could not confirm your subscription. Try again in a few minutes.',
+  };
+  const link = new URLSearchParams(location.search).get('link') ?? '';
+  const notice = document.querySelector<HTMLElement>('[data-link-notice]');
+  if (notice && notices[link]) {
+    notice.textContent = notices[link];
+    notice.hidden = false;
+  }
+</script>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--size-lesson);
+    padding-block: var(--space-7) 0;
+  }
+
+  .notice {
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-control);
+    background: var(--color-accent-soft);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .facts li::before {
+    content: '→ ';
+    color: var(--color-accent);
+  }
+</style>

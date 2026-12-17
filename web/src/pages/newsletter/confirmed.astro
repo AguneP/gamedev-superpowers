@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+---
+
+<Base title="You're subscribed | GameDev Superpowers" description="Your GameDev Superpowers newsletter subscription is confirmed." noindex>
+  <section class="container page">
+    <h1>You're subscribed</h1>
+    <p class="lead">You will get an email when new lessons, case studies and plugin skills ship. Until then:</p>
+    <ul class="next">
+      <li><a href={url('daily/')}>Play today's GameDev Daily</a></li>
+      <li><a href={url('lessons/')}>Browse all the lessons</a></li>
+      <li><a href={url('symptoms/')}>Find the lesson for a problem you have now</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--size-lesson);
+    padding-block: var(--space-7) 0;
+  }
+
+  .next {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .next li::before {
+    content: '→ ';
+    color: var(--color-accent);
+  }
+</style>

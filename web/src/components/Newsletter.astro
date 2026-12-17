@@ -1,0 +1,121 @@
+---
+import { newsletterEndpoint } from '../lib/site';
+
+interface Props {
+  id: string;
+  label?: string;
+}
+
+const { id, label = 'Email address' } = Astro.props;
+---
+
+<form class="newsletter" data-newsletter data-endpoint={newsletterEndpoint} novalidate>
+  <label class="label" for={id}>{label}</label>
+  <div class="row">
+    <input id={id} name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+    <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit">Subscribe</button>
+  </div>
+  <p class="status" data-status aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const say = (text: string, tone: 'ok' | 'error' | '') => {
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const email = String(data.get('email') ?? '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Enter a valid email address.', 'error');
+      button.disabled = true;
+      say('Sending…', '');
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, website: data.get('website') }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error ?? 'Something went wrong. Try again later.');
+        form.reset();
+        say(`Check your inbox: we sent a link to ${email}. Open it to confirm.`, 'ok');
+      } catch (error) {
+        say(error instanceof Error ? error.message : 'Something went wrong. Try again later.', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .newsletter {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--size-prose);
+  }
+
+  .label {
+    font-weight: var(--weight-medium);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  input {
+    flex: 1 1 var(--size-search);
+    min-width: 0;
+    min-height: var(--size-control);
+    padding-inline: var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+  }
+
+  .trap {
+    position: absolute;
+    left: -100vw;
+  }
+
+  button {
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: var(--weight-medium);
+  }
+
+  button:hover {
+    background: var(--color-action-hover);
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .status {
+    min-height: 1lh;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .status[data-tone='ok'] {
+    color: var(--color-text);
+  }
+
+  .status[data-tone='error'] {
+    color: var(--color-accent);
+  }
+</style>

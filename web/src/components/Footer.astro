@@ -2,6 +2,7 @@
 import { handbookUrl, repositoryUrl, url } from '../lib/site';
 import Contribute from './Contribute.astro';
 import Logo from './Logo.astro';
+import Newsletter from './Newsletter.astro';
 
 const links = [
   { label: 'All lessons', href: url('lessons/') },
@@ -11,8 +12,10 @@ const links = [
   { label: 'Case studies', href: url('case-studies/') },
   { label: 'Books', href: handbookUrl('library') },
   { label: 'All lessons as Markdown', href: url('gamedev-superpowers.md') },
+  { label: 'Newsletter', href: url('newsletter/') },
   { label: 'GitHub', href: repositoryUrl },
 ];
+const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
 ---
 
 <footer>
@@ -20,6 +23,13 @@ const links = [
     <canvas class="scene" data-camp aria-hidden="true"></canvas>
     <Contribute />
   </div>
+  {
+    signup && (
+      <div class="container signup">
+        <Newsletter id="newsletter-footer" label="Get an email when new lessons ship" />
+      </div>
+    )
+  }
   <div class="container links">
     <a class="brand" href={url()}><Logo />GameDev Superpowers</a>
     <nav aria-label="Footer">
@@ -50,6 +60,10 @@ const links = [
 
   .camp canvas {
     z-index: var(--layer-behind);
+  }
+
+  .signup {
+    padding-top: var(--space-6);
   }
 
   .links {
