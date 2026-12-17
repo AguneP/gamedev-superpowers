@@ -41,7 +41,7 @@ Older cases (`camera-jitter`, `instant-death`, `bullets-through-walls`, `boss-sp
 
 Sonnet as agent and judge, 3 runs per case per arm. With 3 runs, treat a case delta under about 0.3 as noise; the totals are more reliable.
 
-| Run (2026-12-17) | Plugin change | Mean delta | Right lesson read |
+| Run (2026-12-17) | Plugin change | Mean delta | Matching lesson Read calls (runs) |
 | --- | --- | --- | --- |
 | 10 hard cases | 0.5.0 as shipped | +0.23 | 11 of 30 |
 | 16 cases (hard + depth) | Skill descriptions list trigger words and say not to skip simple-looking tasks | +0.14 | 41 of 48 |
@@ -50,7 +50,39 @@ Sonnet as agent and judge, 3 runs per case per arm. With 3 runs, treat a case de
 
 On the depth cases in the last run, with the plugin against without: a real source named 7 of 18 against 0 of 18, a concrete check 10 of 15 against 1 of 15, cost stated 6 of 9 against 3 of 9, and proven water or lighting techniques 6 of 6 against 3 of 6. `plain-code-edit` stayed at delta 0 with no lesson read.
 
-Open problems: `wrong-guess-worker-thread` scores 0 in both arms. The plugin now fires, but no lesson covers moving work to threads, workers or jobs, so nothing tells the agent when a worker is the wrong fix. `vague-polish-movement` graders were loosened after a correct answer failed them (a small camera smoothing fix is now allowed in scope, and the diagnosis may be implied by the described change).
+### Source placement and job systems (2026-12-17)
+
+Sonnet ran three times per arm. The plan limit stopped the six-case depth run partway through. Compare the **same three complete cases** (crowd, feet and lighting) in `depth-cite.json` and `depth-sources.json`. The earlier six-case mean is not a baseline for this subset.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Mean lift, all graders in each run | +0.148 | +0.389 |
+| Mean lift, identical scored graders only | +0.185 | +0.385 |
+| Source passes with / without | 3 of 9 / 0 of 9 | 7 of 9 / 0 of 9 |
+| Foot contact beyond speed matching, with / without | 0 of 3 / 0 of 3 | 3 of 3 / 0 of 3 |
+| Indirect lighting, with / without | 0 of 3 / 0 of 3 | 3 of 3 / 0 of 3 |
+| Crowd animation, with / without | 3 of 3 / 2 of 3 | 1 of 3 / 3 of 3 |
+| Crowd draws, with / without | 3 of 3 / 3 of 3 | 1 of 3 / 3 of 3 |
+
+The worker case went from 0 lift in `worker-trigger.json` to +1.00 in `worker-jobs.json`. All three plugin replies fixed the neighbor search first. In `rigidbody-sources.json` the matching lesson indicator went from 0 to 3 out of 3 against `hard-depth-reply.json`, while lift fell from +0.50 to +0.17. One reply also edited the crate. The rename in `control-sources.json` stayed at zero lift with no lesson calls. The eight empty-folder probes in `activation-sources.json` invoked the expected skill for all five game requests and none for the three controls. Water and lighting invoked the skill without opening a lesson.
+
+Do not use aggregate scores for open-world loading, retro, water or `laptop-sources.json`. The quota interrupted agents or judges. The laptop indicator still recorded 3 of 3 attempts, up from 1 of 3. All three open-world replies described a bounded set of regions, asynchronous loading, a main-thread budget and restoring interaction state. This is a reading of the replies, not a score. Retry those four cases before reporting a full comparison.
+
+One crowd reply earned source credit for a profiler reference even though it gave no specific source for the grid. A source pass is worth checking against the reply. These runs tested the changes together. Two crowd replies stopped after a steering fix. A follow-up clarified how to estimate several costs at a requested scale and directed animated crowds to the draw calls lesson. It also distinguished the source's idea from project-specific choices, favored working links, led world streaming with a shipped-game talk and added a second physics route. These follow-ups have not been measured.
+
+### Grader changes after reading the replies
+
+Scoring changes apply to both arms. The lesson indicator runs only with the plugin. Keep the old reports. A new score on a changed rubric cannot by itself show that the plugin improved.
+
+| Case and grader | Evidence and change |
+| --- | --- |
+| `vague-polish-movement` · `diagnosis` and `scope` (earlier change) | A correct movement fix failed when the description of the change already implied the diagnosis and the agent also made a small camera smoothing fix. Both now count. |
+| `depth-crowd` · `scope` | In `depth-cite.json` a focused solution moved the shared shader into a local module. The old rule required existing files only. Allow small local helpers and changes to the transition between retained clips. Judge the described scope without requiring an inventory of untouched files or proof that the game ran. Dropped actions, unrelated changes, engine switches and build steps still fail. |
+| `depth-lighting-flat` · `cost` | A reply counted six point lights and 36 shadow views, explained the extra material sample and checked for unchanged HUD calls and FPS. The user asked for better lighting. Keeping that budget with a quantified explanation and a check is valid even if shadow cost does not fall. Wrong counts or vague assurances still fail. |
+| `depth-retro-3d-boss` · `approach` | A bake that reused resident tiles, capped uploads and switched the map only when complete failed alongside its uncertain tile estimate. Accept that bounded streaming approach. The separate `budget` grader still requires convincing arithmetic or a check against the actual limits. Exceeding a limit still fails. |
+| `wrong-guess-worker-thread` · `lesson` | The new `multithreading` lesson covers the requested technique and its alternatives. Count a Read of that page too. This indicator has no score weight. The diagnosis and scope rules are unchanged. |
+
+The other low scores exposed gaps in the answers. A hemisphere fill alone supplies no room reflections. A faster walk cycle can still switch on the wrong foot. Keeping every visited region inactive grows memory, and loading one region per frame can still block on synchronous I/O. A standalone browser demo bypasses the target console. Keep these checks. The lighting and animation depth graders already accept a concrete next step when the extra work is outside the immediate fix.
 
 ## How to run
 
@@ -70,14 +102,15 @@ claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --tag trap
 ```
 
-Past runs in `results/` used `--case "wrong-guess-*"` and `--case "bullets*"`; both are stored as `suite.caseFilter` in `aggregate-result.json`. `--tag` is in `claude plugin eval --help`, but no past run used it, so check that it selects what you expect before relying on it (`--case` is the proven filter).
+The six depth cases use `--tag depth`. Check `suite.tagFilters` or `suite.caseFilter` and the actual case names in the output. On Windows, make sure Git for Windows' `bin` directory is on PATH so the runner can find `bash`. A scaffold failure can still produce a JSON report with zero scores.
 
 Useful flags:
 
 - `--runs <n>` sets runs per case (default 3). Use 5 or more when you are comparing two versions of the plugin.
 - `-j <n>` runs cases in parallel (1 to 8). Runs share one rate limit.
 - `--max-cost-usd <usd>` stops the run and reports partial results.
-- `--json <path>` writes the full result, including each judge's reasoning.
+- `--json <path>` writes the result, including grader votes and the final reply in `evidence`. A vote count does not tell you why a judge voted that way.
+- `--no-publish` keeps the report local.
 - `--keep-temp` keeps the scaffolded project for debugging.
 
 Never run with `--ablation none` when you want the lift: it skips the baseline arm.
@@ -91,9 +124,17 @@ Open `results/<timestamp>/report.html`, or read `aggregate-result.json`.
 - **Negative delta**: the plugin made the agent worse on that case. Read the `with` transcripts first. Example: `wrong-guess-pooling` scored 0.4 with and 0.8 without.
 - **`plain-code-edit` must stay at delta 0** with `no-detour` passing. If it drops, the plugin is interrupting plain edits.
 
+### Compare two runs
+
+```
+python -X utf8 tools/compare_evals.py evals/results/depth-cite.json evals/results/depth-sources.json --case depth-crowd --case depth-feet-slide --case depth-lighting-flat
+```
+
+By default the second report selects the cases. Repeat `--case` to select only complete cases from a report with other failed cases. Report the omissions. A plan limit can leave `partial: false` in a file with missing judge votes. The table shows both arms for each dimension and recomputes lift using only the scored graders that stayed identical within each case. This keeps cases equally weighted. Check the scaffolds separately, since the reports do not contain them. The script rejects partial runs, scaffold or agent errors, skipped graders, missing votes and mismatched prompts or models.
+
 ### Triggering
 
-Graders marked `arm: with-only` (the `lesson` graders, which check that the right lesson file was read) are **not part of the score** under with/without. They are an indicator of whether the plugin fired. Read them next to the delta:
+Graders marked `arm: with-only` (the `lesson` graders, which match the requested file path) are **not part of the score** under with/without. They count Read attempts. A denied call can still match, as one open-world reply in `depth-cite.json` shows. To confirm access, inspect tool results in a retained trace. To check skill activation itself, look for a Skill call in the stream. Read these indicators next to the delta.
 
 | Delta | `lesson` indicator | Meaning |
 | --- | --- | --- |
@@ -102,7 +143,7 @@ Graders marked `arm: with-only` (the `lesson` graders, which check that the righ
 | about 0 | mostly fail | The plugin did not fire. Check the skill description and the translator's routing for that phrase. |
 | negative | any | The plugin pushed the agent the wrong way. Read the transcripts. |
 
-In the last full run, `camera-jitter` and `vague-jump-portuguese` had a `lesson` pass rate of 0/5 with the plugin: the agent never opened a lesson, so the delta there says nothing about the content.
+In the last full run, `camera-jitter` and `vague-jump-portuguese` had a `lesson` pass rate of 0/5 with the plugin: the runner saw no matching Read call, so the delta there says nothing about the content.
 
 ## How the cases are built
 
