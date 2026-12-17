@@ -35,6 +35,12 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
+      - name: Keep the build that is live now
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v7
+        with:
+          repository: gamedev-superpowers/gamedev-superpowers.github.io
+          path: previous
       - name: Publish to gamedevsuperpowers.com
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
@@ -46,3 +52,7 @@ jobs:
           force_orphan: true
           cname: gamedevsuperpowers.com
           full_commit_message: Build ${{ github.sha }}
+      - name: Tell IndexNow which pages changed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: python tools/indexnow.py web/dist previous
