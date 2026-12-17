@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-online-janky
+context:
+  scaffold_script: scaffold.sh

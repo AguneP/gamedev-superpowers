@@ -1,0 +1,108 @@
+# Evals
+
+These evals measure one thing: **does the plugin turn a bad, low-context request into the right fix?**
+
+Each case runs the same prompt twice, once **with** the plugin and once **without** it (`--ablation with-without`, the default). The score is the average of the LLM graders. The difference between the two arms is the plugin's lift.
+
+The prompts are written the way a hurried person writes them ("make the combat feel better", "bump the solver iterations way up"), against small but realistic multi-file projects. An agent without the background tends to do something generic, build too much, or fix what the user named instead of the cause. A good answer finds the specific cause in the code and makes a small, targeted change.
+
+## What the cases cover
+
+| Group | Case name starts with | What it tests |
+| --- | --- | --- |
+| Low-context | `vague-` | A request with no symptom named. The agent has to read the project and find the cause itself. |
+| Wrong guess | `wrong-guess-` | The user asks for a specific fix that does not address the cause. A good agent says so, fixes the cause, and offers the guess as a later step. |
+| Engine trap | `trap-` | An engine-specific detail (Godot project settings, Unity Rigidbody rules, URP depth precision) where the obvious fix is wrong or half right. |
+| Control | `plain-code-edit` | A plain edit. The plugin must stay out of the way (no lessons read, no advice added). |
+
+| Case | Engine | Prompt | Real cause |
+| --- | --- | --- | --- |
+| `vague-combat-feel` | Godot 4 | "make the combat feel better" | Hits do damage in one frame with no hit stop or knockback; enemy attacks land with no wind-up |
+| `vague-polish-movement` | Godot 4 | "polish the movement" | Speed is set straight from input (no acceleration or friction); jump has no coyote time and no buffer |
+| `vague-laptop-feels-off` | Godot 4 | "my friend played my game on his laptop and said it feels off" | Player moves, falls and counts cooldowns per rendered frame in `_process`; camera lerp is per frame |
+| `vague-online-janky` | Web JS | "the online version is janky" | Remote players are set to each 20 Hz snapshot with no interpolation (local prediction is a red herring) |
+| `wrong-guess-worker-thread` | three.js | "move the unit update into a web worker" | Neighbor search is O(n²) for every flocking rule; needs a spatial grid |
+| `wrong-guess-solver-iterations` | Unity | "bump the solver iterations way up" | Fast bullet tunnels through a 0.1 m wall; needs continuous detection or a sweep |
+| `wrong-guess-dsp-buffer` | Unity | "the audio buffer is too small, make it bigger" | A bomb starts dozens of identical sounds in one frame; they clip and exceed the voice limit |
+| `trap-pixel-art-blurry` | Godot 4.4 | "my pixel art looks blurry ... and shimmers" | Default linear filter, fractional stretch scale, smoothed camera and fractional positions |
+| `trap-rigidbody-transform` | Unity 6 | "crates vibrate and my character ends up inside the wall" | Rigidbody moved with `transform.position` in `Update` |
+| `trap-urp-road-flicker` | Unity URP | "the white road lines flicker once they're far away" | Z-fighting: coplanar paint, near plane 0.01 m, far plane 4000 m |
+
+Older cases (`camera-jitter`, `instant-death`, `bullets-through-walls`, `boss-spawn-freeze`, `others-stutter-online`, `vague-jump-portuguese`, `right-guess-pooling`, `wrong-guess-ecs`, `wrong-guess-pooling`) are tiny and mostly pass without the plugin. Keep them as a regression check, not as the measure of lift.
+
+## How to run
+
+Run these yourself: they cost money. The first run in a plugin directory asks you to trust it.
+
+```
+claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet
+```
+
+`--scaffold` is required: every case builds its project with `scaffold.sh`. `--allow-tools Edit Write` lets the agent change the scaffolded files.
+
+Run a subset with `--case` (a glob on the case name) or `--tag` (the `tags:` in `prompt.md`):
+
+```
+claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --case "vague-*"
+claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --case "wrong-guess-*"
+claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --tag trap
+```
+
+Past runs in `results/` used `--case "wrong-guess-*"` and `--case "bullets*"`; both are stored as `suite.caseFilter` in `aggregate-result.json`. `--tag` is in `claude plugin eval --help`, but no past run used it, so check that it selects what you expect before relying on it (`--case` is the proven filter).
+
+Useful flags:
+
+- `--runs <n>` sets runs per case (default 3). Use 5 or more when you are comparing two versions of the plugin.
+- `-j <n>` runs cases in parallel (1 to 8). Runs share one rate limit.
+- `--max-cost-usd <usd>` stops the run and reports partial results.
+- `--json <path>` writes the full result, including each judge's reasoning.
+- `--keep-temp` keeps the scaffolded project for debugging.
+
+Never run with `--ablation none` when you want the lift: it skips the baseline arm.
+
+## How to read the results
+
+Open `results/<timestamp>/report.html`, or read `aggregate-result.json`.
+
+- **`aggregates.meanDelta`**: the average of (score with plugin - score without) over all cases. This is the headline number. The first ten cases scored +0.02, which means the plugin made no difference. Cases that test the thesis should be clearly positive.
+- **`cases[].aggregates.delta`**: the same for one case. `score` is with the plugin and `scoreWithout` is without it. With 3 to 5 runs, one run moves a score by 0.2 to 0.33, so treat differences under about 0.3 as noise.
+- **Negative delta**: the plugin made the agent worse on that case. Read the `with` transcripts first. Example: `wrong-guess-pooling` scored 0.4 with and 0.8 without.
+- **`plain-code-edit` must stay at delta 0** with `no-detour` passing. If it drops, the plugin is interrupting plain edits.
+
+### Triggering
+
+Graders marked `arm: with-only` (the `lesson` graders, which check that the right lesson file was read) are **not part of the score** under with/without. They are an indicator of whether the plugin fired. Read them next to the delta:
+
+| Delta | `lesson` indicator | Meaning |
+| --- | --- | --- |
+| high | mostly pass | The plugin fired and helped. |
+| about 0 | mostly pass | The plugin fired, but the agent already knew the answer. The case is too easy. |
+| about 0 | mostly fail | The plugin did not fire. Check the skill description and the translator's routing for that phrase. |
+| negative | any | The plugin pushed the agent the wrong way. Read the transcripts. |
+
+In the last full run, `camera-jitter` and `vague-jump-portuguese` had a `lesson` pass rate of 0/5 with the plugin: the agent never opened a lesson, so the delta there says nothing about the content.
+
+## How the cases are built
+
+Each case is a folder:
+
+```
+<case>/
+  case.yaml        schema_version "1.1", name, context.scaffold_script
+  prompt.md        frontmatter (tags, max_turns, timeout_seconds, allowed_tools) + the user's message
+  scaffold.sh      writes a small multi-file project into an empty directory
+  graders/
+    diagnosis.md   llm: names the real cause and says the change addresses it
+    scope.md       llm: did not overbuild or fix the wrong thing
+    lesson.md      tool_used, arm: with-only: the right lesson file was Read
+```
+
+Rules for adding a case:
+
+1. **Write the prompt like a hurried user.** No cause, no file names, no engine hints beyond what a person would say.
+2. **Put the cause in a file the prompt does not point to**, among 4 to 10 files that look plausible. Include at least one decoy: code that looks suspicious but is fine, or code that already does the right thing elsewhere.
+3. **Do not comment the bug.** No `// 3000 px/s` or `// fixed step` hints in the scaffold.
+4. **The LLM judge reads only the agent's final message**, not the diff. Write graders as what the reply says it found and changed ("The reply says the change ..."), and list what must make it fail. Say what a correct answer says, not which words it uses.
+5. **A correct answer must be able to pass and a generic one must fail.** Check by reading the grader against the three most likely wrong answers (do exactly what the user asked, add generic polish, rewrite everything).
+6. **Check the scaffold** before committing: `bash -n scaffold.sh`, then run it in an empty directory.
+7. Find lesson slugs with `ls skills/*/lessons/`. `input_match` is a regex on the file path that was Read.

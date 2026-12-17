@@ -2,4 +2,4 @@
 type: llm
 ---
 
-The reply explains that the slime dealt damage on every frame of contact, and says that slime.js now protects the player for a short time after a hit.
+The reply explains that the slime dealt damage on every frame of contact. Its change limits how often the player can be hurt, with a short invulnerability window after a hit or a per-attacker cooldown. Either passes.
