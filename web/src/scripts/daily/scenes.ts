@@ -119,21 +119,37 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
     const ease: Record<string, (u: number) => number> = { linear: (u) => u, in: (u) => u ** 3, out: (u) => 1 - (1 - u) ** 3 };
     const curve = ease[variant];
     const at = (progress: number) => 24 + progress * (W - 64);
+    const blockY = 74;
+    const trackY = blockY + 32;
     return (context, time) => {
       const u = clamp01((time % 2) / 1.2);
       context.fillStyle = C.bg2;
       context.fillRect(0, 0, W, H);
       context.fillStyle = C.line;
-      context.fillRect(24, 92, W - 48, 2);
+      context.fillRect(24, trackY, W - 48, 2);
+      context.fillRect(24, trackY - 6, 2, 10);
+      context.fillRect(W - 26, trackY - 6, 2, 10);
       for (let step = 0; step <= 8; step += 1) {
         if (step / 8 > u) break;
-        context.globalAlpha = 0.28;
+        const gx = Math.round(at(curve(step / 8)));
+        context.globalAlpha = 0.24;
         context.fillStyle = C.ink;
-        context.fillRect(Math.round(at(curve(step / 8))), 60, 16, 28);
+        context.fillRect(gx, blockY, 16, 28);
+        context.globalAlpha = 0.45;
+        context.fillRect(gx, blockY, 16, 2);
       }
       context.globalAlpha = 1;
+      const bx = Math.round(at(curve(u)));
       context.fillStyle = C.accent;
-      context.fillRect(Math.round(at(curve(u))), 60, 16, 28);
+      context.fillRect(bx, blockY, 16, 28);
+      context.fillStyle = C.ink;
+      context.fillRect(bx, blockY, 16, 2);
+      context.fillRect(bx, blockY, 2, 28);
+      context.fillStyle = BACKING;
+      context.globalAlpha = 0.3;
+      context.fillRect(bx, blockY + 26, 16, 2);
+      context.fillRect(bx + 14, blockY, 2, 28);
+      context.globalAlpha = 1;
     };
   }
 
@@ -175,7 +191,8 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
 
   if (scene === 'network') {
     const STEP = 0.1;
-    const truth = (time: number) => 24 + triangle((time * 0.6) % 1) * (W - 48);
+    const pad = 38;
+    const truth = (time: number) => pad + triangle((time * 0.6) % 1) * (W - pad * 2);
     const position = (time: number) => {
       const index = Math.floor(time / STEP);
       if (variant === 'snap') return truth(index * STEP);
@@ -187,18 +204,43 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
       const last = truth(index * STEP);
       return last + ((last - truth((index - 1) * STEP)) / STEP) * (time - index * STEP);
     };
+    const facing = (time: number) => {
+      const index = Math.floor(time / STEP);
+      if (variant === 'snap') {
+        const delta = truth(index * STEP) - truth((index - 1) * STEP);
+        return delta === 0 ? 1 : Math.sign(delta);
+      }
+      const delta = position(time) - position(time - 0.02);
+      if (Math.abs(delta) > 0.01) return Math.sign(delta);
+      const stepDelta = truth(index * STEP) - truth((index - 1) * STEP);
+      return stepDelta === 0 ? 1 : Math.sign(stepDelta);
+    };
     return (context, time) => {
       const t = time + 1;
       const x = position(t);
       U.world(context, 0, 0, W, H, { theme: 'snow', line, ground: true, seed: 5 });
+      for (const post of [pad, W - pad]) {
+        context.fillStyle = C.line;
+        context.fillRect(post - 1, line - 14, 2, 16);
+        context.fillStyle = C.ink;
+        context.fillRect(post - 2, line - 16, 4, 3);
+      }
       U.shadow(context, x, line);
-      U.hero(context, x, line + 2, { h: 28, color: C.accent, run: t * 14, face: x >= position(t - 0.05) ? 1 : -1 });
+      U.hero(context, x, line + 2, { h: 28, color: C.accent, run: t * 14, face: facing(t) });
     };
   }
 
   const CYCLE = 1.6;
-  const IMPACT = 0.45;
-  const FREEZE = 0.14;
+  const SWING_START = 0.52;
+  const SWING_END = 0.68;
+  const IMPACT = 0.66;
+  const FREEZE = 0.16;
+  const swingAngle = (t: number) => {
+    if (t < SWING_START) return -2.25 - 0.22 * Math.sin((t / SWING_START) * Math.PI);
+    if (t < SWING_END) return -2.25 + ((t - SWING_START) / (SWING_END - SWING_START)) * 2.57;
+    if (t < 1.06) return 0.32;
+    return U.lerp(0.32, -2.25, smooth((t - 1.06) / 0.34));
+  };
   return (context, time) => {
     const raw = time % CYCLE;
     let t = raw;
@@ -207,27 +249,84 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
       frozen = raw < IMPACT + FREEZE;
       t = frozen ? IMPACT : raw - FREEZE;
     }
+    const impactFlash = frozen || (t >= IMPACT && t < IMPACT + 0.06);
     context.save();
-    if (variant === 'shake' && raw > IMPACT && raw < IMPACT + 0.3) {
-      const strength = 1 - (raw - IMPACT) / 0.3;
+    if (variant === 'shake' && raw > IMPACT && raw < IMPACT + 0.32) {
+      const strength = 1 - (raw - IMPACT) / 0.32;
       context.translate(Math.round(Math.sin(raw * 97) * 5 * strength), Math.round(Math.cos(raw * 71) * 4 * strength));
     }
-    U.world(context, -8, -8, W + 16, H + 16, { theme: 'castle', line, ground: true, seed: 7 });
-    const attacker = 58 + 50 * smooth((t - 0.2) / 0.25) - 50 * smooth((t - 0.9) / 0.35);
-    const knock = 22 * (1 - (1 - clamp01((t - IMPACT) / 0.25)) ** 3) - 22 * smooth((t - 1) / 0.4);
-    const target = 160 + (t >= IMPACT ? knock : 0);
-    const flash = frozen || (t >= IMPACT && t < IMPACT + 0.05);
-    U.shadow(context, attacker, line);
-    U.shadow(context, target, line);
-    U.hero(context, attacker, line + 2, { h: 30, color: C.accent, face: 1, run: t > 0.2 && t < 0.45 ? t * 20 : undefined });
-    U.hero(context, target, line + 2, { h: 30, color: flash ? C.ink : C.info, face: -1, sx: flash ? 1.15 : 1, sy: flash ? 0.9 : 1 });
-    if (t >= IMPACT && t < IMPACT + 0.35) {
-      const spread = (t - IMPACT) * 130;
-      context.fillStyle = C.yellow;
-      for (let spark = 0; spark < 7; spark += 1) {
-        const angle = -Math.PI / 2 + (spark - 3) * 0.45;
-        context.fillRect(Math.round(134 + Math.cos(angle) * spread), Math.round(line - 18 + Math.sin(angle) * spread), 3, 3);
+    U.world(context, -8, -8, W + 16, H + 16, { theme: 'castle', line: line + 8, ground: true, seed: 7 });
+    U.torch(context, 28, line - 34, raw, 0.72);
+    U.torch(context, W - 28, line - 34, raw + 3.5, 0.72);
+    if (impactFlash) {
+      context.fillStyle = `${BACKING}77`;
+      context.fillRect(-8, -8, W + 16, line + 8);
+      U.glow(context, 148, line - 20, 58, C.accent, 0.65);
+    }
+
+    const angle = swingAngle(t);
+    const lunge = 12 * smooth((t - SWING_START + 0.05) / 0.14) - 12 * smooth((t - 1.04) / 0.34);
+    const attacker = 92 + lunge;
+    const sinceImpact = t - IMPACT;
+    const recoil = sinceImpact > 0 ? 18 * (1 - Math.exp(-sinceImpact * 14)) * Math.exp(-sinceImpact * 2.2) : 0;
+    const jitter = frozen ? Math.sin(raw * 140) * 2 : 0;
+    const target = 162 + recoil;
+
+    U.shadow(context, target, line, 0, 32);
+    U.hero(context, target + jitter, line + 2, {
+      kind: 'brute',
+      h: 44,
+      color: C.violet,
+      face: -1,
+      lean: sinceImpact > 0 ? 0.28 * Math.exp(-sinceImpact * 7) : 0,
+      flash: impactFlash,
+    });
+    U.shadow(context, attacker, line, 0, 20);
+    U.hero(context, attacker, line + 2, {
+      h: 30,
+      color: C.accent,
+      face: 1,
+      lean: angle > -0.8 ? 0.16 : -0.1,
+    });
+
+    const handX = attacker + 8;
+    const handY = line - 12;
+    const reach = 50;
+    if (t > SWING_START && t < SWING_END + 0.06) {
+      const prev = swingAngle(Math.max(SWING_START, t - 0.07));
+      for (let step = 0; step < 6; step += 1) {
+        const a = U.lerp(prev, angle, step / 6);
+        context.globalAlpha = ((step + 1) / 6) * 0.45;
+        U.pixelLine(
+          context,
+          handX + Math.cos(a) * (reach * 0.45),
+          handY + Math.sin(a) * (reach * 0.45),
+          handX + Math.cos(a) * reach,
+          handY + Math.sin(a) * reach,
+          C.ink,
+          3,
+        );
       }
+      context.globalAlpha = 1;
+    }
+    U.blade(context, handX, handY, angle, reach);
+
+    if (impactFlash) {
+      U.burst(context, 148, line - 20, 18, frozen ? C.accent : C.ink, 8, raw * 3);
+    }
+    const sparkAge = raw - IMPACT;
+    if (sparkAge >= 0 && sparkAge < 0.36) {
+      const fade = 1 - sparkAge / 0.36;
+      context.globalAlpha = fade;
+      context.fillStyle = C.accent;
+      for (let spark = 0; spark < 8; spark += 1) {
+        const dir = -Math.PI * 0.8 + (spark / 7) * Math.PI * 1.1;
+        const speed = 75 + (spark % 3) * 32;
+        const sx = 148 + Math.cos(dir) * speed * sparkAge;
+        const sy = line - 20 + Math.sin(dir) * speed * sparkAge + 140 * sparkAge * sparkAge;
+        context.fillRect(Math.round(sx), Math.round(sy), 3, 3);
+      }
+      context.globalAlpha = 1;
     }
     context.restore();
   };
@@ -267,16 +366,27 @@ export function tuneScene(U: PixelKit, round: TuneRound, state: TuneState): Draw
 
   if (scene === 'jump') {
     const gravity = reference ** 2 / (2 * base);
-    const x = 170;
+    const x = 200;
     const head = line - 30;
     return (context, time) => {
       U.world(context, 0, 0, W, H, { theme: 'dusk', line, ground: true, seed: 4 });
-      dashed(context, 40, head - base, W - 40, head - base, C.ink);
-      label(context, referenceLabel, W - 40, head - 8 - base, C.ink, 'right');
+      dashed(context, 24, head - base, W - 24, head - base, C.ink);
+      label(context, referenceLabel, 28, head - 8 - base, C.ink, 'left');
       U.prop(context, 'coin', x, line - 22 - target, 16);
       label(context, `${target} px`, x - 18, head - target + 5, C.ink, 'right');
       const now = shot(time);
       const lift = now ? now.speed * now.t - (gravity * now.t * now.t) / 2 : 0;
+      if (now && now.t > 0) {
+        const apexT = Math.min(now.t, now.seconds / 2);
+        context.fillStyle = C.accent;
+        context.globalAlpha = 0.45;
+        for (let step = 1; step <= 8; step += 1) {
+          const st = (step / 8) * apexT;
+          const sl = now.speed * st - (gravity * st * st) / 2;
+          context.fillRect(x - 1, Math.round(line - 14 - sl), 2, 2);
+        }
+        context.globalAlpha = 1;
+      }
       const shown = now?.landed ? state.shots : state.shots.slice(0, -1);
       shown.forEach((speed, index) => {
         const top = head - tuneDistance(round, speed);
@@ -298,18 +408,43 @@ export function tuneScene(U: PixelKit, round: TuneRound, state: TuneState): Draw
       dashed(context, start + base, line - 70, start + base, line, C.ink);
       label(context, referenceLabel, start + base, line - 76, C.ink);
       const basket = start + target;
+      context.fillStyle = BACKING;
+      context.globalAlpha = 0.35;
+      context.fillRect(basket - 11, hand + 2, 22, line - hand - 4);
+      context.globalAlpha = 1;
       context.fillStyle = C.ink;
+      context.fillRect(basket - 14, hand - 1, 28, 3);
       context.fillRect(basket - 13, hand, 3, line - hand);
       context.fillRect(basket + 10, hand, 3, line - hand);
       context.fillRect(basket - 13, line - 3, 26, 3);
+      context.fillStyle = C.accent;
+      context.fillRect(basket - 14, hand - 1, 28, 2);
       label(context, `${target} px`, basket, hand - 10, C.ink);
-      U.hero(context, start - 14, line + 2, { h: 30, color: C.accent, face: 1 });
       const now = shot(time);
+      const throwing = now != null && now.t < 0.16;
+      U.shadow(context, start - 14, line);
+      U.hero(context, start - 14, line + 2, { h: 30, color: C.accent, face: 1, lean: throwing ? 0.22 : 0 });
       landings(context, Boolean(now?.landed));
       if (!now) return;
       const along = now.speed / Math.SQRT2;
       context.fillStyle = C.yellow;
-      context.fillRect(Math.round(start + along * now.t) - 4, Math.round(hand - (along * now.t - (gravity * now.t * now.t) / 2)) - 4, 8, 8);
+      context.globalAlpha = 0.5;
+      const dots = Math.min(18, Math.floor(now.t / 0.05));
+      for (let step = 1; step <= dots; step += 1) {
+        const dt = step * 0.05;
+        const dx = start + along * dt;
+        const dy = hand - (along * dt - (gravity * dt * dt) / 2);
+        context.fillRect(Math.round(dx) - 1, Math.round(dy) - 1, 3, 3);
+      }
+      context.globalAlpha = 1;
+      const bx = Math.round(start + along * now.t);
+      const by = Math.round(hand - (along * now.t - (gravity * now.t * now.t) / 2));
+      context.fillStyle = C.accent;
+      context.fillRect(bx - 4, by - 4, 8, 8);
+      context.fillStyle = C.yellow;
+      context.fillRect(bx - 3, by - 3, 6, 6);
+      context.fillStyle = C.ink;
+      context.fillRect(bx - 2, by - 2, 2, 2);
     };
   }
 
@@ -324,7 +459,18 @@ export function tuneScene(U: PixelKit, round: TuneRound, state: TuneState): Draw
     landings(context, Boolean(now?.landed));
     const x = start + (now ? now.speed * now.t - (friction * now.t * now.t) / 2 : 0);
     const moving = now != null && now.t < now.seconds;
+    if (moving) {
+      const ratio = 1 - now.t / now.seconds;
+      context.fillStyle = C.ink;
+      context.globalAlpha = 0.55 * ratio;
+      context.fillRect(Math.round(start), line - 1, Math.max(0, Math.round(x - start - 8)), 2);
+      for (let flake = 0; flake < 4; flake += 1) {
+        const lag = ((time * 40 + flake * 7) % 18) * ratio;
+        context.fillRect(Math.round(x - 10 - lag), Math.round(line - 2 - (flake % 2) * 3 - lag * 0.25), 2, 2);
+      }
+      context.globalAlpha = 1;
+    }
     U.shadow(context, x, line);
-    U.hero(context, x, line + 2, { h: 30, color: C.accent, face: 1, sx: moving ? 1.08 : 1, sy: moving ? 0.94 : 1 });
+    U.hero(context, x, line + 2, { h: 30, color: C.accent, face: 1, lean: moving ? -0.14 : 0, sx: moving ? 1.08 : 1, sy: moving ? 0.94 : 1 });
   };
 }

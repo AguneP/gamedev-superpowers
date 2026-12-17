@@ -112,8 +112,8 @@
           const x = j % 10 * 32, y = top + Math.floor(j / 10) * 32, n = count(mask);
           if (n === 1) {
             U.blit(ctx, shores[Math.log2(mask)], x, y, 32, 32);
-            if (mask === 65535 || (mask === 1 && U.hash(j, 2) < 0.4)) {
-              if (mask === 65535) U.prop(ctx, 'tree', x + 16, y + 27, 24);
+            if (mask === 32768 || (mask === 1 && U.hash(j, 2) < 0.4)) {
+              if (mask === 32768) U.prop(ctx, 'tree', x + 16, y + 27, 24);
               else { ctx.fillStyle = shoal; ctx.fillRect(x + 7, y + 12, 8, 2); ctx.fillRect(x + 18, y + 17, 6, 2); }
             }
           } else {

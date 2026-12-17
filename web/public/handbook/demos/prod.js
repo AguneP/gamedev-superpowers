@@ -76,10 +76,11 @@
       [0, 1].forEach((i) => {
         if (S.t < (i ? -0.15 : -1.9)) return;
         let ms = 15.2 + 1.4 * U.hash(Math.floor(S.t * 60), i);
-        EVENTS.forEach(([at, name, col]) => {
+        EVENTS.forEach(([at, name, col], k) => {
           if (S.t >= at && S.t - dt < at) {
             const miss = i ? Math.round((P.n * P.miss) / 100) : P.n;
-            U.fx.add(S.fx[i], 135, 72, 16, { speed: 150, spread: 6.2, life: 0.65, color: col, r: 2.5 });
+            const pos = [[230, 144], [180, 120], [278, 126], [180, 74], [136, 152]][k] || [180, 130];
+            U.fx.add(S.fx[i], pos[0], pos[1], 16, { speed: 150, spread: 6.2, life: 0.65, color: col, r: 2.5 });
             if (miss) {
               const hitch = miss * P.cost;
               ms += hitch;
@@ -119,7 +120,13 @@
           const ducking = since[2] > 0 && since[2] < 1.1;
           U.shadow(ctx, hero, ground);
           U.hero(ctx, hero, ground, { h: 36, sy: ducking ? 0.6 : 1, color: i ? C.good : C.accent, run: play * 18, lean: 0.12 });
+          if (since[4] > -0.25 && since[4] < 1.55) {
+            ctx.fillStyle = '#2d373d'; ctx.fillRect(hero + 8, ground - 19, 16, 6);
+            ctx.fillStyle = '#aeb8b4'; ctx.fillRect(hero + 10, ground - 18, 14, 3);
+            ctx.fillStyle = C.accent; ctx.fillRect(hero + 8, ground - 14, 4, 4);
+          }
           if (since[4] > 0 && since[4] < 1.4) { const flash = Math.floor(play * 12) % 2 === 0; if (flash) U.burst(ctx, hero + 28, ground - 16, 12, C.yellow, 6); for (let k = 0; k < 4; k++) { ctx.fillStyle = C.yellow; ctx.fillRect(hero + 40 + ((play * 420 + k * 60) % 230), ground - 18, 10, 4); } }
+          U.fx.draw(ctx, S.fx[i]);
           if (frozen) { ctx.globalAlpha = 0.45; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, scene, h); ctx.globalAlpha = 1; U.tag(ctx, scene / 2, h / 2 - 20, 'frozen: compiling', C.bad); }
         }
         ctx.restore();

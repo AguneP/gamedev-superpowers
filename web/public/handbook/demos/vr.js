@@ -608,13 +608,27 @@
         { label: 'the same buzz for everything', good: false, verdict: 'a menu click feels like a big hit', caption: 'everything is at full power, so players turn vibration off' },
         { label: 'each event has its own feel', good: true, verdict: `now at ${Math.round(this.amp(now, true, P.scale, S.pulse) * 100)}%`, caption: 'a short tick, a punch that fades, a rough grind' },
       ], (c, w, h, i) => {
-        const left = 24, right = w - 150, top = 62, base = h - 26, X = (t) => left + (t / span) * (right - left), power = (t) => this.amp(t, i === 1, i ? P.scale : 1, S.pulse), color = i ? C.good : C.bad;
+        const left = 24, right = w - 154, top = 62, base = h - 26, X = (t) => left + (t / span) * (right - left), power = (t) => this.amp(t, i === 1, i ? P.scale : 1, S.pulse), color = i ? C.good : C.bad;
         c.fillStyle = C.bg2; c.fillRect(0, 0, w, h);
-        names.forEach(([t, name]) => U.text(c, name, X(t), 50, C.mute, 11));
+        const list = S.pulse > -5 ? [...EVENTS, [S.pulse, 'hit', 0.7]] : EVENTS;
+        const active = list.find(([at, kind, s]) => { const u = now - at; return u >= 0 && u < (kind === 'grind' ? s : 0.35); });
+        names.forEach(([t, name]) => {
+          const hitNow = active && Math.abs(active[0] - t) < 0.05;
+          U.text(c, name, X(t), 50, hitNow ? color : C.mute, 11);
+        });
         U.area(c, Array.from({ length: 261 }, (_, k) => [X((k / 260) * span), base - power((k / 260) * span) * (base - top)]), base, color, { alpha: 0.3, step: 2 });
         c.fillStyle = C.ink; c.fillRect(Math.round(X(now)), top - 6, 2, base - top + 6);
-        const strength = power(now), x = w - 76 + Math.sin(now * (i ? 75 : 42)) * strength * 5, y = h / 2 + 10 + Math.cos(now * (i ? 63 : 37)) * strength * 4;
-        if (strength > 0.04) U.glow(c, w - 76, h / 2 + 10, 62, color, strength);
+        const strength = power(now), cx = w - 76, cy = h / 2 + 16;
+        const x = cx + Math.sin(now * (i ? 75 : 42)) * strength * 5, y = cy + Math.cos(now * (i ? 63 : 37)) * strength * 4;
+        if (strength > 0.04) U.glow(c, cx, cy, 62, color, strength);
+        if (active) {
+          const [, kind] = active;
+          const cue = kind === 'ui' ? 'menu click' : kind === 'grind' ? 'saw grind' : active[2] >= 0.9 ? 'big hit' : 'light hit';
+          U.tag(c, cx, 50, cue, color);
+          if (kind === 'ui') U.pointer(c, cx - 44, 60);
+          else if (kind === 'grind') U.burst(c, cx, cy - 32, 12, color, 8, now * 10);
+          else U.burst(c, cx, cy - 32, 10 + active[2] * 8, color, 6, now * 4);
+        }
         U.shape(c, x - 40, y - 8, 22, 34, C.ink); U.shape(c, x + 18, y - 8, 22, 34, C.ink); U.shape(c, x - 40, y - 20, 80, 32, C.ink);
         c.fillStyle = C.bg; c.fillRect(x - 30, y - 8, 14, 4); c.fillRect(x - 25, y - 13, 4, 14);
         c.fillStyle = strength > 0.04 ? color : C.mute; c.fillRect(x + 14, y - 8, 6, 6); c.fillRect(x + 24, y - 13, 6, 6);

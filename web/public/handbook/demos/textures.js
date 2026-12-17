@@ -246,7 +246,7 @@
       const even = widths.size === 1, soft = z > 2;
       U.clear(ctx, H);
       U.pair(ctx, H, [
-        { label: 'nearest', good: even, verdict: even ? 'every pixel the same size' : `pixels are ${[...widths].sort().join(' or ')} wide`, caption: 'sharp, but at 5.5× some pixels must be wider than others' },
+        { label: 'nearest', good: even, verdict: even ? 'every pixel the same size' : `pixels are ${[...widths].sort().join(' or ')} wide`, caption: even ? `sharp and even at ${z}×: every texel is the same width` : `sharp, but at ${z}× some pixels must be wider than others` },
         { label: 'bilinear', good: !soft, verdict: soft ? `blurred over ${z.toFixed(1)} px` : 'barely blurred', caption: 'blends every neighbor, so small art turns soft' },
         { label: 'sharp bilinear', good: true, verdict: `edges only ${(z / k).toFixed(1)} px soft`, caption: 'enlarges by a whole number first, then blends what is left' },
       ], (c, w, t, b, i) => {

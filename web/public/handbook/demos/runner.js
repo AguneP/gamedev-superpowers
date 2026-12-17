@@ -11,7 +11,7 @@
   const tuned = {}; // slug -> current param values (shared with the agent brief)
   const io = new IntersectionObserver((es) => es.forEach((e) => { e.target._demo && (e.target._demo.visible = e.isIntersecting); }), { rootMargin: '100px' });
 
-  function fmt(p, v) { return p.type === 'bool' ? (v ? 'on' : 'off') : p.type === 'select' ? v : `${+v.toFixed(3)}${p.unit || ''}`; }
+  function fmt(p, v) { return p.fmt ? p.fmt(v) : p.type === 'bool' ? (v ? 'on' : 'off') : p.type === 'select' ? v : `${+v.toFixed(3)}${p.unit || ''}`; }
 
   function mount(host, slug) {
     const def = defs[slug]; if (!def) return null;

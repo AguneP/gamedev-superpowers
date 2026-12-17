@@ -90,10 +90,11 @@
         if (!i) {
           // layout leaves left to right
           let leaf = 0; const place = (nd) => { const ks = Object.values(nd.kids); if (!ks.length) { nd.x = leaf++; return nd.x; } const xs = ks.map(place); nd.x = (Math.min(...xs) + Math.max(...xs)) / 2; return nd.x; }; place(nodes[0]);
-          const sx = (x) => leaf===1 ? w/2 : 46 + (x / (leaf - 1)) * (w - 136), sy = (d) => 38 + (d + 1) * 36, seen = [0, 0, 0, 0];
+          const sx = (x) => (leaf === 1 ? w / 2 : 44 + (x / (leaf - 1)) * (w - 88)), sy = (d) => 38 + (d + 1) * 35, seen = [0, 0, 0, 0];
+          const bw = Math.min(68, leaf > 1 ? Math.floor((w - 88) / (leaf - 1)) - 6 : 68);
           nodes.forEach((nd) => { if (nd.parent) { ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(sx(nd.parent.x), sy(nd.parent.depth) + 8); ctx.lineTo(sx(nd.x), sy(nd.depth) - 8); ctx.stroke(); } });
-          nodes.forEach((nd) => { if (nd.trait == null) { box(ctx, sx(nd.x) - 30, sy(-1) - 7, 60, 18, 'object'); return; } ctx.globalAlpha=focus<0||focus===nd.trait?1:.28; const first = !seen[nd.trait]++; box(ctx, sx(nd.x) - 36, sy(nd.depth) - 9, 72, 18, TRAITS[nd.trait], first ? (nd.trait===2?C.accent:TC[nd.trait]) : C.bad, first ? C.bg2 : U.mix(C.bad, C.bg, 0.8), first ? C.ink : C.bad, 9);
-            if (nd.objs && nd.objs.length) portrait(ctx, nd.objs[0], sx(nd.x) + 52, sy(nd.depth) + 9, 18); ctx.globalAlpha=1; });
+          nodes.forEach((nd) => { if (nd.trait == null) { box(ctx, sx(nd.x) - 30, sy(-1) - 7, 60, 18, 'object'); return; } ctx.globalAlpha = focus < 0 || focus === nd.trait ? 1 : 0.28; const first = !seen[nd.trait]++; box(ctx, sx(nd.x) - bw / 2, sy(nd.depth) - 9, bw, 18, TRAITS[nd.trait], first ? (nd.trait === 2 ? C.accent : TC[nd.trait]) : C.bad, first ? C.bg2 : U.mix(C.bad, C.bg, 0.8), first ? C.ink : C.bad, bw < 64 ? 8 : 9);
+            if (nd.objs && nd.objs.length) { const hasKids = Object.keys(nd.kids).length > 0; portrait(ctx, nd.objs[0], hasKids ? sx(nd.x) + bw / 2 + 11 : sx(nd.x), hasKids ? sy(nd.depth) + 7 : sy(nd.depth) + 27, hasKids ? 14 : 16); } ctx.globalAlpha = 1; });
         } else {
           const cw = (w - 114) / n;
           TRAITS.forEach((t, k) => U.text(ctx, t, 92, 50 + k * 26, TC[k], 10, 'right'));
@@ -521,7 +522,7 @@
         series[0].push(current);
         series[1].push(Math.max(0.5, base + flat) * factor);
       }
-      const now = Math.min(end, S.t), index = Math.round(now / step), over = now >= end, final = series[0][series[0].length - 1];
+      const now = Math.min(end, S.t), index = Math.min(series[0].length - 1, Math.floor(now / step)), over = now >= end, final = series[0][series[0].length - 1];
       const highest = Math.max(...series.flat()) * 1.05, active = S.mods.filter((mod) => mod.t0 <= now && now < mod.t1);
       const lanes = [
         { label: 'change the number directly', good: false, verdict: over ? `ends at ${final.toFixed(2)}, not 5` : `now ${series[0][index].toFixed(2)}`, caption: 'rounding leaves the speed wrong forever after the bonuses end' },
@@ -529,7 +530,8 @@
       ];
       U.lanes(ctx, H, lanes, (ctx, w, h, i) => {
         const values = series[i], color = i ? C.good : C.bad, view = 226, ground = h - 46;
-        const distance = values.slice(0, index).reduce((sum, v) => sum + v * step * 14, 0) + values[index] * (S.t % step) * 14;
+        const frac = over ? S.t - end : now - index * step;
+        const distance = values.slice(0, index).reduce((sum, v) => sum + v * step * 14, 0) + values[index] * frac * 14;
         U.world(ctx, 0, 0, view, h, { theme: 'dusk', line: ground, camera: distance, ground: true, seed: 8 });
         U.hero(ctx, 92, ground, { h: 42, color, run: distance * 0.12, lean: U.clamp((values[index] - base) * 0.04, -0.15, 0.3) });
         active.slice(0, 5).forEach((mod, k) => {

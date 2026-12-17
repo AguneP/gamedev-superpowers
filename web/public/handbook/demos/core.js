@@ -84,11 +84,11 @@
     // lanes = [{label, good:bool, verdict:'text'|null, caption:'text'}]; fn(ctx, w, h, i). Captions are shown by the page, below the canvas.
     lanes(ctx, H, lanes, fn) {
       const h = H / lanes.length;
-      U.captions = lanes.map(({ good, caption }) => ({ color: tone(good), caption }));
-      lanes.forEach(({ label = '', good, verdict, verdictGood = good }, i) => {
-        const result = (verdict || '').replace(/ ?[✓✗]/g, '');
+      lanes.forEach((lane, i) => {
         ctx.save(); ctx.translate(0, i * h); ctx.beginPath(); ctx.rect(0, 0, W, h); ctx.clip();
         fn(ctx, W, h, i);
+        const { label = '', good, verdict, verdictGood = good } = lane;
+        const result = (verdict || '').replace(/ ?[✓✗]/g, '');
         ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, HEADER); ctx.fillRect(0, h - FOOTER, W, FOOTER);
         if (good != null) U.circle(ctx, 16, HEADER / 2, 3.5, tone(good));
         ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = tone(verdictGood);
@@ -99,6 +99,7 @@
         ctx.fillText(label, good == null ? 12 : 27, HEADER / 2 + 4);
         ctx.restore();
       });
+      U.captions = lanes.map(({ good, caption }) => ({ color: tone(good), caption }));
     },
     // Side by side views, each with its name in a strip above and its measured result in a strip below.
     // panels = same shape as lanes; fn(ctx, w, top, bottom, i) draws between the strips.

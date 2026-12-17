@@ -13,10 +13,15 @@ interface WorldOptions {
 
 interface HeroOptions {
   h: number;
+  kind?: 'robot' | 'brute';
   color?: string;
   run?: number;
   air?: boolean;
   face?: number;
+  lean?: number;
+  flash?: boolean;
+  hurt?: boolean;
+  alpha?: number;
   sx?: number;
   sy?: number;
 }
@@ -24,8 +29,10 @@ interface HeroOptions {
 export interface PixelKit {
   W: number;
   themes: Record<string, { sky: string[]; ground: string[]; cloud?: string }>;
-  C: Record<'ink' | 'accent' | 'bg', string>;
+  C: Record<'ink' | 'accent' | 'bg', string> & Record<string, string>;
   hash(...values: number[]): number;
+  lerp(a: number, b: number, t: number): number;
+  clamp(x: number, min: number, max: number): number;
   world(context: Context, x: number, y: number, width: number, height: number, options: WorldOptions): void;
   platform(context: Context, x: number, y: number, width: number, depth: number, options?: { open: boolean }): void;
   hero(context: Context, x: number, y: number, options: HeroOptions): void;
@@ -34,6 +41,9 @@ export interface PixelKit {
   shadow(context: Context, x: number, groundY: number, altitude?: number, width?: number): void;
   glow(context: Context, x: number, y: number, radius: number, color: string, alpha?: number): void;
   torch(context: Context, x: number, y: number, time: number, size?: number): void;
+  blade(context: Context, x: number, y: number, angle: number, length: number, options?: { color?: string; grip?: string }): void;
+  burst(context: Context, x: number, y: number, radius: number, color?: string, points?: number, rotation?: number): void;
+  pixelLine(context: Context, x0: number, y0: number, x1: number, y1: number, color: string, size?: number): void;
 }
 
 export interface DemoDefinition {

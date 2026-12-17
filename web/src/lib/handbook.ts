@@ -152,7 +152,9 @@ const sharedPieces: [RegExp, string[]][] = [
   [/\bFX\b/, ['demos/post']],
 ];
 const demoSources = new Map(
-  readdirSync(demoDirectory).map((file) => [parse(file).name, readFileSync(resolve(demoDirectory, file), 'utf8')]),
+  readdirSync(demoDirectory)
+    .sort()
+    .map((file) => [parse(file).name, readFileSync(resolve(demoDirectory, file), 'utf8')]),
 );
 
 function scriptsFor(name: string): string[] {
@@ -167,7 +169,7 @@ function scriptsFor(name: string): string[] {
 const demoScripts = new Map(
   [...demoSources].flatMap(([name, source]) => {
     const scripts = scriptsFor(name).join(' ');
-    return [...source.matchAll(/define\('([a-z0-9-]+)'/g)].map(([, slug]) => [slug, scripts] as const);
+    return [...source.matchAll(/(?:define|timeline|sceneView)\('([a-z0-9-]+)'/g)].map(([, slug]) => [slug, scripts] as const);
   }),
 );
 

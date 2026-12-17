@@ -379,7 +379,7 @@
   };
   const EDESC = { linear: 'starts and stops dead', easeOutCubic: 'fast start, gentle stop (UI)', easeInOutCubic: 'slow, fast, slow (cameras)', easeOutBack: 'overshoots, settles (pop-ins)', easeOutElastic: 'springs (use sparingly)' };
   define('easing', {
-    h: 380, hint: 'Same distance, same duration in every row. Left: the curve (time →, position ↑). Right: a panel sliding in; the faint marks are its position at equal time steps, so their spacing is the easing.',
+    h: 380, hint: 'Same distance, same duration in every row. Left: the curve (time →, position ↑). Right: a robot running to the flag; the ticks below mark its position at equal time steps, so their spacing is the easing.',
     params: [{ k: 'dur', label: 'Duration', min: 0.1, max: 2, step: 0.05, v: 0.3, unit: ' s' }, { k: 'back', label: 'easeOutBack overshoot', min: 0, max: 4, step: 0.1, v: 1.7 }, { k: 'slow', label: 'Slow motion ×4', type: 'bool', v: false }],
     init: () => ({ t: 0 }), update(S, dt, P) { S.t += dt * (P.slow ? 0.25 : 1); },
     draw(ctx, S, P, W, H) {

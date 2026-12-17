@@ -224,7 +224,7 @@
     },
     draw(ctx, S, P, W, H) {
       const lay = this.layout(P), count = 10 ** P.n, scattered = P.heap.startsWith('objects scattered');
-      const cost = [scattered ? 82 : 5.2, (16 / 64) * 3.2 + 0.5], ms = cost.map((ns) => (count * ns) / 1e6);
+      const cost = [scattered ? 82 : 1.3 * lay.lines, (16 / 64) * 3.2 + 0.5], ms = cost.map((ns) => (count * ns) / 1e6);
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: scattered ? 'objects scattered in memory' : 'whole objects in a row', good: false, verdict: `${ms[0].toFixed(ms[0] < 10 ? 2 : 0)} ms per frame`, caption: scattered ? 'red blocks wait for slow memory, and violet blocks are data the loop never uses' : 'violet blocks are loaded too, but the loop never uses them' },
@@ -323,6 +323,7 @@
         U.text(ctx, i ? 'quieter and muffled' : 'quieter, but not muffled', left - 36, h - 27, i ? C.info : C.mute, 10.5);
       });
     },
+    dispose() { if (this._a) { this._a.ac.close().catch(() => {}); this._a = null; } },
   });
 
   // ---------- Voice limiting ----------

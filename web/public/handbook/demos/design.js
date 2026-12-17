@@ -388,7 +388,7 @@
             ctx.fillStyle = C.blue; ctx.fillRect(X(from), top + size + 6, X(to) - X(from), 4);
             const trip = U.clamp((phase - from) / (P.rtt / 1000), 0, 1);
             if (phase > from && phase < lat && lat < span) U.prop(ctx, 'bolt', X(U.lerp(from, to, trip)), top + size + 18, 18);
-            U.text(ctx, 'waiting for the server', X(from), top + size + 30, C.blue, 10);
+            U.text(ctx, 'waiting for the server', Math.min(X(from), right - 118), top + size + 30, C.blue, 10);
           }
         }
         ctx.fillStyle = C.accent; for (let y = top - 14; y < top + size + 6; y += 6) ctx.fillRect(X(0.1) - 1, y, 2, 4);

@@ -110,10 +110,22 @@
         const guard = S.L[i], view = 350, ground = h - 36, left = view + 18, room = w - left - 12;
         U.world(c, 0, 28, view, h - 28, { theme: 'castle', line: ground - 28, ground: true });
         U.wall(c, COVER_X - 30, ground - 46, 16, 46);
-        U.hero(c, S.ex, ground, { h: 48, kind: 'brute', color: C.violet, face: guard.x < S.ex ? -1 : 1 });
+        const dir = Math.sign(S.ex - guard.x) || 1;
+        const close = Math.abs(S.ex - guard.x) < 38;
+        const fighting = guard.act === 0 && close;
+        const phase = fighting ? U.clamp(guard.swing / 0.45, 0, 1) : 0;
+        const slash = phase < 0.45 ? U.lerp(-2.1, -2.35, phase / 0.45) : phase < 0.72 ? U.lerp(-2.35, 0.75, (phase - 0.45) / 0.27) : U.lerp(0.75, -2.1, (phase - 0.72) / 0.28);
+        const strike = fighting && phase > 0.56 && phase < 0.78;
+        U.hero(c, S.ex + (strike ? dir * 3 : 0), ground, { h: 48, kind: 'brute', color: C.violet, face: -dir, lean: strike ? dir * 0.16 : 0, flash: fighting && phase > 0.58 && phase < 0.68 });
         c.save(); c.translate(0, ground); U.fx.draw(c, guard.fx); c.restore();
         U.shadow(c, guard.x, ground, 0, 22);
-        U.hero(c, guard.x, ground, { h: 34, color: tones[guard.act], face: guard.act === 0 ? Math.sign(S.ex - guard.x) : guard.face || 1, ...(guard.moving && { run: S.t * 12 }), hurt: guard.act === 0 && guard.swing > 0.3 });
+        const gx = guard.x + (strike ? dir * 4 : 0);
+        U.hero(c, gx, ground, { h: 34, color: tones[guard.act], face: guard.act === 0 ? dir : guard.face || 1, ...(guard.moving && { run: S.t * 12 }), lean: fighting ? dir * (strike ? 0.18 : -0.1) : 0, hurt: fighting && guard.swing > 0.36 });
+        if (fighting) {
+          const handX = gx + dir * 7, handY = ground - 14, ang = dir > 0 ? slash : Math.PI - slash;
+          U.blade(c, handX, handY, ang, 30, { grip: tones[0] });
+          if (strike) U.burst(c, (gx + S.ex) / 2, ground - 22, 12, C.accent, 6, S.t * 8);
+        }
         c.fillStyle = C.bg; c.fillRect(guard.x - 18, ground - 46, 36, 6); c.fillStyle = guard.hp > P.enter ? C.good : C.bad; c.fillRect(guard.x - 17, ground - 45, 34 * guard.hp, 4);
         const order = i ? [0, 1, 2] : [1, 0, 2], rules = ['enemy near', 'health low', 'otherwise'];
         order.forEach((act, row) => {
@@ -238,6 +250,7 @@
         U.tag(c, U.clamp(x, 90, w - 50), U.clamp(level(volume) - 12, 46, ground - 46), gain ? `${Math.round(volume)} dB` : 'silent', C.ink);
       });
     },
+    dispose() { if (this._a) { this._a.ac.close().catch(() => {}); this._a = null; } },
   });
 
   // ---------- Shadow maps (three.js) ----------

@@ -252,7 +252,9 @@
         U.blade(ctx, attacker + 10, blade + 8, 0, reach + 20);
         U.fx.draw(ctx, S.sparks[i]);
         if (i) {
-          box(ctx, defender - 16, ground - 50, 32, 50, C.good);
+          box(ctx, attacker - 10, ground - 38, 20, 38, C.info, '1a');
+          box(ctx, defender - 12, ground - 42, 24, 42, C.info, '1a');
+          box(ctx, defender - 18, ground - 52, 36, 52, C.good);
           if (phase === 'active') box(ctx, attacker + 18, blade - 6, reach + 12, 26, C.bad, '55');
         } else {
           box(ctx, attacker - 18, ground - 52, 40 + reach, 52, C.bad);
