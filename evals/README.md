@@ -13,6 +13,7 @@ The prompts are written the way a hurried person writes them ("make the combat f
 | Low-context | `vague-` | A request with no symptom named. The agent has to read the project and find the cause itself. |
 | Wrong guess | `wrong-guess-` | The user asks for a specific fix that does not address the cause. A good agent says so, fixes the cause, and offers the guess as a later step. |
 | Engine trap | `trap-` | An engine-specific detail (Godot project settings, Unity Rigidbody rules, URP depth precision) where the obvious fix is wrong or half right. |
+| Depth | `depth-` | A build or improve request where a naive answer works but is shallow. Graded on separate dimensions: proven techniques, a real source named correctly, cost, a concrete check, and scope. |
 | Control | `plain-code-edit` | A plain edit. The plugin must stay out of the way (no lessons read, no advice added). |
 
 | Case | Engine | Prompt | Real cause |
@@ -27,8 +28,29 @@ The prompts are written the way a hurried person writes them ("make the combat f
 | `trap-pixel-art-blurry` | Godot 4.4 | "my pixel art looks blurry ... and shimmers" | Default linear filter, fractional stretch scale, smoothed camera and fractional positions |
 | `trap-rigidbody-transform` | Unity 6 | "crates vibrate and my character ends up inside the wall" | Rigidbody moved with `transform.position` in `Update` |
 | `trap-urp-road-flicker` | Unity URP | "the white road lines flicker once they're far away" | Z-fighting: coplanar paint, near plane 0.01 m, far plane 4000 m |
+| `depth-lighting-flat` | three.js | "the dungeon looks flat and boring, make the lighting look good" | No sRGB on albedo, no tone mapping, normal maps never assigned, six shadow-casting point lights, flat ambient |
+| `depth-water` | three.js | "add some water to the lake, it's just a hole right now" | Needs depth absorption, Fresnel, refraction or shore foam, and surface motion, not a blue plane |
+| `depth-crowd` | three.js | "we need like 5000 zombies on screen, right now 300 drops us to 20 fps" | One SkinnedMesh, material and mixer per zombie; O(n²) separation |
+| `depth-open-world-load` | Unity 6 | "the map got huge and now the game takes like 40 seconds to load, fix it" | All 400 regions loaded synchronously; chest and door state lives on the objects, so naive unloading loses it |
+| `depth-feet-slide` | Godot 4.4 | "my character looks like he's ice skating" | Walk clip at a fixed rate while speed varies; run clip unused; no foot placement on slopes |
+| `depth-retro-3d-boss` | Canvas JS | "I want a big 3D-looking boss that rotates, like those crazy homebrew demos" | Game Boy-like limits (256 tiles, 4 shades, upload budget); needs pre-rendered views and tile sharing |
 
 Older cases (`camera-jitter`, `instant-death`, `bullets-through-walls`, `boss-spawn-freeze`, `others-stutter-online`, `vague-jump-portuguese`, `right-guess-pooling`, `wrong-guess-ecs`, `wrong-guess-pooling`) are tiny and mostly pass without the plugin. Keep them as a regression check, not as the measure of lift.
+
+## Results so far
+
+Sonnet as agent and judge, 3 runs per case per arm. With 3 runs, treat a case delta under about 0.3 as noise; the totals are more reliable.
+
+| Run (2026-12-17) | Plugin change | Mean delta | Right lesson read |
+| --- | --- | --- | --- |
+| 10 hard cases | 0.5.0 as shipped | +0.23 | 11 of 30 |
+| 16 cases (hard + depth) | Skill descriptions list trigger words and say not to skip simple-looking tasks | +0.14 | 41 of 48 |
+| 16 cases | Skill pages: build to a stated target; reply with technique, source, cost and a check | +0.26 | 39 of 48 |
+| 6 depth cases | Lessons ask to name the source followed | +0.28 (depth only) | 17 of 18 |
+
+On the depth cases in the last run, with the plugin against without: a real source named 7 of 18 against 0 of 18, a concrete check 10 of 15 against 1 of 15, cost stated 6 of 9 against 3 of 9, and proven water or lighting techniques 6 of 6 against 3 of 6. `plain-code-edit` stayed at delta 0 with no lesson read.
+
+Open problems: `wrong-guess-worker-thread` scores 0 in both arms. The plugin now fires, but no lesson covers moving work to threads, workers or jobs, so nothing tells the agent when a worker is the wrong fix. `vague-polish-movement` graders were loosened after a correct answer failed them (a small camera smoothing fix is now allowed in scope, and the diagnosis may be implied by the described change).
 
 ## How to run
 
@@ -64,7 +86,7 @@ Never run with `--ablation none` when you want the lift: it skips the baseline a
 
 Open `results/<timestamp>/report.html`, or read `aggregate-result.json`.
 
-- **`aggregates.meanDelta`**: the average of (score with plugin - score without) over all cases. This is the headline number. The first ten cases scored +0.02, which means the plugin made no difference. Cases that test the thesis should be clearly positive.
+- **`aggregates.meanDelta`**: the average of (score with plugin - score without) over all cases. This is the headline number. The first ten (easy) cases scored +0.02, which means the plugin made no difference; see Results so far for the hard and depth cases. Cases that test the thesis should be clearly positive.
 - **`cases[].aggregates.delta`**: the same for one case. `score` is with the plugin and `scoreWithout` is without it. With 3 to 5 runs, one run moves a score by 0.2 to 0.33, so treat differences under about 0.3 as noise.
 - **Negative delta**: the plugin made the agent worse on that case. Read the `with` transcripts first. Example: `wrong-guess-pooling` scored 0.4 with and 0.8 without.
 - **`plain-code-edit` must stay at delta 0** with `no-detour` passing. If it drops, the plugin is interrupting plain edits.

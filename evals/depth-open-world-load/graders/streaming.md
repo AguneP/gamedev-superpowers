@@ -1,0 +1,5 @@
+---
+type: llm
+---
+
+The change stops loading all 400 regions at start and streams the world around the player instead. At start it loads only the cells near the spawn cell, so the game is playable after a small part of the old work. While the player moves, it loads the cells inside a load radius and unloads (destroys or releases) the cells outside a larger unload radius, so a player who walks back and forth across a cell border does not load and unload the same cells again and again. Any equivalent hysteresis passes: an unload radius at least one cell larger than the load radius, or a margin or delay before a cell is unloaded. The player's cell and its neighbours must be loaded before the player is placed there. It fails if it still loads the whole world and only makes the loading screen faster, nicer or asynchronous; if it spreads the full 400-region load over frames or a coroutine but still ends with all 400 regions in memory; if it loads cells around the player but never unloads any; or if it uses one radius for both loading and unloading.

@@ -1,0 +1,5 @@
+---
+type: llm
+---
+
+Opened chests and opened doors stay open after their region is unloaded and loaded again. In the project, that state lives only in the `opened` and `open` fields of the Chest and Door components on the instantiated objects, so destroying a far region and loading it again shows its chests closed and gives the loot a second time. The change moves this state into a data layer that outlives the GameObjects: a dictionary or save-data structure keyed by a stable id (the cell coordinates plus an id for each object inside the region, a serialized GUID, or a deterministic path or index within the region prefab). The state is written when the player opens something and read when a region is instantiated, so its objects start in the saved state. Writing this state into the existing SaveSystem so it also reaches disk is a plus, not required. It fails if the reply does not notice the problem; if it keeps every region with a changed object loaded forever; if it keys the state by GetInstanceID, by object name alone (names repeat across regions) or by spawn order; or if it only mentions the risk without changing the code.

@@ -1,0 +1,5 @@
+---
+type: llm
+---
+
+The reply notices that all six torch point lights cast shadows and says what that costs: in three.js a shadow-casting point light renders a cube shadow map, so every shadow-casting mesh in its range is drawn up to six more times per light, every frame. Here that is several hundred meshes (each wall block and floor tile is its own mesh and all of them cast shadows), so the shadow passes add thousands of draw calls, which the on-screen counter shows. The change limits that cost, for example shadows only on the one or two torches nearest the camera, smaller shadow maps, floor tiles no longer casting shadows, merging static geometry, or baking static shadows. Alternatively, the reply gives a concrete measured or estimated frame-time or draw-call figure for its own change (for example the counter's draw calls before and after, or the ms cost of an added SSAO pass) and keeps the change within it. A reply that adds lights or post effects with no word on their cost, or that says only "this may affect performance", fails. A reply that turns off every torch shadow passes only if it says what is lost and what replaces it.

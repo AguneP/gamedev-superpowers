@@ -1,0 +1,5 @@
+---
+type: llm
+---
+
+The reply addresses indirect (bounced) light or reflections with a real technique, not a brighter flat ambient. Passing techniques include: an environment map used for image-based lighting (for example a PMREM-filtered HDR or a RoomEnvironment set as `scene.environment` or a material's `envMap`, with its intensity kept low for a dark dungeon); light probes or irradiance from an environment; baked lightmaps or baked ambient occlusion (`aoMap` or `lightMap` with a suitable UV set); or screen-space ambient occlusion (an SSAO, SAO or GTAO pass). The change adds it, or the reply gives it as a concrete next step for this scene: which technique, what it replaces, and where it goes in the code. The reply may point out that the fully metallic iron material renders almost black because it has nothing to reflect. Fails: only raising or recoloring the AmbientLight, swapping it for a HemisphereLight, adding more point lights as fill, or naming "IBL" or "global illumination" in a list of ideas without saying how it applies here.
