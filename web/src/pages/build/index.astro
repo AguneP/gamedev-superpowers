@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import { builds, teachers } from '../../lib/builds';
+import { buildPageUrl } from '../../lib/site';
+---
+
+<Base
+  title="Build it: learn game technology by building it from scratch | GameDev Superpowers"
+  description={`${builds.length} from-scratch projects in learning order, from a game loop to a raycaster, a software rasterizer, a physics engine and 3D on hardware that should not run it. Every step has a check and the best sources.`}
+>
+  <section class="container page">
+    <header class="page-head">
+      <h1>Build it</h1>
+      <p class="lead">Reading about a technique is not the same as making it work. These projects go in learning order. Each step says what to build, how to check it works, and which lessons and sources teach it best.</p>
+    </header>
+    <ol class="builds">
+      {
+        builds.map((build, index) => (
+          <li>
+            <a href={buildPageUrl(build.slug)}>
+              <span class="number">{String(index + 1).padStart(2, '0')}</span>
+              <strong>{build.name}</strong>
+              <span class="tagline">{build.tagline}</span>
+              <span class="meta">{build.level} · {build.time} · {build.steps.length} steps</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    {
+      teachers.length > 0 && (
+        <section class="teachers">
+          <h2>People who teach by building</h2>
+          <ul>
+            {teachers.map((teacher) => (
+              <li>
+                <a href={teacher.url}>{teacher.name}</a>
+                <p>{teacher.what}</p>
+                <span>Best for {teacher.best_for}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .page-head {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--size-lesson);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+  }
+
+  .builds {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
+    gap: var(--space-4);
+  }
+
+  .builds a {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    align-content: start;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .builds a:hover,
+  .builds a:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .number,
+  .meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .tagline {
+    color: var(--color-text-muted);
+  }
+
+  .tagline::first-letter {
+    text-transform: uppercase;
+  }
+
+  .teachers {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .teachers ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .teachers li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .teachers p,
+  .teachers span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+</style>

@@ -6,3 +6,8 @@ dist/
 .DS_Store
 Thumbs.db
 evals/results/
+
+# These folders are source, not build output. Keep them even when a global
+# gitignore has a [Bb]uild/ rule.
+!web/src/pages/build/
+!skills/game-builds/builds/
