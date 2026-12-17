@@ -69,6 +69,6 @@ A physics hand pulled to a tracked controller is a light body on a heavy driver,
 - [Box2D v3 solver.c: warm start, solve, relax, restitution](https://github.com/erincatto/box2d/blob/main/src/solver.c) (Erin Catto, 2024). A shipping substep solver: the stage order inside each substep and how contact and joint constraints are walked color by color.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 13 Collision and Rigid Body Dynamics). Where constraints and the solver sit in the whole engine, from contact points to joints.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/constraint-solvers
+Interactive demo: https://gamedevsuperpowers.com/lessons/constraint-solvers/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -68,6 +68,6 @@ Cull once for both eyes with a frustum (and Hi-Z) that covers both, then draw ea
 - [Reducing rendering work on the CPU: GPU Resident Drawer (URP)](https://docs.unity3d.com/Manual/urp/gpu-resident-drawer.html) (Unity, 2026). What Unity 6 does for you: Mesh Renderers go through BatchRendererGroup as instanced batches, with optional GPU occlusion culling. Lists the requirements and the platforms that are left out.
 - [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine) (Epic Games, 2026). What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gpu-driven-rendering
+Interactive demo: https://gamedevsuperpowers.com/lessons/gpu-driven-rendering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

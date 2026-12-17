@@ -73,6 +73,6 @@ Never let root motion move the local player's camera or tracking origin. The hea
 - [Pose Warping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine) (Epic Games, 2026). Orientation Warping and Stride Warping change the pose to match the capsule, the middle path between in-place and fully data-driven movement.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). How engines extract and apply the root transform and where the animation update sits relative to physics.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/root-motion
+Interactive demo: https://gamedevsuperpowers.com/lessons/root-motion/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

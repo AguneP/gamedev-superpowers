@@ -47,6 +47,6 @@ Check the final projected size. A tilted world-space panel cannot guarantee inte
 - [2D Pixel Perfect](https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest) (Unity Technologies, Overview & Assets Pixels Per Unit). Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 6, Magnification & Point Sampling). Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/pixel-scaling
+Interactive demo: https://gamedevsuperpowers.com/lessons/pixel-scaling/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

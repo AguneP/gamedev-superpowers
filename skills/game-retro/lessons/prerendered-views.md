@@ -73,6 +73,6 @@ A flat impostor card has no depth cue, and stereo makes it obvious up close, so 
 - [Amplify Impostors](https://wiki.amplify.pt/index.php?title=Unity_Products:Amplify_Impostors) (Amplify Creations). A Unity bake tool's own settings: spherical, octahedron and hemi-octahedron layouts, and the frame count and texture size choices.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 13 Beyond Polygons: Fixed-View Rendering, Sprites and Layers). Where the standard reference puts pre-rendered backgrounds, sprites and layered impostors among the ways to replace geometry with images.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/prerendered-views
+Interactive demo: https://gamedevsuperpowers.com/lessons/prerendered-views/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

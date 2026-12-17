@@ -53,6 +53,6 @@ Hand-held weapons reach 10+ m/s in a swing and move between frames by more than 
 - [Continuous collision detection (CCD)](https://docs.unity3d.com/Manual/ContinuousCollisionDetection.html) (Unity Manual, 2024). Explains the difference between sweep-based and speculative CCD in PhysX and which body types each covers.
 - [Speculative Contacts — a continuous collision engine approach](https://www.wildbunny.co.uk/blog/2011/03/25/speculative-contacts-an-continuous-collision-engine-approach-part-1/) (Paul Firth, 2011). Clear explanation of speculative contacts, the cheap CCD most engines now offer, with its ghost-collision failure mode.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tunneling
+Interactive demo: https://gamedevsuperpowers.com/lessons/tunneling/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

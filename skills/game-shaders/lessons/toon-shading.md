@@ -64,6 +64,6 @@ Flat tones are cheap and read well on small, high-density headset panels, so too
 - [Get Main Light Direction node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.5/manual/Main-Light-Direction-Node.html) (Unity Technologies, 2025). The Shader Graph node that returns the world-space direction of the main light, the input for N dot L in a custom toon graph.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 15 Non-Photorealistic Rendering). A survey of toon shading, outlines and stylization with the math behind each.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/toon-shading
+Interactive demo: https://gamedevsuperpowers.com/lessons/toon-shading/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

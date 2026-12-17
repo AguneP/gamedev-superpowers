@@ -1,6 +1,6 @@
 ---
 import { getCase, getLesson, totals } from '../lib/handbook';
-import { handbookUrl, lessonUrl } from '../lib/site';
+import { lessonUrl, url } from '../lib/site';
 import Button from './Button.astro';
 
 const studies = [
@@ -34,7 +34,7 @@ const studies = [
       </li>
     ))}
   </ul>
-  <Button href={handbookUrl('cases')} variant="secondary">Read all {totals.cases} case studies</Button>
+  <Button href={url('case-studies/')} variant="secondary">Read all {totals.cases} case studies</Button>
 </section>
 
 <style>

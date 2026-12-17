@@ -45,7 +45,7 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/public/handboo
 | `data/incoming/` | Staging area for a new chapter. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <chapter>` |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
 
-A new lesson needs an entry in each of the first four files and a demo with the same slug. If you add a new demo script, register it in `web/public/handbook/index.html` and `tools/demo-test.html`.
+A new lesson needs an entry in each of the first four files and a demo with the same slug. If you add a new demo script, register it in `tools/demo-test.html`. Lesson pages find a demo's script on their own. If the script reuses another demo script, other than the shared 3D (`GL`, `Diorama`) and post-effect (`FX`) helpers, name it in a header line such as `// needs: light`. After `npm run build`, `python tools/lesson_previews.py` opens every lesson page and checks that its demo draws.
 
 ## Demos
 

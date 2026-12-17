@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { totals } from '../../lib/handbook';
+import { url } from '../../lib/site';
+import '../../styles/handbook-views.css';
+---
+
+<Base
+  title="Sources: the papers, talks and guides behind every lesson | GameDev Superpowers"
+  description={`${totals.sources} citations behind ${totals.lessons} game development lessons: GDC talks, SIGGRAPH papers, engine docs and books, each with why it matters and which lessons use it.`}
+>
+  <div class="container hb resources-page" data-sources="sources">
+    <noscript><p>Filtering the sources needs JavaScript. Every lesson in the <a href={url('lessons/')}>lesson list</a> ends with its sources.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import { mountSources } from '../../scripts/sources';
+
+  document.querySelectorAll<HTMLElement>('[data-sources]').forEach((root) => mountSources(root, 'sources').catch(console.error));
+</script>
+
+<style>
+  .resources-page {
+    padding-top: var(--space-7);
+  }
+</style>

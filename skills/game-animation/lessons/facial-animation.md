@@ -69,6 +69,6 @@ Headsets with face tracking expose weights that map straight onto blend shapes (
 - [Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters](https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf) (Javier von der Pahlen, Jorge Jimenez, Etienne Danvoye, Paul Debevec, Graham Fyffe, Oleg Alexander, 2014). How a scanned blendshape face was compressed for a game: the blendshape animation fitted to about 70 bones and a 3,000-point mesh, with stress-driven maps for wrinkles on top. A model for trading shapes for bones.
 - [MetaHuman Animator](https://dev.epicgames.com/documentation/metahuman/metahuman-animator-in-unreal-engine) (Epic Games, 2026). Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth. Results arrive as animation curves on an Animation Sequence or Level Sequence.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/facial-animation
+Interactive demo: https://gamedevsuperpowers.com/lessons/facial-animation/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

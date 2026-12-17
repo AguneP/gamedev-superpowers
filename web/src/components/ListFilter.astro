@@ -1,0 +1,166 @@
+---
+// The filter box for a page of items grouped in sections, used by the lessons and demos
+// pages. Put it inside an element with data-list-filter; mark each item with data-item
+// and data-search (lowercase text to match), and each group with data-chapter.
+interface Props {
+  label: string;
+  placeholder: string;
+  total: number;
+  noun: string;
+}
+
+const { label, placeholder, total, noun } = Astro.props;
+---
+
+<div class="tools" data-noun={noun}>
+  <div class="filter-field">
+    <label class="visually-hidden" for="list-filter">{label}</label>
+    <input id="list-filter" type="search" placeholder={placeholder} autocomplete="off" data-filter />
+    <kbd class="key-hint" aria-hidden="true">/</kbd>
+  </div>
+  <p class="count" role="status" data-count>{total} {noun}</p>
+</div>
+<div class="empty" data-empty hidden>
+  <p>No {noun} match that filter.</p>
+  <button type="button" data-clear>Clear filter</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-list-filter]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-filter]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
+    const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const total = items.length;
+    const noun = root.querySelector<HTMLElement>('[data-noun]')!.dataset.noun;
+
+    const filter = () => {
+      const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      for (const chapter of chapters) {
+        let chapterVisible = 0;
+        for (const item of chapter.querySelectorAll<HTMLElement>('[data-item]')) {
+          const text = item.dataset.search ?? '';
+          const match = terms.every((term) => text.includes(term));
+          item.hidden = !match;
+          if (match) chapterVisible += 1;
+        }
+        chapter.hidden = chapterVisible === 0;
+        visible += chapterVisible;
+      }
+
+      empty.hidden = visible > 0;
+      count.textContent = terms.length ? `${visible} of ${total} ${noun}` : `${total} ${noun}`;
+    };
+
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && input.value) {
+        event.preventDefault();
+        input.value = '';
+        filter();
+      }
+    });
+    clear.addEventListener('click', () => {
+      input.value = '';
+      filter();
+      input.focus();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+      event.preventDefault();
+      input.focus();
+    });
+  });
+</script>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .filter-field {
+    position: relative;
+    flex: 1 1 var(--size-column-min);
+    max-width: var(--size-prose);
+  }
+
+  .filter-field input {
+    width: 100%;
+    min-height: var(--size-control);
+    padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-control-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  .filter-field input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .key-hint {
+    position: absolute;
+    top: 50%;
+    right: var(--space-2);
+    display: grid;
+    place-items: center;
+    width: var(--size-keycap);
+    height: var(--size-keycap);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-display);
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity var(--duration-fast);
+  }
+
+  .filter-field:focus-within .key-hint,
+  .filter-field input:not(:placeholder-shown) + .key-hint {
+    opacity: 0;
+  }
+
+  .count {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .empty button {
+    min-height: var(--size-control-small);
+    padding-inline: var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .empty button:hover {
+    border-color: var(--color-control-line);
+  }
+</style>

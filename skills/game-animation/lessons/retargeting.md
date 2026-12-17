@@ -67,6 +67,6 @@ Headset and controllers give only the head and two hands, so the body is solved 
 - [Animation Rigging: constraint components](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/ConstraintComponents.html) (Unity Technologies, 2025). The IK constraints you layer on a retargeted pose in Unity: Two Bone IK, Chain IK, Multi-Aim, Override Transform and Damped Transform.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Covers skeletons, local and global poses, blending and retargeting inside a full animation pipeline, so you can see where retargeting sits in an engine.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/retargeting
+Interactive demo: https://gamedevsuperpowers.com/lessons/retargeting/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

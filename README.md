@@ -53,7 +53,7 @@ The translator is a map, not a process. It works in any language and leaves plai
 | `data/` | Lessons, references, case studies, questions and skill descriptions. Everything else is generated from here. |
 | `skills/` | Generated agent skills |
 | `web/src/` | Homepage (Astro) |
-| `web/public/handbook/` | Handbook app and its demos |
+| `web/public/handbook/` | Demo scripts, lesson data and the roadmap and sources views the site loads |
 | `evals/` | Test requests that compare an agent with and without the plugin |
 | `tools/` | Build scripts, link checker, browser tests and `demo_shot.py`, which renders a demo to a PNG so you or an agent can look at it |
 | `media/showcase/` | The animation above, made with HyperFrames |
@@ -72,7 +72,7 @@ npm run dev
 npm run check                  # types and design tokens
 ```
 
-Colors, type, spacing and sizes live in `web/public/handbook/styles/tokens.css`, which the landing page and the handbook share. Both use the tokens, and `npm run check` rejects raw values.
+Colors, type, spacing and sizes live in `web/public/handbook/styles/tokens.css`, which every page and demo shares. Styles use the tokens, and `npm run check` rejects raw values.
 
 ## Contribute
 

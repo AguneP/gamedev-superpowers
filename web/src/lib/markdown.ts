@@ -37,7 +37,9 @@ export function lessonBody(slug: string) {
   const skill = skills.find(({ lessons }) => lessons.some((lesson) => lesson.slug === slug));
   if (!skill) throw new Error(`No lesson file for: ${slug}`);
   const source = readFileSync(resolve('../skills', skill.name, 'lessons', `${slug}.md`), 'utf8').replace(/\r\n/g, '\n');
-  const lines = source.split('\n').filter((line) => !line.startsWith('# ') && !line.startsWith('Interactive demo:'));
+  // The title, the demo link and the closing instruction to agents are for the plugin, not the page.
+  const forAgents = ['# ', 'Interactive demo:', '**Final reply**'];
+  const lines = source.split('\n').filter((line) => !forAgents.some((start) => line.startsWith(start)));
   const text = lines.join('\n').trim();
   const split = text.search(/^## /m);
   return { intro: render(split < 0 ? text : text.slice(0, split)), rest: split < 0 ? '' : render(text.slice(split)) };

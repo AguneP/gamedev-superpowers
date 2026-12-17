@@ -55,6 +55,6 @@ Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→12
 - [Introducing Application SpaceWarp](https://developers.meta.com/horizon/blog/introducing-application-spacewarp/) (Meta, 2021). Why Quest apps may render at half rate and let the compositor synthesise every other frame from app-supplied motion vectors and depth.
 - [Application SpaceWarp (Unity)](https://developers.meta.com/horizon/documentation/unity/unity-asw/) (Meta, 2024). Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/reprojection
+Interactive demo: https://gamedevsuperpowers.com/lessons/reprojection/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

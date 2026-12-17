@@ -65,6 +65,6 @@ Bloom is a full-screen pass per eye, so a six-mip chain doubles in cost and is m
 - [Bloom in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom) (Unity Technologies, 2025). Threshold, Intensity, Scatter, Tint, Clamp, Downscale, Max Iterations and lens dirt in Unity 6 URP.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 12 Image-Space Effects (bloom and lens flares)). Where bloom sits among the other post effects and why it works on HDR values.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hdr-bloom
+Interactive demo: https://gamedevsuperpowers.com/lessons/hdr-bloom/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

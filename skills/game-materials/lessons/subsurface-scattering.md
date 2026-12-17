@@ -68,6 +68,6 @@ A screen-space pass runs per eye and faces are viewed close, so the kernel cover
 - [Skin and diffusive surfaces (subsurface scattering) in HDRP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/skin-and-diffusive-surfaces-subsurface-scattering.html) (Unity Technologies, 2025). How the HDRP setup works: the Diffusion Profile asset, Texturing Mode, thin versus thick Transmission Mode, the High Quality option and the frame settings that must be on.
 - [Subsurface Profile Shading Model](https://dev.epicgames.com/documentation/en-us/unreal-engine/subsurface-profile-shading-model-in-unreal-engine) (Epic Games, 2025). Unreal's screen-space SSS: Scatter Radius, Falloff Color, Boundary Color Bleed, the Enable Burley option with Mean Free Path and Transmission settings, and the console variables for scale and sample set.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/subsurface-scattering
+Interactive demo: https://gamedevsuperpowers.com/lessons/subsurface-scattering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

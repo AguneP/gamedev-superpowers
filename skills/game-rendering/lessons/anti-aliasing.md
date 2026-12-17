@@ -71,6 +71,6 @@ VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.
 - [Filtering Approaches for Real-Time Anti-Aliasing](http://www.iryoku.com/aacourse/) (Jorge Jimenez, Diego Gutierrez, Jason Yang, Alexander Reshetov, Timothy Lottes, Tiago Sousa et al., 2011). Slides from the authors of MLAA, FXAA, SMAA, DLAA and the console AA variants, side by side with costs.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/anti-aliasing
+Interactive demo: https://gamedevsuperpowers.com/lessons/anti-aliasing/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -65,6 +65,6 @@ A froxel grid is computed per eye or for a wide shared frustum, so the cost doub
 - [Volumetric fog and fog volumes](https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html) (Godot Engine contributors, 2025). Environment volumetric fog (density, albedo, anisotropy, length, temporal reprojection), FogVolume nodes with FogMaterial, per-light fog energy, and the Forward+ requirement.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 14 Volumetric and Translucency Rendering). The theory of absorption, scattering and phase functions that froxel fog implements, and how it relates to participating media in games.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/volumetric-fog
+Interactive demo: https://gamedevsuperpowers.com/lessons/volumetric-fog/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

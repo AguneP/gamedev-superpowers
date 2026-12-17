@@ -1,7 +1,8 @@
-"""Open every lesson page of the built site and check that its demo preview draws.
+"""Open every lesson page of the built site and check that its demo draws.
 
-The lesson pages load only the scripts a preview needs, not the whole handbook, so a
-demo can work in the handbook and still fail on its lesson page. This catches that.
+Lesson pages load only the scripts a demo needs, so a demo can work in the test page
+and still fail on its lesson page, for example when it uses a script nobody loaded.
+This catches that.
 
     cd web && npm run build && cd .. && python tools/lesson_previews.py
 
@@ -64,7 +65,8 @@ def main():
         for slug in slugs:
             errors.clear()
             page.goto(f"{base}/lessons/{slug}/")
-            canvas = page.query_selector("canvas[data-demo]")
+            host = page.query_selector(".demo[data-slug]")
+            canvas = host and host.wait_for_selector("canvas", timeout=10000)
             if not canvas:
                 continue
             checked += 1
@@ -72,11 +74,11 @@ def main():
             page.wait_for_timeout(1500)
             colors = canvas.evaluate(COLORS)
             if errors or colors < 4:
-                failures.append((slug, canvas.get_attribute("data-scripts").split()[-1], colors, errors[:2]))
-                print(f"FAIL {slug:32} {canvas.get_attribute('data-scripts').split()[-1]:16} colors={colors} {errors[:1]}")
+                failures.append((slug, host.get_attribute("data-scripts").split()[-1], colors, errors[:2]))
+                print(f"FAIL {slug:32} {host.get_attribute('data-scripts').split()[-1]:16} colors={colors} {errors[:1]}")
         browser.close()
     server.shutdown()
-    print(f"{checked - len(failures)} of {checked} lesson previews draw")
+    print(f"{checked - len(failures)} of {checked} lesson demos draw")
     # A failure names the lesson and the last script in its list, the file that defines it.
     sys.exit(1 if failures else 0)
 

@@ -65,6 +65,6 @@ Compute the lookup textures once per frame from the head position and sample the
 - [Why Is the Sky Blue?](https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue) (NOAA NESDIS, 2025). A short, reliable explanation of why blue scatters more and why long paths at sunset leave red. Use it to check your own explanation of what the shader should do.
 - [Sky Atmosphere component](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine) (Epic Games, 2025). Every artist-facing parameter of the engine implementation, with Earth-like values, and how it combines with height fog and clouds.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/atmospheric-scattering
+Interactive demo: https://gamedevsuperpowers.com/lessons/atmospheric-scattering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

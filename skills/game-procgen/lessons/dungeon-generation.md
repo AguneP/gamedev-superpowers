@@ -67,6 +67,6 @@ Room-scale play needs corridors wide enough for the player body plus a controlle
 - [Procedural Content Generation in Games, Ch. 3 Constructive generation methods for dungeons and levels](https://pcgbook.com/) (Noor Shaker, Antonios Liapis, Julian Togelius, Ricardo Lopes, Rafael Bidarra, 2016). A free textbook chapter that compares the carving methods and shows how to combine them.
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, the chapters on prototyping and procedural room design). Derek Yu on how room templates, a guaranteed path and systemic traps made the levels both readable and surprising.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/dungeon-generation
+Interactive demo: https://gamedevsuperpowers.com/lessons/dungeon-generation/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

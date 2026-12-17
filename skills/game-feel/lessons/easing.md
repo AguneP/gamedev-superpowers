@@ -50,6 +50,6 @@ Ease UI panels and objects freely, but never ease or tween the player's camera p
 - [The Beauty of Bézier Curves](https://www.youtube.com/watch?v=aVwxzDHniEw) (Freya Holmér, 2021). How custom curves (like CSS cubic-bezier or AnimationCurve) are built, for when the stock easings aren't enough.
 - [Animating in C++: Curves and Easing Functions](https://tomlooman.com/unreal-engine-animation-cpp-curves-and-easing-functions/) (Tom Looman, 2025). Builds a small animation subsystem driven by curve assets or by math easing functions (FMath::InterpEaseInOut, EEasingFunc), and covers FRuntimeFloatCurve for curves edited inline.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/easing
+Interactive demo: https://gamedevsuperpowers.com/lessons/easing/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

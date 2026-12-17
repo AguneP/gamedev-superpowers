@@ -55,7 +55,7 @@ export function mountSymptomSearch(root: HTMLElement) {
 
   const resultRow = ({ symptom, slug, lesson, chapter }: Entry, index: number) => {
     const link = document.createElement('a');
-    link.href = root.dataset.lessonUrl + slug;
+    link.href = `${root.dataset.lessonUrl}${slug}/`;
     for (const text of [lesson, chapter, symptom]) {
       const cell = document.createElement('span');
       cell.textContent = text;

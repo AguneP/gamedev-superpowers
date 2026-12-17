@@ -1,0 +1,144 @@
+---
+import ListFilter from '../../components/ListFilter.astro';
+import Base from '../../layouts/Base.astro';
+import { chapterIds, chapterTitle, findDemoScripts, lessons } from '../../lib/handbook';
+import { lessonPageUrl } from '../../lib/site';
+
+const chapters = chapterIds
+  .map((id) => ({
+    id,
+    title: chapterTitle(id),
+    demos: lessons
+      .filter(({ category_id }) => category_id === id)
+      .map((lesson) => ({ lesson, scripts: findDemoScripts(lesson.slug) }))
+      .filter(({ scripts }) => scripts),
+  }))
+  .filter((chapter) => chapter.demos.length > 0);
+const total = chapters.reduce((sum, chapter) => sum + chapter.demos.length, 0);
+---
+
+<Base
+  title="Interactive game development demos | GameDev Superpowers"
+  description={`${total} live simulations of game development techniques, from coyote time to path tracing. Open one to change its numbers and watch what happens.`}
+>
+  <section class="container gallery" data-list-filter>
+    <header class="head">
+      <h1>{total} demos</h1>
+      <p class="lead">Every lesson runs a live simulation. Open one to take the controls and change its numbers.</p>
+      <ListFilter label="Filter demos" placeholder="Filter by topic, technique or term…" total={total} noun="demos" />
+      <nav class="jumps" aria-label="Jump to chapter">
+        {chapters.map((chapter) => <a href={`#${chapter.id}`}>{chapter.title}</a>)}
+      </nav>
+    </header>
+    {
+      chapters.map((chapter) => (
+        <section class="chapter" id={chapter.id} data-chapter>
+          <h2>{chapter.title}</h2>
+          <ul>
+            {chapter.demos.map(({ lesson, scripts }) => (
+              <li data-item data-search={[lesson.name, lesson.tagline, chapter.title, ...lesson.symptoms, ...(lesson.terms ?? [])].join(' ').toLowerCase()}>
+                <a href={lessonPageUrl(lesson.slug)}>
+                  <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="20" width="640" height="380" aria-hidden="true" />
+                  <b>{lesson.name}</b>
+                  <span>{lesson.tagline}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import { mountLessonDemo } from '../../scripts/lesson-demo';
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .jumps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control-small);
+    padding-inline: var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .jumps a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .chapter {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .chapter h2 {
+    font-size: var(--text-title);
+  }
+
+  .chapter ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--reel-card), 1fr));
+    gap: var(--space-5);
+  }
+
+  .chapter a {
+    display: grid;
+    gap: var(--space-1);
+    text-decoration: none;
+  }
+
+  .chapter canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    margin-bottom: var(--space-2);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-stage);
+    transition: border-color var(--duration-fast);
+  }
+
+  .chapter a:hover canvas {
+    border-color: var(--color-accent);
+  }
+
+  .chapter span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+</style>

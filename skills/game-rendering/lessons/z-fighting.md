@@ -56,6 +56,6 @@ Each eye can flicker differently, so z-fighting reads as shimmer and eye strain,
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §4.7.2 Perspective Projection, §23.7 Depth Culling, Testing, and Buffers). How the projection matrix maps z, and how hardware stores and compresses depth.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §6.3 Projection Matrices). Infinite and reversed projection matrices and their effect on depth precision.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/z-fighting
+Interactive demo: https://gamedevsuperpowers.com/lessons/z-fighting/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

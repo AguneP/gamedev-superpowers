@@ -51,6 +51,6 @@ Enemies that steer into the player's personal space feel threatening in VR. Add 
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 21 Techniques for Formation Movement Using Steering Circles). Steering groups in formation with turning limits.
 - [The Nature of Code, 2nd ed.](https://natureofcode.com/autonomous-agents/) (Daniel Shiffman, 2024, Chapter 5 · Autonomous agents). Compare desired velocity with current velocity to compute steering.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/steering-behaviors
+Interactive demo: https://gamedevsuperpowers.com/lessons/steering-behaviors/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

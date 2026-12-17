@@ -53,6 +53,6 @@ Physics-driven melee (as in Blade & Sorcery) replaces active frames with velocit
 - [Masahiro Sakurai on Creating Games (channel)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2023). Episodes on hit detection shape and generosity in action games.
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, Ch. 4 Bounding Volumes). Choosing capsule vs box vs sphere for hurtboxes and how to test them cheaply.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hitbox-hurtbox
+Interactive demo: https://gamedevsuperpowers.com/lessons/hitbox-hurtbox/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

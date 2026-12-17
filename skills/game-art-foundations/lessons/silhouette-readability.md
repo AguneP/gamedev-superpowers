@@ -52,6 +52,6 @@ Check the pose from both eyes at typical encounter distance.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Chapter 3, Staging). Disney's classic rule of staging actions in clear silhouette so the eye reads intent in a fraction of a second.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Poses & Silhouettes). Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/silhouette-readability
+Interactive demo: https://gamedevsuperpowers.com/lessons/silhouette-readability/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

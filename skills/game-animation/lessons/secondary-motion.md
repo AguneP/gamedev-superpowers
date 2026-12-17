@@ -68,6 +68,6 @@ In VR the camera is the head, so hair near the face reacts to every head turn an
 - [SpringBoneSimulator3D (Godot class reference)](https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html) (Godot Engine contributors, 2026). Godot's built-in spring bones: chains from a root to an end bone, per-joint stiffness, drag and gravity, collision children, external force for wind, and the warning about scaled skeletons.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, The principles of follow-through and overlapping action). Where the idea comes from: parts of a body stop at different times, and loose parts drag, overshoot and settle. Read it to know what the simulation should look like before tuning numbers.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/secondary-motion
+Interactive demo: https://gamedevsuperpowers.com/lessons/secondary-motion/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

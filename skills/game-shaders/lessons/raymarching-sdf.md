@@ -56,6 +56,6 @@ Raymarch from each eye's own camera origin and ray directions, never from a sing
 - [GPU-Based Clay Simulation and Ray-Tracing Tech in Claybook](https://gdcvault.com/play/1025030/Advanced-Graphics-Techniques-Tutorial-GPU) (Sebastian Aaltonen (Second Order), 2018). A shipped game whose whole world is a 3D SDF that is simulated, edited and ray traced at 60 fps on consoles. The vault page is the abstract; the full talk is behind a login.
 - [Coding Adventure: Ray Marching](https://www.youtube.com/watch?v=Cp5WWtMoeKg) (Sebastian Lague, 2019). A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/raymarching-sdf
+Interactive demo: https://gamedevsuperpowers.com/lessons/raymarching-sdf/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -67,6 +67,6 @@ Per-blade geometry is drawn for both eyes, so halve your near density budget and
 - [Grass Quick Start in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine) (Epic Games, 2026). Landscape Grass Types, Grass Varieties and the Landscape Grass Output node that spawns instances from landscape layers.
 - [MultiMeshInstance3D](https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html) (Godot Engine contributors, 2026). The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/grass-rendering
+Interactive demo: https://gamedevsuperpowers.com/lessons/grass-rendering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

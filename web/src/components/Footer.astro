@@ -1,16 +1,17 @@
 ---
-import { handbookUrl, repositoryUrl, url } from '../lib/site';
+import { repositoryUrl, url } from '../lib/site';
 import Contribute from './Contribute.astro';
 import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 
 const links = [
   { label: 'All lessons', href: url('lessons/') },
-  { label: 'Roadmap', href: handbookUrl('learn') },
-  { label: 'Demos', href: handbookUrl('demos') },
+  { label: 'Roadmap', href: url('roadmap/') },
+  { label: 'Demos', href: url('demos/') },
   { label: 'Symptoms', href: url('symptoms/') },
   { label: 'Case studies', href: url('case-studies/') },
-  { label: 'Books', href: handbookUrl('library') },
+  { label: 'Sources', href: url('sources/') },
+  { label: 'Books', href: url('books/') },
   { label: 'All lessons as Markdown', href: url('gamedev-superpowers.md') },
   { label: 'Newsletter', href: url('newsletter/') },
   { label: 'GitHub', href: repositoryUrl },

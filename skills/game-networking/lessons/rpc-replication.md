@@ -48,6 +48,6 @@ Keep local hand feedback immediate while waiting for confirmation. Let the share
 - [Replicated Object Execution Order](https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine) (Epic Games, UE 5, RPCs and replicated properties). Check the actual ordering guarantees before coupling messages.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 5, Object Replication & Chapter 6, RPCs). Step-by-step C++ design of stateful object replication alongside remote procedure calls.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/rpc-replication
+Interactive demo: https://gamedevsuperpowers.com/lessons/rpc-replication/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

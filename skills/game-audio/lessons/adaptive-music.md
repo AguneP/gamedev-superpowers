@@ -58,6 +58,6 @@ Many VR players turn music down, so use diegetic or spatialized sources and soft
 - [An In-Depth Look at the Sound Design Choices and Technical Solutions in Hitman: Absolution](https://gdcvault.com/play/1017967/An-In-Depth-Look-at) (Mikkel Christiansen, Frans Galschiot Quaade (IO Interactive), 2013). A shipped game where the music system reads AI and gameplay state to drive its transitions.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Interactive Music & Transition Matrices). Vertical layering, horizontal beat-synced transitions and stinger design in engine code.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/adaptive-music
+Interactive demo: https://gamedevsuperpowers.com/lessons/adaptive-music/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

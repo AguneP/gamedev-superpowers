@@ -54,6 +54,6 @@ Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking li
 - [Simulating Mechanics to Study Emergence in Games](https://doi.org/10.1609/aiide.v7i3.12477) (Joris Dormans, 2011). Machinations used to simulate and balance a game design before it was built.
 - [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapters 12–14, Probability, Spreadsheets & Monte Carlo Simulation). Shows how to combine spreadsheet models and automated match simulations with human playtesting.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/balancing-with-simulation
+Interactive demo: https://gamedevsuperpowers.com/lessons/balancing-with-simulation/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

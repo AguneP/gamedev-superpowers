@@ -68,6 +68,6 @@ A camera or platform riding a spline is a comfort risk. Keep the speed profile s
 - [Curve3D](https://docs.godotengine.org/en/stable/classes/class_curve3d.html) (Godot Engine contributors, 2026). Bezier points with in and out handles and tilt, baking at bake_interval, sampling by distance (sample_baked, sample_baked_with_rotation), baked up vectors; pair it with PathFollow3D.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 17 Curves and Curved Surfaces). The rendering-side view: Bezier, B-spline and subdivision basics, evaluation cost and how the same math is used for surfaces.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/splines
+Interactive demo: https://gamedevsuperpowers.com/lessons/splines/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

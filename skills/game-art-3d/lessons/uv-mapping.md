@@ -50,6 +50,6 @@ Players inspect props at 20 cm in VR. Give hand-held items much higher texel den
 - [UV Editing (Blender Manual)](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender Foundation, 2024). Practical unwrapping workflow: seams, islands, packing, texel density.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software chapter, §3D Renderer: Perspective-Correct Texture Mapping). Why walls and floors could be textured cheaply: each has a constant depth along one screen axis.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/uv-mapping
+Interactive demo: https://gamedevsuperpowers.com/lessons/uv-mapping/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -66,6 +66,6 @@ A physics hand pulled toward a tracked controller by a stiff spring is the stres
 - [Box2D v3 solver.c: integrate velocities, then positions](https://github.com/erincatto/box2d/blob/main/src/solver.c) (Erin Catto, 2024). A shipping engine's loop: b2IntegrateVelocitiesTask applies gravity and damping first, b2IntegratePositionsTask then moves bodies with the new velocity.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 13 Collision and Rigid Body Dynamics). Places the integrator inside a full engine: the rigid body step, why the step is fixed and what the engine does when it cannot keep up.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/integrators
+Interactive demo: https://gamedevsuperpowers.com/lessons/integrators/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

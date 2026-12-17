@@ -82,7 +82,7 @@ export async function mountDaily(root: HTMLElement) {
   const lessonLink = (round: Round) => {
     if (!round.lesson) return null;
     const link = element('a', 'daily-lesson', `Lesson: ${round.lesson.name}`);
-    link.href = root.dataset.lessonUrl + round.lesson.slug;
+    link.href = `${root.dataset.lessonUrl}${round.lesson.slug}/`;
     return link;
   };
 

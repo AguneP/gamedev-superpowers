@@ -66,6 +66,6 @@ Stereo depth makes repeated tiles obvious on large nearby surfaces. Break repeti
 - [Sparse Virtual Textures](https://silverspaceship.com/src/svt/) (Sean Barrett, 2008). The modern descendant: a huge texture is split into pages, a page table maps the view to the pages actually resident, and a shader does the lookup.
 - [Virtual Texturing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine) (Epic Games, 2025). How Streaming and Runtime Virtual Textures are enabled and used in a shipping engine.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tile-reuse
+Interactive demo: https://gamedevsuperpowers.com/lessons/tile-reuse/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

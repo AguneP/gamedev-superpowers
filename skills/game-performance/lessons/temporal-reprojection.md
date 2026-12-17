@@ -67,6 +67,6 @@ TAA needs a jitter and a history per eye, and head rotation causes constant diso
 - [Motion vectors in URP](https://docs.unity.com/en-us/engine/6000.0/manual/cameras/urp/motion-vectors/motion-vectors) (Unity, 2026). How URP makes camera and per-object motion vectors, the MotionVectors shader pass, the Mesh Renderer Motion Vectors option and the _MotionVectorTexture you can read from your own passes.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 5 Shading Basics (aliasing and antialiasing); Ch. 12 Image-Space Effects (reprojection)). Textbook treatment of temporal antialiasing and reprojection, including why history is rejected and how motion vectors are built.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/temporal-reprojection
+Interactive demo: https://gamedevsuperpowers.com/lessons/temporal-reprojection/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

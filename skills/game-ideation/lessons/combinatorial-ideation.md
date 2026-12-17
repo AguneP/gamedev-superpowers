@@ -49,6 +49,6 @@ Strong VR remixes pair a classic physical verb (bowling, archery, climbing) with
 - [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapters 4–6, Mechanics & Mashups). Exercises for colliding familiar game genres and inverting core assumptions.
 - [A Theory of Fun for Game Design, 2nd ed.](https://www.theoryoffun.com/) (Raph Koster, 2013, Chapters 3–5, What Games Are & Pattern Learning). Explains why players need recognizable patterns before a novel twist feels rewarding rather than confusing.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/combinatorial-ideation
+Interactive demo: https://gamedevsuperpowers.com/lessons/combinatorial-ideation/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

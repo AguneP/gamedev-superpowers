@@ -65,6 +65,6 @@ Lens droplets and screen-space rain are wrong in a headset: there is no lens. Ke
 - [Collide with Depth Buffer Block (VFX Graph)](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-CollideWithDepthBuffer.html) (Unity Technologies, 2026). Particles collide with a camera's depth buffer, which Unity recommends for fast particles such as sparks or rain drops where precision matters less.
 - [GPU Raytracing Collisions in Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-raytracing-collisions-in-niagara-for-unreal-engine) (Epic Games, 2026). Explains why the older depth-buffer collision is cheap but inaccurate (particles vanish when they leave the screen) and the experimental ray-traced option with a fallback to global distance fields.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/weather-effects
+Interactive demo: https://gamedevsuperpowers.com/lessons/weather-effects/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

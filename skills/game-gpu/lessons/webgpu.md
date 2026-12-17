@@ -57,6 +57,6 @@ I could not verify the late-2026 state of WebXR together with WebGPU, so check t
 - [WebGPU out of experimental in Unity 6.6](https://discussions.unity.com/t/webgpu-out-of-experimental-in-unity-6-6/1734694) (Unity Web Graphics team, 2026). Unity's own statement (August 2026): as of 6000.6 WebGPU is fully supported, still opt-in, falls back to WebGL2 if WebGL2 stays in the Graphics APIs list, and needs a secure context. Names the new device filtering.
 - [Unreal Engine 5.9 Release Notes: Web Platform (Experimental)](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes) (Epic Games, 2026). Epic's wording for its first web target: experimental, WebAssembly plus WebGPU, code-based projects only, no Nanite, virtual shadow maps or hardware ray tracing, and a Chromium 133 / iOS 27 floor.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/webgpu
+Interactive demo: https://gamedevsuperpowers.com/lessons/webgpu/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

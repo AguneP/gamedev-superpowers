@@ -51,6 +51,6 @@ Only applies to artificial-locomotion jumping. Jumping in VR is a comfort risk o
 - [Math for Game Programmers: Building a Better Jump](https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building) (Kyle Pittman (Minor Key Games), 2016). Derives jump velocity and gravity from designer terms (height, distance to peak), the clean way to set up the jump that coyote time extends.
 - [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (Mark Brown (Game Maker's Toolkit), 2022). Playable sandbox: toggle coyote time and jump buffer and feel the difference immediately. Good for convincing designers.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/coyote-time
+Interactive demo: https://gamedevsuperpowers.com/lessons/coyote-time/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

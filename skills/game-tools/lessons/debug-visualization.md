@@ -57,6 +57,6 @@ Screen-space overlays do not work in a headset. Draw debug shapes in world space
 - [Overview of debugging tools](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html) (Godot Engine contributors, 2026). Godot's Debug menu toggles for a running project: visible collision shapes, paths, navigation and avoidance.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development). Logging, debug drawing, in-game menus and consoles, debug cameras and cheats, written from experience shipping games.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/debug-visualization
+Interactive demo: https://gamedevsuperpowers.com/lessons/debug-visualization/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

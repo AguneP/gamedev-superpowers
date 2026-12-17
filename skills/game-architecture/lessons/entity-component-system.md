@@ -54,6 +54,6 @@ VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90
 - [ECS](https://bevy.org/learn/quick-start/getting-started/ecs/) (Bevy contributors, 2024). Short, readable introduction to entities, components, systems and queries in an engine that is ECS all the way down.
 - [Data Locality](https://gameprogrammingpatterns.com/data-locality.html) (Robert Nystrom, 2014). Why contiguous arrays beat pointer chasing; the cache argument behind ECS.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/entity-component-system
+Interactive demo: https://gamedevsuperpowers.com/lessons/entity-component-system/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

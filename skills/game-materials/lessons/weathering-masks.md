@@ -66,6 +66,6 @@ Wet and snowy looks depend on highlights and reflections that differ per eye, so
 - [Utility Material Expressions (Distance Field nodes)](https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine) (Epic Games, 2026). DistanceToNearestSurface and DistanceFieldGradient, which give a runtime contact and cavity signal for any mesh (they need Generate Mesh Distance Fields in the project settings).
 - [Spatial shaders](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) (Godot Engine contributors, 2026). NORMAL, INV_VIEW_MATRIX and the world_vertex_coords render mode, which is what you need to get a world-space up mask in a Godot shader.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/weathering-masks
+Interactive demo: https://gamedevsuperpowers.com/lessons/weathering-masks/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

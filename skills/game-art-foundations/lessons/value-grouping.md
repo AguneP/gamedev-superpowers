@@ -52,6 +52,6 @@ Check contrast after headset exposure and tone mapping.
 - [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007, Section 2, Value & luminance hierarchy). Shows how keeping backgrounds in muted mid-values makes characters and objectives pop immediately.
 - [Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception](https://doi.org/10.1126/science.3283936) (Margaret Livingstone, David Hubel, 1988, Magnocellular vs parvocellular pathways). Explains why human vision reads depth, motion and figure-ground primarily from luminance contrast rather than hue.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/value-grouping
+Interactive demo: https://gamedevsuperpowers.com/lessons/value-grouping/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -55,6 +55,6 @@ Not practical on standalone headsets (no RT hardware, strict thermal budgets). O
 - [Hardware Ray Tracing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine) (Epic Games, 2024). Which effects use hardware RT in UE5, project settings and performance notes.
 - [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) (Peter Shirley, Trevor David Black & Steve Hollasch, 2025, Rays, a Simple Camera, and Background). Follow a primary ray from a pixel through a virtual camera into the scene.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ray-tracing
+Interactive demo: https://gamedevsuperpowers.com/lessons/ray-tracing/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

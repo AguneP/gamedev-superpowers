@@ -1,11 +1,11 @@
 ---
-import { handbookUrl, lessonUrl, url } from '../lib/site';
+import { url } from '../lib/site';
 
 const suggestions = ['movement jitters', 'bullets pass through walls', 'frame stutter', 'surfaces flicker', 'hits feel weightless'];
 ---
 
 <section class="container section">
-  <div class="layout" data-symptoms={url('symptoms.json')} data-lesson-url={lessonUrl('')}>
+  <div class="layout" data-symptoms={url('symptoms.json')} data-lesson-url={url('lessons/')}>
     <div class="ask">
       <h2>What is wrong with your game?</h2>
       <p class="lead">Describe what you see and get the lesson that explains it.</p>
@@ -19,7 +19,7 @@ const suggestions = ['movement jitters', 'bullets pass through walls', 'frame st
       <p class="visually-hidden" role="status"></p>
       <ul></ul>
       <p class="empty" data-empty hidden>
-        Nothing matches yet. Try fewer words, or <a href={handbookUrl('symptoms')}>browse every symptom</a>.
+        Nothing matches yet. Try fewer words, or <a href={url('symptoms/')}>browse every symptom</a>.
       </p>
     </div>
   </div>

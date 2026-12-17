@@ -69,6 +69,6 @@ Parallax and POM look flat in stereo up close because both eyes see the same fak
 - [Terrain Rendering in 'Far Cry 5'](https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry) (Jeremy Moore (Ubisoft), 2018). A shipped GPU pipeline for height-field terrain: quadtree LOD, culling, stitching, and procedural cliffs and displacement.
 - [Terrain in Battlefield 3: A modern, complete and scalable system](https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf) (Mattias Widmark (DICE), 2012). Height-map hierarchies, streaming, in-game editing and procedural virtual texturing for big Frostbite terrains.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/height-maps
+Interactive demo: https://gamedevsuperpowers.com/lessons/height-maps/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

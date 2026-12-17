@@ -6,10 +6,11 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
   const ext = (url,title) => `<a target="_blank" rel="noopener" href="${esc(url)}">${esc(title)}</a>`;
   const option = (key,title) => `<option value="${esc(key)}">${esc(title)}</option>`;
   const chapterOptions = Object.entries(chapters).map(([id,[title]])=>option(id,title)).join('');
-  const link = (c,where='') => `<a href="#/c/${c.slug}">${esc(c.name)}</a>${where ? ` (${esc(where)})`:''}`;
+  const link = (c,where='') => `<a href="/lessons/${c.slug}/">${esc(c.name)}</a>${where ? ` (${esc(where)})`:''}`;
   const links = (list,where={}) => `<p class="resource-links">Lessons: ${list.slice(0,3).map(c=>link(c,where[c.slug])).join(', ')}
     ${list.length>3?`<button class="quiet" data-reveal>and ${list.length-3} more</button><span hidden>, ${list.slice(3).map(c=>link(c,where[c.slug])).join(', ')}</span>`:''}</p>`;
   const tabs = {sources:'Papers and talks',library:'Books',cases:'Case studies'};
+  const pages = {sources:'/sources/',library:'/books/',cases:'/case-studies/'};
   const config = {
     sources: ['Sources','The research, talks and guides behind each lesson.','Title, author, year or DOI'],
     symptoms: ['Symptoms','Describe what you see, then compare the likely causes.','Try jitter, hitch or late jump'],
@@ -39,7 +40,7 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
     const extra = symptoms ? `<select class="field" data-note-engine aria-label="Engine">${Object.entries(ENGINE_NAMES).map(([k,v])=>option(k,v)).join('')}</select>` : sources ? `<select class="field" name="type" aria-label="Source type"><option value="">All formats</option>${[...new Set(rows.map(r=>r.kind))].sort().map(k=>option(k,KIND[k]||k)).join('')}</select>`
       : view==='cases' ? `<select class="field" name="engine" aria-label="Case study engine"><option value="">All engines</option>${Object.entries(ENGINE_NAMES).map(([k,v])=>option(k,v)).join('')}</select>` : '';
     main.innerHTML = `<section class="resources"><header class="page-head"><h1>${title}</h1><p class="lead">${desc}</p></header>
-      ${tabs[view] ? `<nav class="segments" aria-label="Source types">${Object.entries(tabs).map(([key,name])=>`<a href="#/${key}" ${key===view?'aria-current="page"':''}>${name}</a>`).join('')}</nav>` : ''}
+      ${tabs[view] ? `<nav class="segments" aria-label="Source types">${Object.entries(tabs).map(([key,name])=>`<a href="${pages[key]}" ${key===view?'aria-current="page"':''}>${name}</a>`).join('')}</nav>` : ''}
       <div class="filters"><input class="field" type="search" aria-label="Filter ${view}" placeholder="${placeholder}">${extra}
       <select class="field" name="chapter" aria-label="Chapter"><option value="">All chapters</option>${chapterOptions}</select></div>
       <div class="resource-tools">

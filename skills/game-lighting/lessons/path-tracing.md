@@ -54,6 +54,6 @@ Real-time path tracing is out of reach for standalone VR and impractical for PC 
 - [Ray Tracing: The Rest of Your Life](https://raytracing.github.io/books/RayTracingTheRestOfYourLife.html) (Peter Shirley, Trevor David Black, Steve Hollasch, 2025). Short, hands-on introduction to Monte Carlo, PDFs and importance sampling in a toy path tracer.
 - [RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further](https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/) (NVIDIA, CD PROJEKT RED, 2024). A shipped real-time path tracer: ReSTIR GI, radiance caching and DLSS Ray Reconstruction in an open-world game.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/path-tracing
+Interactive demo: https://gamedevsuperpowers.com/lessons/path-tracing/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

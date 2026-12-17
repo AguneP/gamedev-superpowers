@@ -68,6 +68,6 @@ Capture on the target headset's own GPU and look at both eyes: with single-pass 
 - [Timing (Direct3D 12 Graphics)](https://learn.microsoft.com/en-us/windows/win32/direct3d12/timing) (Microsoft, 2026). The official recipe for GPU timestamps: timestamp queries resolved into a buffer, GetTimestampFrequency to convert ticks to seconds, GetClockCalibration to line them up with CPU time, and SetStablePowerState for steadier numbers.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 18 Pipeline Optimization). Profiling and debugging tools, and a general method for finding which pipeline stage limits a frame.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gpu-frame-captures
+Interactive demo: https://gamedevsuperpowers.com/lessons/gpu-frame-captures/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

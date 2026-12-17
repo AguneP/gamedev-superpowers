@@ -67,6 +67,6 @@ Tight frame budgets (11.1 ms at 90 Hz) make skinned vertices count. Vertex-shade
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 4 Animation in the "Dawn" Demo). A complete early GPU skinning walkthrough, including how bone matrices reach the vertex shader and how it combines with blend shapes.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/skeletal-skinning
+Interactive demo: https://gamedevsuperpowers.com/lessons/skeletal-skinning/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

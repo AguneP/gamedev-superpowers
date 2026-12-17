@@ -57,6 +57,6 @@ Run compute that serves both eyes (skinning, particles, culling) once per frame,
 - [AsyncGPUReadback](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rendering.AsyncGPUReadback.html) (Unity, 2025). The engine-side answer to the readback stall: copy GPU data back without stopping either side, at the price of a few frames of latency. Same trade in every API.
 - [Using compute shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/compute_shaders.html) (Godot Engine, 2026). A complete small example with GLSL, local_size, a storage buffer, a dispatch and a readback. Also warns about mobile driver bugs and long dispatches that trigger a Windows driver reset.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/compute-shaders
+Interactive demo: https://gamedevsuperpowers.com/lessons/compute-shaders/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -64,6 +64,6 @@ A pattern fixed to the display swims against the world every time the head moves
 - [Dither node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Dither-Node.html) (Unity Technologies, 2024). The built-in screen-space Bayer dither, used both to hide banding and to fake transparency on opaque objects.
 - [Standard Material 3D and ORM Material 3D: Alpha Hash](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot contributors, 2025). Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ordered-dithering
+Interactive demo: https://gamedevsuperpowers.com/lessons/ordered-dithering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

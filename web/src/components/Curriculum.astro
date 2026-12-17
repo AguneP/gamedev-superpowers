@@ -1,6 +1,6 @@
 ---
 import { stages, totals } from '../lib/handbook';
-import { handbookUrl } from '../lib/site';
+import { chapterUrl, url } from '../lib/site';
 import Button from './Button.astro';
 
 const themes = ['city', 'dusk', 'desert', 'castle', 'snow', 'space'];
@@ -23,7 +23,7 @@ const themes = ['city', 'dusk', 'desert', 'castle', 'snow', 'space'];
         <ul>
           {chapters.map(({ id, title, lessonCount }) => (
             <li>
-              <a href={handbookUrl(`chapter/${id}`)}>
+              <a href={chapterUrl(id)}>
                 <span>{title}</span>
                 <span>{lessonCount}<span class="visually-hidden"> lessons</span></span>
               </a>
@@ -33,7 +33,7 @@ const themes = ['city', 'dusk', 'desert', 'castle', 'snow', 'space'];
       </li>
     ))}
   </ol>
-  <Button href={handbookUrl('learn')} variant="secondary">Open the roadmap</Button>
+  <Button href={url('roadmap/')} variant="secondary">Open the roadmap</Button>
 </section>
 
 <script>

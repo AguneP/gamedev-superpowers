@@ -68,7 +68,7 @@ def lesson_page(lesson, cases):
     if cases:
         parts += ["## Shipped games", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
     parts += ["## Sources", "\n".join(citation(ref) for ref in lesson["refs"])]
-    parts.append(f"Interactive demo: {SITE}/handbook/#/c/{lesson['slug']}")
+    parts.append(f"Interactive demo: {SITE}/lessons/{lesson['slug']}/")
     parts.append("**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.")
     return "\n\n".join(parts) + "\n"
 

@@ -52,6 +52,6 @@ Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) pr
 - [Diablo 3 Damage Reduction Explained](https://maxroll.gg/d3/resources/damage-reduction-explained) (Northwar, 2020). A worked shipped example: multiplicative stacking of reduction sources and toughness as effective HP.
 - [GASDocumentation: Gameplay Effect Execution Calculation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). How damage is computed in Unreal's GAS with an execution calculation that reads attacker and target attributes.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/damage-formulas
+Interactive demo: https://gamedevsuperpowers.com/lessons/damage-formulas/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

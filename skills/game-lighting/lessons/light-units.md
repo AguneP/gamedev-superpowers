@@ -61,6 +61,6 @@ Use the same exposure for both eyes and avoid auto exposure that pumps when the 
 - [Auto Exposure in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-exposure-in-unreal-engine) (Epic Games, 2026). Metering modes, the manual exposure formulas (EV100 from aperture, shutter and ISO), Min and Max EV100, histogram percentages and the project setting that extends the luminance range.
 - [Physical light and camera units](https://docs.godotengine.org/en/stable/tutorials/3d/physical_light_and_camera_units.html) (Godot Engine contributors, 2026). The clearest worked setup of the four steps (project setting, camera, environment, lights) with default values, typical lux and lumen numbers and the trade-offs of using physical units.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/light-units
+Interactive demo: https://gamedevsuperpowers.com/lessons/light-units/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

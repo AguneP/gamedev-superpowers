@@ -63,6 +63,6 @@ Height blending is a per-pixel effect and holds up in stereo; the cost is the ex
 - [Shader Design (Terrain3D)](https://terrain3d.readthedocs.io/en/latest/docs/shader_design.html) (Cory Petkovsek, Roope Palmroos and contributors, 2026). A Godot terrain shader explained line by line: splat maps versus an index map of two texture IDs and a blend value per vertex, with measured lookups and VRAM, and where height blending is applied.
 - [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine) (Epic Games, 2026). How Unreal caches the shaded landscape in a virtual texture so road splines and decal-like materials can write into it, the usual answer to blending props into terrain.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/height-blending
+Interactive demo: https://gamedevsuperpowers.com/lessons/height-blending/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

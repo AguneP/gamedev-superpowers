@@ -66,6 +66,6 @@ Screen-space outlines must be computed per eye with that eye's depth, and thin o
 - [Post Process Materials in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-materials-in-unreal-engine) (Epic Games, 2025). SceneTexture inputs, Blendable Location, and CustomDepth and CustomDepth Stencil, the building blocks for stencil and edge-detection outlines.
 - [BaseMaterial3D](https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html) (Godot Engine contributors, 2025). Grow and Grow Amount for the inverted-hull outline, and the 4.5 stencil properties (stencil_mode Outline, stencil_outline_thickness, stencil_color) with their limits.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/outline-rendering
+Interactive demo: https://gamedevsuperpowers.com/lessons/outline-rendering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

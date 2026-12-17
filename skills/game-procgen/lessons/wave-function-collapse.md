@@ -65,6 +65,6 @@ A long solve is a hitch, and in VR a hitch is a comfort problem. Solve on a work
 - [WaveFunctionCollapse is constraint solving in the wild](https://doi.org/10.1145/3102071.3110566) (Isaac Karth, Adam M. Smith, 2017). Places WFC in the constraint solving literature, so you can reuse known tricks such as better ordering and backtracking.
 - [How Townscaper Works: A Story Four Games in the Making](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making) (Tommy Thompson, 2021). Follows Stålberg from Bad North to Townscaper and shows how the same idea moved from a square grid to irregular grids.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/wave-function-collapse
+Interactive demo: https://gamedevsuperpowers.com/lessons/wave-function-collapse/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

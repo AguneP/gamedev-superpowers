@@ -54,6 +54,6 @@ Quest: fixed foveation everywhere, eye-tracked on Quest Pro. PSVR2: eye-tracked 
 - [Fixed Foveated Rendering (FFR)](https://developers.meta.com/horizon/documentation/unity/os-fixed-foveated-rendering/) (Meta, 2024). Levels, costs and where the low-rate rings sit on Quest.
 - [Variable Rate Shading: a scalpel in a world of sledgehammers](https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/) (Jacques van Rhyn (Microsoft), 2019). The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/foveated-rendering
+Interactive demo: https://gamedevsuperpowers.com/lessons/foveated-rendering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

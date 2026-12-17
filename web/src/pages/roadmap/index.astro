@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { findDemoScripts, lessons, totals } from '../../lib/handbook';
+import { url } from '../../lib/site';
+import '../../styles/demo.css';
+import '../../styles/handbook-views.css';
+
+const demoScripts = Object.fromEntries(lessons.flatMap((lesson) => {
+  const scripts = findDemoScripts(lesson.slug);
+  return scripts ? [[lesson.slug, scripts]] : [];
+}));
+---
+
+<Base
+  title="Game development roadmap | GameDev Superpowers"
+  description={`Learn game development one technique at a time: read a lesson, play with its demo, then answer one question. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
+>
+  <div class="container hb roadmap-page" data-roadmap>
+    <noscript>
+      <p>The roadmap needs JavaScript to track your progress. You can still read every lesson in the <a href={url('lessons/')}>lesson list</a>.</p>
+    </noscript>
+  </div>
+  <script type="application/json" id="demo-scripts" set:html={JSON.stringify(demoScripts)} />
+</Base>
+
+<script>
+  import { mountRoadmap } from '../../scripts/roadmap';
+
+  document.querySelectorAll<HTMLElement>('[data-roadmap]').forEach((root) => mountRoadmap(root).catch(console.error));
+</script>
+
+<style>
+  .roadmap-page {
+    padding-top: var(--space-7);
+  }
+</style>

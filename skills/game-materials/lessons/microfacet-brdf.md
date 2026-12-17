@@ -67,6 +67,6 @@ Sparkle that differs between the two eyes is very noticeable and tiring, so keep
 - [Stable Geometric Specular Antialiasing with Projected-Space NDF Filtering](https://jcgt.org/published/0010/02/02/) (Yusuke Tokuyoshi, Anton S. Kaplanyan, 2021). A complete HLSL listing for roughness filtering from half-vector derivatives, with the constants (variance 1/(2 pi), clamp 0.18) and the grazing-angle failure of earlier versions.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 9 Physically Based Shading). Fresnel, microfacet theory, multiple scattering and the BRDF models in one consistent notation, with the engineering trade-offs.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/microfacet-brdf
+Interactive demo: https://gamedevsuperpowers.com/lessons/microfacet-brdf/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

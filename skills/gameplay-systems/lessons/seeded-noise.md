@@ -60,6 +60,6 @@ No VR-specific concern, but deterministic generation also makes multiplayer and 
 - [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) (Hubert Nguyen (ed.), 2007, Ch. 1 Generating Complex Procedural Terrains Using the GPU). Building terrain from layered noise octaves in a density function, with the tricks that keep it from looking like noise.
 - [Procedural Generation in Game Design](https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195) (Tanya X. Short, Tarn Adams (eds.), 2017, Part I, Procedural Generation Foundations & Seeded Worlds). Practitioner advice on pairing deterministic seeded noise with designer-authored constraints.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/seeded-noise
+Interactive demo: https://gamedevsuperpowers.com/lessons/seeded-noise/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

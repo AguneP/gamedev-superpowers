@@ -1,6 +1,6 @@
 ---
 import { totals } from '../lib/handbook';
-import { handbookUrl } from '../lib/site';
+import { url } from '../lib/site';
 import Button from './Button.astro';
 import Playground from './Playground.astro';
 ---
@@ -14,7 +14,7 @@ import Playground from './Playground.astro';
     </p>
     <div class="actions">
       <Button href="#install">Install the plugin</Button>
-      <Button href={handbookUrl('learn')} variant="secondary">Start learning</Button>
+      <Button href={url('roadmap/')} variant="secondary">Start learning</Button>
     </div>
   </div>
   <div class="container floor" data-floor>

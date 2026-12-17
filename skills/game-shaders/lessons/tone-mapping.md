@@ -69,6 +69,6 @@ Give both eyes the same exposure value; different adaptation per eye is uncomfor
 - [Tonemapping in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/tonemapping) (Unity Technologies, 2025). The three modes in Unity 6 URP: None, Neutral and ACES, plus the HDR output options.
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tone-mapping
+Interactive demo: https://gamedevsuperpowers.com/lessons/tone-mapping/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -75,6 +75,6 @@ Same as flat games. Useful for hand-proximity queries (what can I grab?) that ru
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software chapter, §3D Renderer: Binary Space Partitioning: Theory / Practice). How a precomputed BSP tree gives front-to-back wall order with no depth buffer.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 59 The Idea of BSP Trees; Ch. 60 Compiling BSP Trees). BSP trees explained from scratch, then built.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/spatial-partitioning
+Interactive demo: https://gamedevsuperpowers.com/lessons/spatial-partitioning/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

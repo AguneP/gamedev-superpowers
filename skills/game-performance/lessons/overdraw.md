@@ -57,6 +57,6 @@ VR is almost always fill-rate bound: two high-resolution views, and a mobile GPU
 - [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, 2010). Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 66 Quake's Hidden-Surface Removal; Ch. 67 Sorted Spans in Action). Sorted spans let Quake draw each world pixel once, a software answer to overdraw.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/overdraw
+Interactive demo: https://gamedevsuperpowers.com/lessons/overdraw/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

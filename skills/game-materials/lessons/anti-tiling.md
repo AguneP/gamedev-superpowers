@@ -69,6 +69,6 @@ Break-up shaders add 2 to 3 times the texture fetches in both eyes, and the grou
 - [Terrain3DMaterial](https://terrain3d.readthedocs.io/en/latest/api/class_terrain3dmaterial.html) (Terrain3D contributors, 2026). Godot's ready-made options: macro variation noise, dual scaling by camera distance, and the per-texture detiling settings on the texture asset.
 - [Free tool: Hextile for Houdini and Unreal Engine](https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/) (Jim Thacker, CG Channel, 2023). Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/anti-tiling
+Interactive demo: https://gamedevsuperpowers.com/lessons/anti-tiling/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

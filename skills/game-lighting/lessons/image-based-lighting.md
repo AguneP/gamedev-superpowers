@@ -76,6 +76,6 @@ Prefiltered cubemaps do not depend on the viewer, so they cost the same in both 
 - [Sky Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-lights-in-unreal-engine) (Epic Games, 2026). Source Type, Real Time Capture, Cubemap Resolution, lower-hemisphere handling and the occlusion settings, including the note that Lumen computes sky occlusion itself.
 - [Lighting window reference](https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window) (Unity Technologies, 2025). The Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient, Color), Environment Reflections Source and their intensity multipliers.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/image-based-lighting
+Interactive demo: https://gamedevsuperpowers.com/lessons/image-based-lighting/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

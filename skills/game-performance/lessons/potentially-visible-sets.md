@@ -53,6 +53,6 @@ A baked PVS is one of the cheapest culling tools on standalone headsets like Que
 - [Occlusion culling](https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html) (Unity Technologies, 2024). Unity's baked occlusion culling: the scene is divided into cells, visibility between cells is baked, and cameras query it at runtime; also points to GPU occlusion culling in URP and HDRP.
 - [Precomputed Visibility Volumes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine) (Epic Games, 2025). Unreal's precomputed visibility: volumes that cull actors by camera position using data built with the lighting bake.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/potentially-visible-sets
+Interactive demo: https://gamedevsuperpowers.com/lessons/potentially-visible-sets/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

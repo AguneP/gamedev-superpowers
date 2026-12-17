@@ -11,7 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = (ROOT / "web/public/handbook/index.html").as_uri()
+PAGE = (ROOT / "tools/demo-test.html").as_uri()
 OUT = ROOT / "media/showcase/assets/clips"
 FPS, STEPS, SCALE = 30, 60, 2
 CLIPS = {

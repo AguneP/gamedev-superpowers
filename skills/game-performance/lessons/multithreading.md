@@ -60,6 +60,6 @@ Keep pose sampling late. Measure the worst wait before submitting the eyes, sinc
 - [WorkerThreadPool](https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html) (Godot Engine). How to split a group task by index and collect it when it finishes.
 - [Thread-safe APIs](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html) (Godot Engine). Which operations on the active scene tree and shared resources to keep off worker threads.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/multithreading
+Interactive demo: https://gamedevsuperpowers.com/lessons/multithreading/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

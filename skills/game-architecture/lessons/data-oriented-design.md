@@ -59,6 +59,6 @@ VR has to render two views at 72–120 Hz (11 ms or less per frame), so moving s
 - [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising) (Unity Technologies / Stunlock Studios, 2024). A shipped PC and PS5 game built on DOTS, with subscene baking and tools so non-programmers could work in the ECS codebase.
 - [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) (Tom Looman, 2026). Small, readable data-oriented examples inside an actor-based game: thousands of coin pickups stored as plain arrays and drawn with one InstancedStaticMeshComponent (`URoguePickupSubsystem`), and data-oriented projectiles updated in a subsystem tick instead of as actors.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/data-oriented-design
+Interactive demo: https://gamedevsuperpowers.com/lessons/data-oriented-design/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -53,6 +53,6 @@ Rewards in VR are physical: picking up and inspecting a drop takes seconds and a
 - [Video game loot boxes are psychologically akin to gambling](https://doi.org/10.1038/s41562-018-0360-1) (Aaron Drummond, James D. Sauer, 2018). Checks loot boxes in 22 games against the psychological criteria for gambling.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 12 The Player's Mind Is Driven by the Player's Motivation; Ch. 14 Game Mechanics Must Be in Balance). Intrinsic vs. extrinsic motivation and how rewards should be paced.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/reward-schedules
+Interactive demo: https://gamedevsuperpowers.com/lessons/reward-schedules/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

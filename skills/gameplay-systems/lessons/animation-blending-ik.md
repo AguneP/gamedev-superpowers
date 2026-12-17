@@ -57,6 +57,6 @@ Full-body avatars are driven by IK from the head and hands (and estimated legs);
 - [Half-Life SDK: StudioModelRenderer.cpp](https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp) (Valve, 1999). Skeletal models: bones set up per frame, with StudioSlerpBones blending two animations by spherical interpolation of bone rotations.
 - [Faceposer](https://developer.valvesoftware.com/wiki/Faceposer) (Valve, 2026). Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/animation-blending-ik
+Interactive demo: https://gamedevsuperpowers.com/lessons/animation-blending-ik/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

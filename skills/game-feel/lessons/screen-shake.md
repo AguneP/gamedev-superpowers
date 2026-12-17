@@ -48,6 +48,6 @@ Do NOT move the player's camera in VR: it is one of the most reliable ways to ca
 - [The Art of Screenshake](https://www.youtube.com/watch?v=AJdEqssNZ-U) (Jan Willem Nijman (Vlambeer), 2013). Shows shake as one of about 30 small feedback tweaks that change how a shooter feels, and how much is too much.
 - [Bevy example: 2D screen shake](https://bevy.org/examples/camera/2d-screen-shake/) (Bevy contributors, 2025). Compact open-source implementation of the trauma model, explicitly derived from the Eiserloh talk.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/screen-shake
+Interactive demo: https://gamedevsuperpowers.com/lessons/screen-shake/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -57,6 +57,6 @@ Standalone headsets need ASTC textures, smaller meshes and baked lighting, while
 - [Understanding BCn Texture Compression Formats](https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/) (Nathan Reed, 2012). What BC1 to BC7 store and which one to pick for color, normals and masks, the most common texture step in a pipeline.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Section 1.7 Tools and the Asset Pipeline; Ch. 7 Resources and the File System). The asset conditioning pipeline in a shipped engine, and how the runtime resource manager consumes what it produces.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/asset-pipeline
+Interactive demo: https://gamedevsuperpowers.com/lessons/asset-pipeline/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

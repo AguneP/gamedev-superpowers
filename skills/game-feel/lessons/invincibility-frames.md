@@ -47,6 +47,6 @@ Fast full-screen or full-body blinking near the face is uncomfortable and a phot
 - [Masahiro Sakurai on Creating Games (channel)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2023). Several episodes on invincibility, dodge frames and fairness in action games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter). Blinking and knockback as feedback that communicates the state change.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/invincibility-frames
+Interactive demo: https://gamedevsuperpowers.com/lessons/invincibility-frames/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

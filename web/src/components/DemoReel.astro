@@ -1,6 +1,6 @@
 ---
 import { getDemoScripts, getLesson, totals } from '../lib/handbook';
-import { handbookUrl, lessonUrl } from '../lib/site';
+import { lessonUrl, url } from '../lib/site';
 
 const reel = [
   'hit-stop',
@@ -21,7 +21,7 @@ const reel = [
 <section class="section" aria-labelledby="reel-title">
   <div class="container head">
     <h2 id="reel-title">Every lesson is running</h2>
-    <p class="lead">These are live simulations, and each one has controls. <a href={handbookUrl('demos')}>See all {totals.lessons} demos</a></p>
+    <p class="lead">These are live simulations, and each one has controls. <a href={url('demos/')}>See all {totals.lessons} demos</a></p>
   </div>
   <ul class="reel" style={`--count: ${reel.length}`}>
     {reel.map(({ slug, name, scripts }, index) => (

@@ -65,6 +65,6 @@ Putting a headset on for each test is the slowest loop there is. Keep a desktop 
 - [Overview of debugging tools (Debug menu, Synchronize Script Changes)](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html) (Godot Engine contributors, 2026). Godot's Debug menu options for a running project, including reloading edited scripts in the running game.
 - [The Implementation of Rewind in Braid](https://gdcvault.com/play/1012210/Fallout-New-Vegas-Building-a) (Jonathan Blow, 2010). A related problem: restoring the exact game state at any earlier time. It shows what it takes for state to be small, separate and reproducible, which is also what makes reload and replay safe.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hot-reload
+Interactive demo: https://gamedevsuperpowers.com/lessons/hot-reload/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

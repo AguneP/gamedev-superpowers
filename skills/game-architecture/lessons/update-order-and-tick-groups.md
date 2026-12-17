@@ -54,6 +54,6 @@ In VR the headset and controller poses are updated late in the frame (late latch
 - [10000 Update() calls](https://unity.com/blog/engine-platform/10000-update-calls) (Valentin Simonov, 2015). Measured overhead of engine-called Update methods versus one manager looping over objects.
 - [System groups](https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html) (Unity Technologies, 2024). Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/update-order-and-tick-groups
+Interactive demo: https://gamedevsuperpowers.com/lessons/update-order-and-tick-groups/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

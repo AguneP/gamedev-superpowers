@@ -67,6 +67,6 @@ One occlusion result can serve both eyes if the test uses a combined frustum; on
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 64 Quake's Visible-Surface Determination). The path from beam trees to the precomputed potentially visible set (PVS) that Quake shipped.
 - [Practical, Dynamic Visibility for Games](https://blog.selfshadow.com/publications/practical-visibility/) (Stephen Hill, Daniel Collin, 2011). Two shipped dynamic occlusion systems (Splinter Cell: Conviction's GPU Hi-Z test and Battlefield: Bad Company's software rasterizer) with their trade-offs.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/occlusion-culling
+Interactive demo: https://gamedevsuperpowers.com/lessons/occlusion-culling/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

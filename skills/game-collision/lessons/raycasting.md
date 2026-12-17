@@ -60,6 +60,6 @@ Controller laser pointers, hand-tracking pinch rays and eye-tracked gaze (PSVR2,
 - [Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX](https://link.springer.com/book/10.1007/978-1-4842-7185-8) (Adam Marrs, Peter Shirley, Ingo Wald (eds.), 2021, Ch. 2 Ray Axis-Aligned Bounding Box Intersection; Ch. 34 Improving Numerical Precision in Intersection Programs). The slab test written carefully, plus how to keep intersection results stable in floating point.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §3.3 Lines and Rays; §3.4 Planes). The geometry behind ray-plane and distance tests.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/raycasting
+Interactive demo: https://gamedevsuperpowers.com/lessons/raycasting/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

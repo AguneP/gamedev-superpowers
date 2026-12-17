@@ -61,6 +61,6 @@ Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing on
 - [The Road to 60 fps in The Witcher 4 Unreal Engine 5 Tech Demo](https://www.youtube.com/watch?v=ji0Hfiswcjo) (Epic Games / CD Projekt Red, 2025). Not by Looman (he links it from his 5.7 notes). Epic and CD Projekt Red on getting rendering, animation and streaming to a steady 60 fps on PS5: a concrete console frame-budget case.
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 28 Graphics Pipeline Performance). A step-by-step method to find which pipeline stage is the bottleneck before optimizing.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/frame-budget
+Interactive demo: https://gamedevsuperpowers.com/lessons/frame-budget/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

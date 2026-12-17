@@ -65,6 +65,6 @@ Stereo rendering doubles instanced draw work, so keep per-tile instance counts l
 - [Add trees to the terrain](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Trees.html) (Unity Technologies, 2026). Paint Trees and Mass Place Trees, Tree Density and spacing, and how trees are billboarded beyond a distance; the built-in baseline before you write your own scatter.
 - [Optimization using MultiMeshes](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) (Godot Engine contributors, 2026). How to draw thousands of scattered instances with one node in Godot, including the transform and custom data buffers your scatter writes.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/procedural-scattering
+Interactive demo: https://gamedevsuperpowers.com/lessons/procedural-scattering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -66,6 +66,6 @@ Full-body avatars are a full-body IK problem: head and hands are tracked effecto
 - [Animation Rigging](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html) (Unity, 2026). Constraints that add procedural motion on top of clips: Two Bone IK, Chain IK, Multi-Aim, Damped Transform and more, built on C# Animation Jobs.
 - [Inverse Kinematics Returns to Godot 4.6](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/) (Silc Renew, 2025). The new IKModifier3D family (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D) explained by its author, including what 'deterministic' means for IK.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/procedural-animation
+Interactive demo: https://gamedevsuperpowers.com/lessons/procedural-animation/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -1,9 +1,9 @@
 ---
-import Button from '../../components/Button.astro';
 import Base from '../../layouts/Base.astro';
-import { caseSlug, casesFor, chapterTitle, findDemoScripts, firstSentences, lessons } from '../../lib/handbook';
+import { agentBrief, caseSlug, casesFor, chapterTitle, findDemoScripts, firstSentences, lessonSection, lessons } from '../../lib/handbook';
 import { lessonBody } from '../../lib/markdown';
-import { casePageUrl, lessonPageUrl, lessonUrl, url } from '../../lib/site';
+import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
+import '../../styles/demo.css';
 
 export function getStaticPaths() {
   return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
@@ -18,6 +18,15 @@ const previous = siblings[position - 1];
 const next = siblings[position + 1];
 const studies = casesFor(lesson.slug);
 const demo = findDemoScripts(lesson.slug);
+const brief = agentBrief(lesson);
+const timeline = lessonSection(lesson, 'Timeline')
+  .split('\n')
+  .filter(Boolean)
+  .map((line) => {
+    const [year, ...rest] = line.split('|');
+    return { year, text: rest.join('|') };
+  });
+const { brain } = lesson;
 const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + '.';
 const description = firstSentences(lesson.text, 2);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -50,21 +59,37 @@ const schema = {
       <p class="lead">{tagline}</p>
       {lesson.terms?.length ? <p class="also">Also called {lesson.terms.join(', ')}</p> : null}
     </header>
-    {
-      demo ? (
-        <figure class="demo">
-          <canvas data-demo={lesson.slug} data-scripts={demo} data-rate="30" width="640" height="380" aria-hidden="true" />
-          <figcaption>
-            <span>A preview of the interactive demo.</span>
-            <Button href={lessonUrl(lesson.slug)} size="small">Play with the demo</Button>
-          </figcaption>
-        </figure>
-      ) : (
-        <Button href={lessonUrl(lesson.slug)} size="small">Open in the interactive handbook</Button>
-      )
-    }
+    {demo && <div class="demo" data-slug={lesson.slug} data-scripts={demo} />}
+    <div class="brief">
+      <button type="button" class="copy" data-brief={brief} data-slug={lesson.slug}>Copy for your agent</button>
+      <span role="status">The task, engine notes, pitfalls, a check and the main source, plus any demo settings you changed.</span>
+    </div>
     <div class="prose" set:html={intro} />
     <div class="prose" set:html={rest} />
+    {
+      brain && (
+        <section class="extra">
+          <h2>The science behind it</h2>
+          <p>{brain.fact}{brain.caveat ? ` ${brain.caveat}` : ''}</p>
+          <p class="note"><a href={brain.source.url}>{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}</p>
+        </section>
+      )
+    }
+    {
+      timeline.length > 0 && (
+        <section class="extra">
+          <h2>Timeline</h2>
+          <ol class="timeline">
+            {timeline.map(({ year, text }) => (
+              <li>
+                <b>{year}</b>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
     {
       studies.length > 0 && (
         <section class="studies">
@@ -89,9 +114,31 @@ const schema = {
 </Base>
 
 <script>
-  import { mountLessonDemo } from '../../scripts/lesson-demo';
+  import { mountDemo } from '../../scripts/demo-player';
 
-  document.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
+  document.querySelectorAll<HTMLElement>('.demo[data-slug]').forEach((host) => mountDemo(host).catch(console.error));
+
+  const FEEDBACK_DURATION = 1600;
+  document.querySelectorAll<HTMLButtonElement>('[data-brief]').forEach((button) => {
+    const status = button.nextElementSibling as HTMLElement;
+    const hint = status.textContent;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const tuned = window.Demo?.tunedText?.(button.dataset.slug!);
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText([button.dataset.brief, tuned].filter(Boolean).join('\n'));
+        button.textContent = 'Copied';
+        status.textContent = tuned ? 'Copied, with your demo settings. Paste it into your agent.' : 'Copied. Paste it into your agent.';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      timer = window.setTimeout(() => {
+        button.textContent = 'Copy for your agent';
+        status.textContent = hint;
+      }, FEEDBACK_DURATION * 2);
+    });
+  });
 </script>
 
 <style>
@@ -121,27 +168,64 @@ const schema = {
     letter-spacing: var(--tracking-heading);
   }
 
-  .demo {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .demo canvas {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    image-rendering: pixelated;
-  }
-
-  figcaption {
+  .brief {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
     align-items: center;
-    justify-content: space-between;
     color: var(--color-text-muted);
     font-size: var(--text-small);
+  }
+
+  .copy {
+    padding: var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+    transition: border-color var(--duration-fast);
+  }
+
+  .copy:hover {
+    border-color: var(--color-control-line);
+  }
+
+  .brief span {
+    flex: 1;
+    min-width: var(--brief-hint-min);
+  }
+
+  .extra {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .extra h2 {
+    margin-top: var(--space-4);
+    font-size: var(--text-title);
+  }
+
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .timeline {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: var(--timeline-year) 1fr;
+    gap: var(--space-3);
+  }
+
+  .timeline b {
+    font-family: var(--font-mono);
+    font-weight: var(--weight-regular);
+    color: var(--color-text-muted);
   }
 
   .prose {

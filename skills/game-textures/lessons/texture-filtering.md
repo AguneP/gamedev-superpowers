@@ -54,6 +54,6 @@ Floors and walls are seen at grazing angles all the time in VR; use anisotropic 
 - [Physically Based Rendering, 4th ed.](https://pbr-book.org/) (Pharr, Jakob, Humphreys, 2023, Texture sampling and antialiasing (Ch. 10 Textures and Materials)). Rigorous treatment of filter footprints and ray differentials.
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/texture-filtering
+Interactive demo: https://gamedevsuperpowers.com/lessons/texture-filtering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -53,6 +53,6 @@ Meta's VRC requirements and PlayStation's TRCs both expect comfort options. Comf
 - [Point & Teleport Locomotion Technique for Virtual Reality](https://doi.org/10.1145/2967934.2968105) (Evren Bozgeyikli, Andrew Raij, Srinivas Katkoori, Rajiv Dubey, 2016). Teleport compared with other locomotion methods for sickness and usability.
 - [Tunneling Vignette Controller (XR Interaction Toolkit)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html) (Unity, 2024). A ready-made movement vignette driven by locomotion providers, with the parameters worth tuning.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/vr-comfort
+Interactive demo: https://gamedevsuperpowers.com/lessons/vr-comfort/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

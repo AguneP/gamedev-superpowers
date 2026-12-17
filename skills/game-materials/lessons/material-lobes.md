@@ -66,6 +66,6 @@ View-dependent lobes (sheen, iridescence, coat Fresnel) differ per eye, which ad
 - [Overview of Substrate Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine) (Epic Games, 2025). Unreal's layering model: Slab BSDF with fuzz, anisotropy and second roughness, Vertical Layer for coats, Horizontal Blend for mixes, the Thin-Film helper, and the warning that Substrate Add is not energy plausible.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 9 Physically Based Shading). The sections on cloth, wave-optics (thin film) models and layered materials, with the reasoning behind albedo scaling.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/material-lobes
+Interactive demo: https://gamedevsuperpowers.com/lessons/material-lobes/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

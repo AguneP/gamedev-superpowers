@@ -67,6 +67,6 @@ Three fetches per map hurt on standalone headsets, so use biplanar or a top-plus
 - [UE5 Triplanar Deep Dive: From WorldAlignedTexture to High-Quality Normals (Part 1)](https://80.lv/articles/ue5-triplanar-deep-dive-from-worldalignedtexture-to-high-quality-normals-part-1) (Alina Ledeneva (80 Level), 2025). Why a naive triplanar normal in Unreal lights a sphere like a cube, how to remap each projection's normal into world space, and why to normalize after blending and handle object scale for local space.
 - [Standard Material 3D and ORM Material 3D (Triplanar Mapping)](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot Engine contributors, 2025). Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/triplanar-mapping
+Interactive demo: https://gamedevsuperpowers.com/lessons/triplanar-mapping/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

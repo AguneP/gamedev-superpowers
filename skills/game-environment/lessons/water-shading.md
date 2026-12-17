@@ -67,6 +67,6 @@ Planar reflections and a full-resolution scene color copy are costly per eye, so
 - [Scene Color node (Shader Graph)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Color-Node.html) (Unity Technologies, 2025). In URP the node reads the opaque texture, a copy of the color buffer before transparents; the surface must be Transparent or in a queue after the opaques.
 - [Screen-reading shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html) (Godot Engine contributors, 2025). hint_screen_texture and hint_depth_texture, how to rebuild the position below a pixel with INV_PROJECTION_MATRIX, and why the depth texture is not linear.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/water-shading
+Interactive demo: https://gamedevsuperpowers.com/lessons/water-shading/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

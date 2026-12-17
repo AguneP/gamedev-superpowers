@@ -41,6 +41,6 @@ Thrown objects in VR use the same integration. Keep the physics step fixed so ar
 - [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) (Brookhaven National Laboratory, How Did He Do It?). Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
 - [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) (Computer History Museum, Whole page). Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/first-video-games
+Interactive demo: https://gamedevsuperpowers.com/lessons/first-video-games/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -62,6 +62,6 @@ Never load synchronously during gameplay in VR: the freeze becomes a frozen or r
 - [Background loading](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) (Godot Engine, 2026). ResourceLoader.load_threaded_request and polling for completion.
 - [Asset Dependency Chains: The Hidden Danger](https://www.youtube.com/watch?v=4-oRyDLfo7M) (Mark Craig, 2022). How hard references chain together until loading one asset loads half the game, and how to find and break those chains.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/async-asset-loading
+Interactive demo: https://gamedevsuperpowers.com/lessons/async-asset-loading/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

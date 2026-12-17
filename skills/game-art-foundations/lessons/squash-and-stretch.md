@@ -49,6 +49,6 @@ Avoid deforming objects the player holds: it breaks the match between hand and o
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Squash and stretch applied procedurally to game objects with tweens.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001). Practical timing and spacing for bounces and impacts.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/squash-and-stretch
+Interactive demo: https://gamedevsuperpowers.com/lessons/squash-and-stretch/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

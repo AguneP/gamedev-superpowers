@@ -66,6 +66,6 @@ Both eyes must see the same wind, so use one shared clock and global parameters,
 - [Built-in shader support for motion vectors in URP](https://docs.unity3d.com/Manual/urp/features/motion-vectors-shader-support.html) (Unity Technologies, 2026). Shader Graph vertex animation gets motion vectors only through the Additional Motion Vectors setting (Time-Based or Custom), and Time-Based breaks if the animation depends on parameters that change between frames.
 - [Shading language: global uniforms](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) (Godot Engine contributors, 2026). Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/foliage-wind
+Interactive demo: https://gamedevsuperpowers.com/lessons/foliage-wind/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -65,6 +65,6 @@ A tree you walk up to is seen close and in stereo, so tubes need real thickness 
 - [SpeedTree](https://www.speedtree.com/) (Interactive Data Visualization, 2024). The tool most shipped game trees come from. A useful reference for what production trees need (wind, LODs, billboards) that a rewriting system alone does not give you.
 - [Procedural Content Generation in Games, Ch. 5 Grammars and L-systems with applications to vegetation and levels](https://pcgbook.com/) (Julian Togelius, Noor Shaker, Joris Dormans, 2016). A textbook chapter that puts L-systems next to other grammars, including how they were used for levels.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/l-systems
+Interactive demo: https://gamedevsuperpowers.com/lessons/l-systems/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

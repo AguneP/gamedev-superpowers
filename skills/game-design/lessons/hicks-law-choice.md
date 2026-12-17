@@ -53,6 +53,6 @@ Reading text in a headset is slower and menus float in space, so keep choices fe
 - [The magical number seven, plus or minus two: Some limits on our capacity for processing information](https://doi.org/10.1037/h0043158) (George A. Miller, 1956). The classic paper on chunking and channel capacity; read Cowan 2001 for the revised number.
 - [Hick's Law](https://lawsofux.com/hicks-law/) (Jon Yablonski, 2020). One-page summary with UI examples of reducing and chunking choices.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hicks-law-choice
+Interactive demo: https://gamedevsuperpowers.com/lessons/hicks-law-choice/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

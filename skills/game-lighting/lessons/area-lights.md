@@ -71,6 +71,6 @@ Rectangle lights cost a lot per pixel and you render twice, so on standalone hea
 - [Using IES Light Profiles in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-ies-light-profiles-in-unreal-engine) (Epic Games, 2026). How to assign an IES texture, Use IES Intensity versus the light's own Intensity, and which light types accept a profile.
 - [3D lights and shadows](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) (Godot Engine contributors, 2026). The AreaLight3D node added in Godot 4.7: size, energy normalization, textured area lights, renderer limits and a candid list of its approximations.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/area-lights
+Interactive demo: https://gamedevsuperpowers.com/lessons/area-lights/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

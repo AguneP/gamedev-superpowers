@@ -3,6 +3,7 @@ import { parse, resolve } from 'node:path';
 
 export interface Reference {
   title: string;
+  first?: boolean;
   by?: string;
   year?: number | string;
   where?: string;
@@ -21,6 +22,12 @@ export interface Lesson {
   symptoms: string[];
   refs: Reference[];
   terms?: string[];
+  sections: [title: string, body: string][];
+  engines: Record<'unity' | 'unreal' | 'godot', string>;
+  vr?: string;
+  avoid?: string;
+  verify?: string;
+  brain?: { fact: string; caveat?: string; source: Reference };
 }
 
 export interface CaseStudy {
@@ -183,3 +190,29 @@ export const skills = readdirSync(skillsDirectory)
     return { name, lessons: skillLessons, stage: stageOf(skillLessons[0].category_id) };
   })
   .sort((a, b) => a.stage - b.stage);
+
+export const lessonSection = (lesson: Lesson, title: string) => lesson.sections.find(([name]) => name === title)?.[1] ?? '';
+
+// The text the "Copy for your agent" button copies. The page adds the demo settings the
+// reader changed, if any, when they copy it.
+export function agentBrief(lesson: Lesson): string {
+  const source = lesson.refs.find((ref) => ref.first) ?? lesson.refs[0];
+  const pitfalls = (lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths')).replace(/\s+/g, ' ');
+  return [
+    `Implement: ${lesson.name} (${lesson.tagline})`,
+    `Spec: ${lesson.prompt}`,
+    `Unity: ${lesson.engines.unity}`,
+    `Unreal: ${lesson.engines.unreal}`,
+    `Godot: ${lesson.engines.godot}`,
+    lesson.vr && `If the game targets VR: ${lesson.vr}`,
+    pitfalls && `Pitfalls: ${pitfalls}`,
+    lesson.avoid && `Before building it, check it fits: ${lesson.avoid}`,
+    lesson.symptoms.length
+      ? `Done when these symptoms are gone: ${lesson.symptoms.join('; ')}.`
+      : 'Done when the demo behaves as described in the spec.',
+    lesson.verify && `Check it worked: ${lesson.verify}`,
+    source && `Reference: ${source.title} (${[source.by, source.year].filter(Boolean).join(', ')}) ${source.url}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}

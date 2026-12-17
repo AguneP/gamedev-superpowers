@@ -52,6 +52,6 @@ In VR a portal needs two virtual cameras, one per eye, each with its own oblique
 - [Coding Adventure: Portals](https://www.youtube.com/watch?v=cWpFZbjtSQg) (Sebastian Lague, 2020). A visual, step-by-step walkthrough of building see-through, walk-through portals in a game engine.
 - [Rooms and Portals](https://docs.godotengine.org/en/3.5/tutorials/3d/portals/index.html) (Godot Engine contributors, 2022). A full engine implementation of rooms-and-portals culling, with tips on authoring rooms and the caveats for level designers.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/portal-rendering
+Interactive demo: https://gamedevsuperpowers.com/lessons/portal-rendering/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

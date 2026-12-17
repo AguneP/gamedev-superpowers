@@ -59,6 +59,6 @@ Head tracking makes players lean around corners and expect sound to follow, so s
 - [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in) (Jonathan Lanier (Naughty Dog), 2014). How obstruction and occlusion were handled while keeping important dialogue audible, plus a mix that changes with game state.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Chapters on Geometry Occlusion & Obstruction). Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/sound-occlusion
+Interactive demo: https://gamedevsuperpowers.com/lessons/sound-occlusion/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -64,6 +64,6 @@ Flow-map distortion works in the pixel shader and is the same for both eyes, so 
 - [Water Body Actors in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-body-actors-in-unreal-engine) (Epic Games, 2025). Rivers have no waves; velocity values on the spline are written to a flow map that drives the surface, and you can query depth and flow from gameplay. Visualize Water Velocity shows the arrows.
 - [Godot shading language](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) (Godot Engine contributors, 2025). Uniform hints you need for a flow shader: a sampler2D without source_color stays linear data, hint_normal for the ripple texture, repeat_enable and filter modes, and TIME.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/flow-maps
+Interactive demo: https://gamedevsuperpowers.com/lessons/flow-maps/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

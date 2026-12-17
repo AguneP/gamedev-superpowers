@@ -66,6 +66,6 @@ In full-body VR the head and hands come from the headset and controllers, so the
 - [Motion graphs](https://doi.org/10.1145/566654.566605) (Lucas Kovar, Michael Gleicher, Frederic Pighin, 2002). The offline ancestor: build a graph of allowed transitions between mocap clips and walk it. Read it to see what motion matching replaced with a runtime search.
 - [Motion Matching in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine) (Epic Games, 2026). A full reference for the Pose Search plugin: schema channels, database search modes, blend and search-throttle settings, and the advice to use as few channels and samples as possible.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/motion-matching
+Interactive demo: https://gamedevsuperpowers.com/lessons/motion-matching/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

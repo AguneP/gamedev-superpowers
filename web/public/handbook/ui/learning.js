@@ -136,7 +136,7 @@ Handbook.learning = function (main, esc) {
       <div class="actions">${session.dataset.random==='true' ? randomResult(correct) : onward(c,session.dataset.review==='true')}
       ${correct && items.length>1 && session.dataset.random!=='true' ? '<button class="button" data-another>Another question</button>' : ''}
       ${correct ? '' : '<a class="button" href="#/learn/review">Review mistakes</a>'}
-      <a class="quiet ref-link" href="#/c/${c.slug}">Full reference</a></div>`;
+      <a class="quiet ref-link" href="/lessons/${c.slug}/">Full reference</a></div>`;
     const another = feedback.querySelector('[data-another]');
     if (another) another.onclick = () => {
       session.dataset.phase='question';
@@ -188,7 +188,7 @@ Handbook.learning = function (main, esc) {
         </section>
         <div class="actions reading-foot">
           <button class="button primary go" data-ready><span>Go to the question</span>${ICONS.arrow}</button>
-          <a class="quiet ref-link" href="#/c/${c.slug}"><span>Full reference</span>${ICONS.ext}</a>
+          <a class="quiet ref-link" href="/lessons/${c.slug}/"><span>Full reference</span>${ICONS.ext}</a>
         </div>
       </div></section>`;
     const root = main.querySelector('.study-session');

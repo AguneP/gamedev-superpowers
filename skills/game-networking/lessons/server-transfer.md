@@ -52,6 +52,6 @@ Continue local head tracking during a stall. Avoid snapping the tracking origin 
 - [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s) (Justin Truman, 2015, GDC 2015 · Public bubbles and physics hosts). Bungie separates mission continuity from the machines simulating a local encounter.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Dedicated Servers & Sharding). Covers server authority handoffs, session state and cross-zone persistence.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/server-transfer
+Interactive demo: https://gamedevsuperpowers.com/lessons/server-transfer/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

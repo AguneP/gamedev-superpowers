@@ -46,13 +46,20 @@ export interface DemoDefinition {
 
 declare global {
   interface Window {
-    Demo?: { U: PixelKit; defs: Record<string, DemoDefinition>; _mouse?: object };
+    Demo?: {
+      U: PixelKit;
+      defs: Record<string, DemoDefinition>;
+      _mouse?: object;
+      mount?(host: HTMLElement, slug: string): unknown;
+      tunedText?(slug: string): string;
+    };
   }
 }
 
 const loaded = new Map<string, Promise<void>>();
 
-function loadScript(path: string) {
+// Loads a script once. Paths are under handbook/ without .js, e.g. demos/vr or ui/learning.
+export function loadScript(path: string) {
   if (!loaded.has(path)) {
     loaded.set(
       path,

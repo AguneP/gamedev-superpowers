@@ -68,6 +68,6 @@ Never move the player's own camera with a ragdoll or a get-up clip: it is a fast
 - [Hairibar.Ragdoll: powered ragdolls for Unity](https://github.com/hairibar/Hairibar.Ragdoll) (Aitor Iribar, 2021). A readable open-source powered ragdoll: an animated Target and a physical Ragdoll, forces each step to follow, alpha from physics to animation, and a README listing the real problems (shock stability, collision vibration, snapping on switch) and the fixes.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems and Ch. 13 Collision and Rigid Body Dynamics). Places ragdolls between the animation pipeline and the physics engine: how a pose becomes bodies and joints, and how the result is blended back.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ragdolls
+Interactive demo: https://gamedevsuperpowers.com/lessons/ragdolls/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

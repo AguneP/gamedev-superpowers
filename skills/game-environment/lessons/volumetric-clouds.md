@@ -68,6 +68,6 @@ A raymarched cloud depends on the view, so each eye needs its own trace or a sha
 - [Volumetric Cloud Component in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine) (Epic Games, 2025). The material-driven cloud volume, multiple-scattering octaves, ray-marched versus Beer shadow maps, sky light capture, and r.VolumetricRenderTarget.Mode 0, 1 and 2 (quarter or half resolution trace plus reconstruction).
 - [Sky shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/sky_shader.html) (Godot Engine contributors, 2025). The sky shader passes (cubemap, half-resolution, quarter-resolution, full) with a clouds-at-low-resolution example, and why expensive sky code must not run in the radiance cubemap pass every frame.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/volumetric-clouds
+Interactive demo: https://gamedevsuperpowers.com/lessons/volumetric-clouds/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -66,6 +66,6 @@ A stall during a load is felt as the world freezing to the head. Loads must be f
 - [Half Tile Offset Streaming World Grids](https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/) (Alan Wolfe, 2017). A neat trick that reduces how many tiles you must keep loaded around the player.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/chunk-streaming
+Interactive demo: https://gamedevsuperpowers.com/lessons/chunk-streaming/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

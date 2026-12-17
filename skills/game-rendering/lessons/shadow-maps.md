@@ -77,6 +77,6 @@ Shadow passes render once for both eyes (they depend on the light, not the eye),
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §8.3 Shadow Maps (2D, cube, cascaded, depth offset)). All three common shadow-map types plus depth offset to fight acne.
 - [Real-Time Shadows](https://www.routledge.com/Real-Time-Shadows/Eisemann-Schwarz-Assarsson-Wimmer/p/book/9781568814384) (Elmar Eisemann, Michael Schwarz, Ulf Assarsson, Michael Wimmer, 2011, Ch. Shadow Map Aliasing; Ch. Shadow Map Sampling; Ch. Filtered Hard Shadows). Why shadow maps alias, how to place samples (cascades, warping) and how to filter edges.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/shadow-maps
+Interactive demo: https://gamedevsuperpowers.com/lessons/shadow-maps/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

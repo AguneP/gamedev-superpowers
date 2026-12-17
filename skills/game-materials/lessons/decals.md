@@ -67,6 +67,6 @@ Projected decals reconstruct from the depth buffer, so with single-pass stereo e
 - [Decal Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine) (Epic Games, 2026). The Deferred Decal material domain, Decal Response options, DBuffer textures, and the cost notes (depth prepass, no DBuffer on mobile).
 - [Using Mesh Decals in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine) (Epic Games, 2026). Decal materials applied to real meshes, so they wrap edges and follow splines; sorted by depth, with no artist sort order.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/decals
+Interactive demo: https://gamedevsuperpowers.com/lessons/decals/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

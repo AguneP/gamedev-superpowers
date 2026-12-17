@@ -49,6 +49,6 @@ Sprite characters look like cardboard in stereo. Flipbooks still work well for d
 - [Unity Manual — Sprite Editor: slicing](https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html) (Unity, 2024). Grid and automatic slicing with pivot settings.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Walks, Runs & Frame Timing). Classic breakdown of contact, down, passing and up poses that make 8-frame sprite cycles read with weight.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/sprite-sheet-animation
+Interactive demo: https://gamedevsuperpowers.com/lessons/sprite-sheet-animation/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

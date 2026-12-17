@@ -65,6 +65,6 @@ A palette lookup costs almost nothing in a fragment shader, but a nearest-filter
 - [Palette Swapping With Shaders](https://pvigier.github.io/2019/10/06/palette-swapping-with-shaders.html) (Pierre Vigier, 2019). A working shader version: prepare a grayscale index image, store palettes as rows of a texture and swap them at runtime.
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/palette-tricks
+Interactive demo: https://gamedevsuperpowers.com/lessons/palette-tricks/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -67,6 +67,6 @@ Ocean normals and foam are seen at eye level from every angle, so keep high-freq
 - [Water system simulation (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-water-system-simulation.html) (Unity Technologies, 2025). Swell and ripple bands, distant and local wind, Chaos as the inverse of directionality, Patch versus Grid, and scripting queries for buoyancy.
 - [Simulating Waves Using the Water Waves Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine) (Epic Games, 2025). The Gerstner model in the Water plugin: Num Waves, wavelength and amplitude ranges with falloff, wind angle and spread, small and large wave steepness, and where to add your own wave model.
 
-Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/ocean-waves
+Interactive demo: https://gamedevsuperpowers.com/lessons/ocean-waves/
 
 **Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
