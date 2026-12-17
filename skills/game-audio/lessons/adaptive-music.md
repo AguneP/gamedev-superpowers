@@ -44,9 +44,13 @@ Many VR players turn music down, so use diegetic or spatialized sources and soft
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Hi-Fi RUSH**: The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music. [Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama](https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-) (Winifred Phillips, 2021). Concrete shipped examples of segment-based scores and how to transition between them; the series also covers vertical layering and hybrids.
 - [A Composer's Guide to Game Music](https://www.penguinrandomhouse.com/books/656968/a-composers-guide-to-game-music-by-winifred-phillips) (Winifred Phillips, 2014). The standard book on interactive scoring: vertical layering, horizontal resequencing, stingers and how composers deliver them.

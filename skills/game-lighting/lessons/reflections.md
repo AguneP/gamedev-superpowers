@@ -57,9 +57,13 @@ SSR is risky in VR: each eye sees different on-screen content, so reflections ca
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Portal (2007)**: Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost. [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/) (Morgan McGuire, Michael Mara, 2014). Clear explanation of marching the depth buffer in screen space (DDA), thickness, and why rays fail. Free, with code.
 - [Stochastic Screen-Space Reflections](https://advances.realtimerendering.com/s2015/index.html) (Tomasz Stachowiak, 2015). Frostbite's SSR for glossy surfaces: importance-sampled rays, ray reuse between neighbors and temporal filtering.

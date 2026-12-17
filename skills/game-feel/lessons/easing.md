@@ -42,6 +42,8 @@ Ease UI panels and objects freely, but never ease or tween the player's camera p
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Motion, Tweening, and Easing (Ch. 7 of Programming Macromedia Flash MX)](http://robertpenner.com/easing/penner_chapter7_tweening.pdf) (Robert Penner, 2002). The original definitions of the easing equations every tween library still copies.
 - [Easing Functions Cheat Sheet](https://easings.net/) (Andrey Sitnik, Ivan Solovev, 2024). Visual reference of each curve with formulas; useful to agree on a curve name with designers.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Principle 6: Slow In and Slow Out). Why eased motion reads as natural: the animation principle easing implements.

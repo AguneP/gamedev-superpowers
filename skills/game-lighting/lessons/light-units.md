@@ -48,6 +48,8 @@ Use the same exposure for both eyes and avoid auto exposure that pumps when the 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) (Sebastien Lagarde, Charles de Rousiers (EA Frostbite), 2014). Section 4.3 (light units, EV as a unit, the unit per light type), the photometric background, the color temperature table and section 5.1 (physically based camera, exposure and why lighting is pre-exposed in a float16 buffer). The best single source for the whole lesson.
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). The unit table, point and spot conversions, Krystek's Kelvin formula, EV100 and exposure formulas, pre-exposed lights and the sun and sky illuminance table measured with a light meter.
 - [Lux](https://en.wikipedia.org/wiki/Lux) (Wikipedia contributors, 2026). A sourced illuminance table from starlight (0.0001 lux) to direct sunlight (32,000 to 100,000 lux), and the relations between lumen, candela and lux.

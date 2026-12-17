@@ -42,6 +42,8 @@ Players inspect props at 20 cm in VR. Give hand-held items much higher texel den
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Mesh Parameterization Methods and Their Applications](https://doi.org/10.1561/0600000011) (Alla Sheffer, Emil Praun, Kenneth Rose, 2006). Survey of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams.
 - [Least Squares Conformal Maps for Automatic Texture Atlas Generation](https://doi.org/10.1145/566654.566590) (Bruno Lévy, Sylvain Petitjean, Nicolas Ray, Jérome Maillot, 2002). LSCM, the algorithm behind Blender's 'Unwrap' and many auto-unwrappers.
 - [xatlas](https://github.com/jpcy/xatlas) (Jonathan Young, 2024). Open-source auto-unwrap and chart packing library used by Godot and many tools for lightmap UVs.

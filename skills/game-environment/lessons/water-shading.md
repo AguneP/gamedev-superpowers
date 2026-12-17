@@ -54,6 +54,8 @@ Planar reflections and a full-resolution scene color copy are costly per eye, so
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Looking Through Water (Flow, part 4)](https://catlikecoding.com/unity/tutorials/flow/looking-through-water/) (Jasper Flick (Catlike Coding), 2018). The whole chain in Unity: making the surface transparent, sampling the depth texture, subtracting the surface depth, underwater fog, fake refraction, and the foreground check that stops objects in front of the water from being refracted.
 - [Rendering Water Caustics (GPU Gems, ch. 2)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics) (Juan Guardado and Daniel Sánchez-Crespo, 2004). An aesthetics-first caustics method: shoot a ray from each point of a fine mesh up to the wave, refract it with Snell's law (index 1.33), and use its angle to the sun as the brightness. Cheap, convincing, not physically exact.
 - [WebGL Water](https://madebyevan.com/webgl-water/) (Evan Wallace, 2011). A small demo with a heightfield water simulation, raytraced reflection and refraction and real-time caustics. Its linked write-up explains the light-space mesh method; the page itself is the working reference.

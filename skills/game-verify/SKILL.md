@@ -1,6 +1,6 @@
 ---
 name: game-verify
-description: "Use when you have changed game code and want to check the result: run the game headless, capture frames, log trajectories or frame times, and confirm a fix worked instead of guessing."
+description: "Read after changing game code, before saying it works: run the game headless, capture frames, log trajectories or frame times, and confirm the fix instead of guessing."
 ---
 
 # Game verify

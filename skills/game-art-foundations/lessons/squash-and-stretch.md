@@ -42,6 +42,8 @@ Avoid deforming objects the player holds: it breaks the match between hand and o
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Principle 1: Squash and Stretch). Where the principle comes from: volume is preserved while the shape deforms with speed and impact.
 - [Principles of Traditional Animation Applied to 3D Computer Animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). Shows how the 12 principles carry over to computer animation, with Luxo Jr. examples.
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Squash and stretch applied procedurally to game objects with tweens.

@@ -54,6 +54,8 @@ Never let root motion move the local player's camera or tracking origin. The hea
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement) (Daniel Holden, 2021). The best explanation of the trade-off: a code-driven simulation object against the data-driven character, and the options (sync, adjust, clamp, foot lock) with working code and a web demo.
 - [Motion warping](https://doi.org/10.1145/218380.218422) (Andrew Witkin, Zoran Popovic, 1995). The original idea: edit a clip with a small set of warped constraints so it still looks like itself but hits new targets. Every engine's motion warping descends from it.
 - [Footskate cleanup for motion capture editing](https://doi.org/10.1145/545261.545277) (Lucas Kovar, John Schreiner, Michael Gleicher, 2002). Why feet slide when clips are edited or driven by code, and a method to detect contacts and pin the feet again.

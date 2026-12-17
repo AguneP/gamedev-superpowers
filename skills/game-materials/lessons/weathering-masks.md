@@ -54,6 +54,8 @@ Wet and snowy looks depend on highlights and reflections that differ per eye, so
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Water drop 3b - Physically based wet surfaces](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/) (Sébastien Lagarde, 2013). The key reading for wetness: why porous rough materials darken and smooth ones do not, the porosity factor lerp(1, 0.2, porosity), the roughness change, ignoring metals, and thin water layers and puddles. Numbers and code included.
 - [Water drop 2b - Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/) (Sébastien Lagarde, 2013). Dry, wet, drenched and puddle regions; puddles painted in vertex color alpha or taken from the height map (black means low, water collects); flattening the normal as water gets deeper.
 - [Water drop 1 - Observe rainy world](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/) (Sébastien Lagarde, 2012). Photo reference of how real wet worlds look (reflections, water collecting in low spots, Fresnel on water layers). Look before you tune numbers.

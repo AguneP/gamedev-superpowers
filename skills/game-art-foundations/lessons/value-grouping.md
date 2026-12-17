@@ -41,9 +41,13 @@ Check contrast after headset exposure and tone mapping.
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) (Valve, Value and contrast). Compare large value groups and areas of emphasis.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Chapter 2, Light and Form & Value Grouping). James Gurney's classic demonstration that clear light/dark value masses carry readability before color.

@@ -44,6 +44,8 @@ In VR a portal needs two virtual cameras, one per eye, each with its own oblique
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Portals and mirrors: simple, fast evaluation of potentially visible sets](https://doi.org/10.1145/199404.199422) (David Luebke, Chris Georges, 1995). Runtime cell-and-portal culling: shrink the view through each portal's screen-space box, and handle mirrors as portals into a reflected cell.
 - [Visibility preprocessing for interactive walkthroughs](https://doi.org/10.1145/127719.122725) (Seth J. Teller, Carlo H. Séquin, 1991). Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.
 - [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf) (Eric Lengyel, 2005). Turns the near plane into the portal or mirror plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost.

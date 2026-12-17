@@ -53,6 +53,8 @@ Compute the lookup textures once per frame from the head position and sample the
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf) (Sébastien Hillaire, 2020). The method behind Unreal's SkyAtmosphere. Table 1 gives Earth coefficients, and the four lookup textures (transmittance, multiple scattering, sky view, aerial perspective) show how it stays near 0.3 ms on a PC GPU.
 - [UnrealEngineSkyAtmosphere](https://github.com/sebh/UnrealEngineSkyAtmosphere) (Sébastien Hillaire, 2020). A small DirectX 11 project with the shaders from the paper, so you can read the working code and compare it with Bruneton's method and a path tracer.
 - [Precomputed Atmospheric Scattering](https://doi.org/10.1111/j.1467-8659.2008.01245.x) (Eric Bruneton, Fabrice Neyret, 2008). Precomputes single and multiple scattering into lookup tables, giving correct twilight, aerial perspective and Earth shadows from any viewpoint. The basis of most engine skies for a decade.

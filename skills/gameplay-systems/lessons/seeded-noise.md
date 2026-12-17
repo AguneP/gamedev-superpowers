@@ -42,11 +42,15 @@ No VR-specific concern, but deterministic generation also makes multiplayer and 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 - **DOOM (1993)**: Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game. [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/)
 - **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Math for Game Programmers: Noise-Based RNG](https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise) (Squirrel Eiserloh, 2017). Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility).
 - [Improving Noise](https://doi.org/10.1145/566654.566636) (Ken Perlin, 2002). The fixed version of Perlin noise (quintic fade, gradient set) that libraries implement today.

@@ -44,6 +44,8 @@ Haptics, audio and UI feedback often listen to gameplay events; if they run a fr
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Observer](https://gameprogrammingpatterns.com/observer.html) (Robert Nystrom, 2014). The pattern, its real cost, the lapsed-listener problem and when synchronous notification hurts.
 - [Event Queue](https://gameprogrammingpatterns.com/event-queue.html) (Robert Nystrom, 2014). Decoupling when an event is processed from when it is sent, plus the feedback-loop and stale-state pitfalls.
 - [Unite Austin 2017 - Game Architecture with Scriptable Objects](https://www.youtube.com/watch?v=raQ3iHhE_Kk) (Ryan Hipple (Unity), 2017). Event channels as ScriptableObject assets so scenes and prefabs never reference each other.

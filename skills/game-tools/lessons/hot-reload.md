@@ -54,6 +54,8 @@ Putting a headset on for each test is the slowest loop there is. Keep a desktop 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Loading Game Code Dynamically (Handmade Hero, Day 21)](https://guide.handmadehero.org/code/day021/) (Casey Muratori, 2014). The clearest walk-through of DLL reload: split platform and game code, get functions out of the library, and reload when its file changes. The guide lists each step with timestamps.
 - [Looped Live Code Editing (Handmade Hero, Day 23)](https://guide.handmadehero.org/code/day023/) (Casey Muratori, 2014). Adds the companion trick: press a key to record input and state, loop it, and edit the code while the same few seconds replay, so every change is tested on the same moment.
 - [Inventing on Principle](https://worrydream.com/#!/InventingOnPrinciple) (Bret Victor, 2012). The argument for why immediate feedback changes what you can make, with live-editing demos of a game level and of code. Watch the first twenty minutes.

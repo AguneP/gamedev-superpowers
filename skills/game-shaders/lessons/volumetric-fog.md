@@ -53,6 +53,8 @@ A froxel grid is computed per eye or for a wide shared frustum, so the cost doub
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering](https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf) (Bartlomiej Wronski (Ubisoft Montreal), 2014). The froxel method as shipped in Assassin's Creed IV: grid sizes, exponential depth, shadow sampling, the integration pass and the costs (about 1.1 ms). Temporal reprojection is described as an extension after the game.
 - [Physically Based and Unified Volumetric Rendering in Frostbite](https://www.slideshare.net/slideshow/physically-based-and-unified-volumetric-rendering-in-frostbite/51840934) (Sébastien Hillaire (DICE), 2015). A physically based version: scattering, absorption, albedo and phase parameters, 8x8-pixel froxels, Halton jitter with a temporal filter, and the energy-conserving slice integral. PS4 costs at 900p are given for 8x8 and 16x16 tiles. The original deck is a PPTX on the course page.
 - [Volumetric Light Scattering as a Post-Process (GPU Gems 3, ch. 13)](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process) (Kenny Mitchell, 2007). The screen-space radial blur toward the light, with decay, weight, exposure and density parameters, and its limit: the light has to be on screen.

@@ -55,6 +55,8 @@ In VR the camera is the head, so hair near the face reacts to every head turn an
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Spring-It-On: The Game Developer's Spring-Roll-Call](https://theorangeduck.com/page/spring-roll-call) (Daniel Holden, 2021). Exact, frame-rate-independent solutions for dampers and springs (the half-life form 1 - 2^(-dt/halflife), critically damped and under-damped springs), with code and plots. The cleanest base for any lag-and-settle effect.
 - [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) (Thomas Jakobsen (IO Interactive), 2001). Verlet integration, constraint relaxation and the Hitman cloth: stick constraints between particles, one iteration per frame, and a square-root-free approximation. About fifty lines gets a working cape.
 - [VRMC_springBone-1.0](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md) (VRM Consortium, 2023). A standard spring-bone model with named parameters (stiffness, gravityPower, gravityDir, dragForce, hitRadius), sphere and capsule colliders, a centre node, and a reference Verlet update you can copy.

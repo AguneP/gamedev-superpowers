@@ -44,6 +44,8 @@ Physical rewards (opening a chest with your hands, a weapon that visibly drops) 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Level 4: Probability and Randomness](https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/) (Ian Schreiber, 2010). The basics of dice, independent events and expected value for game balance.
 - [Level 5: Probability and Randomness Gone Horribly Wrong](https://gamebalanceconcepts.wordpress.com/2010/08/04/level-5-probability-and-randomness-gone-horribly-wrong/) (Ian Schreiber, 2010). How players misread probability, and design responses to perceived unfairness.
 - [A linear algorithm for generating random numbers with a given distribution](https://doi.org/10.1109/32.92917) (Michael D. Vose, 1991). The standard O(n) setup, O(1) sampling alias method for weighted tables.

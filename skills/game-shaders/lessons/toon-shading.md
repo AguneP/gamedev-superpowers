@@ -52,6 +52,8 @@ Flat tones are cheap and read well on small, high-density headset panels, so too
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E) (Junya Christopher Motomura (Arc System Works), 2015). How a 3D game was made to look hand-drawn: artist control over lighting and shadow shapes, no reliance on normal maps, outlines and limited animation. The GDC Vault listing is gdcvault.com/play/1022031.
 - [Guilty Gear Xrd: the 3D that looks like 2D (GDC 2015 coverage)](https://game.watch.impress.co.jp/docs/news/20150307_691725.html) (Game Watch Japan, 2015). Japanese report on the talk: no normal-map shading, keyframe-only animation, and separate, hand-tuned lighting so faces stay clean. A readable check on what the talk claims.
 - [A non-photorealistic lighting model for automatic technical illustration](https://doi.org/10.1145/280814.280950) (Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen, 1998). Shading with a warm-to-cool tone shift instead of dark and light, plus edge lines. The idea behind tinted, not-black shadow colors.

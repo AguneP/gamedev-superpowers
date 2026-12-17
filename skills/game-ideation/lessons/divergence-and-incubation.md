@@ -42,6 +42,8 @@ Stepping out of the headset for short breaks prevents both visual fatigue and de
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Give your ideas some legs: The positive effect of walking on creative thinking](https://doi.org/10.1037/a0036577) (Marily Oppezzo, Daniel L. Schwartz, 2014, Experiments 1–4). Controlled evidence that walking measurably boosts divergent idea generation by ~60%.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 7, Brainstorming Tips (Defer Judgement & Incubate)). Practical habits for separating wild idea generation from analytical filtering.
 - [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapter 6, Conceptualization). Structured divergent brainstorming, mind-mapping and selection workflows for game teams.

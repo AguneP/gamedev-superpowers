@@ -41,6 +41,8 @@ Fast full-screen or full-body blinking near the face is uncomfortable and a phot
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Mercy Invincibility (trope page, with game history)](https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility) (TV Tropes, 2024). Catalog of how classic games implement post-hit invulnerability, its typical lengths and its visual language (blinking, knockback).
 - [Masahiro Sakurai on Creating Games (channel)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2023). Several episodes on invincibility, dodge frames and fairness in action games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter). Blinking and knockback as feedback that communicates the state change.

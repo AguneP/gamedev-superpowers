@@ -42,6 +42,8 @@ Aliasing and shimmer are far more noticeable in a headset because the head never
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) (Lance Williams, 1983). The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.2 Minification (mipmapping, anisotropic filtering)). How the GPU picks a mip level from screen-space derivatives and what anisotropic filtering adds.
 - [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/) (Ignacio Castaño, 2010). Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip.

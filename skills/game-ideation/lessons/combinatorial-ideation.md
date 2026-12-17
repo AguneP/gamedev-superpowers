@@ -42,6 +42,8 @@ Strong VR remixes pair a classic physical verb (bowling, archery, climbing) with
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Atypical Combinations and Scientific Impact](https://doi.org/10.1126/science.1240474) (Brian Uzzi, Satyam Mukherjee, Michael Stringer, Ben Jones, 2013, Results: Conventionality and Novelty). Empirical proof across 17.9M works that breakthroughs mix strong conventional grounding with one atypical pairing.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 7, The Game Begins With an Idea). Structured ideation techniques for generating, remixing and filtering original game concepts.
 - [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapters 4–6, Mechanics & Mashups). Exercises for colliding familiar game genres and inverting core assumptions.

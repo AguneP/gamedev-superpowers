@@ -53,6 +53,8 @@ A pattern fixed to the display swims against the world every time the head moves
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Ditherpunk: the article I wish I had about monochrome image dithering](https://surma.dev/things/ditherpunk/) (Surma, 2021). The clearest walk through thresholding, white noise, Bayer, blue noise and error diffusion with working code and side-by-side images, built around how Obra Dinn does it.
 - [Return of the Obra Dinn devlog: dithering](https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742) (Lucas Pope, 2017). The game developer's own account: an 8x8 Bayer matrix and a 128x128 blue noise field, why a fixed screen pattern swims under camera motion, and the compromises made to hold it still. The forum may refuse automated fetches; it opens in a normal browser.
 - [Free blue noise textures](https://momentsingraphics.de/BlueNoise.html) (Christoph Peters, 2016). Ready-made tileable blue noise textures, the void-and-cluster method that makes them, and where they help in a renderer.

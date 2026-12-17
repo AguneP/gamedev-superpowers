@@ -54,6 +54,8 @@ Three fetches per map hurt on standalone headsets, so use biplanar or a top-plus
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Normal Mapping for a Triplanar Shader (companion shaders)](https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader) (Ben Golus, 2017). Ten triplanar normal-mapping shaders side by side (naive, swizzle, UDN, whiteout, GPU Gems 3, reoriented, derivative and tangent-reconstruction variants) with header comments that rank them. The whiteout shader is the one to copy.
 - [Biplanar mapping](https://iquilezles.org/articles/biplanar/) (Inigo Quilez, 2020). Two fetches instead of three: take the two dominant axes, remap the weights to remove the seam near the diagonals, and compute derivatives before the axis choice to avoid mip lines. Albedo only; the page shows the code and the failure cases.
 - [Triplanar Mapping](https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/) (Jasper Flick (Catlike Coding), 2018). A step-by-step build: projections and mirroring fixes, blend offset and exponent, height-weighted blending, separate top maps, and the swizzle-plus-whiteout normal blend, with the meta-pass trap for lightmaps.

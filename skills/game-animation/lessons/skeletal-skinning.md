@@ -54,6 +54,8 @@ Tight frame budgets (11.1 ms at 90 Hz) make skinned vertices count. Vertex-shade
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Skinning with dual quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html) (Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan, 2007). The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix.
 - [Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)](https://skinning.org/) (Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis, 2014). Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition.
 - [Real-time skeletal skinning with optimized centers of rotation](https://doi.org/10.1145/2897824.2925959) (Binh Huy Le, Jessica K. Hodgins, 2016). A fix for the candy wrapper that keeps the weights and the shader nearly unchanged, with a precomputed center of rotation for each vertex. Useful when dual quaternion bulging bothers you.

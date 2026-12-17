@@ -43,10 +43,14 @@ Full-body avatars are driven by IK from the head and hands (and estimated legs);
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **For Honor**: Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input. [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road)
 - **Half-Life (1998)**: Quake animated models by storing every vertex for every frame. Half-Life switched to skeletal models, so animations could be blended (e.g. aim while walking) and mouths could move with speech, using far less memory. [Half-Life SDK: StudioModelRenderer.cpp](https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [FABRIK: A fast, iterative solver for the Inverse Kinematics problem](https://doi.org/10.1016/j.gmod.2011.05.003) (Andreas Aristidou, Joan Lasenby, 2011). A simple, fast IK solver for chains, widely used for feet, hands and spines in games.
 - [Motion Graphs](https://doi.org/10.1145/566654.566605) (Lucas Kovar, Michael Gleicher, Frédéric Pighin, 2002). Blending and transitioning between captured clips; the groundwork for blend trees and motion matching.

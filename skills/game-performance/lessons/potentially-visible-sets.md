@@ -44,6 +44,8 @@ A baked PVS is one of the cheapest culling tools on standalone headsets like Que
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Visibility preprocessing for interactive walkthroughs](https://doi.org/10.1145/127719.122725) (Seth J. Teller, Carlo H. Séquin, 1991). Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.
 - [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md) (Michael Abrash, 1997). Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there.
 - [Quake Source Code Review: rendition](https://fabiensanglard.net/quakeSource/quakeSourceRendition.php) (Fabien Sanglard, 2009). Shows the PVS as a per-leaf bit vector, and why it is run-length compressed to fit 1996 PC memory.

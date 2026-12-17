@@ -42,10 +42,14 @@ Atlases are fine; prefer texture arrays for tiling 3D materials because atlas pa
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 - **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Improve Batching Using Texture Atlases](https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf) (NVIDIA, 2004). Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them.
 - [A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing](https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf) (Jukka Jylänki, 2010). Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools.

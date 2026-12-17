@@ -42,11 +42,15 @@ Players in VR instinctively try touching, burning, throwing and stacking every o
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Legend of Zelda: Breath of the Wild**: Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world. [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend)
 - **Noita**: Simulating every pixel as a physical material (oil, fire, acid, gunpowder, water) turned tiny cellular rules into wild emergent combat, with dirty-rectangle chunking keeping it at 60 fps. [Exploring the Tech and Design of Noita](https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design)
 - **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend) (Hidemaro Fujibayashi, Satoru Takizawa, Takuhiro Dohta, 2017, Multiplicative gameplay & the Chemistry Engine). Nintendo's walkthrough of 2D prototyping and how a small table of material/element rules powered emergent play.
 - [Rules of Play: Game Design Fundamentals](https://mitpress.mit.edu/9780262240451/rules-of-play/) (Katie Salen, Eric Zimmerman, 2003, Chapter 14, Games as Systems of Emergence). Foundational analysis of how simple coupled rules generate rich complexity without scripted bloat.

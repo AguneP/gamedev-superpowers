@@ -55,6 +55,8 @@ Prefiltered cubemaps do not depend on the viewer, so they cost the same in both 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) (Brian Karis (Epic Games), 2013). The split-sum approximation in full: the prefiltered cubemap built with GGX importance sampling (n = v = r, cosine weighted), the environment BRDF table in R16G16 and the shader that multiplies the two. Also states which assumption causes the larger error: the lost long reflections at grazing angles.
 - [An Efficient Representation for Irradiance Environment Maps](https://graphics.stanford.edu/papers/envmap/) (Ravi Ramamoorthi, Pat Hanrahan, 2001). Why nine SH coefficients are enough for diffuse light (about 1 percent average error, 9 percent worst case) and the closed form with the constants c1 to c5 that fits in a few lines of shader code.
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). A readable, complete IBL chapter: SH irradiance, the DFG table, the four IBL types, specular occlusion and horizon occlusion with shader code, and the units an HDRI needs to be mixed with real lights.

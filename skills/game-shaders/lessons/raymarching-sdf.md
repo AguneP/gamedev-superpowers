@@ -44,6 +44,8 @@ Raymarch from each eye's own camera origin and ray directions, never from a sing
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Distance functions](https://iquilezles.org/articles/distfunctions/) (Inigo Quilez, 2011). The standard list of SDF formulas for spheres, boxes, tori and more, plus union, subtraction, intersection, repetition and twisting. Copy the primitives from here.
 - [Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces](https://doi.org/10.1007/s003710050084) (John C. Hart, 1996). The original method: step by the distance value so you never overshoot a surface, and why that needs a Lipschitz-bounded field.
 - [Smooth minimum](https://iquilezles.org/articles/smin/) (Inigo Quilez, 2013). Eight ways to blend two distances (exponential, root, polynomial, circular). Shows what each does to the blend shape and why the polynomial one is the usual pick.

@@ -42,6 +42,8 @@ Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses i
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) (Ben Eater, Grant Sanderson (3Blue1Brown), 2018). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
 - [Animating Rotation with Quaternion Curves](https://doi.org/10.1145/325165.325242) (Ken Shoemake, 1985). Introduced quaternions to computer graphics and defined slerp.
 - [Quaternions, Interpolation and Animation (DIKU-TR-98/5)](https://web.mit.edu/2.998/www/QuaternionReport1.pdf) (Erik B. Dam, Martin Koch, Martin Lillholm, 1998). Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'.

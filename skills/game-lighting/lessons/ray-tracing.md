@@ -44,6 +44,8 @@ Not practical on standalone headsets (no RT hardware, strict thermal budgets). O
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Moller (eds.), 2019). Free collection on DXR basics, ray offsets, BVH use, hybrid rendering and denoising from people who shipped RT games.
 - [Hybrid Rendering for Real-Time Ray Tracing](https://media.contentapi.ea.com/content/dam/ea/seed/presentations/2019-ray-tracing-gems-chapter-25-barre-brisebois-et-al.pdf) (Colin Barre-Brisebois, Henrik Halen, Graham Wihlidal, Andrew Lauritzen, Jasper Bekkers, Tomasz Stachowiak, Johan Andersson, 2019). PICA PICA: which effects to rasterise, compute or trace, with budgets for shadows, reflections, AO and GI.
 - [DirectX Raytracing (DXR) Functional Spec](https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html) (Microsoft, 2024). Authoritative definitions of BLAS/TLAS, shader tables, ray flags, and the inline raytracing (RayQuery) model.

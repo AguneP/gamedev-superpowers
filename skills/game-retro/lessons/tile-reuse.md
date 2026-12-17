@@ -54,6 +54,8 @@ Stereo depth makes repeated tiles obvious on large nearby surfaces. Break repeti
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
 - [PPU nametables](https://www.nesdev.org/wiki/PPU_nametables) (NESdev Wiki contributors, Whole page). A screen is 960 tile numbers (32 x 30) plus a 64-byte attribute table: the tilemap that every tile-reuse trick starts from.
 - [PPU pattern tables](https://www.nesdev.org/wiki/PPU_pattern_tables) (NESdev Wiki contributors, Whole page). How a tile is stored (16 bytes, 2 bits per pixel) and why one table holds exactly 256 of them, which is the budget retro artists fit to.

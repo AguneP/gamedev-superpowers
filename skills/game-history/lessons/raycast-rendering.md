@@ -37,6 +37,8 @@ Column raycasting cannot look up or down correctly, so it breaks in a headset. V
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Raycasting](https://lodev.org/cgtutor/raycasting.html) (Lode Vandevenne, 2004, The basic idea; DDA; perpendicular distance). The standard tutorial: camera plane, DDA stepping and the fisheye correction, with code.
 - [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, The software chapter, on the renderer). How id Software made raycasting fast on a 386 with fixed-point math.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Chapter 3, Moving from Raycasting to BSP). Explains exactly which limits of 2D grid raycasting led id Software to invent DOOM's sector/BSP renderer.

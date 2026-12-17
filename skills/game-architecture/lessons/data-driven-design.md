@@ -44,9 +44,13 @@ VR builds often need per-platform tuning: lower particle counts or draw distance
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Cassette Beasts**: Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds. [Godot Showcase — Cassette Beasts](https://godotengine.org/article/godot-showcase-cassette-beasts/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). One class plus data records per breed; the core pattern behind data-driven content.
 - [A Data-Driven Game Object System](https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf) (Scott Bilas, 2002). Dungeon Siege's content defined in data templates, with lessons on tools and validation.

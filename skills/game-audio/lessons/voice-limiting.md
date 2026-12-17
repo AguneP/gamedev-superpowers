@@ -44,9 +44,13 @@ Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so se
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Core API Managing Resources: Virtual Voice System](https://www.fmod.com/docs/2.03/api/managing-resources-in-the-core-api.html#virtual-voice-system) (Firelight Technologies, 2024). Real vs virtual channels, audibility calculation, priority, vol0 virtualization and what happens when channels get stolen.
 - [Managing priority](https://www.audiokinetic.com/en/library/edge/?source=Help&id=managing_priority) (Audiokinetic, 2024). Playback limits, priority with distance offset, and virtual voice behaviors (continue, resume, play from elapsed time).

@@ -52,6 +52,8 @@ Height blending is a per-pixel effect and holds up in stereo; the cost is the ex
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Advanced Terrain Texture Splatting](https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting) (Andrey Mishkinis, 2013). The four-line height blend this lesson is built on, shown step by step from a plain weighted sum to the version with a depth window (0.2). Short enough to read in five minutes.
 - [Terrain Texture Compositing by Blending in the Frame-Buffer ("Splatting" Textures)](https://www.cbloom.com/3d/techdocs/splatting.txt) (Charles Bloom, 2000). The original description of splatting: high-resolution tiling layers painted per terrain tile with automatic transitions, and why that beats one giant texture. Gives you the vocabulary for splat maps.
 - [Terrain Shaders sample: Performance Comparison](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html) (Unity Technologies, 2026). Measured costs of 4-layer terrain shaders. Its finding is the reason to use height blending: simple and height blending differ too little to measure, while the look differs a lot.

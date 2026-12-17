@@ -44,9 +44,13 @@ Pointing with a hand ray amplifies hand jitter with distance, so targets must be
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Half-Life: Alyx**: The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming. [VR Design Unpacked: The Incredible Details of 'Half-Life: Alyx'](https://www.roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Fitts' Law as a Research and Design Tool in Human-Computer Interaction](https://doi.org/10.1207/s15327051hci0701_3) (I. Scott MacKenzie, 1992). The Shannon formulation MT = a + b·log2(D/W + 1) used in HCI today, with worked examples for pointing devices.
 - [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392) (Paul M. Fitts, 1954). The original experiments: movement time grows with the log of distance over target width.

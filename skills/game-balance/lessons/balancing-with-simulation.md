@@ -44,6 +44,8 @@ Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking li
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). The standard textbook on game balance, with chapters on spreadsheets, cost curves, simulation and analytics.
 - [Level 8: Metrics and Statistics](https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/) (Ian Schreiber, 2010). Using data from play and statistics to check balance.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). How to build and use a cost curve in a spreadsheet.

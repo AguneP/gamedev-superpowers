@@ -54,6 +54,8 @@ Flow-map distortion works in the pixel shader and is the same for both eyes, so 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf) (Alex Vlachos (Valve), 2010). The original two-layer flow shader: distort only the first third of UV space, blend two half-phase layers, fix pulsing with noise and repetition with offsets, scale the normal by flow speed, and flow color maps with a different range. Costs, authoring in Houdini and the 17 percent playtest result are in the slides.
 - [Texture Distortion (Flow, part 2)](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/) (Jasper Flick (Catlike Coding), 2018). A complete Unity implementation step by step: the flow map in RG, the sawtooth and triangle weight, two phases, noise in the alpha channel, UV jump, tiling, flow strength and flow offset, then derivative maps for bumps.
 - [Water Technology of Uncharted](https://gdcvault.com/play/1015517/Water-Technology-of) (Carlos Gonzalez-Ochoa (Naughty Dog), 2012). How a console series used flow maps in production: the water shader (normal mapping, refraction, reflection, flow), flow-based displacement of the surface, the mesh LOD system, and the ocean built for Uncharted 3. The GDC Vault page has the abstract; third-party copies of the slides are on SlideShare.

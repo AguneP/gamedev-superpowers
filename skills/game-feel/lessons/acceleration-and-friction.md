@@ -42,9 +42,13 @@ In VR artificial locomotion the advice flips: visible acceleration causes vectio
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Celeste / TowerFall**: Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls. [Celeste & TowerFall Physics](https://maddymakesgames.com/articles/celeste_and_towerfall_physics)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Case study: Super Mario Brothers (measured acceleration, friction, air control)). A frame-measured breakdown of how a classic controller's acceleration and deceleration create its feel.
 - [Sonic Physics Guide](https://info.sonicretro.org/Sonic_Physics_Guide) (Sonic Retro community, 2024). Exact acceleration, deceleration, friction and air values of the Genesis games, including the 'braking is stronger than friction' rule.

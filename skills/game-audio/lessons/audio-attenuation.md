@@ -43,10 +43,14 @@ Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
 - **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Steam Audio Unity integration](https://valvesoftware.github.io/steam-audio/doc/unity/index.html) (Valve, 2024). Physically based distance attenuation, air absorption and occlusion in a cross-engine spatialiser.
 - [Sound Attenuation](https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine) (Epic Games, 2024). Attenuation shapes, falloff functions, low-pass by distance and occlusion settings.

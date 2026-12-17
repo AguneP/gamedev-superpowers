@@ -44,6 +44,8 @@ Rewards in VR are physical: picking up and inspecting a drop takes seconds and a
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Schedules of reinforcement](https://doi.org/10.1037/10627-000) (C. B. Ferster, B. F. Skinner, 1957). The original catalog of fixed/variable ratio and interval schedules and the response patterns each one produces.
 - [A neural substrate of prediction and reward](https://doi.org/10.1126/science.275.5306.1593) (Wolfram Schultz, Peter Dayan, P. Read Montague, 1997). Dopamine neurons fire to unexpected rewards, shift to the cue once a reward is predicted, and dip when a predicted reward is missing.
 - [What is the role of dopamine in reward: hedonic impact, reward learning, or incentive salience?](https://doi.org/10.1016/S0165-0173(98)00019-8) (Kent C. Berridge, Terry E. Robinson, 1998). Argues dopamine signals 'wanting' (incentive salience) rather than pleasure: the useful correction to 'dopamine hit' talk.

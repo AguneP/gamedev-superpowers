@@ -44,6 +44,8 @@ A 5-10 ms GC pause misses one or more VR frames. Defer full collections to loadi
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Taking back control of Garbage Collection in Unreal Engine](https://tomlooman.com/unreal-engine-garbage-collection-subsystem/) (Tom Looman, 2026). Ties GC to game state: pause collection during combat with GEngine->PauseGarbageCollection() and resume when calm (UE 5.8), with a working subsystem from Project Orion and the built-in safety limits.
 - [Incremental Garbage Collection in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/incremental-garbage-collection-in-unreal-engine) (Epic Games, 2026). Splitting reachability analysis across frames with a per-frame time limit (gc.AllowIncrementalReachability, gc.IncrementalReachabilityTimeLimit).
 - [Garbage collection modes](https://docs.unity3d.com/Manual/performance-incremental-garbage-collection.html) (Unity, 2026). Incremental versus non-incremental GC in Unity and how to control collection timing.

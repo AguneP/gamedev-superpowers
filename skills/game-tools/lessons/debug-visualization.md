@@ -44,6 +44,8 @@ Screen-space overlays do not work in a headset. Draw debug shapes in world space
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Dear ImGui](https://github.com/ocornut/imgui) (Omar Cornut, 2026). The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs.
 - [Immediate-Mode Graphical User Interfaces](https://caseymuratori.com/blog_0001) (Casey Muratori, 2005). The original explanation of the immediate-mode idea: no widget objects to create and keep in sync, just a call per frame. The same idea drives debug draw.
 - [In-Game Debugging and Visualization Tools](https://gdcvault.com/play/1016125/contactUs) (David "Rez" Graham (Electronic Arts), 2012). Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership.

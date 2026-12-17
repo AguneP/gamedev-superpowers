@@ -42,6 +42,8 @@ Enemies that steer into the player's personal space feel threatening in VR. Add 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/gdc99/) (Craig W. Reynolds, 1999). The source: seek, flee, arrive, pursuit, evasion, wander, obstacle avoidance, path following, separation, cohesion, alignment, all from steering = desired - velocity.
 - [Flocks, Herds, and Schools: A Distributed Behavioral Model](https://doi.org/10.1145/37401.37406) (Craig W. Reynolds, 1987). Boids: emergent group motion from three local rules.
 - [Programming Game AI by Example](https://www.oreilly.com/library/view/programming-game-ai/9781556220784/) (Mat Buckland, 2005, Ch. 3 How to Create Autonomous Moving Game Agents). Full C++ implementation of the Reynolds behaviors and how to combine them (weighted sum vs prioritised).

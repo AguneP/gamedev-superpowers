@@ -1,6 +1,6 @@
 ---
 name: game-builds
-description: "Use when the user wants to build something ambitious from scratch, or to learn a game technology by building it: a raycaster, software rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or 3D on hardware that should not run it. Gives an ordered plan with checks and the best sources for each step."
+description: "Read when the user wants to build something ambitious from scratch or learn a game technology by building it: a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or 3D on hardware that should not run it. Gives an ordered plan with checks and the best sources."
 ---
 
 # Build it

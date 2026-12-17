@@ -44,6 +44,8 @@ In VR some 'stats' are physical, such as weapon weight, grip strength or swing s
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [GASDocumentation: Modifiers and modifier aggregation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). Documents Unreal GAS's aggregation, ((BaseValue + Additive) * Multiplicitive) / Division, plus Override, and that Multiply modifiers are summed before applying.
 - [Gameplay Attributes and Attribute Sets for the Gameplay Ability System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine) (Epic Games, 2024). Base value versus current value and how active effects change the current value.
 - [Gameplay Effects for the Gameplay Ability System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) (Epic Games, 2024). Modifier operations, durations and stacking policies in a production system.

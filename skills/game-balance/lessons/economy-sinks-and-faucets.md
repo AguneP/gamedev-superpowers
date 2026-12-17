@@ -44,9 +44,13 @@ VR sessions are often shorter and more physical than flatscreen ones, on Quest/s
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Dome Keeper**: Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips. [Dome Keeper — game overview](https://godotengine.org/showcase/dome-keeper/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Value chains: A method for creating and balancing faucet-and-drain game economies](https://lostgarden.com/2021/12/12/value-chains/) (Daniel Cook, 2021). A practical method to map resources from source to drain and tie each to a player need.
 - [Virtual Worlds: A First-Hand Account of Market and Society on the Cyberian Frontier](https://doi.org/10.2139/ssrn.294828) (Edward Castronova, 2001). Early economic study of EverQuest showing virtual economies follow real economic behavior. Crossref lists 2002 for the SSRN record.

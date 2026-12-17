@@ -44,6 +44,8 @@ Reading text in a headset is slower and menus float in space, so keep choices fe
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) (Jakob Nielsen, 2006). Defer advanced or rare options to a second level; how to pick what goes on the first screen.
 - [On the rate of gain of information](https://doi.org/10.1080/17470215208416600) (W. E. Hick, 1952). Choice reaction time rises with the log of the number of equally likely options.
 - [Stimulus information as a determinant of reaction time](https://doi.org/10.1037/h0056940) (Ray Hyman, 1953). Shows the slope is in bits of information: frequent options are chosen faster than rare ones, not just fewer options.

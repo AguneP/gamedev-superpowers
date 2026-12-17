@@ -42,10 +42,14 @@ Group the head and hands of a remote avatar so they appear together. Keep tracki
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Destiny**: A public area can outlive the player hosting its physics. Bungie split activity logic from local simulation so players could move between encounters and the physics host could change. [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s)
 - **Fortnite Battle Royale**: Persistent graph nodes reuse lists of relevant actors across frames and connections. Look at the grid node to see how a server avoids repeated distance tests. [Replication Graph Overview and Proper Replication Methods](https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Interest management for distributed virtual environments](https://doi.org/10.1145/2535417) (Elvis S. Liu & Georgios K. Theodoropoulos, 2014, ACM Computing Surveys · spatial filtering). Compare ways to partition space and select recipients.
 - [Actor Relevancy](https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine) (Epic Games, UE 5, Relevancy checks). Shows how owner and distance rules interact per connection.

@@ -44,6 +44,8 @@ VR input is continuous (6DoF hand poses every frame), so commands work best for 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Command](https://gameprogrammingpatterns.com/command.html) (Robert Nystrom, 2014). Input handling, actor commands, undo/redo and why commands are an object-oriented replacement for callbacks.
 - [Developing Your Own Replay System](https://www.gamedeveloper.com/programming/developing-your-own-replay-system) (Cyrille Wagner, 2004). Recording inputs, delta time and RNG seeds for deterministic replays, versus saving full state.
 - [Design Patterns: Elements of Reusable Object-Oriented Software](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610) (Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, 1994). The original catalog entry for Command (undoable operations, queuing, logging).

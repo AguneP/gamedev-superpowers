@@ -54,6 +54,8 @@ Sparkle that differs between the two eyes is very noticeable and tiring, so keep
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first.
 - [Microfacet Models for Refraction through Rough Surfaces](https://www.graphics.cornell.edu/~bjw/microfacetbsdf.pdf) (Bruce Walter, Stephen Marschner, Hongsong Li, Kenneth Torrance, 2007). The paper that brought GGX to graphics. Read it for the plain review of microfacet theory and the argument for GGX's long tail over Beckmann.
 - [Physically-Based Shading at Disney](https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley (Walt Disney Animation Studios), 2012). Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.

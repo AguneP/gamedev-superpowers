@@ -44,10 +44,14 @@ Never load synchronously during gameplay in VR: the freeze becomes a frozen or r
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Cassette Beasts**: Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds. [Godot Showcase — Cassette Beasts](https://godotengine.org/article/godot-showcase-cassette-beasts/)
 - **Subnautica**: Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region. [Five platforms, 6M+ copies: Creating the undersea world of Subnautica](https://create.unity.com/subnautica-case-study)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Asset Manager for Data Assets & Async Loading](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) (Tom Looman, 2020). Practical guide to Primary Data Assets, soft references, async loading in C++ and Blueprint, Asset Bundles (load only the UI part of an item) and preloading. Updated 2026.
 - [Asynchronous Asset Loading in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine) (Epic Games, 2026). Soft object pointers, FStreamableManager and the async load API.

@@ -54,6 +54,8 @@ A physics hand pulled toward a tracked controller by a stiff spring is the stres
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Integration Basics](https://gafferongames.com/post/integration_basics/) (Glenn Fiedler (Gaffer On Games), 2004). The shortest path from F = ma to working code: explicit Euler, semi-implicit Euler and RK4 on the same spring, with the energy gain and the phase drift visible in the plots.
 - [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) (Thomas Jakobsen (IO Interactive), 2001). The Hitman paper that made Verlet integration the default for ropes, cloth and ragdolls: position-only state, velocity implied by the last position, and a stability argument that needs no mathematics.
 - [Numerical Methods](https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf) (Erin Catto (Blizzard), 2015). The Box2D author compares explicit, implicit and semi-implicit Euler with eigenvalue plots, shows where each goes unstable, and explains why semi-implicit Euler is the cheap, stable default.

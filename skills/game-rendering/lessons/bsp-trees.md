@@ -44,6 +44,8 @@ A BSP itself is cheap, but its main gift, exact back-to-front order, matters les
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [On visible surface generation by a priori tree structures](https://doi.org/10.1145/965105.807481) (Henry Fuchs, Zvi M. Kedem, Bruce F. Naylor, 1980). The original BSP-tree paper: split space by planes once, offline, so any viewpoint gets a correct back-to-front (or front-to-back) order cheaply.
 - [Graphics Programming Black Book, Ch. 59: The Idea of BSP Trees](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-59.md) (Michael Abrash, 1997). Plain-language explanation of BSP trees and how walking them gives a visibility order, by the Quake renderer's co-author.
 - [Graphics Programming Black Book, Ch. 60: Compiling BSP Trees](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md) (Michael Abrash, 1997). How a tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits.

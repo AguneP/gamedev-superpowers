@@ -44,10 +44,14 @@ Head tracking makes players lean around corners and expect sound to follow, so s
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
 - **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/contactUs)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Wwise Spatial Audio: Acoustics (Rooms and Portals, diffraction, obstruction and occlusion)](https://www.audiokinetic.com/en/library/edge/?source=SDK&id=spatial_audio.html) (Audiokinetic, 2024). The standard middleware model: rooms and portals for propagation, diffraction around edges, and how obstruction and occlusion map to volume and low-pass.
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, 2024). Free, open-source raycast occlusion, transmission through materials, reflections and pathing, with Unity, Unreal, FMOD and Wwise plugins.

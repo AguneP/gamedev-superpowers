@@ -42,6 +42,8 @@ Cull against the union of both eye frusta (engines do this in single-pass stereo
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [View frustum culling](https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/) (Fabian Giesen, 2010). Short and precise: plane tests for spheres and boxes, the 'p-vertex' trick, and what to optimize.
 - [Hierarchical Geometric Models for Visible Surface Algorithms](https://doi.org/10.1145/360349.360354) (James H. Clark, 1976). Introduced bounding-volume hierarchies for culling and the idea of level of detail.
 - [Optimized View Frustum Culling Algorithms for Bounding Boxes](https://doi.org/10.1080/10867651.2000.10487517) (Ulf Assarsson, Tomas Möller, 2000). Faster box tests, plane coherency and octant tests.

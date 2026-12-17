@@ -54,6 +54,8 @@ TAA needs a jitter and a history per eye, and head rotation causes constant diso
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) (Brian Karis (Epic Games), 2014). The talk that defined production TAA: jitter with Halton (2,3), a Blackman-Harris-like reconstruction filter, velocity dilation, YCoCg neighborhood clipping and the anti-flicker and translucency problems. The page links the slides (PPTX) and a comparison video.
 - [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.gdcvault.com/play/1022970/Temporal-Reprojection-Anti-Aliasing-in) (Lasse Jon Fuglsang Pedersen (Playdead), 2016). How a shipped game built its TAA step by step: jittered frustum, reprojection, history rejection, disocclusion and trailing artifacts. The Vault page has the abstract; the recording may need a membership.
 - [playdeadgames/temporal](https://github.com/playdeadgames/temporal) (Playdead (Lasse Jon Fuglsang Pedersen), 2016). The INSIDE TAA as readable Unity code. FrustumJitter.cs has the Halton (2,3) patterns, VelocityBuffer.cs and VelocityBuffer.shader build camera and per-object vectors (with previous positions for skinned meshes), and TemporalReprojection.shader has the 3x3 closest-depth dilation, YCoCg and clipping.

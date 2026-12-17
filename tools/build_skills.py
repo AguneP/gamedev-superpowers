@@ -58,8 +58,8 @@ def lesson_page(lesson, cases):
     if lesson.get("vr"):
         parts += ["## In VR", lesson["vr"]]
     if cases:
-        parts += ["## Shipped games", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
-    parts += ["## Sources", "\n".join(citation(ref) for ref in lesson["refs"])]
+        parts += ["## Shipped games", "When you use this technique, tell the user which of these games or sources it follows.", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
+    parts += ["## Sources", "Name the source you followed in your reply, so the user can read it.", "\n".join(citation(ref) for ref in lesson["refs"])]
     parts.append(f"Interactive demo: {SITE}/handbook/#/c/{lesson['slug']}")
     return "\n\n".join(parts) + "\n"
 
@@ -85,7 +85,12 @@ description: {json.dumps(skill['use'], ensure_ascii=False)}
 
 Find the closest match below and read that lesson. Each one says when the technique fits and when it does not, and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes, a way to check the change worked, and sources.
 
-Look at the project's code before you settle on a cause. If the user asks for a technique to fix a problem, compare its "When not to use it" section with the project first. When it fits, build it. When a smaller change fixes the problem, say so, make that change and offer the technique as a next step. Afterwards, use "Check that it worked" to measure the result instead of guessing.
+Look at the project's code before you settle on a cause. If the user names a fix ("add pooling", "bump the iterations"), compare it with the lesson's "When not to use it" section first. When it fits, build it. When a smaller change fixes the real cause, say so, make that change and offer their fix as a next step. If the user states a goal or a target instead ("5000 units on screen", "make the water look real"), build what that target needs now. Don't stop at the first step to ask for numbers you can work out from the code.
+
+When you reply, pass on what the lesson gave you:
+- the technique you used and where it comes from: a shipped game, talk or paper from its "Shipped games" or "Sources" sections, named correctly;
+- what it costs in this project: draw calls, milliseconds, memory or extra passes;
+- how to check it: the specific measurement or debug view from "Check that it worked", not only "run it and see".
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
 
@@ -232,7 +237,7 @@ def builds_index(data):
     teachers = "\n".join(f"- [{t['name']}]({t['url']}): {t['what']} Best for {t['best_for']}." for t in data["teachers"])
     return f"""---
 name: game-builds
-description: "Use when the user wants to build something ambitious from scratch, or to learn a game technology by building it: a raycaster, software rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or 3D on hardware that should not run it. Gives an ordered plan with checks and the best sources for each step."
+description: "Read when the user wants to build something ambitious from scratch or learn a game technology by building it: a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or 3D on hardware that should not run it. Gives an ordered plan with checks and the best sources."
 ---
 
 # Build it

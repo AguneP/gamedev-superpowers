@@ -44,9 +44,13 @@ Same rules; on Quest make sure the eye buffers use an sRGB format so the composi
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/) (John Hable, 2010). The clearest explanation of why lighting must happen in linear space, with side-by-side images.
 - [The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear) (Larry Gritz, Eugene d'Eon, 2007). Where gamma errors creep into a renderer (textures, lighting, mipmaps, blending) and how to fix each.

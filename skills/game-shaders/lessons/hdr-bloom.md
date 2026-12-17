@@ -52,6 +52,8 @@ Bloom is a full-screen pass per eye, so a six-mip chain doubles in cost and is m
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) (Jorge Jimenez (Activision), 2014). The mip-chain bloom used by most engines today: progressive downsample with a firefly-safe weighting, tent upsample, low blend strength and no threshold. The page links the slides (a large PPTX).
 - [Physically Based Bloom](https://learnopengl.com/Guest-Articles/2022/Phys.-Based-Bloom) (LearnOpenGL guest article, 2022). Code and the exact filter weights for the Jimenez method: the 13-tap downsample (0.125, 0.0625, 0.03125 groups), Karis average on the first mip, and the 3x3 tent upsample.
 - [Bloom](https://learnopengl.com/Advanced-Lighting/Bloom) (Joey de Vries, 2016). The classic version: extract bright pixels with a threshold, blur with a two-pass Gaussian, add back in HDR. Easier to read, more expensive for a wide glow.

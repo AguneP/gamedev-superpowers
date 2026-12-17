@@ -44,6 +44,8 @@ Lockstep's input delay is felt more in VR, but head and hand tracking should nev
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond) (Paul Bettner, 2001). How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.
 - [DOOM source: d_net.c — lockstep netplay](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c) (id Software, 1997). Peers swap only ticcmds kept in a BACKUPTICS ring buffer; no game tic runs until every player's input for it has arrived.
 - [DOOM source: g_game.c — demos and consistency check](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c) (id Software, 1997). Demos record each tic's ticcmd; in netgames each command carries a consistancy value (player x position or the random index) and a mismatch stops the game with 'consistency failure'.

@@ -1,6 +1,6 @@
 ---
 name: game-animation
-description: "Use when working on character animation: skeletal skinning, root motion and motion warping, motion matching, procedural legs and foot placement, ragdolls and physical animation, spring bones, cloth and hair, blend shapes and facial animation, retargeting. Also when feet slide, characters skate, poses pop or skinning collapses."
+description: "MUST read before writing or changing game code for: character animation, animator, blend tree, root motion, foot sliding, ice skating, IK, ragdoll. Do not skip because the task looks simple or familiar; default code misses what this holds. Read before writing character animation code: animation state machines and blending, root motion, foot placement and IK, ragdolls, hair and cloth springs, facial animation, retargeting, motion matching, in any engine (Godot, Unity, Unreal, three.js, custom), even when the request looks simple. Also when feet slide, characters skate or float, poses pop or skinning collapses at joints."
 ---
 
 # Animation
@@ -9,7 +9,12 @@ How characters move: skinning, root motion, motion matching, procedural animatio
 
 Find the closest match below and read that lesson. Each one says when the technique fits and when it does not, and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes, a way to check the change worked, and sources.
 
-Look at the project's code before you settle on a cause. If the user asks for a technique to fix a problem, compare its "When not to use it" section with the project first. When it fits, build it. When a smaller change fixes the problem, say so, make that change and offer the technique as a next step. Afterwards, use "Check that it worked" to measure the result instead of guessing.
+Look at the project's code before you settle on a cause. If the user names a fix ("add pooling", "bump the iterations"), compare it with the lesson's "When not to use it" section first. When it fits, build it. When a smaller change fixes the real cause, say so, make that change and offer their fix as a next step. If the user states a goal or a target instead ("5000 units on screen", "make the water look real"), build what that target needs now. Don't stop at the first step to ask for numbers you can work out from the code.
+
+When you reply, pass on what the lesson gave you:
+- the technique you used and where it comes from: a shipped game, talk or paper from its "Shipped games" or "Sources" sections, named correctly;
+- what it costs in this project: draw calls, milliseconds, memory or extra passes;
+- how to check it: the specific measurement or debug view from "Check that it worked", not only "run it and see".
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
 

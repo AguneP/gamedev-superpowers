@@ -44,6 +44,8 @@ I could not verify the late-2026 state of WebXR together with WebGPU, so check t
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [WebGPU Fundamentals](https://webgpufundamentals.org/) (Gregg Tavares and contributors, 2022). The best step-by-step tutorial: triangle, uniforms, textures, compute, then techniques. It includes lessons on timing with timestamps, compatibility mode, and optional features and limits. Read the basics and compute lessons first.
 - [WebGPU (W3C Candidate Recommendation Draft)](https://www.w3.org/TR/webgpu/) (W3C GPU for the Web Working Group, 2026). The authority on limits (default maxComputeInvocationsPerWorkgroup 256, workgroup storage 16,384 bytes, 65,535 workgroups per dimension), features such as timestamp-query, and the error model. Use it to look up what you may rely on.
 - [WebGPU Best Practices](https://toji.dev/webgpu-best-practices/) (Brandon Jones (Toji), 2023). Practical advice from a Chrome WebGPU engineer: buffer uploads, bind groups, render bundles, indirect draws, device loss. The indirect draws article has the measured cost of many small argument buffers.

@@ -54,12 +54,16 @@ VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 - **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)
 - **Half-Life 2 (2004)**: Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing. [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [SMAA: Enhanced Subpixel Morphological Antialiasing](https://doi.org/10.1111/j.1467-8659.2012.03014.x) (Jorge Jimenez, Jose I. Echevarria, Tiago Sousa, Diego Gutierrez, 2012). Morphological AA done well, and how it combines with MSAA and temporal supersampling.
 - [A Survey of Temporal Antialiasing Techniques](https://doi.org/10.1111/cgf.14018) (Lei Yang, Shiqiu Liu, Marco Salvi, 2020). How TAA works, why it ghosts and blurs, and the fixes used in shipped engines.

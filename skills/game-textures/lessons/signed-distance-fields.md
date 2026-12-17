@@ -44,6 +44,8 @@ VR text is viewed at changing distances and angles, with the headset's lenses ma
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha and alpha-test it at 0.5: sharp text and decals from a 64x64 or 128x128 texture, plus soft edges, outlines, glows and drop shadows from the same data.
 - [Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces](https://doi.org/10.1007/s003710050084) (John C. Hart, 1996). Ray marching by distance: step along a ray by the distance-field value, which can never overshoot a surface. The basis of SDF ray marching in shaders.
 - [Adaptively sampled distance fields](https://doi.org/10.1145/344779.344899) (Sarah F. Frisken, Ronald N. Perry, Alyn P. Rockwood, Thouis R. Jones, 2000). Distance fields sampled more densely only where detail needs it, so sharp features do not cost a uniformly fine grid.

@@ -44,9 +44,13 @@ Physical effort makes play sessions shorter and more variable in VR, on Quest/st
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Dome Keeper**: Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips. [Dome Keeper — game overview](https://godotengine.org/showcase/dome-keeper/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Level 7: Advancement, Progression and Pacing](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (Ian Schreiber, 2010). Progression as challenge versus skill plus power, and how to pace power growth in PvE and PvP.
 - [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). Book-length treatment, including progression in PvE games and cost and power curves.

@@ -42,10 +42,14 @@ Controller laser pointers, hand-tracking pinch rays and eye-tracked gaze (PSVR2,
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (1993)**: Collision and sight tests use precomputed data: a 128-unit blockmap grid limits which lines are tested, and the REJECT table answers 'can sector A ever see sector B' before any trace runs. Cheap tests first, expensive traces only when needed. [DOOM source: p_sight.c — REJECT and line of sight](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c)
 - **Wolfenstein 3D (1992)**: Wolf3D casts one ray per screen column across a flat tile grid, so walls are always the same height and at right angles. DOOM swapped this for BSP rendering to get varying heights, angled walls and lighting. [Game Engine Black Book: Wolfenstein 3D (2nd ed.)](https://fabiensanglard.net/gebbwolf3d/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.3 Intersecting Lines, Rays, and (Directed) Segments). Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges.
 - [Fast, Minimum Storage Ray-Triangle Intersection](https://doi.org/10.1080/10867651.1997.10487468) (Tomas Möller, Ben Trumbore, 1997). The ray-triangle test used almost everywhere.

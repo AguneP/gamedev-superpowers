@@ -44,6 +44,8 @@ Interactables are a good fit for composition on every headset: a Grabbable, a Us
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Component](https://gameprogrammingpatterns.com/component.html) (Robert Nystrom, 2014). The chapter on splitting one monolithic class into independent components, with the communication options between them.
 - [Evolve Your Hierarchy: Refactoring Game Entities with Components](https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/) (Mick West, 2007). First-hand account of moving Tony Hawk-era Neversoft code from a deep hierarchy to components.
 - [A Data-Driven Game Object System](https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf) (Scott Bilas, 2002). Dungeon Siege's component-based object system, an early shipped example of composition defined in data.

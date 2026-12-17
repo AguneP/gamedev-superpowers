@@ -43,10 +43,14 @@ Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→12
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [The Asynchronous Time Warp for Virtual Reality on Consumer Hardware](https://doi.org/10.1145/2993369.2993375) (J.M.P. van Waveren, 2016). The definitive write-up of timewarp: how the compositor re-projects the last frame to the newest head pose, and what it cannot fix.
 - [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf) (Alex Vlachos (Valve), 2016). Valve's frame-timing model for VR: adaptive quality to avoid missed frames, and reprojection as the fallback.

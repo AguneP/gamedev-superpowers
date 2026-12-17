@@ -54,6 +54,8 @@ Headset and controllers give only the head and two hands, so the body is solved 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [IK Rig Animation Retargeting in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine) (Epic Games, 2026). The most complete practical guide: an IK Rig per skeleton with retarget chains and a pelvis, an IK Retargeter asset, and editing the Retarget Pose with Auto Align to cancel T-pose versus A-pose differences.
 - [Retargeting Operation Stack](https://dev.epicgames.com/documentation/en-us/unreal-engine/retargeting-operation-stack-in-unreal-engine) (Epic Games, 2026). The newer, more explicit structure: ops for Pelvis Motion, FK Chains (rotation and translation modes), Run IK Rig, Pin Bones, Stretch Chains, Pole Vector Alignment and Root Motion, showing each step a retargeter needs.
 - [Retarget humanoid animation (Unity manual)](https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting) (Unity Technologies, 2026). Unity's Humanoid workflow: set Animation Type to Humanoid, create the avatar from the model in a T-stance, then play the same Animator Controller on another humanoid.

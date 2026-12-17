@@ -42,11 +42,15 @@ Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a cl
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **F.E.A.R.**: A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions. [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf)
 - **For Honor**: Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input. [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road)
 - **Half-Life (1998)**: Half-Life's monsters run schedules, short scripts of tasks like 'find cover' or 'reload'. Conditions such as seeing the enemy or hearing a sound interrupt the current schedule and choose a new one. Designers could also take a monster over with scripted_sequence for story beats. [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Game Programming Patterns](https://gameprogrammingpatterns.com/state.html) (Robert Nystrom, 2014, State chapter). Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples.
 - [Statecharts: A Visual Formalism for Complex Systems](https://doi.org/10.1016/0167-6423(87)90035-9) (David Harel, 1987). Hierarchical and parallel states, the answer when a flat FSM explodes in transitions.

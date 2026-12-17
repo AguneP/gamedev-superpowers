@@ -56,9 +56,13 @@ Parallax and POM look flat in stereo up close because both eyes see the same fak
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Parallax Mapping](https://learnopengl.com/Advanced-Lighting/Parallax-Mapping) (Joey de Vries, 2015). Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each.
 - [Dynamic parallax occlusion mapping with approximate soft shadows](https://doi.org/10.1145/1111411.1111423) (Natalya Tatarchuk, 2006). The standard POM technique: ray-march the height field per pixel, add self-shadowing, and pick the sample count from the view angle.

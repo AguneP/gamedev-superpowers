@@ -42,9 +42,13 @@ Meta's VRC requirements and PlayStation's TRCs both expect comfort options. Comf
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Half-Life: Alyx**: Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life. [How height, audio cues, and trust sculpted VR locomotion in Half-Life: Alyx](https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [A Discussion of Cybersickness in Virtual Environments](https://doi.org/10.1145/333329.333344) (Joseph J. LaViola Jr., 2000). The sensory-conflict explanation of simulator sickness and the factors that make it worse.
 - [Combating VR Sickness through Subtle Dynamic Field-of-View Modification](https://doi.org/10.1109/3DUI.2016.7460053) (Ajoy S. Fernandes, Steven K. Feiner, 2016). The study behind the movement vignette: restricting the FOV while moving reduced sickness without players noticing much.

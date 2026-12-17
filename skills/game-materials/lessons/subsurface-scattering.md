@@ -55,6 +55,8 @@ A screen-space pass runs per eye and faces are viewed close, so the kernel cover
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time](http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf) (Evgenii Golubev (Unity), 2018). The whole shipped pipeline in one deck with speaker notes: importance-sampled Burley profile, depth-aware bilateral weights, thin versus thick transmission, a sample-count LOD (none, 21, 55) and per-pixel rotation. The notes explain each step.
 - [Separable Subsurface Scattering](http://www.iryoku.com/separable-sss/) (Jorge Jimenez, Karoly Zsolnai, Adrian Jarabo, Christian Freude, Thomas Auzinger, Xian-Chun Wu, Javier von der Pahlen, Michael Wimmer, Diego Gutierrez, 2015). Two 1D convolutions and about seven samples per pixel, under half a millisecond, with source code and a demo. The easiest high-quality SSS to add to an existing renderer.
 - [Extending the Disney BRDF to a BSDF with Integrated Subsurface Scattering](https://blog.selfshadow.com/publications/s2015-shading-course/burley/s2015_pbs_disney_bsdf_notes.pdf) (Brent Burley (Walt Disney Animation Studios), 2015). Source of normalized diffusion: R(r) = (e^(-r/d) + e^(-r/3d)) / (8 pi d r), a profile that integrates to 1 so base color stays the albedo and artists only set a scatter distance per channel.

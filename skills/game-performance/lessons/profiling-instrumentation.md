@@ -44,6 +44,8 @@ Profile on the headset and make sure reprojection is visible in the capture, bec
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Unreal Insights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine) (Epic Games, 2026). Official overview of the trace-based profiler: timing, counters, memory and networking views, and trace channels.
 - [ProfilerMarker](https://docs.unity3d.com/ScriptReference/Unity.Profiling.ProfilerMarker.html) (Unity, 2026). Unity's low-overhead way to add named scopes to C# code so they appear in the Profiler timeline.
 - [The Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html) (Godot Engine, 2026). Godot's built-in profiler: frame, physics and script function times, and how to read them.

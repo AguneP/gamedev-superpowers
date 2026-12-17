@@ -43,9 +43,13 @@ Quest: Multiview is the default and required for performance. PSVR2: single-pass
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Single Pass Instanced rendering](https://docs.unity3d.com/Manual/SinglePassInstancing.html) (Unity, 2024). How Unity draws both eyes with one instanced call, and the shader macros custom shaders need.
 - [OVR_multiview extension](https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt) (Khronos Group, 2016). The multiview extension used by mobile VR: one draw renders to several array layers with a per-view matrix.

@@ -44,6 +44,8 @@ The local head and hands are never predicted or corrected by the server; they al
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 - **Rocket League**: A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online. [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The)
 - **Halo: Reach**: Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair. [I Shot You First: Networking the Gameplay of HALO: REACH](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking)
@@ -51,6 +53,8 @@ The local head and hands are never predicted or corrected by the server; they al
 - **Quake III Arena**: The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending. [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Client-Side Prediction and Server Reconciliation](https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html) (Gabriel Gambetta, 2017). The clearest walk-through with a live demo: predict locally, number your inputs, and replay unacknowledged ones when the server state arrives.
 - [Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization](https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf) (Yahn W. Bernier (Valve), 2001). The Half-Life paper that defined input prediction, shared movement code on client and server, and server-side lag compensation for hit detection.

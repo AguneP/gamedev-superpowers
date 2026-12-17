@@ -60,6 +60,8 @@ Screen-space AO can differ between the two eyes because each eye sees different 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion) (Jorge Jimenez, Xian-Chun Wu, Angelo Pesce, Adrian Jarabo, 2016). GTAO: horizon-based AO that matches ray-traced ground truth, a multi-bounce fit, and specular occlusion, all within a console budget.
 - [Finding next gen: CryEngine 2](https://doi.org/10.1145/1281500.1281671) (Martin Mittring, 2007). Introduced screen-space ambient occlusion as shipped in Crysis.
 - [Image-space horizon-based ambient occlusion](https://doi.org/10.1145/1401032.1401061) (Louis Bavoil, Miguel Sainz, Rouslan Dimitrov, 2008). HBAO: marching the depth buffer to find horizon angles, the step between SSAO and GTAO.

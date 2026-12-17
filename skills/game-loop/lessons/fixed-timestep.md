@@ -42,11 +42,15 @@ Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jit
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 - **Rocket League**: A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online. [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The)
 - **DOOM (1993)**: Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game. [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/) (Glenn Fiedler, 2004). The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.
 - [Game Programming Patterns](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014, Game Loop chapter). Compares the loop variants (variable, fixed, fixed update + variable render) with their trade-offs.

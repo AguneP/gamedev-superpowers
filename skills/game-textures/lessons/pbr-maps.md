@@ -42,9 +42,13 @@ Specular aliasing (sparkling highlights on bumpy shiny surfaces) is very visible
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Real Shading in Unreal Engine 4](https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf) (Brian Karis (Epic Games), 2013). The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation.
 - [Physically-Based Shading at Disney](https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley, 2012). Where the artist-friendly base color/metallic/roughness parameterisation comes from.

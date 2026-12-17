@@ -44,6 +44,8 @@ Baked lighting is the main reason standalone VR scenes look good: on Quest-class
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Graphics Programming Black Book, Ch. 68: Quake's Lighting Model](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md) (Michael Abrash, 1997). Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.
 - [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) (Jason L. Mitchell, Gary McTaggart, Chris Green, 2006). Radiosity normal mapping: baked light stored for three basis directions so normal maps still respond to it; plus the ambient cube that lights moving characters from the bake.
 - [VRAD](https://developer.valvesoftware.com/wiki/VRAD) (Valve, 2026). Source's lighting compiler: bounces light through the compiled BSP with radiosity and writes lightmaps, ambient samples and per-vertex prop lighting.

@@ -42,9 +42,13 @@ Buttons buffer the same way. For gesture inputs (swing, throw, grab), buffer the
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Celeste**: Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs. [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) (Maddy Thorson, 2020). Jump buffering explained alongside coyote time, from a game where both were tuned frame by frame.
 - [SF Seminar, Hour 9: The Basics of Attacking — Attack Composition](https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en) (Capcom (Shadaloo C.R.I.), 2019). Fighting-game view of startup/active/recovery frames, the timeline that input buffers are designed around.

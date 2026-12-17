@@ -42,9 +42,13 @@ Hand-held weapons reach 10+ m/s in a swing and move between frames by more than 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Celeste / TowerFall**: Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls. [Celeste & TowerFall Physics](https://maddymakesgames.com/articles/celeste_and_towerfall_physics)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Continuous Collision](https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf) (Erin Catto (Box2D), 2013). The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.5 Dynamic Intersection Tests (swept spheres, moving AABBs, interval halving)). The exact tests behind a sweep: what to compute when the object moves between frames.

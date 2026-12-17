@@ -54,6 +54,8 @@ VR usually favors forward (or clustered forward): MSAA is the cheapest clean ant
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (1993)**: To hit 35 Hz on a 386, DOOM uses 16.16 fixed-point integers and lookup tables (finesine, tantoangle) in place of floating point and trig calls. It fakes lighting by picking a darker palette row (COLORMAP) with distance, and draws monsters as one of 8 sprite angles. [DOOM Open Source Release](https://github.com/id-Software/DOOM)
 - **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
 - **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
@@ -61,6 +63,8 @@ VR usually favors forward (or clustered forward): MSAA is the cheapest clean ant
 - **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Clustered Deferred and Forward Shading](https://doi.org/10.2312/EGGH/HPG12/087-096) (Ola Olsson, Markus Billeter, Ulf Assarsson, 2012). The paper that introduced clustered shading: 3D clusters in view space, light lists per cluster, and why it scales better than 2D tiles when depth varies.
 - [Comprehensible rendering of 3-D shapes](https://doi.org/10.1145/97880.97901) (Takafumi Saito, Tokiichiro Takahashi, 1990). Origin of the G-buffer: storing per-pixel geometric attributes and shading them in a later pass.

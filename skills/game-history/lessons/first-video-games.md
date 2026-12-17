@@ -36,6 +36,8 @@ Thrown objects in VR use the same integration. Keep the physics step fixed so ar
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) (Brookhaven National Laboratory, How Did He Do It?). Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
 - [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) (Computer History Museum, Whole page). Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.
 

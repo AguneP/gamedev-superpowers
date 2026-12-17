@@ -44,6 +44,8 @@ Autosave at natural pauses rather than during action, and use async writes to av
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Unreal Engine C++ Save System](https://tomlooman.com/unreal-engine-cpp-save-system/) (Tom Looman, 2021). Full design and code for saving world and player state in Unreal: SaveGame-marked properties serialized to a byte array per actor, identifying actors by name, and loading before BeginPlay. Updated 2026.
 - [Saving and Loading Your Game in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine) (Epic Games, 2026). The USaveGame object and the sync and async save/load functions.
 - [Saving games](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) (Godot Engine, 2026). Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary.

@@ -41,6 +41,8 @@ Check the silhouette from several head positions.
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Shading](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html) (Blender Foundation, Shade Smooth and Shade Flat). See how normals affect shading while geometry stays fixed.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 5, Shading Basics (Gouraud & Phong Normal Interpolation)). Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, Chapter 7, Shading & Surface Normals). Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries.

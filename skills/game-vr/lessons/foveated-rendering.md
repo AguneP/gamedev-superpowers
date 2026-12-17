@@ -42,9 +42,13 @@ Quest: fixed foveation everywhere, eye-tracked on Quest Pro. PSVR2: eye-tracked 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Foveated 3D Graphics](https://doi.org/10.1145/2366145.2366183) (Brian Guenter, Mark Finch, Steven Drucker, Desney Tan, John Snyder, 2012). The first rendering system that lowered resolution outside the gaze point and measured how far users let it go.
 - [Towards Foveated Rendering for Gaze-Tracked Virtual Reality](https://doi.org/10.1145/2980179.2980246) (Anjul Patney et al. (NVIDIA), 2016). Why naive foveation shimmers, and contrast-preserving filtering that hides the lower peripheral rate.

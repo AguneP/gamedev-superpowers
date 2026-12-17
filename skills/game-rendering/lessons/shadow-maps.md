@@ -59,9 +59,13 @@ Shadow passes render once for both eyes (they depend on the light, not the eye),
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Casting Curved Shadows on Curved Surfaces](https://doi.org/10.1145/965139.807402) (Lance Williams, 1978). The original shadow-map paper: render depth from the light and compare.
 - [Common Techniques to Improve Shadow Depth Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps) (Microsoft, 2020). Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams.

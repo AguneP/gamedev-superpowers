@@ -44,6 +44,8 @@ Flow fields fit VR well because they keep the AI cost per frame low and steady, 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Crowd Pathfinding and Steering Using Flow Field Tiles](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf) (Elijah Emerson, 2013, Chapter 23). The Supreme Commander 2 system: cost, integration and flow field tiles plus a portal graph, so thousands of units share one path solve.
 - [Continuum crowds](https://doi.org/10.1145/1141911.1142008) (Adrien Treuille, Seth Cooper, Zoran Popović, 2006). The research that treats a crowd as a field: a dynamic potential field steers every agent toward its goal and around each other.
 - [Flow Field Pathfinding for Tower Defense](https://www.redblobgames.com/pathfinding/tower-defense/) (Amit Patel, 2014). An interactive explanation of one breadth-first search from the goal turning into a direction for every tile.

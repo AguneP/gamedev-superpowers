@@ -58,6 +58,8 @@ Rectangle lights cost a lot per pixel and you render twice, so on standalone hea
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Real-Time Polygonal-Light Shading with Linearly Transformed Cosines](https://eheitzresearch.wordpress.com/415-2/) (Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt, 2016). The paper behind real-time rectangle lights: fit a GGX lobe with a transformed cosine, apply the inverse transform to the polygon and integrate a clamped cosine analytically. Slides, supplemental material and a WebGL demo are linked from the page.
 - [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) (Brian Karis (Epic Games), 2013). The Area Lights section lists the requirements for a good method, shows why widening the specular lobe fails for GGX, and derives the representative point method with its energy normalization for sphere and tube lights. Also the windowed inverse-square falloff.
 - [Real-Time Area Lighting: a Journey from Research to Production](https://blog.selfshadow.com/publications/s2016-advances/) (Stephen Hill, Eric Heitz, 2016). What went wrong between the paper and a shipped renderer: numerical stability of the lookup tables, horizon clipping, a cheaper clipped form factor, textured lights and the cost (about 0.9 ms on a PS4 at 1080p).

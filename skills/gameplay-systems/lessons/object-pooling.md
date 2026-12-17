@@ -42,6 +42,8 @@ A GC spike is a dropped frame in the headset. Pool projectiles, impact effects, 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Game Programming Patterns](https://gameprogrammingpatterns.com/object-pool.html) (Robert Nystrom, 2014, Object Pool chapter). Free-list pools, fragmentation, what to do when the pool is empty, and when NOT to pool.
 - [ObjectPool<T>](https://docs.unity3d.com/ScriptReference/Pool.ObjectPool_1.html) (Unity Scripting API, 2024). Built-in pool with create/get/release/destroy callbacks and a max size.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Section 6.2 Memory Management (pool allocators)). Engine-level pool allocators and why fixed-size blocks avoid fragmentation.

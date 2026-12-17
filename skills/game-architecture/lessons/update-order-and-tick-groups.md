@@ -44,6 +44,8 @@ In VR the headset and controller poses are updated late in the frame (late latch
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Update Method](https://gameprogrammingpatterns.com/update-method.html) (Robert Nystrom, 2014). Per-object update, its ordering pitfalls and modifying the object list during update.
 - [Game Loop](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014). The frame structure that update phases live in, including fixed steps and interpolation.
 - [Event function execution order](https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html) (Unity Technologies, 2024). The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering.

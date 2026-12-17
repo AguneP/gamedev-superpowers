@@ -54,6 +54,8 @@ A flat impostor card has no depth cue, and stereo makes it obvious up close, so 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Impostor Baker Plugin in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine) (Epic Games, 2026). A shipping pipeline in plain words: full-sphere and hemisphere impostors, a 12 x 12 frame grid for distant foliage, three-frame blending and the cost compared with billboard cards.
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
 - [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The article that popularized the octahedral layout in games: mapping a direction to a frame grid, blending nearby frames, and baking depth and normals so impostors can be lit and parallaxed.

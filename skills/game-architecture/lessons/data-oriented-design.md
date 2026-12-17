@@ -44,10 +44,14 @@ VR has to render two views at 72–120 Hz (11 ms or less per frame), so moving s
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
 - **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Data-Oriented Design and C++](https://www.youtube.com/watch?v=rX0ItVEVjHc) (Mike Acton (Insomniac Games), 2014). The talk that popularized DOD: the data and its transforms are the program, so design for how the hardware reads memory.
 - [Data-Oriented Design: Software Engineering for Limited Resources and Short Schedules](https://www.dataorienteddesign.com/dodbook/) (Richard Fabian, 2018, Whole book (free HTML edition)). Already cited per concept; listed here so it shows in the library.

@@ -53,6 +53,8 @@ Stereo rendering doubles instanced draw work, so keep per-tile instance counts l
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [GPU-Based Procedural Placement in Horizon Zero Dawn](https://www.guerrilla-games.com/read/gpu-based-procedural-placement-in-horizon-zero-dawn) (Jaap van Muijden (Guerrilla), 2017). How a shipped open world places all its nature: artist-painted world data, ecotopes, density maps, a dither pattern with thresholds to discretize density into objects, and layered dithering to avoid collisions. The deck gives the numbers (500+ assets, 100,000+ objects, about 250 microseconds, about 4 MB per km2).
 - [Fast Poisson Disk Sampling in Arbitrary Dimensions](https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf) (Robert Bridson, 2007). Two pages, the whole algorithm: a background grid with cells of r over the dimension, an active list, and k = 30 candidates in the annulus between r and 2r. It is O(n) and works in any dimension.
 - [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel (Red Blob Games), 2015). Elevation and moisture noise turned into biomes with a lookup table, the banding problem of using elevation alone, and why the Whittaker triangle can be stretched into a square for a table or a GPU texture.

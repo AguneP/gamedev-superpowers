@@ -44,6 +44,8 @@ Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) pr
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). The balance textbook covering combat math, numeric relationships and how to compare costs and benefits.
 - [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Comparing items by the HP they save, plus linear vs diminishing-returns relationships.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). Putting a defense stat on the same cost curve as offense.

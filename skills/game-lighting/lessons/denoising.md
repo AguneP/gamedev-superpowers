@@ -55,6 +55,8 @@ Temporal denoisers are dangerous in VR: head motion causes constant disocclusion
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Spatiotemporal variance-guided filtering: real-time reconstruction for path-traced global illumination](https://doi.org/10.1145/3105762.3105770) (Christoph Schied, Anton Kaplanyan, Chris Wyman, Anjul Patney, Chakravarty R. Alla Chaitanya, John Burgess, Shiqiu Liu, Carsten Dachsbacher, Aaron Lefohn, Marco Salvi, 2017). SVGF: temporal accumulation, variance estimation and an edge-aware à-trous filter. The template most game denoisers still follow.
 - [Gradient Estimation for Real-time Adaptive Temporal Filtering](https://doi.org/10.1145/3233301) (Christoph Schied, Christoph Peters, Carsten Dachsbacher, 2018). A-SVGF: detects where lighting changed and drops history there, fixing the lag and ghosting of plain temporal accumulation.
 - [NVIDIA Real-time Denoising (NRD) library](https://github.com/NVIDIA-RTX/NRD) (NVIDIA, 2024). Production denoisers: REBLUR (recurrent blur), RELAX (à-trous, designed for RTXDI) and SIGMA (shadows), with integration notes on inputs and motion vectors.

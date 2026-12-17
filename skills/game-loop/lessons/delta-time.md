@@ -42,6 +42,8 @@ Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/1
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Lerp smoothing is broken](https://www.youtube.com/watch?v=LSNQuFEDOyQ) (Freya Holmér, 2024). Shows why `lerp(a, b, k)` per frame depends on frame rate and derives the exact fix: `lerp(a, b, 1 - exp(-decay * dt))`.
 - [Improved Lerp Smoothing](https://www.gamedeveloper.com/programming/improved-lerp-smoothing-) (Scott Lembcke (Howling Moon Software), 2018). Written version of the same derivation, with the 'fraction remaining after one second' parameterisation designers like.
 - [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/) (Glenn Fiedler, 2004). Explains why variable dt is fine for rendering and simple motion but not for physics, and leads into the fixed timestep.

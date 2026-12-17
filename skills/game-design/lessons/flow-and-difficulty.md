@@ -44,12 +44,16 @@ Physical effort and fatigue join the difficulty curve: arm stamina, standing tim
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Half-Life 2 (2004)**: Valve playtested HL2 constantly, watching players without helping them. New mechanics (like the gravity gun) were introduced in a safe space and then tested in harder rooms. [Valve's Design Process for Creating Half-Life 2](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf)
 - **Portal (2007)**: Portal grew out of the student game Narbacular Drop and was shaped by weekly playtests. Each test chamber teaches one portal idea before combining it with others, and the story was cut or moved wherever testers missed it. [Integrating Narrative and Design: A Portal Post-Mortem](https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf)
 - **DOOM (2016)**: Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it. [Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 - **Left 4 Dead**: The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Flow in games (and everything else)](https://doi.org/10.1145/1232743.1232769) (Jenova Chen, 2007). Short, readable take on the flow channel and on letting players choose their own difficulty through play (flOw).
 - [The case for dynamic difficulty adjustment in games](https://doi.org/10.1145/1178477.1178573) (Robin Hunicke, 2005). The Hamlet system: watching player state (health, misses) and quietly adjusting supply and enemies, plus the design risks of doing it visibly.

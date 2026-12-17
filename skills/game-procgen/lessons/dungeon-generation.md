@@ -54,6 +54,8 @@ Room-scale play needs corridors wide enough for the player body plus a controlle
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). A working copy of Spelunky that shows how a 4 by 4 grid of rooms gets a guaranteed solution path first, and the rest of the rooms second.
 - [Dungeon Generation in Unexplored](https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/) (Boris the Brave, 2021). How the graph rewriting rules of Unexplored build lock-and-key dungeons, with the rule examples.
 - [Unexplored's Secret: 'Cyclic Dungeon Generation'](https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-) (Tommy Thompson, 2021). A readable account of Joris Dormans's cycles: why loops make better levels than trees and how the locked-door pattern is built.

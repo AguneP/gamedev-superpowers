@@ -53,11 +53,15 @@ Pick LODs by per-eye screen size, and use dithered cross-fade: popping is much m
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Marvel's Spider-Man**: Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting. ['Marvel's Spider-Man': A Technical Postmortem](https://gdcvault.com/play/1026496)
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Level of Detail for 3D Graphics](https://www.sciencedirect.com/book/9781558608382/level-of-detail-for-3d-graphics) (Luebke, Reddy, Cohen, Varshney, Watson, Huebner, 2002, Part II Application (selection, transitions, hysteresis) and Part III Advanced issues (perceptual metrics)). The full reference on choosing screen-space error metrics, hysteresis and blending.
 - [Surface Simplification Using Quadric Error Metrics](https://doi.org/10.1145/258734.258849) (Michael Garland, Paul S. Heckbert, 1997). The edge-collapse simplifier used by most LOD generators (meshoptimizer, Simplygon-style tools).

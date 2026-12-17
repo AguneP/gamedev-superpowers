@@ -53,6 +53,8 @@ Temporal upscalers are rarely used in VR: constant head motion makes ghosting ob
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [DLSS 2.0: Image Reconstruction for Real-Time Rendering with Deep Learning](https://www.nvidia.com/en-us/on-demand/session/gtcsj20-s22698/) (Edward Liu (NVIDIA), 2020). How temporal reconstruction recovers detail from jittered low-resolution frames, and what inputs it needs.
 - [AMD FidelityFX Super Resolution](https://gpuopen.com/fidelityfx-superresolution/) (AMD, 2024). Open-source spatial (FSR 1: edge-adaptive upsample plus RCAS sharpening) and temporal (FSR 2/3) upscalers, with integration guides covering jitter, mip bias and reactive masks.
 - [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) (Brian Karis (Epic Games), 2014). The temporal accumulation every upscaler builds on: jitter, history reprojection and neighborhood clamping against ghosting.

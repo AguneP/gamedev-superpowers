@@ -44,10 +44,14 @@ VR adjusts the eye-buffer scale (Meta's Dynamic Resolution, PSVR2 resolution sca
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
 - **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Dynamic Resolution Rendering](https://www.gamedeveloper.com/business/sponsored-feature-dynamic-resolution-rendering) (Doug Binks (Intel), 2011). The classic write-up: render into part of a target with a viewport, pick the scale from GPU time, and keep UI and post-processing at full resolution.
 - [Dynamic Resolution in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine) (Epic Games, 2024). r.DynamicRes.* settings, the frame-time budget it targets, and how it combines with screen percentage and TSR.

@@ -53,6 +53,8 @@ Screen-space outlines must be computed per eye with that eye's depth, and thin o
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Arc System Works, 2025). The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
 - [The Quest for Very Wide Outlines (An Exploration of GPU Silhouette Rendering)](https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9) (Ben Golus, 2020). Compares inverted hull, mask searching and blur approaches and arrives at jump flood for wide, even outlines in Unity. Medium blocks some fetchers, so open it in a browser.
 - [JumpFloodOutline shader (gist)](https://gist.github.com/bgolus/a18c1a3fc9af2d73cc19169a809eb195) (Ben Golus, 2020). The shader and stencil passes behind the article: a seed pass, the log2(width) flood passes and the final distance-based line.

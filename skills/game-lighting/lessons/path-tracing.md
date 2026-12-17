@@ -44,6 +44,8 @@ Real-time path tracing is out of reach for standalone VR and impractical for PC 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Physically Based Rendering: From Theory to Implementation (4th ed.)](https://pbr-book.org/4ed/contents) (Matt Pharr, Wenzel Jakob, Greg Humphreys, 2023). The standard reference on Monte Carlo integration, importance sampling, MIS and path tracing, with full source code. Free online.
 - [Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting](https://doi.org/10.1145/3386569.3392481) (Benedikt Bitterli, Chris Wyman, Matt Pharr, Peter Shirley, Aaron Lefohn, Wojciech Jarosz, 2020). ReSTIR: reservoir-based resampling with temporal and spatial reuse, making scenes with millions of dynamic lights feasible at 1 spp.
 - [ReSTIR GI: Path Resampling for Real-Time Path Tracing](https://doi.org/10.1111/cgf.14378) (Y. Ouyang, S. Liu, M. Kettunen, M. Pharr, J. Pantaleoni, 2021). Extends ReSTIR from direct light to indirect bounces by reusing secondary path samples.

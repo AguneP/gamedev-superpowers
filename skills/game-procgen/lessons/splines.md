@@ -55,6 +55,8 @@ A camera or platform riding a spline is a comfort risk. Keep the speed profile s
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds) (Freya Holmér, 2022). A 74-minute illustrated course: Bezier curves and splines, parametric C0 to C3 and geometric G1 and G2 continuity, curvature combs, cusps, Hermite, Cardinal and Catmull-Rom, B-splines and where each is used.
 - [A Primer on Bézier Curves](https://pomax.github.io/bezierinfo/) (Mike 'Pomax' Kamermans, 2011). The free reference with interactive figures: evaluation, flattening, arc length with Legendre-Gauss quadrature, Frenet versus rotation-minimizing frames with code, and Catmull-Rom to Bezier conversion.
 - [On the Parameterization of Catmull-Rom Curves](http://www.cemyuksel.com/research/catmullrom_param/catmullrom.pdf) (Cem Yuksel, Scott Schaefer, John Keyser, 2009). Proves that centripetal parameterization is the only choice in the uniform-to-chordal family that guarantees no cusps and no self-intersections inside a segment.

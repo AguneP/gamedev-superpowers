@@ -44,9 +44,13 @@ Attacks can come from any direction and the player's body is the hitbox, so add 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM (2016)**: Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it. [Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph.
 - [A feature-integration theory of attention](https://doi.org/10.1016/0010-0285(80)90005-5) (Anne M. Treisman, Garry Gelade, 1980). Single features (color, motion, orientation) pop out in parallel; combinations need serial attention. This is why a tell should differ in one strong feature.

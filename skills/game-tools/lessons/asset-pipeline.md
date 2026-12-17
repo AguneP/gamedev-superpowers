@@ -44,6 +44,8 @@ Standalone headsets need ASTC textures, smaller meshes and baked lighting, while
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Asset Systems and Scalability](https://guide.handmadehero.org/hmcon/2016/03/) (Chris Butcher (Bungie), with Casey Muratori, 2016). A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need.
 - [Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond](https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s) (Bungie, 2018). A dependency-graph pipeline used for local iteration by hundreds of creators and for shipping builds and patches. The GDC Vault page has the overview; the recording may need a Vault membership.
 - [Accelerating player builds with an incremental build pipeline](https://unity.com/blog/engine-platform/accelerating-player-builds-with-incremental-build-pipeline) (Jonas Echterhoff (Unity), 2022). How Unity turned a list of build steps into a graph of inputs and outputs so a second build with no changes is close to instant.

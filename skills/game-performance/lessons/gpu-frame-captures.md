@@ -55,6 +55,8 @@ Capture on the target headset's own GPU and look at both eyes: with single-pass 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [RenderDoc Quick Start](https://renderdoc.org/docs/getting_started/quick_start.html) (Baldur Karlsson, 2026). The shortest path from nothing to a capture: launch the app from the tool, press the capture key (F12 or Print Screen), and the default layout (Event Browser, Texture Viewer, Pipeline State, Mesh Viewer) opens on that frame.
 - [RenderDoc Event Browser](https://renderdoc.org/docs/window/event_browser.html) (Baldur Karlsson, 2026). The event list with its marker hierarchy and bookmarks, and the timer button that adds a Duration column so you can sort by GPU time.
 - [RenderDoc Texture Viewer](https://renderdoc.org/docs/window/texture_viewer.html) (Baldur Karlsson, 2026). How to look at any render target after any event, plus the overlays that expose waste: Quad Overdraw (Pass or Draw), Triangle Size, Depth Test, Wireframe and Clear before Pass.

@@ -56,6 +56,8 @@ Give both eyes the same exposure value; different adaptation per eye is uncomfor
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Filmic Tonemapping Operators](http://filmicworlds.com/blog/filmic-tonemapping-operators/) (John Hable, 2010). The clearest introduction, with the Uncharted 2 curve and its constants (A=0.15 to F=0.30, white point 11.2, exposure bias 2) and a Reinhard comparison in shader code.
 - [ACES Filmic Tone Mapping Curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/) (Krzysztof Narkowicz, 2016). The five-constant ACES fit used in many engines, its error, and the warning that a luminance-only fit over-saturates brights. Pre-exposure so that 1.0 lands near 0.8.
 - [Uncharted 2: HDR Lighting](https://gdcvault.com/play/1012351/Uncharted-2-HDR) (John Hable (Naughty Dog), 2010). The shipped-game context for the filmic curve: linear lighting, why clipping and Reinhard disappoint, and how the curve ties to the look of the game.

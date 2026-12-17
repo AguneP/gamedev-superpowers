@@ -53,6 +53,8 @@ A tree you walk up to is seen close and in stereo, so tubes need real thickness 
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf) (Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990). The book on L-systems, free from the authors. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
 - [Mathematical models for cellular interactions in development I. Filaments with one-sided inputs](https://doi.org/10.1016/0022-5193(68)90079-9) (Aristid Lindenmayer, 1968). The original paper that introduced the rewriting system, for filaments of cells and not yet for drawing plants.
 - [Graphical applications of L-systems](https://algorithmicbotany.org/papers/graphical.gi86.pdf) (Przemyslaw Prusinkiewicz, 1986). Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.

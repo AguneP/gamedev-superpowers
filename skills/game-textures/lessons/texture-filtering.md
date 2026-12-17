@@ -42,9 +42,13 @@ Floors and walls are seen at grazing angles all the time in VR; use anisotropic 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Half-Life 2 (2004)**: Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing. [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Fundamentals of Texture Mapping and Image Warping](https://www.cs.cmu.edu/~ph/texfund/texfund.pdf) (Paul S. Heckbert, 1989). Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate.
 - [Survey of Texture Mapping](https://doi.org/10.1109/MCG.1986.276672) (Paul S. Heckbert, 1986). Short overview of the mapping and filtering choices.

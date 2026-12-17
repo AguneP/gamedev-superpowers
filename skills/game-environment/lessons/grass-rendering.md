@@ -54,6 +54,8 @@ Per-blade geometry is drawn for both eyes, so halve your near density budget and
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y) (Eric Wohllaib (Sucker Punch), 2021). The original 26-minute talk: how acres of grass fit in memory and time, how single blades are rendered and animated, and how thousands of blades are made to look like a natural field.
 - [Modern Foliage Rendering](https://www.youtube.com/watch?v=jw00MbIJcrk) (Acerola, 2021). An 11-minute walk through instanced grass: why geometry grass is affordable, compute-shader generation, frustum and distance culling. The code is on GitHub (GarrettGunnell/Grass, MIT).
 - [Unity-Grass](https://cainrademan.github.io/Unity-Grass/) (Cain Rademan, 2022). A Unity implementation of the Tsushima approach with the tricks written out: cubic Bezier blades of 15 vertices, Voronoi clumps, more vertices toward the tip, curved normals, normal blending at distance and view-space thickening.

@@ -44,9 +44,13 @@ A shader hitch in VR is a dropped frame that reprojection has to cover, and a lo
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Setting up PSO Precaching & Bundled PSOs for Unreal Engine](https://tomlooman.com/unreal-engine-psocaching/) (Tom Looman, 2023). Step-by-step: why PSO hitches happen, enabling `r.PSOPrecaching`, validating with `stat PSOPrecache` and Insights, then recording (-logPSO) and shipping a bundled PSO cache, with automation tips. Updated through UE 5.8.
 - [PSO Precaching for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine) (Epic Games, 2026). Epic's description of how precaching collects PSOs at load time from the components and materials in a level.

@@ -44,6 +44,8 @@ Rendering in VR should stay in floats, but if a VR game uses lockstep or rollbac
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [DOOM source: m_fixed.c — 16.16 fixed point](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c) (id Software, 1997). FixedMul and FixedDiv: 16.16 maths with FRACBITS 16, multiply through a 64-bit intermediate, and an overflow guard in FixedDiv.
 - [DOOM source: tables.c — lookup tables](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/tables.c) (id Software, 1997). Precomputed finesine, finetangent and tantoangle tables replace sin and atan calls at runtime.
 - [Graphics Programming Black Book, Ch. 63: Floating-Point for Real-Time 3-D](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-63.md) (Michael Abrash, 1997). Why 3D programmers used fixed point up through the 486, and why the Pentium's pipelined FPU made floating point the better choice for Quake.

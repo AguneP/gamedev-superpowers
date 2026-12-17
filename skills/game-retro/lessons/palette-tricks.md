@@ -54,6 +54,8 @@ A palette lookup costs almost nothing in a fragment shader, but a nearest-filter
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [8 Bit & '8 Bitish' Graphics-Outside the Box](https://www.youtube.com/watch?v=aMcJ1Jvtef0) (Mark Ferrari, 2016). The artist who made color cycling a craft shows how he drew waterfalls, rain and clouds as one still image with one palette, and how to plan the cycled ranges.
 - [Old School Color Cycling with HTML5](https://www.effectgames.com/effect/article-Old_School_Color_Cycling_with_HTML5.html) (Joseph Huckaby, 2010). A full 8-bit cycling engine in a browser canvas, with Ferrari's scenes, and the BlendShift trick that fades colors between steps for smoother motion.
 - [canvascycle](https://github.com/jhuckaby/canvascycle) (Joseph Huckaby, 2010). The source of the engine: shows how to keep the indexed image and re-render only the pixels that belong to a cycling range.

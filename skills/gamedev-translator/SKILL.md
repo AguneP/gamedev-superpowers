@@ -1,6 +1,6 @@
 ---
 name: gamedev-translator
-description: "Start here for any game dev problem or request. Turns vague complaints (\"it lags\", \"feels bad\", \"jitters\") and guessed fixes (\"add pooling\", \"convert to ECS\") into the real cause, then opens the right lesson."
+description: "Read first for any game development request: writing a game system, adding a feature, or fixing a problem in a game. Maps the request to the proven technique and the lesson to open, and turns vague complaints (\"it lags\", \"feels off\", \"looks flat\") or guessed fixes (\"add pooling\", \"use ECS\") into the real cause."
 ---
 
 # GameDev translator

@@ -52,6 +52,8 @@ A LUT is one texture read per pixel and is fine on standalone headsets. Apply th
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) (Jeremy Selan, 2005). Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values.
 - [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite) (Alex Fry (DICE), 2017). How a shipped engine moved grading to HDR: a 33x33x33 LUT with a perceptual (PQ) input encoding in a 10-bit format, instead of an 8-bit LUT applied after tone mapping.
 - [Cinematic Color: From Your Monitor to the Big Screen](https://cinematiccolor.org/) (Jeremy Selan, 2012). The film-industry explanation of scene-referred color, log encodings and LUTs that the game techniques descend from. Read it for the vocabulary colorists use.

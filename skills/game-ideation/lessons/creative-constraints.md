@@ -42,9 +42,13 @@ VR constraints are especially productive: restricting locomotion to a single roo
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Spelunky**: Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories. [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapter 2, Atomization & Chapter 3, Constraints). Concrete constraint exercises used to train game designers out of blank-page paralysis.
 - [Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review](https://doi.org/10.1177/0149206318805832) (Oguz A. Acar, Murat Tarakci, Daan van Knippenberg, 2019, Synthesis & inverted-U framework). Empirical evidence across 145 studies explaining why bounded constraints boost originality.

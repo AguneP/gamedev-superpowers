@@ -56,6 +56,8 @@ Break-up shaders add 2 to 3 times the texture fetches in both eyes, and the grou
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Texture repetition](https://iquilezles.org/articles/texturerepetition/) (Inigo Quilez, 2015). Three runnable ways to hide tiling with their costs (4, 9 and 2 texture fetches), the mip and gradient trap, and live Shadertoy links. The best place to start.
 - [High-Performance By-Example Noise using a Histogram-Preserving Blending Operator](https://eheitzresearch.wordpress.com/722-2/) (Eric Heitz and Fabrice Neyret, 2018). Shows why linear blending of random patches loses contrast and how a histogram-preserving blend fixes it, on a triangle grid with 3 patches per pixel. Claims more than 20 times faster than earlier by-example noise.
 - [Procedural Stochastic Textures by Tiling and Blending](https://eheitzresearch.wordpress.com/738-2/) (Thomas Deliot and Eric Heitz, 2019). The practical version: three 1D histogram transforms instead of a slow 3D solver, a lookup table that fixes color drift in mip levels, and a note on compressed formats.

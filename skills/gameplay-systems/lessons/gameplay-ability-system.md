@@ -44,6 +44,8 @@ VR abilities are often triggered by physical gestures rather than buttons, so ke
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Gameplay Ability System for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine) (Epic Games, 2026). Official overview of GAS: abilities, attributes, gameplay effects, tags and the Ability System Component.
 - [GASDocumentation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2026). The community's detailed reference for GAS, including prediction, effect stacking and common pitfalls, with a multiplayer sample.
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). The engine-neutral pattern under data-driven abilities: define kinds of things as data instead of as classes.

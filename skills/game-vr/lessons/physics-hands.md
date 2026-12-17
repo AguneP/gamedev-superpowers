@@ -43,10 +43,14 @@ Applies equally to Quest, PSVR2 and PC VR. Tracking runs faster than physics on 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Half-Life: Alyx**: Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life. [How height, audio cues, and trust sculpted VR locomotion in Half-Life: Alyx](https://www.gamedeveloper.com/design/how-height-audio-cues-and-trust-sculpted-vr-locomotion-in-i-half-life-alyx-i-)
 - **Half-Life: Alyx**: The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming. [VR Design Unpacked: The Incredible Details of 'Half-Life: Alyx'](https://www.roadtovr.com/these-details-make-half-life-alyx-unlike-any-other-vr-game-inside-xr-design/)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality](https://doi.org/10.1109/VR.2018.8448284) (Markus Höll, Markus Oberweger, Clemens Arth, Vincent Lepetit, 2018). Driving virtual hands with physics so they collide and grasp believably while following tracking.
 - [XR Grab Interactable: movement type Velocity Tracking](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html) (Unity, 2024). The velocity-tracking approach for held objects, so they collide with the world instead of clipping.

@@ -44,10 +44,14 @@ Physical risk feels stronger in VR (heights, enemies at arm's length), so percei
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Dome Keeper**: Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips. [Dome Keeper — game overview](https://godotengine.org/showcase/dome-keeper/)
 - **DOOM (2016)**: Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it. [Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Prospect Theory: An Analysis of Decision under Risk](https://doi.org/10.2307/1914185) (Daniel Kahneman, Amos Tversky, 1979). Losses loom larger than equal gains, and people treat sure things and small probabilities in predictably odd ways.
 - [Gambling near-misses enhance motivation to gamble and recruit win-related brain circuitry](https://doi.org/10.1016/j.neuron.2008.12.031) (Luke Clark, Andrew J. Lawrence, Frances Astley-Jones, Nicola Gray, 2009). Near-misses felt worse than full misses yet increased the wish to play, and activated win-related striatum and insula.

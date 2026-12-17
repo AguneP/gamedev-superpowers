@@ -41,9 +41,13 @@ Check the pose from both eyes at typical encounter distance.
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) (Valve, Silhouette). See how large shapes distinguish characters at game scale.
 - [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007, Section 2, Art direction & silhouette readability). How Valve designed every class silhouette to read instantly across the map before color or detail.

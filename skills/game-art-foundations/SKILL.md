@@ -1,6 +1,6 @@
 ---
 name: game-art-foundations
-description: "Use when a character, pose or scene is hard to read, or when planning silhouettes, value contrast and exaggerated motion."
+description: "Read before planning characters, poses or scenes that must read clearly: silhouettes, value contrast, readability and exaggerated motion. Also when the player can't tell what is happening."
 ---
 
 # Visual foundations
@@ -9,7 +9,12 @@ Read poses at a glance, guide attention with light and dark, and give movement w
 
 Find the closest match below and read that lesson. Each one says when the technique fits and when it does not, and has a reference design with starting values, notes for Unity, Unreal and Godot, common mistakes, a way to check the change worked, and sources.
 
-Look at the project's code before you settle on a cause. If the user asks for a technique to fix a problem, compare its "When not to use it" section with the project first. When it fits, build it. When a smaller change fixes the problem, say so, make that change and offer the technique as a next step. Afterwards, use "Check that it worked" to measure the result instead of guessing.
+Look at the project's code before you settle on a cause. If the user names a fix ("add pooling", "bump the iterations"), compare it with the lesson's "When not to use it" section first. When it fits, build it. When a smaller change fixes the real cause, say so, make that change and offer their fix as a next step. If the user states a goal or a target instead ("5000 units on screen", "make the water look real"), build what that target needs now. Don't stop at the first step to ask for numbers you can work out from the code.
+
+When you reply, pass on what the lesson gave you:
+- the technique you used and where it comes from: a shipped game, talk or paper from its "Shipped games" or "Sources" sections, named correctly;
+- what it costs in this project: draw calls, milliseconds, memory or extra passes;
+- how to check it: the specific measurement or debug view from "Check that it worked", not only "run it and see".
 
 Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
 

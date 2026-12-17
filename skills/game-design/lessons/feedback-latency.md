@@ -44,9 +44,13 @@ Head motion must update within ~20 ms or the world swims and makes people sick; 
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **Hi-Fi RUSH**: The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music. [Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama](https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Response Time Limits](https://www.nngroup.com/articles/response-times-3-important-limits/) (Jakob Nielsen, 1993). The 0.1 s / 1 s / 10 s limits: instant, flow of thought kept, attention kept.
 - [The Psychology of Human-Computer Interaction](https://doi.org/10.1201/9780203736166) (Stuart K. Card, Thomas P. Moran, Allen Newell, 1983). The Model Human Processor: perceptual cycle ~100 ms (50-200), cognitive ~70 ms, motor ~70 ms. Source of the '100 ms feels instant' rule.

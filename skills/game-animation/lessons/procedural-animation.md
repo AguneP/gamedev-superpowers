@@ -54,6 +54,8 @@ Full-body avatars are a full-body IK problem: head and hands are tracked effecto
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach) (David Rosen (Wolfire Games), 2014). How a small studio gets fluid, interactive animation from a handful of keyframes and simple procedural rules, with examples from Overgrowth, Receiver and Black Shades. Free on GDC Vault.
 - [The Rain World Animation Process](https://www.youtube.com/watch?v=sVntwsrjNe4) (Joar Jakobsson, James Therrien, 2017). A whole bestiary animated by code: creatures built from points and segments, with legs that reach for terrain. A good look at what procedural animation costs the animator and what it buys.
 - [Fitting the World: A Biomechanical Approach to Foot IK](https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical) (Clifford Roche, Carlos Torres-Cros (Ubisoft), 2016). Why reactive foot IK looks sluggish or snappy on Assassin's Creed terrain, and how a predictive, biomechanically modelled solution keeps more of the original animation. Free on GDC Vault.

@@ -56,6 +56,8 @@ Headsets with face tracking expose weights that map straight onto blend shapes (
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf) (J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng, 2014). The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042.
 - [ARFaceAnchor.BlendShapeLocation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) (Apple, 2026). The reference list of the 52 ARKit coefficients (eyes 14, mouth and jaw 27, brows, cheeks and nose 10, tongue 1), each 0.0 neutral to 1.0 maximum, with left and right relative to the face. The de facto standard set for capture and lip sync.
 - [Facial Action Coding System](https://www.paulekman.com/facial-action-coding-system/) (Paul Ekman Group, 2002). What FACS is: an anatomical system that breaks visible facial movement into action units. Animators and computer scientists use it as the vocabulary for shapes and capture. The manual itself is first published 1978 and revised 2002.

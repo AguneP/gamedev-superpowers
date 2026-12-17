@@ -42,6 +42,8 @@ A stall during a load is felt as the world freezing to the head. Loads must be f
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
 - **Subnautica**: Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region. [Five platforms, 6M+ copies: Creating the undersea world of Subnautica](https://create.unity.com/subnautica-case-study)
 - **Marvel's Spider-Man**: Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting. ['Marvel's Spider-Man': A Technical Postmortem](https://gdcvault.com/play/1026496)
@@ -49,6 +51,8 @@ A stall during a load is felt as the world freezing to the head. Loads must be f
 - **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 7 Resources and the File System (streaming, world chunks)). How shipped engines lay out world chunks, async I/O and memory pools for streaming.
 - [Streaming in Sunset Overdrive's Open World](https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s) (Elan Ruskin (Insomniac Games), 2015). A real move from levels to an open world: streaming layout, memory budgets and what went wrong.

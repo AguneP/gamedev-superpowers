@@ -37,6 +37,8 @@ Headset compositors time frames to the panel's scan-out. Late frames are reproje
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Stella Programmer's Guide](https://atarihq.com/danb/files/stella.pdf) (Steve Wright, 1979, Section 3: TV protocol and synchronization). The original developer manual: 228 color clocks and 76 CPU cycles per scanline, and the registers written each line.
 - [Racing the Beam: The Atari Video Computer System](https://mitpress.mit.edu/9780262012577/racing-the-beam/) (Nick Montfort, Ian Bogost, 2009, Chapter 2, Combat). How the Atari VCS hardware constraints shaped every game that ran on it.
 

@@ -53,6 +53,8 @@ Lens droplets and screen-space rain are wrong in a headset: there is no lens. Ke
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Water drop 2a – Dynamic rain and its effects](https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/) (Sébastien Lagarde (Dontnod), 2012). The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code.
 - [Water drop 2b – Dynamic rain and its effects](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/) (Sébastien Lagarde (Dontnod), 2013). Wet level, puddles from vertex-color paint and heightmaps, flood levels, procedural ripples that need enough water, rain fog, and the table that ties light, moderate and heavy rain to every parameter.
 - [Water drop 1 – Observe rainy world](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/) (Sébastien Lagarde (Dontnod), 2012). Photos and observations of what rain actually does to a city, which is the checklist for what your system must show.

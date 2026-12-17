@@ -42,6 +42,8 @@ Never freeze anything the player is holding or the head: tracked hands can't sto
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Masahiro Sakurai on Creating Games — Hitstop (and the follow-up on hit stop techniques)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2022). The Smash Bros. director explains why the freeze exists, how its length scales with damage, and the extra tricks layered on it (target shake, smear frames).
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution.
 - [Secrets of Game Feel and Juice](https://www.youtube.com/watch?v=216_5nu4aVQ) (Mark Brown (Game Maker's Toolkit), 2015). Short, well-chosen examples of freeze frames and related feedback in shipped games.

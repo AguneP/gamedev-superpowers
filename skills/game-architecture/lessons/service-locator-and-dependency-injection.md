@@ -44,6 +44,8 @@ VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Service Locator](https://gameprogrammingpatterns.com/service-locator.html) (Robert Nystrom, 2014). The pattern for games, including the null service, logging decorators and scope choices.
 - [Singleton](https://gameprogrammingpatterns.com/singleton.html) (Robert Nystrom, 2014). Why singletons are usually the wrong answer and what to use instead.
 - [Inversion of Control Containers and the Dependency Injection pattern](https://martinfowler.com/articles/injection.html) (Martin Fowler, 2004). The article that named dependency injection and compared it directly to service locator.

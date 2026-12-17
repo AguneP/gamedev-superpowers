@@ -42,11 +42,15 @@ Use single-pass stereo (Multiview on Quest and other Android headsets, single-pa
 
 ## Shipped games
 
+When you use this technique, tell the user which of these games or sources it follows.
+
 - **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
 - **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
 
 ## Sources
+
+Name the source you followed in your reply, so the user can read it.
 
 - [Batch, Batch, Batch: What Does It Really Mean?](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf) (Matthias Wloka (NVIDIA), 2003). The classic measurement of per-draw-call CPU cost and why batching, instancing and atlasing matter. Numbers are dated, the reasoning still holds.
 - [Approaching Zero Driver Overhead in OpenGL](https://gdcvault.com/play/1020791/Approaching-Zero-Driver-Overhead-in) (Cass Everitt, Tim Foley, John McDonald, Graham Sellers, 2014). Multi-draw indirect, persistent buffers and bindless: how modern APIs remove per-draw overhead.

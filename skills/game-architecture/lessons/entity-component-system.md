@@ -44,6 +44,8 @@ VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [ECS FAQ: Frequently asked questions about Entity Component Systems](https://github.com/SanderMertens/ecs-faq) (Sander Mertens, 2019). Clear definitions plus the archetype vs sparse-set vs bitset storage comparison, listing which engines use which.
 - [Overwatch Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together.
 - [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (GDC), 2017). Free recording of the same talk.

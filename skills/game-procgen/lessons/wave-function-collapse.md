@@ -53,6 +53,8 @@ A long solve is a hitch, and in VR a hitch is a comfort problem. Solve on a work
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (Maxim Gumin, 2016). The original implementation and a short README with the exact algorithm (observe the lowest entropy cell, collapse, propagate), the simple tiled and overlapping models, and many example tilesets.
 - [Wave Function Collapse in Bad North](https://www.youtube.com/watch?v=0bcZb-SsnrA) (Oskar Stålberg, 2018). How a shipped game built island dioramas from a hand-made tileset, and what he changed to make the output playable.
 - [Wave Function Collapse Explained](https://www.boristhebrave.com/2020/04/13/wave-function-collapse-explained/) (Boris the Brave, 2020). Builds WFC up from mini sudokus and constraint programming, so you see why it is a solver and not magic.

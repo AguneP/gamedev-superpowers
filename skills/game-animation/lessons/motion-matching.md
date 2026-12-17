@@ -54,6 +54,8 @@ In full-body VR the head and hands come from the headset and controllers, so the
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road) (Simon Clavet (Ubisoft Montreal), 2016). The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault.
 - [Animation Bootcamp: Motion Matching: The Future of Games Animation...Today](https://www.gdcvault.com/play/1023478/Animation-Bootcamp-Motion-Matching-The) (Kristjan Zadziuk (Ubisoft Toronto), 2016). The animator's side: how a team plans a capture so the database covers a character's moves, and what changes in the animator's job. His team is credited with the dance-card idea.
 - [Learned motion matching](https://theorangeduck.com/page/learned-motion-matching) (Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa, 2020). Breaks motion matching into its steps (projector, stepper, decompressor) and replaces each with a small neural network, so memory stays flat as data grows. A clear step-by-step description of the plain algorithm too.

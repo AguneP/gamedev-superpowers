@@ -54,6 +54,8 @@ Ocean normals and foam are seen at eye level from every angle, so keep high-freq
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [Simulating Ocean Water](https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf) (Jerry Tessendorf, 2001). The source of the FFT ocean: Gerstner waves first, then the Phillips spectrum, the dispersion relation, grid sizes (128 to 512 usually enough; 2048 for film), the choppy displacement and the Jacobian test for folded crests.
 - [Effective Water Simulation from Physical Models (GPU Gems, ch. 1)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) (Mark Finch, 2004). Sum of sines and Gerstner waves on the GPU: the Q steepness parameter (0 is a sine, 1/(wA) is a sharp crest), the artist-friendly Q/(wA × numWaves), analytic normals and tangents, and how many waves to spend.
 - [Waves (Flow, part 3)](https://catlikecoding.com/unity/tutorials/flow/waves/) (Jasper Flick (Catlike Coding), 2018). A readable Unity build of sine, then Gerstner waves: why each point also moves sideways, direction control, combining several waves, and recomputing normals.

@@ -44,6 +44,8 @@ Run compute that serves both eyes (skinning, particles, culling) once per frame,
 
 ## Sources
 
+Name the source you followed in your reply, so the user can read it.
+
 - [A trip through the Graphics Pipeline 2011, part 13: Compute Shaders](https://fgiesen.wordpress.com/2011/10/09/a-trip-through-the-graphics-pipeline-2011-part-13/) (Fabian Giesen, 2011). The clearest plain-language account of threads as SIMD lanes, warps, thread groups, shared memory and barriers, and why a barrier is cheap inside one group. Written for D3D11 but still true.
 - [Using Shared Memory in CUDA C/C++](https://developer.nvidia.com/blog/using-shared-memory-cuda-cc/) (Mark Harris (NVIDIA), 2013). What shared memory is, how banks work and why two threads hitting the same bank take turns, and why a barrier inside divergent code is a bug. CUDA words, same ideas as every API.
 - [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/contributors) (Hubert Nguyen (ed.), 2007, Ch. 39 Parallel Prefix Sum (Scan) with CUDA). The scan (running sum) is the tool behind stream compaction, sorting and building lists on the GPU. Shows the naive O(n log n) version, the work-efficient one with 2(n-1) adds, and bank conflicts. Hardware numbers are from 2007.
