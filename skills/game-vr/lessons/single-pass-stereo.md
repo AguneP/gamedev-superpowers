@@ -42,4 +42,4 @@ Quest: Multiview is the default and required for performance. PSVR2: single-pass
 - [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), 2015). Instanced stereo rendering and other VR-specific rendering costs, as shipped in Valve's renderer.
 - [Turing Multi-View Rendering in VRWorks](https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/) (Swaroop Bhonde (NVIDIA), 2018). How one draw renders several views (up to four) with per-view positions; covers canted and wide-FOV headsets.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/single-pass-stereo
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/single-pass-stereo

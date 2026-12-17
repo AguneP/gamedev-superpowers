@@ -48,4 +48,4 @@ Players must learn the body movements themselves (reaching, throwing, climbing) 
 - [Integrating Narrative and Design: A Portal Post-Mortem](https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf) (Kim Swift, Erik Wolpaw, 2008). Portal's makers on weekly playtesting, teaching one portal idea per test chamber, and fitting the story around the puzzles.
 - [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell, 1999). How small cross-discipline 'cabal' groups designed Half-Life's chapters and kept iterating them through playtests.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/teaching-through-level-design
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/teaching-through-level-design

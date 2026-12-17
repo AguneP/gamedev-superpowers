@@ -46,4 +46,4 @@ Head motion must update within ~20 ms or the world swims and makes people sick; 
 - [Voluntary action and conscious awareness](https://doi.org/10.1038/nn827) (Patrick Haggard, Sam Clark, Jeri Kalogeras, 2002). Intentional binding: a voluntary action and its effect are perceived as closer together in time than they really are.
 - [Reflex SDK](https://developer.nvidia.com/performance-rendering-tools/reflex) (NVIDIA, 2020). Low Latency mode syncs CPU and GPU for just-in-time rendering so the frame queue does not add delay; Frame Warp re-samples the mouse late. Also has tools to measure click-to-photon latency.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/feedback-latency
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/feedback-latency

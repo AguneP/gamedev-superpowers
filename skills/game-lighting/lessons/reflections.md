@@ -59,4 +59,4 @@ SSR is risky in VR: each eye sees different on-screen content, so reflections ca
 - [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf) (Eric Lengyel, 2005). Turn the near plane into the mirror or portal plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost.
 - [Half-Life 2 / Valve Source Shading](https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf) (Gary McTaggart, 2004). The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/reflections
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/reflections

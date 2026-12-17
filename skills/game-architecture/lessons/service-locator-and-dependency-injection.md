@@ -41,4 +41,4 @@ VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR
 - [Singletons (Autoload)](https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html) (Godot Engine contributors, 2024). Godot's global nodes, their uses and their trade-offs.
 - [VContainer](https://vcontainer.hadashikick.jp/) (hadashiA, 2024). A lightweight Unity DI container built with IL2CPP and allocation cost in mind.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/service-locator-and-dependency-injection
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/service-locator-and-dependency-injection

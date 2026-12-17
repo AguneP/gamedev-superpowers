@@ -30,4 +30,4 @@ Standalone headsets share mobile-class memory between both eyes' render targets,
 - [PlayStation Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/playstation/) (Rodrigo Copetti, 2020, CPU; memory). The 33.87 MHz R3000A, 2 MB of main RAM and the move to hardware polygons.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapter 3, Fundamentals of Software Engineering & Hardware Architecture). Connects console CPU caches, SIMD, memory hierarchy and GPU evolution to modern engine design.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/hardware-generations
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hardware-generations

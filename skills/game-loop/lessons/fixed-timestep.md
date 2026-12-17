@@ -47,4 +47,4 @@ Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jit
 - [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, Software chapter, §Action Phase: 3D Renderer (Life of a Frame)). Variable tics made demo playback machine-dependent; the book compares this with DOOM's locked 35 Hz tic.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software chapter, §Fixed Time Steps). DOOM's 35 Hz game tic: why it made demos and netplay deterministic and what it cost.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/fixed-timestep
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/fixed-timestep

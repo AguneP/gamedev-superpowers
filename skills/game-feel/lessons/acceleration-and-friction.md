@@ -41,4 +41,4 @@ In VR artificial locomotion the advice flips: visible acceleration causes vectio
 - [Math for Game Programmers: Building a Better Jump](https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building) (Kyle Pittman, 2016). Expressing motion parameters in designer-friendly units (time to peak, distance) instead of raw accelerations.
 - [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (Mark Brown (Game Maker's Toolkit), 2022). Sliders for acceleration, deceleration and turn speed to feel each one.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/acceleration-and-friction
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/acceleration-and-friction

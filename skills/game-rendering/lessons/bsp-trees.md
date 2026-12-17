@@ -41,4 +41,4 @@ A BSP itself is cheap, but its main gift, exact back-to-front order, matters les
 - [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, 2010). Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes.
 - [Thinking Parallel, Part III: Tree Construction on the GPU](https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/) (Tero Karras, 2012). How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/bsp-trees
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/bsp-trees

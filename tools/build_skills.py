@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://gamedev-superpowers.github.io"
+SITE = "https://gamedevsuperpowers.com"
 ENGINES = (("unity", "Unity"), ("unreal", "Unreal"), ("godot", "Godot"))
 
 

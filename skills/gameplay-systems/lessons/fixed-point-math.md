@@ -40,4 +40,4 @@ Rendering in VR should stay in floats, but if a VR game uses lockstep or rollbac
 - [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/) (Glenn Fiedler, 2010). Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point.
 - [CMSIS-DSP](https://arm-software.github.io/CMSIS-DSP/latest/) (Arm, 2024). A widely used embedded DSP library with q7, q15 and q31 fixed-point versions of filters and transforms, the format family used in audio on chips without a fast FPU.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/fixed-point-math
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/fixed-point-math

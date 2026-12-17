@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "description": "Game development knowledge for coding agents: 129 techniques with specs, engine notes and sources.",
   "author": { "name": "GameDev Superpowers", "url": "https://github.com/gamedev-superpowers" },
-  "homepage": "https://gamedev-superpowers.github.io/",
+  "homepage": "https://gamedevsuperpowers.com/",
   "repository": "https://github.com/gamedev-superpowers/gamedev-superpowers",
   "license": "MIT",
   "keywords": ["gamedev", "game-design", "unity", "unreal", "godot", "skills"],
@@ -19,6 +19,6 @@
       "The jump in my platformer feels unfair. What should I change?",
       "My bullets pass through walls. Find out why."
     ],
-    "websiteURL": "https://gamedev-superpowers.github.io/"
+    "websiteURL": "https://gamedevsuperpowers.com/"
   }
 }

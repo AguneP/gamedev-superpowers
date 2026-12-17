@@ -18,7 +18,7 @@ const publicDirectoryIndex = {
 };
 
 export default defineConfig({
-  site: 'https://gamedev-superpowers.github.io',
+  site: 'https://gamedevsuperpowers.com',
   devToolbar: { enabled: false },
   vite: { plugins: [publicDirectoryIndex] },
 });

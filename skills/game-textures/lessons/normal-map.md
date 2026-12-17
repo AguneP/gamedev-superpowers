@@ -45,4 +45,4 @@ Normal maps look flat up close in stereo because the parallax is missing. Use re
 - [Half-Life 2 / Valve Source Shading](https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf) (Gary McTaggart, 2004). The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §7.5 Tangent Space; §7.6 Bump Mapping). Building the tangent frame and using it to apply normal maps.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/normal-map
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/normal-map

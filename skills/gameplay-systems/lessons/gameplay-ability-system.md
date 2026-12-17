@@ -40,4 +40,4 @@ VR abilities are often triggered by physical gestures rather than buttons, so ke
 - [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) (Tom Looman, 2026). A simpler custom 'Action System' (actions, action effects, attributes, gameplay tags) in readable C++: a good middle ground when full GAS is too heavy.
 - [Why you should be using GameplayTags in Unreal Engine](https://tomlooman.com/unreal-engine-gameplaytags-data-driven-design/) (Tom Looman, 2021). Hierarchical tags as the shared state language between abilities, items and AI: starting abilities by tag, tag events, and replacing casts.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/gameplay-ability-system
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gameplay-ability-system

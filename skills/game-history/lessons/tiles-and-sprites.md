@@ -30,4 +30,4 @@ Flat tilemaps can be used as floors or wall panels in VR; there is no sprite lim
 - [NES Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, 2019, Graphics: tiles, background layer and sprites). Memory sizes, nametables, tiles and the sprite limits explained with diagrams.
 - [PPU sprite evaluation](https://www.nesdev.org/wiki/PPU_sprite_evaluation) (NESdev Wiki, Whole page). Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/tiles-and-sprites
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/tiles-and-sprites

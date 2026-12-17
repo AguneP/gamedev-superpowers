@@ -41,4 +41,4 @@ Atlases are fine; prefer texture arrays for tiling 3D materials because atlas pa
 - [A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing](https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf) (Jukka Jylänki, 2010). Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.5 Texture Atlases and Arrays). Atlas vs texture array trade-offs (arrays avoid bleeding and wrap problems).
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/texture-atlas
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/texture-atlas

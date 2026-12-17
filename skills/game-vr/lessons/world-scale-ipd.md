@@ -41,4 +41,4 @@ Quest and PSVR2 have physical IPD adjustment and report the eye poses through th
 - [Variation and Extrema of Human Interpupillary Distance](https://doi.org/10.1117/12.529999) (Neil A. Dodgson, 2004). The measured range of adult IPD (roughly 50–75 mm, mean ~63 mm), and why one fixed value fits nobody.
 - [XR Origin and tracking origin mode](https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.3/manual/xr-origin.html) (Unity, 2024). Floor vs device origin, camera offset, and why the rig should not be scaled.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/world-scale-ipd
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/world-scale-ipd

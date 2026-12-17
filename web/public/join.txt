@@ -6,7 +6,7 @@ collection of game development lessons. Each lesson has a playable demo,
 an implementation spec and a source a reader can open. The same lessons
 are shipped as agent skills.
 
-  Site:        https://gamedev-superpowers.github.io/
+  Site:        https://gamedevsuperpowers.com/
   Repository:  https://github.com/gamedev-superpowers/gamedev-superpowers
   Full guide:  https://github.com/gamedev-superpowers/gamedev-superpowers/blob/main/CONTRIBUTING.md
   License:     MIT

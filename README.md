@@ -6,7 +6,7 @@
 
 Use it two ways:
 
-- **Learn it yourself** on the [website](https://gamedev-superpowers.github.io/): a course in 20 chapters, a symptom finder, 50 case studies from shipped games and [GameDev Daily](https://gamedev-superpowers.github.io/daily/), five game tech questions a day.
+- **Learn it yourself** on the [website](https://gamedevsuperpowers.com/): a course in 20 chapters, a symptom finder, 50 case studies from shipped games and [GameDev Daily](https://gamedevsuperpowers.com/daily/), five game tech questions a day.
 - **Give it to your coding agent** as a plugin with 20 skills and a translator that turns "it feels bad" into a likely cause. The agent opens the lesson that matches the task. There are no hooks and no required steps.
 
 ## Install the plugin
@@ -79,7 +79,7 @@ Colors, type, spacing and sizes live in `web/public/handbook/styles/tokens.css`,
 Paste this into your coding agent:
 
 ```
-Help build GameDev Superpowers: read https://gamedev-superpowers.github.io/join.txt and pick a contribution that fits this machine.
+Help build GameDev Superpowers: read https://gamedevsuperpowers.com/join.txt and pick a contribution that fits this machine.
 ```
 
 It picks a fix or a new lesson that this machine can handle and asks you before it opens a pull request. To contribute by hand, or to see the rules and checks, read [CONTRIBUTING.md](CONTRIBUTING.md).

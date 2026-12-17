@@ -44,4 +44,4 @@ Pointing with a hand ray amplifies hand jitter with distance, so targets must be
 - [The effectiveness (or lack thereof) of aim-assist techniques in first-person shooter games](https://doi.org/10.1145/2556288.2557308) (Rodrigo Vicencio-Moreira, Regan L. Mandryk, Carl Gutwin, Scott Bateman, 2014). Compares target gravity, sticky targets, bullet magnetism and others: which ones help weak players without being obvious.
 - [Signal-dependent noise determines motor planning](https://doi.org/10.1038/29528) (Christopher M. Harris, Daniel M. Wolpert, 1998). Motor noise grows with the size of the command, which predicts smooth velocity profiles and Fitts' speed-accuracy trade-off.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/fitts-law
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/fitts-law

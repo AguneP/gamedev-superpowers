@@ -61,4 +61,4 @@ VR usually favors forward (or clustered forward): MSAA is the cheapest clean ant
 - [DOOM source: r_main.c — light tables](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_main.c) (id Software, 1997). scalelight and zlight pick a darker COLORMAP row the farther a wall or floor is, giving DOOM's distance fog-like light diminishing.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md) (Michael Abrash, 1997, Ch. 68: Quake's Lighting Model). Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/lighting-models
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/lighting-models

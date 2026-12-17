@@ -41,4 +41,4 @@ Physical rewards (opening a chest with your hands, a weapon that visibly drops) 
 - [Calculate Pseudo Random for Dota 2](https://gist.github.com/SiAce/0a5ffadc0b58023ece037de16eb91c99) (SiAce, 2019). Code that solves the PRD constant C for a given nominal probability.
 - [Video game loot boxes are linked to problem gambling: Results of a large-scale survey](https://doi.org/10.1371/journal.pone.0206767) (David Zendle, Paul Cairns, 2018). Survey evidence linking loot box spending to problem gambling, the ethical limit on paid random rewards.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/loot-tables-and-pity
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/loot-tables-and-pity

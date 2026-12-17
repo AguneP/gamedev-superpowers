@@ -43,4 +43,4 @@ Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put 
 - [Audio Source (3D Sound Settings)](https://docs.unity3d.com/Manual/class-AudioSource.html) (Unity, 2024). Logarithmic vs linear rolloff, min/max distance and spread.
 - [The CIPIC HRTF Database](https://doi.org/10.1109/ASPAA.2001.969552) (V. Ralph Algazi, Richard O. Duda, Dennis M. Thompson, Carlos Avendano, 2001). The measured head-related transfer functions behind many spatialisers, and why HRTFs vary per listener.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/audio-attenuation
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/audio-attenuation

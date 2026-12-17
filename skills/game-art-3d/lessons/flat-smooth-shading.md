@@ -35,4 +35,4 @@ Check the silhouette from several head positions.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 5, Shading Basics (Gouraud & Phong Normal Interpolation)). Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, Chapter 7, Shading & Surface Normals). Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/flat-smooth-shading
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/flat-smooth-shading

@@ -3,7 +3,7 @@
 Thanks for helping. You can contribute by hand or through a coding agent. To use an agent, paste this into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell:
 
 ```
-Help build GameDev Superpowers: read https://gamedev-superpowers.github.io/join.txt and pick a contribution that fits this machine.
+Help build GameDev Superpowers: read https://gamedevsuperpowers.com/join.txt and pick a contribution that fits this machine.
 ```
 
 The agent reads [`join.txt`](web/public/join.txt), checks which tools this machine has, picks something it can finish and tells you its choice in one line. It asks you before it forks, pushes or opens a pull request. You review the work, and the pull request goes out under your account.

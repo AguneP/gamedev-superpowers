@@ -44,4 +44,4 @@ Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice ever
 - [Unreal Engine 5 C++ Timers: SetTimer, FTimerHandle & Delegates Guide](https://tomlooman.com/unreal-engine-cpp-timers/) (Tom Looman, 2015). Its frame pacing section warns that moving heavy work onto a low-frequency timer gives periodic spikes, and recommends time slicing or async work instead. A useful counterpoint for this concept.
 - [Aggregating Ticks to Manage Scale in Sea of Thieves](https://www.youtube.com/watch?v=CBP5bpwkO54) (Jon Holmes (Rare), 2019). Not by Looman (linked from his timers article). Jon Holmes (Rare) on replacing thousands of individual actor/component ticks with batched manager updates.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/time-slicing
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/time-slicing

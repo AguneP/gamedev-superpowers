@@ -39,4 +39,4 @@ Walk up to joints and inspect gaps at eye level.
 - [Skyrim's Modular Approach to Level Design](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html) (Joel Burgess, 2013, Grid footprints, pivots & kit discipline). Bethesda's classic GDC breakdown of building hundreds of dungeons from disciplined modular kits.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Chapter 16, World Editor & Level Assembly). Explains how engine world builders snap, instance and stream modular environment pieces.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/modular-kits
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/modular-kits

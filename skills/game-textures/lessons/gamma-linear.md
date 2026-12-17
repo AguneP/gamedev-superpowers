@@ -45,4 +45,4 @@ Same rules; on Quest make sure the eye buffers use an sRGB format so the composi
 - [HDR in Valve's Source Engine (slides)](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_HDRInValvesSourceEngine_Slides.pdf) (Gary McTaggart, 2006). How HDR shipped in Lost Coast on 2004-era GPUs: tone mapping, auto-exposure from a luminance histogram, and the compromises taken.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §5.2 Color Science; §5.3 Gamma Correction). What sRGB encoding is and where to convert so lighting math stays linear.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/gamma-linear
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/gamma-linear

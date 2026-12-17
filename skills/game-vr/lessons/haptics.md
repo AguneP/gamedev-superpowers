@@ -41,4 +41,4 @@ Quest Touch Plus/Pro and PSVR2 Sense controllers play detailed waveforms (and PS
 - [InputDevice.SendHapticImpulse](https://docs.unity3d.com/ScriptReference/XR.InputDevice.SendHapticImpulse.html) (Unity, 2024). The cross-platform amplitude + duration impulse call, and its limits.
 - [OpenXR specification: haptic output (XrHapticVibration)](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html) (Khronos Group, 2024). The standard vibration action: duration, frequency and amplitude, as exposed by every OpenXR runtime.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/haptics
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/haptics

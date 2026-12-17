@@ -37,4 +37,4 @@ Never freeze anything the player is holding or the head: tracked hands can't sto
 - [Secrets of Game Feel and Juice](https://www.youtube.com/watch?v=216_5nu4aVQ) (Mark Brown (Game Maker's Toolkit), 2015). Short, well-chosen examples of freeze frames and related feedback in shipped games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter (effects that sell impacts)). Frames hit stop as 'polish' that changes perceived physicality without changing the simulation.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/hit-stop
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/hit-stop

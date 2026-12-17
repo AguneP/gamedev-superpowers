@@ -35,4 +35,4 @@ For nearby scenery use real depth so both eyes and head movement agree.
 - [Motion Parallax as an Independent Cue for Depth Perception](https://doi.org/10.1068/p080125) (Brian Rogers, Maureen Graham, 1979, Experiments 1 & 2). Classic vision study proving relative layer velocity alone generates a strong perception of 3D depth.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Atmospheric Perspective). Shows how combining slower motion with reduced contrast and cooler haze separates far parallax planes.
 
-Interactive demo: https://gamedev-superpowers.github.io/handbook/#/c/parallax-layers
+Interactive demo: https://gamedevsuperpowers.com/handbook/#/c/parallax-layers
