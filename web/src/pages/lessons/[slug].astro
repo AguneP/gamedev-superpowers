@@ -647,8 +647,10 @@ const schema = {
   }
 
   .prose :global(blockquote) {
-    padding-left: var(--space-4);
-    border-left: var(--size-accent-bar) solid var(--color-accent);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
     color: var(--color-text-muted);
   }
 
@@ -782,8 +784,7 @@ const schema = {
     display: grid;
     gap: var(--space-1);
     padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
-    border-left: var(--size-accent-bar) solid var(--color-accent);
+    border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
     background: var(--color-surface);
     font-size: var(--text-small);
@@ -813,7 +814,7 @@ const schema = {
   }
 
   .fit-yes {
-    border-top: var(--size-indicator) solid var(--color-positive);
+    border-color: var(--color-positive-line);
   }
 
   .fit-yes h3 {
@@ -821,7 +822,7 @@ const schema = {
   }
 
   .fit-no {
-    border-top: var(--size-indicator) solid var(--color-negative);
+    border-color: var(--color-negative-line);
   }
 
   .fit-no h3 {

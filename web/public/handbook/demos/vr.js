@@ -9,6 +9,8 @@
   // world space so judder shifts the lanterns relative to the headset frame.
   define('reprojection', {
     h: 400,
+    fidelity: 'model',
+    modelNote: 'Renders the world live on your GPU, but simulates VR display refresh cadence, synthetic GPU frame times, and timewarp/spacewarp shifts in slow motion rather than driving a real headset compositor.',
     hint: 'Slow motion. The lanterns should stand still while the ball moves. The white frame is what the headset shows, and the row of squares is every screen refresh.',
     params: [
       { k: 'gpu', label: 'Game frame time', min: 5, max: 30, step: 0.5, v: 14, unit: ' ms' },
@@ -169,13 +171,17 @@
     return g.getImageData(0, 0, EYE_W, EYE_H);
   }
   define('foveated-rendering', {
-    h: 340, tip: 'Move the pointer over the lower picture to look around', hint: 'Move the pointer over the lower picture to look around. Outside the circles, one color fills a block of 2×2 and then 4×4 pixels.',
+    h: 340, fidelity: 'model',
+    modelNote: 'Models variable-rate shading by downsampling a 2D image into 1×1, 2×2, and 4×4 pixel blocks around the gaze cursor to count shaded pixels rather than running hardware VRS.',
+    tip: 'Move the pointer over the lower picture to look around', hint: 'Move the pointer over the lower picture to look around. Outside the circles, one color fills a block of 2×2 and then 4×4 pixels.',
     params: [{ k: 'mode', label: 'Foveation', type: 'select', options: ['fixed (lens center)', 'eye-tracked (gaze)'], v: 'eye-tracked (gaze)' }, { k: 'r1', label: 'Sharp circle', min: 20, max: 300, step: 10, v: 80, unit: ' px' },
       { k: 'r2', label: 'Half detail circle', min: 40, max: 400, step: 10, v: 170, unit: ' px' }, { k: 'map', label: 'Show the circles', type: 'bool', v: true }],
     init: () => ({ t: 0, gx: 320, gy: 65 }),
     update(S, dt, P, I) { S.t += dt; const m = I.mouse; if (m.inside && m.y > 170) { S.gx = U.clamp(m.x, 0, 640); S.gy = U.clamp(m.y - 170 - 28, 0, 130); } else if (I.auto) { S.gx = 320 + Math.sin(S.t * 0.5) * 210; S.gy = 65 + Math.sin(S.t * 1.3) * 35; } },
     draw(ctx, S, P, W, H) {
-      const source = (this._source ||= eyeImage()), out = (this._out ||= new ImageData(EYE_W, EYE_H)), view = (this._view ||= document.createElement('canvas'));
+      const source = (this._source ||= eyeImage()), out = (this._out ||= new ImageData(EYE_W, EYE_H));
+      if (!this._view) { this._view = document.createElement('canvas'); this._view.width = EYE_W; this._view.height = EYE_H; }
+      const view = this._view;
       const eye = P.mode.startsWith('eye'), gx = eye ? S.gx : W / 2, gy = eye ? S.gy : EYE_H, inner = P.r1, outer = Math.max(P.r1, P.r2);
       let shaded = 0;
       for (let top = 0; top < EYE_H; top += FTILE) for (let left = 0; left < EYE_W; left += FTILE) {
@@ -186,7 +192,6 @@
         }
         shaded += (FTILE * Math.min(FTILE, EYE_H - top)) / (rate * rate);
       }
-      view.width = EYE_W; view.height = EYE_H;
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: 'every pixel at full detail', good: false, verdict: '100% of the work', caption: 'the edges cost as much as the center, and nobody looks at them' },
@@ -227,6 +232,8 @@
   }
   define('vr-comfort', {
     h: 400,
+    fidelity: 'model',
+    modelNote: 'Renders the 3D forest walk live on your GPU, while plotting an approximate peripheral optical-flow estimate (°/s) to compare smooth turn, snap turn, teleport, and vignette comfort options.',
     hint: 'A walk through the trees with two turns. The line shows how fast the edge of your view moves, which is what makes people feel sick. Teleport jumps are not counted.',
     params: [
       {
@@ -410,6 +417,8 @@
   // ---------- Physics hands ----------
   define('physics-hands', {
     h: 340,
+    fidelity: 'live-gpu',
+    modelNote: 'Renders the 3D diorama live on your GPU while running a live 2D sub-stepped kinematic collision and velocity-clamped hand solver.',
     hint: 'The dashed circle is your real hand. The wall and the crate are solid. Lower “Snap back beyond” to see the hand jump through the wall to find you again.',
     params: [
       { k: 'maxv', label: 'Max hand speed', min: 100, max: 2000, step: 50, v: 900, unit: ' px/s' },
@@ -577,7 +586,9 @@
   // ---------- Haptics ----------
   const EVENTS = [[0.4, 'ui', 0], [1.0, 'hit', 0.25], [1.6, 'hit', 1], [2.4, 'grind', 1.3], [4.2, 'ui', 0], [4.5, 'ui', 0], [5.0, 'hit', 0.6]];
   define('haptics', {
-    h: 360, tip: 'Click to add a hit', hint: 'Click the picture to add a hit. With a gamepad connected, turn on the last option to feel the bottom row in your hands.',
+    h: 360, fidelity: 'model',
+    modelNote: 'Models designed haptic amplitude envelopes over a scripted event timeline; enabling the gamepad toggle sends live rumble commands via the Web Gamepad API when hardware is connected.',
+    tip: 'Click to add a hit', hint: 'Click the picture to add a hit. With a gamepad connected, turn on the last option to feel the bottom row in your hands.',
     params: [{ k: 'scale', label: 'Strength setting', min: 0, max: 1, step: 0.05, v: 1 }, { k: 'pad', label: 'Play on my gamepad', type: 'bool', v: false }],
     init: () => ({ t: 0, pulse: -9 }),
     amp(t, designed, scale, extraPulse) {
@@ -639,6 +650,8 @@
   // ---------- World scale and IPD ----------
   define('world-scale-ipd', {
     h: 400,
+    fidelity: 'model',
+    modelNote: 'Computes exact stereo vergence geometry for the chosen IPD and rig scale, paired with a live 3D reference scene illustrating the resulting perceived door height.',
     tip: 'Move the pointer to change the distance', hint: 'Two eyes look at a 2 m door as you walk closer and back. The angle between them tells your brain how big the world is. The eyes are drawn farther apart than they are. Hover to choose the distance.',
     params: [
       { k: 'rig', label: 'Rig scale (top lane)', min: 0.5, max: 2.5, step: 0.05, v: 2 },
@@ -789,6 +802,7 @@
     }`;
   define('single-pass-stereo', {
     h: 340,
+    fidelity: 'live-gpu',
     hint: 'Every row draws the left and the right eye of the same scene, and the time is measured in your browser.',
     params: [{ k: 'n', label: 'Objects', min: 10, max: 800, step: 10, v: 200 }],
     init: () => ({ t: 0, ms: [null, null] }),

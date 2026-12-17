@@ -166,7 +166,7 @@ body.noscroll {
   max-width: var(--size-prose);
   margin: var(--space-3) 0 0;
   padding: var(--space-2) var(--space-3);
-  border-left: var(--size-accent-bar) solid var(--color-line-strong);
+  border: var(--size-hairline) solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-surface-raised);
   color: var(--color-text-muted);
@@ -179,7 +179,11 @@ body.noscroll {
 }
 
 .demo-note:is([data-fidelity='live-gpu'], [data-fidelity='live-sim']) {
-  border-left-color: var(--color-positive-line);
+  border-color: var(--color-positive-line);
+}
+
+.demo-note[data-fidelity='model'] {
+  border-color: var(--color-accent-line);
 }
 
 .demo-scrub input {

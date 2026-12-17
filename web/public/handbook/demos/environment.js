@@ -88,6 +88,7 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
 
   define('volumetric-clouds', {
     h: 300,
+    fidelity: 'live-gpu',
     tip: 'Drag across the sky to move the sun',
     hint: 'Both skies march the same cloud field through a 1.5-4 km slab. The left one uses Beer-Lambert light only: smoky, flat, no rim. The right one adds the Henyey-Greenstein phase function (bright silver lining toward the sun) and the powder term (darker edges that face it), with jittered steps. Turn on "update 1 of 16 pixels" to see how games afford it.',
     params: [
@@ -263,6 +264,8 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
 
   define('ocean-waves', {
     h: 360,
+    fidelity: 'live-sim',
+    modelNote: 'Computes live Gerstner wave profiles and a real 64×64 2D IFFT Tessendorf Phillips-spectrum ocean on the CPU, rendered via software ray-plane shading.',
     hint: 'Top: three Gerstner waves. Each water point moves in a circle, so crests sharpen and troughs flatten; the dotted line is the same waves as plain sines. Push steepness past 1 and the Jacobian goes negative: the crest folds into a loop. Bottom: a live 64 x 64 Tessendorf FFT ocean. One patch tiled repeats visibly; cascades of different sizes break the pattern. Foam marks where the surface compresses (Jacobian below about 0.4).',
     params: [
       { k: 's', label: 'Gerstner steepness', min: 0, max: 1.6, step: 0.05, v: 0.85 },
@@ -343,9 +346,10 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
     if (!S.scene || S.scene.height !== h) {
       S.scene = document.createElement('canvas'); S.scene.width = PW; S.scene.height = h;
       S.front = document.createElement('canvas'); S.front.width = PW; S.front.height = h;
+      S.sceneImg = S.scene.getContext('2d').createImageData(PW, h);
     }
     const sand = lin(DUSK.ground[0]), wet = lin('#c9a35a'), rock = lin('#65494f'), weed = lin('#467a68');
-    const g = S.scene.getContext('2d'), img = g.createImageData(PW, h), d = img.data;
+    const g = S.scene.getContext('2d'), img = S.sceneImg, d = img.data;
     const depth = S.depth && S.depth.length === PW * h ? S.depth : (S.depth = new Float32Array(PW * h));
     for (let y = 0; y < h; y++) for (let x = 0; x < PW; x++) {
       const z = shoreDepth(x, y), i = y * PW + x, n = U.vnoise(x * 0.11, y * 0.11, 4) * 0.7 + U.vnoise(x * 0.4, y * 0.4, 6) * 0.3;
@@ -418,6 +422,8 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
 
   define('water-shading', {
     h: 300,
+    fidelity: 'live-sim',
+    modelNote: 'Runs a live 2D CPU pixel pass over a synthetic shore depth buffer to compute per-channel Beer absorption, depth-checked refraction, Fresnel reflection, and shoreline foam.',
     hint: 'Both halves use the same scene: an opaque pass with color and depth below the surface, then a water pass. The left one tints everything the same and refracts without looking at depth, so the pier posts smear into the water. The right one reads the depth buffer: color fades per channel with depth (red first), refraction skips samples that are in front of the water, foam lines the shore, and Fresnel adds sky reflection at grazing angles.',
     params: [
       { k: 'absorb', label: 'Absorption', min: 0.2, max: 3, step: 0.05, v: 1 },

@@ -224,6 +224,7 @@ void main(){
   const views = ['shaded', 'steps per pixel', 'normals', 'distance'];
   define('raymarching-sdf', {
     h: 320,
+    fidelity: 'live-gpu',
     tip: 'Drag in the cutaway to aim the ray',
     hint: 'Each circle is empty all the way to the closest surface. Its radius is a safe step along the ray. Aim just over the slime to see why grazing rays take so many steps. Lower the limit and check which pixels disappear.',
     params: [
@@ -378,6 +379,7 @@ void main(){
   }
   define('hdr-bloom', {
     h: 300,
+    fidelity: 'live-gpu',
     hint: 'Watch the blade pulse next to the white helmet. Clipping first makes both equally bright. Keep the light in a floating-point texture and the sword can cast a much wider glow. Switch to bloom alone to see the half-size blurs combined.',
     params: [
       { k: 'power', label: 'Sword brightness', min: 1, max: 200, step: 1, v: 96, unit: '×' },
@@ -460,6 +462,7 @@ void main(){
   ];
   define('tone-mapping', {
     h: 400,
+    fidelity: 'live-gpu',
     hint: 'Watch the sun pass behind the window frame. All four rooms get the same light. Each patch below the room is twice as bright as the last, from 1/32 to 16. The counter reads the actual 8-bit output. Lower exposure until the hills return, then check what happened to the room.',
     params: [{ k: 'ev', label: 'Exposure', min: -4, max: 4, step: 0.1, v: 0, unit: ' EV' }],
     init: () => ({ t: 0 }),
@@ -539,7 +542,7 @@ void main(){
   }
   function graded(lut, key) {
     if (graded.key === key) return graded.cv;
-    const { pixels } = gradeScene(), { w, h } = GRADE_SCENE, out = new ImageData(w, h), src = pixels.data, dst = out.data, rgb = [0, 0, 0];
+    const { pixels } = gradeScene(), { w, h } = GRADE_SCENE, out = (graded.out ||= new ImageData(w, h)), src = pixels.data, dst = out.data, rgb = [0, 0, 0];
     // Flat artwork repeats a few dozen colors. Interpolate each distinct input once.
     const colors = new Map(), words = new Uint32Array(src.buffer), output = new Uint32Array(dst.buffer);
     for (let i = 0; i < words.length; i++) {
@@ -559,6 +562,8 @@ void main(){
   const SAMPLES = [['sky', 600, 40], ['grass', 40, 171], ['robot', 300, 160], ['brute', 520, 160]];
   define('color-grading', {
     h: 340,
+    fidelity: 'live-sim',
+    modelNote: 'Builds a real 3D lookup table and trilinearly interpolates every scene pixel on the CPU to match a GPU 3D-LUT grading pass.',
     tip: 'Drag across the picture to move the split',
     hint: 'One pixel-art scene, split down the middle. Right of the line, every pixel goes through a 3D lookup table: its color is the address, and the stored color is the answer. The strip below is that table, one slice per level of blue, and the swatches show where a few colors go. Try two levels per side and look at the sky. Switch to identity to check the original colors.',
     params: [
@@ -579,8 +584,8 @@ void main(){
       if (S.key !== key) {
         S.key = key;
         S.lut = makeLut(n, P.grade, P.strength);
-        S.strip = document.createElement('canvas');
-        S.strip.width = n * n; S.strip.height = n;
+        S.strip ||= document.createElement('canvas');
+        if (S.strip.width !== n * n || S.strip.height !== n) { S.strip.width = n * n; S.strip.height = n; }
         S.strip.getContext('2d').putImageData(S.lut.strip, 0, 0);
       }
       const lut = S.lut, scene = gradeScene(), after = graded(lut, key);
@@ -674,6 +679,7 @@ void main(){
 }`;
   define('toon-shading', {
     h: 320,
+    fidelity: 'live-gpu',
     tip: 'Drag across either robot to move the light',
     hint: 'The strip maps the angle to the light into a paint color. Follow the boundary on the helmet as the light moves. Switch to light only to remove the paint, rim and highlight.',
     params: [
@@ -764,6 +770,7 @@ void main(){
   const edgeModes = ['ink', 'mask only', 'highlight creases'];
   define('outline-rendering', {
     h: 320,
+    fidelity: 'live-gpu',
     tip: 'Drag to turn the gem',
     hint: 'Two faces meet at almost the same depth. Compare the direction they face, called the normal, to find the missing lines. Highlight creases to see exactly which pixels the second test adds.',
     params: [
@@ -876,6 +883,7 @@ void main(){
   }
   define('volumetric-fog', {
     h: 320,
+    fidelity: 'live-gpu',
     tip: 'Drag across the hall to turn the sunlight',
     hint: 'Both views lose the same fraction of light over ten meters. Only lit air sends sunlight toward the camera. Compare even steps with jittered ones at a low step count, then switch on frame blending to smooth the noise.',
     params: [
@@ -1003,6 +1011,7 @@ void main(){
   }
   define('atmospheric-scattering', {
     h: 416,
+    fidelity: 'live-gpu',
     hint: 'Watch the direct sunlight reaching the shore. Blue scatters more strongly than red. Near the horizon light crosses much more air, so almost no blue reaches you directly. Turn off the sunset animation to set the sun height.',
     params: [
       { k: 'auto', label: 'Animate sunset', type: 'bool', v: true },

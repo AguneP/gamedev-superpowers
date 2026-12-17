@@ -124,6 +124,8 @@
 
   define('microfacet-brdf', {
     h: 374,
+    fidelity: 'live-sim',
+    modelNote: 'Integrates the GGX white-furnace albedo numerically on the CPU and shades live moving bumpy spheres with real GGX distribution, Smith visibility, and specular AA.',
     params: [menu('energy', 'White furnace', ['Alternate', 'Single bounce', 'Compensated']),
       slider('rough', 'Bumpy ball roughness', .15, .05, .6, .01), toggle('aa', 'Specular AA on right', true)],
     hint: 'Roughness runs from 0 to 1 in quarter steps. Each number is mean reflected energy in a uniform white furnace. Compensation returns the missing light. Below, count the pixels where the moving GGX highlight exceeds twice the incident radiance.',
@@ -204,6 +206,8 @@
 
   define('material-lobes', {
     h: 304,
+    fidelity: 'live-sim',
+    modelNote: 'Evaluates live per-pixel GGX, clear coat, Charlie sheen, anisotropy, and thin-film interference equations on the CPU.',
     params: [menu('solo', 'Preview', ['Combined', 'Coat', 'Sheen', 'Anisotropy', 'Film']),
       toggle('Coat', 'Clear coat', true), toggle('Sheen', 'Sheen', true), toggle('Anisotropy', 'Anisotropy', true),
       toggle('Film', 'Thin film', true), slider('nm', 'Film thickness (nm)', 360, 100, 400, 5),
@@ -342,7 +346,9 @@
     for (let i = -6; i <= 6; i++) block(74 + abs(i), 117 + i, 13 - 2 * abs(i), 1, abs(i) < 4 ? C.info : C.yellow);
   }
   define('subsurface-scattering', {
-    h: 304, tip: 'Drag the lamp to either edge to backlight an ear.',
+    h: 304, fidelity: 'live-sim',
+    modelNote: 'Computes live per-pixel diffuse lighting, thin-ear transmission, and a depth-aware separable screen-space scattering blur on the CPU.',
+    tip: 'Drag the lamp to either edge to backlight an ear.',
     params: [menu('mode', 'Right side', ['Scattering', 'Wrap', 'Plain']), toggle('back', 'Lamp arcs behind ears', true),
       toggle('wax', 'Blur specular too'), toggle('aware', 'Depth aware', true)],
     hint: 'The lamp swings behind the ears near either edge. Thin skin transmits red light. Scattering spreads diffuse light farther in red than blue. Disable the depth check to spill red beyond the silhouette, or blur the highlight to see a waxy finish.',
@@ -440,7 +446,7 @@ void main(){
 }`;
   const normalModes = ['Off', 'Naive', 'Swizzle', 'Whiteout'];
   define('triplanar-mapping', {
-    h: 304, tip: 'Drag sideways to turn the block.',
+    h: 304, fidelity: 'live-gpu', tip: 'Drag sideways to turn the block.',
     params: [slider('sharp', 'Sharpness', 4, 1, 12, 1), toggle('axis', 'Debug axes'), toggle('check', 'Checker'),
       menu('normal', 'Normal map', normalModes, 'Whiteout')],
     hint: 'One overhead projection stretches down near-vertical faces. The right block blends three projections with normalized powers of the surface normal. Red, green and blue show X, Y and Z weights. Try a flat checker to see which normal methods preserve the bevel.',
@@ -497,6 +503,7 @@ void main(){
 
   define('height-blending', {
     h: 328,
+    fidelity: 'live-sim',
     params: [slider('paint', 'Painted stone weight', .5), slider('strength', 'Height strength', .72),
       slider('width', 'Blend window', .16, 0, .5, .01), toggle('winner', 'Show winner'), toggle('sweep', 'Sweep brush', true)],
     hint: 'The same paint gradient crosses both lanes. Mixed pixels contain between 5% and 95% stone. A narrow height window lets high stones break through while sand fills cracks. Freeze the brush to compare a particular weight or inspect the winner.',
@@ -581,6 +588,7 @@ void main(){
   const dust = rgb(mix(C.accent, C.mute, .43)), shade = rgb(mix(C.bg, C.violet, .24));
   define('anti-tiling', {
     h: 304,
+    fidelity: 'live-sim',
     params: [menu('mode', 'Sampler', Object.keys(costs)), slider('zoom', 'Camera distance', 1, .5, 2),
       toggle('pull', 'Pull back', true), toggle('grid', 'Tile borders')],
     hint: 'Follow the dark stone. The grid shows the original 16 × 16 repeat period. Macro tint varies brightness, noise blends two offsets, and hex tiling rotates three patches and restores their contrast. The count covers texture samples per pixel.',

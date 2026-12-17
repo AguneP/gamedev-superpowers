@@ -299,6 +299,8 @@
 
   define('decals', {
     h: 300,
+    fidelity: 'live-sim',
+    modelNote: 'Ray-casts a 3D scene into a software G-buffer and runs a live per-pixel deferred decal projection pass on the CPU with real depth bounds and normal angle fade.',
     tip: 'Click a wall, the floor or the crate to fire',
     hint: 'Both halves fire the same shots into the same G-buffer (depth, normal, albedo). Each pixel under a decal rebuilds its world position from depth and moves it into the decal\'s space. The left projector follows the shot with no depth limit and no angle test, so it smears down the floor and prints through the crate onto the wall behind. The right one is a short box aligned to the surface: pixels outside it are discarded and pixels whose normal turns away fade out. Raise the box depth to see the bleed come back, and turn on the huge grime box with the Overdraw view to see what a screen-sized box costs.',
     params: [
@@ -631,6 +633,8 @@
 
   define('weathering-masks', {
     h: 300,
+    fidelity: 'live-sim',
+    modelNote: 'Ray-marches an SDF prop pile into a software G-buffer with curvature, AO, and shelter masks, then re-shades dirt, wetness, puddles, and snow live on the CPU.',
     hint: 'Both piles share one G-buffer. The left one was painted once for a dry day and never changes. The right one rebuilds dirt, wetness and snow every frame from masks the geometry gives for free: curvature for chipped edges (the red paint wears to bare steel), ambient occlusion for grime in creases, roughness and metalness for porosity (the wood and stone darken in rain, the steel band and hoops do not), height for puddles that mirror the sky, and the up component of the normal for snow on tops only. Pick a mask to see the input on the left and the mask on the right.',
     params: [
       { k: 'dirt', label: 'Dirt', min: 0, max: 1, step: 0.05, v: 0.7 },

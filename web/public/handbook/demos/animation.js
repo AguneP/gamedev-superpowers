@@ -118,7 +118,7 @@
     });
   }
   define('root-motion', {
-    h: 380, tip: 'In Lunge, drag the flag along the ledge',
+    h: 380, fidelity: 'live-sim', tip: 'In Lunge, drag the flag along the ledge',
     hint: 'The walk travels 112 pixels per cycle. Match that speed and the dotted skids disappear. Switch to Lunge to warp a single move to a target.',
     params: [choose('mode', 'Clip', ['Walk', 'Lunge']), range('speed', 'Code speed', 40, 208, 184, 4, ' px/s')],
     visible: (p, P) => p.k !== 'speed' || P.mode === 'Walk',
@@ -148,7 +148,7 @@
   });
 
   define('retargeting', {
-    h: 392,
+    h: 392, fidelity: 'live-sim',
     hint: 'The blue walker is the source. Watch the white soles and the swing of the near arm. At 100% leg length the stride matches, but the rest poses can still disagree.',
     params: [range('ratio', 'Target hip height', 45, 115, 55, 5, '%'), toggle('rest', 'A-pose target')],
     init: () => ({ t: 0 }),
@@ -241,7 +241,8 @@
     ctx.restore();
   }
   define('skeletal-skinning', {
-    h: 308,
+    h: 308, fidelity: 'live-sim',
+    modelNote: 'Evaluates real linear blend skinning versus dual-quaternion skinning on a 3D cylindrical sleeve mesh on the CPU and measures the live minimum ring radius.',
     hint: 'Follow the white seam as the glove turns. Blue and pink weights belong to the socket and glove. Stop the cycle to set an exact angle.',
     params: [range('twist', 'Twist', 0, 180, 180, 5, '°'), range('bend', 'Elbow bend', 0, 50, 16, 1, '°'),
       toggle('cycle', 'Cycle twist'), toggle('weights', 'Show weights', false)],
@@ -303,7 +304,7 @@
     return { hip, legs, error: contact.foot.y + 6 - contact.hit };
   }
   define('procedural-animation', {
-    h: 440,
+    h: 440, fidelity: 'live-sim',
     hint: 'White ticks mark the ground hits. Follow the planted foot over each edge. The tail uses the same damped response as the pelvis, with a longer half-life.',
     params: [range('rise', 'Step height', 0, 18, 14, 1, ' px'), toggle('rays', 'Show rays'), toggle('tail', 'Show tail'),
       range('half', 'Tail half-life', 0.04, 0.4, 0.18, 0.02, ' s')],
@@ -439,7 +440,9 @@
     });
   }
   define('motion-matching', {
-    h: 362, play: { controls: 'point or drag to steer', tap: 'steer' },
+    h: 362, fidelity: 'playable',
+    modelNote: 'Runs live nearest-neighbor feature search every 0.1 s over a synthetic 2D clip database comparing foot phase, trajectory, and heading rather than real mocap clips.',
+    play: { controls: 'point or drag to steer', tap: 'steer' },
     hint: 'Aim for the gold beacon. White dots predict the requested path, colored dots project the playing clip. Yellow marks the winning frame every 0.1 s. Bars show its feature errors. The peak is measured at 60 Hz.',
     params: [{ ...toggle('sparse', 'Straight walks only', false), reset: true }, toggle('paths', 'Show predictions')],
     init: () => ({ tick: 0, acc: 0, target: point(262, 102),
@@ -531,7 +534,7 @@
     box(c, x - 6, y - 6, 12, 12, C.yellow);
   }
   define('secondary-motion', {
-    h: 400,
+    h: 400, fidelity: 'live-sim',
     hint: 'Both robots turn at the same instant. Compare the white tips, measured relative to the hair tie. Switch off shoulder collision to let the hair pass through the body.',
     params: [range('half', 'Half-life', 40, 300, 110, 10, ' ms'), toggle('collision', 'Shoulder collision')],
     init: () => ({ t: 0 }),
@@ -631,7 +634,8 @@
     c.restore();
   }
   define('facial-animation', {
-    h: 352, duration: 3,
+    h: 352, duration: 3, fidelity: 'model',
+    modelNote: 'Models additive blendshape conflict and a jaw×smile corrective shape on a 2D pixel-art portrait with a synthesized syllable envelope rather than a 3D facial rig.',
     hint: 'Scrub the syllables. Lips meet on B and open for A. Turn off speech to pose the jaw by hand. Try the smile and jaw separately, then together.',
     params: [range('jaw', 'Jaw open', 0, 100, 100, 5, '%'), range('smile', 'Smile', 0, 100, 100, 5, '%'),
       range('brow', 'Brow tilt', -100, 100, 45, 5, '%'), range('blink', 'Blink', 0, 100, 0, 5, '%'),

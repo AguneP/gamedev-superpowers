@@ -47,8 +47,11 @@
     return all ? clear / all : 0;
   }
   // The figure redrawn on a coarse grid with hard edges, `cells` texels tall.
-  function figure(cells, swing, solid) {
-    const view = surface(cells, cells), c = view.getContext('2d', { willReadFrequently: true });
+  function figure(cells, swing, solid, view) {
+    if (!view || view.width !== cells || view.height !== cells) view = surface(cells, cells);
+    const c = view.getContext('2d', { willReadFrequently: true });
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, cells, cells);
     c.scale(cells / 100, cells / 100); bodyShape(c, solid); armShape(c, swing, solid);
     const image = c.getImageData(0, 0, cells, cells);
     for (let at = 3; at < image.data.length; at += 4) image.data[at] = image.data[at] > 110 ? 255 : 0;
@@ -56,13 +59,14 @@
     return view;
   }
   define('silhouette-readability', {
-    h: 320, params: [range('swing', 'Arm clearance', 0, 100, 85, 5, '%'), range('size', 'Size in game', 16, 64, 32, 4, ' px'), toggle('detail', 'Show the costume', false)],
+    h: 320, fidelity: 'live-sim', params: [range('swing', 'Arm clearance', 0, 100, 85, 5, '%'), range('size', 'Size in game', 16, 64, 32, 4, ' px'), toggle('detail', 'Show the costume', false)],
     hint: 'Lower the arm with the slider, then look at the small copy. That is the size players see.',
-    init: () => ({ t: 0, cache: {} }),
+    init: () => ({ t: 0, cache: {}, bigBuf: surface(50, 50), smallBuf: null }),
     update(s, dt) { s.t += dt; },
     draw(c, s, p) {
       const breathe = Math.sin(s.t * 2), fill = p.detail ? '' : '#1b2226', poses = [0, p.swing / 100];
       const seen = poses.map((swing) => (s.cache[`${swing}|${p.size}`] ??= armVisible(swing, p.size)));
+      if (!s.smallBuf || s.smallBuf.width !== p.size) s.smallBuf = surface(p.size, p.size);
       U.clear(c, 320);
       U.pair(c, 320, [
         { label: 'arm in front of the body', good: false, caption: 'the sword melts into the coat' },
@@ -70,7 +74,7 @@
       ].map((panel, i) => ({ ...panel, verdict: `${Math.round(seen[i] * 100)}% of the arm and sword is visible` })), (c, w, top, base, i) => {
         const ground = base - 34, pose = U.clamp(poses[i] + (i ? breathe * 0.04 : 0), 0, 1), tall = 176;
         U.world(c, 0, top, w, base - top, { theme: 'dusk', line: ground - top, ground: true, sun: false, seed: 2 });
-        const big = figure(50, pose, fill), small = figure(p.size, pose, fill);
+        const big = figure(50, pose, fill, s.bigBuf), small = figure(p.size, pose, fill, s.smallBuf);
         U.shadow(c, 112, ground, 0, 46); U.blit(c, big, 112 - tall / 2, ground - tall * 0.96 + breathe * 0.8, tall, tall);
         U.shadow(c, 264, ground, 0, p.size * 0.4); U.blit(c, small, 264 - p.size / 2, Math.round(ground - p.size * 0.96), p.size, p.size);
       });
@@ -99,12 +103,21 @@
     return { exit: ratio(exit, frame), windows: ratio(windows, tower) };
   }
   define('value-grouping', {
-    h: 320, params: [range('windows', 'Window brightness', 10, 100, 45, 5, '%'), range('exit', 'Exit brightness', 30, 100, 100, 5, '%'), range('frame', 'Arch shadow', 0, 90, 75, 5, '%')],
+    h: 320, fidelity: 'live-sim', params: [range('windows', 'Window brightness', 10, 100, 45, 5, '%'), range('exit', 'Exit brightness', 30, 100, 100, 5, '%'), range('frame', 'Arch shadow', 0, 90, 75, 5, '%')],
     tip: 'Move the pointer to slide the line', hint: 'The moving line removes the color. Move the pointer over a scene to hold it. The sliders change the right scene.',
-    init: () => ({ t: 0 }),
+    init: () => ({ t: 0, views: [surface(160, 132), surface(160, 132)], key: '', scenes: null }),
     update(s, dt) { s.t += dt; },
     draw(c, s, p, W, H, I) {
-      const scenes = [{ windows: 1, exit: 0.85, frame: 0.1 }, { windows: p.windows / 100, exit: p.exit / 100, frame: p.frame / 100 }].map((look) => { const view = surface(160, 132); return { view, ...courtyard(view.getContext('2d'), 160, 132, look) }; });
+      const key = `${p.windows}|${p.exit}|${p.frame}`;
+      if (s.key !== key) {
+        s.key = key;
+        s.scenes = [{ windows: 1, exit: 0.85, frame: 0.1 }, { windows: p.windows / 100, exit: p.exit / 100, frame: p.frame / 100 }].map((look, i) => {
+          const view = s.views[i], vc = view.getContext('2d');
+          vc.clearRect(0, 0, 160, 132);
+          return { view, ...courtyard(vc, 160, 132, look) };
+        });
+      }
+      const scenes = s.scenes;
       U.clear(c, H);
       U.pair(c, H, scenes.map(({ exit, windows }, i) => {
         const wins = exit > windows * 1.5;
@@ -124,13 +137,14 @@
   const inks = { k: '#211a1a', r: '#e08a45', s: '#f1bd92', b: '#5d4f78', y: '#f3cb69' };
   const OUT = 96, ROWS = 60, MAG = 3;
   define('pixel-scaling', {
-    h: 320, params: [range('scale', 'Requested scale', 1.25, 6, 3.5, 0.25, '×'), toggle('grid', 'Show column widths', true)],
+    h: 320, fidelity: 'live-sim', params: [range('scale', 'Requested scale', 1.25, 6, 3.5, 0.25, '×'), toggle('grid', 'Show column widths', true)],
     hint: 'The bars show how wide each column of the drawing became. Try 4× and the two sides match.',
-    init: () => ({ t: 0 }),
+    init: () => ({ t: 0, views: [surface(OUT, ROWS), surface(OUT, ROWS)] }),
     update(s, dt) { s.t += dt; },
     draw(c, s, p) {
-      const views = [p.scale, Math.floor(p.scale)].map((scale) => {
-        const view = surface(OUT, ROWS), v = view.getContext('2d'), swing = Math.sin(s.t * 0.9) * 8;
+      const views = [p.scale, Math.floor(p.scale)].map((scale, i) => {
+        const view = s.views[i], v = view.getContext('2d'), swing = Math.sin(s.t * 0.9) * 8;
+        v.clearRect(0, 0, OUT, ROWS);
         // Nearest sampling at pixel centers, as a GPU point filter does.
         const left = (OUT - 16 * scale) / 2 + (Number.isInteger(scale) ? Math.round(swing) : swing), top = Math.round((ROWS - 16 * scale) / 2), widths = Array(16).fill(0);
         let first = -1;
@@ -178,7 +192,7 @@
     }
   }
   define('parallax-layers', {
-    h: 340, params: [range('far', 'Mountains', 0, 1, 0.15, 0.05, '×'), range('mid', 'Hills', 0, 1, 0.4, 0.05, '×'), range('near', 'Trees', 0, 1.2, 0.8, 0.05, '×'), toggle('seam', 'Edges match', true)],
+    h: 340, fidelity: 'live-sim', params: [range('far', 'Mountains', 0, 1, 0.15, 0.05, '×'), range('mid', 'Hills', 0, 1, 0.4, 0.05, '×'), range('near', 'Trees', 0, 1.2, 0.8, 0.05, '×'), toggle('seam', 'Edges match', true)],
     tip: 'Move the pointer left or right to steer', hint: 'Move the pointer left or right to steer. Turn off Edges match to see the hills jump where the picture repeats.',
     init: () => ({ t: 0, cam: 0 }),
     update(s, dt, p, I) { const v = I.mouse.inside ? (I.mouse.x - 320) * 0.8 : 110; s.t += dt * Math.min(1.4, Math.abs(v) / 110); s.face = v < 0 ? -1 : 1; s.cam += v * dt; },
@@ -268,6 +282,7 @@
   }
   define('modular-kits', {
     h: 340,
+    fidelity: 'live-gpu',
     params: [
       range('width', 'Wall width', 1.8, 2.1, 1.94, 0.01, ' m'),
       range('angle', 'Camera turn', -35, 35, 0, 1, '°'),
@@ -435,6 +450,7 @@
   }
   define('beveled-edges', {
     h: 340,
+    fidelity: 'live-gpu',
     params: [
       range('width', 'Bevel width', 1, 30, 10, 1, ' cm'),
       range('segments', 'Segments', 1, 8, 3),
@@ -516,6 +532,7 @@
   }
   define('flat-smooth-shading', {
     h: 340,
+    fidelity: 'live-gpu',
     params: [
       range('sides', 'Sides around', 6, 40, 10, 2),
       toggle('wire', 'Show wireframe', false),

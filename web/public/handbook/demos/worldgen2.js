@@ -218,6 +218,7 @@
 
   define('procedural-scattering', {
     h: 296,
+    fidelity: 'live-sim',
     params: [range('density', 'Tree density', 0.2, 1, 0.8, 0.05), flag('order', 'Stream tile B first'), flag('mask', 'Density mask + candidates')],
     hint: 'Both forests get the same number of trees per tile. Stream tile B first: the left forest re-rolls, the right one stays put. Raise the density: the right side only adds trees.',
     init(P) {
@@ -447,7 +448,7 @@
   }
 
   define('splines', {
-    h: 344, tip: 'Drag a white control point',
+    h: 344, fidelity: 'live-sim', tip: 'Drag a white control point',
     params: [range('speed', 'Cart speed', 2, 12, 6, 0.5, ' m/s'), flag('frames', 'Show frames'), flag('comb', 'Curvature comb')],
     hint: 'Drag the white points. Pull two of them close: the uniform curve loops, the centripetal one only tightens. The ties on the right are 1 m apart, and the cart there keeps one speed.',
     init: () => ({ t: 0, focus: GHOST - 1, pts: START.map(p => [...p]), ver: 1, built: 0, drag: null, user: false, uL: 0, dR: 0 }),

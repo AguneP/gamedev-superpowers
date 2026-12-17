@@ -306,7 +306,7 @@
   const layers = [];
   function layer(i, w, h) {
     let L = layers[i];
-    if (!L || L.h !== h) {
+    if (!L || L.w !== w || L.h !== h) {
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       const img = new ImageData(w, h);
       L = layers[i] = { cv, img, u32: new Uint32Array(img.data.buffer), w, h };
@@ -329,6 +329,7 @@
 
   define('ragdolls', {
     h: 300,
+    fidelity: 'playable',
     play: { controls: 'Space or tap to shove', tap: 'Space' },
     hint: 'Both robots run the same clip, jump, and are hit from behind at the top of the jump. At that moment the pose, and the velocity if ticked, is copied into a 2D rigid-body solver: 12 capsules, point joints, floor contact with friction, one pass per substep at 60 Hz, the same work on both sides. Left: every connected pair differs by the mass ratio, and no joint has limits. Right: neighbours stay within 5:1, and knees, elbows, hips, spine and neck have limits. The faint skeleton is what the clip still wants. Strength pulls each joint toward it with a stable PD motor (torque = kp × error − kd × angular velocity) and holds the pelvis up while a foot is down. Yellow marks joints pulled apart or bent past their limit.',
     params: [

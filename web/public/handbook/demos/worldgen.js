@@ -57,6 +57,7 @@
 
   define('foliage-wind', {
     h: 392,
+    fidelity: 'live-sim',
     params: [range('wind', 'Wind strength', 0, 1.4, 1, 0.05), flag('joints', 'Measure branches')],
     hint: 'Turn on the joints. A sideways offset changes the distance from a joint to its tips. Rotating each branch keeps its length even in a gust.',
     init: () => ({ t: 0, crowns: [C.bad, C.accent, C.pink].map((color, i) => clump(i + 7, color)) }),
@@ -201,7 +202,7 @@
 
   }
   define('grass-rendering', {
-    h: 404, play: { controls: 'arrows or hold to walk', tap: 'steer' },
+    h: 404, fidelity: 'playable', play: { controls: 'arrows or hold to walk', tap: 'steer' },
     params: [range('wind', 'Wind', 0, 1, 0.65, 0.05), range('half', 'Trail half-life', 0.3, 5, 1.5, 0.1, ' s'), flag('map', 'Trample map')],
     hint: 'Walk a loop. The second meadow remembers the direction of each footprint and halves its strength over time. Fewer but wider blades cover the distance.',
     init: meadow, update: walk,
@@ -302,7 +303,8 @@
     views.forEach((v, i) => U.text(c, v.result, (i + 1) * 320 - 12, 18, i ? C.good : C.bad, 12, 'right'));
   }
   define('weather-effects', {
-    h: 348, duration: stormLength,
+    h: 348, duration: stormLength, fidelity: 'model',
+    modelNote: 'Models a 12-second storm wetness curve and roof-height occlusion map in 2D to show rain clipping, dry indoor floors, and lingering puddles.',
     params: [range('rain', 'Rain intensity', 0, 1, 1, 0.05), flag('depth', 'Show roof depth')],
     hint: 'Scrub through a short storm. Rain stops at four seconds. The line tracks exposed ground as it darkens and dries, and the roof blocks both drops and splashes.',
     init() {
@@ -468,7 +470,7 @@
   }
 
   define('flow-maps', {
-    h: 408, tip: 'Drag across a river to paint the flow direction',
+    h: 408, fidelity: 'live-sim', tip: 'Drag across a river to paint the flow direction',
     params: [range('strength', 'Travel per cycle', 0, 0.9, 0.3, 0.05, ' tiles'), range('speed', 'Cycles per second', 0.25, 2, 0.8, 0.05),
       flag('arrows', 'Flow arrows', true), flag('noise', 'Stagger resets', true)],
     hint: 'The gold arrows show the sampled current. At a reset the outgoing layer has zero weight. Try more than a third of a tile of travel to stretch the ripples around rocks.',
