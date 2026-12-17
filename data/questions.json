@@ -229,118 +229,109 @@
   "why": "Averages hide outliers. High and low percentiles reveal unusually fast or slow runs and help estimate how often players see them."
  },
  "delta-time": {
-  "question": "At 6 meters per second, how far should an object move in 0.1 seconds?",
+  "question": "A player's jump applies velocity.y += jumpSpeed * dt on the press frame. At 144 FPS they barely hop half as high as at 60 FPS. What caused the bug?",
   "answers": [
-   "0.6 meters",
-   "6 meters",
-   "60 meters"
+   "A one-time velocity impulse was multiplied by dt, shrinking it on shorter frames",
+   "Gravity was applied before the jump check instead of after integrating position",
+   "Floating-point precision loses small dt values above 120 FPS"
   ],
-  "why": "Distance equals speed multiplied by elapsed time. Six meters per second over one tenth of a second gives 0.6 meters.",
+  "why": "Only continuous rates (velocity into position, acceleration into velocity) scale with dt. Instantaneous impulses like a jump or knockback apply their full change once without multiplying by dt.",
   "practice": [
    {
-    "question": "An update moves a character 3 pixels per frame at 60 FPS. What preserves that speed at 120 FPS?",
+    "question": "A camera uses pos = lerp(pos, target, 0.1) every frame, so it feels sluggish at 30 FPS and twitchy at 144 FPS. Which blend factor is frame-rate independent?",
     "answers": [
-     "Move 1.5 pixels per frame",
-     "Move 3 pixels per frame",
-     "Move 6 pixels per frame"
+     "1 - exp(-rate * dt), which decays exponentially across any step size",
+     "clamp(0.1 * dt * 60, 0, 1), which matches exponential damping exactly",
+     "0.1 / dt, which scales the blend weight down on longer frames"
     ],
-    "why": "The original speed is 180 pixels per second. Dividing by 120 gives 1.5 pixels per frame."
+    "why": "Repeated linear blending decays as (1 - k)^n, which changes with frame rate. Using 1 - exp(-rate * dt) ensures the remaining error after T seconds is always exp(-rate * T) regardless of FPS."
    },
    {
-    "question": "A frame lasts 120 ms. Movement uses only 50 ms and discards the rest. What happens to motion at constant speed?",
+    "question": "A background OS stall freezes the game for 400 ms, so the next frame receives dt = 0.4 s. Why should you clamp dt to around 0.1 s?",
     "answers": [
-     "It falls 70 ms behind real time",
-     "It catches up automatically on the next frame",
-     "It travels the full 120 ms distance"
+     "Preventing one giant integration step stops characters from teleporting through walls",
+     "Clamping dt lets the simulation catch up smoothly on the very next frame",
+     "Hardware timers become inaccurate whenever a frame exceeds 100 ms"
     ],
-    "why": "Only 50 ms reaches the integrator. The missing 70 ms must be carried forward if the simulation needs to catch up."
+    "why": "Feeding a 0.4 s step into movement or physics lets fast objects tunnel past thin colliders and destabilizes springs. Clamping dt slows the game briefly instead of breaking collision."
    }
   ]
  },
  "frame-budget": {
-  "question": "A display refreshes 60 times per second. How much time separates two refreshes?",
+  "question": "Your 60 FPS build averages 11 ms per frame (well under 16.67 ms), yet players report jarring stutters during combat; telemetry shows 99th-percentile frame time at 31 ms. Why did average FPS hide it?",
   "answers": [
-   "16.7 ms",
-   "33.3 ms",
-   "8.3 ms"
+   "An average smooths out occasional 31 ms spikes that miss VSync and freeze for a refresh",
+   "Average FPS measures GPU work only and ignores CPU game-thread stalls",
+   "A 31 ms frame still fits inside a double-buffered 60 Hz display window"
   ],
-  "why": "A second contains 1,000 milliseconds. Dividing by 60 frames gives about 16.67 milliseconds between frames.",
+  "why": "One 31 ms hitch among ninety-nine 10 ms frames averages 10.2 ms (98 FPS) while still dropping a full VSync interval. Always track p99 and worst-frame spikes alongside average frame time.",
   "practice": [
    {
-    "question": "CPU submission takes 3 ms but the GPU needs 21 ms per frame. What should you inspect first for a 60 FPS target?",
+    "question": "CPU command submission takes 3 ms per frame, while GPU execution takes 21 ms. Which optimization can actually raise frame rate toward 60 FPS?",
     "answers": [
-     "GPU pass timings",
-     "The input polling interval",
-     "Only the time spent submitting commands"
+     "Cutting GPU pass costs such as shadow resolution, overdraw, or heavy post-processing",
+     "Multithreading gameplay scripts on the CPU to drop CPU time from 3 ms to 1 ms",
+     "Increasing the input polling rate so commands reach the GPU queue earlier"
     ],
-    "why": "The GPU exceeds the 16.67 ms budget. A short CPU submission can queue a long GPU workload."
+    "why": "The GPU is finishing last at 21 ms, well over the 16.67 ms budget. Shaving CPU time that already finishes in 3 ms leaves the GPU bottleneck untouched."
    },
    {
-    "question": "In the demo’s double-buffered model, a 24 ms frame starts at a 60 Hz refresh. When can it first appear?",
+    "question": "Under double-buffered VSync on a 60 Hz display (16.67 ms per refresh), a frame begins at t = 0 ms and finishes rendering at 24 ms. When does it appear on screen?",
     "answers": [
-     "About 33.3 ms later",
-     "Exactly 24 ms later",
-     "About 16.7 ms later"
+     "At 33.3 ms, because it missed the 16.67 ms VSync and waits for the second refresh",
+     "At 24 ms, because double buffering flips the front buffer immediately on completion",
+     "At 16.67 ms, because the GPU presents the partial frame before finishing post-processing"
     ],
-    "why": "The first refresh arrives before the frame is ready. The next one is two refresh intervals after the start."
+    "why": "With VSync on, buffer swaps only happen on display refreshes. Missing the 16.67 ms deadline stalls presentation until the 33.33 ms refresh, halving effective refresh cadence."
    }
   ]
  },
  "time-slicing": {
-  "question": "How can a large background task avoid a single long frame?",
+  "question": "Every 0.5 s, 240 AI enemies replan paths on the same tick, causing a 14 ms hitch. Splitting them into 8 round-robin buckets cuts peak AI cost to 1.75 ms, but enemies now react late when shot. What fixes this?",
   "answers": [
-   "Process a bounded chunk each frame",
-   "Run the entire job on the next idle tick",
-   "Reduce frequency but keep the same batch size"
+   "Keep movement every frame and fast-track urgent damage events outside the bucket queue",
+   "Split the 240 enemies into 16 buckets so each frame finishes even faster",
+   "Time-slice enemy movement and collision into the same 8 buckets to stay synchronized"
   ],
-  "why": "A per-frame work limit spreads the cost across several frames. Simply delaying a large job still leaves one frame paying its full cost.",
+  "why": "Staggered buckets smooth predictable background planning, while urgent reactions (taking hits, spotting the player) should bypass the queue immediately and movement/collision must stay per-frame.",
   "practice": [
    {
-    "question": "200 agents are distributed as evenly as possible over six buckets. Each decision costs 40 microseconds. What is the heaviest bucket cost?",
+    "question": "200 AI agents are split as evenly as possible across 6 fixed buckets, and each agent's planner takes 40 microseconds. What is the heaviest frame's planning cost?",
     "answers": [
-     "1.36 ms",
-     "1.32 ms",
-     "8 ms"
+     "1.36 ms, because the largest buckets hold 34 agents at 40 microseconds each",
+     "1.32 ms, because 200 divided by 6 floors to 33 agents per bucket",
+     "8.00 ms, because all 200 agents still trigger together every sixth frame"
     ],
-    "why": "The largest bucket has 34 agents. Multiplying 34 by 40 gives 1,360 microseconds, or 1.36 ms."
-   },
-   {
-    "question": "A rare urgent reaction cannot wait for the next planning bucket. What preserves responsiveness without running every planner each frame?",
-    "answers": [
-     "Handle urgent events separately from staggered planning",
-     "Increase the number of planning buckets",
-     "Run movement only when planning runs"
-    ],
-    "why": "More buckets can increase waiting time. A separate urgent path lets movement and reactions continue between planning updates."
+    "why": "200 / 6 gives four buckets of 33 and two buckets of 34. Budgeting against the heaviest bucket (34 * 40 us = 1,360 us = 1.36 ms) prevents unexpected budget overruns."
    }
   ]
  },
  "fixed-timestep": {
-  "question": "A physics tick takes 10 ms of simulated time. The accumulator holds 20 ms and the catch-up limit allows four ticks. What runs now?",
+  "question": "A frame takes 80 ms on a slow laptop, and each 10 ms physics step itself costs 12 ms of CPU time. What happens to an uncapped while (accumulator >= dt) loop?",
   "answers": [
-   "Run two fixed steps",
-   "Double the physics step for that frame",
-   "Run one step and clear the remaining time"
+   "Each catch-up step adds more wall time than it drains, trapping the game in a spiral of death",
+   "The accumulator drains in eight steps and the next frame recovers back to 60 FPS",
+   "The physics solver automatically widens dt to 80 ms to finish in one pass"
   ],
-  "why": "Each fixed step consumes one interval from the accumulator. Two steps keep the simulation rules consistent even when rendering runs slower.",
+  "why": "When simulating 10 ms of game time costs more than 10 ms of real time, the accumulator grows faster than the loop empties it. Cap steps per frame (around 4-5) and drop excess time to avoid freezing.",
   "practice": [
    {
-    "question": "A 20 ms physics loop starts with 7 ms left over. This frame adds 38 ms. What remains after all complete steps?",
+    "question": "Physics runs at a fixed 60 Hz, but on a 144 Hz monitor moving characters visibly stutter even with zero frame drops. What fixes the visual jitter?",
     "answers": [
-     "5 ms",
-     "18 ms",
-     "0 ms"
+     "Render a blend between previous and current physics poses using accumulator / fixedDt",
+     "Switch physics back to variable dt whenever refresh rate exceeds 60 Hz",
+     "Run one extra physics step on frames where the accumulator is below fixedDt"
     ],
-    "why": "The accumulator holds 45 ms. Two updates consume 40 ms, leaving 5 ms for the next frame."
+    "why": "At 144 Hz, some render frames run 1 physics step and others run 0, creating uneven jumps. Interpolating between the last two fixed states using the leftover fraction alpha makes motion silky smooth."
    },
    {
-    "question": "Two peers run the same fixed tick rate. Why can their simulations still diverge?",
+    "question": "A 20 ms fixed physics loop starts with 7 ms left in the accumulator, and this frame adds 38 ms. How many steps run and what remains?",
     "answers": [
-     "They process contacts in different orders",
-     "They render at different resolutions",
-     "They use different display refresh rates alone"
+     "Two steps run and 5 ms remains in the accumulator for render interpolation",
+     "Two steps run and the remaining 5 ms is discarded to keep ticks aligned",
+     "Three steps run and the accumulator borrows 15 ms from the next frame"
     ],
-    "why": "Equal tick lengths control time. Changing the order of state updates can still change the result of a tick."
+    "why": "7 ms + 38 ms = 45 ms. Running two 20 ms steps consumes 40 ms, leaving 5 ms (alpha = 0.25) to carry into the next frame and interpolate rendering."
    }
   ]
  },
@@ -383,91 +374,102 @@
   ]
  },
  "client-prediction": {
-  "question": "A server correction arrives. How should a predicted player catch up?",
+  "question": "A client predicts local movement at 60 Hz, yet whenever the player sprints diagonally they constantly rubber-band backward on every server snapshot even with 0% packet loss. What bug causes perpetual misprediction?",
   "answers": [
-   "Restore the confirmed state and replay unacknowledged input",
-   "Replay every input including confirmed ones",
-   "Discard every input after the confirmed tick"
+   "Client and server movement math diverge (such as diagonal normalization), causing constant corrections",
+   "The client's interpolation buffer is too short at 100 ms to smooth diagonal inputs cleanly",
+   "UDP packets reorder diagonal inputs more often than cardinal movement inputs"
   ],
-  "why": "The server snapshot already includes acknowledged inputs. Replaying only the newer ones preserves local responsiveness without applying a move twice.",
+  "why": "Client-side prediction only agrees with the server when both run the exact same deterministic movement math and fixed tick step. Even a tiny discrepancy (like unnormalized diagonal speed on one side) triggers nonstop corrections.",
   "practice": [
    {
-    "question": "The server acknowledges input 42 and corrects your position. Inputs 43–45 are still pending. What should the client replay?",
+    "question": "The server acknowledges input sequence 42 and sends a corrected position while inputs 43, 44, and 45 remain unacknowledged in the client's ring buffer. How should the client reconcile?",
     "answers": [
-     "Inputs 43 through 45 from the corrected state",
-     "Inputs 42 through 45 from the corrected state",
-     "Only input 45 from the old predicted state"
+     "Snap state to the server's tick-42 snapshot and immediately replay inputs 43 through 45 locally",
+     "Snap state to the server's tick-42 snapshot and replay inputs 42 through 45 to keep momentum",
+     "Discard inputs 43 through 45 and wait for the next server snapshot before accepting movement"
     ],
-    "why": "The authoritative state already includes 42. Replaying it twice would add movement that the server never applied."
+    "why": "The server snapshot already incorporates input 42. Replaying 42 again would double-apply that tick, while dropping 43-45 would freeze input; replaying only the pending inputs (43-45) reconciles smoothly."
    }
   ]
  },
  "deterministic-lockstep": {
-  "question": "What must peers share for identical inputs to produce the same simulation?",
+  "question": "An RTS using deterministic lockstep desyncs at minute 4 only in cross-platform matches between Windows x86 and macOS ARM, even with identical input logs and PRNG seed. What is the most likely cause?",
   "answers": [
-   "Initial state and deterministic tick rules",
-   "Identical display refresh rates",
-   "Identical average network latency"
+   "Unordered hash-map iteration or platform-dependent floating-point/trig math diverging by 1 ULP and snowballing",
+   "Windows and macOS display monitors refresh at slightly different frame rates during combat",
+   "Cross-platform UDP packets alter byte ordering of player mouse click timestamps"
   ],
-  "why": "Each peer computes the next state from the same prior state and inputs. Differences in random seeds, arithmetic or update order can make peers diverge.",
+  "why": "In lockstep, even a single-bit math difference (FMA rounding, libc sin/cos, or iterating unordered containers) snowballs into completely divergent battles. Use fixed-point math (or strict IEEE-754 software routines) and sorted entity IDs.",
   "practice": [
    {
-    "question": "Two peers disagree at tick 501. What helps narrow down the first divergence?",
+    "question": "Two lockstep peers diverge silently at tick 501, and by tick 900 their armies are in completely different places. What diagnostic workflow pinpoints the first broken system?",
     "answers": [
-     "Compare per-tick state hashes and ordered inputs",
-     "Compare their average render FPS",
-     "Compare only their last rendered screenshots"
+     "Compare per-tick deterministic state hashes to find tick 501, then diff subsystem checksums and ordered inputs on that tick",
+     "Compare both players' average FPS graphs to see which client dropped a render frame at tick 501",
+     "Capture screenshots at tick 900 and visually trace unit paths backward to tick 501"
     ],
-    "why": "Hashes flag the earliest mismatching state. Comparing inputs and execution around that tick helps locate the cause."
+    "why": "Per-tick state checksums catch the exact first tick of divergence immediately before errors cascade, letting you log and diff entity updates on that single tick."
    }
   ]
  },
  "lag-compensation": {
-  "question": "Which data lets a server evaluate a past interaction at a bounded earlier time?",
+  "question": "With server-side lag compensation enabled, a 180 ms-ping sniper kills a 20 ms-ping defender who had already ducked behind a concrete wall on their own screen. Why does this happen, and how do shooters cap the frustration?",
   "answers": [
-   "Timestamped state history",
-   "Only the most recent snapshot",
-   "A prediction of the next simulation tick"
+   "The server rewinds hitboxes to the shooter's earlier view time when the defender was exposed; capping MAX_REWIND (~150-200 ms) limits it",
+   "The shooter's client runs authoritative hit detection and overrides the server's wall collision check",
+   "The server extrapolates the defender's position forward by 180 ms, pushing them out of cover"
   ],
-  "why": "A timestamped history lets the server reconstruct positions at the validated interaction time. The current snapshot alone cannot recover earlier movement."
- },
- "rpc-replication": {
-  "question": "A gate opened before a player joined. How should the new player learn its pose?",
-  "answers": [
-   "Receive the current replicated flag",
-   "Send a reliable event only when the gate opens",
-   "Replay just the last client request"
-  ],
-  "why": "An open flag survives the event and can initialize a new observer. Reliable delivery only reaches recipients of the original message.",
+  "why": "Lag compensation honors 'favor the shooter' by rewinding historical hitboxes to the moment the shooter fired on their display. Bounding max rewind prevents extreme-latency players from landing hits seconds after a target took cover.",
   "practice": [
    {
-    "question": "A player joins after a drawbridge has opened. What lets them see its current position without replaying earlier events?",
+    "question": "To rewind enemy hitboxes accurately when a player fires, what timing information must the client attach to the fire command?",
     "answers": [
-     "Include the current bridge state in the join snapshot",
-     "Rely on a reliable event sent before they joined",
-     "Send only the next toggle event"
+     "The rendered server tick and interpolation fraction the shooter actually saw on screen",
+     "Only the client's local wall-clock UTC time and current render frame rate",
+     "The shooter's predicted position three ticks in the future to offset return latency"
     ],
-    "why": "Reliable delivery to connected peers does not reconstruct history for a new peer. A snapshot gives the joining player a baseline."
+    "why": "Because remote players are rendered delayed by the interpolation buffer (in addition to network transit), sending the exact rendered server tick + alpha lets the server reconstruct the exact pose under the shooter's crosshair."
+   }
+  ]
+ },
+ "rpc-replication": {
+  "question": "A dungeon gate opens via a reliable multicast RPC OnGateOpened(). Players nearby see it swing open, but anyone who connects or walks into relevance range 30 seconds later sees a closed gate blocking them. What fixes it?",
+  "answers": [
+   "Replicate a persistent isOpen state variable in snapshots/baselines instead of relying on a one-shot RPC",
+   "Resend the reliable OnGateOpened() RPC every second to every connected client",
+   "Switch the RPC from reliable TCP-like delivery to unreliable UDP broadcast"
+  ],
+  "why": "RPCs represent transient events (muzzle flashes, hit sounds) and vanish once delivered. Persistent world state (doors, health, pickups) must live in replicated state so late joiners and newly relevant clients initialize accurately.",
+  "practice": [
+   {
+    "question": "When is an unreliable multicast RPC actually preferable to replicating a persistent state variable?",
+    "answers": [
+     "For brief cosmetic effects like a spark burst or footstep sound that late joiners do not need to replay",
+     "For tracking whether a boss door is unlocked across a 30-minute cooperative match",
+     "For synchronizing a player's equipped weapon ID whenever they switch loadouts"
+    ],
+    "why": "Transient visual/audio cues have no lasting world state; if a packet drops or a player joins later, replaying an old spark burst makes no sense, whereas doors and equipment must persist in replicated state."
    }
   ]
  },
  "interest-management": {
-  "question": "A city has 2,000 moving entities but each player sees only one neighborhood. What reduces outgoing traffic per player?",
+  "question": "In a 100-player battle royale, broadcasting every player's 40-byte state at 20 Hz to all 99 other clients sends ~7.9 MB/s of server egress (scaling as O(N^2)). What reduces outbound bandwidth per client dramatically?",
   "answers": [
-   "Maintain a per-connection relevance set",
-   "Cull distant objects only on the client",
-   "Broadcast all entities with lower visual detail"
+   "Maintain per-connection spatial relevance sets so the server sends updates only for nearby or gameplay-relevant entities",
+   "Send all 99 players to every client and let the client frustum-cull distant enemies before rendering",
+   "Lower the server simulation tick from 20 Hz to 5 Hz for all players including close-range gunfights"
   ],
-  "why": "Relevance varies by connection. Choosing recipients before sending saves bandwidth that hiding an already received object cannot recover.",
+  "why": "100 * 99 * 40 B * 20 Hz = 7,920,000 B/s (~7.9 MB/s) before packet headers. Client-side culling saves zero bandwidth; filtering relevance on the server keeps per-client bandwidth bounded even in huge matches.",
   "practice": [
    {
-    "question": "A stationary client repeatedly subscribes and unsubscribes to a moving object near a 50 m boundary. What reduces churn?",
+    "question": "A stationary client repeatedly spawns and despawns a patrolling guard oscillating across a 50 m interest boundary, causing bandwidth spikes from full baseline snapshots. What fixes the churn?",
     "answers": [
-     "Enter at 50 m and leave beyond 55 m",
-     "Use exactly 50 m for both checks",
-     "Enter at 55 m and leave beyond 50 m"
+     "Add boundary hysteresis—subscribe at 50 m and unsubscribe only beyond 55 m",
+     "Use an exact 50.0 m distance check on every tick so transitions are crisp",
+     "Subscribe at 55 m and unsubscribe whenever the guard moves closer than 50 m"
     ],
-    "why": "Separate entry and exit thresholds create a buffer zone. Small movements across the entry radius no longer trigger repeated removals."
+    "why": "Separate enter (50 m) and exit (55 m) radii create a 5 m buffer zone so tiny back-and-forth movements near the threshold don't trigger repeated tear-down and full-state re-creation."
    }
   ]
  },
@@ -512,40 +514,84 @@
   ]
  },
  "tunneling": {
-  "question": "An object crosses a thin wall between ticks. Which query tests the path it traveled?",
+  "question": "A 0.1 m-diameter bullet travels at 120 m/s in a 60 Hz physics loop toward a 0.25 m thick wall. Why do discrete overlap tests miss the wall on most shots?",
   "answers": [
-   "Sweep its shape between poses",
-   "Test only the shape at its final pose",
-   "Test only its starting and ending bounds"
+   "The bullet jumps 2.0 m per step, skipping cleanly past the 0.25 m wall without overlapping it",
+   "A 60 Hz loop cannot resolve collisions for any object narrower than 0.25 m",
+   "High velocity shrinks the bullet's bounding box during broad-phase culling"
   ],
-  "why": "A sweep tests the space occupied throughout the move. A thin obstacle can lie entirely between two non-overlapping end poses."
+  "why": "At 120 m/s and dt = 1/60 s, the bullet advances 2.0 m every tick—far larger than wall thickness plus bullet diameter (0.35 m). Sweep a ray/shape from previous to next pose instead.",
+  "practice": [
+   {
+    "question": "Why should you enable Continuous Collision Detection (CCD) selectively on fast projectiles rather than turning it on for every crate in a 500-box pile?",
+    "answers": [
+     "Swept time-of-impact tests cost far more per body and are wasted when speed * dt is smaller than half the object",
+     "CCD disables friction and restitution on resting contacts, causing stacked boxes to slide apart",
+     "Discrete solvers ignore gravity on any rigidbody that has CCD enabled"
+    ],
+    "why": "Check speed * fixedDt against half the object's thickness first. Slow or resting rigidbodies cannot tunnel, so reserving swept CCD for fast movers keeps frame times low."
+   }
+  ]
  },
  "spatial-partitioning": {
-  "question": "How can a grid reduce collision candidates?",
+  "question": "Your 2D uniform grid checks each entity against its own cell and 8 neighbors, yet 4 m-wide bosses occasionally pass right through bullets without colliding. What rule was broken?",
   "answers": [
-   "Test nearby occupied cells",
-   "Sort objects by creation time before testing every pair",
-   "Run an exact overlap test on every pair first"
+   "The grid cell width is smaller than the boss's radius, so its bounds extend beyond the 3x3 neighborhood",
+   "Uniform grids only work for static terrain and cannot track moving entities across frames",
+   "Checking 8 neighbors skips diagonal contacts whenever two objects move in opposite directions"
   ],
-  "why": "Spatial cells narrow the candidate set before exact tests. Include neighboring cells when shapes can extend across a boundary."
+  "why": "If an entity is placed only in its center cell and queried across a 3x3 block, any entity wider than a cell can overlap neighbors outside that block. Either size cells to the largest object or insert multi-cell bounds and deduplicate pairs.",
+  "practice": [
+   {
+    "question": "Entity count grows from 50 to 500 in a flat arena. Roughly how much does naive all-pairs collision checking grow compared with a well-sized spatial grid?",
+    "answers": [
+     "Naive pairs explode 100x (from ~1,225 to ~124,750), while a uniform grid scales near linearly with local density",
+     "Naive pairs grow 10x linearly with entity count, matching a uniform grid until 5,000 entities",
+     "A uniform grid reduces checks to O(1) constant time regardless of how tightly entities clump"
+    ],
+    "why": "All-pairs checks grow as N*(N-1)/2 (O(N^2)), so 10x more objects means ~100x more tests. A grid keeps checks proportional to local neighbors—though dense clumping in one cell still degrades."
+   }
+  ]
  },
  "raycasting": {
-  "question": "What information defines a finite ray query?",
+  "question": "A player's hitscan rifle fires from chest height and always sparks 0.05 m in front of the player, never hitting targets across the room. What is the most likely raycast bug?",
   "answers": [
-   "Origin, direction and maximum distance",
-   "A direction and a maximum distance alone",
-   "An origin and a unit direction with no range limit"
+   "The ray starts inside the shooter's collider and hits self because their layer or ID wasn't excluded",
+   "The ray direction vector wasn't normalized, so the query stops at distance 0.05 m",
+   "The target across the room is moving too fast for an instantaneous raycast to detect"
   ],
-  "why": "The origin fixes the start and the direction fixes the line. A maximum distance stops the query from selecting objects beyond the intended reach."
+  "why": "A ray cast from inside or flush with the shooter's capsule immediately hits the shooter's own collider unless you exclude the shooter's collider/layer or offset the origin safely outside it.",
+  "practice": [
+   {
+    "question": "A character's ground check fires a single thin ray downward from their center, causing them to enter falling animation while their feet still visibly stand on a ledge. What fixes it?",
+    "answers": [
+     "Cast a sphere or capsule matching the character's foot radius instead of a zero-width ray",
+     "Double the downward ray's max distance so it reaches ledges farther below the character",
+     "Run the single center ray twice per frame to average out ledge misses"
+    ],
+    "why": "A zero-width center ray drops past a ledge edge as soon as the character's midpoint steps off. A sphere or capsule cast matches the physical width of the character's stance."
+   }
+  ]
  },
  "hitbox-hurtbox": {
-  "question": "Which overlap normally registers an attack against a vulnerable region?",
+  "question": "A 6-frame sword swing hits the same enemy on every active frame, dealing 6x damage in a single slash. What is missing from the hitbox logic?",
   "answers": [
-   "An active hitbox with a hurtbox",
-   "Two hurtboxes touching each other",
-   "Two overlapping movement colliders alone"
+   "A per-swing hit list that records struck targets and ignores them until the next attack",
+   "Reducing the active window to 1 frame so overlap can only occur once per animation",
+   "Replacing the sword's trigger hitbox with a solid rigidbody collider"
   ],
-  "why": "The active hitbox describes where an action can connect. A hurtbox describes the region that can receive that contact."
+  "why": "An attack stays active across several frames so fast swings feel reliable. Tracking already-hit entity IDs per swing (reset on attack start or multi-hit phase) prevents repeated hits from the same arc.",
+  "practice": [
+   {
+    "question": "Why do fighting and action games separate a character's movement pushbox from its hurtbox and attack hitbox?",
+    "answers": [
+     "So attack arcs can overlap vulnerable limbs cleanly without snagging walls or pushing bodies apart early",
+     "Because physics engines cannot run overlap queries on the same shape used for floor collisions",
+     "So hurtboxes can skip startup and recovery frames while pushboxes remain disabled during attacks"
+    ],
+    "why": "A compact pushbox handles consistent ground and body separation, while hurtboxes and hitboxes can be tuned generously for fair combat readability without breaking movement."
+   }
+  ]
  },
  "chunk-streaming": {
   "question": "When should a neighboring world chunk begin loading?",
@@ -815,67 +861,144 @@
   "why": "Starting on a beat or bar aligns the new layer with the music already playing. A render frame has no fixed relationship to the musical clock."
  },
  "z-fighting": {
-  "question": "Two coplanar surfaces flicker. What fixes the underlying ambiguity?",
+  "question": "Walls 800 m away flicker violently with a standard 24-bit depth buffer, near plane 0.01 m, and far plane 10,000 m. Which single camera change recovers the most distant depth precision?",
   "answers": [
-   "Remove the overlap or use a deliberate depth bias",
-   "Increase the texture resolution of both surfaces",
-   "Enable bilinear texture filtering"
+   "Push the near plane out from 0.01 m to 0.2 m, reclaiming roughly 20x precision at distance",
+   "Pull the far plane in from 10,000 m to 2,000 m while keeping the near plane at 0.01 m",
+   "Switch textures on the distant walls from bilinear filtering to anisotropic filtering"
   ],
-  "why": "Nearly equal surfaces can quantize to the same depth. Separating them or deliberately biasing a decal gives the depth test a consistent winner."
+  "why": "Perspective depth maps hyperbolically as 1/z, spending over half of all depth bits between near and 2*near. Pushing near from 0.01 m to 0.2 m saves far more distant precision than pulling far in.",
+  "practice": [
+   {
+    "question": "Why does Reversed-Z (mapping near = 1 and far = 0 into a 32-bit float depth buffer) nearly eliminate distant z-fighting across giant open worlds?",
+    "answers": [
+     "Floating-point density clusters near 0, canceling out perspective projection's 1/z bunching near the near plane",
+     "Reversing the depth comparison switches the GPU from 24-bit integers to 64-bit double depth",
+     "Mapping far to 0 automatically disables depth writes for geometry beyond 500 meters"
+    ],
+    "why": "IEEE-754 floats pack exponentially more distinct values close to 0 than close to 1. Placing the far plane at 0 pairs float precision with perspective's 1/z compression for near-uniform accuracy."
+   }
+  ]
  },
  "fragment-shader": {
-  "question": "What does a fragment shader typically compute?",
+  "question": "Adding discard for alpha-cutout leaves to an opaque bush shader spikes GPU cost even when the bush is completely hidden behind a brick wall. Why?",
   "answers": [
-   "Output values for a rasterized fragment",
-   "Transform each vertex into clip space",
-   "Choose a mesh detail level for each object"
+   "Fragment discard forces the GPU to disable early-Z depth updates until the shader decides visibility",
+   "Using discard switches the draw call automatically into back-to-front alpha blending",
+   "Discarded fragments still execute twice to compute valid screen-space mip derivatives"
   ],
-  "why": "Rasterization creates fragments with interpolated inputs. A fragment shader uses them to calculate outputs such as color for the covered samples."
+  "why": "Early-Z skips fragment shading only when hardware knows a covered pixel definitely writes depth. If a shader can discard pixels, the GPU cannot update Hi-Z ahead of time, hurting culling and fill rate.",
+  "practice": [
+   {
+    "question": "A procedural dissolve shader uses step(cutoff, noise) and produces shimmering jagged fringes on distant props. What fragment-shader change softens the edge to one screen pixel?",
+    "answers": [
+     "Use smoothstep(cutoff - w, cutoff + w, noise) where w = fwidth(noise)",
+     "Move step(cutoff, noise) into the vertex shader so rasterization interpolates it",
+     "Clamp noise to multiples of 0.1 so neighboring pixels land on the same cutoff band"
+    ],
+    "why": "fwidth(noise) approximates how fast the noise changes across one screen pixel. Using it as the smoothstep half-width anti-aliases the procedural boundary cleanly at every viewing distance."
+   }
+  ]
  },
  "billboarding": {
-  "question": "How can a flat sprite keep facing a moving viewer?",
+  "question": "Your billboard pine trees tip forward and look like flat floating cards whenever the player looks down from a cliff or tilts their head in VR. What fixes them?",
   "answers": [
-   "Orient the sprite toward the camera",
-   "Lock the sprite to a fixed world direction",
-   "Keep its original rotation and scale by distance"
+   "Zero the vertical component of the to-camera vector and rotate around the up axis only",
+   "Copy the camera's full world rotation quaternion onto each tree quad every frame",
+   "Disable perspective projection on the tree shader so quads stay upright on screen"
   ],
-  "why": "Updating the sprite orientation with the view keeps its face visible even as the camera orbits. A fixed plane can turn edge-on."
+  "why": "Spherical billboarding copies camera pitch and roll, which works for UI labels and particles but makes grounded trees tilt unnaturally. Cylindrical (Y-axis) billboarding keeps trunks vertical.",
+  "practice": [
+   {
+    "question": "Floating health bars wobble and lag slightly sideways whenever the player whips the camera rapidly. What update-order bug causes this?",
+    "answers": [
+     "Billboards are oriented before the camera finishes moving for the current frame",
+     "Health bars use cylindrical billboarding instead of full spherical billboarding",
+     "The quad vertices are wound clockwise instead of counter-clockwise in local space"
+    ],
+    "why": "If billboards copy the camera's transform before the camera controller runs, they display last frame's facing angle. Orient billboards in late update after camera movement is final."
+   }
+  ]
  },
  "normals": {
-  "question": "What must a transformed normal remain perpendicular to?",
+  "question": "A sphere scaled by (1, 0.25, 1) into a flat disc renders with broken, darkened lighting because the vertex shader multiplies normals by the model matrix directly. What fixes it?",
   "answers": [
-   "The transformed surface tangents",
-   "The camera viewing direction",
-   "The direction toward the nearest light"
+   "Transform normals by the inverse-transpose of the upper-3x3 model matrix and renormalize",
+   "Normalize the normals after multiplying by the model matrix without changing the matrix",
+   "Multiply the normals by the view-projection matrix before converting to world space"
   ],
-  "why": "A normal is defined by its perpendicularity to the surface. Nonuniform scale can break that relationship unless normals are transformed appropriately."
+  "why": "Non-uniform scale squashes tangent vectors differently from perpendicular vectors, tilting normals off-orthogonal. The inverse-transpose of the upper-3x3 model matrix preserves N dot T = 0.",
+  "practice": [
+   {
+    "question": "A character controller should treat slopes up to 45 degrees as walkable using the ground hit normal N and world up U = (0, 1, 0). Which test accepts walkable ground?",
+    "answers": [
+     "dot(N, U) >= 0.707, because cos(45 degrees) is approximately 0.707",
+     "dot(N, U) <= 0.707, because steeper slopes produce smaller dot products",
+     "length(cross(N, U)) >= 0.707, because flat floors maximize the cross product"
+    ],
+    "why": "For unit vectors, dot(N, U) equals cos(theta). A flat floor gives 1.0, a 45-degree slope gives ~0.707, and a vertical wall gives 0.0, so walkable ground satisfies dot(N, U) >= cos(maxSlope)."
+   }
+  ]
  },
  "shadow-maps": {
-  "question": "What does a shadow map store from the light viewpoint?",
+  "question": "Lit stone floors show striped moire (shadow acne), so you crank up the constant depth bias until it vanishes—now character shadows float detached from their feet (peter-panning). What fixes both?",
   "answers": [
-   "Nearest visible depth",
-   "The distance from the gameplay camera",
-   "The diffuse color of the nearest surface"
+   "Use a small constant bias paired with slope-scaled bias and a ~1-texel normal offset",
+   "Switch shadow filtering from PCF to nearest-neighbor sampling to tighten shadow edges",
+   "Double the camera far plane so shadow depth values spread evenly across the frustum"
   ],
-  "why": "The light sees the closest surface at each map location. A point farther away along that direction is behind an occluder."
+  "why": "Acne is worst on surfaces angled sharply to the light, where a single shadow texel spans a big depth slope. Slope-scaled bias and normal-offset bias scale with grazing angle without detaching flat contacts.",
+  "practice": [
+   {
+    "question": "In a Cascaded Shadow Map (CSM) setup for sunlight, shadow edges crawl and shimmer whenever the camera slides slowly across a static floor. What stops the swimming?",
+    "answers": [
+     "Snap each cascade's orthographic light-space projection origin to whole shadow-texel increments",
+     "Increase the PCF blur radius from 3x3 to 9x9 so texel movement blurs together",
+     "Disable shadow updates on frames when the camera translates less than 10 cm"
+    ],
+    "why": "When the cascade frustum shifts by fractional shadow texels every frame, geometry samples different texel centers and edges shimmer. Snapping the cascade matrix to world-space texel steps locks edges steady."
+   }
+  ]
  },
  "anti-aliasing": {
-  "question": "Why sample multiple locations near an edge?",
+  "question": "You enable 4x MSAA in a deferred renderer, yet glossy metal highlights and alpha-cutout chain-link fences still shimmer wildly as the camera moves. Why didn't MSAA fix them?",
   "answers": [
-   "Estimate partial pixel coverage",
-   "Increase the geometric detail of the mesh",
-   "Estimate the average brightness of the screen"
+   "Deferred lighting shades once per pixel after rasterization, and MSAA skips shader specular and alpha-test interiors",
+   "4x MSAA only samples horizontal edges and needs 8x MSAA to filter vertical fence wires",
+   "MSAA is disabled automatically whenever a scene uses physically based roughness maps"
   ],
-  "why": "Subpixel coverage samples estimate how much of the pixel lies inside a primitive. This softens abrupt changes along diagonal edges."
+  "why": "MSAA supersamples triangle coverage edges in forward passes, not interior fragment shader math (specular highlights, alpha-tested cutouts) or deferred full-screen lighting passes. TAA or temporal upscaling addresses both.",
+  "practice": [
+   {
+    "question": "A project enables TAA, FXAA, and a temporal upscaler all at the same time to get the cleanest image possible. What usually happens instead?",
+    "answers": [
+     "Image sharpness degrades into soft mud while paying redundant post-processing frame time",
+     "Each pass fixes a distinct artifact with zero overlap, yielding crisper thin wires",
+     "The GPU merges all three passes into a single hardware resolve automatically"
+    ],
+    "why": "Stacking spatial and temporal AA passes compounds blur and wastes GPU budget. Pick one primary strategy (typically 4x MSAA in forward VR, or TAA/temporal upscaler + subtle sharpening in deferred)."
+   }
+  ]
  },
  "quaternions": {
-  "question": "A camera should turn from 359° to 1° without spinning almost a full circle. Which interpolation handles that wrap?",
+  "question": "Slerping a camera between two valid unit quaternions q1 and q2 that represent nearly identical orientations unexpectedly spins the camera almost 360 degrees. What single check prevents it?",
   "answers": [
-   "Use shortest-path quaternion slerp",
-   "Linearly blend each wrapped Euler angle",
-   "Average rotation matrices without normalization"
+   "If dot(q1, q2) < 0, negate one quaternion before slerping to take the shortest arc",
+   "Convert q1 and q2 to Euler angles, clamp each to [-180, 180], and convert back",
+   "Normalize q1 + q2 before slerping so both endpoints share the same hemisphere"
   ],
-  "why": "Unit quaternions represent orientation continuously across angle wraparound. Choosing the nearer equivalent endpoint avoids interpolating through a long rotation."
+  "why": "Unit quaternions double-cover 3D rotations: q and -q represent the exact same orientation. When dot(q1, q2) is negative, slerp travels the long way round unless you flip one sign first.",
+  "practice": [
+   {
+    "question": "A spaceship updates its orientation every frame via q = q * deltaQ for an hour, and the mesh gradually starts skewing and scaling weirdly. What maintenance step was missed?",
+    "answers": [
+     "Periodically renormalize q so floating-point rounding drift cannot push |q| away from 1",
+     "Reverse multiplication order to deltaQ * q so rounding errors cancel across frames",
+     "Convert q back to a 3x3 matrix each tick so orthogonal columns stay unit length"
+    ],
+    "why": "Thousands of incremental quaternion multiplications accumulate tiny floating-point length errors. A non-unit quaternion builds a scaled rotation matrix; renormalizing keeps it a pure rotation."
+   }
+  ]
  },
  "bsp-trees": {
   "question": "Why does DOOM walk its BSP tree front-to-back instead of back-to-front like classic painter's algorithm?",
@@ -898,13 +1021,24 @@
   ]
  },
  "texture-atlas": {
-  "question": "What prevents adjacent atlas sprites from bleeding into one another?",
+  "question": "Your 2D sprite atlas has 2-pixel extruded gutters around every tile and looks clean up close, yet colored neighbor edges bleed into tiles when zoomed far out. Why?",
   "answers": [
-   "Padded borders that survive filtering",
-   "Place tile edges directly against each other",
-   "Increase anisotropy without adding padding"
+   "Lower mip levels downsample across the 2-pixel gutter, blending neighboring sprites into the same texel",
+   "Extruding edge pixels only works for nearest-neighbor filtering and fails under bilinear filtering",
+   "GPU texture caches wrap UVs across atlas borders whenever sprite width drops below 16 pixels"
   ],
-  "why": "Filtering samples across texel boundaries, especially in smaller mip levels. Duplicating edge colors into a gutter prevents unrelated sprites from contributing."
+  "why": "At mip level 2 (1/4 size), a 2-pixel base gutter shrinks to half a texel, letting bilinear taps read the adjacent tile. Mipmapped atlases need wider padding (e.g., 2^maxMip pixels) or a capped max mip level.",
+  "practice": [
+   {
+    "question": "Why should atlas gutters repeat each sprite's edge pixels (extrusion) instead of leaving transparent black (0, 0, 0, 0) padding between sprites?",
+    "answers": [
+     "Bilinear filtering blends border texels with transparent black, creating dark halos around sprite edges",
+     "Transparent padding doubles atlas VRAM because the GPU must allocate a separate alpha plane",
+     "Hardware texture compression drops completely transparent regions and shifts sprite UVs"
+    ],
+    "why": "When a bilinear tap straddles a sprite edge into (0, 0, 0, 0) padding, RGB interpolates toward black even where alpha is non-zero, creating ugly dark seams. Extruding edge colors keeps borders clean."
+   }
+  ]
  },
  "uv-mapping": {
   "question": "Which coordinates choose where a texture lands on a mesh?",
@@ -916,51 +1050,51 @@
   "why": "UVs specify positions in a texture independently of where the mesh appears on screen. Each triangle interpolates those coordinates across its surface."
  },
  "texture-filtering": {
-  "question": "A texture sample lands between texel centers. What does bilinear filtering combine at one mip level?",
+  "question": "A retro pixel-art game runs on a 1080p monitor at 2.5x scale with nearest-neighbor filtering, and vertical sprites shimmer with uneven pixel widths as they scroll. What fixes this without turning art blurry?",
   "answers": [
-   "Four neighboring texels",
-   "Two adjacent mip levels only",
-   "The single nearest texel"
+   "Scale up to an integer multiple with nearest-neighbor first, then linearly scale or use sharp-bilinear edge filtering",
+   "Enable 8x anisotropic filtering and trilinear mipmaps on every 2D pixel-art sprite sheet",
+   "Switch every sprite texture directly to plain bilinear filtering at the native 2.5x scale"
   ],
-  "why": "Bilinear filtering weights a two-by-two texel neighborhood by the fractional sample position. Blending two mip levels is an additional step.",
+  "why": "Fractional nearest scaling forces alternating source pixels to span 2 vs 3 screen pixels. Prescaling by an integer (or blending only the 1-screen-pixel boundary with sharp bilinear) preserves crisp texel interiors and uniform motion.",
   "practice": [
    {
-    "question": "A sample falls between four texel centers in one mip level. Which filter blends those neighbors?",
+    "question": "A long textured hallway with bilinear mipmaps shows a sharp horizontal band across the floor where texture sharpness jumps abruptly. What filtering upgrade hides that seam?",
     "answers": [
-     "Bilinear",
-     "Nearest neighbor",
-     "Point sampling with a negative LOD bias"
+     "Trilinear filtering, which blends bilinear samples from the two adjacent mip levels",
+     "Point-mip filtering with a negative LOD bias of -1.0 to sharpen the far band",
+     "Disabling mipmaps on the floor texture so every distance reads mip 0"
     ],
-    "why": "Bilinear filtering blends in two dimensions. Point sampling still selects one texel even if its mip level changes."
+    "why": "Bilinear-only mip selection snaps discretely from mip N to mip N+1 at one distance, creating a visible line. Trilinear filtering blends both levels smoothly (8 texels total)."
    }
   ]
  },
  "mipmaps": {
-  "question": "Why use smaller prefiltered texture levels in the distance?",
+  "question": "A red-and-white checkered floor turns noticeably darker in the distance than up close after you generate mipmaps. What mip-generation mistake caused the darkening?",
   "answers": [
-   "Reduce shimmering during minification",
-   "Preserve every full-resolution texel at any distance",
-   "Increase the number of screen pixels on the object"
+   "Mips were averaged directly in gamma-encoded sRGB values instead of converting to linear light first",
+   "The mip generator used box filtering instead of anisotropic filtering during offline export",
+   "The base texture was missing an alpha channel, causing lower mips to premultiply by 0.5"
   ],
-  "why": "A distant pixel can cover many texels. A prefiltered mip represents their average more faithfully than one isolated sample from the full texture.",
+  "why": "In sRGB, averaging black (0) and white (1) gives 0.5, which displays at ~0.22 linear brightness instead of 0.5 linear (~0.73 sRGB). Always decode sRGB to linear before averaging mips, then re-encode.",
   "practice": [
    {
-    "question": "A complete square mip chain starts at 256 × 256. Including the base image, how many levels reach 1 × 1?",
+    "question": "A complete square mip chain starts at 256 x 256 down to 1 x 1. How many mip levels exist in total, and roughly how much extra VRAM does the chain add?",
     "answers": [
-     "9",
-     "8",
-     "16"
+     "9 levels total, adding about 33% extra memory over the base texture",
+     "8 levels total, adding about 100% extra memory over the base texture",
+     "9 levels total, adding about 10% extra memory over the base texture"
     ],
-    "why": "The widths are 256, 128, 64, 32, 16, 8, 4, 2 and 1. Eight reductions produce nine levels."
+    "why": "Widths 256, 128, 64, 32, 16, 8, 4, 2, 1 make 9 levels. Each level has 1/4 the texels of the previous one, and the geometric series 1/4 + 1/16 + 1/64 + ... converges to 1/3 (~33%)."
    },
    {
-    "question": "A road stays stable in the distance but looks blurry at a grazing angle. What should you try first?",
+    "question": "A paved road stops shimmering in the distance once mipmaps are enabled, yet looks smeared and blurry at shallow grazing angles. What should you enable first?",
     "answers": [
-     "Anisotropic filtering",
-     "Removing all lower mip levels",
-     "Upscaling the UI layer"
+     "Anisotropic filtering (4x or 8x) to sample along the stretched oblique footprint",
+     "Disable mipmaps on roads and rely on 4x MSAA to hide distant shimmering",
+     "Apply a -2.0 global mip bias so the road always pulls sharper base texels"
     ],
-    "why": "An oblique pixel footprint stretches along the road. Anisotropic filtering can sample along that longer axis and retain more detail."
+    "why": "Square mipmaps pick the mip level from the longest screen-space derivative, over-blurring the narrow axis at grazing angles. Anisotropic filtering takes multiple taps along the elongated footprint."
    }
   ]
  },
@@ -974,60 +1108,104 @@
   "why": "A sprite sheet keeps multiple frames in one texture. Changing the sampled coordinates selects a different frame without another image upload."
  },
  "normal-map": {
-  "question": "What does a tangent-space normal map change?",
+  "question": "After importing a baked normal map from another 3D tool, every carved brick groove looks raised outward under overhead light while bumps look recessed. What single fix corrects it?",
   "answers": [
-   "The shading direction at each sample",
-   "The silhouette by moving vertices",
-   "The actual collision surface"
+   "Invert the green (Y) channel to match the engine's DirectX vs OpenGL tangent-space convention",
+   "Enable sRGB on the normal map import so mid-tone slopes decode into linear space",
+   "Negate the blue (Z) channel so surface normals point inward toward the mesh center"
   ],
-  "why": "The sampled vector changes how lighting responds to a surface. The geometry stays in place, so its outline remains unchanged.",
+  "why": "OpenGL (+Y up) and DirectX (-Y down) disagree on green-channel direction. Flipping G aligns the baked normal map with your engine's tangent frame without re-baking.",
   "practice": [
    {
-    "question": "A normal-mapped brick wall looks rough head-on but has a straight silhouette. What can give the outer edge a jagged profile?",
+    "question": "A normal-mapped cobblestone wall looks deeply sculpted head-on, yet its outer edge against the sky is a razor-straight line. What can give the silhouette real bumps?",
     "answers": [
-     "Displace or model the geometry",
-     "Increase normal map intensity",
-     "Increase specular intensity"
+     "Displace vertices or model actual geometry, since normal maps only perturb shading normals",
+     "Raise normal-map strength above 2.0 so grazing pixels push outward past the edge",
+     "Switch the normal map from tangent space to object space to bend the silhouette"
     ],
-    "why": "Shading normals affect light response. A geometric change moves the actual boundary of the wall."
+    "why": "Normal maps alter how light reflects across flat triangles without moving vertex positions. Changing the physical outline requires geometry, tessellation displacement, or silhouette-clipping parallax."
    }
   ]
  },
  "pbr-maps": {
-  "question": "Which material parameter broadens specular highlights as it rises?",
+  "question": "An artist paints a weathered brass door with metallic = 0.5 everywhere to represent 'half rusty, half metal', and under bright skylight the door looks muddy and fake. What is wrong?",
   "answers": [
-   "Roughness",
-   "Base color intensity",
-   "Opacity"
+   "Metallic should be near-binary (0 for rust, 1 for bare metal), using roughness and albedo for wear",
+   "Metals need albedo values below 0.04 so skylight reflections do not wash out the rust",
+   "A 0.5 metallic value forces the shader to disable normal mapping on dielectric pixels"
   ],
-  "why": "Rougher surfaces scatter reflected light over more directions. A concentrated highlight therefore becomes wider and usually less intense."
+  "why": "Real surfaces are either conductors (metallic = 1, colored specular, zero diffuse) or dielectrics (metallic = 0, ~4% neutral specular). Keep metallic binary except on anti-aliased transition edges.",
+  "practice": [
+   {
+    "question": "Why do PBR pipelines commonly pack Ambient Occlusion, Roughness, and Metallic into the R, G, and B channels of one linear ORM texture?",
+    "answers": [
+     "It replaces three separate texture fetches and sampler slots with a single GPU lookup",
+     "Packing grayscale maps into RGB lets the GPU apply sRGB gamma correction to all three",
+     "Separating scalar maps into individual textures doubles their floating-point bit depth"
+    ],
+    "why": "Texture bandwidth and sampler count often dominate fragment cost. Packing three compatible linear grayscale maps into one RGB texture cuts fetch overhead and memory footprints sharply."
+   }
+  ]
  },
  "gamma-linear": {
-  "question": "In which space should light contributions be added?",
+  "question": "A roughness texture authored at mid-gray (0.5) is accidentally imported with sRGB enabled. How does the material look in-engine, and why?",
   "answers": [
-   "Linear light",
-   "Display-encoded sRGB",
-   "Perceptual brightness after tone mapping"
+   "Much shinier and more plastic, because the GPU decodes 0.5^2.2 to ~0.22 linear roughness",
+   "Much rougher and chalkier, because sRGB decoding pushes 0.5 upward toward 0.73",
+   "Identical to linear import, because grayscale channels bypass the sRGB lookup table"
   ],
-  "why": "Linear values are proportional to light energy. Adding gamma-encoded values first distorts the sum because the encoding is nonlinear."
+  "why": "sRGB is for color textures (albedo, emissive, UI). Flagging data maps (roughness, metallic, normal, AO) as sRGB applies an unintended gamma curve on fetch, turning 0.5 roughness into a glossy ~0.22.",
+  "practice": [
+   {
+    "question": "Two lights each contributing 0.5 intensity overlap on a wall in a legacy sRGB-lit pipeline. Why does the overlap look overly harsh with dark midtones compared to linear lighting?",
+    "answers": [
+     "Adding nonlinear gamma-encoded values breaks energy proportionality and exaggerates contrast",
+     "sRGB buffers clamp any sum above 0.5 to pure white before tone mapping runs",
+     "Display gamma boosts low values faster than high values when lights are summed"
+    ],
+    "why": "Physical light adds linearly. Computing lighting math in gamma-encoded space distorts falloffs, midtone gradients, and color blending; always shade in linear and encode to sRGB once at output."
+   }
+  ]
  },
  "height-maps": {
-  "question": "What does a height map encode at each location?",
+  "question": "A 400 m-tall mountain range imported from an 8-bit PNG height map looks like stepped wedding-cake terraces when the player walks up a slope. Why?",
   "answers": [
-   "A scalar elevation or displacement",
-   "A complete surface orientation vector",
-   "The final shaded color of the surface"
+   "8-bit storage has only 256 discrete levels—over 1.5 m per step—so terrain needs 16-bit heights",
+   "PNG compression discards smooth gradients unless mipmaps are disabled on the height map",
+   "Terrain vertex shaders quantize elevations to 1-meter increments unless tessellation is enabled"
   ],
-  "why": "A height map stores one elevation value per sample. A shader can use it to displace geometry or offset texture lookups."
+  "why": "Dividing 400 m across 256 values leaves 1.56 m vertical stair steps. Storing terrain heights in 16-bit (R16/RAW, 65,536 levels) shrinks the step size to 6 mm.",
+  "practice": [
+   {
+    "question": "Flying over a chunked LOD terrain reveals thin bright slivers of sky along borders where a high-detail tile meets a lower-detail tile. What prevents these T-junction cracks?",
+    "answers": [
+     "Stitch border edge indices to match the coarser neighbor or hang downward skirts along chunk edges",
+     "Enable backface culling on the terrain shader so sky pixels behind edges are rejected",
+     "Compute terrain normals via central differences instead of per-triangle cross products"
+    ],
+    "why": "When a high-LOD edge has mid-vertices that the coarser neighbor lacks, the displaced midpoints pull away from the neighbor's straight edge. Index stitching or edge skirts close the gap."
+   }
+  ]
  },
  "signed-distance-fields": {
-  "question": "What does zero represent in a signed distance field?",
+  "question": "Your single-channel SDF UI font stays sharp when scaled up 4x, yet the 90-degree corners of capital 'E' and sharp serifs look noticeably rounded off. What upgrade preserves sharp corners?",
   "answers": [
-   "The shape boundary",
-   "The shape center",
-   "The largest exterior distance"
+   "Use a multi-channel SDF (MSDF) and evaluate median(r, g, b) to reconstruct crisp corner intersections",
+   "Raise the SDF distance range from 4 px to 32 px so corners have wider gradient support",
+   "Switch texture filtering from bilinear to nearest-neighbor on the single-channel SDF atlas"
   ],
-  "why": "The magnitude measures distance to the boundary. At the boundary that distance is zero regardless of which sign convention describes the interior."
+  "why": "Bilinear interpolation across a single-channel distance field rounds off convex and concave intersections. MSDF encodes intersecting edges into separate RGB channels so median(r, g, b) keeps corners razor sharp.",
+  "practice": [
+   {
+    "question": "An SDF icon shader uses a hardcoded smoothstep(0.45, 0.55, sd), making tiny HUD icons blurry and huge zoomed-in icons aliased. What replaces the fixed 0.05 half-width?",
+    "answers": [
+     "Derive the transition width per pixel from fwidth(sd) or screenPxRange so anti-aliasing stays 1 pixel wide",
+     "Replace smoothstep with step(0.5, sd) and let 4x MSAA smooth the icon edges instead",
+     "Pre-generate three separate SDF atlases and blend them using trilinear mipmaps"
+    ],
+    "why": "A fixed distance threshold covers many screen pixels when zoomed in (blurry) and less than one pixel when tiny (jagged). Scaling the smoothing band with fwidth(sd) keeps edges crisp at every size."
+   }
+  ]
  },
  "lighting-models": {
   "question": "In Tiled Forward (Forward+) shading, a single 16x16 screen tile spans both a close weapon barrel (0.5 m) and the distant sky (500 m). What goes wrong in that tile?",
@@ -1050,31 +1228,64 @@
   ]
  },
  "global-illumination": {
-  "question": "What causes a red wall to tint a nearby white surface?",
+  "question": "A room with baked lightmaps has warm red bounce light across the floor and ceiling, yet a dynamic character walking through it looks cold, flat, and 'pasted on'. What GI component is missing?",
   "answers": [
-   "Indirect light bouncing from the wall",
-   "A higher shadow map resolution",
-   "A wider camera exposure range"
+   "A 3D grid of light probes (irradiance volumes) to feed baked bounce light onto moving meshes",
+   "Higher-resolution static lightmaps so the floor bounces extra light directly onto the character",
+   "Turning off direct shadow maps on the character so ambient skylight illuminates its lower half"
   ],
-  "why": "Red light reflected by the wall can illuminate nearby surfaces. A direct-only lighting model misses that additional path."
+  "why": "Static lightmaps only store irradiance on unmoving world surfaces. Dynamic characters need interpolated spherical-harmonic light probes (or real-time GI) to pick up the room's local bounce color.",
+  "practice": [
+   {
+    "question": "A dark windowless bunker sits next to a bright sunlit courtyard separated by a thin 20 cm wall, and bright blue sky light leaks across the interior bunker floor. Why do coarse 2 m light-probe grids cause this?",
+    "answers": [
+     "Trilinear interpolation blends indoor and outdoor probes straddling the wall without visibility bias",
+     "Spherical harmonics cannot represent dark irradiance values below 0.05 without ringing",
+     "Thin walls are automatically culled during offline path-traced light baking"
+    ],
+    "why": "When a probe grid cell spans a wall, interpolating all 8 corners pulls bright exterior probe energy inside. Tighter probe placement, probe offsets, or visibility/Chebyshev weights stop light leaks."
+   }
+  ]
  },
  "ambient-occlusion": {
-  "question": "What does ambient occlusion approximate?",
+  "question": "With screen-space AO (SSAO/GTAO) enabled, a thick dark halo floats around the player's weapon against the distant sky whenever they stand on a cliff. What is missing from the AO shader?",
   "answers": [
-   "How much surrounding geometry blocks ambient light",
-   "The complete color of indirect illumination",
-   "The exact visibility of one direct light"
+   "A depth-difference falloff or world-radius clamp so far background pixels stop occluding foreground edges",
+   "A bilateral normal blur so sky pixels receive the same horizon angle as nearby ground",
+   "Multiplying screen-space AO into direct sunlight as well as ambient skylight"
   ],
-  "why": "Nearby surfaces block some incoming directions, especially in creases. Ambient occlusion estimates that local reduction in available ambient light."
+  "why": "Without a distance falloff, the AO kernel compares foreground weapon depth against a wall or sky 200 m away and treats the giant depth jump as heavy occlusion. Clamping sample contribution by world radius fixes halos.",
+  "practice": [
+   {
+    "question": "Why should ambient occlusion attenuate indirect and ambient lighting only, rather than multiplying the final lit pixel including direct sunlight?",
+    "answers": [
+     "Direct sunlight visibility comes from shadow maps; darkening sunlit crevices with AO makes them look dirty and muddy",
+     "Multiplying AO onto direct light overflows half-float HDR buffers into negative radiance values",
+     "Direct lights already sample the AO texture inside their shadow-map PCF filter automatically"
+    ],
+    "why": "AO approximates how much omnidirectional sky/bounce light nearby geometry blocks. A beam of direct sunlight shining straight into a corner is not blocked by surrounding walls, so applying AO to it looks unnaturally dark."
+   }
+  ]
  },
  "reflections": {
-  "question": "Why can a screen-space reflection miss an object behind the camera?",
+  "question": "Screen-space reflections in a glossy corridor drop abruptly to black near the viewport edges and reflect smeared stretched copies behind thin pillars. What two fixes pair with SSR?",
   "answers": [
-   "The object is absent from screen buffers",
-   "The reflection ray uses too few steps inside the visible image",
-   "The surface needs a higher-resolution normal map"
+   "Fade SSR smoothly into box-projected reflection probes near screen edges and apply a depth thickness test",
+   "Double the SSR raymarch step count and clamp hit UVs to [0, 1] at the viewport border",
+   "Disable backface culling during the depth prepass so SSR can read hidden pillar backs"
   ],
-  "why": "Screen-space methods trace through available camera buffers. An object outside the view leaves no samples there for the reflection to find."
+  "why": "SSR has no data outside the screen or behind opaque front faces. Fading gracefully to local box-projected cubemaps hides edge dropouts, and a thickness test rejects rays that pass behind thin objects.",
+  "practice": [
+   {
+    "question": "Walking across an indoor tiled lobby using a standard infinite-distance cubemap reflection probe makes the reflected walls slide at the wrong perspective. What fixes indoor reflection parallax?",
+    "answers": [
+     "Box-project the reflection ray against the room's local bounding box before sampling the cubemap",
+     "Increase the cubemap resolution from 256 to 1024 per face so walls align with floor tiles",
+     "Switch the lobby floor from roughness 0.1 to 0.5 so parallax errors blur out completely"
+    ],
+    "why": "An infinite cubemap assumes reflected scenery is infinitely far away. Intersecting the reflection ray with the room's AABB gives a corrected lookup direction from the probe center, locking reflections to walls."
+   }
+  ]
  },
  "ray-tracing": {
   "question": "During BVH traversal for a closest-hit ray, why should you push the farther child onto the stack and descend into the nearer child first?",
@@ -1097,139 +1308,304 @@
   ]
  },
  "path-tracing": {
-  "question": "Why average many randomly sampled light paths?",
+  "question": "Your path-traced room cleans up quickly on matte walls, yet blinding single-pixel white sparkles (fireflies) flash on glossy metal near a tiny ceiling bulb. What causes them and what tames them?",
   "answers": [
-   "Reduce variance in the lighting estimate",
-   "Eliminate all bias in an incorrect estimator",
-   "Guarantee every sample reaches an emitter"
+   "Low-probability paths hitting a tiny bright emitter create huge variance spikes; MIS, next-event estimation, and radiance clamping tame them",
+   "Rays exceeding max bounce depth return NaN values; raising bounce depth from 4 to 16 eliminates fireflies",
+   "Glossy metals reflect negative Fresnel values; switching from GGX to Lambertian BRDF fixes the spikes"
   ],
-  "why": "Each path is a noisy sample. Averaging independent samples reduces random error, so the estimate becomes more stable as the count increases."
+  "why": "When an indirect BRDF ray happens to hit a tiny high-intensity light with tiny probability p, dividing radiance by p produces a massive outlier. Combining light and BRDF sampling via Multiple Importance Sampling (MIS) dramatically cuts variance.",
+  "practice": [
+   {
+    "question": "Monte Carlo path-tracing standard error falls as 1 / sqrt(N). If a render at 16 samples per pixel is still twice as noisy as you want, how many samples per pixel are required to halve the noise?",
+    "answers": [
+     "64 samples per pixel, because halving 1 / sqrt(N) requires 4x as many samples",
+     "32 samples per pixel, because doubling the sample count cuts random noise in half",
+     "256 samples per pixel, because variance grows quadratically with ray bounce count"
+    ],
+    "why": "Because Monte Carlo error shrinks with the square root of sample count, cutting noise by 2x costs 2^2 = 4x the samples (16 * 4 = 64 spp)—which is why real-time path tracers rely heavily on importance sampling and denoisers."
+   }
+  ]
  },
  "denoising": {
-  "question": "What helps a denoiser preserve edges?",
+  "question": "After turning on a spatiotemporal GI denoiser, sharp brick mortar lines on walls blur into smudgy watercolor whenever the camera moves. What crucial step was skipped before filtering?",
   "answers": [
-   "Depth and normal differences",
-   "Use identical weights across every surface",
-   "Increase blur radius without geometry guidance"
+   "Demodulating surface albedo before denoising and multiplying albedo back afterward so only lighting is blurred",
+   "Running 10 a-trous spatial passes instead of 5 so fine brick edges reconstruct across frames",
+   "Filtering diffuse and specular reflections together in one combined RGB pass for stability"
   ],
-  "why": "Depth and normal changes identify surface boundaries. A filter can reduce noise within a surface while avoiding color leaks across those boundaries."
+  "why": "Indirect lighting varies smoothly across a flat brick wall while albedo varies sharply per pixel. Stripping albedo out before denoising (filtering pure irradiance) and re-multiplying afterward keeps texture detail razor sharp.",
+  "practice": [
+   {
+    "question": "You flip a room's light switch off, yet with your temporal GI denoiser active the walls take over a full second to slowly fade to dark. What causes this lighting lag?",
+    "answers": [
+     "Clinging to 95% historical irradiance (alpha = 0.05) across frames without clamping or resetting on luminance change",
+     "The a-trous spatial blur kernel is too narrow to notice that the ceiling light turned off",
+     "Motion vectors are zero on static walls, so the denoiser stops running new rays on them"
+    ],
+    "why": "With alpha = 0.05, history decays exponentially and takes dozens of frames to flush out sudden lighting changes. Variance-guided neighborhood clamping or reactive history reset lets lighting respond briskly."
+   }
+  ]
  },
  "lightmaps": {
-  "question": "What is a common tradeoff of baked lighting?",
+  "question": "After baking static lightmaps, thin black lines appear along wall corners and bright outdoor sunlight bleeds onto dark interior walls across UV borders. What two lightmap UV issues cause this?",
   "answers": [
-   "Fast runtime lookup but limited response to scene changes",
-   "Automatic response to moving lights with no runtime work",
-   "No texture storage but repeated runtime light solves"
+   "Insufficient texel padding (gutter) between charts and overlapping or poorly aligned lightmap UVs",
+   "Missing tangent vectors on the mesh and enabling bilinear filtering on the lightmap atlas",
+   "Using float16 lightmap storage instead of 8-bit sRGB textures for indirect bounce light"
   ],
-  "why": "Baking pays much of the lighting cost offline. A moved light or wall can invalidate the stored result, which then needs updating."
+  "why": "Bilinear taps and lower mips sample across UV chart edges. Without at least 2-4 texels of dilated padding and non-overlapping charts in UV2, adjacent dark or sunlit regions bleed across seams.",
+  "practice": [
+   {
+    "question": "A brick wall baked with a single scalar RGB lightmap looks completely flat in shadowed areas even though it has a detailed normal map. What lightmap upgrade restores normal-mapped shading in bounce light?",
+    "answers": [
+     "Store directional lightmaps (dominant direction or spherical harmonics) so indirect light reacts to the normal map",
+     "Double the scalar lightmap texel density from 10 to 20 texels per meter on brick walls",
+     "Bake the normal map's bump shadows directly into the mesh's diffuse base color texture"
+    ],
+    "why": "A flat RGB irradiance value assumes all incoming indirect light hits the flat geometric normal uniformly. Directional or SH lightmaps preserve incoming light direction so per-pixel normals catch subtle gradients."
+   }
+  ]
  },
  "draw-calls": {
-  "question": "How can many copies of one mesh share a draw submission?",
+  "question": "A forest of 4,000 identical pine trees triggers 4,000 separate draw calls and bottlenecks the CPU render thread. Inspecting the trees shows each one uses a unique Material instance just to set a slightly different bark tint. What fixes it?",
   "answers": [
-   "Use instancing with per-instance transforms",
-   "Use a separate material instance and draw for each copy",
-   "Increase mesh detail near the camera"
+   "Share one material across all trees and pass per-tree transforms and tints in a GPU instancing buffer",
+   "Reduce each pine tree mesh from 800 triangles to 200 triangles while keeping 4,000 materials",
+   "Enable frustum culling on the shader so off-screen trees skip their material bindings"
   ],
-  "why": "Instancing submits shared geometry once with a set of per-instance values. Different transforms can then position each copy without separate submissions."
+  "why": "Unique material instances break batching and force a separate draw submission per tree. GPU instancing draws all 4,000 copies in one call by reading per-instance transform and tint attributes from a structured buffer.",
+  "practice": [
+   {
+    "question": "Why can statically merging 500 small props scattered across a huge 2 km open world into a single mega-mesh actually make performance worse?",
+    "answers": [
+     "One giant bounding box spans the entire world, defeating frustum culling and forcing the GPU to transform off-screen triangles",
+     "GPUs cannot render any static vertex buffer containing more than 65,535 triangles in a single draw call",
+     "Merged meshes lose mipmapping on all textures because UVs overlap across sub-props"
+    ],
+    "why": "Static batching only pays off when merged props sit close together spatially. Combining distant props into one un-cullable mesh trades CPU draw savings for massive wasted vertex work."
+   }
+  ]
  },
  "overdraw": {
-  "question": "Replacing a cloud of overlapping particles with one opaque quad speeds up the GPU. What cost most likely fell?",
+  "question": "Your 60 FPS shooter plunges to 18 FPS whenever the player walks inside a campfire smoke cloud made of 30 overlapping translucent particles. Why does proximity cause such an extreme drop?",
   "answers": [
-   "Repeated shading of the same screen pixels",
-   "Building extra mip levels for the cloud",
-   "Resolving per-object visibility on the CPU"
+   "Close billboards expand to cover the entire screen 30 layers deep, multiplying fragment shading and blend bandwidth 30x",
+   "Walking near particles triggers 30x more CPU draw calls because particles split into individual meshes",
+   "Near-camera smoke particles disable vertex caching and force software skinning on the CPU"
   ],
-  "why": "Transparent layers often require shading and blending several fragments at one pixel. Even simple meshes can become expensive when they cover much of the screen."
+  "why": "Transparent layers cannot use early-Z rejection. When 30 stacked quads cover 100% of a 1440p screen, the GPU shades and blends over 110 million fragments per frame—classic fill-rate overdraw. Trim transparent borders and fade particles near the camera.",
+  "practice": [
+   {
+    "question": "Why does sorting opaque meshes front-to-back speed up rendering, while translucent meshes still have to be drawn back-to-front?",
+    "answers": [
+     "Front-to-back lets early-Z reject occluded opaque pixels, whereas alpha blending is order-dependent and needs back-to-front",
+     "Front-to-back minimizes GPU vertex fetches on opaque meshes, while translucent shaders skip the depth buffer completely",
+     "Opaque meshes write stencil masks only when sorted front-to-back, while transparent meshes rely on depth bias"
+    ],
+    "why": "Drawing nearest opaque surfaces first populates the depth buffer so occluded pixels behind them fail early-Z before running expensive fragment shaders. Standard alpha blending (src*a + dst*(1-a)) is non-commutative and requires back-to-front order."
+   }
+  ]
  },
  "frustum-culling": {
-  "question": "A tree has its trunk off-screen but its branches still overlap the view. Which bounds can the frustum test safely reject?",
+  "question": "A tall animated boss abruptly vanishes whenever the camera tilts slightly up so the boss's feet leave the bottom of the screen, even though its torso fills half the viewport. What caused this bug?",
   "answers": [
-   "Bounds completely outside the camera volume",
-   "Every object behind a visible wall",
-   "Every object with its center outside the view"
+   "The static rest-pose bounding box was never expanded to cover skeletal animation or root offset",
+   "The camera far plane was set too close to the boss's torso during the upward tilt",
+   "Hardware backface culling rejected the boss once its feet dropped below clip-space y = -1"
   ],
-  "why": "An object fully outside the view volume cannot contribute to the image. A hidden object inside the volume requires a different visibility test."
+  "why": "Frustum culling tests the mesh's bounding volume, not individual animated vertices. If animation or vertex shader displacement moves the body outside its rest-pose AABB, the whole mesh pops out prematurely.",
+  "practice": [
+   {
+    "question": "Walking past a tall clock tower, its long cast shadow across the courtyard suddenly disappears the instant the tower itself leaves the camera's left edge. What culling mistake caused it?",
+    "answers": [
+     "Shadow casters were culled against the main camera frustum instead of the directional light's view frustum",
+     "The shadow map resolution was too low to rasterize towers outside the screen border",
+     "Cascaded shadow maps automatically discard any caster whose center sits behind the near plane"
+    ],
+    "why": "An object outside the camera view can still cast shadows straight into the frame. Shadow passes must cull casters against the light frustum (intersected with receivers), not the camera frustum alone."
+   }
+  ]
  },
  "level-of-detail": {
-  "question": "A mesh keeps switching detail as the camera sways near a threshold. Why give entering and leaving separate thresholds?",
+  "question": "Your LOD system switches meshes strictly by world distance (20 m, 50 m, 100 m). When the player zooms through a 6x sniper scope, a tree 80 m away stays an ugly 40-triangle card even though it fills half the screen. What fixes this?",
   "answers": [
-   "Prevent repeated switching near the boundary",
-   "Force every mesh to its highest detail",
-   "Recalculate the same threshold more frequently"
+   "Select LODs by projected screen-space coverage (bounding height / FOV) rather than raw world distance",
+   "Force every mesh in the level to LOD 0 whenever the player activates a scoped weapon",
+   "Triple all distance thresholds globally from (20, 50, 100) to (60, 150, 300) meters"
   ],
-  "why": "Different thresholds for entering and leaving a detail level create a buffer. Small changes near one threshold no longer toggle the mesh on every frame."
+  "why": "Screen-size coverage incorporates camera FOV and object scale automatically, so narrow-FOV zoom pulls high-detail LODs on distant targets without wasting triangles across the whole map.",
+  "practice": [
+   {
+    "question": "A detailed statue flickers rapidly back and forth between LOD 1 and LOD 2 as the player's idle camera sway crosses a boundary. How do you stop the rapid popping?",
+    "answers": [
+     "Add hysteresis with separate thresholds (e.g. drop to LOD 2 at 5% screen height, return to LOD 1 at 6%)",
+     "Evaluate LOD transitions only once per second on a fixed timer across all meshes",
+     "Remove LOD 1 completely so meshes jump straight from LOD 0 to LOD 2"
+    ],
+    "why": "A small deadband (hysteresis) between stepping down and stepping back up prevents tiny camera oscillations around a single cutoff from toggling LODs every frame."
+   }
+  ]
  },
  "occlusion-culling": {
-  "question": "Which object can occlusion culling skip even inside the view volume?",
+  "question": "In a dense city level, you mark every chain-link fence, streetlamp, and small wooden crate as an occluder alongside buildings. Occlusion overhead spikes and FPS actually drops. Why?",
   "answers": [
-   "One fully hidden by nearer opaque geometry",
-   "An object partly visible at the edge of a wall",
-   "An object seen through an open window"
+   "Small or porous props rarely hide anything behind them, wasting rasterization and query cost; keep only large solid walls as occluders",
+   "Occlusion systems reject any dynamic prop marked as an occluder and force it onto a separate render pass",
+   "Marking crates as occluders disables frustum culling on every building behind them"
   ],
-  "why": "An opaque surface can hide a whole object that is still inside the camera frustum. A partial opening may reveal it, so rejection must be conservative."
+  "why": "Large opaque walls, terrain hills, and building shells block huge swaths of geometry for minimal test cost. Tiny props and perforated fences add occluder overhead while blocking almost zero pixels—mark them as occludees only.",
+  "practice": [
+   {
+    "question": "Using single-phase Hi-Z occlusion culling against last frame's depth buffer, objects inside a closet briefly vanish for 1 frame the instant a sliding door opens. Why?",
+    "answers": [
+     "Last frame's depth pyramid still contains the closed door, falsely culling newly exposed items until the next frame",
+     "The sliding door's animation skips updating its bounding box on the opening frame",
+     "Hi-Z culling only updates depth mip levels every fourth frame to save GPU bandwidth"
+    ],
+    "why": "Previous-frame Hi-Z lags sudden disocclusions (fast camera turns or opening doors) by 1 frame. Two-phase occlusion culling fixes this by re-testing culled bounds against the current frame's newly drawn depth."
+   }
+  ]
  },
  "render-scale": {
-  "question": "What does halving both internal render dimensions do to pixel count?",
+  "question": "Your dynamic resolution scaler drops render scale from 1.0 to 0.707 during intense fights (halving pixel count), yet HUD text turns fuzzy and sharpness visibly pumps up and down every few frames. What two mistakes happened?",
   "answers": [
-   "Reduces it to one quarter",
-   "Reduces it to one half",
-   "Reduces it to one eighth"
+   "UI was rendered at the scaled 3D resolution instead of native, and the controller lacks hysteresis/cooldown thresholds",
+   "0.707 cuts pixel count to one quarter instead of half, exceeding the upscaler's stability range",
+   "Dynamic resolution must step in powers of two (1.0 to 0.5) so bilinear filtering stays sharp"
   ],
-  "why": "Pixel count is width times height. Halving each dimension multiplies the total by one half twice, leaving one quarter."
+  "why": "Always render the 3D scene into the scaled viewport, upscale to native, and draw HUD/text afterward at native resolution. Separate scale-down vs scale-up thresholds with a short cooldown prevent distracting pumping.",
+  "practice": [
+   {
+    "question": "Why should dynamic render scale be driven by GPU frame time rather than total FPS or CPU frame time?",
+    "answers": [
+     "Lowering internal resolution only relieves GPU pixel work; when CPU-bound, dropping scale blurs the image for zero FPS gain",
+     "GPU timers report twice as fast as CPU timers, letting render scale react before VSync misses",
+     "CPU frame time already includes pixel shading cost, which double-counts GPU load"
+    ],
+    "why": "If the CPU game thread takes 20 ms while the GPU takes 9 ms, shrinking 3D resolution to 50% still leaves the game at 20 ms—just blurrier. Gate dynamic scale strictly on GPU time."
+   }
+  ]
  },
  "upscaling": {
-  "question": "What can a temporal upscaler reuse across frames?",
+  "question": "After enabling a temporal upscaler (FSR2/DLSS/TSR) at 50% internal resolution, static brick walls still look noticeably softer than native even when the camera holds completely still. What texture parameter was forgotten?",
   "answers": [
-   "Reprojected history and motion vectors",
-   "Only the current low-resolution image",
-   "Only the current depth buffer without history"
+   "Applying a negative texture mip LOD bias (~log2(renderScale), about -1.0) so textures sample native-detail mips",
+   "Disabling anisotropic filtering so temporal jitter can accumulate sharper vertical brick edges",
+   "Increasing Halton jitter amplitude from 1 pixel to 4 pixels to cover more brick texels"
   ],
-  "why": "Motion vectors locate corresponding samples from earlier frames. Combining valid history with new samples recovers detail across time."
+  "why": "At 50% resolution, screen-space UV derivatives are 2x larger, so hardware selects one mip level too blurry. Biasing mip LOD by log2(renderScale) feeds native-frequency texture detail into temporal accumulation.",
+  "practice": [
+   {
+    "question": "With temporal upscaling active, scrolling waterfall textures and transparent spark particles leave muddy ghost smears across the screen. What input tells the upscaler not to trust stale history there?",
+    "answers": [
+     "A reactive/transparency mask flagging dynamic alpha effects so the upscaler favors the current frame",
+     "A higher negative mip bias on transparent particle atlases so history sharpens faster",
+     "Turning off depth writes on opaque geometry behind waterfalls so motion vectors match"
+    ],
+    "why": "Alpha particles and UV-scrolling water do not write accurate surface motion vectors into the opaque velocity buffer. Painting them into a reactive mask tells the upscaler to reduce history weight cleanly."
+   }
+  ]
  },
  "profiling-instrumentation": {
-  "question": "Which measurement helps locate a recurring hitch?",
+  "question": "You spend two days optimizing an AI script that saves 4 ms on the CPU, yet the packaged build stays stuck at 45 FPS (22.2 ms). The profiler shows CPU 11 ms and GPU 22 ms. What went wrong?",
   "answers": [
-   "A frame trace with named CPU and GPU work",
-   "A single average frame rate for the session",
-   "The shortest GPU frame in the trace"
+   "The frame is GPU-bound at 22 ms, so cutting CPU work that already finishes earlier cannot raise FPS",
+   "AI script timings are excluded from total frame time whenever VSync is disabled",
+   "The CPU must drop below 8 ms before the GPU driver starts rendering the next frame"
   ],
-  "why": "Named timing spans show which work consumed the slow frame. A single average can conceal a short but noticeable spike."
+  "why": "CPU and GPU run in parallel; total frame time is governed by whichever finishes last. Always identify the bound timeline (game thread, render thread, or GPU) before optimizing any subsystem.",
+  "practice": [
+   {
+    "question": "Why should performance captures be taken from a packaged development build on target hardware with VSync off rather than inside the engine editor?",
+    "answers": [
+     "Editor UI overhead and VSync quantization distort timings and hide the true device bottleneck",
+     "Engine editors execute shaders on the CPU software rasterizer instead of the hardware GPU",
+     "Packaged builds disable multithreading, making single-frame traces easier to read"
+    ],
+    "why": "The editor adds gizmos, inspector updates, and debug checks that don't ship, while VSync snaps timings to refresh multiples (16.7 / 33.3 ms), masking whether a pass actually got faster."
+   }
+  ]
  },
  "shader-compilation-hitches": {
-  "question": "How can a game reduce first-use pipeline compilation stalls?",
+  "question": "Playtesters hit a 120 ms freeze the very first time a boss casts a fire spell—smooth at 120 FPS afterward, and smooth on the second run until the next GPU driver update. What caused it?",
   "answers": [
-   "Warm up expected variants before gameplay",
-   "Clear the pipeline cache before each area",
-   "Defer every variant until its first visible draw"
+   "On-demand graphics PSO compilation on first draw; driver updates invalidate the local compiled cache, requiring PSO precaching",
+   "The fire spell's 2K particle texture wasn't mipmapped, stalling VRAM upload on first cast",
+   "Dynamic branching inside the fire fragment shader triggered a CPU fallback on the first frame"
   ],
-  "why": "Creating the needed pipelines in advance moves expensive setup away from the first visible use. Missing variants can still cause a hitch."
+  "why": "Modern APIs compile shader + render-state Pipeline State Objects (PSOs) into driver machine code. Recording all used PSOs and precaching them on boot or load screens prevents first-sight gameplay freezes.",
+  "practice": [
+   {
+    "question": "Why is pre-compiling shader bytecode (DXIL/SPIR-V) at load time still not enough to prevent pipeline hitches in DX12 and Vulkan?",
+    "answers": [
+     "Drivers compile full PSOs combining shader code with render-target formats, MSAA, blend, and vertex states",
+     "Bytecode caches are ignored by desktop GPUs whenever asynchronous compute queues are enabled",
+     "DX12 and Vulkan discard loaded bytecode after 30 seconds unless bound to a draw call"
+    ],
+    "why": "A shader's final GPU machine code depends on exact pipeline state (blend modes, depth formats, input layout). You must collect and warm the actual PSO state combinations seen in gameplay."
+   }
+  ]
  },
  "garbage-collection-hitches": {
-  "question": "Which change reduces pressure on a managed garbage collector?",
+  "question": "Your C# game runs at a locked 60 FPS for 40 seconds, then freezes for 18 ms on a steady rhythm that gets more frequent in big battles. Profiling shows string concatenation and new List<Enemy>() inside Update(). Why does this cause periodic spikes instead of steady slowdown?",
   "answers": [
-   "Reuse temporary buffers in hot loops",
-   "Allocate a new scratch array every frame",
-   "Force a full collection inside every update"
+   "Per-frame heap allocations accumulate silently until the managed heap threshold triggers a stop-the-world GC sweep",
+   "Each new List allocation flushes the GPU command queue once the heap crosses 64 MB",
+   "String concatenation runs on a background thread that blocks Update() only every 40 seconds"
   ],
-  "why": "Reusing buffers reduces the stream of temporary allocations. That reduces the amount of new garbage the collector must eventually process."
+  "why": "Allocating small temporary objects in hot loops is cheap individually, so average FPS looks fine—until the managed heap fills and GC pauses gameplay to trace and sweep garbage. Reuse scratch lists and buffers to keep per-frame allocations near zero.",
+  "practice": [
+   {
+    "question": "To avoid 18 ms garbage-collection spikes during combat, a developer calls GC.Collect() at the end of every frame. Why is that usually a bad fix?",
+    "answers": [
+     "Forcing a full heap trace every frame burns milliseconds continuously; reuse buffers and collect only at loading screens or transitions",
+     "Calling GC.Collect() inside Update() disables incremental collection permanently for the rest of the session",
+     "Managed runtimes ignore explicit GC.Collect() calls unless allocated garbage exceeds 1 GB"
+    ],
+    "why": "A full GC walks live references across the heap every single time it runs. Eliminating hot-path allocations (object pools, reusable arrays, avoiding boxing/LINQ) and triggering cleanup on level loads keeps combat hitch-free."
+   }
+  ]
  },
  "potentially-visible-sets": {
-  "question": "What does a potentially visible set tell a renderer?",
+  "question": "After baking PVS for an indoor bunker, standing inside a sealed room still draws the entire map because a designer left a 2 cm gap between two wall brushes—and everything disappears if the player noclips outside. Why?",
   "answers": [
-   "Which regions might be visible from a cell",
-   "A guarantee that every listed object is visible",
-   "An exact per-pixel depth ordering"
+   "PVS floods visibility through every unsealed portal gap to distant cells, and finds no cell entry outside the baked volume",
+   "PVS bakes require every room to be an axis-aligned cube with no diagonal walls",
+   "A 2 cm crack overflows the compressed bitset and turns off frustum culling globally"
   ],
-  "why": "A potentially visible set is conservative. It rules out impossible regions but leaves candidates that may still be hidden from a specific viewpoint."
+  "why": "PVS conservatively marks any cell reachable by a sightline through portal chains as visible—even through hairline brush leaks—and must fall back to drawing everything when the camera leaves all cells.",
+  "practice": [
+   {
+    "question": "Why is a baked PVS row described as 'conservative', and why does it struggle with destructible walls?",
+    "answers": [
+     "It may include hidden cells (never omitting visible ones), and static visibility bits cannot adapt to newly blasted openings without runtime portals",
+     "It omits borderline cells to guarantee low draw counts, and automatically re-bakes on the CPU whenever a wall breaks",
+     "It stores exact per-pixel depth per cell, so breaking a wall invalidates only adjacent pixels"
+    ],
+    "why": "A visibility leak breaks visuals immediately, so PVS errs on the side of keeping borderline cells. Dynamic doorways or breakable walls must be modeled as toggleable portals rather than baked shut."
+   }
+  ]
  },
  "portal-rendering": {
-  "question": "How can an open doorway restrict rendering of the next room?",
+  "question": "In a see-through magic portal, objects sitting physically behind the destination portal frame bleed into the portal view in front of the room you are supposed to see. What projection trick fixes this?",
   "answers": [
-   "Clip the view through the portal opening",
-   "Render every connected room at the full camera angle",
-   "Apply the same global far plane to every room"
+   "Replace the virtual camera's near clip plane with an oblique clipping plane aligned to the destination portal surface",
+   "Push the virtual camera's standard near plane forward by 5 meters to skip objects behind the wall",
+   "Clear the main depth buffer before rendering the destination room into the portal stencil mask"
   ],
-  "why": "The doorway bounds the rays that can reach the next room. Clipping against its edges narrows the region that must be traversed or drawn."
+  "why": "A normal parallel near plane lets geometry between the virtual camera and the destination portal render over the portal opening. An oblique near clip plane slices cleanly along the exact portal plane.",
+  "practice": [
+   {
+    "question": "Placing two see-through portals directly facing each other causes frame time to explode and lock up the GPU unless guarded. What two caps keep portal rendering bounded?",
+    "answers": [
+     "Cap recursive portal depth (e.g. 2 bounces with a fallback color) and skip portals below a minimum screen-size threshold",
+     "Disable shadow maps inside portals and render only LOD 3 geometry for every portal camera",
+     "Render facing portals only on alternating even and odd frames using temporal reprojection"
+    ],
+    "why": "Every visible portal triggers another full scene pass (1 + visiblePortals * depth). Capping recursion depth and pruning tiny or off-screen portals keeps worst-case cost predictable."
+   }
+  ]
  },
  "reprojection": {
   "question": "What does headset reprojection use to adjust a previously rendered frame?",
@@ -1729,22 +2105,44 @@
   ]
  },
  "integrators": {
-  "question": "Why do physics engines usually move a body with the velocity they just updated (semi-implicit Euler) instead of the old one?",
+  "question": "Why do physics engines update velocity first and then move the body with that new velocity (semi-implicit Euler) instead of using the old velocity (explicit Euler)?",
   "answers": [
-   "The energy of a spring or orbit only wobbles and never grows, at the same cost as explicit Euler",
-   "It is exact, so the step size no longer matters",
-   "It needs one force evaluation fewer than explicit Euler"
+   "It stays symplectic so spring and orbit energy oscillates within bounds instead of growing every step",
+   "It eliminates truncation error completely so simulations stay accurate at any step size",
+   "It saves one full force and acceleration evaluation per rigidbody on every tick"
   ],
-  "why": "Swapping the two lines makes the method symplectic: the error stays bounded instead of adding energy on every step. It is still only an approximation, and it still goes unstable if the step is too long for the stiffness."
+  "why": "Swapping the two lines makes Euler symplectic: total energy wobbles around the true value instead of spiraling upward every tick, at the exact same arithmetic cost as explicit Euler.",
+  "practice": [
+   {
+    "question": "A stiff suspension spring with angular frequency w = 150 rad/s explodes under semi-implicit Euler at dt = 1/60 s even though the method is symplectic. Why?",
+    "answers": [
+     "Its dimensionless step w * dt = 2.5 exceeds semi-implicit Euler's stability limit of 2",
+     "Symplectic integrators are unconditionally unstable for springs without explicit air drag",
+     "Semi-implicit Euler requires double-precision floats whenever stiffness exceeds 100"
+    ],
+    "why": "Symplectic Euler is only stable when w * dt < 2. At w = 150 rad/s and dt = 1/60 s, w * dt = 2.5, causing oscillations to blow up; substepping or implicit damping fixes it."
+   }
+  ]
  },
  "constraint-solvers": {
-  "question": "A rope with a heavy ball stretches, and you can afford 8 solver passes per frame. What usually works best?",
+  "question": "A rope holding a heavy iron ball stretches like rubber, and your frame budget allows 8 solver passes. Which split gives the stiffest, least stretchy rope?",
   "answers": [
-   "Eight substeps with one pass each",
-   "One big step with eight passes",
-   "Shorter links with the same single step"
+   "Eight substeps with one constraint pass each, reducing fall distance before every correction",
+   "One full-frame step with eight Gauss-Seidel passes, letting the solver iterate longer",
+   "Double the number of rope links inside one step so each link carries less stretch"
   ],
-  "why": "Smaller steps move the ball less between passes, so each pass has less error to fix. The same number of passes spent inside one long step has to undo a whole frame of fall at once."
+  "why": "Substepping shrinks each gravity displacement by 1/8 before constraints project it back, dramatically improving convergence (XPBD/TGS). Adding more links inside a single step actually worsens stretch.",
+  "practice": [
+   {
+    "question": "A stack of 5 kg wooden crates jitters and sinks when a 500 kg anvil lands on top. Besides adding substeps, what helps an iterative Gauss-Seidel solver stabilize the stack?",
+    "answers": [
+     "Warm-starting from last frame's cached impulses and clamping extreme mass ratios below ~10:1",
+     "Zeroing contact impulses every frame so stale forces cannot push the crates apart",
+     "Increasing gravity on the wooden crates so they resist compression under the anvil"
+    ],
+    "why": "A 100:1 mass ratio makes iterative solvers converge painfully slowly. Warm-starting carries converged support forces across frames, and capping effective mass ratios keeps stacks rock solid."
+   }
+  ]
  },
  "asset-pipeline": {
   "question": "Why does a pipeline decide whether to rebuild an asset by hashing its inputs instead of comparing file modification times?",
@@ -1857,139 +2255,304 @@
   ]
  },
  "gpu-driven-rendering": {
-  "question": "Why does two-phase occlusion culling have a second phase?",
+  "question": "Why does GPU-driven two-phase occlusion culling run a second culling and draw phase in the same frame?",
   "answers": [
-   "Objects hidden last frame may be visible now, so it rebuilds the depth pyramid from what was just drawn and tests the skipped ones",
-   "It draws transparent objects after the opaque ones",
-   "It doubles the resolution of the depth pyramid for small objects"
+   "Objects hidden last frame might be newly visible now, so phase 2 rebuilds Hi-Z from phase 1 and rescues skipped draws",
+   "Phase 1 renders opaque geometry while phase 2 sorts and draws alpha-blended transparent meshes",
+   "Phase 2 re-renders the exact same visible objects at double resolution to fill subpixel depth cracks"
   ],
-  "why": "The first phase uses last frame's visibility as a guess for the occluders, which can wrongly hide things that just became visible. The second phase builds the pyramid from the current depth and draws any skipped object that passes."
+  "why": "Phase 1 tests instances against last frame's Hi-Z pyramid, which can falsely cull objects that just stepped out from behind a wall. Building a fresh Hi-Z from phase 1's survivors and re-testing the culled list catches every newly exposed mesh with zero pop-in.",
+  "practice": [
+   {
+    "question": "A scene with 25,000 props uses instancing, yet the CPU render thread still burns 7 ms culling bounds and recording draw calls. How does GPU-driven culling remove that CPU bottleneck?",
+    "answers": [
+     "A compute shader tests bounding spheres against frustum and Hi-Z and atomically appends survivors into an indirect draw buffer",
+     "The CPU merges all 25,000 props into one static vertex buffer so frustum culling is skipped entirely",
+     "The vertex shader discards off-screen vertices before rasterization while the CPU still submits 25,000 draws"
+    ],
+    "why": "Moving frustum + occlusion culling into a compute pass that fills DrawIndexedIndirect arguments lets the CPU issue a handful of indirect calls regardless of instance count."
+   }
+  ]
  },
  "webgpu": {
-  "question": "A player opens your WebGPU-only game in Safari on an iPhone that cannot be updated to iOS 26. What happens?",
+  "question": "A player opens your WebGPU-only web game in Safari on an older iPhone stuck below iOS 26. What happens, and what architecture handles it?",
   "answers": [
-   "navigator.gpu is missing and the game cannot start unless it has a WebGL2 fallback",
-   "WebGPU works but runs slower",
-   "The browser quietly translates WebGPU calls into WebGL"
+   "navigator.gpu is undefined so the game fails to launch unless you feature-detect and fall back to WebGL2",
+   "Safari transparently translates WebGPU compute and render passes onto WebGL2 at reduced frame rate",
+   "Installing Chrome on that iPhone enables WebGPU automatically because Chrome ships its own GPU engine"
   ],
-  "why": "WebGPU shipped in Safari 26 on iOS 26 and later. Older iOS versions have no WebGPU at all. Browsers on iOS generally use WebKit too, so switching browser app does not help. Games for that audience need a WebGL2 path."
+  "why": "WebGPU requires iOS 26+ on iOS (and all iOS browsers use WebKit). Feature-detecting navigator.gpu and shipping a WebGL2 fallback ensures older mobile devices still play cleanly.",
+  "practice": [
+   {
+    "question": "Porting a WebGL2 engine to WebGPU slashed per-frame draw overhead, yet the game still freezes for 80 ms whenever a new material enters view. What WebGPU API call eliminates those stalls?",
+    "answers": [
+     "Pre-compile GPURenderPipeline objects asynchronously during loading using createRenderPipelineAsync()",
+     "Rebuild GPUBindGroup objects inside requestAnimationFrame so shaders stay warm in driver cache",
+     "Pass powerPreference: 'high-performance' to requestAdapter() to skip WGSL pipeline validation"
+    ],
+    "why": "Calling synchronous createRenderPipeline() on first visible draw still stalls the main thread while compiling backend shaders. Pre-building pipelines with createRenderPipelineAsync() moves compilation off the render frame."
+   }
+  ]
  },
  "raymarching-sdf": {
-  "question": "Why can a sphere-tracing ray safely advance by the full distance value returned by the field?",
+  "question": "Why can a sphere-tracing ray safely advance by the full distance value returned by an exact signed distance field?",
   "answers": [
-   "The distance is the radius of empty space around the point, so no surface can be closer along the ray",
-   "The ray direction is normalized, so any step of that length is small enough",
-   "The field is sampled on a fine grid, so surfaces are never missed between samples"
+   "That distance defines an empty sphere around the current point, guaranteeing no surface lies closer along the ray",
+   "Normalizing the ray direction ensures every returned distance step stays shorter than one screen pixel",
+   "The distance field is pre-sampled on a voxel grid so marching steps always land exactly on cell faces"
   ],
-  "why": "A distance field says the nearest surface is at least that far away in every direction, so stepping that far cannot cross a surface. If the field overestimates, that guarantee breaks and rays skip through thin shapes."
+  "why": "An SDF guarantees the nearest surface in any direction is at least d units away, so advancing d along the ray cannot cross a surface. If the field overestimates distance, rays can punch straight through thin shapes.",
+  "practice": [
+   {
+    "question": "In an SDF raymarcher, you squash a sphere non-uniformly via map(vec3(p.x * 2.0, p.y, p.z)) without scaling the returned distance, and rays punch holes through the stretched side. Why?",
+    "answers": [
+     "Non-uniform scaling breaks the Lipschitz <= 1 bound so the field overestimates true distance and steps past the surface",
+     "Multiplying p.x by 2 flips the sign inside the sphere, turning interior space into exterior space",
+     "Hardware floating-point derivatives fail whenever coordinates are scaled unevenly inside a loop"
+    ],
+    "why": "Scaling space by 2x compresses distances by half in world space. Unless you divide the returned SDF by the largest scale factor (here 2.0), the ray oversteps and misses thin surfaces."
+   }
+  ]
  },
  "hdr-bloom": {
-  "question": "Why does mip-chain bloom (Jimenez 2014) get a wide soft glow cheaply compared with one big Gaussian blur?",
+  "question": "Why does Jimenez's 2014 mip-chain bloom produce a wide, soft lens glow much more cheaply than running a single large Gaussian blur at full resolution?",
   "answers": [
-   "Each smaller mip covers a much wider area per texel, and adding the upsampled levels gives wide tails without a large kernel",
-   "It skips the blur and instead draws a bright sprite behind every pixel above the threshold",
-   "It runs the blur at full resolution but only on the brightest 1 percent of pixels"
+   "Each halved mip covers 4x the area per texel, so summing small filters across 6 mips builds wide tails cheaply",
+   "It skips blurring entirely and instead stamps additive glow sprites behind pixels brighter than 1.0",
+   "It evaluates a full-resolution Gaussian kernel only on the top 1% brightest pixels using compute atomics"
   ],
-  "why": "A texel in a 1/32-size mip spans 32 pixels, so a small filter there blurs a huge area. Summing the upsampled levels builds the long soft falloff of a lens, and the passes get cheaper at each level."
+  "why": "A single tap in a 1/32-resolution mip already spans 32 screen pixels. Downsampling through 6 mips and progressively tent-upsampling gives a huge multi-scale glow for under 1 ms at 1080p.",
+  "practice": [
+   {
+    "question": "A single 1-pixel specular sparkle on a car chrome bumper causes the whole screen's bloom to flash and pulse wildly as the camera pans. How does mip-chain bloom suppress these fireflies?",
+    "answers": [
+     "Weight the first downsample pass with a Karis average, 1 / (1 + luma), so one extreme pixel cannot dominate a 2x2 block",
+     "Hard-clamp the HDR buffer at 1.0 before downsampling so bright specular peaks are removed",
+     "Apply the bloom pass after sRGB tone mapping where firefly values are already compressed below 1.0"
+    ],
+    "why": "When a tiny 10,000-nit pixel flickers in and out of a subpixel sample, plain averaging injects massive energy into mip 1. Karis weighting on the first downsample stabilizes energy without killing normal glow."
+   }
+  ]
  },
  "tone-mapping": {
-  "question": "Why do games usually apply exposure before the tone mapping curve?",
+  "question": "Why do rendering pipelines apply camera exposure before the tone-mapping curve instead of after it?",
   "answers": [
-   "Exposure picks which scene brightness becomes middle gray, and the curve then rolls the highlights above it into the displayable range",
-   "The curve only works on values between 0 and 1, so exposure must clamp the image first",
-   "Exposure removes noise so the curve has less detail to compress"
+   "Exposure sets which scene-referred radiance maps to middle gray so the curve can roll off highlights smoothly above it",
+   "Tone-mapping curves require inputs strictly between 0 and 1, so exposure must clamp the buffer first",
+   "Applying exposure before tone mapping removes HDR noise before the curve compresses dark shadows"
   ],
-  "why": "Scene values are scene-referred and can be any size. The exposure multiplier decides what brightness becomes mid-gray, and the curve decides how brighter values are compressed. Clamping first would lose the highlight detail the curve is meant to keep."
+  "why": "HDR radiance spans arbitrary physical ranges. Exposure shifts scene brightness into the working window first; the tone mapper then softly compresses bright highlights instead of hard-clipping them.",
+  "practice": [
+   {
+    "question": "Under simple per-channel Reinhard tone mapping, a vivid neon blue sign (0.0, 0.2, 12.0) shifts toward washed-out pastel cyan-white as intensity rises. Why does this happen?",
+    "answers": [
+     "Per-channel curves compress the bright blue channel much harder than the smaller green channel, shrinking saturation",
+     "Reinhard tone mapping clips the blue channel at 1.0 while amplifying red and green channels to match",
+     "sRGB gamma encoding adds red and green energy whenever blue exceeds 10.0 in linear space"
+    ],
+    "why": "Applying x / (1 + x) independently sends 12.0 -> 0.92 while 0.2 -> 0.17, narrowing the ratio between channels and shifting hue/saturation. Modern curves like ACES or AgX deliberately control highlight desaturation without ugly hue twists."
+   }
+  ]
  },
  "color-grading": {
-  "question": "Why must a LUT texture be imported with no compression and sRGB off?",
+  "question": "Why must a 3D color-grading LUT texture be imported with sRGB turned off and lossy texture compression disabled?",
   "answers": [
-   "It stores output colors that must come back exactly, so compression or an extra color conversion changes every graded pixel",
-   "A LUT is a normal map, so it needs the normal-map compression",
-   "Compression would make the LUT too large to fit in the cache"
+   "Each texel stores an exact output color mapping, so compression blocks or extra gamma curves corrupt every pixel",
+   "Grading LUTs store tangent-space normals and require uncompressed 16-bit signed channels to avoid banding",
+   "Enabling BC1 compression inflates a 32x32x32 LUT beyond the GPU's texture cache size"
   ],
-  "why": "The LUT is data: each texel is an answer to 'what color should this input become?'. Lossy compression or an sRGB conversion changes those answers, and the neutral LUT no longer returns the original image."
+  "why": "A grading LUT is a direct lookup table of color transforms. Block compression introduces cross-slice bleeding and artifacts, while unintended sRGB conversion warps the entire transfer curve—even a neutral LUT stops being an identity.",
+  "practice": [
+   {
+    "question": "Your 32x32x32 grading LUT is applied directly to linear HDR values before tone mapping, causing harsh posterization in shadows and flat clipped highlights above 1.0. What fixes both?",
+    "answers": [
+     "Apply the LUT after tone mapping (or in log/perceptual space) so the 0..1 cube allocates steps to shadows and preserves rolled-off highlights",
+     "Change LUT filtering from trilinear to nearest-neighbor so linear shadow values stop blending",
+     "Scale linear HDR colors by 0.01 before sampling the LUT and multiply by 100 afterward"
+    ],
+    "why": "A 32-step linear cube spends almost all slices on bright values and leaves barely 2-3 slices for dark shadows, while anything above 1.0 clamps at the cube boundary. Log encoding or post-tonemap sRGB distributes precision perceptually."
+   }
+  ]
  },
  "toon-shading": {
-  "question": "What does a toon shader do with N dot L that a standard diffuse shader uses directly as brightness?",
+  "question": "Your cel-shaded character has jagged, crawling stair-steps along the shadow terminator across their face whenever the camera moves. What replaces step(0.5, ndl) to anti-alias the edge cleanly?",
   "answers": [
-   "It thresholds it, or looks it up in a tiny ramp texture, so light becomes a few flat bands",
-   "It multiplies it by a texture so bright areas get more detail",
-   "It squares it so shadows become darker and more contrasty"
+   "smoothstep(0.5 - w, 0.5 + w, ndl) where w = fwidth(ndl) matches one screen pixel across any distance",
+   "A 4x4 blur kernel over the final lit character pass so harsh lighting bands soften everywhere",
+   "Computing step(0.5, ndl) in the vertex shader so rasterization interpolates the shadow edge smoothly"
   ],
-  "why": "N dot L says how much the surface faces the light. Standard lighting turns it into a smooth gradient. Toon shading turns it into two or three flat tones with a threshold or a ramp texture, which gives the drawn look."
+  "why": "Hard step() thresholds create raw aliasing inside triangles that MSAA cannot fix. Scaling a tight smoothstep band with fwidth(ndl) keeps the cel boundary crisp yet smoothly anti-aliased at every zoom level.",
+  "practice": [
+   {
+    "question": "A toon shader multiplies albedo by 0.4 gray in the shadow band, making brightly colored skin and yellow armor look dirty and muddy. What stylization trick keeps cel shadows vibrant?",
+    "answers": [
+     "Shift the shadow tint toward a cooler, slightly more saturated hue (or use a hand-authored color ramp) instead of neutral gray",
+     "Raise metallic to 0.5 on toon materials so shadow bands reflect colorful sky cubemaps",
+     "Disable gamma correction on toon materials so darkened albedo stays linear and vivid"
+    ],
+    "why": "Simply scaling RGB down desaturates perceived color and mimics grime. Shifting shadow hues slightly cooler/warmer via a shadow tint or artist ramp preserves clean anime/illustrative readability."
+   }
+  ]
  },
  "outline-rendering": {
-  "question": "Why does an inverted-hull outline tear at the corners of a cube with hard edges, and what fixes it?",
+  "question": "Why does an inverted-hull outline tear open at the 90-degree corners of a hard-edged cube, and what fixes it?",
   "answers": [
-   "Corner vertices are duplicated with different normals, so pushing each along its own normal separates them; use smoothed outline normals",
-   "The depth buffer has too little precision at the corners; use a bigger near plane",
-   "Back faces are culled at 90 degree corners; disable culling"
+   "Hard edges duplicate corner vertices with separate face normals, pushing them apart; extrude along baked smoothed normals instead",
+   "Inverted-hull backfaces fail depth testing along 90-degree silhouettes; disable depth writes on the hull pass",
+   "Perspective projection shrinks extrusion width near cube corners; multiply vertex offset by clip-space z"
   ],
-  "why": "Hard edges are made by splitting vertices so each face has its own normal. Pushing each copy along its own normal moves them apart and opens a gap. Baking averaged normals into a UV or vertex color for the hull pass keeps the shell closed."
+  "why": "Hard edges split vertices so each face keeps its own normal. Pushing split copies along different directions opens gaps at every seam; storing averaged smooth normals in a spare UV/color channel keeps the extruded hull watertight.",
+  "practice": [
+   {
+    "question": "Your depth-based screen-space outline shader draws thick black scribbles across flat cobblestone floors whenever the player looks at a grazing angle. What fixes those false floor lines?",
+    "answers": [
+     "Scale the depth-difference threshold up at grazing view angles using 1 - dot(N, V)",
+     "Switch the depth buffer from 24-bit integer to 32-bit float without changing the threshold",
+     "Run the Sobel edge filter on albedo color only and remove depth comparisons completely"
+    ],
+    "why": "Across a flat floor viewed at a shallow angle, neighboring screen pixels span large world-depth jumps that trip a fixed depth threshold. Relaxing the threshold as dot(N, V) approaches zero stops false grazing lines."
+   }
+  ]
  },
  "volumetric-fog": {
-  "question": "Why are the depth slices of a froxel fog grid usually spaced exponentially instead of evenly?",
+  "question": "Why are the Z depth slices of a froxel volumetric fog grid spaced exponentially instead of uniformly from near to far?",
   "answers": [
-   "Fog near the camera needs fine detail and far fog changes slowly, so more slices are spent near the camera",
-   "3D textures can only be created with exponential sizes",
-   "It makes the cells line up with the shadow map cascades exactly"
+   "Near-camera fog needs fine detail while distant fog varies slowly, so exponential slices keep froxels roughly cubic in view space",
+   "GPU 3D textures only allow exponential slice indexing when sampled with trilinear filtering",
+   "Exponential slices align every froxel boundary with the exact split planes of cascaded shadow maps"
   ],
-  "why": "Even slices would give distant fog far more resolution than it needs and leave the nearby fog blocky. Exponential spacing keeps the cells roughly cubic in view space, spending the budget where the player sees detail."
+  "why": "Linear slices over-allocate resolution at 60 m and leave nearby fog blocky and coarse. Exponential depth distribution puts dense slices close to the camera where perspective magnifies detail.",
+  "practice": [
+   {
+    "question": "Visible concentric banding slices cut across volumetric light shafts in a 160x90x64 froxel grid. What eliminates the slicing without quadrupling Z slices?",
+    "answers": [
+     "Jitter each froxel's sample depth per frame with a Halton sequence or blue noise and blend temporally",
+     "Switch the 3D froxel texture from RGBA16F to RGBA32F to increase depth interpolation precision",
+     "Disable shadow-map sampling inside the fog pass and approximate god rays from fog height alone"
+    ],
+    "why": "Deterministic slice centers quantize sharp shadow edges into visible shells. Per-frame temporal jitter plus reprojection trades coherent banding for faint noise that smooths out cleanly over a few frames."
+   }
+  ]
  },
  "atmospheric-scattering": {
-  "question": "Why does the sun look red and orange near the horizon at sunset?",
+  "question": "In your single-scattering sky shader, the zenith blue and orange sunset gradient look accurate, yet there is no bright forward-scattering halo around the sun disc. Which parameter is likely wrong?",
   "answers": [
-   "Its light crosses much more air, so blue is scattered out of the beam and mostly red and orange remains",
-   "The sun cools down and gives off redder light at the end of the day",
-   "Dust near the ground reflects only red light toward the viewer"
+   "The Mie phase asymmetry factor g is near 0 instead of ~0.76-0.85, making aerosols scatter isotropically",
+   "The Rayleigh scattering coefficient for red is set larger than blue, canceling the solar halo",
+   "Earth's atmosphere top radius was set to 100 km instead of 1,000 km above the ground"
   ],
-  "why": "Rayleigh scattering removes short wavelengths much more than long ones, and the path through the atmosphere is longest at the horizon. Dust and haze (Mie scattering) add glow but are not the main reason for the red."
+  "why": "Rayleigh scattering produces the blue sky and red sunset, while Mie scattering from haze and aerosols with strong forward asymmetry (g ~ 0.8 in Henyey-Greenstein / Cornette-Shanks) creates the bright glow around the sun.",
+  "practice": [
+   {
+    "question": "Why does baking raymarched atmospheric scattering into a compact 2D sky-view LUT (e.g. 192x108) beat raymarching 32 samples per full-screen pixel?",
+    "answers": [
+     "Sky radiance varies smoothly with view direction, so evaluating a tiny LUT per frame cuts sky cost by over 50x",
+     "Per-pixel raymarching cannot evaluate Rayleigh and Mie phase functions in floating-point shaders",
+     "A 2D LUT automatically includes volumetric clouds and ground shadows without extra raymarches"
+    ],
+    "why": "At 4K, full-screen raymarching executes millions of inner sun-transmittance loops every frame. Updating a small directional LUT (Hillaire 2020) keeps dynamic time-of-day skies well under 0.2 ms."
+   }
+  ]
  },
  "temporal-reprojection": {
-  "question": "A skinned character plays an animation while the camera stands still, but its vertex shader gives the same position for 'previous' and 'current'. What do you see with TAA on?",
+  "question": "A skinned character waves its arm while the camera stays completely still, yet the vertex shader outputs the same pose for 'previous' and 'current' positions. What happens with TAA enabled?",
   "answers": [
-   "A ghost trail behind the moving limbs, because history is read from where the surface never was",
-   "Nothing wrong: with a still camera the history is always valid",
-   "Only thin-line flicker on the character's silhouette"
+   "A ghost trail smears behind the moving arm because zero motion vectors read stale pixels from the old pose",
+   "Nothing goes wrong because a stationary camera keeps all screen-space history pixels valid",
+   "Only thin silhouette edges flicker while the solid interior of the arm remains sharp"
   ],
-  "why": "Reprojection reads history at the pixel minus its motion vector. A zero vector reads the pixel's own old location, which now shows the background or the old pose, so stale colors smear until neighborhood clipping removes them. Clipping limits the damage but cannot replace a correct vector."
+  "why": "Temporal reprojection looks up history at (uv - motionVector). Outputting zero velocity for animated vertices reads the pixel's previous frame color—smearing background or old limbs until neighborhood clamping cuts it off.",
+  "practice": [
+   {
+    "question": "Turning the camera makes the entire scene swim and vibrate by half a pixel every frame under TAA. Inspecting the velocity pass shows it computes screen motion using the jittered projection matrix. Why did that break it?",
+    "answers": [
+     "Sub-pixel Halton jitter gets baked into motion vectors, causing reprojection to chase the jitter offset instead of true motion",
+     "Jittered projection matrices produce NaN depth values whenever camera yaw exceeds 90 degrees",
+     "Hardware velocity buffers require integer pixel coordinates and cannot store fractional jitter"
+    ],
+    "why": "Motion vectors must represent real geometric motion between frames. Always compute clip-space current and previous positions with unjittered projection matrices (or subtract the frame jitter delta)."
+   }
+  ]
  },
  "gpu-frame-captures": {
-  "question": "You halve the render resolution and GPU time drops by only 10 percent. What does that tell you?",
+  "question": "You halve both internal render dimensions (reducing pixel count to 25%), yet total GPU frame time drops by only 10%. What does that diagnostic test tell you?",
   "answers": [
-   "Pixels are not the main limit, so look at vertex work, bandwidth, tiny draws or the CPU",
-   "The capture tool is broken and the numbers cannot be used",
-   "Overdraw is the problem, so reduce particle count"
+   "Pixel shading is not the main limit; investigate vertex work, shadow maps, compute passes, or memory stalls",
+   "Overdraw from translucent particles is the primary bottleneck and should be cut first",
+   "The GPU capture tool is double-counting VSync wait time inside the render passes"
   ],
-  "why": "Half the resolution on each side is a quarter of the pixels, so a purely pixel-bound frame would lose about 75 percent of its GPU time. A 10 percent drop means most of the time is spent on work that does not scale with pixels."
+  "why": "A purely pixel-bound frame drops by roughly 75% when pixel count is cut to 25%. Only a 10% drop means most GPU time lives in resolution-independent work (vertex count, fixed-res shadow maps, compute, or sync bubbles).",
+  "practice": [
+   {
+    "question": "In a RenderDoc/PIX capture, a full-screen post-process blur pass takes 6.8 ms while GPU shader ALU utilization sits at just 18%. What bottleneck does low ALU with high pass time point to?",
+    "answers": [
+     "Memory bandwidth or texture cache thrashing from fetching too many wide texels per pixel",
+     "Excessive trigonometric math instructions stalling the shader arithmetic pipelines",
+     "Too many tiny CPU draw calls starving the command processor during that single pass"
+    ],
+    "why": "When shaders spend 82% of cycles waiting with idle arithmetic units, they are stalled waiting on VRAM/cache reads. Switching RGBA16F to R11G11B10F, downsampling first, or using bilinear-tapped separable kernels relieves bandwidth."
+   }
+  ]
  },
  "image-based-lighting": {
-  "question": "Why do you usually remove or clamp the sun in an HDRI before using it for image-based lighting?",
+  "question": "Why should you paint out or clamp the sun disc in an HDRI sky map before prefiltering it for image-based lighting?",
   "answers": [
-   "Its texels are thousands of times brighter than the sky, so they cause sparkles in the prefilter, and a directional light would light the scene a second time with shadows",
-   "Cubemaps cannot store values above 1.0, so the sun would be cut off anyway",
-   "The sun is too small to affect diffuse lighting, so it is a waste of memory"
+   "Extreme sun texels create bright sparkle artifacts in rough mips and double-count a directional sun light",
+   "Float16 cubemaps clamp values above 1.0 automatically, discarding sky color around the sun",
+   "The sun covers too few steradians to contribute energy to either diffuse or specular IBL"
   ],
-  "why": "A float cubemap can hold the sun, but a handful of extremely bright texels turn into fireflies when the map is blurred for rough reflections and, with a directional sun light, the sun is counted twice. Painting sky over the disc and lighting the sun separately also gives real shadows."
+  "why": "A sun disc can be 10,000x brighter than the sky, turning into blobby fireflies during specular importance-sampling prefilter and duplicating the shadowed directional sun light. Light the sun separately with real shadows.",
+  "practice": [
+   {
+    "question": "In the Split-Sum Approximation for real-time specular IBL, what two precomputed lookup assets let a PBR shader evaluate rough reflections in two texture fetches?",
+    "answers": [
+     "A roughness-prefiltered cubemap mip chain and a 2D BRDF integration LUT indexed by (NdotV, roughness)",
+     "A 9-coefficient spherical harmonic irradiance map and a 3D world-space voxel reflection grid",
+     "A screen-space depth pyramid and a 1D Fresnel lookup table indexed by metallic value"
+    ],
+    "why": "Karis's split-sum factors the specular integral into environment radiance (stored per roughness in cubemap mips) and a material-independent 2D BRDF scale/bias LUT, giving fast, accurate PBR reflections."
+   }
+  ]
  },
  "area-lights": {
-  "question": "Why does lighting a glossy material with only point lights tend to look like plastic?",
+  "question": "Why does lighting a glossy scene exclusively with infinitesimal point lights push artists toward unrealistic plastic-looking materials?",
   "answers": [
-   "A point light's highlight is a tiny dot, not the shape of a real lamp or window, so artists are pushed to raise roughness to fake a bigger highlight and the material stops matching other lighting",
-   "Point lights cannot have a specular color, so everything looks like plastic",
-   "Point lights ignore roughness completely, so every surface gets the same highlight"
+   "Point highlights collapse to tiny pinpricks, tempting artists to crank up roughness and break material consistency",
+   "Point lights cannot evaluate Fresnel reflectance at grazing angles, flattening metallic sheen",
+   "Point lights ignore specular BRDF terms completely and contribute only Lambertian diffuse shading"
   ],
-  "why": "Karis noticed that artists avoided low roughness values under point lights because the highlight was infinitesimal. That ties the material to one lighting setup. Giving lights a size removes the need to fake it in the material."
+  "why": "Real lamps and windows have physical area that casts broad specular reflections on smooth surfaces. Under point lights, smooth surfaces look oddly bare unless roughness is artificially inflated—which then breaks under IBL or other lights.",
+  "practice": [
+   {
+    "question": "When approximating a sphere area light of radius r at distance d by widening roughness to a' = saturate(a + r / (2 * d)), why must you also multiply specular by (a / a')^2?",
+    "answers": [
+     "Widening the specular lobe without normalizing energy makes highlights look unnaturally bright and glowing",
+     "Dividing by a'^2 cancels out inverse-square distance attenuation so the highlight stays constant size",
+     "Raising the ratio to the second power converts perceptual roughness back into sRGB gamma space"
+    ],
+    "why": "A broader GGX lobe covers more solid angle. Scaling peak intensity by (a / a')^2 preserves total reflected energy as the highlight spreads across the surface."
+   }
+  ]
  },
  "light-units": {
-  "question": "An 800 lumen point light is 1 meter from a wall and faces it. About how many lux reach the wall?",
+  "question": "An 800-lumen point bulb hangs 1 meter directly in front of a perpendicular matte wall. Roughly how many lux reach the wall at the closest point?",
   "answers": [
-   "About 64 lux: 800 lm divided by 4 pi is 63.7 cd, and at 1 m the inverse-square law divides by 1",
-   "800 lux, because lumens and lux are the same unit at 1 meter",
-   "About 200 lux, because a point light sends light into only a quarter of the sphere"
+   "About 64 lux, after dividing 800 lumens by 4*pi steradians and by distance squared",
+   "About 800 lux, because lumens and lux are equal whenever distance is exactly 1 meter",
+   "About 200 lux, because an isotropic point bulb emits into one hemisphere of 4 steradians"
   ],
-  "why": "Luminous intensity in candela is lumens per steradian, so a point light gives lumens / 4 pi. Illuminance in lux is candela divided by the squared distance times the cosine of the angle to the surface normal."
+  "why": "An isotropic point light distributes lumens evenly across 4*pi steradians (~12.57), giving 800 / 4*pi = 63.7 candela. At 1 m head-on (cos = 1), illuminance is 63.7 / 1^2 = 63.7 lux.",
+  "practice": [
+   {
+    "question": "A player walks from a 100,000-lux noon courtyard into a 100-lux indoor hallway using physical light units and a fixed outdoor camera exposure (EV100 ~14.6). What happens to the indoor view?",
+    "answers": [
+     "The hallway looks nearly pitch black (~10 stops underexposed) until auto-exposure lowers EV100",
+     "The hallway renders at normal brightness because tone mapping stretches 100 lux to middle gray",
+     "The indoor lamps overflow 16-bit half-float buffers because 100 lux exceeds 65,504"
+    ],
+    "why": "100,000 lux vs 100 lux is a 1,000x ratio—about log2(1000) ≈ 10 EV stops. With real physical units, you need camera exposure or eye adaptation (and pre-exposure so 100,000 lux stays safely below float16's 65,504 max)."
+   }
+  ]
  },
  "skeletal-skinning": {
   "question": "Why does a vertex need the inverse bind matrix of each bone that influences it?",
@@ -2091,49 +2654,104 @@
   "why": "Subsurface scattering describes light that enters, spreads and leaves. A mirror-like highlight never enters, so it must stay sharp and be added back after the diffuse is blurred."
  },
  "triplanar-mapping": {
-  "question": "In triplanar mapping, why can't you use the tangent-space normal sampled through a projection directly as the world normal?",
+  "question": "In triplanar mapping, why can't you blend three tangent-space normal samples directly into a world-space normal?",
   "answers": [
-   "That normal's z axis points along the projection axis, not along the surface normal, so each sample must be rotated (swizzled) into world space and combined with the surface normal first",
-   "Normal maps only work on meshes that have UVs, so triplanar surfaces cannot use them at all",
-   "The three samples have different lengths, and the lighting only needs them to be normalized once"
+   "Each sample's Z axis points along its projection axis, so it must be swizzled and sign-flipped into world space first",
+   "Tangent-space normal maps require mesh UVs and cannot be sampled from world-space coordinates at all",
+   "Triplanar weights sum to more than 1.0, so adding three samples flips normals inside out"
   ],
-  "why": "A tangent-space normal says how to tilt away from the surface, with z meaning 'straight out of the surface'. In a projection that meaning is tied to the projection axis, so you must remap each sample into world space (and flip signs on back faces) before blending."
+  "why": "A tangent-space normal encodes tilt relative to a plane whose 'out' direction is Z. Each planar projection maps to a different world axis (and back faces flip sign), so you must swizzle/UDN-blend each projection into world space.",
+  "practice": [
+   {
+    "question": "Why should triplanar mapping be reserved for steep cliffs and UV-less voxels rather than enabled on every material in a scene?",
+    "answers": [
+     "Each projected map costs 3 texture fetches (9 for albedo, normal, and ORM), multiplying bandwidth cost",
+     "Triplanar shaders disable hardware mipmapping because world positions have no screen derivatives",
+     "Triplanar blending breaks deferred G-buffer packing by requiring extra world-space tangent targets"
+    ],
+    "why": "Sampling along X, Y, and Z triples texture fetches per surface channel. Reserve full triplanar for vertical stretches or optimize by skipping projections whose blend weight is zero."
+   }
+  ]
  },
  "height-blending": {
-  "question": "A painted weight of 0.5 puts half sand and half stone on every pixel and the border looks smeared. What does height-based blending change?",
+  "question": "A 0.5 splat weight puts half sand and half cobblestone on every pixel, making terrain transitions look smeared. How does height-based blending make sand settle naturally into cracks?",
   "answers": [
-   "It adds each layer's height to its weight and lets the higher layer win, so sand fills the cracks and the stone tops stay clean",
-   "It makes the painted weights sharper everywhere so the border becomes a hard line",
-   "It blurs both layers together so the seam disappears"
+   "It adds each layer's height to its painted weight so recessed cracks pick sand while raised stone tops stay clean",
+   "It quantizes splat weights to 0 or 1 per pixel so borders become a crisp binary seam everywhere",
+   "It blurs the splat map across neighboring vertices so transitions stretch smoothly over several meters"
   ],
-  "why": "The height map says which material sits higher at each pixel. Adding it to the painted weight keeps the painted placement but lets the shape of the stones decide the exact border."
+  "why": "Combining painted splat weight with each material's height map (using a narrow blend contrast) preserves artist placement while letting micro-elevation decide which material wins at each texel.",
+  "practice": [
+   {
+    "question": "In a height-blended terrain shader, reducing the height contrast parameter from 0.2 toward 0.001 makes the transition look better up close—what visual artifact appears at distance?",
+    "answers": [
+     "Hard binary transitions alias and shimmer because mipmapped height averages still switch abruptly",
+     "The two layers blend 50/50 uniformly across the entire terrain regardless of painted weights",
+     "Lower contrast doubles texture fetches by forcing all four splat layers to sample twice"
+    ],
+    "why": "Too small a blend window turns height blending into a hard step function that aliases across pixels. Keep a modest blend margin (or widen slightly with distance) for crisp yet stable borders."
+   }
+  ]
  },
  "anti-tiling": {
-  "question": "Why does a plain cross-fade between two randomly offset copies of a gravel texture look washed out at the tile borders?",
+  "question": "Why does a plain linear cross-fade between two randomly offset copies of a gravel texture look washed out and flat along tile borders?",
   "answers": [
-   "Averaging two unrelated samples shrinks the contrast of the texture, so the borders look grayer than the tile centers",
-   "The GPU always switches to a lower mip level at the border",
-   "Random offsets read outside the texture and return black"
+   "Averaging two uncorrelated samples shrinks contrast and variance, pulling borders toward flat gray",
+   "Random UV offsets force the GPU to drop two mip levels along every border pixel",
+   "Cross-fading shifts UV derivatives to zero so anisotropic filtering shuts off at seams"
   ],
-  "why": "Mixing two independent samples pulls values toward the mean and lowers the variance. Heitz and Neyret's histogram-preserving blend, and Mikkelsen's variance-preserving weights, restore that contrast."
+  "why": "Mixing two independent random textures halves variance at 50/50 weights, visibly dulling contrast. Variance-preserving weights or histogram-preserving blends keep detail crisp across transitions.",
+  "practice": [
+   {
+    "question": "You add procedural UV jitter inside sampleNoTile(tex, uv) using floor(uv), and ugly 1-pixel shimmering seams appear along every tile boundary. Why?",
+    "answers": [
+     "Discontinuous UV jumps make hardware ddx/ddy derivatives huge, picking the coarsest 1x1 mip at seams",
+     "Flooring UVs introduces floating-point NaNs whenever coordinates cross integer boundaries",
+     "Texture repeat wrapping stops working once an offset is added to fractional UVs"
+    ],
+    "why": "GPUs choose mip levels from 2x2 quad UV derivatives. A sudden UV jump across a tile border tricks the GPU into selecting a tiny mip; pass continuous ddx(uv)/ddy(uv) via tex2Dgrad / textureGrad."
+   }
+  ]
  },
  "decals": {
-  "question": "A deferred box decal sits on a wall next to a floor. How does the shader decide which pixels get the decal?",
+  "question": "A deferred box decal sits on a wall next to a floor. How does the shader determine which pixels receive the decal?",
   "answers": [
-   "It reads the depth buffer to rebuild each pixel's world position, moves it into the box's local space and discards pixels outside the box",
-   "It tests every triangle of the scene against the box on the CPU and builds a new mesh",
-   "It paints the decal on every pixel the box covers on screen and uses the alpha to hide the rest"
+   "It reconstructs world position from depth, transforms it into box space, and discards pixels outside [-0.5, 0.5]",
+   "It clips every nearby scene triangle against the decal box on the CPU to build a custom mesh",
+   "It renders the decal across the entire screen bounding box and masks edges with vertex alpha"
   ],
-  "why": "The box only says which screen pixels to consider. The depth buffer says where each pixel really is, so the shader can tell whether it is inside the box and compute the decal texture coordinates from that position."
+  "why": "The decal box only bounds screen coverage. Reconstructing world position from the depth buffer and transforming by world-to-decal matrix gives exact local coordinates and UVs without touching scene geometry.",
+  "practice": [
+   {
+    "question": "A bullet-hole box decal placed near a doorway corner smears into long ugly streaks along the perpendicular wall face inside the box. What shader check prevents stretching?",
+    "answers": [
+     "Compare G-buffer surface normal against the decal projection axis and discard or fade grazing angles",
+     "Shrink the box's projection depth to 1 mm so it can never intersect neighboring walls",
+     "Disable mipmaps on the decal texture so stretched UVs still sample sharp texels"
+    ],
+    "why": "Box projection projects straight along one local axis, so faces nearly parallel to that axis smear texels sideways. Checking dot(surfaceNormal, decalForward) cleanly clips perpendicular surfaces."
+   }
+  ]
  },
  "weathering-masks": {
-  "question": "Why does a wet concrete wall look darker, but a polished metal plate does not?",
+  "question": "Why does rain darken a porous concrete wall noticeably while leaving a polished metal plate nearly the same albedo?",
   "answers": [
-   "Water soaks into the rough porous surface and light scatters inside and gets absorbed; smooth or metallic surfaces only get a thin glossy water layer on top",
-   "The water on the metal reflects more light away from the camera so it looks dark",
-   "Metals have a higher albedo, which cancels the darkening from water"
+   "Water fills rough pores so light bounces internally and gets absorbed, whereas metal only gets a thin glossy film",
+   "Wet metal reflects extra diffuse light back to the camera, canceling out the water's darkening effect",
+   "Porous concrete raises roughness when wet while polished metal drops roughness to zero"
   ],
-  "why": "The darkening comes from subsurface scattering inside porous, rough materials. Lagarde's wet model scales the darkening with porosity and skips metals, so only the roughness drops and the highlight sharpens on them."
+  "why": "Darkening comes from internal scattering inside wet porous dielectrics (total internal reflection traps more light). Metals have no diffuse subsurface scattering, so wetness mainly lowers roughness and sharpens specular.",
+  "practice": [
+   {
+    "question": "Your procedural snow shader uses dot(worldNormal, up) > 0.7 to place snow on rooftops, yet snow also paints across the floors inside covered rooms and caves. What mask is missing?",
+    "answers": [
+     "A sky-visibility or top-down shadow/height mask to block snow where overhead geometry shields the surface",
+     "A higher normal threshold like 0.95 so flat interior floors are excluded automatically",
+     "A curvature mask so snow accumulates only on sharp convex roof ridges"
+    ],
+    "why": "World-up normals alone cannot distinguish an outdoor rooftop from an indoor floor. Combining the slope test with sky visibility (top-down depth map or baked sky AO) keeps snow outdoors."
+   }
+  ]
  },
  "volumetric-clouds": {
   "question": "Horizon Zero Dawn's cloud march cost about 20 ms. How did Guerrilla get it to about 2 ms?",
@@ -2217,12 +2835,23 @@
   "why": "The parameter t is not distance. Equal steps in t cover short distances where control points are close and long ones where they are far apart. Measuring the curve's length and inverting it gives equal steps in distance."
  },
  "multithreading": {
-  "question": "Each agent steers from its neighbors. Which layout keeps the answer independent of the order in which jobs finish?",
+  "question": "Each boid agent steers based on its neighbors' positions. Which parallel job layout guarantees results stay deterministic and independent of which worker thread finishes first?",
   "answers": [
-   "Read one frozen snapshot, write separate output ranges and swap after the group finishes",
-   "Let each job move its agents in place as soon as it starts",
-   "Swap the shared buffers as soon as the first range finishes"
+   "Read from one frozen current-tick buffer, write to disjoint ranges in a next-tick buffer, and swap after the barrier",
+   "Update each agent's position in place with a per-agent mutex lock so no two threads write simultaneously",
+   "Swap the double buffers as soon as the first worker thread finishes its slice so later workers see fresh positions"
   ],
-  "why": "Every job sees the same tick and each result has one writer. Swapping early lets some agents read a mixture of two ticks."
+  "why": "In-place writes let fast workers mutate positions that slower workers are still reading, making outcomes race-dependent. Double-buffering with read-only input and disjoint output slices is race-free and deterministic.",
+  "practice": [
+   {
+    "question": "You parallelize a 200-entity movement loop by spawning 200 separate 1-microsecond jobs across 8 worker threads, and it runs slower than the single-threaded loop. Why?",
+    "answers": [
+     "Job scheduling, synchronization wakeups, and cache-line false sharing outweigh 1 microsecond of actual math",
+     "Modern CPUs cannot execute floating-point SIMD instructions on background worker threads",
+     "Splitting 200 items across 8 threads leaves 4 threads permanently deadlocked waiting for a mutex"
+    ],
+    "why": "Parallel dispatch has fixed per-job overhead (often several microseconds) plus cache ping-pong when adjacent outputs share 64-byte cache lines. Batch items into coarse chunks (e.g., 64+ items per job) and profile against the single-threaded baseline."
+   }
+  ]
  }
 }

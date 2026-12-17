@@ -255,12 +255,17 @@
 
   // ---------- Shadow maps (three.js) ----------
   define('shadow-maps', {
-    h: 340,
-    hint: 'A real shadow map. The top lane uses no bias. The numbers are measured on the rendered pixels: acne is dark speckle on ground that should be lit, the gap is the lit strip between the crate’s foot and its shadow.',
+    h: 360,
+    fidelity: 'live-gpu',
+    modelNote: 'Both lanes render a live WebGL directional shadow map (real Basic/PCF filtering, depth and normal-offset bias, and light-space texel snapping) with pixel readback for acne and gap; the optional cascade-splits overlay illustrates how CSM ranges partition the frustum.',
+    hint: 'A real WebGL shadow map. Top has zero bias (shadow acne). Bottom applies your depth bias, normal-offset (slope-aware) bias, PCF filter, and texel snapping. Try zero bias for acne, high bias for peter-panning, and toggle texel snapping with the texel grid on.',
     params: [
       { k: 'size', label: 'Shadow map size', type: 'select', options: ['256', '512', '1024', '2048'], v: '512' },
-      { k: 'bias', label: 'Depth bias', min: 0, max: 0.02, step: 0.0005, v: 0.002 },
-      { k: 'nbias', label: 'Normal offset', min: 0, max: 0.3, step: 0.01, v: 0.03 },
+      { k: 'bias', label: 'Depth bias', min: 0, max: 0.02, step: 0.0005, v: 0.0015 },
+      { k: 'nbias', label: 'Normal-offset bias', min: 0, max: 0.3, step: 0.01, v: 0.04 },
+      { k: 'pcf', label: 'PCF filter', type: 'bool', v: true },
+      { k: 'snap', label: 'Texel snapping', type: 'bool', v: true },
+      { k: 'overlay', label: 'Overlay', type: 'select', options: ['texel grid', 'cascade splits', 'off'], v: 'texel grid' },
       { k: 'elev', label: 'Light elevation', min: 8, max: 70, step: 1, v: 24, unit: '°' },
     ],
     init: () => ({ t: 0, m: [null, null], next: 0 }),
@@ -308,10 +313,11 @@
       sc.bottom = -6;
       sc.near = 0.5;
       sc.far = 40;
+      sc.updateProjectionMatrix();
       const cam = new T.PerspectiveCamera(32, 3.7, 0.1, 100);
       cam.position.set(0.5, 3.2, 8.5);
       cam.lookAt(-0.4, 0.4, 0);
-      return (this._g = { s, L, cam });
+      return (this._g = { s, L, cam, pcf: null, v0: new T.Vector3(), v1: new T.Vector3(), v2: new T.Vector3(), v3: new T.Vector3() });
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
@@ -320,13 +326,40 @@
         r = GL.get('shadow');
       if (r) {
         r.shadowMap.enabled = true;
-        r.shadowMap.type = T.PCFShadowMap;
+        if (g.pcf !== P.pcf) {
+          r.shadowMap.type = P.pcf ? T.PCFSoftShadowMap : T.BasicShadowMap;
+          g.pcf = P.pcf;
+          g.s.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
+          if (g.L.shadow.map) { g.L.shadow.map.dispose(); g.L.shadow.map = null; }
+        }
       }
       const el = (P.elev * Math.PI) / 180,
-        az = 0.9 + Math.sin(S.t * 0.25) * 0.25,
-        size = +P.size;
-      g.L.position.set(-Math.cos(el) * Math.sin(az) * 15, Math.sin(el) * 15, -Math.cos(el) * Math.cos(az) * 15 + 0.001);
-      g.L.target.position.set(0, 0, 0);
+        az = 0.88,
+        size = +P.size,
+        texel = 12 / size,
+        pan = Math.sin(S.t * 0.55) * 0.72;
+      g.cam.position.set(0.5 + pan * 0.45, 3.2, 8.5);
+      g.cam.lookAt(-0.4 + pan * 0.45, 0.4, 0);
+      g.cam.updateMatrixWorld();
+
+      // Light-space basis for texel snapping of the ortho frustum center
+      const ldir = g.v0.set(-Math.cos(el) * Math.sin(az), Math.sin(el), -Math.cos(el) * Math.cos(az)).normalize();
+      const right = g.v1.set(0, 1, 0).cross(ldir).normalize();
+      const up = g.v2.copy(ldir).cross(right).normalize();
+      const placeLight = (snapped) => {
+        const tgt = g.v3.set(pan, 0, 0);
+        if (snapped) {
+          const tx = tgt.dot(right), ty = tgt.dot(up);
+          const sx = Math.round(tx / texel) * texel, sy = Math.round(ty / texel) * texel;
+          tgt.addScaledVector(right, sx - tx).addScaledVector(up, sy - ty);
+        }
+        g.L.target.position.copy(tgt);
+        g.L.position.copy(tgt).addScaledVector(ldir, 15);
+        g.L.updateMatrixWorld();
+        g.L.target.updateMatrixWorld();
+        g.L.shadow.camera.updateMatrixWorld();
+      };
+
       if (g.L.shadow.mapSize.x !== size) {
         g.L.shadow.mapSize.set(size, size);
         if (g.L.shadow.map) {
@@ -337,34 +370,89 @@
       const key = JSON.stringify(P);
       const measure = S.t >= S.next || S.key !== key;
       if (measure) {
-        S.next = S.t + 0.4;
+        S.next = S.t + 0.35;
         S.key = key;
       }
-      const texel = 12 / size,
-        fmt = (m) => (m ? `${m.acne}% stripes, ${m.gap} px gap` : 'measuring…'),
-        m = S.m;
+      const classify = (m) => {
+        if (!m) return { text: 'measuring…', good: false };
+        const state = m.acne > 2 ? 'acne' : m.gap > 4 ? 'peter-panning' : 'clean';
+        return { text: `${state} · ${m.acne}% acne, ${m.gap} px gap`, good: m.acne <= 2 && m.gap <= 4 };
+      };
+      const m = S.m;
       const lanes = [
         {
-          label: 'no correction',
+          label: `no bias · ${size}² (${(texel * 100).toFixed(1)} cm/tx)`,
           good: false,
-          caption: 'the shadow picture is too coarse, so the floor draws stripes of shadow on itself',
+          caption: 'zero bias causes self-shadowing stripes (acne) on the lit floor; unsnapped frustum texels slide as the camera pans',
         },
         {
-          label: 'shadow pushed back a little',
+          label: `biased · ${P.pcf ? 'PCF' : '1-tap Basic'}${P.snap ? ' · texel-snapped' : ' · unsnapped'}`,
           good: true,
-          caption: 'too little leaves stripes, too much separates the shadow from the crate',
+          caption: 'depth + normal-offset bias clears acne without detaching the crate’s shadow; texel snapping locks the light grid to the world',
         },
       ];
       U.lanes(ctx, H, lanes, (ctx, w, h, i) => {
         const report = () => {
-          lanes[i].verdict = fmt(m[i]);
-          lanes[i].verdictGood = !!m[i] && m[i].acne <= 1.5 && m[i].gap <= 3;
+          const r0 = classify(m[i]);
+          lanes[i].verdict = r0.text;
+          lanes[i].verdictGood = r0.good;
         };
         report();
+        placeLight(i ? P.snap : false);
         g.L.shadow.bias = i ? -P.bias : 0;
         g.L.shadow.normalBias = i ? P.nbias : 0;
         g.L.shadow.needsUpdate = true;
         const res = GL.renderVia(ctx, g.s, g.cam, 0, 0, w, h, { kind: 'shadow', key: 'shadow-shadow' });
+
+        // Optional overlays drawn in screen space on the ground plane
+        if (i && P.overlay === 'texel grid') {
+          const stride = size <= 256 ? 4 : size <= 512 ? 4 : size <= 1024 ? 6 : 8;
+          const step = texel * stride;
+          const tgt = g.L.target.position;
+          const hitFloor = (lx, ly) => {
+            const ox = tgt.x + right.x * lx + up.x * ly, oy = tgt.y + right.y * lx + up.y * ly, oz = tgt.z + right.z * lx + up.z * ly;
+            if (Math.abs(ldir.y) < 1e-4) return null;
+            const k = -oy / ldir.y;
+            return GL.toScreen([ox + ldir.x * k, 0.01, oz + ldir.z * k], g.cam, 0, 0, w, h);
+          };
+          ctx.save();
+          ctx.strokeStyle = P.snap ? C.good + '55' : C.accent + '66';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const half = 3.2;
+          const n = Math.floor(half / step);
+          for (let a = -n; a <= n; a++) {
+            const p0 = hitFloor(a * step, -half), p1 = hitFloor(a * step, half);
+            if (p0 && p1) { ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); }
+            const q0 = hitFloor(-half, a * step), q1 = hitFloor(half, a * step);
+            if (q0 && q1) { ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); }
+          }
+          ctx.stroke();
+          ctx.restore();
+          U.tag(ctx, w - 10, h - 20, `${stride}-texel grid (${(step * 100).toFixed(0)} cm) · ${P.snap ? 'world-locked' : 'crawling'}`, P.snap ? C.good : C.accent, 'right');
+        } else if (i && P.overlay === 'cascade splits') {
+          // Illustrate 3 CSM depth split bands along world Z on the ground plane
+          const bands = [
+            { z0: 3.4, z1: 0.6, col: C.good, label: `C0 near · ${(texel * 50).toFixed(1)} cm/tx` },
+            { z0: 0.6, z1: -2.2, col: C.info, label: `C1 mid · ${(texel * 100).toFixed(1)} cm/tx` },
+            { z0: -2.2, z1: -5.5, col: C.violet, label: `C2 far · ${(texel * 200).toFixed(1)} cm/tx` },
+          ];
+          ctx.save();
+          for (const b of bands) {
+            const pts = [[-8, 0.01, b.z0], [8, 0.01, b.z0], [8, 0.01, b.z1], [-8, 0.01, b.z1]].map((p) => GL.toScreen(p, g.cam, 0, 0, w, h));
+            if (pts.every(Boolean)) {
+              ctx.fillStyle = b.col + '26';
+              ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((p) => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = b.col + 'cc'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+              ctx.beginPath(); ctx.moveTo(pts[3][0], pts[3][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke();
+              ctx.setLineDash([]);
+              const mid = GL.toScreen([4.2 + pan * 0.4, 0.02, (b.z0 + b.z1) / 2], g.cam, 0, 0, w, h);
+              if (mid) U.tag(ctx, U.clamp(mid[0], 90, w - 90), U.clamp(mid[1], 44, h - 22), b.label, b.col);
+            }
+          }
+          ctx.restore();
+        }
+
         if (!res || !measure) return;
         const { r: rr, rt, pw, ph } = res,
           buf = GL.read(rr, rt, pw, ph),
@@ -383,7 +471,6 @@
           n = 0,
           ref = 0;
         const pts = [];
-        // a lit patch at front-left: in view, never in a cast shadow, never hidden behind an object
         for (let wx = -5.4; wx <= -3.8; wx += 0.1)
           for (let wz = 1.4; wz <= 3.4; wz += 0.1) {
             const p = GL.toScreen([wx, 0, wz], g.cam, 0, 0, w, h);

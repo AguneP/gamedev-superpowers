@@ -5,7 +5,9 @@
 
   // ---------- Flow and difficulty ----------
   define('flow-and-difficulty', {
-    h: 400, hint: 'Two minutes of play, ten times faster. The white line is the skill of the player and the colored area is the challenge.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Models player skill growth as an exponential learning curve against linear and sawtooth/DDA challenge ramps rather than measuring real players.',
+    hint: 'Two minutes of play, ten times faster. The white line is the skill of the player and the colored area is the challenge.',
     params: [{ k: 'learn', label: 'Player learns', min: 15, max: 90, step: 5, v: 40, unit: ' s to plateau' }, { k: 'ramp', label: 'Top: ramp steepness', min: 0.5, max: 2, step: 0.1, v: 1 },
       { k: 'dda', label: 'Bottom: checkpoint DDA', type: 'bool', v: true }, { k: 'adj', label: 'DDA max change', min: 5, max: 40, step: 5, v: 15, unit: ' %' }],
     init: () => ({ t: 0, k: 0, pts: [], knob: 1 }),
@@ -42,7 +44,9 @@
 
   // ---------- Reward schedules ----------
   define('reward-schedules', {
-    h: 400, hint: '1,000 simulated players want the same rare prize. The bars count how many tries each one needed. The line is where many players give up.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Runs 1,000 Monte Carlo trials of fixed-rate drops versus linear pity escalation against a synthetic quit threshold to illustrate tail-risk distributions.',
+    hint: '1,000 simulated players want the same rare prize. The bars count how many tries each one needed. The line is where many players give up.',
     params: [{ k: 'p', label: 'Drop chance', min: 1, max: 20, step: 1, v: 5, unit: ' %' }, { k: 'start', label: 'Pity starts after', min: 5, max: 60, step: 5, v: 15, unit: ' tries' },
       { k: 'step', label: 'Pity: chance added per try', min: 1, max: 10, step: 1, v: 3, unit: ' %' }, { k: 'quit', label: 'Players quit after', min: 20, max: 120, step: 10, v: 50, unit: ' dry tries' }],
     init: () => ({ t: 0, n: 0, A: [], B: [] }),
@@ -90,7 +94,9 @@
 
   // ---------- Telegraphing ----------
   define('telegraphing', {
-    h: 400, hint: 'The brute attacks again and again. Make the wind-up shorter and see when nobody can react in time.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Models player dodge rates by comparing wind-up duration against a Gaussian human reaction-time distribution plus visual-cue notice delay.',
+    hint: 'The brute attacks again and again. Make the wind-up shorter and see when nobody can react in time.',
     params: [{ k: 'tell', label: 'Bottom: tell length', min: 150, max: 900, step: 50, v: 550, unit: ' ms' }, { k: 'flash', label: 'Bottom: color flash + sound', type: 'bool', v: true },
       { k: 'rt', label: 'Player reaction time', min: 180, max: 450, step: 10, v: 250, unit: ' ms' }],
     init: () => ({ t: 0, n: 0, att: [null, null], log: [[], []] }),
@@ -148,7 +154,9 @@
 
   // ---------- Fitts's law ----------
   define('fitts-law', {
-    h: 400, hint: 'A simulated hand moves from the center to each button. The time follows Fitts’s law: far and small targets are slower, and a miss costs a correction.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Simulates cursor travel and overshoot using the Fitts’s law index-of-difficulty formula rather than recording your own pointer movements.',
+    hint: 'A simulated hand moves from the center to each button. The time follows Fitts’s law: far and small targets are slower, and a miss costs a correction.',
     params: [{ k: 'w', label: 'Top: button size', min: 10, max: 60, step: 2, v: 16, unit: ' px' }, { k: 'd', label: 'Top: distance', min: 80, max: 280, step: 10, v: 250, unit: ' px' },
       { k: 'assist', label: 'Bottom: target magnetism', type: 'bool', v: true }],
     init: () => ({ t: 0, k: 0, mv: [null, null], log: [[], []] }),
@@ -206,7 +214,9 @@
 
   // ---------- Hick's law and choice ----------
   define('hicks-law-choice', {
-    h: 400, hint: 'A simulated player looks for one item. The time follows the Hick–Hyman law: more options, and rarer ones, take longer.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Estimates menu selection time from the Hick–Hyman logarithmic choice formula and Zipf-skewed item frequencies rather than testing real players.',
+    hint: 'A simulated player looks for one item. The time follows the Hick–Hyman law: more options, and rarer ones, take longer.',
     params: [{ k: 'n', label: 'Items', min: 4, max: 40, step: 2, v: 24 }, { k: 'skew', label: 'How often players want the top items', min: 0, max: 2, step: 0.1, v: 1.1 }, { k: 'chunk', label: 'Bottom: group size', min: 3, max: 8, step: 1, v: 4 }],
     init: () => ({ t: 0, k: 0, pick: [null, null], log: [[], []] }),
     probs(P) { const w = Array.from({ length: P.n }, (_, k) => 1 / (k + 1) ** P.skew), s = w.reduce((a, b) => a + b, 0); return w.map((x) => x / s); },
@@ -260,7 +270,9 @@
 
   // ---------- Teaching through level design ----------
   define('teaching-through-level-design', {
-    h: 400, hint: 'A simple model of memory. Every practice makes the skill fade more slowly, and practice after a pause helps more. The test comes five levels later.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Plots an exponential forgetting-curve model comparing massed upfront tutorials against spaced practice across levels.',
+    hint: 'A simple model of memory. Every practice makes the skill fade more slowly, and practice after a pause helps more. The test comes five levels later.',
     params: [{ k: 'tut', label: 'Top: tutorial reps (all at once)', min: 2, max: 12, step: 1, v: 6 }, { k: 'gap', label: 'Bottom: gap between uses', min: 20, max: 120, step: 10, v: 60, unit: ' s' }, { k: 'test', label: 'Test after', min: 150, max: 600, step: 30, v: 330, unit: ' s' }],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t = (S.t + dt * 40) % 700; },
@@ -302,7 +314,9 @@
 
   // ---------- Risk and reward ----------
   define('risk-reward', {
-    h: 400, hint: 'A simulated player picks a path again and again. Losing hurts about twice as much as winning feels good.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Simulates player path choices using a prospect-theory loss-aversion utility curve (λ) and a logistic choice rule rather than live player telemetry.',
+    hint: 'A simulated player picks a path again and again. Losing hurts about twice as much as winning feels good.',
     params: [{ k: 'lambda', label: 'Loss aversion λ', min: 1, max: 3, step: 0.25, v: 2.25 }, { k: 'mult', label: 'Bottom: risky payoff vs safe', min: 1, max: 3, step: 0.1, v: 1.8, unit: '×' }, { k: 'bank', label: 'Bottom: bank progress (can only lose the last part)', type: 'bool', v: true }],
     init: () => ({ t: 0, k: 0, run: [null, null], log: [[], []] }),
     setup(i, P) { return i ? { mult: P.mult, loss: P.bank ? 10 : 30 } : { mult: 1.1, loss: 30 }; },
@@ -350,7 +364,9 @@
 
   // ---------- Feedback latency ----------
   define('feedback-latency', {
-    h: 400, hint: 'The button is pressed once a second. Each box is one frame. After about 100 ms, people stop feeling that their press caused the result.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Calculates input-to-photon delay from frame rate, pipeline stages, and simulated RTT against the ~100 ms immediacy threshold rather than measuring your display hardware.',
+    hint: 'The button is pressed once a second. Each box is one frame. After about 100 ms, people stop feeling that their press caused the result.',
     params: [{ k: 'hz', label: 'Frame rate', type: 'select', options: ['30', '60', '120'], v: '60' }, { k: 'stages', label: 'Top: pipeline frames', min: 2, max: 8, step: 1, v: 4 },
       { k: 'server', label: 'Top: waits for server confirm', type: 'bool', v: true }, { k: 'rtt', label: 'Round trip', min: 30, max: 250, step: 10, v: 100, unit: ' ms' }],
     init: () => ({ t: 0 }),

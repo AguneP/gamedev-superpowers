@@ -20,7 +20,9 @@
   // ---------- Profiling and instrumentation ----------
   const SYS = [['AI', C.violet, 3.2], ['Physics', C.blue, 2.4], ['Animation', C.teal, 2.8], ['UI', C.pink, 0.9], ['Spawning', C.yellow, 0.6]];
   define('profiling-instrumentation', {
-    h: 400, hint: 'The same game measured twice. Every few seconds one frame is slow. An editor build and vsync both hide the real numbers, so try them too.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Synthesizes per-system frame times, vsync quantization, and editor overhead to show why instrumented zones beat a single tick timer; it does not profile your browser or hardware.',
+    hint: 'The same game measured twice. Every few seconds one frame is slow. An editor build and vsync both hide the real numbers, so try them too.',
     params: [{ k: 'build', label: 'Build', type: 'select', options: ['packaged (development)', 'editor (PIE)'], v: 'packaged (development)' }, { k: 'vsync', label: 'Vsync on during capture', type: 'bool', v: false },
       { k: 'spike', label: 'AI repath spike', min: 0, max: 20, step: 1, v: 9, unit: ' ms' }],
     init: () => ({ t: 0, acc: 0, f: [], last: null, k: 0 }),
@@ -67,7 +69,9 @@
   // ---------- Shader compilation hitches ----------
   const EVENTS = [[2.6, 'explosion', C.accent], [5.0, 'new biome', C.teal], [7.2, 'boss laser', C.bad], [9.4, 'rain VFX', C.blue], [11.2, 'muzzle flash', C.yellow]];
   define('shader-compilation-hitches', {
-    h: 420, hint: 'Both rows play the same 12 seconds. The graph shows how long each frame takes.',
+    h: 420, fidelity: 'model',
+    modelNote: 'Models on-demand pipeline compile stalls against loading-screen prewarming with synthetic frame-time spikes; no real GPU shaders are compiled.',
+    hint: 'Both rows play the same 12 seconds. The graph shows how long each frame takes.',
     params: [{ k: 'cost', label: 'Compile cost per new state', min: 20, max: 400, step: 20, v: 160, unit: ' ms' }, { k: 'n', label: 'New states per moment', min: 1, max: 6, step: 1, v: 2 },
       { k: 'miss', label: 'Bottom: states missing from cache', min: 0, max: 50, step: 10, v: 0, unit: ' %' }],
     init: () => ({ t: -2.4, f: [[], []], ev: [[], []], st: [0, 0], freeze: [0, 0], fx: [[], []] }),
@@ -140,7 +144,9 @@
 
   // ---------- Async asset loading ----------
   define('async-asset-loading', {
-    h: 400, hint: 'The player walks to a door, and behind it is a 300 MB arena. The only difference is when the loading starts.',
+    h: 400, fidelity: 'model',
+    modelNote: 'Models blocking versus prefetched streaming from a chosen storage bandwidth and arena size; no files are read from your drive.',
+    hint: 'The player walks to a door, and behind it is a 300 MB arena. The only difference is when the loading starts.',
     params: [{ k: 'mb', label: 'Arena size', min: 50, max: 800, step: 50, v: 300, unit: ' MB' }, { k: 'disk', label: 'Storage speed', type: 'select', options: ['HDD 100 MB/s', 'SATA SSD 500 MB/s', 'NVMe 3000 MB/s'], v: 'SATA SSD 500 MB/s' },
       { k: 'ahead', label: 'Bottom: request ahead', min: 0, max: 400, step: 20, v: 260, unit: ' px' }],
     init: () => ({ t: 0, L: [{ x: 40, state: 'idle', p: 0, stall: 0, f: [] }, { x: 40, state: 'idle', p: 0, stall: 0, f: [] }] }),
@@ -191,7 +197,9 @@
 
   // ---------- Garbage collection hitches ----------
   define('garbage-collection-hitches', {
-    h: 420, hint: 'The blocks are memory filling up with leftovers. When it is full, the game stops to clean.',
+    h: 420, fidelity: 'model',
+    modelNote: 'Models heap fill, stop-the-world pauses, and incremental collection using synthetic frame times rather than measuring browser or engine GC pauses.',
+    hint: 'The blocks are memory filling up with leftovers. When it is full, the game stops to clean.',
     params: [{ k: 'kb', label: 'Top: garbage per frame', min: 5, max: 200, step: 5, v: 60, unit: ' KB' }, { k: 'heap', label: 'Heap headroom', min: 16, max: 256, step: 16, v: 64, unit: ' MB' },
       { k: 'inc', label: 'Bottom: incremental GC', type: 'bool', v: true }, { k: 'left', label: 'Bottom: garbage left per frame', min: 0, max: 40, step: 2, v: 2, unit: ' KB' }],
     init: () => ({ t: 0, L: [{ used: 8, f: [], h: [], gcs: 0, pause: 0, x: 0 }, { used: 8, f: [], h: [], gcs: 0, pause: 0, x: 0 }], acc: 0 }),
@@ -246,7 +254,9 @@
   // ---------- Ability systems ----------
   const ABS = [['Fireball', 20, 4, C.accent], ['Dash', 10, 2, C.info], ['Heal', 30, 8, C.good]];
   define('gameplay-ability-system', {
-    h: 420, hint: 'A player presses every button while the brute stuns them now and then. A red robot used something it should not.',
+    h: 420, fidelity: 'model',
+    modelNote: 'Compares ad-hoc per-ability checks against a centralized state-and-cooldown gate on simulated button mashes to illustrate rule-drift bugs.',
+    hint: 'A player presses every button while the brute stuns them now and then. A red robot used something it should not.',
     params: [{ k: 'mash', label: 'Button presses per second', min: 1, max: 12, step: 1, v: 6 }, { k: 'stun', label: 'Stun / silence frequency', min: 0, max: 1, step: 0.1, v: 0.5 }],
     init: () => ({ t: 0, acc: 0, k: 0, L: [0, 1].map(() => ({ mana: 100, cd: [0, 0, 0], log: [], bad: [] })), stun: 0, sil: 0 }),
     update(S, dt, P) {
@@ -295,7 +305,8 @@
   // ---------- Save games ----------
   const CRASHES = { 'During write': 2.1, 'Before replacement': 3.7, 'After commit': 4.5, 'No crash': Infinity };
   define('save-games', {
-    h: 400, duration: 7,
+    h: 400, duration: 7, fidelity: 'model',
+    modelNote: 'A deterministic timeline model of in-place overwrites versus temp-file atomic replacement and schema migration; it performs no real disk I/O.',
     hint: 'Choose when power fails. Scrub to reload and compare the last readable checkpoint. The model assumes an atomic replacement on one filesystem and a durable commit.',
     params: [
       { k: 'failure', label: 'Crash point', type: 'select', options: Object.keys(CRASHES), v: 'During write' },

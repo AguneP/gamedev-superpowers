@@ -241,23 +241,204 @@
     visit(GRID.cellOf(cam.x, cam.y), -FOV / 2, FOV / 2, 0, new Set([GRID.cellOf(cam.x, cam.y)])); return out;
   }
   define('portal-rendering', {
-    h: 440, hint: 'One door opens and shuts. The list in the first row was made with the door open, so it never notices. The second row looks through each doorway every frame.',
-    params: [{ k: 'door', label: 'Door cycle', type: 'select', options: ['opens and closes', 'always open', 'always closed'], v: 'opens and closes' }],
-    init: () => { const n = GX * GY, pvs = Array.from({ length: n }, (_, c) => new Set([c])), pts = (c) => { const o = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) o.push([(c % GX) * CS + 3 + ((a + 0.5) / 4) * (CS - 6), ((c / GX) | 0) * CS + 3 + ((b + 0.5) / 4) * (CS - 6)]); return o; }, P2 = Array.from({ length: n }, (_, c) => pts(c));
+    h: 440,
+    fidelity: 'live-sim',
+    modelNote: 'Live 2D cell-and-portal frustum narrowing through open doorways paired with a live 2D projection and oblique near-plane clip test at a destination portal.',
+    tip: 'Drag camera to move, drag map to aim, or drag bottom to tilt portal angle',
+    hint: 'Top: drag the camera or aim anywhere on the map (or enable Auto-walk). Doorways narrow the view frustum every frame, skipping rooms behind shut doors. Bottom: a virtual camera behind a destination portal must tilt its near clip plane onto the portal plane—turn off Oblique clip to watch geometry behind the portal leak into the view.',
+    params: [
+      { k: 'walk', label: 'Auto-walk camera', type: 'bool', v: true },
+      { k: 'oblique', label: 'Oblique near-plane clip', type: 'bool', v: true },
+      { k: 'door', label: 'Door cycle', type: 'select', options: ['opens and closes', 'always open', 'always closed'], v: 'opens and closes' },
+    ],
+    init: () => {
+      const n = GX * GY, pvs = Array.from({ length: n }, (_, c) => new Set([c])), pts = (c) => { const o = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) o.push([(c % GX) * CS + 3 + ((a + 0.5) / 4) * (CS - 6), ((c / GX) | 0) * CS + 3 + ((b + 0.5) / 4) * (CS - 6)]); return o; }, P2 = Array.from({ length: n }, (_, c) => pts(c));
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { let ok = false; for (const p of P2[i]) { for (const q of P2[j]) if (clearRay(p, q)) { ok = true; break; } if (ok) break; } if (ok) { pvs[i].add(j); pvs[j].add(i); } }
-      return { t: 30, pvs }; },
-    update(S, dt) { S.t += dt; },
+      return { t: 30, doorT: 30, pvs, cam: gridCam(30), drag: null, portalYaw: 0.42 };
+    },
+    update(S, dt, P, I) {
+      S.doorT += dt;
+      const m = I?.mouse;
+      if (m) {
+        if (m.clicked) {
+          if (m.y < 220) {
+            const mx = U.clamp(m.x, 8, GX * CS - 8), my = U.clamp(m.y - 28, 8, GY * CS - 8);
+            if (Math.hypot(mx - S.cam.x, my - S.cam.y) < 28) S.drag = 'move';
+            else { S.drag = 'aim'; S.cam = { ...S.cam, ang: Math.atan2(my - S.cam.y, mx - S.cam.x) }; }
+          } else {
+            S.drag = 'portal';
+          }
+        }
+        if (m.down && S.drag) {
+          if (S.drag === 'move') {
+            S.cam = { ...S.cam, x: U.clamp(m.x, 8, GX * CS - 8), y: U.clamp(m.y - 28, 8, GY * CS - 8) };
+          } else if (S.drag === 'aim') {
+            const mx = U.clamp(m.x, 8, GX * CS - 8), my = U.clamp(m.y - 28, 8, GY * CS - 8);
+            S.cam = { ...S.cam, ang: Math.atan2(my - S.cam.y, mx - S.cam.x) };
+          } else if (S.drag === 'portal') {
+            S.portalYaw = U.clamp(((m.x - 180) / 150) * 0.62, -0.6, 0.6);
+          }
+        } else if (!m.down) {
+          S.drag = null;
+        }
+      }
+      if (P.walk && (!I || I.auto) && !S.drag) {
+        S.t += dt;
+        S.cam = gridCam(S.t);
+        S.portalYaw = Math.sin(S.t * 0.65) * 0.48;
+      }
+    },
     draw(ctx, S, P, W, H) {
-      const cam = gridCam(S.t), room = GRID.cellOf(cam.x, cam.y), door = GRID.adj[GRID.cellOf(GX * CS / 2, 1)][0], shut = P.door === 'always closed' || (P.door === 'opens and closes' && Math.floor(S.t / 4) % 2 === 1);
+      const cam = S.cam, room = GRID.cellOf(cam.x, cam.y), door = GRID.adj[GRID.cellOf(GX * CS / 2, 1)][0];
+      const shut = P.door === 'always closed' || (P.door === 'opens and closes' && Math.floor(S.doorT / 4) % 2 === 1);
       const closed = shut ? new Set(GRID.adj[door.c].concat(GRID.adj[door.n]).filter((p) => p.a === door.a)) : null, walk = portalWalk(cam, closed);
       const seen = GRID.objs.map((o) => inFrustum(cam, o) && clearRay([cam.x, cam.y], [o.x, o.y], shut ? [[door.a, door.b]] : []));
-      const drawn = [GRID.objs.map((o) => inFrustum(cam, o) && S.pvs[room].has(o.c)), GRID.objs.map((o) => { const angle = relAng(cam, o.x, o.y); return (walk.cells.get(o.c) || []).some(([from, to]) => angle >= from && angle <= to); })];
-      const count = drawn.map((list) => list.filter(Boolean).length), visible = seen.filter(Boolean).length;
+      const pvsDrawn = GRID.objs.filter((o) => inFrustum(cam, o) && S.pvs[room].has(o.c)).length;
+      const portalDrawn = GRID.objs.map((o) => { const angle = relAng(cam, o.x, o.y); return (walk.cells.get(o.c) || []).some(([from, to]) => angle >= from && angle <= to); });
+      const count = portalDrawn.filter(Boolean).length, visible = seen.filter(Boolean).length;
+
+      // Oblique near-plane geometry for Lane 1 (destination portal at y = PY, spanning [PX0, PX1])
+      const PY = 104, PX0 = 128, PX1 = 236, PMX = (PX0 + PX1) / 2;
+      const cx = PMX + Math.sin(S.portalYaw) * 74, cy = 186;
+      const lookX = PMX - cx, lookY = PY - cy, lookL = Math.hypot(lookX, lookY) || 1;
+      const fx = lookX / lookL, fy = lookY / lookL, rx = -fy, ry = fx;
+      const nearDist = 20;
+      // Frustum corner rays passing through portal edges (PX0, PY) and (PX1, PY)
+      const rayAt = (px) => { const dx = px - cx, dy = PY - cy, d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
+      const [lRx, lRy] = rayAt(PX0), [rRx, rRy] = rayAt(PX1);
+      const slopeL = ((PX0 - cx) * rx + (PY - cy) * ry) / ((PX0 - cx) * fx + (PY - cy) * fy);
+      const slopeR = ((PX1 - cx) * rx + (PY - cy) * ry) / ((PX1 - cx) * fx + (PY - cy) * fy);
+      const props = [
+        // Objects IN FRONT of the destination portal (valid destination-room scenery, y < PY)
+        { x: 148, y: 54, w: 18, h: 36, col: C.good, kind: 'crate', behind: false },
+        { x: 196, y: 66, w: 18, h: 32, col: C.info, kind: 'chest', behind: false },
+        { x: 244, y: 48, w: 16, h: 42, col: C.yellow, kind: 'flag', behind: false },
+        // Objects BEHIND the destination portal (between virtual camera and portal plane, y > PY)
+        { x: 158, y: 132, w: 20, h: 44, col: C.bad, kind: 'pillar', behind: true },
+        { x: 198, y: 126, w: 20, h: 40, col: C.accent, kind: 'crate', behind: true },
+        { x: 224, y: 142, w: 18, h: 38, col: C.bad, kind: 'pillar', behind: true },
+      ];
+      // Evaluate projection & clipping for every prop
+      const projected = props.map((o) => {
+        const dx = o.x - cx, dy = o.y - cy, z = dx * fx + dy * fy, x = dx * rx + dy * ry;
+        const slope = z > 1 ? x / z : 99;
+        const u = (slope - slopeL) / (slopeR - slopeL);
+        const inView = z >= nearDist && u >= -0.08 && u <= 1.08;
+        const clipped = P.oblique && o.behind;
+        return { ...o, z, u, inView, visible: inView && !clipped, leaked: inView && !clipped && o.behind };
+      });
+      const leaks = projected.filter((o) => o.leaked).length;
+
       U.clear(ctx, H);
       U.lanes(ctx, H, [
-        { label: `table made before play, door ${shut ? 'shut' : 'open'}`, good: false, verdict: `${count[0]} drawn, ${visible} visible`, caption: 'the table cannot know that a door shut or a wall fell' },
-        { label: 'cut the view at every doorway', good: true, verdict: `${count[1]} drawn, ${visible} visible`, caption: `worked out every frame; this one crossed ${walk.wedges.length} doorways` },
-      ], (c, w, h, i) => drawGrid(c, 28, cam, i ? [...walk.cells.keys()] : [...S.pvs[room]], seen.map((value, k) => (drawn[i][k] ? (value ? 2 : 1) : 0)), shut && door, i ? walk.wedges : undefined));
+        {
+          label: `cell-portal frustum narrowing · door ${shut ? 'shut' : 'open'}`,
+          good: true,
+          verdict: `${count} drawn (PVS ${pvsDrawn}) · ${visible} visible`,
+          caption: `frustum clipped across ${walk.wedges.length} open doorways this frame; drag the camera or map to test any viewpoint`,
+        },
+        {
+          label: P.oblique ? 'oblique near plane: clipped at portal' : 'standard near plane: geometry behind portal leaks',
+          good: P.oblique || leaks === 0,
+          verdict: leaks ? `${leaks} behind-portal ${leaks === 1 ? 'object leaks' : 'objects leak'}` : '0 leaks · portal plane clipped',
+          verdictGood: leaks === 0,
+          caption: P.oblique ? 'near plane tilts onto the destination portal plane so behind-portal props are discarded' : 'without an oblique near plane, props between the virtual camera and portal plane draw over the portal view',
+        },
+      ], (c, w, h, i) => {
+        if (i === 0) {
+          drawGrid(c, 28, cam, [...walk.cells.keys()], seen.map((value, k) => (portalDrawn[k] ? (value ? 2 : 1) : 0)), shut && door, walk.wedges);
+          // Subtle interactive ring around camera
+          c.save(); c.translate(0, 28);
+          U.circle(c, cam.x, cam.y, 13, null, C.info + '88');
+          c.restore();
+          U.tag(c, w - 10, h - 20, P.walk && (!S.drag) ? 'auto-walk · drag to take over' : 'manual camera · drag to move/aim', C.info, 'right');
+          return;
+        }
+        // Bottom lane: Left = top-down destination portal diagram; Right = live first-person portal view
+        const splitX = 356;
+        c.fillStyle = '#151e22'; c.fillRect(0, 28, splitX, h - 40);
+        // Destination room (front of portal, y < PY) vs backstage (behind portal, y > PY)
+        c.fillStyle = '#1e2e33'; c.fillRect(10, 32, splitX - 20, PY - 32);
+        c.fillStyle = '#181920'; c.fillRect(10, PY, splitX - 20, h - 16 - PY);
+        U.text(c, 'destination room (in front)', 18, 46, C.good + 'cc', 9.5);
+        U.text(c, 'behind portal wall', 18, h - 20, C.bad + 'cc', 9.5);
+
+        // Frustum cone clipped to left diagram
+        c.save(); c.beginPath(); c.rect(10, 32, splitX - 20, h - 46); c.clip();
+        const farL = [cx + lRx * 240, cy + lRy * 240], farR = [cx + rRx * 240, cy + rRy * 240];
+        // Near-plane intersection points with frustum rays
+        const tNearL = nearDist / (lRx * fx + lRy * fy), tNearR = nearDist / (rRx * fx + rRy * fy);
+        const nL = [cx + lRx * tNearL, cy + lRy * tNearL], nR = [cx + rRx * tNearR, cy + rRy * tNearR];
+
+        // Fill valid view frustum in front of portal
+        c.fillStyle = C.info + '24';
+        c.beginPath(); c.moveTo(PX0, PY); c.lineTo(farL[0], farL[1]); c.lineTo(farR[0], farR[1]); c.lineTo(PX1, PY); c.closePath(); c.fill();
+
+        // Leak region between standard near plane and destination portal plane
+        c.fillStyle = P.oblique ? C.good + '12' : C.bad + '36';
+        c.beginPath(); c.moveTo(nL[0], nL[1]); c.lineTo(PX0, PY); c.lineTo(PX1, PY); c.lineTo(nR[0], nR[1]); c.closePath(); c.fill();
+
+        // Frustum edge rays
+        c.strokeStyle = C.yellow + '99'; c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(farL[0], farL[1]); c.moveTo(cx, cy); c.lineTo(farR[0], farR[1]); c.stroke();
+
+        // Standard near plane (always faint reference; bright red when oblique is off)
+        c.strokeStyle = P.oblique ? C.mute + '66' : C.bad;
+        c.lineWidth = P.oblique ? 1 : 2.5;
+        c.setLineDash([4, 3]);
+        c.beginPath(); c.moveTo(nL[0] - rx * 14, nL[1] - ry * 14); c.lineTo(nR[0] + rx * 14, nR[1] + ry * 14); c.stroke();
+        c.setLineDash([]);
+
+        // Flanking walls + glowing portal plane
+        U.pixelLine(c, 10, PY, PX0, PY, '#a59db3', 4);
+        U.pixelLine(c, PX1, PY, splitX - 10, PY, '#a59db3', 4);
+        U.pixelLine(c, PX0, PY, PX1, PY, P.oblique ? C.good : C.info, P.oblique ? 5 : 3);
+        U.tag(c, PMX, PY - 10, P.oblique ? 'oblique near plane' : 'portal plane', P.oblique ? C.good : C.info);
+
+        // Draw props in top-down diagram
+        projected.forEach((o) => {
+          const alpha = o.behind && P.oblique ? 0.28 : 1;
+          c.globalAlpha = alpha;
+          U.shape(c, o.x - 7, o.y - 7, 14, 14, o.col, o.leaked ? C.ink : C.bg);
+          if (o.leaked) { c.strokeStyle = C.bad; c.lineWidth = 1.8; c.strokeRect(o.x - 9, o.y - 9, 18, 18); }
+          if (o.behind && P.oblique) { U.pixelLine(c, o.x - 6, o.y - 6, o.x + 6, o.y + 6, C.good, 1.5); }
+          c.globalAlpha = 1;
+        });
+
+        // Virtual camera marker
+        U.circle(c, cx, cy, 6, C.info, C.ink);
+        U.text(c, 'virtual cam', cx + (cx > 210 ? -8 : 10), cy + 4, C.info, 9.5, cx > 210 ? 'right' : 'left');
+        c.restore();
+
+        // Right half: Live first-person portal viewport
+        const vx = splitX + 12, vy = 34, vw = w - vx - 12, vh = h - 50;
+        c.save(); c.beginPath(); c.rect(vx, vy, vw, vh); c.clip();
+        // Destination room backdrop (sky + floor + far wall)
+        const horizon = vy + vh * 0.48;
+        c.fillStyle = '#1b2c38'; c.fillRect(vx, vy, vw, horizon - vy);
+        c.fillStyle = '#293a36'; c.fillRect(vx, horizon, vw, vy + vh - horizon);
+        c.fillStyle = '#223740'; c.fillRect(vx, vy + 18, vw, horizon - vy - 18);
+        c.strokeStyle = '#3b5861'; c.lineWidth = 1;
+        for (let k = 1; k <= 4; k++) { const gy = horizon + (k * k) * 3.8; c.beginPath(); c.moveTo(vx, gy); c.lineTo(vx + vw, gy); c.stroke(); }
+
+        // Render visible objects back-to-front by camera depth z
+        projected.filter((o) => o.visible).sort((a, b) => b.z - a.z).forEach((o) => {
+          const sx = vx + o.u * vw;
+          const scale = 115 / Math.max(18, o.z);
+          const bw = o.w * scale, bh = o.h * scale;
+          const by = horizon + 36 * scale;
+          U.shape(c, sx - bw / 2, by - bh, bw, bh, o.col, o.leaked ? C.ink : C.bg);
+          if (o.leaked) {
+            c.strokeStyle = C.bad; c.lineWidth = 2; c.strokeRect(sx - bw / 2 - 1, by - bh - 1, bw + 2, bh + 2);
+            U.tag(c, U.clamp(sx, vx + 34, vx + vw - 34), Math.max(vy + 16, by - bh - 6), 'LEAK', C.bad);
+          }
+        });
+        c.restore();
+        // Portal frame border
+        c.strokeStyle = P.oblique ? C.good : C.bad; c.lineWidth = 2.5;
+        c.strokeRect(vx + 1, vy + 1, vw - 2, vh - 2);
+        U.tag(c, vx + vw - 8, vy + vh - 8, P.oblique ? 'portal view (clean)' : 'portal view (leaking!)', P.oblique ? C.good : C.bad, 'right');
+      });
     },
   });
 

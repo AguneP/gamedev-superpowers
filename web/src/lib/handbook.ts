@@ -75,6 +75,7 @@ const data = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}'
 export const lessons = data.concepts;
 export const cases = data.cases;
 export const questions = data.questions;
+export const library = data.library;
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]));
 

@@ -66,7 +66,6 @@ On standalone headsets bake everything: lightmaps plus probes are the only GI th
 ## Shipped games
 
 - **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
-- **Half-Life 2**: Radiosity normal mapping stores baked light in three basis directions so normal maps still respond to bounced light, and ambient cubes light moving characters to match. [Shading in Valve's Source Engine](https://advances.realtimerendering.com/s2006/Chapter7-Shading_in_Valve%27s_Source_Engine.pdf)
 
 ## Sources
 

@@ -13,6 +13,16 @@ const flagshipOrder = [
   { slug: 'mipmaps', note: 'Nyquist aliasing, ddx/ddy LOD math, 4/3 memory & anisotropic footprints' },
   { slug: 'client-prediction', note: '100 ms RTT input lag, command ring buffers & server reconciliation' },
   { slug: 'coyote-time', note: 'Human motor latency vs 16.67 ms frames, unified jump state machine' },
+  { slug: 'constraint-solvers', note: 'Sequential impulses vs XPBD compliance, mass ratios & substepping proof' },
+  { slug: 'gpu-driven-rendering', note: 'Indirect draw buffers, Hi-Z pyramids, two-phase culling & meshlets' },
+  { slug: 'path-tracing', note: 'Monte Carlo rendering equation, NEE, MIS balance heuristic & fireflies' },
+  { slug: 'shadow-maps', note: 'Shadow acne vs peter-panning, normal-offset bias, PCF & CSM texel snapping' },
+  { slug: 'lag-compensation', note: 'Hitbox history rings, tick interpolation & max-rewind fairness trade-offs' },
+  { slug: 'tunneling', note: 'Discrete failure condition, swept AABB Minkowski difference & TOI' },
+  { slug: 'spatial-partitioning', note: 'Spatial hash grid vs quadtree/octree vs sweep-and-prune break-even math' },
+  { slug: 'pbr-maps', note: 'Cook-Torrance GGX microfacets, energy conservation & metallic/roughness' },
+  { slug: 'shader-compilation-hitches', note: 'PSO permutation explosion, pipeline caches & ubershader fallbacks' },
+  { slug: 'multithreading', note: 'Work-stealing deques, 64-byte false sharing & frame dependency DAGs' },
 ];
 
 const featured = flagshipOrder
@@ -25,7 +35,7 @@ const featured = flagshipOrder
 
 <section class="container section" id="deep-dives" aria-labelledby="deep-dives-title">
   <div class="section-head">
-    <h2 id="deep-dives-title">Start with the first-principles deep dives</h2>
+    <h2 id="deep-dives-title">Start with the {featured.length} first-principles deep dives</h2>
     <p class="lead">
       Complete derivations, real compilable code, hardware numbers, and honest interactive workbenches—written for human engineers first.
       Want to help upgrade the rest of the catalog? Pick an open item in <a href={`${repositoryUrl}/blob/main/data/roadmap.json`}>roadmap.json</a>.

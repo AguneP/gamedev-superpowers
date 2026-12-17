@@ -141,7 +141,8 @@
     return { sky, sprite: { from: -half, size: half * 2, color: row < 70 ? '#f6d365' : '#e08f3c' } };
   }
   define('racing-the-beam', {
-    h: 340,
+    h: 340, fidelity: 'model',
+    modelNote: 'Models the Atari 2600’s 76-cycle scanline budget by quantizing vertical resolution whenever simulated kernel work exceeds one line; it does not emulate a 6502 CPU or TIA chip.',
     params: [range('work', 'Kernel work per line', 30, 230, 60, 2, ' cycles'), pick('speed', 'Beam speed', ['Slow motion', 'Real time'], 'Slow motion')],
     hint: 'The beam paints the picture from top to bottom and the program has 76 cycles to prepare each line. Raise the work per line above 76: the graphics can no longer change on every line and the rocket turns blocky.',
     init: () => ({ t: 0, prev: null }),
@@ -206,7 +207,8 @@
   })();
   const CRIT = ['..3333..', '.333333.', '33.33.33', '33333333', '3.3333.3', '.333333.', '.3....3.', '33....33'];
   define('tiles-and-sprites', {
-    h: 300,
+    h: 300, fidelity: 'model',
+    modelNote: 'Models 8-bit tilemap memory savings and per-scanline sprite limits with OAM priority rotation in canvas 2D rather than emulating real PPU hardware registers.',
     params: [range('n', 'Sprites', 4, 20, 16, 1), range('limit', 'Sprites per scanline', 4, 16, 8, 1), toggle('rotate', 'Rotate priority each frame', true), toggle('grid', 'Show tile grid', false)],
     tip: 'Point at a tile to light up its copies', hint: 'Left: the background is a grid of tile numbers. Point at a tile to light up every copy of it. Right: a line can only show a few sprites and drops the rest. Turn rotation off and the same sprites stay hidden.',
     init: () => ({ t: 0, frame: 0, acc: 0 }),
@@ -313,7 +315,8 @@
   const TEX = 64 * 64 * 4;
   const towerX = (i) => 92 + i * 62;
   define('hardware-generations', {
-    h: 320,
+    h: 320, fidelity: 'model',
+    modelNote: 'A logarithmic chart of published console main-memory and single-core CPU clock specs from 1977 to 2020, not a live hardware benchmark.',
     params: [pick('metric', 'Show', ['Main memory', 'CPU clock'], 'Main memory'), range('year', 'Highlight year', 1977, 2020, 1994, 1)],
     tip: 'Point at a tower to compare it', hint: 'Each line is 10× (clock) or 1,024× (memory) the one below. Point at a tower or move the year slider to compare a console with the first one.',
     init: () => ({ t: 0, hover: -1 }),

@@ -21,7 +21,9 @@
     for (let k = 0; k < 3; k++) icon(ctx, (index - 6) * 3 + k, x - 8 + k % 2 * 16, y - 8 + Math.floor(k / 2) * 16, 12);
   }
   define('asset-pipeline', {
-    h: 344, tip: 'Click an item in the tray to edit that texture',
+    h: 344, fidelity: 'model',
+    modelNote: 'Models content-addressed cache invalidation across six textures and two sprite sheets using synthetic bake durations rather than running real asset compilers.',
+    tip: 'Click an item in the tray to edit that texture',
     hint: 'Each sprite belongs to one of the two sheets on the right. The belt carries only the jobs that need cooking. Try saving unchanged bytes or changing the importer.',
     params: [{ k: 'edit', label: 'Change', type: 'select', options: ['One texture', 'Identical save', 'Importer update'], v: 'One texture', reset: true },
       { k: 'cost', label: 'Bake time per job', min: 0.2, max: 0.8, step: 0.05, v: 0.5, unit: ' s', reset: true }],
@@ -87,7 +89,9 @@
   const duration = height => 2 * Math.sqrt(2 * height / gravity);
   function reload(P) { return { t: -0.3, height: P.height, delay: P.delay, jump: -1, launched: P.height }; }
   define('hot-reload', {
-    h: 384, tip: 'Click to save the jump tuning again',
+    h: 384, fidelity: 'model',
+    modelNote: 'Models the iteration-time difference between restarting from spawn with a fixed launch delay and hot-reloading jump height in place; no real binary or script reload occurs.',
+    tip: 'Click to save the jump tuning again',
     hint: 'The old jump falls short. Both builds get the same edit. Save again while testing to see who has to collect the coins and walk back.',
     params: [{ k: 'height', label: 'New jump height', min: 36, max: 82, step: 2, v: 74, unit: ' px' },
       { k: 'delay', label: 'Launch time', min: 0.3, max: 3, step: 0.1, v: 1.4, unit: ' s' }],

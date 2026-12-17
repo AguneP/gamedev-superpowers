@@ -2,68 +2,195 @@
   const { U, define } = window.Demo; const { C } = U;
 
   // ---------- Tunneling ----------
+  const sweepAABB = (x0, y0, dx, dy, minX, minY, maxX, maxY) => {
+    let t0 = 0, t1 = 1, nx = 0, ny = 0;
+    const slab = (p, d, lo, hi, ax) => {
+      if (Math.abs(d) < 1e-8) return p >= lo && p <= hi;
+      let a = (lo - p) / d, b = (hi - p) / d, s = -1;
+      if (a > b) { [a, b] = [b, a]; s = 1; }
+      if (a > t0) { t0 = a; nx = ax === 0 ? s : 0; ny = ax === 1 ? s : 0; }
+      t1 = Math.min(t1, b);
+      return t0 <= t1;
+    };
+    if (!slab(x0, dx, minX, maxX, 0) || !slab(y0, dy, minY, maxY, 1)) return null;
+    if (t0 < 0 || t0 > 1) return null;
+    return { t: t0, x: x0 + dx * t0, y: y0 + dy * t0, nx, ny };
+  };
   define('tunneling', {
-    h: 340, hint: 'Shown at ¼ speed. Each glowing node is the bullet on one physics step; the bracket shows its displacement per step against the steel wall.',
-    params: [{ k: 'speed', label: 'Bullet speed', min: 100, max: 3000, step: 50, v: 1200, unit: ' px/s' }, { k: 'wall', label: 'Wall thickness', min: 2, max: 40, step: 1, v: 6, unit: ' px' }, { k: 'fps', label: 'Physics rate', min: 10, max: 120, step: 1, v: 30, unit: ' Hz' }],
-    WX: 380,
-    init: () => ({ b: [0, 1].map(() => ({ x: 52, dots: [52], hit: null, out: false, sparks: [] })), acc: 0, hold: 0 }),
-    update(S, dt, P) {
+    h: 360,
+    fidelity: 'live-sim',
+    modelNote: 'Live fixed-timestep 2D collision simulation comparing discrete end-of-step AABB overlap against swept Minkowski-expanded-box continuous collision detection with exact time-of-impact t ∈ [0, 1].',
+    tip: 'Click or drag anywhere to aim and fire',
+    hint: 'Shown at ¼ speed. Click or drag anywhere to aim and fire. Each glowing square is one physics step. When displacement per step (v·dt) exceeds wall thickness, discrete overlap skips right over the wall while swept CCD computes exact time-of-impact t and stops flush on the surface.',
+    params: [
+      { k: 'speed', label: 'Bullet speed', min: 150, max: 3000, step: 50, v: 1500, unit: ' px/s' },
+      { k: 'wall', label: 'Wall thickness', min: 2, max: 40, step: 1, v: 6, unit: ' px' },
+      { k: 'fps', label: 'Physics rate', min: 10, max: 120, step: 2, v: 30, unit: ' Hz' },
+    ],
+    WX: 380, OX: 54, OY: 96, R: 4, GROUND: 142, WTOP: 36,
+    makeShot(ang) {
+      return {
+        b: [0, 1].map(() => ({ x: this.OX, y: this.OY, vx: Math.cos(ang), vy: Math.sin(ang), dots: [[this.OX, this.OY]], hit: null, toi: null, nx: -1, out: false, sparks: [] })),
+        acc: 0, hold: 0, ang,
+      };
+    },
+    init() { return { ...this.makeShot(0), aim: 0, shotIdx: 0, dragging: false }; },
+    update(S, dt, P, I) {
+      const m = I?.mouse, LH = 180;
+      if (m && m.inside) {
+        const ly = m.y % LH;
+        S.aim = U.clamp(Math.atan2(ly - this.OY, Math.max(18, m.x - this.OX)), -0.28, 0.24);
+        if (m.clicked) {
+          S.dragging = true;
+          Object.assign(S, this.makeShot(S.aim));
+        }
+      }
+      if (m && !m.down && S.dragging) {
+        S.dragging = false;
+        Object.assign(S, this.makeShot(S.aim));
+      }
       S.b.forEach((b) => U.fx.step(b.sparks, dt));
-      if (S.hold > 0) { S.hold -= dt; if (S.hold <= 0) Object.assign(S, this.init(P)); return; }
-      S.acc += dt * 0.25; const h = 1 / P.fps, wx = this.WX;
+      if (S.hold > 0) {
+        S.hold -= dt;
+        if (S.hold <= 0 && (!I || I.auto)) {
+          const angles = [0, -0.14, 0.11, -0.06];
+          S.shotIdx = (S.shotIdx + 1) % angles.length;
+          S.aim = angles[S.shotIdx];
+          Object.assign(S, this.makeShot(S.aim));
+        }
+        return;
+      }
+      S.acc += dt * 0.25;
+      const h = 1 / P.fps, wx = this.WX, r = this.R, wTop = this.WTOP, gnd = this.GROUND;
       while (S.acc >= h) {
         S.acc -= h;
         S.b.forEach((b, i) => {
           if (b.hit != null || b.out) return;
-          const x0 = b.x, x1 = b.x + P.speed * h;
-          const hit = i === 0 ? x1 + 4 >= wx && x1 - 4 <= wx + P.wall : x0 + 4 < wx + P.wall && x1 + 4 >= wx;
-          b.x = hit ? (i === 0 ? x1 : wx - 4) : x1; b.dots.push(b.x);
-          if (hit) {
-            b.hit = b.x;
-            U.fx.add(b.sparks, b.hit, 89, 16, { speed: 180, dir: Math.PI, spread: 1.9, life: 0.55, color: C.accent, r: 2.2 });
+          const x0 = b.x, y0 = b.y;
+          const dx = b.vx * P.speed * h, dy = b.vy * P.speed * h;
+          let x1 = x0 + dx, y1 = y0 + dy;
+          if (i === 0) {
+            // Discrete step: only tests AABB overlap at the end of the step
+            if (y1 < wTop + r) { y1 = wTop + r; b.vy = Math.abs(b.vy); }
+            if (y1 > gnd - r) { y1 = gnd - r; b.vy = -Math.abs(b.vy); }
+            const hit = x1 + r >= wx && x1 - r <= wx + P.wall && y1 + r >= wTop && y1 - r <= gnd;
+            b.x = x1; b.y = y1;
+            b.dots.push([b.x, b.y]);
+            if (hit) {
+              b.hit = [b.x, b.y];
+              U.fx.add(b.sparks, b.x, b.y, 16, { speed: 180, dir: Math.PI, spread: 1.9, life: 0.55, color: C.accent, r: 2.2 });
+            }
+          } else {
+            // Swept continuous collision detection (CCD): exact time-of-impact t in [0, 1]
+            const res = sweepAABB(x0, y0, dx, dy, wx - r, wTop - r, wx + P.wall + r, gnd + r);
+            if (res) {
+              b.x = res.x; b.y = res.y;
+              b.toi = res.t; b.nx = res.nx;
+              b.hit = [res.x, res.y];
+              b.dots.push([b.x, b.y]);
+              U.fx.add(b.sparks, res.x, res.y, 18, { speed: 190, dir: Math.atan2(res.ny, res.nx), spread: 1.6, life: 0.6, color: C.good, r: 2.2 });
+            } else {
+              if (y1 < wTop + r) { y1 = wTop + r; b.vy = Math.abs(b.vy); }
+              if (y1 > gnd - r) { y1 = gnd - r; b.vy = -Math.abs(b.vy); }
+              b.x = x1; b.y = y1;
+              b.dots.push([b.x, b.y]);
+            }
           }
           if (b.x > 610) b.out = true;
         });
       }
-      if (S.b.every((b) => b.hit != null || b.out)) S.hold = 1.6;
+      if (S.b.every((b) => b.hit != null || b.out)) S.hold = 1.5;
     },
-    draw(ctx, S, P, W, H) {
+    draw(ctx, S, P, W, H, I) {
       U.clear(ctx, H);
       const step = P.speed / P.fps, stopped = S.b.map((b) => b.hit != null);
-      const verdict = (b) => (b.hit != null ? 'stopped at the wall ✓' : b.out ? 'went through the wall ✗' : null);
+      const v0 = S.b[0].hit != null ? 'stopped inside wall ✓' : S.b[0].out ? `tunneled! (${step.toFixed(0)} px > ${P.wall} px) ✗` : `v·dt = ${step.toFixed(0)} px`;
+      const v1 = S.b[1].hit != null ? `stopped flush · TOI t = ${S.b[1].toi.toFixed(2)} ✓` : S.b[1].out ? 'missed wall' : 'sweeping ray…';
       const lanes = [
-        { label: 'check only where the bullet lands', good: false, verdict: verdict(S.b[0]), verdictGood: stopped[0],
-          caption: step > P.wall + 8 ? `moves ${step.toFixed(0)} px per step against a ${P.wall} px wall: it lands on both sides and never touches` : 'slow enough that one step lands inside the wall' },
-        { label: 'check the whole path', good: true, verdict: verdict(S.b[1]), verdictGood: stopped[1], caption: 'the path between two steps is tested too, so the wall always catches the bullet' },
+        {
+          label: 'discrete step overlap (test endpoint only)',
+          good: false,
+          verdict: v0,
+          verdictGood: stopped[0],
+          caption: step > P.wall + 8 ? `moves ${step.toFixed(0)} px per step against a ${P.wall} px wall: it lands on both sides and never touches` : 'slow enough that one step lands inside the wall',
+        },
+        {
+          label: 'swept continuous collision (CCD)',
+          good: true,
+          verdict: v1,
+          verdictGood: stopped[1] || !S.b[1].out,
+          caption: 'sweeps the full segment against the Minkowski-expanded wall to find exact time-of-impact t and stop flush',
+        },
       ];
       U.lanes(ctx, H, lanes, (ctx, w, h, i) => {
-        const b = S.b[i], y = 89, ground = 130, wall = this.WX, through = b.out && b.hit == null, color = through ? C.bad : i ? C.good : C.accent;
+        const b = S.b[i], ground = this.GROUND, wall = this.WX, r = this.R;
+        const through = b.out && b.hit == null, color = through ? C.bad : i ? C.good : C.accent;
         U.world(ctx, 0, 0, w, h, { theme: 'night', line: ground, ground: true });
-        U.wall(ctx, wall, 40, Math.max(3, P.wall), ground - 40);
-        U.prop(ctx, 'heart', 570, ground, 22, { alpha: through ? 0.25 : 1 });
-        U.hero(ctx, 26, ground, { h: 52, color: C.accent });
-        ctx.fillStyle = C.ink; ctx.fillRect(34, y + 6, 18, 8);
-        ctx.fillStyle = C.mute; ctx.fillRect(34, y + 14, 6, 8);
-
-        if (i) for (let k = 1; k < b.dots.length; k++) {
-          ctx.fillStyle = C.good + (k % 2 ? '66' : '40');
-          ctx.fillRect(b.dots[k - 1], y - 6, b.dots[k] - b.dots[k - 1], 12);
+        U.wall(ctx, wall, this.WTOP, Math.max(3, P.wall), ground - this.WTOP);
+        if (i) {
+          // Subtle Minkowski-expanded surface line showing flush contact plane (wall - r)
+          ctx.strokeStyle = C.good + '55'; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(wall - r, this.WTOP); ctx.lineTo(wall - r, ground); ctx.stroke();
+          ctx.setLineDash([]);
         }
-        b.dots.forEach((x, k) => {
+        U.prop(ctx, 'heart', 572, ground, 22, { alpha: through ? 0.25 : 1 });
+        U.hero(ctx, 26, ground, { h: 52, color: C.accent });
+
+        // Aiming barrel + live trajectory preview while hovering/dragging
+        const barrelAng = I?.mouse?.inside ? S.aim : S.ang;
+        ctx.save(); ctx.translate(38, this.OY); ctx.rotate(barrelAng);
+        ctx.fillStyle = C.ink; ctx.fillRect(0, -4, 20, 8);
+        ctx.fillStyle = C.mute; ctx.fillRect(0, 4, 6, 6);
+        ctx.restore();
+        if (I?.mouse?.inside) {
+          ctx.strokeStyle = C.ink + '44'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(this.OX, this.OY); ctx.lineTo(this.OX + Math.cos(S.aim) * 340, this.OY + Math.sin(S.aim) * 340); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Swept capsule ribbon in CCD lane
+        if (i && b.dots.length > 1) {
+          ctx.lineCap = 'round';
+          for (let k = 1; k < b.dots.length; k++) {
+            ctx.strokeStyle = C.good + (k % 2 ? '66' : '40');
+            ctx.lineWidth = r * 2 + 2;
+            ctx.beginPath(); ctx.moveTo(b.dots[k - 1][0], b.dots[k - 1][1]); ctx.lineTo(b.dots[k][0], b.dots[k][1]); ctx.stroke();
+          }
+          ctx.lineCap = 'butt'; ctx.lineWidth = 1;
+        }
+        // Discrete connector line in lane 0 to show the skipped jump
+        if (!i && b.dots.length > 1) {
+          ctx.strokeStyle = (through ? C.bad : C.accent) + '66'; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(b.dots[0][0], b.dots[0][1]);
+          for (let k = 1; k < b.dots.length; k++) ctx.lineTo(b.dots[k][0], b.dots[k][1]);
+          ctx.stroke(); ctx.setLineDash([]);
+        }
+
+        b.dots.forEach(([x, y], k) => {
           const last = k === b.dots.length - 1;
           ctx.fillStyle = last ? color : C.ink;
           ctx.globalAlpha = last ? 1 : 0.55;
-          ctx.fillRect(x - 4, y - 4, 8, 8);
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
           ctx.globalAlpha = 1;
           if (last) U.glow(ctx, x, y, 26, color, 0.8);
         });
         U.fx.draw(ctx, b.sparks);
+
+        // Exact TOI readout & normal arrow at flush contact
+        if (i && b.hit != null && b.toi != null) {
+          U.arrow(ctx, b.hit[0], b.hit[1], b.hit[0] + b.nx * 24, b.hit[1], C.good, 2);
+          U.tag(ctx, U.clamp(b.hit[0] - 48, 66, w - 70), U.clamp(b.hit[1] - 24, 44, h - 22), `TOI t = ${b.toi.toFixed(2)}`, C.good);
+        }
+
+        // Displacement bracket for the step that crosses/approaches the wall
         if (b.dots.length > 1) {
-          const [from, to] = b.dots.slice(-2);
-          if (to - from > 16) {
-            ctx.fillStyle = C.accent;
-            ctx.fillRect(from, y - 22, to - from, 2); ctx.fillRect(from, y - 22, 2, 8); ctx.fillRect(to - 2, y - 22, 2, 8);
-            U.tag(ctx, U.clamp((from + to) / 2, 60, 560), y - 32, `${(to - from).toFixed(0)} px per step`, C.accent);
+          const [p0, p1] = b.dots.slice(-2);
+          const span = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+          if (span > 16 && !(i && b.hit != null)) {
+            const by = Math.max(46, Math.min(p0[1], p1[1]) - 22);
+            ctx.fillStyle = color;
+            ctx.fillRect(p0[0], by, p1[0] - p0[0], 2); ctx.fillRect(p0[0], by, 2, 8); ctx.fillRect(p1[0] - 2, by, 2, 8);
+            U.tag(ctx, U.clamp((p0[0] + p1[0]) / 2, 76, 550), by - 10, `v·dt = ${step.toFixed(0)} px vs ${P.wall} px wall`, color);
           }
         }
       });

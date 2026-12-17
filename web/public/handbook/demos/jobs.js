@@ -106,6 +106,8 @@
 
   define('multithreading', {
     h: 372,
+    fidelity: 'model',
+    modelNote: 'The spatial-grid and all-pairs neighbor counts are computed live each frame, while the multi-core worker Gantt timeline models dispatch, per-test costs, and join stalls on a single JS thread rather than real OS threads.',
     tip: 'Tap a ship to inspect its neighbors. Turn off the grid to isolate the effect of extra workers.',
     hint: 'Gold lines mark neighbors in range. Both searches count actual distance tests. The timing model charges 2 µs per test, 35 µs per ship and 0.28 ms per job. Purple sets up the work, blue is 3 ms of independent work, red is waiting and green is worker time. Try tiny batches or one large batch.',
     params: [

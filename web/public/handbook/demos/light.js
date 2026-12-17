@@ -9,9 +9,22 @@
     const t = ((ax - ox) * ey - (ay - oy) * ex) / den, s = ((ax - ox) * dy - (ay - oy) * dx) / den; return t > 1e-4 && s >= 0 && s <= 1 ? t : Infinity; };
 
   // ---------- Forward vs clustered shading ----------
+  // Software WebGL backends (SwiftShader, llvmpipe, Microsoft Basic Render) report inverted/misleading
+  // timer-query numbers because tiled vs forward execution differs sharply from real GPU warps.
+  function isSoftwareRenderer(gl) {
+    if (!gl) return false;
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      return /SwiftShader|llvmpipe|Software|Microsoft Basic Render/i.test(String(renderer || ''));
+    } catch {
+      return false;
+    }
+  }
   // GPU timer: brackets one draw with EXT_disjoint_timer_query_webgl2 and reads the answer a few frames later,
-  // so measuring never stalls the pipeline. Returns null where the browser hides the extension.
+  // so measuring never stalls the pipeline. Returns null on software renderers or where the browser hides the extension.
   function gpuTimer(gl) {
+    if (isSoftwareRenderer(gl)) return null;
     const ext = gl && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext && gl.getExtension('EXT_disjoint_timer_query_webgl2');
     if (!ext) return null;
     const pending = [], ms = [];
@@ -35,7 +48,7 @@
   define('lighting-models', {
     h: 400,
     fidelity: 'live-gpu',
-    modelNote: 'Both lanes are real WebGL fragment shaders over the same lights: the top loops over all N lights per pixel, the bottom reads a per-tile light list. Light-to-tile binning runs on the CPU in JS each frame; GPU times come from a timer query when the browser exposes one.',
+    modelNote: 'Both lanes are real WebGL fragment shaders over the same lights: the top loops over all N lights per pixel, the bottom reads a per-tile light list. Light-to-tile binning runs on the CPU in JS each frame; hardware GPU times come from a timer query when available (suppressed on software renderers).',
     hint: 'Every lantern lights a small circle. Top: each pixel loops over every lantern. Bottom: the floor is cut into tiles, the CPU bins lanterns into the tiles they touch, and each pixel only loops over its tile list. Both pictures should look identical, the cost is what differs. Turn on the cost view to see the loop count each fragment actually ran.',
     params: [
       { k: 'n', label: 'Lights', min: 1, max: 300, step: 1, v: 80 },
@@ -133,7 +146,9 @@
       lanterns.frustumCulled = false;
       scene.add(lanterns);
       const r = GL.get();
-      return (this._g = { scene, cam, lanterns, positions, lists, material, matrix: new T.Matrix4(), timer: r ? gpuTimer(r.getContext()) : null });
+      const gl = r ? r.getContext() : null;
+      const software = isSoftwareRenderer(gl);
+      return (this._g = { scene, cam, lanterns, positions, lists, material, matrix: new T.Matrix4(), software, timer: gl ? gpuTimer(gl) : null });
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
@@ -223,7 +238,8 @@
             if (tile >= 32 && box[3] > 14) { ctx.fillStyle = C.ink + 'b0'; ctx.fillText(count, box[0] + box[2] / 2, box[1] + box[3] / 2 + 3); }
           });
         }
-        const note = i ? `CPU binning ${(S.binMs * 1000).toFixed(0)} \u00b5s` : `frame \u0394 ${(S.dt * 1000).toFixed(1)} ms${g.timer ? '' : ' · GPU timer unavailable'}`;
+        const timerNote = g.timer ? '' : g.software ? ' · GPU timer suppressed (software renderer)' : ' · GPU timer unavailable';
+        const note = i ? `CPU binning ${(S.binMs * 1000).toFixed(0)} \u00b5s` : `frame \u0394 ${(S.dt * 1000).toFixed(1)} ms${timerNote}`;
         U.tag(ctx, w - 8, h - 22, note, C.mute, 'right');
         if (P.heat) U.tag(ctx, 8, h - 22, `cost scale: 0 \u2192 ${Math.max(16, P.n)} checks`, C.ink, 'left');
       });

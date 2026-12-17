@@ -4,6 +4,11 @@
 (() => {
   const { U } = window.Demo; const T = window.THREE;
   const pool = {}, rts = {};
+  const _size = T ? new T.Vector2() : null;
+  const _bg = T ? new T.Color() : null;
+  const _vec = T ? new T.Vector3() : null;
+  const SOFTWARE_RE = /SwiftShader|llvmpipe|Software|Microsoft Basic Render|Apple Software/i;
+
   function get(kind = 'default') {
     if (!T) return null;
     if (!(kind in pool)) {
@@ -16,9 +21,27 @@
     }
     return pool[kind];
   }
+
+  function isSoftwareRenderer(kind = 'default') {
+    const r = get(kind);
+    if (!r) return false;
+    if (r._isSoftware == null) {
+      try {
+        const gl = r.getContext();
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
+        r._isSoftware = SOFTWARE_RE.test(name);
+      } catch {
+        r._isSoftware = false;
+      }
+    }
+    return r._isSoftware;
+  }
+
   const dprOf = (ctx) => ctx.getTransform().a || 1;
   function fit(r, camera, w, h, pw, ph) {
-    const s = r.getSize(new T.Vector2()); if (s.x !== pw || s.y !== ph) r.setSize(pw, ph, false);
+    r.getSize(_size);
+    if (_size.x !== pw || _size.y !== ph) r.setSize(pw, ph, false);
     if (camera.isPerspectiveCamera && Math.abs(camera.aspect - w / h) > 1e-3) { camera.aspect = w / h; camera.updateProjectionMatrix(); }
   }
   function noGL(ctx, x, y, w, h) { U.text(ctx, 'WebGL is not available in this browser', x + w / 2, y + h / 2, U.C.bad, 12, 'center'); return null; }
@@ -52,19 +75,24 @@
   // several viewports in one pass (one canvas size, one copy): views = [[scene, camera, vx, vy, vw, vh], ...] in logical px inside the rect
   function renderViews(ctx, x, y, w, h, views, kind) {
     const r = get(kind); if (!r) return noGL(ctx, x, y, w, h);
-    const d = dprOf(ctx), pw = Math.round(w * d), ph = Math.round(h * d), s = r.getSize(new T.Vector2()); if (s.x !== pw || s.y !== ph) r.setSize(pw, ph, false);
-    const bg = r.getClearColor(new T.Color()); r.setClearColor(U.C.bg); r.setScissorTest(true); r.setViewport(0, 0, pw, ph); r.setScissor(0, 0, pw, ph); r.clear();
+    const d = dprOf(ctx), pw = Math.round(w * d), ph = Math.round(h * d);
+    r.getSize(_size);
+    if (_size.x !== pw || _size.y !== ph) r.setSize(pw, ph, false);
+    r.getClearColor(_bg); r.setClearColor(U.C.bg); r.setScissorTest(true); r.setViewport(0, 0, pw, ph); r.setScissor(0, 0, pw, ph); r.clear();
     const out = views.map(([scene, cam, vx, vy, vw, vh]) => {
       if (cam.isPerspectiveCamera && Math.abs(cam.aspect - vw / vh) > 1e-3) { cam.aspect = vw / vh; cam.updateProjectionMatrix(); }
       const rect = [Math.round(vx * d), Math.round((h - vy - vh) * d), Math.round(vw * d), Math.round(vh * d)]; r.setViewport(...rect); r.setScissor(...rect);
-      return submitScene(r,scene,cam);
+      return submitScene(r, scene, cam);
     });
-    r.setScissorTest(false); r.setViewport(0, 0, pw, ph); r.setClearColor(bg); ctx.drawImage(r.domElement, x, y, w, h); return out;
+    r.setScissorTest(false); r.setViewport(0, 0, pw, ph); r.setClearColor(_bg); ctx.drawImage(r.domElement, x, y, w, h); return out;
   }
   // offscreen render target with an explicit depth format ('16' or '24' bit); color stored linear (the blit encodes to sRGB)
   function target(key, pw, ph, bits = 24) {
     const k = `${key}:${bits}`; // key must include the renderer kind: a target belongs to one context
-    if (rts[k]) { rts[k].setSize(pw, ph); return rts[k]; }
+    if (rts[k]) {
+      if (rts[k].width !== pw || rts[k].height !== ph) rts[k].setSize(pw, ph);
+      return rts[k];
+    }
     const rt = new T.WebGLRenderTarget(pw, ph, { depthBuffer: true, samples: 0 });
     rt.depthTexture = new T.DepthTexture(pw, ph, bits === 16 ? T.UnsignedShortType : T.UnsignedIntType);
     return (rts[k] = rt);
@@ -82,12 +110,18 @@
   }
   function read(r, rt, pw, ph) { const buf = new Uint8Array(pw * ph * 4); r.readRenderTargetPixels(rt, 0, 0, pw, ph, buf); return buf; }
   // world point -> logical px inside the (x, y, w, h) rect; null if behind the camera
-  function toScreen(v, camera, x, y, w, h) { const p = (v.isVector3 ? v.clone() : new T.Vector3(...v)).project(camera); if (p.z > 1 || p.z < -1) return null; return [x + (p.x * 0.5 + 0.5) * w, y + (-p.y * 0.5 + 0.5) * h]; }
+  function toScreen(v, camera, x, y, w, h) {
+    if (v.isVector3) _vec.copy(v);
+    else _vec.set(v[0], v[1], v[2]);
+    _vec.project(camera);
+    if (_vec.z > 1 || _vec.z < -1) return null;
+    return [x + (_vec.x * 0.5 + 0.5) * w, y + (-_vec.y * 0.5 + 0.5) * h];
+  }
   // CanvasTexture from a 2D drawing callback
   function canvasTex(w, h, paint, { srgb = true, nearest = false, mips = true } = {}) {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d'), w, h);
     const t = new T.CanvasTexture(cv); if (srgb) t.colorSpace = T.SRGBColorSpace; if (nearest) { t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; }
     if (!mips) { t.generateMipmaps = false; if (!nearest) t.minFilter = T.LinearFilter; } return t;
   }
-  window.Demo.GL = { T, get, render, renderViews, renderVia, target, read, toScreen, canvasTex, ok: () => !!get() };
+  window.Demo.GL = { T, get, isSoftwareRenderer, render, renderViews, renderVia, target, read, toScreen, canvasTex, ok: () => !!get() };
 })();

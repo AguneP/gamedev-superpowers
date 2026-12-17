@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { buildScaffolds } from '../../lib/build-scaffolds';
 import { builds, getBuild } from '../../lib/builds';
 import { getLesson } from '../../lib/handbook';
+import { renderCodeBlock } from '../../lib/markdown';
 import { buildPageUrl, lessonPageUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -9,6 +11,8 @@ export function getStaticPaths() {
 }
 
 const build = getBuild(Astro.params.slug!)!;
+const scaffold = buildScaffolds[build.slug];
+const scaffoldHtml = scaffold ? renderCodeBlock(scaffold.code, scaffold.lang) : '';
 const position = builds.indexOf(build);
 const previous = builds[position - 1];
 const next = builds[position + 1];
@@ -52,6 +56,17 @@ const schema = {
         )
       }
     </div>
+    {
+      scaffold && (
+        <section class="scaffold">
+          <div class="scaffold-head">
+            <h2>Starter scaffold ({scaffold.filename})</h2>
+            <p class="scaffold-note">{scaffold.runNote}</p>
+          </div>
+          <div set:html={scaffoldHtml} />
+        </section>
+      )
+    }
     <ol class="steps">
       {
         build.steps.map((step) => (
@@ -104,6 +119,21 @@ const schema = {
   </article>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const code = button.closest('.code-block')?.querySelector('pre')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'Copied';
+        window.setTimeout(() => (button.textContent = 'Copy'), 1800);
+      } catch {
+        button.textContent = 'Failed';
+      }
+    });
+  });
+</script>
+
 <style>
   .build {
     display: grid;
@@ -122,10 +152,62 @@ const schema = {
   }
 
   .head,
-  .prose {
+  .prose,
+  .scaffold,
+  .scaffold-head {
     display: grid;
     gap: var(--space-3);
   }
+
+  .scaffold-note {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .build :global(.code-block) {
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-code-bg);
+  }
+
+  .build :global(.code-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .build :global(.code-copy) {
+    padding: var(--space-1) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .build :global(.code-block pre) {
+    overflow-x: auto;
+    max-height: var(--size-code-max);
+    padding: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    line-height: var(--leading-code);
+  }
+
+  .build :global(.tok-kw) { color: var(--color-code-kw); }
+  .build :global(.tok-fn) { color: var(--color-code-fn); }
+  .build :global(.tok-str) { color: var(--color-code-str); }
+  .build :global(.tok-num) { color: var(--color-code-num); }
+  .build :global(.tok-cmt) { color: var(--color-code-cmt); }
+  .build :global(.tok-type) { color: var(--color-code-type); }
 
   h1 {
     font-size: var(--text-heading);

@@ -75,7 +75,12 @@ function shelf(data: { library: Book[]; concepts: { slug: string; refs: Referenc
 
 // Renders the sources or books view. A hash on the books page (#<title>) pre-fills the filter.
 export async function mountSources(root: HTMLElement, view: 'sources' | 'library') {
-  await loadScript('data');
+  const inlineData = document.getElementById('sources-data')?.textContent;
+  if (inlineData) {
+    (window as unknown as { DATA?: unknown }).DATA = JSON.parse(inlineData);
+  } else {
+    await loadScript('data');
+  }
   await loadScript('ui/resources');
   const data = window.DATA as unknown as Parameters<typeof shelf>[0];
   let books: Book[] | undefined;

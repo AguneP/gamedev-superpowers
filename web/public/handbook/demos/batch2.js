@@ -65,59 +65,178 @@
   });
 
   // ---------- Client-side prediction and reconciliation ----------
-  const DT = 1 / 60, SPEED = 170, simX = (x, d) => U.clamp(x + d * SPEED * DT, 40, 600);
+  const DT = 1 / 60, SPEED = 175, JUMP_V = 230, GRAV = 720;
+  const stepAvatar = (a, d, jump) => {
+    const x = U.clamp(a.x + d * SPEED * DT, 40, 600);
+    let y = a.y || 0, vy = a.vy || 0;
+    if (jump && y <= 0.01) vy = JUMP_V;
+    vy -= GRAV * DT; y += vy * DT;
+    if (y <= 0) { y = 0; vy = 0; }
+    return { x, y, vy };
+  };
   const dirAt = (t) => { const c = t % 3.2; return c < 1.2 ? 1 : c < 1.6 ? 0 : c < 2.8 ? -1 : 0; };
   define('client-prediction', {
-    h: 420, hint: 'The player runs right, stops and runs left. The outline is the last answer from the server. Sometimes the server pushes the robot, and only the server knew about it.',
-    params: [{ k: 'rtt', label: 'Round trip', min: 20, max: 400, step: 10, v: 160, unit: ' ms' }, { k: 'rate', label: 'Server updates', min: 5, max: 60, step: 5, v: 20, unit: ' /s' },
-      { k: 'hits', label: 'Server-only knockbacks', type: 'bool', v: true }, { k: 'smooth', label: 'Correction smoothing', min: 0, max: 300, step: 10, v: 100, unit: ' ms' }],
-    init: () => ({ t: 0, acc: 0, seq: 0, pend: [], toS: [], toC: [], srv: { x: 220, last: -1 }, sendAcc: 0, hitAt: 2.3, hits: [], L: [{ x: 220 }, { x: 220, j: [] }, { x: 220, off: 0, j: [] }], snap: null }),
-    update(S, dt, P) {
-      S.acc += Math.min(dt, 0.1); const half = P.rtt / 2000;
+    h: 440,
+    fidelity: 'playable',
+    modelNote: 'Live 60 Hz client/server movement and jump simulation running in this tab with simulated RTT, stochastic packet loss, an unacknowledged input queue, and live rewind-and-replay reconciliation.',
+    play: { controls: 'A/D or ←/→ to move, Space/W to jump', tap: 'steer' },
+    hint: 'Press A/D or arrow keys to move and Space/W to jump (or watch the auto-demo). The outline is the latest authoritative server snapshot. Raise RTT or Packet loss to watch the unacked input queue grow and rewind+replay reconciliation correct divergences.',
+    params: [
+      { k: 'rtt', label: 'Round trip (RTT)', min: 20, max: 400, step: 10, v: 160, unit: ' ms' },
+      { k: 'loss', label: 'Packet loss', min: 0, max: 40, step: 2, v: 6, unit: '%' },
+      { k: 'rate', label: 'Server updates', min: 5, max: 60, step: 5, v: 20, unit: ' /s' },
+      { k: 'hits', label: 'Server-only knockbacks', type: 'bool', v: true },
+      { k: 'smooth', label: 'Correction smoothing', min: 0, max: 300, step: 10, v: 100, unit: ' ms' },
+    ],
+    init: () => ({
+      t: 0, acc: 0, seq: 0, pend: [], toS: [], toC: [],
+      srv: { x: 220, y: 0, vy: 0, last: -1 }, sendAcc: 0, hitAt: 2.3, hits: [],
+      L: [{ x: 220, y: 0, vy: 0 }, { x: 220, y: 0, vy: 0, j: [] }, { x: 220, y: 0, vy: 0, ox: 0, oy: 0, j: [] }],
+      snap: null, lastD: 0, lastJump: false, jumpBuf: false,
+      reconciles: 0, corrections: 0, lastReplayed: 0, dropped: 0, snapSeq: 0,
+    }),
+    update(S, dt, P, I) {
+      if (I && !I.auto && (I.pressed.has('Space') || I.pressed.has('KeyW') || I.pressed.has('ArrowUp'))) S.jumpBuf = true;
+      S.acc += Math.min(dt, 0.1);
+      const half = P.rtt / 2000, loss = P.loss / 100;
       while (S.acc >= DT) {
-        S.acc -= DT; S.t += DT; const d = dirAt(S.t), inp = { seq: S.seq++, d };
-        S.L[1].x = simX(S.L[1].x, d); S.L[2].x = simX(S.L[2].x, d); S.pend.push(inp); S.toS.push({ at: S.t + half, inp });
-        while (S.toS.length && S.toS[0].at <= S.t) { const m = S.toS.shift(); S.srv.x = simX(S.srv.x, m.inp.d); S.srv.last = m.inp.seq; }
-        if (P.hits && S.t >= S.hitAt) { const push = S.srv.x < 320 ? 55 : -55; S.srv.x = U.clamp(S.srv.x + push, 40, 600); S.hits.push({ t: S.t, x: S.srv.x }); S.hitAt = S.t + 2.6 + U.hash(S.seq, 5) * 1.5; }
-        if (!P.hits) S.hitAt = S.t + 1;
-        S.sendAcc += DT; if (S.sendAcc >= 1 / P.rate) { S.sendAcc -= 1 / P.rate; S.toC.push({ at: S.t + half, x: S.srv.x, last: S.srv.last }); }
-        while (S.toC.length && S.toC[0].at <= S.t) {
-          const s = S.toC.shift(); S.snap = s; S.L[0].x = s.x;
-          const b1 = S.L[1].x; S.L[1].x = s.x; if (Math.abs(b1 - s.x) > 1) S.L[1].j.push({ t: S.t, from: b1, to: s.x });
-          S.pend = S.pend.filter((p) => p.seq > s.last); const shown = S.L[2].x + S.L[2].off; let x = s.x; for (const p of S.pend) x = simX(x, p.d);
-          const e = shown - x; S.L[2].x = x; S.L[2].off = e; if (Math.abs(e) > 1) S.L[2].j.push({ t: S.t, from: shown, to: x });
+        const prevT = S.t;
+        S.acc -= DT; S.t += DT;
+        let d = 0, jump = false;
+        if (!I || I.auto) {
+          d = dirAt(S.t);
+          jump = (prevT % 1.6) > (S.t % 1.6);
+        } else {
+          d = (I.keys.has('KeyD') || I.keys.has('ArrowRight') ? 1 : 0) - (I.keys.has('KeyA') || I.keys.has('ArrowLeft') ? 1 : 0);
+          jump = S.jumpBuf || I.keys.has('Space') || I.keys.has('KeyW') || I.keys.has('ArrowUp');
+          S.jumpBuf = false;
         }
-        S.L[2].off = P.smooth ? S.L[2].off * Math.exp(-DT / (P.smooth / 1000)) : 0;
-        for (const l of S.L) if (l.j) l.j = l.j.filter((k) => S.t - k.t < 4); S.hits = S.hits.filter((k) => S.t - k.t < 4);
+        S.lastD = d; S.lastJump = jump;
+        const inp = { seq: S.seq++, d, jump };
+        Object.assign(S.L[1], stepAvatar(S.L[1], d, jump));
+        Object.assign(S.L[2], stepAvatar(S.L[2], d, jump));
+        S.pend.push(inp);
+        if (S.pend.length > 180) S.pend.shift();
+        // Client -> Server packet (subject to packet loss)
+        if (U.hash(inp.seq, 17, 3) >= loss) S.toS.push({ at: S.t + half, inp });
+        else S.dropped++;
+
+        while (S.toS.length && S.toS[0].at <= S.t) {
+          const m = S.toS.shift();
+          const ns = stepAvatar(S.srv, m.inp.d, m.inp.jump);
+          S.srv.x = ns.x; S.srv.y = ns.y; S.srv.vy = ns.vy; S.srv.last = m.inp.seq;
+        }
+        // Keep server gravity running even when client input packets are dropped
+        if (S.srv.y > 0 && !S.toS.length && loss > 0 && S.srv.last < inp.seq - 2) {
+          const ns = stepAvatar(S.srv, 0, false);
+          S.srv.y = ns.y; S.srv.vy = ns.vy;
+        }
+        if (P.hits && S.t >= S.hitAt) {
+          const push = S.srv.x < 320 ? 55 : -55;
+          S.srv.x = U.clamp(S.srv.x + push, 40, 600);
+          S.hits.push({ t: S.t, x: S.srv.x });
+          S.hitAt = S.t + 2.8 + U.hash(S.seq, 5) * 1.5;
+        }
+        if (!P.hits) S.hitAt = S.t + 1;
+
+        S.sendAcc += DT;
+        if (S.sendAcc >= 1 / P.rate) {
+          S.sendAcc -= 1 / P.rate;
+          const sid = S.snapSeq++;
+          // Server -> Client snapshot (subject to packet loss)
+          if (U.hash(sid, 43, 9) >= loss) S.toC.push({ at: S.t + half, x: S.srv.x, y: S.srv.y, vy: S.srv.vy, last: S.srv.last });
+          else S.dropped++;
+        }
+        while (S.toC.length && S.toC[0].at <= S.t) {
+          const s = S.toC.shift();
+          S.snap = s;
+          S.L[0].x = s.x; S.L[0].y = s.y; S.L[0].vy = s.vy;
+          // Lane 1: naive prediction overwritten by old server snapshot
+          const b1 = S.L[1].x;
+          S.L[1].x = s.x; S.L[1].y = s.y; S.L[1].vy = s.vy;
+          if (Math.abs(b1 - s.x) > 1) S.L[1].j.push({ t: S.t, from: b1, to: s.x });
+          // Lane 2: rewind to server snapshot & replay all unacknowledged inputs
+          S.pend = S.pend.filter((p) => p.seq > s.last);
+          const shownX = S.L[2].x + S.L[2].ox, shownY = S.L[2].y + S.L[2].oy;
+          let st = { x: s.x, y: s.y, vy: s.vy };
+          for (const p of S.pend) st = stepAvatar(st, p.d, p.jump);
+          S.reconciles++;
+          S.lastReplayed = S.pend.length;
+          const ex = shownX - st.x, ey = shownY - st.y;
+          S.L[2].x = st.x; S.L[2].y = st.y; S.L[2].vy = st.vy;
+          S.L[2].ox = ex; S.L[2].oy = ey;
+          if (Math.hypot(ex, ey) > 1.5) {
+            S.corrections++;
+            S.L[2].j.push({ t: S.t, from: shownX, to: st.x });
+          }
+        }
+        const decay = P.smooth ? Math.exp(-DT / (P.smooth / 1000)) : 0;
+        S.L[2].ox *= decay;
+        S.L[2].oy *= decay;
+        for (const l of S.L) if (l.j) l.j = l.j.filter((k) => S.t - k.t < 4);
+        S.hits = S.hits.filter((k) => S.t - k.t < 4);
       }
     },
-    draw(ctx, S, P, W, H) {
-      const worst = (lane) => Math.round(lane.j.reduce((most, k) => Math.max(most, Math.abs(k.from - k.to)), 0)), lag = Math.round(P.rtt + 500 / P.rate), d = dirAt(S.t);
+    draw(ctx, S, P, W, H, I) {
+      const worst = (lane) => Math.round(lane.j.reduce((most, k) => Math.max(most, Math.abs(k.from - k.to)), 0));
+      const lag = Math.round(P.rtt + 500 / P.rate), d = S.lastD, manual = I && !I.auto;
       U.lanes(ctx, H, [
-        { label: 'wait for the server', good: false, verdict: `${lag} ms late`, caption: 'nothing moves until the answer comes back' },
-        { label: 'move now, obey the server later', good: false, verdict: `snaps back up to ${worst(S.L[1])} px`, caption: 'the answer is already old when it arrives, so the robot is pulled back' },
-        { label: 'move now, then repeat the newest inputs', good: true, verdict: P.hits ? 'no delay, soft corrections' : 'no delay, no corrections', caption: 'start from the answer and play again what the server has not seen yet' },
+        { label: 'wait for the server', good: false, verdict: `${lag} ms late${P.loss ? ` · ${P.loss}% loss` : ''}`, caption: 'nothing moves or jumps until the server snapshot returns' },
+        { label: 'predict, no reconciliation', good: false, verdict: `snaps back up to ${worst(S.L[1])} px`, caption: 'stale server snapshots overwrite local motion and cause rubber-banding' },
+        {
+          label: 'predict + rewind & replay reconciliation',
+          good: true,
+          verdict: `unacked ${S.pend.length} · reconciles ${S.reconciles} (${S.corrections} fixed)`,
+          caption: 'rewinds to each authoritative snapshot and replays every unacknowledged input in order',
+        },
       ], (ctx, w, h, i) => {
-        const ground = h - 34, lane = S.L[i], shown = i === 2 ? lane.x + lane.off : lane.x, color = [C.bad, C.accent, C.good][i];
+        const ground = h - 30, lane = S.L[i];
+        const shownX = i === 2 ? lane.x + lane.ox : lane.x;
+        const shownY = Math.max(0, i === 2 ? lane.y + lane.oy : lane.y);
+        const color = [C.bad, C.accent, C.good][i];
         U.world(ctx, 0, 0, w, h, { theme: 'snow', line: ground, ground: true, seed: 3 + i, sun: i === 0 });
-        for (const hit of S.hits) { const age = S.t - hit.t; if (age < 0.6) { U.hero(ctx, hit.x + (hit.x < 320 ? -40 : 40), ground, { kind: 'brute', h: 34, color: C.violet, face: hit.x < 320 ? 1 : -1, alpha: 1 - age / 0.6 }); U.burst(ctx, hit.x, ground - 18, 14 + age * 20, C.bad); } }
+        for (const hit of S.hits) {
+          const age = S.t - hit.t;
+          if (age < 0.6) {
+            U.hero(ctx, hit.x + (hit.x < 320 ? -40 : 40), ground, { kind: 'brute', h: 32, color: C.violet, face: hit.x < 320 ? 1 : -1, alpha: 1 - age / 0.6 });
+            U.burst(ctx, hit.x, ground - 18, 14 + age * 20, C.bad);
+          }
+        }
         if (S.snap) {
-          const from = Math.min(S.snap.x, shown), to = Math.max(S.snap.x, shown);
-          if (to - from > 14) { ctx.fillStyle = C.bg; for (let x = from + 10; x < to - 10; x += 8) ctx.fillRect(x, ground - 16, 4, 2); }
-          U.hero(ctx, S.snap.x, ground, { h: 32, ghost: true, color: C.bg });
-          if (to - from > 44) U.text(ctx, 'server', S.snap.x, ground - 38, C.bg, 10.5, 'center');
+          const sx = S.snap.x, sy = S.snap.y || 0;
+          const dist = Math.hypot(sx - shownX, sy - shownY);
+          if (dist > 14) {
+            ctx.strokeStyle = C.bg + 'bb'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(sx, ground - sy - 16); ctx.lineTo(shownX, ground - shownY - 16); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          U.hero(ctx, sx, ground - sy, { h: 30, ghost: true, color: C.bg, air: sy > 2 });
+          if (dist > 36) U.text(ctx, 'server', sx, ground - sy - 36, C.bg, 10, 'center');
         }
         for (const jump of lane.j || []) {
           const age = S.t - jump.t, size = Math.abs(jump.from - jump.to);
           if (age > 0.5 || size < 4) continue;
           ctx.globalAlpha = 1 - age / 0.5;
-          U.hero(ctx, jump.from, ground, { h: 32, color, alpha: 0.45 });
-          if (jump === lane.j[lane.j.length - 1]) U.text(ctx, `${Math.round(size)} px`, (jump.from + jump.to) / 2, ground - 40, C.bg, 11, 'center');
+          U.hero(ctx, jump.from, ground, { h: 30, color, alpha: 0.45 });
+          if (jump === lane.j[lane.j.length - 1]) U.text(ctx, `${Math.round(size)} px`, (jump.from + jump.to) / 2, ground - 38, C.bg, 10.5, 'center');
           ctx.globalAlpha = 1;
         }
-        U.shadow(ctx, shown, ground);
-        U.hero(ctx, shown, ground, { h: 32, color, face: d || 1, run: d ? S.t * 18 : null });
-        U.keycap(ctx, w - 62, 34, '←', d < 0); U.keycap(ctx, w - 36, 34, '→', d > 0);
+        U.shadow(ctx, shownX, ground, shownY);
+        U.hero(ctx, shownX, ground - shownY, { h: 30, color, face: d || 1, air: shownY > 2, run: d && shownY <= 2 ? S.t * 18 : null });
+        if (i === 2) {
+          // Live unacked input queue bar + rewind/replay HUD
+          const q = S.pend.length, maxBars = 24;
+          U.tag(ctx, 10, 44, `unacked queue: ${q} · replayed: ${S.lastReplayed}`, C.info, 'left');
+          for (let k = 0; k < Math.min(q, maxBars); k++) {
+            ctx.fillStyle = k < 10 ? C.info : k < 18 ? C.accent : C.bad;
+            ctx.fillRect(10 + k * 6, 56, 4, 6);
+          }
+          if (q > maxBars) U.text(ctx, `+${q - maxBars}`, 10 + maxBars * 6 + 3, 62, C.bad, 9);
+          if (manual) U.tag(ctx, 10, h - 18, 'your turn', C.good, 'left');
+        }
+        U.keycap(ctx, w - 88, 34, '←', d < 0);
+        U.keycap(ctx, w - 62, 34, '→', d > 0);
+        U.keycap(ctx, w - 36, 34, '↑', S.lastJump || shownY > 2);
       });
     },
   });

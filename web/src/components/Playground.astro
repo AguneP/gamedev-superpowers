@@ -1,7 +1,8 @@
 ---
-import { getLesson } from '../lib/handbook';
+import { getDemoScripts, getLesson } from '../lib/handbook';
 import { lessonUrl } from '../lib/site';
 import Switch from './Switch.astro';
+import '../styles/demo.css';
 
 const techniques = [
   { id: 'coyote', slug: 'coyote-time', value: '120 ms grace after ledge' },
@@ -15,65 +16,241 @@ const lanes = [
   { id: 'plain', label: 'Raw physics check (isGrounded only)' },
   { id: 'taught', label: 'With enabled techniques' },
 ];
+
+const extraLabs = [
+  {
+    id: 'bsp',
+    tab: 'BSP visibility',
+    slug: 'bsp-trees',
+    scripts: getDemoScripts('bsp-trees'),
+    kicker: 'Classic 3D · Front-to-back traversal',
+    title: 'Walk a precomputed BSP tree without a depth buffer',
+    note: 'Drag the camera on the map or use WASD/arrows. Toggle split planes or step through wall order to see DOOM-style column coverage stop early.',
+  },
+  {
+    id: 'lighting',
+    tab: 'GPU tiled lighting',
+    slug: 'lighting-models',
+    scripts: getDemoScripts('lighting-models'),
+    kicker: 'WebGL fragment shaders · Naive forward vs tiled',
+    title: 'Break the pixels × lights bottleneck on the GPU',
+    note: 'Top lane evaluates every lantern in the scene; bottom lane reads only its tile’s light list. Toggle "Visualize cost" to see per-pixel shader work.',
+  },
+  {
+    id: 'cache',
+    tab: 'CPU cache lines',
+    slug: 'entity-component-system',
+    scripts: getDemoScripts('entity-component-system'),
+    kicker: 'Data-oriented design · 64-byte L1 lines',
+    title: 'Why contiguous arrays beat scattered objects in RAM',
+    note: 'Compare scattered heap objects (25% cache-line utilization) against packed Structure-of-Arrays floats (100% utilization) with live browser timing.',
+  },
+];
 ---
 
-<section class="playground" data-playground aria-label="Game-development study lab">
-  <div class="session">
-    <p class="lab-kicker" data-beat>Game-development study lab · 120 Hz fixed step</p>
-    <p class="lab-title" data-beat>Isolate one technique at a time against a raw baseline</p>
-    <p class="lab-note" data-beat>
-      Both runners receive the exact same input. Toggle each system below to measure how timing windows, feedback, and depth cues change the result.
-    </p>
-    <ul>
-      {techniques.map(({ id, slug, name, value }) => (
-        <li data-beat>
-          <div>
-            <a href={lessonUrl(slug)}>{name}</a>
-            <span>{value}</span>
-          </div>
-          <Switch label={name} technique={id} />
-        </li>
-      ))}
-    </ul>
+<section class="study-lab" data-study-lab aria-label="Game-development study lab">
+  <div class="lab-tabs" role="tablist" aria-label="Study lab disciplines">
+    <span class="lab-badge">Study lab</span>
+    <button type="button" role="tab" id="lab-tab-input" aria-controls="lab-panel-input" aria-selected="true" data-lab-tab="input">
+      Input timing
+    </button>
+    {extraLabs.map(({ id, tab }) => (
+      <button type="button" role="tab" id={`lab-tab-${id}`} aria-controls={`lab-panel-${id}`} aria-selected="false" data-lab-tab={id}>
+        {tab}
+      </button>
+    ))}
   </div>
 
-  <div class="game">
-    <div data-stage>
-      {lanes.map(({ id, label }) => (
-        <div data-lane={id}>
-          <div class="status">
-            <span>{label}</span>
-            <span class="verdict" data-verdict></span>
-            <span>Falls <b data-falls>0</b></span>
-          </div>
-          <canvas aria-hidden="true"></canvas>
+  <div role="tabpanel" id="lab-panel-input" aria-labelledby="lab-tab-input" data-lab-panel="input">
+    <div class="playground" data-playground>
+      <div class="session">
+        <p class="lab-kicker" data-beat>120 Hz fixed step · identical input on both lanes</p>
+        <p class="lab-title" data-beat>Isolate one technique at a time against a raw baseline</p>
+        <p class="lab-note" data-beat>
+          Both runners receive the exact same input. Toggle each system below to measure how timing windows, feedback, and depth cues change the result.
+        </p>
+        <ul>
+          {techniques.map(({ id, slug, name, value }) => (
+            <li data-beat>
+              <div>
+                <a href={lessonUrl(slug)}>{name}</a>
+                <span>{value}</span>
+              </div>
+              <Switch label={name} technique={id} />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="game">
+        <div data-stage>
+          {lanes.map(({ id, label }) => (
+            <div data-lane={id}>
+              <div class="status">
+                <span>{label}</span>
+                <span class="verdict" data-verdict></span>
+                <span>Falls <b data-falls>0</b></span>
+              </div>
+              <canvas aria-hidden="true"></canvas>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
-    <div class="controls">
-      <button type="button" class="jump" data-jump>Jump <kbd>Space</kbd></button>
-      <p>One button drives both runners.</p>
-      <button type="button" class="replay" data-replay>Step through</button>
-      <button type="button" class="pause" data-pause>Pause</button>
+        <div class="controls">
+          <button type="button" class="jump" data-jump>Jump <kbd>Space</kbd></button>
+          <p>One button drives both runners.</p>
+          <button type="button" class="replay" data-replay>Step through</button>
+          <button type="button" class="pause" data-pause>Pause</button>
+        </div>
+      </div>
     </div>
   </div>
+
+  {extraLabs.map(({ id, slug, scripts, kicker, title, note }) => (
+    <div role="tabpanel" id={`lab-panel-${id}`} aria-labelledby={`lab-tab-${id}`} data-lab-panel={id} hidden>
+      <div class="demo-lab">
+        <div class="demo-lab-head">
+          <div>
+            <p class="lab-kicker">{kicker}</p>
+            <p class="lab-title">{title}</p>
+            <p class="lab-note">{note}</p>
+          </div>
+          <a class="lab-lesson-link" href={lessonUrl(slug)}>Read the deep dive →</a>
+        </div>
+        <div class="demo" data-lazy-demo data-slug={slug} data-scripts={scripts} />
+      </div>
+    </div>
+  ))}
 </section>
 
 <script>
+  import { mountDemo } from '../scripts/demo-player';
   import { mountPlayground } from '../scripts/playground';
 
   document.querySelectorAll<HTMLElement>('[data-playground]').forEach(mountPlayground);
+
+  document.querySelectorAll<HTMLElement>('[data-study-lab]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-lab-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-lab-panel]')];
+    const mounted = new Set<HTMLElement>();
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.labTab === id)));
+      panels.forEach((panel) => {
+        const show = panel.dataset.labPanel === id;
+        panel.hidden = !show;
+        if (show) {
+          const host = panel.querySelector<HTMLElement>('[data-lazy-demo]');
+          if (host && !mounted.has(host)) {
+            mounted.add(host);
+            mountDemo(host).catch(console.error);
+          }
+        }
+      });
+    };
+
+    tabs.forEach((tab) => tab.addEventListener('click', () => activate(tab.dataset.labTab!)));
+  });
 </script>
 
 <style>
-  .playground {
-    display: grid;
-    grid-template-columns: var(--playground-sidebar) minmax(0, 1fr);
+  .study-lab {
     overflow: hidden;
     border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
     box-shadow: var(--shadow-panel);
+  }
+
+  .lab-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-surface-raised);
+  }
+
+  .lab-badge {
+    margin-right: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    text-transform: uppercase;
+  }
+
+  .lab-tabs button {
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .lab-tabs button:hover {
+    border-color: var(--color-control-line);
+    color: var(--color-text);
+  }
+
+  .lab-tabs button[aria-selected='true'] {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: var(--weight-medium);
+  }
+
+  .demo-lab {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .demo-lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .demo-lab-head > div {
+    display: grid;
+    gap: var(--space-1);
+    max-width: var(--size-prose);
+  }
+
+  .lab-lesson-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .lab-lesson-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .demo-lab .demo {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .playground {
+    display: grid;
+    grid-template-columns: var(--playground-sidebar) minmax(0, 1fr);
+    background: var(--color-surface);
   }
 
   .session {

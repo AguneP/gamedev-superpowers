@@ -596,21 +596,6 @@
   "takeaway": "The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending."
  },
  {
-  "game": "Half-Life 2",
-  "studio": "Valve",
-  "title": "Shading in Valve's Source Engine",
-  "by": "Jason Mitchell, Gary McTaggart, Chris Green",
-  "year": 2006,
-  "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
-  "url": "https://advances.realtimerendering.com/s2006/Chapter7-Shading_in_Valve%27s_Source_Engine.pdf",
-  "concepts": [
-   "normal-map",
-   "lighting-models",
-   "global-illumination"
-  ],
-  "takeaway": "Radiosity normal mapping stores baked light in three basis directions so normal maps still respond to bounced light, and ambient cubes light moving characters to match."
- },
- {
   "game": "Left 4 Dead",
   "studio": "Valve",
   "title": "The AI Systems of Left 4 Dead",

@@ -340,7 +340,9 @@
 
   // ---------- Object pooling ----------
   define('object-pooling', {
-    h: 340, hint: 'The same bullets both ways. Top allocates a new object per shot; the garbage piles up until the collector pauses the game.',
+    h: 340, fidelity: 'model',
+    modelNote: 'Tracks real bullet allocations versus a fixed pool, but the 11 ms baseline and 110 ms GC pause spikes on the frame-time graph are modeled rather than measured from the browser’s garbage collector.',
+    hint: 'The same bullets both ways. Top allocates a new object per shot; the garbage piles up until the collector pauses the game.',
     params: [{ k: 'rate', label: 'Fire rate', min: 10, max: 400, step: 10, v: 120, unit: ' /s' }, { k: 'pool', label: 'Pool size', min: 20, max: 400, step: 10, v: 150, reset: true }],
     init: (P) => ({ t: 0, acc: 0, b: [[], Array.from({ length: P.pool }, () => ({ on: false }))], garbage: 0, gc: 0, gcs: 0, allocs: 0, miss: 0, ft: [[], []], rnd: U.rng(4) }),
     update(S, dt, P) {

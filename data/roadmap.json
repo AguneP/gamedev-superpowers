@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-17",
   "mission": "Turn every lesson from a short summary + agent prompt into a first-principles human engineering reference with real runnable code, honest simulations, hardware numbers, and debugging questions.",
-  "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
+  "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/smoke.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
     "deep_dive_lesson": [
       "Lives in data/lessons/<slug>.md (rendered directly on /lessons/<slug>/ for humans).",
@@ -20,8 +20,8 @@
   "tracks": [
     {
       "id": "flagship-deep-dives",
-      "title": "Flagship first-principles deep-dive lessons",
-      "description": "Core systems, graphics, physics, netcode, and feel lessons rewritten in data/lessons/<slug>.md for human engineers.",
+      "title": "First-principles deep-dive lessons",
+      "description": "Core systems, graphics, physics, netcode, audio, AI, and animation lessons rewritten in data/lessons/<slug>.md for human engineers.",
       "items": [
         { "slug": "bsp-trees", "status": "done", "kind": "deep-dive", "summary": "Plane half-spaces, splitter cost heuristic, DOOM solidsegs early-exit, and why modern GPUs switched to BVHs." },
         { "slug": "fixed-timestep", "status": "done", "kind": "deep-dive", "summary": "Apex-height divergence math, Fiedler accumulator loop, spiral-of-death cap, render interpolation, input edge latching." },
@@ -33,16 +33,24 @@
         { "slug": "mipmaps", "status": "done", "kind": "deep-dive", "summary": "Nyquist undersampling, 4/3 memory geometric series, 2x2 quad ddx/ddy LOD math, anisotropic footprints, sRGB & normal-map pitfalls." },
         { "slug": "client-prediction", "status": "done", "kind": "deep-dive", "summary": "100 ms RTT input lag math, ring-buffer command replay, server reconciliation code, visual error smoothing, redundant UDP inputs." },
         { "slug": "coyote-time", "status": "done", "kind": "deep-dive", "summary": "Visual-motor latency vs 16.67 ms frames, unified coyote + input buffer + variable jump controller, double-jump & slope bugs." },
-        { "slug": "constraint-solvers", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Sequential impulses vs PBD vs XPBD compliance math, mass-ratio convergence, warm starting, and substepping proof." },
-        { "slug": "gpu-driven-rendering", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Multi-draw indirect buffer layout, Hi-Z mip construction, two-phase occlusion culling, meshlet culling, bindless state." },
-        { "slug": "path-tracing", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Rendering equation Monte Carlo estimator, cosine hemisphere sampling, Next Event Estimation, MIS balance heuristic, firefly clamping." },
-        { "slug": "shadow-mapping", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Shadow acne vs peter-panning math, slope-scale + normal-offset bias, PCF vs PCSS, cascaded shadow map texel snapping." },
-        { "slug": "lag-compensation", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Hitbox history ring buffer, interpolation tick reconstruction, max rewind cap trade-off (favor the shooter vs dying behind cover)." },
-        { "slug": "tunneling", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Discrete overlap failure condition (v*dt > thickness), swept AABB Minkowski difference, TOI bisection, conservative advancement." },
-        { "slug": "spatial-partitioning", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Uniform spatial hash grid vs quadtree/octree vs sweep-and-prune vs dynamic BVH with real O(N) vs O(N log N) break-even numbers." },
-        { "slug": "pbr", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Cook-Torrance microfacet BRDF (GGX NDF, Smith geometry, Schlick Fresnel), energy conservation, metallic/roughness parameterization." },
-        { "slug": "shader-compilation-hitches", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "PSO permutation explosion, SPIR-V/DXIL to native ISA compile stalls, PSO precaching, pipeline libraries, and ubershader trade-offs." },
-        { "slug": "job-systems", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Work-stealing lock-free Chase-Lev deque, fiber vs task graphs, false sharing on 64-byte cache lines, frame dependency DAGs." }
+        { "slug": "constraint-solvers", "status": "done", "kind": "deep-dive", "summary": "Penalty spring instability math, 3D Sequential Impulse (PGS) with warm starting and Coulomb friction, XPBD/substep trade-offs." },
+        { "slug": "gpu-driven-rendering", "status": "done", "kind": "deep-dive", "summary": "Megabuffer + two-phase Reverse-Z Hi-Z architecture, complete GLSL 4.60 compute culling shader with subgroup compaction and MDI." },
+        { "slug": "path-tracing", "status": "done", "kind": "deep-dive", "summary": "Rendering equation Monte Carlo variance, NEE + Veach MIS power heuristic, Russian Roulette, complete C++ loop with Jacobian." },
+        { "slug": "shadow-maps", "status": "done", "kind": "deep-dive", "summary": "Perspective aliasing, acne vs peter-panning math, CSM bounding-sphere texel snapping, normal-offset bias, rotated Vogel-disk PCF." },
+        { "slug": "lag-compensation", "status": "done", "kind": "deep-dive", "summary": "Three-timeline rewind model, C++ hitbox history ring buffer, snapshot interpolation, ray-capsule test, and anti-backtrack caps." },
+        { "slug": "tunneling", "status": "done", "kind": "deep-dive", "summary": "Discrete velocity-vs-thickness failure math, swept AABB, speculative contacts, and rotational Conservative Advancement in C++." },
+        { "slug": "spatial-partitioning", "status": "done", "kind": "deep-dive", "summary": "L1 brute-force break-even, Uniform Grid vs Quadtree vs SAP vs BVH table, zero-alloc counting-sort FlatSpatialHash + 32B BVHNode." },
+        { "slug": "pbr-maps", "status": "done", "kind": "deep-dive", "summary": "sRGB-vs-linear roughness math, ORM packing & BC7/BC5 VRAM math, GLSL Cook-Torrance GGX + Kaplanyan specular AA." },
+        { "slug": "shader-compilation-hitches", "status": "done", "kind": "deep-dive", "summary": "Cold DXIL/SPIR-V -> ISA hitch math, permutation explosion, QA manifest prewarm, C++20 AsyncPsoCache & Vulkan GPL." },
+        { "slug": "multithreading", "status": "done", "kind": "deep-dive", "summary": "Core starvation, 64B/128B false sharing, fork-join task DAGs, lock-free Chase-Lev WorkStealingDeque with exact memory orders." },
+        { "slug": "quaternions", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Gimbal lock Jacobian proof, unit-quaternion rotation sandwich q*v*q^-1, double-cover sign flip, SLERP vs NLERP, tangent-frame packing." },
+        { "slug": "z-fighting", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "IEEE-754 float24 mantissa distribution, standard [0,1] vs Reverse-Z precision plot, infinite far plane projection matrix." },
+        { "slug": "anti-aliasing", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "MSAA coverage vs shading rate, FXAA luma edge search, TAA Halton subpixel jitter + YCoCg variance clipping + disocclusion rejection." },
+        { "slug": "deterministic-lockstep", "status": "open", "kind": "deep-dive", "priority": "high", "summary": "Input delay vs rollback netcode (GGPO), fixed-point & state-hash desync detection, snapshot serialization budgets." },
+        { "slug": "pathfinding", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "A* admissible heuristics, binary heap + flat-array open set, JPS, navmesh funnel string-pulling, and flow-field break-even." },
+        { "slug": "animation-blending-ik", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Dual-quaternion vs linear blend skinning, inertialization blending, two-bone analytical IK + FABRIK constraints." },
+        { "slug": "sound-occlusion", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Low-pass IIR filter cutoff math, portal/diffraction path length vs direct raycasts, voice-priority virtualization budgets." },
+        { "slug": "chunk-streaming", "status": "open", "kind": "deep-dive", "priority": "medium", "summary": "Async ring-buffer I/O, DirectStorage / decompression threads, floating-origin precision rebase, seamless LOD handoffs." }
       ]
     },
     {
@@ -50,16 +58,20 @@
       "title": "Demo fidelity upgrades & real simulations",
       "description": "Replace fake or scripted diagrams with real live simulations, direct controls, or explicit conceptual-model disclosures.",
       "items": [
-        { "slug": "lighting-models", "status": "done", "kind": "demo", "summary": "Run actual naive-forward vs tiled fragment shader modes in WebGL instead of rendering the same tiled shader in both lanes." },
-        { "slug": "bsp-trees", "status": "done", "kind": "demo", "summary": "Interactive camera control, balanced splitter heuristic, split-plane & traversal step view, and real per-wall distance rasterization." },
-        { "slug": "signed-distance-fields", "status": "done", "kind": "demo", "summary": "Eliminate per-frame DOM canvas + ImageData allocations inside draw()." },
-        { "slug": "compute-shaders", "status": "done", "kind": "demo", "summary": "Replace 16-coin cartoon with SIMT warp divergence + shared-memory barrier execution model with honest model disclosure." },
-        { "slug": "gpu-driven-rendering", "status": "done", "kind": "demo", "summary": "Real 1D Hi-Z depth pyramid + two-phase occlusion culling model with honest model disclosure." },
-        { "slug": "entity-component-system", "status": "done", "kind": "demo", "summary": "Replace scripted memory bar with real 64-byte cache-line AoS vs SoA byte utilization inspector + honest JS benchmark note." },
-        { "slug": "shadow-mapping", "status": "open", "kind": "demo", "priority": "high", "summary": "Interactive shadow-map texel grid, normal-offset bias slider, and cascaded frustum split visualizer in WebGL." },
-        { "slug": "portal-rendering", "status": "open", "kind": "demo", "priority": "high", "summary": "Add interactive camera drag/aim and show oblique near-plane clipping failure vs fix." },
-        { "slug": "client-prediction", "status": "open", "kind": "demo", "priority": "high", "summary": "Playable WASD/Arrow character with live packet-loss/RTT sliders showing predicted vs server ghost and rewind-replay ticks." },
-        { "slug": "tunneling", "status": "open", "kind": "demo", "priority": "medium", "summary": "Interactive bullet aim + swept continuous collision TOI visualization alongside discrete step failure." }
+        { "slug": "lighting-models", "status": "done", "kind": "demo", "summary": "Actual naive-forward vs tiled fragment shader modes in WebGL + shader cost visualizer + software-renderer timer guard." },
+        { "slug": "bsp-trees", "status": "done", "kind": "demo", "summary": "Interactive camera control, balanced splitter heuristic, split-plane & traversal step view, real per-wall distance rasterization." },
+        { "slug": "signed-distance-fields", "status": "done", "kind": "demo", "summary": "Eliminated per-frame DOM canvas + ImageData allocations inside draw()." },
+        { "slug": "compute-shaders", "status": "done", "kind": "demo", "summary": "Cycle-level SIMT warp divergence + shared-memory barrier race model with honest model disclosure." },
+        { "slug": "gpu-driven-rendering", "status": "done", "kind": "demo", "summary": "64-texel 1D depth buffer, 7-level Hi-Z pyramid, and toggleable two-phase occlusion culling with honest model disclosure." },
+        { "slug": "entity-component-system", "status": "done", "kind": "demo", "summary": "Real 64-byte L1 cache-line AoS vs SoA byte utilization inspector + live JS benchmark disclosure." },
+        { "slug": "shadow-maps", "status": "done", "kind": "demo", "summary": "Interactive resolution, depth/normal-offset bias, live PCF toggle, light-space texel snapping, and texel/CSM overlays." },
+        { "slug": "portal-rendering", "status": "done", "kind": "demo", "summary": "Interactive camera drag/aim + live 2.5D oblique near-plane clipping failure vs fix." },
+        { "slug": "client-prediction", "status": "done", "kind": "demo", "summary": "Playable WASD/Arrow/Space character with live RTT & packet-loss sliders, server ghost, and rewind/replay counters." },
+        { "slug": "tunneling", "status": "done", "kind": "demo", "summary": "Interactive aim/fire comparing discrete step skip against swept Minkowski AABB CCD with exact TOI t." },
+        { "slug": "conceptual-demos-audit-wave-1", "status": "done", "kind": "demo", "summary": "Added honest fidelity:'model' badges and modelNote disclosures across 25 conceptual demos in prod, design, creativity, tools, systems, history, jobs, arch, multiplayer." },
+        { "slug": "conceptual-demos-audit-wave-2", "status": "open", "kind": "demo", "priority": "medium", "summary": "Audit remaining demo files (animation, art, environment, materials, post, vr, worldgen) for per-frame allocations and honest fidelity/modelNote labels." },
+        { "slug": "quaternions-demo-upgrade", "status": "open", "kind": "demo", "priority": "medium", "summary": "Add direct mouse-orbit / interactive Euler gimbal-lock manipulator alongside SLERP vs NLERP angular-velocity readout." },
+        { "slug": "z-fighting-demo-upgrade", "status": "open", "kind": "demo", "priority": "medium", "summary": "Add Reverse-Z float32 vs standard Z depth-precision graph alongside the live WebGL coplanar plane test." }
       ]
     },
     {
@@ -67,9 +79,20 @@
       "title": "Upgrade trivia questions to real debugging & reasoning checks",
       "description": "Replace vocabulary recall in data/questions.json with real bug-diagnosis, math, and trade-off questions (improves Daily, Roadmap, and Lesson Quick Checks).",
       "items": [
-        { "slug": "flagship-10-questions", "status": "done", "kind": "questions", "summary": "Upgraded questions for bsp-trees, fixed-timestep, compute-shaders, integrators, lighting-models, entity-component-system, ray-tracing, mipmaps, client-prediction, coyote-time." },
-        { "slug": "rendering-chapter-questions", "status": "open", "kind": "questions", "priority": "high", "summary": "Audit and rewrite vocabulary-recall questions across 3D basics, Lighting, Materials, and Post-processing chapters." },
-        { "slug": "networking-physics-questions", "status": "open", "kind": "questions", "priority": "high", "summary": "Audit and rewrite questions across Physics, Collision, and Networking chapters to test bug diagnosis and numeric reasoning." }
+        { "slug": "flagship-10-questions", "status": "done", "kind": "questions", "summary": "Upgraded questions for core flagship lessons." },
+        { "slug": "rendering-physics-networking-questions", "status": "done", "kind": "questions", "summary": "Upgraded 69 lessons (142 questions) across 3d, textures, materials, light, post, gpu, perf, physics, collision, time, and net chapters." },
+        { "slug": "gameplay-ai-animation-audio-questions", "status": "open", "kind": "questions", "priority": "medium", "summary": "Audit and upgrade vocabulary-recall questions across game feel, AI, animation, audio, procgen, VR, and architecture chapters." }
+      ]
+    },
+    {
+      "id": "platform-and-tooling",
+      "title": "Site performance, testing, and build-guide tooling",
+      "description": "Keep the site fast, lightweight, and verifiable end-to-end.",
+      "items": [
+        { "slug": "slim-roadmap-sources-books-payloads", "status": "done", "kind": "platform", "summary": "Eliminated 1.96 MB handbook/data.js fetches on /roadmap/, /sources/, and /books/ via build-time JSON payloads." },
+        { "slug": "smoke-test-for-astro-dist", "status": "done", "kind": "platform", "summary": "Rewrote tools/smoke.py to verify web/dist end-to-end (hero study lab, deep dives, fidelity badges, poster cards, zero data.js fetches)." },
+        { "slug": "build-guide-starter-scaffolds", "status": "done", "kind": "platform", "summary": "Added minimal runnable starter scaffolds with syntax highlighting and Copy buttons to all 11 Build-It guides." },
+        { "slug": "tree-shake-three-js-bundle", "status": "open", "kind": "platform", "priority": "low", "summary": "Replace global 756 KB vendor/three.min.js with a tree-shaken ES module bundle exporting only the Three.js primitives used by demos." }
       ]
     }
   ]

@@ -159,7 +159,8 @@
   }
 
   define('rapid-prototyping', {
-    h: 400,
+    h: 400, fidelity: 'model',
+    modelNote: 'A 20-day production-schedule model with four pre-scored prototypes comparing upfront art investment against fast graybox iteration.',
     hint: 'One made-up project with four weeks of work, one square per day. Top: the first idea gets its art before anybody plays it. Bottom: every idea is tried as gray boxes first, and only the one that testers want to play again gets art. Make the prototypes slower and the best idea is never reached.',
     params: [
       { k: 'days', label: 'Days per gray prototype', min: 1, max: 6, step: 1, v: 2, unit: ' d' },
@@ -220,7 +221,8 @@
   const square = (row, col) => [GRID.x + col * (GRID.w + GRID.gap), GRID.y + row * (GRID.h + GRID.gap), GRID.w, GRID.h];
 
   define('combinatorial-ideation', {
-    h: 320,
+    h: 320, fidelity: 'model',
+    modelNote: 'An interactive design-space matrix running nine automated micro-prototypes to show how pairing one familiar genre with one rule twist yields readable novelty.',
     tip: 'Click a square to run that mix',
     hint: 'Rows are games you already know. Columns are one new rule. Each square is a different game, and all nine really run from the same six parts. Set the rules at once to 0 for a copy of a known game, or to 3 to see why one surprise is enough.',
     params: [{ k: 'rules', label: 'New rules at once', min: 0, max: 3, step: 1, v: 1, reset: true }],
@@ -523,7 +525,8 @@
 
   // ---------- 5. Divergence, convergence & incubation ----------
   define('divergence-and-incubation', {
-    h: 400,
+    h: 400, fidelity: 'model',
+    modelNote: 'Models creative ideation as agents exploring a 1D fitness landscape to show how divergent sketches and incubation breaks escape local optima.',
     hint: 'The higher the ground, the better the idea. Top: judging from the start only climbs the nearest hill. Bottom: many sketches spread out, breaks let them jump valleys, and then the best one climbs.',
     params: [
       { k: 'ideas', label: 'Divergent sketches', min: 2, max: 14, step: 1, v: 8 },
@@ -603,7 +606,8 @@
 
   // ---------- 6. Playtesting & killing your darlings ----------
   define('playtesting-and-kill-your-darlings', {
-    h: 400,
+    h: 400, fidelity: 'model',
+    modelNote: 'Models new-player navigation with probabilistic attraction toward a dead-end side room versus a lit exit rather than simulating real player vision.',
     tip: 'Click the bottom room to place a signpost', hint: 'New players look for the exit. Top: a shiny side room the designer loves pulls them away. Bottom: the side room is cut and the exit is lit. Click the bottom room to place a signpost.',
     params: [
       { k: 'cut', label: 'Bottom: cut the side room', type: 'bool', v: true },
