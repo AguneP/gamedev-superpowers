@@ -17,12 +17,12 @@ const lanes = [
 ];
 ---
 
-<section class="playground" data-playground aria-label="Interactive game-feel comparison">
+<section class="playground" data-playground aria-label="Game-development study lab">
   <div class="session">
-    <p class="lab-kicker" data-beat>Live 120 Hz simulation · same input on both lanes</p>
-    <p class="lab-title" data-beat>Why a mathematically exact jump check feels broken</p>
+    <p class="lab-kicker" data-beat>Game-development study lab · 120 Hz fixed step</p>
+    <p class="lab-title" data-beat>Isolate one technique at a time against a raw baseline</p>
     <p class="lab-note" data-beat>
-      Human thumbs routinely land 30–90 ms after leaving a ledge or before touching down. Toggle each technique below to isolate what it fixes.
+      Both runners receive the exact same input. Toggle each system below to measure how timing windows, feedback, and depth cues change the result.
     </p>
     <ul>
       {techniques.map(({ id, slug, name, value }) => (
