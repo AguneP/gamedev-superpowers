@@ -30,6 +30,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - attacks hit during wind-up or recovery; one swing hits the same enemy many times; hits register on sprite overlap that looks wrong: [Hitbox and hurtbox](../../game-collision/lessons/hitbox-hurtbox.md)
 - hitscan hits the shooter: [Raycasting](../../game-collision/lessons/raycasting.md)
+- A convex overlap test reports a hit but gives no push-out vector: [GJK and EPA](../../game-collision/lessons/gjk-epa.md)
 
 ## Multiplayer
 

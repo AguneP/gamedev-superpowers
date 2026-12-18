@@ -340,13 +340,14 @@
 
   // ---------- Object pooling ----------
   define('object-pooling', {
+    tip: 'Hold to fire a 400-shot-per-second burst',
     h: 340, fidelity: 'model',
     modelNote: 'Tracks real bullet allocations versus a fixed pool, but the 11 ms baseline and 110 ms GC pause spikes on the frame-time graph are modeled rather than measured from the browser’s garbage collector.',
     hint: 'The same bullets both ways. Top allocates a new object per shot; the garbage piles up until the collector pauses the game.',
     params: [{ k: 'rate', label: 'Fire rate', min: 10, max: 400, step: 10, v: 120, unit: ' /s' }, { k: 'pool', label: 'Pool size', min: 20, max: 400, step: 10, v: 150, reset: true }],
     init: (P) => ({ t: 0, acc: 0, b: [[], Array.from({ length: P.pool }, () => ({ on: false }))], garbage: 0, gc: 0, gcs: 0, allocs: 0, miss: 0, ft: [[], []], rnd: U.rng(4) }),
-    update(S, dt, P) {
-      S.t += dt; S.acc += P.rate * dt; const gy = 92 + Math.sin(S.t * 2.2) * 34; let spike = 0;
+    update(S, dt, P, I) {
+      S.t += dt; S.acc += (I.mouse.down ? 400 : P.rate) * dt; const gy = 92 + Math.sin(S.t * 2.2) * 34; let spike = 0;
       while (S.acc >= 1) { S.acc -= 1;
         S.b[0].push({ x: 70, y: gy, on: true }); S.allocs++;
         const p = S.b[1].find((q) => !q.on); if (p) Object.assign(p, { on: true, x: 70, y: gy }); else S.miss++; }

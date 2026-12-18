@@ -47,7 +47,8 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Continuous Collision](https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf) (Erin Catto (Box2D), 2013). The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.5 Dynamic Intersection Tests (swept spheres, moving AABBs, interval halving)). The exact tests behind a sweep: what to compute when the object moves between frames.
 - [Continuous collision detection (CCD)](https://docs.unity3d.com/Manual/ContinuousCollisionDetection.html) (Unity Manual, 2024). Explains the difference between sweep-based and speculative CCD in PhysX and which body types each covers.
-- [Speculative Contacts — a continuous collision engine approach](https://www.wildbunny.co.uk/blog/2011/03/25/speculative-contacts-an-continuous-collision-engine-approach-part-1/) (Paul Firth, 2011). Clear explanation of speculative contacts, the cheap CCD most engines now offer, with its ghost-collision failure mode.
+- [Box2D distance.c](https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c) (Box2D). Trace support vertices, simplex caching and time-of-impact iterations.
+- [Advanced Collision Detection](https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html) (NVIDIA PhysX). Review CCD passes, thresholds and remaining-time behavior.
 
 Shipped games:
 

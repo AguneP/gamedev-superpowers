@@ -19,6 +19,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - frame rate drops but you don't know why; CPU and GPU both look busy: [Frame budget](../../game-loop/lessons/frame-budget.md)
 - cost scales with agent count: [Time slicing](../../game-loop/lessons/time-slicing.md)
+- Aim lags behind the mouse when the GPU queue fills: [From click to photon](../../game-loop/lessons/input-latency.md)
+- A replay awards a pickup to the wrong player on another CPU: [Deterministic simulation](../../game-loop/lessons/simulation-determinism.md)
 
 ## Collisions & queries
 
@@ -26,6 +28,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Gameplay systems
 
+- Jump fires twice when two bound buttons overlap: [Input actions and bindings](../../gameplay-systems/lessons/input-actions.md)
 - spawning many particles spikes the CPU: [Particle system](../../gameplay-systems/lessons/particle-system.md)
 - Instantiate/Destroy shows in the profiler: [Object pooling](../../gameplay-systems/lessons/object-pooling.md)
 - startup gets slower as the world grows: [Chunk streaming](../../gameplay-systems/lessons/chunk-streaming.md)

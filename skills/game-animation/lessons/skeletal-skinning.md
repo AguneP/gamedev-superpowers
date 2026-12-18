@@ -2,7 +2,7 @@
 
 Also called: linear blend skinning, LBS, smooth skinning, skeletal subspace deformation, dual quaternion skinning, DQS, GPU skinning, compute skinning, skin weights, bone influences, bind pose, inverse bind matrix, candy wrapper effect, SkinnedMeshRenderer, Skeletal Mesh, Skeleton3D, Skin Cache, ACL, Animation Compression Library, keyframe reduction, animation compression.
 
-Bones move, vertices follow: how a pose becomes a deformed mesh. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/skeletal-skinning/
+How weighted joints turn a pose into a mesh. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/skeletal-skinning/
 
 ## Symptoms
 

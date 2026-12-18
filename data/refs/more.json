@@ -231,6 +231,13 @@
     "venue": "Valve Developer Community",
     "url": "https://developer.valvesoftware.com/wiki/Faceposer",
     "why": "Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions."
+   },
+   {
+    "title": "FABRIK Animation Blueprint in Unreal Engine",
+    "by": "Epic Games",
+    "why": "Compare precision, chain roots and iteration caps.",
+    "kind": "doc",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
    }
   ],
   "engines": {

@@ -100,10 +100,15 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Game loop & time
 
+- [What happens in a frame?](../game-loop/lessons/anatomy-of-a-frame.md): Adding a spectator view doubles movement; A second viewport spends jump twice
 - [Delta time](../game-loop/lessons/delta-time.md): the game feels different on another computer or refresh rate; game runs faster on faster machines; smoothing/follow speed changes with frame rate; objects teleport after a hitch
-- [Fixed timestep](../game-loop/lessons/fixed-timestep.md): pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
 - [Frame budget](../game-loop/lessons/frame-budget.md): frame rate drops but you don't know why; optimizing something didn't help; CPU and GPU both look busy
+- [Fixed timestep](../game-loop/lessons/fixed-timestep.md): pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
+- [Rendering between physics ticks](../game-loop/lessons/physics-interpolation.md): A portal leaves a one-frame streak across the level; The camera judders at physics frequency even at 144 fps
 - [Time slicing](../game-loop/lessons/time-slicing.md): spikes when many AI agents think on the same frame; pathfinding requests cause hitches; cost scales with agent count
+- [Frame pacing and present modes](../game-loop/lessons/frame-pacing.md): Three frames finish before the next refresh; The camera tears during fast pans with VSync disabled
+- [From click to photon](../game-loop/lessons/input-latency.md): A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS; Aim lags behind the mouse when the GPU queue fills
+- [Deterministic simulation](../game-loop/lessons/simulation-determinism.md): A replay diverges only when jobs complete in reverse order; A replay awards a pickup to the wrong player on another CPU
 
 ## Collisions & queries
 
@@ -111,18 +116,27 @@ Search this file for a word from the symptom or the technique instead of reading
 - [Raycasting](../game-collision/lessons/raycasting.md): hitscan hits the shooter; impact effects appear at the wrong spot; raycasts miss thin or fast targets
 - [Tunneling](../game-collision/lessons/tunneling.md): bullets or fast objects pass through walls; thin colliders are ignored at high speed; it only happens at low frame rates
 - [Spatial partitioning](../game-collision/lessons/spatial-partitioning.md): collision or proximity checks scale as N²; 'find enemies near me' is slow; frame time grows with object count
+- [Sweep and prune](../game-collision/lessons/sweep-and-prune.md): A hallway produces almost every possible candidate when swept across its width; Two touching crates disappear from the broad phase on an axis change
+- [Separating axis test](../game-collision/lessons/separating-axis.md): A small crate stays embedded after moving it by the length of the interval intersection; A pair of rotated boxes passes the AABB test but has a visible gap
+- [Kinematic character movement](../game-collision/lessons/kinematic-controller.md): A character speeds up parallel to walls after a late collision; The player sticks to a flat wall while moving diagonally
+- [Conservative advancement](../game-collision/lessons/conservative-advancement.md): A rotating blade has a stationary center; A fast puck passes through a post between two samples
+- [GJK and EPA](../game-collision/lessons/gjk-epa.md): GJK finds contact across the open notch of a U-shaped collider; A convex overlap test reports a hit but gives no push-out vector
 
 ## Gameplay systems
 
+- [Input actions and bindings](../gameplay-systems/lessons/input-actions.md): Jump fires twice when two bound buttons overlap; Releasing a gamepad button cancels a held keyboard action
 - [Finite state machine](../gameplay-systems/lessons/state-machine.md): boolean flags like isJumping && !isAttacking everywhere; impossible state combinations; behavior bugs on transitions
-- [Ability systems: tags, costs, cooldowns](../gameplay-systems/lessons/gameplay-ability-system.md): every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts; buffs stack or expire wrongly when several apply at once; multiplayer abilities desync or feel laggy because prediction was added per ability
-- [Animation blending and IK](../gameplay-systems/lessons/animation-blending-ik.md): feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking; hands do not touch the weapon grip
+- [Camera selection and blending](../gameplay-systems/lessons/camera-system.md): A cinematic interrupted halfway jumps back toward the player before moving on; Two active cameras fight for the last update
 - [Particle system](../gameplay-systems/lessons/particle-system.md): effects allocate every frame; spawning many particles spikes the CPU; effects look uniform and fake
 - [Object pooling](../gameplay-systems/lessons/object-pooling.md): GC spikes when many things spawn; Instantiate/Destroy shows in the profiler; frame hitches during combat
 - [Seeded noise](../gameplay-systems/lessons/seeded-noise.md): the same seed gives a different world; worlds look blobby or repetitive; generation differs between platforms
+- [Ability systems: tags, costs, cooldowns](../gameplay-systems/lessons/gameplay-ability-system.md): every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts; buffs stack or expire wrongly when several apply at once; multiplayer abilities desync or feel laggy because prediction was added per ability
+- [Animation blending and IK](../gameplay-systems/lessons/animation-blending-ik.md): feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking; hands do not touch the weapon grip
 - [Soft references and async loading](../gameplay-systems/lessons/async-asset-loading.md): opening one menu or spawning one item freezes the game for a moment; memory use is far higher than what is on screen; the load screen gets longer every time content is added; an asset pops in late or appears untextured after being requested; deleting an unused asset breaks references in unrelated levels
 - [Chunk streaming](../gameplay-systems/lessons/chunk-streaming.md): startup gets slower as the world grows; hitches when crossing area borders; memory grows the further the player travels; load/unload thrashing at a boundary
 - [Save games](../gameplay-systems/lessons/save-games.md): opened chests or killed bosses reset after loading; a patch breaks existing saves; loading a save shows the default state for a frame before the saved state pops in; saving causes a visible hitch; a crash or power loss during save corrupts the file
+- [Save formats and migrations](../gameplay-systems/lessons/save-migrations.md): A reordered catalog corrupts old numeric inventory IDs; A missing count defaults to zero and deletes old items
+- [A tiny scripting VM](../gameplay-systems/lessons/script-vm.md): A script jumps to itself and never executes WAIT; One guard waiting at a gate blocks all patrols
 - [Fixed-point math](../gameplay-systems/lessons/fixed-point-math.md): objects teleport or wrap around when they go far from the origin; slow movement stops completely because small steps round to 0; replays diverge only between platforms or compiler settings; jittery rotation from a coarse sine table; audio crackles or clips after gain changes in integer DSP code
 
 ## AI & navigation
@@ -234,8 +248,16 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Physics engines
 
+- [Rigid bodies and impulses](../game-physics/lessons/rigid-bodies.md): A puck spins when struck above center; A hard kick at the corner moves a crate without spinning it
+- [Friction and restitution](../game-physics/lessons/friction-restitution.md): A block with restitution 0.5 rebounds a quarter of its drop height; A resting ball keeps bouncing a few millimeters off the floor
 - [Numerical integration](../game-physics/lessons/integrators.md): a spring or pendulum swings higher every cycle; objects gain energy and fly apart; an orbit spirals outward; the simulation explodes when i make a spring stiffer; motion changes when i change the physics rate
+- [Joints and limits](../game-physics/lessons/physics-joints.md): A door jumps when physics starts despite zero gravity; A hanging sign swings through its angular stop
 - [Constraints and solvers](../game-physics/lessons/constraint-solvers.md): ropes or chains stretch like rubber; stacked boxes jitter or slowly sink; joints drift apart or separate under load; a heavy object on a light one explodes or drags it through; cloth is too stretchy unless i add many iterations; stiffness changes when i change the frame rate
+- [Sleeping and simulation islands](../game-physics/lessons/simulation-islands.md): Every pile wakes when one crate lands anywhere on a static floor; A pendulum freezes at the top of its arc
+- [Stable stacks and warm starting](../game-physics/lessons/stacking-stability.md): A cached floor impulse launches a stack after the top crate is removed; The lowest box sinks further as the pile grows
+- [Position-based dynamics and XPBD](../game-physics/lessons/position-based-dynamics.md): An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles
+- [Cloth as a constraint mesh](../game-physics/lessons/cloth-simulation.md): A flag collapses sideways although every horizontal and vertical thread is the right length; A diagonal pull turns a square patch of cloth into a diamond
+- [Soft bodies and volume](../game-physics/lessons/soft-bodies.md): A blob’s total area is correct but a few triangles flip under the pointer; A jelly character loses volume under compression
 
 ## Tools & pipeline
 
@@ -277,14 +299,20 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Animation
 
+- [From keyframes to poses](../game-animation/lessons/keyframe-animation.md): A hand needs to pass above a cup; An arm jumps between the two authored poses
 - [Skeletal animation and skinning](../game-animation/lessons/skeletal-skinning.md): character's forearm collapses like a candy wrapper when it twists; elbows and knees pinch or lose volume when bent; skinned mesh explodes or shrinks to the origin; animation files are too big or eat too much memory; skinned characters are expensive on the cpu or gpu
 - [Root motion and motion warping](../game-animation/lessons/root-motion.md): feet slide on the ground when the character walks; animation and collider drift apart; attack animation should move the character forward but it stays in place; vault or mantle never lines up with the ledge; root motion character desyncs or rubber-bands in multiplayer
-- [Motion matching](../game-animation/lessons/motion-matching.md): state machine for locomotion has hundreds of transitions; character pops or slides when starting, stopping and turning; adding a new locomotion animation means rewiring transitions; mocap locomotion looks great in the clip but stiff in game; character cannot turn sharply or stop on a dime without a canned animation
+- [Animation retargeting](../game-animation/lessons/retargeting.md): retargeted animation makes the arms cross the body; feet slide or skate after retargeting; character is in an A-pose but the animation expects a T-pose; animation from one character looks wrong on a taller or shorter one; feet sink into the floor on another skeleton
 - [Procedural animation and foot placement](../game-animation/lessons/procedural-animation.md): feet float or sink on stairs and slopes; character on uneven terrain with legs stretched straight; i need legs that step to the ground for a creature with no walk clips; tail, ears or head follow too stiffly or with no overshoot; head or gun should aim at a target without snapping
-- [Ragdolls and physical animation](../game-animation/lessons/ragdolls.md): ragdoll jitters or stretches at the joints; character pops to a different pose when it turns into a ragdoll; dead body twists into impossible poses; character snaps or faces the wrong way when it gets up; i want the animation to stay but get pushed by physics
 - [Secondary motion: spring bones, cloth and hair](../game-animation/lessons/secondary-motion.md): hair and capes do not move when the character moves; hair or cape clips through the shoulders; cloth looks stiff at low frame rate and floppy at high frame rate; ponytail whips around after a teleport or camera cut; cloth stretches like rubber
 - [Blend shapes and facial animation](../game-animation/lessons/facial-animation.md): mouth does not match the voice lines; face looks dead or the eyes just stare; smile and jaw open together look broken; facial animation uses too much memory; iphone face capture drives the wrong eye
-- [Animation retargeting](../game-animation/lessons/retargeting.md): retargeted animation makes the arms cross the body; feet slide or skate after retargeting; character is in an A-pose but the animation expects a T-pose; animation from one character looks wrong on a taller or shorter one; feet sink into the floor on another skeleton
+- [Ragdolls and physical animation](../game-animation/lessons/ragdolls.md): ragdoll jitters or stretches at the joints; character pops to a different pose when it turns into a ragdoll; dead body twists into impossible poses; character snaps or faces the wrong way when it gets up; i want the animation to stay but get pushed by physics
+- [Reaching with FABRIK and CCD](../game-animation/lessons/chain-ik.md): A 120 cm chain cannot reach a handle 145 cm away after 100 passes; A hand misses the target after one pass through the joints
+- [Dual quaternion skinning](../game-animation/lessons/dual-quaternion-skinning.md): Negating a joint quaternion moves the sleeve sideways after blending; A sleeve pinches shut under a half turn
+- [Animation compression](../game-animation/lessons/animation-compression.md): A wrist track meets its local angle tolerance but a long tool visibly jitters; A sword tip shakes after reducing rotation bits
+- [Inertialization](../game-animation/lessons/inertialization.md): The first interrupted transition is smooth but the second pops midway through the fade; Cutting from a run to idle snaps the shoulders
+- [Motion matching](../game-animation/lessons/motion-matching.md): state machine for locomotion has hundreds of transitions; character pops or slides when starting, stopping and turning; adding a new locomotion animation means rewiring transitions; mocap locomotion looks great in the clip but stiff in game; character cannot turn sharply or stop on a dime without a canned animation
+- [Learned motion matching](../game-animation/lessons/learned-motion-matching.md): A learned controller looks accurate for one frame but slides after several seconds; Predicted feet drift on turns outside the training set
 
 ## Materials & surfaces
 

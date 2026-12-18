@@ -502,6 +502,13 @@
     "venue": "Arm CMSIS documentation",
     "url": "https://arm-software.github.io/CMSIS-DSP/latest/",
     "why": "A widely used embedded DSP library with q7, q15 and q31 fixed-point versions of filters and transforms, the format family used in audio on chips without a fast FPU."
+   },
+   {
+    "title": "Determinism",
+    "by": "Erin Catto",
+    "why": "See why parallel creation order and floating-point contraction affect repeatability.",
+    "kind": "doc",
+    "url": "https://box2d.org/posts/2024/08/determinism/"
    }
   ],
   "engines": {

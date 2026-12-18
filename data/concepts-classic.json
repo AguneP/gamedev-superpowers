@@ -319,8 +319,8 @@
   "category": "Systems",
   "num": "105",
   "name": "Fixed-point math",
-  "tagline": "fractions stored in plain integers: fast on old CPUs, identical on every machine",
-  "text": "Fixed-point numbers store a fraction as an integer with an implied scale. DOOM's fixed_t is 16.16: a 32-bit int whose low 16 bits (FRACBITS) are the fraction, so 1.0 is 65536 (FRACUNIT). Addition is a plain integer add; multiplication needs a wider intermediate and a shift back, (a*b) >> 16; division shifts first. Trig comes from lookup tables such as finesine (8192 fine angles). Early-90s 3D used this because floating point was too slow (or absent) on 386 and 486 PCs; Abrash notes that with the Pentium's fast FPU Quake used floats even in the rasteriser inner loop. Fixed point is still used where results must be bit-identical across machines (lockstep networking, replays, cross-platform physics), on DSPs and microcontrollers for audio (q15 and q31 formats), and anywhere you want uniform precision over a known range. The pitfalls are overflow (16.16 tops out near 32768), lost precision for small values, and the need to choose a scale per quantity.",
+  "tagline": "Trade range for predictable rounding",
+  "text": "Two replays drift after tiny rounding differences change a collision. ==Fixed-point arithmetic== stores an integer number of equal-sized units. With 16 fractional bits each unit is 1/65,536. Every machine must still agree on rounding, overflow and update order. More fractional bits leave fewer for the size of the world.",
   "prompt": "Introduce a Fixed type for all simulation state: int64 storage with 32 fractional bits (or int32 with 16 if range allows), operators +,-,* (128-bit or split multiply, then >> FRAC with rounding), / (pre-shift, check divide-by-zero), comparisons, saturating variants, and conversions from float only at load time or for display. Provide sin/cos via a 4096-entry table with interpolation, sqrt via integer Newton steps, and atan2 via table. Add unit tests that compare with double precision over the expected range and a fuzz test for overflow. Ban float in the simulation module with a lint rule.",
   "sections": [
    [
@@ -361,7 +361,8 @@
     "audio-attenuation",
     "Audio attenuation"
    ]
-  ]
+  ],
+  "level": "deep"
  },
  {
   "slug": "signed-distance-fields",

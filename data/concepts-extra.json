@@ -348,7 +348,7 @@
   "num": "50",
   "name": "Animation blending and IK",
   "tagline": "feet that land on the ground",
-  "text": "Animation blending mixes two or more clips by weight, such as walk and run by the character's speed, so speed changes do not pop from one pose to another. A blend tree or blend space picks the weights from parameters every frame, and crossfades smooth the change between unrelated clips. Clips are authored on flat ground, so on stairs and slopes the feet float or sink. Inverse kinematics fixes that: it starts from where the foot must be, found by a raycast down to the ground, and solves the hip, knee and ankle angles to reach it, while the pelvis lowers to let the lower foot touch.",
+  "text": "At jogging speed the legs pop from walk to run. A ==blend space== mixes poses according to speed, but only looks natural if both clips plant the same foot at the same time. ==Foot IK== then adjusts the result to meet the floor. Each extra clip and ground query adds work, especially in crowds.",
   "prompt": "Drive locomotion with a 1D or 2D blend space on speed (and direction), with clips that share foot timing (synchronized by normalized time); on top, run two-bone foot IK: raycast from above each foot to the ground, set the IK target to hit point + foot height and align to the hit normal, lower the pelvis by the larger foot offset, and fade IK weight out when the foot is in the air or the character is moving fast.",
   "sections": [
    [
@@ -377,7 +377,8 @@
     "quaternions",
     "Quaternions"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "audio-attenuation",
@@ -1010,7 +1011,7 @@
   "num": "75",
   "name": "Soft references and async loading",
   "tagline": "load it before you need it, off the main thread",
-  "text": "A hard reference makes an asset load whenever the thing referencing it loads, so one blueprint or prefab can quietly pull hundreds of megabytes into memory and into the load screen. A soft reference stores only the asset's path; the game loads it on request, usually asynchronously on a background thread, and gets a callback when it is ready. Good loading design decides what must be resident, what is preloaded ahead of need, and what is loaded on demand, and keeps a handle so the asset stays loaded only as long as it is used. Synchronous loads during gameplay are a common source of hitches.",
+  "text": "The door opens smoothly unless it leads to a boss you have never seen. A ==soft reference== names the boss without pulling its assets into memory immediately. An ==asynchronous load== starts in the corridor so play can continue. Creating the actor and uploading textures may still hitch, and a player who turns back may never need them.",
   "prompt": "Reference big or optional assets (meshes, textures, sounds, ability VFX, other levels) with soft references or addressable keys, never hard ones from always-loaded objects. Request them asynchronously ahead of need (on entering a trigger, on menu hover, when an enemy type is about to spawn), show a placeholder or delay the feature until the handle completes, and release handles when done. Audit the dependency chain of your core classes with the engine's size map or reference viewer.",
   "sections": [
    [
@@ -1043,7 +1044,8 @@
     "frame-budget",
     "Frame budget"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "garbage-collection-hitches",
@@ -1090,7 +1092,7 @@
   "num": "77",
   "name": "Ability systems: tags, costs, cooldowns",
   "tagline": "one set of rules for every action",
-  "text": "An ability system is a shared framework for actions characters can perform (attack, dash, cast) and for effects that change stats over time (buffs, damage over time, cooldowns). Instead of writing each ability as custom code inside the character, abilities and effects become data-driven objects with common rules for costs, cooldowns, blocking tags and replication. Tags describe state ('Stunned', 'Sprinting') so abilities can check and block each other without knowing about each other. The payoff is consistency and designer control; the cost is a learning curve and boilerplate, so small games often build a simpler 'action system' with the same ideas.",
+  "text": "Silence stops fireballs from the hotbar but a shortcut still casts one. An ==ability== owns a single activation check for every input route. ==Tags== describe states like silence, while effects supply costs and cooldowns. Central rules reduce divergent behavior but make overlapping effects harder to trace unless you record who granted each tag.",
   "prompt": "Model every action as data: an ability with activation requirements (required and blocking tags, cost, cooldown), and effects that add or remove tags and change attributes over time. Check activation in one place, apply costs and cooldowns as effects, and let states such as Stunned or Dead block abilities through tags rather than through if-statements scattered across classes. Predict activation on the client in multiplayer and let the server confirm.",
   "sections": [
    [
@@ -1119,7 +1121,8 @@
     "client-prediction",
     "Client-side prediction and reconciliation"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "save-games",
@@ -1127,8 +1130,8 @@
   "category": "Systems",
   "num": "78",
   "name": "Save games",
-  "tagline": "versioned, atomic, and never corrupted",
-  "text": "A save system writes the parts of game state that matter (player progress, world changes, settings) to disk and restores them later. The hard parts are choosing what to save (only changed or marked state, not every object), identifying objects so saved data finds its owner again, and loading in the right order before gameplay starts. Versioning matters too: saves must keep working after patches that add or remove fields. Write atomically (temp file, then rename) so a crash during save does not corrupt the only copy.",
+  "tagline": "Keep a usable checkpoint through an interrupted write",
+  "text": "The power cuts during autosave and yesterday’s checkpoint disappears too. A ==snapshot== records durable game state using stable IDs. Writing a separate candidate, validating it and publishing it with a supported ==atomic replacement== keeps a partial write away from the live slot. You need space for both copies and platform-specific durability checks.",
   "prompt": "Save an explicit, versioned data structure (not a dump of live objects): a version number, then only the state that matters, with stable IDs for world objects. Write to a temporary file and rename it over the old one (or keep two slots) so a crash or power loss mid-write never destroys the last good save; add a checksum. On load, migrate old versions step by step. Save asynchronously, and use the platform's save API on consoles.",
   "sections": [
    [
@@ -1157,6 +1160,7 @@
     "async-asset-loading",
     "Soft references and async loading"
    ]
-  ]
+  ],
+  "level": "core"
  }
 ]

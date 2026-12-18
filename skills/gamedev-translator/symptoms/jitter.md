@@ -14,6 +14,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - objects teleport after a hitch: [Delta time](../../game-loop/lessons/delta-time.md)
 - objects jitter relative to the camera: [Fixed timestep](../../game-loop/lessons/fixed-timestep.md)
+- The camera judders at physics frequency even at 144 fps: [Rendering between physics ticks](../../game-loop/lessons/physics-interpolation.md)
 
 ## Gameplay systems
 
@@ -52,5 +53,6 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Animation
 
-- ragdoll jitters or stretches at the joints: [Ragdolls and physical animation](../../game-animation/lessons/ragdolls.md)
 - ponytail whips around after a teleport or camera cut: [Secondary motion: spring bones, cloth and hair](../../game-animation/lessons/secondary-motion.md)
+- ragdoll jitters or stretches at the joints: [Ragdolls and physical animation](../../game-animation/lessons/ragdolls.md)
+- A wrist track meets its local angle tolerance but a long tool visibly jitters: [Animation compression](../../game-animation/lessons/animation-compression.md)

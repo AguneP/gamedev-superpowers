@@ -24,6 +24,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - Hard edges look razor sharp; Prop corners never catch highlights: [Beveled edges](../../game-art-3d/lessons/beveled-edges.md)
 - Round mesh looks faceted; Smooth shading still has angular outline: [Flat and smooth shading](../../game-art-3d/lessons/flat-smooth-shading.md)
 
+## Collisions & queries
+
+- The player sticks to a flat wall while moving diagonally: [Kinematic character movement](../../game-collision/lessons/kinematic-controller.md)
+
 ## Gameplay systems
 
 - effects look uniform and fake: [Particle system](../../gameplay-systems/lessons/particle-system.md)
@@ -46,6 +50,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - objects look like they float above the ground: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - moving characters receive flat ambient light: [Light probes and spherical harmonics](../../game-lighting/lessons/light-probes.md)
+
+## Physics engines
+
+- A hanging sign swings through its angular stop: [Joints and limits](../../game-physics/lessons/physics-joints.md)
 
 ## Procedural generation
 

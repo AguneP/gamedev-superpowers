@@ -148,12 +148,13 @@
     const a = Math.acos(U.clamp((TH * TH + d * d - SH * SH) / (2 * TH * d), -1, 1)), base = Math.atan2(dy, dx), ang = base - a; return [hx + Math.cos(ang) * TH, hy + Math.sin(ang) * TH, fx, fy];
   }
   define('animation-blending-ik', {
+    tip: 'Drag left to walk or right to run',
     h: 400, hint: 'A robot speeds up from a walk to a run and back while it crosses a staircase. Red bars show how far a foot floats above the ground or sinks into it. Turn foot IK off to see the blend alone.',
     params: [{ k: 'thr', label: 'Run speed threshold', min: 50, max: 130, step: 5, v: 90, unit: ' px/s' }, { k: 'ik', label: 'Foot IK in bottom lane', type: 'bool', v: true }, { k: 'slow', label: 'Slow motion', type: 'bool', v: false }],
     init: () => ({ t: 0, L: [0, 1].map(() => ({ x: 0, ph: 0, feet: [[0, 0], [0, 0]], pop: [], err: 0, prev: null, w: 0 })) }),
     speed: (t) => 75 + 60 * Math.sin(t * 0.55),
-    update(S, dt, P) {
-      dt *= P.slow ? 0.3 : 1; S.t += dt; const v = this.speed(S.t);
+    update(S, dt, P, I) {
+      dt *= P.slow ? 0.3 : 1; S.t += dt; const v = S.velocity = I.mouse.down ? U.lerp(25, 165, U.clamp(I.mouse.x / 640, 0, 1)) : this.speed(S.t);
       S.L.forEach((L, i) => {
         const tw = i === 0 ? (v > P.thr ? 1 : 0) : U.clamp((v - (P.thr - 30)) / 60, 0, 1); L.w = i === 0 ? tw : L.w + (tw - L.w) * Math.min(1, dt * 8);
         const stride = U.lerp(38, 70, L.w), lift = U.lerp(9, 20, L.w); L.ph = (L.ph + (0.6 * v * dt) / stride) % 1; L.x += v * dt;
@@ -180,7 +181,7 @@
       });
     },
     draw(ctx, S, P, W, H) {
-      const speed = this.speed(S.t), off = S.L.map((lane) => Math.round(lane.err)), pops = S.L.map((lane) => lane.pop.length), clean = off[1] < 4 && !pops[1];
+      const speed = S.velocity, off = S.L.map((lane) => Math.round(lane.err)), pops = S.L.map((lane) => lane.pop.length), clean = off[1] < 4 && !pops[1];
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: `swap walk for run at ${P.thr} px/s`, good: false, verdict: `feet off by ${off[0]} px, ${pops[0]} pops`, verdictGood: false, caption: 'the stride jumps when the clip changes and the feet ignore the stairs' },

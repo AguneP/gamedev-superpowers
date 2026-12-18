@@ -17,6 +17,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering: [Input buffering](../../game-feel/lessons/input-buffering.md)
 - attacks feel sluggish or unresponsive; a dodge pressed during an attack is ignored: [Attack phases and cancel windows](../../game-feel/lessons/attack-phases-and-cancel-windows.md)
 
+## Game loop & time
+
+- Aim lags behind the mouse when the GPU queue fills: [From click to photon](../../game-loop/lessons/input-latency.md)
+
 ## Gameplay systems
 
 - multiplayer abilities desync or feel laggy because prediction was added per ability: [Ability systems: tags, costs, cooldowns](../../gameplay-systems/lessons/gameplay-ability-system.md)

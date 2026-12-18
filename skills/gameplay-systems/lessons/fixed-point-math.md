@@ -2,7 +2,7 @@
 
 Also called: fixed point, fixed-point arithmetic, 16.16, fixed_t, FRACBITS, Q16.16, integer math determinism, cross-platform determinism, float vs fixed, FixedMath, deterministic floats.
 
-Fractions stored in plain integers: fast on old CPUs, identical on every machine. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/fixed-point-math/
+Trade range for predictable rounding. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/fixed-point-math/
 
 ## Symptoms
 
@@ -51,3 +51,4 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Graphics Programming Black Book, Ch. 63: Floating-Point for Real-Time 3-D](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-63.md) (Michael Abrash, 1997). Why 3D programmers used fixed point up through the 486, and why the Pentium's pipelined FPU made floating point the better choice for Quake.
 - [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/) (Glenn Fiedler, 2010). Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point.
 - [CMSIS-DSP](https://arm-software.github.io/CMSIS-DSP/latest/) (Arm, 2024). A widely used embedded DSP library with q7, q15 and q31 fixed-point versions of filters and transforms, the format family used in audio on chips without a fast FPU.
+- [Determinism](https://box2d.org/posts/2024/08/determinism/) (Erin Catto). See why parallel creation order and floating-point contraction affect repeatability.

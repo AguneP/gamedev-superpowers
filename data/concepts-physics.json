@@ -2,8 +2,8 @@
  {
   "slug": "integrators",
   "name": "Numerical integration",
-  "tagline": "why engines move with the new velocity, not the old one",
-  "text": "A physics engine knows where a body is and how fast it moves, and it has to guess where the body will be one step later. The integrator is that guess. Explicit Euler moves the body with the old velocity, then updates the velocity. On a spring it adds a little energy every step, so the swing grows until the scene flies apart. Semi-implicit (symplectic) Euler swaps two lines: update the velocity first, then move with the new one. It costs the same, yet the energy only wobbles around the true value and never grows. Box2D does exactly this. Verlet stores the previous position instead of a velocity, is just as stable, and makes constraints easy. RK4 is far more accurate per step, but it needs four force evaluations, does not conserve energy and is awkward once contacts appear. Games rarely need accuracy. They need a method that stays calm at a long step, and a step that never changes. Pair semi-implicit Euler with a fixed timestep and the same inputs give the same motion. At one swing per second and 60 steps per second, explicit Euler multiplies the energy by about 690 in 10 seconds. Once the step is a large fraction of the swing period, even the good methods go wrong.",
+  "tagline": "Watch update order change the energy of a spring",
+  "text": "An undamped spring should keep swinging. Move it with the old velocity and ==explicit Euler== adds energy at every step. For a one-second cycle at 60 Hz the energy grows roughly 695 times in ten seconds. Updating velocity first gives ==semi-implicit Euler==. Its energy oscillates within bounds for this step size, but a stiff enough spring can still explode.",
   "prompt": "Build an integrator test bench: a unit mass on a spring (x'' = -w^2 x, w = 2*pi rad/s, x0 = 1, v0 = 0) stepped at dt = 1/60 for 10 s. Put four step functions behind one interface: explicit Euler, semi-implicit Euler (v += a*dt; x += v*dt), velocity Verlet and RK4. Log the energy 0.5*v^2 + 0.5*w^2*x^2 after every step and print the final drift and the worst drift per method. Make the rate a parameter and rerun at 120, 60, 30 and 15 Hz. Then use semi-implicit Euler in the game's own step, driven by a fixed-timestep loop, and keep the energy check as a unit test. Add a debug overlay that plots energy over time.",
   "sections": [
    [
@@ -39,13 +39,14 @@
   ],
   "category_id": "physics",
   "category": "Physics engines",
-  "num": "130"
+  "num": "130",
+  "level": "core"
  },
  {
   "slug": "constraint-solvers",
   "name": "Constraints and solvers",
   "tagline": "why ropes stretch, stacks jitter and small steps beat many iterations",
-  "text": "A constraint is a rule the simulation must keep true: this joint stays attached, this box does not sink into the floor, this rope link keeps its length. A solver looks for the motion that obeys all the rules at once. It cannot do that in one go, because fixing one rule breaks its neighbours, so it visits the rules one at a time, round after round, until the errors are small. In sequential impulses (Box2D, Bullet, PhysX) each visit changes velocities with an impulse, and the impulses of the last frame are reused as a head start, which is called warm starting. In position-based dynamics (PBD) each visit moves positions directly. That is simple and hard to blow up, but how stiff things feel depends on the iteration count. XPBD fixes this by adding a compliance, a softness in physical units. Heavy bodies on light ones converge slowly: in Catto's test a mass ratio of 10 needed about 50 iterations. The best fix is usually not more iterations but smaller steps. The same budget spent as eight substeps with one iteration each stretches a rope far less than one step with eight iterations. Stacks, ropes, chains and cloth all follow this pattern.",
+  "text": "The last link of a heavy chain stretches even though each link knows its length. Fixing one gap can reopen the next. A ==constraint solver== revisits the links, passing corrections along the chain. More ==substeps== give gravity less time to pull them apart between corrections. They also repeat integration and may require fresh collision work.",
   "prompt": "Build a 2D rope solver test. Rope: 14 particles joined by distance constraints, pinned at one end, a ball 15 times heavier at the other, gravity 900 px/s^2, 60 Hz frames. Per substep of length h: add gravity to the velocity, move the particles, run N Gauss-Seidel passes of the distance constraint weighted by inverse mass, then set velocity = (new - old) / h. Expose substeps S and passes N, keep S*N fixed, and log the peak stretch for S = 1, 2, 4, 8. Debug view: color links by strain. Then add XPBD compliance (alpha / h^2) so the stiffness no longer changes with S or N, and for box stacks add warm starting with accumulated impulses.",
   "sections": [
    [
@@ -81,6 +82,7 @@
   ],
   "category_id": "physics",
   "category": "Physics engines",
-  "num": "131"
+  "num": "131",
+  "level": "core"
  }
 ]

@@ -2,7 +2,7 @@
 
 Also called: Apply Root Motion, Animator root motion, OnAnimatorMove, in-place animation, root bone motion, root motion extraction, Root Motion Mode, Root Motion from Montages Only, Root Motion Source, Motion Warping (Unreal), Skew Warp, Animator.MatchTarget, Stride Warping, animation-driven movement, foot sliding, foot skate, root_motion_track, RootMotionView.
 
-Who owns the capsule: the animation or the code. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/root-motion/
+Choose who moves the character through the world. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/root-motion/
 
 ## Symptoms
 

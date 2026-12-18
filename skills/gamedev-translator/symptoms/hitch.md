@@ -48,6 +48,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - freeze at zone border; seamless travel stalls: [Server transfer](../../game-networking/lessons/server-transfer.md)
 
+## Physics engines
+
+- A pendulum freezes at the top of its arc: [Sleeping and simulation islands](../../game-physics/lessons/simulation-islands.md)
+
 ## GPU programming
 
 - game hitches on the frame a compute result is read back: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)

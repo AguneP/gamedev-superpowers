@@ -556,7 +556,7 @@
   "num": "14",
   "name": "Delta time",
   "tagline": "Move by seconds, not by frames",
-  "text": "Add 3 pixels every frame and the character runs at 180 pixels a second on a 60 Hz screen and 360 on a 120 Hz one. Delta time is how long the last frame took. Multiply speed by it and the distance per second stays the same on any machine. Smoothing has the same trap in disguise: moving 10% of the way to a target each frame also goes faster with more frames. Switch the demo to smoothing to see it.",
+  "text": "Double the frame rate and your runner wins the race. Three pixels per frame gives you 90 pixels a second at 30 fps and 180 at 60. Measure the elapsed seconds between updates, or ==delta time==, and move at 180 pixels per second instead. A stalled frame still asks for a huge step. A ==time cap== bounds the jump at the cost of losing elapsed time.",
   "prompt": "Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.",
   "sections": [
    [
@@ -589,7 +589,8 @@
     "profiling-instrumentation",
     "Profiling and instrumentation"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "frame-budget",
@@ -598,7 +599,7 @@
   "num": "15",
   "name": "Frame budget",
   "tagline": "How much time one frame can spend",
-  "text": "A 60 Hz screen asks for a new picture every 16.7 ms. At 90 Hz it is 11.1 ms, and at 120 Hz it is 8.3. Everything the game does for one picture has to fit in that time. Miss it by a little and, with ordinary VSync, the old picture stays up for one more refresh, so a frame that takes 17 ms can look as bad as one that takes 30. Add work in the demo until a bar crosses the line.",
+  "text": "A 60 fps average can hide a missed landing cue. On a 60 Hz display you get a ==frame budget== of about 16.67 ms between refreshes. If a frame takes 19 ms and must wait for the next refresh, the previous picture can stay up for 33 ms. Leaving room for occasional spikes means spending less on the typical frame.",
   "prompt": "Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.",
   "sections": [
    [
@@ -631,7 +632,8 @@
     "time-slicing",
     "Time slicing"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "time-slicing",
@@ -640,7 +642,7 @@
   "num": "16",
   "name": "Time slicing",
   "tagline": "Spread heavy work over several frames",
-  "text": "Two hundred enemies each choose a target five times a second. If they all think on the same frame, that frame is slow and the next eleven have nothing to do. Split them into groups and let one group think per frame. The total work is the same and the spike is gone. In the demo both crowds make the same number of decisions, and only the bottom graph stays flat.",
+  "text": "Ninety guards reconsider their routes together and the camera skips every sixth frame. At 40 microseconds per decision that burst costs 3.6 ms. With ==time slicing==, fifteen guards think each frame for 0.6 ms. Movement still runs every frame. A guard may wait five frames for a turn, so urgent alarms need a faster path.",
   "prompt": "Give each agent a fixed group number and process one group per frame. Keep movement, animation and collision running every frame for everyone. Size the groups so the largest one fits the budget, then check that the longest wait for a turn is still acceptable. Let urgent events, such as being shot, skip the queue.",
   "sections": [
    [
@@ -673,7 +675,8 @@
     "async-asset-loading",
     "Soft references and async loading"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "fixed-timestep",
@@ -682,7 +685,7 @@
   "num": "17",
   "name": "Fixed timestep",
   "tagline": "Physics that ticks at a steady rate",
-  "text": "Physics moves in steps, and the size of the step changes the answer. Run the same jump with long frames and with short frames and it peaks at different heights. A fixed timestep keeps the step constant. The game saves up real time and spends it in equal slices, sometimes two in one frame and sometimes none. Whatever is left over tells the renderer how far to blend between the last two states, so motion still looks smooth.",
+  "text": "A jump clears the wall until a slow frame changes the arc. Even when speed uses seconds, gravity applied in one large step gives a different path from two small ones. A ==fixed timestep== spends time from an ==accumulator== in equal pieces. A 40 ms frame buys two 16.67 ms steps and leaves about 6.67 ms. Catching up costs CPU time and can itself delay the next frame.",
   "prompt": "Add each frame's duration to an accumulator. While it holds at least one step, such as 1/60 s, save the previous state, simulate one step and subtract it. Draw a blend of the previous and current state using the leftover fraction. Limit the steps per frame to about five and drop the rest.",
   "sections": [
    [
@@ -715,7 +718,8 @@
     "network-interpolation",
     "Interpolation and extrapolation (netcode)"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "tunneling",
@@ -724,7 +728,7 @@
   "num": "18",
   "name": "Tunneling",
   "tagline": "A fast object skips through a thin wall",
-  "text": "A bullet at 400 m/s covers almost 7 meters between two 60 Hz frames. A 20 cm wall fits easily inside that step, so the game checks before it, checks after it and never sees the contact. The dots in the demo are physics steps. The top lane only tests the dots. The bottom lane sweeps the line between them and finds the wall.",
+  "text": "A bolt crosses 50 pixels per tick. It can miss a six-pixel wall even when both endpoint tests are perfect. This is ==tunneling==. A ==sweep== checks the path and returns the first contact along it. Casting the whole bolt catches grazes a center ray misses, at extra cost for each fast object.",
   "prompt": "Sweep fast objects instead of testing positions: cast a ray or shape from the previous position to the next one and stop at the first hit. Where a sweep is not possible, sub-step until each move is shorter than half the size of the object. Enable continuous collision detection on fast rigidbodies.",
   "sections": [
    [
@@ -753,7 +757,8 @@
     "hitbox-hurtbox",
     "Hitbox and hurtbox"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "spatial-partitioning",
@@ -762,7 +767,7 @@
   "num": "19",
   "name": "Spatial partitioning",
   "tagline": "Only compare things that are close together",
-  "text": "To find which of 200 objects touch, the simple way compares every pair: 19,900 checks per frame. With 1,000 objects it is almost half a million. Most of those pairs are on opposite sides of the map. Lay a grid over the map and note which square each object is in. Now an object only looks at its own square and the ones that touch it. Move the pointer over the demo to see which neighbors one firefly has to check.",
+  "text": "Two hundred fireflies give you 19,900 possible pairs. Most are on opposite sides of the field. A ==spatial grid== groups nearby objects so a firefly only searches cells its reach overlaps. Smaller cells hold fewer candidates but cost more visits. A swarm packed into one cell still pays for every pair.",
   "prompt": "Divide the world into square cells at least as wide as the largest object or search radius. Each step, put every object into its cell, then test each one against that cell and its eight neighbors. Skip pairs you have already tested. The grid only suggests pairs; run the real collision test on them.",
   "sections": [
    [
@@ -795,7 +800,8 @@
     "frustum-culling",
     "Frustum culling"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "raycasting",
@@ -804,7 +810,7 @@
   "num": "20",
   "name": "Raycasting",
   "tagline": "Ask what lies along a line",
-  "text": "A raycast answers one question: starting here and going that way, what do I touch first? The answer comes with the point, the distance, the object and the direction its surface faces. One query is enough for an instant-hit gun, a guard checking whether it can see you, a mouse click on a unit, or a foot looking for the floor. In the demo, the top ray hits the shooter itself, because nobody told it what to ignore.",
+  "text": "You aim at a switch and shoot your own helmet. A ==raycast== follows a line from an origin and reports hits within reach. A ==collision mask== chooses which objects count. Excluding yourself fixes the helmet, but filtering out the wall as well lets you shoot through it. A line has no width, so a thick bolt needs a shape cast.",
   "prompt": "Cast from the origin along a normalized direction with a maximum distance and a filter that lists which layers count. Exclude the object that fires. Take the nearest hit and handle the case where there is none. For anything wider than a point, cast a sphere or a capsule.",
   "sections": [
    [
@@ -837,7 +843,8 @@
     "occlusion-culling",
     "Occlusion culling"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "hitbox-hurtbox",
@@ -845,8 +852,8 @@
   "category": "Collisions & queries",
   "num": "21",
   "name": "Hitbox and hurtbox",
-  "tagline": "One shape deals damage, another receives it",
-  "text": "The shape that hurts people and the shape that can be hurt are different things. A hitbox follows the fist or the blade and exists only for the few frames when the attack is dangerous. A hurtbox covers the body and is almost always there. Damage happens when an active hitbox touches someone else's hurtbox. Keeping them apart lets you make a sword a little generous and a dodge a little forgiving without touching the artwork.",
+  "tagline": "Let each swing hit each target once",
+  "text": "One sword swing drains half a health bar because the blade touches your sleeve for five updates. A ==hitbox== marks where an attack can deal damage. A ==hurtbox== marks where you can receive it. Only the active part of a swing counts. Remembering each victim until the next swing takes extra state but lets one slash hit two enemies once each.",
   "prompt": "Give each attack three phases counted in frames: startup, active and recovery. Enable the hitbox only while active. Test it against hurtboxes on the other team. Remember who was hit in this swing and skip them until the next one starts. Use a separate shape to keep bodies from overlapping.",
   "sections": [
    [
@@ -879,7 +886,8 @@
     "tunneling",
     "Tunneling"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "chunk-streaming",
@@ -888,7 +896,7 @@
   "num": "22",
   "name": "Chunk streaming",
   "tagline": "Load the world around the player",
-  "text": "A huge world does not fit in memory, and the player sees only a small part of it. Cut it into square chunks, load the ones nearby and drop the ones left behind. The cost then depends on how far you can see, not on how big the world is. There is one trap. With a single distance for loading and unloading, a player who paces across a border reloads the same chunks again and again. The bottom map in the demo unloads a little later than it loads, and the problem disappears.",
+  "text": "Walk back and forth across a bridge and the same village loads repeatedly. ==Chunk streaming== keeps nearby pieces of the world resident. A larger unload radius than load radius adds ==hysteresis==, so turning around reuses what you just saw. Keeping that extra ring costs memory, especially at corners.",
   "prompt": "Split the world into equal chunks. Each time the player enters a new chunk, request every chunk inside the load radius, nearest first, and release those beyond a radius at least one chunk larger. Read files in the background, then spend at most 1 or 2 ms per frame adding finished chunks to the scene.",
   "sections": [
    [
@@ -925,7 +933,8 @@
     "save-games",
     "Save games"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "steering-behaviors",
@@ -976,7 +985,7 @@
   "num": "24",
   "name": "Particle system",
   "tagline": "Many small sprites from one set of rules",
-  "text": "Fire, smoke, sparks and rain are the same machine with different numbers. An emitter releases small sprites at some rate. Each one gets a starting speed and a lifetime, then gravity and drag take over while it fades and changes size. No single particle matters, and the group reads as fire. In the demo every square in the ground is one particle of the pool, lit while it is in use.",
+  "text": "The bonfire runs out of sparks halfway through a burst. A ==particle system== spawns short-lived pieces and updates each until its lifetime ends. At 100 sparks a second with a two-second life, about 200 coexist before bursts. Reserving more slots prevents dropped sparks, but overlapping transparent pixels can still dominate the GPU cost.",
   "prompt": "Describe an effect with data: rate, lifetime range, starting speed and angle range, gravity, drag, and curves for size and opacity over life. Keep particles in a fixed array and reuse the dead ones. Carry the fraction of unspawned particles to the next frame, so the rate does not depend on frame rate. Set a maximum count for each effect.",
   "sections": [
    [
@@ -1009,7 +1018,8 @@
     "easing",
     "Easing"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "state-machine",
@@ -1018,7 +1028,7 @@
   "num": "25",
   "name": "Finite state machine",
   "tagline": "Be in one state at a time",
-  "text": "A character with separate flags for jumping, attacking and running has eight combinations, and some of them make no sense. A state machine keeps one current state and a list of allowed moves out of it. From running you can jump or attack; from jumping you can land. If a button asks for something that is not on the list, nothing happens. In the demo the top robot uses three switches and ends up in mixes such as jumping and running at once.",
+  "text": "Your character attacks in midair despite a ground-only rule. Independent jumping and attacking switches allow both to be on. A ==state machine== keeps one movement state and lists which events may change it. A ==transition== can cancel the old action cleanly. If aiming and moving are independent, combining them in one chart quickly multiplies the states.",
   "prompt": "Define the states, and for each one a table from event to next state. Change state through one function that runs the old state's exit code, switches and runs the new state's enter code. Ignore events with no entry. Put timers inside the state that owns them so they reset on entry. Log every change.",
   "sections": [
    [
@@ -1051,7 +1061,8 @@
     "gameplay-ability-system",
     "Ability systems: tags, costs, cooldowns"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "pathfinding",
@@ -1102,7 +1113,7 @@
   "num": "27",
   "name": "Object pooling",
   "tagline": "Reuse objects to avoid creating new ones",
-  "text": "A machine gun that fires ten times a second creates and throws away ten bullets a second. In C# or JavaScript the thrown-away ones pile up until the garbage collector stops the game to clean them. A pool makes all the bullets at load time. Firing takes one that is asleep, and hitting something puts it back to sleep. The top gun in the demo stutters whenever the collector runs. The bottom one creates nothing while you play.",
+  "text": "A recycled projectile curves toward the last enemy it chased. An ==object pool== keeps inactive bullets ready for reuse and avoids building a new one for each shot. Reuse also preserves old targets, trails and callbacks unless you reset them. Spare slots consume memory even while the weapon is idle.",
   "prompt": "Create the expected maximum at load time. To spawn, take an inactive object, reset every field and activate it. To despawn, deactivate it and return it. Decide what happens when the pool is empty: skip the spawn, take over the oldest object, or grow and log a warning. Record the highest count used so you can size the pool.",
   "sections": [
    [
@@ -1135,7 +1146,8 @@
     "frame-budget",
     "Frame budget"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "seeded-noise",
@@ -1144,7 +1156,7 @@
   "num": "28",
   "name": "Seeded noise",
   "tagline": "The same number always builds the same world",
-  "text": "Two ideas work together here. A seed makes randomness repeatable: start from 42 and you get the same world today, tomorrow and on your friend's machine, so a save file can store one number in place of a whole map. Noise makes randomness smooth: nearby points get similar values, which gives hills where pure random numbers would give static. Add a few layers, each finer and weaker than the last, and coastlines appear.",
+  "text": "A hill changes shape when you approach from the other side. A shared random sequence gives different samples when chunks load in a different order. ==Seeded noise== ties each sample to a world coordinate and a seed. Neighboring points then vary smoothly. Each additional layer of fine detail costs another sample per point.",
   "prompt": "Build every value from the seed and the coordinates, not from a shared stream of random numbers. Add three to five octaves of 2D noise, doubling the frequency and halving the strength each time, and divide by the total strength. Save the seed and a version number for the generator. Give terrain, trees and loot their own seeds derived from the main one.",
   "sections": [
    [
@@ -1177,7 +1189,8 @@
     "deterministic-lockstep",
     "Deterministic lockstep and input replays"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "texture-atlas",

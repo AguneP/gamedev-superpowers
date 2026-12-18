@@ -733,6 +733,32 @@
   "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs."
  },
  {
+  "game": "Quake III Arena",
+  "studio": "id Software",
+  "title": "Quake III Arena bg_slidemove.c",
+  "by": "id Software",
+  "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/game/bg_slidemove.c",
+  "venue": "Quake III Arena source",
+  "concepts": [
+   "kinematic-controller"
+  ],
+  "takeaway": "The movement code clips velocity against contact planes. When two planes block the player it tries their crease, preserving motion along the corner."
+ },
+ {
+  "game": "Horizon Forbidden West",
+  "studio": "Guerrilla",
+  "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
+  "by": "Jorrit Rouwe",
+  "year": 2022,
+  "venue": "GDC 2022",
+  "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
+  "concepts": [
+   "simulation-islands",
+   "rigid-bodies"
+  ],
+  "takeaway": "Jolt splits physics work into jobs. Independent groups can make progress in parallel, while one large connected group needs a different scheduling strategy."
+ },
+ {
   "game": "DOOM",
   "studio": "id Software",
   "venue": "GDC 2011",

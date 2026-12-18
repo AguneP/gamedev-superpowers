@@ -2,7 +2,7 @@
 
 Also called: save system, save and load, serialization, savegame, PlayerPrefs, persistence, atomic save, save file corruption, save versioning, USaveGame, persistentDataPath, autosave.
 
-Versioned, atomic, and never corrupted. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/save-games/
+Keep a usable checkpoint through an interrupted write. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/save-games/
 
 ## Symptoms
 
@@ -50,3 +50,4 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Saving and Loading Your Game in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine) (Epic Games, 2026). The USaveGame object and the sync and async save/load functions.
 - [Saving games](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) (Godot Engine, 2026). Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary.
 - [JSON serialization](https://docs.unity3d.com/Manual/JSONSerialization.html) (Unity, 2026). JsonUtility for turning save-data classes into JSON and back, with its limits.
+- [Evolution](https://flatbuffers.dev/evolution/) (FlatBuffers). Compare appending, deprecating and assigning stable field IDs.

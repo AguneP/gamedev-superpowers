@@ -155,12 +155,17 @@
   "chapters": {
    "time": {
     "title": "Game loop & time",
-    "description": "Frame pacing, fixed steps and distributing work across frames.",
+    "description": "Follow a button press through simulation, rendering and display. Measure pacing, latency and replay drift.",
     "lessons": [
+     "anatomy-of-a-frame",
      "delta-time",
-     "fixed-timestep",
      "frame-budget",
-     "time-slicing"
+     "fixed-timestep",
+     "physics-interpolation",
+     "time-slicing",
+     "frame-pacing",
+     "input-latency",
+     "simulation-determinism"
     ]
    },
    "collision": {
@@ -170,44 +175,67 @@
      "hitbox-hurtbox",
      "raycasting",
      "tunneling",
-     "spatial-partitioning"
+     "spatial-partitioning",
+     "sweep-and-prune",
+     "separating-axis",
+     "kinematic-controller",
+     "conservative-advancement",
+     "gjk-epa"
     ]
    },
    "physics": {
     "title": "Physics engines",
-    "description": "How a physics step works inside: integrators, constraints and solvers, and why simulations explode, jitter or stretch.",
+    "description": "From one spinning crate to sleeping islands, stable stacks, cloth and deformable bodies.",
     "lessons": [
+     "rigid-bodies",
+     "friction-restitution",
      "integrators",
-     "constraint-solvers"
+     "physics-joints",
+     "constraint-solvers",
+     "simulation-islands",
+     "stacking-stability",
+     "position-based-dynamics",
+     "cloth-simulation",
+     "soft-bodies"
     ]
    },
    "animation": {
     "title": "Animation",
     "description": "How characters move: skinning, root motion, motion matching, procedural animation, ragdolls, secondary motion, faces and retargeting.",
     "lessons": [
+     "keyframe-animation",
      "skeletal-skinning",
      "root-motion",
-     "motion-matching",
+     "retargeting",
      "procedural-animation",
-     "ragdolls",
      "secondary-motion",
      "facial-animation",
-     "retargeting"
+     "ragdolls",
+     "chain-ik",
+     "dual-quaternion-skinning",
+     "animation-compression",
+     "inertialization",
+     "motion-matching",
+     "learned-motion-matching"
     ]
    },
    "systems": {
     "title": "Gameplay systems",
-    "description": "Organize behavior, reuse objects, stream worlds and save player progress.",
+    "description": "Route inputs, select cameras, reuse objects, stream worlds, migrate saves and run scripts.",
     "lessons": [
+     "input-actions",
      "state-machine",
-     "gameplay-ability-system",
-     "animation-blending-ik",
+     "camera-system",
      "particle-system",
      "object-pooling",
      "seeded-noise",
+     "gameplay-ability-system",
+     "animation-blending-ik",
      "async-asset-loading",
      "chunk-streaming",
      "save-games",
+     "save-migrations",
+     "script-vm",
      "fixed-point-math"
     ]
    },

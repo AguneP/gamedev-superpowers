@@ -5,7 +5,7 @@ description: "Gameplay systems: state machines, abilities and cooldowns, animati
 
 # Gameplay systems
 
-Organize behavior, reuse objects, stream worlds and save player progress.
+Route inputs, select cameras, reuse objects, stream worlds, migrate saves and run scripts.
 
 ## Workflow
 
@@ -22,13 +22,17 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Input actions and bindings](lessons/input-actions.md) (action mapping, input context, pressed edge) | Jump fires twice when two bound buttons overlap; Releasing a gamepad button cancels a held keyboard action |
 | [Finite state machine](lessons/state-machine.md) (FSM, state pattern, HFSM, hierarchical state machine, StateTree, state graph) | boolean flags like isJumping && !isAttacking everywhere; impossible state combinations; behavior bugs on transitions |
-| [Ability systems: tags, costs, cooldowns](lessons/gameplay-ability-system.md) (GAS, gameplay effects, gameplay tags, attribute sets, cooldown system, buff system) | every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts |
-| [Animation blending and IK](lessons/animation-blending-ik.md) (blend tree, blend space, inverse kinematics, foot IK, foot placement, two bone IK) | feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking |
+| [Camera selection and blending](lessons/camera-system.md) (camera priority, view target, virtual camera) | A cinematic interrupted halfway jumps back toward the player before moving on; Two active cameras fight for the last update |
 | [Particle system](lessons/particle-system.md) (particles, emitter, VFX Graph, Niagara, Shuriken, GPUParticles3D) | effects allocate every frame; spawning many particles spikes the CPU; effects look uniform and fake |
 | [Object pooling](lessons/object-pooling.md) (pooling, object pool, ObjectPool, bullet pool, spawn pool, recycling objects) | GC spikes when many things spawn; Instantiate/Destroy shows in the profiler; frame hitches during combat |
 | [Seeded noise](lessons/seeded-noise.md) (Perlin noise, simplex noise, value noise, FastNoiseLite, FBM, fractal noise) | the same seed gives a different world; worlds look blobby or repetitive; generation differs between platforms |
+| [Ability systems: tags, costs, cooldowns](lessons/gameplay-ability-system.md) (GAS, gameplay effects, gameplay tags, attribute sets, cooldown system, buff system) | every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts |
+| [Animation blending and IK](lessons/animation-blending-ik.md) (blend tree, blend space, inverse kinematics, foot IK, foot placement, two bone IK) | feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking |
 | [Soft references and async loading](lessons/async-asset-loading.md) (Addressables, soft references, TSoftObjectPtr, hard references, AssetReference, LoadAsync) | opening one menu or spawning one item freezes the game for a moment; memory use is far higher than what is on screen; the load screen gets longer every time content is added |
 | [Chunk streaming](lessons/chunk-streaming.md) (world streaming, open world loading, level streaming, World Partition, streaming sources, additive scenes) | startup gets slower as the world grows; hitches when crossing area borders; memory grows the further the player travels |
 | [Save games](lessons/save-games.md) (save system, save and load, serialization, savegame, PlayerPrefs, persistence) | opened chests or killed bosses reset after loading; a patch breaks existing saves; loading a save shows the default state for a frame before the saved state pops in |
+| [Save formats and migrations](lessons/save-migrations.md) (schema evolution, serialization, save version) | A reordered catalog corrupts old numeric inventory IDs; A missing count defaults to zero and deletes old items |
+| [A tiny scripting VM](lessons/script-vm.md) (bytecode, program counter, instruction budget) | A script jumps to itself and never executes WAIT; One guard waiting at a gate blocks all patrols |
 | [Fixed-point math](lessons/fixed-point-math.md) (fixed point, fixed-point arithmetic, 16.16, fixed_t, FRACBITS, Q16.16) | objects teleport or wrap around when they go far from the origin; slow movement stops completely because small steps round to 0; replays diverge only between platforms or compiler settings |
