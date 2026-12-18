@@ -14,7 +14,7 @@ Light that bounces before it reaches the eye. Background for people (explanation
 
 ## Use it when
 
-Baked when lighting is static (most interiors, stylised games, VR, mobile). Probes always, so characters and props match the baked world. Dynamic GI for time-of-day, destructible or player-built levels, and doors or lights that change the room's lighting, on desktop and current consoles.
+Bake a room when its walls and lights stay put. Sample nearby probes for moving characters. A door that opens onto bright sunlight may justify updating the indirect light as you play.
 
 ## Do not use it when
 
@@ -24,7 +24,7 @@ Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for walls, less for distant terrain), place light probes on a grid in playable space (denser near light transitions, ~1-2 m apart) so dynamic objects receive bounce light, and only use a dynamic GI system (DDGI probes with distance-based visibility, Lumen or SDFGI) if lights or geometry change at runtime. Budget dynamic GI at a fixed ms cost, update a subset of probes per frame, and hide the multi-frame lag with hysteresis around 0.95-0.98.
+Bake static indirect lighting and interpolate visibility-aware probes for moving receivers. Add dynamic updates only for changing scenes. Compare direct-only, indirect-only and combined views. Measure wall leakage, update time and frames to settle after a light switch. Reset invalid history.
 
 - **Unity:** Bake with the Progressive Lightmapper; use Light Probe Groups or Adaptive Probe Volumes (URP/HDRP) for dynamic objects. HDRP adds ray-traced GI and screen-space GI on supported hardware.
 - **Unreal:** Lumen is the default dynamic GI (software RT via mesh distance fields, or hardware RT); Lightmass bakes static lighting when Lumen is off, e.g. for mobile and VR.
@@ -34,9 +34,9 @@ Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for wa
 
 Light leaking through thin walls because probes on the other side are sampled without a visibility test. Lightmap seams from too little UV padding. Dynamic objects that look pasted-on because no probes were placed. Turning on dynamic GI everywhere when nothing in the level moves. Expecting instant response: probe and surface caches converge over several frames, so a light switched off leaves a fading glow.
 
-## When a room looks flat
+## Audit local lights before adding fill
 
-Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count the exact shadowed point lights (six cube views each) and check which meshes have castShadow enabled: disable castShadow on flat floors and reserve cube-shadow updates for the key or nearest lights, comparing draw calls from the same camera.
+Fix exposure, check color texture decoding and inspect normal maps. In three.js, test a prefiltered room capture as scene.environment with direct lights disabled. Keep the PMREM render target alive until replacement and dispose of it then. Count shadowed point lights, six cube views per update and actual shadow casters. Remove unnecessary casters only after checking for leaks. Report texture bytes, draw calls and frame time from the same camera.
 
 ## Variants
 
@@ -66,9 +66,9 @@ On standalone headsets bake everything: lightmaps plus probes are the only GI th
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields](https://jcgt.org/published/0008/02/01/) (Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire, 2019). DDGI: ray-traced probe grid with irradiance and distance in octahedral maps, visibility tests to stop leaks, and hysteresis to spread cost over frames. The basis of RTXGI.
+- [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf) (Daniel Wright et al., 2022). Compare the surface cache with the screen probes used in the final gather.
 - [The irradiance volume](https://doi.org/10.1109/38.656788) (G. Greger, P. Shirley, P. M. Hubbard, D. P. Greenberg, 1998). The original idea behind light probes: precompute incoming light at points in a volume so moving objects can be lit by it.
 - [An efficient representation for irradiance environment maps](https://doi.org/10.1145/383259.383317) (Ravi Ramamoorthi, Pat Hanrahan, 2001). Shows diffuse lighting can be stored with 9 spherical harmonic coefficients, which is what most engines store per probe.
-- [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/index.html) (Daniel Wright, Krzysztof Narkowicz, Patrick Kelly, 2022). How Lumen combines screen traces, distance-field traces, a surface cache and hardware RT to hit console budgets.
 - [Exploring Raytraced Future in Metro Exodus](https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf) (Oles Shyshkovtsov, Sergei Karmalsky, Benjamin Archard, Dmitry Zhdan, 2019). A shipped one-bounce ray-traced GI: screen-space pre-trace, ray tracing and a two-pass denoiser.
 - [Interactive Indirect Illumination Using Voxel Cone Tracing](https://doi.org/10.1111/j.1467-8659.2011.02063.x) (Cyril Crassin, Fabrice Neyret, Miguel Sainz, Simon Green, Elmar Eisemann, 2011). Voxel cone tracing, the approach behind Godot's VoxelGI and several pre-RT dynamic GI systems.
 - [Introduction to global illumination](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html) (Godot Engine contributors, 2024). Side-by-side comparison of LightmapGI, VoxelGI, SDFGI and ReflectionProbe: quality, cost, and what each supports.

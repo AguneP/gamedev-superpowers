@@ -1,13 +1,17 @@
-# Arcades and hardwired games (1971–1978)
+# Pong and the hardwired paddle
 
 Also called: Pong, Atari Pong, Computer Space, Space Invaders, Breakout, discrete logic, TTL logic, hardwired games, Galaxian, Magnavox Odyssey, paddle bounce angle, 1970s arcade.
 
-No CPU and no software. The rules were built from logic chips. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/arcade-hardware/
+Hit the same ball with the edge of the paddle and send it somewhere new. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/arcade-hardware/
 
 ## Symptoms
 
 - Rallies repeat the same bounce
 - Player can't aim the ball
+
+## Use it when
+
+Map contact position to a return angle when players should be able to aim by positioning a paddle.
 
 ## Do not use it when
 
@@ -17,7 +21,7 @@ Don't replace physical reflection with a mapped angle in games whose fun is pred
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Split the paddle into N equal segments. On contact, compute the hit offset from the paddle's center, convert it to a segment index, and map that index to an outgoing angle between −60° and +60°. Keep the ball's speed constant. Compare with a mirror reflection, where the angle never changes.
+Compare a mirror return with a constant-speed model that bins normalized contact height. Clamp the bin, map it to a signed angle, handle one bin as horizontal and reflect only on approach. Show the predicted return and record signed angles.
 
 - **Unity:** In OnCollisionEnter2D, take (contact.point.y − paddle.position.y) / halfHeight and set Rigidbody2D.linearVelocity from the mapped angle.
 - **Unreal:** In OnComponentHit, compare Hit.ImpactPoint with the paddle's location and set the projectile velocity.
@@ -25,7 +29,7 @@ Split the paddle into N equal segments. On contact, compute the hit offset from 
 
 ## Check that it worked
 
-Simulate 1,000 hits at random offsets and assert the outgoing angle stays within -60 to +60 degrees and rises steadily with the offset, that the ball's speed is unchanged within 0.1%, and that the vertical speed never falls below a minimum so the ball cannot go flat. Then run a bot that aims for a corner: it should reach the target within one segment. Compare mean rally length with a mirror bounce, which should be endless for the same bot.
+Sweep the hit point from top to bottom with one incoming vector. Check monotone vertical speed, bounded angles and a single response per hit. The plain paddle must preserve vertical speed and the model must preserve total speed.
 
 ## In VR
 
@@ -35,6 +39,7 @@ Contact-point steering also applies to VR paddles and bats. Use the controller's
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Pong — World Video Game Hall of Fame](https://www.museumofplay.org/games/pong/) (The Strong National Museum of Play, 2015, Whole page). Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey.
-- [Timeline of Computer History: 1972](https://www.computerhistory.org/timeline/1972/) (Computer History Museum, 1972 entries). Dates for the Odyssey and Pong in the wider computing timeline.
-- [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Chapter 10, Game Feel in Asteroids & Classic Arcade Controls). Shows how simple mechanical input-to-angle curves created lasting skill expression on early hardware.
+- [Pong: Vertical Ball Control](https://www.falstad.com/pong/vbc.html) (Paul Falstad, HIT and the paddle position bits). Trace the actual position inputs to the change in vertical speed.
+- [Pong](https://www.falstad.com/pong/index.html) (Paul Falstad, Circuit simulation and schematics). Inspect the mix of logic chips and timers and the linked board diagrams.
+- [50 Years of Fun With Pong](https://computerhistory.org/blog/50-years-of-fun-with-pong/) (Dag Spicer, 2022, The first prototype). Places Alcorn’s prototype at Atari and explains the constraints of building a cabinet.
+- [Odyssey video game system](https://www.computerhistory.org/revolution/computer-games/16/190/782) (Computer History Museum, Date introduced). Dates the home console and explains why its games used screen overlays.

@@ -49,7 +49,6 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/) (John Hable, 2010). The clearest explanation of why lighting must happen in linear space, with side-by-side images.
 - [The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear) (Larry Gritz, Eugene d'Eon, 2007). Where gamma errors creep into a renderer (textures, lighting, mipmaps, blending) and how to fix each.
 - [Linear or gamma workflow](https://docs.unity3d.com/Manual/LinearLighting.html) (Unity, 2024). Color space setting, sRGB texture flags and what changes when switching.
-- [Gamma Correction](https://learnopengl.com/Advanced-Lighting/Gamma-Correction) (Joey de Vries, 2016). sRGB textures and framebuffers in practice.
 - [HDR in Valve's Source Engine (slides)](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_HDRInValvesSourceEngine_Slides.pdf) (Gary McTaggart, 2006). How HDR shipped in Lost Coast on 2004-era GPUs: tone mapping, auto-exposure from a luminance histogram, and the compromises taken.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §5.2 Color Science; §5.3 Gamma Correction). What sRGB encoding is and where to convert so lighting math stays linear.
 

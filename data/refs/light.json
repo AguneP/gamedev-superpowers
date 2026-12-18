@@ -19,6 +19,14 @@
     "first": true
    },
    {
+    "by": "Christopher A. Burns and Warren A. Hunt",
+    "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
+    "url": "https://jcgt.org/published/0002/02/04/",
+    "why": "Compare attribute bandwidth with reconstructing the visible surface from IDs.",
+    "kind": "paper",
+    "year": 2013
+   },
+   {
     "kind": "paper",
     "title": "Comprehensible rendering of 3-D shapes",
     "by": "Takafumi Saito, Tokiichiro Takahashi",
@@ -69,7 +77,7 @@
     "by": "id Software",
     "year": 1997,
     "venue": "GitHub (id-Software/DOOM)",
-    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_main.c",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c",
     "why": "scalelight and zlight pick a darker COLORMAP row the farther a wall or floor is, giving DOOM's distance fog-like light diminishing."
    },
    {
@@ -108,6 +116,14 @@
     "first": true
    },
    {
+    "by": "Daniel Wright et al.",
+    "title": "Lumen: Real-time Global Illumination in Unreal Engine 5",
+    "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf",
+    "why": "Compare the surface cache with the screen probes used in the final gather.",
+    "kind": "talk",
+    "year": 2022
+   },
+   {
     "kind": "paper",
     "title": "The irradiance volume",
     "by": "G. Greger, P. Shirley, P. M. Hubbard, D. P. Greenberg",
@@ -124,15 +140,6 @@
     "venue": "SIGGRAPH 2001",
     "doi": "10.1145/383259.383317",
     "why": "Shows diffuse lighting can be stored with 9 spherical harmonic coefficients, which is what most engines store per probe."
-   },
-   {
-    "kind": "talk",
-    "title": "Lumen: Real-time Global Illumination in Unreal Engine 5",
-    "by": "Daniel Wright, Krzysztof Narkowicz, Patrick Kelly",
-    "year": 2022,
-    "venue": "SIGGRAPH 2022 Advances in Real-Time Rendering",
-    "url": "https://advances.realtimerendering.com/s2022/index.html",
-    "why": "How Lumen combines screen traces, distance-field traces, a surface cache and hardware RT to hit console budgets."
    },
    {
     "kind": "slides",
@@ -372,14 +379,30 @@
   ],
   "refs": [
    {
+    "kind": "paper",
+    "title": "An improved illumination model for shaded display",
+    "by": "Turner Whitted",
+    "year": 1980,
+    "venue": "Communications of the ACM 23(6)",
+    "doi": "10.1145/358876.358882",
+    "why": "The classic recursive ray tracer: shadow, reflection and refraction rays.",
+    "first": true
+   },
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Bounding Volume Hierarchies",
+    "url": "https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies",
+    "why": "Follow the scan over buckets and the decision to emit a leaf.",
+    "kind": "book"
+   },
+   {
     "kind": "book",
     "title": "Ray Tracing Gems",
     "by": "Eric Haines, Tomas Akenine-Moller (eds.)",
     "year": 2019,
     "venue": "Apress (open access)",
     "doi": "10.1007/978-1-4842-4427-2",
-    "why": "Free collection on DXR basics, ray offsets, BVH use, hybrid rendering and denoising from people who shipped RT games.",
-    "first": true
+    "why": "Free collection on DXR basics, ray offsets, BVH use, hybrid rendering and denoising from people who shipped RT games."
    },
    {
     "kind": "chapter",
@@ -407,15 +430,6 @@
     "venue": "High-Performance Graphics 2012",
     "doi": "10.2312/EGGH/HPG12/033-037",
     "why": "Fast parallel BVH builds on the GPU, the kind of build behind per-frame acceleration structure updates."
-   },
-   {
-    "kind": "paper",
-    "title": "An improved illumination model for shaded display",
-    "by": "Turner Whitted",
-    "year": 1980,
-    "venue": "Communications of the ACM 23(6)",
-    "doi": "10.1145/358876.358882",
-    "why": "The classic recursive ray tracer: shadow, reflection and refraction rays."
    },
    {
     "kind": "article",
@@ -460,14 +474,23 @@
   ],
   "refs": [
    {
+    "kind": "paper",
+    "title": "The rendering equation",
+    "by": "James T. Kajiya",
+    "year": 1986,
+    "venue": "SIGGRAPH 1986 (Computer Graphics 20(4))",
+    "doi": "10.1145/15886.15902",
+    "why": "Defines the integral every path tracer estimates, and introduces path tracing itself.",
+    "first": true
+   },
+   {
     "kind": "book",
     "title": "Physically Based Rendering: From Theory to Implementation (4th ed.)",
     "by": "Matt Pharr, Wenzel Jakob, Greg Humphreys",
     "year": 2023,
     "venue": "MIT Press (free online)",
     "url": "https://pbr-book.org/4ed/contents",
-    "why": "The standard reference on Monte Carlo integration, importance sampling, MIS and path tracing, with full source code. Free online.",
-    "first": true
+    "why": "The standard reference on Monte Carlo integration, importance sampling, MIS and path tracing, with full source code. Free online."
    },
    {
     "kind": "paper",
@@ -476,7 +499,8 @@
     "year": 2020,
     "venue": "ACM Transactions on Graphics 39(4) (SIGGRAPH 2020)",
     "doi": "10.1145/3386569.3392481",
-    "why": "ReSTIR: reservoir-based resampling with temporal and spatial reuse, making scenes with millions of dynamic lights feasible at 1 spp."
+    "why": "ReSTIR: reservoir-based resampling with temporal and spatial reuse, making scenes with millions of dynamic lights feasible at 1 spp.",
+    "url": "https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct"
    },
    {
     "kind": "paper",
@@ -486,15 +510,6 @@
     "venue": "Computer Graphics Forum 40(8) (HPG 2021)",
     "doi": "10.1111/cgf.14378",
     "why": "Extends ReSTIR from direct light to indirect bounces by reusing secondary path samples."
-   },
-   {
-    "kind": "paper",
-    "title": "The rendering equation",
-    "by": "James T. Kajiya",
-    "year": 1986,
-    "venue": "SIGGRAPH 1986 (Computer Graphics 20(4))",
-    "doi": "10.1145/15886.15902",
-    "why": "Defines the integral every path tracer estimates, and introduces path tracing itself."
    },
    {
     "kind": "paper",
@@ -578,15 +593,6 @@
     "venue": "NVIDIA Technical Blog",
     "url": "https://developer.nvidia.com/blog/?p=69920",
     "why": "DLSS 3.5 Ray Reconstruction: a single network replacing hand-tuned denoisers, and what inputs it needs."
-   },
-   {
-    "kind": "code",
-    "title": "Q2VKPT",
-    "by": "Christoph Schied",
-    "year": 2019,
-    "venue": "Project site (open source)",
-    "url": "http://brechpunkt.de/q2vkpt/",
-    "why": "A fully path-traced Quake II using A-SVGF-style denoising; the code base that became Quake II RTX. Good for seeing a full denoiser in a real game."
    },
    {
     "kind": "code",

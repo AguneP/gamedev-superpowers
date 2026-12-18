@@ -148,12 +148,13 @@
     const a = Math.acos(U.clamp((TH * TH + d * d - SH * SH) / (2 * TH * d), -1, 1)), base = Math.atan2(dy, dx), ang = base - a; return [hx + Math.cos(ang) * TH, hy + Math.sin(ang) * TH, fx, fy];
   }
   define('animation-blending-ik', {
+    tip: 'Drag left to walk or right to run',
     h: 400, hint: 'A robot speeds up from a walk to a run and back while it crosses a staircase. Red bars show how far a foot floats above the ground or sinks into it. Turn foot IK off to see the blend alone.',
     params: [{ k: 'thr', label: 'Run speed threshold', min: 50, max: 130, step: 5, v: 90, unit: ' px/s' }, { k: 'ik', label: 'Foot IK in bottom lane', type: 'bool', v: true }, { k: 'slow', label: 'Slow motion', type: 'bool', v: false }],
     init: () => ({ t: 0, L: [0, 1].map(() => ({ x: 0, ph: 0, feet: [[0, 0], [0, 0]], pop: [], err: 0, prev: null, w: 0 })) }),
     speed: (t) => 75 + 60 * Math.sin(t * 0.55),
-    update(S, dt, P) {
-      dt *= P.slow ? 0.3 : 1; S.t += dt; const v = this.speed(S.t);
+    update(S, dt, P, I) {
+      dt *= P.slow ? 0.3 : 1; S.t += dt; const v = S.velocity = I.mouse.down ? U.lerp(25, 165, U.clamp(I.mouse.x / 640, 0, 1)) : this.speed(S.t);
       S.L.forEach((L, i) => {
         const tw = i === 0 ? (v > P.thr ? 1 : 0) : U.clamp((v - (P.thr - 30)) / 60, 0, 1); L.w = i === 0 ? tw : L.w + (tw - L.w) * Math.min(1, dt * 8);
         const stride = U.lerp(38, 70, L.w), lift = U.lerp(9, 20, L.w); L.ph = (L.ph + (0.6 * v * dt) / stride) % 1; L.x += v * dt;
@@ -180,7 +181,7 @@
       });
     },
     draw(ctx, S, P, W, H) {
-      const speed = this.speed(S.t), off = S.L.map((lane) => Math.round(lane.err)), pops = S.L.map((lane) => lane.pop.length), clean = off[1] < 4 && !pops[1];
+      const speed = S.velocity, off = S.L.map((lane) => Math.round(lane.err)), pops = S.L.map((lane) => lane.pop.length), clean = off[1] < 4 && !pops[1];
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: `swap walk for run at ${P.thr} px/s`, good: false, verdict: `feet off by ${off[0]} px, ${pops[0]} pops`, verdictGood: false, caption: 'the stride jumps when the clip changes and the feet ignore the stairs' },
@@ -258,19 +259,21 @@
     h: 360,
     fidelity: 'live-gpu',
     modelNote: 'Both lanes render a live WebGL directional shadow map (real Basic/PCF filtering, depth and normal-offset bias, and light-space texel snapping) with pixel readback for acne and gap; the optional cascade-splits overlay illustrates how CSM ranges partition the frustum.',
-    hint: 'A real WebGL shadow map. Top has zero bias (shadow acne). Bottom applies your depth bias, normal-offset (slope-aware) bias, PCF filter, and texel snapping. Try zero bias for acne, high bias for peter-panning, and toggle texel snapping with the texel grid on.',
+    tip: 'Drag up or down to change the sun angle in both views',
+    hint: 'Watch the striped floor above. In the lower view, try zero bias, then increase it until a gap opens under the crate. Turn on the grid to see where the light samples the ground.',
     params: [
       { k: 'size', label: 'Shadow map size', type: 'select', options: ['256', '512', '1024', '2048'], v: '512' },
       { k: 'bias', label: 'Depth bias', min: 0, max: 0.02, step: 0.0005, v: 0.0015 },
       { k: 'nbias', label: 'Normal-offset bias', min: 0, max: 0.3, step: 0.01, v: 0.04 },
       { k: 'pcf', label: 'PCF filter', type: 'bool', v: true },
       { k: 'snap', label: 'Texel snapping', type: 'bool', v: true },
-      { k: 'overlay', label: 'Overlay', type: 'select', options: ['texel grid', 'cascade splits', 'off'], v: 'texel grid' },
+      { k: 'overlay', label: 'Overlay', type: 'select', options: ['texel grid', 'cascade splits', 'off'], v: 'off' },
       { k: 'elev', label: 'Light elevation', min: 8, max: 70, step: 1, v: 24, unit: '°' },
     ],
     init: () => ({ t: 0, m: [null, null], next: 0 }),
-    update(S, dt) {
+    update(S, dt, P, I) {
       S.t += dt;
+      S.elevation = I.mouse.down ? 70 - 62 * U.clamp(I.mouse.y / 360, 0, 1) : P.elev;
     },
     scene() {
       if (this._g) return this._g;
@@ -333,7 +336,7 @@
           if (g.L.shadow.map) { g.L.shadow.map.dispose(); g.L.shadow.map = null; }
         }
       }
-      const el = (P.elev * Math.PI) / 180,
+      const el = (S.elevation * Math.PI) / 180,
         az = 0.88,
         size = +P.size,
         texel = 12 / size,
@@ -381,7 +384,7 @@
       const m = S.m;
       const lanes = [
         {
-          label: `no bias · ${size}² (${(texel * 100).toFixed(1)} cm/tx)`,
+          label: `No bias · ${Math.round(S.elevation)}° · ${size}² (${(texel * 100).toFixed(1)} cm/tx)`,
           good: false,
           caption: 'zero bias causes self-shadowing stripes (acne) on the lit floor; unsnapped frustum texels slide as the camera pans',
         },

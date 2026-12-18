@@ -20,13 +20,24 @@
   }
 
   define('integrators', {
+    tip: 'Pull either cart and release to set both amplitudes',
     h: 360, hint: 'No motor, no friction. The cart should stay between the two marks. The trace records displacement on the same scale in both lanes.',
     params: [{ k: 'hz', label: 'Physics rate', min: 15, max: 120, step: 5, unit: ' Hz', v: 60, reset: true },
       { k: 'method', label: 'Compare with', type: 'select', options: ['Semi-implicit Euler', 'Velocity Verlet'], v: 'Semi-implicit Euler', reset: true }],
     init: () => ({ t: 0, steps: 0, peak: 3.3, carts: [0, 1].map(() => ({ x: 1, v: 0, energy: 1, path: [1] })) }),
-    update(s, dt, P) {
+    update(s, dt, P, I) {
+      if (I.mouse.down || I.mouse.clicked) {
+        Object.assign(s, this.init(), { stop: 0 });
+        const start = U.clamp((I.mouse.x - 190) * s.peak / 136, -2.8, 2.8);
+        for (const b of s.carts) {
+          b.x = Math.abs(start) < 0.05 ? 0.05 : start;
+          b.start = b.x; b.energy = b.x ** 2;
+          b.path = [b.x];
+        }
+        return;
+      }
       s.t += dt;
-      if (s.t > 5.8 || (s.stop && s.t - s.stop > 1)) Object.assign(s, this.init());
+      if (s.t > 5.8 || (s.stop && s.t - s.stop > 1)) Object.assign(s, this.init(), { stop: 0 });
       while (!s.stop && s.steps < Math.floor(Math.min(5, s.t) * P.hz)) {
         integrate(s.carts[0], 1 / P.hz, 'Explicit Euler');
         integrate(s.carts[1], 1 / P.hz, P.method);
@@ -38,15 +49,16 @@
     draw(c, s, P, W, H) {
       U.clear(c, H);
       U.lanes(c, H, s.carts.map((b, i) => {
-        const change = Math.round((b.energy - 1) * 1000) / 10, verlet = P.method === 'Velocity Verlet';
+        const ratio = b.energy / (b.start || 1) ** 2;
+        const change = Math.round((ratio - 1) * 1000) / 10, verlet = P.method === 'Velocity Verlet';
         return { label: i ? verlet ? 'Verlet · average both accelerations' : 'semi-implicit Euler · new velocity' : 'explicit Euler · old velocity',
-          verdict: b.energy > 10 ? `energy ×${b.energy.toFixed(1)}` : `energy ${change >= 0 ? '+' : ''}${change.toFixed(1)}%`, good: !!i,
+          verdict: ratio > 10 ? `energy ×${ratio.toFixed(1)}` : `energy ${change >= 0 ? '+' : ''}${change.toFixed(1)}%`, good: !!i,
           caption: i ? verlet ? 'using the force at both ends keeps the peaks almost level' : 'updating velocity first keeps the energy oscillating near its initial value' : 'moving first adds energy at every step, even on the way back' };
       }), (ctx, w, h, i) => {
         const scale = 136 / s.peak, plot = 60 / s.peak;
         const b = s.carts[i], color = i ? C.good : C.bad, y = 140, x = 190 + b.x * scale;
         U.world(ctx, 0, 28, 382, h - 28, { theme: 'lab', line: y - 28, ground: true });
-        for (const mark of [190 - scale, 190 + scale]) {
+        for (const mark of [190 - scale * (b.start || 1), 190 + scale * (b.start || 1)]) {
           ctx.fillStyle = C.mute;
           for (let py = 52; py < y; py += 8) ctx.fillRect(mark - 1, py, 2, 4);
           ctx.fillStyle = C.ink; ctx.fillRect(mark - 4, y, 8, 6);

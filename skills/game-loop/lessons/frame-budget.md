@@ -44,14 +44,15 @@ Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing on
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop). How a real engine splits a frame, measures it and budgets each subsystem.
 - [Myths and Misconceptions of Frame Pacing](https://www.youtube.com/watch?v=n0zT8YSSFzw) (Alen Ladavac (Croteam), 2019). Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.
+- [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop). How a real engine splits a frame, measures it and budgets each subsystem.
 - [Tracy Profiler](https://github.com/wolfpld/tracy) (Bartosz Taudul, 2025). Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame.
 - [Unity Manual — Profiler overview](https://docs.unity3d.com/Manual/Profiler.html) (Unity, 2024). Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). Write-up of his JetBrains GameDev Day talk. Covers profiling setup (packaged build, vsync off, lighting built), finding the bottleneck thread, Unreal Insights trace channels and bookmarks, and `DumpTicks` / `memreport -full` for game-thread and memory cost.
 - [Adding Counters & Traces to Unreal Insights & Stats System](https://tomlooman.com/unreal-engine-profiling-stat-commands/) (Tom Looman, 2026). How to make your own code show up in the budget: `DECLARE_CYCLE_STAT` + `SCOPE_CYCLE_COUNTER` for timings, `TRACE_COUNTER_SET` for counts (needs `-trace=counters`), and `SCOPED_NAMED_EVENT` to see which class ran the code.
 - [The Road to 60 fps in The Witcher 4 Unreal Engine 5 Tech Demo](https://www.youtube.com/watch?v=ji0Hfiswcjo) (Epic Games / CD Projekt Red, 2025). Not by Looman (he links it from his 5.7 notes). Epic and CD Projekt Red on getting rendering, animation and streaming to a steady 60 fps on PS5: a concrete console frame-budget case.
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 28 Graphics Pipeline Performance). A step-by-step method to find which pipeline stage is the bottleneck before optimizing.
+- [Frame Pacing library](https://developer.android.com/games/sdk/frame-pacing) (Android Developers). See how presentation timestamps and fences address uneven delivery and queue buildup.
 
 Shipped games:
 

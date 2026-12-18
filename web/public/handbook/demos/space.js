@@ -354,11 +354,17 @@
   };
   const FW = 160, FH = 132, CELLS = 12;
   define('fragment-shader', {
-    h: 320, fidelity: 'live-gpu', hint: 'This is a real shader running on your GPU. Change the pattern or the scale and follow the small square.',
+    h: 320, fidelity: 'live-gpu', tip: 'Drag the white square over the moving stripes', hint: 'Each tile on the right shows one output from the shader. Change the pattern or scale and inspect an edge.',
     params: [{ k: 'pat', label: 'Pattern', type: 'select', options: Object.keys(FS), v: 'stripes' }, { k: 'scale', label: 'Scale', min: 0.5, max: 10, step: 0.1, v: 3 }, { k: 'speed', label: 'Speed', min: 0, max: 5, step: 0.1, v: 1 },
       { k: 'hueA', label: 'First color', min: 0, max: 360, step: 1, v: 35 }, { k: 'hueB', label: 'Second color', min: 0, max: 360, step: 1, v: 178 }],
     init: () => ({ t: 0 }),
-    update(S, dt) { S.t += dt; },
+    update(S, dt, P, I) {
+      S.t += dt;
+      if (I.mouse.down) {
+        S.px = U.clamp(Math.round(I.mouse.x / 2 - CELLS / 2), 0, FW - CELLS);
+        S.py = U.clamp(Math.round((I.mouse.y - 28) / 2 - CELLS / 2), 0, FH - CELLS);
+      }
+    },
     gl(P) {
       if (!this._g) { const cv = document.createElement('canvas'); cv.width = FW; cv.height = FH; const gl = cv.getContext('webgl', { preserveDrawingBuffer: true }); this._g = { cv, gl, progs: {} };
         if (gl) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); } }
@@ -378,10 +384,10 @@
       gl.uniform1f(gl.getUniformLocation(p, 'uTime'), S.t); gl.uniform1f(gl.getUniformLocation(p, 'uScale'), P.scale); gl.uniform1f(gl.getUniformLocation(p, 'uSpeed'), P.speed);
       gl.uniform3fv(gl.getUniformLocation(p, 'uColorA'), tint(P.hueA)); gl.uniform3fv(gl.getUniformLocation(p, 'uColorB'), tint(P.hueB));
       const loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      const px = 96, py = 60;
+      const px = S.px ?? 96, py = S.py ?? 60;
       U.pair(ctx, H, [
-        { label: 'the whole picture', good: null, verdict: `${(FW * FH).toLocaleString('en-US')} pixels, so the program runs ${(FW * FH).toLocaleString('en-US')} times`, caption: 'one small program decides the color of one pixel' },
-        { label: 'the small square, enlarged', good: null, verdict: `${CELLS * CELLS} separate runs`, caption: 'each pixel only knows its own position and the time' },
+        { label: 'the whole picture', good: null, verdict: `${(FW * FH).toLocaleString('en-US')} output pixels`, caption: 'one small program decides the color of one pixel' },
+        { label: 'the small square, enlarged', good: null, verdict: `${CELLS * CELLS} magnified pixels`, caption: 'the shader uses the same clock at every position' },
       ], (c, w, top, base, i) => {
         if (!i) { U.blit(c, g.cv, 0, top, w, base - top); c.strokeStyle = C.ink; c.lineWidth = 2; c.strokeRect(px * 2 - 1, top + py * 2 - 1, CELLS * 2 + 2, CELLS * 2 + 2); c.lineWidth = 1; return; }
         const size = 20, left = (w - CELLS * size) / 2, up = top + (base - top - CELLS * size) / 2;

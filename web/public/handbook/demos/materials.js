@@ -130,7 +130,11 @@
       slider('rough', 'Bumpy ball roughness', .15, .05, .6, .01), toggle('aa', 'Specular AA on right', true)],
     hint: 'Roughness runs from 0 to 1 in quarter steps. Each number is mean reflected energy in a uniform white furnace. Compensation returns the missing light. Below, count the pixels where the moving GGX highlight exceeds twice the incident radiance.',
     init() { furnace ||= bakeFurnace(); return { t: 0, balls: buffer(160, 80) }; },
-    update: tick,
+    tip: 'Drag sideways to scrub the moving normal pattern',
+    update(S, dt, P, I) {
+      if (I.mouse.down) S.t = I.mouse.x * 6 / 640;
+      else S.t += dt;
+    },
     draw(ctx, S, P, W, H) {
       const comp = P.energy === 'Alternate' ? S.t % 6 > 2.8 : P.energy === 'Compensated';
       const hot = glints(S, P);
@@ -163,7 +167,7 @@
   // paths through a film of index 1.3 are sampled at three wavelengths.
   const enamel = rgb(C.teal), velvet = rgb(C.pink), waves = [650, 530, 460];
   function shadeLobes(S, P) {
-    const data = S.image.data, angle = S.t * .72;
+    const data = S.image.data, angle = S.angle ?? S.t * .72;
     const lx = .8 * sin(angle - 1.3), ly = -.51, lz = sqrt(1 - lx * lx - ly * ly);
     const vh = sqrt((1 + lz) / 2), hx = lx / (2 * vh), hy = ly / (2 * vh);
     const active = name => P.solo === 'Combined' ? P[name] : P.solo === name;
@@ -182,8 +186,13 @@
       const charlie = sheen ? (4 / PI) * (1 - nh * nh) ** 3 * nl / max(.01, z + nl - z * nl) : 0;
       const top = coat ? distribution(nh, .0016) * fresnel(.04, vh) * nl / (4 * vh * vh) : 0;
       const path = 2 * P.nm * sqrt(1.69 - 1 + z2);
-      const under = P.scale ? 1 - fc : 1;
-      energy += fc + under; n++;
+      // The direct beam crosses the coat on both the incoming and outgoing paths.
+      const under = coat && P.scale ? (1 - fresnel(.04, nl)) * (1 - fc) : 1;
+      // Separate smooth-coat test under uniform illumination. The cosine-weighted
+      // mean of Schlick (1 - mu)^5 is 1/21. Omit internal interreflection.
+      const entry = 1 - (.04 + .96 / 21);
+      energy += fc + (coat && P.scale ? entry * (1 - fc) : 1);
+      n++;
       for (let i = 0; i < 2; i++) {
         const D = i && aniso ? 1 / (PI * ax * ay * (((ca * tx + sa * ty) / ax) ** 2 +
           ((ca * ty - sa * tx) / ay) ** 2 + nh * nh) ** 2) : distribution(nh, ay * ay);
@@ -206,14 +215,19 @@
 
   define('material-lobes', {
     h: 304,
-    fidelity: 'live-sim',
-    modelNote: 'Evaluates live per-pixel GGX, clear coat, Charlie sheen, anisotropy, and thin-film interference equations on the CPU.',
+    fidelity: 'model',
+    modelNote: 'Live GGX shading with a three-wavelength film approximation. The separate white-base test uses a smooth coat with no internal reflections.',
+    tip: 'Drag sideways to sweep the lamp and rotate the brushed finish',
     params: [menu('solo', 'Preview', ['Combined', 'Coat', 'Sheen', 'Anisotropy', 'Film']),
       toggle('Coat', 'Clear coat', true), toggle('Sheen', 'Sheen', true), toggle('Anisotropy', 'Anisotropy', true),
       toggle('Film', 'Thin film', true), slider('nm', 'Film thickness (nm)', 360, 100, 400, 5),
-      toggle('scale', 'Scale base by 1 − Fc', true)],
-    hint: 'Preview one effect on the teal enamel or combine the checked layers. Watch the sharp coat reflection, pink fiber rim, rotating streak and film colors. The header tests the coat over a perfectly white base in a white furnace, before display clipping.',
-    init: () => ({ t: 0, image: buffer(184, 92) }), update: tick,
+      toggle('scale', 'Attenuate both coat crossings', true)],
+    hint: 'Preview one effect on the teal enamel or combine the checked layers. Watch the sharp coat reflection, pink fiber rim, rotating streak and film colors. Disable attenuation and watch the smooth coat plus white base return more than 100%.',
+    init: () => ({ t: 0, image: buffer(184, 92) }),
+    update(S, dt, P, I) {
+      S.t += dt;
+      if (I.mouse.down) S.angle = (I.mouse.x / 640 - .5) * 2 * PI;
+    },
     draw(ctx, S, P) {
       const energy = shadeLobes(S, P);
       compare(ctx, 'Material lobes', 'Coat + white base  ' + pct(energy) + ' returned', ['Bare enamel', P.solo], i => {

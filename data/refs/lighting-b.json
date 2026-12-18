@@ -70,23 +70,6 @@
     "why": "What ringing (Gibbs) is, why SH lighting can go negative next to a bright source, and how a windowing function trades ringing against blur."
    },
    {
-    "kind": "article",
-    "title": "Specular IBL",
-    "by": "Joey de Vries",
-    "year": 2017,
-    "url": "https://learnopengl.com/PBR/IBL/Specular-IBL",
-    "why": "A step-by-step build in OpenGL: a 128x128 prefilter map with 5 mips, 1024 Hammersley samples, the 512x512 BRDF table and the fixes for seams and bright dots. The easiest place to start coding."
-   },
-   {
-    "kind": "paper",
-    "title": "Rendering Synthetic Objects into Real Scenes: Bridging Traditional and Image-Based Graphics with Global Illumination and High Dynamic Range Photography",
-    "by": "Paul Debevec",
-    "year": 1998,
-    "venue": "SIGGRAPH 1998",
-    "url": "https://www.pauldebevec.com/Research/IBL/",
-    "why": "The origin of lighting with HDR photographs of a mirrored ball. The probe gallery shows real dynamic range: Grace Cathedral spans about 200,000 to 1."
-   },
-   {
     "kind": "docs",
     "title": "Sky Lights in Unreal Engine",
     "by": "Epic Games",
@@ -243,38 +226,6 @@
     "year": 2018,
     "url": "https://google.github.io/filament/Filament.md.html",
     "why": "The unit table, point and spot conversions, Krystek's Kelvin formula, EV100 and exposure formulas, pre-exposed lights and the sun and sky illuminance table measured with a light meter."
-   },
-   {
-    "kind": "article",
-    "title": "Lux",
-    "by": "Wikipedia contributors",
-    "year": 2026,
-    "url": "https://en.wikipedia.org/wiki/Lux",
-    "why": "A sourced illuminance table from starlight (0.0001 lux) to direct sunlight (32,000 to 100,000 lux), and the relations between lumen, candela and lux."
-   },
-   {
-    "kind": "article",
-    "title": "Exposure value",
-    "by": "Wikipedia contributors",
-    "year": 2026,
-    "url": "https://en.wikipedia.org/wiki/Exposure_value",
-    "why": "The definition of EV, EV100 for typical scenes (sunny 16 is about EV 15, offices 7 to 8), the ISO 2720 calibration constants K = 12.5 and C = 250, and the ISO correction."
-   },
-   {
-    "kind": "article",
-    "title": "Candela per square metre",
-    "by": "Wikipedia contributors",
-    "year": 2026,
-    "url": "https://en.wikipedia.org/wiki/Candela_per_square_metre",
-    "why": "Luminance (nits) of displays: the sRGB monitor target of 80 nits, SDR grading at 100, desktop LCDs at 200 to 300 and HDR screens from about 400 to 2,500."
-   },
-   {
-    "kind": "article",
-    "title": "Daylight",
-    "by": "Wikipedia contributors",
-    "year": 2026,
-    "url": "https://en.wikipedia.org/wiki/Daylight",
-    "why": "Illuminance for a full moon on a clear night (about 0.25 lux), a typical overcast midday (1,000 to 2,000 lux) and other natural light levels."
    },
    {
     "kind": "docs",

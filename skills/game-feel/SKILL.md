@@ -5,7 +5,7 @@ description: "Game feel: player movement, character controllers, platformer jump
 
 # Game feel
 
-The small timing tricks that make controls feel responsive and hits feel heavy.
+What makes controls feel good, felt first and then built: the three layers of feel and juice, forgiveness timers, acceleration and cameras, then attack timing, jump math and hit stop.
 
 ## Workflow
 
@@ -22,11 +22,16 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [What is game feel?](lessons/what-is-game-feel.md) (game feel, virtual sensation, Swink, tight controls, floaty controls, responsive controls) | the controls feel floaty, mushy or stiff but the numbers look fine; the game works but feels lifeless; playtesters say the character is hard to steer |
+| [Juice and feedback layers](lessons/juice-and-feedback-layers.md) (juice, juiciness, game juice, feedback, screenshake, polish) | hits feel weak even though the damage numbers are right; the game feels like a spreadsheet; the screen is so busy that players miss bullets |
+| [Coyote time](lessons/coyote-time.md) (coyote jump, ledge forgiveness, jump grace period, late jump, ledge grace, platformer jump forgiveness) | players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten |
+| [Screen shake](lessons/screen-shake.md) (camera shake, trauma, trauma-based shake, Perlin noise shake, Cinemachine Impulse, UCameraShakeBase) | shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent |
 | [Acceleration and friction](lessons/acceleration-and-friction.md) (movement smoothing, ground friction, MoveTowards, braking deceleration, momentum, ice sliding) | movement feels icy; movement feels robotic or too twitchy; turning around is sluggish |
 | [Easing](lessons/easing.md) (tweening, tween, easing functions, ease in ease out, easeOutCubic, Penner easing) | UI motion feels mechanical; tweens start or stop abruptly; overshoot looks wrong |
-| [Coyote time](lessons/coyote-time.md) (coyote jump, ledge forgiveness, jump grace period, late jump, ledge grace, platformer jump forgiveness) | players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten |
 | [Input buffering](lessons/input-buffering.md) (jump buffering, input queue, early press, buffered input, input leniency, pre-input) | inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering |
-| [Camera deadzone](lessons/camera-deadzone.md) (dead zone, soft zone, Cinemachine, Framing Transposer, Position Composer, camera follow) | camera jitters with every small movement; player can't see ahead in the direction of travel |
-| [Hit stop](lessons/hit-stop.md) (hitstop, hit pause, hit freeze, impact frames, freeze frames, hitlag) | hits feel weightless; players can't tell whether an attack connected; combat feels floaty |
-| [Screen shake](lessons/screen-shake.md) (camera shake, trauma, trauma-based shake, Perlin noise shake, Cinemachine Impulse, UCameraShakeBase) | shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent |
 | [Invincibility frames](lessons/invincibility-frames.md) (i-frames, iframes, mercy invincibility, invulnerability, invuln frames, damage immunity) | player dies instantly from overlapping hits; damage ticks every frame while touching an enemy |
+| [Camera deadzone](lessons/camera-deadzone.md) (dead zone, soft zone, Cinemachine, Framing Transposer, Position Composer, camera follow) | camera jitters with every small movement; player can't see ahead in the direction of travel |
+| [Camera look-ahead and forward focus](lessons/camera-look-ahead.md) (look-ahead, camera lead, forward focus, platform snap, camera window, Scroll Back) | players run into enemies they could not see coming; the camera bounces on every jump; quick turns make the view swing and feel seasick |
+| [Attack phases and cancel windows](lessons/attack-phases-and-cancel-windows.md) (startup frames, active frames, recovery frames, frame data, animation cancel, cancel window) | attacks feel sluggish or unresponsive; players can spam an attack with no risk; enemies hit you before you can react |
+| [Jump arcs from height and time](lessons/jump-arcs-from-height-and-time.md) (jump arc, jump height, time to apex, variable jump height, short hop, fall gravity) | the jump feels floaty; changing gravity breaks every jump in the level; the jump reaches a different height at 30 and 144 fps |
+| [Hit stop](lessons/hit-stop.md) (hitstop, hit pause, hit freeze, impact frames, freeze frames, hitlag) | hits feel weightless; players can't tell whether an attack connected; combat feels floaty |

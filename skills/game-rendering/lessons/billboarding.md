@@ -44,10 +44,9 @@ Face the camera POSITION (look-at), not the camera rotation, or labels roll when
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The modern step beyond billboards for distant props: capture many views into an atlas and blend between them.
-- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §13.6 Billboarding (screen-aligned, world-oriented, axial), §13.6.2 Impostors). Defines each billboard type and when to use which; the axial case covers trees and the world-oriented case covers text.
-- [Billboard Renderer component](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity, 2024). Engine-side billboarding used for SpeedTree-style distant trees.
 - [DOOM source: r_things.c — sprite rotations](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c) (id Software, 1997). Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.
+- [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The modern step beyond billboards for distant props: capture many views into an atlas and blend between them.
+- [Billboard Renderer component](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity, 2024). Engine-side billboarding used for SpeedTree-style distant trees.
 
 Shipped games:
 

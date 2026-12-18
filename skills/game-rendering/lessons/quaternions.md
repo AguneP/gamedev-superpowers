@@ -44,8 +44,8 @@ Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses i
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) (Ben Eater, Grant Sanderson (3Blue1Brown), 2018). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
 - [Animating Rotation with Quaternion Curves](https://doi.org/10.1145/325165.325242) (Ken Shoemake, 1985). Introduced quaternions to computer graphics and defined slerp.
+- [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) (Ben Eater, Grant Sanderson (3Blue1Brown), 2018). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
 - [Quaternions, Interpolation and Animation (DIKU-TR-98/5)](https://web.mit.edu/2.998/www/QuaternionReport1.pdf) (Erik B. Dam, Martin Koch, Martin Lillholm, 1998). Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'.
 - [Understanding Slerp, Then Not Using It](http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/) (Jonathan Blow, 2004). When normalized lerp (nlerp) is the better, cheaper choice, which it often is in animation blending.
 - [Mathematics for 3D Game Programming and Computer Graphics, 3rd ed.](https://mathfor3dgameprogramming.com/) (Eric Lengyel, 2011, Ch. 4 Transforms — §4.6 Quaternions). Derivations of conversion to/from matrices and Euler angles.

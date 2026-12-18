@@ -6,9 +6,14 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
-## Origins of video games
+## Origins
 
-- Sprites vanish on crowded lines: [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md)
+- Sprites vanish on crowded lines: [NES tiles and the missing ninth sprite](../../game-history/lessons/tiles-and-sprites.md)
+
+## Engines that changed games
+
+- A linked room disappears at a door edge: [Build and the view through a door](../../game-classic-engines/lessons/build-portals.md)
+- Polygons pop through each other: [Why PlayStation textures wobble](../../game-classic-engines/lessons/playstation-polygons.md)
 
 ## Visual foundations
 
@@ -19,16 +24,24 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - far sounds are too loud then cut off suddenly: [Audio attenuation](../../game-audio/lessons/audio-attenuation.md)
 - sounds randomly drop out in big fights: [Voice limiting and priority](../../game-audio/lessons/voice-limiting.md)
 
+## Collisions & queries
+
+- Two touching crates disappear from the broad phase on an axis change: [Sweep and prune](../../game-collision/lessons/sweep-and-prune.md)
+
 ## Gameplay systems
 
 - an asset pops in late or appears untextured after being requested: [Soft references and async loading](../../gameplay-systems/lessons/async-asset-loading.md)
 - loading a save shows the default state for a frame before the saved state pops in: [Save games](../../gameplay-systems/lessons/save-games.md)
 
+## 3D graphics
+
+- triangles pop at the edge of the viewport: [From triangle to pixel](../../game-rendering/lessons/triangle-to-pixel.md)
+
 ## Lighting & ray tracing
 
-- lights pop on and off as objects move between them: [Forward, deferred and clustered shading](../../game-lighting/lessons/lighting-models.md)
 - corner darkening appears and disappears as the camera turns: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - reflections in puddles disappear when looking down; reflections cut off at the edge of the screen: [Reflections](../../game-lighting/lessons/reflections.md)
+- lights pop on and off as objects move between them: [Forward, deferred and clustered shading](../../game-lighting/lessons/lighting-models.md)
 
 ## Performance
 
@@ -57,8 +70,9 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Animation
 
-- character pops or slides when starting, stopping and turning: [Motion matching](../../game-animation/lessons/motion-matching.md)
 - character pops to a different pose when it turns into a ragdoll: [Ragdolls and physical animation](../../game-animation/lessons/ragdolls.md)
+- The first interrupted transition is smooth but the second pops midway through the fade: [Inertialization](../../game-animation/lessons/inertialization.md)
+- character pops or slides when starting, stopping and turning: [Motion matching](../../game-animation/lessons/motion-matching.md)
 
 ## Materials & surfaces
 

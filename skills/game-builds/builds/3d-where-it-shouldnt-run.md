@@ -16,7 +16,7 @@ Read the BX3D page and the NES memory pages and write a script or sheet that pri
 
 **Check:** Your script prints the checkable facts from the sources: 32 x 30 = 960 background tiles on screen, 16 bytes per tile, 4 background palettes with 3 colors each plus one shared backdrop color, 8 sprites per scanline. A 1,024-tile library is 16,384 bytes and 32 uncompressed 960-entry tile maps are 30,720 bytes. Decide N views and a library size and write them down.
 
-**Lessons:** [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md), [From bytes to gigabytes](../../game-history/lessons/hardware-generations.md), [Creative constraints](../../game-ideation/lessons/creative-constraints.md)
+**Lessons:** [NES tiles and the missing ninth sprite](../../game-history/lessons/tiles-and-sprites.md), [What fits in a console?](../../game-history/lessons/hardware-generations.md), [Creative constraints](../../game-ideation/lessons/creative-constraints.md)
 
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026). The target to copy: 32 views, one shared tile library, per-tile palettes on the MMC5 mapper and a sprite in 16 sizes.
 - [PPU pattern tables](https://www.nesdev.org/wiki/PPU_pattern_tables) (NESdev Wiki). Tile format: 16 bytes per tile in two bit planes, and the two 256-tile pattern tables.
@@ -91,7 +91,7 @@ Pre-render a character in 16 sizes. Pick the size from the distance to the camer
 
 **Check:** At three positions in each of 8 views, the hidden part of the sprite matches a per-pixel depth test against the original render: fewer than 1% of the sprite's pixels differ. Walking behind a hill hides the sprite gradually from the bottom up.
 
-**Lessons:** [Billboarding](../../game-rendering/lessons/billboarding.md), [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md), [Debug drawing and in-game tools](../../game-tools/lessons/debug-visualization.md)
+**Lessons:** [Billboarding](../../game-rendering/lessons/billboarding.md), [NES tiles and the missing ninth sprite](../../game-history/lessons/tiles-and-sprites.md), [Debug drawing and in-game tools](../../game-tools/lessons/debug-visualization.md)
 
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026). The character is a sprite in 16 sizes and the part behind a hill is hidden.
 - [PPU OAM](https://www.nesdev.org/wiki/PPU_OAM) (NESdev Wiki). The sprite limits (64 sprites, 8x8 or 8x16, 8 per scanline) your compositing has to live within.
@@ -102,7 +102,7 @@ Write the runtime in C with the cc65 tools. Start with one view and a fixed pale
 
 **Check:** The ROM boots in Mesen and shows view 0 matching your web screenshot (pixel difference limited to the palette mapping). Over 600 frames in the emulator the frame counter increments exactly once per frame while cycling through all N views.
 
-**Lessons:** [Racing the beam (1977)](../../game-history/lessons/racing-the-beam.md), [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md), [Fixed-point math](../../gameplay-systems/lessons/fixed-point-math.md)
+**Lessons:** [Racing the Atari 2600 beam](../../game-history/lessons/racing-the-beam.md), [NES tiles and the missing ninth sprite](../../game-history/lessons/tiles-and-sprites.md), [Fixed-point math](../../gameplay-systems/lessons/fixed-point-math.md)
 
 - [Programming guide](https://www.nesdev.org/wiki/Programming_guide) (NESdev Wiki). The index to the pages for setup, the PPU, scrolling, mappers and tools.
 - [How to Program an NES game in C](https://nesdoug.com/) (Doug Fraker). A step-by-step course for writing NES games in C with the cc65 tools.

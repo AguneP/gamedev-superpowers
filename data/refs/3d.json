@@ -17,6 +17,13 @@
     "why": "Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes."
    },
    {
+    "by": "Nathan Reed",
+    "title": "Visualizing Depth Precision",
+    "url": "https://developer.nvidia.com/blog/visualizing-depth-precision/",
+    "why": "Compare the float distributions before and after reversing depth.",
+    "kind": "article"
+   },
+   {
     "kind": "paper",
     "title": "Tightening the Precision of Perspective Rendering",
     "by": "Paul Upchurch, Mathieu Desbrun",
@@ -43,11 +50,6 @@
     "why": "Logarithmic depth versus reversed float depth for planet-scale scenes, with shader code."
    },
    {
-    "book": "rtr4",
-    "where": "§4.7.2 Perspective Projection, §23.7 Depth Culling, Testing, and Buffers",
-    "why": "How the projection matrix maps z, and how hardware stores and compresses depth."
-   },
-   {
     "book": "fged2",
     "where": "§6.3 Projection Matrices",
     "why": "Infinite and reversed projection matrices and their effect on depth precision."
@@ -70,27 +72,26 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "bos",
-    "where": "Chapters 1–11 (Getting started → Noise)",
-    "why": "Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise."
-   },
-   {
-    "kind": "article",
-    "title": "Inigo Quilez — Articles",
-    "by": "Inigo Quilez",
-    "year": 2024,
-    "url": "https://iquilezles.org/articles/",
-    "why": "Reference implementations of SDFs, smooth min, palettes, noise derivatives and other building blocks of procedural shaders."
-   },
-   {
     "kind": "paper",
     "title": "Shade Trees",
     "by": "Robert L. Cook",
     "year": 1984,
     "venue": "SIGGRAPH 1984",
     "doi": "10.1145/964965.808602",
-    "why": "The paper that turned shading into a programmable expression tree, the ancestor of both shader languages and node graphs."
+    "why": "The paper that turned shading into a programmable expression tree, the ancestor of both shader languages and node graphs.",
+    "first": true
+   },
+   {
+    "by": "Microsoft",
+    "title": "Pixel Shader Stage",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
+    "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
+    "kind": "docs"
+   },
+   {
+    "book": "bos",
+    "where": "Chapters 1–11 (Getting started → Noise)",
+    "why": "Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise."
    },
    {
     "kind": "paper",
@@ -100,11 +101,6 @@
     "venue": "SIGGRAPH 1985",
     "doi": "10.1145/325165.325247",
     "why": "Introduced per-pixel procedural shading languages and noise as an artistic primitive."
-   },
-   {
-    "book": "rtr4",
-    "where": "Ch. 3 The Graphics Processing Unit, Ch. 5 Shading Basics",
-    "why": "How fragments are generated, quad shading and derivatives, and why branches and texture reads cost what they do."
    }
   ],
   "engines": {
@@ -124,10 +120,14 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "rtr4",
-    "where": "§13.6 Billboarding (screen-aligned, world-oriented, axial), §13.6.2 Impostors",
-    "why": "Defines each billboard type and when to use which; the axial case covers trees and the world-oriented case covers text."
+    "kind": "code",
+    "title": "DOOM source: r_things.c — sprite rotations",
+    "by": "id Software",
+    "year": 1997,
+    "venue": "GitHub (id-Software/DOOM)",
+    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c",
+    "why": "Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.",
+    "first": true
    },
    {
     "kind": "article",
@@ -144,15 +144,6 @@
     "year": 2024,
     "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html",
     "why": "Engine-side billboarding used for SpeedTree-style distant trees."
-   },
-   {
-    "kind": "code",
-    "title": "DOOM source: r_things.c — sprite rotations",
-    "by": "id Software",
-    "year": 1997,
-    "venue": "GitHub (id-Software/DOOM)",
-    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c",
-    "why": "Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images."
    }
   ],
   "engines": {
@@ -172,19 +163,26 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "lengyel",
-    "where": "Ch. 1–2 Vectors and transforms (normal transformation by the inverse transpose)",
-    "why": "Why normals transform differently from positions under non-uniform scale, the bug behind most broken lighting after scaling."
-   },
-   {
     "kind": "paper",
     "title": "Illumination for Computer Generated Pictures",
     "by": "Bui Tuong Phong",
     "year": 1975,
     "venue": "Communications of the ACM 18(6)",
     "doi": "10.1145/360825.360839",
-    "why": "Interpolating normals across a face, the basis of smooth shading."
+    "why": "Interpolating normals across a face, the basis of smooth shading.",
+    "first": true
+   },
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Transformations",
+    "url": "https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations",
+    "why": "Check inverse transforms and the distinction between points and vectors.",
+    "kind": "book"
+   },
+   {
+    "book": "lengyel",
+    "where": "Ch. 1–2 Vectors and transforms (normal transformation by the inverse transpose)",
+    "why": "Why normals transform differently from positions under non-uniform scale, the bug behind most broken lighting after scaling."
    },
    {
     "kind": "paper",
@@ -223,22 +221,22 @@
   ],
   "refs": [
    {
-    "first": true,
-    "kind": "interactive",
-    "title": "Visualizing quaternions (interactive explorable)",
-    "by": "Ben Eater, Grant Sanderson (3Blue1Brown)",
-    "year": 2018,
-    "url": "https://eater.net/quaternions",
-    "why": "The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations."
-   },
-   {
     "kind": "paper",
     "title": "Animating Rotation with Quaternion Curves",
     "by": "Ken Shoemake",
     "year": 1985,
     "venue": "SIGGRAPH 1985",
     "doi": "10.1145/325165.325242",
-    "why": "Introduced quaternions to computer graphics and defined slerp."
+    "why": "Introduced quaternions to computer graphics and defined slerp.",
+    "first": true
+   },
+   {
+    "kind": "interactive",
+    "title": "Visualizing quaternions (interactive explorable)",
+    "by": "Ben Eater, Grant Sanderson (3Blue1Brown)",
+    "year": 2018,
+    "url": "https://eater.net/quaternions",
+    "why": "The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations."
    },
    {
     "kind": "report",

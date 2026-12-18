@@ -3,7 +3,7 @@
   "slug": "microfacet-brdf",
   "name": "Microfacet BRDF: GGX, Fresnel and energy",
   "tagline": "the specular model inside every PBR shader, and the two fixes real engines add to it",
-  "text": "Up close, every surface is a field of tiny mirrors. A microfacet BRDF describes that field with statistics. Light reaches your eye only from the mirrors that happen to face halfway between the light and the camera, so the shape of a highlight is the spread of mirror directions: the normal distribution D, almost always GGX (also called Trowbridge-Reitz), whose long soft tail matches real highlights. Some mirrors hide behind their neighbors or sit in their shadow, and the Smith term G removes them. Each visible mirror reflects by Fresnel F: about 4 percent for plastic, glass and wood seen head-on, 50 to 100 percent and tinted for metals, and close to 100 percent at grazing angles. Artists author roughness, and the shader squares it (alpha = roughness squared) so the slider feels even. Three things separate a textbook shader from a shipped one. The model counts a single bounce, so rough metal loses light: Kulla and Conty measure close to 60 percent missing for a fully rough, fully reflective surface, and a second lobe scaled by (1/E - 1) gives it back. Very glossy surfaces sparkle when normals vary inside one pixel, so you widen roughness there. And F0 is 0.04 for non-metals unless you have a measurement.",
+  "text": "Roughen a white mirror inside a uniformly white room. If it turns gray, light has gone missing. A ==microfacet BRDF== describes tiny tilted mirrors. GGX distributes their slopes, Smith visibility accounts for obstruction and Fresnel sets the reflected fraction. A single bounce loses paths that hit another facet. Kulla and Conty use directional reflectance to estimate that ==multiple scattering== term, trading table reads for a closer energy balance.",
   "prompt": "Write one shared shading include with D_GGX, a height-correlated Smith visibility V and Schlick Fresnel. Inputs: baseColor, metallic, perceptualRoughness, reflectance (default 0.5). Use alpha = r*r, with r clamped to at least 0.045 (0.089 in half precision). f0 = lerp(0.16 * reflectance^2, baseColor, metallic); diffuse = baseColor * (1 - metallic). Bake a 32x32 table of the specular albedo E over (NoV, r) once, and multiply the specular lobe by 1 + f0 * (1/E - 1). Add specular AA: kernel = 2 * 0.159 * fwidth(h.xy / |h.z|)^2, clamped to 0.18, added to alpha^2. Debug views: a row of white-furnace spheres (roughness 0 to 1) and a toggle that shows D, V and F separately.",
   "sections": [
    [
@@ -12,11 +12,15 @@
    ],
    [
     "Implementation example",
-    "```\nfloat D_GGX(float NoH, float a) {            // a = alpha = perceptualRoughness^2\n  float a2 = a * a, d = NoH * NoH * (a2 - 1.0) + 1.0;\n  return a2 / (PI * d * d);\n}\nfloat V_SmithGGXCorrelated(float NoV, float NoL, float a) {   // V = G / (4 NoV NoL)\n  float a2 = a * a;\n  float gv = NoL * sqrt(NoV * NoV * (1.0 - a2) + a2);\n  float gl = NoV * sqrt(NoL * NoL * (1.0 - a2) + a2);\n  return 0.5 / (gv + gl);\n}\nvec3 F_Schlick(vec3 f0, float VoH) { return f0 + (1.0 - f0) * pow(1.0 - VoH, 5.0); }\nfloat specularAA(float a, vec3 hTS) {         // hTS: half vector in tangent space\n  vec2 b = fwidth(hTS.xy / abs(hTS.z));\n  float k = min(2.0 * 0.15915494 * max(b.x * b.x, b.y * b.y), 0.18);\n  return sqrt(saturate(a * a + k));           // filtered alpha\n}\nvec3 f0 = mix(vec3(0.16 * reflectance * reflectance), baseColor, metallic);\nvec3 diffuseColor = baseColor * (1.0 - metallic);\nfloat a = specularAA(sq(max(perceptualRoughness, 0.045)), hTS);\nvec3 Fr = D_GGX(NoH, a) * V_SmithGGXCorrelated(NoV, NoL, a) * F_Schlick(f0, VoH);\nfloat E = texture(dfgLut, vec2(NoV, perceptualRoughness)).y;   // albedo with F = 1\nFr *= 1.0 + f0 * (1.0 / E - 1.0);             // multi-scatter compensation\ncolor = (diffuseColor / PI + Fr) * lightColor * NoL;\n```"
+    "```\nfloat D_GGX(float NoH, float a) {            // a = alpha = perceptualRoughness^2\n  float a2 = a * a, d = NoH * NoH * (a2 - 1.0) + 1.0;\n  return a2 / (PI * d * d);\n}\nfloat V_SmithGGXCorrelated(float NoV, float NoL, float a) {   // V = G / (4 NoV NoL)\n  float a2 = a * a;\n  float gv = NoL * sqrt(NoV * NoV * (1.0 - a2) + a2);\n  float gl = NoV * sqrt(NoL * NoL * (1.0 - a2) + a2);\n  return 0.5 / max(gv + gl, 1e-6);\n}\nvec3 F_Schlick(vec3 f0, float VoH) { return f0 + (1.0 - f0) * pow(1.0 - VoH, 5.0); }\nfloat specularAA(float a, vec3 hTS) {         // hTS: half vector in tangent space\n  vec2 b = fwidth(hTS.xy / max(abs(hTS.z), 1e-4));\n  float k = min(2.0 * 0.15915494 * max(b.x * b.x, b.y * b.y), 0.18);\n  return sqrt(saturate(a * a + k));           // filtered alpha\n}\nvec3 f0 = mix(vec3(0.16 * reflectance * reflectance), baseColor, metallic);\nvec3 diffuseColor = baseColor * (1.0 - metallic);\nfloat a = specularAA(sq(max(perceptualRoughness, 0.045)), hTS);\nvec3 Fr = D_GGX(NoH, a) * V_SmithGGXCorrelated(NoV, NoL, a) * F_Schlick(f0, VoH);\nfloat E = texture(dfgLut, vec2(NoV, perceptualRoughness)).y;   // albedo with F = 1\nFr *= 1.0 + f0 * (1.0 / max(E, 1e-5) - 1.0);             // multi-scatter compensation\nvec3 F = F_Schlick(f0, VoH);\ncolor = ((1.0 - F) * diffuseColor / PI + Fr) * lightColor * NoL;\n```"
    ],
    [
     "Common mistakes",
     "Squaring roughness twice, or not at all: the slider then does nothing below 0.3 and everything above it, or the reverse. Alpha is roughness squared, once, in one place. Treating metals like dielectrics: an F0 of 0.04 plus a full diffuse term turns steel into gray plastic, while a metal takes its F0 from base color and has no diffuse. Letting roughness reach zero on punctual lights, so D collapses to one hot pixel or overflows in half precision; clamp perceptual roughness to 0.045 in fp32 or 0.089 in fp16. Using Burley's remap of roughness inside G on image-based lighting; Karis states that remap is for analytic lights only and that applying it to IBL makes glancing angles much too dark. Never running a white furnace test, so the energy loss ships unseen and artists compensate by raising base color on rough metals, which then breaks under any other light. Over-filtering for specular AA: half-vector derivatives are large at grazing angles even on a flat floor, so an unclamped kernel blurs the whole ground; keep the 0.18 clamp and judge on flat ground, not only on bumpy rock."
+   ],
+   [
+    "Why it matters today",
+    "The white furnace gives you a target. A lossless mirror that returns 0.65 after one bounce has 0.35 left to account for. Kulla and Conty distribute missing energy over directions. The shorter shader here follows the Filament approximation and rescales the existing lobe. At unit Fresnel a factor of 1 / 0.65 restores the total, but matching that total alone does not check the highlight shape."
    ]
   ],
   "related": [
@@ -43,18 +47,23 @@
    [
     "anti-aliasing",
     "Anti-aliasing"
+   ],
+   [
+    "surface-finish",
+    "A moving highlight"
    ]
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "166"
+  "num": "166",
+  "level": "deep"
  },
  {
   "slug": "material-lobes",
   "name": "Clear coat, sheen, anisotropy and thin film",
   "tagline": "extra specular lobes for car paint, velvet, brushed metal and soap bubbles",
-  "text": "The base microfacet lobe describes one thin interface. Many real surfaces are more than that. Car paint is a pigmented layer under smooth clear lacquer, so you see two reflections: a sharp, colorless one from the coat (about 4 percent) and a blurrier, tinted one from the paint below. Velvet and other cloth are not mirrors at all: upright fibers scatter light back toward its source, so they glow at the rim, which a GGX lobe cannot do. That is the sheen lobe, built on a distribution that peaks at grazing angles instead of the center (the Charlie distribution, from Imageworks). Brushed metal and hair have grooves in one direction, so highlights stretch across them: anisotropic GGX, which needs two roughness values and a tangent direction. Soap bubbles, oil films and some metals shift color with angle because light bounces inside a film a few hundred nanometers thick: thin-film iridescence. Each lobe is cheap alone. The hard part is stacking them without making light. Whatever the top lobe reflects, the layers below must lose, and the usual way is albedo scaling: multiply the lower layers by one minus the reflectance of the layer above.",
-  "prompt": "Extend the material with four optional layers, each off by default so the cost is opt-in: clear coat (strength, roughness), sheen (color, roughness), anisotropy (strength, rotation, tangent from the mesh or a flow map) and iridescence (strength, film IOR 1.3, thickness 100 to 400 nm). Evaluate top first: coat, then sheen, then base. Coat: GGX with F0 0.04 and Kelemen visibility, Fc = F_Schlick(0.04, NoVc) * strength, and scale everything under it by (1 - Fc). Sheen: Charlie D, with the base scaled by 1 - max3(sheenColor) * E(NoV) from a small lookup. Anisotropy: alpha_t = lerp(alpha, 1, strength^2), alpha_b = alpha. Add a furnace test per layer and a debug view that shows each lobe alone.",
+  "text": "Tilt a varnished panel. A sharp image of the window rides over the broader reflection in the paint. Each directional response is a ==lobe==. Light reflected by a ==clear coat== cannot also reach the base, and light leaving the base crosses that coat again. Adding both at full strength can create energy. Accounting for both crossings adds work at every shaded point.",
+  "prompt": "Evaluate coat, sheen and base separately. For a thin dielectric coat, estimate transmission on entry and exit with (1 − F(NoL)) × (1 − F(NoV)). Evaluate the coat reflection with F(VoH). Reduce the base by directional sheen albedo. Check a lossless white furnace and isolate each lobe. Record shader and storage costs with optional lobes off and on.",
   "sections": [
    [
     "When to use it",
@@ -62,7 +71,7 @@
    ],
    [
     "Implementation example",
-    "```\n// lobes top to bottom; each layer scales what is below it so energy never grows\nvec3 color = baseDiffuse + baseSpecular;          // from the microfacet lesson\nif (sheenColor != vec3(0)) {                      // sheen sits on the base, under the coat\n  float e = sheenAlbedoLut(NoV, sheenRoughness);   // 2D table, baked once\n  color = color * (1.0 - max3(sheenColor) * e)\n        + sheenColor * D_Charlie(sheenRoughness, NoH) * V_Charlie(NoV, NoL);\n}\nif (clearCoat > 0.0) {                            // coat on top, optional own normal\n  float ac = sq(max(coatRoughness, 0.045));\n  float Fc = (0.04 + 0.96 * pow(1.0 - NoVc, 5.0)) * clearCoat;   // NoV of the coat normal\n  float Frc = D_GGX(NoHc, ac) * (0.25 / (LoH * LoH)) * Fc;       // Kelemen visibility\n  color = color * (1.0 - Fc) + vec3(Frc);         // the base loses what the coat reflects\n}\n// anisotropic GGX (glTF convention: highlight stretches along the tangent)\nfloat at = mix(alpha, 1.0, anisotropy * anisotropy), ab = alpha;\nfloat d = sq(ToH / at) + sq(BoH / ab) + sq(NoH);\nfloat D = 1.0 / (PI * at * ab * d * d);\n// iridescence: replace f0 in Fresnel by a thin-film Fresnel of (thickness, filmIor, VoH);\n// Belcour-Barla evaluates it analytically; or precompute a (thickness, cosTheta) lookup\n```"
+    "```\n// lobes top to bottom; approximate a thin coat without refraction or interreflection\nvec3 color = baseDiffuse + baseSpecular;          // from the microfacet lesson\nif (sheenColor != vec3(0)) {                      // sheen sits on the base, under the coat\n  float e = sheenAlbedoLut(NoV, sheenRoughness);   // 2D table, baked once\n  color = color * (1.0 - max3(sheenColor) * e)\n        + sheenColor * D_Charlie(sheenRoughness, NoH) * V_Charlie(NoV, NoL);\n}\nif (clearCoat > 0.0) {                            // coat on top, optional own normal\n  float ac = sq(max(coatRoughness, 0.045));\n  float Fin  = 0.04 + 0.96 * pow(1.0 - NoLc, 5.0);\n  float Fout = 0.04 + 0.96 * pow(1.0 - NoVc, 5.0);\n  float Fh   = 0.04 + 0.96 * pow(1.0 - VoH, 5.0);\n  float Frc = D_GGX(NoHc, ac) * Fh / max(4.0 * LoH * LoH, 1e-6);\n  vec3 coated = color * (1.0 - Fin) * (1.0 - Fout) + vec3(Frc);\n  color = mix(color, coated, clearCoat);  // fractional coverage\n}\n// anisotropic GGX (glTF convention: highlight stretches along the tangent)\nfloat at = mix(alpha, 1.0, anisotropy * anisotropy), ab = alpha;\nfloat d = sq(ToH / at) + sq(BoH / ab) + sq(NoH);\nfloat D = 1.0 / (PI * at * ab * d * d);\n// iridescence: replace f0 in Fresnel by a thin-film Fresnel of (thickness, filmIor, VoH);\n// Belcour-Barla evaluates it analytically; or precompute a (thickness, cosTheta) lookup\n```"
    ],
    [
     "Common mistakes",
@@ -93,17 +102,22 @@
    [
     "toon-shading",
     "Toon and cel shading"
+   ],
+   [
+    "hair-shading",
+    "Hair and fiber scattering"
    ]
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "167"
+  "num": "167",
+  "level": "deep"
  },
  {
   "slug": "subsurface-scattering",
   "name": "Subsurface scattering and translucency",
   "tagline": "light that goes in here and comes out over there",
-  "text": "In skin, wax, marble and leaves, light does not bounce off the surface. It enters, wanders around underneath, and leaves somewhere else, a millimeter or a centimeter away. The result is softer lighting: shadow edges pick up a warm color, small bumps lose contrast, and thin parts such as ears and fingers glow when lit from behind. A plain diffuse shader leaves the light where it landed, which is why bad skin looks like plastic. Games fake it in steps of rising cost. Wrap lighting lets diffuse continue past the terminator: max(0, (N.L + w) / (1 + w)). Pre-integrated skin precomputes the blur into a lookup indexed by N.L and surface curvature. Screen-space SSS blurs the diffuse lighting in the image with a kernel shaped like the material's scattering profile; Jimenez's separable version needs two 1D passes and about seven samples per pixel. Burley's normalized diffusion, one scatter distance per color channel, is the profile Unity's HDRP and Unreal's Subsurface Profile offer. Transmission handles the other direction, light passing through a thin part, by reading a thickness value and lighting the back. Two things go wrong most often: blurring the specular, which must stay sharp, and blurring across depth edges.",
+  "text": "Hold a torch behind an ear and the thin rim glows red. Light enters skin at one spot and leaves nearby. ==Subsurface scattering== spreads diffuse light over a distance that depends on color and scale. A screen blur can approximate that spread, but thin backlit ears also need ==transmission==. Blur the oily reflection too and the face looks like wax.",
   "prompt": "Add subsurface as an opt-in material flag. Render diffuse and specular lighting into separate buffers, with a mask for SSS pixels. After lighting, blur the diffuse buffer only: two separable passes, 7 to 11 samples each, weights from Burley's profile R(r) = (e^(-r/d) + e^(-r/3d)) / (8 pi d r), d per RGB channel in centimeters (start skin at 0.5 in red, half that in green, a quarter in blue). Scale the radius by 1/depth, drop a tap when linear depth differs from the center by more than the kernel width, and renormalize. Add specular back unblurred. For thin parts add transmission: pow(saturate(dot(V, -normalize(L + N * 0.2))), 4) * thinness (1 where thin). Debug views: SSS mask, thinness, blur radius in pixels.",
   "sections": [
    [
@@ -143,17 +157,22 @@
    [
     "shadow-maps",
     "Shadow maps"
+   ],
+   [
+    "eye-shading",
+    "Cornea, iris and catchlights"
    ]
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "168"
+  "num": "168",
+  "level": "core"
  },
  {
   "slug": "triplanar-mapping",
   "name": "Triplanar mapping",
   "tagline": "texture a surface by projecting along x, y and z, so it needs no UVs",
-  "text": "Some meshes have no UVs worth the name: terrain stretched over a cliff, marching-cubes or voxel meshes, caves carved at runtime, procedural rocks. Triplanar mapping skips UVs. Take the world (or object) position and use its coordinates three ways: yz for surfaces that face the x axis, xz for the ones that face up, xy for the ones that face z. Sample the texture three times, then blend the results by how much the surface normal points along each axis. A cliff gets its side projection, a plain gets its top, a slope gets a mix, and nothing stretches because every pixel uses the projection that faces it. The craft is in the blend. The weights are abs(normal) raised to a sharpness power, divided by their sum. Low sharpness smears two textures together over a wide band; high sharpness leaves a visible seam. Three problems keep coming back: cost (three fetches per map, and a material has albedo, normal and packed data), normal maps (a tangent-space normal sampled through a projection must be rotated into that projection's frame, or the lighting is wrong), and repetition, because the tiling shows on large surfaces.",
+  "text": "Grass looks fine on top of a cliff and stretches into green ropes down its side. ==Triplanar mapping== projects a picture from each of three axes and blends according to the surface normal. That can triple the reads for each map. Choose object coordinates for a moving boulder or it will slide through a stationary pattern.",
   "prompt": "Add a triplanar function: inputs position (world or object), normal, texture set, tile size in meters, sharpness. Build uvX = p.zy, uvY = p.xz, uvZ = p.xy, flipping u by the sign of the matching normal component so grain and text do not mirror on back faces. Weights w = pow(abs(n), sharpness), w /= w.x + w.y + w.z; start sharpness at 4 (2 for soft soil, 8 for rock). Blend albedo, normal and packed data by w. For normals use the whiteout blend: add the surface normal's matching components, multiply z, swizzle to world space, normalize after blending. Use world position for terrain, object position for moving props. Add a debug view that colors pixels by dominant axis, and a checker toggle.",
   "sections": [
    [
@@ -197,6 +216,7 @@
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "169"
+  "num": "169",
+  "level": "core"
  }
 ]

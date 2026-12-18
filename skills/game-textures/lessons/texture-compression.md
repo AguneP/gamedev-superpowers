@@ -1,0 +1,40 @@
+# Texture block compression
+
+Also called: BC1, BC5, BC7, DXT1, ASTC, block compression.
+
+Find the four-by-four squares hiding in a damaged gradient. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/texture-compression/
+
+## Symptoms
+
+- four by four color blocks in gradients
+- normal map looks worse after compression
+
+## Do not use it when
+
+Keep small precision lookup tables uncompressed when block errors change the algorithm.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Inspect target GPU support. Compare an opaque BC1 encode against the uncompressed source, evaluate BC5 for paired normal channels and sweep supported ASTC footprints. Report padded bytes for every mip.
+
+- **Unity:** Set platform overrides in Texture Import Settings and inspect the build format.
+- **Unreal:** Check cooked texture format and resident size on target hardware.
+- **Godot:** Test VRAM Compressed imports on each export target.
+
+## Check that it worked
+
+Count ceil(width/blockWidth) × ceil(height/blockHeight) blocks per level and inspect worst-error crops.
+
+## In VR
+
+Check high-contrast icons and normal highlights in both eyes at headset resolution.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [Block Compression](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression) (Microsoft). Choose a block layout for color, alpha or two independent signals.
+- [ASTC Format Overview](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md) (Arm). Compare footprints, weights and partitions in one 128-bit block.
+- [Block compression](https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression) (Microsoft). Work through endpoints and selectors in a BC1 block.

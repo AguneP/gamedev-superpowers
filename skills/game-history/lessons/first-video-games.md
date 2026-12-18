@@ -1,8 +1,17 @@
-# The first video games (1952–1962)
+# From Tennis for Two to Spacewar!
 
 Also called: Tennis for Two, Spacewar!, OXO, oscilloscope game, William Higinbotham, Steve Russell, Brookhaven, history of video games, early computer games, Bertie the Brain, Nimrod, 1950s games.
 
-Games began as physics simulations on laboratory equipment. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/first-video-games/
+A bouncing dot became a game when visitors could change its flight. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/first-video-games/
+
+## Symptoms
+
+- Ball lands short at low update rates
+- Changing the render rate changes a throw
+
+## Use it when
+
+Compare step sizes when a throw misses its intended target or its landing changes with the display rate.
 
 ## Do not use it when
 
@@ -12,7 +21,7 @@ Don't write your own ball integrator in a project that already uses the engine's
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Integrate the ball every step: v += g·dt, v −= k·|v|·v·dt for drag, p += v·dt. Bounce on the ground by flipping vertical velocity and multiplying by a restitution below 1. Draw into a buffer that fades a little each frame to imitate phosphor persistence. Compare a continuous update (many small steps) with 15 Hz sampling.
+Integrate the same launch with semi-implicit Euler at 1 ms, 60 Hz and 15 Hz. Apply gravity and optional speed-dependent drag. Detect the first ground crossing, damp rebounds and compare landing positions against the 1 ms run. Keep display persistence independent of physics.
 
 - **Unity:** Rigidbody2D applies gravity (Gravity Scale) and Linear Damping in FixedUpdate at Time.fixedDeltaTime.
 - **Unreal:** Projectile Movement Component: Projectile Gravity Scale, Bounciness and Friction.
@@ -20,7 +29,7 @@ Integrate the ball every step: v += g·dt, v −= k·|v|·v·dt for drag, p += v
 
 ## Check that it worked
 
-Step the same throw at dt = 1/15, 1/60 and 1/240 and compare where it lands: with semi-implicit Euler the 1/60 and 1/240 results should differ by under 2%. After each bounce the apex height should shrink by the restitution squared (e.g. e = 0.8 gives 0.64 of the previous height, +/- 2%). Run the same simulation twice with a fixed step and assert the positions are bit-identical.
+Replay one launch at fixed physics frequency across several display rates. Compare the first landing against a much finer integration of the same launch. Record the drift separately from display smoothness.
 
 ## In VR
 
@@ -31,4 +40,5 @@ Thrown objects in VR use the same integration. Keep the physics step fixed so ar
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [The First Video Game?](https://www.bnl.gov/about/history/firstvideo.php) (Brookhaven National Laboratory, How Did He Do It?). Describes the analog computer, the gravity-and-drag trajectory and the 36 Hz display switching.
+- [The Origin of Spacewar!](https://www.masswerk.at/spacewar/SpacewarOrigin.html) (J. M. Graetz, 1981, Spacewar! Complete). One of the designers recalls the computational cost of adding a star that pulls on the ships.
 - [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) (Computer History Museum, Whole page). Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.

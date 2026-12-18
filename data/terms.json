@@ -2699,5 +2699,424 @@
   "depth buffer precision",
   "polygon offset",
   "Z-buffer fighting"
+ ],
+ "anatomy-of-a-frame": [
+  "input sampling",
+  "game loop",
+  "refresh interval"
+ ],
+ "frame-pacing": [
+  "VSync",
+  "FIFO",
+  "mailbox",
+  "swapchain"
+ ],
+ "physics-interpolation": [
+  "render interpolation",
+  "accumulator alpha",
+  "teleport reset"
+ ],
+ "input-latency": [
+  "NVIDIA Reflex",
+  "click to photon",
+  "render queue"
+ ],
+ "simulation-determinism": [
+  "state hash",
+  "replay divergence",
+  "stable ordering"
+ ],
+ "separating-axis": [
+  "SAT",
+  "minimum translation vector",
+  "convex polygon"
+ ],
+ "sweep-and-prune": [
+  "SAP",
+  "broad phase",
+  "interval endpoints"
+ ],
+ "kinematic-controller": [
+  "collide and slide",
+  "kinematic controller",
+  "skin width"
+ ],
+ "conservative-advancement": [
+  "CCD",
+  "time of impact",
+  "closing speed"
+ ],
+ "gjk-epa": [
+  "Gilbert Johnson Keerthi",
+  "expanding polytope algorithm",
+  "Minkowski difference"
+ ],
+ "rigid-bodies": [
+  "center of mass",
+  "moment of inertia",
+  "angular impulse"
+ ],
+ "friction-restitution": [
+  "Coulomb friction",
+  "coefficient of restitution",
+  "contact impulse"
+ ],
+ "physics-joints": [
+  "hinge",
+  "revolute joint",
+  "joint anchor"
+ ],
+ "simulation-islands": [
+  "sleep threshold",
+  "wake propagation",
+  "island graph"
+ ],
+ "stacking-stability": [
+  "warm start",
+  "sequential impulses",
+  "contact cache"
+ ],
+ "position-based-dynamics": [
+  "PBD",
+  "XPBD",
+  "compliance",
+  "Lagrange multiplier"
+ ],
+ "cloth-simulation": [
+  "stretch constraints",
+  "shear constraints",
+  "bending"
+ ],
+ "soft-bodies": [
+  "volume preservation",
+  "signed area",
+  "tetrahedral mesh"
+ ],
+ "keyframe-animation": [
+  "keyframes",
+  "pose blending",
+  "animation curves"
+ ],
+ "chain-ik": [
+  "forward and backward reaching inverse kinematics",
+  "cyclic coordinate descent"
+ ],
+ "dual-quaternion-skinning": [
+  "DQS",
+  "antipodal correction",
+  "dual quaternion blending"
+ ],
+ "animation-compression": [
+  "ACL",
+  "quantization",
+  "object-space error"
+ ],
+ "inertialization": [
+  "pose offset",
+  "velocity continuity",
+  "dead blending"
+ ],
+ "learned-motion-matching": [
+  "learned projector",
+  "stepper",
+  "decompressor"
+ ],
+ "input-actions": [
+  "action mapping",
+  "input context",
+  "pressed edge"
+ ],
+ "camera-system": [
+  "camera priority",
+  "view target",
+  "virtual camera"
+ ],
+ "save-migrations": [
+  "schema evolution",
+  "serialization",
+  "save version"
+ ],
+ "script-vm": [
+  "bytecode",
+  "program counter",
+  "instruction budget"
+ ],
+ "mode-7": [
+  "SNES Mode 7",
+  "HDMA",
+  "affine background",
+  "F-Zero"
+ ],
+ "build-portals": [
+  "Build engine",
+  "Duke Nukem 3D",
+  "Ken Silverman",
+  "wall bunches",
+  "nextsector"
+ ],
+ "playstation-polygons": [
+  "PlayStation 1",
+  "PS1",
+  "PSX",
+  "GTE",
+  "affine texture mapping",
+  "vertex snapping",
+  "ordering table"
+ ],
+ "doom-renderer": [
+  "DOOM",
+  "sectors",
+  "subsectors",
+  "solidsegs",
+  "visplanes",
+  "colormaps",
+  "John Carmack"
+ ],
+ "quake-surface-cache": [
+  "Quake",
+  "surface caching",
+  "software rasterizer",
+  "lightmap cache",
+  "Michael Abrash",
+  "PVS"
+ ],
+ "spacewar-gravity": [
+  "Spacewar!",
+  "PDP-1",
+  "gravity well",
+  "Dan Edwards",
+  "selective gravity"
+ ],
+ "triangle-to-pixel": [
+  "graphics pipeline",
+  "clip space",
+  "depth test",
+  "rasterizer"
+ ],
+ "camera-projection": [
+  "FOV",
+  "orthographic camera",
+  "perspective projection",
+  "frustum"
+ ],
+ "coordinate-spaces": [
+  "model matrix",
+  "local to world",
+  "view matrix",
+  "socket transform"
+ ],
+ "rasterization": [
+  "barycentrics",
+  "edge functions",
+  "top-left rule",
+  "perspective-correct interpolation"
+ ],
+ "visibility-buffer": [
+  "primitive ID",
+  "deferred texturing",
+  "visibility pass",
+  "material resolve"
+ ],
+ "texture-compression": [
+  "BC1",
+  "BC5",
+  "BC7",
+  "DXT1",
+  "ASTC",
+  "block compression"
+ ],
+ "texture-streaming": [
+  "mip streaming",
+  "residency budget",
+  "texture pool",
+  "texture pop-in"
+ ],
+ "virtual-texturing": [
+  "sparse virtual textures",
+  "MegaTexture",
+  "page table",
+  "tile residency"
+ ],
+ "surface-finish": [
+  "specular highlight",
+  "roughness",
+  "metallic workflow",
+  "PBR"
+ ],
+ "hair-shading": [
+  "Marschner",
+  "R TT TRT",
+  "hair cards",
+  "fiber scattering"
+ ],
+ "eye-shading": [
+  "eye shader",
+  "corneal refraction",
+  "iris depth",
+  "catchlight"
+ ],
+ "shadow-resolution": [
+  "CSM",
+  "PSSM",
+  "virtual shadow maps",
+  "shadow clipmaps",
+  "texel snapping"
+ ],
+ "soft-shadows": [
+  "PCF",
+  "PCSS",
+  "penumbra",
+  "blocker search"
+ ],
+ "light-probes": [
+  "SH9",
+  "spherical harmonics",
+  "irradiance probes",
+  "PRT"
+ ],
+ "dynamic-gi": [
+  "DDGI",
+  "RTXGI",
+  "Lumen",
+  "irradiance fields",
+  "probe hysteresis"
+ ],
+ "bvh-construction": [
+  "SAH",
+  "binned BVH",
+  "bounding volume hierarchy",
+  "BVH refit"
+ ],
+ "restir": [
+  "ReSTIR DI",
+  "reservoir resampling",
+  "RTXDI",
+  "RIS"
+ ],
+ "what-is-game-feel": [
+  "game feel",
+  "virtual sensation",
+  "Swink",
+  "tight controls",
+  "floaty controls",
+  "responsive controls",
+  "game juice"
+ ],
+ "juice-and-feedback-layers": [
+  "juice",
+  "juiciness",
+  "game juice",
+  "feedback",
+  "screenshake",
+  "polish",
+  "hit feedback",
+  "Juice It or Lose It"
+ ],
+ "jump-arcs-from-height-and-time": [
+  "jump arc",
+  "jump height",
+  "time to apex",
+  "variable jump height",
+  "short hop",
+  "fall gravity",
+  "fall multiplier",
+  "Building a Better Jump",
+  "jump velocity",
+  "JumpZVelocity",
+  "GravityScale"
+ ],
+ "camera-look-ahead": [
+  "look-ahead",
+  "camera lead",
+  "forward focus",
+  "platform snap",
+  "camera window",
+  "Scroll Back",
+  "Lookahead Time",
+  "Position Composer",
+  "Framing Transposer",
+  "camera lag"
+ ],
+ "attack-phases-and-cancel-windows": [
+  "startup frames",
+  "active frames",
+  "recovery frames",
+  "frame data",
+  "animation cancel",
+  "cancel window",
+  "wind-up",
+  "anticipation",
+  "commitment",
+  "combo window",
+  "Anim Notify State"
+ ],
+ "core-loop-and-verbs": [
+  "core loop",
+  "gameplay loop",
+  "verbs",
+  "player verbs",
+  "skill atom",
+  "compulsion loop",
+  "loops and arcs",
+  "core mechanic"
+ ],
+ "mda-framework": [
+  "MDA",
+  "mechanics dynamics aesthetics",
+  "Hunicke LeBlanc Zubek",
+  "eight kinds of fun",
+  "aesthetics of play",
+  "DDE framework"
+ ],
+ "player-motivation-sdt": [
+  "self-determination theory",
+  "SDT",
+  "intrinsic motivation",
+  "autonomy",
+  "competence",
+  "relatedness",
+  "PENS",
+  "player motivation",
+  "player experience of need satisfaction"
+ ],
+ "dynamic-difficulty-adjustment": [
+  "dynamic difficulty adjustment",
+  "DDA",
+  "adaptive difficulty",
+  "rubber banding",
+  "difficulty scaling",
+  "Hamlet",
+  "AI director"
+ ],
+ "feedback-loops": [
+  "positive feedback loop",
+  "negative feedback loop",
+  "snowballing",
+  "rubber banding",
+  "catch-up mechanic",
+  "rich get richer",
+  "comeback mechanic"
+ ],
+ "resource-flow-diagrams": [
+  "Machinations",
+  "resource flow",
+  "economy diagram",
+  "source",
+  "pool",
+  "drain",
+  "converter",
+  "feedback connection",
+  "economy simulation",
+  "Joris Dormans"
+ ],
+ "toys-and-goals": [
+  "toy",
+  "toys vs games",
+  "sandbox",
+  "goals",
+  "constraints",
+  "paidia",
+  "ludus",
+  "find the fun"
  ]
 }
