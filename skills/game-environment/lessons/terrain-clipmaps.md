@@ -1,0 +1,53 @@
+# Terrain clipmaps
+
+Also called: geometry clipmaps, terrain LOD, clipmap, CDLOD, nested grids, T-junction, Terrain3D, terrain rendering.
+
+Nested rings of the same grid, each twice as coarse, that follow the camera. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/terrain-clipmaps/
+
+## Symptoms
+
+- thin cracks appear between terrain LOD levels
+- terrain pops when the camera moves
+- terrain triangle count explodes with view distance
+- distant mountains are too low-poly or too dense
+- terrain LOD rings visible as bands
+
+## Use it when
+
+Use clipmaps for large height-field terrain seen from the ground or low flight: open worlds, flight and driving games. Use them when the camera moves continuously and you want a fixed vertex budget. For small maps a few static LOD chunks are simpler, and for terrain with caves and overhangs use meshes or voxels instead.
+
+## Do not use it when
+
+Do not use clipmaps for small levels, for terrain with caves or overhangs, or where terrain is built from authored meshes. They also assume the camera is near the ground; for space-to-ground planets use a quadtree on a cube sphere.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Render heightmap terrain with geometry clipmaps: L levels (6-10) of an n x n vertex grid (n = 2^k - 1, e.g. 255), spacing doubling per level. Center each level on the camera, snapped to twice its own spacing so its outline lies on the next coarser level's vertices; draw the finest level whole and each coarser level as a ring that skips the area covered by the level inside (build from a few reusable blocks: m x m footprints, fix-up strips and the L-shaped interior trim, drawn instanced). Sample height in the vertex shader from a per-level toroidal heightmap texture updated incrementally as the level moves. Blend heights and normals toward the coarse level over a transition width of n/10 at each ring's outer edge: alpha = clamp((max(|dx|,|dz|) - (n/2 - w - 1)) / w, 0, 1). Frustum cull the blocks. Expose a debug view that tints each level.
+
+- **Unity:** Unity Terrain uses a quadtree LOD, not clipmaps: Pixel Error sets how coarse distant patches may get, Draw Instanced renders patches with GPU instancing. For true clipmaps write a custom renderer with Graphics.RenderMeshInstanced and a height RenderTexture.
+- **Unreal:** Landscape uses components with LOD per section and morphing between LODs (LOD Distribution, LOD 0 Screen Size). For very large worlds use World Partition streaming; Landscape Nanite builds a Nanite mesh of the landscape for far detail.
+- **Godot:** No built-in terrain in Godot 4.4; the Terrain3D plugin implements geometry clipmaps with a shader-based height map, and HTerrain uses a chunked quadtree.
+
+## Traps
+
+Snapping each ring to its own spacing instead of twice it, so its edges fall between coarse vertices and cracks open. No transition blend, so rings pop and T-junction cracks flicker at their seams. Rebuilding the whole height texture when the camera moves instead of updating only the new strip. Using clipmaps for small maps where a handful of static LOD chunks would do.
+
+## Check that it worked
+
+Tint each level a different color and fly across the terrain: rings must move in steps of two of their own cells. Turn the transition blend off and on: with it on, no cracks or pops should show at seams (check with a wireframe or by rendering on a bright background). Log vertex count per frame: it must stay constant as you fly. Time the height texture update; it should touch only the newly exposed strips, not the whole texture.
+
+## In VR
+
+Clipmap terrain suits VR well because its vertex cost is fixed; render both eyes with single-pass instancing. Keep the transition region wide enough that morphing is invisible in stereo, where popping is more noticeable.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids](https://hhoppe.com/proj/geomclipmap/) (Frank Losasso, Hugues Hoppe, 2004). The original paper: nested grids centered on the viewer, incremental updates, transition regions and compression of the height pyramid.
+- [Terrain Rendering Using GPU-Based Geometry Clipmaps, GPU Gems 2 chapter 2](https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry) (Arul Asirvatham, Hugues Hoppe, 2005). The GPU version: vertex texture fetch, toroidal height textures, the block, fix-up and trim layout, and the transition blend of width n/10.
+- [CDLOD: Continuous Distance-Dependent Level of Detail for Rendering Heightmaps](https://github.com/fstrugar/CDLOD) (Filip Strugar, 2009). The quadtree alternative with the same vertex morphing idea, with paper and full source.
+- [Terrain3D](https://github.com/TokisanGames/Terrain3D) (Tokisan Games and contributors, 2024). An open-source Godot 4 terrain built on geometry clipmaps, so you can read a production implementation.
+- [Terrain Settings reference](https://docs.unity3d.com/Manual/terrain-OtherSettings.html) (Unity Technologies, 2025). Pixel Error, Basemap Distance and Draw Instanced: the knobs of Unity's quadtree terrain LOD.

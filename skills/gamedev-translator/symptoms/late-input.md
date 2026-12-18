@@ -37,6 +37,12 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - a weapon visibly lags one frame behind the hand: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
 
+## Performance
+
+- the game feels sluggish even at a good frame rate: [CPU-bound or GPU-bound: where did my frame go](../../game-performance/lessons/cpu-vs-gpu-bound.md)
+- the frame counter is high but the game feels laggy: [Frame generation](../../game-performance/lessons/frame-generation.md)
+- the input assembler limits throughput: [Meshlets and mesh shaders](../../game-performance/lessons/mesh-shaders.md)
+
 ## Multiplayer
 
 - your own character responds a ping-length after you press a key; movement feels fine on LAN but terrible at 100 ms: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)

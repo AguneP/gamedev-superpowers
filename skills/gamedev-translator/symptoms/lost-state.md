@@ -50,3 +50,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Retro hardware tricks
 
 - recoloring sprites duplicates the whole sprite sheet: [Indexed color and palette tricks](../../game-retro/lessons/palette-tricks.md)
+
+## GPU programming
+
+- compute queue work flickers or corrupts on one vendor: [Async compute](../../game-gpu/lessons/async-compute.md)

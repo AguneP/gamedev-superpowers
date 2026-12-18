@@ -75,8 +75,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Shaders & post-processing
 
+- the game looks flat and gray compared with screenshots from the engine; lights clip to flat white blobs: [The post-processing stack](../../game-shaders/lessons/post-stack.md)
 - bright areas are blown out to flat white: [Tone mapping and exposure](../../game-shaders/lessons/tone-mapping.md)
-- the sky looks flat or painted and does not change with the time of day: [Sky and atmospheric scattering](../../game-shaders/lessons/atmospheric-scattering.md)
 
 ## Materials & surfaces
 
@@ -92,8 +92,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Environment rendering
 
-- clouds look like flat cards or a painted skybox: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)
-- water looks flat or like a scrolling texture: [Ocean waves: Gerstner and FFT](../../game-environment/lessons/ocean-waves.md)
-- water looks like a flat blue transparent plane: [Water shading: depth, refraction, foam and caustics](../../game-environment/lessons/water-shading.md)
-- my grass looks flat and fake from the ground: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)
 - rain looks like flat gray lines; puddles have no ripples or the ripples look fake: [Rain, snow and wet weather](../../game-environment/lessons/weather-effects.md)
+- my grass looks flat and fake from the ground: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)
+- water looks like a flat blue transparent plane: [Water shading: depth, refraction, foam and caustics](../../game-environment/lessons/water-shading.md)
+- distant trees look like flat cardboard cutouts: [Vegetation impostors](../../game-environment/lessons/vegetation-impostors.md)
+- the sky looks flat or painted and does not change with the time of day: [Sky and atmospheric scattering](../../game-environment/lessons/atmospheric-scattering.md)
+- water looks flat or like a scrolling texture: [Ocean waves: Gerstner and FFT](../../game-environment/lessons/ocean-waves.md)
+- clouds look like flat cards or a painted skybox: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)

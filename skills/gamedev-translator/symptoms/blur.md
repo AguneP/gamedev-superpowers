@@ -35,8 +35,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Performance
 
 - image sharpness pumps up and down; textures look blurrier at lower resolution; UI text blurry after lowering resolution: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
-- image blurry after lowering resolution; ghosting or smearing behind moving objects or particles; textures look blurrier with upscaling on; trails after a camera cut: [Upscaling: spatial and temporal](../../game-performance/lessons/upscaling.md)
 - ghost trails behind moving characters, particles or foliage; the whole image smears when i turn the camera; objects moved by a vertex shader leave a blurry streak: [Temporal reprojection and motion vectors](../../game-performance/lessons/temporal-reprojection.md)
+- image blurry after lowering resolution; ghosting or smearing behind moving objects or particles; textures look blurrier with upscaling on; trails after a camera cut: [Upscaling: spatial and temporal](../../game-performance/lessons/upscaling.md)
+- HUD text smears or ghosts with frame generation on; one blurry frame after every camera cut: [Frame generation](../../game-performance/lessons/frame-generation.md)
+- lowering resolution blurs edges too much: [Variable rate shading](../../game-performance/lessons/variable-rate-shading.md)
 
 ## VR
 
@@ -48,6 +50,12 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - CRT filter blurs everything: [CRT blending and composite video](../../game-retro/lessons/crt-blending.md)
 
+## Shaders & post-processing
+
+- players complain the image looks blurry or broken at the edges: [Lens effects: chromatic aberration, vignette and grain](../../game-shaders/lessons/lens-effects.md)
+- sharp character has a blurry halo around it: [Depth of field and bokeh](../../game-shaders/lessons/depth-of-field.md)
+- motion blur stops at the edge of moving objects; the whole screen smears for one frame after a camera cut; characters blur when they walk on the spot; the weapon or HUD is blurred: [Motion blur](../../game-shaders/lessons/motion-blur.md)
+
 ## Materials & surfaces
 
 - terrain texture transitions look like a blurry cross-fade; grass to dirt blend looks smeared and fake: [Height-based material blending](../../game-materials/lessons/height-blending.md)
@@ -55,7 +63,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Environment rendering
 
-- clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)
-- texture gets stretched and smeared when i distort it with a flow map: [Flow maps](../../game-environment/lessons/flow-maps.md)
 - foliage smears or ghosts with temporal anti-aliasing: [Foliage wind animation](../../game-environment/lessons/foliage-wind.md)
 - i want the player to leave a trail in the grass: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)
+- texture gets stretched and smeared when i distort it with a flow map: [Flow maps](../../game-environment/lessons/flow-maps.md)
+- clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)

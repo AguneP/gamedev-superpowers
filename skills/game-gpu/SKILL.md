@@ -5,7 +5,7 @@ description: "GPU programming: compute shaders, GPU-driven rendering and culling
 
 # GPU programming
 
-Compute shaders, GPU-driven rendering and WebGPU: moving work from the CPU to the GPU, and when it pays off.
+How a GPU actually runs your code, and the parallel building blocks on top of it: compute shaders, scan, sort, GPU particles, GPU-driven rendering and WebGPU.
 
 ## Workflow
 
@@ -22,6 +22,11 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [How a GPU runs your code](lessons/gpu-architecture.md) (warp, wavefront, SIMT, occupancy, latency hiding, streaming multiprocessor) | a shader got slower after removing math; GPU utilization is high but throughput is low; compute shader is slower than the CPU version |
 | [Compute shaders](lessons/compute-shaders.md) (GPGPU, ComputeShader, dispatch, thread groups, workgroups, compute kernel) | a cpu loop over tens of thousands of particles, agents or vertices dominates the frame; data already lives on the gpu but is copied to the cpu and back every frame; game hitches on the frame a compute result is read back |
-| [GPU-driven rendering](lessons/gpu-driven-rendering.md) (Nanite, indirect draw, multi-draw indirect, ExecuteIndirect, GPU Resident Drawer, BatchRendererGroup) | render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing |
 | [WebGPU for games](lessons/webgpu.md) (WebGL, WebGL2, browser games, WGSL, web export, WebAssembly) | webgl2 build is cpu-bound by draw calls and state changes; a web game needs compute shaders for particles, culling or simulation; navigator.gpu is undefined on some players' devices |
+| [GPU particles](lessons/gpu-particles.md) (GPU particles, compute particles, dead list, depth buffer collision, Niagara GPU, VFX Graph) | particle update takes several milliseconds on the CPU; uploading particle positions every frame is slow; particles fall through the floor or walls |
+| [Parallel prefix sum (scan)](lessons/parallel-prefix-sum.md) (prefix sum, scan, exclusive scan, inclusive scan, stream compaction, Blelloch scan) | need to pack live items without a CPU round trip; atomic counter compaction produces random order; GPU scan gives wrong results at tile boundaries |
+| [Async compute](lessons/async-compute.md) (async compute, asynchronous compute, compute queue, multiple queues, queue overlap, fence) | GPU profiler shows units idle during shadow or depth passes; async compute made the frame slower; compute queue work flickers or corrupts on one vendor |
+| [GPU radix sort](lessons/gpu-radix-sort.md) (radix sort, LSD radix sort, Onesweep, GPU sort, FidelityFX Parallel Sort, digit histogram) | transparent particles draw in the wrong order; sorting on the CPU stalls the frame; GPU sort result is almost sorted but wrong |
+| [GPU-driven rendering](lessons/gpu-driven-rendering.md) (Nanite, indirect draw, multi-draw indirect, ExecuteIndirect, GPU Resident Drawer, BatchRendererGroup) | render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing |

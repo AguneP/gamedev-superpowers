@@ -61,12 +61,17 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - dither pattern swims or shimmers when the camera moves: [Dithering: ordered, error diffusion and blue noise](../../game-retro/lessons/ordered-dithering.md)
 
+## GPU programming
+
+- GPU particle count flickers or stalls the frame: [GPU particles](../../game-gpu/lessons/gpu-particles.md)
+- compute queue work flickers or corrupts on one vendor: [Async compute](../../game-gpu/lessons/async-compute.md)
+
 ## Shaders & post-processing
 
-- raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../../game-shaders/lessons/raymarching-sdf.md)
 - bright pixels flicker or sparkle with bloom on: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
 - toon shadow edges are jagged or noisy on a character's face; toon bands shimmer when the light moves: [Toon and cel shading](../../game-shaders/lessons/toon-shading.md)
-- volumetric fog shows visible slices or flickers: [Volumetric fog and light shafts](../../game-shaders/lessons/volumetric-fog.md)
+- focus pumps or flickers when the camera moves: [Depth of field and bokeh](../../game-shaders/lessons/depth-of-field.md)
+- raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../../game-shaders/lessons/raymarching-sdf.md)
 
 ## Materials & surfaces
 
@@ -75,4 +80,5 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Environment rendering
 
+- volumetric fog shows visible slices or flickers: [Volumetric fog and light shafts](../../game-environment/lessons/volumetric-fog.md)
 - clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)

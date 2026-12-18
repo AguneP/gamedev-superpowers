@@ -69,7 +69,7 @@ Add a height field from fractal noise as the ground distance (an approximate one
 
 **Check:** In a constant-density test the fog factor at the distance 1 divided by density is about 0.37 (e to the power minus 1). The same seed gives the same terrain on a second run.
 
-**Lessons:** [Seeded noise](../../gameplay-systems/lessons/seeded-noise.md), [Height maps](../../game-textures/lessons/height-maps.md), [Volumetric fog and light shafts](../../game-shaders/lessons/volumetric-fog.md), [Sky and atmospheric scattering](../../game-shaders/lessons/atmospheric-scattering.md)
+**Lessons:** [Seeded noise](../../gameplay-systems/lessons/seeded-noise.md), [Height maps](../../game-textures/lessons/height-maps.md), [Volumetric fog and light shafts](../../game-environment/lessons/volumetric-fog.md), [Sky and atmospheric scattering](../../game-environment/lessons/atmospheric-scattering.md)
 
 - [fBM](https://iquilezles.org/articles/fbm/) (Inigo Quilez). Fractal noise: why octaves, lacunarity and gain give natural shapes.
 - [Terrain raymarching](https://iquilezles.org/articles/terrainmarching/) (Inigo Quilez). Marching and shading a procedural terrain in a shader.

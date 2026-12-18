@@ -34,6 +34,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - memory grows over a session and there is no per-system breakdown: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
 - the profiler shows GC or CollectGarbage spikes; heavy per-frame allocations from string building, LINQ or temporary arrays; spawning and destroying many short-lived objects such as projectiles or effects: [Garbage collection hitches](../../game-performance/lessons/garbage-collection-hitches.md)
+- profiler shows high DRAM traffic or memory-bound passes: [Memory bandwidth budgets](../../game-performance/lessons/memory-bandwidth.md)
 
 ## Retro hardware tricks
 
@@ -41,6 +42,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## GPU programming
 
+- profiler reports low occupancy or memory stalls: [How a GPU runs your code](../../game-gpu/lessons/gpu-architecture.md)
 - compute shader gives right results with some item counts and garbage with others: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)
 
 ## Animation

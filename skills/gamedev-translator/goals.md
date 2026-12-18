@@ -21,7 +21,7 @@ Starting points, not a checklist: open the lessons the request needs now. `game-
 | Physics toys, ragdolls, ropes or vehicles | `game-physics/integrators`, `game-physics/constraint-solvers`, `game-animation/ragdolls`, `game-loop/fixed-timestep`, `game-collision/tunneling` |
 | Huge crowds, swarms or particle counts | `game-performance/draw-calls`, `game-collision/spatial-partitioning`, `game-gpu/gpu-driven-rendering`, `game-gpu/compute-shaders` |
 | Browser game with 3D or heavy effects | `game-gpu/webgpu`, `game-gpu/compute-shaders`, `game-loop/frame-budget`, `gameplay-systems/async-asset-loading` |
-| Atmospheric outdoor or horror scenes | `game-shaders/atmospheric-scattering`, `game-shaders/volumetric-fog`, `game-shaders/hdr-bloom`, `game-shaders/tone-mapping` |
+| Atmospheric outdoor or horror scenes | `game-environment/atmospheric-scattering`, `game-environment/volumetric-fog`, `game-shaders/hdr-bloom`, `game-shaders/tone-mapping` |
 | Realistic 3D environments | `game-materials/microfacet-brdf`, `game-lighting/image-based-lighting`, `game-lighting/light-units`, `game-environment/volumetric-clouds`, `game-procgen/procedural-scattering` |
 | Third-person character action | `game-animation/root-motion`, `game-animation/motion-matching`, `game-animation/procedural-animation`, `game-animation/secondary-motion` |
 | Ocean, sailing or island game | `game-environment/ocean-waves`, `game-environment/water-shading`, `game-environment/flow-maps`, `game-environment/weather-effects` |

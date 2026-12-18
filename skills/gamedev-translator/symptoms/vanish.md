@@ -50,6 +50,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - visible popping between LODs: [Level of detail](../../game-performance/lessons/level-of-detail.md)
 - objects pop in when a door opens: [Occlusion culling](../../game-performance/lessons/occlusion-culling.md)
 - objects pop in at doorways or around corners; everything vanishes when the camera leaves the playable area: [Potentially visible sets (PVS)](../../game-performance/lessons/potentially-visible-sets.md)
+- objects pop in a frame late after a fast camera turn: [Hi-Z occlusion culling](../../game-performance/lessons/hi-z-occlusion-culling.md)
+- LOD switches pop visibly: [Virtualized geometry (Nanite)](../../game-performance/lessons/virtualized-geometry.md)
 
 ## Multiplayer
 
@@ -67,7 +69,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Shaders & post-processing
 
 - bloom looks like a hard-edged halo or pops on and off: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
-- god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../../game-shaders/lessons/volumetric-fog.md)
+- reflections disappear when looking down; reflections cut off at the screen edge: [Screen-space reflections](../../game-shaders/lessons/screen-space-reflections.md)
 
 ## Animation
 
@@ -82,3 +84,6 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Environment rendering
 
 - grass disappears or turns see-through in the distance; grass blades vanish when seen edge-on: [Grass rendering and interaction](../../game-environment/lessons/grass-rendering.md)
+- visible popping ring where trees switch LOD: [Vegetation impostors](../../game-environment/lessons/vegetation-impostors.md)
+- god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../../game-environment/lessons/volumetric-fog.md)
+- terrain pops when the camera moves: [Terrain clipmaps](../../game-environment/lessons/terrain-clipmaps.md)

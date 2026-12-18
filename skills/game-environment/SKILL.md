@@ -5,7 +5,7 @@ description: "Environment rendering: water, lakes, oceans and rivers, clouds and
 
 # Environment rendering
 
-Water, clouds, wind, grass and weather: the big outdoor systems that make a world feel alive, and how games fake them at 60 fps.
+Wind, grass, weather, water, ocean, sky, fog, clouds, terrain and far forests: the big outdoor systems that make a world feel alive, and how games fit them into a frame.
 
 ## Workflow
 
@@ -22,10 +22,14 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Volumetric clouds](lessons/volumetric-clouds.md) (Volumetric Clouds (HDRP volume override), Volumetric Cloud component (Unreal), Volumetric Advanced Material Output, cloudscapes, Nubis, Perlin-Worley noise) | clouds look like flat cards or a painted skybox; clouds look like smoke or cotton wool, dark in the middle; no silver lining around the sun on the clouds |
-| [Ocean waves: Gerstner and FFT](lessons/ocean-waves.md) (Water plugin, Water Body Ocean, Water Waves Asset, HDRP Water System, FFT ocean, Tessendorf waves) | water looks flat or like a scrolling texture; waves look like smooth sine hills with no sharp crests; ocean tiling pattern is visible from far away |
-| [Water shading: depth, refraction, foam and caustics](lessons/water-shading.md) (Single Layer Water, SingleLayerWater shading model, refraction, depth fade, Scene Depth node, Scene Color node) | water looks like a flat blue transparent plane; no color change with water depth; objects in front of the water get distorted by the refraction |
-| [Flow maps](lessons/flow-maps.md) (flowmap, flow map, advected textures, texture distortion, UV distortion, river shader) | river water scrolls in one direction and ignores rocks and bends; scrolling texture looks like a sliding sheet, not flowing water; flowing texture visibly resets or pulses every few seconds |
 | [Foliage wind animation](lessons/foliage-wind.md) (vertex wind, WPO wind, World Position Offset wind, Pivot Painter, Pivot Painter 2, SpeedTree wind) | trees look stiff and dead; all the trees sway in sync; branches stretch or leaves detach when the wind is strong |
-| [Grass rendering and interaction](lessons/grass-rendering.md) (GPU grass, instanced grass, procedural grass, grass blades, grass shader, interactive grass) | my grass looks flat and fake from the ground; grass costs too many milliseconds; grass disappears or turns see-through in the distance |
 | [Rain, snow and wet weather](lessons/weather-effects.md) (rain system, rain particles, wetness, wet surfaces, puddles, rain ripples) | rain falls through the roof or inside buildings; rain looks like flat gray lines; the world does not look wet when it rains |
+| [Grass rendering and interaction](lessons/grass-rendering.md) (GPU grass, instanced grass, procedural grass, grass blades, grass shader, interactive grass) | my grass looks flat and fake from the ground; grass costs too many milliseconds; grass disappears or turns see-through in the distance |
+| [Flow maps](lessons/flow-maps.md) (flowmap, flow map, advected textures, texture distortion, UV distortion, river shader) | river water scrolls in one direction and ignores rocks and bends; scrolling texture looks like a sliding sheet, not flowing water; flowing texture visibly resets or pulses every few seconds |
+| [Water shading: depth, refraction, foam and caustics](lessons/water-shading.md) (Single Layer Water, SingleLayerWater shading model, refraction, depth fade, Scene Depth node, Scene Color node) | water looks like a flat blue transparent plane; no color change with water depth; objects in front of the water get distorted by the refraction |
+| [Vegetation impostors](lessons/vegetation-impostors.md) (impostor, octahedral impostor, billboard, billboard LOD, Impostor Baker, tree LOD) | distant trees look like flat cardboard cutouts; far trees swim or rotate as the camera moves; forests cost too many triangles |
+| [Sky and atmospheric scattering](lessons/atmospheric-scattering.md) (Rayleigh scattering, Mie scattering, Physically Based Sky, SkyAtmosphere, procedural sky, sky shader) | the sky looks flat or painted and does not change with the time of day; sunsets look wrong or never turn red; distant mountains do not fade into haze |
+| [Volumetric fog and light shafts](lessons/volumetric-fog.md) (god rays, crepuscular rays, volumetric lighting, froxel, froxels, light scattering) | i want visible light shafts through a window or trees; fog does not react to my lights or shadows; volumetric fog shows visible slices or flickers |
+| [Ocean waves: Gerstner and FFT](lessons/ocean-waves.md) (Water plugin, Water Body Ocean, Water Waves Asset, HDRP Water System, FFT ocean, Tessendorf waves) | water looks flat or like a scrolling texture; waves look like smooth sine hills with no sharp crests; ocean tiling pattern is visible from far away |
+| [Volumetric clouds](lessons/volumetric-clouds.md) (Volumetric Clouds (HDRP volume override), Volumetric Cloud component (Unreal), Volumetric Advanced Material Output, cloudscapes, Nubis, Perlin-Worley noise) | clouds look like flat cards or a painted skybox; clouds look like smoke or cotton wool, dark in the middle; no silver lining around the sun on the clouds |
+| [Terrain clipmaps](lessons/terrain-clipmaps.md) (geometry clipmaps, terrain LOD, clipmap, CDLOD, nested grids, T-junction) | thin cracks appear between terrain LOD levels; terrain pops when the camera moves; terrain triangle count explodes with view distance |

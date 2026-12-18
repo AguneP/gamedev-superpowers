@@ -61,17 +61,23 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Performance
 
-- frame drops but nobody can say which system causes them; the profiler shows one large Tick or Update block with nothing named inside: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
+- the game is slow but the GPU usage is low; frame rate drops in crowded scenes only: [CPU-bound or GPU-bound: where did my frame go](../../game-performance/lessons/cpu-vs-gpu-bound.md)
 - render thread / CPU-bound with a cheap GPU frame; thousands of draw calls for repeated props; SetPass calls high in Unity stats: [Draw calls](../../game-performance/lessons/draw-calls.md)
-- GPU-bound when smoke or particles fill the screen; frame drops when close to transparent effects; fill rate bound on high resolutions: [Overdraw](../../game-performance/lessons/overdraw.md)
 - culling cost itself is high: [Frustum culling](../../game-performance/lessons/frustum-culling.md)
+- GPU-bound when smoke or particles fill the screen; frame drops when close to transparent effects; fill rate bound on high resolutions: [Overdraw](../../game-performance/lessons/overdraw.md)
 - too many triangles in the distance: [Level of detail](../../game-performance/lessons/level-of-detail.md)
+- frame drops but nobody can say which system causes them; the profiler shows one large Tick or Update block with nothing named inside: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
+- GPU-bound at native resolution; frame rate drops in heavy scenes only: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
 - draw calls stay high in interiors and cities even though little is visible; frame time does not drop when looking at a wall: [Occlusion culling](../../game-performance/lessons/occlusion-culling.md)
 - the frame cost barely drops when walking into a small closed room: [Potentially visible sets (PVS)](../../game-performance/lessons/potentially-visible-sets.md)
 - frame time doubles whenever a portal is on screen: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
-- GPU-bound at native resolution; frame rate drops in heavy scenes only: [Render scale and dynamic resolution](../../game-performance/lessons/render-scale.md)
-- the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change; stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../../game-performance/lessons/gpu-frame-captures.md)
 - one CPU core is busy while the rest are idle: [Multithreading and job systems](../../game-performance/lessons/multithreading.md)
+- the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change; stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../../game-performance/lessons/gpu-frame-captures.md)
+- a simple post effect got much slower at 4K; the game is slow on handhelds or phones but fine on desktop; GPU time does not drop when shaders get cheaper; G-buffer pass is expensive; profiler shows high DRAM traffic or memory-bound passes: [Memory bandwidth budgets](../../game-performance/lessons/memory-bandwidth.md)
+- objects behind walls still cost draw calls; occlusion queries stall the CPU; frame time does not drop indoors: [Hi-Z occlusion culling](../../game-performance/lessons/hi-z-occlusion-culling.md)
+- pixel shading cost dominates the GPU frame; 4K output is too expensive: [Variable rate shading](../../game-performance/lessons/variable-rate-shading.md)
+- GPU-driven culling is per object and too coarse; need to generate geometry on the GPU: [Meshlets and mesh shaders](../../game-performance/lessons/mesh-shaders.md)
+- tiny triangles make the GPU slow: [Virtualized geometry (Nanite)](../../game-performance/lessons/virtualized-geometry.md)
 
 ## VR
 
@@ -85,9 +91,14 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## GPU programming
 
+- a shader got slower after removing math; GPU utilization is high but throughput is low; compute shader is slower than the CPU version; branchy shader is much slower than expected; profiler reports low occupancy or memory stalls: [How a GPU runs your code](../../game-gpu/lessons/gpu-architecture.md)
 - a cpu loop over tens of thousands of particles, agents or vertices dominates the frame; data already lives on the gpu but is copied to the cpu and back every frame; compute pass is slower than the cpu loop it replaced: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)
-- render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing; frame time is dominated by triangles smaller than a pixel; dense city or forest scene runs out of draw call budget: [GPU-driven rendering](../../game-gpu/lessons/gpu-driven-rendering.md)
 - webgl2 build is cpu-bound by draw calls and state changes; navigator.gpu is undefined on some players' devices: [WebGPU for games](../../game-gpu/lessons/webgpu.md)
+- particle update takes several milliseconds on the CPU; uploading particle positions every frame is slow; GPU particle count flickers or stalls the frame: [GPU particles](../../game-gpu/lessons/gpu-particles.md)
+- need to pack live items without a CPU round trip; GPU scan gives wrong results at tile boundaries; compaction is the slowest pass in a GPU pipeline; need per-item output offsets on the GPU: [Parallel prefix sum (scan)](../../game-gpu/lessons/parallel-prefix-sum.md)
+- GPU profiler shows units idle during shadow or depth passes; async compute made the frame slower; frame time did not improve after moving work to a compute queue: [Async compute](../../game-gpu/lessons/async-compute.md)
+- sorting on the CPU stalls the frame; GPU sort result is almost sorted but wrong: [GPU radix sort](../../game-gpu/lessons/gpu-radix-sort.md)
+- render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing; frame time is dominated by triangles smaller than a pixel; dense city or forest scene runs out of draw call budget: [GPU-driven rendering](../../game-gpu/lessons/gpu-driven-rendering.md)
 
 ## Shaders & post-processing
 
@@ -104,3 +115,4 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Environment rendering
 
 - rain particles are too expensive: [Rain, snow and wet weather](../../game-environment/lessons/weather-effects.md)
+- forests cost too many triangles: [Vegetation impostors](../../game-environment/lessons/vegetation-impostors.md)

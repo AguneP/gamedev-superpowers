@@ -33,3 +33,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Multiplayer
 
 - a replay plays back correctly at first, then units walk into walls: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
+
+## GPU programming
+
+- GPU profiler shows units idle during shadow or depth passes: [Async compute](../../game-gpu/lessons/async-compute.md)

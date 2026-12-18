@@ -58,6 +58,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Performance
 
 - numbers differ wildly between runs because vsync or editor overhead is still on: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
+- artifacts around fast-moving objects at low frame rates: [Frame generation](../../game-performance/lessons/frame-generation.md)
 
 ## Multiplayer
 

@@ -40,10 +40,13 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Shaders & post-processing
 
+- the UI glows or has grain on it: [The post-processing stack](../../game-shaders/lessons/post-stack.md)
 - bright lights and the sun do not glow; bloom makes the whole image washed out or foggy; bright pixels flicker or sparkle with bloom on; lights look the same brightness as white walls: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
 - bright areas are blown out to flat white; the image looks washed out and gray; bright blue or red lights change color when they get brighter; the scene is too dark or too bright when the player walks from inside to outside: [Tone mapping and exposure](../../game-shaders/lessons/tone-mapping.md)
 - lut makes dark areas band: [Color grading with LUTs](../../game-shaders/lessons/color-grading.md)
-- i want a planet seen from space with a glowing atmosphere: [Sky and atmospheric scattering](../../game-shaders/lessons/atmospheric-scattering.md)
+- banding in dark gradients: [Lens effects: chromatic aberration, vignette and grain](../../game-shaders/lessons/lens-effects.md)
+- bokeh highlights are dull grey instead of bright discs: [Depth of field and bokeh](../../game-shaders/lessons/depth-of-field.md)
+- reflections disappear when looking down; reflections cut off at the screen edge; black holes in floor reflections; reflections stretch into vertical streaks: [Screen-space reflections](../../game-shaders/lessons/screen-space-reflections.md)
 
 ## Materials & surfaces
 
@@ -55,4 +58,5 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Environment rendering
 
+- i want a planet seen from space with a glowing atmosphere: [Sky and atmospheric scattering](../../game-environment/lessons/atmospheric-scattering.md)
 - clouds look like smoke or cotton wool, dark in the middle: [Volumetric clouds](../../game-environment/lessons/volumetric-clouds.md)

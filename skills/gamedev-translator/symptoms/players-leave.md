@@ -47,3 +47,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Lighting & ray tracing
 
 - indoor lighting looks flat and dull even with several lights: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+
+## Shaders & post-processing
+
+- players complain the image looks blurry or broken at the edges: [Lens effects: chromatic aberration, vignette and grain](../../game-shaders/lessons/lens-effects.md)
+- bokeh highlights are dull grey instead of bright discs: [Depth of field and bokeh](../../game-shaders/lessons/depth-of-field.md)

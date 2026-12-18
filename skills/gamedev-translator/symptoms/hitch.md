@@ -41,8 +41,9 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Performance
 
 - facing portals freeze the game or show garbage at the deepest level: [Portal rendering](../../game-performance/lessons/portal-rendering.md)
-- a hitch the first time an explosion, spell or new material appears, then smooth afterwards; first run after install or driver update stutters much more than later runs; hitches line up with new enemy types or areas, not with load on the CPU or GPU; stutter reports on PC that QA on a warm machine never sees; long 'compiling shaders' wait at startup or on the first level load: [Shader compilation hitches](../../game-performance/lessons/shader-compilation-hitches.md)
 - a regular hitch every 30-60 seconds with no visible cause; hitches get worse the longer a session lasts or the more enemies die; the profiler shows GC or CollectGarbage spikes: [Garbage collection hitches](../../game-performance/lessons/garbage-collection-hitches.md)
+- a hitch the first time an explosion, spell or new material appears, then smooth afterwards; first run after install or driver update stutters much more than later runs; hitches line up with new enemy types or areas, not with load on the CPU or GPU; stutter reports on PC that QA on a warm machine never sees; long 'compiling shaders' wait at startup or on the first level load: [Shader compilation hitches](../../game-performance/lessons/shader-compilation-hitches.md)
+- occlusion queries stall the CPU: [Hi-Z occlusion culling](../../game-performance/lessons/hi-z-occlusion-culling.md)
 
 ## Multiplayer
 
@@ -54,4 +55,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## GPU programming
 
+- profiler reports low occupancy or memory stalls: [How a GPU runs your code](../../game-gpu/lessons/gpu-architecture.md)
 - game hitches on the frame a compute result is read back: [Compute shaders](../../game-gpu/lessons/compute-shaders.md)
+- GPU particle count flickers or stalls the frame: [GPU particles](../../game-gpu/lessons/gpu-particles.md)
+- sorting on the CPU stalls the frame: [GPU radix sort](../../game-gpu/lessons/gpu-radix-sort.md)
