@@ -27,6 +27,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; physics objects stutter against a smoothly moving camera: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
 
+## Textures & materials
+
+- virtual texture cache thrashes after a teleport: [Virtual texturing](../../game-textures/lessons/virtual-texturing.md)
+
 ## Performance
 
 - a few frames of the old scene show after a camera cut or teleport: [Temporal reprojection and motion vectors](../../game-performance/lessons/temporal-reprojection.md)

@@ -1679,11 +1679,12 @@
   "page_title": "GDC Vault - I Shot You First: Networking the Gameplay of HALO: REACH"
  },
  "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md",
-  "blocked": true
+  "blocked": false,
+  "page_title": "abrash-black-book/src/chapter-64.md at master · jagregory/abrash-black-book · GitHub"
  },
  "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/": {
   "ok": true,
@@ -1741,11 +1742,12 @@
   "score": 1.0
  },
  "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md",
-  "blocked": true
+  "blocked": false,
+  "page_title": "abrash-black-book/src/chapter-68.md at master · jagregory/abrash-black-book · GitHub"
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine": {
   "ok": true,
@@ -1882,11 +1884,12 @@
   "page_title": "DOOM/linuxdoom-1.10/d_net.c at master · id-Software/DOOM · GitHub"
  },
  "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c",
-  "blocked": true
+  "blocked": false,
+  "page_title": "DOOM/linuxdoom-1.10/m_fixed.c at master · id-Software/DOOM · GitHub"
  },
  "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c": {
   "ok": true,
@@ -2221,11 +2224,12 @@
   "score": 1.0
  },
  "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
-  "blocked": true
+  "blocked": false,
+  "page_title": "The Design of Everyday Things - Wikipedia"
  },
  "http://www.cse.yorku.ca/~amana/research/grid.pdf": {
   "ok": true,
@@ -5421,11 +5425,12 @@
   "page_title": "Quick Start &mdash; RenderDoc documentation"
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine",
-  "blocked": true
+  "blocked": false,
+  "page_title": "Viewport Modes in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
  },
  "https://renderdoc.org/docs/window/event_browser.html": {
   "ok": true,
@@ -6095,11 +6100,12 @@
   "page_title": null
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine",
-  "blocked": true
+  "blocked": false,
+  "page_title": "Sky Atmosphere Component in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
  },
  "https://github.com/sebh/UnrealEngineSkyAtmosphere": {
   "ok": true,
@@ -6818,11 +6824,12 @@
   "page_title": null
  },
  "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf",
-  "blocked": true
+  "blocked": false,
+  "page_title": "RectangleBinPack/RectangleBinPack.pdf at master · juj/RectangleBinPack · GitHub"
  },
  "https://www.routledge.com/Procedural-Generation-in-Game-Design/Short-Adams/p/book/9781498799195": {
   "ok": true,
@@ -7676,11 +7683,12 @@
   "score": 0.98
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/capsule-shadows-overview-in-unreal-engine": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/capsule-shadows-overview-in-unreal-engine",
-  "blocked": true
+  "blocked": false,
+  "page_title": "Capsule Shadows Overview in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
  },
  "10.1145/1111411.1111440": {
   "ok": true,
@@ -8036,11 +8044,12 @@
   "page_title": "Intel® Open Image Denoise"
  },
  "https://github.com/EpicGames/MetaHuman-DNA-Calibration/blob/main/docs/dna.md": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://github.com/EpicGames/MetaHuman-DNA-Calibration/blob/main/docs/dna.md",
-  "blocked": true
+  "blocked": false,
+  "page_title": "MetaHuman-DNA-Calibration/docs/dna.md at main · EpicGames/MetaHuman-DNA-Calibration · GitHub"
  },
  "https://developer.download.nvidia.com/whitepapers/2006/Mipmapping_Normal_Maps.pdf": {
   "ok": true,
@@ -8462,11 +8471,12 @@
   "blocked": true
  },
  "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine",
-  "blocked": true
+  "blocked": false,
+  "page_title": "Blueprints Visual Scripting in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
  },
  "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest": {
   "ok": true,
@@ -8493,11 +8503,12 @@
   "page_title": "vSyncCount • QualitySettings • 6000.0 • Unity Editor"
  },
  "https://dev.epicgames.com/documentation/unreal-engine/data-assets-in-unreal-engine": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/unreal-engine/data-assets-in-unreal-engine",
-  "blocked": true
+  "blocked": false,
+  "page_title": "Data Assets in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
  },
  "https://dev.epicgames.com/documentation/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine": {
   "ok": true,
@@ -8742,6 +8753,291 @@
   "final": "https://gdcvault.com/play/1016125/In-Game-Debugging-and-Visualization",
   "blocked": false,
   "page_title": "GDC Vault - In-Game Debugging and Visualization Tools"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
+  "blocked": false,
+  "page_title": "Pixel Shader Stage - Win32 apps | Microsoft Learn"
+ },
+ "https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations",
+  "blocked": false,
+  "page_title": "Transformations"
+ },
+ "https://developer.nvidia.com/blog/visualizing-depth-precision/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/visualizing-depth-precision/",
+  "blocked": false,
+  "page_title": "Visualizing Depth Precision | NVIDIA Technical Blog"
+ },
+ "https://raw.githubusercontent.com/jagregory/abrash-black-book/master/src/chapter-68.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/jagregory/abrash-black-book/master/src/chapter-68.md",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://jcgt.org/published/0002/02/04/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jcgt.org/published/0002/02/04/",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies",
+  "blocked": false,
+  "page_title": "Bounding Volume Hierarchies"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+  "blocked": true
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus",
+  "blocked": false,
+  "page_title": "Chapter 10. Parallel-Split Shadow Maps on Programmable GPUs | NVIDIA Developer"
+ },
+ "https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
+  "blocked": false,
+  "page_title": "Rasterization Rules - Win32 apps | Microsoft Learn"
+ },
+ "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+  "blocked": false,
+  "page_title": "WebGL model view projection - Web APIs | MDN"
+ },
+ "https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models",
+  "blocked": false,
+  "page_title": "Projective Camera Models"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_camera3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_camera3d.html",
+  "blocked": false,
+  "page_title": "Camera3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/",
+  "blocked": false,
+  "page_title": "Barycentrics DirectX® Shader Extension Samples - AMD GPUOpen"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-overview-for-unreal-engine": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-overview-for-unreal-engine",
+  "blocked": true
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_transform3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_transform3d.html",
+  "blocked": false,
+  "page_title": "Transform3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression",
+  "blocked": false,
+  "page_title": "Block Compression (Direct3D 10) - Win32 apps | Microsoft Learn"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+  "blocked": true
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression",
+  "blocked": false,
+  "page_title": "Block compression - Win32 apps | Microsoft Learn"
+ },
+ "https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair",
+  "blocked": false,
+  "page_title": "Scattering from Hair"
+ },
+ "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+  "blocked": false,
+  "page_title": "Unity - Manual: The Mipmap Streaming system"
+ },
+ "https://fgiesen.wordpress.com/2013/02/08/triangle-rasterization-in-practice/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fgiesen.wordpress.com/2013/02/08/triangle-rasterization-in-practice/",
+  "blocked": false,
+  "page_title": "Triangle rasterization in practice | The ryg blog"
+ },
+ "https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission",
+  "blocked": false,
+  "page_title": "Specular Reflection and Transmission"
+ },
+ "https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md",
+  "blocked": false,
+  "page_title": "astc-encoder/Docs/FormatOverview.md at main · ARM-software/astc-encoder · GitHub"
+ },
+ "https://download.nvidia.com/developer/SDK/Individual_Samples/MEDIA/docPix/docs/PCSS.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://download.nvidia.com/developer/SDK/Individual_Samples/MEDIA/docPix/docs/PCSS.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.cs.cornell.edu/~srm/publications/SG03-hair-abstract.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cs.cornell.edu/~srm/publications/SG03-hair-abstract.html",
+  "blocked": false,
+  "page_title": "Light Scattering from Human Hair Fibers"
+ },
+ "https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct",
+  "blocked": false,
+  "page_title": "Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting | Research"
+ },
+ "https://github.com/NVIDIAGameWorks/RTXGI-DDGI": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIAGameWorks/RTXGI-DDGI: RTX Global Illumination (RTXGI) · GitHub"
+ },
+ "https://github.com/NVIDIA-RTX/RTXDI": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXDI",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXDI · GitHub"
+ },
+ "https://notkyon.moe/vt/05-JP_id_Tech_5_Challenges.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://notkyon.moe/vt/05-JP_id_Tech_5_Challenges.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://studios.disneyresearch.com/2014/11/19/high-quality-capture-of-eyes/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://studios.disneyresearch.com/2014/11/19/high-quality-capture-of-eyes/",
+  "blocked": false,
+  "page_title": "High-Quality Capture of Eyes | Disney Research Studios"
+ },
+ "https://publications.sci.utah.edu/publications/wald07/fastbuild.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://publications.sci.utah.edu/publications/wald07/fastbuild.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.microsoft.com/en-us/research/publication/precomputed-radiance-transfer-real-time-rendering-dynamic-low-frequency-lighting-environments/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.microsoft.com/en-us/research/publication/precomputed-radiance-transfer-real-time-rendering-dynamic-low-frequency-lighting-environments/",
+  "blocked": false,
+  "page_title": "Precomputed Radiance Transfer for Real-Time Rendering in Dynamic, Low-Frequency Lighting Environments - Microsoft Resear"
+ },
+ "https://github.com/mmikk/MikkTSpace": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/mmikk/MikkTSpace",
+  "blocked": false,
+  "page_title": "GitHub - mmikk/MikkTSpace: A common standard for tangent space used in baking tools to produce normal maps. · GitHub"
  },
  "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient": {
   "ok": true,

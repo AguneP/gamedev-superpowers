@@ -2700,6 +2700,112 @@
   "polygon offset",
   "Z-buffer fighting"
  ],
+ "triangle-to-pixel": [
+  "graphics pipeline",
+  "clip space",
+  "depth test",
+  "rasterizer"
+ ],
+ "camera-projection": [
+  "FOV",
+  "orthographic camera",
+  "perspective projection",
+  "frustum"
+ ],
+ "coordinate-spaces": [
+  "model matrix",
+  "local to world",
+  "view matrix",
+  "socket transform"
+ ],
+ "rasterization": [
+  "barycentrics",
+  "edge functions",
+  "top-left rule",
+  "perspective-correct interpolation"
+ ],
+ "visibility-buffer": [
+  "primitive ID",
+  "deferred texturing",
+  "visibility pass",
+  "material resolve"
+ ],
+ "texture-compression": [
+  "BC1",
+  "BC5",
+  "BC7",
+  "DXT1",
+  "ASTC",
+  "block compression"
+ ],
+ "texture-streaming": [
+  "mip streaming",
+  "residency budget",
+  "texture pool",
+  "texture pop-in"
+ ],
+ "virtual-texturing": [
+  "sparse virtual textures",
+  "MegaTexture",
+  "page table",
+  "tile residency"
+ ],
+ "surface-finish": [
+  "specular highlight",
+  "roughness",
+  "metallic workflow",
+  "PBR"
+ ],
+ "hair-shading": [
+  "Marschner",
+  "R TT TRT",
+  "hair cards",
+  "fiber scattering"
+ ],
+ "eye-shading": [
+  "eye shader",
+  "corneal refraction",
+  "iris depth",
+  "catchlight"
+ ],
+ "shadow-resolution": [
+  "CSM",
+  "PSSM",
+  "virtual shadow maps",
+  "shadow clipmaps",
+  "texel snapping"
+ ],
+ "soft-shadows": [
+  "PCF",
+  "PCSS",
+  "penumbra",
+  "blocker search"
+ ],
+ "light-probes": [
+  "SH9",
+  "spherical harmonics",
+  "irradiance probes",
+  "PRT"
+ ],
+ "dynamic-gi": [
+  "DDGI",
+  "RTXGI",
+  "Lumen",
+  "irradiance fields",
+  "probe hysteresis"
+ ],
+ "bvh-construction": [
+  "SAH",
+  "binned BVH",
+  "bounding volume hierarchy",
+  "BVH refit"
+ ],
+ "restir": [
+  "ReSTIR DI",
+  "reservoir resampling",
+  "RTXDI",
+  "RIS"
+ ],
  "what-is-game-feel": [
   "game feel",
   "virtual sensation",

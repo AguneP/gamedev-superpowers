@@ -24,11 +24,15 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - an asset pops in late or appears untextured after being requested: [Soft references and async loading](../../gameplay-systems/lessons/async-asset-loading.md)
 - loading a save shows the default state for a frame before the saved state pops in: [Save games](../../gameplay-systems/lessons/save-games.md)
 
+## 3D graphics
+
+- triangles pop at the edge of the viewport: [From triangle to pixel](../../game-rendering/lessons/triangle-to-pixel.md)
+
 ## Lighting & ray tracing
 
-- lights pop on and off as objects move between them: [Forward, deferred and clustered shading](../../game-lighting/lessons/lighting-models.md)
 - corner darkening appears and disappears as the camera turns: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - reflections in puddles disappear when looking down; reflections cut off at the edge of the screen: [Reflections](../../game-lighting/lessons/reflections.md)
+- lights pop on and off as objects move between them: [Forward, deferred and clustered shading](../../game-lighting/lessons/lighting-models.md)
 
 ## Performance
 

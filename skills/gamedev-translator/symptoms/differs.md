@@ -46,6 +46,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## 3D graphics
 
+- attached effects drift on turns: [Coordinate spaces](../../game-rendering/lessons/coordinate-spaces.md)
 - accumulated rotations drift and skew: [Quaternions](../../game-rendering/lessons/quaternions.md)
 
 ## Performance

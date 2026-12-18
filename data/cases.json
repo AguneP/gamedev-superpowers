@@ -212,7 +212,8 @@
    "anti-aliasing",
    "pbr-maps",
    "texture-atlas",
-   "draw-calls"
+   "draw-calls",
+   "virtual-texturing"
   ],
   "takeaway": "A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing."
  },

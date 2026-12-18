@@ -48,15 +48,6 @@
    },
    {
     "kind": "article",
-    "title": "Doom Engine source code review",
-    "by": "Fabien Sanglard",
-    "year": 2010,
-    "venue": "fabiensanglard.net",
-    "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
-    "why": "Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes."
-   },
-   {
-    "kind": "article",
     "title": "Thinking Parallel, Part III: Tree Construction on the GPU",
     "by": "Tero Karras",
     "year": 2012,
@@ -231,9 +222,18 @@
     "by": "Michael Abrash",
     "year": 1997,
     "venue": "Coriolis (free Markdown edition on GitHub)",
-    "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md",
+    "url": "https://raw.githubusercontent.com/jagregory/abrash-black-book/master/src/chapter-68.md",
     "why": "Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.",
     "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields",
+    "by": "Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire",
+    "year": 2019,
+    "venue": "Journal of Computer Graphics Techniques 8(2)",
+    "url": "https://jcgt.org/published/0008/02/01/",
+    "why": "DDGI: ray-traced probe grid with irradiance and distance in octahedral maps, visibility tests to stop leaks, and hysteresis to spread cost over frames. The basis of RTXGI."
    },
    {
     "kind": "paper",

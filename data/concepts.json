@@ -6,8 +6,8 @@
   "num": "01",
   "name": "Z-fighting",
   "tagline": "Flicker where two surfaces share the same depth",
-  "text": "Put a road marking exactly on the road and it breaks into crawling stripes as the camera moves. The depth buffer stores how far away each pixel is, but only to limited precision. When two surfaces round to the same value, tiny errors pick the winner, and the pick changes every frame. Precision also gets worse with distance: with a 24-bit buffer and the near plane at 0.1 m, surfaces 500 m away need about 15 cm between them. Move the near plane to 0.01 m and they need 1.5 m.",
-  "prompt": "Push the camera's near plane out until something close to the player gets clipped, then come back a little. Do this before shortening the far plane, which matters far less. Delete hidden duplicate faces. For decals, use the renderer's depth bias, or lift them a few millimeters along the surface normal. For very large worlds, use a reversed floating-point depth buffer.",
+  "text": "A road stripe breaks into moving dashes in the distance. The ==depth buffer== rounds paint and asphalt to the same number. With 24-bit fixed depth and a 0.1 m near plane, one step near 500 m spans about 15 cm. Move the near plane ten times closer and the step grows to roughly 1.5 m. With zero-to-one clip depth, ==reversed-Z== puts the far end near zero where floats have finer spacing. It costs a projection and comparison change across every depth reader, and identical faces still tie.",
+  "prompt": "Remove duplicate faces. On conventional fixed depth, push the near plane out as far as gameplay permits and retest near objects. For reversed float depth use a zero-to-one projection, near at one, clear to zero and test GREATER. Audit depth reconstruction, pyramid reduction, bias signs and sky passes. Check the engine convention before changing it.",
   "sections": [
    [
     "When to use it",
@@ -34,8 +34,13 @@
    [
     "normals",
     "Normals"
+   ],
+   [
+    "triangle-to-pixel",
+    "From triangle to pixel"
    ]
-  ]
+  ],
+  "level": "deep"
  },
  {
   "slug": "fragment-shader",
@@ -44,7 +49,7 @@
   "num": "02",
   "name": "Fragment shader",
   "tagline": "A small program that colors one pixel at a time",
-  "text": "When the GPU draws a triangle, it finds every pixel the triangle covers and runs your fragment shader for each one. The program cannot see its neighbors. It knows its own position on the surface, a few shared values such as the time, and any textures you give it, and it returns a color. Patterns come from that position alone: feed it into a sine and you get stripes, feed it into a distance and you get circles.",
+  "text": "The warning stripes on a force field slide past while its four corners stay still. A ==fragment shader== gets a position on the surface and works out a color there. All the stripes can share one clock, passed in as a ==uniform==. Cover the whole screen with transparent fields and you may pay for several colors at the same spot.",
   "prompt": "Write the effect as a function of the UV coordinate and a time value. Pass speed, scale and colors in as uniforms so an artist can change them without a recompile. Keep UVs in 0 to 1, animate by offsetting them, and use smoothstep where a hard edge would show jagged pixels.",
   "sections": [
    [
@@ -77,7 +82,8 @@
     "signed-distance-fields",
     "Signed distance fields"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "billboarding",
@@ -86,7 +92,7 @@
   "num": "03",
   "name": "Billboarding",
   "tagline": "A flat picture that always turns to face you",
-  "text": "A health bar is a flat rectangle. Walk around it and it shrinks to a line, then shows its back with the name reversed. A billboard fixes this by turning the rectangle toward the camera every frame. There are two common versions. Text and effects copy the camera's rotation, so they stay flat to the screen. Trees and characters turn only around the vertical axis, so they do not lean back when you look down on them.",
+  "text": "Circle a teammate and the name over their head turns into a thin line. A ==billboard== turns its flat card toward your camera each frame. A tree can turn around its trunk alone so it stays planted. Look straight down, though, and that upright tree nearly disappears.",
   "prompt": "For labels, copy the camera's world rotation to the quad after the camera has moved this frame. For trees and character sprites, take the direction to the camera, remove its vertical part and turn around the up axis only. In VR, turn toward the head position and ignore head roll.",
   "sections": [
    [
@@ -119,7 +125,8 @@
     "single-pass-stereo",
     "Single-pass stereo"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "normals",
@@ -128,7 +135,7 @@
   "num": "04",
   "name": "Normals",
   "tagline": "The direction a surface points",
-  "text": "A normal is an arrow of length one that sticks straight out of a surface. A lamp overhead lights a floor because the floor's normal points at it, and leaves the underside of a table dark because that normal points away. Movement code reads the same arrow. If it points mostly up you can stand there, and if it points sideways you have hit a wall. In the demo the top hill has its normals reversed, so it is lit from the wrong side and no part of it counts as ground.",
+  "text": "Your robot can climb the hillside, then suddenly treats a gentle patch like a wall. Each triangle has a ==normal==, an arrow sticking straight out of its face. If the arrow points mostly up, the robot has ground underfoot. Flip it and even a flat floor can fail that test. Smooth arrows make a hillside look rounder in the light, but the collision mesh still decides where you can stand.",
   "prompt": "Read the normal from every ground and collision query. Treat a surface as walkable when the dot product of the normal and the up axis is at least the cosine of the steepest allowed slope, 0.71 for 45 degrees. Reflect velocity around the normal for bounces, and remove the part of the velocity that points into it for wall slides.",
   "sections": [
    [
@@ -160,8 +167,13 @@
    [
     "raycasting",
     "Raycasting"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "hit-stop",
@@ -1174,8 +1186,8 @@
   "num": "29",
   "name": "Texture atlas",
   "tagline": "Pack many small pictures into one",
-  "text": "The GPU draws with one set of textures at a time. Draw a coin, a heart and a coin from three files and it has to switch twice. Put both pictures in one large image and nothing switches, so hundreds of sprites can go out in a single batch. Each sprite only remembers which rectangle of the image is its own. The demo packs the same sprites both ways and counts the draws.",
-  "prompt": "Pack sprites that appear together into one texture of up to 2048 or 4096 pixels. Save each sprite's rectangle and its original size. Repeat the edge pixels of each sprite outward by 2 pixels or more, and by more if you use mipmaps. Draw everything that shares the atlas, the shader and the blend mode in one batch.",
+  "text": "Open the inventory and the renderer switches pictures for every potion and sword. A ==texture atlas== packs those icons onto one sheet so compatible draws can share it. Zoom out and a potion may pick up a yellow rim from the next coin. Repeating edge colors into a strip of ==padding== protects the border, at the cost of space on the sheet.",
+  "prompt": "Pack sprites that appear together within the target texture limit. Save each rectangle and original size. Extrude edge texels into separate gutters and verify isolation at every sampled mip. Batch compatible draws without changing transparent order. Count overflows and extra pages.",
   "sections": [
    [
     "When to use it",
@@ -1207,7 +1219,8 @@
     "uv-mapping",
     "UV mapping"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "uv-mapping",
@@ -1258,7 +1271,7 @@
   "num": "31",
   "name": "Texture filtering",
   "tagline": "How a picture looks when it changes size",
-  "text": "Draw a 16 pixel robot at 80 pixels and the GPU has to invent the rest. Nearest filtering repeats the closest pixel and keeps hard squares. Linear filtering mixes the four closest and gives a soft picture. Pixel art wants the first and photos want the second. Trouble starts at sizes such as 5.5 times, where nearest makes some squares 5 wide and others 6, and they crawl as the robot moves. The demo starts at 5.5. Look at the eyes, then try 5.",
+  "text": "Your tiny bird looks crisp at five times its size. At five and a half, one eye wobbles as you scroll. ==Nearest filtering== picks one source square, or ==texel==, so some squares get an extra screen pixel. ==Bilinear filtering== blends four neighbors to smooth the jump. You pay for that smoother movement with softer edges.",
   "prompt": "Choose the filter per texture. For pixel art use nearest, no mipmaps, no compression, and scale by whole numbers. For painted or photographed textures use linear with mipmaps. When pixel art must scale by a fraction, draw it at the whole number below with nearest, then stretch the result with linear.",
   "sections": [
    [
@@ -1291,7 +1304,8 @@
     "sprite-sheet-animation",
     "Sprite sheet animation"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "mipmaps",
@@ -1300,7 +1314,7 @@
   "num": "32",
   "name": "Mipmaps",
   "tagline": "Smaller copies for distant surfaces",
-  "text": "A floor tile far away may cover one pixel of the screen while its texture has thousands. The GPU reads a few of them and ignores the rest, and as the camera moves it reads different ones, so the floor sparkles. Mipmaps are ready-made smaller copies: half size, quarter size, and so on down to one pixel. The GPU picks the copy that matches. The full set of smaller copies costs only a third more memory.",
+  "text": "A checkerboard road turns into flashing dots near the horizon. Each screen pixel covers many squares, but one sample may land on black or white. ==Mipmaps== store smaller, prefiltered copies so distant checks settle into gray. A full chain for a square texture costs about a third more memory. On a road seen at a slant, ==anisotropic filtering== takes extra samples along the long footprint to keep lane lines sharp.",
   "prompt": "Generate mipmaps for every texture on a 3D surface. Blend between levels with trilinear filtering. Turn on anisotropic filtering, 4x or 8x, for floors, roads and walls seen at an angle. Average color textures in linear light, and renormalize the normal maps at each level.",
   "sections": [
    [
@@ -1332,8 +1346,17 @@
    [
     "anti-aliasing",
     "Anti-aliasing"
+   ],
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "sprite-sheet-animation",
@@ -1384,8 +1407,8 @@
   "num": "34",
   "name": "Normal map",
   "tagline": "Painted light that makes a flat wall look rough",
-  "text": "Each pixel of this bluish picture is a small arrow, not a color. Lighting uses the arrow in place of the real surface direction, so a flat wall catches light as if it had mortar lines and chipped edges. Move the lamp and the bumps react. It is only shading: look at the edge of the wall in the demo's side view and it is still a straight line.",
-  "prompt": "Use a tangent-space normal map for detail smaller than a few centimeters. Import it as data, not as an sRGB color. Convert each pixel from 0 to 1 into -1 to 1, normalize it, and rotate it by the surface's tangent, bitangent and normal. Check which way green points, since OpenGL and DirectX disagree.",
+  "text": "A brick wall looks carved until you see the perfectly straight edge. A ==normal map== tilts the direction used for lighting at each texel. Its directions usually live in ==tangent space==, a frame that follows the texture across the mesh. Matching that frame to the baker costs vertex data and care at seams. No amount of tilt changes the outline.",
+  "prompt": "Match the tangent basis used for baking. Decode normal channels as linear data and reconstruct missing Z if needed. Apply the tangent handedness when building the bitangent. Normalize after transforming. Test a mirrored seam under a rotating light before changing the green-channel convention.",
   "sections": [
    [
     "When to use it",
@@ -1417,7 +1440,8 @@
     "uv-mapping",
     "UV mapping"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "pbr-maps",
@@ -1426,7 +1450,7 @@
   "num": "35",
   "name": "PBR maps",
   "tagline": "Describe the material, and let light do the rest",
-  "text": "Older games painted shine and shadow into the picture, and it looked wrong as soon as the lamp moved. A PBR material stores facts in their place. One image holds the color with no lighting in it. One says how rough each spot is, from polished to chalky. One says whether it is metal. The renderer combines those with the light that is actually there, so the same paint works at noon and in a cave.",
+  "text": "Scratches on a painted helmet should flash when you turn it. If you paint the flash into the color, it follows the helmet forever. Store pigment in ==base color==, highlight spread in ==roughness== and exposed metal in ==metalness==. Each extra map costs a read, so artists often pack independent controls into different channels of one data texture.",
   "prompt": "Make a base color map with no shadows or highlights, a roughness map, a metalness map with hardly any values between 0 and 1, and a normal map. Mark the base color as sRGB and the rest as linear data. Store the grayscale maps together, one per color channel. Always give the scene something to reflect, from an environment map or a probe.",
   "sections": [
    [
@@ -1459,7 +1483,8 @@
     "gamma-linear",
     "Gamma and linear color"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "draw-calls",
@@ -1640,7 +1665,7 @@
   "num": "99",
   "name": "Quaternions",
   "tagline": "Rotation without the strange detours",
-  "text": "Three angles are easy to read, but a poor way to turn. Blend them one by one and the object swings through directions nobody asked for, and at some angles two of the three axes coincide, so the object can no longer turn every way. A quaternion stores the whole orientation as four numbers that work together. Slerp travels from one to the other on the most direct arc, at an even speed. Both ships in the demo start and end in the same pose, and the trails show how far each nose had to travel.",
+  "text": "A spaceship turns from 350° to 10° by spinning through the cockpit view. Blending the numbers missed the short way around. A unit ==quaternion== stores the whole orientation. Choose the nearer of its two equivalent signs, then use ==slerp== to sweep the short arc at a steady rate. A deliberate barrel roll needs extra keys because the endpoints alone forget the spin.",
   "prompt": "Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.",
   "sections": [
    [
@@ -1673,6 +1698,7 @@
     "normals",
     "Normals"
    ]
-  ]
+  ],
+  "level": "core"
  }
 ]

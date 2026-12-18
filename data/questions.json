@@ -1336,13 +1336,13 @@
   ]
  },
  "z-fighting": {
-  "question": "Walls 800 m away flicker violently with a standard 24-bit depth buffer, near plane 0.01 m, and far plane 10,000 m. Which single camera change recovers the most distant depth precision?",
+  "question": "Reversing depth on a 24-bit UNORM target barely changes distant flicker. Which change gives reversal its precision advantage?",
   "answers": [
-   "Push the near plane out from 0.01 m to 0.2 m, reclaiming roughly 20x precision at distance",
-   "Pull the far plane in from 10,000 m to 2,000 m while keeping the near plane at 0.01 m",
-   "Switch textures on the distant walls from bilinear filtering to anisotropic filtering"
+   "Use float depth with near at one and a greater test",
+   "Keep fixed depth and move the near plane closer",
+   "Keep fixed depth and exchange the clear values again"
   ],
-  "why": "Perspective depth maps hyperbolically as 1/z, spending over half of all depth bits between near and 2*near. Pushing near from 0.01 m to 0.2 m saves far more distant precision than pulling far in.",
+  "why": "Fixed-point codes are evenly spaced in stored depth. Floating-point codes cluster near zero, which reversal assigns to long distances.",
   "practice": [
    {
     "question": "Why does Reversed-Z (mapping near = 1 and far = 0 into a 32-bit float depth buffer) nearly eliminate distant z-fighting across giant open worlds?",
@@ -1356,13 +1356,13 @@
   ]
  },
  "fragment-shader": {
-  "question": "Adding discard for alpha-cutout leaves to an opaque bush shader spikes GPU cost even when the bush is completely hidden behind a brick wall. Why?",
+  "question": "A ripple animates on one shield. Ten overlapping shields slow the game even with the same triangle count as ten separated ones. Why?",
   "answers": [
-   "Fragment discard forces the GPU to disable early-Z depth updates until the shader decides visibility",
-   "Using discard switches the draw call automatically into back-to-front alpha blending",
-   "Discarded fragments still execute twice to compute valid screen-space mip derivatives"
+   "Blending shades several fragments at each covered pixel",
+   "Uniform updates multiply with the number of covered pixels",
+   "Overlapping shields force more mesh vertices to be created"
   ],
-  "why": "Early-Z skips fragment shading only when hardware knows a covered pixel definitely writes depth. If a shader can discard pixels, the GPU cannot update Hi-Z ahead of time, hurting culling and fill rate.",
+  "why": "A translucent layer can contribute even where another layer already drew. Test by shrinking the overlap while keeping the same draws.",
   "practice": [
    {
     "question": "A procedural dissolve shader uses step(cutoff, noise) and produces shimmering jagged fringes on distant props. What fragment-shader change softens the edge to one screen pixel?",
@@ -1376,13 +1376,13 @@
   ]
  },
  "billboarding": {
-  "question": "Your billboard pine trees tip forward and look like flat floating cards whenever the player looks down from a cliff or tilts their head in VR. What fixes them?",
+  "question": "Trees lie down when the player looks down from a tower. What keeps the trunks vertical while still hiding their flat sides?",
   "answers": [
-   "Zero the vertical component of the to-camera vector and rotate around the up axis only",
-   "Copy the camera's full world rotation quaternion onto each tree quad every frame",
-   "Disable perspective projection on the tree shader so quads stay upright on screen"
+   "Turn around world up toward the camera’s horizontal direction",
+   "Copy the full camera orientation after the camera moves",
+   "Aim the card normal at the camera position in three dimensions"
   ],
-  "why": "Spherical billboarding copies camera pitch and roll, which works for UI labels and particles but makes grounded trees tilt unnaturally. Cylindrical (Y-axis) billboarding keeps trunks vertical.",
+  "why": "A yaw-only turn preserves the trunk. At the overhead singularity keep the last heading or switch to a top view.",
   "practice": [
    {
     "question": "Floating health bars wobble and lag slightly sideways whenever the player whips the camera rapidly. What update-order bug causes this?",
@@ -1396,13 +1396,13 @@
   ]
  },
  "normals": {
-  "question": "A sphere scaled by (1, 0.25, 1) into a flat disc renders with broken, darkened lighting because the vertex shader multiplies normals by the model matrix directly. What fixes it?",
+  "question": "A lit ramp looks smooth, but your character stops on one triangle. Which check isolates the fault?",
   "answers": [
-   "Transform normals by the inverse-transpose of the upper-3x3 model matrix and renormalize",
-   "Normalize the normals after multiplying by the model matrix without changing the matrix",
-   "Multiply the normals by the view-projection matrix before converting to world space"
+   "Draw the hit normal and compare it with world up",
+   "Draw the shaded normals and increase the lamp height",
+   "Draw the view direction and increase camera pitch"
   ],
-  "why": "Non-uniform scale squashes tangent vectors differently from perpendicular vectors, tilting normals off-orthogonal. The inverse-transpose of the upper-3x3 model matrix preserves N dot T = 0.",
+  "why": "Movement sees the collision shape. A reversed or steep contact normal can fail the slope test even when interpolated lighting hides the seam.",
   "practice": [
    {
     "question": "A character controller should treat slopes up to 45 degrees as walkable using the ground hit normal N and world up U = (0, 1, 0). Which test accepts walkable ground?",
@@ -1416,13 +1416,13 @@
   ]
  },
  "shadow-maps": {
-  "question": "Lit stone floors show striped moire (shadow acne), so you crank up the constant depth bias until it vanishes—now character shadows float detached from their feet (peter-panning). What fixes both?",
+  "question": "A crate now casts a shadow a finger’s width from its base. The gap appeared when you fixed stripes on a ramp. What should you try?",
   "answers": [
-   "Use a small constant bias paired with slope-scaled bias and a ~1-texel normal offset",
-   "Switch shadow filtering from PCF to nearest-neighbor sampling to tighten shadow edges",
-   "Double the camera far plane so shadow depth values spread evenly across the frustum"
+   "Reduce constant bias and tune the slope offset on the ramp",
+   "Increase constant bias and widen the blur on flat ground",
+   "Lower the map resolution and keep the same world offset"
   ],
-  "why": "Acne is worst on surfaces angled sharply to the light, where a single shadow texel spans a big depth slope. Slope-scaled bias and normal-offset bias scale with grazing angle without detaching flat contacts.",
+  "why": "Too much bias lets light reach points just behind the blocker. Check contact and self-shadowing at the same time.",
   "practice": [
    {
     "question": "In a Cascaded Shadow Map (CSM) setup for sunlight, shadow edges crawl and shimmer whenever the camera slides slowly across a static floor. What stops the swimming?",
@@ -1436,13 +1436,13 @@
   ]
  },
  "anti-aliasing": {
-  "question": "You enable 4x MSAA in a deferred renderer, yet glossy metal highlights and alpha-cutout chain-link fences still shimmer wildly as the camera moves. Why didn't MSAA fix them?",
+  "question": "Four coverage samples calm the roofline, but a glossy normal map still sparkles inside the roof. Where should you look next?",
   "answers": [
-   "Deferred lighting shades once per pixel after rasterization, and MSAA skips shader specular and alpha-test interiors",
-   "4x MSAA only samples horizontal edges and needs 8x MSAA to filter vertical fence wires",
-   "MSAA is disabled automatically whenever a scene uses physically based roughness maps"
+   "Filter normal variation into roughness as detail shrinks",
+   "Increase coverage samples along the mesh silhouette",
+   "Subdivide the roof while retaining the same shading rate"
   ],
-  "why": "MSAA supersamples triangle coverage edges in forward passes, not interior fragment shader math (specular highlights, alpha-tested cutouts) or deferred full-screen lighting passes. TAA or temporal upscaling addresses both.",
+  "why": "Coverage can stay full while the highlight changes between samples. Filter the signal inside the triangle.",
   "practice": [
    {
     "question": "A project enables TAA, FXAA, and a temporal upscaler all at the same time to get the cleanest image possible. What usually happens instead?",
@@ -1456,13 +1456,13 @@
   ]
  },
  "quaternions": {
-  "question": "Slerping a camera between two valid unit quaternions q1 and q2 that represent nearly identical orientations unexpectedly spins the camera almost 360 degrees. What single check prevents it?",
+  "question": "A full roll exported as just two orientation keys plays motionless with shortest-path interpolation. Which edit preserves the spin?",
   "answers": [
-   "If dot(q1, q2) < 0, negate one quaternion before slerping to take the shortest arc",
-   "Convert q1 and q2 to Euler angles, clamp each to [-180, 180], and convert back",
-   "Normalize q1 + q2 before slerping so both endpoints share the same hemisphere"
+   "Insert intermediate keys with turns smaller than 180°",
+   "Normalize both endpoints before the shortest-path blend",
+   "Negate the final quaternion before the shortest-path blend"
   ],
-  "why": "Unit quaternions double-cover 3D rotations: q and -q represent the exact same orientation. When dot(q1, q2) is negative, slerp travels the long way round unless you flip one sign first.",
+  "why": "A full turn ends at the starting orientation. The sign choice gets undone by shortest-path blending, while intermediate keys preserve the intended route.",
   "practice": [
    {
     "question": "A spaceship updates its orientation every frame via q = q * deltaQ for an hour, and the mesh gradually starts skewing and scaling weirdly. What maintenance step was missed?",
@@ -1476,13 +1476,13 @@
   ]
  },
  "bsp-trees": {
-  "question": "Why does DOOM walk its BSP tree front-to-back instead of back-to-front like classic painter's algorithm?",
+  "question": "Two long walls cross in plan view. Sorting their centers fixes one side of the crossing and breaks the other. What should the offline builder do?",
   "answers": [
-   "Once every screen column is covered by nearer solid walls, traversal stops early and skips hidden subtrees",
-   "Front-to-back traversal avoids splitting any walls during the offline BSP compile",
-   "Back-to-front traversal cannot determine which side of a plane the camera is on"
+   "Split a straddler and place each piece in its own subtree",
+   "Sort intact walls by distance to their nearest endpoint",
+   "Store the intact straddler on the side containing its center"
   ],
-  "why": "Near walls fill the 1D solidsegs coverage array first. Any far subtree whose bounding box projects entirely onto already-covered columns is skipped completely, writing every opaque pixel at most once with no depth buffer.",
+  "why": "Near and far swap at the intersection. A single order for whole walls cannot express that change.",
   "practice": [
    {
     "question": "When compiling a 2D BSP offline, why do builders score splitters with something like splits*8 + |front - back| instead of minimizing |front - back| alone?",
@@ -1496,13 +1496,13 @@
   ]
  },
  "texture-atlas": {
-  "question": "Your 2D sprite atlas has 2-pixel extruded gutters around every tile and looks clean up close, yet colored neighbor edges bleed into tiles when zoomed far out. Why?",
+  "question": "A potion gets a gold border only in the small inventory. Moving the coin next to it changes the border. What fixes the source?",
   "answers": [
-   "Lower mip levels downsample across the 2-pixel gutter, blending neighboring sprites into the same texel",
-   "Extruding edge pixels only works for nearest-neighbor filtering and fails under bilinear filtering",
-   "GPU texture caches wrap UVs across atlas borders whenever sprite width drops below 16 pixels"
+   "Extend icon edges into gutters before building smaller copies",
+   "Increase the atlas resolution while keeping icons adjacent",
+   "Sort potion draws before coins while keeping the same sheet"
   ],
-  "why": "At mip level 2 (1/4 size), a 2-pixel base gutter shrinks to half a texel, letting bilinear taps read the adjacent tile. Mipmapped atlases need wider padding (e.g., 2^maxMip pixels) or a capped max mip level.",
+  "why": "Downsampling mixes neighboring texels before the draw even starts. Build gutters wide enough for the smallest level you sample.",
   "practice": [
    {
     "question": "Why should atlas gutters repeat each sprite's edge pixels (extrusion) instead of leaving transparent black (0, 0, 0, 0) padding between sprites?",
@@ -1536,13 +1536,13 @@
   ]
  },
  "texture-filtering": {
-  "question": "A retro pixel-art game runs on a 1080p monitor at 2.5x scale with nearest-neighbor filtering, and vertical sprites shimmer with uneven pixel widths as they scroll. What fixes this without turning art blurry?",
+  "question": "At 5.5× zoom the sprite has alternating five- and six-pixel stripes. You need sharp, equal stripes. What changes?",
   "answers": [
-   "Scale up to an integer multiple with nearest-neighbor first, then linearly scale or use sharp-bilinear edge filtering",
-   "Enable 8x anisotropic filtering and trilinear mipmaps on every 2D pixel-art sprite sheet",
-   "Switch every sprite texture directly to plain bilinear filtering at the native 2.5x scale"
+   "Use 5× zoom and snap the sprite origin to pixels",
+   "Keep 5.5× zoom and disable texture compression",
+   "Keep 5.5× zoom and round only the sprite origin"
   ],
-  "why": "Fractional nearest scaling forces alternating source pixels to span 2 vs 3 screen pixels. Prescaling by an integer (or blending only the 1-screen-pixel boundary with sharp bilinear) preserves crisp texel interiors and uniform motion.",
+  "why": "A row of ten texels cannot divide 55 pixels equally into whole widths. Snapping just the first edge leaves the mismatch.",
   "practice": [
    {
     "question": "A long textured hallway with bilinear mipmaps shows a sharp horizontal band across the floor where texture sharpness jumps abruptly. What filtering upgrade hides that seam?",
@@ -1556,13 +1556,13 @@
   ]
  },
  "mipmaps": {
-  "question": "A red-and-white checkered floor turns noticeably darker in the distance than up close after you generate mipmaps. What mip-generation mistake caused the darkening?",
+  "question": "Road checks no longer sparkle, but stripes blur sideways only at shallow viewing angles. Which change targets that angle?",
   "answers": [
-   "Mips were averaged directly in gamma-encoded sRGB values instead of converting to linear light first",
-   "The mip generator used box filtering instead of anisotropic filtering during offline export",
-   "The base texture was missing an alpha channel, causing lower mips to premultiply by 0.5"
+   "Sample along the long footprint with anisotropic filtering",
+   "Force the sharpest mip across the entire road surface",
+   "Choose a coarser mip for all road texture lookups"
   ],
-  "why": "In sRGB, averaging black (0) and white (1) gives 0.5, which displays at ~0.22 linear brightness instead of 0.5 linear (~0.73 sRGB). Always decode sRGB to linear before averaging mips, then re-encode.",
+  "why": "One square footprint overblurs the narrow direction. Several taps along the stretched direction keep useful detail without restoring the shimmer.",
   "practice": [
    {
     "question": "A complete square mip chain starts at 256 x 256 down to 1 x 1. How many mip levels exist in total, and roughly how much extra VRAM does the chain add?",
@@ -1605,13 +1605,13 @@
   ]
  },
  "normal-map": {
-  "question": "After importing a baked normal map from another 3D tool, every carved brick groove looks raised outward under overhead light while bumps look recessed. What single fix corrects it?",
+  "question": "Only mirrored UV islands have inverted dents. The same map looks correct on the other half. What do you check first?",
   "answers": [
-   "Invert the green (Y) channel to match the engine's DirectX vs OpenGL tangent-space convention",
-   "Enable sRGB on the normal map import so mid-tone slopes decode into linear space",
-   "Negate the blue (Z) channel so surface normals point inward toward the mesh center"
+   "Reconstruct the bitangent using the exported handedness sign",
+   "Invert the green channel everywhere in the shared texture",
+   "Increase the strength on both sides before normalization"
   ],
-  "why": "OpenGL (+Y up) and DirectX (-Y down) disagree on green-channel direction. Flipping G aligns the baked normal map with your engine's tangent frame without re-baking.",
+  "why": "Mirroring changes the orientation of the local basis. A global channel flip would break the half that already matches the bake.",
   "practice": [
    {
     "question": "A normal-mapped cobblestone wall looks deeply sculpted head-on, yet its outer edge against the sky is a razor-straight line. What can give the silhouette real bumps?",
@@ -1625,13 +1625,13 @@
   ]
  },
  "pbr-maps": {
-  "question": "An artist paints a weathered brass door with metallic = 0.5 everywhere to represent 'half rusty, half metal', and under bright skylight the door looks muddy and fake. What is wrong?",
+  "question": "A painted steel door reflects colored light like bare copper everywhere, including intact paint. What should the metal mask contain?",
   "answers": [
-   "Metallic should be near-binary (0 for rust, 1 for bare metal), using roughness and albedo for wear",
-   "Metals need albedo values below 0.04 so skylight reflections do not wash out the rust",
-   "A 0.5 metallic value forces the shader to disable normal mapping on dielectric pixels"
+   "Low values on paint and high values on exposed steel",
+   "High values everywhere because steel supports the paint",
+   "High values on glossy paint and low values on dull steel"
   ],
-  "why": "Real surfaces are either conductors (metallic = 1, colored specular, zero diffuse) or dielectrics (metallic = 0, ~4% neutral specular). Keep metallic binary except on anti-aliased transition edges.",
+  "why": "The mask describes the visible surface. Paint is a dielectric even when polished, and roughness controls its highlight width.",
   "practice": [
    {
     "question": "Why do PBR pipelines commonly pack Ambient Occlusion, Roughness, and Metallic into the R, G, and B channels of one linear ORM texture?",
@@ -1645,13 +1645,13 @@
   ]
  },
  "gamma-linear": {
-  "question": "A roughness texture authored at mid-gray (0.5) is accidentally imported with sRGB enabled. How does the material look in-engine, and why?",
+  "question": "After an import change, gray paint looks right but a 0.5 roughness patch reads 0.214. What should change?",
   "answers": [
-   "Much shinier and more plastic, because the GPU decodes 0.5^2.2 to ~0.22 linear roughness",
-   "Much rougher and chalkier, because sRGB decoding pushes 0.5 upward toward 0.73",
-   "Identical to linear import, because grayscale channels bypass the sRGB lookup table"
+   "Disable sRGB decoding for the roughness data texture",
+   "Apply another sRGB decode to the final shaded image",
+   "Disable sRGB decoding for the paint color texture too"
   ],
-  "why": "sRGB is for color textures (albedo, emissive, UI). Flagging data maps (roughness, metallic, normal, AO) as sRGB applies an unintended gamma curve on fetch, turning 0.5 roughness into a glossy ~0.22.",
+  "why": "The color transfer curve maps 0.5 to roughly 0.214. A material control needs the stored numeric value.",
   "practice": [
    {
     "question": "Two lights each contributing 0.5 intensity overlap on a wall in a legacy sRGB-lit pipeline. Why does the overlap look overly harsh with dark midtones compared to linear lighting?",
@@ -1665,13 +1665,13 @@
   ]
  },
  "height-maps": {
-  "question": "A 400 m-tall mountain range imported from an 8-bit PNG height map looks like stepped wedding-cake terraces when the player walks up a slope. Why?",
+  "question": "Doubling terrain subdivisions leaves the same three-meter ledges across an 800 m range. Which test distinguishes a height precision problem?",
   "answers": [
-   "8-bit storage has only 256 discrete levels—over 1.5 m per step—so terrain needs 16-bit heights",
-   "PNG compression discards smooth gradients unless mipmaps are disabled on the height map",
-   "Terrain vertex shaders quantize elevations to 1-meter increments unless tessellation is enabled"
+   "Count distinct source elevations before tessellation",
+   "Count visible triangles after distance culling",
+   "Compare the color texture at two mip levels"
   ],
-  "why": "Dividing 400 m across 256 values leaves 1.56 m vertical stair steps. Storing terrain heights in 16-bit (R16/RAW, 65,536 levels) shrinks the step size to 6 mm.",
+  "why": "An 8-bit source has only 255 intervals. More vertices interpolate the same quantized input.",
   "practice": [
    {
     "question": "Flying over a chunked LOD terrain reveals thin bright slivers of sky along borders where a high-detail tile meets a lower-detail tile. What prevents these T-junction cracks?",
@@ -1685,13 +1685,13 @@
   ]
  },
  "signed-distance-fields": {
-  "question": "Your single-channel SDF UI font stays sharp when scaled up 4x, yet the 90-degree corners of capital 'E' and sharp serifs look noticeably rounded off. What upgrade preserves sharp corners?",
+  "question": "A distance-field label looks clean at one scale and develops a broad fuzzy rim when enlarged. Corners are fine. What should change?",
   "answers": [
-   "Use a multi-channel SDF (MSDF) and evaluate median(r, g, b) to reconstruct crisp corner intersections",
-   "Raise the SDF distance range from 4 px to 32 px so corners have wider gradient support",
-   "Switch texture filtering from bilinear to nearest-neighbor on the single-channel SDF atlas"
+   "Set the threshold width from screen derivatives of distance",
+   "Increase the fixed distance interval around the zero crossing",
+   "Switch to three channels and keep the fixed interval"
   ],
-  "why": "Bilinear interpolation across a single-channel distance field rounds off convex and concave intersections. MSDF encodes intersecting edges into separate RGB channels so median(r, g, b) keeps corners razor sharp.",
+  "why": "A constant width in texture space expands on screen. Derivatives estimate how much distance changes across one output pixel.",
   "practice": [
    {
     "question": "An SDF icon shader uses a hardcoded smoothstep(0.45, 0.55, sd), making tiny HUD icons blurry and huge zoomed-in icons aliased. What replaces the fixed 0.05 half-width?",
@@ -1705,13 +1705,13 @@
   ]
  },
  "lighting-models": {
-  "question": "In Tiled Forward (Forward+) shading, a single 16x16 screen tile spans both a close weapon barrel (0.5 m) and the distant sky (500 m). What goes wrong in that tile?",
+  "question": "A tile covers a nearby railing and an alley 80 m behind it. Both get a long list of unrelated lights. What reduces that waste?",
   "answers": [
-   "Its min-to-max depth range covers the whole 500 m corridor, pulling far lights into that tile's list",
-   "The tile is skipped completely and renders black until the weapon moves out",
-   "The GPU switches that tile back to deferred shading automatically"
+   "Subdivide the tile by view depth and bound each light in 3D",
+   "Sort the same tile list by the color of each light",
+   "Move the unchanged tile loop into a deferred pass"
   ],
-  "why": "A 2D tile stores only one [minDepth, maxDepth] interval. A sharp depth discontinuity stretches that interval across the entire scene; Clustered shading fixes this by slicing depth into 3D froxels.",
+  "why": "Screen overlap alone cannot separate lights along the same sightline. Depth clusters distinguish those two surfaces.",
   "practice": [
    {
     "question": "Why do tiled and clustered point-light shaders multiply inverse-square falloff by a smooth window that hits exact zero at the light radius?",
@@ -1725,13 +1725,13 @@
   ]
  },
  "global-illumination": {
-  "question": "A room with baked lightmaps has warm red bounce light across the floor and ceiling, yet a dynamic character walking through it looks cold, flat, and 'pasted on'. What GI component is missing?",
+  "question": "A sealed closet glows pink whenever the hall lamp moves. Direct shadows look correct. Which experiment targets the leak?",
   "answers": [
-   "A 3D grid of light probes (irradiance volumes) to feed baked bounce light onto moving meshes",
-   "Higher-resolution static lightmaps so the floor bounces extra light directly onto the character",
-   "Turning off direct shadow maps on the character so ambient skylight illuminates its lower half"
+   "Reject indirect samples separated from the closet by a wall",
+   "Increase the resolution of the lamp’s direct shadow map",
+   "Raise the exposure until the closet and hall both look bright"
   ],
-  "why": "Static lightmaps only store irradiance on unmoving world surfaces. Dynamic characters need interpolated spherical-harmonic light probes (or real-time GI) to pick up the room's local bounce color.",
+  "why": "A lighting sample can belong to the next room even if its position is close. Inspect probe contributions with direct lighting disabled.",
   "practice": [
    {
     "question": "A dark windowless bunker sits next to a bright sunlit courtyard separated by a thin 20 cm wall, and bright blue sky light leaks across the interior bunker floor. Why do coarse 2 m light-probe grids cause this?",
@@ -1745,13 +1745,13 @@
   ]
  },
  "ambient-occlusion": {
-  "question": "With screen-space AO (SSAO/GTAO) enabled, a thick dark halo floats around the player's weapon against the distant sky whenever they stand on a cliff. What is missing from the AO shader?",
+  "question": "A dark halo follows a foreground railing across a distant bright wall. Disabling screen-space AO removes it. What should you test?",
   "answers": [
-   "A depth-difference falloff or world-radius clamp so far background pixels stop occluding foreground edges",
-   "A bilateral normal blur so sky pixels receive the same horizon angle as nearby ground",
-   "Multiplying screen-space AO into direct sunlight as well as ambient skylight"
+   "Reject samples beyond the intended view-space radius",
+   "Increase the tap radius in pixels across all depths",
+   "Multiply the direct sun by the same occlusion term"
   ],
-  "why": "Without a distance falloff, the AO kernel compares foreground weapon depth against a wall or sky 200 m away and treats the giant depth jump as heavy occlusion. Clamping sample contribution by world radius fixes halos.",
+  "why": "Close neighbors on screen can be meters apart in the scene. Check reconstructed separation and depth-aware filtering.",
   "practice": [
    {
     "question": "Why should ambient occlusion attenuate indirect and ambient lighting only, rather than multiplying the final lit pixel including direct sunlight?",
@@ -1765,13 +1765,13 @@
   ]
  },
  "reflections": {
-  "question": "Screen-space reflections in a glossy corridor drop abruptly to black near the viewport edges and reflect smeared stretched copies behind thin pillars. What two fixes pair with SSR?",
+  "question": "A puddle loses a building when the camera crops its roof. More ray steps have no effect. What covers the missing region?",
   "answers": [
-   "Fade SSR smoothly into box-projected reflection probes near screen edges and apply a depth thickness test",
-   "Double the SSR raymarch step count and clamp hit UVs to [0, 1] at the viewport border",
-   "Disable backface culling during the depth prepass so SSR can read hidden pillar backs"
+   "Blend failed screen traces into a local capture or mirror view",
+   "Increase the allowed screen depth thickness until a ray hits",
+   "Sharpen the reflected color before tracing farther on screen"
   ],
-  "why": "SSR has no data outside the screen or behind opaque front faces. Fading gracefully to local box-projected cubemaps hides edge dropouts, and a thickness test rejects rays that pass behind thin objects.",
+  "why": "A longer search cannot recover off-screen color. Use another source and fade near the screen edge.",
   "practice": [
    {
     "question": "Walking across an indoor tiled lobby using a standard infinite-distance cubemap reflection probe makes the reflected walls slide at the wrong perspective. What fixes indoor reflection parallax?",
@@ -1785,13 +1785,13 @@
   ]
  },
  "ray-tracing": {
-  "question": "During BVH traversal for a closest-hit ray, why should you push the farther child onto the stack and descend into the nearer child first?",
+  "question": "A mirror shows yesterday’s pose on a waving arm. Static objects and the character root move correctly. Which update is missing?",
   "answers": [
-   "A closer triangle hit shrinks tMax immediately, letting the ray prune the farther child box without entering it",
-   "BVH bounding boxes are only valid when intersected from near to far",
-   "Visiting the farther child first causes floating-point precision loss in the slab test"
+   "Refresh the skinned mesh acceleration data after deformation",
+   "Increase the reflection ray length after each camera move",
+   "Update only the instance transform for the character root"
   ],
-  "why": "Ordered front-to-back traversal finds a tight tMax early. When the far child is later popped from the stack, if its entry distance exceeds tMax it is discarded in one comparison.",
+  "why": "A rigid transform moves the entire mesh. Its internal triangles and bounds must follow the deformed vertices as well.",
   "practice": [
    {
     "question": "Why does a Surface Area Heuristic (SAH) BVH builder outperform equal-count midpoint splitting on scenes with huge floors and tiny dense props?",
@@ -1805,13 +1805,13 @@
   ]
  },
  "path-tracing": {
-  "question": "Your path-traced room cleans up quickly on matte walls, yet blinding single-pixel white sparkles (fireflies) flash on glossy metal near a tiny ceiling bulb. What causes them and what tames them?",
+  "question": "A small ceiling panel is twice as bright after you add explicit light sampling. Rays that randomly hit it still add full emission. What fixes the bias?",
   "answers": [
-   "Low-probability paths hitting a tiny bright emitter create huge variance spikes; MIS, next-event estimation, and radiance clamping tame them",
-   "Rays exceeding max bounce depth return NaN values; raising bounce depth from 4 to 16 eliminates fireflies",
-   "Glossy metals reflect negative Fresnel values; switching from GGX to Lambertian BRDF fixes the spikes"
+   "Weight the overlapping strategies by their sampling densities",
+   "Average twice as many frames with the same contribution rules",
+   "Clamp all bright paths to the mean wall brightness"
   ],
-  "why": "When an indirect BRDF ray happens to hit a tiny high-intensity light with tiny probability p, dividing radiance by p produces a massive outlier. Combining light and BRDF sampling via Multiple Importance Sampling (MIS) dramatically cuts variance.",
+  "why": "Both estimators count the same direct path. Multiple importance sampling divides that contribution between strategies.",
   "practice": [
    {
     "question": "Monte Carlo path-tracing standard error falls as 1 / sqrt(N). If a render at 16 samples per pixel is still twice as noisy as you want, how many samples per pixel are required to halve the noise?",
@@ -1825,13 +1825,13 @@
   ]
  },
  "denoising": {
-  "question": "After turning on a spatiotemporal GI denoiser, sharp brick mortar lines on walls blur into smudgy watercolor whenever the camera moves. What crucial step was skipped before filtering?",
+  "question": "A wall becomes visible behind a moving character. Motion vectors on the wall are correct but a silhouette lingers. What should change?",
   "answers": [
-   "Demodulating surface albedo before denoising and multiplying albedo back afterward so only lighting is blurred",
-   "Running 10 a-trous spatial passes instead of 5 so fine brick edges reconstruct across frames",
-   "Filtering diffuse and specular reflections together in one combined RGB pass for stability"
+   "Reject reprojected history whose previous depth belonged to the actor",
+   "Extend history length wherever the wall has low motion",
+   "Blur motion vectors across the actor boundary before reuse"
   ],
-  "why": "Indirect lighting varies smoothly across a flat brick wall while albedo varies sharply per pixel. Stripping albedo out before denoising (filtering pure irradiance) and re-multiplying afterward keeps texture detail razor sharp.",
+  "why": "A stationary wall can have valid motion and no visible history. Compare against the expected previous depth before trusting the sample.",
   "practice": [
    {
     "question": "You flip a room's light switch off, yet with your temporal GI denoiser active the walls take over a full second to slowly fade to dark. What causes this lighting lag?",
@@ -1845,13 +1845,13 @@
   ]
  },
  "lightmaps": {
-  "question": "After baking static lightmaps, thin black lines appear along wall corners and bright outdoor sunlight bleeds onto dark interior walls across UV borders. What two lightmap UV issues cause this?",
+  "question": "A distant wall glows only when the camera chooses smaller baked-light textures. Which change addresses the cause?",
   "answers": [
-   "Insufficient texel padding (gutter) between charts and overlapping or poorly aligned lightmap UVs",
-   "Missing tangent vectors on the mesh and enabling bilinear filtering on the lightmap atlas",
-   "Using float16 lightmap storage instead of 8-bit sRGB textures for indirect bounce light"
+   "Pad and dilate chart borders for the sampled mip range",
+   "Increase indirect bounce count without repacking charts",
+   "Increase the direct shadow bias on the moving player"
   ],
-  "why": "Bilinear taps and lower mips sample across UV chart edges. Without at least 2-4 texels of dilated padding and non-overlapping charts in UV2, adjacent dark or sunlit regions bleed across seams.",
+  "why": "A coarse filter footprint can cross a chart boundary. More samples in the bake cannot undo that later mix.",
   "practice": [
    {
     "question": "A brick wall baked with a single scalar RGB lightmap looks completely flat in shadowed areas even though it has a detailed normal map. What lightmap upgrade restores normal-mapped shading in bounce light?",
@@ -3179,13 +3179,13 @@
   ]
  },
  "image-based-lighting": {
-  "question": "Why should you paint out or clamp the sun disc in an HDRI sky map before prefiltering it for image-based lighting?",
+  "question": "A rough sphere reflects a sharp skyline even though direct highlights broaden correctly. Which path needs inspection?",
   "answers": [
-   "Extreme sun texels create bright sparkle artifacts in rough mips and double-count a directional sun light",
-   "Float16 cubemaps clamp values above 1.0 automatically, discarding sky color around the sun",
-   "The sun covers too few steradians to contribute energy to either diffuse or specular IBL"
+   "Select the prefiltered environment level from material roughness",
+   "Increase the sun radius in the direct-light shading loop",
+   "Select environment detail from camera distance alone"
   ],
-  "why": "A sun disc can be 10,000x brighter than the sky, turning into blobby fireflies during specular importance-sampling prefilter and duplicating the shadowed directional sun light. Light the sun separately with real shadows.",
+  "why": "A rough lobe gathers many incoming directions. A sharp lookup ignores that spread even when the material fills the screen.",
   "practice": [
    {
     "question": "In the Split-Sum Approximation for real-time specular IBL, what two precomputed lookup assets let a PBR shader evaluate rough reflections in two texture fetches?",
@@ -3199,13 +3199,13 @@
   ]
  },
  "area-lights": {
-  "question": "Why does lighting a glossy scene exclusively with infinitesimal point lights push artists toward unrealistic plastic-looking materials?",
+  "question": "A strip light makes a long reflection but the shadow stays razor sharp as the strip widens. What should you inspect?",
   "answers": [
-   "Point highlights collapse to tiny pinpricks, tempting artists to crank up roughness and break material consistency",
-   "Point lights cannot evaluate Fresnel reflectance at grazing angles, flattening metallic sheen",
-   "Point lights ignore specular BRDF terms completely and contribute only Lambertian diffuse shading"
+   "Whether visibility still tests only the light center",
+   "Whether the floor samples enough reflection mip levels",
+   "Whether the camera compensates for the larger emitter"
   ],
-  "why": "Real lamps and windows have physical area that casts broad specular reflections on smooth surfaces. Under point lights, smooth surfaces look oddly bare unless roughness is artificially inflated—which then breaks under IBL or other lights.",
+  "why": "The reflection can integrate an entire shape while a single shadow ray still returns only blocked or visible.",
   "practice": [
    {
     "question": "When approximating a sphere area light of radius r at distance d by widening roughness to a' = saturate(a + r / (2 * d)), why must you also multiply specular by (a / a')^2?",
@@ -3219,13 +3219,13 @@
   ]
  },
  "light-units": {
-  "question": "An 800-lumen point bulb hangs 1 meter directly in front of a perpendicular matte wall. Roughly how many lux reach the wall at the closest point?",
+  "question": "Two artists compare an identical gray card under different lamps. Both screenshots show the same gray. What makes this a useful brightness test?",
   "answers": [
-   "About 64 lux, after dividing 800 lumens by 4*pi steradians and by distance squared",
-   "About 800 lux, because lumens and lux are equal whenever distance is exactly 1 meter",
-   "About 200 lux, because an isotropic point bulb emits into one hemisphere of 4 steradians"
+   "Lock exposure and compare linear card readings before display mapping",
+   "Enable faster automatic exposure before capturing each card",
+   "Compare the brightest clipped pixels after display mapping"
   ],
-  "why": "An isotropic point light distributes lumens evenly across 4*pi steradians (~12.57), giving 800 / 4*pi = 63.7 candela. At 1 m head-on (cos = 1), illuminance is 63.7 / 1^2 = 63.7 lux.",
+  "why": "Automatic exposure can cancel the difference you want to measure. A fixed camera and unsaturated linear values preserve ratios.",
   "practice": [
    {
     "question": "A player walks from a 100,000-lux noon courtyard into a 100-lux indoor hallway using physical light units and a fixed outdoor camera exposure (EV100 ~14.6). What happens to the indoor view?",
@@ -3399,13 +3399,13 @@
   ]
  },
  "microfacet-brdf": {
-  "question": "A lineup of 100% reflective white metallic spheres spanning roughness 0.0 to 1.0 under a uniform white sky turns visibly dark and muddy past roughness 0.7 under single-scattering GGX. Why does energy vanish, and what restores it?",
+  "question": "A lossless rough conductor dims in a white furnace even with Fresnel forced to one. Smooth samples pass. Which experiment isolates the loss?",
   "answers": [
-   "Single-scattering GGX discards light bouncing multiple times between microfacets; add a (1/E - 1) multiscattering lobe",
-   "The Fresnel Schlick term approaches zero at rough angles; clamp F0 to 1.0 across all roughness values above 0.5",
-   "GGX normal distributions clip negative view vectors; switch from GGX back to Blinn-Phong for rough metals"
+   "Integrate the single-scatter lobe and test energy compensation",
+   "Increase base color until the roughest sample matches white",
+   "Clamp the GGX peak and reduce the number of integration samples"
   ],
-  "why": "Single-bounce microfacet masking-shadowing assumes any blocked ray is absorbed, losing up to 30-40% energy on rough conductors. Kulla-Conty / Turquin multiscattering adds the missing inter-facet bounce back via a compact directional albedo LUT.",
+  "why": "At unit reflectance, blocked paths can bounce again. Measure integrated return over view angles before and after compensation.",
   "practice": [
    {
     "question": "Glossy normal-mapped cobblestones sparkle with distracting bright white fireflies whenever the camera pans back to mid-distance. What shader fix calms sub-pixel specular aliasing without blurring textures?",
@@ -3419,13 +3419,13 @@
   ]
  },
  "material-lobes": {
-  "question": "Adding a clear-coat specular lobe on top of metallic car paint makes the painted hood reflect more total light than the incoming white environment, glowing unnaturally in dim garages. What energy rule was missed?",
+  "question": "At grazing angles the varnished sphere returns more light than its white surroundings. Which layer test is most revealing?",
   "answers": [
-   "Attenuate the underlying base material's light by (1 - Fc) so energy reflected by the coat never enters the base",
-   "Subtract the base material's albedo from the clear-coat Fresnel F0 so dark paints cancel out coat reflections",
-   "Disable the base layer's specular lobe completely whenever clear-coat weight rises above 0.1"
+   "Attenuate the base for entry and exit through the coat",
+   "Sharpen the coat while keeping the full base underneath",
+   "Tint the full reflection by the grayscale roughness map"
   ],
-  "why": "Photons reflected off the top dielectric coat never penetrate down to the pigmented base layer. Scaling the base contribution by `(1 - Fc)` enforces physical energy conservation across layered lobes.",
+  "why": "Grazing Fresnel reflection leaves less light for the lower layer. Narrowing a normalized highlight changes its distribution without paying that energy cost.",
   "practice": [
    {
     "question": "A brushed stainless-steel counter shows a round circular specular dot instead of the crisp elongated streak perpendicular to the brush grain. What BRDF upgrade produces directional brushed highlights?",
@@ -3439,13 +3439,13 @@
   ]
  },
  "subsurface-scattering": {
-  "question": "After adding screen-space subsurface scattering (SSSS) to character skin, oily specular highlights on the nose and cheeks smear out into dull waxy smudges. Which buffer should the diffusion blur actually run on?",
+  "question": "After adding a skin diffusion pass, eyebrow hairs bleed into cheeks and sharp glints disappear. What should the pass filter?",
   "answers": [
-   "Blur only the diffuse lighting buffer and composite sharp surface specular back on top afterward",
-   "Blur only the specular lighting buffer while leaving direct diffuse shading completely unfiltered",
-   "Apply a uniform Gaussian blur to the final tone-mapped LDR framebuffer right before UI rendering"
+   "Diffuse skin lighting within compatible depth and mask boundaries",
+   "The final face color within the rectangular face bounds",
+   "Specular lighting across all pixels with similar normals"
   ],
-  "why": "Specular reflections bounce straight off the outer skin-oil boundary and never scatter beneath the epidermis. Only subsurface diffuse irradiance diffuses laterally through tissue; keeping specular unblurred preserves crisp pores and realism.",
+  "why": "Short surface reflections should stay sharp. A skin mask and depth rejection keep unrelated pixels out of the diffusion kernel.",
   "practice": [
    {
     "question": "With screen-space SSS enabled, a character's brightly sunlit ear bleeds an unnatural glowing pink halo onto a dark stone wall standing 4 meters behind their head. What guard stops cross-object bleed?",
@@ -3459,13 +3459,13 @@
   ]
  },
  "triplanar-mapping": {
-  "question": "In triplanar mapping, why can't you blend three tangent-space normal samples directly into a world-space normal?",
+  "question": "A triplanar boulder rolls and the moss stays fixed in the valley. Which pair of inputs makes the moss travel with it?",
   "answers": [
-   "Each sample's Z axis points along its projection axis, so it must be swizzled and sign-flipped into world space first",
-   "Tangent-space normal maps require mesh UVs and cannot be sampled from world-space coordinates at all",
-   "Triplanar weights sum to more than 1.0, so adding three samples flips normals inside out"
+   "Object position and an object-space surface normal",
+   "World position and an object-space surface normal",
+   "View position and a view-space surface normal"
   ],
-  "why": "A tangent-space normal encodes tilt relative to a plane whose 'out' direction is Z. Each planar projection maps to a different world axis (and back faces flip sign), so you must swizzle/UDN-blend each projection into world space.",
+  "why": "The coordinates anchor the samples and the normal selects the projections. Both need a frame attached to the rock.",
   "practice": [
    {
     "question": "Why should triplanar mapping be reserved for steep cliffs and UV-less voxels rather than enabled on every material in a scene?",
@@ -3479,13 +3479,13 @@
   ]
  },
  "height-blending": {
-  "question": "A 0.5 splat weight puts half sand and half cobblestone on every pixel, making terrain transitions look smeared. How does height-based blending make sand settle naturally into cracks?",
+  "question": "At a three-way terrain seam every layer occasionally gets zero weight and the result flashes black. How do you make the blend well-defined?",
   "answers": [
-   "It adds each layer's height to its painted weight so recessed cracks pick sand while raised stone tops stay clean",
-   "It quantizes splat weights to 0 or 1 per pixel so borders become a crisp binary seam everywhere",
-   "It blurs the splat map across neighboring vertices so transitions stretch smoothly over several meters"
+   "Keep the winning layer and normalize with a zero-sum fallback",
+   "Sharpen all three cutoffs until the transition becomes thinner",
+   "Divide each raw height by the sum of the painted coverages"
   ],
-  "why": "Combining painted splat weight with each material's height map (using a narrow blend contrast) preserves artist placement while letting micro-elevation decide which material wins at each texel.",
+  "why": "Thresholding can discard every contribution. Preserve a valid winner or a defined base before dividing.",
   "practice": [
    {
     "question": "In a height-blended terrain shader, reducing the height contrast parameter from 0.2 toward 0.001 makes the transition look better up close—what visual artifact appears at distance?",
@@ -3499,13 +3499,13 @@
   ]
  },
  "anti-tiling": {
-  "question": "Why does a plain linear cross-fade between two randomly offset copies of a gravel texture look washed out and flat along tile borders?",
+  "question": "A randomized ground texture develops blurry lines exactly at cell borders. Which gradients should drive mip selection?",
   "answers": [
-   "Averaging two uncorrelated samples shrinks contrast and variance, pulling borders toward flat gray",
-   "Random UV offsets force the GPU to drop two mip levels along every border pixel",
-   "Cross-fading shifts UV derivatives to zero so anisotropic filtering shuts off at seams"
+   "Derivatives of continuous UVs taken before adding cell offsets",
+   "Derivatives of the final UVs including each random jump",
+   "A fixed highest-resolution mip for every distance and cell"
   ],
-  "why": "Mixing two independent random textures halves variance at 50/50 weights, visibly dulling contrast. Variance-preserving weights or histogram-preserving blends keep detail crisp across transitions.",
+  "why": "A discontinuous offset looks like a huge pixel footprint to implicit derivatives. Carry the original gradients through each local transform.",
   "practice": [
    {
     "question": "You add procedural UV jitter inside sampleNoTile(tex, uv) using floor(uv), and ugly 1-pixel shimmering seams appear along every tile boundary. Why?",
@@ -3519,13 +3519,13 @@
   ]
  },
  "decals": {
-  "question": "A deferred box decal sits on a wall next to a floor. How does the shader determine which pixels receive the decal?",
+  "question": "Bullet holes on a thin door appear on its back and the jamb. What can keep the mark on the struck face?",
   "answers": [
-   "It reconstructs world position from depth, transforms it into box space, and discards pixels outside [-0.5, 0.5]",
-   "It clips every nearby scene triangle against the decal box on the CPU to build a custom mesh",
-   "It renders the decal across the entire screen bounding box and masks edges with vertex alpha"
+   "Use a shallow box and reject normals facing away from the hit",
+   "Reduce the decal texture size and soften its alpha border",
+   "Move the projector farther back and extend its depth range"
   ],
-  "why": "The decal box only bounds screen coverage. Reconstructing world position from the depth buffer and transforming by world-to-decal matrix gives exact local coordinates and UVs without touching scene geometry.",
+  "why": "Projection reaches every receiver in the volume. Depth limits reach and a normal test excludes the jamb and reverse face.",
   "practice": [
    {
     "question": "A bullet-hole box decal placed near a doorway corner smears into long ugly streaks along the perpendicular wall face inside the box. What shader check prevents stretching?",
@@ -3539,13 +3539,13 @@
   ]
  },
  "weathering-masks": {
-  "question": "Why does rain darken a porous concrete wall noticeably while leaving a polished metal plate nearly the same albedo?",
+  "question": "Snow piles up on upward-facing steps indoors. Which extra input distinguishes them from identical steps outside?",
   "answers": [
-   "Water fills rough pores so light bounces internally and gets absorbed, whereas metal only gets a thin glossy film",
-   "Wet metal reflects extra diffuse light back to the camera, canceling out the water's darkening effect",
-   "Porous concrete raises roughness when wet while polished metal drops roughness to zero"
+   "Visibility toward the sky from the receiving surface",
+   "A steeper cutoff on the upward surface direction",
+   "A finer curvature bake along the edges of each step"
   ],
-  "why": "Darkening comes from internal scattering inside wet porous dielectrics (total internal reflection traps more light). Metals have no diffuse subsurface scattering, so wetness mainly lowers roughness and sharpens specular.",
+  "why": "Both staircases have the same shape. A roof changes exposure, which a local normal cannot measure.",
   "practice": [
    {
     "question": "Your procedural snow shader uses dot(worldNormal, up) > 0.7 to place snow on rooftops, yet snow also paints across the floors inside covered rooms and caves. What mask is missing?",
@@ -3757,6 +3757,159 @@
     "why": "Parallel dispatch has fixed per-job overhead (often several microseconds) plus cache ping-pong when adjacent outputs share 64-byte cache lines. Batch items into coarse chunks (e.g., 64+ items per job) and profile against the single-threaded baseline."
    }
   ]
+ },
+ "triangle-to-pixel": {
+  "question": "A sail disappears as soon as one corner leaves the window. What should happen at the edge?",
+  "answers": [
+   "Cut the triangle at the boundary and keep the inside portion",
+   "Keep only triangles with all three corners inside the window",
+   "Clamp the missing corner to the closest screen edge"
+  ],
+  "why": "The edge can cross the frame twice. Clipping creates both intersections and preserves the visible shape."
+ },
+ "camera-projection": {
+  "question": "A tactics map needs identical tile sizes on the near and far banks. What makes that exact?",
+  "answers": [
+   "Use orthographic projection and choose a fixed span",
+   "Use a narrower field of view and move farther back",
+   "Use a wider field of view and crop the near bank"
+  ],
+  "why": "A distant perspective camera only approximates parallel rays. Orthographic scale is independent of depth."
+ },
+ "coordinate-spaces": {
+  "question": "A hand spark follows translation but stays east of the player through every turn. What was probably skipped?",
+  "answers": [
+   "Rotating the local offset through the hand basis",
+   "Subtracting the camera position from the world anchor",
+   "Scaling the final screen position by the viewport size"
+  ],
+  "why": "Adding a fixed world offset ignores the hand axes. Transforming a point applies orientation and translation together."
+ },
+ "rasterization": {
+  "question": "A transparent quad shows a bright diagonal only when the edge passes through pixel centers. Which test isolates the cause?",
+  "answers": [
+   "Count coverage per sample and apply a half-open tie rule",
+   "Normalize interpolated colors after both triangles blend",
+   "Offset one triangle slightly toward the camera before blending"
+  ],
+  "why": "Accepting zero on both sides counts the same sample twice. Opposite directed edges must disagree on ties."
+ },
+ "visibility-buffer": {
+  "question": "Only triangle borders go blurry after moving texture lookups to a visibility resolve. What should replace cross-pixel UV differences?",
+  "answers": [
+   "Compute gradients from the winning primitive’s projected vertices",
+   "Average the primitive IDs before reconstructing the neighboring UVs",
+   "Increase the number of bits reserved for the instance identifier"
+  ],
+  "why": "Screen neighbors can refer to unrelated surfaces. Evaluate one primitive’s interpolation at all gradient locations."
+ },
+ "texture-compression": {
+  "question": "A blue icon acquires a brown patch only when a gold border shares its 4×4 block. Which experiment isolates compression?",
+  "answers": [
+   "Shift the artwork one texel and re-encode with identical settings",
+   "Increase anisotropy without rebuilding the texture blocks",
+   "Change the sprite draw order and keep the same encoded bytes"
+  ],
+  "why": "A one-texel shift changes which colors compete for endpoints. A block-aligned error moves with that grouping."
+ },
+ "texture-streaming": {
+  "question": "A cut always reveals blurry signs for six frames. The pool has ample space and the upload queue starts only after the cut. What helps?",
+  "answers": [
+   "Request the destination mips before switching cameras",
+   "Increase the pool again and preserve demand-only requests",
+   "Lower the eviction threshold for textures behind the camera"
+  ],
+  "why": "Spare capacity cannot make a late request arrive early. Preloading overlaps the transfer with the old shot."
+ },
+ "virtual-texturing": {
+  "question": "A camera cut reveals fragments of the previous town on new terrain for one frame. What invariant is missing?",
+  "answers": [
+   "Evict old mappings before slot reuse and publish completed pages only",
+   "Increase the tile border width before applying anisotropic filtering",
+   "Switch feedback to a coarser mip while retaining the same mappings"
+  ],
+  "why": "A stale address can point to perfectly valid bytes belonging to a different page. Parent fallback is safe while a new upload runs."
+ },
+ "surface-finish": {
+  "question": "A polished prop has the right pigment but its white reflection is too broad. Which control should you test first?",
+  "answers": [
+   "Decrease roughness while keeping the pigment fixed",
+   "Increase metalness while keeping roughness fixed",
+   "Darken the base color while keeping the lamp fixed"
+  ],
+  "why": "Roughness controls the spread of reflected directions. Changing material class also changes which colors reflect."
+ },
+ "hair-shading": {
+  "question": "One mirrored lock has the secondary highlight on the opposite side even with identical pigment. Where should you look?",
+  "answers": [
+   "Compare root-to-tip tangent signs across mirrored cards",
+   "Increase the absorption coefficient on the mirrored lock",
+   "Match the mip bias of both pigment textures at a distance"
+  ],
+  "why": "The longitudinal shifts are signed relative to the fiber. Absorption affects their brightness, not which way the fiber runs."
+ },
+ "eye-shading": {
+  "question": "An eye close-up has a sharp white dot that rotates with the iris even as the lamp moves. Which change restores a useful gaze cue?",
+  "answers": [
+   "Compute the glint from the outer normal and light direction",
+   "Put the glint in a higher-resolution iris color texture",
+   "Increase the iris depth while retaining the painted white dot"
+  ],
+  "why": "The glint is a reflection at the outer interface. The iris is seen through that interface and has its own motion."
+ },
+ "shadow-resolution": {
+  "question": "An outdoor view has crisp shadows while still, but edges swim during tiny camera translations. The cascade extent is fixed. What next?",
+  "answers": [
+   "Snap the light-space origin to the cascade texel pitch",
+   "Increase the constant receiver bias at every split",
+   "Reduce the distance between near and far camera planes"
+  ],
+  "why": "A continuously moving sampling grid changes which points represent a stationary edge. Quantized translation keeps the grid stable."
+ },
+ "soft-shadows": {
+  "question": "A seat shadow softens properly but the touching legs remain equally blurry. Which measurement should drive the filter?",
+  "answers": [
+   "Local receiver-to-blocker separation in linear light distance",
+   "Camera-to-receiver distance at the center of the chair",
+   "Average raw shadow depth including unblocked samples"
+  ],
+  "why": "Different chair parts sit at different heights above the same floor. A local blocker search lets the penumbra collapse at contact."
+ },
+ "light-probes": {
+  "question": "A diffuse probe looks correct outdoors but the lighting rotates when only the camera turns. Where is the mismatch?",
+  "answers": [
+   "View-space normals evaluated against world-space coefficients",
+   "Too few directional bands to reproduce a mirror image",
+   "Too few spatial probes along an otherwise empty road"
+  ],
+  "why": "A diffuse world-space response should not move with the camera. Transform the normal or rotate the coefficient basis consistently."
+ },
+ "dynamic-gi": {
+  "question": "An opaque partition leaks light even after thousands of stationary frames. Neighbor probes on opposite sides have equal blend weights. What helps?",
+  "answers": [
+   "Include directional distance statistics in the probe weights",
+   "Increase temporal history so the same weights converge longer",
+   "Reduce the brightness of all direct lamps on both sides"
+  ],
+  "why": "An incorrect spatial blend converges to an incorrect value. Distance moments help reject probes behind an intervening wall."
+ },
+ "bvh-construction": {
+  "question": "A binned tree sometimes misses long triangles crossing a split even though centroid assignment is correct. What should the boxes enclose?",
+  "answers": [
+   "The full bounds of every primitive assigned to the child",
+   "The range of centroid positions assigned to that child",
+   "Only the portion of each triangle inside its centroid bin"
+  ],
+  "why": "A centroid routes the whole primitive to one child. A ray can hit its tip well outside the centroid range."
+ },
+ "restir": {
+  "question": "A stationary scene brightens when candidate count doubles. The final shadow ray is unchanged. Which normalization should you inspect?",
+  "answers": [
+   "Divide the weight sum by represented count and selected target",
+   "Divide the winner’s contribution by the number of visible lamps",
+   "Divide the accumulated weight only by the selected target"
+  ],
+  "why": "The reservoir summarizes a sample average. Without the represented count, expected weight grows along with the stream."
  },
  "what-is-game-feel": {
   "question": "Playtesters say a platformer 'feels floaty'. The team adds landing dust, a camera shake and a louder jump sound, but the complaint stays. The jump takes 0.75 s to reach its peak and the run takes 0.5 s to reach full speed. What should they change first?",

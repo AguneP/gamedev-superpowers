@@ -16,17 +16,19 @@
     "why": "Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them."
    },
    {
+    "by": "Epic Games",
+    "title": "Streaming Virtual Texturing",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+    "why": "Inspect feedback latency, tile borders and the page table.",
+    "kind": "docs"
+   },
+   {
     "kind": "report",
     "title": "A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing",
     "by": "Jukka Jylänki",
     "year": 2010,
     "url": "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf",
     "why": "Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools."
-   },
-   {
-    "book": "rtr4",
-    "where": "§6.2.5 Texture Atlases and Arrays",
-    "why": "Atlas vs texture array trade-offs (arrays avoid bleeding and wrap problems)."
    }
   ],
   "engines": {
@@ -122,11 +124,6 @@
     "why": "Short overview of the mapping and filtering choices."
    },
    {
-    "book": "rtr4",
-    "where": "§6.2.1 Magnification, §6.2.2 Minification",
-    "why": "Nearest, bilinear, trilinear and anisotropic filtering, with images."
-   },
-   {
     "book": "pbrt4",
     "where": "Texture sampling and antialiasing (Ch. 10 Textures and Materials)",
     "why": "Rigorous treatment of filter footprints and ray differentials."
@@ -169,9 +166,11 @@
     "why": "The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels."
    },
    {
-    "book": "rtr4",
-    "where": "§6.2.2 Minification (mipmapping, anisotropic filtering)",
-    "why": "How the GPU picks a mip level from screen-space derivatives and what anisotropic filtering adds."
+    "by": "Unity",
+    "title": "The Mipmap Streaming system",
+    "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+    "why": "Set priorities, a memory budget and cameras for preloading.",
+    "kind": "docs"
    },
    {
     "kind": "article",
@@ -262,12 +261,11 @@
   ],
   "refs": [
    {
-    "kind": "docs",
+    "kind": "code",
     "title": "MikkTSpace",
     "by": "Morten S. Mikkelsen",
-    "year": 2011,
-    "url": "http://www.mikktspace.com/",
-    "why": "Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.",
+    "url": "https://github.com/mmikk/MikkTSpace",
+    "why": "Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker.",
     "first": true
    },
    {
@@ -287,16 +285,6 @@
     "venue": "SIGGRAPH 1998",
     "doi": "10.1145/280814.280832",
     "why": "Baking a high-poly model's normals into a map for a low-poly mesh, the workflow every game uses."
-   },
-   {
-    "first": false,
-    "kind": "report",
-    "title": "Simulation of Wrinkled Surfaces Revisited",
-    "by": "Morten S. Mikkelsen",
-    "year": 2008,
-    "venue": "MSc thesis, University of Copenhagen",
-    "url": "https://scholar.google.com/scholar?q=%22Simulation+of+Wrinkled+Surfaces+Revisited%22+Mikkelsen",
-    "why": "The thesis behind MikkTSpace (the original university link is offline; this searches for a current copy). Baker and renderer must use the same tangent basis or seams appear."
    },
    {
     "kind": "paper",
@@ -350,6 +338,15 @@
     "why": "The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation."
    },
    {
+    "kind": "paper",
+    "title": "Background: Physics and Math of Shading",
+    "by": "Naty Hoffman",
+    "year": 2013,
+    "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+    "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
+   },
+   {
     "kind": "course-notes",
     "title": "Physically-Based Shading at Disney",
     "by": "Brent Burley",
@@ -375,14 +372,6 @@
     "venue": "ACM Transactions on Graphics 1(1)",
     "doi": "10.1145/357290.357293",
     "why": "The microfacet specular model underneath every modern PBR shader."
-   },
-   {
-    "kind": "article",
-    "title": "LearnOpenGL — PBR Theory",
-    "by": "Joey de Vries",
-    "year": 2017,
-    "url": "https://learnopengl.com/PBR/Theory",
-    "why": "Approachable walkthrough of the BRDF terms with code."
    }
   ],
   "engines": {

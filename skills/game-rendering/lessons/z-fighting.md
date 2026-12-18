@@ -23,7 +23,7 @@ Don't reach for reversed-Z, logarithmic depth or a custom depth buffer before yo
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Push the camera's near plane out until something close to the player gets clipped, then come back a little. Do this before shortening the far plane, which matters far less. Delete hidden duplicate faces. For decals, use the renderer's depth bias, or lift them a few millimeters along the surface normal. For very large worlds, use a reversed floating-point depth buffer.
+Remove duplicate faces. On conventional fixed depth, push the near plane out as far as gameplay permits and retest near objects. For reversed float depth use a zero-to-one projection, near at one, clear to zero and test GREATER. Audit depth reconstruction, pyramid reduction, bias signs and sky passes. Check the engine convention before changing it.
 
 - **Unity:** URP/HDRP already use reversed-Z on D3D11/12, Vulkan, Metal and consoles. Raise Camera.nearClipPlane first. For decals use the Decal Projector, or `Offset -1, -1` in a custom shader.
 - **Unreal:** Reversed-Z with an infinite far plane is the default. Near plane is Project Settings > Engine > General > Near Clip Plane (r.SetNearClipPlane). Use Deferred Decals or DBuffer decals, not coplanar meshes.
@@ -46,10 +46,10 @@ Each eye can flicker differently, so z-fighting reads as shimmer and eye strain,
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Depth Precision Visualized](https://developer.nvidia.com/content/depth-precision-visualized) (Nathan Reed (NVIDIA), 2015). Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes.
+- [Visualizing Depth Precision](https://developer.nvidia.com/blog/visualizing-depth-precision/) (Nathan Reed). Compare the float distributions before and after reversing depth.
 - [Tightening the Precision of Perspective Rendering](https://doi.org/10.1080/2151237X.2012.649987) (Paul Upchurch, Mathieu Desbrun, 2012). The formal analysis behind reversed-Z and infinite far planes; shows which matrix forms lose bits.
 - [Optimal Depth Buffer for Low-Cost Graphics Hardware](https://doi.org/10.1145/311534.311579) (Eugene Lapidous, Guofang Jiao, 1999). Origin of the complementary (reversed) depth idea for floating-point buffers.
 - [Maximizing Depth Buffer Range and Precision](https://outerra.blogspot.com/2012/11/maximizing-depth-buffer-range-and.html) (Brano Kemen (Outerra), 2012). Logarithmic depth versus reversed float depth for planet-scale scenes, with shader code.
-- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §4.7.2 Perspective Projection, §23.7 Depth Culling, Testing, and Buffers). How the projection matrix maps z, and how hardware stores and compresses depth.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §6.3 Projection Matrices). Infinite and reversed projection matrices and their effect on depth precision.
 
 Shipped games:

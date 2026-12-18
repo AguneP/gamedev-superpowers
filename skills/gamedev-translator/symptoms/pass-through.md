@@ -37,6 +37,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - light leaks through walls into a dark room: [Global illumination](../../game-lighting/lessons/global-illumination.md)
 - dark lines or light leaks along mesh seams and corners: [Lightmaps (baked lighting)](../../game-lighting/lessons/lightmaps.md)
+- indirect light leaks through a wall: [Dynamic bounce light with DDGI and Lumen](../../game-lighting/lessons/dynamic-gi.md)
 
 ## VR
 

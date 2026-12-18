@@ -3,7 +3,7 @@
   "slug": "height-blending",
   "name": "Height-based material blending",
   "tagline": "let the stones poke through the sand instead of cross-fading",
-  "text": "A normal terrain blend multiplies each layer by a painted weight and adds the results. Where the weights are half and half you get half sand and half stone on every pixel, so the border looks like a smeared photo. Real sand does not dust a stone evenly: it settles in the cracks and leaves the tops clean. Height-based blending fakes that with the height map each material already has. Instead of using the painted weight alone, add the layer's height to it at that pixel and let the layer that sits higher win, with a small window so the edge does not turn into noise. Andrey Mishkinis's version: take the highest (height + weight), subtract a window of about 0.2, give every layer max(height + weight - that value, 0) as its new weight, and divide by the sum. The painted weights still decide where each material lives; the heights decide the shape of the border. The weights usually come from a splat map, as Charles Bloom described in 2000: one RGBA texture holds four layers. The height rides in the alpha channel of the albedo, so it costs no extra texture read. Unity's own terrain sample measured plain blending and height blending and could not tell the cost apart, while the look is far better.",
+  "text": "You paint sand onto a cobbled path and the stones turn transparent. Sand should fill the cracks first. In a ==height blend==, painted coverage and surface height compete at each texel. Keep layers close to the highest score and normalize their weights. A very narrow transition can sparkle as the path recedes.",
   "prompt": "Add height blending to the terrain or layered-material shader. Per layer you have albedo, normal, roughness and a height in the albedo alpha (0 to 1, centered near 0.5). Weights come from a splat map (RGBA = 4 layers) and sum to 1. Per pixel: s_i = height_i * heightStrength + weight_i; m = max(s_i) - window; w_i = max(s_i - m, 0); w_i /= (sum(w_i) + 1e-4). Start with heightStrength 0.5 and window 0.2, and expose both. Blend albedo, normal and roughness with the same w_i, then renormalize the normal. Add two debug views: the winning layer as a flat color, and w_i as RGB.",
   "sections": [
    [
@@ -51,13 +51,14 @@
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "170"
+  "num": "170",
+  "level": "core"
  },
  {
   "slug": "anti-tiling",
   "name": "Hiding texture tiling",
   "tagline": "make a small repeating texture look like it never repeats",
-  "text": "A tiling texture is cheap because it is small, and that is also why you can see it: the same patch of gravel every four meters becomes a grid of bright and dark blobs from a distance, and the eye finds a grid at once. Start with the cheap fixes. Add a low-contrast macro texture or noise at ten to fifty times the size so brightness drifts across tiles, and add a detail texture for close range. If repetition still shows, change how the texture is sampled. Texture bombing (Glanville, GPU Gems 2004) drops randomly placed copies into grid cells. Inigo Quilez gives three recipes: a random offset and mirror per tile blended at the borders (4 fetches), nine voronoi-weighted copies (9), or two offset copies mixed by low-frequency noise (2). A plain cross-fade of random patches washes out contrast, because averaging two unrelated samples shrinks variance; Heitz and Neyret (2018) fixed this with a histogram-preserving blend. Mikkelsen's hex tiling (2022) blends three hex tiles, samples the original texture and keeps contrast with a variance-preserving weight. Costs add up: Unity measured its hex terrain shader at about four times the cost of its basic one.",
+  "text": "Look across the desert and the same dark stone appears every six steps. ==Stochastic tiling== picks different offsets for neighboring cells and blends across their edges. Those extra reads hide the grid, but averaging unrelated patches washes out contrast. A distant view reveals both faults better than a close crop.",
   "prompt": "Write sampleNoTile(tex, uv) and use it in the ground and wall shaders behind a quality switch. Mode 0 is a plain sample. Mode 1 samples twice with offsets chosen by a low-frequency noise (Quilez technique 3, 2 fetches). Mode 2 is hex tiling, 3 fetches: per hex cell, hash to a random offset (and a rotation of up to 180 degrees); weights from the hex barycentric coordinates raised to a contrast power (start 0.6), then a variance-preserving blend toward the texture's mean color. Always sample with textureGrad using derivatives of the original uv so mipmaps stay continuous. Rotate normal-map vectors back by the same angle. Debug views: tint each hex cell, and a flat checker test texture.",
   "sections": [
    [
@@ -109,13 +110,14 @@
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "171"
+  "num": "171",
+  "level": "core"
  },
  {
   "slug": "decals",
   "name": "Decals",
   "tagline": "stick a texture onto surfaces that already exist: bullet holes, grime, road paint",
-  "text": "A decal is a small texture that changes how existing surfaces look: bullet holes, blood, scorch marks, graffiti, footprints, grime, painted road lines. The oldest way is a mesh decal, a few triangles laid just above the surface. It is exact on flat floors, but it z-fights and must be built per surface. The flexible way is projection. Draw a box where the decal should go. For every pixel inside the box's screen area, read the scene depth, rebuild the world position, move it into the box's local space, and throw the pixel away if it lies outside the box. Otherwise the local x and y are the texture coordinates. This is a deferred, or screen-space, decal. It lands on any geometry under the box, with no mesh work. It can write into the G-buffer before lighting, or into a small decal buffer (DBuffer) that opaque materials read, which also works in forward renderers. Doom (2016) did it differently: decals sit in a texture atlas and in the same clusters as the lights, and each pixel loops over its decals while shading. The main cost is overdraw: a big box covering the screen is expensive even if it is mostly transparent. Normals must be blended properly, and decals stretch on steep surfaces, so fade them by angle.",
+  "text": "A blast leaves a perfect black circle on the wall and a long streak across the floor below. A ==decal== projects a small picture through a box. Everything in the box can catch it. Shrink the box and fade the mark on surfaces that face away. Large overlapping marks also shade the same pixels again and again.",
   "prompt": "Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. Draw the box; in the pixel shader rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.",
   "sections": [
    [
@@ -171,13 +173,14 @@
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "172"
+  "num": "172",
+  "level": "intro"
  },
  {
   "slug": "weathering-masks",
   "name": "Weathering: wear, dirt, wetness and snow",
   "tagline": "drive dirt, edge wear, rain and snow from a few masks instead of repainting every asset",
-  "text": "Surfaces change with what has happened to them: paint chips off edges, dirt collects in cavities, rain darkens and glosses porous materials and fills the low spots, and snow lands on whatever faces the sky. You can drive all four from a few masks and a blend, so one asset works in every weather. The masks come from geometry. Curvature (convex edges, concave creases) gives edge wear and cavity grime. Ambient occlusion marks crevices and undersides. The world-space up component of the normal, dot(N, up), says what faces the sky, so snow, moss and dust go where it is high. A height map says where water pools. Break each mask with noise so it never looks clean, then use it to blend between two parameter sets, dry and weathered. For wetness, darken the albedo of porous, rough materials, lower the roughness, and flatten the normal in puddles; metals and smooth materials are not darkened (Lagarde). Snow is a separate material, lerped in with an up mask, and thinned toward edges. Baked masks are exact but fixed; runtime masks are dynamic but coarser.",
+  "text": "When rain starts, a barrel gets wet even under its lid. A ==mask== says how much of the effect belongs at each spot. Upward faces catch rain and hollows hold puddles. Smooth the wet patches so they reflect the sky more clearly. Facing up alone misses a roof overhead, so sheltered spots need another check.",
   "prompt": "Build a weathering layer applied after the base material. Inputs per pixel: curvature (0.5 flat), AO, height (0 low, 1 high), shading normal in world space, world position; globals dirt, wet and snow in 0 to 1. Edge wear = smoothstep(0.55, 0.75, curvature + (noise - 0.5) * 0.3) * dirt. Cavity grime = (1 - AO)^2 * dirt. Wet: porosity = smoothstep(0.4, 0.8, roughness) * (1 - metallic); albedo *= lerp(1, lerp(1, 0.2, porosity), wet); roughness *= lerp(1, lerp(1, 0.2, porosity), 0.5 * wet); pool = saturate((wet * 0.6 - height) * 8): flat normal, roughness 0.02. Snow = smoothstep(0.55, 0.85, N.up + noise) * snow. Debug: one grayscale view per mask.",
   "sections": [
    [
@@ -237,6 +240,7 @@
   ],
   "category_id": "materials",
   "category": "Materials & surfaces",
-  "num": "173"
+  "num": "173",
+  "level": "intro"
  }
 ]

@@ -5,7 +5,7 @@ description: "Textures: atlases, filtering, mipmaps, sRGB vs linear color, PBR a
 
 # Textures & materials
 
-Pack, filter and combine textures to describe surface materials.
+Sample an image, store surface detail and stream a world a tile at a time.
 
 ## Workflow
 
@@ -22,11 +22,14 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Texture atlas](lessons/texture-atlas.md) (sprite atlas, texture packing, texture packer, AtlasTexture, batching sprites, atlas bleeding) | hundreds of draw calls for sprites or UI; batches break between sprites; edges bleed neighboring sprites |
 | [Texture filtering](lessons/texture-filtering.md) (texture_filter, point sampling, blurry pixel art, bilinear filtering, trilinear filtering, anisotropic filtering) | pixel art looks blurry; textures look blocky up close; floors smear at grazing angles |
+| [Texture atlas](lessons/texture-atlas.md) (sprite atlas, texture packing, texture packer, AtlasTexture, batching sprites, atlas bleeding) | hundreds of draw calls for sprites or UI; batches break between sprites; edges bleed neighboring sprites |
 | [Mipmaps](lessons/mipmaps.md) (mip maps, mip mapping, mip levels, mip bias, texture streaming, shimmering textures) | distant textures sparkle or shimmer; moire patterns on fences or tiles; UI looks blurry (mips on by mistake) |
 | [Gamma and linear color](lessons/gamma-linear.md) (sRGB, linear color space, gamma correction, linear workflow, gamma 2.2, color space) | colors look washed out or too dark; lighting looks harsh with dark midtones and blown highlights; overlapping lights make a bright ring |
 | [PBR maps](lessons/pbr-maps.md) (PBR, physically based rendering, metallic roughness, metallic smoothness, ORM texture, roughness map) | metal looks like plastic; materials look different under each light; baked shadows in textures |
 | [Normal map](lessons/normal-map.md) (normal mapping, bump mapping, tangent space, DirectX vs OpenGL normal, green channel flip, Flip Green Channel) | bumps look inverted; seams visible on mirrored UVs; lighting looks wrong after baking |
 | [Height maps](lessons/height-maps.md) (heightmap, terrain heightmap, displacement mapping, parallax occlusion mapping, POM, parallax mapping) | terrain looks like stair steps or terraces up close; lighting on terrain is flat or faceted along the triangle grid; bricks and cobbles look painted on at grazing angles |
+| [Texture block compression](lessons/texture-compression.md) (BC1, BC5, BC7, DXT1, ASTC, block compression) | four by four color blocks in gradients; normal map looks worse after compression |
+| [Texture streaming](lessons/texture-streaming.md) (mip streaming, residency budget, texture pool, texture pop-in) | blurry signs after a camera cut; high resolution mips repeatedly evicted |
 | [Signed distance fields](lessons/signed-distance-fields.md) (SDF, distance field, SDF fonts, TextMesh Pro SDF, MSDF, multichannel signed distance field) | text looks blurry or blocky when the camera gets close; rounded corners on letters and icons that should be sharp; outlines that are cut off or uneven |
+| [Virtual texturing](lessons/virtual-texturing.md) (sparse virtual textures, MegaTexture, page table, tile residency) | terrain pages flash old data; virtual texture cache thrashes after a teleport |

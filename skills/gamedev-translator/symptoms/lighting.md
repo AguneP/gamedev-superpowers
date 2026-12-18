@@ -19,15 +19,16 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Lighting & ray tracing
 
-- dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; sunlit surfaces look dirty: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
-- reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky: [Reflections](../../game-lighting/lessons/reflections.md)
 - lighting looks flat and shadows are filled with one ambient color; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second: [Global illumination](../../game-lighting/lessons/global-illumination.md)
-- dark lines or light leaks along mesh seams and corners; moving characters look too bright or too dark against the level: [Lightmaps (baked lighting)](../../game-lighting/lessons/lightmaps.md)
-- small bright lights are lost in noise: [Path tracing](../../game-lighting/lessons/path-tracing.md)
-- a light switches off but the room fades to dark over a second: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
-- indoor lighting looks flat and dull even with several lights; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - a window or tube light should reflect as a rectangle or a line; a bigger light changes the brightness of the whole room; emissive mesh glows but lights nothing around it: [Area lights and light shapes](../../game-lighting/lessons/area-lights.md)
 - the sun is far too bright or the room lamps are invisible; lights imported from another tool have the wrong brightness: [Physical light units, color temperature and exposure](../../game-lighting/lessons/light-units.md)
+- dark lines or light leaks along mesh seams and corners; moving characters look too bright or too dark against the level: [Lightmaps (baked lighting)](../../game-lighting/lessons/lightmaps.md)
+- dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; sunlit surfaces look dirty: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
+- reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky: [Reflections](../../game-lighting/lessons/reflections.md)
+- indoor lighting looks flat and dull even with several lights; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- small bright lights are lost in noise: [Path tracing](../../game-lighting/lessons/path-tracing.md)
+- reservoir reuse changes brightness: [ReSTIR for many lights](../../game-lighting/lessons/restir.md)
+- a light switches off but the room fades to dark over a second: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
 
 ## Retro hardware tricks
 
@@ -42,11 +43,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Materials & surfaces
 
+- wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../../game-materials/lessons/weathering-masks.md)
+- the terrain shows a grid of bright and dark blobs: [Hiding texture tiling](../../game-materials/lessons/anti-tiling.md)
+- ears and fingers do not glow when lit from behind; bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
 - rough metal looks dark and muddy next to polished metal: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
 - velvet or cloth looks like hard plastic with no glow at the edges; adding a coat or sheen layer makes the material brighter than the original: [Clear coat, sheen, anisotropy and thin film](../../game-materials/lessons/material-lobes.md)
-- ears and fingers do not glow when lit from behind; bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
-- the terrain shows a grid of bright and dark blobs: [Hiding texture tiling](../../game-materials/lessons/anti-tiling.md)
-- wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../../game-materials/lessons/weathering-masks.md)
 
 ## Environment rendering
 

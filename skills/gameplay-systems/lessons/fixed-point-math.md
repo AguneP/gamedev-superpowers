@@ -46,8 +46,8 @@ Rendering in VR should stay in floats, but if a VR game uses lockstep or rollbac
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [DOOM source: tables.c — lookup tables](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/tables.c) (id Software, 1997). Precomputed finesine, finetangent and tantoangle tables replace sin and atan calls at runtime.
 - [DOOM source: m_fixed.c — 16.16 fixed point](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c) (id Software, 1997). FixedMul and FixedDiv: 16.16 maths with FRACBITS 16, multiply through a 64-bit intermediate, and an overflow guard in FixedDiv.
+- [DOOM source: tables.c — lookup tables](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/tables.c) (id Software, 1997). Precomputed finesine, finetangent and tantoangle tables replace sin and atan calls at runtime.
 - [Graphics Programming Black Book, Ch. 63: Floating-Point for Real-Time 3-D](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-63.md) (Michael Abrash, 1997). Why 3D programmers used fixed point up through the 486, and why the Pentium's pipelined FPU made floating point the better choice for Quake.
 - [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/) (Glenn Fiedler, 2010). Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point.
 - [CMSIS-DSP](https://arm-software.github.io/CMSIS-DSP/latest/) (Arm, 2024). A widely used embedded DSP library with q7, q15 and q31 fixed-point versions of filters and transforms, the format family used in audio on chips without a fast FPU.

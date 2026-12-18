@@ -250,61 +250,78 @@
   "chapters": {
    "3d": {
     "title": "3D graphics",
-    "description": "Depth, normals, rotations, shadows and edges.",
+    "description": "Follow a triangle through a camera, test its depth and recover its surface.",
     "lessons": [
+     "triangle-to-pixel",
+     "camera-projection",
+     "coordinate-spaces",
      "normals",
-     "fragment-shader",
-     "quaternions",
      "billboarding",
-     "z-fighting",
-     "anti-aliasing",
+     "fragment-shader",
      "shadow-maps",
+     "quaternions",
+     "anti-aliasing",
+     "rasterization",
+     "z-fighting",
+     "visibility-buffer",
      "bsp-trees"
     ]
    },
    "textures": {
     "title": "Textures & materials",
-    "description": "Pack, filter and combine textures to describe surface materials.",
+    "description": "Sample an image, store surface detail and stream a world a tile at a time.",
     "lessons": [
-     "texture-atlas",
      "texture-filtering",
+     "texture-atlas",
      "mipmaps",
      "gamma-linear",
      "pbr-maps",
      "normal-map",
      "height-maps",
-     "signed-distance-fields"
+     "texture-compression",
+     "texture-streaming",
+     "signed-distance-fields",
+     "virtual-texturing"
     ]
    },
    "materials": {
     "title": "Materials & surfaces",
-    "description": "How surfaces respond to light and how they are layered and aged: microfacet BRDFs, clear coat and sheen, subsurface scattering, triplanar mapping, blending, anti-tiling, decals and weathering.",
+    "description": "Move a highlight, paint a surface and follow light through layers, skin, eyes and hair.",
     "lessons": [
-     "microfacet-brdf",
-     "material-lobes",
-     "subsurface-scattering",
+     "surface-finish",
+     "decals",
+     "weathering-masks",
      "triplanar-mapping",
      "height-blending",
      "anti-tiling",
-     "decals",
-     "weathering-masks"
+     "subsurface-scattering",
+     "microfacet-brdf",
+     "material-lobes",
+     "eye-shading",
+     "hair-shading"
     ]
    },
    "light": {
     "title": "Lighting & ray tracing",
-    "description": "Shading many lights, bounce light, AO, reflections, ray and path tracing, and denoising.",
+    "description": "Move a lamp, follow a bounce and measure how renderers spend their shadow rays.",
     "lessons": [
-     "lighting-models",
+     "global-illumination",
+     "area-lights",
+     "light-units",
+     "lightmaps",
      "ambient-occlusion",
      "reflections",
-     "global-illumination",
-     "lightmaps",
-     "ray-tracing",
-     "path-tracing",
-     "denoising",
      "image-based-lighting",
-     "area-lights",
-     "light-units"
+     "lighting-models",
+     "shadow-resolution",
+     "ray-tracing",
+     "soft-shadows",
+     "light-probes",
+     "dynamic-gi",
+     "bvh-construction",
+     "path-tracing",
+     "restir",
+     "denoising"
     ]
    },
    "post": {

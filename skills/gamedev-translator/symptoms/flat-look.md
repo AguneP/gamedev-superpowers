@@ -37,10 +37,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Lighting & ray tracing
 
-- objects look like they float above the ground: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - lighting looks flat and shadows are filled with one ambient color; characters look pasted on top of a nicely baked level: [Global illumination](../../game-lighting/lessons/global-illumination.md)
-- indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - metal and plastic look fake under point lights: [Area lights and light shapes](../../game-lighting/lessons/area-lights.md)
+- objects look like they float above the ground: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
+- indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- moving characters receive flat ambient light: [Light probes and spherical harmonics](../../game-lighting/lessons/light-probes.md)
 
 ## Procedural generation
 
@@ -58,13 +59,15 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Materials & surfaces
 
-- metal and plastic look like the same material: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
-- car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges: [Clear coat, sheen, anisotropy and thin film](../../game-materials/lessons/material-lobes.md)
-- skin looks like plastic or wax; leaves and grass look opaque and flat against the sun: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
-- triplanar normals look flat or lit from the wrong side: [Triplanar mapping](../../game-materials/lessons/triplanar-mapping.md)
-- grass to dirt blend looks smeared and fake: [Height-based material blending](../../game-materials/lessons/height-blending.md)
 - decals look flat and ignore lighting and the normal map: [Decals](../../game-materials/lessons/decals.md)
 - wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../../game-materials/lessons/weathering-masks.md)
+- triplanar normals look flat or lit from the wrong side: [Triplanar mapping](../../game-materials/lessons/triplanar-mapping.md)
+- grass to dirt blend looks smeared and fake: [Height-based material blending](../../game-materials/lessons/height-blending.md)
+- skin looks like plastic or wax; leaves and grass look opaque and flat against the sun: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
+- metal and plastic look like the same material: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
+- car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges: [Clear coat, sheen, anisotropy and thin film](../../game-materials/lessons/material-lobes.md)
+- eyes look flat from the side: [Cornea, iris and catchlights](../../game-materials/lessons/eye-shading.md)
+- hair looks like plastic: [Hair and fiber scattering](../../game-materials/lessons/hair-shading.md)
 
 ## Environment rendering
 

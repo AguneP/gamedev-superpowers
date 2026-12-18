@@ -251,7 +251,7 @@
   const giScene = (() => {
     const solid = new Uint8Array(GW * GH), alb = [];
     for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { let s = x === 0 || y === 0 || x === GW - 1 || y === GH - 1, a = [0.6, 0.6, 0.6];
-      if (x === 0) a = [0.95, 0.12, 0.08]; if (x === GW - 1) a = [0.15, 0.8, 0.3];
+      if (x === 0 || (y === 0 && x < 15)) a = [0.95, 0.08, 0.04]; if (x === GW - 1) a = [0.15, 0.8, 0.3];
       if (x === 42 && y <= 9) { s = true; a = [0.8, 0.8, 0.8]; } if (x >= 20 && x <= 23 && y >= 8) { s = true; a = [0.7, 0.7, 0.7]; }
       solid[y * GW + x] = s ? 1 : 0; alb.push(a); }
     const isS = (x, y) => x < 0 || y < 0 || x >= GW || y >= GH || solid[(y | 0) * GW + (x | 0)];
@@ -260,13 +260,34 @@
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const ax = x + dx, ay = y + dy; if (ax < 0 || ay < 0 || ax >= GW || ay >= GH || solid[ay * GW + ax]) continue; if ((x + y) & 1) continue;
         faces.push({ x: ax + 0.5 - dx * 0.45, y: ay + 0.5 - dy * 0.45, nx: dx, ny: dy, ax: ax + 0.5, ay: ay + 0.5, a: alb[y * GW + x] }); } }
     const probes = []; for (const py of [1.5, 6.5, 11.5]) for (let k = 0; k < 9; k++) probes.push({ x: 3.5 + 7 * k, y: py, i: k, j: [1.5, 6.5, 11.5].indexOf(py) });
-    return { solid, alb, isS, vis, faces, probes };
+    // Cache static form factors lazily. Dragging the lamp changes patch
+    // radiance, but the wall-to-receiver visibility stays the same.
+    const links = new Map();
+    function transfers(x, y) {
+      const key = y * GW + x;
+      if (!links.has(key)) {
+        const list = [];
+        for (const f of faces) {
+          const dx = x - f.x, dy = y - f.y, d2 = dx * dx + dy * dy;
+          const cosine = (f.nx * dx + f.ny * dy) / (Math.sqrt(d2) || 1);
+          if (cosine > 0 && vis(f.x, f.y, x, y)) list.push([f, cosine * .25 / (1 + .03 * d2)]);
+        }
+        links.set(key, list);
+      }
+      return links.get(key);
+    }
+    return { solid, alb, vis, faces, probes, transfers };
   })();
   function giSolve(lx, ly) {
     const { solid, vis, faces, probes } = giScene, I = 1.2, direct = (x, y) => (vis(lx, ly, x, y) ? I / (1 + 0.012 * ((x - lx) ** 2 + (y - ly) ** 2)) : 0);
     faces.forEach((f) => { const e = direct(f.ax, f.ay); f.rad = f.a.map((c) => c * e); });
-    const bounce = (x, y) => { const o = [0, 0, 0]; for (const f of faces) { if (!f.rad[0] && !f.rad[1] && !f.rad[2]) continue; const dx = x - f.x, dy = y - f.y, d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1, c = (f.nx * dx + f.ny * dy) / d;
-      if (c <= 0 || !vis(f.x, f.y, x, y)) continue; const k = (c * 0.25) / (1 + 0.03 * d2); o[0] += f.rad[0] * k; o[1] += f.rad[1] * k; o[2] += f.rad[2] * k; } return o; };
+    const bounce = (x, y) => {
+      const out = [0, 0, 0];
+      for (const [face, factor] of giScene.transfers(x, y)) {
+        for (let k = 0; k < 3; k++) out[k] += face.rad[k] * factor;
+      }
+      return out;
+    };
     const pb = probes.map((p) => bounce(p.x, p.y)), D = new Float32Array(GW * GH), ref = [], la = [], lb = [];
     for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const c = y * GW + x; if (solid[c]) { ref.push(null); la.push(null); lb.push(null); continue; }
       const px = x + 0.5, py = y + 0.5, dr = direct(px, py); D[c] = dr; const bo = bounce(px, py); ref.push(bo.map((v) => v + dr));
@@ -280,12 +301,19 @@
     return { ref, lanes: [flat, la, lb], pb };
   }
   define('global-illumination', {
-    h: 480, hint: 'A house seen from above with one lamp. The left wall is red and the right wall is green. The dots are probes that remember the light around them.',
-    params: [{ k: 'move', label: 'Move the lamp', type: 'bool', v: true }, { k: 'lamp', label: 'Lamp position', min: 3, max: 38, step: 0.5, v: 12 }, { k: 'probes', label: 'Show probes', type: 'bool', v: true }],
+    h: 480, fidelity: 'model',
+    modelNote: 'A top-down room uses line-of-sight tests and one diffuse bounce with simplified distance falloff. Errors compare against the same bounce evaluated at every floor cell.',
+    tip: 'Drag sideways to move the lamp. Release to resume the selected mode.',
+    hint: 'Follow the yellow path to the red paint, then the red path to a probe. Move the lamp toward the dividing wall and check the dark room.',
+    params: [{ k: 'move', label: 'Sweep the lamp', type: 'bool', v: true }, { k: 'lamp', label: 'Fixed position', min: 3, max: 39, step: 0.5, v: 7 }, { k: 'probes', label: 'Show probes and bounce', type: 'bool', v: true }],
     init: () => ({ t: 0, cache: new Map() }),
-    update(S, dt) { S.t += dt; },
+    update(S, dt, P, I) {
+      S.drag = I.mouse.down ? U.clamp(I.mouse.x / 10, 3, 39) : null;
+      if (S.drag != null) S.t = Math.acos((21 - S.drag) / 18);
+      else S.t += dt * .66;
+    },
     draw(ctx, S, P, W, H) {
-      const lx = P.move ? Math.round((20.5 + Math.sin(S.t * 0.35) * 17) * 2) / 2 : P.lamp, ly = 3;
+      const lx = Math.round((S.drag ?? (P.move ? 21 - 18 * Math.cos(S.t) : P.lamp)) * 2) / 2, ly = 3;
       let sol = S.cache.get(lx); if (!sol) { sol = giSolve(lx, ly); if (S.cache.size > 80) S.cache.clear(); S.cache.set(lx, sol); }
       const total = (cell) => cell[0] + cell[1] + cell[2];
       const error = (lane) => { let off = 0, sum = 0; sol.ref.forEach((real, at) => { if (!real) return; for (let k = 0; k < 3; k++) { off += Math.abs(lane[at][k] - real[k]); sum += real[k]; } }); return Math.round((off / sum) * 100); };
@@ -302,12 +330,22 @@
           c.fillStyle = light ? `rgb(${light.map(tone).join(',')})` : `rgb(${wall.map((q) => Math.round(26 + q * 120)).join(',')})`;
           c.fillRect((at % GW) * size, top + Math.floor(at / GW) * tall, size + 0.5, tall + 0.5);
         });
+        if (i && P.probes) {
+          // Actual patch at (8,0) and probe at (10.5,6.5).
+          const x = 8.5 * size, y = top + 1.05 * tall;
+          U.arrow(c, lx * size, top + ly * tall, x, y, C.yellow);
+          U.arrow(c, x, y, 10.5 * size, top + 6.5 * tall, C.bad);
+          const phase = (S.t * 2) % 2, u = phase % 1;
+          U.circle(c, phase < 1 ? lx * size * (1-u) + x*u : x*(1-u) + 10.5*size*u,
+            phase < 1 ? (top + ly*tall)*(1-u) + y*u : y*(1-u) + (top + 6.5*tall)*u,
+            4, phase < 1 ? C.yellow : C.bad);
+        }
         if (i && P.probes) giScene.probes.forEach((probe, k) => {
           c.fillStyle = C.bg; c.fillRect(probe.x * size - 4, top + probe.y * tall - 4, 8, 8);
           c.fillStyle = `rgb(${sol.pb[k].map(tone).join(',')})`; c.fillRect(probe.x * size - 2, top + probe.y * tall - 2, 4, 4);
         });
-        U.glow(c, lx * size, top + ly * tall, 26, '#fff3cf', 0.9);
-        c.fillStyle = '#fff3cf'; c.fillRect(lx * size - 5, top + ly * tall - 5, 10, 10);
+        U.glow(c, lx * size, top + ly * tall, 26, C.yellow, 0.9);
+        c.fillStyle = C.ink; c.fillRect(lx * size - 5, top + ly * tall - 5, 10, 10);
       });
     },
   });

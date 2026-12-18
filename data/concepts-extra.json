@@ -424,8 +424,8 @@
   "num": "52",
   "name": "Shadow maps",
   "tagline": "a depth picture from the light",
-  "text": "A shadow map renders the scene's depth from the light's point of view. When a pixel is shaded, it is projected into that map: if something closer to the light was stored there, the pixel is in shadow. The map has a finite resolution and depth precision, so a surface can shadow itself in stripes, called shadow acne. A depth bias fixes acne but too much of it detaches shadows from their casters, called peter-panning. Slope-scaled bias and normal offset grow the bias only where the surface is steep to the light, and cascades give the area near the camera more of the map's resolution.",
-  "prompt": "Use cascaded shadow maps for the sun (3–4 cascades fitted to the view, stabilised against camera rotation), a small constant depth bias plus slope-scaled bias and a normal offset of ~1 texel, PCF or a similar soft filter, and tune bias against the worst case: grazing light on flat ground and thin objects touching the floor.",
+  "text": "Look at the sunlit dirt under the crate. Those dark stripes are the floor casting a shadow on itself. The sun keeps its own picture of the nearest surface, a ==shadow map==. One square in that picture covers several points on a slope. A little leeway in the comparison, called ==bias==, clears the stripes. Too much opens a bright gap under the crate.",
+  "prompt": "Start with one depth map and a fixed light. Sweep constant and slope-scaled bias on a ramp with a touching crate. Measure false shadow coverage and contact gap in pixels. Compare a small PCF kernel at the same resolution. For long sun views, test stable cascades under a slow pan.",
   "sections": [
    [
     "When to use it",
@@ -452,8 +452,17 @@
    [
     "level-of-detail",
     "Level of detail"
+   ],
+   [
+    "soft-shadows",
+    "Contact-hardening shadows"
+   ],
+   [
+    "shadow-resolution",
+    "Cascades and virtual shadow maps"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "anti-aliasing",
@@ -462,8 +471,8 @@
   "num": "53",
   "name": "Anti-aliasing",
   "tagline": "smooth edges without blurring everything",
-  "text": "A pixel can only be one color, so a thin line or a polygon edge that covers half a pixel becomes a staircase, and when the camera moves those steps crawl and flicker. Supersampling renders more samples per pixel and averages them, which is the reference result and expensive. MSAA tests coverage at several points per pixel but shades once, so it is cheap for geometric edges and does nothing for shader aliasing. Post-process filters such as FXAA and SMAA blur detected edges, and temporal AA (TAA) jitters the camera every frame and accumulates samples over time, which removes most aliasing but can ghost and blur in motion.",
-  "prompt": "In VR use 4× MSAA (forward rendering) and keep thin geometry and specular highlights under control; on flat screens with deferred rendering use TAA or the engine's temporal upscaler with a sharpening pass and motion vectors on everything that moves; never stack several AA methods; check thin geometry (fences, wires, foliage) in motion, not in screenshots.",
+  "text": "A fence wire blinks as you pan. A pixel center can miss the whole wire on one frame and land on it the next. ==MSAA== tests several positions for coverage, sharing much of the shading work. It costs extra storage and still misses sparkle inside a triangle. ==Temporal anti-aliasing== borrows samples from earlier frames, which can leave a trail if you follow the wrong surface.",
+  "prompt": "Compare single-sample rendering against MSAA in a forward pass and temporal filtering where motion vectors are available. Record edge stability on wire fences, specular shimmer on a stationary roof and trails after disocclusion. Measure GPU time and attachment bytes at the target eye or screen resolution.",
   "sections": [
    [
     "When to use it",
@@ -491,7 +500,8 @@
     "texture-filtering",
     "Texture filtering"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "gamma-linear",
@@ -500,7 +510,7 @@
   "num": "54",
   "name": "Gamma and linear color",
   "tagline": "do the light math on light, not on pixel values",
-  "text": "Image files and screens store color in sRGB, which spends more of its values on dark tones because eyes are more sensitive there. A stored value of 128 is not half the light of 255, it is about a fifth. If lighting, blending and gradients are computed on those stored values, two lights add up too dark at the middle and too bright where they overlap, and blending and mipmaps darken edges. A linear workflow converts color textures from sRGB to linear when they are read, does all lighting in linear values, and converts back to sRGB only for the display. Data textures such as normal, roughness and masks are already linear and must not be converted.",
+  "text": "Two overlapping lamps leave a dirty band across a white wall. Your paint file stores brightness on a curved ==sRGB== scale. Halfway between black and white on that scale gives only about 21% of white’s light. Mix in ==linear light== and encode once for display. The catch is bookkeeping. A roughness of 0.5 should survive the very same importer unchanged.",
   "prompt": "Use the engine's linear color space; mark albedo, emissive and UI color textures as sRGB and every data texture (normal, roughness, metallic, AO, masks, flow) as linear; light, blend and filter in linear; output through tonemapping and the sRGB transfer once at the end; and pick colors in the color picker's sRGB but feed them to shaders as linear.",
   "sections": [
    [
@@ -529,7 +539,8 @@
     "normal-map",
     "Normal map"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "occlusion-culling",
@@ -652,7 +663,7 @@
   "num": "58",
   "name": "Height maps",
   "tagline": "one gray image, a whole landscape",
-  "text": "A height map is a grayscale image where each pixel stores how high the surface is. Games use it two ways. For terrain, a grid mesh is pushed up by the height at every vertex, which gives hills and valleys from a single texture, cheap collision and easy LOD by sampling the grid more coarsely far away. For surface detail, the height is used per pixel: parallax mapping shifts the texture lookup along the view direction, and parallax occlusion mapping (POM) ray-marches through the height so bricks and cobbles hide each other at grazing angles. Precision matters: an 8-bit map has only 256 steps, which shows up as terraces on large terrain, so terrain uses 16-bit maps.",
+  "text": "A smooth hill comes back from export as stairs. A ==height map== gives each grid point an elevation. Across 800 m, 256 levels put steps about 3.14 m apart. Sixteen bits reduce that to about 12 mm, at twice the raw storage per sample. Even perfect height precision leaves only one elevation per point, so caves still need separate geometry.",
   "prompt": "Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.",
   "sections": [
    [
@@ -681,7 +692,8 @@
     "seeded-noise",
     "Seeded noise"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "client-prediction",
