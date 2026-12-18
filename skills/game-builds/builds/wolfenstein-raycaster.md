@@ -78,4 +78,4 @@ Write pixels to one typed array, avoid allocations in the loop and measure. Then
 - Port the renderer to run at 320x200 with a 256-color palette and a fixed-point DDA.
 - Add enemies that use a flow field for movement.
 
-On the website: https://gamedevsuperpowers.com/build/wolfenstein-raycaster/
+Background for people: https://gamedevsuperpowers.com/build/wolfenstein-raycaster/

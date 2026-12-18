@@ -1,5 +1,7 @@
 # Verify networking
 
+**Contents:** Step 1: make the link bad · Step 2: run two clients and log both · Step 3: divergence · Step 4: snaps and corrections · Step 5: bandwidth per client · A short test matrix · Sources
+
 Make the network bad on purpose, run two clients without looking at either, log what each one thinks, and compute how far apart they drift. A netcode fix is only proven when it holds under delay, jitter and loss. On a perfect local link almost everything works.
 
 ## Step 1: make the link bad

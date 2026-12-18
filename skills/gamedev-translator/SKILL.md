@@ -1,27 +1,23 @@
 ---
 name: gamedev-translator
-description: "MUST read first for vague game requests, gameplay bugs and proposed fixes in any engine, even familiar ones. Use when a game feels off on another device, lags, looks flat, or the user suggests an optimization. Maps symptoms to lessons and original sources. Skip mechanical edits such as renaming a variable."
+description: "Turns game requests that describe a feeling, a symptom or a guessed fix into a cause to check and the lesson for it, in any engine or language. Use when a game request is vague (\"feels off\", \"lags\", \"looks flat\", \"make the combat better\"), when a symptom could come from several areas, when a fix such as ECS, threads, pooling or a bigger buffer is proposed for a problem, or when the game plays differently on another device. Not for requests that already name the technique or area (open that skill) or for plain code edits such as renames."
 ---
 
 # GameDev translator
 
-People describe what they feel, not what causes it. "It lags" can mean a low frame rate, a network delay, a camera that updates too early or a slow control response. Each one has a different fix. This page turns the request into a cause you can check, then points to the lesson for it.
+People describe what they feel, not what causes it. "It lags" can mean a low frame rate, a network delay, a camera that updates too early or a slow control response, and each has a different fix. This skill turns the request into a cause you can check, then points to the lesson for it.
 
-For a plain mechanical edit such as a rename, go straight to the code. For game behavior, inspect the project and read the matching lesson before editing.
+Skip it when the request already names the technique or area (open that skill directly) and for plain code edits such as a rename.
 
-## Translate the request
+## Workflow
 
-1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Check the expensive operation before choosing a remedy.
-2. **Let the project answer first.** List and read the relevant code and settings files—including the scripts that trigger the symptom, not just the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and how many objects there are. Never ask about something the project already answers.
-3. **Find the phrase below** and use its checks to tell the causes apart. The request can be in any language, so match the meaning.
-4. **Read the one or two lessons that fit.** Do this even if you know the technique: lessons list starting values, engine traps and when to avoid it.
-5. **Ask only if it changes the answer.** If two causes are still likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
+1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: one freeze (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat are allocations and garbage collection; slow all the time is a costly loop or too much rendering.
+2. **Let the project answer.** Read the code and settings involved, including the scripts that trigger the symptom, not only the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and the object counts.
+3. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
+4. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
+5. **Ask only if it changes the answer.** If two causes stay likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
 
-Tell the user the translation in one line, for example: "The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period." Then make the change.
-
-In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
-
-Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
+Tell the user the translation in one line ("The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period"), then make the change. Reply with the cause, the change, its cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated. Link one source by name for one design decision and say what you took from it.
 
 ## What they say, what to check
 
@@ -191,7 +187,6 @@ Give the cost in this project and a check with a pass condition. Say which numbe
 - Orbits, springs or pendulums gain energy and blow up over time: `game-physics/integrators`
 - Bodies vibrate when pushed or overlap walls during movement: `game-loop/fixed-timestep`, `game-architecture/update-order-and-tick-groups`
 - Stacks wobble, chains stretch or joints come apart: `game-physics/constraint-solvers`
-- Fast objects pass through thin walls: `game-collision/tunneling`
 - It behaves differently at different frame rates: `game-loop/fixed-timestep`, `game-loop/delta-time`
 - Ragdolls jitter, stretch or bend knees backward: `game-animation/ragdolls`
 
@@ -238,58 +233,29 @@ Give the cost in this project and a check with a pass condition. Say which numbe
 - Grass looks sparse, ends in a hard line, or costs too much: `game-environment/grass-rendering`
 - Rain falls indoors, or the world never gets wet: `game-environment/weather-effects`
 - Placed trees and rocks clump, leave bald patches or stand on roads: `game-procgen/procedural-scattering`
-- Roads, rails or camera paths speed up, loop or twist: `game-procgen/splines`
 
-## Trace a symptom across areas
+## Symptoms that cross areas
 
-The same symptom can come from very different systems. If the checks above do not settle it, or the first fix did not work, open the page for the symptom. It lists every area that can cause it and the first thing to check.
+If the checks above do not settle it, or the first fix did not work, open the page for the symptom. Each one says what to check first and lists every area that can cause it.
 
-- [Stutter, jitter or choppy motion](symptoms/jitter.md): 10 areas
-- [Freezes and hitches](symptoms/hitch.md): 9 areas
-- [Low frame rate](symptoms/slow.md): 17 areas
-- [Late, lost or ignored input](symptoms/late-input.md): 5 areas
-- [Flicker, shimmer and noise](symptoms/flicker.md): 11 areas
-- [Blur, smearing and ghosting](symptoms/blur.md): 8 areas
-- [Things pop, vanish or are cut off](symptoms/vanish.md): 13 areas
-- [Things pass through walls or leak](symptoms/pass-through.md): 8 areas
-- [Wrong brightness, color or lighting](symptoms/lighting.md): 7 areas
-- [Looks flat, fake or pasted on](symptoms/flat-look.md): 12 areas
-- [Motion feels stiff, floaty or weightless](symptoms/weightless.md): 9 areas
-- [Hits and damage feel wrong or unfair](symptoms/hits.md): 7 areas
-- [Results differ between runs, machines or players](symptoms/differs.md): 13 areas
-- [State is lost, duplicated or stale](symptoms/lost-state.md): 7 areas
-- [Memory grows or garbage builds up](symptoms/memory.md): 7 areas
-- [Characters or units get stuck or act oddly](symptoms/stuck-units.md): 5 areas
-- [Players quit, get bored or get lost](symptoms/players-leave.md): 5 areas
-- [The code is hard to change](symptoms/hard-to-change.md): 5 areas
-
-## What they want to build
-
-Starting points, not a checklist. Pick what the request needs now.
-
-| Goal | Lessons |
-| --- | --- |
-| 2D platformer | `game-feel/acceleration-and-friction`, `game-feel/coyote-time`, `game-feel/input-buffering`, `game-feel/camera-deadzone` |
-| Action or fighting combat | `game-collision/hitbox-hurtbox`, `game-design/telegraphing`, `game-feel/hit-stop`, `gameplay-systems/state-machine` |
-| Shooter | `game-collision/raycasting`, `game-collision/tunneling`, `game-design/fitts-law`, `gameplay-systems/object-pooling` |
-| RPG or looter | `game-balance/stat-modifiers`, `game-balance/damage-formulas`, `game-balance/progression-curves`, `game-balance/loot-tables-and-pity` |
-| Roguelike or generated world | `gameplay-systems/seeded-noise`, `game-procgen/dungeon-generation`, `game-procgen/wave-function-collapse`, `game-architecture/data-driven-design` |
-| RTS, tower defense or crowds | `game-ai/pathfinding`, `game-ai/flow-fields`, `game-ai/steering-behaviors`, `game-collision/spatial-partitioning` |
-| Open world | `gameplay-systems/chunk-streaming`, `game-performance/level-of-detail`, `gameplay-systems/async-asset-loading`, `gameplay-systems/save-games` |
-| Online action game | `game-networking/client-prediction`, `game-networking/network-interpolation`, `game-networking/lag-compensation`, `game-loop/fixed-timestep` |
-| Online strategy or fighting game | `game-networking/deterministic-lockstep`, `game-loop/fixed-timestep`, `game-architecture/command-pattern` |
-| VR game | `game-vr/vr-comfort`, `game-vr/world-scale-ipd`, `game-vr/physics-hands`, `game-vr/reprojection` |
-| Retro or pixel art game | `game-art-2d/pixel-scaling`, `game-art-2d/sprite-sheet-animation`, `game-history/tiles-and-sprites`, `game-retro/palette-tricks`, `game-retro/ordered-dithering` |
-| Game jam or a new idea | `game-ideation/creative-constraints`, `game-ideation/rapid-prototyping`, `game-ideation/combinatorial-ideation` |
-| 3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D) | `game-retro/prerendered-views`, `game-retro/tile-reuse`, `game-retro/ordered-dithering`, `game-retro/palette-tricks`, `game-ideation/creative-constraints` |
-| Stylized, anime or painterly look | `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading`, `game-shaders/tone-mapping` |
-| Physics toys, ragdolls, ropes or vehicles | `game-physics/integrators`, `game-physics/constraint-solvers`, `game-animation/ragdolls`, `game-loop/fixed-timestep`, `game-collision/tunneling` |
-| Huge crowds, swarms or particle counts | `game-performance/draw-calls`, `game-collision/spatial-partitioning`, `game-gpu/gpu-driven-rendering`, `game-gpu/compute-shaders` |
-| Browser game with 3D or heavy effects | `game-gpu/webgpu`, `game-gpu/compute-shaders`, `game-loop/frame-budget`, `gameplay-systems/async-asset-loading` |
-| Atmospheric outdoor or horror scenes | `game-shaders/atmospheric-scattering`, `game-shaders/volumetric-fog`, `game-shaders/hdr-bloom`, `game-shaders/tone-mapping` |
-| Realistic 3D environments | `game-materials/microfacet-brdf`, `game-lighting/image-based-lighting`, `game-lighting/light-units`, `game-environment/volumetric-clouds`, `game-procgen/procedural-scattering` |
-| Third-person character action | `game-animation/root-motion`, `game-animation/motion-matching`, `game-animation/procedural-animation`, `game-animation/secondary-motion` |
-| Ocean, sailing or island game | `game-environment/ocean-waves`, `game-environment/water-shading`, `game-environment/flow-maps`, `game-environment/weather-effects` |
+- [Stutter, jitter or choppy motion](symptoms/jitter.md)
+- [Freezes and hitches](symptoms/hitch.md)
+- [Low frame rate](symptoms/slow.md)
+- [Late, lost or ignored input](symptoms/late-input.md)
+- [Flicker, shimmer and noise](symptoms/flicker.md)
+- [Blur, smearing and ghosting](symptoms/blur.md)
+- [Things pop, vanish or are cut off](symptoms/vanish.md)
+- [Things pass through walls or leak](symptoms/pass-through.md)
+- [Wrong brightness, color or lighting](symptoms/lighting.md)
+- [Looks flat, fake or pasted on](symptoms/flat-look.md)
+- [Motion feels stiff, floaty or weightless](symptoms/weightless.md)
+- [Hits and damage feel wrong or unfair](symptoms/hits.md)
+- [Results differ between runs, machines or players](symptoms/differs.md)
+- [State is lost, duplicated or stale](symptoms/lost-state.md)
+- [Memory grows or garbage builds up](symptoms/memory.md)
+- [Characters or units get stuck or act oddly](symptoms/stuck-units.md)
+- [Players quit, get bored or get lost](symptoms/players-leave.md)
+- [The code is hard to change](symptoms/hard-to-change.md)
 
 ## Examples
 
@@ -301,6 +267,7 @@ Starting points, not a checklist. Pick what the request needs now.
 | "the water looks fake" | The water is one flat tint: no absorption that deepens with depth, no refraction of the bed, no Fresnel reflection, no foam at the shore. | `game-environment/water-shading` |
 | "my character skates around" | Code moves the capsule at a fixed speed while the walk clip strides at another, so planted feet slide. Let the clip drive travel, or match the speeds. | `game-animation/root-motion` |
 
-## No match
+## Other requests
 
-Search [lessons.md](lessons.md), which lists every lesson with its symptoms. If no lesson covers the request, use what you know and do not force a fit.
+- A request to build a kind of game ("a platformer", "an open world"): [goals.md](goals.md) lists the lessons to start from.
+- No phrase fits: search [lessons.md](lessons.md), which lists every lesson with its symptoms. If no lesson covers the request, use what you know and do not force a fit.
