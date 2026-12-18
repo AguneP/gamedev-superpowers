@@ -488,7 +488,7 @@ body.noscroll {
   overflow: auto;
   padding: var(--space-4) var(--page-gutter);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-none);
   background: var(--color-bg);
 }
 

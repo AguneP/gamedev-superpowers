@@ -200,7 +200,7 @@
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--text-small);
-  letter-spacing: normal;
+  letter-spacing: var(--tracking-normal);
   text-transform: none;
   transition: border-color var(--duration-fast), color var(--duration-fast);
 }

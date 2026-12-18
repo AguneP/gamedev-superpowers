@@ -93,6 +93,7 @@
   --leading-prose: 1.7;
   --leading-snug: 1.45;
   --tracking-label: 0.06em;
+  --tracking-normal: normal;
   --text-prose: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead-prose: clamp(1.1875rem, 1.1rem + 0.35vw, 1.3125rem);
   --text-prose-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0313rem);
@@ -132,6 +133,7 @@
   --radius-panel: 0.875rem;
   --radius-full: 999px;
   --radius-mark: 2px;
+  --radius-none: 0;
 
   --duration-fast: 140ms;
   --duration-slow: 320ms;

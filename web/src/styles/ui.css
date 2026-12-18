@@ -189,7 +189,7 @@ progress.meter::-moz-progress-bar {
   font-size: var(--text-title);
   font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
-  letter-spacing: normal;
+  letter-spacing: var(--tracking-normal);
 }
 
 .lesson-card-tagline {
