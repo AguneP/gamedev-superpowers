@@ -1,32 +1,32 @@
-/* Primitives */
+/* Primitives: OLED Volt. Near-black graphite neutrals, electric lime accent. */
 :root {
-  --pine-1000: #0a0d0c;
-  --pine-950: #0f1312;
-  --pine-900: #151a18;
-  --pine-850: #1c2320;
-  --pine-800: #27302c;
-  --pine-700: #3a4540;
-  --pine-600: #56635d;
-  --pine-500: #65736c;
-  --pine-400: #94a19a;
-  --pine-200: #cdd5d0;
-  --pine-150: #dde3df;
-  --pine-100: #e8ece9;
-  --pine-50: #f3f5f2;
-  --pine-0: #fcfdfb;
+  --pine-1000: #020304;
+  --pine-950: #060709;
+  --pine-900: #0d0f13;
+  --pine-850: #14181f;
+  --pine-800: #1f242e;
+  --pine-700: #2f3644;
+  --pine-600: #505969;
+  --pine-500: #667085;
+  --pine-400: #8f99ad;
+  --pine-200: #c8cfd9;
+  --pine-150: #dfe4ec;
+  --pine-100: #eff2f6;
+  --pine-50: #f7f8fa;
+  --pine-0: #ffffff;
 
-  --persimmon-400: #ff8a57;
-  --persimmon-700: #b8430f;
-  --sage-300: #a5d39a;
-  --sage-700: #2f6f38;
-  --clay-300: #f29b88;
-  --clay-700: #a5351d;
-  --coin-300: #f6d365;
-  --coin-700: #7f5a00;
-  --blossom-300: #f2a3c0;
-  --sky-300: #8fc1f5;
-  --lagoon-300: #6fd3cf;
-  --iris-300: #bba4f5;
+  --persimmon-400: #c4ff33;
+  --persimmon-700: #446e0d;
+  --sage-300: #38f29c;
+  --sage-700: #126e34;
+  --clay-300: #ff5470;
+  --clay-700: #be123c;
+  --coin-300: #ffcc33;
+  --coin-700: #855900;
+  --blossom-300: #ff5ca8;
+  --sky-300: #4d9cff;
+  --lagoon-300: #22e5ff;
+  --iris-300: #b77cff;
 }
 
 /* Semantic */
@@ -50,52 +50,52 @@
   --color-on-action: light-dark(var(--pine-0), var(--pine-1000));
   --color-focus: var(--color-accent);
   /* ==key term== highlight: tinted text over a marker band; text contrast >= 7:1 in both themes */
-  --color-kw: light-dark(#7a3410, #ffd58a);
-  --color-kw-band: light-dark(rgb(246 211 101 / 50%), rgb(246 211 101 / 16%));
+  --color-kw: light-dark(#3f6212, #d9ff66);
+  --color-kw-band: light-dark(rgb(196 255 51 / 36%), rgb(196 255 51 / 16%));
   /* Lesson levels: the climb from intro to deep */
   --color-level-intro: light-dark(var(--sage-700), var(--sage-300));
-  --color-level-intro-soft: light-dark(rgb(47 111 56 / 10%), rgb(165 211 154 / 13%));
-  --color-level-intro-line: light-dark(rgb(47 111 56 / 28%), rgb(165 211 154 / 32%));
-  --color-level-core: light-dark(#1d5f9e, var(--sky-300));
-  --color-level-core-soft: light-dark(rgb(29 95 158 / 10%), rgb(143 193 245 / 13%));
-  --color-level-core-line: light-dark(rgb(29 95 158 / 28%), rgb(143 193 245 / 32%));
-  --color-level-deep: light-dark(#6b3fb8, var(--iris-300));
-  --color-level-deep-soft: light-dark(rgb(107 63 184 / 10%), rgb(187 164 245 / 13%));
-  --color-level-deep-line: light-dark(rgb(107 63 184 / 28%), rgb(187 164 245 / 34%));
+  --color-level-intro-soft: light-dark(rgb(18 110 52 / 10%), rgb(56 242 156 / 13%));
+  --color-level-intro-line: light-dark(rgb(18 110 52 / 28%), rgb(56 242 156 / 34%));
+  --color-level-core: light-dark(#1d4ed8, var(--sky-300));
+  --color-level-core-soft: light-dark(rgb(29 78 216 / 10%), rgb(77 156 255 / 13%));
+  --color-level-core-line: light-dark(rgb(29 78 216 / 28%), rgb(77 156 255 / 36%));
+  --color-level-deep: light-dark(#6d28d9, var(--iris-300));
+  --color-level-deep-soft: light-dark(rgb(109 40 217 / 10%), rgb(183 124 255 / 13%));
+  --color-level-deep-line: light-dark(rgb(109 40 217 / 28%), rgb(183 124 255 / 36%));
   /* The coding-agent area, set apart from the human lesson */
   --color-agent-bg: light-dark(var(--pine-100), var(--pine-1000));
   --color-agent-line: light-dark(var(--pine-200), var(--pine-700));
   --color-on-stage: var(--pine-1000);
 
   /* Stage palette: accessible ink, soft tint and border line in both themes */
-  --stage-1: light-dark(#9a6b00, var(--coin-300));
-  --stage-1-soft: light-dark(rgb(154 107 0 / 10%), rgb(246 211 101 / 12%));
-  --stage-1-line: light-dark(rgb(154 107 0 / 32%), rgb(246 211 101 / 36%));
-  --stage-2: light-dark(var(--persimmon-700), var(--persimmon-400));
-  --stage-2-soft: light-dark(rgb(184 67 15 / 10%), rgb(255 138 87 / 13%));
-  --stage-2-line: light-dark(rgb(184 67 15 / 32%), rgb(255 138 87 / 38%));
-  --stage-3: light-dark(#a42d5e, var(--blossom-300));
-  --stage-3-soft: light-dark(rgb(164 45 94 / 9%), rgb(242 163 192 / 12%));
-  --stage-3-line: light-dark(rgb(164 45 94 / 30%), rgb(242 163 192 / 36%));
-  --stage-4: light-dark(#0f6b68, var(--lagoon-300));
-  --stage-4-soft: light-dark(rgb(15 107 104 / 9%), rgb(111 211 207 / 12%));
-  --stage-4-line: light-dark(rgb(15 107 104 / 30%), rgb(111 211 207 / 36%));
-  --stage-5: light-dark(#5e3fb3, var(--iris-300));
-  --stage-5-soft: light-dark(rgb(94 63 179 / 10%), rgb(187 164 245 / 13%));
-  --stage-5-line: light-dark(rgb(94 63 179 / 30%), rgb(187 164 245 / 38%));
-  --stage-6: light-dark(#1b5ca3, var(--sky-300));
-  --stage-6-soft: light-dark(rgb(27 92 163 / 10%), rgb(143 193 245 / 13%));
-  --stage-6-line: light-dark(rgb(27 92 163 / 30%), rgb(143 193 245 / 38%));
+  --stage-1: light-dark(var(--persimmon-700), var(--persimmon-400));
+  --stage-1-soft: light-dark(rgb(68 110 13 / 10%), rgb(196 255 51 / 14%));
+  --stage-1-line: light-dark(rgb(68 110 13 / 34%), rgb(196 255 51 / 44%));
+  --stage-2: light-dark(#006a82, var(--lagoon-300));
+  --stage-2-soft: light-dark(rgb(0 106 130 / 10%), rgb(34 229 255 / 14%));
+  --stage-2-line: light-dark(rgb(0 106 130 / 34%), rgb(34 229 255 / 44%));
+  --stage-3: light-dark(var(--clay-700), var(--clay-300));
+  --stage-3-soft: light-dark(rgb(190 18 60 / 10%), rgb(255 84 112 / 14%));
+  --stage-3-line: light-dark(rgb(190 18 60 / 34%), rgb(255 84 112 / 44%));
+  --stage-4: light-dark(#6d28d9, var(--iris-300));
+  --stage-4-soft: light-dark(rgb(109 40 217 / 10%), rgb(183 124 255 / 14%));
+  --stage-4-line: light-dark(rgb(109 40 217 / 34%), rgb(183 124 255 / 44%));
+  --stage-5: light-dark(var(--coin-700), var(--coin-300));
+  --stage-5-soft: light-dark(rgb(133 89 0 / 10%), rgb(255 204 51 / 14%));
+  --stage-5-line: light-dark(rgb(133 89 0 / 34%), rgb(255 204 51 / 44%));
+  --stage-6: light-dark(#1d4ed8, var(--sky-300));
+  --stage-6-soft: light-dark(rgb(29 78 216 / 10%), rgb(77 156 255 / 14%));
+  --stage-6-line: light-dark(rgb(29 78 216 / 34%), rgb(77 156 255 / 44%));
 
   /* Banner scrims & text overlays over illustrated pixel worlds */
-  --color-on-banner: #f5f7f5;
-  --color-on-banner-muted: #ced8d2;
-  --color-banner-pill-bg: rgb(10 13 12 / 64%);
+  --color-on-banner: #f7f8fa;
+  --color-on-banner-muted: #c8cfd9;
+  --color-banner-pill-bg: rgb(2 3 4 / 64%);
   --color-banner-pill-line: rgb(245 247 245 / 22%);
-  --banner-scrim: linear-gradient(90deg, rgb(10 13 12 / 88%) 0%, rgb(10 13 12 / 66%) 54%, rgb(10 13 12 / 26%) 100%);
-  --banner-scrim-bottom: linear-gradient(180deg, rgb(10 13 12 / 14%) 0%, rgb(10 13 12 / 78%) 100%);
-  --banner-scrim-card: linear-gradient(180deg, rgb(10 13 12 / 12%) 0%, rgb(10 13 12 / 86%) 100%);
-  --color-hint-line: light-dark(rgb(127 90 0 / 32%), rgb(246 211 101 / 38%));
+  --banner-scrim: linear-gradient(90deg, rgb(2 3 4 / 88%) 0%, rgb(2 3 4 / 66%) 54%, rgb(2 3 4 / 26%) 100%);
+  --banner-scrim-bottom: linear-gradient(180deg, rgb(2 3 4 / 14%) 0%, rgb(2 3 4 / 78%) 100%);
+  --banner-scrim-card: linear-gradient(180deg, rgb(2 3 4 / 12%) 0%, rgb(2 3 4 / 86%) 100%);
+  --color-hint-line: light-dark(rgb(133 89 0 / 32%), rgb(255 204 51 / 40%));
   --color-skeleton: light-dark(var(--pine-150), var(--pine-850));
   --duration-skeleton: 1600ms;
 
@@ -222,16 +222,16 @@
   --layer-popover: 5;
   --layer-drawer: 15;
   --layer-window: 18;
-  --color-stage: #0d1413;
+  --color-stage: #030406;
   --color-scrim: rgb(5 8 12 / 55%);
-  --color-top-bg: light-dark(rgb(243 245 242 / 86%), rgb(15 19 18 / 86%));
-  --color-accent-soft: light-dark(rgb(184 67 15 / 10%), rgb(255 138 87 / 13%));
-  --color-accent-line: light-dark(rgb(184 67 15 / 32%), rgb(255 138 87 / 38%));
-  --color-positive-soft: light-dark(rgb(47 111 56 / 10%), rgb(165 211 154 / 12%));
-  --color-positive-line: light-dark(rgb(47 111 56 / 35%), rgb(165 211 154 / 38%));
-  --color-negative-soft: light-dark(rgb(165 53 29 / 10%), rgb(242 155 136 / 12%));
-  --color-negative-line: light-dark(rgb(165 53 29 / 35%), rgb(242 155 136 / 38%));
-  --color-hint-soft: light-dark(rgb(127 90 0 / 10%), rgb(246 211 101 / 13%));
+  --color-top-bg: light-dark(rgb(247 248 250 / 88%), rgb(6 7 9 / 88%));
+  --color-accent-soft: light-dark(rgb(68 110 13 / 11%), rgb(196 255 51 / 15%));
+  --color-accent-line: light-dark(rgb(68 110 13 / 38%), rgb(196 255 51 / 48%));
+  --color-positive-soft: light-dark(rgb(18 110 52 / 10%), rgb(56 242 156 / 14%));
+  --color-positive-line: light-dark(rgb(18 110 52 / 34%), rgb(56 242 156 / 42%));
+  --color-negative-soft: light-dark(rgb(190 18 60 / 10%), rgb(255 84 112 / 14%));
+  --color-negative-line: light-dark(rgb(190 18 60 / 34%), rgb(255 84 112 / 42%));
+  --color-hint-soft: light-dark(rgb(133 89 0 / 10%), rgb(255 204 51 / 14%));
   --motion-slide: 0.5rem;
   --shadow-subtle: 0 0.5rem 1.5rem -0.75rem rgb(5 8 12 / 35%);
 }
