@@ -432,7 +432,7 @@
   // 3D ART: topology for deformation (2D linear blend skinning)
   // =====================================================================================
   function armMesh(loops, spread) {
-    const xs = [80, 150, 220, 560, 500, 430], half = 28, elbow = 320, offs = [];
+    const xs = [80, 150, 220, 460, 420, 380], half = 28, elbow = 320, offs = [];
     for (let k = 0; k < loops; k++) offs.push(loops === 1 ? 0 : (k / (loops - 1) - 0.5) * spread);
     const cols = [...new Set([...xs, ...offs.map((o) => elbow + o)])].sort((a, b) => a - b), R = loops === 1 ? 1e-3 : spread / 2;
     return cols.map((x) => { const o = x - elbow, wgt = x <= elbow - R - 1e-6 ? 0 : x >= elbow + R + 1e-6 ? 1 : loops === 1 ? 0.5 : U.clamp((o + R) / (2 * R), 0, 1); const s = wgt * wgt * (3 - 2 * wgt); return { x, top: -half, bot: half, w: loops === 1 ? wgt : s }; });
@@ -443,7 +443,7 @@
   }
   const polyArea = (pts) => Math.abs(pts.reduce((a, p, k) => { const q = pts[(k + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
   define('topology-for-deformation', {
-    h: 340, hint: 'An arm bends at the elbow. Every vertex follows the upper arm, the forearm, or a blend of both (linear blend skinning, what every engine does by default). Top: one edge loop at the elbow, so all the bending happens in one ring. Bottom: several loops spread the bend and keep the volume.',
+    h: 460, hint: 'An arm bends at the elbow. Every vertex follows the upper arm, the forearm, or a blend of both (linear blend skinning, what every engine does by default). Top: one edge loop at the elbow, so all the bending happens in one ring. Bottom: several loops spread the bend and keep the volume.',
     params: [range('bend', 'Bend', 30, 150, 120, 5, '°'), range('loops', 'Edge loops at the elbow (bottom)', 2, 7, 4, 1), range('spread', 'Loop spread (bottom)', 30, 140, 80, 5, ' px')],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t += dt; },
@@ -460,14 +460,14 @@
         verdict: `keeps ${Math.round(r.keep * 100)}% of its area, thinnest ring ${Math.round(r.thin * 100)}%`,
         caption: i ? 'the bend is shared by several rings, so no single ring has to fold in half' : 'the one ring takes half of each bone: the inside collapses and the elbow pinches',
       })), (c, w, h, i) => {
-        const { sk } = results[i], cy = 28 + (h - 40) * 0.42;
+        const { sk } = results[i], cy = h - 46;
         c.fillStyle = '#22323a'; c.fillRect(0, 28, w, h - 40);
         c.save(); c.translate(0, cy);
         c.beginPath(); sk.forEach((p, k) => (k ? c.lineTo(...p[0]) : c.moveTo(...p[0]))); [...sk].reverse().forEach((p) => c.lineTo(...p[1])); c.closePath();
         c.fillStyle = '#d9a37a'; c.fill(); c.strokeStyle = '#7a4a34'; c.lineWidth = 2; c.stroke();
         c.lineWidth = 1; sk.forEach((p, k) => { const wgt = meshes[i][k].w; c.strokeStyle = wgt > 0 && wgt < 1 ? C.accent : '#7a4a3480'; c.beginPath(); c.moveTo(...p[0]); c.lineTo(...p[1]); c.stroke(); });
         c.strokeStyle = '#7a4a3480'; c.beginPath(); sk.forEach((p, k) => { const mid = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]; k ? c.lineTo(...mid) : c.moveTo(...mid); }); c.stroke();
-        const cs = Math.cos(ang), sn = Math.sin(ang); c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(80, 0); c.lineTo(320, 0); c.lineTo(320 + 240 * cs, 240 * sn); c.stroke();
+        const cs = Math.cos(ang), sn = Math.sin(ang); c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(80, 0); c.lineTo(320, 0); c.lineTo(320 + 140 * cs, 140 * sn); c.stroke();
         U.circle(c, 320, 0, 5, C.ink); c.restore();
       });
     },
@@ -526,3 +526,4 @@
       });
     },
   });
+})();
