@@ -291,7 +291,7 @@
   "level": "intro",
   "name": "A moving highlight",
   "tagline": "Tell polished metal from matte paint by moving a lamp",
-  "text": "Drag a lamp past two red balls. On one, a bright dot races over the paint. On the other, a broad patch fades in and out. That bright reflection is a ==highlight==. More ==roughness== spreads the reflected light across more directions. A polished surface can flash between pixels, so very sharp highlights need careful filtering.",
+  "text": "Drag a lamp past two red balls. Both have the same color and the same light. On one, a small bright dot races over the paint. On the other, a broad patch fades in and out.\n\nThat bright reflection is a ==highlight==: the lamp itself, mirrored in the surface. Up close, every surface is covered in tiny bumps. ==Roughness== is how much those bumps scatter the reflection. A polished surface sends the light back in almost one direction, so you see a tight dot. A rough one spreads about the same light over many directions, so you see a wide, dimmer patch.\n\nRaise the roughness of the right ball until its patch swallows the sphere, then lower it until it matches the left one. Then switch it to metal: the highlight takes the paint color instead of white, and the red away from it goes dark. A polished surface can also flash between pixels as the camera moves, so very sharp highlights need careful filtering.",
   "prompt": "Render two equal spheres under the same white light with a GGX distribution, Smith visibility and Schlick Fresnel. Expose roughness and metalness separately and keep exposure fixed.",
   "sections": [
    [
