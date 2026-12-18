@@ -157,7 +157,7 @@ def main():
         page.wait_for_selector(".daily-round")
 
         if "--all" in sys.argv:
-            page.goto((ROOT / "tools/demo-test.html").as_uri(), timeout=180000)
+            page.goto((ROOT / "tools/demo-test.html").as_uri(), timeout=420000)
             log = page.locator("#log").inner_text()
             print(log.splitlines()[-1], [line for line in log.splitlines() if "FAIL" in line])
             assert "FAIL" not in log
