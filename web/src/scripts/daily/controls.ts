@@ -217,11 +217,21 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
   input.setAttribute('aria-label', 'Your estimate in ' + unit);
   const output = element('output', 'daily-value');
   const submit = button(tune ? round.verb : 'Lock in');
+  // Some ranges have more steps than a phone has pixels across the slider.
+  const adjust = element('div', 'daily-adjust');
+  const less = button('−', 'daily-secondary');
+  const more = button('+', 'daily-secondary');
+  less.setAttribute('aria-label', `Decrease by ${input.step} ${unit}`);
+  more.setAttribute('aria-label', `Increase by ${input.step} ${unit}`);
+  adjust.append(less, output, more);
+  let previous: number | undefined;
   const update = () => {
     output.value = `${input.value} ${unit}`;
     input.setAttribute('aria-valuetext', output.value);
-    submit.disabled = false;
+    submit.disabled = previous === input.valueAsNumber;
   };
+  less.onclick = () => { input.stepDown(); update(); };
+  more.onclick = () => { input.stepUp(); update(); };
   input.oninput = update;
   update();
   const note = element('p', 'daily-note', tune ? 'Land within 7% of the target.' :
@@ -244,9 +254,10 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
   }
   const last = element('p', 'daily-note');
   last.setAttribute('role', 'status');
-  body.append(output, controls, note, submit, last);
+  body.append(adjust, controls, note, submit, last);
   submit.onclick = () => {
     const guess = input.valueAsNumber;
+    previous = guess;
     const actual = tune ? tuneDistance(round, guess) : guess;
     const target = tune ? round.target : round.answer;
     const tolerance = tune ? target * 0.07 : round.tolerance;
@@ -257,7 +268,7 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
       last.textContent = '';
       if (!answer(correct, detail)) {
         last.textContent = `${guess} ${unit}${tune ? ' reached ' + Math.round(actual) + ' px' : ''} · Try ${actual < target ? 'higher ↑' : 'lower ↓'}`;
-        input.disabled = false;
+        less.disabled = more.disabled = input.disabled = false;
         submit.disabled = true;
         input.focus({ preventScroll: true });
       }
@@ -266,7 +277,7 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
       state.shots.push(guess);
       const duration = tuneSeconds(round, guess);
       const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      submit.disabled = input.disabled = true;
+      less.disabled = more.disabled = submit.disabled = input.disabled = true;
       views[0].play(animate, 0);
       setTimeout(() => {
         views[0].play(false, duration);

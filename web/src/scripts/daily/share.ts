@@ -105,7 +105,7 @@ export function shareControls(result: Result) {
       setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
     };
     const payload = { files: [file], text };
-    if (navigator.canShare?.(payload)) {
+    if (typeof navigator.share === 'function' && navigator.canShare?.(payload)) {
       const share = button('Share card');
       share.onclick = async () => {
         try {

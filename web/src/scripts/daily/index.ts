@@ -219,7 +219,7 @@ export async function mountDaily(root: HTMLElement) {
       line.replaceChildren('Practice · ' + dayDate(day) + ' · ', back);
     } else {
       const streak = stats(days, today).current;
-      line.textContent = `Win with ${WIN}/10 · New at 00:00 UTC` + (streak ? ` · ${streak}-day streak` : '');
+      line.textContent = `Win with ${WIN}/10 · New at 00:00 UTC` + (streak ? ` · ${streak}‑day streak` : '');
     }
   }
   intro();

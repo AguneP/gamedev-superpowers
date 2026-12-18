@@ -260,10 +260,15 @@
 }
 .daily-sort [data-dragging] { opacity: 0.65; }
 .daily-sort [data-over] { background: var(--color-accent-soft); }
-.daily-value {
-  font-size: var(--text-heading);
-  justify-self: center;
+.daily-adjust {
+  display: grid;
+  grid-template-columns: var(--size-control) 1fr var(--size-control);
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
 }
+.daily .daily-adjust button { padding: 0; width: 100%; font-size: var(--text-feature); }
+.daily-value { font-size: var(--text-heading); }
 .daily-slider input, .daily-chart meter {
   width: 100%;
   accent-color: var(--color-accent);
@@ -338,6 +343,7 @@
   .daily-round { padding: var(--space-3); gap: var(--space-3); }
   .daily-track li { flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-2); }
   .daily-track, .daily-step { font-size: var(--text-tiny); }
+  .daily-value { font-size: var(--text-feature); }
   .daily-pair, .daily-row { gap: var(--space-2); }
   .daily .daily-playback { grid-template-columns: repeat(2, 1fr); }
   .daily-scene { padding-bottom: var(--space-2); }
