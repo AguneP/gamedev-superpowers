@@ -15,20 +15,22 @@
     s.settings = [P.g, P.drag, P.rate].join(); s.b = { x: dir > 0 ? 1.5 : 22.5, y: 1, vx: (dir * 15) / t, vy, bounces: 0 }; s.acc = 0; s.idle = 0; s.landed = null;
     // Reference flight: the same launch integrated in 1 ms steps.
     const r = { ...s.b }, path = [];
-    for (let k = 0; k < 6000 && r.y >= 0; k++) { step(r, 0.001, P); if (k % 8 === 0) path.push([r.x, r.y]); }
+    for (let k = 0; k < 6000 && r.y >= 0; k++) { flight(r, 0.001, P); if (k % 8 === 0) path.push([r.x, r.y]); }
     s.ideal = { path, land: r.x };
   }
-  function step(b, dt, P) {
+  function flight(b, dt, P) {
+    const was = b.x;
     let ax = 0, ay = -P.g;
     if (P.drag) { const v = Math.hypot(b.vx, b.vy), k = 0.02; ax -= k * v * b.vx; ay -= k * v * b.vy; }
     b.vx += ax * dt; b.vy += ay * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+    if ((was - 12) * (b.x - 12) <= 0 && b.y < NET) { b.x = was; b.vx *= -0.3; }
   }
   define('first-video-games', {
     h: 320, fidelity: 'model',
     modelNote: 'Integrates a serve at selectable digital timesteps. The original computer represented motion with continuous voltages.',
     tip: 'Tap high or low to change the next arc',
     params: [range('g', 'Gravity', 1.6, 20, 9.8, 0.2, ' m/s²'), toggle('drag', 'Air drag', true), pick('rate', 'Update rate', ['1 ms reference', '60 Hz', '15 Hz'], '15 Hz'), range('glow', 'Phosphor persistence', 0, 95, 85, 5, '%')],
-    hint: 'The dashed curve is the flight solved in 1 ms steps. Compare the 15 Hz dots with it, then raise the rate. Set gravity to 1.6 for a match on the Moon, a variation added to Tennis for Two in 1959.',
+    hint: 'The dashed curve is the flight solved in 1 ms steps. Compare the 15 Hz dots with it, then raise the rate. The launcher adjusts speed to aim for the same apex and range without drag. Change gravity to see how long the flight takes.',
     init(P) { const s = { t: 0, scope: surface(640, 320), dir: 1 }; serve(s, P, 1); return s; },
     update(s, dt, P, I) {
       if (I.mouse.clicked || s.settings !== [P.g, P.drag, P.rate].join()) {
@@ -41,8 +43,7 @@
       sc.fillStyle = '#7dffa8'; sc.shadowColor = '#5dff8f'; sc.shadowBlur = 8;
       const plot = () => { sc.beginPath(); sc.arc(M(b.x), Y(b.y), hz ? 3.2 : 2.4, 0, 7); sc.fill(); };
       const advance = (h) => {
-        const was = b.x; step(b, h, P);
-        if ((was - 12) * (b.x - 12) <= 0 && b.y < NET) { b.x = was; b.vx *= -0.3; }
+        flight(b, h, P);
         if (b.y < 0) { b.y = 0; b.vy = -b.vy * 0.72; b.vx *= 0.9; b.bounces++; if (s.landed == null) s.landed = b.x; }
       };
       const tick = hz ? 1 / hz : .001;
@@ -81,8 +82,8 @@
   const COURT = { x0: 34, x1: 596, y0: 30, y1: 146 }, PH = 40;
   function launch(L, speed, ang = 0.42) { L.b = { x: COURT.x0 + 30, y: 88, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed }; L.trail = []; L.aim = 11; }
   function predictY(b) {
-    let y = b.y, vy = b.vy; const t = (COURT.x1 - b.x) / b.vx; y += vy * t;
-    const top = COURT.y0 + 4, span = COURT.y1 - 4 - top; let m = ((y - top) % (2 * span) + 2 * span) % (2 * span); return top + (m > span ? 2 * span - m : m);
+    let y = b.y, vy = b.vy; const t = (COURT.x1 - 4 - b.x) / b.vx; y += vy * t;
+    const top = COURT.y0 + 4, span = COURT.y1 - 4 - top; let m = ((y - top) % (2 * span) + 2 * span) % (2 * span); return { y: top + (m > span ? 2 * span - m : m), vy: m > span ? -vy : vy };
   }
   define('arcade-hardware', {
     h: 320, fidelity: 'model',
@@ -94,13 +95,16 @@
       s.t += dt;
       s.lanes.forEach((L, i) => {
         const b = L.b, speed = P.speed, hand = I.mouse.inside;
-        const target = hand ? U.clamp((I.mouse.y % 160), COURT.y0 + PH / 2, COURT.y1 - PH / 2) : (b.vx > 0 ? predictY(b) - L.aim : 88);
+        const target = hand ? U.clamp((I.mouse.y % 160), COURT.y0 + PH / 2, COURT.y1 - PH / 2) : (b.vx > 0 ? predictY(b).y - L.aim : 88);
         L.py += U.clamp(target - L.py, -260 * dt, 260 * dt); L.py = U.clamp(L.py, COURT.y0 + PH / 2, COURT.y1 - PH / 2);
+        const scale = speed / Math.hypot(b.vx, b.vy);
+        b.vx *= scale; b.vy *= scale;
+        const previousX = b.x;
         b.x += b.vx * dt; b.y += b.vy * dt;
-        if (b.y < COURT.y0 + 4) { b.y = COURT.y0 + 4; b.vy = Math.abs(b.vy); }
-        if (b.y > COURT.y1 - 4) { b.y = COURT.y1 - 4; b.vy = -Math.abs(b.vy); }
+        if (b.y < COURT.y0 + 4) { b.y = 2 * (COURT.y0 + 4) - b.y; b.vy = Math.abs(b.vy); }
+        if (b.y > COURT.y1 - 4) { b.y = 2 * (COURT.y1 - 4) - b.y; b.vy = -Math.abs(b.vy); }
         if (b.x < COURT.x0 + 4) { b.x = COURT.x0 + 4; b.vx = Math.abs(b.vx); }
-        if (b.vx > 0 && b.x >= COURT.x1 - 4 && b.x < COURT.x1 + 6) {
+        if (b.vx > 0 && previousX < COURT.x1 - 4 && b.x >= COURT.x1 - 4) {
           const off = (b.y - L.py) / (PH / 2);
           if (Math.abs(off) <= 1.1) {
             let a;
@@ -127,9 +131,9 @@
         const L = s.lanes[i], segments = i ? P.segs : 1, top = L.py - PH / 2;
         c.fillStyle = '#12312f'; c.fillRect(0, 28, w, h - 40);
         if (L.b.vx > 0) {
-          const contact = predictY(L.b), off = U.clamp((contact - L.py) / PH + .5, 0, .999);
+          const { y: contact, vy } = predictY(L.b), off = U.clamp((contact - L.py) / PH + .5, 0, .999);
           const bin = Math.floor(off * segments);
-          const angle = i ? segments > 1 ? U.lerp(-Math.PI / 3, Math.PI / 3, bin / (segments - 1)) : 0 : Math.atan2(L.b.vy, L.b.vx);
+          const angle = i ? segments > 1 ? U.lerp(-Math.PI / 3, Math.PI / 3, bin / (segments - 1)) : 0 : Math.atan2(vy, L.b.vx);
           const hit = Math.abs(contact - L.py) <= PH * .55;
           U.circle(c, COURT.x1 - 5, contact, 4, hit ? C.good : C.bad);
           if (hit) {
@@ -247,7 +251,7 @@
     update(s, dt) { s.t += dt; s.acc += dt; while (s.acc >= 1 / 60) { s.acc -= 1 / 60; s.frame++; } },
     draw(c, s, P, W, H, I) {
       const unique = new Set(MAP.m).size, cells = MAP.w * MAP.h, bitmap = (MAP.w * 8 * MAP.h * 8 * 2) / 8, tilemap = cells + unique * 16;
-      const zoom = 2, tall = 8, rows = Math.ceil((H - 56) / (8 * zoom)), top = 8;
+      const zoom = 2, tall = 8, rows = Math.ceil((H - 56) / (8 * zoom));
       const sprites = Array.from({ length: P.n }, (_, i) => ({ i, x: Math.round(8 + ((i * 37 + s.t * (18 + (i % 5) * 7)) % 136)), y: P.align ? 58 : Math.round(58 + Math.sin(s.t * 1.1 + i * 0.5) * 6), color: [C.accent, C.pink, C.info, C.good, C.violet][i % 5] }));
       if (I.mouse.inside && I.mouse.x > 320) { sprites[0].x = U.clamp(Math.floor((I.mouse.x - 320) / zoom) - 4, 0, 150); sprites[0].y = U.clamp(Math.floor((I.mouse.y - 28) / zoom) - 4, 0, 114); }
       const start = P.rotate ? s.frame % P.n : 0, order = sprites.map((_, k) => sprites[(start + k) % P.n]), crowded = [], lost = new Set(), spans = [];
@@ -258,7 +262,7 @@
       }
       U.clear(c, H);
       U.pair(c, H, [
-        { label: 'background made of tiles', good: true, verdict: `${unique} tiles, ${tilemap} bytes`, caption: `the same picture stored as a bitmap takes ${bitmap.toLocaleString('en-US')} bytes` },
+        { label: 'background made of tiles', good: true, verdict: `${unique} tiles, ${tilemap} bytes`, caption: `patterns plus indices, excluding palettes. The same map stored as a bitmap takes ${bitmap.toLocaleString('en-US')} bytes` },
         { label: `sprites, ${P.limit} per line`, good: null, verdict: !lost.size ? 'every sprite is visible' : `${lost.size} sprites lose rows this frame`, verdictGood: !lost.size, caption: 'lines with too many sprites drop the rest; rotating the order spreads the loss over time' },
       ], (c, w, y0, y1, i) => {
         c.save(); c.imageSmoothingEnabled = false;
@@ -292,7 +296,13 @@
     let mx = Math.floor(px), my = Math.floor(py), steps = 0, side = 0;
     const ddx = Math.abs(1 / dx), ddy = Math.abs(1 / dy), sx = dx < 0 ? -1 : 1, sy = dy < 0 ? -1 : 1;
     let tx = (dx < 0 ? px - mx : mx + 1 - px) * ddx, ty = (dy < 0 ? py - my : my + 1 - py) * ddy;
-    while (steps < 64) { if (tx < ty) { tx += ddx; mx += sx; side = 0; } else { ty += ddy; my += sy; side = 1; } steps++; path?.push([mx, my]); if (GRID[my]?.[mx]) break; }
+    while (steps < 64) {
+      if (tx < ty) { tx += ddx; mx += sx; side = 0; }
+      else { ty += ddy; my += sy; side = 1; }
+      steps++;
+      path?.push([mx, my, side === 0 ? tx - ddx : ty - ddy]);
+      if (GRID[my]?.[mx]) break;
+    }
     const dist = side === 0 ? tx - ddx : ty - ddy;
     return { dist, side, cell: GRID[my]?.[mx] || 1, steps };
   }
@@ -311,8 +321,9 @@
     params: [range('cols', 'Screen columns', 16, 400, 200, 8), range('fov', 'Field of view', 40, 110, 76, 2, '°'), toggle('fix', 'Correct fisheye', true), toggle('face', 'Face a flat wall', false)],
     play: { controls: 'W/S or arrows · hold sides to turn', tap: 'steer' },
     hint: 'Point across the view to trace one column. The gold cells show its DDA steps. Face a flat wall and disable correction to see the edges shrink. Hold the top center to walk.',
-    init: () => ({ t: 0, x: 2.5, y: 8.5, a: 0, image: masonry() }),
+    init: () => ({ t: 0, clock: 0, x: 2.5, y: 8.5, a: 0, image: masonry() }),
     update(s, dt, P, I) {
+      s.clock += dt;
       if (P.face) return;
       s.t += dt;
       if (I.auto) {
@@ -331,7 +342,7 @@
     draw(c, s, P, W, H, I) {
       const { x, y, a } = P.face ? { x: 7, y: 2.5, a: -Math.PI / 2 } : s;
       const f = 200 / Math.tan(P.fov * Math.PI / 360), dx = Math.cos(a), dy = Math.sin(a);
-      const path = [], probe = Math.floor(P.cols * (I.mouse.inside && I.mouse.x < 400 ? clamp(I.mouse.x / 400, 0, .999) : .5 + .31 * Math.sin(s.t)));
+      const path = [], probe = Math.floor(P.cols * (I.mouse.inside && I.mouse.x < 400 ? U.clamp(I.mouse.x / 400, 0, .999) : .5 + .31 * Math.sin(s.t)));
       const rays = Array.from({ length: P.cols }, (_, i) => {
         const u = ((i + .5) * 400 / P.cols - 200) / f;
         const vx = dx - u * dy || 1e-12, vy = dy + u * dx || 1e-12;
@@ -339,9 +350,10 @@
         return { ...hit, x: x + hit.dist * vx, y: y + hit.dist * vy, len: hit.dist * Math.hypot(vx, vy) };
       });
       const ray = rays[probe];
+      const crossing = Math.floor(s.clock * 6) % path.length;
       U.clear(c, H);
       U.lanes(c, H, [{ label: `Grid DDA · ${path.length} crossings`, good: P.fix, verdict: `ray ${ray.len.toFixed(2)} · forward ${ray.dist.toFixed(2)}`,
-        caption: 'The gold tick above the wall picks the ray on the map. Wall height uses ' + (P.fix ? 'forward depth.' : 'total ray length.') }], () => {
+        caption: 'Point across the wall to pick a ray. The white dot steps across each grid line. Wall height uses ' + (P.fix ? 'forward depth.' : 'total ray length.') }], () => {
         c.save(); c.beginPath(); c.rect(0, 28, 400, 280); c.clip();
         c.fillStyle = C.grid; c.fillRect(0, 28, 400, 140);
         c.fillStyle = C.line; c.fillRect(0, 168, 400, 140);
@@ -355,7 +367,7 @@
           c.fillStyle = C.bg; c.globalAlpha = Math.min(.82, .06 * r.dist + (r.side ? .16 : 0));
           c.fillRect(left, top, width, height); c.globalAlpha = 1;
         });
-        c.fillStyle = C.accent; c.fillRect(probe * 400 / P.cols - 1, 28, 3, 13);
+        c.fillStyle = C.accent; c.fillRect((probe + .5) * 400 / P.cols - 1, 28, 3, 13);
         c.restore();
         c.save(); c.translate(408, 56);
         GRID.forEach((row, j) => row.forEach((value, i) => {
@@ -363,9 +375,14 @@
         }));
         c.fillStyle = C.info + '42'; c.beginPath(); c.moveTo(x * 14, y * 14);
         rays.forEach(r => c.lineTo(r.x * 14, r.y * 14)); c.fill();
-        for (const [i, j] of path) { c.fillStyle = C.accent + '88'; c.fillRect(i * 14, j * 14, 13, 13); }
+        path.forEach(([i, j], n) => {
+          c.fillStyle = n === crossing ? C.accent : C.accent + '88';
+          c.fillRect(i * 14, j * 14, 13, 13);
+        });
         c.strokeStyle = C.yellow; c.lineWidth = 2;
         c.beginPath(); c.moveTo(x * 14, y * 14); c.lineTo(ray.x * 14, ray.y * 14); c.stroke();
+        const t = path[crossing][2] / ray.dist;
+        U.circle(c, U.lerp(x, ray.x, t) * 14, U.lerp(y, ray.y, t) * 14, 2.5, C.ink, C.bg);
         U.circle(c, ray.x * 14, ray.y * 14, 3, C.yellow); U.circle(c, x * 14, y * 14, 4, C.ink);
         c.restore();
       });

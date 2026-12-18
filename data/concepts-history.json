@@ -7,7 +7,7 @@
   "num": "118",
   "level": "intro",
   "tagline": "A bouncing dot became a game when visitors could change its flight.",
-  "text": "Tap low on the scope. Will the ball clear the net? At Brookhaven, visitors turned a knob and pressed a button to find out. An ==analog computer== represented motion with changing voltages. An ==oscilloscope== traced the court and ball. Change gravity and the very same shot plays differently. Try that on a digital machine and you have another decision to make. How often should you update the ball? Wait too long between steps and even the landing spot can move.",
+  "text": "Tap low on the scope. How far from the dashed arc will the ball land? At Brookhaven, visitors turned a knob and pressed a button to find out. An ==analog computer== represented motion with changing voltages. An ==oscilloscope== traced the court and ball. Change gravity and the very same shot plays differently. Try that on a digital machine and you have another decision to make. How often should you update the ball? Wait too long between steps and even the landing spot can move.",
   "prompt": "Integrate the same launch with semi-implicit Euler at 1 ms, 60 Hz and 15 Hz. Apply gravity and optional speed-dependent drag. Detect the first ground crossing, damp rebounds and compare landing positions against the 1 ms run. Keep display persistence independent of physics.",
   "sections": [
    [
@@ -90,7 +90,7 @@
   "sections": [
    [
     "Implementation example",
-    "On an NTSC line, the chip counts 68 color clocks while the beam returns and 160 while it draws. The CPU gets one cycle for every three clocks. That leaves (68 + 160) ? 3 = 76 cycles for the entire line. A color change due at the left edge has a tighter deadline. After 23 cycles the beam is already one clock into the visible picture. Point at the rocket to see which row and clock you are racing."
+    "On an NTSC line, the chip counts 68 color clocks while the beam returns and 160 while it draws. The CPU gets one cycle for every three clocks. That leaves (68 + 160) ÷ 3 = 76 cycles for the entire line. A color change due at the left edge has a tighter deadline. After 23 cycles the beam is already one clock into the visible picture. Point at the rocket to see which row and clock you are racing."
    ],
    [
     "Why it matters today",
@@ -133,7 +133,7 @@
   "sections": [
    [
     "Implementation example",
-    "The sprite list lives in object attribute memory (==OAM==). The chip checks each entry?s height against the next line and copies matching records into a 32-byte buffer. Each record needs four bytes. Even a transparent row can occupy one of those eight places. Set Sprites to 9, align them and stop rotation. Move the outlined creature one row at a time and look for the missing rows returning."
+    "The sprite list lives in object attribute memory (==OAM==). The chip checks each entry’s height against the next line and copies matching records into a 32-byte buffer. Each record needs four bytes. Even a transparent row can occupy one of those eight places. Set Sprites to 9, align them and stop rotation. Move the outlined creature one row at a time and look for the missing rows returning."
    ],
    [
     "Why it matters today",
@@ -176,7 +176,7 @@
   "sections": [
    [
     "Implementation example",
-    "Start in the square containing the eye. If the ray will cross a vertical grid line sooner than a horizontal one, step into the next column of the map. Otherwise step into the next row. Stop at a solid tile. On a vertical wall, the fraction of the hit?s height on the map picks a strip of the wall texture. The depth of the hit tells you how tall to draw that strip."
+    "Start in the square containing the eye. If the ray will cross a vertical grid line sooner than a horizontal one, step into the next column of the map. Otherwise step into the next row. Stop at a solid tile. On a vertical wall, the fractional part of the hit’s map Y coordinate picks a strip of the wall texture. The depth of the hit tells you how tall to draw that strip."
    ],
    [
     "Why it matters today",
