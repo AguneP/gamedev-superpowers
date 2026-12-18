@@ -5,18 +5,19 @@ type Context = CanvasRenderingContext2D;
 type Draw = (context: Context, time: number) => void;
 type TuneRound = Extract<Round, { kind: 'tune' }>;
 
-export const LOOK_SIZE = { width: 240, height: 150, skyline: 50 };
+export const LOOK_SIZE = { width: 240, height: 150 };
 export const TUNE_SIZE = { width: 480, height: 220 };
 const BACKING = '#0d1413';
 
 let kit: Promise<PixelKit> | undefined;
 export const loadKit = () => (kit ??= loadEngine().then(({ U }) => U));
 
-export function mountStage(canvas: HTMLCanvasElement, width: number, height: number, draw: Draw) {
+export function mountStage(canvas: HTMLCanvasElement, width: number, height: number, draw: Draw, autoplay = true) {
   const context = canvas.getContext('2d')!;
-  canvas.style.aspectRatio = `${width} / ${height}`;
   let frame = 0;
-  const start = performance.now();
+  let start = performance.now();
+  let paused = !autoplay;
+  let time = 0;
   let visible = false;
   let stopped = false;
 
@@ -25,7 +26,8 @@ export function mountStage(canvas: HTMLCanvasElement, width: number, height: num
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     context.imageSmoothingEnabled = false;
     context.clearRect(0, 0, width, height);
-    draw(context, (now - start) / 1000);
+    if (!paused) time = (now - start) / 1000;
+    draw(context, time);
   };
   const tick = (now: number) => {
     paint(now);
@@ -33,7 +35,7 @@ export function mountStage(canvas: HTMLCanvasElement, width: number, height: num
   };
   const run = () => {
     cancelAnimationFrame(frame);
-    if (visible && !stopped) frame = requestAnimationFrame(tick);
+    if (visible && !paused && !stopped) frame = requestAnimationFrame(tick);
   };
 
   const resize = new ResizeObserver(() => {
@@ -49,6 +51,13 @@ export function mountStage(canvas: HTMLCanvasElement, width: number, height: num
   view.observe(canvas);
 
   return {
+    play: (playing: boolean, position = time) => {
+      paused = !playing;
+      time = position;
+      start = performance.now() - time * 1000;
+      paint(performance.now());
+      run();
+    },
     stop: () => {
       stopped = true;
       cancelAnimationFrame(frame);
@@ -102,6 +111,27 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   const C = U.C as Record<string, string>;
   const { width: W, height: H } = LOOK_SIZE;
   const line = 122;
+
+  if (scene === 'ledge' || scene === 'landing') {
+    const late = scene === 'ledge';
+    return (context, time) => {
+      const t = time % 2.2;
+      const x = 30 + 90 * t;
+      const fall = Math.max(0, t - 0.65);
+      const launch = Math.max(0, t - (late ? 0.77 : 0.85));
+      const jumping = variant !== 'strict' && launch > 0;
+      const ground = late ? 96 : line;
+      const y = jumping ? ground - 255 * launch + 255 * launch ** 2 :
+        late ? ground + 255 * fall ** 2 : Math.min(line, 28 + 94 * (t / 0.85) ** 2);
+      U.world(context, 0, 0, W, H, { theme: 'dusk', line: H + 20, ground: false, seed: 4 });
+      if (late) {
+        U.platform(context, 0, ground, 89, H - ground);
+        U.platform(context, 168, ground, W - 168, H - ground);
+      } else U.platform(context, 0, ground, W, H - ground);
+      U.hero(context, x, Math.min(y, jumping ? ground : H + 40), { h: 28, color: C.accent, air: y !== ground, run: t * 14 });
+      if (t > (late ? 0.77 : 0.73) && t < 1.12) label(context, 'JUMP', W / 2, 18, C.ink);
+    };
+  }
 
   if (scene === 'fps') {
     const fps = Number(variant);
@@ -350,7 +380,7 @@ export function tuneScene(U: PixelKit, round: TuneRound, state: TuneState): Draw
     if (speed == null) return null;
     const seconds = tuneSeconds(round, speed);
     const since = time - state.launched;
-    return { speed, seconds, t: Math.min(since % (seconds + 1.2), seconds), landed: since >= seconds };
+    return { speed, seconds, t: Math.min(since, seconds), landed: since >= seconds };
   };
 
   const landings = (context: Context, showLast: boolean) => {
