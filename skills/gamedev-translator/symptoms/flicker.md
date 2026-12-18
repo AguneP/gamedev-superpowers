@@ -6,32 +6,41 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
-## Origins of video games
+## Origins
 
-- Screen tearing: [Racing the beam (1977)](../../game-history/lessons/racing-the-beam.md)
-- Sprites flicker when many share a row: [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md)
+- Sprites flicker when many share a row: [NES tiles and the missing ninth sprite](../../game-history/lessons/tiles-and-sprites.md)
+- Road shimmers at the horizon: [Mode 7 and the road to the horizon](../../game-history/lessons/mode-7.md)
+
+## Engines that changed games
+
+- Vertices crawl during a slow pan: [Why PlayStation textures wobble](../../game-classic-engines/lessons/playstation-polygons.md)
 
 ## 2D game art
 
 - Pixel art shimmers: [Integer pixel scaling](../../game-art-2d/lessons/pixel-scaling.md)
 
+## Game loop & time
+
+- A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS: [From click to photon](../../game-loop/lessons/input-latency.md)
+
 ## 3D graphics
 
-- two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera: [Z-fighting](../../game-rendering/lessons/z-fighting.md)
-- jagged, crawling edges when the camera moves; thin wires and fences flicker; foliage shimmers: [Anti-aliasing](../../game-rendering/lessons/anti-aliasing.md)
 - stripes or moiré on lit surfaces (shadow acne); shadow edges shimmer when the camera turns: [Shadow maps](../../game-rendering/lessons/shadow-maps.md)
+- jagged, crawling edges when the camera moves; thin wires and fences flicker; foliage shimmers: [Anti-aliasing](../../game-rendering/lessons/anti-aliasing.md)
+- two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera: [Z-fighting](../../game-rendering/lessons/z-fighting.md)
 
 ## Textures & materials
 
 - distant textures sparkle or shimmer; moire patterns on fences or tiles: [Mipmaps](../../game-textures/lessons/mipmaps.md)
 - shimmering text edges on world-space UI as it moves: [Signed distance fields](../../game-textures/lessons/signed-distance-fields.md)
+- terrain pages flash old data: [Virtual texturing](../../game-textures/lessons/virtual-texturing.md)
 
 ## Lighting & ray tracing
 
+- bright sparkles in rough reflections when the sky has a sun: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - ray-traced shadows look noisy or speckled; acne or dark speckles on surfaces with RT shadows: [Real-time ray tracing](../../game-lighting/lessons/ray-tracing.md)
 - image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; scenes with many lights are much noisier than scenes with one: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
-- bright sparkles in rough reflections when the sky has a sun: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 
 ## Performance
 
@@ -56,8 +65,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Materials & surfaces
 
-- specular highlights sparkle or crawl on glossy normal-mapped surfaces: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
 - my decal flickers or z-fights with the wall: [Decals](../../game-materials/lessons/decals.md)
+- specular highlights sparkle or crawl on glossy normal-mapped surfaces: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
 
 ## Environment rendering
 

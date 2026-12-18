@@ -3,7 +3,7 @@
   "slug": "image-based-lighting",
   "name": "Image-based lighting",
   "tagline": "light a scene from a picture of the world around it",
-  "text": "Image-based lighting (IBL) treats a picture of the surroundings, usually an HDR cubemap, as a light that wraps around the object. Every texel is a tiny distant light. Summing thousands of texels per pixel is far too slow, so the picture is processed once into two small things. For diffuse light, the whole image collapses into nine spherical harmonic (SH) coefficients per color channel. Ramamoorthi and Hanrahan (2001) showed that a diffuse surface blurs the lighting so much that order-2 SH gives about 1 percent average error, and the irradiance for a normal n becomes a quadratic polynomial in n. For specular light, Karis's split-sum approximation (2013) breaks the integral into two precomputed parts: a prefiltered cubemap whose mip levels get blurrier for rougher surfaces, and a small 2D lookup table that returns a scale and a bias for F0, indexed by roughness and N dot V. At runtime that is two texture fetches and a multiply. The source can be a photographed HDRI, a baked probe or a live sky. What decides whether it looks right is control: the sun must not be counted twice, indoor spaces need local probes instead of the sky, and specular occlusion must stop surfaces from reflecting a sky they cannot see.",
+  "text": "A chrome ball on the beach should show blue sky above and warm sand below. ==Image-based lighting== uses a panoramic capture as a source of incoming light. Prefilter it into broader reflections for rough surfaces and a softer diffuse result. One capture saves work but cannot move the nearby pier correctly as the ball rolls past.",
   "prompt": "Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap and clamp or remove the sun; project to 9 SH coefficients per channel and evaluate irradiance with the Ramamoorthi constants (0.429043, 0.511664, 0.743125, 0.886227, 0.247708); prefilter the cubemap with GGX importance sampling (1024 samples, N=V=R, cosine weighted) into about 6 mips, mip = roughness x (mips - 1); bake a 128x128 RG16F split-sum table over (NoV, roughness). Shade: diffuse = albedo / pi x irradianceSH(n) x ao; specular = prefiltered(R, roughness) x (F0 x lut.x + lut.y) x specularAO. Add debug views for the irradiance, each prefiltered mip, and a chrome and a white sphere.",
   "sections": [
    [
@@ -11,8 +11,8 @@
     "Use it for any physically based 3D game: it is the cheapest way to make metals, glass and glossy paint look like they belong in the scene, and it lights characters and props from the sky. Use a distant probe (one sky cubemap plus SH) outdoors and baked local reflection probes indoors, because a sky probe is infinitely far away and shows the sky inside a closet. Do not build the full pipeline for a flat-shaded, toon or pixel-art look or for a 2D game: a two-color hemisphere ambient (sky color on top, ground color below) is enough. If the engine already ships Sky Light, Environment or Reflection Probes, configure those; write your own prefilter only for a custom renderer, a web viewer or a target the engine does not cover. Do not use IBL as the only light for a big interior: add global illumination (lightmaps, probe volumes or Lumen) and specular occlusion."
    ],
    [
-    "Lighting a room",
-    "For a flat interior, check the color pipeline before raising light intensities. Mark color maps as sRGB, keep normal and roughness data linear, connect the normal maps and set a fixed exposure and tone curve. Turn off the direct lights. A uniform fill hides the room shape and leaves metals with nothing to reflect. In three.js, prefilter a small lit proxy of the room once with PMREMGenerator.fromScene, assign the result's texture to scene.environment at low intensity and reduce the old ambient fill. Keep the render target until the environment is replaced, then dispose of it. Compare the same view with and without the probe.\n\nCount the exact shadow casters in the level data—do not guess. Each shadowed point light renders six cube-map views per update, and every mesh with castShadow enabled (such as hundreds of flat floor tiles or wall blocks) multiplies draw calls across all those views. Cut needless shadow cost while you are in the lighting code (disable castShadow on flat floors, or keep shadows only on the nearest or hero point lights), or explicitly state the exact light and view count, the incremental texture/pass cost of your edits, and a concrete draw-call and frame-time check. Halving map width and height quarters texels but leaves the draw count alone."
+    "Why it matters today",
+    "Turn off the direct lights and keep exposure fixed. A chrome sphere in an empty black environment goes dark. Place a capture of the room around it and the windows reappear in the metal. A second capture behind a doorway costs memory, but keeps the bright window from following you into a closet."
    ],
    [
     "Implementation example",
@@ -21,6 +21,10 @@
    [
     "Common mistakes",
     "Using an 8-bit sky image: the sun is stored as 1.0, the same as a white wall, so there are no real highlights and the lighting is flat; use .hdr or .exr floats. Leaving the sun in the HDRI and also adding a directional light: the sun lights the scene twice (on a clear morning Filament's measured table gives about 100,000 lux from the sun and 20,000 from the sky, so diffuse comes out roughly 1.8 times too bright) and the copy inside the cubemap casts no shadow. Paint nearby sky over the sun disc, or clamp it, and let the directional light carry it. Converting an unclipped HDRI to half floats: values above 65504 become infinity and the infinities spread through every mip; clamp first. One global sky probe used indoors, so rooms glow with sky light; replace it with local probes or GI and apply specular occlusion, and apply occlusion only to indirect light. A prefilter with too few samples or no source-mip sampling shows bright dots, and cubemap seams show on rough surfaces; enable seamless filtering and sample a blurred source mip. SH ringing: a bright sun in the data makes the reconstruction go negative on the far side, so clamp irradiance at zero, remove the sun from the data or window the coefficients."
+   ],
+   [
+    "Audit local lights before adding fill",
+    "Fix exposure, check color texture decoding and inspect normal maps. In three.js, test a prefiltered room capture as scene.environment with direct lights disabled. Keep the PMREM render target alive until replacement and dispose of it then. Count shadowed point lights, six cube views per update and actual shadow casters. Remove unnecessary casters only after checking for leaks. Report texture bytes, draw calls and frame time from the same camera."
    ]
   ],
   "related": [
@@ -71,22 +75,23 @@
   ],
   "category_id": "light",
   "category": "Lighting & ray tracing",
-  "num": "155"
+  "num": "155",
+  "level": "core"
  },
  {
   "slug": "area-lights",
   "name": "Area lights and light shapes",
   "tagline": "real lights have size, so highlights and shadows should too",
-  "text": "A point light has no size. On a smooth surface its highlight is a dot as small as one pixel and its shadow edge is razor sharp, which is why scenes lit only by points look like plastic. Real lights have area: a window, a fluorescent tube, a screen. An area light spreads its emission over a shape, so the highlight takes the shape of the light and glossy surfaces show a recognizable reflection. Two real-time methods dominate. The representative point method (Karis, 2013) keeps the usual BRDF and only moves the light: for each pixel it picks the point on the sphere or tube nearest to the reflection ray, shades as if the light were there, then divides out the extra energy so a bigger light is not brighter by accident. Linearly Transformed Cosines, or LTC (Heitz, Dupuy, Hill and Neubelt, 2016), approximate each GGX lobe with a cosine lobe bent by a 3x3 matrix stored in a small lookup table indexed by roughness and view angle. Apply the inverse matrix to the light's corners and the lighting integral turns into a noise-free polygon formula made of edge integrals. The authors reported about 0.9 ms on a PS4 at 1080p for diffuse plus specular. Neither method gives correct shadows.",
-  "prompt": "Add sphere, tube and rectangle lights next to point and spot. Sphere: closest point on the sphere to the reflection ray, c = L + centerToRay x saturate(radius / |centerToRay|); widen roughness a' = saturate(a + radius / (2 x dist)); multiply specular by (a / a')^2. Tube: closest point on the segment, multiply by a / a'. Rectangle: fetch a 3x3 matrix from a 64x64 table by (roughness, sqrt(1 - NoV)), transform the corners, clip to the horizon, sum the edge integrals; diffuse uses the identity matrix. Keep inverse-square falloff and set intensity in lumens so resizing does not change brightness. Debug view: draw each light's shape and its representative point.",
+  "text": "A pinprick on a polished floor turns into a long streak when you replace a bulb with a tube. An ==area light== has a shape the floor can reflect. Different parts can also hide behind a blocker, softening the shadow edge. Computing which parts are visible takes more work than testing a single point.",
+  "prompt": "Implement sphere, tube and rectangular emitters. Hold total radiant flux fixed when changing size and normalize emitted radiance by area and angular distribution. For rectangles integrate the solid angle using linearly transformed cosines and clip to the horizon. Do not multiply the resulting integral by a second inverse-square factor. Compare against numerical quadrature at two distances and report visibility sampling separately.",
   "sections": [
    [
     "When to use it",
     "Use sphere and tube lights for bulbs, lamps, neon and fluorescent tubes: they are cheap enough for dozens in view. Use rectangle lights (LTC) for windows, TVs, softboxes and signs, where the shape of the highlight is part of the look; budget them as hero lights, not hundreds. Use IES profiles for real fixtures, such as a downlight or a street lamp, where the angular pattern matters, and cookies, gobos or light functions for patterns such as window blinds, foliage shadows or a flickering fire. Do not use real-time area lights on mobile or standalone VR: bake them into lightmaps, or fake them with a spot light plus a cookie and a soft source radius. Do not expect real-time area light shadows to be exact: LTC and the representative point give no shadows at all, and engines approximate them as a point light or with a shadow map; use baked light for soft large shadows. For a flat or toon look the shape of a highlight is art-directed anyway, so a point light and a painted highlight are enough."
    ],
    [
-    "Shapes, profiles, cookies and emissive meshes",
-    "Point and spot lights are punctual: only a position, a direction and cone angles. Sphere, tube (capsule), disk and rectangle lights have size. Frostbite converts every area light to luminance (nits) for shading: a sphere of radius 15 cm that emits 1500 lm has a luminance of about 1688 nits. Set the intensity of an area light in lumens if you want the room to keep its brightness when the light grows (highlights then get bigger and dimmer), or in nits if you want a screen or a lit panel to keep its surface brightness (the room gets brighter as it grows). An IES profile stores candela per angle for a real fixture, measured as if the lamp were a tiny point, so apply it to point and spot lights only. A cookie or light function multiplies the light by a texture or material. An emissive mesh looks bright but, by itself, lights nothing: it needs global illumination or a real light placed with it. Frostbite documents that its emissive surfaces produce only color and bloom, not light, and added a tool to place matching area lights; Godot says emission does not affect nearby objects unless baked or screen-space indirect lighting is enabled."
+    "Why it matters today",
+    "Stretch a lit panel to twice its area. If the brightness per square meter stays fixed, the panel emits twice as much light. If the fixture has a fixed output in lumens, each square meter now emits half as much. Choose which quantity to hold steady before judging the new reflection."
    ],
    [
     "Implementation example",
@@ -133,22 +138,23 @@
   ],
   "category_id": "light",
   "category": "Lighting & ray tracing",
-  "num": "156"
+  "num": "156",
+  "level": "intro"
  },
  {
   "slug": "light-units",
   "name": "Physical light units, color temperature and exposure",
   "tagline": "give every light a real unit and the camera a real exposure",
-  "text": "A light needs a number, and the number needs a unit. A made-up intensity of 3.0 works only in one scene; physical units keep the ratios true. Lumen (lm) is the total light a lamp emits. Candela (cd, lumens per steradian) is what a point light sends in one direction, so a point light's candela is lumens divided by 4 pi. Lux (lm per square meter) is how much light lands on a surface, which is why the sun is given in lux. Nit (cd per square meter) is how bright a surface or the sky looks, so emissive screens and skies use it. Real scenes span a huge range: about 0.25 lux for a full moon, 500 in an office, 1,000 on an overcast day, 100,000 in direct sun. No sensor shows all of that at once, so a physical renderer adds a camera. Its three settings, aperture N, shutter time t and ISO S, fold into one number, EV100 = log2(N squared / t x 100 / S), and the lighting is multiplied by 1 / (1.2 x 2^EV100) before bloom and tone mapping. Color temperature in kelvin sets a light's hue; 6500 K is white, lower is orange, higher is blue. Mixing arbitrary intensities with real ones breaks exposure and bloom.",
-  "prompt": "Make lights and camera physical. Units: directional = lux, point and spot = lumens (candela = lm / 4 pi for a point light), area and emissive = nits, sky = nits. Camera: aperture, shutter, ISO; EV100 = log2(N^2 / t x 100 / S); exposure = 1 / (1.2 x 2^EV100); multiply lighting by exposure before bloom and tone mapping, or pre-expose the lights so half floats do not overflow. Color: Kelvin to linear RGB with Krystek's formula, divided by the value at 6500 K so 6500 K is white. Provide presets: sun 100000 lx, overcast 1000, office 500, moon 0.25, bulb 800 lm. Debug overlay: EV100, exposure scale and the luminance at screen center; a 0.18 gray card in sun at EV100 14.6 must read about 0.19.",
+  "text": "Walk from a sunny courtyard into an office and the desk looks black. The camera may still be set for daylight. ==Lux== measures light arriving at a surface. ==Exposure== sets how much of that light reaches the image. A shift from 100,000 to 500 lux spans almost eight stops. Automatic adaptation takes time and can hide a bad light setting.",
+  "prompt": "Record incident lux, camera EV100 and linear gray-card output before display mapping. For exposure = 1 / (1.2 × 2^EV100), a perpendicular 18% Lambertian card under 100,000 lux at EV100 14.6 should read about 0.19. Disable adaptation for the test. Verify that raising EV100 by one halves the reading.",
   "sections": [
    [
     "When to use it",
     "Use physical units for realistic or mixed indoor and outdoor games, day and night, and any project that shares lighting rigs between levels or imports lights from Blender or from real references. Fixed exposure plus real units makes a rig reusable: a 500 lux room looks the same in every level. Do not convert a finished stylized game or a single-condition mobile game just for correctness: a handful of tuned intensities with a fixed exposure is simpler, and Godot's own docs warn that physical units do not by themselves make a project look better. Do not use physical units to rescue flat lighting. Use them when the problem is that lights do not agree with each other, bloom fires on the wrong things, or exposure collapses when the sun comes into view. If you keep arbitrary units, still write down the ratios (sun, sky, indoor lamp) and fix the exposure."
    ],
    [
-    "Reference values",
-    "Illuminance (lux): starlight 0.0001, full moon about 0.25 (Wikipedia lists 0.05 to 0.3), family living room 50, office 320 to 500, overcast day 1,000 to 2,000, full daylight in shade 10,000 to 25,000, direct sunlight 32,000 to 100,000. Frostbite measured a clear March day in California at about 100,000 lux from the sun and 20,000 to 25,000 from the sky. Light output: a candle is about 12.6 lm, a household bulb 800 lm (Filament), a ceiling lamp 400 to 800 lm, a street light 1,000 to 40,000 lm in Unity's table. Watts measure power used, not light: efficacy is 14 to 35 lm/W for incandescent and 28 to 100 lm/W for LED (Filament). Display luminance: an sRGB monitor targets 80 nits, SDR grading 100, desktop LCDs 200 to 300, HDR screens about 400 to 2,500. A clear sky is around 8,000 nits and an overcast sky around 2,000 (Frostbite); the sun's disc is about a billion nits (Filament; Wikipedia gives 1.6 billion). Color temperature: candle 1,850 K, household tungsten 2,500 to 2,900 K, sun at noon 5,000 to 5,400 K, daylight 5,500 to 6,500 K, overcast sky 6,000 to 7,500 K, shade 7,000 to 8,000 K."
+    "Why it matters today",
+    "An office at 500 lux and a courtyard at 100,000 lux differ by a factor of 200. Seven doublings give 128 and eight give 256. That puts the difference at about 7.64 stops. Lock the exposure while you compare the gray card, then watch how automatic exposure can make both rooms look equally bright."
    ],
    [
     "Implementation example",
@@ -195,6 +201,7 @@
   ],
   "category_id": "light",
   "category": "Lighting & ray tracing",
-  "num": "157"
+  "num": "157",
+  "level": "core"
  }
 ]

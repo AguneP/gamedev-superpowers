@@ -37,6 +37,13 @@
     "book": "gea3",
     "where": "Ch. 8 The Game Loop and Real-Time Simulation (measuring and clamping time)",
     "why": "How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling."
+   },
+   {
+    "title": "Idle and Physics Processing",
+    "by": "Godot Engine",
+    "why": "Compare per-frame callbacks with the separate physics clock.",
+    "kind": "doc",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
    }
   ],
   "engines": {
@@ -56,19 +63,19 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "gea3",
-    "where": "Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop",
-    "why": "How a real engine splits a frame, measures it and budgets each subsystem."
-   },
-   {
     "kind": "talk",
     "title": "Myths and Misconceptions of Frame Pacing",
     "by": "Alen Ladavac (Croteam)",
     "year": 2019,
     "venue": "Reboot Develop Blue 2019",
     "url": "https://www.youtube.com/watch?v=n0zT8YSSFzw",
-    "why": "Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth."
+    "why": "Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.",
+    "first": true
+   },
+   {
+    "book": "gea3",
+    "where": "Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop",
+    "why": "How a real engine splits a frame, measures it and budgets each subsystem."
    },
    {
     "kind": "tool",
@@ -117,6 +124,13 @@
     "book": "gpugems",
     "where": "Ch. 28 Graphics Pipeline Performance",
     "why": "A step-by-step method to find which pipeline stage is the bottleneck before optimizing."
+   },
+   {
+    "title": "Frame Pacing library",
+    "by": "Android Developers",
+    "why": "See how presentation timestamps and fences address uneven delivery and queue buildup.",
+    "kind": "doc",
+    "url": "https://developer.android.com/games/sdk/frame-pacing"
    }
   ],
   "engines": {
@@ -136,7 +150,16 @@
   ],
   "refs": [
    {
-    "first": true,
+    "kind": "talk",
+    "title": "Beyond Framerate: Taming Your Timeslice Through Asynchrony",
+    "by": "Ben Sunshine-Hill (Havok)",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice",
+    "why": "Async task processing that guarantees an exact time limit for the AI step and uses idle cores.",
+    "first": true
+   },
+   {
     "book": "aifg3",
     "where": "Ch. 10 Execution Management (scheduling, anytime algorithms, level-of-detail AI)",
     "why": "The most complete treatment of AI budgets: frequency and phase scheduling, priority schedulers, interruptible algorithms."
@@ -153,15 +176,6 @@
     "year": 2000,
     "url": "https://www.gamedeveloper.com/programming/more-ai-in-less-processor-time-egocentric-ai",
     "why": "Global per-frame AI budget with priority allocation across agents."
-   },
-   {
-    "kind": "talk",
-    "title": "Beyond Framerate: Taming Your Timeslice Through Asynchrony",
-    "by": "Ben Sunshine-Hill (Havok)",
-    "year": 2017,
-    "venue": "GDC 2017",
-    "url": "https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice",
-    "why": "Async task processing that guarantees an exact time limit for the AI step and uses idle cores."
    },
    {
     "kind": "article",
@@ -254,7 +268,7 @@
     "by": "id Software",
     "year": 1997,
     "venue": "GitHub (id-Software/DOOM)",
-    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/d_net.c",
     "why": "Peers swap only ticcmds; no game tic runs until every player's input for it has arrived."
    },
    {
@@ -266,6 +280,13 @@
     "book": "gebb-doom",
     "where": "Software chapter, §Fixed Time Steps",
     "why": "DOOM's 35 Hz game tic: why it made demos and netplay deterministic and what it cost."
+   },
+   {
+    "title": "Determinism",
+    "by": "Erin Catto",
+    "why": "See why parallel creation order and floating-point contraction affect repeatability.",
+    "kind": "doc",
+    "url": "https://box2d.org/posts/2024/08/determinism/"
    }
   ],
   "engines": {

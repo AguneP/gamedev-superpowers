@@ -148,11 +148,12 @@
   });
 
   define('retargeting', {
+    tip: 'Drag to scrub both strides at the same phase',
     h: 392, fidelity: 'live-sim',
     hint: 'The blue walker is the source. Watch the white soles and the swing of the near arm. At 100% leg length the stride matches, but the rest poses can still disagree.',
     params: [range('ratio', 'Target hip height', 45, 115, 55, 5, '%'), toggle('rest', 'A-pose target')],
     init: () => ({ t: 0 }),
-    update(s, dt) { s.t += dt; },
+    update(s, dt, P, I) { s.t = I.mouse.down ? clamp(I.mouse.x / 640, 0, 1) * 2 : s.t + dt; },
     draw(c, s, P, W, H) {
       U.clear(c, H);
       const scale = P.ratio / 100;
@@ -241,6 +242,7 @@
     ctx.restore();
   }
   define('skeletal-skinning', {
+    tip: 'Drag across the sleeve to twist it',
     h: 308, fidelity: 'live-sim',
     modelNote: 'Evaluates real linear blend skinning versus dual-quaternion skinning on a 3D cylindrical sleeve mesh on the CPU and measures the live minimum ring radius.',
     hint: 'Follow the white seam as the glove turns. Blue and pink weights belong to the socket and glove. Stop the cycle to set an exact angle.',
@@ -251,11 +253,11 @@
       buffer.width = 160; buffer.height = 126;
       return { t: 0, buffer };
     },
-    update(s, dt) { s.t += dt; },
+    update(s, dt, P, I) { s.t += dt; s.angle = I.mouse.down ? clamp(I.mouse.x / 640, 0, 1) * 180 : null; },
     draw(c, s, P, W, H) {
       U.clear(c, H);
       const cycle = P.cycle ? clamp(0.75 + 0.75 * Math.sin(s.t * 1.8), 0, 1) : 1;
-      const angle = P.twist * cycle, twist = angle * pi / 180, bend = P.bend * pi / 180;
+      const angle = s.angle ?? P.twist * cycle, twist = angle * pi / 180, bend = P.bend * pi / 180;
       const meshes = [false, true].map(dual => armMesh(twist, bend, dual));
       U.pair(c, H, meshes.map(({ radius }, i) => ({
         label: i ? 'dual quaternion' : 'linear blend', good: !!i,
@@ -304,13 +306,14 @@
     return { hip, legs, error: contact.foot.y + 6 - contact.hit };
   }
   define('procedural-animation', {
+    tip: 'Drag across the course to inspect a footfall',
     h: 440, fidelity: 'live-sim',
     hint: 'White ticks mark the ground hits. Follow the planted foot over each edge. The tail uses the same damped response as the pelvis, with a longer half-life.',
     params: [range('rise', 'Step height', 0, 18, 14, 1, ' px'), toggle('rays', 'Show rays'), toggle('tail', 'Show tail'),
       range('half', 'Tail half-life', 0.04, 0.4, 0.18, 0.02, ' s')],
     init: () => ({ t: 0, pelvis: { x: 0, v: 0 }, tail: { x: 0, v: 0 } }),
-    update(s, dt, P) {
-      s.t += dt;
+    update(s, dt, P, I) {
+      s.t = I.mouse.down ? clamp(I.mouse.x / 640, 0, 1) * 448 / stride : s.t + dt;
       const offsets = walk(s.t).map(f => heightAt(s.t * stride + f.x, P.rise) - 174 + 1.5 * P.rise);
       spring(s.pelvis, Math.max(...offsets), dt, 0.09);
       spring(s.tail, course(s, P, true).hip.y - 133, dt, P.half);
@@ -534,11 +537,12 @@
     box(c, x - 6, y - 6, 12, 12, C.yellow);
   }
   define('secondary-motion', {
+    tip: 'Drag to scrub the turn and compare the two tails',
     h: 400, fidelity: 'live-sim',
     hint: 'Both robots turn at the same instant. Compare the white tips, measured relative to the hair tie. Switch off shoulder collision to let the hair pass through the body.',
     params: [range('half', 'Half-life', 40, 300, 110, 10, ' ms'), toggle('collision', 'Shoulder collision')],
     init: () => ({ t: 0 }),
-    update(s, dt) { s.t += dt; },
+    update(s, dt, P, I) { s.t = I.mouse.down ? clamp(I.mouse.x / 640, 0, 1) * 3 : s.t + dt; },
     draw(c, s, P, W, H) {
       U.clear(c, H);
       const chains = [false, true].map(timed => [30, 144].map(hz => pony(s.t, hz, timed, P)));
@@ -634,6 +638,7 @@
     c.restore();
   }
   define('facial-animation', {
+    tip: 'Drag down to open the jaw and right to increase the smile',
     h: 352, duration: 3, fidelity: 'model',
     modelNote: 'Models additive blendshape conflict and a jaw×smile corrective shape on a 2D pixel-art portrait with a synthesized syllable envelope rather than a 3D facial rig.',
     hint: 'Scrub the syllables. Lips meet on B and open for A. Turn off speech to pose the jaw by hand. Try the smile and jaw separately, then together.',
@@ -641,9 +646,13 @@
       range('brow', 'Brow tilt', -100, 100, 45, 5, '%'), range('blink', 'Blink', 0, 100, 0, 5, '%'),
       toggle('fix', 'Corrective on right'), toggle('eyes', 'Saccades + blinks on right'), toggle('speech', 'Ba ba ba')],
     init: () => ({ t: 0, clock: 0 }),
-    update(s, dt) { s.t = mod(s.t + dt, 3); s.clock += dt; },
+    update(s, dt, P, I) {
+      s.pose = I.mouse.down ? { jaw: clamp((I.mouse.y - 50) / 220, 0, 1) * 100,
+        smile: clamp(I.mouse.x / 640, 0, 1) * 100, speech: false } : null;
+      s.t = mod(s.t + dt, 3); s.clock += dt; },
     draw(c, s, P, W, H) {
       U.clear(c, H);
+      if (s.pose) P = { ...P, ...s.pose };
       const jaw = P.jaw / 100 * (P.speech ? vowel(s.t) : 1), smile = P.smile / 100;
       const additive = 16 * jaw + 16 * smile - 20;
       const crossings = [additive, additive - (P.fix ? 12 * jaw * smile : 0)];

@@ -385,6 +385,13 @@
     "venue": "Unity 6 Manual",
     "url": "https://docs.unity3d.com/Manual/JSONSerialization.html",
     "why": "JsonUtility for turning save-data classes into JSON and back, with its limits."
+   },
+   {
+    "title": "Evolution",
+    "by": "FlatBuffers",
+    "why": "Compare appending, deprecating and assigning stable field IDs.",
+    "kind": "doc",
+    "url": "https://flatbuffers.dev/evolution/"
    }
   ],
   "engines": {

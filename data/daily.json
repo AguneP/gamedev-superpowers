@@ -1,0 +1,1117 @@
+[
+  {
+    "kind": "look",
+    "lesson": "coyote-time",
+    "prompt": "Which runner can still jump just after leaving the ledge?",
+    "scene": "ledge",
+    "variants": [
+      "grace",
+      "strict"
+    ],
+    "hint": "Both get the same late press. Watch what happens beyond the edge.",
+    "why": "Coyote time keeps the ground jump available for a moment after you step off. It saves a late press without giving you a second jump.",
+    "source": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+  },
+  {
+    "kind": "look",
+    "lesson": "hit-stop",
+    "prompt": "Which strike uses hit-stop to give the blow more weight?",
+    "scene": "hitstop",
+    "variants": [
+      "hitstop",
+      "none"
+    ],
+    "hint": "Watch the blade and the target at contact.",
+    "why": "Hit-stop holds both poses at contact. Your eye gets time to read the hit before the enemy recoils. A flash alone leaves the swing moving.",
+    "source": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/"
+  },
+  {
+    "kind": "look",
+    "lesson": "screen-shake",
+    "prompt": "Which impact moves the camera?",
+    "scene": "hitstop",
+    "variants": [
+      "shake",
+      "hitstop"
+    ],
+    "hint": "Follow the torches, even when the blade lands.",
+    "why": "The torches move with the fighters when the camera shakes. A pause can sell a heavy hit while keeping the background steady.",
+    "source": "https://bevy.org/examples/camera/2d-screen-shake/"
+  },
+  {
+    "kind": "look",
+    "lesson": "texture-filtering",
+    "prompt": "Which sampler blends neighboring colors?",
+    "scene": "filtering",
+    "variants": [
+      "bilinear",
+      "nearest"
+    ],
+    "hint": "Look closely at the borders between squares.",
+    "why": "Bilinear filtering mixes four nearby texture samples. The new colors soften a hard edge, which can make small pixel art look blurry.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "look",
+    "lesson": "network-interpolation",
+    "prompt": "Which client smooths out the gaps between position updates?",
+    "scene": "network",
+    "variants": [
+      "interpolate",
+      "snap"
+    ],
+    "hint": "Watch the feet between the two posts.",
+    "why": "Interpolation keeps two known positions and draws the runner between them. You trade a little delay for fewer jumps when packets arrive.",
+    "source": "https://www.gabrielgambetta.com/entity-interpolation.html"
+  },
+  {
+    "kind": "look",
+    "lesson": "easing",
+    "prompt": "Which gate opens quickly, then eases to a stop?",
+    "scene": "easing",
+    "variants": [
+      "out",
+      "in"
+    ],
+    "hint": "The same amount of time passes between each pair of ghost images.",
+    "why": "An ease-out covers most of the distance early. The gaps shrink near the end as the gate slows down.",
+    "source": "https://easings.net/"
+  },
+  {
+    "kind": "look",
+    "lesson": "input-buffering",
+    "prompt": "Which runner remembers a jump pressed just before landing?",
+    "scene": "landing",
+    "variants": [
+      "buffer",
+      "strict"
+    ],
+    "hint": "The jump signal appears while both runners are falling.",
+    "why": "A jump buffer stores the early press for a short time. Landing consumes the stored press so you spring straight back up.",
+    "source": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+  },
+  {
+    "kind": "look",
+    "lesson": "frame-budget",
+    "prompt": "Which runner shows fewer distinct poses each second?",
+    "scene": "fps",
+    "variants": [
+      "8",
+      "30"
+    ],
+    "hint": "They cross the same distance in the same time. Watch the size of each step.",
+    "why": "Holding a pose longer leaves a bigger gap to the next position. The run takes just as long, but you see fewer samples of it.",
+    "source": "https://web.dev/articles/rendering-performance"
+  },
+  {
+    "kind": "look",
+    "lesson": "pixel-scaling",
+    "prompt": "Which checkerboard keeps every texel the same size?",
+    "scene": "filtering",
+    "variants": [
+      "nearest",
+      "uneven"
+    ],
+    "hint": "Compare the widths of adjacent columns. Both images have sharp edges.",
+    "why": "A whole-number enlargement gives each source pixel the same block of screen pixels. Rounding a fractional scale can leave alternating wide and narrow columns.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "look",
+    "lesson": "network-interpolation",
+    "prompt": "Which client predicts past a turn and has to snap back?",
+    "scene": "network",
+    "variants": [
+      "extrapolate",
+      "interpolate"
+    ],
+    "hint": "Look just beyond the posts when the runner reverses.",
+    "why": "Extrapolation carries the last velocity forward. A sudden reversal breaks that guess. Waiting for two real samples avoids that overshoot.",
+    "source": "https://gafferongames.com/post/snapshot_interpolation/"
+  },
+  {
+    "kind": "look",
+    "lesson": "easing",
+    "prompt": "Which gate travels at constant speed while it opens?",
+    "scene": "easing",
+    "variants": [
+      "linear",
+      "in"
+    ],
+    "hint": "Compare the trail marks left at equal time intervals.",
+    "why": "Linear motion covers equal distances in equal times. The other gate starts slowly and accelerates, so its last few marks spread out.",
+    "source": "https://easings.net/"
+  },
+  {
+    "kind": "look",
+    "lesson": "hit-stop",
+    "prompt": "Which attack follows through immediately after the flash?",
+    "scene": "hitstop",
+    "variants": [
+      "none",
+      "hitstop"
+    ],
+    "hint": "Both attacks flash. Compare the delay before the enemy moves back.",
+    "why": "With no hit-stop the blade keeps swinging through contact. Holding the impact pose delays the recoil and gives that moment more emphasis.",
+    "source": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/"
+  },
+  {
+    "kind": "order",
+    "lesson": "arcade-hardware",
+    "prompt": "Rebuild an arcade’s opening nights, earliest first.",
+    "items": [
+      "Pac-Man",
+      "Donkey Kong",
+      "Tron"
+    ],
+    "hint": "The barrel jumper arrived between the maze and the movie tie-in.",
+    "why": "Pac-Man reached arcades in 1980. Donkey Kong followed in 1981, then Tron brought its film’s contests to arcades in 1982.",
+    "source": "https://www.museumofplay.org/video-game-history-timeline/"
+  },
+  {
+    "kind": "order",
+    "lesson": "client-prediction",
+    "prompt": "Trace a predicted move from your keyboard to a server correction.",
+    "items": [
+      "Press right",
+      "Move locally without waiting",
+      "Reconcile with the server reply"
+    ],
+    "hint": "Which part can happen before a packet comes back?",
+    "why": "Prediction gives you immediate motion. When the server replies, start at its confirmed position and replay the inputs it hasn’t processed yet.",
+    "source": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "fragment-shader",
+    "prompt": "Follow a triangle through the graphics pipeline.",
+    "items": [
+      "Transform its vertices",
+      "Find the fragments it covers",
+      "Shade those fragments"
+    ],
+    "hint": "Where do you first know which parts of the screen it touches?",
+    "why": "The vertex shader places the corners. Rasterization finds covered samples, giving the fragment shader work to do.",
+    "source": "https://learnopengl.com/Getting-started/Hello-Triangle"
+  },
+  {
+    "kind": "order",
+    "lesson": "sprite-sheet-animation",
+    "prompt": "Preview your first run cycle in Godot’s AnimatedSprite2D.",
+    "items": [
+      "Create a SpriteFrames resource",
+      "Add the run images to it",
+      "Play the run animation"
+    ],
+    "hint": "Where will the images live?",
+    "why": "SpriteFrames holds the images and their playback settings. Once you can preview the run, adjust its frame rate to change the pace.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "first-video-games",
+    "prompt": "Order these milestones in home play, earliest first.",
+    "items": [
+      "Famicom launches in Japan",
+      "NES arrives in the US",
+      "Game Boy debuts"
+    ],
+    "hint": "The handheld came after both home releases.",
+    "why": "Nintendo launched the Famicom in Japan in 1983 and brought the NES to the US in 1985. The Game Boy followed in 1989.",
+    "source": "https://www.museumofplay.org/video-game-history-timeline/"
+  },
+  {
+    "kind": "order",
+    "lesson": "fixed-timestep",
+    "prompt": "Rebuild a fixed-step frame that blends two physics states.",
+    "items": [
+      "Add elapsed time to the clock",
+      "Spend whole steps on physics",
+      "Blend using the leftover time"
+    ],
+    "hint": "The blend weight depends on what you couldn’t spend.",
+    "why": "Each physics update spends one equal slice. Divide the remaining time by one slice to find how far to blend between the last two states.",
+    "source": "https://gafferongames.com/post/fix_your_timestep/"
+  },
+  {
+    "kind": "order",
+    "lesson": "lag-compensation",
+    "prompt": "Resolve a shot against the target the shooter saw.",
+    "items": [
+      "Receive the timestamped shot",
+      "Reconstruct the past target pose",
+      "Test the shot against that pose"
+    ],
+    "hint": "The target may already be behind cover.",
+    "why": "The server uses a record of past positions to test the shooter’s view. That can count a hit even after the defender has reached cover on their screen.",
+    "source": "https://www.gabrielgambetta.com/lag-compensation.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "input-buffering",
+    "prompt": "Trace a buffered jump pressed in midair, with no double jump.",
+    "items": [
+      "Store the jump press",
+      "Touch the ground",
+      "Spend the stored press to jump"
+    ],
+    "hint": "The press arrives too early to jump immediately.",
+    "why": "The buffer bridges the gap between intent and permission. Consume the press on landing so it can’t fire again.",
+    "source": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "hardware-generations",
+    "prompt": "Put these 1980s games in creation order, earliest first.",
+    "items": [
+      "Donkey Kong",
+      "M.U.L.E.",
+      "Tetris"
+    ],
+    "hint": "The multiplayer colony arrived after the arcade platformer and before the falling blocks.",
+    "why": "Donkey Kong arrived in 1981. M.U.L.E. put players in a shared economy in 1983, a year before Alexey Pajitnov created Tetris.",
+    "source": "https://www.museumofplay.org/video-game-history-timeline/"
+  },
+  {
+    "kind": "order",
+    "lesson": "raycast-rendering",
+    "prompt": "Draw one column of a raycast corridor.",
+    "items": [
+      "Choose the ray for this column",
+      "Step through cells to the wall",
+      "Size the wall slice from the hit"
+    ],
+    "hint": "The height depends on where the ray stops.",
+    "why": "A ray gives you one wall hit per column. Using perpendicular depth to size the slice keeps a flat wall from bowing at the edges.",
+    "source": "https://lodev.org/cgtutor/raycasting.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "voice-limiting",
+    "prompt": "A voice group is full. Trace a new sound under “Stop Oldest” with instant cuts.",
+    "items": [
+      "Request one more sound",
+      "Cut the oldest active sound",
+      "Play the new sound in its slot"
+    ],
+    "hint": "The new sound needs a free slot.",
+    "why": "A voice limit sets a ceiling on simultaneous sounds. This rule makes room for a new arrival even if the oldest sound is still loud.",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-concurrency-reference-guide"
+  },
+  {
+    "kind": "order",
+    "lesson": "network-interpolation",
+    "prompt": "Draw a remote player midway between two updates.",
+    "items": [
+      "Receive position A",
+      "Receive the later position B",
+      "Draw the halfway pose from A and B"
+    ],
+    "hint": "Can you know the midpoint with just one sample?",
+    "why": "A small playback delay lets both samples arrive. The client can draw an in-between pose even when no packet landed on that frame.",
+    "source": "https://www.gabrielgambetta.com/entity-interpolation.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "mipmaps",
+    "prompt": "Build a mip chain from the original down, biggest first.",
+    "items": [
+      "Full-size texture",
+      "Half width and half height",
+      "One quarter of each original side"
+    ],
+    "hint": "Each step halves both dimensions.",
+    "why": "Halving both dimensions leaves a quarter as many texels per level. Smaller versions help when a distant surface occupies very few screen pixels.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "order",
+    "lesson": "coyote-time",
+    "prompt": "Save a late jump with coyote time.",
+    "items": [
+      "Run off the ledge",
+      "Press jump in the grace window",
+      "Apply the upward impulse"
+    ],
+    "hint": "A late press comes after the last grounded frame.",
+    "why": "The grace window starts when support disappears. It lets the player turn a small timing error into a normal ground jump.",
+    "source": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "client-prediction",
+    "prompt": "Correct a prediction after the server confirms input 7.",
+    "items": [
+      "Read the reply tagged 7",
+      "Discard pending inputs through 7",
+      "Replay the remaining queue from the confirmed pose"
+    ],
+    "hint": "The server has already simulated part of your queue.",
+    "why": "The confirmed state already includes input 7. If you apply it again during replay, the character moves too far.",
+    "source": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "frame-budget",
+    "prompt": "At 120 frames per second, how long can one frame take on average?",
+    "answer": 8.33,
+    "unit": "ms",
+    "max": 24,
+    "step": 0.1,
+    "tolerance": 0.83,
+    "hint": "Split one second evenly across all the frames.",
+    "why": "1,000 ms ÷ 120 gives about 8.33 ms per frame. Doubling the target frame rate halves the time you have.",
+    "source": "https://web.dev/articles/rendering-performance"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "voice-limiting",
+    "prompt": "Your stereo Web Audio clip lasts 2 seconds at 48,000 sample frames per second. How many individual samples are in both channels together?",
+    "answer": 192000,
+    "unit": "samples",
+    "max": 320000,
+    "step": 1000,
+    "tolerance": 19000,
+    "hint": "Each sample frame holds a value for each channel.",
+    "why": "48,000 × 2 seconds gives 96,000 sample frames. Each has a left and right value, so you store 192,000 samples.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "network-interpolation",
+    "prompt": "A client holds three update intervals in reserve. The server sends 20 snapshots per second. How much delay does that buffer add?",
+    "answer": 150,
+    "unit": "ms",
+    "max": 400,
+    "step": 1,
+    "tolerance": 15,
+    "hint": "Work out the gap between snapshots first.",
+    "why": "One interval is 1,000 ÷ 20 = 50 ms. Three intervals add 150 ms of playback delay to absorb uneven arrivals.",
+    "source": "https://gafferongames.com/post/snapshot_interpolation/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "foveated-rendering",
+    "prompt": "In one eye, 1 million central pixels each cost one shading sample. The outer 3 million share one sample per four pixels. How many samples in total?",
+    "answer": 1.75,
+    "unit": "million",
+    "max": 5,
+    "step": 0.05,
+    "tolerance": 0.18,
+    "hint": "Only the outer region gets the discount.",
+    "why": "The center still costs 1 million. The edges cost 3 ÷ 4 = 0.75 million more. This simplified foveation pattern cuts the total to 1.75 million.",
+    "source": "https://docs.unity3d.com/6000.0/Documentation/Manual/xr-foveated-rendering.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "texture-atlas",
+    "prompt": "A 2,048 × 1,024 atlas uses RGBA8, four bytes per pixel. How much space for the base image alone? Use 1 MiB = 1,048,576 bytes.",
+    "answer": 8,
+    "unit": "MiB",
+    "max": 30,
+    "step": 0.5,
+    "tolerance": 0.8,
+    "hint": "Count the pixels before multiplying by the bytes in one pixel.",
+    "why": "There are 2,097,152 pixels. Four bytes each makes 8,388,608 bytes, or 8 MiB, before smaller mip levels.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "fixed-timestep",
+    "prompt": "The physics clock has 6 ms left over. A slow frame adds 47 ms. If a step costs 8 ms of simulated time, how much stays on the clock after all whole steps?",
+    "answer": 5,
+    "unit": "ms",
+    "max": 12,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Spend only full steps.",
+    "why": "You have 53 ms to spend. Six steps use 48 ms and the remaining 5 ms carry into the next frame.",
+    "source": "https://gafferongames.com/post/fix_your_timestep/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "parallax-layers",
+    "prompt": "A camera pans 640 pixels. Your distant mountains use a horizontal scroll scale of 0.25. How far do they slide across the screen?",
+    "answer": 160,
+    "unit": "px",
+    "max": 600,
+    "step": 5,
+    "tolerance": 16,
+    "hint": "A scale of 1 gives the full camera displacement.",
+    "why": "640 × 0.25 = 160 pixels. Slower scrolling makes the mountains appear farther away than the foreground.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "sprite-sheet-animation",
+    "prompt": "A 12-frame walk loops at 16 frames per second. How long does one full loop last?",
+    "answer": 750,
+    "unit": "ms",
+    "max": 2000,
+    "step": 10,
+    "tolerance": 75,
+    "hint": "Each drawing stays on screen for one sixteenth of a second.",
+    "why": "12 ÷ 16 = 0.75 seconds, or 750 ms. The last drawing needs its full interval before the loop restarts.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "interest-management",
+    "prompt": "Your server sends 250 bytes to each of 24 players, 20 times per second. What is the upload rate before headers? Use 1 kB = 1,000 bytes.",
+    "answer": 120,
+    "unit": "kB/s",
+    "max": 400,
+    "step": 1,
+    "tolerance": 12,
+    "hint": "Find the cost of one update for everyone.",
+    "why": "24 copies of 250 bytes cost 6,000 bytes per update. Twenty updates take 120,000 bytes per second. Filtering out distant objects can shrink each copy.",
+    "source": "https://gafferongames.com/post/snapshot_interpolation/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "mipmaps",
+    "prompt": "Start with a square 256 × 256 texture. How many levels are in the full mip chain, including the original and the 1 × 1 level?",
+    "answer": 9,
+    "unit": "levels",
+    "max": 15,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Write down each width, halving until you reach one.",
+    "why": "The widths are 256, 128, 64, 32, 16, 8, 4, 2 and 1. Eight reductions give you nine images.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "reprojection",
+    "prompt": "Your headset needs 90 new frames per second. The GPU already spends 8 ms per frame. How much GPU time remains for one more pass?",
+    "answer": 3.11,
+    "unit": "ms",
+    "max": 10,
+    "step": 0.1,
+    "tolerance": 0.31,
+    "hint": "Subtract the existing cost from a single refresh interval.",
+    "why": "1,000 ÷ 90 gives about 11.11 ms per refresh. That leaves roughly 3.11 ms, assuming no other overhead.",
+    "source": "https://web.dev/articles/rendering-performance"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "delta-time",
+    "prompt": "A drone flies at 360 pixels per second for two frames lasting 12 ms and 38 ms. How far should it move?",
+    "answer": 18,
+    "unit": "px",
+    "max": 64,
+    "step": 1,
+    "tolerance": 1.8,
+    "hint": "Add the two frame durations and convert to seconds.",
+    "why": "The two frames cover 0.05 seconds together. Multiplying by 360 gives 18 pixels, even though the frame lengths differ.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "audio-attenuation",
+    "prompt": "A mono sound has 24,000 samples in a Web Audio buffer at 48,000 samples per second. How long does it play at normal speed?",
+    "answer": 500,
+    "unit": "ms",
+    "max": 1600,
+    "step": 10,
+    "tolerance": 50,
+    "hint": "The sample rate tells you how many samples make a second.",
+    "why": "24,000 ÷ 48,000 is half a second. Lowering a sound’s gain changes its loudness, while the buffer still spans 500 ms.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "raycast-rendering",
+    "prompt": "Your corridor renderer casts one ray per column. At 640 columns and 60 frames per second, how many rays do you cast each second?",
+    "answer": 38400,
+    "unit": "rays/s",
+    "max": 100000,
+    "step": 100,
+    "tolerance": 3800,
+    "hint": "Every frame needs a fresh row of rays.",
+    "why": "640 × 60 = 38,400 rays a second. Taller walls add pixels to draw, but they don’t change the number of columns.",
+    "source": "https://lodev.org/cgtutor/raycasting.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "network-interpolation",
+    "prompt": "A runner is at x = 40 when the clock reads 100 ms and x = 200 at 180 ms. With linear interpolation, where is it at 120 ms?",
+    "answer": 80,
+    "unit": "px",
+    "max": 220,
+    "step": 1,
+    "tolerance": 8,
+    "hint": "Find how much of the time between samples has passed.",
+    "why": "20 of the 80 ms have passed. Move a quarter of the 160-pixel gap from the first position, giving x = 80.",
+    "source": "https://www.gabrielgambetta.com/entity-interpolation.html"
+  },
+  {
+    "kind": "tune",
+    "lesson": "acceleration-and-friction",
+    "prompt": "At 300 px/s you rise 50 px. With constant gravity, set the takeoff speed to peak at the coin, 128 px up.",
+    "scene": "jump",
+    "reference": 300,
+    "referenceDistance": 50,
+    "target": 128,
+    "fastest": 540,
+    "verb": "Jump",
+    "hint": "Double the speed and the distance quadruples. Try scaling the speed by the square root of the distance ratio.",
+    "why": "At the peak, upward speed reaches zero. With constant gravity, height grows with speed squared. Multiply 300 by √(128 ÷ 50) to get 480 px/s.",
+    "source": "https://openstax.org/books/physics/pages/3-2-representing-acceleration-with-equations-and-graphs"
+  },
+  {
+    "kind": "tune",
+    "lesson": "acceleration-and-friction",
+    "prompt": "At 180 px/s you slide 60 px. With constant braking, pick a speed that stops you at the flag, 240 px away.",
+    "scene": "slide",
+    "reference": 180,
+    "referenceDistance": 60,
+    "target": 240,
+    "fastest": 480,
+    "verb": "Slide",
+    "hint": "Double the speed and the distance quadruples. Try scaling the speed by the square root of the distance ratio.",
+    "why": "With constant braking, twice the speed takes twice as long to stop. Your average speed doubles too, so 360 px/s takes you four times as far.",
+    "source": "https://openstax.org/books/physics/pages/3-2-representing-acceleration-with-equations-and-graphs"
+  },
+  {
+    "kind": "tune",
+    "lesson": "acceleration-and-friction",
+    "prompt": "A 45° throw at 200 px/s goes 80 px. Hit the basket 245 px away at the same height. Keep the angle fixed and ignore drag.",
+    "scene": "throw",
+    "reference": 200,
+    "referenceDistance": 80,
+    "target": 245,
+    "fastest": 460,
+    "verb": "Throw",
+    "hint": "Double the speed and the distance quadruples. Try scaling the speed by the square root of the distance ratio.",
+    "why": "With equal launch and landing heights and no drag, speed scales both flight time and horizontal speed. Multiply 200 by √(245 ÷ 80) to get 350 px/s.",
+    "source": "https://openstax.org/books/physics/pages/5-3-projectile-motion"
+  },
+  {
+    "kind": "bug",
+    "lesson": "delta-time",
+    "prompt": "The drone flies twice as far at twice the frame rate. Speed is in pixels per second. Which line breaks the units?",
+    "lines": [
+      "dt = elapsedMs / 1000",
+      "speed = 180",
+      "x += speed",
+      "drawDrone(x)"
+    ],
+    "answer": 2,
+    "hint": "What turns a speed into a distance?",
+    "why": "Use x += speed * dt. Adding the whole speed every frame pays out a second of movement on every update.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "input-buffering",
+    "prompt": "An early press fires again on the next landing. Which line fails to consume the buffered jump?",
+    "lines": [
+      "if pressed: queued = true",
+      "if landed and queued:",
+      "    jump()",
+      "    queued = true"
+    ],
+    "answer": 3,
+    "hint": "Trace the flag after jump() returns.",
+    "why": "Set queued = false after jumping. A buffered press is a single request. Leaving it set turns every later landing into another request.",
+    "source": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "texture-atlas",
+    "prompt": "A tightly packed RGBA8 image has no row padding. Which line makes the red channel read the wrong pixel?",
+    "lines": [
+      "pixel = y * width + x",
+      "offset = pixel * 3",
+      "red = bytes[offset]",
+      "return red"
+    ],
+    "answer": 1,
+    "hint": "Alpha also occupies a byte.",
+    "why": "Use offset = pixel * 4. Red, green, blue and alpha each take a byte, so the next red starts four bytes later.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data"
+  },
+  {
+    "kind": "bug",
+    "lesson": "network-interpolation",
+    "prompt": "The first frame of a blend jumps straight to the destination. Which line breaks interpolation from a to b?",
+    "lines": [
+      "t = elapsed / interval",
+      "span = b - a",
+      "x = b + span * t",
+      "drawOpponent(x)"
+    ],
+    "answer": 2,
+    "hint": "At t = 0 the position should be a.",
+    "why": "Start from a and add the traveled part of the gap. With x = a + span * t the endpoints are a at zero and b at one.",
+    "source": "https://www.gabrielgambetta.com/entity-interpolation.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "sprite-sheet-animation",
+    "prompt": "Frames run from 0 through count − 1. Which line holds the final pose for one extra tick?",
+    "lines": [
+      "frame += 1",
+      "if frame > count:",
+      "    frame = 0",
+      "draw(min(frame, count - 1))"
+    ],
+    "answer": 1,
+    "hint": "Try count = 3 and trace the tick after frame 2.",
+    "why": "Wrap when frame >= count. Waiting another tick lets count slip through, so the clamp draws the last pose twice.",
+    "source": "https://docs.godotengine.org/en/stable/classes/class_sprite2d.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "fixed-timestep",
+    "prompt": "A steady simulation slowly falls behind. Which line discards time the next frame needs?",
+    "lines": [
+      "clock += elapsed",
+      "while clock >= step:",
+      "    simulate(step)",
+      "    clock = 0"
+    ],
+    "answer": 3,
+    "hint": "Try a frame with enough time for two steps.",
+    "why": "Subtract one step per update with clock -= step. Resetting to zero throws away every additional step and any fractional time.",
+    "source": "https://gafferongames.com/post/fix_your_timestep/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "hitbox-hurtbox",
+    "prompt": "Two circular hitboxes miss even though their rims overlap. Which line sets the wrong reach?",
+    "lines": [
+      "reach = max(r1, r2)",
+      "dx = x1 - x2",
+      "dy = y1 - y2",
+      "return dx*dx + dy*dy < reach*reach"
+    ],
+    "answer": 0,
+    "hint": "Draw the two radii along the line between the centers.",
+    "why": "Use reach = r1 + r2. Two circles can overlap while both centers are still outside the other circle.",
+    "source": "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection"
+  },
+  {
+    "kind": "bug",
+    "lesson": "frame-budget",
+    "prompt": "A 60 FPS build warns on almost every frame. Which line mixes seconds and milliseconds?",
+    "lines": [
+      "fps = 60",
+      "budgetMs = 1 / fps",
+      "costMs = endMs - startMs",
+      "warn = costMs > budgetMs"
+    ],
+    "answer": 1,
+    "hint": "One second contains 1,000 milliseconds.",
+    "why": "Set budgetMs = 1000 / fps. At 60 FPS the budget is about 16.67 ms. Comparing against 0.0167 ms makes ordinary frames look impossibly slow.",
+    "source": "https://web.dev/articles/rendering-performance"
+  },
+  {
+    "kind": "bug",
+    "lesson": "parallax-layers",
+    "prompt": "The far skyline should scroll at half camera speed. Which line makes it race past the foreground?",
+    "lines": [
+      "scale = 0.5",
+      "dx = cameraX - lastX",
+      "skyX -= dx / scale",
+      "lastX = cameraX"
+    ],
+    "answer": 2,
+    "hint": "Try a camera move of ten pixels.",
+    "why": "Use skyX -= dx * scale. Dividing by a half doubles the distance, which makes the skyline look closer.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "coyote-time",
+    "prompt": "After walking off a ledge you can wait forever to jump. Which line makes the grace window grow?",
+    "lines": [
+      "if grounded: left = grace",
+      "else: left += dt",
+      "allowed = left > 0",
+      "if pressed and allowed: jumpOnce()"
+    ],
+    "answer": 1,
+    "hint": "Watch the timer as another airborne frame passes.",
+    "why": "Count down with left -= dt while airborne. Also clear the timer on a successful jump so another press can’t spend the same grace twice.",
+    "source": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "client-prediction",
+    "prompt": "The server reply includes every input through ack. Which line makes your character repeat the last confirmed step?",
+    "lines": [
+      "pose = serverPose",
+      "for cmd in pending:",
+      "    if cmd.id >= ack:",
+      "        pose = apply(pose, cmd)"
+    ],
+    "answer": 2,
+    "hint": "Is command ack already in serverPose?",
+    "why": "Only replay commands with cmd.id > ack. The server pose already contains the move at ack, so a second application produces a visible correction later.",
+    "source": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "voice-limiting",
+    "prompt": "The group may play at most eight sounds. Which line lets a ninth voice start when all eight are busy?",
+    "lines": [
+      "if active > 8:",
+      "    stopOldest()",
+      "play(newSound)",
+      "refreshVoiceCount()"
+    ],
+    "answer": 0,
+    "hint": "The check happens before the new sound starts.",
+    "why": "Check active >= 8. With eight voices already playing you need to free a slot before starting another.",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-concurrency-reference-guide"
+  },
+  {
+    "kind": "bug",
+    "lesson": "easing",
+    "prompt": "The gate should ease in from rest. Which line gives it a fast start and a slow finish?",
+    "lines": [
+      "t = elapsed / duration",
+      "t = clamp(t, 0, 1)",
+      "u = 1 - pow(1 - t, 3)",
+      "x = start + distance * u"
+    ],
+    "answer": 2,
+    "hint": "At halfway, a slow start covers less than half the distance.",
+    "why": "Use u = t³ for cubic ease-in. At halfway that covers one eighth of the distance. The current ease-out has already covered seven eighths.",
+    "source": "https://easings.net/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "acceleration-and-friction",
+    "prompt": "Positive y points up. Gravity is a positive downward magnitude. Which line makes the jump accelerate upward?",
+    "lines": [
+      "vy = launchSpeed",
+      "each tick:",
+      "    y += vy * dt",
+      "    vy += gravity * dt"
+    ],
+    "answer": 3,
+    "hint": "Which direction should velocity change as you climb?",
+    "why": "Use vy -= gravity * dt. Upward velocity shrinks to zero at the peak and becomes negative on the way down.",
+    "source": "https://openstax.org/books/physics/pages/3-2-representing-acceleration-with-equations-and-graphs"
+  },
+  {
+    "kind": "bug",
+    "lesson": "foveated-rendering",
+    "prompt": "Your eye-tracked renderer is sharp everywhere except where you look. Which line selects the wrong high-detail region?",
+    "lines": [
+      "r = distance(uv, gaze)",
+      "sharp = r > radius",
+      "if sharp: shadeFull()",
+      "else: shadeCoarse()"
+    ],
+    "answer": 1,
+    "hint": "The gaze point itself has distance zero.",
+    "why": "Use sharp = r <= radius. The inner disk gets full detail, leaving the peripheral region for cheaper shading.",
+    "source": "https://docs.unity3d.com/6000.0/Documentation/Manual/xr-foveated-rendering.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "sprite-sheet-animation",
+    "prompt": "A 12 FPS animation holds its first pose for 12 seconds. Which line flips the units of its frame duration?",
+    "lines": [
+      "secondsPerFrame = fps",
+      "clock += dtSeconds",
+      "while clock >= secondsPerFrame:",
+      "    advanceAndSpend(secondsPerFrame)"
+    ],
+    "answer": 0,
+    "hint": "A faster animation needs a shorter interval.",
+    "why": "Use secondsPerFrame = 1 / fps. Twelve drawings per second means each drawing lasts one twelfth of a second.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "mipmaps",
+    "prompt": "Your square mip generator halves the sides but never writes the last 1 × 1 image. Which line stops too early?",
+    "lines": [
+      "size = 256",
+      "while size > 1:",
+      "    writeLevel(size)",
+      "    size = floor(size / 2)"
+    ],
+    "answer": 1,
+    "hint": "Check the condition when size reaches one.",
+    "why": "Use size >= 1. After writing the single texel, integer halving takes size to zero and ends the loop.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "bug",
+    "lesson": "network-interpolation",
+    "prompt": "Snapshots arrive out of order. Larger sequence numbers are newer and never wrap here. Which line rejects fresh updates?",
+    "lines": [
+      "packet = receive()",
+      "id = packet.sequence",
+      "if id >= latest: return",
+      "storeAndSetLatest(packet)"
+    ],
+    "answer": 2,
+    "hint": "Test sequence 11 when latest is 10.",
+    "why": "Reject id <= latest for this newest-only stream. The reversed check drops new snapshots and admits older ones, pulling the world backward.",
+    "source": "https://gafferongames.com/post/snapshot_interpolation/"
+  },
+  {
+    "kind": "order",
+    "lesson": "rapid-prototyping",
+    "prompt": "You want to know if one button can carry a whole duel. Put the first playtest in order.",
+    "items": [
+      "Make a rough one-button duel",
+      "Watch two players try it",
+      "Revise the timing based on their misses"
+    ],
+    "hint": "What evidence do you need before you tune the timing?",
+    "why": "Build just enough to test the timing. Watching two people miss the same counter gives you something concrete to change before you spend time on art.",
+    "source": "https://www.gamedesignworkshop.com/"
+  },
+  {
+    "kind": "look",
+    "lesson": "fitts-law",
+    "prompt": "Two menus put a button the same distance from your cursor. Which target should be quicker to click?",
+    "scene": "pointing",
+    "variants": [
+      "wide",
+      "narrow"
+    ],
+    "hint": "Watch how much room the cursor has to stop inside each target.",
+    "why": "A wider target allows more error. At the same distance, Fitts’s law predicts a shorter pointing time for the wider button.",
+    "source": "https://www.nngroup.com/articles/fitts-law/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "economy-sinks-and-faucets",
+    "prompt": "Each of 40 players earns 50 coins and pays the game 15 in repairs. How many new coins stay in circulation after this round?",
+    "answer": 1400,
+    "unit": "coins",
+    "max": 4000,
+    "step": 10,
+    "tolerance": 0,
+    "hint": "Repairs remove coins. Work out the change for one player first.",
+    "why": "Each player keeps 35 new coins, so the total grows by 40 × 35 = 1,400. A trade between players would move coins around without removing any.",
+    "source": "https://lostgarden.com/2021/12/12/value-chains/"
+  },
+  {
+    "kind": "look",
+    "lesson": "squash-and-stretch",
+    "prompt": "Which landing makes the ball feel softer without changing its bounce height?",
+    "scene": "bounce",
+    "variants": [
+      "squash",
+      "rigid"
+    ],
+    "hint": "Watch the silhouette at the instant the ball touches down.",
+    "why": "Squash makes the ball look soft on impact. Widening it as it flattens keeps it from looking as if it lost material.",
+    "source": "https://learn.toonboom.com/modules/animation-principles/topic/squash-and-stretch-principle"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "tile-reuse",
+    "prompt": "A map uses one byte per tile index. Each of 12 rooms has 20 columns and 15 rows. How many bytes do the room grids use, excluding the shared artwork?",
+    "answer": 3600,
+    "unit": "bytes",
+    "max": 10000,
+    "step": 100,
+    "tolerance": 0,
+    "hint": "Count the cells in one room. The same tile can appear in many cells.",
+    "why": "20 × 15 gives 300 indices per room. Twelve rooms take 3,600 bytes. Reusing one drawing for every stone still costs one index per cell.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "uv-mapping",
+    "prompt": "The image starts at the left edge where u = 0. Which line should mirror it horizontally but leaves it unchanged?",
+    "lines": [
+      "uv = meshUV",
+      "u = uv.x",
+      "v = uv.y",
+      "return sample(image, u, v)"
+    ],
+    "answer": 1,
+    "hint": "Which coordinate should swap zero and one?",
+    "why": "Use u = 1 - uv.x to swap the left and right edges. Keep v unchanged so the top of the image stays at the top.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "integrators",
+    "prompt": "A cart starts at rest. Each one-second tick adds 2 m/s to its speed, then moves it using that new speed. How far does it go in three ticks?",
+    "answer": 12,
+    "unit": "m",
+    "max": 30,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Write down the speed used on each tick.",
+    "why": "The cart moves 2, then 4, then 6 meters, for 12 in all. Updating velocity before position is called semi-implicit Euler. Reversing those updates gives just 6 meters.",
+    "source": "https://gafferongames.com/post/integration_basics/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "skeletal-skinning",
+    "prompt": "Two joints would put a vertex at x = 10 and x = 50. Linear skinning gives the first joint 75% influence. Where does the vertex end up?",
+    "answer": 20,
+    "unit": "units",
+    "max": 60,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "The other joint gets the remaining 25%.",
+    "why": "The weighted positions add up to 0.75 × 10 + 0.25 × 50 = 20. The vertex stays closer to the joint with the larger weight.",
+    "source": "https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_020_Skins.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "object-pooling",
+    "prompt": "A reused spark keeps the last spark’s downward drift. Which line carries old motion into the new effect?",
+    "lines": [
+      "spark = pool.take()",
+      "spark.pos = hitPoint",
+      "spark.vel += launchVelocity",
+      "spark.life = duration"
+    ],
+    "answer": 2,
+    "hint": "What velocity was in the slot before you took it?",
+    "why": "Assign spark.vel = launchVelocity. A pooled object still holds its old values, so adding an impulse to the previous velocity makes each reuse depend on the last one.",
+    "source": "https://gameprogrammingpatterns.com/object-pool.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "l-systems",
+    "prompt": "A plant starts as F. Each growth pass replaces every F with F+F−F. How many F symbols are there after four passes?",
+    "answer": 81,
+    "unit": "symbols",
+    "max": 150,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Each F produces three new F symbols at once. Ignore the turns.",
+    "why": "The counts go from 1 to 3, 9, 27 and 81. Each pass of this L-system rewrites the previous string. Rewriting freshly added symbols in the same pass would never finish.",
+    "source": "https://natureofcode.com/fractals/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "pathfinding",
+    "prompt": "A guard has already spent 6 movement points. Its neighbor costs 4 more, but the pathfinder records only 4. Which line forgets the journey so far?",
+    "lines": [
+      "next = neighbor(current)",
+      "cost = enterCost(next)",
+      "if cost < best[next]:",
+      "    best[next] = cost"
+    ],
+    "answer": 1,
+    "hint": "The price of entering the next tile is just one part of a route.",
+    "why": "Use cost = best[current] + enterCost(next). Comparing total costs lets a cheaper route replace an expensive one even when both take the same last step.",
+    "source": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "command-pattern",
+    "prompt": "Your editor can undo a move. Rebuild the life of that move command.",
+    "items": [
+      "Record the piece’s starting square",
+      "Move the piece to its destination",
+      "Undo by restoring the saved square"
+    ],
+    "hint": "Which value would be lost if you moved first?",
+    "why": "The command keeps enough history to reverse its own change. Recording the starting square after the move would send the piece right back to its destination.",
+    "source": "https://gameprogrammingpatterns.com/command.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "hot-reload",
+    "prompt": "You change a damage calculation in C++ while Unreal is running. Trace a successful Live Coding update.",
+    "items": [
+      "Save the edited source file",
+      "Compile and apply the patch",
+      "Test the new damage in the running game"
+    ],
+    "hint": "The running game still has the old machine code until you rebuild it.",
+    "why": "Live Coding patches the running program. Trigger a fresh hit to test the changed calculation. A hit you already resolved won’t run again.",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime"
+  },
+  {
+    "kind": "bug",
+    "lesson": "triplanar-mapping",
+    "prompt": "A cliff shader blends three textures using the surface normal. Which line lets a face pointing left get a negative weight?",
+    "lines": [
+      "n = normalize(normal)",
+      "weights = n",
+      "weights /= sum(weights)",
+      "return blend(samples, weights)"
+    ],
+    "answer": 1,
+    "hint": "Opposite faces should favor the same projection axis.",
+    "why": "Start with weights = abs(n). Normal components can be negative. Their magnitudes give nonnegative weights that you can divide by their sum.",
+    "source": "https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "lighting-models",
+    "prompt": "A diffuse light makes the back of a wall subtract light from the scene. Which line allows negative brightness?",
+    "lines": [
+      "L = normalize(lightPos - pos)",
+      "N = normalize(normal)",
+      "brightness = dot(N, L)",
+      "return albedo * brightness"
+    ],
+    "answer": 2,
+    "hint": "The dot product becomes negative when the light is behind the wall.",
+    "why": "Use max(dot(N, L), 0). A lamp behind this opaque surface contributes zero diffuse light on the front. A negative contribution would darken other lights.",
+    "source": "https://learnopengl.com/Lighting/Basic-Lighting"
+  },
+  {
+    "kind": "order",
+    "lesson": "hdr-bloom",
+    "prompt": "Build a glow around bright signs with a brightness threshold.",
+    "items": [
+      "Keep pixels above the threshold",
+      "Blur the bright image",
+      "Add the blurred light to the original"
+    ],
+    "hint": "Which image can you blur without smearing the whole street?",
+    "why": "The threshold isolates the bright signs. Blurring only that image spreads their light while the original street stays sharp underneath.",
+    "source": "https://learnopengl.com/Advanced-Lighting/Bloom"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "ocean-waves",
+    "prompt": "Adjacent crests are 6 meters apart. The wave pattern travels 3 meters each second. How long between crests passing a stationary buoy?",
+    "answer": 2,
+    "unit": "s",
+    "max": 7,
+    "step": 0.1,
+    "tolerance": 0.1,
+    "hint": "One crest has to travel one wavelength.",
+    "why": "A crest travels 6 meters at 3 meters per second in 2 seconds. That interval is the period. The buoy can bob in place while the crests pass.",
+    "source": "https://catlikecoding.com/unity/tutorials/flow/waves/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "render-scale",
+    "prompt": "You render at 75% of the display width and 75% of its height. What percentage of the original pixels do you shade for a single full-screen pass?",
+    "answer": 56.25,
+    "unit": "%",
+    "max": 100,
+    "step": 0.25,
+    "tolerance": 2,
+    "hint": "The number of rows and the pixels in each row both change.",
+    "why": "0.75 × 0.75 gives 56.25% of the pixels. Geometry and other work can still cost just as much, so the frame time may fall by less.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "compute-shaders",
+    "prompt": "Each workgroup runs 64 threads. You need one thread per particle for 1,000 particles. How many groups must you dispatch at minimum?",
+    "answer": 16,
+    "unit": "groups",
+    "max": 40,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "A partial group still counts as a whole group.",
+    "why": "Fifteen groups cover 960 particles. The sixteenth brings you to 1,024 threads. Check the index before writing so the last 24 threads skip the buffer.",
+    "source": "https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders.html"
+  }
+]

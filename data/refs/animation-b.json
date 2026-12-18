@@ -90,6 +90,14 @@
     "book": "gea3",
     "where": "Ch. 12 Animation Systems and Ch. 13 Collision and Rigid Body Dynamics",
     "why": "Places ragdolls between the animation pipeline and the physics engine: how a pose becomes bodies and joints, and how the result is blended back."
+   },
+   {
+    "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
+    "by": "Jorrit Rouwe",
+    "why": "Examine the job structure of a shipped multithreaded physics engine.",
+    "kind": "talk",
+    "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
+    "year": 2022
    }
   ],
   "engines": {
@@ -263,14 +271,6 @@
     "year": 2020,
     "url": "https://80.lv/articles/cyberpunk-2077-a-new-look-at-jali-tech-for-facial-animation",
     "why": "A shipped-game account of audio-driven facial animation: it quotes the Cyberpunk 2077 team on using JALI to animate dialogue. The SIGGRAPH 2020 talk 'JALI-Driven Expressive Facial Animation and Multilingual Speech in Cyberpunk 2077' (DOI 10.1145/3388767.3407339) has the detail."
-   },
-   {
-    "kind": "docs",
-    "title": "Oculus Lipsync: viseme reference",
-    "by": "Meta",
-    "year": 2026,
-    "url": "https://developers.meta.com/horizon/documentation/unity/audio-ovrlipsync-viseme-reference/",
-    "why": "The 15-viseme set and the phonemes each covers (sil, PP, FF, TH, DD, kk, CH, SS, nn, RR, aa, E, ih, oh, ou). Note: Meta's Unreal page puts the Lipsync plugin at end of life and points to the Movement SDK, which delivers the same 15 visemes."
    },
    {
     "kind": "code",

@@ -26,6 +26,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - game runs faster on faster machines; smoothing/follow speed changes with frame rate: [Delta time](../../game-loop/lessons/delta-time.md)
 - physics behaves differently at different frame rates; jumps reach different heights: [Fixed timestep](../../game-loop/lessons/fixed-timestep.md)
+- A replay diverges only when jobs complete in reverse order: [Deterministic simulation](../../game-loop/lessons/simulation-determinism.md)
 
 ## Collisions & queries
 
@@ -33,8 +34,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Gameplay systems
 
-- multiplayer abilities desync or feel laggy because prediction was added per ability: [Ability systems: tags, costs, cooldowns](../../gameplay-systems/lessons/gameplay-ability-system.md)
 - the same seed gives a different world; generation differs between platforms: [Seeded noise](../../gameplay-systems/lessons/seeded-noise.md)
+- multiplayer abilities desync or feel laggy because prediction was added per ability: [Ability systems: tags, costs, cooldowns](../../gameplay-systems/lessons/gameplay-ability-system.md)
 - replays diverge only between platforms or compiler settings: [Fixed-point math](../../gameplay-systems/lessons/fixed-point-math.md)
 
 ## Architecture
@@ -46,6 +47,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## 3D graphics
 
+- attached effects drift on turns: [Coordinate spaces](../../game-rendering/lessons/coordinate-spaces.md)
 - accumulated rotations drift and skew: [Quaternions](../../game-rendering/lessons/quaternions.md)
 
 ## Performance
@@ -63,3 +65,4 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Animation
 
 - animation and collider drift apart; root motion character desyncs or rubber-bands in multiplayer: [Root motion and motion warping](../../game-animation/lessons/root-motion.md)
+- Predicted feet drift on turns outside the training set: [Learned motion matching](../../game-animation/lessons/learned-motion-matching.md)

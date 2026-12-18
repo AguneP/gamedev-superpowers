@@ -2,7 +2,7 @@
 
 Also called: hit box, hurt box, fighting game collision boxes, attack collider, damage collider, weapon collider, melee hit detection, active frames, frame data, hitbox layers, swing hit detection, multi-hit prevention.
 
-One shape deals damage, another receives it. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/hitbox-hurtbox/
+Let each swing hit each target once. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/hitbox-hurtbox/
 
 ## Symptoms
 
@@ -46,8 +46,10 @@ In the reply, link the source behind one design decision by name and say what yo
 
 - [SF Seminar, Hour 7: The Basics of Boxes](https://web.archive.org/web/20240531142536/https://game.capcom.com/cfn/sfv/column/131422?lang=en) (Capcom (Shadaloo C.R.I.), 2019). The Street Fighter team defines hurtboxes, hitboxes and collision (push) boxes and how they interact each frame. Archived copy, because the live site blocks automated access.
 - [SF Seminar, Hour 9: The Basics of Attacking — Attack Composition](https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en) (Capcom (Shadaloo C.R.I.), 2019). How an attack is built from startup, active and recovery frames, which decide when a hitbox exists. From the Street Fighter team.
-- [Masahiro Sakurai on Creating Games (channel)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2023). Episodes on hit detection shape and generosity in action games.
 - [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, Ch. 4 Bounding Volumes). Choosing capsule vs box vs sphere for hurtboxes and how to test them cheaply.
+- [Using Area2D](https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html) (Godot Engine). Implement damage zones with overlap events.
+- [Area2D](https://docs.godotengine.org/en/stable/classes/class_area2d.html) (Godot Engine). Distinguish shape-level notifications from body-level contact.
+- [Physics introduction](https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html) (Godot Engine). Compare layers, masks and query types before wiring combat triggers.
 
 Shipped games:
 

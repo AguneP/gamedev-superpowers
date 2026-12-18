@@ -9,7 +9,16 @@
   ],
   "refs": [
    {
-    "first": true,
+    "kind": "paper",
+    "title": "Background: Physics and Math of Shading",
+    "by": "Naty Hoffman",
+    "year": 2013,
+    "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+    "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers.",
+    "first": true
+   },
+   {
     "kind": "docs",
     "title": "Physically Based Rendering in Filament",
     "by": "Romain Guy, Mathias Agopian (Google)",
@@ -54,15 +63,6 @@
     "why": "Why the height-correlated Smith G is the right partner for GGX and why G1(l) * G1(v) over-darkens. The paper also shows where multiple scattering is lost."
    },
    {
-    "kind": "paper",
-    "title": "Background: Physics and Math of Shading",
-    "by": "Naty Hoffman",
-    "year": 2013,
-    "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
-    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
-    "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
-   },
-   {
     "kind": "talk",
     "title": "Revisiting Physically Based Shading at Imageworks",
     "by": "Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks)",
@@ -87,11 +87,6 @@
     "venue": "Journal of Computer Graphics Techniques 10(2)",
     "url": "https://jcgt.org/published/0010/02/02/",
     "why": "A complete HLSL listing for roughness filtering from half-vector derivatives, with the constants (variance 1/(2 pi), clamp 0.18) and the grazing-angle failure of earlier versions."
-   },
-   {
-    "book": "rtr4",
-    "where": "Ch. 9 Physically Based Shading",
-    "why": "Fresnel, microfacet theory, multiple scattering and the BRDF models in one consistent notation, with the engineering trade-offs."
    }
   ],
   "engines": {
@@ -113,7 +108,25 @@
   ],
   "refs": [
    {
-    "first": true,
+    "kind": "paper",
+    "title": "Production Friendly Microfacet Sheen BRDF",
+    "by": "Alejandro Conty Estevez, Christopher Kulla (Sony Pictures Imageworks)",
+    "year": 2017,
+    "venue": "SIGGRAPH 2017 course",
+    "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf",
+    "why": "The exponentiated-sinusoid distribution (Charlie), a fitted shadowing term, albedo-scaling layering, and one non-physical tweak for a softer terminator. Four pages.",
+    "first": true
+   },
+   {
+    "kind": "talk",
+    "title": "Revisiting Physically Based Shading at Imageworks",
+    "by": "Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks)",
+    "year": 2017,
+    "venue": "SIGGRAPH 2017 course",
+    "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf",
+    "why": "Shows the white furnace loss (close to 60 percent at roughness 1) and the (1 - E) energy-compensation lobe built from a precomputed albedo table. The speaker notes carry the reasoning."
+   },
+   {
     "kind": "docs",
     "title": "Physically Based Rendering in Filament",
     "by": "Romain Guy, Mathias Agopian (Google)",
@@ -163,15 +176,6 @@
    },
    {
     "kind": "paper",
-    "title": "Production Friendly Microfacet Sheen BRDF",
-    "by": "Alejandro Conty Estevez, Christopher Kulla (Sony Pictures Imageworks)",
-    "year": 2017,
-    "venue": "SIGGRAPH 2017 course",
-    "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf",
-    "why": "The exponentiated-sinusoid distribution (Charlie), a fitted shadowing term, albedo-scaling layering, and one non-physical tweak for a softer terminator. Four pages."
-   },
-   {
-    "kind": "paper",
     "title": "A Practical Extension to Microfacet Theory for the Modeling of Varying Iridescence",
     "by": "Laurent Belcour, Pascal Barla",
     "year": 2017,
@@ -186,11 +190,6 @@
     "year": 2025,
     "url": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine",
     "why": "Unreal's layering model: Slab BSDF with fuzz, anisotropy and second roughness, Vertical Layer for coats, Horizontal Blend for mixes, the Thin-Film helper, and the warning that Substrate Add is not energy plausible."
-   },
-   {
-    "book": "rtr4",
-    "where": "Ch. 9 Physically Based Shading",
-    "why": "The sections on cloth, wave-optics (thin film) models and layered materials, with the reasoning behind albedo scaling."
    }
   ],
   "engines": {
@@ -220,6 +219,13 @@
     "venue": "SIGGRAPH 2018, Advances in Real-Time Rendering",
     "url": "http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf",
     "why": "The whole shipped pipeline in one deck with speaker notes: importance-sampled Burley profile, depth-aware bilateral weights, thin versus thick transmission, a sample-count LOD (none, 21, 55) and per-pixel rotation. The notes explain each step."
+   },
+   {
+    "by": "Epic Games",
+    "title": "Digital Humans",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+    "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+    "kind": "docs"
    },
    {
     "kind": "paper",

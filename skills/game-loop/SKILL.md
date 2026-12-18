@@ -5,7 +5,7 @@ description: "Game loops and time: delta time, fixed timestep, interpolation, fr
 
 # Game loop & time
 
-Frame pacing, fixed steps and distributing work across frames.
+Follow a button press through simulation, rendering and display. Measure pacing, latency and replay drift.
 
 ## Workflow
 
@@ -22,7 +22,12 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [What happens in a frame?](lessons/anatomy-of-a-frame.md) (input sampling, game loop, refresh interval) | Adding a spectator view doubles movement; A second viewport spends jump twice |
 | [Delta time](lessons/delta-time.md) (dt, deltaTime, frame-rate independent, framerate independence, movement speed differs on fast monitors, time step) | the game feels different on another computer or refresh rate; game runs faster on faster machines; smoothing/follow speed changes with frame rate |
-| [Fixed timestep](lessons/fixed-timestep.md) (fixed update, FixedUpdate, physics step, physics tick, timestep, accumulator) | pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights |
 | [Frame budget](lessons/frame-budget.md) (frame time, ms per frame, 60 fps budget, 16.6 ms, stat unit, stat unitgraph) | frame rate drops but you don't know why; optimizing something didn't help; CPU and GPU both look busy |
+| [Fixed timestep](lessons/fixed-timestep.md) (fixed update, FixedUpdate, physics step, physics tick, timestep, accumulator) | pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights |
+| [Rendering between physics ticks](lessons/physics-interpolation.md) (render interpolation, accumulator alpha, teleport reset) | A portal leaves a one-frame streak across the level; The camera judders at physics frequency even at 144 fps |
 | [Time slicing](lessons/time-slicing.md) (amortize, amortized update, stagger updates, round robin updates, work spreading, update intervals) | spikes when many AI agents think on the same frame; pathfinding requests cause hitches; cost scales with agent count |
+| [Frame pacing and present modes](lessons/frame-pacing.md) (VSync, FIFO, mailbox, swapchain) | Three frames finish before the next refresh; The camera tears during fast pans with VSync disabled |
+| [From click to photon](lessons/input-latency.md) (NVIDIA Reflex, click to photon, render queue) | A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS; Aim lags behind the mouse when the GPU queue fills |
+| [Deterministic simulation](lessons/simulation-determinism.md) (state hash, replay divergence, stable ordering) | A replay diverges only when jobs complete in reverse order; A replay awards a pickup to the wrong player on another CPU |

@@ -44,8 +44,8 @@ Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a cl
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Game Programming Patterns](https://gameprogrammingpatterns.com/state.html) (Robert Nystrom, 2014, State chapter). Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples.
 - [Statecharts: A Visual Formalism for Complex Systems](https://doi.org/10.1016/0167-6423(87)90035-9) (David Harel, 1987). Hierarchical and parallel states, the answer when a flat FSM explodes in transitions.
+- [Game Programming Patterns](https://gameprogrammingpatterns.com/state.html) (Robert Nystrom, 2014, State chapter). Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples.
 - [Programming Game AI by Example](https://www.oreilly.com/library/view/programming-game-ai/9781556220784/) (Mat Buckland, 2005, Ch. 2 State-Driven Agent Design). Enter/Execute/Exit states, global states and messaging in C++.
 - [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf) (Jeff Orkin, 2006). Shows where a small FSM stops scaling and planning (GOAP) takes over; good for deciding what NOT to put in an FSM.
 - [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp) (Valve, 1999). Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one.

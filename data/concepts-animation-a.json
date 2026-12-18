@@ -2,8 +2,8 @@
  {
   "slug": "skeletal-skinning",
   "name": "Skeletal animation and skinning",
-  "tagline": "bones move, vertices follow: how a pose becomes a deformed mesh",
-  "text": "A character mesh is one sheet of vertices that knows nothing about bending. The skeleton does the moving: a tree of bones, each holding a position, rotation and scale relative to its parent. Skinning makes the mesh follow. Each vertex stores up to four bone indices and four weights that sum to one, and each bone has an inverse bind matrix that undoes its transform in the pose the mesh was modeled in. Every frame you sample the clip into local transforms, walk the tree to get model-space transforms, multiply each by its inverse bind to get a skinning matrix, and move every vertex by the weighted sum of its bones' matrices. That is linear blend skinning (LBS), and every engine runs it. It has two famous flaws. Twist a forearm 180 degrees and the blended matrices shrink the wrist to a point (the candy-wrapper collapse), and hard bends pinch the volume. Dual quaternion skinning (Kavan et al., 2007) blends rotations properly and fixes both at a similar cost, but it can bulge at joints and cannot carry scale. The data is the other cost. Sampling interpolates every track (lerp for translation, nlerp or slerp for rotation), raw float tracks are huge, and shipped games quantize and thin them, judging error at the skin, not the bone.",
+  "tagline": "How weighted joints turn a pose into a mesh",
+  "text": "Your character fits the rig until the first animation frame doubles the shoulder offset. Each vertex starts in the mesh’s rest space. The ==inverse bind matrix== brings it into a joint’s original local space before the animated joint moves it. ==Linear blend skinning== averages those transformed positions by weight. It is cheap, but opposite twists pull the sleeve toward its center.",
   "prompt": "Build a CPU reference skinner with a debug viewer. Data: skeleton as parent-before-child arrays with a local bind pose; per vertex 4 joint indices and 4 weights (sorted, normalized); inverseBind[j] = inverse(modelBind[j]). Each frame: sample the clip to local translation/rotation/scale (lerp, and nlerp with a sign flip when dot < 0), accumulate to model space, skin[j] = model[j] * inverseBind[j], v' = sum(w_i * skin[j_i] * v). Add a toggle for dual quaternion skinning. Add three tests: the bind pose must reproduce the mesh within 1e-5, a 180-degree forearm twist must print the minimum wrist radius for both methods, and a clip-compression test that reports the largest skin-space error. Then port the same math to a vertex shader.",
   "sections": [
    [
@@ -47,13 +47,14 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "158"
+  "num": "158",
+  "level": "core"
  },
  {
   "slug": "root-motion",
   "name": "Root motion and motion warping",
-  "tagline": "who owns the capsule: the animation or the code",
-  "text": "A walk clip either stays in place or carries its own travel. In-place clips keep the root bone still, and code decides how far the capsule moves, so feet slide whenever the speed in code and the stride in the clip disagree. Root motion keeps the travel in the clip. Each frame you compare the root bone's pose with last frame's, remove that delta from the skeleton, and hand it to the character mover. The capsule then goes exactly as far as the animator drew, and the feet plant. The price is control: the capsule now obeys the clip, not the stick, so a 0.4 second start-up step is 0.4 seconds the player cannot cancel. Most games split the work. Locomotion stays code-driven (the capsule accelerates like a spring and the animation adapts), while attacks, vaults, rolls and finishers use root motion. Motion warping, from Witkin and Popovic in 1995, bends a root-motion clip so it ends exactly on a target: inside a marked window the root delta is scaled or skewed so the hand reaches the ledge or the sword reaches the enemy. In networked games, root motion must run through the same movement code on client and server, or corrections snap the character back.",
+  "tagline": "Choose who moves the character through the world",
+  "text": "A planted boot slides because code advances 96 cm during a step the animator drew as 80 cm. ==Root motion== takes travel from the clip and lets the movement system resolve it against walls. ==Motion warping== can adjust the last part of a vault to meet a ledge. Large adjustments stretch the stride and bring the slide back.",
   "prompt": "Put two characters side by side playing the same walk. One is in-place with code-driven speed, the other uses root motion. Extract the root delta each frame as inverse(rootPrev) * rootNow, in the root's local space, handle the loop wrap (end - prev, then first - start), and zero the root bone so the mesh stays on the capsule. Feed delta / dt to the character mover as a desired velocity so collision and slopes still apply. Add motion warping: a clip window [t0, t1] with a named target, scale the root delta by remaining distance / remaining clip distance (clamp 0.5 to 1.5) and yaw toward the target. Debug view: capsule path, root bone path, planted-foot speed, and the warp scale over time.",
   "sections": [
    [
@@ -101,13 +102,14 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "159"
+  "num": "159",
+  "level": "core"
  },
  {
   "slug": "motion-matching",
   "name": "Motion matching",
   "tagline": "ask the mocap database which frame looks like now and where you want to go",
-  "text": "Instead of wiring clips into a graph of states and transitions, motion matching keeps long, messy motion-capture takes in a database and asks one question again and again: which frame, anywhere in the data, looks most like what this character is doing now and where the player wants it to go? Every database frame is described by a small feature vector in the character's own frame: foot positions and velocities, hip velocity, and the future path (where the root will be a third, two thirds and one second from now, and which way it faces). At runtime the game builds the same vector from the current pose and the stick input and finds the frame with the smallest weighted distance. If the winner is not the frame already playing, the pose jumps there with a short blend of about 0.1 to 0.3 seconds. Simon Clavet's talk on For Honor (GDC 2016) brought the idea to games. It trades authored logic for data: quality comes from how well the database covers turns, starts and stops (studios script mocap sessions with route plans called dance cards), the weights set responsiveness against smoothness, and the cost grows with database size until you speed up the search.",
+  "text": "Your runner enters a sharp turn on the wrong foot. ==Motion matching== searches recorded frames for both the current pose and the path you want next. Two strides with the same speed can have opposite feet planted. More recorded turns improve coverage, but every extra frame needs storage and may add search work.",
   "prompt": "Implement motion matching on a mocap database sampled at 30 to 60 fps. Per frame store a feature vector in character space: left and right foot position, foot velocity, hip velocity, and future root position and facing (2D) at +0.33, +0.67 and +1.0 s. Normalize each feature group by its standard deviation, then scale by a weight (start: foot position 0.75, foot velocity 1, hip velocity 1, trajectory position 1, trajectory direction 1.5). Every 0.1 s build the query from the current pose and a predicted trajectory (spring-smoothed stick input), find the nearest frame (brute force first, bounding boxes or a KD-tree after profiling), skip it if within 0.2 s of the playing frame, else transition with inertialization (half-life 0.1 s). Draw the query trajectory and the matched one.",
   "sections": [
    [
@@ -151,13 +153,14 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "160"
+  "num": "160",
+  "level": "deep"
  },
  {
   "slug": "procedural-animation",
   "name": "Procedural animation and foot placement",
-  "tagline": "motion computed by code: feet that find the ground and parts that lag behind",
-  "text": "Not every motion has to be drawn. A procedural leg has no clip: it holds a foot target on the ground, and when the body drifts far enough from it the foot lifts, arcs to a new target ahead and plants again. Rain World animates its whole cast this way, and Overgrowth mixes a few keyframes with procedural rules. The same thinking fixes keyframed characters on uneven ground. Cast a ray down at each foot, put the foot on the hit point (plus its ankle height, turned to the surface normal), solve the leg with two-bone IK, and lower the pelvis by the larger of the two foot offsets so neither leg over-stretches. Smooth the pelvis, and fade the IK weight with the foot's contact in the clip. Look-at and aim follow one pattern: compute a desired rotation, clamp it to limits, ease toward it. Springs give overlap, the lag and overshoot of tails, ears and heads: a critically damped spring follows its goal, and you set it by half-life (time to cover half the distance) instead of by stiffness and damping numbers. Full-body IK solves hips, spine, arms and legs together from a few effectors. Use code where the world or the player decides the pose, and keep keyframes where performance and appeal matter.",
+  "tagline": "Adapt a stride to uneven ground",
+  "text": "A polished walk sinks into the stairs. A ground probe finds the step and ==inverse kinematics== bends the leg to put the boot there. If one leg cannot reach, lowering the pelvis can give it room. Probes cost time and targeting every detected surface during the swing makes feet stick to passing obstacles.",
   "prompt": "Build a stepping leg rig and a foot-IK pass for a keyframed walk. Stepping: each foot has a planted world position; home is under the hip plus velocity * 0.15 s. When the planted foot is farther than 0.4 * leg length from home, and the opposite foot is planted, step: move along a curve from old to new target over 0.2 to 0.35 s with a 0.1 m lift. Foot IK: ray from foot + up * 0.5 down 1.0 m, target = hit point + normal * ankle height, align the foot to the normal, two-bone IK, pelvis offset = min(offsets, 0) damped with half-life 0.1 s, IK weight 0 in the air. Add a half-life spring for a tail or head. Draw targets, rays and planted flags.",
   "sections": [
    [
@@ -201,6 +204,7 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "161"
+  "num": "161",
+  "level": "core"
  }
 ]

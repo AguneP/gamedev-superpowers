@@ -2,7 +2,7 @@
 
 Also called: Euler integration, semi-implicit Euler, symplectic Euler, Verlet, velocity Verlet, RK4, Runge-Kutta, explicit Euler, physics instability, energy gain, springs explode, custom_integrator.
 
-Why engines move with the new velocity, not the old one. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/integrators/
+Watch update order change the energy of a spring. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/integrators/
 
 ## Symptoms
 
@@ -65,3 +65,4 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Box2D documentation: Simulation](https://box2d.org/documentation/md_simulation.html) (Erin Catto, 2024). States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys.
 - [Box2D v3 solver.c: integrate velocities, then positions](https://github.com/erincatto/box2d/blob/main/src/solver.c) (Erin Catto, 2024). A shipping engine's loop: b2IntegrateVelocitiesTask applies gravity and damping first, b2IntegratePositionsTask then moves bodies with the new velocity.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 13 Collision and Rigid Body Dynamics). Places the integrator inside a full engine: the rigid body step, why the step is fixed and what the engine does when it cannot keep up.
+- [Rigid Body Dynamics](https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html) (NVIDIA PhysX). Inspect inertia, forces at positions and wake conditions.

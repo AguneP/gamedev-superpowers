@@ -1,0 +1,50 @@
+# Juice and feedback layers
+
+Also called: juice, juiciness, game juice, feedback, screenshake, polish, hit feedback, Juice It or Lose It.
+
+Same rules, eight layers of answer. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/juice-and-feedback-layers/
+
+## Symptoms
+
+- hits feel weak even though the damage numbers are right
+- the game feels like a spreadsheet
+- the screen is so busy that players miss bullets
+
+## Use it when
+
+Use it for the actions players repeat most: shooting, hitting, jumping, collecting, clicking a button. Turn it down in puzzle and strategy games where a calm screen helps thinking, and in long sessions where loud feedback becomes tiring.
+
+## Do not use it when
+
+Do not use juice to cover slow, imprecise controls; fix control first. Do not add layers that hide gameplay information such as projectiles or telegraphs.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Give every player action an answer on several channels in the same frame: visual on the actor (flash, squash), on the target (knockback, hit flash), in the world (particles, decals), on the camera (small shake or kick) and in audio. Put each layer behind its own toggle and intensity value. Keep the hit target, projectiles and enemy telegraphs readable with all layers on; cap total shake and flash per second. Add an accessibility setting that reduces flashing and shake.
+
+- **Unity:** Group feedback on one component per action (or use a package like Feel by More Mountains) so each layer can be toggled; drive shake with Cinemachine Impulse.
+- **Unreal:** Use Gameplay Cues (GAS) or a per-weapon feedback data asset: Niagara system, camera shake class, sound cue and force feedback effect, each optional.
+- **Godot:** Put each layer on a child node (GPUParticles2D, AudioStreamPlayer, an AnimationPlayer for flash) and trigger them from one signal on hit.
+
+## Traps
+
+Adding juice to a game whose control is still slow, which makes it look busy and still feel bad. Shaking the screen on every bullet until the player cannot aim. Playing the same sound sample at the same pitch on every hit. Flashing the whole screen white without an option to turn it off, which is an epilepsy and comfort risk.
+
+## Check that it worked
+
+Record the same 10-second action clip with each layer off and on. Confirm all layers trigger in the same frame as the hit (frame step the capture). With every layer on, check that a new player can still spot every enemy projectile. Provide and test a reduced-motion setting.
+
+## In VR
+
+Replace screen shake and full-screen flashes with controller haptics, spatial audio and effects on the object itself; moving the player's view without head motion causes discomfort.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [Juice It or Lose It](https://www.gdcvault.com/play/1016487/Juice-It-or-Lose) (Martin Jonasson, Petri Purho, 2012). Builds a breakout clone from flat to juicy one effect at a time, which is exactly the layering this lesson's demo does.
+- [The Art of Screenshake](https://www.youtube.com/watch?v=AJdEqssNZ-U) (Jan Willem Nijman (Vlambeer), 2013). Nijman adds around thirty small tricks to a shooter live, from bigger bullets to permanence and camera kick, and shows the effect of each.
+- [Juicy Game Design: Understanding the Impact of Visual Embellishments on Player Experience](https://doi.org/10.1145/3311350.3347171) (Kieran Hicks, Kathrin Gerling, Patrick Dickinson, Vero Vanden Abeele, 2019). A controlled study of how levels of visual juiciness change player experience in the same game.
+- [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish chapter (effects that sell impacts)). Explains polish as the layer that emphasizes interactions without changing the simulation.

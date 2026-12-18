@@ -197,22 +197,14 @@
   ],
   "refs": [
    {
-    "first": true,
-    "kind": "article",
-    "title": "DOOM (2016) - Graphics Study",
-    "by": "Adrian Courrèges",
-    "year": 2016,
-    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
-    "why": "A frame-by-frame breakdown that shows decals stored in an atlas and applied while meshes are rendered, with lights, decals and cubemaps listed per cluster (up to 256 of each)."
-   },
-   {
     "kind": "talk",
     "title": "The Devil is in the Details: idTech 666",
     "by": "Tiago Sousa and Jean Geffroy (id Software)",
     "year": 2016,
     "venue": "SIGGRAPH 2016, Advances in Real-Time Rendering",
     "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
-    "why": "The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster."
+    "why": "The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster.",
+    "first": true
    },
    {
     "kind": "talk",

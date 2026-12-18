@@ -82,6 +82,13 @@
     "book": "gea3",
     "where": "Ch. 13 Collision and Rigid Body Dynamics",
     "why": "Places the integrator inside a full engine: the rigid body step, why the step is fixed and what the engine does when it cannot keep up."
+   },
+   {
+    "title": "Rigid Body Dynamics",
+    "by": "NVIDIA PhysX",
+    "why": "Inspect inertia, forces at positions and wake conditions.",
+    "kind": "doc",
+    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
    }
   ],
   "engines": {
@@ -189,6 +196,15 @@
     "book": "gea3",
     "where": "Ch. 13 Collision and Rigid Body Dynamics",
     "why": "Where constraints and the solver sit in the whole engine, from contact points to joints."
+   },
+   {
+    "title": "Position Based Dynamics",
+    "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+    "why": "Derive position projections and velocity reconstruction from the original workshop paper.",
+    "kind": "paper",
+    "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+    "year": 2006,
+    "venue": "VRIPHYS 2006"
    }
   ],
   "engines": {
