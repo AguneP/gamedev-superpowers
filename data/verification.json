@@ -8742,5 +8742,134 @@
   "final": "https://gdcvault.com/play/1016125/In-Game-Debugging-and-Visualization",
   "blocked": false,
   "page_title": "GDC Vault - In-Game Debugging and Visualization Tools"
+ },
+ "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient",
+  "blocked": false,
+  "page_title": "Game Feel: The Secret Ingredient"
+ },
+ "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+  "blocked": false,
+  "page_title": "GDC Vault - Juice It or Lose It"
+ },
+ "10.1145/3311350.3347171": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Juicy Game Design",
+  "found_year": 2019,
+  "score": 1.0
+ },
+ "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3",
+  "blocked": false,
+  "page_title": "Anatomy of an Enemy Attack in Dark Souls 3"
+ },
+ "https://www.gamedeveloper.com/design/the-chemistry-of-game-design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+  "blocked": false,
+  "page_title": "The Chemistry Of Game Design"
+ },
+ "https://lostgarden.com/2012/04/30/loops-and-arcs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lostgarden.com/2012/04/30/loops-and-arcs/",
+  "blocked": false,
+  "page_title": "Loops and Arcs &#8211; Lostgarden"
+ },
+ "10.1037/a0019440": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A Motivational Model of Video Game Engagement",
+  "found_year": 2010,
+  "score": 1.0
+ },
+ "10.1007/s11031-006-9051-8": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1022243/Scroll-Back-The-Theory-and": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022243/Scroll-Back-The-Theory-and",
+  "blocked": false,
+  "page_title": "GDC Vault - Scroll Back: The Theory and Practice of Cameras in Side-Scrollers"
+ },
+ "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games",
+  "blocked": false,
+  "page_title": "Systemic Feedback in Competitive Games"
+ },
+ "https://www.gamedeveloper.com/design/principles-of-virtual-sensation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/principles-of-virtual-sensation",
+  "blocked": false,
+  "page_title": "Principles of Virtual Sensation"
+ },
+ "10.1037/0003-066X.55.1.68": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+  "found_year": 2000,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+  "blocked": false,
+  "page_title": "GDC Vault - Math for Game Programmers: Building A Better Jump"
+ },
+ "https://users.cs.northwestern.edu/~hunicke/pubs/Hamlet.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://users.cs.northwestern.edu/~hunicke/pubs/Hamlet.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://users.cs.northwestern.edu/~hunicke/MDA.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gdcvault.com/play/1027019/Master-of-the-Katana-Melee": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1027019/Master-of-the-Katana-Melee",
+  "blocked": false,
+  "page_title": "GDC Vault - Master of the Katana: Melee Combat in Ghost of Tsushima"
+ },
+ "https://eprints.illc.uva.nl/id/document/11998": {
+  "ok": true,
+  "how": "manual",
+  "note": "fetched 2026-12-18 (HTTP 200, serves DS-2012-12.text.pdf); server unreachable on a later re-run"
  }
 }

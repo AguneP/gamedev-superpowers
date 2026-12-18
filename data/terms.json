@@ -2699,5 +2699,131 @@
   "depth buffer precision",
   "polygon offset",
   "Z-buffer fighting"
+ ],
+ "what-is-game-feel": [
+  "game feel",
+  "virtual sensation",
+  "Swink",
+  "tight controls",
+  "floaty controls",
+  "responsive controls",
+  "game juice"
+ ],
+ "juice-and-feedback-layers": [
+  "juice",
+  "juiciness",
+  "game juice",
+  "feedback",
+  "screenshake",
+  "polish",
+  "hit feedback",
+  "Juice It or Lose It"
+ ],
+ "jump-arcs-from-height-and-time": [
+  "jump arc",
+  "jump height",
+  "time to apex",
+  "variable jump height",
+  "short hop",
+  "fall gravity",
+  "fall multiplier",
+  "Building a Better Jump",
+  "jump velocity",
+  "JumpZVelocity",
+  "GravityScale"
+ ],
+ "camera-look-ahead": [
+  "look-ahead",
+  "camera lead",
+  "forward focus",
+  "platform snap",
+  "camera window",
+  "Scroll Back",
+  "Lookahead Time",
+  "Position Composer",
+  "Framing Transposer",
+  "camera lag"
+ ],
+ "attack-phases-and-cancel-windows": [
+  "startup frames",
+  "active frames",
+  "recovery frames",
+  "frame data",
+  "animation cancel",
+  "cancel window",
+  "wind-up",
+  "anticipation",
+  "commitment",
+  "combo window",
+  "Anim Notify State"
+ ],
+ "core-loop-and-verbs": [
+  "core loop",
+  "gameplay loop",
+  "verbs",
+  "player verbs",
+  "skill atom",
+  "compulsion loop",
+  "loops and arcs",
+  "core mechanic"
+ ],
+ "mda-framework": [
+  "MDA",
+  "mechanics dynamics aesthetics",
+  "Hunicke LeBlanc Zubek",
+  "eight kinds of fun",
+  "aesthetics of play",
+  "DDE framework"
+ ],
+ "player-motivation-sdt": [
+  "self-determination theory",
+  "SDT",
+  "intrinsic motivation",
+  "autonomy",
+  "competence",
+  "relatedness",
+  "PENS",
+  "player motivation",
+  "player experience of need satisfaction"
+ ],
+ "dynamic-difficulty-adjustment": [
+  "dynamic difficulty adjustment",
+  "DDA",
+  "adaptive difficulty",
+  "rubber banding",
+  "difficulty scaling",
+  "Hamlet",
+  "AI director"
+ ],
+ "feedback-loops": [
+  "positive feedback loop",
+  "negative feedback loop",
+  "snowballing",
+  "rubber banding",
+  "catch-up mechanic",
+  "rich get richer",
+  "comeback mechanic"
+ ],
+ "resource-flow-diagrams": [
+  "Machinations",
+  "resource flow",
+  "economy diagram",
+  "source",
+  "pool",
+  "drain",
+  "converter",
+  "feedback connection",
+  "economy simulation",
+  "Joris Dormans"
+ ],
+ "toys-and-goals": [
+  "toy",
+  "toys vs games",
+  "sandbox",
+  "goals",
+  "constraints",
+  "paidia",
+  "ludus",
+  "find the fun"
  ]
 }

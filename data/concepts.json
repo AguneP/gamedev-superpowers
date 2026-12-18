@@ -168,9 +168,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "05",
+  "level": "deep",
   "name": "Hit stop",
   "tagline": "A short freeze that lets a hit land",
-  "text": "A fast sword passes through its target in two or three frames, and players barely see the two touch. Hit stop holds both characters still at the moment of contact, for a little under a tenth of a second. That pause reads as weight. Sparks, sound and the interface keep going, so the game looks like it hit something and not like it stuttered. In the demo both swings are identical, and only the bottom one stops.",
+  "text": "A fast sword passes through its target in two or three frames, and players barely see the two touch. ==Hit stop== (or hit-lag) holds both characters still at the moment of contact, for roughly ==50 to 120 ms==, a little under a tenth of a second. That pause reads as weight. Sparks, sound and the interface keep going, so the game looks like it hit something and not like it stuttered.\n\nIn the demo both swings are identical, and only the bottom one stops. Masahiro Sakurai, who directed Super Smash Bros., opened his game design video series with this technique: heavier hits freeze longer, and the victim shakes during the freeze.\n\nThe cost hides in the engine. Freezing global time also freezes your timers, input and camera; stacking a freeze per hit turns a shotgun blast into a half-second stall; and online games must agree on the pause. The deep dive works through a ==100 ms budget== and the code that keeps the game responsive during it.",
   "prompt": "When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier attacks. Store the remaining pause on each character and count it down with real time. Keep reading input and buffering it during the pause. Leave particles, audio, camera and UI running, and let the target tremble by a pixel or two.",
   "sections": [
    [
@@ -210,9 +211,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "06",
+  "level": "intro",
   "name": "Coyote time",
   "tagline": "A grace period after you leave the ledge",
-  "text": "Players judge a ledge by eye, and their thumbs run a few frames behind. Coyote time forgives that delay: for about a tenth of a second after the feet leave the ground, the game still accepts a jump. In the demo both runners get the same late press. One has already lost the right to jump. The other clears the gap.",
+  "text": "You run off a ledge, press jump a moment too late, and fall. You saw the edge in time; your thumb was just a few frames behind your eyes. ==Coyote time== forgives that: for about ==a tenth of a second== after the feet leave the ground, the game still accepts a jump, like a cartoon coyote that has not looked down yet.\n\nIn the demo both runners get the same late press. One has already lost the right to jump and drops. The other clears the gap. Most players never notice the rule; they only notice that the game feels fair.\n\nThe cost is small but real. The window must be measured in seconds, not frames, and it must close the instant a jump starts, or players get a free second jump in the air.",
   "prompt": "Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, so one ledge never grants two jumps.",
   "sections": [
    [
@@ -248,9 +250,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "07",
+  "level": "intro",
   "name": "Screen shake",
   "tagline": "A camera jolt that grows with the hit",
-  "text": "Shake tells the player how big something was. A common recipe keeps one number called trauma, from 0 to 1. Each hit adds to it and it drains away in about a second. The camera moves by trauma squared, so a small knock barely shows and a stack of hits becomes violent. Smooth noise decides the direction. In the demo, the top camera jumps to a new random spot every frame and looks like a glitch, while the bottom one sways.",
+  "text": "An explosion that leaves the screen perfectly still feels like a sticker. ==Screen shake== tells the player how big something was, through the whole view at once. Jan Willem Nijman made it famous in \"The Art of Screenshake\"; Squirrel Eiserloh's GDC talk gave it a clean recipe.\n\nKeep one number called ==trauma==, from 0 to 1. Each hit adds to it and it drains away in about a second. The camera offset is trauma squared, so a small knock barely shows and a stack of hits becomes violent. Smooth noise, not a fresh random number each frame, picks the direction. In the demo the top camera jumps to a new random spot every frame and looks like a glitch; the bottom one sways.\n\nThe cost is comfort and readability. Shake moves everything, including the thing the player is aiming at, and it makes some people feel sick. Keep it short, scale it to importance and always offer a setting to turn it down.",
   "prompt": "Store trauma between 0 and 1. Add 0.2 to 0.3 for light hits and 0.6 or more for explosions, and drain about 1 per second. Each frame, offset the camera by trauma squared times a maximum offset times smooth noise, with a separate noise channel for x, y and roll. Apply the offset after the camera has found its normal position, and scale it with a player setting that goes down to zero.",
   "sections": [
    [
@@ -290,9 +293,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "08",
+  "level": "core",
   "name": "Input buffering",
   "tagline": "Remember a press that came slightly early",
-  "text": "A player falling toward the ground presses jump just before they touch it. The game checks the button, sees a character in the air and ignores it. From the player's side, the button did not work. A buffer keeps the press for about a tenth of a second and tries again each frame. In the demo both characters get the same early press, and only the bottom one jumps when it lands.",
+  "text": "A player falling toward the ground presses jump just before landing. The game checks the button, sees a character in the air and ignores it. From the player's side, the button did not work. An ==input buffer== keeps the press for about ==a tenth of a second== and tries again every frame until it can act.\n\nIn the demo both characters get the same early press, and only the bottom one jumps when it lands. Fighting games use the same idea to make combos possible: the next move is pressed during the current one and comes out on the first frame it is allowed.\n\nThe cost is surprise. A buffer that is too long fires actions the player has already changed their mind about, such as a jump after they decided to stay. Keep it short, clear it when used, and let a newer press replace an older one.",
   "prompt": "On a press, store the action and the time. Each frame, if the action is allowed and the press is less than 0.1 s old, perform it and clear the buffer. Keep one slot per action, or only the latest press for combat. Clear everything when the player is hurt, dies or opens a menu.",
   "sections": [
    [
@@ -332,9 +336,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "09",
+  "level": "core",
   "name": "Invincibility frames",
   "tagline": "A moment of safety after taking damage",
-  "text": "Touch a spike for a sixth of a second and the game checks the collision ten times. If every check takes health, one mistake costs the whole bar. Invincibility frames end that: the first hit counts, then the character ignores damage for a moment and has time to move away. The blinking sprite tells the player they are safe. Dodge rolls use the same idea, with the safe window placed at the start of the roll.",
+  "text": "Touch a spike for a sixth of a second and the game checks the collision ten times. If every check takes health, one mistake costs the whole bar. ==Invincibility frames== (i-frames) stop that: the first hit counts, then the character ignores damage for a moment and has time to get away. A ==blinking sprite== tells the player they are safe.\n\nIn the demo the top lane takes damage on every frame of contact and the bottom lane is safe for 0.75 s after a hit. Dodge rolls use the same idea in reverse: the safe window sits at the start of the roll, which is why timing a dodge feels skillful.\n\nThe cost is exploitability. Long i-frames let players walk through hazards, and i-frames on a dodge make it the answer to everything if the window is generous. Tune the window per action, and make it visible.",
   "prompt": "When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. Pits and scripted deaths ignore the timer.",
   "sections": [
    [
@@ -374,9 +379,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "10",
+  "level": "core",
   "name": "Acceleration and friction",
   "tagline": "Speed that builds up and fades out",
-  "text": "Set a character's speed directly from the stick and every change of direction takes a single frame. It is precise, but it has no weight. Acceleration moves the current speed toward the speed the player asked for, a little each frame. The time it takes is the feel: 0.1 s is snappy, half a second is ice. Most platformers stop faster than they start and turn around fastest of all. The graphs in the demo show both versions of the same input.",
+  "text": "Set a character's speed straight from the stick and every turn happens in a single frame. It is precise, but it has no weight, like moving a cursor. ==Acceleration== moves the current speed toward the speed the player asked for, a little each frame; ==friction== or deceleration brings it back to zero when they let go.\n\nThe time it takes is the feel. About ==0.1 s== to full speed is snappy, half a second is ice. Most platformers stop faster than they start and turn around fastest of all, so the character never seems to slide away from the player's intent. The graphs in the demo show both versions answering the same input.\n\nThe cost is precision. Every frame of ramp is a frame where the character is not where the player wants it, so precision games use very short ramps and save slow ones for ice, vehicles and heavy characters.",
   "prompt": "Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Each frame, step the velocity toward the requested speed by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.",
   "sections": [
    [
@@ -416,9 +422,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "11",
+  "level": "core",
   "name": "Easing",
   "tagline": "Movement that speeds up and slows down",
-  "text": "Slide a menu in at constant speed and it looks mechanical, because real things take time to start and stop. An easing curve changes how far along the move is at each moment, without changing how long it lasts. Every row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow.",
+  "text": "Slide a menu in at constant speed and it looks mechanical, because real objects take time to start and stop. An ==easing curve== changes how far along a move is at each moment, without changing how long it lasts. ==Ease-out== starts fast and settles, which suits things that respond to the player; ==ease-in== starts slow, which suits things leaving.\n\nEvery row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow. Robert Penner's easing equations, written for Flash in 2002, are still the standard set.\n\nThe cost is latency. An ease-in delays the visible response, so a button that eases in feels sluggish. Use ease-out for anything the player triggers, and keep UI moves under about 300 ms.",
   "prompt": "Compute progress as elapsed time over duration, clamped to 0 to 1. Pass it through a curve, then blend from the stored start to the stored end. Use ease-out for things that appear, because they react at once, and ease-in for things that leave. Keep interface moves between 0.15 and 0.3 s.",
   "sections": [
    [
@@ -458,9 +465,10 @@
   "category_id": "feel",
   "category": "Game feel",
   "num": "12",
+  "level": "core",
   "name": "Camera deadzone",
   "tagline": "Let the player move before the camera does",
-  "text": "A camera locked to the player copies every small step and hop, and the whole world jitters with it. A dead zone is an invisible box around the center of the view. Inside it the player moves and the camera rests. Push against a side of the box and the view follows by the same amount. In the demo both players fidget in place, and only the top view shakes with them.",
+  "text": "A camera locked to the player copies every small step and hop, and the whole world jitters with it. A ==dead zone== is an invisible box around the center of the view. Inside it the player moves and the camera rests. Push against a side of the box and the view follows by the same amount.\n\nIn the demo both players fidget in place, and only the top view shakes with them. Itay Keren's \"Scroll Back\" talk calls this a ==camera window== and traces it back through decades of side-scrollers.\n\nThe cost is room ahead. When the player runs, they lean on the leading edge of the box and see less of what is coming than a camera that leads them would show. Fast games combine a small dead zone with look-ahead.",
   "prompt": "Give the camera a rectangle 25% as wide as the view. Each frame, measure how far the player is past each edge and move the camera by that amount. Then add look-ahead, smoothing and level limits in that order. Use a taller zone for a platformer, so ordinary jumps do not move the view.",
   "sections": [
    [
