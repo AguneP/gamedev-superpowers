@@ -27,6 +27,16 @@
   "AudioStreamInteractive",
   "beat sync"
  ],
+ "ai-director": [
+  "AI director",
+  "Left 4 Dead director",
+  "dynamic pacing",
+  "dynamic difficulty adjustment",
+  "DDA",
+  "intensity",
+  "adaptive spawning",
+  "drama manager"
+ ],
  "ambient-occlusion": [
   "AO",
   "SSAO",
@@ -506,6 +516,15 @@
   "temporal accumulation",
   "noisy ray tracing"
  ],
+ "designed-randomness": [
+  "seed",
+  "shuffle bag",
+  "chunk-based generation",
+  "hand-authored chunks",
+  "procedural level generation",
+  "roguelike level design",
+  "daily seed"
+ ],
  "deterministic-lockstep": [
   "lockstep",
   "input replay",
@@ -904,6 +923,16 @@
   "color bleeding",
   "irradiance volumes"
  ],
+ "goap-planning": [
+  "GOAP",
+  "goal-oriented action planning",
+  "STRIPS",
+  "HTN",
+  "hierarchical task network",
+  "action planner",
+  "F.E.A.R. AI",
+  "preconditions and effects"
+ ],
  "gpu-driven-rendering": [
   "Nanite",
   "indirect draw",
@@ -935,6 +964,19 @@
   "quad overdraw",
   "GPU-bound",
   "peak performance percentage"
+ ],
+ "gradient-noise-fbm": [
+  "Perlin noise",
+  "simplex noise",
+  "fBm",
+  "fractal Brownian motion",
+  "octaves",
+  "lacunarity",
+  "gain",
+  "persistence",
+  "value noise",
+  "FastNoiseLite",
+  "ridged multifractal"
  ],
  "grass-rendering": [
   "GPU grass",
@@ -1035,6 +1077,15 @@
   "working memory",
   "Miller's law"
  ],
+ "hierarchical-state-machines": [
+  "HFSM",
+  "hierarchical finite state machine",
+  "statecharts",
+  "nested states",
+  "sub-state machine",
+  "State Tree",
+  "history state"
+ ],
  "hit-stop": [
   "hitstop",
   "hit pause",
@@ -1088,6 +1139,16 @@
   "shader hot reload",
   "edit and continue",
   "script reload"
+ ],
+ "hydraulic-erosion": [
+  "hydraulic erosion",
+  "thermal erosion",
+  "droplet erosion",
+  "terrain erosion",
+  "sediment",
+  "talus angle",
+  "Gaea",
+  "World Machine"
  ],
  "image-based-lighting": [
   "SH lighting",
@@ -1386,6 +1447,18 @@
   "double buffering",
   "frame synchronization"
  ],
+ "navmesh-generation": [
+  "navmesh",
+  "navigation mesh",
+  "Recast",
+  "Detour",
+  "funnel algorithm",
+  "string pulling",
+  "NavMeshSurface",
+  "RecastNavMesh",
+  "off-mesh link",
+  "agent radius"
+ ],
  "network-interpolation": [
   "snapshot interpolation",
   "entity interpolation",
@@ -1594,6 +1667,16 @@
   "specular glossiness",
   "metalness workflow"
  ],
+ "perception-and-stealth": [
+  "view cone",
+  "line of sight",
+  "awareness meter",
+  "detection meter",
+  "AI perception",
+  "sound propagation",
+  "stealth AI",
+  "AIPerception"
+ ],
  "physics-hands": [
   "physical hands",
   "hand physics",
@@ -1634,6 +1717,15 @@
   "cut features",
   "player observation",
   "playtest notes"
+ ],
+ "poisson-disk-sampling": [
+  "Poisson disk sampling",
+  "Bridson's algorithm",
+  "blue noise",
+  "Poisson disc",
+  "dart throwing",
+  "minimum distance scatter",
+  "jittered grid"
  ],
  "portal-rendering": [
   "portals",
@@ -1951,6 +2043,14 @@
   "double or nothing",
   "risk reward tradeoff"
  ],
+ "room-templates": [
+  "Spelunky level generation",
+  "room templates",
+  "critical path",
+  "chunk-based level generation",
+  "room grid",
+  "Derek Yu"
+ ],
  "root-motion": [
   "Apply Root Motion",
   "Animator root motion",
@@ -1984,6 +2084,16 @@
   "replication",
   "server RPC",
   "state synchronization"
+ ],
+ "rvo-crowd-avoidance": [
+  "RVO",
+  "ORCA",
+  "RVO2",
+  "velocity obstacle",
+  "reciprocal velocity obstacles",
+  "crowd simulation",
+  "local avoidance",
+  "Detour Crowd"
  ],
  "save-games": [
   "save system",
@@ -2052,6 +2162,15 @@
   "random seed",
   "PRNG",
   "world seed"
+ ],
+ "sense-think-act": [
+  "sense think act",
+  "perception",
+  "AI memory",
+  "think rate",
+  "blackboard",
+  "AI architecture",
+  "agent update loop"
  ],
  "server-transfer": [
   "seamless zone transfer",
@@ -2515,6 +2634,16 @@
   "super resolution",
   "Temporal Super Resolution"
  ],
+ "utility-ai": [
+  "utility AI",
+  "utility theory",
+  "infinite axis utility system",
+  "IAUS",
+  "response curve",
+  "considerations",
+  "needs-based AI",
+  "scoring AI"
+ ],
  "uv-mapping": [
   "UVs",
   "UV unwrap",
@@ -2581,6 +2710,15 @@
   "volumetric light",
   "godrays",
   "sunbeams"
+ ],
+ "voronoi-and-worley": [
+  "Voronoi diagram",
+  "Worley noise",
+  "cellular noise",
+  "F1",
+  "F2",
+  "Voronoi regions",
+  "Delaunay triangulation"
  ],
  "vr-comfort": [
   "motion sickness",

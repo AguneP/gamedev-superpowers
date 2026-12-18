@@ -189,23 +189,37 @@
    },
    "procgen": {
     "title": "Procedural generation",
-    "description": "Levels, dungeons, plants and tile worlds made by rules: wave function collapse, L-systems and dungeon generators that stay playable.",
+    "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse and erosion, each kept playable.",
     "lessons": [
-     "wave-function-collapse",
-     "l-systems",
-     "dungeon-generation",
+     "designed-randomness",
+     "gradient-noise-fbm",
+     "poisson-disk-sampling",
+     "voronoi-and-worley",
      "procedural-scattering",
-     "splines"
+     "splines",
+     "l-systems",
+     "room-templates",
+     "dungeon-generation",
+     "wave-function-collapse",
+     "hydraulic-erosion"
     ]
    },
    "ai": {
     "title": "AI & navigation",
-    "description": "Choose an action, plan a route and steer individual agents or crowds.",
+    "description": "Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; navmeshes, flow fields and ORCA to move; a director to pace it all.",
     "lessons": [
-     "behavior-trees",
+     "sense-think-act",
      "steering-behaviors",
      "pathfinding",
-     "flow-fields"
+     "hierarchical-state-machines",
+     "behavior-trees",
+     "utility-ai",
+     "perception-and-stealth",
+     "ai-director",
+     "flow-fields",
+     "navmesh-generation",
+     "goap-planning",
+     "rvo-crowd-avoidance"
     ]
    },
    "arch": {
