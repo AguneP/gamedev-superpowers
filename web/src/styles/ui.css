@@ -1,0 +1,358 @@
+/* Shared interface pieces: page heads, labels, tags, level badges, progress meters and
+   cards. Cards use a hairline border and a small radius; state shows through colour and
+   a left accent rule, never through thick rounded outlines. */
+
+.page-head {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--size-measure);
+}
+
+.page-head h1,
+.page-title {
+  font-size: var(--text-display);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.page-head .lead {
+  max-width: var(--size-measure);
+}
+
+.kicker {
+  color: var(--color-accent);
+  font-family: var(--font-pixel);
+  font-size: var(--text-tiny);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-mark);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+  white-space: nowrap;
+}
+
+.tag-deep {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* Level: three steps that fill up as the lesson climbs. */
+.level {
+  --level-color: var(--color-text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--level-color);
+  font-family: var(--font-sans);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.level[data-level='intro'] { --level-color: var(--color-level-intro); }
+.level[data-level='core'] { --level-color: var(--color-level-core); }
+.level[data-level='deep'] { --level-color: var(--color-level-deep); }
+
+.level-steps {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--size-hairline);
+  height: var(--size-icon);
+}
+
+.level-steps i {
+  width: var(--size-level-bar);
+  background: var(--color-line-strong);
+}
+
+.level-steps i:nth-child(1) { height: 40%; }
+.level-steps i:nth-child(2) { height: 70%; }
+.level-steps i:nth-child(3) { height: 100%; }
+
+.level[data-level='intro'] i:nth-child(-n + 1),
+.level[data-level='core'] i:nth-child(-n + 2),
+.level[data-level='deep'] i:nth-child(-n + 3) {
+  background: var(--level-color);
+}
+
+/* Progress meter: a <progress> element whose value scripts set, never an inline width. */
+progress.meter {
+  display: block;
+  width: 100%;
+  height: var(--size-progress);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-mark);
+  background: var(--color-line);
+  color: var(--color-positive);
+  appearance: none;
+}
+
+progress.meter::-webkit-progress-bar {
+  background: var(--color-line);
+}
+
+progress.meter::-webkit-progress-value {
+  background: var(--color-positive);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+progress.meter::-moz-progress-bar {
+  background: var(--color-positive);
+}
+
+.progress-count {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progress-count[data-complete] {
+  color: var(--color-positive);
+  font-weight: var(--weight-medium);
+}
+
+/* Lesson cards */
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-min)), 1fr));
+  gap: var(--space-3);
+}
+
+.lesson-card {
+  display: grid;
+  min-width: 0;
+}
+
+.lesson-card > a {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+.lesson-card > a:hover {
+  border-color: var(--color-control-line);
+  background: var(--color-surface-raised);
+}
+
+.lesson-card > a:active {
+  transform: translateY(var(--size-hairline));
+}
+
+.lesson-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: var(--size-check);
+}
+
+.lesson-card-number {
+  color: var(--color-text-muted);
+  font-family: var(--font-pixel);
+  font-size: var(--text-tiny);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-card-name {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-normal);
+}
+
+.lesson-card-tagline {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-snug);
+}
+
+.lesson-card-tagline mark.kw {
+  padding: 0;
+  background: none;
+  font-weight: var(--weight-medium);
+}
+
+.lesson-card-check {
+  display: grid;
+  place-items: center;
+  width: var(--size-check);
+  height: var(--size-check);
+  margin-left: auto;
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+}
+
+.lesson-card[data-done] .lesson-card-check {
+  border-color: var(--color-positive);
+  background: var(--color-positive);
+}
+
+.lesson-card[data-done] .lesson-card-check::after {
+  content: '';
+  width: 35%;
+  height: 60%;
+  margin-top: -15%;
+  border: solid var(--color-on-action);
+  border-width: 0 var(--size-focus) var(--size-focus) 0;
+  transform: rotate(45deg);
+}
+
+.lesson-card:not([data-done]) .lesson-card-done {
+  display: none;
+}
+
+.lesson-card[data-done] > a {
+  border-left: var(--size-accent-bar) solid var(--color-positive);
+  border-radius: var(--radius-none);
+}
+
+.lesson-card[data-current] > a {
+  border-color: var(--color-accent-line);
+  border-radius: var(--radius-none);
+  box-shadow: inset var(--size-accent-bar) 0 0 var(--color-accent);
+}
+
+/* "Continue where you left off" */
+.resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: var(--size-hairline) solid var(--color-accent-line);
+  border-left: var(--size-accent-bar) solid var(--color-accent);
+  border-radius: var(--radius-none);
+  background: var(--color-accent-soft);
+}
+
+.resume p {
+  font-size: var(--text-small);
+}
+
+.resume strong {
+  display: block;
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+}
+
+.resume a.resume-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.resume a.resume-go:hover {
+  background: var(--color-action-hover);
+}
+
+@media (max-width: 35rem) {
+  .resume {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tile: a whole-card link for index pages (case studies, symptoms, builds). */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
+  gap: var(--space-3);
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast);
+}
+
+.tile:hover {
+  border-color: var(--color-control-line);
+  background: var(--color-surface-raised);
+}
+
+.tile-kicker {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-tiny);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.tile-title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+}
+
+.tile:hover .tile-title {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.tile-body {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-snug);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chips li {
+  padding: 0 var(--space-2);
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-mark);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  line-height: var(--leading-snug);
+}

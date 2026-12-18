@@ -1,4 +1,5 @@
 ---
+import ContinueStrip from '../components/ContinueStrip.astro';
 import CaseStudies from '../components/CaseStudies.astro';
 import Curriculum from '../components/Curriculum.astro';
 import DailyTeaser from '../components/DailyTeaser.astro';
@@ -17,6 +18,7 @@ import { totals } from '../lib/handbook';
   description={`${totals.lessons} game engineering lessons with live simulations, real code, hardware trade-offs and primary sources — plus an optional plugin for coding agents.`}
 >
   <Hero />
+  <ContinueStrip />
   <FlagshipStrip />
   <DemoReel />
   <LessonTrail />

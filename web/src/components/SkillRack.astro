@@ -1,5 +1,5 @@
 ---
-import { skills } from '../lib/handbook';
+import { skills, stageTone } from '../lib/handbook';
 import { skillIcons } from '../lib/skill-icons';
 import PixelIcon from './PixelIcon.astro';
 import Stream from './Stream.astro';
@@ -38,7 +38,7 @@ const cartridges = skills.map(({ name, stage, lessons }) => ({
   <ul>
     {cartridges.map(({ name, stage, count, label, active }) => (
       <li>
-        <button type="button" data-skill={name} data-active={active} style={`--stage: var(--stage-${stage})`}>
+        <button type="button" data-skill={name} data-active={active} data-stage={stageTone(stage)}>
           <span class="label"><PixelIcon rows={skillIcons[name]} /></span>
           <span class="name">{label}</span>
           <span class="visually-hidden">{count} lessons</span>

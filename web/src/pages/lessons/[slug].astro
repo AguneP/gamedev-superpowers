@@ -1,19 +1,29 @@
 ---
+// A lesson page. Everything inside .lesson-body is written for a person learning the
+// technique (data/WRITING.md). The agent material (spec, when not to use it, symptoms,
+// how to verify) lives on /lessons/<slug>/agent/, linked from one panel at the very end.
+import AgentPanel from '../../components/AgentPanel.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
 import {
-  agentBrief,
   caseSlug,
   casesFor,
-  chapterTitle,
+  chapterOf,
+  courseNeighbours,
   findDemoScripts,
   firstSentences,
+  isDeepDive,
+  lessonLevel,
   lessonSection,
+  lessonWords,
   lessons,
   questions,
+  readingMinutes,
   relatedLessons,
 } from '../../lib/handbook';
-import { loadDeepDive, renderMarkdown, splitIntoBullets } from '../../lib/markdown';
-import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
+import { deepDivePath, loadDeepDive, renderInline, renderMarkdown, splitIntoBullets, stripMarks } from '../../lib/markdown';
+import { casePageUrl, chapterUrl, lessonPageUrl, url } from '../../lib/site';
+import { existsSync, readFileSync } from 'node:fs';
 import '../../styles/demo.css';
 
 export function getStaticPaths() {
@@ -22,35 +32,30 @@ export function getStaticPaths() {
 
 const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
 const deepDive = loadDeepDive(lesson.slug);
-const chapter = chapterTitle(lesson.category_id);
-const siblings = lessons.filter(({ category_id }) => category_id === lesson.category_id);
-const position = siblings.indexOf(lesson);
-const previous = siblings[position - 1];
-const next = siblings[position + 1];
+const deepSource = deepDive && existsSync(deepDivePath(lesson.slug)) ? readFileSync(deepDivePath(lesson.slug), 'utf8') : '';
+const chapter = chapterOf(lesson)!;
+const position = chapter.lessons.indexOf(lesson);
+const { previous, next } = courseNeighbours(lesson);
+const nextInChapter = chapter.lessons[position + 1];
 const studies = casesFor(lesson.slug);
 const related = relatedLessons(lesson);
 const demo = findDemoScripts(lesson.slug);
-const brief = agentBrief(lesson);
 const quiz = questions[lesson.slug];
+const level = lessonLevel(lesson);
+const minutes = readingMinutes(lessonWords(lesson, deepSource));
 
 const implementationRaw = lessonSection(lesson, 'Implementation example');
 const implementationHtml = implementationRaw ? renderMarkdown(implementationRaw).html : '';
 const whenToUse = lessonSection(lesson, 'When to use it');
 const whyToday = lessonSection(lesson, 'Why it matters today');
 const mistakesRaw = lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths');
+const mistakesTitle = lessonSection(lesson, 'Common mistakes') ? 'Common mistakes' : 'Common myths';
 const mistakes = mistakesRaw ? splitIntoBullets(mistakesRaw) : [];
 
-const knownSections = new Set([
-  'When to use it',
-  'Implementation example',
-  'Common mistakes',
-  'Common myths',
-  'Why it matters today',
-  'Timeline',
-]);
+const knownSections = new Set(['When to use it', 'Implementation example', 'Common mistakes', 'Common myths', 'Why it matters today', 'Timeline']);
 const extraSections = lesson.sections
   .filter(([title]) => !knownSections.has(title))
-  .map(([title, body]) => ({ title, html: renderMarkdown(body).html }));
+  .map(([title, body]) => ({ title, id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), html: renderMarkdown(body).html }));
 
 const timeline = lessonSection(lesson, 'Timeline')
   .split('\n')
@@ -61,25 +66,35 @@ const timeline = lessonSection(lesson, 'Timeline')
   });
 
 const primarySource = lesson.refs.find((ref) => ref.first) ?? lesson.refs[0];
-const otherSources = lesson.refs.filter((ref) => ref !== primarySource);
-
-const engineEntries = [
-  { id: 'unity', label: 'Unity', note: lesson.engines.unity },
-  { id: 'unreal', label: 'Unreal', note: lesson.engines.unreal },
-  { id: 'godot', label: 'Godot', note: lesson.engines.godot },
-].filter(({ note }) => Boolean(note));
+const sources = [primarySource, ...lesson.refs.filter((ref) => ref !== primarySource)].filter(Boolean);
 
 const { brain } = lesson;
+const plainTagline = stripMarks(lesson.tagline);
 const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + (lesson.tagline.endsWith('.') ? '' : '.');
-const description = firstSentences(lesson.text, 2);
+const description = stripMarks(firstSentences(lesson.text, 2));
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
-// Deterministic initial shuffle order for static HTML (re-shuffled client-side if desired)
+// Stable order in the static HTML; the right answer is the first one in the data.
 const quizChoices = quiz
-  ? quiz.answers
-      .map((text, index) => ({ text, correct: index === 0 }))
-      .sort((a, b) => a.text.localeCompare(b.text))
+  ? quiz.answers.map((text, index) => ({ text, correct: index === 0 })).sort((a, b) => a.text.localeCompare(b.text))
   : [];
+
+// "On this page": the headings a reader can jump to.
+const outline = [
+  ...(deepDive
+    ? deepDive.headings.filter((heading) => heading.level === 2).map((heading) => ({ id: heading.id, text: stripMarks(heading.text) }))
+    : [
+        whyToday && { id: 'why-it-matters', text: 'Why it matters today' },
+        implementationHtml && { id: 'implementation', text: 'Implementation' },
+        whenToUse && { id: 'when-to-use-it', text: 'When to use it' },
+        mistakes.length > 0 && { id: 'mistakes', text: mistakesTitle },
+        ...extraSections.map(({ id, title }) => ({ id, text: title })),
+      ]),
+  lesson.family && { id: 'variants', text: 'Trade-offs across variants' },
+  studies.length > 0 && { id: 'shipped-games', text: 'Shipped games' },
+  quiz && { id: 'check', text: 'Check your understanding' },
+  sources.length > 0 && { id: 'sources', text: 'Sources' },
+].filter((item): item is { id: string; text: string } => Boolean(item));
 
 const schema = {
   '@context': 'https://schema.org',
@@ -89,805 +104,625 @@ const schema = {
   description,
   url: canonical,
   learningResourceType: 'Interactive lesson',
-  educationalLevel: 'Beginner to advanced',
+  educationalLevel: level ?? 'Beginner to advanced',
   inLanguage: 'en',
   isAccessibleForFree: true,
-  about: chapter,
+  timeRequired: `PT${minutes}M`,
+  about: chapter.title,
   isPartOf: { '@type': 'Course', name: 'GameDev Superpowers', url: new URL('/lessons/', Astro.site).href },
   citation: lesson.refs.map((ref) => ({ '@type': 'CreativeWork', name: ref.title, url: ref.url })),
 };
 ---
 
-<Base title={`${lesson.name}: ${lesson.tagline} | GameDev Superpowers`} description={description} type="article" schema={schema}>
-  <article class="container lesson">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={url('lessons/')}>Lessons</a>
-      <span aria-hidden="true">/</span>
-      <a href={url(`lessons/#${lesson.category_id}`)}>{chapter}</a>
-      {deepDive && <span class="badge-deep">First-principles deep dive</span>}
-    </nav>
+<Base title={`${lesson.name}: ${plainTagline} | GameDev Superpowers`} description={description} type="article" schema={schema} reading>
+  <div class="container lesson-layout" data-lesson={lesson.slug}>
+    <article class="lesson" aria-labelledby="lesson-title">
+      <header class="lesson-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href={url('lessons/')}>Course</a>
+          <span aria-hidden="true">/</span>
+          <a href={chapterUrl(chapter.id)}>{chapter.title}</a>
+        </nav>
+        <h1 id="lesson-title">{lesson.name}</h1>
+        <p class="lesson-tagline" set:html={renderInline(tagline)} />
+        <p class="lesson-meta">
+          <span>Lesson {position + 1} of {chapter.lessons.length}</span>
+          <LevelBadge level={level} />
+          {deepDive && <span class="tag tag-deep">Deep dive</span>}
+          <span>{minutes} min read</span>
+          <span class="lesson-done-flag" data-done-flag hidden>Done</span>
+        </p>
+        {lesson.terms?.length ? <p class="also">Also called {lesson.terms.join(', ')}</p> : null}
+      </header>
 
-    <header class="lesson-head">
-      <h1>{lesson.name}</h1>
-      <p class="lead">{tagline}</p>
-      {lesson.terms?.length ? <p class="also">Also called: {lesson.terms.join(', ')}</p> : null}
-    </header>
+      {demo && <div class="demo" data-slug={lesson.slug} data-scripts={demo} />}
 
-    {demo && <div class="demo" data-slug={lesson.slug} data-scripts={demo} />}
+      <div class="lesson-body prose">
+        <p class="overview" set:html={renderInline(lesson.text)} />
 
-    {
-      deepDive ? (
-        <>
-          {deepDive.headings.filter((h) => h.level === 2).length > 2 && (
-            <nav class="toc" aria-label="In this lesson">
-              <span class="toc-label">Jump to</span>
-              {deepDive.headings
-                .filter((h) => h.level === 2)
-                .map((h) => (
-                  <a href={`#${h.id}`}>{h.text}</a>
+        {
+          primarySource && (
+            <p class="read-first">
+              <span class="kicker">Start from the source</span>
+              <a href={primarySource.url}>{primarySource.title}</a>
+              {[primarySource.by, primarySource.year].filter(Boolean).length > 0 && (
+                <span class="muted"> ({[primarySource.by, primarySource.year].filter(Boolean).join(', ')})</span>
+              )}
+            </p>
+          )
+        }
+
+        {
+          outline.length > 3 && (
+            <nav class="toc toc-inline" aria-label="On this page">
+              <p class="kicker">On this page</p>
+              <ol>
+                {outline.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
                 ))}
+              </ol>
             </nav>
-          )}
-          <div class="prose deep-dive" set:html={deepDive.html} />
-        </>
-      ) : (
-        <div class="prose">
-          <p class="overview">{lesson.text}</p>
+          )
+        }
 
-          {primarySource && (
-            <aside class="read-first">
-              <span class="kicker">Primary source</span>
+        {
+          deepDive ? (
+            <Fragment set:html={deepDive.html} />
+          ) : (
+            <>
+              {whyToday && (
+                <>
+                  <h2 id="why-it-matters">Why it matters today</h2>
+                  <p set:html={renderInline(whyToday)} />
+                </>
+              )}
+              {implementationHtml && (
+                <>
+                  <h2 id="implementation">Implementation</h2>
+                  <Fragment set:html={implementationHtml} />
+                </>
+              )}
+              {whenToUse && (
+                <>
+                  <h2 id="when-to-use-it">When to use it</h2>
+                  <p set:html={renderInline(whenToUse)} />
+                </>
+              )}
+              {mistakes.length > 0 && (
+                <>
+                  <h2 id="mistakes">{mistakesTitle}</h2>
+                  <ul class="mistakes">
+                    {mistakes.map((item) => (
+                      <li set:html={renderInline(item)} />
+                    ))}
+                  </ul>
+                </>
+              )}
+              {extraSections.map((section) => (
+                <>
+                  <h2 id={section.id}>{section.title}</h2>
+                  <Fragment set:html={section.html} />
+                </>
+              ))}
+            </>
+          )
+        }
+
+        {
+          lesson.family && (
+            <>
+              <h2 id="variants">Trade-offs across variants</h2>
+              <p set:html={renderInline(lesson.family.intro)} />
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Approach</th>
+                      <th scope="col">When</th>
+                      <th scope="col">Core idea</th>
+                      <th scope="col">Cost</th>
+                      <th scope="col">Watch out</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {lesson.family.rows.map((row) => (
+                      <tr>
+                        <th scope="row">{row.name}</th>
+                        <td set:html={renderInline(row.when)} />
+                        <td set:html={renderInline(row.idea)} />
+                        <td set:html={renderInline(row.cost)} />
+                        <td set:html={renderInline(row.bad)} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )
+        }
+
+        {
+          brain && (
+            <aside class="callout callout-tip">
+              <p class="callout-title">The science behind it</p>
               <p>
-                <a href={primarySource.url}>{primarySource.title}</a>
-                {primarySource.by ? ` — ${primarySource.by}` : ''}
-                {primarySource.year ? ` (${primarySource.year})` : ''}. {primarySource.why}
+                {brain.fact}
+                {brain.caveat ? ` ${brain.caveat}` : ''}
+              </p>
+              <p class="source-line">
+                <a href={brain.source.url}>{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
               </p>
             </aside>
-          )}
+          )
+        }
 
-          {whyToday && (
-            <section class="block">
-              <h2>Why it matters today</h2>
-              <p>{whyToday}</p>
-            </section>
-          )}
+        {
+          timeline.length > 0 && (
+            <>
+              <h2 id="timeline">Timeline</h2>
+              <ol class="timeline">
+                {timeline.map(({ year, text }) => (
+                  <li>
+                    <b>{year}</b>
+                    <span set:html={renderInline(text)} />
+                  </li>
+                ))}
+              </ol>
+            </>
+          )
+        }
 
-          {implementationHtml && (
-            <section class="block">
-              <h2>Implementation</h2>
-              <div class="code-host" set:html={implementationHtml} />
-            </section>
-          )}
-
-          {(whenToUse || lesson.avoid) && (
-            <section class="block">
-              <h2>When to use it — and when not to</h2>
-              <div class="fit-grid">
-                {whenToUse && (
-                  <div class="fit-card fit-yes">
-                    <h3>Use it when</h3>
-                    <p>{whenToUse}</p>
-                  </div>
-                )}
-                {lesson.avoid && (
-                  <div class="fit-card fit-no">
-                    <h3>Skip it when</h3>
-                    <p>{lesson.avoid}</p>
-                  </div>
-                )}
-              </div>
-            </section>
-          )}
-
-          {mistakes.length > 0 && (
-            <section class="block">
-              <h2>Common failure modes</h2>
-              <ul class="mistakes">
-                {mistakes.map((item) => (
-                  <li>{item}</li>
+        {
+          studies.length > 0 && (
+            <>
+              <h2 id="shipped-games">Shipped games</h2>
+              <ul class="studies">
+                {studies.map((study) => (
+                  <li>
+                    <span class="kicker">{study.game}</span>
+                    <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
+                    <p set:html={renderInline(study.takeaway)} />
+                  </li>
                 ))}
               </ul>
-            </section>
-          )}
-
-          {lesson.symptoms.length > 0 && (
-            <section class="block">
-              <h2>What it looks like when it’s missing or broken</h2>
-              <ul>
-                {lesson.symptoms.map((symptom) => (
-                  <li>{symptom}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {extraSections.map((section) => (
-            <section class="block">
-              <h2>{section.title}</h2>
-              <div class="prose-inner" set:html={section.html} />
-            </section>
-          ))}
-        </div>
-      )
-    }
-
-    {
-      lesson.family && (
-        <section class="block">
-          <h2>Trade-offs across variants</h2>
-          <p class="note">{lesson.family.intro}</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Approach</th>
-                  <th>When</th>
-                  <th>Core idea</th>
-                  <th>Cost</th>
-                  <th>Watch out</th>
-                </tr>
-              </thead>
-              <tbody>
-                {lesson.family.rows.map((row) => (
-                  <tr>
-                    <td>
-                      <strong>{row.name}</strong>
-                    </td>
-                    <td>{row.when}</td>
-                    <td>{row.idea}</td>
-                    <td>{row.cost}</td>
-                    <td>{row.bad}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )
-    }
-
-    {
-      engineEntries.length > 0 && (
-        <section class="block engines" data-engine-tabs>
-          <h2>Engine notes</h2>
-          <div class="engine-bar" role="tablist" aria-label="Engine implementation notes">
-            {engineEntries.map(({ id, label }, index) => (
-              <button
-                type="button"
-                role="tab"
-                id={`eng-tab-${id}`}
-                aria-controls={`eng-panel-${id}`}
-                aria-selected={index === 0 ? 'true' : 'false'}
-                data-engine-tab={id}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {engineEntries.map(({ id, note }, index) => (
-            <div
-              class="engine-panel"
-              role="tabpanel"
-              id={`eng-panel-${id}`}
-              aria-labelledby={`eng-tab-${id}`}
-              hidden={index !== 0}
-              data-engine-panel={id}
-            >
-              <p>{note}</p>
-            </div>
-          ))}
-        </section>
-      )
-    }
-
-    {
-      lesson.verify && (
-        <section class="verify-card">
-          <h2>How to verify your implementation</h2>
-          <p>{lesson.verify}</p>
-        </section>
-      )
-    }
-
-    {
-      lesson.vr && (
-        <section class="block">
-          <h2>VR notes</h2>
-          <p>{lesson.vr}</p>
-        </section>
-      )
-    }
-
-    {
-      brain && (
-        <section class="block">
-          <h2>The science behind it</h2>
-          <p>
-            {brain.fact}
-            {brain.caveat ? ` ${brain.caveat}` : ''}
-          </p>
-          <p class="note">
-            <a href={brain.source.url}>{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
-          </p>
-        </section>
-      )
-    }
-
-    {
-      timeline.length > 0 && (
-        <section class="block">
-          <h2>Timeline</h2>
-          <ol class="timeline">
-            {timeline.map(({ year, text }) => (
-              <li>
-                <b>{year}</b>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )
-    }
-
-    {
-      quiz && (
-        <section class="quick-check" data-lesson-quiz data-why={quiz.why}>
-          <span class="kicker">Check your understanding</span>
-          <h2>{quiz.question}</h2>
-          <div class="check-choices">
-            {quizChoices.map((choice) => (
-              <button type="button" class="check-option" data-correct={choice.correct ? 'true' : 'false'}>
-                {choice.text}
-              </button>
-            ))}
-          </div>
-          <p class="check-feedback" role="status" hidden />
-        </section>
-      )
-    }
-
-    {
-      studies.length > 0 && (
-        <section class="studies">
-          <h2>Shipped games</h2>
-          <ul>
-            {studies.map((study) => (
-              <li>
-                <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
-                <span>{[study.game, study.by, study.venue].filter(Boolean).join(', ')}</span>
-                <p>{study.takeaway}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      lesson.refs.length > 0 && (
-        <section class="sources-block">
-          <h2>Primary sources</h2>
-          <ul>
-            {[primarySource, ...otherSources].filter(Boolean).map((ref) => (
-              <li>
-                <a href={ref.url}>{ref.title}</a>
-                <span class="note">
-                  {' '}
-                  ({[ref.by, ref.year, ref.where].filter(Boolean).join(', ')})
-                </span>
-                {ref.why && <p class="note">{ref.why}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      related.length > 0 && (
-        <section class="related-block">
-          <h2>Related techniques</h2>
-          <ul class="related-grid">
-            {related.map((item) => (
-              <li>
-                <a href={lessonPageUrl(item.slug)}>
-                  <strong>{item.name}</strong>
-                  <span>{item.tagline}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <details class="agent-drawer">
-      <summary>Using a coding agent? Copy the spec &amp; demo parameters</summary>
-      <div class="agent-body">
-        <p class="note">
-          Copies the implementation spec, engine notes, pitfalls, verification check, primary source, and any demo sliders you tuned above.
-        </p>
-        <div class="brief">
-          <button type="button" class="copy" data-brief={brief} data-slug={lesson.slug}>Copy spec for agent</button>
-          <span role="status" />
-        </div>
+            </>
+          )
+        }
       </div>
-    </details>
 
-    <nav class="pager" aria-label="More lessons">
-      {previous && (
-        <a href={lessonPageUrl(previous.slug)}>
-          <span>Previous</span>
-          {previous.name}
-        </a>
-      )}
-      {next && (
-        <a class="next" href={lessonPageUrl(next.slug)}>
-          <span>Next</span>
-          {next.name}
-        </a>
-      )}
-    </nav>
-  </article>
+      {
+        quiz && (
+          <section class="quick-check" data-lesson-quiz data-slug={lesson.slug} aria-labelledby="check">
+            <p class="kicker">Check your understanding</p>
+            <h2 id="check" set:html={renderInline(quiz.question)} />
+            <div class="check-choices">
+              {quizChoices.map((choice, index) => (
+                <button type="button" class="check-option" data-correct={choice.correct ? 'true' : 'false'}>
+                  <span class="check-letter" aria-hidden="true">
+                    {String.fromCharCode(65 + index)}
+                  </span>
+                  <span set:html={renderInline(choice.text)} />
+                </button>
+              ))}
+            </div>
+            <div class="check-feedback" role="status" hidden>
+              <p class="check-verdict" />
+              <p set:html={renderInline(quiz.why)} />
+            </div>
+          </section>
+        )
+      }
+
+      {
+        sources.length > 0 && (
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ol>
+              {sources.map((ref) => (
+                <li>
+                  <a href={ref.url}>{ref.title}</a>
+                  <span class="muted"> {[ref.by, ref.year, ref.where].filter(Boolean).join(', ')}</span>
+                  {ref.why && <p set:html={renderInline(ref.why)} />}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <section class="finish" aria-label="Finish this lesson">
+        <div class="finish-done">
+          <button type="button" class="done-button" data-mark-done={lesson.slug} aria-pressed="false">
+            <span class="done-box" aria-hidden="true"></span>
+            <span data-done-label>Mark this lesson as done</span>
+          </button>
+          <p class="progress-count" data-progress-count={chapter.lessons.map(({ slug }) => slug).join(' ')}>
+            {chapter.lessons.length} lessons in {chapter.title}
+          </p>
+          <progress class="meter" data-progress-of={chapter.lessons.map(({ slug }) => slug).join(' ')} max={chapter.lessons.length} value="0"
+            >{chapter.title} progress</progress
+          >
+        </div>
+        {
+          next && (
+            <a class="up-next" href={lessonPageUrl(next.slug)} rel="next">
+              <span class="kicker">{nextInChapter ? 'Up next' : `Next chapter: ${chapterOf(next)?.title}`}</span>
+              <strong>{next.name}</strong>
+              <span class="muted" set:html={renderInline(next.tagline)} />
+              <span class="up-next-arrow" aria-hidden="true">→</span>
+            </a>
+          )
+        }
+        {
+          previous && (
+            <a class="previous" href={lessonPageUrl(previous.slug)} rel="prev">
+              ← {previous.name}
+            </a>
+          )
+        }
+      </section>
+
+      {
+        related.length > 0 && (
+          <section class="related" aria-labelledby="related">
+            <h2 id="related">Related lessons</h2>
+            <ul>
+              {related.map((item) => (
+                <li>
+                  <a href={lessonPageUrl(item.slug)}>
+                    <strong>{item.name}</strong>
+                    <span set:html={renderInline(item.tagline)} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <AgentPanel lesson={lesson} />
+    </article>
+
+    <aside class="rail" aria-label="Chapter">
+      <div class="rail-inner">
+        <p class="kicker">Chapter {chapter.number}</p>
+        <a class="rail-chapter" href={chapterUrl(chapter.id)}>{chapter.title}</a>
+        <progress class="meter" data-progress-of={chapter.lessons.map(({ slug }) => slug).join(' ')} max={chapter.lessons.length} value="0"
+          >{chapter.title} progress</progress
+        >
+        <ol class="rail-lessons">
+          {chapter.lessons.map((item, index) => (
+            <li data-lesson-slug={item.slug} data-current={item === lesson ? '' : undefined}>
+              <a href={lessonPageUrl(item.slug)} aria-current={item === lesson ? 'page' : undefined}>
+                <span class="rail-dot" aria-hidden="true">{index + 1}</span>
+                <span>{item.name}</span>
+                {isDeepDive(item.slug) && <span class="visually-hidden">(deep dive)</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+        {
+          outline.length > 3 && (
+            <nav class="toc toc-rail" aria-label="On this page (sidebar)">
+              <p class="kicker">On this page</p>
+              <ol>
+                {outline.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`} data-toc-link={item.id}>
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+      </div>
+    </aside>
+  </div>
 </Base>
 
 <script>
   import { mountDemo } from '../../scripts/demo-player';
+  import { isDone, onProgress, paintProgress, recordQuiz, setDone, setLast } from '../../scripts/progress';
+
+  const COPY_FEEDBACK_MS = 1800;
+  const root = document.querySelector<HTMLElement>('[data-lesson]')!;
+  const slug = root.dataset.lesson!;
 
   document.querySelectorAll<HTMLElement>('.demo[data-slug]').forEach((host) => mountDemo(host).catch(console.error));
 
-  const FEEDBACK_DURATION = 1800;
+  // Progress: remember this lesson, paint chapter progress, and the done toggle.
+  setLast(slug);
+  const doneButton = document.querySelector<HTMLButtonElement>('[data-mark-done]');
+  const doneLabel = doneButton?.querySelector<HTMLElement>('[data-done-label]');
+  const doneFlag = document.querySelector<HTMLElement>('[data-done-flag]');
+  const syncDone = () => {
+    paintProgress();
+    const done = isDone(slug);
+    doneButton?.setAttribute('aria-pressed', String(done));
+    if (doneLabel) doneLabel.textContent = done ? 'Done. Mark as not done' : 'Mark this lesson as done';
+    if (doneFlag) doneFlag.hidden = !done;
+  };
+  doneButton?.addEventListener('click', () => setDone(slug, !isDone(slug)));
+  onProgress(syncDone);
+  syncDone();
 
-  // Copy spec for coding agent
-  document.querySelectorAll<HTMLButtonElement>('[data-brief]').forEach((button) => {
-    const status = button.nextElementSibling as HTMLElement;
-    let timer = 0;
-    button.addEventListener('click', async () => {
-      const tuned = window.Demo?.tunedText?.(button.dataset.slug!);
-      clearTimeout(timer);
-      try {
-        await navigator.clipboard.writeText([button.dataset.brief, tuned].filter(Boolean).join('\n'));
-        button.textContent = 'Copied';
-        status.textContent = tuned ? 'Copied with your tuned demo settings.' : 'Copied to clipboard.';
-      } catch {
-        button.textContent = 'Copy failed';
-      }
-      timer = window.setTimeout(() => {
-        button.textContent = 'Copy spec for agent';
-        status.textContent = '';
-      }, FEEDBACK_DURATION * 2);
-    });
-  });
-
-  // Copy code blocks
+  // Copy buttons on code blocks
   document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((button) => {
     button.addEventListener('click', async () => {
       const code = button.closest('.code-block')?.querySelector('pre')?.textContent ?? '';
       try {
         await navigator.clipboard.writeText(code);
         button.textContent = 'Copied';
-        window.setTimeout(() => (button.textContent = 'Copy'), FEEDBACK_DURATION);
       } catch {
-        button.textContent = 'Failed';
+        button.textContent = 'Copy failed';
       }
+      window.setTimeout(() => (button.textContent = 'Copy'), COPY_FEEDBACK_MS);
     });
   });
 
-  // Engine tabs
-  document.querySelectorAll<HTMLElement>('[data-engine-tabs]').forEach((root) => {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-engine-tab]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-engine-panel]')];
-    const select = (id: string) => {
-      tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.engineTab === id)));
-      panels.forEach((panel) => (panel.hidden = panel.dataset.enginePanel !== id));
-    };
-    tabs.forEach((tab) => tab.addEventListener('click', () => select(tab.dataset.engineTab!)));
-  });
-
-  // Interactive quick check
+  // Quick check: answer once, then show the right answer and why. A right answer counts as done.
   document.querySelectorAll<HTMLElement>('[data-lesson-quiz]').forEach((box) => {
     const buttons = [...box.querySelectorAll<HTMLButtonElement>('.check-option')];
     const feedback = box.querySelector<HTMLElement>('.check-feedback')!;
-    const why = box.dataset.why ?? '';
-    let locked = false;
+    const verdict = box.querySelector<HTMLElement>('.check-verdict')!;
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        if (locked) return;
-        locked = true;
-        const ok = button.dataset.correct === 'true';
-        buttons.forEach((btn) => {
-          btn.disabled = true;
-          if (btn.dataset.correct === 'true') btn.dataset.state = 'right';
-          else if (btn === button) btn.dataset.state = 'wrong';
+        if (box.dataset.answered) return;
+        box.dataset.answered = 'true';
+        const right = button.dataset.correct === 'true';
+        buttons.forEach((option) => {
+          option.disabled = true;
+          if (option.dataset.correct === 'true') option.dataset.state = 'right';
+          else if (option === button) option.dataset.state = 'wrong';
         });
         feedback.hidden = false;
-        feedback.dataset.state = ok ? 'right' : 'wrong';
-        feedback.textContent = `${ok ? 'Correct. ' : 'Not quite. '}${why}`;
+        feedback.dataset.state = right ? 'right' : 'wrong';
+        verdict.textContent = right ? 'Right. Lesson marked as done.' : 'Not quite. The highlighted answer is right, and here is why:';
+        recordQuiz(box.dataset.slug!, right);
       });
     });
   });
+
+  // Highlight the section being read in the sidebar outline
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')].map((link) => [link.dataset.tocLink!, link]));
+  if (links.size && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          links.forEach((link) => link.removeAttribute('aria-current'));
+          links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+        }
+      },
+      { rootMargin: '0px 0px -70% 0px' },
+    );
+    links.forEach((_link, id) => {
+      const heading = document.getElementById(id);
+      if (heading) observer.observe(heading);
+    });
+  }
 </script>
 
 <style>
+  .lesson-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    padding-top: var(--space-6);
+  }
+
   .lesson {
     display: grid;
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    min-width: 0;
     max-width: var(--size-lesson);
-    padding-top: var(--space-7);
   }
 
-  .crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
+  .lesson > * {
+    min-width: 0;
   }
 
-  .badge-deep {
-    margin-left: auto;
-    padding: var(--space-1) var(--space-3);
-    border: var(--size-hairline) solid var(--color-accent-line);
-    border-radius: var(--radius-full);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
-    font-size: var(--text-tiny);
+  .rail {
+    display: none;
   }
 
+  @media (min-width: 75rem) {
+    .lesson-layout {
+      grid-template-columns: minmax(0, var(--size-lesson)) var(--size-rail);
+      justify-content: space-between;
+    }
+
+    .rail {
+      display: block;
+    }
+
+    .toc-inline {
+      display: none;
+    }
+  }
+
+  /* Head */
   .lesson-head {
     display: grid;
     gap: var(--space-3);
   }
 
-  h1 {
-    font-size: var(--text-heading);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
-  }
-
-  .also,
-  .note {
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .kicker {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-heading);
-    text-transform: uppercase;
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
   }
 
-  .toc {
+  .crumbs a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .lesson-tagline {
+    max-width: var(--size-measure);
+    color: var(--color-text-muted);
+    font-family: var(--font-serif);
+    font-size: var(--text-feature);
+    line-height: var(--leading-snug);
+  }
+
+  .lesson-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-4);
-    padding: var(--space-3) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
+    color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .toc-label {
+  .lesson-done-flag {
+    color: var(--color-positive);
+    font-weight: var(--weight-medium);
+  }
+
+  .also {
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
+    font-size: var(--text-small);
+  }
+
+  /* Body */
+  .overview {
+    font-size: var(--text-lead-prose);
+    line-height: var(--leading-snug);
+  }
+
+  .read-first {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+  }
+
+  .toc {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+  }
+
+  .toc ol {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
   }
 
   .toc a {
+    display: block;
+    padding-block: var(--space-1);
     color: var(--color-text-muted);
     text-decoration: none;
   }
 
-  .toc a:hover {
-    color: var(--color-accent);
-  }
-
-  .prose,
-  .prose-inner,
-  .block {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .overview {
-    font-size: var(--text-lead);
-    line-height: var(--leading-body);
-  }
-
-  .block h2,
-  .prose :global(h2),
-  .studies h2,
-  .sources-block h2,
-  .related-block h2,
-  .verify-card h2 {
-    margin-top: var(--space-3);
-    font-size: var(--text-title);
-  }
-
-  .prose :global(h3) {
-    margin-top: var(--space-2);
-    font-size: var(--text-body);
-    font-weight: var(--weight-strong);
-  }
-
-  .prose :global(ul),
-  .prose :global(ol),
-  .block ul {
-    display: grid;
-    gap: var(--space-2);
-    padding-left: var(--space-5);
-  }
-
-  .prose :global(ul),
-  .block ul {
-    list-style: disc;
-  }
-
-  .prose :global(ol) {
-    list-style: decimal;
-  }
-
-  .prose :global(code) {
-    padding: 0 var(--space-1);
-    border-radius: var(--radius-control);
-    background: var(--color-surface-raised);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-  }
-
-  .prose :global(pre code) {
-    padding: 0;
-    background: none;
-  }
-
-  .prose :global(blockquote) {
-    padding: var(--space-3) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-  }
-
-  .prose :global(.callout) {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-info-line);
-    border-radius: var(--radius-control);
-    background: var(--color-info-soft);
-  }
-
-  .prose :global(.callout-warning) {
-    border-color: var(--color-negative-line);
-    background: var(--color-negative-soft);
-  }
-
-  .prose :global(.callout-tip) {
-    border-color: var(--color-positive-line);
-    background: var(--color-positive-soft);
-  }
-
-  .prose :global(.callout-title) {
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    font-weight: var(--weight-strong);
-  }
-
-  /* Code blocks */
-  .lesson :global(.code-block) {
-    overflow: hidden;
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-code-bg);
-  }
-
-  .lesson :global(.code-head) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-2) var(--space-4);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .lesson :global(.code-copy) {
-    padding: var(--space-1) var(--space-2);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface-raised);
+  .toc a:hover,
+  .toc a[aria-current] {
     color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
   }
 
-  .lesson :global(.code-copy:hover) {
-    border-color: var(--color-accent);
-  }
-
-  .lesson :global(.code-block pre) {
-    overflow-x: auto;
-    max-height: var(--size-code-max);
+  .toc-inline {
     padding: var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    line-height: var(--leading-code);
-    tab-size: 2;
-  }
-
-  .lesson :global(.tok-kw) {
-    color: var(--color-code-kw);
-  }
-
-  .lesson :global(.tok-fn) {
-    color: var(--color-code-fn);
-  }
-
-  .lesson :global(.tok-str) {
-    color: var(--color-code-str);
-  }
-
-  .lesson :global(.tok-num) {
-    color: var(--color-code-num);
-  }
-
-  .lesson :global(.tok-cmt) {
-    color: var(--color-code-cmt);
-  }
-
-  .lesson :global(.tok-type) {
-    color: var(--color-code-type);
-  }
-
-  /* Tables */
-  .lesson :global(.table-wrap) {
-    overflow-x: auto;
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-  }
-
-  .lesson :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--text-small);
-  }
-
-  .lesson :global(th),
-  .lesson :global(td) {
-    padding: var(--space-2) var(--space-3);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    text-align: left;
-    vertical-align: top;
-  }
-
-  .lesson :global(th) {
+    border-left: var(--size-accent-bar) solid var(--color-line-strong);
     background: var(--color-surface);
+  }
+
+  .toc-inline ol {
+    list-style: decimal inside;
+  }
+
+  .toc-inline li {
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-weight: var(--weight-medium);
   }
 
-  .lesson :global(tr:last-child td) {
-    border-bottom: 0;
+  .toc-inline a {
+    display: inline;
   }
 
-  .read-first {
+  .source-line {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+  }
+
+  .timeline {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: var(--timeline-year) minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .timeline b {
+    color: var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-prose);
+  }
+
+  .studies {
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .studies li {
     display: grid;
     gap: var(--space-1);
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    font-size: var(--text-small);
+    padding-left: var(--space-4);
+    border-left: var(--size-accent-bar) solid var(--color-line-strong);
   }
 
-  .fit-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--size-search), 1fr));
-    gap: var(--space-4);
-  }
-
-  .fit-card {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    font-size: var(--text-small);
-  }
-
-  .fit-card h3 {
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    text-transform: uppercase;
-  }
-
-  .fit-yes {
-    border-color: var(--color-positive-line);
-  }
-
-  .fit-yes h3 {
-    color: var(--color-positive);
-  }
-
-  .fit-no {
-    border-color: var(--color-negative-line);
-  }
-
-  .fit-no h3 {
-    color: var(--color-negative);
-  }
-
-  /* Engine tabs */
-  .engine-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .engine-bar button {
-    min-height: var(--size-control-small);
-    padding: var(--space-1) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    transition: border-color var(--duration-fast), color var(--duration-fast);
-  }
-
-  .engine-bar button[aria-selected='true'] {
-    border-color: var(--color-accent-line);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+  .studies a {
+    font-family: var(--font-sans);
     font-weight: var(--weight-medium);
-  }
-
-  .engine-panel {
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    font-size: var(--text-small);
-  }
-
-  .verify-card {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-5);
-    border: var(--size-hairline) solid var(--color-positive-line);
-    border-radius: var(--radius-control);
-    background: var(--color-positive-soft);
-  }
-
-  .verify-card h2 {
-    margin-top: 0;
   }
 
   /* Quick check */
   .quick-check {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-4);
     padding: var(--space-5);
     border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-panel);
+    border-top: var(--size-accent-bar) solid var(--color-accent);
+    border-radius: var(--radius-none);
     background: var(--color-surface);
   }
 
   .quick-check h2 {
-    margin-top: 0;
-    font-size: var(--text-lead);
+    max-width: var(--size-measure);
+    font-size: var(--text-feature);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-normal);
   }
 
   .check-choices {
@@ -896,19 +731,39 @@ const schema = {
   }
 
   .check-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
     width: 100%;
-    min-height: var(--size-control);
-    padding: var(--space-2) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
+    min-height: var(--size-control-large);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
-    background: var(--color-surface-raised);
+    background: var(--color-bg);
     text-align: left;
-    font-size: var(--text-small);
-    transition: border-color var(--duration-fast);
+    line-height: var(--leading-snug);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
   }
 
   .check-option:hover:not(:disabled) {
     border-color: var(--color-accent);
+  }
+
+  .check-option:disabled {
+    cursor: default;
+  }
+
+  .check-letter {
+    display: grid;
+    place-items: center;
+    width: var(--size-keycap);
+    height: var(--size-keycap);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
   }
 
   .check-option[data-state='right'] {
@@ -916,167 +771,341 @@ const schema = {
     background: var(--color-positive-soft);
   }
 
+  .check-option[data-state='right'] .check-letter {
+    border-color: var(--color-positive);
+    background: var(--color-positive);
+    color: var(--color-on-action);
+  }
+
   .check-option[data-state='wrong'] {
     border-color: var(--color-negative);
     background: var(--color-negative-soft);
   }
 
+  .check-option[data-state='wrong'] .check-letter {
+    border-color: var(--color-negative);
+    color: var(--color-negative);
+  }
+
+  .check-option:disabled:not([data-state]) {
+    opacity: 0.6;
+  }
+
   .check-feedback {
-    padding-top: var(--space-2);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-left: var(--size-accent-bar) solid var(--color-negative);
+    background: var(--color-negative-soft);
+    font-family: var(--font-serif);
+    font-size: var(--text-prose-small);
+    line-height: var(--leading-prose);
   }
 
   .check-feedback[data-state='right'] {
+    border-left-color: var(--color-positive);
+    background: var(--color-positive-soft);
+  }
+
+  .check-verdict {
+    font-family: var(--font-sans);
+    font-weight: var(--weight-strong);
+  }
+
+  .check-feedback[data-state='right'] .check-verdict {
     color: var(--color-positive);
   }
 
-  .timeline {
-    display: grid;
-    gap: var(--space-2);
+  .check-feedback[data-state='wrong'] .check-verdict {
+    color: var(--color-negative);
   }
 
-  .timeline li {
-    display: grid;
-    grid-template-columns: var(--timeline-year) 1fr;
-    gap: var(--space-3);
-  }
-
-  .timeline b {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-weight: var(--weight-regular);
-  }
-
-  .studies,
-  .sources-block,
-  .related-block {
+  /* Sources */
+  .sources {
     display: grid;
     gap: var(--space-4);
   }
 
-  .studies ul,
-  .sources-block ul {
+  .sources h2,
+  .related h2 {
+    font-size: var(--text-h3);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  .sources ol {
     display: grid;
     gap: var(--space-4);
+    padding-left: var(--space-5);
+    list-style: decimal;
+    font-size: var(--text-small);
   }
 
-  .studies li,
-  .sources-block li {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .studies span {
+  .sources li::marker {
     color: var(--color-text-muted);
-    font-size: var(--text-small);
   }
 
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--size-menu), 1fr));
-    gap: var(--space-3);
-  }
-
-  .related-grid a {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    text-decoration: none;
-    transition: border-color var(--duration-fast);
-  }
-
-  .related-grid a:hover {
-    border-color: var(--color-accent);
-  }
-
-  .related-grid strong {
-    font-size: var(--text-small);
+  .sources a {
     font-weight: var(--weight-medium);
   }
 
-  .related-grid span {
+  .sources p {
+    max-width: var(--size-measure);
+    margin-top: var(--space-1);
     color: var(--color-text-muted);
-    font-size: var(--text-tiny);
   }
 
-  /* Agent companion drawer (secondary, below the human lesson) */
-  .agent-drawer {
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    font-size: var(--text-small);
-  }
-
-  .agent-drawer summary {
-    color: var(--color-text-muted);
-    cursor: pointer;
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-  }
-
-  .agent-drawer summary:hover {
-    color: var(--color-text);
-  }
-
-  .agent-body {
+  /* Finish: done toggle and the next lesson */
+  .finish {
     display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-  }
-
-  .brief {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    color: var(--color-text-muted);
-  }
-
-  .copy {
-    padding: var(--space-2) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-    font-weight: var(--weight-medium);
-    transition: border-color var(--duration-fast);
-  }
-
-  .copy:hover {
-    border-color: var(--color-control-line);
-  }
-
-  .pager {
-    display: flex;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    padding-top: var(--space-5);
+    padding-top: var(--space-6);
     border-top: var(--size-hairline) solid var(--color-line);
   }
 
-  .pager a {
-    display: grid;
-    gap: var(--space-1);
-    text-decoration: none;
-    transition: color var(--duration-fast);
+  @media (min-width: 45rem) {
+    .finish {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: stretch;
+    }
+
+    .previous {
+      grid-column: 1 / -1;
+    }
   }
 
-  .pager a:hover {
+  .finish-done {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .done-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--size-control-large);
+    padding-inline: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-weight: var(--weight-medium);
+    text-align: left;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .done-button:hover {
+    border-color: var(--color-positive);
+  }
+
+  .done-box {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--size-check);
+    height: var(--size-check);
+    border: var(--size-focus) solid var(--color-control-line);
+    border-radius: var(--radius-mark);
+  }
+
+  .done-button[aria-pressed='true'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+  }
+
+  .done-button[aria-pressed='true'] .done-box {
+    border-color: var(--color-positive);
+    background: var(--color-positive);
+  }
+
+  .done-button[aria-pressed='true'] .done-box::after {
+    content: '';
+    width: 30%;
+    height: 55%;
+    margin-top: -15%;
+    border: solid var(--color-on-action);
+    border-width: 0 var(--size-focus) var(--size-focus) 0;
+    transform: rotate(45deg);
+  }
+
+  .up-next {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-7) var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-left: var(--size-accent-bar) solid var(--color-accent);
+    border-radius: var(--radius-none);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  }
+
+  .up-next:hover {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+  }
+
+  .up-next strong {
+    font-size: var(--text-feature);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+  }
+
+  .up-next .muted {
+    font-size: var(--text-small);
+  }
+
+  .up-next-arrow {
+    position: absolute;
+    top: 50%;
+    right: var(--space-5);
+    color: var(--color-accent);
+    font-size: var(--text-feature);
+    transform: translateY(-50%);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .up-next:hover .up-next-arrow {
+    transform: translate(var(--space-1), -50%);
+  }
+
+  .previous {
+    width: fit-content;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .previous:hover {
+    color: var(--color-text);
+  }
+
+  /* Related */
+  .related {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .related ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-menu)), 1fr));
+    gap: var(--space-3);
+  }
+
+  .related a {
+    display: grid;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+
+  .related a:hover {
+    border-color: var(--color-control-line);
+  }
+
+  .related strong {
+    font-weight: var(--weight-medium);
+  }
+
+  .related span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* Rail: chapter map and outline on wide screens */
+  .rail-inner {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-5));
+    display: grid;
+    gap: var(--space-3);
+    max-height: calc(100vh - var(--header-height) - var(--space-6));
+    overflow-y: auto;
+    padding-bottom: var(--space-5);
+    font-size: var(--text-small);
+    overscroll-behavior: contain;
+  }
+
+  .rail-chapter {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    text-decoration: none;
+  }
+
+  .rail-chapter:hover {
     color: var(--color-accent);
   }
 
-  .pager .next {
-    margin-left: auto;
-    text-align: right;
+  .rail-lessons {
+    display: grid;
+    gap: var(--space-1);
   }
 
-  .pager span {
+  .rail-lessons a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-mark);
     color: var(--color-text-muted);
-    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+  }
+
+  .rail-lessons a:hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .rail-lessons a[aria-current='page'] {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .rail-dot {
+    display: grid;
+    place-items: center;
+    width: var(--size-check);
+    height: var(--size-check);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-current] .rail-dot {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  [data-done] .rail-dot {
+    border-color: var(--color-positive);
+    background: var(--color-positive);
+    color: var(--color-on-action);
+  }
+
+  .toc-rail {
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .toc-rail a {
+    padding-left: var(--space-3);
+    border-left: var(--size-indicator) solid transparent;
+    line-height: var(--leading-snug);
+  }
+
+  .toc-rail a[aria-current] {
+    border-left-color: var(--color-accent);
   }
 </style>

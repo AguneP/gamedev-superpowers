@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse, resolve } from 'node:path';
+import { stripMarks } from './markdown';
 
 export interface Reference {
   title: string;
@@ -21,9 +22,12 @@ export interface FamilyRow {
   src?: Reference;
 }
 
+export type Level = 'intro' | 'core' | 'deep';
+
 export interface Lesson {
   slug: string;
   name: string;
+  level?: Level | string;
   tagline: string;
   text: string;
   prompt: string;
@@ -91,8 +95,8 @@ export function getCase(title: string): CaseStudy {
   return study;
 }
 
-export const chapterTitle = (id: string) => data.chapters[id][0];
-export const chapterSummary = (id: string) => data.chapters[id][1];
+export const chapterTitle = (id: string) => data.chapters[id]?.[0] ?? id;
+export const chapterSummary = (id: string) => data.chapters[id]?.[1] ?? '';
 export const chapterIds = data.stages.flatMap((stage) => stage.ids);
 export const casesFor = (slug: string) => cases.filter((study) => study.concepts.includes(slug));
 
@@ -245,5 +249,62 @@ export function agentBrief(lesson: Lesson): string {
     source && `Reference: ${source.title} (${[source.by, source.year].filter(Boolean).join(', ')}) ${source.url}`,
   ]
     .filter(Boolean)
+    .map((line) => stripMarks(String(line)))
     .join('\n');
+}
+
+// ---- Course structure ---------------------------------------------------------------
+// Everything below is computed from data/: never hardcode lesson or chapter counts.
+
+export const LEVELS: Record<Level, { label: string; rank: number; reader: string }> = {
+  intro: { label: 'Intro', rank: 1, reader: 'What you see and feel, one idea, one demo' },
+  core: { label: 'Core', rank: 2, reader: 'The standard technique, its cost and common mistakes' },
+  deep: { label: 'Deep', rank: 3, reader: 'Internals, hardware numbers, papers and full code' },
+};
+
+/** The lesson's level, or undefined when the data has none (or an unknown value). */
+export const lessonLevel = (lesson: Lesson): Level | undefined =>
+  lesson.level && lesson.level in LEVELS ? (lesson.level as Level) : undefined;
+
+/** Chapters in course order that have at least one lesson, each with its lessons in order. */
+export const courseChapters = chapterIds
+  .map((id, index) => ({
+    id,
+    number: index + 1,
+    title: chapterTitle(id),
+    summary: chapterSummary(id),
+    stage: data.stages.findIndex(({ ids }) => ids.includes(id)) + 1,
+    stageName: data.stages.find(({ ids }) => ids.includes(id))?.name ?? '',
+    lessons: lessons.filter((lesson) => lesson.category_id === id),
+  }))
+  .filter((chapter) => chapter.lessons.length > 0)
+  .map((chapter, index) => ({ ...chapter, number: index + 1 }));
+
+/** Lessons in course order (chapter by chapter), for "next lesson" across chapter ends. */
+export const courseOrder = courseChapters.flatMap((chapter) => chapter.lessons);
+
+export function chapterOf(lesson: Lesson) {
+  return courseChapters.find((chapter) => chapter.id === lesson.category_id);
+}
+
+export function courseNeighbours(lesson: Lesson) {
+  const index = courseOrder.indexOf(lesson);
+  return { previous: courseOrder[index - 1], next: courseOrder[index + 1], index, total: courseOrder.length };
+}
+
+/** Counts of each level in a list of lessons, in climb order; lessons without a level are counted apart. */
+export function levelMix(list: Lesson[]) {
+  const counts = { intro: 0, core: 0, deep: 0, none: 0 };
+  for (const lesson of list) counts[lessonLevel(lesson) ?? 'none']++;
+  return counts;
+}
+
+/** Stage number to a theme index 1..6, wrapping if more stages are added. */
+export const stageTone = (stage: number) => String(((Math.max(stage, 1) - 1) % 6) + 1);
+
+export const readingMinutes = (words: number) => Math.max(1, Math.round(words / 220));
+
+export function lessonWords(lesson: Lesson, deepDiveMarkdown = '') {
+  const body = [lesson.text, ...lesson.sections.map(([, text]) => text), deepDiveMarkdown].join(' ');
+  return body.split(/\s+/).filter(Boolean).length;
 }

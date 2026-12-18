@@ -1,6 +1,12 @@
 @import '@fontsource-variable/host-grotesk';
+@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 @import '@fontsource/departure-mono';
 @import './tokens.css';
+@import './prose.css';
+@import './ui.css';
+@import './indices.css';
 
 *,
 *::before,
@@ -72,9 +78,19 @@ button {
 }
 
 code,
+kbd,
+pre {
+  font-family: var(--font-code);
+  font-size: var(--text-code);
+  font-variant-ligatures: none;
+}
+
 kbd {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
+  padding: 0 var(--space-1);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-bottom-width: var(--size-indicator);
+  border-radius: var(--radius-mark);
+  background: var(--color-surface-raised);
 }
 
 canvas {
@@ -200,11 +216,11 @@ main:focus {
   }
 }
 
-/* ==key term== highlights from lesson text (see data/WRITING.md) */
-mark.kw {
-  background: var(--color-info-soft);
-  color: var(--color-info);
-  font-weight: 600;
-  padding: 0 0.15em;
-  border-radius: 2px;
-}
+/* Data-driven custom properties, set from attributes instead of inline style. */
+[data-stage='1'] { --stage: var(--stage-1); }
+[data-stage='2'] { --stage: var(--stage-2); }
+[data-stage='3'] { --stage: var(--stage-3); }
+[data-stage='4'] { --stage: var(--stage-4); }
+[data-stage='5'] { --stage: var(--stage-5); }
+[data-stage='6'] { --stage: var(--stage-6); }
+[data-stage='review'] { --stage: var(--color-negative); }

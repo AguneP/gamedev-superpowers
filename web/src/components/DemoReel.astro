@@ -23,9 +23,9 @@ const reel = [
     <h2 id="reel-title">Interactive workbenches, not static diagrams</h2>
     <p class="lead">Hover any card to preview it live, or open the lesson for full controls. <a href={url('demos/')}>See all {totals.lessons} demos</a></p>
   </div>
-  <ul class="reel" style={`--count: ${reel.length}`}>
+  <ul class="reel" data-count={reel.length}>
     {reel.map(({ slug, name, scripts }, index) => (
-      <li style={`--index: ${index}`} data-keep-motion>
+      <li data-i={index} data-keep-motion>
         <a href={lessonUrl(slug)}>
           <canvas data-demo={slug} data-scripts={scripts} data-rate="24" data-poster="true" width="640" height="380" aria-hidden="true"></canvas>
           <span>{name}</span>

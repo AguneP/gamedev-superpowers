@@ -5,7 +5,9 @@ import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 
 const links = [
-  { label: 'All lessons', href: url('lessons/') },
+  { label: 'Course', href: url('lessons/') },
+  { label: 'Study path', href: url('learn/') },
+  { label: 'Build it', href: url('build/') },
   { label: 'Roadmap', href: url('roadmap/') },
   { label: 'Demos', href: url('demos/') },
   { label: 'Symptoms', href: url('symptoms/') },
@@ -48,6 +50,17 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
 <style>
   footer {
     margin-top: var(--space-section);
+  }
+
+  /* On a phone the page's own bottom margin already separates it from the band. */
+  @media (width < 40rem) {
+    footer {
+      margin-top: var(--space-6);
+    }
+
+    :global(main > :last-child) {
+      margin-bottom: 0;
+    }
   }
 
   .camp {

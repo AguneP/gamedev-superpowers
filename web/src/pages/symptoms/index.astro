@@ -17,12 +17,14 @@ const every = lessons
       <h1>What is wrong with your game?</h1>
       <p class="lead">Pick the problem you see. Each page lists the parts of a game that can cause it and the lesson that fixes each one.</p>
     </header>
-    <ul class="families">
+    <ul class="tile-grid">
       {
         symptomFamilies.map((family) => (
           <li>
-            <a href={symptomPageUrl(family.slug)}>{family.question}</a>
-            <span>{family.areas.map((area) => area.title).join(', ')}</span>
+            <a class="tile" href={symptomPageUrl(family.slug)}>
+              <span class="tile-title">{family.question}</span>
+              <span class="tile-body">Look in: {family.areas.map((area) => area.title).join(', ')}</span>
+            </a>
           </li>
         ))
       }
@@ -65,20 +67,8 @@ const every = lessons
     font-size: var(--text-title);
   }
 
-  .families {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
-    gap: var(--space-4) var(--space-5);
-  }
-
-  .families li,
   .every li {
     display: grid;
-  }
-
-  .families span {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
   }
 
   .every {

@@ -53,6 +53,15 @@
   --color-info: light-dark(#0f5e6e, var(--lagoon-300));
   --color-info-soft: light-dark(rgb(15 94 110 / 8%), rgb(111 211 207 / 12%));
   --color-info-line: light-dark(rgb(15 94 110 / 30%), rgb(111 211 207 / 35%));
-  --leading-code: 1.55;
+  --leading-code: 1.6;
+  --space-code-inline: 0.08em 0.32em;
+  --space-kw: 0.12em;
+  --size-table-min: 34rem;
+  --size-card-min: 17rem;
+  --size-card-wide: 22rem;
+  --size-level-bar: 0.25rem;
+  --size-progress: 0.375rem;
+  --size-rail: 15rem;
+  --size-check: 1.25rem;
   --size-code-max: 36rem;
 }

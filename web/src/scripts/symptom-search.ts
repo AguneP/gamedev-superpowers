@@ -63,7 +63,7 @@ export function mountSymptomSearch(root: HTMLElement) {
     }
     const row = document.createElement('li');
     row.toggleAttribute('data-fresh', !rows.has(slug));
-    row.style.setProperty('--index', String(index));
+    row.dataset.i = String(Math.min(index, 63));
     row.append(link);
     return row;
   };

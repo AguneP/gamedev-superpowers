@@ -4,14 +4,14 @@ import Button from './Button.astro';
 import Logo from './Logo.astro';
 
 const links = [
-  { label: 'Lessons', href: url('lessons/'), match: url('lessons/') },
-  { label: 'Roadmap', href: url('roadmap/'), match: url('roadmap/') },
-  { label: 'Demos', href: url('demos/'), match: url('demos/') },
+  { label: 'Course', href: url('lessons/'), match: url('lessons/') },
+  { label: 'Study path', href: url('learn/'), match: url('learn/') },
   { label: 'Build it', href: url('build/'), match: url('build/') },
+  { label: 'Demos', href: url('demos/'), match: url('demos/') },
   { label: 'Symptoms', href: url('symptoms/'), match: url('symptoms/') },
   { label: 'Case studies', href: url('case-studies/'), match: url('case-studies/') },
-  { label: 'Sources', href: url('sources/'), match: url('sources/') },
   { label: 'Daily', href: url('daily/'), match: url('daily/') },
+  { label: 'Roadmap', href: url('roadmap/'), match: url('roadmap/') },
 ];
 
 const pathname = Astro.url.pathname;
@@ -94,7 +94,11 @@ const isCurrent = (match?: string) => Boolean(match && pathname.startsWith(match
     const { theme } = root.dataset;
     const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     root.dataset.theme = isDark ? 'light' : 'dark';
-    localStorage.setItem('gfg.theme', root.dataset.theme);
+    try {
+      localStorage.setItem('gfg.theme', root.dataset.theme);
+    } catch {
+      // Storage blocked: the theme still applies for this page view.
+    }
     syncThemeLabel();
   });
 

@@ -2,6 +2,7 @@
 import ListFilter from '../../components/ListFilter.astro';
 import Base from '../../layouts/Base.astro';
 import { chapterIds, chapterTitle, findDemoScripts, lessons } from '../../lib/handbook';
+import { renderInline, stripMarks } from '../../lib/markdown';
 import { lessonPageUrl } from '../../lib/site';
 
 const chapters = chapterIds
@@ -36,11 +37,11 @@ const total = chapters.reduce((sum, chapter) => sum + chapter.demos.length, 0);
           <h2>{chapter.title}</h2>
           <ul>
             {chapter.demos.map(({ lesson, scripts }) => (
-              <li data-item data-search={[lesson.name, lesson.tagline, chapter.title, ...lesson.symptoms, ...(lesson.terms ?? [])].join(' ').toLowerCase()}>
+              <li data-item data-search={[lesson.name, stripMarks(lesson.tagline), chapter.title, ...lesson.symptoms, ...(lesson.terms ?? [])].join(' ').toLowerCase()}>
                 <a href={lessonPageUrl(lesson.slug)}>
                   <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="24" data-poster="true" width="640" height="380" aria-hidden="true" />
                   <b>{lesson.name}</b>
-                  <span>{lesson.tagline}</span>
+                  <span set:html={renderInline(lesson.tagline)} />
                 </a>
               </li>
             ))}

@@ -1,8 +1,10 @@
 window.Handbook ||= {};
 Handbook.learning = function (main, esc) {
+  // Storage can be blocked (private windows, strict settings); progress then lasts for the page view only.
+  const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
   const {concepts, chapters, questions, stages} = DATA;
   const known = new Set(concepts.map(c => c.slug));
-  const saved = key => new Set(JSON.parse(localStorage.getItem(key) || '[]').filter(s => known.has(s)));
+  const saved = key => new Set(JSON.parse(store.get(key) || '[]').filter(s => known.has(s)));
   const passed = saved('gfg.passed'), review = saved('gfg.review');
   const group = id => concepts.filter(c => c.category_id === id);
   const pending = c => !passed.has(c.slug) && !review.has(c.slug);
@@ -10,7 +12,7 @@ Handbook.learning = function (main, esc) {
   const label = id => esc(chapters[id][0]);
   const stageOf = id => {
     const idx = stages.findIndex(s => s.ids.includes(id));
-    return idx >= 0 ? {index: idx, name: stages[idx].name, token: `var(--stage-${idx + 1})`} : {index: 0, name: '', token: 'var(--color-accent)'};
+    return idx >= 0 ? {index: idx, name: stages[idx].name, tone: String((idx % 6) + 1)} : {index: 0, name: '', tone: '1'};
   };
   const ICONS = {
     arrow: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/></svg>',
@@ -20,13 +22,13 @@ Handbook.learning = function (main, esc) {
     sliders: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 11.5h11"/><circle cx="6" cy="4.5" r="1.5" class="solid"/><circle cx="10.5" cy="11.5" r="1.5" class="solid"/></svg>',
     ext: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5h6v6M12.5 3.5 6 10M9.5 12.5h-6v-6"/></svg>',
   };
-  let timed = localStorage.getItem('gfg.timed') === 'true';
-  let seconds = Math.max(1,Math.min(3600,Math.round(Number(localStorage.getItem('gfg.seconds')) || 45)));
+  let timed = store.get('gfg.timed') === 'true';
+  let seconds = Math.max(1,Math.min(3600,Math.round(Number(store.get('gfg.seconds')) || 45)));
   let interval;
   function stop() { clearInterval(interval); }
   function save() {
-    localStorage.setItem('gfg.passed', JSON.stringify([...passed]));
-    localStorage.setItem('gfg.review', JSON.stringify([...review]));
+    store.set('gfg.passed', JSON.stringify([...passed]));
+    store.set('gfg.review', JSON.stringify([...review]));
     document.querySelectorAll('[data-xp]').forEach(el => el.textContent = passed.size * 10 + ' XP');
   }
   function shuffle(order) {
@@ -55,7 +57,7 @@ Handbook.learning = function (main, esc) {
     sessionStorage.setItem(deckKey,JSON.stringify(deck));
     return `<a class="button primary go" href="${randomRoute()}"><span>Next random lesson</span>${ICONS.arrow}</a>`;
   }
-  const variants = JSON.parse(localStorage.getItem('gfg.variants') || '{}');
+  const variants = JSON.parse(store.get('gfg.variants') || '{}');
   function bank(slug) {
     const base = questions[slug];
     return [base, ...(base.practice || [])];
@@ -121,7 +123,7 @@ Handbook.learning = function (main, esc) {
     const items = bank(slug), index = Number(box.dataset.index), item = items[index];
     // Keep the missed question active until it is answered correctly.
     variants[slug] = correct ? (index + 1) % items.length : index;
-    localStorage.setItem('gfg.variants',JSON.stringify(variants));
+    store.set('gfg.variants',JSON.stringify(variants));
     if (correct) { passed.add(slug); review.delete(slug); }
     else review.add(slug);
     save();
@@ -156,8 +158,8 @@ Handbook.learning = function (main, esc) {
     const unit = c.category_id, list = group(unit), stage = stageOf(unit);
     const pos = random ? deck.total - deck.remaining.length + 1 : list.indexOf(c) + 1;
     const total = random ? deck.total : list.length;
-    localStorage.setItem('gfg.unit',unit);
-    main.innerHTML = `<section class="study-session" style="--stage: ${reviewing ? 'var(--color-negative)' : stage.token}" data-random="${random}" data-review="${reviewing}" data-phase="read">
+    store.set('gfg.unit',unit);
+    main.innerHTML = `<section class="study-session" data-stage="${reviewing ? 'review' : stage.tone}" data-random="${random}" data-review="${reviewing}" data-phase="read">
       <div class="session-top">
         <a class="session-back" href="#/learn/${reviewing?'review':unit}">${ICONS.back}<span>${reviewing?'Review mistakes':label(unit)}</span></a>
         <div class="session-pos">
@@ -178,9 +180,9 @@ Handbook.learning = function (main, esc) {
         <header class="reading-head">
           <p class="kicker">${reviewing ? 'Review queue' : esc(stage.name)} · ${label(unit)}</p>
           <h1>${esc(c.name)}</h1>
-          <p class="tagline">${esc(c.tagline)}</p>
+          <p class="tagline">${c.taglineHtml ?? esc(c.tagline)}</p>
         </header>
-        <p class="lead">${esc(c.text)}</p>
+        <p class="lead">${c.textHtml ?? esc(c.text)}</p>
         <div class="demo" data-slug="${c.slug}"></div>
         ${c.code ? `<section class="apply-card">
           <h2>Core implementation</h2>
@@ -227,7 +229,7 @@ Handbook.learning = function (main, esc) {
   }
   function roadmap(arg) {
     const active = concepts.find(pending);
-    const last=localStorage.getItem('gfg.unit');
+    const last=store.get('gfg.unit');
     const unit = Object.hasOwn(chapters,arg) ? arg :
       (Object.hasOwn(chapters,last) && group(last).some(pending) ? last : active?.category_id || concepts[0].category_id);
     const reviewing=arg==='review';
@@ -267,11 +269,11 @@ Handbook.learning = function (main, esc) {
         ${stages.map(stage=>`<optgroup label="${esc(stage.name)}">${stage.ids.map(key=>
           `<option value="${key}" ${!reviewing && unit===key?'selected':''}>${label(key)}, ${count(group(key))}</option>`).join('')}</optgroup>`).join('')}
       </select>
-      <nav class="toc" aria-label="Chapters">${stages.map((st, idx)=>`<h2 style="--stage: var(--stage-${idx+1})">${esc(st.name)}</h2>${st.ids.map(key=>{
+      <nav class="toc" aria-label="Chapters">${stages.map((st, idx)=>`<h2 data-stage="${(idx % 6) + 1}">${esc(st.name)}</h2>${st.ids.map(key=>{
         const lessons = group(key), done = doneIn(lessons);
-        return `<a href="#/learn/${key}" style="--stage: var(--stage-${idx+1})" ${!reviewing && unit===key?'aria-current="page"':''} ${done===lessons.length?'data-complete="true"':''}><span>${label(key)}</span><small>${done}/${lessons.length}</small></a>`;
+        return `<a href="#/learn/${key}" data-stage="${(idx % 6) + 1}" ${!reviewing && unit===key?'aria-current="page"':''} ${done===lessons.length?'data-complete="true"':''}><span>${label(key)}</span><small>${done}/${lessons.length}</small></a>`;
       }).join('')}`).join('')}</nav>
-      <div class="trail" style="--stage: ${reviewing ? 'var(--color-negative)' : stage.token}">
+      <div class="trail" data-stage="${reviewing ? 'review' : stage.tone}">
         <header class="trail-head" ${unitComplete ? 'data-complete="true"' : ''}>
           <div class="trail-kicker">
             <span class="stage-tag">${reviewing ? 'Spaced review' : `Stage ${stage.index + 1} · ${esc(stage.name)}`}</span>
@@ -299,7 +301,7 @@ Handbook.learning = function (main, esc) {
           const st = status(c);
           return `<li><a href="${route(c,reviewing)}" class="step" data-status="${st}">
             <b aria-hidden="true">${st === 'Done' ? ICONS.check : i + 1}</b>
-            <span class="step-body"><strong>${esc(c.name)}</strong><span class="step-tag">${esc(c.tagline)}</span></span>
+            <span class="step-body"><strong>${esc(c.name)}</strong><span class="step-tag">${c.taglineHtml ?? esc(c.tagline)}</span></span>
             <small>${st}</small></a></li>`;
         }).join('')}</ol>` : `<div class="empty-state"><strong>No mistakes to review.</strong><p>Every missed question has been cleared. Jump back into the course to keep going.</p><a class="button primary" href="#/learn/${active ? active.category_id : concepts[0].category_id}"><span>Back to roadmap</span>${ICONS.arrow}</a></div>`}
         <p class="page-foot">${review.size && !reviewing ? `<a href="#/learn/review">Review ${review.size} ${review.size===1?'mistake':'mistakes'}</a>` : ''}
@@ -316,13 +318,13 @@ Handbook.learning = function (main, esc) {
     }
     main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
       timed=b.dataset.mode==='timed';
-      localStorage.setItem('gfg.timed',String(timed));
+      store.set('gfg.timed',String(timed));
       syncMode();
     });
     input.oninput=()=>{
       if(!input.value || !input.validity.valid) return;
       seconds=input.valueAsNumber;
-      localStorage.setItem('gfg.seconds',seconds);
+      store.set('gfg.seconds',seconds);
     };
     input.onchange=()=>{input.value=seconds;};
     syncMode();

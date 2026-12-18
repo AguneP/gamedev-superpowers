@@ -1,0 +1,313 @@
+---
+// The agent brief for a lesson: what a coding agent needs to build the technique in
+// someone's project. Imperative and checkable (data/WRITING.md), kept off the lesson page
+// so the lesson reads as a lesson.
+import Base from '../../../layouts/Base.astro';
+import { agentBrief, chapterOf, lessonSection, lessons } from '../../../lib/handbook';
+import { renderInline, splitIntoBullets, stripMarks } from '../../../lib/markdown';
+import { lessonPageUrl, url } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
+}
+
+const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
+const chapter = chapterOf(lesson)!;
+const brief = agentBrief(lesson);
+const pitfallsRaw = lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths');
+const pitfalls = pitfallsRaw ? splitIntoBullets(pitfallsRaw) : [];
+const source = lesson.refs.find((ref) => ref.first) ?? lesson.refs[0];
+const engines = [
+  ['Unity', lesson.engines.unity],
+  ['Unreal', lesson.engines.unreal],
+  ['Godot', lesson.engines.godot],
+].filter(([, note]) => Boolean(note));
+---
+
+<Base
+  title={`${lesson.name}: agent brief | GameDev Superpowers`}
+  description={`Implementation spec, fit check, symptoms and verification for ${lesson.name}, written for coding agents.`}
+  noindex
+>
+  <article class="container agent-page" data-brief-page>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('lessons/')}>Course</a>
+      <span aria-hidden="true">/</span>
+      <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+      <span aria-hidden="true">/</span>
+      <span>Agent brief</span>
+    </nav>
+
+    <header class="head">
+      <p class="eyebrow">For coding agents</p>
+      <h1>{lesson.name}</h1>
+      <p class="note">
+        This page is the brief a coding agent follows to build {lesson.name.toLowerCase()} in a project: imperative and checkable. People
+        learning the technique should read <a href={lessonPageUrl(lesson.slug)}>the lesson</a> instead.
+      </p>
+      <div class="actions">
+        <button type="button" class="copy" data-copy-brief>Copy the whole brief</button>
+        <a href={lessonPageUrl(lesson.slug)}>Back to the lesson</a>
+        <span role="status" data-copy-status></span>
+      </div>
+    </header>
+
+    <dl class="facts">
+      <div>
+        <dt>Chapter</dt>
+        <dd>{chapter.title}</dd>
+      </div>
+      <div>
+        <dt>Slug</dt>
+        <dd><code>{lesson.slug}</code></dd>
+      </div>
+      {
+        lesson.terms?.length ? (
+          <div>
+            <dt>Also called</dt>
+            <dd>{lesson.terms.join(', ')}</dd>
+          </div>
+        ) : null
+      }
+    </dl>
+
+    <section>
+      <h2>Implementation spec</h2>
+      <p set:html={renderInline(stripMarks(lesson.prompt))} />
+    </section>
+
+    {
+      lesson.avoid && (
+        <section>
+          <h2>Check it fits before building it</h2>
+          <p set:html={renderInline(stripMarks(lesson.avoid))} />
+        </section>
+      )
+    }
+
+    {
+      lesson.symptoms.length > 0 && (
+        <section>
+          <h2>Symptoms it fixes</h2>
+          <ul>
+            {lesson.symptoms.map((symptom) => (
+              <li>{stripMarks(symptom)}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      pitfalls.length > 0 && (
+        <section>
+          <h2>Pitfalls</h2>
+          <ul>
+            {pitfalls.map((item) => (
+              <li set:html={renderInline(stripMarks(item))} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      lesson.verify && (
+        <section>
+          <h2>Verify it worked</h2>
+          <p set:html={renderInline(stripMarks(lesson.verify))} />
+        </section>
+      )
+    }
+
+    {
+      engines.length > 0 && (
+        <section>
+          <h2>Engine notes</h2>
+          <dl class="engines">
+            {engines.map(([engine, note]) => (
+              <div>
+                <dt>{engine}</dt>
+                <dd set:html={renderInline(stripMarks(note))} />
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      lesson.vr && (
+        <section>
+          <h2>If the game targets VR</h2>
+          <p set:html={renderInline(stripMarks(lesson.vr))} />
+        </section>
+      )
+    }
+
+    {
+      source && (
+        <section>
+          <h2>Reference</h2>
+          <p>
+            <a href={source.url}>{source.title}</a>
+            {[source.by, source.year].filter(Boolean).length > 0 && ` (${[source.by, source.year].filter(Boolean).join(', ')})`}
+          </p>
+        </section>
+      )
+    }
+
+    <section>
+      <h2>As plain text</h2>
+      <pre class="brief" data-brief-text>{brief}</pre>
+    </section>
+  </article>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-brief-page]').forEach((page) => {
+    const button = page.querySelector<HTMLButtonElement>('[data-copy-brief]')!;
+    const status = page.querySelector<HTMLElement>('[data-copy-status]')!;
+    const text = page.querySelector<HTMLElement>('[data-brief-text]')!.textContent ?? '';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied. Paste it into your agent.';
+      } catch {
+        status.textContent = 'Copy failed: select the text below instead.';
+      }
+    });
+  });
+</script>
+
+<style>
+  .agent-page {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--size-lesson);
+    padding-top: var(--space-6);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .crumbs a {
+    color: inherit;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--size-hairline) dashed var(--color-agent-line);
+    border-radius: var(--radius-control);
+    background: var(--color-agent-bg);
+  }
+
+  .eyebrow {
+    color: var(--color-info);
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .note {
+    max-width: var(--size-measure);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-small);
+  }
+
+  .actions a {
+    color: var(--color-text-muted);
+  }
+
+  .copy {
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: var(--weight-medium);
+  }
+
+  .copy:hover {
+    background: var(--color-action-hover);
+  }
+
+  [data-copy-status] {
+    color: var(--color-positive);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    font-size: var(--text-small);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--size-measure);
+  }
+
+  h2 {
+    padding-bottom: var(--space-2);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  section ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    list-style: square;
+  }
+
+  .engines {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .brief {
+    overflow-x: auto;
+    max-width: 100%;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-code-bg);
+    font-size: var(--text-small);
+    line-height: var(--leading-code);
+    white-space: pre-wrap;
+  }
+</style>

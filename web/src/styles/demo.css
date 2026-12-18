@@ -5,19 +5,19 @@ body.noscroll {
   overflow: hidden;
 }
 
-.demo :is(button, select) {
+:where(.demo) :is(button, select) {
   color: inherit;
   font: inherit;
 }
 
-.demo button {
+:where(.demo) button {
   padding: 0;
   border: 0;
   background: none;
   text-align: left;
 }
 
-.demo :is(button, summary) {
+:where(.demo) :is(button, summary) {
   cursor: pointer;
 }
 
@@ -36,6 +36,7 @@ body.noscroll {
 }
 
 .demo .quiet {
+  min-height: var(--size-control-small);
   color: var(--color-text-muted);
   font-size: var(--text-small);
 }
@@ -49,13 +50,16 @@ body.noscroll {
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--size-control-small);
-  height: var(--size-control-small);
+  width: var(--size-control);
+  height: var(--size-control);
+  border: var(--size-hairline) solid transparent;
   border-radius: var(--radius-control);
   color: var(--color-text-muted);
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
 }
 
 .demo .icon-button:hover {
+  border-color: var(--color-line-strong);
   background: var(--color-surface-raised);
   color: var(--color-text);
 }
@@ -71,53 +75,130 @@ body.noscroll {
 }
 
 .demo {
-  padding: var(--space-4);
+  padding: var(--space-3);
   border: var(--size-hairline) solid var(--color-line);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
+  font-family: var(--font-sans);
 }
 
-.demo > canvas {
+/* The stage: the canvas plus what floats over it (your-turn hint, play button). */
+.demo-stage {
+  position: relative;
+  overflow: hidden;
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-mark);
+  background: var(--color-stage);
+}
+
+.demo-stage canvas {
   display: block;
   width: 100%;
-  border: var(--size-hairline) solid var(--color-line-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-stage);
+  height: auto;
   cursor: crosshair;
+}
+
+.demo.is-playable .demo-stage canvas {
+  cursor: pointer;
+}
+
+.demo-stage canvas:focus-visible {
+  outline: var(--size-focus) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--size-focus));
+}
+
+.demo-turn {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-mark);
+  background: var(--color-scrim);
+  color: var(--pine-0);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(var(--motion-slide));
+  transition: opacity var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+.demo.is-your-turn .demo-turn {
+  opacity: 1;
+  transform: none;
+}
+
+.demo-start {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-large);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-panel);
+  transform: translate(-50%, -50%);
+}
+
+.demo .demo-start {
+  text-align: center;
+}
+
+.demo-start:hover {
+  background: var(--color-action-hover);
 }
 
 .demo-bar,
 .demo-scrub {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding-top: var(--space-3);
+  gap: var(--space-1) var(--space-2);
+  padding-top: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-small);
+}
+
+.demo-spacer {
+  flex: 1;
 }
 
 .demo-bar {
   margin-inline: 0;
 }
 
+/* "Play it yourself": the main call to action of a playable demo. */
 .demo-bar [data-a='mode'] {
-  padding: var(--space-1) var(--space-3);
-  border: var(--size-hairline) solid var(--color-line-strong);
-  border-radius: var(--radius-full);
-  background: var(--color-surface-raised);
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding-inline: var(--space-3) var(--space-4);
+  border: var(--size-hairline) solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: var(--color-on-action);
   font-weight: var(--weight-medium);
+  white-space: nowrap;
   transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
 }
 
 .demo-bar [data-a='mode']:hover {
-  border-color: var(--color-control-line);
+  background: var(--color-action-hover);
 }
 
 .demo-bar [data-a='mode'][aria-pressed='true'] {
   border-color: var(--color-accent-line);
   background: var(--color-accent-soft);
   color: var(--color-accent);
+}
+
+.demo-bar [data-a='mode'] svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
 }
 
 .demo-tip {
@@ -133,7 +214,7 @@ body.noscroll {
   gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
   border: var(--size-hairline) solid var(--color-line-strong);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-mark);
   background: var(--color-surface-raised);
   color: var(--color-text-muted);
   font-size: var(--text-tiny);
@@ -200,8 +281,10 @@ body.noscroll {
   font-size: var(--text-small);
 }
 
-.demo-more {
-  margin-left: auto;
+.demo-more summary {
+  display: grid;
+  place-items: center;
+  min-height: var(--size-control);
 }
 
 :is(.demo-more, .options) summary {
@@ -242,6 +325,15 @@ body.noscroll {
   display: grid;
   gap: var(--space-1);
   margin-top: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.demo-captions:empty {
+  display: none;
+}
+
+.demo-captions li {
+  --tone: var(--color-text-muted);
 }
 
 .demo-captions li {
@@ -258,6 +350,15 @@ body.noscroll {
   border-radius: var(--radius-full);
   background: var(--tone);
   transform: translateY(-50%);
+}
+
+.demo-captions li:not([data-tone]),
+.demo-captions li[data-tone=''] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.demo-captions li:is(:not([data-tone]), [data-tone=''])::before {
+  display: none;
 }
 
 .demo-params {
@@ -304,7 +405,7 @@ body.noscroll {
 
 .demo input[type='range'] {
   min-width: 0;
-  height: var(--size-thumb);
+  height: var(--size-control-small);
   background: none;
   cursor: pointer;
   appearance: none;
@@ -320,6 +421,12 @@ body.noscroll {
   background: var(--color-line-strong);
 }
 
+.demo input[type='range']::-moz-range-progress {
+  height: var(--size-track);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
 .demo input[type='range']::-moz-range-track {
   height: var(--size-track);
   border-radius: var(--radius-full);
@@ -330,8 +437,10 @@ body.noscroll {
   width: var(--size-thumb);
   height: var(--size-thumb);
   margin-top: calc((var(--size-track) - var(--size-thumb)) / 2);
+  border: var(--size-focus) solid var(--color-surface);
   border-radius: var(--radius-full);
   background: var(--color-text);
+  box-shadow: 0 0 0 var(--size-hairline) var(--color-line-strong);
   transition: background-color var(--duration-fast), transform var(--duration-fast);
   appearance: none;
 }
@@ -377,13 +486,24 @@ body.noscroll {
   inset: 0;
   z-index: var(--layer-window);
   overflow: auto;
-  padding: var(--space-5) var(--page-gutter);
+  padding: var(--space-4) var(--page-gutter);
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-none);
   background: var(--color-bg);
 }
 
 .demo.expanded > * {
+  width: min(100%, var(--size-expanded));
+  margin-inline: auto;
+}
+
+.demo:fullscreen {
+  overflow: auto;
+  padding: var(--space-4) var(--page-gutter);
+  background: var(--color-bg);
+}
+
+.demo:fullscreen > * {
   width: min(100%, var(--size-expanded));
   margin-inline: auto;
 }
@@ -396,5 +516,17 @@ body.noscroll {
   .demo-bar > :is([data-a='mode'], .demo-tip) {
     order: 1;
     width: 100%;
+  }
+
+  .demo-bar > [data-a='mode'] {
+    justify-content: center;
+  }
+
+  .demo-spacer {
+    display: none;
+  }
+
+  .demo-more {
+    margin-left: auto;
   }
 }

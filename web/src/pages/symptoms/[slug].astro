@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { symptomFamilies } from '../../lib/handbook';
+import { renderInline } from '../../lib/markdown';
 import { lessonPageUrl, symptomPageUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -54,7 +55,7 @@ const schema = {
             {area.rows.map(({ lesson, symptoms }) => (
               <li>
                 <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
-                <span class="tagline">{lesson.tagline}</span>
+                <span class="tagline" set:html={renderInline(lesson.tagline)} />
                 <span class="said">Read it when: {symptoms.join('; ')}</span>
               </li>
             ))}
