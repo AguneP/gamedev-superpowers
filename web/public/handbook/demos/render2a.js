@@ -47,7 +47,7 @@
     return out;
   }
   define('triangle-to-pixel', {
-    h: 332, tip: 'Drag across the picture to step through the four stages',
+    h: 362, tip: 'Drag across the picture to step through the four stages',
     hint: 'The dashed frame is the view. The orange sail extends beyond it. Slide the rock forward to see which covered samples fail the depth test.',
     params: [slider('depth','Rock depth',1,9,3),slider('reach','Sail width',0,8,5)],
     init:start, update:drag,
@@ -61,16 +61,29 @@
       const names = ['1   Vertices','2   Clip to the view','3   Rasterize','4   Depth test'];
       const info = panel(names[stage],'','The blue rock wins only if its depth is less than the sail’s depth of five.');
       U.lanes(c,h,[info],(g)=>{
-        rect(g,0,28,w,h,C.bg2);
-        g.save(); g.translate(60,30);
+        U.gridBg(g,w,h,20);
+        g.save(); g.translate(-40,20); g.scale(.93,1);
+        const sky=['#253951','#384c65','#525d79','#85657a','#ba7778','#de9276','#e4ab7f'];
+        const sea=['#244755','#376372','#48848b','#539b99'];
         for(let j=3;j<27;j++) for(let i=7;i<45;i++) {
           const sail = stage >= 2 && tri.slice(2).some((d,k)=>weights([tri[0],tri[k+1],d],i+.5,j+.5));
           const stone = weights(rock,i+.5,j+.5);
           if(sail) covered++;
           const behind = sail && stone && stage===3 && p.depth<5;
           if(behind) hidden++;
-          const bg = j>=23 ? C.line : C.grid;
-          rect(g,i*10,j*10,9,9,sail && !behind ? (j%5===0 ? C.yellow : C.accent) : stone ? C.blue : bg);
+          let bg=sky[Math.floor((j-3)/3)];
+          if(Math.hypot(i-38,j-9)<4) bg=C.yellow;
+          if(j>=23) bg=sea[(j*3+Math.floor(i/4))%4];
+          if(j===24 && i>=10 && i<44 || j===25 && i>=12 && i<42) bg='#693d35';
+          if(i===11 && j>=5 && j<24) bg=C.ink;
+          const rockShade=i<33?C.blue:'#53749c';
+          const color=sail&&!behind ? (j%6<2?C.yellow:C.accent) : stone?rockShade:bg;
+          rect(g,i*10,j*10,stage<2?10:9,stage<2?10:9,color);
+        }
+        if(stage<2){
+          g.fillStyle=C.accent+'55'; g.beginPath();
+          for(const [x,y] of tri)g.lineTo(x*10,y*10);
+          g.fill();
         }
         g.strokeStyle=C.mute; g.setLineDash([5,5]); g.strokeRect(70,30,380,240); g.setLineDash([]);
         if(stage<3) {
@@ -78,7 +91,15 @@
           tri.forEach(([x,y])=>point(g,x*10,y*10,C.accent));
         }
         g.restore();
-        for(let i=0;i<4;i++) rect(g,i*160+4,311,152,5,i<=stage?C.good:C.line);
+        for(const [j,label] of ['Sail depth','Rock depth','Covered','Rejected'].entries()){
+          const y=81+j*53, color=[C.accent,C.blue,C.ink,C.bad][j];
+          U.text(g,label,552,y,color,13,'center');
+          U.text(g,[5,p.depth,stage>=2?covered:'—',stage===3?hidden:'—'][j]+'',552,y+22,C.ink,20,'center');
+        }
+        names.forEach((label,i)=>{
+          U.shape(g,i*160+4,306,152,35,i===stage?C.good:C.grid);
+          U.text(g,label,i*160+80,328,i===stage?C.bg:C.ink,13,'center');
+        });
         info.verdict = ['3 corners',tri.length+' corners after clipping',covered+' covered samples',hidden+' of '+covered+' sail samples hidden'][stage];
       });
     }
@@ -547,31 +568,44 @@
   });
 
   define('soft-shadows',{
-    h:312,tip:'Drag upward to raise the blocker',
+    h:362,tip:'Drag upward to raise the blocker',
     hint:'The gold strip is the source. The blue bar casts the shadow on the ground. Compare the edge widths near contact.',
     params:[slider('width','Emitter width',12,110,64)],
     init:start,update:drag,
     draw(c,s,p,w,h){
-      const gap=s.y==null?42+39*motion(s):clamp(200-s.y,1,90),z=160-gap;
+      const gap=s.y==null?42+39*motion(s):clamp(204-s.y,1,90),z=160-gap;
       const map=Float32Array.from({length:320},(_,x)=>Math.abs(x-160)<32*160/z?z:160);
       const fetch=x=>map[clamp(Math.round(x),0,319)];
       U.pair(c,h,[panel('Fixed PCF','24 px filter','Same radius at every height.'),panel('Blocker search + PCSS',(p.width*gap/z).toFixed(1)+' px estimated width','A nearby blocker casts a sharper edge.')],(g,w,t,b,i)=>{
-        rect(g,0,t,w,b-t,C.bg2);
-        rect(g,160-p.width/2,36,p.width,8,C.yellow);
-        U.glow(g,160,40,75,C.accent,.42);
+        U.gridBg(g,w,b,24);
+        U.glow(g,160,44,92,C.accent,.45);
+        rect(g,160-p.width/2-5,30,p.width+10,8,C.line);
+        rect(g,160-p.width/2,38,p.width,6,C.yellow);
+        const reach=32*160/z, spread=p.width*gap/z;
+        g.fillStyle=C.yellow+'19'; g.beginPath();
+        g.moveTo(160-p.width/2,44); g.lineTo(160+p.width/2,44);
+        g.lineTo(160+reach+spread/2,204); g.lineTo(160-reach-spread/2,204); g.fill();
         for(const side of [-1,1]) for(const end of [-1,1]){
           const x=160+side*p.width/2;
           line(g,[[x,44],[x+(160+end*32-x)*160/z,204]],C.yellow+'66',1);
         }
-        rect(g,128,196-gap,64,8,C.blue);
+        U.shape(g,128,194-gap,64,10,C.blue);
+        rect(g,132,196-gap,56,2,C.ink);
+        line(g,[[278,204-gap],[278,204]],C.info);
+        for(const y of [204-gap,204])rect(g,272,y,12,2,C.info);
+        U.tag(g,266,180-gap,Math.round(gap)+' px gap',C.info);
+        const profile=[];
         for(let x=0;x<320;x++){
           let sum=0,count=0;
           for(let k=-12;k<=12;k++){const d=fetch(x+k*p.width/18);if(d<160){sum+=d;count++;}}
           const radius=i?(count?p.width*.5*(160*count/sum-1):0):12;
           let lit=0;
           for(let k=-16;k<=16;k++)lit+=fetch(x+radius*k/16)>=160;
-          rect(g,x,204,1,80,mix(C.line,C.accent,lit/33));
+          rect(g,x,204,1,65,mix('#172735','#ffd792',lit/33));
+          profile.push([x,320-34*lit/33]);
         }
+        line(g,profile,C.yellow,2);
+        U.tag(g,160,289,'Light reaching the floor',C.ink);
       });
     }
   });
@@ -662,12 +696,12 @@
     return [groups,children];
   }
   define('bvh-construction',{
-    h:340,tip:'Drag sideways to move the vertical ray',
-    hint:'The cubes all have depth ten. Each lane tests the same ray against the two child boxes, then against all cubes in hit boxes. A miss skips a whole group.',
+    h:400,tip:'Drag sideways to move the vertical ray',
+    hint:'The cubes all have depth ten. Each lane tests the same ray against the two child boxes, then against all cubes in hit boxes. A miss skips a whole group. The estimate weights each child count by its share of the parent surface area. The actual count depends on the ray.',
     params:[slider('bins','SAH bins per axis',2,24,8)],
     init(){
       const r=U.rng(91);
-      const items=Array.from({length:48},(_,k)=>({x:k<35?40+r()*155:425+r()*155,y:60+r()*78})).sort((a,b)=>a.x-b.x);
+      const items=Array.from({length:48},(_,k)=>({x:k<35?40+r()*170:k<39?264+r()*56:421+r()*168,y:74+r()*78})).sort((a,b)=>a.x-b.x);
       return {t:0,items};
     },update:drag,
     draw(c,s,p,w,h){
@@ -675,20 +709,25 @@
       if(s.bins!==p.bins){s.groups=split(s.items,p.bins);s.bins=p.bins;}
       const panels=s.groups.map((list,i)=>panel(i?'Binned surface area cost':'Equal counts','','Both rays test the same cubes in different groupings.'));
       U.lanes(c,h,panels,(g,w,h,i)=>{
-        rect(g,0,28,w,h-40,C.bg2);
+        U.gridBg(g,w,h,20);
+        const root=bounds(s.items);
+        const cost=s.groups[i].reduce((n,b)=>n+b.area*b.list.length/root.area,0);
+        U.text(g,'Estimated tests   '+cost.toFixed(1),320,48,C.ink,13,'center');
         let tests=0,hits=0;
         s.groups[i].forEach(({x:x0,y,w,h,list},k)=>{
           const inside=x>=x0&&x<=x0+w, col=k?C.info:C.accent;
-          g.strokeStyle=col;g.lineWidth=2;g.strokeRect(x0,y,w,h);
+          g.strokeStyle=col;g.lineWidth=inside?3:1;g.strokeRect(x0,y,w,h);
+          U.tag(g,x0+w/2,175,list.length+(inside?' tested':' skipped'),col);
           if(inside){tests+=list.length;rect(g,x0,y,w,h,col+'22');}
           for(const a of list){
             const hit=inside&&Math.abs(a.x-x)<=5;
             if(hit)hits++;
-            rect(g,a.x-5,a.y-5,10,10,hit?C.ink:inside?col:C.line);
+            rect(g,a.x-5,a.y-5,10,10,hit?C.yellow:inside?col:col+'77');
             rect(g,a.x-5,a.y+2,10,3,C.bg+'55');
           }
         });
-        rect(g,x-1,35,2,122,C.yellow);point(g,x,37,C.yellow);
+        rect(g,x-1,56,2,106,C.yellow);point(g,x,57,C.yellow);
+        U.glow(g,x,109,40,C.yellow,.2);
         panels[i].verdict=tests+' primitive tests · '+hits+' hits';
       });
     }

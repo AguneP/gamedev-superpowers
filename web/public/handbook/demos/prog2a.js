@@ -419,18 +419,26 @@
     c.restore();
   }
   define('rigid-bodies',lab('Drag up or down to choose the hit point',
-    'The arrow always delivers 4 N·s to a 2 m wide crate. The lower lane changes only the vertical offset. Dashed outlines mark the starting pose.',
+    'The arrow always delivers 4 N·s to a 2 m wide crate. The lower lane changes only the vertical offset. The dashed line tracks the center. Gold dots trace one corner.',
     [range('mass','Mass',1,8,2,1,' kg')],
     (c,s,p,h)=>{
       const offset=s.offset??-.55, inertia=p.mass*(4+1.44)/12;
       const v=4/p.mass, t=min(s.t%3,2.5);
       U.lanes(c,h,[0,offset].map((y,i)=>({ label:i?'Off-center kick':'Central kick',verdict:v.toFixed(2)+' m/s  ·  '+(-4*y/inertia).toFixed(2)+' rad/s' })),
         (ctx,w,hh,i)=>{
-          U.gridBg(c,w,hh,44);
-          const y=i?offset:0;
-          c.globalAlpha=.4; crate(c,115,88,0,88,53,C.mute); c.globalAlpha=1;
-          crate(c,115+v*t*44,88,-4*y*t/inertia,88,53,i?C.accent:C.info);
-          arrow(c,15,88+44*y,75,88+44*y,C.good,5);
+          outdoors(c,w,145,0,'night');
+          const y=i?offset:0, omega=-4*y/inertia, x=115+v*t*44;
+          const corner=u=>[115+v*u*44+44*cos(omega*u)+26*sin(omega*u),
+            88+44*sin(omega*u)-26*cos(omega*u)];
+          c.globalAlpha=.5; crate(c,115,88,0,88,53,C.mute); c.globalAlpha=1;
+          c.setLineDash([5,5]); line(c,[115,88],[605,88],C.ink,1); c.setLineDash([]);
+          for(let k=0;k<t;k+=.045)circle(c,...corner(k),2,C.yellow);
+          crate(c,x,88,omega*t,88,53,i?C.accent:C.info);
+          circle(c,...corner(t),5,C.yellow,C.bg);
+          arrow(c,12,88+44*y,71,88+44*y,C.good,5);
+          circle(c,71,88+44*y,4,C.ink);
+          U.tag(c,65,44,abs(y).toFixed(2)+' m',C.good);
+          U.tag(c,550,44,(v*t).toFixed(2)+' m traveled',C.ink);
         });
     },(s,dt,p,m)=>{ if(down(m)) { s.offset=clamp((m.y%160-88)/44,-.6,.6); s.t=0; } }));
 
@@ -664,7 +672,7 @@
   function meshLab(cloth) {
     return lab(cloth?'Pull any thread in the weave':'Grab a corner and squeeze the jelly against the floor',
       cloth?'Three pins support a planar weave. The gold stitches mark the constrained top edge. Compare diagonal distortion under the same wind.'
-        :'The amber line is a moving press. Every triangle solves its own area. Inverted cells turn red.',
+        :'The press squeezes a 2D mesh. Area stands in for volume. Teal cells are near rest, violet cells shrink, gold cells stretch and red cells invert. Disable area preservation to see the difference.',
       [toggle('brace',cloth?'Diagonal threads':'Preserve area'),range('passes','Constraint passes',1,9,4)],
       (c,s,p,h)=>{
         const diagonals=s.edges.filter(e=>e.shear);
@@ -674,14 +682,34 @@
           cloth?round(worst*100)+'% worst diagonal error':round(ratio*100)+'% area  ·  '+s.cells.filter(e=>area(e.tri)<0).length+' inverted',()=>{
             outdoors(c,640,281,0,cloth?'dusk':'lab');
             if(cloth)line(c,[60,55],[580,55],C.ink,5);
-            else shape(c,149,s.press-13,342,13,C.accent);
-            s.cells.forEach(({tri},i)=>{
+            else {
+              for(const x of [185,430]){
+                shape(c,x,28,25,s.press-40,C.line);
+                shape(c,x+5,28,6,s.press-40,C.mute);
+              }
+              shape(c,149,s.press-17,342,17,C.accent);
+              for(let x=156;x<480;x+=22)line(c,[x,s.press-3],[x+8,s.press-14],C.bg,6);
+              c.setLineDash([4,4]); c.strokeStyle=C.ink; c.strokeRect(208,125,224,156); c.setLineDash([]);
+              U.text(c,'Rest area',18,66,C.ink,13);
+              U.text(c,round(ratio*100)+'%',18,95,C.info,24);
+              ['Shrunk','At rest','Stretched','Inverted'].forEach((label,k)=>{
+                circle(c,24,140+k*27,5,[C.violet,C.teal,C.yellow,C.bad][k]);
+                U.text(c,label,38,145+k*27,C.ink,13);
+              });
+              U.tag(c,563,62,p.brace?'Area locked':'Free area',p.brace?C.good:C.accent);
+            }
+            s.cells.forEach(({tri,rest},i)=>{
               const row=floor(i/(s.nx-1)/2),col=floor(i/2)%(s.nx-1);
-              const color=area(tri)<0?C.bad:cloth? (row+col)%2?C.info:C.teal : (row+col)%2?C.violet:C.pink;
+              const strain=area(tri)/rest-1;
+              const color=strain < -1?C.bad:cloth? (row+col)%2?C.info:C.teal :
+                U.mix(C.teal,strain<0?C.violet:C.yellow,min(1,abs(strain)*4));
               poly(c,tri.map(v=>v.x),color,color+'dc');
             });
             s.edges.forEach(e=>{
-              if(!e.shear||p.brace)line(c,e.a.x,e.b.x,C.bg+'55',1);
+              if(!cloth||!e.shear||p.brace)line(c,e.a.x,e.b.x,C.bg+'55',1);
+            });
+            if(!cloth)s.points.forEach((b,i)=>{
+              if(i<s.nx||i>=s.points.length-s.nx||i%s.nx===0||i%s.nx===s.nx-1)circle(c,...b.x,3,C.ink,C.bg);
             });
             for(const b of s.points)if(!b.w)planet(c,...b.x,8,C.accent);
             if(s.grab)target(c,...s.grab.x);

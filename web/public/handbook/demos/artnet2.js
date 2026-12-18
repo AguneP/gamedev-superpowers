@@ -731,23 +731,31 @@
         { label: 'each client decides', good: false, verdict: T > Math.max(arA, arB) ? 'coin counted twice: A 1, B 1' : 'waiting…', caption: P.cheat ? 'B grabbed the coin from 40 m away and nobody checked' : 'both screens showed a pickup, both told the others, and nobody can say who was right' },
         { label: 'the server decides', good: true, verdict: T > Math.min(arA, bValid ? arB : 1e9) ? `one coin: ${srvWinner} gets it` : 'waiting…', caption: !bValid ? 'the server checks the distance and throws B\'s claim away' : srvWinner === 'B' && tA < tB ? `A touched first, but B's request arrived ${arA - arB} ms sooner: first to arrive wins unless the server rewinds` : 'the first request to arrive wins; the loser sees the coin vanish' },
       ], (c, w, h, i) => {
-        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
-        const y = 28 + (h - 40) / 2, xs = { A: 90, S: 320, B: 550 };
-        [['A', C.blue], ['S', C.mute], ['B', C.pink]].forEach(([k, col]) => { c.fillStyle = '#26363d'; c.fillRect(xs[k] - 58, y - 44, 116, 88); c.strokeStyle = col; c.strokeRect(xs[k] - 57.5, y - 43.5, 115, 87); U.text(c, k === 'S' ? 'server' : `client ${k}`, xs[k], y - 50, col, 10, 'center'); });
-        c.strokeStyle = C.line; c.beginPath(); c.moveTo(xs.A + 58, y); c.lineTo(xs.S - 58, y); c.moveTo(xs.S + 58, y); c.lineTo(xs.B - 58, y); c.stroke();
-        ['A', 'B'].forEach((k) => {
-          const touch = k === 'A' ? tA : tB, lat = k === 'A' ? P.latA : P.latB, x0 = xs[k], dir = k === 'A' ? 1 : -1;
-          const cheatFar = k === 'B' && P.cheat, px = cheatFar ? x0 + 40 : x0 + dir * U.lerp(-40, -8, U.clamp(T / touch, 0, 1));
-          c.fillStyle = k === 'A' ? C.blue : C.pink; c.fillRect(px - 5, y + 4, 10, 16);
-          const decided = srvWinner === 'A' ? arA : arB, coinGone = i === 0 ? T >= touch : T >= decided + back[k];
-          if (!coinGone) U.circle(c, x0, y + 12, 6, C.yellow);
-          const sent = T - touch; if (sent >= 0 && sent <= lat) { const u = sent / lat; U.circle(c, U.lerp(x0 + dir * 58, xs.S - dir * 58, u), y, 4, k === 'A' ? C.blue : C.pink); }
-          if (i === 0) { const relay = T - touch - lat, other = k === 'A' ? 'B' : 'A', ol = back[other]; if (relay >= 0 && relay <= ol) U.circle(c, U.lerp(xs.S + dir * 58, xs[other] - dir * 58, relay / ol), y - 8, 4, k === 'A' ? C.blue : C.pink);
-            if (T >= touch) U.tag(c, x0, y - 22, '+1', C.good); }
-          else { const arr = k === 'A' ? arA : arB; if (T >= arr && (k === 'A' || bValid)) { U.tag(c, xs.S + (k === 'A' ? -28 : 28), y + 28, `${k} ${Math.round(arr)} ms`, srvWinner === k ? C.good : C.mute); }
-            const rep = T - (srvWinner === 'A' ? arA : arB); if (rep >= 0 && rep <= back[k]) U.circle(c, U.lerp(xs.S - dir * 58, x0 + dir * 58, rep / back[k]), y + 8, 4, C.good);
-            if (srvWinner === k && T >= (k === 'A' ? arA : arB) + back[k]) U.tag(c, x0, y - 22, '+1', C.good); }
-        });
+        const decision = srvWinner === 'A' ? arA : arB;
+        U.world(c, 0, 28, w, h-28, {theme:'dusk', line:98, ground:true});
+        U.shape(c, 242, 38, 156, 108, C.bg, C.line);
+        U.text(c, i ? 'Server validation' : 'Pickup reports', 320, 58, C.ink, 13, 'center');
+        for (const [j,k] of ['A','B'].entries()) {
+          const dir = j ? -1 : 1, col = j ? C.pink : C.blue;
+          const touch = j ? tB : tA, arrival = touch + back[k], far = j && P.cheat;
+          const coin = j ? 500 : 140, u = far ? 0 : Math.min(1,T/touch);
+          const done = i ? T >= decision + back[k] : T >= touch;
+          const won = done && (!i || k === srvWinner);
+          U.hero(c, coin-dir*(104-82*u),126,{h:58,color:col,face:dir,run:u<1?u*12:0});
+          if (!done) U.prop(c,'coin',coin,116,29);
+          U.tag(c, j?520:120,53,k+'  ·  '+(won?'+1 coin':done?'missed':T>=touch?'claim sent':back[k]+' ms'),col);
+          const y=81+j*24, edge=j?398:242;
+          U.text(c,k+'   '+(T<arrival?'…':arrival+' ms'),256,y,col,13);
+          U.text(c,T<arrival?'':i && far?'too far':i && k!==srvWinner?'late':'+1',384,y,
+            i && k!==srvWinner?C.bad:C.good,13,'right');
+          const travel=(start,a,b,color)=>{
+            const t=(T-start)/back[k];
+            if(t>=0 && t<1) U.circle(c,U.lerp(a,b,t),91,6,color);
+          };
+          travel(touch,coin,edge,col);
+          if(i) travel(decision,edge,coin,C.good);
+        }
+        U.text(c,Math.floor(T)+' ms',320,133,C.mute,12,'center');
       });
     },
   });
@@ -756,8 +764,8 @@
   // NET: tick rate and bandwidth budget
   // =====================================================================================
   define('tick-rate-bandwidth', {
-    h: 340, fidelity: 'live-sim',
-    hint: 'Top: an enemy strafes back and forth. The faint outline is where the server has it now; the solid one is what you see, blended between snapshots two ticks in the past, the usual safety margin against a late packet. Dots are the snapshots that arrived. Bottom: the bytes it costs to send every player to every client at that rate, against a per-client budget.',
+    h: 380, fidelity: 'live-sim',
+    hint: 'Top: an enemy strafes back and forth. The faint outline is where the server has it now; the solid one is what you see, blended between snapshots two ticks in the past, the usual safety margin against a late packet. Dots are the snapshots that arrived. Bottom: the bytes it costs to send every player to every client at that rate, at five rates. White marks the budget and teal marks packet headers.',
     params: [pick('tick', 'Server tick and send rate', ['10', '20', '30', '64', '128'], '30'), range('players', 'Players', 2, 100, 16), range('bytes', 'Bytes per player per snapshot', 6, 64, 20, 2), range('budget', 'Budget per client', 64, 2000, 512, 32, ' kbit/s')],
     init: () => ({ t: 0 }),
     update(S, dt) { S.t += dt; },
@@ -771,19 +779,30 @@
       ], (c, w, h, i) => {
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
         if (i === 0) {
-          const gy = h - 30; c.fillStyle = C.line; c.fillRect(20, gy, w - 40, 2);
+          const gy=143;
+          U.world(c,0,28,w,h-28,{theme:'city',line:gy-28,ground:true});
           const t = S.t, shown = t - delay, k0 = Math.floor(shown / step), u = shown / step - k0, x = U.lerp(pos(k0 * step), pos((k0 + 1) * step), u);
           for (let k = Math.floor(t / step); k > Math.floor((t - 1.2) / step); k--) { const sx = pos(k * step); c.globalAlpha = U.clamp(1 - (t - k * step) / 1.2, 0.1, 1); U.circle(c, sx, gy - 6, 2.5, C.info); c.globalAlpha = 1; }
-          c.strokeStyle = C.mute; c.setLineDash([3, 3]); c.strokeRect(pos(t) - 9.5, gy - 54.5, 19, 44); c.setLineDash([]);
-          c.fillStyle = C.bad; c.fillRect(x - 9, gy - 54, 18, 44); c.fillStyle = C.ink; c.fillRect(x - 5, gy - 48, 10, 6);
+          const pose={h:74,face:Math.cos(t*1.6)>0?1:-1,run:t*10};
+          U.hero(c,x,gy,{...pose,color:C.bad});
+          U.hero(c,pos(t),gy,{...pose,ghost:true,color:C.ink});
+          U.tag(c,82,58,'Server · now',C.ink);
+          U.tag(c,550,58,'View · −'+Math.round(delay*1000)+' ms',C.bad);
+          if(Math.abs(x-pos(t))>3) U.arrow(c,x,gy+14,pos(t),gy+14,C.yellow,2);
           return;
         }
-        const bx = 40, bw = w - 80, max = Math.max(P.budget * 1.6, down * 1.15), X = (v) => bx + (v / max) * bw, y0 = 64;
-        c.fillStyle = C.grid; c.fillRect(bx, y0, bw, 26); c.fillStyle = down <= P.budget ? C.good : C.bad; c.fillRect(bx, y0, X(down) - bx, 26);
-        c.fillStyle = C.ink; c.fillRect(X(P.budget), y0 - 8, 2, 42); U.text(c, 'budget', X(P.budget), y0 - 12, C.ink, 10, 'center');
-        const per = (hz * 40 * 8) / 1000; c.fillStyle = '#00000055'; c.fillRect(bx, y0, X(per) - bx, 26);
-        U.text(c, 'headers', bx + 4, y0 + 42, C.mute, 10);
-        ['10', '20', '30', '64', '128'].forEach((r, k) => { const d = (+r * pkt * 8) / 1000; c.fillStyle = r === P.tick ? C.accent : C.line; c.fillRect(X(Math.min(d, max)) - 1, y0 + 56, 2, 12); if (r === P.tick) U.text(c, r + ' Hz', X(Math.min(d, max)), y0 + 82, C.accent, 10, 'center'); });
+        const stride=pkt*8/1000, scale=390/Math.max(P.budget,128*stride);
+        [10,20,30,64,128].forEach((rate,k)=>{
+          const y=39+k*27, cost=rate*stride, active=rate===hz;
+          const color=cost>P.budget?C.bad:C.good;
+          if(active) U.shape(c,10,y-4,620,25,'#34454b');
+          U.text(c,rate+' Hz',80,y+13,active?C.ink:C.mute,13,'right');
+          U.shape(c,98,y,390,16,C.bg);
+          c.fillStyle=color; c.fillRect(98,y,cost*scale,16);
+          c.fillStyle=C.info; c.fillRect(98,y,rate*.32*scale,16);
+          U.text(c,cost.toFixed(1)+' kbit/s',616,y+13,color,13,'right');
+        });
+        c.fillStyle=C.ink; c.fillRect(98+P.budget*scale,33,2,135);
       });
     },
   });
@@ -793,38 +812,54 @@
   // =====================================================================================
   define('snapshot-delta-compression', {
     h: 360, fidelity: 'live-sim',
-    hint: 'Sixty-four crates in a 64 m world; some move, most rest. Every 33 ms the server writes a snapshot of all of them. Gray: 32-bit floats for position and rotation. Blue: the same values quantized to the precision you choose. Green: only the crates that changed since the last snapshot the client confirmed. Packet loss makes that baseline older, so more crates count as changed.',
+    hint: 'Sixty-four crates in a 64 m world; a different subset moves in each burst. Every 33 ms the server writes a snapshot of all of them. Gray: 32-bit floats for position and rotation. Blue: the same values quantized to the precision you choose. Green: only the crates that changed since the last snapshot the client confirmed. Packet loss makes that baseline older, so more crates count as changed.',
     params: [range('moving', 'Crates moving', 0, 100, 20, 5, '%'), pick('prec', 'Position precision', ['0.5 mm', '1 mm', '2 mm', '5 mm', '10 mm'], '1 mm'), range('loss', 'Packet loss', 0, 40, 5, 1, '%')],
     init: () => { const rng = U.rng(5), cubes = []; for (let k = 0; k < 64; k++) cubes.push({ x: (k % 8) * 8 + 4, y: Math.floor(k / 8) * 8 + 4, z: 0.5, a: rng() * 6.28, vx: rng() * 2 - 1, vy: rng() * 2 - 1, w: rng() * 2 - 1, r: rng() });
-      return { t: 0, acc: 0, seq: 0, cubes, snaps: {}, acks: [], acked: -1, hist: [], rng: U.rng(9), last: null }; },
+      return { t: 0, acc: 0, seq: 0, cubes, snaps: {}, acks: [], acked: -1, rng: U.rng(9), last: null }; },
     update(S, dt, P) {
       S.t += dt; S.acc += dt; const prec = parseFloat(P.prec) / 1000, pb = Math.ceil(Math.log2(64 / prec)), mv = P.moving / 100;
       while (S.acc >= 1 / 30) { S.acc -= 1 / 30;
-        S.cubes.forEach((q) => { if (q.r >= mv) return; q.x += q.vx * 0.06; q.y += q.vy * 0.06; q.a += q.w * 0.05; q.z = 0.5 + 0.3 * Math.abs(Math.sin(S.t * 3 + q.r * 9)); if (q.x < 1 || q.x > 63) q.vx *= -1; if (q.y < 1 || q.y > 63) q.vy *= -1; });
+        S.cubes.forEach((q) => {
+          // Stagger short bursts so older baselines include more movers.
+          if ((q.r + Math.floor(S.seq / 9) * .037) % 1 >= mv) return;
+          q.x += q.vx * 0.06; q.y += q.vy * 0.06; q.a += q.w * 0.05; q.z = 0.5 + 0.3 * Math.abs(Math.sin(S.t * 3 + q.r * 9)); if (q.x < 1 || q.x > 63) q.vx *= -1; if (q.y < 1 || q.y > 63) q.vy *= -1; });
         const snap = S.cubes.map((q) => [Math.round(q.x / prec), Math.round(q.y / prec), Math.round(q.z / prec), Math.round((((q.a % 6.2832) + 6.2832) % 6.2832) / 6.2832 * 511)].join(','));
         S.acks = S.acks.filter((a) => { if (a.at <= S.seq) { S.acked = Math.max(S.acked, a.seq); return false; } return true; });
         const base = S.snaps[S.acked], changed = snap.map((s, k) => !base || base[k] !== s);
-        const nc = changed.filter(Boolean).length, raw = 4 + 64 * 28, quant = 4 + Math.ceil((64 * (3 * pb + 29)) / 8), delta = 4 + 2 + Math.ceil((64 + nc * (3 * pb + 29)) / 8);
+        const nc = changed.filter(Boolean).length, raw = 4 + 64 * 28, quant = 4 + Math.ceil((64 * (3 * pb + 29)) / 8), delta = !base ? quant : 4 + 2 + Math.ceil((64 + nc * (3 * pb + 29)) / 8);
         S.snaps[S.seq] = snap; delete S.snaps[S.seq - 90];
         if (S.rng() >= P.loss / 100) S.acks.push({ seq: S.seq, at: S.seq + 4 });
-        S.hist.push({ raw, quant, delta, base: base ? S.seq - S.acked : null }); if (S.hist.length > 120) S.hist.shift();
         S.last = { changed, nc, pb, raw, quant, delta, age: base ? S.seq - S.acked : null }; S.seq++; }
     },
     draw(ctx, S, P, W, H) {
-      const L = S.last || { changed: [], nc: 0, pb: 16, raw: 1796, quant: 1, delta: 1, age: null }, avg = (k) => S.hist.reduce((a, h) => a + h[k], 0) / Math.max(1, S.hist.length);
+      const L = S.last || {changed:Array(64).fill(true),nc:64,pb:16,raw:1796,quant:620,delta:620,age:null};
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: `${L.nc} of 64 crates changed since the confirmed snapshot`, good: null, verdict: L.age == null ? 'no baseline yet: full snapshot' : `baseline is ${L.age} packets old`, caption: `${L.pb} bits per axis for ${P.prec} over 64 m; rotation as 29 bits (smallest three)` },
-        { label: 'bytes per snapshot', good: avg('delta') < avg('raw') * 0.2, verdict: `${Math.round(avg('delta'))} B instead of ${Math.round(avg('raw'))} B (${Math.round((avg('delta') / avg('raw')) * 100)}%)`, caption: `at 30 Hz: ${((avg('raw') * 30 * 8) / 1000).toFixed(0)} kbit/s of floats, ${((avg('quant') * 30 * 8) / 1000).toFixed(0)} quantized, ${((avg('delta') * 30 * 8) / 1000).toFixed(0)} with deltas` },
-      ], (c, w, h, i) => {
-        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
-        if (i === 0) { const sc = (h - 48) / 64, ox = w / 2 - 32 * sc, oy = 32;
-          c.strokeStyle = C.grid; c.strokeRect(ox, oy, 64 * sc, 64 * sc);
-          S.cubes.forEach((q, k) => { const s = 3 + q.z * 3; c.save(); c.translate(ox + q.x * sc, oy + q.y * sc); c.rotate(q.a); c.fillStyle = L.changed[k] ? C.good : '#5a6a66'; c.fillRect(-s, -s, s * 2, s * 2); c.restore(); });
-          return; }
-        const gx = 30, gw = w - 60, base = h - 20, top = 40, max = S.hist.reduce((a, h2) => Math.max(a, h2.raw), 1), Y = (v) => base - (v / max) * (base - top);
-        [['raw', '#7d8a86'], ['quant', C.blue], ['delta', C.good]].forEach(([k, col]) => { c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); S.hist.forEach((p, j) => { const x = gx + (j / 119) * gw; j ? c.lineTo(x, Y(p[k])) : c.moveTo(x, Y(p[k])); }); c.stroke(); });
-        c.lineWidth = 1;
+        {label:'Current packet',verdict:L.delta+' B of '+L.raw+' B',caption:'The delta includes a baseline ID and one change bit per crate. When everything moves the mask adds overhead.'},
+      ], (c,w,h,i)=>{
+        U.gridBg(c,w,h,24);
+        if(!i){
+          S.cubes.forEach((q,k)=>{
+            const color=L.changed[k]?C.good:'#75918c';
+            c.save(); c.translate(22+q.x*3.8,59+q.y*1.55);
+            c.rotate(q.a); U.shape(c,-7,-7,14,14,color);
+            c.strokeStyle=C.bg; c.strokeRect(-5,-5,10,10);
+            c.beginPath(); c.moveTo(-5,-5); c.lineTo(5,5); c.stroke(); c.restore();
+            U.shape(c,332+(k%16)*17,65+Math.floor(k/16)*17,14,14,L.changed[k]?C.good:C.line);
+          });
+          U.text(c,'Server positions',20,48,C.ink,12);
+          U.text(c,'64-bit change mask',332,51,C.ink,14);
+          U.text(c,L.nc+' sent   ·   '+(64-L.nc)+' reused',332,151,C.good,14);
+          return;
+        }
+        [['Float32',L.raw,C.mute],['Quantized',L.quant,C.blue],['Delta',L.delta,C.good]].forEach(([label,n,col],k)=>{
+          const y=44+43*k;
+          U.text(c,label,20,y+17,col,14);
+          U.shape(c,119,y,413,24,C.grid);
+          c.fillStyle=col; c.fillRect(119,y,413*n/L.raw,24);
+          U.text(c,n+' B',615,y+17,col,14,'right');
+        });
       });
     },
   });
@@ -918,18 +953,53 @@
       U.clear(ctx, H);
       U.lanes(ctx, H, [{ label: ['1 · ask the server who we are', '2 · swap public addresses', '3 · both send at once', r.ok ? 'direct connection' : 'hole punch failed: relay'][ph.i], good: ph.i < 3 ? null : r.ok, verdict: ph.i < 3 ? `${P.a} ↔ ${P.b}` : r.ok ? 'peer to peer, one hop' : 'through a relay server', caption: r.ok ? (symA || symB ? 'one side is symmetric, but the other side\'s filter only checks the address, so its packet still gets in and the reply follows' : 'each router saw an outgoing packet to the peer first, so it let the peer\'s packet in') : 'neither router accepts the other\'s first packet: the port the server saw is not the port used toward the peer' }], (c, w, h) => {
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
-        const y = 200, N = { A: [60, y], NA: [170, y], NB: [470, y], B: [580, y], S: [320, 76], R: [320, 316] };
-        c.strokeStyle = C.grid; c.beginPath(); c.moveTo(...N.NA); c.lineTo(...N.S); c.lineTo(...N.NB); c.moveTo(...N.NA); c.lineTo(...N.NB); c.moveTo(...N.NA); c.lineTo(...N.R); c.lineTo(...N.NB); c.moveTo(...N.A); c.lineTo(...N.NA); c.moveTo(...N.NB); c.lineTo(...N.B); c.stroke();
-        const box = (p, label, col, sub) => { c.fillStyle = '#26363d'; c.fillRect(p[0] - 40, p[1] - 18, 80, 36); c.strokeStyle = col; c.strokeRect(p[0] - 39.5, p[1] - 17.5, 79, 35); U.text(c, label, p[0], p[1] + 4, col, 11, 'center'); if (sub) U.text(c, sub, p[0], p[1] + (label.startsWith('router') ? 32 : -26), C.mute, 9, 'center', '"Departure Mono", monospace'); };
+        const y = 200, N = { A: [60, y], NA: [170, y], NB: [470, y], B: [580, y], S: [320, 76], R: [320, 301] };
+        U.gridBg(c,w,h,28);
+        const route=(points,on,color)=>{
+          c.strokeStyle=on?color:C.line; c.lineWidth=on?3:2;
+          c.beginPath(); points.forEach(p=>c.lineTo(...p)); c.stroke(); c.lineWidth=1;
+        };
+        route([N.A,N.NA],true,C.blue);
+        route([N.B,N.NB],true,C.pink);
+        route([N.NA,N.S,N.NB],ph.i<2,C.info);
+        route([N.NA,N.NB],ph.i===2,C.yellow);
+        route([N.NA,N.R,N.NB],false,C.accent);
+        const box=([x,y],label,col,sub)=>{
+          const client=label.startsWith('player'), router=label.startsWith('router');
+          U.shape(c,x-45,y-32,90,64,C.bg,col);
+          if(client) U.hero(c,x,y+8,{h:37,color:col,face:x<320?1:-1});
+          else {
+            for(let j=0;j<(router?1:3);j++){
+              U.shape(c,x-22,y-17+j*9,44,7,col);
+              U.circle(c,x+15,y-14+j*9,2,C.bg);
+            }
+            if(router) for(const dx of [-18,17]){
+              c.fillStyle=col; c.fillRect(x+dx,y-26,2,11);
+            }
+          }
+          U.text(c,label,x,y+24,col,12,'center');
+          if(sub) U.text(c,sub,x,y+(router?51:-44),C.ink,11,'center');
+        };
+        U.tag(c,320,150,ph.i<2?'Discovering endpoints':ph.i===2?'Testing direct path':r.ok?'Direct path open':'Direct path blocked',ph.i<3?C.ink:r.ok?C.good:C.bad);
+        ['Discover','Exchange','Punch','Connect'].forEach((label,k)=>{
+          const col=k===ph.i?C.yellow:C.mute;
+          U.text(c,label,80+k*160,356,col,12,'center');
+          c.fillStyle=col; c.fillRect(8+k*160,361,144*(k===ph.i?ph.u:1),3);
+        });
         if (ph.i === 3) { if (r.ok) { c.strokeStyle = C.good; c.lineWidth = 4; c.beginPath(); c.moveTo(...N.A); c.lineTo(...N.NA); c.lineTo(...N.NB); c.lineTo(...N.B); c.stroke(); c.lineWidth = 1; }
           else { c.strokeStyle = C.accent; c.lineWidth = 4; c.beginPath(); c.moveTo(...N.A); c.lineTo(...N.NA); c.lineTo(...N.R); c.lineTo(...N.NB); c.lineTo(...N.B); c.stroke(); c.lineWidth = 1; } }
-        box(N.A, 'player A', C.blue, '10.0.0.2:5000'); box(N.B, 'player B', C.pink, '192.168.1.20:5000'); box(N.NA, 'router A', C.blue, ph.i ? '203.0.113.7:40001' : ''); box(N.NB, 'router B', C.pink, ph.i ? '198.51.100.9:52000' : ''); box(N.S, 'STUN server', C.mute); box(N.R, 'relay', ph.i === 3 && !r.ok ? C.accent : C.line);
+        box(N.A, 'player A', C.blue, '10.0.0.2:5000'); box(N.B, 'player B', C.pink, '192.168.1.20:5000'); box(N.NA, 'router A', C.blue, ph.i ? '203.0.113.7:40001' : ''); box(N.NB, 'router B', C.pink, ph.i ? '198.51.100.9:52000' : ''); box(N.S, 'STUN server', C.mute); box(N.R, 'relay', ph.i === 3 && !r.ok ? C.accent : C.mute);
         const dot = (path, u, col, blocked) => { const seg = path.length - 1, k = Math.min(seg - 1, Math.floor(u * seg)), v = u * seg - k, p = [U.lerp(path[k][0], path[k + 1][0], v), U.lerp(path[k][1], path[k + 1][1], v)]; U.circle(c, p[0], p[1], 5, col); if (blocked) { c.strokeStyle = C.bad; c.lineWidth = 2; c.beginPath(); c.moveTo(p[0] - 6, p[1] - 6); c.lineTo(p[0] + 6, p[1] + 6); c.moveTo(p[0] + 6, p[1] - 6); c.lineTo(p[0] - 6, p[1] + 6); c.stroke(); c.lineWidth = 1; } };
         if (ph.i === 0) { dot([N.A, N.NA, N.S], ph.u, C.blue); dot([N.B, N.NB, N.S], ph.u, C.pink); }
         if (ph.i === 1) { dot([N.S, N.NA, N.A], ph.u, C.pink); dot([N.S, N.NB, N.B], ph.u, C.blue); }
-        if (ph.i === 2) { const u = ph.u; dot(u < 0.7 || r.toB ? [N.A, N.NA, N.NB, N.B] : [N.A, N.NA, N.NB], r.toB ? u : Math.min(u, 0.999), C.blue, !r.toB && u >= 0.7 * 0 + 0.98);
-          dot(r.toA ? [N.B, N.NB, N.NA, N.A] : [N.B, N.NB, N.NA], r.toA ? u : Math.min(u, 0.999), C.pink, !r.toA && u >= 0.98);
-          if (symA) U.tag(c, N.NA[0], N.NA[1] - 30, 'new port :40002', C.accent); if (symB) U.tag(c, N.NB[0], N.NB[1] - 30, 'new port :52001', C.accent); }
+        if(ph.i===2){
+          for(const [a,b,pass,col,sym,port] of [[N.NA,N.NB,r.toB,C.blue,symA,40002],[N.NB,N.NA,r.toA,C.pink,symB,52001]]){
+            const dir=a===N.NA?1:-1;
+            dot([[a[0]+dir*48,y-dir*9],[b[0]-dir*48,y-dir*9]],Math.min(1,ph.u*1.5),col,!pass&&ph.u>=2/3);
+            if(sym) U.tag(c,a[0],y-51,'New port '+port,C.accent);
+          }
+        }
+        if(ph.i===3) dot(r.ok?[N.NA,N.NB]:[N.NA,N.R,N.NB],ph.u*3%1,r.ok?C.good:C.accent);
       });
     },
   });
@@ -940,7 +1010,7 @@
   const yawAt = (t) => 28 * Math.sin(t * 1.25) + 9 * Math.sin(t * 3.4 + 1) + (t % 7 > 5.6 ? 22 * Math.sin(((t % 7) - 5.6) / 1.4 * Math.PI) : 0);
   define('motion-to-photon', {
     h: 360, fidelity: 'live-sim',
-    hint: 'A player turns their head. Each window is what the headset shows; the posts belong to the world and should stay put. Top: the image was drawn for the head pose read one latency ago, so the world slides with every turn and snaps back when the head stops. Bottom: the same latency, but the renderer predicts where the head will be when the photons leave the screen. The plot shows the error over the last two seconds.',
+    hint: 'A player turns their head. Each window is what the headset shows; the flagpole should stay on the dashed reference line. The view is stabilized to isolate pose error. Top: the image was drawn for the head pose read one latency ago, so the world slides with every turn and snaps back when the head stops. Bottom: the same latency, but the renderer predicts where the head will be when the photons leave the screen. The plot shows the error over the last two seconds.',
     params: [range('lat', 'Motion-to-photon latency', 5, 80, 45, 1, ' ms'), toggle('predict', 'Predict the pose (bottom)', true)],
     init: () => ({ t: 0, hist: [] }),
     update(S, dt, P) {
@@ -956,12 +1026,23 @@
       ], (c, w, h, i) => {
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
         const vx = 20, vw = 380, vy = 36, vh = h - 56, err = now.e[i], ppd = 9;
-        c.save(); c.beginPath(); c.rect(vx, vy, vw, vh); c.clip(); c.fillStyle = '#29424a'; c.fillRect(vx, vy, vw, vh); c.fillStyle = '#3d5a44'; c.fillRect(vx, vy + vh * 0.7, vw, vh * 0.3);
-        for (let k = -6; k <= 6; k++) { const x = vx + vw / 2 + (k * 12 - 0) * ppd * 0.5 + err * ppd; c.fillStyle = k % 3 ? '#8aa39b' : C.yellow; c.fillRect(x - 3, vy + vh * 0.25, 6, vh * 0.5); }
+        c.save(); c.beginPath(); c.rect(vx, vy, vw, vh); c.clip();
+        U.world(c,vx,vy,vw,vh,{theme:'dusk',line:94,ground:true,camera:-err*ppd});
+        for(let k=-3;k<=3;k++){
+          const x=vx+vw/2+k*89+err*ppd;
+          U.prop(c,k?'rock':'flag',k?x:x+27,vy+94,k?35:80);
+        }
+        const ref=vx+vw/2;
+        c.fillStyle=C.ink;
+        for(let y=vy+4;y<vy+vh;y+=9)c.fillRect(ref-1,y,2,5);
+        U.tag(c,80,54,'Reference',C.ink);
         c.restore(); c.strokeStyle = C.line; c.strokeRect(vx + 0.5, vy + 0.5, vw - 1, vh - 1);
-        const gx = 420, gw = w - gx - 16, my = vy + vh / 2, sc = (vh / 2 - 6) / 6;
+        const gx = 420, gw = w - gx - 16, my = vy + vh / 2, sc = (vh / 2 - 21) / 9;
         c.fillStyle = C.grid; c.fillRect(gx, my, gw, 1); c.fillStyle = C.good + '30'; c.fillRect(gx, my - sc, gw, sc * 2);
-        c.strokeStyle = i ? C.good : C.bad; c.lineWidth = 2; c.beginPath(); S.hist.forEach((p, k) => { const x = gx + ((p.t - S.t + 2) / 2) * gw, y = my - U.clamp(p.e[i], -6, 6) * sc; k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.lineWidth = 1;
+        c.strokeStyle = i ? C.good : C.bad; c.lineWidth = 2; c.beginPath(); S.hist.forEach((p, k) => { const x = gx + ((p.t - S.t + 2) / 2) * gw, y = my - U.clamp(p.e[i], -9, 9) * sc; k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.lineWidth = 1;
+        U.text(c,'Slip   '+err.toFixed(2)+'°',gx,47,i?C.good:C.bad,14);
+        U.text(c,'−2 s',gx,155,C.mute,11);
+        U.text(c,'Now',gx+gw,155,C.mute,11,'right');
         U.text(c, '±1°', gx + gw - 2, my - sc - 4, C.good, 9, 'right');
       });
     },
@@ -972,7 +1053,7 @@
   // =====================================================================================
   define('vr-ui', {
     h: 340, fidelity: 'live-sim',
-    hint: 'Top: seen from the side, a label floats in front of the player. What matters is the angle it covers, not its size in meters. The dim band is the middle distance that is too far to touch and awkwardly near for a pointer. Bottom: the same word drawn at the number of headset pixels that angle gets, then enlarged so you can see it.',
+    hint: 'Top: seen from the side, a label floats in front of the player. What matters is the angle it covers, not its size in meters. The dim band is the middle distance that is too far to touch and awkwardly near for a pointer. Below, the menu title uses the estimated pixel count for its font size, enlarged for inspection. The preview caps at 128 pixels. Icons and map stay fixed for reference.',
     params: [range('dist', 'Panel distance', 0.3, 5, 1.2, 0.1, ' m'), range('size', 'Text height', 5, 120, 24, 1, ' mm'), range('ppd', 'Headset pixels per degree', 10, 40, 20, 1)],
     init: () => ({}),
     update() {},
@@ -984,15 +1065,40 @@
         { label: `${P.ppd} pixels per degree`, good: px >= 14, verdict: `${px.toFixed(1)} px tall on the display`, caption: px < 10 ? 'under about 10 px the letters merge and the player leans in to read' : 'readable; thin fonts and small sizes need more pixels than bold ones' },
       ], (c, w, h, i) => {
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
-        if (i === 0) { const ex = 40, ey = 28 + (h - 40) * 0.42, M = (m) => ex + (m / 5.2) * (w - 70);
-          c.fillStyle = '#ffffff10'; c.fillRect(M(0.5), 32, M(0.8) - M(0.5), h - 48); c.fillStyle = C.good + '14'; c.fillRect(M(0.3), 32, M(0.46) - M(0.3), h - 48);
-          for (let m = 0; m <= 5; m++) { c.fillStyle = C.line; c.fillRect(M(m), h - 22, 1, 5); U.text(c, `${m} m`, M(m), h - 26, C.mute, 9, 'center'); }
-          U.circle(c, ex, ey, 9, '#d9c3a5'); const half = Math.max(2, (P.size / 1000 / 2) * 900), px2 = M(P.dist);
-          c.fillStyle = C.info + '22'; c.beginPath(); c.moveTo(ex + 6, ey); c.lineTo(px2, ey - half); c.lineTo(px2, ey + half); c.fill();
-          c.fillStyle = C.ink; c.fillRect(px2 - 2, ey - half, 4, half * 2); return; }
-        const cv = pad('vrui', 240, 64), g = cv.getContext('2d'), hpx = Math.max(1, Math.round(px)); g.fillStyle = '#20343a'; g.fillRect(0, 0, 240, 64); g.fillStyle = '#f3efe0'; g.font = `600 ${hpx}px "Host Grotesk Variable", sans-serif`; g.textBaseline = 'top'; g.fillText('Inventory · Map', 2, 2);
-        const tw = Math.min(238, Math.ceil(g.measureText('Inventory · Map').width) + 4), th = Math.min(62, hpx + 6), scale = Math.min((w - 60) / tw, (h - 60) / th);
-        c.imageSmoothingEnabled = true; c.drawImage(cv, 0, 0, tw, th, w / 2 - (tw * scale) / 2, 34 + (h - 46 - th * scale) / 2, tw * scale, th * scale);
+        if(!i){
+          U.world(c,0,28,w,h-28,{theme:'night',line:102,ground:true});
+          const X=m=>54+m*108, x=X(P.dist);
+          U.hero(c,40,130,{h:71,color:C.blue});
+          U.shape(c,35,68,27,16,C.bg,C.info);
+          c.fillStyle=C.accent+'33'; c.fillRect(X(.5),30,32,100);
+          const half=P.size*.054;
+          c.fillStyle=C.info+'66'; c.beginPath(); c.moveTo(60,76);
+          c.lineTo(x,76-half); c.lineTo(x,76+half); c.fill();
+          U.shape(c,x-4,44,8,72,C.bg,C.info);
+          c.fillStyle=C.yellow; c.fillRect(x-4,76-half,8,2*half);
+          U.tag(c,x,42,P.dist.toFixed(1)+' m',C.yellow);
+          for(let k=0;k<=5;k++) U.text(c,k+' m',X(k),150,C.ink,12,'center');
+          return;
+        }
+        // Render the whole label at headset resolution before scaling the inspection window.
+        const em=Math.min(128,Math.max(1,Math.round(px)));
+        const cv=pad('vrui',em*10,em*2), g=cv.getContext('2d');
+        g.fillStyle='#183137'; g.fillRect(0,0,cv.width,cv.height);
+        g.font='bold '+em+'px sans-serif'; g.textBaseline='middle'; g.textAlign='center';
+        g.fillStyle=C.ink; g.fillText('Inventory · Map',5*em,em);
+        U.shape(c,18,38,410,118,'#183137',C.info);
+        c.imageSmoothingEnabled=false;
+        c.drawImage(cv,22,40,400,80);
+        for(let k=0;k<6;k++){
+          U.shape(c,40+k*63,110,50,37,C.bg,C.line);
+          U.prop(c,k%2?'rock':'coin',65+k*63,142,26);
+        }
+        U.shape(c,445,38,176,118,C.grid,C.line);
+        for(let j=0;j<7;j++) for(let k=0;k<11;k++){
+          const land=Math.sin(j*.9)+Math.cos(k*.8)>-.5;
+          c.fillStyle=land?'#577957':'#345267'; c.fillRect(451+k*15,44+j*15,15,15);
+        }
+        U.prop(c,'flag',533,108,44);
       });
     },
   });
@@ -1008,13 +1114,13 @@
   const VR_SLOW = 0.22; // seconds of demo time per refresh: the timeline runs in slow motion
   define('vr-frame-budget', {
     h: 380, fidelity: 'model', modelNote: 'Costs are a model of a mobile-class headset (a fixed CPU cost per draw call and a GPU cost proportional to shaded pixels, with ±6% frame-to-frame jitter), not measurements. The budget arithmetic (1000 ms ÷ refresh rate) and what happens on a miss are real. The timeline runs in slow motion.',
-    hint: 'Top: the CPU and GPU time of one frame against the time between two refreshes. Bottom: refreshes scrolling past in slow motion. A green block is a new frame; when a frame is late the headset shows the previous one again, warped to the new head pose (orange). The ball below moves only when a new frame arrives, so every orange block is a visible hitch. Change refresh rate, resolution and the other settings and watch the frame fit or miss.',
+    hint: 'Top: the CPU and GPU time of one frame against the time between two refreshes. Bottom: refreshes scrolling past in slow motion. A green block is a new frame; when a frame is late the headset shows the previous one again, warped to the new head pose (orange). The coin above the timeline moves only when a new frame arrives, so every orange block is a visible hitch. Change refresh rate, resolution and the other settings and watch the frame fit or miss.',
     params: [pick('hz', 'Refresh rate', ['72', '90', '120'], '90'), range('scale', 'Render resolution', 0.6, 1.5, 1.1, 0.05, '×'), pick('msaa', 'MSAA', ['1', '2', '4'], '4'), pick('stereo', 'Stereo', ['multi-pass', 'single-pass'], 'multi-pass'), pick('fov', 'Foveation', ['off', 'low', 'high'], 'off')],
     init: () => ({ acc: 0, rng: U.rng(3), slots: [], carry: 0, n: 0, ballAt: 0 }),
     update(S, dt, P) {
       S.acc += Math.min(dt, 0.1);
       while (S.acc >= VR_SLOW) { S.acc -= VR_SLOW; const { budget, frame } = vrCost(P), need = frame * (0.94 + S.rng() * 0.12);
-        let fresh; if (S.carry > 0) { fresh = 0; S.carry -= budget; } else { fresh = 1; if (need > budget - 0.8) S.carry = need - budget; }
+        let fresh; if (S.carry > 0) { fresh = 0; S.carry -= budget; } else { fresh = 1; S.carry = need + 0.8 - budget; }
         S.n++; if (fresh) S.ballAt = S.n; S.slots.push(fresh); if (S.slots.length > 40) S.slots.shift(); }
     },
     draw(ctx, S, P, W, H) {
@@ -1022,22 +1128,29 @@
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: `${hz} Hz: ${budget.toFixed(1)} ms per frame`, good: frame <= budget - 0.8, verdict: `CPU ${cpu.toFixed(1)} ms, GPU ${gpu.toFixed(1)} ms`, caption: frame > budget - 0.8 ? `${gpu > cpu ? 'GPU' : 'CPU'} bound: lower resolution, MSAA or add foveation${P.stereo === 'multi-pass' ? ', or draw both eyes in one pass' : ''}` : 'fits with room for the compositor and a spike' },
-        { label: 'refreshes, slow motion', good: !recent.length || fresh === recent.length, verdict: recent.length ? `${fresh} of the last ${recent.length} refreshes are new frames` : 'starting', caption: 'a late frame is not shown late: the old one is warped again, and the ball hitches' },
+        { label: 'refreshes, slow motion', good: !recent.length || fresh === recent.length, verdict: recent.length ? `${fresh} of the last ${recent.length} refreshes are new frames` : 'starting', caption: 'a late frame is not shown late: the old one is warped again, and the coin hitches' },
       ], (c, w, h, i) => {
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
         if (i === 0) { const x0 = 90, max = Math.max(budget * 1.6, frame * 1.1), X = (v) => x0 + (v / max) * (w - x0 - 30);
           [['CPU', cpu, 60], ['GPU', gpu, 104]].forEach(([n, v, y]) => { U.text(c, n, 50, y + 15, C.mute, 11); c.fillStyle = C.grid; c.fillRect(x0, y, w - x0 - 30, 22); c.fillStyle = v <= budget - 0.8 ? C.good : C.bad; c.fillRect(x0, y, X(v) - x0, 22); });
           c.fillStyle = C.ink; c.fillRect(X(budget), 48, 2, 88); U.text(c, 'vsync', X(budget), 44, C.ink, 10, 'center'); c.fillStyle = C.accent + '55'; c.fillRect(X(budget - 0.8), 52, X(budget) - X(budget - 0.8), 82);
-          return; }
-        const sw = (w - 40) / 16, off = (S.acc / VR_SLOW) * sw, list = S.slots.slice(-17);
-        c.save(); c.beginPath(); c.rect(20, 40, w - 40, 90); c.clip();
-        list.forEach((f, k) => { const x = 20 + (k - (list.length - 16)) * sw - off + sw; c.fillStyle = f ? C.good : C.accent; c.fillRect(x, 50, sw - 4, 40); });
-        c.restore();
-        // the ball: it advances one step per refresh in a perfect run, but only shows the position of the newest real frame
-        const track = w - 80, pos = ((S.ballAt * 9) % track), want = ((S.n * 9) % track), by = 112;
-        c.fillStyle = C.grid; c.fillRect(40, by, track, 2);
-        c.globalAlpha = 0.35; c.fillStyle = C.ink; c.beginPath(); c.arc(40 + want, by + 1, 7, 0, 7); c.fill(); c.globalAlpha = 1;
-        c.fillStyle = S.ballAt === S.n ? C.good : C.accent; c.beginPath(); c.arc(40 + pos, by + 1, 7, 0, 7); c.fill();
+          U.text(c,'Compositor reserve   0.8 ms',22,160,C.accent,13);
+          const spare=budget-frame-.8;
+          U.text(c,Math.abs(spare).toFixed(2)+' ms '+(spare<0?'over':'free'),610,160,spare<0?C.bad:C.good,14,'right');
+          return;
+        }
+        U.world(c,0,28,w,102,{theme:'city',line:85,ground:true});
+        const x=n=>320-255*Math.cos(n*.14);
+        U.prop(c,'coin',x(S.ballAt),106,47);
+        c.strokeStyle=C.ink; c.lineWidth=2; c.beginPath(); c.arc(x(S.n),83,24,0,Math.PI*2); c.stroke();
+        U.tag(c,83,47,'Ring · ideal',C.ink);
+        U.tag(c,543,47,S.ballAt===S.n?'New frame':'Reprojected',S.ballAt===S.n?C.good:C.accent);
+        const count=Math.floor(hz/6), stride=608/count;
+        for(let k=0;k<count;k++){
+          const f=recent[k+recent.length-count], x=16+k*stride;
+          U.shape(c,x,135,stride-3,32,f==null?C.grid:f?C.good:C.accent);
+          if(f!=null) U.text(c,f?'●':'↻',x+stride/2,156,C.bg,16,'center');
+        }
       });
     },
   });
