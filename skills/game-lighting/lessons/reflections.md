@@ -2,27 +2,7 @@
 
 Also called: reflection probes, reflection captures, SSR, screen space reflections, planar reflections, cubemap reflections, box projection, parallax-corrected cubemaps, Lumen Reflections, ray-traced reflections, mirror rendering, stochastic SSR.
 
-Glossy and mirror surfaces need to show what is around them. Reflection probes (cube maps) capture the scene from one point into six faces, prefiltered into mip levels for rough surfaces. They are cheap to sample but only correct at the capture point; parallax correction with a box or sphere proxy helps in rooms. Screen-space reflections (SSR) ray-march the depth buffer in the reflected direction. They line up perfectly with on-screen geometry, but anything off-screen, behind an object or facing away from the camera cannot be reflected, so reflections cut off at screen edges and vanish when you look down. SSR must fall back to probes where the ray fails. Ray-traced reflections trace real rays against the scene, so they work off-screen, but each hit needs shading (materials, lights, shadows), which is the expensive part. Common budgets are half resolution, rays only on surfaces below a roughness cutoff, and a denoiser for glossy results.
-
-**Read first** [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/) by Morgan McGuire, Michael Mara. Clear explanation of marching the depth buffer in screen space (DDA), thickness, and why rays fail. Free, with code.
-
-## When to use it
-
-Probes always, as the fallback. SSR for wet floors, water and polished surfaces seen at grazing angles in third- or first-person games. Ray-traced reflections for mirrors, glass and off-screen content on RT-capable PC and console hardware.
-
-## When not to use it
-
-Don't turn on screen-space or ray-traced reflections everywhere. Matte surfaces (roughness above about 0.4) look the same with a probe, and mobile and VR usually can't afford more than probes. Use planar reflections only for a single flat mirror or water surface, since each one costs a second render. In a mostly matte level, well-placed box-projected probes are enough.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.
-
-- **Unity:** Reflection Probes (baked, realtime or custom) with Box Projection; HDRP adds SSR and ray-traced reflections in the Screen Space Reflection override.
-- **Unreal:** Lumen Reflections by default (screen traces, then distance-field or hardware RT, Hit Lighting for highest quality); Sphere/Box Reflection Captures and SSR when Lumen is off.
-- **Godot:** ReflectionProbe nodes with box projection and Once/Always update; SSR in the Environment (Forward+); VoxelGI and SDFGI also feed rough reflections.
+Probes, screen space or rays: pick where it breaks. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/reflections/
 
 ## Symptoms
 
@@ -32,13 +12,27 @@ Layer reflections: per-room box-projected reflection probes as the base, SSR (hi
 - a reflection slides across the floor as the player walks
 - a mirror shows nothing behind the player
 
-## Mistakes to avoid
+## Use it when
+
+Probes always, as the fallback. SSR for wet floors, water and polished surfaces seen at grazing angles in third- or first-person games. Ray-traced reflections for mirrors, glass and off-screen content on RT-capable PC and console hardware.
+
+## Do not use it when
+
+Don't turn on screen-space or ray-traced reflections everywhere. Matte surfaces (roughness above about 0.4) look the same with a probe, and mobile and VR usually can't afford more than probes. Use planar reflections only for a single flat mirror or water surface, since each one costs a second render. In a mostly matte level, well-placed box-projected probes are enough.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.
+
+- **Unity:** Reflection Probes (baked, realtime or custom) with Box Projection; HDRP adds SSR and ray-traced reflections in the Screen Space Reflection override.
+- **Unreal:** Lumen Reflections by default (screen traces, then distance-field or hardware RT, Hit Lighting for highest quality); Sphere/Box Reflection Captures and SSR when Lumen is off.
+- **Godot:** ReflectionProbe nodes with box projection and Once/Always update; SSR in the Environment (Forward+); VoxelGI and SDFGI also feed rough reflections.
+
+## Traps
 
 SSR with no fallback, leaving black holes where rays fail. A hard cut-off at the screen edge instead of a fade. One global sky cube map used indoors, making interiors glow. Probes captured with the wrong exposure or before lighting is final. Tracing ray-traced reflections on every rough surface where a probe would look the same.
-
-## Check that it worked
-
-Set up a reflective floor with an object just off screen and compare SSR on and off: count pixels in the reflective area with luminance under 0.01, which should be 0 (no black holes where rays fail). Pitch the camera down and sweep objects across the screen edge to check the reflection fades instead of cutting. Measure each technique's GPU time separately, and compare a probe's average brightness with the room's lighting; they should be within about 2x.
 
 ## Variants
 
@@ -53,15 +47,17 @@ Reflection methods trade correctness for cost; shipped games layer several and f
 - **Ray-traced reflections** (2018 →): Trace reflection rays against the BVH, shade the hits, and denoise; often hybrid with SSR first. Cost: high. Good: off-screen and hidden objects reflect correctly. Watch out: shading the hit points is expensive; needs simplified materials and a denoiser.
 - **Hybrid SSR with ray-traced fallback** (2018 →): Trace the screen first, which is cheap and exact for what is visible. Rays that miss or leave the screen continue in the world (hardware rays or distance fields), and probes catch what is left. Lumen works this way. Cost: high but adaptive; expensive rays only where screen traces fail. Good: off-screen and hidden surfaces appear, and on-screen detail stays sharp. Watch out: visible seams where the tracers disagree; needs ray-tracing hardware or distance fields, plus denoising and tuning.
 
+## Check that it worked
+
+Set up a reflective floor with an object just off screen and compare SSR on and off: count pixels in the reflective area with luminance under 0.01, which should be 0 (no black holes where rays fail). Pitch the camera down and sweep objects across the screen edge to check the reflection fades instead of cutting. Measure each technique's GPU time separately, and compare a probe's average brightness with the room's lighting; they should be within about 2x.
+
 ## In VR
 
 SSR is risky in VR: each eye sees different on-screen content, so reflections can differ between eyes and break stereo fusion. Prefer parallax-corrected probes and baked reflections; on standalone, a few low-resolution probes are the realistic budget. Planar or ray-traced mirrors cost a full extra view per eye.
 
-## Shipped games
-
-- **Portal (2007)**: Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost. [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/) (Morgan McGuire, Michael Mara, 2014). Clear explanation of marching the depth buffer in screen space (DDA), thickness, and why rays fail. Free, with code.
 - [Stochastic Screen-Space Reflections](https://advances.realtimerendering.com/s2015/index.html) (Tomasz Stachowiak, 2015). Frostbite's SSR for glossy surfaces: importance-sampled rays, ray reuse between neighbors and temporal filtering.
@@ -73,6 +69,6 @@ SSR is risky in VR: each eye sees different on-screen content, so reflections ca
 - [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf) (Eric Lengyel, 2005). Turn the near plane into the mirror or portal plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost.
 - [Half-Life 2 / Valve Source Shading](https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf) (Gary McTaggart, 2004). The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/reflections/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **Portal (2007)**: Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost. [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf)

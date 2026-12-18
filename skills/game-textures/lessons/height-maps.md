@@ -2,27 +2,7 @@
 
 Also called: heightmap, terrain heightmap, displacement mapping, parallax occlusion mapping, POM, parallax mapping, tessellation, Landscape, Terrain3D, relief mapping, height field, BumpOffset.
 
-A height map is a grayscale image where each pixel stores how high the surface is. Games use it two ways. For terrain, a grid mesh is pushed up by the height at every vertex, which gives hills and valleys from a single texture, cheap collision and easy LOD by sampling the grid more coarsely far away. For surface detail, the height is used per pixel: parallax mapping shifts the texture lookup along the view direction, and parallax occlusion mapping (POM) ray-marches through the height so bricks and cobbles hide each other at grazing angles. Precision matters: an 8-bit map has only 256 steps, which shows up as terraces on large terrain, so terrain uses 16-bit maps.
-
-**Read first** [Parallax Mapping](https://learnopengl.com/Advanced-Lighting/Parallax-Mapping) by Joey de Vries. Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each.
-
-## When to use it
-
-Terrain and large outdoor ground; displacement on rocks, walls and floors seen up close or at grazing angles; any time an artist wants to paint shape instead of modeling it. Skip POM on surfaces seen head-on or from far away, where a normal map looks the same for a fraction of the cost.
-
-## When not to use it
-
-Don't use parallax or POM on surfaces seen head-on or from far away, or when shader cost is tight (mobile, VR): a normal map looks the same and costs far less. Don't use a height-field terrain for caves, overhangs or tunnels; model those as separate meshes or use voxels. Never use an 8-bit height map for terrain. For a small, hand-built level an authored mesh may be simpler than a height field, and tessellation or displacement should wait until you know the engine version's support is stable on your target platforms.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.
-
-- **Unity:** Terrain component + TerrainData (heightmapResolution, SetHeights/GetHeights, Import Raw); URP/HDRP Lit Height Map (parallax; HDRP Pixel/Vertex Displacement).
-- **Unreal:** Landscape (import 16-bit PNG/RAW heightmap, Landscape LOD); material BumpOffset and ParallaxOcclusionMapping nodes; Nanite tessellation displacement in UE 5.3+.
-- **Godot:** HeightMapShape3D for terrain collision; StandardMaterial3D Height (heightmap_enabled, heightmap_deep_parallax); terrain meshes via a vertex shader or an addon such as Terrain3D.
+One gray image, a whole landscape. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/height-maps/
 
 ## Symptoms
 
@@ -32,13 +12,27 @@ Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resoluti
 - parallax surfaces swim or flatten when seen edge-on
 - terrain uses too much memory or too many triangles in the distance
 
-## Mistakes to avoid
+## Use it when
+
+Terrain and large outdoor ground; displacement on rocks, walls and floors seen up close or at grazing angles; any time an artist wants to paint shape instead of modeling it. Skip POM on surfaces seen head-on or from far away, where a normal map looks the same for a fraction of the cost.
+
+## Do not use it when
+
+Don't use parallax or POM on surfaces seen head-on or from far away, or when shader cost is tight (mobile, VR): a normal map looks the same and costs far less. Don't use a height-field terrain for caves, overhangs or tunnels; model those as separate meshes or use voxels. Never use an 8-bit height map for terrain. For a small, hand-built level an authored mesh may be simpler than a height field, and tessellation or displacement should wait until you know the engine version's support is stable on your target platforms.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.
+
+- **Unity:** Terrain component + TerrainData (heightmapResolution, SetHeights/GetHeights, Import Raw); URP/HDRP Lit Height Map (parallax; HDRP Pixel/Vertex Displacement).
+- **Unreal:** Landscape (import 16-bit PNG/RAW heightmap, Landscape LOD); material BumpOffset and ParallaxOcclusionMapping nodes; Nanite tessellation displacement in UE 5.3+.
+- **Godot:** HeightMapShape3D for terrain collision; StandardMaterial3D Height (heightmap_enabled, heightmap_deep_parallax); terrain meshes via a vertex shader or an addon such as Terrain3D.
+
+## Traps
 
 Using an 8-bit height map for terrain, which gives visible stair steps. Taking normals from the triangle mesh instead of the height field, so lighting shows the grid. Cracks between LOD levels. A fixed POM sample count, which either costs too much head-on or swims at grazing angles. Forgetting that POM does not change the silhouette or the collision.
-
-## Check that it worked
-
-Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders.
 
 ## Variants
 
@@ -52,15 +46,17 @@ A height map can fake depth in the pixel shader, displace real geometry, or driv
 - **Tessellation / displacement** (2009 → (Direct3D 11)): Subdivide the mesh on the GPU and move the new vertices by the height: real geometry with real silhouettes. Cost: high triangle counts. Good: correct silhouettes, shadows and collisions can match. Watch out: small triangles are inefficient on GPUs; needs careful LOD.
 - **Terrain height fields** (2004 → (geometry clipmaps)): A grid mesh displaced by a 16-bit height map, with rings of detail around the camera streamed and refined as it moves. Cost: scales with view distance. Good: huge worlds from compact data; cheap collision against the same grid. Watch out: no caves or overhangs without extra meshes; 8-bit maps terrace.
 
+## Check that it worked
+
+Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders.
+
 ## In VR
 
 Parallax and POM look flat in stereo up close because both eyes see the same fake offset, so use real displaced geometry for anything within arm's reach. Keep POM for distant or grazing surfaces only, since per-pixel ray marching at VR resolutions costs a lot.
 
-## Shipped games
-
-- **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Parallax Mapping](https://learnopengl.com/Advanced-Lighting/Parallax-Mapping) (Joey de Vries, 2015). Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each.
 - [Dynamic parallax occlusion mapping with approximate soft shadows](https://doi.org/10.1145/1111411.1111423) (Natalya Tatarchuk, 2006). The standard POM technique: ray-march the height field per pixel, add self-shadowing, and pick the sample count from the view angle.
@@ -69,6 +65,6 @@ Parallax and POM look flat in stereo up close because both eyes see the same fak
 - [Terrain Rendering in 'Far Cry 5'](https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry) (Jeremy Moore (Ubisoft), 2018). A shipped GPU pipeline for height-field terrain: quadtree LOD, culling, stitching, and procedural cliffs and displacement.
 - [Terrain in Battlefield 3: A modern, complete and scalable system](https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf) (Mattias Widmark (DICE), 2012). Height-map hierarchies, streaming, in-game editing and procedural virtual texturing for big Frostbite terrains.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/height-maps/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **Horizon Zero Dawn**: Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps. [GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'](https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural)

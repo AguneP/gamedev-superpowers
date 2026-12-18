@@ -2,27 +2,7 @@
 
 Also called: deferred decals, DBuffer decals, screen-space decals, projected decals, box decals, decal projector, mesh decals, forward decals, clustered decals, tiled decals, Decal Renderer Feature, Decal Actor, bullet holes, blood splatter, decal atlas, Decal node, Runtime Virtual Texture.
 
-A decal is a small texture that changes how existing surfaces look: bullet holes, blood, scorch marks, graffiti, footprints, grime, painted road lines. The oldest way is a mesh decal, a few triangles laid just above the surface. It is exact on flat floors, but it z-fights and must be built per surface. The flexible way is projection. Draw a box where the decal should go. For every pixel inside the box's screen area, read the scene depth, rebuild the world position, move it into the box's local space, and throw the pixel away if it lies outside the box. Otherwise the local x and y are the texture coordinates. This is a deferred, or screen-space, decal. It lands on any geometry under the box, with no mesh work. It can write into the G-buffer before lighting, or into a small decal buffer (DBuffer) that opaque materials read, which also works in forward renderers. Doom (2016) did it differently: decals sit in a texture atlas and in the same clusters as the lights, and each pixel loops over its decals while shading. The main cost is overdraw: a big box covering the screen is expensive even if it is mostly transparent. Normals must be blended properly, and decals stretch on steep surfaces, so fade them by angle.
-
-**Read first** [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) by Adrian Courrèges. A frame-by-frame breakdown that shows decals stored in an atlas and applied while meshes are rendered, with lights, decals and cubemaps listed per cluster (up to 256 of each).
-
-## When to use it
-
-Use decals for detail that is placed at runtime or reused over many surfaces: bullet holes, blood, scorches, tire tracks, footprints, puddles, grime, painted markings, and for hiding seams between materials or breaking up repeated textures. Choose the type by the receiver: projected box decals (deferred or DBuffer) for arbitrary or moving surfaces; clustered or tiled decals when the renderer is forward; mesh decals for roads, cables and trim on known geometry, because they wrap edges and follow splines. If the detail is static, bake it into the texture or use a trim sheet instead: it costs nothing at runtime. Do not project decals onto skinned characters or transparent surfaces unless the engine says it supports it; mask them out with layers, stencil or a cull mask.
-
-## When not to use it
-
-If the detail never changes, bake it into the texture, a trim sheet or a mesh instead; that costs nothing at runtime. Do not use projected decals on skinned characters, on transparent surfaces or in a mobile tile-based renderer with a tight budget unless you know the engine path supports it. For roads and long strips on known geometry, a mesh decal or spline mesh is cheaper and cleaner than a stack of boxes. For a few bullet holes in a small game, a pooled quad with a depth bias is enough.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. Draw the box; in the pixel shader rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.
-
-- **Unity:** URP: add the Decal Renderer Feature to the Renderer asset, then put Decal Projector components in the scene with a Shader Graph material of the Decal type. Technique is Automatic, DBuffer or Screen Space. DBuffer writes Albedo, Albedo Normal or Albedo Normal MAOS (it can also change metallic, smoothness and occlusion), needs a depth-normal prepass and does not work on OpenGL ES or on particles and terrain details. Screen Space reconstructs normals from depth (Normal Blend Low, Medium, High = 1, 3 or 5 depth samples) and is recommended for tile-based mobile GPUs. Decals do not project onto transparent surfaces, and the SRP Batcher is not used, so use one atlas and GPU instancing. HDRP adds Decal Layers, Angle Fade (needs Decal Layers) and Affects Transparent (its textures share one atlas).
-- **Unreal:** A Decal Actor with a material whose Material Domain is Deferred Decal (Blend Mode Translucent or Alpha Composite). Decal Response chooses which of Color, Normal and Roughness it writes; DBuffer decals write into small buffers before the base pass, need the depth prepass and are not supported on mobile. The Decal Actor has Fade Screen Size, Fade Start Delay, Fade Duration and Sort Order (higher renders on top). Mesh decals apply a decal material to a static or skeletal mesh with no projection, so they follow splines and wrap edges, but they sort by depth with no artist sort order. For roads and landscape detail consider Runtime Virtual Texturing, which caches the result instead of drawing it every frame. Substrate needs DBuffer decals on, per the decal docs.
-- **Godot:** Decal node (Godot 4). Albedo, Normal, ORM and Emission textures; Albedo Mix 0 for normal and ORM-only decals such as footsteps or wet puddles; Normal Fade (0.0 to 0.999) against stretching, Upper and Lower Fade, Distance Fade, Cull Mask, and Sorting Offset for overlapping order. Decals cannot change height or use custom shaders. Forward+ clusters decals together with lights and probes (default limit 512 clustered elements, Max Clustered Elements). Mobile and Compatibility allow 8 decals per mesh; Compatibility allows 64 per view (Max Decals). Rendering > Textures > Decals > Filter controls decal filtering.
+Stick a texture onto surfaces that already exist: bullet holes, grime, road paint. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/decals/
 
 ## Symptoms
 
@@ -33,13 +13,27 @@ Implement box-projected decals. A decal is an oriented box (world-to-local matri
 - frame time rises when many decals overlap or one decal covers the screen
 - i need to hide the seam between two materials or break up a repeating texture
 
-## Mistakes to avoid
+## Use it when
+
+Use decals for detail that is placed at runtime or reused over many surfaces: bullet holes, blood, scorches, tire tracks, footprints, puddles, grime, painted markings, and for hiding seams between materials or breaking up repeated textures. Choose the type by the receiver: projected box decals (deferred or DBuffer) for arbitrary or moving surfaces; clustered or tiled decals when the renderer is forward; mesh decals for roads, cables and trim on known geometry, because they wrap edges and follow splines. If the detail is static, bake it into the texture or use a trim sheet instead: it costs nothing at runtime. Do not project decals onto skinned characters or transparent surfaces unless the engine says it supports it; mask them out with layers, stencil or a cull mask.
+
+## Do not use it when
+
+If the detail never changes, bake it into the texture, a trim sheet or a mesh instead; that costs nothing at runtime. Do not use projected decals on skinned characters, on transparent surfaces or in a mobile tile-based renderer with a tight budget unless you know the engine path supports it. For roads and long strips on known geometry, a mesh decal or spline mesh is cheaper and cleaner than a stack of boxes. For a few bullet holes in a small game, a pooled quad with a depth bias is enough.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. Draw the box; in the pixel shader rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.
+
+- **Unity:** URP: add the Decal Renderer Feature to the Renderer asset, then put Decal Projector components in the scene with a Shader Graph material of the Decal type. Technique is Automatic, DBuffer or Screen Space. DBuffer writes Albedo, Albedo Normal or Albedo Normal MAOS (it can also change metallic, smoothness and occlusion), needs a depth-normal prepass and does not work on OpenGL ES or on particles and terrain details. Screen Space reconstructs normals from depth (Normal Blend Low, Medium, High = 1, 3 or 5 depth samples) and is recommended for tile-based mobile GPUs. Decals do not project onto transparent surfaces, and the SRP Batcher is not used, so use one atlas and GPU instancing. HDRP adds Decal Layers, Angle Fade (needs Decal Layers) and Affects Transparent (its textures share one atlas).
+- **Unreal:** A Decal Actor with a material whose Material Domain is Deferred Decal (Blend Mode Translucent or Alpha Composite). Decal Response chooses which of Color, Normal and Roughness it writes; DBuffer decals write into small buffers before the base pass, need the depth prepass and are not supported on mobile. The Decal Actor has Fade Screen Size, Fade Start Delay, Fade Duration and Sort Order (higher renders on top). Mesh decals apply a decal material to a static or skeletal mesh with no projection, so they follow splines and wrap edges, but they sort by depth with no artist sort order. For roads and landscape detail consider Runtime Virtual Texturing, which caches the result instead of drawing it every frame. Substrate needs DBuffer decals on, per the decal docs.
+- **Godot:** Decal node (Godot 4). Albedo, Normal, ORM and Emission textures; Albedo Mix 0 for normal and ORM-only decals such as footsteps or wet puddles; Normal Fade (0.0 to 0.999) against stretching, Upper and Lower Fade, Distance Fade, Cull Mask, and Sorting Offset for overlapping order. Decals cannot change height or use custom shaders. Forward+ clusters decals together with lights and probes (default limit 512 clustered elements, Max Clustered Elements). Mobile and Compatibility allow 8 decals per mesh; Compatibility allows 64 per view (Max Decals). Rendering > Textures > Decals > Filter controls decal filtering.
+
+## Traps
 
 Projecting onto everything inside the box, including characters and props that should not be marked; use layers, a stencil bit or a cull mask. Making the box far deeper than the surface, which hits the wrong geometry behind a wall and also costs overdraw; keep the projection depth short. Stretching on steep or curved surfaces; reject or fade where the surface normal is far from the decal direction (Pope Kim's team did this for side stretching). Blending normal maps by plain averaging, which flattens detail; use a proper method such as reoriented normal mapping, and remember that a G-buffer with highly accurate normal encoding may not allow blending at all. Letting overlapping decals flicker because their order depends on camera distance; set an explicit sort order or sorting offset. Using ddx and ddy of a UV rebuilt from depth, which creates wrong mip lines at depth edges.
-
-## Check that it worked
-
-Draw the decal boxes in wireframe and an overdraw heat map. Check that a decal that touches no surface produces zero pixels, and that moving the box by 1 meter moves the mark without a seam. Print the number of active decals per frame (should be at or under the cap) and the screen fraction covered by the largest box; under about 25 percent is a good starting target. Put a decal on a wall that meets a floor at 90 degrees and confirm the angle fade removes the stretched part on the floor. Capture GPU time with 0, 64 and 256 decals; expect it to grow roughly with covered pixels, not with the count.
 
 ## Variants
 
@@ -51,11 +45,17 @@ Ways to put detail onto existing surfaces, oldest first.
 - **Clustered or tiled forward decals** (2016): Decals are put in per-cluster lists, kept in an atlas, and each pixel loops over its decals while shading the material. Cost: A per-pixel loop in every material shader; id Tech 6 allows up to 256 decals per cluster.. Good: One pass, no box overdraw, MSAA friendly, works for forward renderers.. Watch out: Branching and register pressure in the material shader; hard limits per cluster..
 - **Virtual texture decals** (2020s): Roads, splines and decal-like materials are written once into a cached landscape texture instead of drawn every frame. Cost: A page cache in memory and the render cost of each page when it is updated.. Good: Runtime cost does not depend on decal count; fits landscapes.. Watch out: Limited by texture resolution and by landscape coverage; setup is heavier..
 
+## Check that it worked
+
+Draw the decal boxes in wireframe and an overdraw heat map. Check that a decal that touches no surface produces zero pixels, and that moving the box by 1 meter moves the mark without a seam. Print the number of active decals per frame (should be at or under the cap) and the screen fraction covered by the largest box; under about 25 percent is a good starting target. Put a decal on a wall that meets a floor at 90 degrees and confirm the angle fade removes the stretched part on the floor. Capture GPU time with 0, 64 and 256 decals; expect it to grow roughly with covered pixels, not with the count.
+
 ## In VR
 
 Projected decals reconstruct from the depth buffer, so with single-pass stereo each eye must read its own depth. Keep decal counts and screen coverage low because the cost is per eye. Close up in VR a flat decal on a curved surface or one without a normal map is obvious, so give hero decals normals and angle fade.
 
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) (Adrian Courrèges, 2016). A frame-by-frame breakdown that shows decals stored in an atlas and applied while meshes are rendered, with lights, decals and cubemaps listed per cluster (up to 256 of each).
 - [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf) (Tiago Sousa and Jean Geffroy (id Software), 2016). The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster.
@@ -66,7 +66,3 @@ Projected decals reconstruct from the depth buffer, so with single-pass stereo e
 - [Using decals](https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html) (Godot Engine contributors, 2026). Every Decal node parameter (Normal Fade, Upper and Lower Fade, Distance Fade, Cull Mask, Sorting Offset), per-renderer limits, and performance advice.
 - [Decal Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine) (Epic Games, 2026). The Deferred Decal material domain, Decal Response options, DBuffer textures, and the cost notes (depth prepass, no DBuffer on mobile).
 - [Using Mesh Decals in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine) (Epic Games, 2026). Decal materials applied to real meshes, so they wrap edges and follow splines; sorted by depth, with no artist sort order.
-
-Interactive demo: https://gamedevsuperpowers.com/lessons/decals/
-
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

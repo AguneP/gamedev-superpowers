@@ -1,5 +1,7 @@
 # Visual checks
 
+**Contents:** Before and after, with a tolerance · Golden images · Debug views: see the thing the fix is about · Z-fighting and flicker: diff consecutive frames of a still camera · Colour banding on a gradient · Sources
+
 You cannot look at a screenshot the way a person does, but you can compare two of them and count what changed. Keep the camera, the scene and the time fixed. Change one thing. Take a picture before and after.
 
 How to get the pictures: [Godot](godot.md), [Unity](unity.md), [Unreal](unreal.md), [web](web.md). The scripts below only need Python with `pillow` and `numpy`.

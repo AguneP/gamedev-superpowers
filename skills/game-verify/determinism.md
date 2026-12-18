@@ -1,5 +1,7 @@
 # Determinism: same input, same result
 
+**Contents:** Three things that must be fixed · Record input, replay input · State hashes: find the first frame where two runs differ · Compare the same run at different frame rates · When runs differ and you did not expect it · Sources
+
 A check only means something if you can run it twice and get the same answer. This page is about making a run repeatable, then using that to find where two runs split apart.
 
 ## Three things that must be fixed

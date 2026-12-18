@@ -1,5 +1,7 @@
 # Verify a browser game
 
+**Contents:** Let the page expose its state · Open, play, log · Fixed steps and exact frames · Headless and GPU · Screenshots of a canvas · Compare images · Library counters · Sources
+
 For canvas, WebGL, WebGPU, Three.js, Phaser, PixiJS and the like. A script opens the page, plays it, reads its state and saves screenshots. Playwright is shown below. Puppeteer has the same `page.keyboard.down/up/press`, `page.screenshot`, `page.evaluate` and `page.exposeFunction`.
 
 ```

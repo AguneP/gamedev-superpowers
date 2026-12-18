@@ -2,27 +2,7 @@
 
 Also called: normal mapping, bump mapping, tangent space, DirectX vs OpenGL normal, green channel flip, Flip Green Channel, bump map, fake surface detail, tangent space normal, normal map compression, lighting detail on flat surfaces.
 
-Each pixel of this bluish picture is a small arrow, not a color. Lighting uses the arrow in place of the real surface direction, so a flat wall catches light as if it had mortar lines and chipped edges. Move the lamp and the bumps react. It is only shading: look at the edge of the wall in the demo's side view and it is still a straight line.
-
-**Read first** [MikkTSpace](http://www.mikktspace.com/) by Morten S. Mikkelsen. Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.
-
-## When to use it
-
-Use it for brick, fabric, skin, scratches and panel lines, and to put the detail of a sculpt with millions of triangles on a game model with a few thousand. Use real geometry when the shape shows against the sky, or when the player gets very close at a low angle.
-
-## When not to use it
-
-Do not use a normal map for detail that shows in the silhouette against the sky, or for surfaces the player sees very close at a low angle; use real geometry there. Skip it on flat, unlit or pixel-art styles, on 2D sprites without dynamic lights, and on tiny or distant props where the detail is below a pixel. If the lighting looks wrong after adding one, check the import (linear, normal map type) and the green channel direction before repainting the map.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Use a tangent-space normal map for detail smaller than a few centimeters. Import it as data, not as an sRGB color. Convert each pixel from 0 to 1 into -1 to 1, normalize it, and rotate it by the surface's tangent, bitangent and normal. Check which way green points, since OpenGL and DirectX disagree.
-
-- **Unity:** Texture Type = Normal map (sets linear and the right packing). Unity expects OpenGL-style (Y+, green up).
-- **Unreal:** Compression = Normalmap. Unreal expects DirectX-style (Y−); tick 'Flip Green Channel' for Y+ maps.
-- **Godot:** Imports as normal map automatically when used in normal_texture; expects OpenGL-style (Y+).
+Painted light that makes a flat wall look rough. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/normal-map/
 
 ## Symptoms
 
@@ -30,7 +10,25 @@ Use a tangent-space normal map for detail smaller than a few centimeters. Import
 - seams visible on mirrored UVs
 - lighting looks wrong after baking
 
-## Mistakes to avoid
+## Use it when
+
+Use it for brick, fabric, skin, scratches and panel lines, and to put the detail of a sculpt with millions of triangles on a game model with a few thousand. Use real geometry when the shape shows against the sky, or when the player gets very close at a low angle.
+
+## Do not use it when
+
+Do not use a normal map for detail that shows in the silhouette against the sky, or for surfaces the player sees very close at a low angle; use real geometry there. Skip it on flat, unlit or pixel-art styles, on 2D sprites without dynamic lights, and on tiny or distant props where the detail is below a pixel. If the lighting looks wrong after adding one, check the import (linear, normal map type) and the green channel direction before repainting the map.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Use a tangent-space normal map for detail smaller than a few centimeters. Import it as data, not as an sRGB color. Convert each pixel from 0 to 1 into -1 to 1, normalize it, and rotate it by the surface's tangent, bitangent and normal. Check which way green points, since OpenGL and DirectX disagree.
+
+- **Unity:** Texture Type = Normal map (sets linear and the right packing). Unity expects OpenGL-style (Y+, green up).
+- **Unreal:** Compression = Normalmap. Unreal expects DirectX-style (Y−); tick 'Flip Green Channel' for Y+ maps.
+- **Godot:** Imports as normal map automatically when used in normal_texture; expects OpenGL-style (Y+).
+
+## Traps
 
 Loading it as a color texture, which bends every arrow and leaves strange, soft light. Seeing dents where there should be bumps and repainting the map; flip the green channel. Adding so much strength that the surface looks like wet plastic. Baking with one tangent method and rendering with another, which shows seams. Rotating the UVs of a finished map, when the arrows do not turn with it.
 
@@ -42,11 +40,9 @@ Print the import settings and assert texture type Normal map, sRGB off. Render w
 
 Normal maps look flat up close in stereo because the parallax is missing. Use real geometry or parallax occlusion for big depth on things the player can approach; keep normal maps for fine detail.
 
-## Shipped games
-
-- **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [MikkTSpace](http://www.mikktspace.com/) (Morten S. Mikkelsen, 2011). Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.
 - [Simulation of Wrinkled Surfaces](https://doi.org/10.1145/965139.507101) (James F. Blinn, 1978). Bump mapping: perturbing the normal to fake detail without geometry.
@@ -56,6 +52,6 @@ Normal maps look flat up close in stereo because the parallax is missing. Use re
 - [Half-Life 2 / Valve Source Shading](https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf) (Gary McTaggart, 2004). The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §7.5 Tangent Space; §7.6 Bump Mapping). Building the tangent frame and using it to apply normal maps.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/normal-map/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
