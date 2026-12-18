@@ -72,9 +72,11 @@
     }
     return result;
   }
+  for (const r of rooms) r.segs = edges(r);
+
   // This floor plan admits separating cuts along existing edges. Each leaf is convex.
   function build(list) {
-    if (list.length === 1) return { r: list[0], segs: edges(list[0]) };
+    if (list.length === 1) return { r: list[0] };
     let best;
     for (const axis of [0, 1]) for (const r of list) {
       const d = r.hi[axis], left = list.filter(t => t.hi[axis] <= d), right = list.filter(t => t.lo[axis] >= d);
@@ -84,6 +86,26 @@
     }
     return { axis: best.axis, d: best.d, children: [build(best.left), build(best.right)] };
   }
+  // Lay the leaves out in map order. Light the path from the root to the current leaf.
+  function diagram(c, tree, room) {
+    let leaf = 0;
+    function draw(node, y) {
+      if (node.r) {
+        const x = 427 + leaf++ * 23, active = node.r === room;
+        U.circle(c, x, y, active ? 4.5 : 3, active ? C.accent : C.mute);
+        return { x, active };
+      }
+      const pair = node.children.map(child => draw(child, y + 10));
+      const x = (pair[0].x + pair[1].x) / 2, active = pair.some(child => child.active);
+      for (const child of pair)
+        line(c, x, y, child.x, y + 10, child.active ? C.accent : C.line, child.active ? 2 : 1);
+      c.fillStyle = active ? C.accent : C.line;
+      c.fillRect(x - 2, y - 2, 5, 5);
+      return { x, active };
+    }
+    draw(tree, 36);
+  }
+
   const W = 200, H = 140, F = 118;
   function project(tree, eye, dir) {
     const out = [];
@@ -97,7 +119,7 @@
         visit(node.children[side]); visit(node.children[1 - side]);
         return;
       }
-      for (const seg of node.segs) {
+      for (const seg of node.r.segs) {
         if ((seg.d - eye[seg.axis]) * seg.sign <= 0) continue;
         const a = view(seg.a), b = view(seg.b);
         if (Math.max(a[1], b[1]) <= 0) continue;
@@ -136,23 +158,31 @@
     const eye = [s.x, s.y], dir = [Math.cos(s.a), Math.sin(s.a)], z = roomAt(...eye).floor + 1.14;
     const segs = project(s.tree, eye, dir), count = P.step ? Math.min(segs.length, P.step) : segs.length;
     const solidsegs = [], top = new Int16Array(W), bottom = new Int16Array(W).fill(H);
-    const planes = new Map(), pixels = s.frame.pixels;
+    const planes = s.planes, pixels = s.frame.pixels;
+    // Reuse the small coverage masks, clearing only the rows touched last frame.
+    for (const plane of planes.values()) {
+      for (const y of plane.used) plane.rows[y].fill(0);
+      plane.used.clear();
+    }
     pixels.fill(tables[0][0]);
     function mark(height, ceiling, x, a, b) {
       if (b <= a) return;
       const key = ceiling ? -height : height;
-      if (!planes.has(key)) planes.set(key, { height, ceiling, rows: Array.from({ length: H }, () => new Uint8Array(W)) });
-      const rows = planes.get(key).rows;
-      for (let y = a; y < b; y++) rows[y][x] = 1;
+      if (!planes.has(key)) planes.set(key, { height, ceiling, rows: [], used: new Set() });
+      const { rows, used } = planes.get(key);
+      for (let y = a; y < b; y++) {
+        (rows[y] ||= new Uint8Array(W))[x] = 1;
+        used.add(y);
+      }
     }
     const shade = (depth, bias = 0) => tables[P.fade ? Math.min(23, Math.floor(depth * 1.5) + bias) : bias];
     let skipped = 0;
     for (const seg of segs.slice(0, count)) {
       const { r, axis, d, next, start, end } = seg;
       const gaps = clip(solidsegs, start, end, !next);
-      skipped += end - start;
+      seg.visible = gaps.reduce((n, [a, b]) => n + b - a, 0);
+      skipped += end - start - seg.visible;
       for (const [a, b] of gaps) for (let x = a; x < b; x++) {
-        skipped--;
         const k = (x + .5 - W / 2) / F;
         const depth = (d - eye[axis]) / (dir[axis] + (axis ? dir[0] : -dir[1]) * k);
         const u = eye[1 - axis] + depth * (dir[1 - axis] + (axis ? -dir[1] : dir[0]) * k);
@@ -172,7 +202,8 @@
       }
     }
     // Each visplane can contain disjoint runs. Perspective depth is constant along a row.
-    for (const { height, ceiling, rows } of planes.values()) rows.forEach((row, y) => {
+    for (const { height, ceiling, rows, used } of planes.values()) for (const y of used) {
+      const row = rows[y];
       const depth = (z - height) * F / (y + .5 - H / 2), map = shade(depth, ceiling ? 4 : 1);
       let x = 0;
       while (x < W) {
@@ -186,15 +217,16 @@
           pixels[y * W + x] = map[texel];
         }
       }
-    });
+    }
     return { segs, count, skipped, solidsegs };
   }
   define('doom-renderer', {
     h: 320,
+    // At most 32 segs face the eye in this plan, before clipping to the field of view.
     params: [range('step', 'Seg limit (0 = full frame)', 0, 32, 0), toggle('fade', 'Distance colormap', true)],
     play: { controls: 'WASD or arrows · hold a side to turn', tap: 'steer' },
-    hint: 'Walk up the stripes. Set the limit to 1, then step right through the projected edges. Gold marks the current edge and its room, green marks sealed columns below the view. At 0 the tour cycles highlights over a complete frame. Hold the top or bottom center to walk.',
-    init: () => ({ tree: build(rooms), frame: buffer(W, H), x: 1.3, y: 6, a: 0, t: 0 }),
+    hint: 'Walk up the stripes. Set the limit to 1, then step right through the projected edges. Gold traces the tree to the current room and marks the edge on the map. When the seg count reaches the total, the frame is complete. Return to zero to resume the tour. At 0 the tour cycles highlights over a complete frame. Hold the top or bottom center to walk.',
+    init: () => ({ tree: build(rooms), planes: new Map(), frame: buffer(W, H), x: 1.3, y: 6, a: 0, t: 0 }),
     update(s, dt, P, I) {
       if (I.auto) {
         if (P.step) return;
@@ -216,21 +248,26 @@
       const { segs, count, skipped, solidsegs } = render(s, P);
       const index = P.step ? count - 1 : Math.floor(s.t * 2) % count, focus = segs[index];
       U.clear(c, h);
-      U.lanes(c, h, [{ label: `BSP · ${count}/${segs.length} segs · highlighting ${index + 1}`, good: null,
+      const kind = !focus.visible ? 'hidden' : focus.next ? 'opening' : 'solid';
+      U.lanes(c, h, [{ label: `BSP · seg ${index + 1}/${segs.length} · ${kind}`, good: null,
+        caption: 'Gold follows one branch to a room and wall. The bar above the view marks its projected width. Green below marks sealed columns.',
         verdict: `${skipped} hidden wall columns skipped`, verdictGood: true }], () => {
         s.frame.show(c, 0, 28);
+        c.fillStyle = C.accent;
+        c.fillRect(focus.start * 2, 28, (focus.end - focus.start) * 2, 3);
+        diagram(c, s.tree, focus.r);
         c.fillStyle = C.good;
         for (const [a, b] of solidsegs) c.fillRect(a * 2, 304, (b - a) * 2, 4);
-        c.save(); c.translate(415, 77); c.scale(15, 15);
+        c.save(); c.translate(415, 108); c.scale(15, 15);
         for (const r of rooms) {
           const [x, y] = r.lo;
-          c.fillStyle = focus?.r === r ? C.accent + '60' : C.grid;
+          c.fillStyle = focus.r === r ? C.accent + '60' : C.grid;
           c.fillRect(x, y, r.hi[0] - x, r.hi[1] - y);
-          for (const wall of edges(r)) line(c, ...wall.a, ...wall.b, wall.next ? C.line : C.ink, wall.next ? .06 : .14);
+          for (const wall of r.segs) line(c, ...wall.a, ...wall.b, wall.next ? C.line : C.ink, wall.next ? .06 : .14);
         }
         c.fillStyle = C.info + '38'; c.beginPath(); c.moveTo(s.x, s.y);
         c.arc(s.x, s.y, 3.2, s.a - Math.atan(100 / F), s.a + Math.atan(100 / F)); c.fill();
-        if (focus) line(c, ...focus.a, ...focus.b, C.accent, .28);
+        line(c, ...focus.a, ...focus.b, C.accent, .28);
         U.circle(c, s.x, s.y, .26, C.info);
         line(c, s.x, s.y, s.x + Math.cos(s.a), s.y + Math.sin(s.a), C.info, .15);
         c.restore();
@@ -244,12 +281,12 @@
     h: 320, fidelity: 'model',
     modelNote: 'Two test particles use a modern fixed-step integrator. The PDP-1 game had its own arithmetic, controls and collision rules.',
     params: [range('offset', 'Launch height above star', 10, 110, 72), range('speed', 'Launch speed', 95, 200, 140), toggle('both', 'Pull on the gold shot too', false)],
-    tip: 'Tap above the star to set a new launch height',
-    hint: 'The probe and the gold shot begin side by side. Aim close enough to bend the probe into the star, then skim past. Enable gravity for both and watch the number of force evaluations double.',
+    tip: 'Tap above or below the star to launch from that height',
+    hint: 'The probe and the gold shot begin side by side. Aim close enough to bend the probe into the star, then skim past. Enable gravity for both and compare the work before either object hits the star.',
     init: () => ({ t: 0, count: 0 }),
     update(s, dt, P, I) {
       const settings = [P.offset, P.speed, P.both].join();
-      if (s.settings !== settings) s.offset = P.offset;
+      if (s.slider !== P.offset) { s.slider = P.offset; s.offset = P.offset; }
       if (I.mouse.clicked) s.offset = clamp(168 - I.mouse.y, -110, 110);
       if (s.settings !== settings || I.mouse.clicked || s.t > 5) {
         s.settings = settings; s.count = 0; s.t = 0; s.acc = 0;
@@ -341,7 +378,7 @@
     modelNote: 'A plan view clips a cone through a chain of doors. Build also ordered wall groups and clipped individual screen columns in height.',
     params: [range('gap', 'Door width', 0, 154, 56), range('offset', 'Middle door offset', -54, 54, 36), toggle('clip', 'Intersect windows', true)],
     tip: 'Drag the eye up and down',
-    hint: 'Move until the last room appears through both openings. Disable intersection to see the cost of following every open link. Gold marks the walls that block the view.',
+    hint: 'Move until the last room appears through all three openings. Disable intersection to see the cost of following every open link. Gold marks the walls that block the view.',
     init: () => ({ t: 0, y: 150 }),
     update(s, dt, P, I) {
       s.t += dt; s.y = I.mouse.inside ? clamp(I.mouse.y, 58, 260) : 155 + 94 * Math.sin(s.t * 1.3);
