@@ -4538,11 +4538,11 @@
  "tick-rate-bandwidth": {
   "question": "A 64-player shooter at 60 Hz sends every player to every client and needs about 2.5 Mbit/s per client, too much for many home connections. What is the best first step?",
   "answers": [
-   "Send only nearby or visible players at full rate, distant ones less often, and delta-compress what is sent",
-   "Halve the tick rate to 30 Hz for everything",
-   "Switch the protocol from UDP to TCP so lost packets are not resent"
+   "Send nearby players every tick, distant ones less often, and delta-compress the rest",
+   "Halve the tick rate to 30 Hz for every player and object in the match",
+   "Move to TCP so the operating system batches the small packets into larger ones"
   ],
-  "why": "Bandwidth scales with rate × relevant entities × bytes; interest management and deltas cut the last two without making the game feel older. Halving the tick doubles the interpolation delay for everyone, and TCP would add retransmission stalls rather than save bytes."
+  "why": "Bandwidth scales with rate × relevant entities × bytes; interest management and deltas cut the last two without making the game feel older. Halving the tick doubles the interpolation delay for everyone, and TCP saves only header bytes while adding head-of-line stalls whenever a packet is lost."
  },
  "snapshot-delta-compression": {
   "question": "Your server delta-encodes each snapshot against the previous one it sent. On a good connection it works, but after any lost packet clients show corrupted positions until a full resync. What is wrong?",
