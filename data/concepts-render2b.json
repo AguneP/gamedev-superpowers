@@ -1,0 +1,331 @@
+[
+ {
+  "slug": "post-stack",
+  "name": "The post-processing stack",
+  "tagline": "the image after the image: what happens to a frame between the renderer and your screen",
+  "text": "Take a screenshot of a modern game straight out of the renderer, before anything else touches it, and it looks wrong: lamps are flat white blobs, the sky clips, colors are dull and the edges of the frame look like a spreadsheet. The picture you know is made afterwards, by a ==post-processing stack==: a short chain of full-screen passes that each read the finished frame and write a new one.\n\nThe renderer writes ==HDR== values, so a lamp can be 30 times brighter than white paper. The stack then works in a fixed order. Bloom spreads the brightest light into a glow while the values are still HDR. Exposure and a ==tone mapper== squeeze everything into the 0 to 1 range a screen can show. A color grade gives the game its mood. Lens touches such as a vignette and film grain come last, then the UI is drawn on top, untouched.\n\nOrder matters because each pass can only use what the one before it left. Bloom after tone mapping has no bright values left to find, and grain before the grade gets tinted with everything else. Each layer is a pass over every pixel, so the stack costs a fixed slice of every frame, usually 1 to 3 ms at 1080p on a console, and more at 4K.",
+  "prompt": "Build the post stack as an ordered list of full-screen passes on an RGBA16F scene target. Fixed order: (1) temporal anti-aliasing, (2) depth of field and motion blur, (3) bloom on HDR values, (4) exposure, (5) tone mapping, (6) color grade (LUT), (7) vignette, chromatic aberration and film grain, (8) UI composited after the stack. Each pass reads the previous output and writes a new target; ping-pong two targets instead of allocating per pass. Give every pass an enable flag and a debug toggle that shows the frame after that pass. Time each pass with a GPU timestamp query and log the total; keep the stack under 2 ms at 1080p on the target hardware. Do not apply bloom or exposure after tone mapping, and do not draw UI before the stack.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a stack in any 3D game that renders lighting in HDR: tone mapping alone is mandatory there, and bloom, grading and lens effects are the cheapest way to set a mood. Keep it small on mobile and standalone VR, where every full-screen pass costs bandwidth: tone map and grade in one pass, and drop the rest. A flat 2D game with hand-picked colors may need nothing but a final color grade."
+   ],
+   [
+    "Implementation example",
+    "```\n// one frame of a typical stack (Unity URP, Unreal and Godot all use this order)\nscene   = renderScene();               // RGBA16F, linear, values far above 1\nscene   = taa(scene, history, motion);  // anti-alias in HDR, before anything blurs\nscene   = depthOfField(scene, depth);\nscene   = motionBlur(scene, motion);\nbloom   = bloomMips(scene);             // 5-6 half-size mips, tent upsample\ncolor   = mix(scene, bloom, 0.05);\ncolor  *= exp2(exposureEV);\ncolor   = acesFit(color);               // now 0..1\ncolor   = lut3D(color);                 // 32^3 grade\ncolor   = vignette(grain(color));\nscreen  = toSRGB(color);\ndrawUI(screen);                         // after the stack, never through it\n```"
+   ],
+   [
+    "Common mistakes",
+    "Running bloom or exposure after the tone mapper, where bright values are already gone. Drawing the UI first, so it gets bloomed, graded and grained. One pass per effect with a new full-resolution target each time, when several (exposure, tone map, grade, vignette, grain) fit in a single uber pass. Leaving every effect at full strength because each one looked good alone."
+   ],
+   [
+    "Why it matters today",
+    "Almost every 3D game ships this stack, and it is where art direction meets rendering: the same lighting can look like a sunny cartoon or a gritty war film depending on the last 2 ms of the frame. Upscalers such as DLSS and FSR also slot into it, between the anti-aliasing and the post effects."
+   ]
+  ],
+  "related": [
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "color-grading",
+    "Color grading with LUTs"
+   ],
+   [
+    "lens-effects",
+    "Lens effects: chromatic aberration, vignette and grain"
+   ]
+  ],
+  "category_id": "post",
+  "category": "Shaders & post-processing",
+  "num": "380",
+  "level": "intro"
+ },
+ {
+  "slug": "depth-of-field",
+  "name": "Depth of field and bokeh",
+  "tagline": "blur by distance from the focus plane, without letting the background bleed over the foreground",
+  "text": "A cutscene cuts to a close-up of a character's face, and the background stays razor sharp. It reads as a video game, because every real camera lens focuses at one distance and blurs the rest. That blur is ==depth of field==, and bright points in it become soft discs called ==bokeh==.\n\nThe amount of blur comes from the thin-lens formula. For every pixel, its depth and the focus distance give a ==circle of confusion==: how wide a disc that point would smear into on the sensor. A wide aperture (a small f-number like f/1.4) and a long lens make the circle bigger; f/16 keeps almost everything sharp. Games compute this circle per pixel from the depth buffer, then blur each pixel by its own circle.\n\nThe naive version fails at edges. A sharp character in front of a blurry wall picks up a halo, because the wall's blur reaches over the character, and a blurry object in front ends in a hard cut-out edge, because the sharp pixels behind it refuse to take its blur. Jimenez's Call of Duty: Advanced Warfare talk (2014) fixed this with ==scatter-as-gather==: each tap asks whether its own circle is big enough to reach this pixel, and background taps cannot spill over a sharper foreground. The cost is the number of taps per pixel, so engines run it at half resolution and only where the circle is larger than a pixel.",
+  "prompt": "Implement depth of field as a post pass on linear HDR color plus linear view depth. Compute a signed circle of confusion per pixel with the thin lens: CoC = A * f * (z - zf) / (z * (zf - f)), A = f / N, converted to pixels with sensor width (36 mm) and render width; clamp to a max radius (for example 16 px at 1080p). Downsample color and CoC to half resolution. Gather with a golden-angle disc of 32-64 taps; for each tap weight by smoothstep(r - 0.5, r + 0.5, tapCoC) so only taps whose own circle reaches this pixel contribute, and clamp a background tap's CoC to the center pixel's CoC so background cannot bleed over a sharper foreground. Blend near and far fields separately, upsample, and composite with the full-resolution sharp image by CoC. Drive focus from a depth probe at a screen point, smoothed over 0.1-0.3 s. Expose f-stop, focal length, focus distance and max radius. Run it before bloom and tone mapping.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it in cutscenes, photo modes, dialogue close-ups, aiming down sights and menus over the game world, to lead the eye to the subject. Use it lightly or not at all in moment-to-moment gameplay, where the player must read the whole screen, and never in VR."
+   ],
+   [
+    "Implementation example",
+    "```\n// signed CoC radius in pixels: negative in front of focus, positive behind\nfloat cocPx(float z, float zf, float f, float N, float pxPerMeter) {\n  float A = f / N;                                   // aperture diameter\n  return 0.5 * A * f * (z - zf) / (z * (zf - f)) * pxPerMeter;\n}\n// gather: only taps whose own circle reaches us count\nfor (int i = 0; i < TAPS; i++) {\n  float r = sqrt((i + 0.5) / TAPS) * MAX_R, a = i * 2.39996;   // golden angle disc\n  vec2  p = uv + vec2(cos(a), sin(a)) * r / res;\n  float c = abs(texture(cocTex, p).a);\n  if (linearDepth(p) > zCenter) c = min(c, abs(cocCenter));   // background cannot cover us\n  float w = smoothstep(r - 0.5, r + 0.5, c);\n  sum += texture(colorTex, p).rgb * w; wsum += w;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blurring each pixel by its own CoC only, which leaves halos around sharp foreground and cut-out edges on blurry foreground. Computing CoC from non-linear depth. Running it after tone mapping, so bokeh highlights stay dull grey discs instead of bright circles. Snapping focus instantly when the probe crosses an edge, so the image pumps. A max radius so large that the half-resolution pass shows its texels."
+   ],
+   [
+    "Why it matters today",
+    "Cinematic games lean on it for every cutscene, and photo modes expose f-stop and focal length directly to players. Unreal's Cinematic DOF and HDRP's physical camera both take real lens values, so the same numbers a cinematographer uses carry over."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "motion-blur",
+    "Motion blur"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ]
+  ],
+  "category_id": "post",
+  "category": "Shaders & post-processing",
+  "num": "381",
+  "level": "core"
+ },
+ {
+  "slug": "motion-blur",
+  "name": "Motion blur",
+  "tagline": "smear each pixel along its motion, past the object's own edge",
+  "text": "Turn the camera fast at 30 fps and the world strobes: sharp copies of each tree jump across the screen with gaps between them. A film camera never shows that, because its shutter stays open for part of the frame and anything moving smears into a streak. That streak is ==motion blur==, and at low frame rates it is what makes motion read as smooth.\n\nGames rebuild it from a ==velocity buffer==: next to the color, every pixel stores how many pixels it moved since the last frame, computed from this frame's and last frame's camera and object transforms. The ==shutter angle== sets how much of that motion becomes blur: 180 degrees, the film standard, blurs over half the frame.\n\nThe obvious version, blur each pixel along its own velocity, smears a spinning fan only inside its own outline. The background around it is still, so the blur stops at the silhouette like a sticker. McGuire and colleagues' reconstruction filter (I3D 2012) fixed it: find the largest velocity in each tile of, say, 16 by 16 pixels and its neighbours, gather along that, and let depth decide whether a moving foreground covers the background or the other way around. Jimenez refined it for Call of Duty (2014). The cost is two small tile passes plus 10 to 30 taps per moving pixel, and it is skipped where nothing moves.",
+  "prompt": "Write per-pixel screen velocity (current minus previous projected position, in pixels) for all opaque geometry, using last frame's view-projection and last frame's object transforms; skinned and animated objects need their previous positions too. Scale velocity by shutter angle / 360. TileMax pass: max-magnitude velocity per K x K tile (K = max blur radius, 16-20 px at 1080p). NeighborMax pass: max over the 3 x 3 tile neighborhood. Reconstruction: if NeighborMax is under 0.5 px output the color unchanged; otherwise take 15-25 jittered samples along NeighborMax, weighting each with McGuire's cone/cylinder terms and a soft depth comparison (foreground over background). Clamp blur length to K. Run before bloom and tone mapping, after TAA. Exclude first-person weapons and the UI. Expose shutter angle, max length and an off switch.",
+  "sections": [
+   [
+    "When to use it",
+    "Use camera and object motion blur in games running at 30 fps or below and in racing games, where speed must read on screen. Use per-object blur for fast spinning things (wheels, rotors, sword swings). Lower it or turn it off at 120 fps and above, where the display already shows smooth motion, and in competitive shooters."
+   ],
+   [
+    "Implementation example",
+    "```\n// reconstruction (McGuire et al. 2012), per pixel X\nvec2 vN = neighborMax(X);                 // largest motion near this pixel\nif (length(vN) < 0.5) return color(X);\nfloat w = 1.0 / max(length(v(X)), 1.0); vec3 sum = color(X) * w;\nfor (int i = 0; i < N; i++) {\n  float t = mix(-1.0, 1.0, (i + jitter + 1.0) / (N + 1.0));\n  vec2 Y = X + vN * t * 0.5; float d = length(Y - X);\n  float f = softDepthCompare(z(X), z(Y)), b = softDepthCompare(z(Y), z(X));\n  float a = f * cone(d, len(v(Y))) + b * cone(d, len(v(X)))\n          + cylinder(d, len(v(Y))) * cylinder(d, len(v(X))) * 2.0;\n  sum += a * color(Y); w += a;\n}\nreturn sum / w;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blurring along each pixel's own velocity only, so moving objects never smear over the background. Computing velocity from the camera only, so animated characters stay sharp. Forgetting previous-frame skinning, so the whole character blurs from the root motion alone. Blurring the first-person weapon and HUD. No cap on length, so a camera cut produces a full-screen smear for one frame: reset previous matrices on cuts."
+   ],
+   [
+    "Common myths",
+    "\"Motion blur hides a low frame rate.\" It hides strobing, not input latency: a 30 fps game with blur still responds in 33 ms steps. It makes motion read more smoothly, which is a different thing."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ],
+   [
+    "depth-of-field",
+    "Depth of field and bokeh"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ],
+  "category_id": "post",
+  "category": "Shaders & post-processing",
+  "num": "382",
+  "level": "deep"
+ },
+ {
+  "slug": "lens-effects",
+  "name": "Lens effects: chromatic aberration, vignette and grain",
+  "tagline": "camera flaws that sell a mood when you can barely see them",
+  "text": "Open the settings menu of almost any recent game and you will find three switches players love to turn off: chromatic aberration, vignette and film grain. They are imitations of flaws in real cameras, and they split players because the line between mood and damage is thin.\n\n==Chromatic aberration== is a lens failing to focus red, green and blue at the same spot, so high-contrast edges near the corners get colored fringes. A shader samples the red channel slightly inward and blue slightly outward, by an amount that grows with the distance from the center. A ==vignette== darkens the edges of the frame, as a real lens does, and pulls the eye to the middle. ==Film grain== adds fresh noise every frame, strongest in the midtones, which also hides banding in dark gradients and smooths out low-resolution textures.\n\nAll three are cheap, a few texture reads in the final pass. The cost is taste. A fringe over 3 or 4 pixels reads as a broken screen, a heavy vignette looks like a tunnel, and grain that is too coarse reads as compression noise. Keep them subtle enough that you notice them only when they are gone, and always give players a switch.",
+  "prompt": "Implement chromatic aberration, vignette and film grain in the final post pass, after tone mapping and before UI. Chromatic aberration: offset red and blue samples along (uv - 0.5) by strength * r^2 (r = normalized distance from center), green unshifted; default max fringe 1-2 px at the corners at 1080p, scale with resolution. Vignette: multiply by a smooth falloff such as (1 / (1 + k * r^2))^2, default under 1 stop at the corners. Film grain: add zero-mean noise regenerated every frame from a hash of pixel position and frame index, scaled by a midtone weight 4 * L * (1 - L), default amplitude 2-4 percent; grain size 1 px at 1080p. Expose each as a separate player option with an off switch. Do not apply any of them to UI.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a light vignette almost anywhere to frame the shot. Use grain for a filmic or gritty look, and in dark games to break up banding in gradients. Use chromatic aberration sparingly, as a flash when the player is hit or in a stylised camera look, more than as a constant layer."
+   ],
+   [
+    "Implementation example",
+    "```\nvec2  d = uv - 0.5;\nfloat r2 = dot(d * vec2(aspect, 1.0), d * vec2(aspect, 1.0)) / cornerR2;  // 0 center, 1 corner\nvec2  ca = d * caPixels * r2 / res.x;\nvec3  c = vec3(tex(uv - ca).r, tex(uv).g, tex(uv + ca).b);    // already tone mapped\nc *= pow(1.0 / (1.0 + vig * r2), 2.0);                        // vignette\nfloat L = dot(c, vec3(0.2126, 0.7152, 0.0722));\nfloat n = hash(floor(gl_FragCoord.xy) + frame * 17.0) - 0.5; // new every frame\nc += n * grain * 4.0 * L * (1.0 - L);                       // strongest in midtones\n```"
+   ],
+   [
+    "Common mistakes",
+    "Applying grain or aberration to the UI, so text shimmers and gets fringes. Static grain that does not change per frame, which looks like dirt on the screen. Aberration that is constant across the screen instead of growing toward the corners. Defaults loud enough to see in every screenshot. No player option to turn each one off."
+   ],
+   [
+    "Common myths",
+    "\"Film grain makes the image noisier, so it lowers quality.\" Fine grain at a few percent can make an image look more detailed and hides 8-bit banding in dark gradients; the problem is only coarse, loud grain."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "color-grading",
+    "Color grading with LUTs"
+   ],
+   [
+    "screen-shake",
+    "Screen shake"
+   ]
+  ],
+  "category_id": "post",
+  "category": "Shaders & post-processing",
+  "num": "383",
+  "level": "core"
+ },
+ {
+  "slug": "screen-space-reflections",
+  "name": "Screen-space reflections",
+  "tagline": "reflect what is already on screen by marching rays through the depth buffer",
+  "text": "Walk across a wet street at night and the neon signs should shimmer in the puddles. A cube map captured once cannot do it, because it does not know where the signs are or that a car just drove past. ==Screen-space reflections== use something that does know: the frame you just rendered.\n\nFor each reflective pixel, the shader reflects the view ray off the surface normal and walks along it through the ==depth buffer==, step by step. When the ray passes just behind a stored depth, it has hit something, and the color at that pixel is the reflection. McGuire and Mara (JCGT 2014) showed how to step in screen space so each step moves exactly one pixel, and Frostbite's stochastic SSR (SIGGRAPH 2015) added rough surfaces by tracing jittered rays and reusing hits between neighbours.\n\nThe weakness is in the name. A ray that leaves the screen, or reaches something hidden behind a pillar or facing away from the camera, finds nothing, and the shader has to fall back to a ==reflection probe==. Look down at a floor and reflections of anything above the top of the screen vanish. Games fade SSR out near the screen edges so the switch is gradual. The cost is one ray march per reflective pixel, usually at half resolution with 32 to 64 steps.",
+  "prompt": "Implement screen-space reflections as a pass after the opaque lighting, reading HDR color, linear depth and normals (plus roughness). For each pixel with reflectance above a threshold, reflect the view vector, then march in screen space with a perspective-correct DDA (McGuire and Mara 2014) or a Hi-Z traversal: max 32-64 steps at half resolution, stride growing with distance, and a thickness test (hit when ray depth is behind the stored depth by less than thickness). Refine the hit with 4-6 binary search steps. Fade the result by distance to the screen edges, by ray length, and where the reflected ray faces the camera. Blend over the reflection probe or sky with the Fresnel term; never return black on a miss. For rough surfaces jitter the ray by the GGX lobe and resolve with a spatial and temporal filter. Expose max steps, thickness, max distance and edge fade.",
+  "sections": [
+   [
+    "When to use it",
+    "Use SSR for wet streets, polished floors, calm water and glossy cars, where reflections of nearby dynamic objects sell the scene. Pair it with reflection probes or ray-traced reflections for what is off screen. Skip it on mostly rough materials, in top-down games where the reflected rays leave the screen almost at once, and on low-end hardware."
+   ],
+   [
+    "Implementation example",
+    "```\nvec3 P = viewPos(uv), R = reflect(normalize(P), N);\nfloat t = 0.05;\nfor (int i = 0; i < STEPS; i++) {\n  vec3 X = P + R * t;\n  vec2 q = project(X);                         // to screen uv\n  if (any(lessThan(q, vec2(0))) || any(greaterThan(q, vec2(1)))) break;\n  float sceneZ = linearDepth(q);\n  if (X.z > sceneZ && X.z - sceneZ < THICKNESS) { hitUV = q; hit = true; break; }\n  t += stride * (1.0 + t * 0.06);              // longer steps far away\n}\nvec2  e = min(hitUV, 1.0 - hitUV);\nfloat fade = hit ? smoothstep(0.0, 0.12, min(e.x, e.y)) : 0.0;\nvec3  refl = mix(probe(R), color(hitUV), fade);  // never black on a miss\n```"
+   ],
+   [
+    "Common mistakes",
+    "Returning black when the ray misses, so reflections have holes; always fall back to a probe. No edge fade, so reflections snap off at the screen border. Thickness too large, so rays hit thin objects they passed behind and reflections stretch into streaks. Marching at full resolution with 128 steps on every pixel, including rough ones that need no sharp reflection. Using it as the only reflection source in a scene that the camera views from above."
+   ],
+   [
+    "Why it matters today",
+    "SSR is still the default reflection in most engines and on consoles without much ray-tracing budget. Hardware ray tracing replaces it for high-end PCs, but many games use SSR first and trace rays only for the pixels it missed."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "water-shading",
+    "Water shading: depth, refraction, foam and caustics"
+   ],
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ]
+  ],
+  "category_id": "post",
+  "category": "Shaders & post-processing",
+  "num": "384",
+  "level": "deep"
+ },
+ {
+  "slug": "terrain-clipmaps",
+  "name": "Terrain clipmaps",
+  "tagline": "nested rings of the same grid, each twice as coarse, that follow the camera",
+  "text": "An open world might be 16 km across with a height sample every metre: 256 million vertices if you drew it all as one mesh. You do not need that. A hill 5 km away covers a few pixels, and a 1-metre grid there wastes a million triangles on them.\n\n==Geometry clipmaps==, from Losasso and Hoppe (SIGGRAPH 2004), keep the terrain as a set of nested square rings centered on the camera. Each ring is the same grid, say 255 by 255 vertices, with twice the spacing of the ring inside it. The finest ring covers 255 m at 1 m spacing, the next 510 m at 2 m, and eight rings reach 65 km with only about half a million vertices. Detail falls off with distance automatically, and the vertex count never changes.\n\nAs the camera moves, each ring slides with it, but only in steps of two of its own cells, so its outer edge always lands on vertices of the coarser ring. Where two rings meet, the fine ring has extra vertices in the middle of the coarse ring's edges, which would open thin ==T-junction== cracks. GPU Gems 2 (chapter 2) closes them by blending each fine vertex's height toward the coarse level near the ring's edge, a ==transition region== about a tenth of the ring wide, so the seam closes and rings never visibly pop.",
+  "prompt": "Render heightmap terrain with geometry clipmaps: L levels (6-10) of an n x n vertex grid (n = 2^k - 1, e.g. 255), spacing doubling per level. Center each level on the camera, snapped to twice its own spacing so its outline lies on the next coarser level's vertices; draw the finest level whole and each coarser level as a ring that skips the area covered by the level inside (build from a few reusable blocks: m x m footprints, fix-up strips and the L-shaped interior trim, drawn instanced). Sample height in the vertex shader from a per-level toroidal heightmap texture updated incrementally as the level moves. Blend heights and normals toward the coarse level over a transition width of n/10 at each ring's outer edge: alpha = clamp((max(|dx|,|dz|) - (n/2 - w - 1)) / w, 0, 1). Frustum cull the blocks. Expose a debug view that tints each level.",
+  "sections": [
+   [
+    "When to use it",
+    "Use clipmaps for large height-field terrain seen from the ground or low flight: open worlds, flight and driving games. Use them when the camera moves continuously and you want a fixed vertex budget. For small maps a few static LOD chunks are simpler, and for terrain with caves and overhangs use meshes or voxels instead."
+   ],
+   [
+    "Implementation example",
+    "```\n// vertex shader for one clipmap level\nuniform vec2 levelOrigin;   // snapped to 2 * spacing\nuniform float spacing, n, w;\nvoid main() {\n  vec2 world = levelOrigin + gridPos * spacing;\n  float hFine = sampleHeight(world, level);\n  float hCoarse = sampleHeight(world, level + 1);     // what the coarser ring draws here\n  vec2 d = abs(world - cameraXZ) / spacing;\n  float a = clamp((max(d.x, d.y) - (n * 0.5 - w - 1.0)) / w, 0.0, 1.0);\n  float h = mix(hFine, hCoarse, a);                  // seam matches the coarse ring\n  gl_Position = viewProj * vec4(world.x, h, world.y, 1.0);\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Snapping each ring to its own spacing instead of twice it, so its edges fall between coarse vertices and cracks open. No transition blend, so rings pop and T-junction cracks flicker at their seams. Rebuilding the whole height texture when the camera moves instead of updating only the new strip. Using clipmaps for small maps where a handful of static LOD chunks would do."
+   ],
+   [
+    "Why it matters today",
+    "The same nested-rings idea drives terrain in many engines and plugins (Godot's Terrain3D uses clipmaps), and clipmaps also appear in virtual texturing and in Unreal's virtual shadow maps. CDLOD, a related quadtree scheme by Strugar, is the common alternative when the terrain must be streamed in tiles."
+   ]
+  ],
+  "related": [
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "vegetation-impostors",
+    "Vegetation impostors"
+   ]
+  ],
+  "category_id": "environment",
+  "category": "Environment rendering",
+  "num": "385",
+  "level": "deep"
+ },
+ {
+  "slug": "vegetation-impostors",
+  "name": "Vegetation impostors",
+  "tagline": "a tree photographed from 64 directions, drawn as two triangles",
+  "text": "A forest of 10,000 trees at 5,000 triangles each is 50 million triangles, most of them on trees so far away they cover a dozen pixels. The classic answer was a ==billboard==: a flat picture of the tree on a quad that turns to face you. It looks fine from the side and like a cardboard cutout from above, and it swims as you walk around it.\n\nAn ==octahedral impostor==, popularised by Ryan Brucks for Fortnite (2018), fixes the cutout. Render the tree once, offline, from many directions spread over a hemisphere, say 8 by 8 = 64 views, and pack them into one ==atlas== texture. The directions are laid out on an octahedron unfolded into a square, so a direction maps straight to a cell with a few additions. At runtime each far tree is still one quad facing the camera, but the shader picks the cell for the direction you see it from and blends the nearest views, so the tree shows its correct side as you circle it and from above.\n\nThe cost moves from triangles to texture memory: a 2048 by 2048 atlas with color and normals is about 16 to 32 MB per species. Trees switch from mesh to impostor beyond a set distance, and a short dither or fade hides the swap.",
+  "prompt": "Bake each tree species into an octahedral impostor atlas: render the mesh orthographically from N x N directions (N = 8-16) laid out on a hemi-octahedron (or full octahedron if seen from below), each cell storing albedo with alpha and a normal (plus optional depth). At runtime draw far instances as one camera-facing quad (instanced); in the vertex shader map the view direction to the octahedral grid, find the 3 or 4 nearest cells and pass them and their weights; in the fragment shader sample those cells, blend by weight, alpha test (or alpha-to-coverage), and light with the baked normals. Switch from mesh to impostor at a screen-size threshold (for example under 5 percent of screen height) with a dithered crossfade of 0.3-0.5 s or a distance band. Report triangles and texture memory saved.",
+  "sections": [
+   [
+    "When to use it",
+    "Use impostors for forests, rocks and buildings far from the camera in open worlds, and for any object repeated hundreds of times at distance. Keep full meshes near the player, where parallax and wind animation show. A plain billboard is enough for objects seen only from the side, like distant grass clumps."
+   ],
+   [
+    "Implementation example",
+    "```\n// direction -> hemi-octahedral cell (atlas of N x N views)\nvec2 octCell(vec3 v, float N) {\n  v.y = max(v.y, 0.0);\n  v /= abs(v.x) + abs(v.y) + abs(v.z);            // onto the octahedron\n  vec2 g = vec2(v.x + v.z, v.x - v.z);             // unfold the top half into a square\n  return clamp((g * 0.5 + 0.5) * N - 0.5, 0.0, N - 1.001);\n}\n// fragment: blend the four cells around the continuous position\nvec2 b = floor(gp), f = gp - b;\nvec4 c = mix(mix(cell(b), cell(b + vec2(1, 0)), f.x),\n             mix(cell(b + vec2(0, 1)), cell(b + 1.0), f.x), f.y);\nif (c.a < 0.5) discard;\n```"
+   ],
+   [
+    "Common mistakes",
+    "A single-view billboard for trees seen from above, so they look like cardboard. Nearest-cell lookup without blending, so the tree visibly jumps as you orbit. Baking without normals, so impostors do not respond to the sun and look pasted on. Switching from mesh to impostor at a fixed distance on every tree in the same frame, so a ring of popping follows the player. Mismatched lighting or color between mesh and impostor."
+   ],
+   [
+    "Why it matters today",
+    "Even with Nanite and mesh shaders, alpha-tested foliage is expensive, so far vegetation is still impostors in most open-world games. Unreal ships an Impostor Baker, Unity's SpeedTree pipeline bakes billboards, and Godot uses visibility ranges to swap in a far mesh."
+   ]
+  ],
+  "related": [
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "grass-rendering",
+    "Grass rendering and interaction"
+   ],
+   [
+    "foliage-wind",
+    "Foliage wind animation"
+   ],
+   [
+    "terrain-clipmaps",
+    "Terrain clipmaps"
+   ]
+  ],
+  "category_id": "environment",
+  "category": "Environment rendering",
+  "num": "386",
+  "level": "core"
+ }
+]

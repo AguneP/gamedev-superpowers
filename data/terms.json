@@ -2699,5 +2699,73 @@
   "depth buffer precision",
   "polygon offset",
   "Z-buffer fighting"
+ ],
+ "post-stack": [
+  "post-processing",
+  "post stack",
+  "post-process volume",
+  "uber pass",
+  "full-screen pass",
+  "Volume override",
+  "WorldEnvironment"
+ ],
+ "depth-of-field": [
+  "DOF",
+  "bokeh",
+  "circle of confusion",
+  "CoC",
+  "f-stop",
+  "aperture",
+  "focus distance",
+  "cinematic DOF",
+  "scatter-as-gather",
+  "thin lens"
+ ],
+ "motion-blur": [
+  "motion blur",
+  "velocity buffer",
+  "motion vectors",
+  "shutter angle",
+  "per-object motion blur",
+  "camera motion blur",
+  "TileMax",
+  "NeighborMax",
+  "reconstruction filter"
+ ],
+ "lens-effects": [
+  "chromatic aberration",
+  "color fringing",
+  "vignette",
+  "film grain",
+  "lens distortion",
+  "camera effects"
+ ],
+ "screen-space-reflections": [
+  "SSR",
+  "screen-space reflections",
+  "stochastic SSR",
+  "SSSR",
+  "Hi-Z tracing",
+  "reflection probe fallback",
+  "screen space ray tracing"
+ ],
+ "terrain-clipmaps": [
+  "geometry clipmaps",
+  "terrain LOD",
+  "clipmap",
+  "CDLOD",
+  "nested grids",
+  "T-junction",
+  "Terrain3D",
+  "terrain rendering"
+ ],
+ "vegetation-impostors": [
+  "impostor",
+  "octahedral impostor",
+  "billboard",
+  "billboard LOD",
+  "Impostor Baker",
+  "tree LOD",
+  "imposter"
  ]
 }

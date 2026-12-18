@@ -3757,5 +3757,68 @@
     "why": "Parallel dispatch has fixed per-job overhead (often several microseconds) plus cache ping-pong when adjacent outputs share 64-byte cache lines. Batch items into coarse chunks (e.g., 64+ items per job) and profile against the single-threaded baseline."
    }
   ]
+ },
+ "post-stack": {
+  "question": "A designer adds bloom as a post-process material placed after the tone mapper. Lamps now barely glow and white walls glow as much as the lamps. What went wrong?",
+  "answers": [
+   "After tone mapping every value is squeezed into 0-1, so a lamp and a white wall look alike to the bloom pass",
+   "Bloom needs the UI drawn first so it can find the brightest elements on screen to spread",
+   "The tone mapper's curve is too gentle and must be replaced by a hard clamp before the bloom"
+  ],
+  "why": "Bloom works on HDR values, where a lamp at 30 and white paint at 0.8 are far apart. Once the tone mapper compresses both to near 1, the bloom pass cannot tell them apart. Move it before tone mapping."
+ },
+ "depth-of-field": {
+  "question": "Cutscene feedback: a character in focus has a soft glowing halo where the blurred city behind them seems to leak over their shoulders. The DOF shader blurs every pixel by its own circle of confusion. What fixes it?",
+  "answers": [
+   "Clamp background taps to the center pixel's circle so blur from behind cannot spill over a sharper foreground",
+   "Increase the number of taps per pixel so the city's blur converges and the halo averages away",
+   "Compute the circle of confusion after tone mapping so the bright city stops dominating the blur"
+  ],
+  "why": "A gather over neighbours picks up the blurred background around the character's edge. Scatter-as-gather compares each tap's own CoC and depth: a background tap may not contribute more than the sharp center pixel's circle allows, so the halo disappears. More taps only make the halo smoother."
+ },
+ "motion-blur": {
+  "question": "A racing game's spinning wheels blur nicely inside the rims, but the blur stops sharply at the tyre's outline, as if the wheel were a sticker. Each pixel is blurred along its own velocity. What is the standard fix?",
+  "answers": [
+   "Gather along the maximum velocity of the surrounding tiles, with depth deciding which side covers the other",
+   "Double the number of samples per pixel so the blur becomes long enough to cross the outline",
+   "Write the wheel's velocity into the depth buffer so the tone mapper can extend the streak"
+  ],
+  "why": "Background pixels around the wheel have zero velocity, so blurring each pixel by its own motion never spreads the wheel outward. The reconstruction filter uses the largest nearby velocity (TileMax and NeighborMax) and soft depth tests so the moving foreground smears over the still background."
+ },
+ "lens-effects": {
+  "question": "After a patch, players report colored fringes around the health bar text. The chromatic aberration pass looks fine on the 3D scene. What is the likely cause?",
+  "answers": [
+   "The UI is drawn before the final post pass, so the aberration shifts its red and blue channels as well",
+   "The aberration strength grows with distance from the center and the health bar sits too near it",
+   "The tone mapper is clipping the UI's white text and the clipping shows up as colored edges"
+  ],
+  "why": "Lens effects belong to the 3D image. If the UI is composited before the pass, its sharp edges get red and blue offsets like everything else. Draw the UI after the post stack."
+ },
+ "screen-space-reflections": {
+  "question": "In a top-down view of a polished marble hall, the SSR reflections of the chandeliers vanish completely, while at eye level they look great. What explains it?",
+  "answers": [
+   "Looking down, the reflected rays leave the top of the screen, where the depth buffer has nothing to hit",
+   "Marble has a high roughness, and SSR only reflects surfaces below a fixed roughness threshold",
+   "The chandeliers are emissive, and SSR only reflects pixels that receive direct lighting"
+  ],
+  "why": "SSR can only find what is already on screen. With the camera pointing down, the chandeliers above the camera are off screen, so the rays have nothing to hit and fall back to the probe. That is why games layer SSR over probes or ray tracing."
+ },
+ "terrain-clipmaps": {
+  "question": "A clipmap terrain shows flickering hairline gaps along each ring boundary whenever the camera moves, even though heights come from the same heightmap. What is the most likely missing piece?",
+  "answers": [
+   "Blending fine-ring heights toward the coarse ring near each edge so the odd vertices sit on the coarse triangles",
+   "Snapping every ring to its own cell size so each ring moves smoothly by one cell at a time",
+   "Raising the vertex count of every ring so the cell sizes of neighbouring rings become equal"
+  ],
+  "why": "A fine ring's edge has a vertex between every pair of coarse vertices. That vertex's true height differs from the coarse triangle's interpolated height, opening a T-junction crack. The transition blend moves it onto the coarse edge. Snapping to one cell instead of two makes the rings' edges miss the coarse vertices, which is worse."
+ },
+ "vegetation-impostors": {
+  "question": "Distant trees look fine at ground level but turn into thin flat cards when the player flies over the forest. Each far tree is a quad textured with one side view. What fixes it at the same triangle cost?",
+  "answers": [
+   "Bake the tree from many directions into an octahedral atlas and pick the view that matches the camera",
+   "Turn the quad to face the camera on all three axes so it always lies flat toward the player",
+   "Draw the full tree mesh at a lower resolution render target and composite it over the terrain"
+  ],
+  "why": "A single side view has no information about the tree's top. An octahedral impostor stores views over the hemisphere, so looking down selects a top-down capture while the geometry stays one quad. Turning the quad toward the camera from above just shows the side view lying down."
  }
 }
