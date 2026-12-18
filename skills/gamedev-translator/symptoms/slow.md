@@ -35,15 +35,17 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## AI & navigation
 
-- AI tick is expensive with many NPCs: [Behavior trees and utility AI](../../game-ai/lessons/behavior-trees.md)
 - paths are slow to compute: [A* pathfinding](../../game-ai/lessons/pathfinding.md)
+- AI tick is expensive with many NPCs: [Behavior trees and utility AI](../../game-ai/lessons/behavior-trees.md)
 - pathfinding cost grows with unit count instead of with goal count: [Flow fields](../../game-ai/lessons/flow-fields.md)
+- pathfinding is slow on a big map: [Navigation mesh generation](../../game-ai/lessons/navmesh-generation.md)
+- crowd avoidance is slow with many agents: [Reciprocal collision avoidance (RVO/ORCA)](../../game-ai/lessons/rvo-crowd-avoidance.md)
 
 ## Architecture
 
 - the profiler shows many small Update calls taking a large share of the frame: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
-- frame time grows linearly with unit count and the profiler shows cache misses in Update calls: [Entity Component System (ECS)](../../game-architecture/lessons/entity-component-system.md)
 - frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops: [Data-oriented design and ECS](../../game-architecture/lessons/data-oriented-design.md)
+- frame time grows linearly with unit count and the profiler shows cache misses in Update calls: [Entity Component System (ECS)](../../game-architecture/lessons/entity-component-system.md)
 
 ## 3D graphics
 
@@ -84,6 +86,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../../game-vr/lessons/single-pass-stereo.md)
 - GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
 - VR frame rate drops: [VR frame budgets](../../game-vr/lessons/vr-frame-budget.md)
+
+## Procedural generation
+
+- i reroll levels until one is valid and it is slow: [Room templates (Spelunky-style)](../../game-procgen/lessons/room-templates.md)
 
 ## Retro hardware tricks
 

@@ -28,6 +28,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## AI & navigation
 
+- ai causes frame spikes when many enemies think: [Sense, think, act](../../game-ai/lessons/sense-think-act.md)
 - hundreds of units each running A* stall the frame: [Flow fields](../../game-ai/lessons/flow-fields.md)
 
 ## Architecture
@@ -52,6 +53,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Physics engines
 
 - A pendulum freezes at the top of its arc: [Sleeping and simulation islands](../../game-physics/lessons/simulation-islands.md)
+
+## Tools & pipeline
+
+- telemetry causes frame hitches: [Telemetry and heatmaps](../../game-tools/lessons/telemetry-heatmaps.md)
 
 ## GPU programming
 

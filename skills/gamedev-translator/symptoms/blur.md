@@ -46,6 +46,14 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
 - black or smeared edges at the side of the view during fast turns: [Reprojection and missed frames](../../game-vr/lessons/reprojection.md)
 
+## Tools & pipeline
+
+- players want kill cams or ghosts: [Replay systems](../../game-tools/lessons/replay-systems.md)
+
+## Procedural generation
+
+- my cracks and cells look blurry: [Voronoi diagrams and Worley noise](../../game-procgen/lessons/voronoi-and-worley.md)
+
 ## Retro hardware tricks
 
 - CRT filter blurs everything: [CRT blending and composite video](../../game-retro/lessons/crt-blending.md)

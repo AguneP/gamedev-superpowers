@@ -44,9 +44,17 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - Players miss the objective: [Value grouping](../../game-art-foundations/lessons/value-grouping.md)
 - color-blind players miss enemies: [Color and value hierarchy](../../game-art-foundations/lessons/color-value-hierarchy.md)
 
+## AI & navigation
+
+- weak players get overwhelmed and quit: [AI director](../../game-ai/lessons/ai-director.md)
+
 ## Lighting & ray tracing
 
 - indoor lighting looks flat and dull even with several lights: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+
+## Tools & pipeline
+
+- i do not know where players die or quit: [Telemetry and heatmaps](../../game-tools/lessons/telemetry-heatmaps.md)
 
 ## Shaders & post-processing
 

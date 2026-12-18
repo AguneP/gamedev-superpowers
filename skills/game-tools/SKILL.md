@@ -5,7 +5,7 @@ description: "Game tools: asset pipelines, hot reload and debug visualization. U
 
 # Tools & pipeline
 
-Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible.
+The tools that make iteration fast and bugs visible: consoles and cheats, debug drawing, hot reload, asset pipelines, replays, telemetry heatmaps and bots that test every build.
 
 ## Workflow
 
@@ -22,6 +22,10 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Asset pipelines and baking](lessons/asset-pipeline.md) (asset cooking, cook, asset import, texture compression, Derived Data Cache, DDC) | every small art change triggers a long rebuild; build time keeps growing as assets are added; the same commit builds to different files on two machines |
-| [Hot reload and live tuning](lessons/hot-reload.md) (Live Coding, hot reloading, domain reload, Enter Play Mode Settings, iteration time, live tuning) | i restart the game for every small tweak; each test needs a long build and a walk back to the same spot; tuning feels like guessing because every try takes a minute |
+| [In-game console and cheats](lessons/in-game-console.md) (developer console, cvar, console variable, cheat codes, debug commands, noclip) | tuning a value needs a rebuild every time; testing a late level takes too long to reach; i need to reproduce a bug in a specific situation |
 | [Debug drawing and in-game tools](lessons/debug-visualization.md) (debug draw, gizmos, Debug.DrawLine, DrawDebugLine, Gameplay Debugger, Visual Logger) | i cannot tell why the attack did not hit; the enemy takes a strange route and nobody knows why; the jump feels wrong but i cannot see the arc |
+| [Hot reload and live tuning](lessons/hot-reload.md) (Live Coding, hot reloading, domain reload, Enter Play Mode Settings, iteration time, live tuning) | i restart the game for every small tweak; each test needs a long build and a walk back to the same spot; tuning feels like guessing because every try takes a minute |
+| [Asset pipelines and baking](lessons/asset-pipeline.md) (asset cooking, cook, asset import, texture compression, Derived Data Cache, DDC) | every small art change triggers a long rebuild; build time keeps growing as assets are added; the same commit builds to different files on two machines |
+| [Replay systems](lessons/replay-systems.md) (replay system, input recording, kill cam, ghost, deterministic replay, snapshot replay) | i cannot reproduce a bug a tester saw; replay diverges after a few seconds; players want kill cams or ghosts |
+| [Telemetry and heatmaps](lessons/telemetry-heatmaps.md) (telemetry, game analytics, heatmap, gameplay metrics, death map, player tracking) | i do not know where players die or quit; playtest feedback is vague; dot plots of events are unreadable |
+| [Automated playtest bots](lessons/automated-playtest-bots.md) (automated testing, playtest bots, gameplay tests, functional tests, continuous integration, test automation) | a change broke old levels and nobody noticed; testers keep finding the same regressions; we cannot replay every level after every change |

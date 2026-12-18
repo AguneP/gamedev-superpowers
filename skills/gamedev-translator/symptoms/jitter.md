@@ -23,9 +23,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## AI & navigation
 
 - units jitter at junctions between path segments: [Flow fields](../../game-ai/lessons/flow-fields.md)
+- crowd agents jitter when passing: [Reciprocal collision avoidance (RVO/ORCA)](../../game-ai/lessons/rvo-crowd-avoidance.md)
 
 ## Architecture
 
+- the camera jitters when following the player: [Untangling the update loop](../../game-architecture/lessons/untangling-the-update-loop.md)
 - camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; physics objects stutter against a smoothly moving camera: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
 
 ## Textures & materials

@@ -67,6 +67,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Procedural generation
 
 - trees all look the same or are copy pasted: [L-systems](../../game-procgen/lessons/l-systems.md)
+- noise terrain looks fake and lumpy: [Hydraulic erosion](../../game-procgen/lessons/hydraulic-erosion.md)
 
 ## Retro hardware tricks
 

@@ -5,7 +5,7 @@ description: "Game AI and navigation: enemies that chase, patrol or flee, pathfi
 
 # AI & navigation
 
-Choose an action, plan a route and steer individual agents or crowds.
+Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; navmeshes, flow fields and ORCA to move; a director to pace it all.
 
 ## Workflow
 
@@ -22,7 +22,15 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Behavior trees and utility AI](lessons/behavior-trees.md) (BT, utility AI, GOAP, HTN, goal oriented action planning, selector and sequence) | NPC flips between two actions every frame; AI logic is a huge if/else nobody can change; cannot tell why the NPC chose an action |
+| [Sense, think, act](lessons/sense-think-act.md) (sense think act, perception, AI memory, think rate, blackboard, AI architecture) | enemies see me through walls; the guard reacts instantly and feels unfair; the ai flickers between two actions |
 | [Steering behaviors](lessons/steering-behaviors.md) (Reynolds steering, boids, flocking, seek and flee, obstacle avoidance, RVO) | units overshoot and orbit their target; groups clump into one point; movement looks robotic on paths |
 | [A* pathfinding](lessons/pathfinding.md) (A-star, A star, Dijkstra, NavMesh, navigation mesh, Recast and Detour) | paths are slow to compute; units take ugly zig-zag paths; search explores the whole map |
+| [Hierarchical state machines](lessons/hierarchical-state-machines.md) (HFSM, hierarchical finite state machine, statecharts, nested states, sub-state machine, State Tree) | my state machine has too many transitions; after being stunned the enemy forgets what it was doing; adding a state means editing every other state |
+| [Behavior trees and utility AI](lessons/behavior-trees.md) (BT, utility AI, GOAP, HTN, goal oriented action planning, selector and sequence) | NPC flips between two actions every frame; AI logic is a huge if/else nobody can change; cannot tell why the NPC chose an action |
+| [Utility AI](lessons/utility-ai.md) (utility AI, utility theory, infinite axis utility system, IAUS, response curve, considerations) | npc keeps switching between two actions; if else ai is unmanageable; ai picks a stupid action when several needs compete |
+| [Perception and stealth](lessons/perception-and-stealth.md) (view cone, line of sight, awareness meter, detection meter, AI perception, sound propagation) | enemies see me through walls; guards spot me instantly; guards hear me through walls |
 | [Flow fields](lessons/flow-fields.md) (vector field pathfinding, Dijkstra map, integration field, RTS crowd pathfinding, Supreme Commander flowfield, crowd navigation) | hundreds of units each running A* stall the frame; units in a big group bunch up and get stuck on each other; a crowd follows one line in single file |
+| [AI director](lessons/ai-director.md) (AI director, Left 4 Dead director, dynamic pacing, dynamic difficulty adjustment, DDA, intensity) | the game is boring between waves; weak players get overwhelmed and quit; every run plays the same |
+| [Navigation mesh generation](lessons/navmesh-generation.md) (navmesh, navigation mesh, Recast, Detour, funnel algorithm, string pulling) | agents walk in zigzags; large enemies get stuck in doorways; ai walks into walls or clips corners |
+| [Goal-oriented action planning](lessons/goap-planning.md) (GOAP, goal-oriented action planning, STRIPS, HTN, hierarchical task network, action planner) | my behavior tree has too many hand written sequences; adding a new action means rewiring the ai; the planner takes too long |
+| [Reciprocal collision avoidance (RVO/ORCA)](lessons/rvo-crowd-avoidance.md) (RVO, ORCA, RVO2, velocity obstacle, reciprocal velocity obstacles, crowd simulation) | units jam and push through each other; crowd agents jitter when passing; agents oscillate left and right when meeting head on |

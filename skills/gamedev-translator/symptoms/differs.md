@@ -47,8 +47,9 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - a sound or achievement fires twice, or not at all, depending on load order: [Event bus and observer](../../game-architecture/lessons/event-bus.md)
 - replays slowly diverge from what happened; network desyncs that cannot be reproduced locally: [Command pattern](../../game-architecture/lessons/command-pattern.md)
-- NullReferenceException on Instance because a scene loaded in a different order: [Service locator and dependency injection](../../game-architecture/lessons/service-locator-and-dependency-injection.md)
+- pause state gets out of sync: [Game state stack](../../game-architecture/lessons/game-state-stack.md)
 - behavior differs between editor and build, or between runs: [Update order and tick groups](../../game-architecture/lessons/update-order-and-tick-groups.md)
+- NullReferenceException on Instance because a scene loaded in a different order: [Service locator and dependency injection](../../game-architecture/lessons/service-locator-and-dependency-injection.md)
 
 ## 3D graphics
 
@@ -69,6 +70,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Physics engines
 
 - joints drift apart or separate under load: [Constraints and solvers](../../game-physics/lessons/constraint-solvers.md)
+
+## Tools & pipeline
+
+- replay diverges after a few seconds: [Replay systems](../../game-tools/lessons/replay-systems.md)
 
 ## Animation
 

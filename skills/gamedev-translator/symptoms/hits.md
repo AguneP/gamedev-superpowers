@@ -37,6 +37,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - hitscan hits the shooter: [Raycasting](../../game-collision/lessons/raycasting.md)
 - A convex overlap test reports a hit but gives no push-out vector: [GJK and EPA](../../game-collision/lessons/gjk-epa.md)
 
+## AI & navigation
+
+- the guard reacts instantly and feels unfair: [Sense, think, act](../../game-ai/lessons/sense-think-act.md)
+- stealth feels unfair or random: [Perception and stealth](../../game-ai/lessons/perception-and-stealth.md)
+
 ## Multiplayer
 
 - remote players move smoothly but are hard to hit: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
@@ -47,6 +52,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Tools & pipeline
 
 - i cannot tell why the attack did not hit; networked objects look right but hits do not register: [Debug drawing and in-game tools](../../game-tools/lessons/debug-visualization.md)
+
+## Procedural generation
+
+- every level feels random but unfair: [Designed randomness](../../game-procgen/lessons/designed-randomness.md)
 
 ## Animation
 

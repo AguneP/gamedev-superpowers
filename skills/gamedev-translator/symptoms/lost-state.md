@@ -26,10 +26,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Architecture
 
+- a value tweaked in Play Mode is still changed after stopping (Unity); saves break when an item is renamed: [Data-driven design](../../game-architecture/lessons/data-driven-design.md)
 - null reference errors from callbacks on objects that were already destroyed; a sound or achievement fires twice, or not at all, depending on load order: [Event bus and observer](../../game-architecture/lessons/event-bus.md)
 - undo leaves objects slightly off from where they started: [Command pattern](../../game-architecture/lessons/command-pattern.md)
 - NullReferenceException on Instance because a scene loaded in a different order; state from the previous level leaks through a static manager: [Service locator and dependency injection](../../game-architecture/lessons/service-locator-and-dependency-injection.md)
-- a value tweaked in Play Mode is still changed after stopping (Unity); saves break when an item is renamed: [Data-driven design](../../game-architecture/lessons/data-driven-design.md)
 - stale handle bugs: a dead enemy's ID now controls a newly spawned one: [Entity Component System (ECS)](../../game-architecture/lessons/entity-component-system.md)
 
 ## Multiplayer

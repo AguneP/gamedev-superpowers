@@ -1,0 +1,51 @@
+# AI director
+
+Also called: AI director, Left 4 Dead director, dynamic pacing, dynamic difficulty adjustment, DDA, intensity, adaptive spawning, drama manager.
+
+Pace the game by tracking player stress: build up, peak, then relax. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/ai-director/
+
+## Symptoms
+
+- the game is boring between waves
+- weak players get overwhelmed and quit
+- every run plays the same
+- difficulty spikes feel random
+- enemies spawn in front of the player
+
+## Use it when
+
+Use it in replayable action games where pacing matters more than authored encounters: co-op shooters, horde modes, survival, roguelites, horror (pace scares by stress). Use it lightly to place pickups and to decide when to spawn ambient threats in open worlds. Do not let it replace authored set pieces that need to play the same every time.
+
+## Do not use it when
+
+Do not use a director in games whose appeal is mastering fixed encounters (soulslikes, speedrun-focused games). Do not use it to hide unfair difficulty; it should shape pacing, not rubber-band skill.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Implement a director: per player intensity in [0,1]; += damageTaken * k1, += 0.1 per nearby kill, += 0.5 on incapacitation; decays at rate r only when no damage for 2 s. State machine on the max intensity across players: BuildUp (spawn waves every N s until intensity >= peak, default 0.8), SustainPeak (3-5 s), PeakFade (no new spawns until intensity < 0.3 and active enemies == 0), Relax (30-45 s, scaled by skill). Spawn only in areas out of view and ahead along the flow (navmesh distance to goal). Log intensity, phase and spawns per minute. Debug view: intensity graph with phase bands, spawn markers.
+
+- **Unity:** Write the director as a singleton service with a coroutine or update loop; spawn with NavMesh.SamplePosition at points out of the camera frustum (GeometryUtility.TestPlanesAABB) and ahead along the path.
+- **Unreal:** A director fits a World Subsystem or GameMode component; use EQS to find spawn points out of sight and ahead of players, and Mass Spawner for hordes. Track intensity from damage events.
+- **Godot:** An autoload singleton running the phase machine; VisibleOnScreenNotifier3D or frustum checks to reject visible spawn points; NavigationServer3D path distance for 'ahead of the player'.
+
+## Traps
+
+Spawning in view of the player, which breaks immersion. Using only damage taken as stress, so a skilled player is never pushed. Relax phases so long the game is boring, or so short there is no relief. Making difficulty purely adaptive so skilled players are punished and weak ones are carried; keep a skill floor and ceiling. Opaque tuning: without logging intensity and phases per session, nobody can tell why a run felt flat.
+
+## Check that it worked
+
+Log per session: time in each phase, intensity curve, deaths, and time spent 'bored' (no enemies, low intensity) and 'overwhelmed' (intensity near 1). Compare strong and weak player sessions; both should show peaks and valleys. Check no spawn ever happens inside the view frustum.
+
+## In VR
+
+In VR, intensity should include comfort: long peaks in VR are more tiring, so shorten peaks and lengthen relax phases, and never spawn threats directly behind the player's head without an audio cue.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [The AI Systems of Left 4 Dead](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf) (Michael Booth, 2009). The director's intensity tracking, the build-up, peak, fade and relax cycle, and procedural population ahead of the survivors.
+- [Replayable Cooperative Game Design: Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf) (Michael Booth, 2009). The design side: structured unpredictability, adaptive dramatic pacing and why the director serves cooperation.
+- [The case for dynamic difficulty adjustment in games](https://doi.org/10.1145/1178477.1178573) (Robin Hunicke, 2005). Hamlet, an early system that adjusted supply and demand of items from player state, and the design risks of adjusting behind the player's back.

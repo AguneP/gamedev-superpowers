@@ -1,0 +1,52 @@
+# Voronoi diagrams and Worley noise
+
+Also called: Voronoi diagram, Worley noise, cellular noise, F1, F2, Voronoi regions, Delaunay triangulation.
+
+Split space by the nearest point, for regions, cracks and cells. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/voronoi-and-worley/
+
+## Symptoms
+
+- my cracks and cells look blurry
+- voronoi regions are cut along straight lines
+- the voronoi shader is too slow with many points
+- cobblestone texture does not tile
+- map regions look too regular or too random
+
+## Use it when
+
+Use Voronoi regions for map provinces, biome layouts, shattered glass and destruction fracture patterns, and spheres of influence. Use Worley F1 for bubbles, foam and cloud billows, and F2 − F1 for cracks, cobblestones, leather and cell walls. For exact geometric borders (to build meshes or graphs) compute the real diagram with Fortune's algorithm or a Delaunay triangulation instead of per-pixel lookups.
+
+## Do not use it when
+
+Do not compute per-pixel Voronoi when you need region adjacency, area or polygon outlines (for a strategy map); build the real diagram once. Do not use it for organic shapes without borders, where fBm looks better.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Implement jittered-grid Worley noise: one site per integer cell at cell + jitter * hash2(cell, seed), jitter in [0,1]. For a sample point, check the 3x3 neighboring cells (3x3x3 in 3D), track the two smallest distances F1 and F2 and the id of the nearest cell. Output region id (Voronoi), F1, and F2-F1 for borders. Make it tile by wrapping cell coordinates modulo the period. Debug view: regions colored by id, the chosen output, the two nearest sites for the pointer, and distance tests per pixel.
+
+- **Unity:** Shader Graph has a Voronoi node (F1 with cell id, jittered grid). Unity.Mathematics has noise.cellular (F1 and F2) for C# and Burst. For mesh fracture use a Delaunay or Voronoi library on the CPU.
+- **Unreal:** The material Noise node has Voronoi variants and there is a VoronoiNoise function with cell id outputs; Chaos Fracture uses Voronoi patterns to break meshes in the editor.
+- **Godot:** FastNoiseLite's Cellular type returns distance, distance2 and their combinations (Distance2Sub is F2 − F1) and cell value; use it in NoiseTexture2D or sample it from code.
+
+## Traps
+
+Brute-forcing every site per pixel in a shader, which is fine for 10 sites and a slideshow at 1,000. Searching only the pixel's own cell, so regions get cut along grid lines. Searching only 3×3 when jitter can exceed one cell, so the nearest site is missed; keep jitter ≤ 1. Taking F2 − F1 without a tiny threshold or smoothing, so borders alias into stair steps. Expecting it to tile without wrapping the cell hash by the period.
+
+## Check that it worked
+
+Compare the 3×3 result against brute force over all sites on a 256 × 256 test image (target: identical ids). Count distance tests per sample. Tile the texture 2 × 2 and look for seams at the edges.
+
+## In VR
+
+Fine Worley cracks on surfaces next to the player shimmer in a headset; filter or fade them with distance and prefer normal-mapped cracks to thin unfiltered lines.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [A cellular texture basis function](https://doi.org/10.1145/237170.237267) (Steven Worley, 1996). The F1, F2 and Fn distance functions, the jittered grid for speed, and the textures you can build from them.
+- [Voronoi diagrams: a survey of a fundamental geometric data structure](https://doi.org/10.1145/116873.116880) (Franz Aurenhammer, 1991). The standard survey: properties, construction algorithms and uses across science.
+- [Voronoi - distances](https://iquilezles.org/articles/voronoilines/) (Inigo Quilez). How to get exact border distances (not just F2 − F1) for clean, even-width cell walls in a shader.
+- [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel, 2015). Shows where Voronoi regions fit next to noise when building game maps.

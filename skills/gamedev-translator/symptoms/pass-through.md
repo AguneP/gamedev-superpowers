@@ -29,6 +29,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - raycasts miss thin or fast targets: [Raycasting](../../game-collision/lessons/raycasting.md)
 - bullets or fast objects pass through walls; thin colliders are ignored at high speed: [Tunneling](../../game-collision/lessons/tunneling.md)
 
+## AI & navigation
+
+- enemies see me through walls: [Sense, think, act](../../game-ai/lessons/sense-think-act.md)
+- enemies see me through walls; guards hear me through walls: [Perception and stealth](../../game-ai/lessons/perception-and-stealth.md)
+
 ## 3D graphics
 
 - the camera sees through walls at certain angles (leaks): [BSP trees](../../game-rendering/lessons/bsp-trees.md)

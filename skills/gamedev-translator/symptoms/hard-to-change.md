@@ -23,9 +23,9 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Architecture
 
 - a new enemy type needs copy-pasted code from two existing classes; base classes full of flags like canFly, isPickup, isDestructible; changing a base class breaks unrelated objects; one script file is thousands of lines and every bug fix touches it; designers wait on programmers for every new object variant: [Component composition over inheritance](../../game-architecture/lessons/component-composition.md)
+- every balance change needs a programmer and a rebuild; the same numbers appear as magic constants in many scripts: [Data-driven design](../../game-architecture/lessons/data-driven-design.md)
 - rebinding controls requires changing gameplay code; AI uses different code paths than the player and behaves inconsistently: [Command pattern](../../game-architecture/lessons/command-pattern.md)
 - porting to a new platform means editing dozens of files that call platform APIs: [Service locator and dependency injection](../../game-architecture/lessons/service-locator-and-dependency-injection.md)
-- every balance change needs a programmer and a rebuild; the same numbers appear as magic constants in many scripts: [Data-driven design](../../game-architecture/lessons/data-driven-design.md)
 - hard to multithread because every object touches every other; adding a feature means deep inheritance changes: [Data-oriented design and ECS](../../game-architecture/lessons/data-oriented-design.md)
 
 ## 3D graphics

@@ -5,7 +5,7 @@ description: "Procedural generation: wave function collapse, L-systems, dungeon 
 
 # Procedural generation
 
-Levels, dungeons, plants and tile worlds made by rules: wave function collapse, L-systems and dungeon generators that stay playable.
+Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse and erosion, each kept playable.
 
 ## Workflow
 
@@ -22,8 +22,14 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Wave function collapse](lessons/wave-function-collapse.md) (WFC, tiled model, overlapping model, constraint solving tiles, Maxim Gumin, model synthesis) | generated levels look random and not designed; tile edges do not line up or seams show between pieces; the generator sometimes fails or never finishes |
+| [Designed randomness](lessons/designed-randomness.md) (seed, shuffle bag, chunk-based generation, hand-authored chunks, procedural level generation, roguelike level design) | every level feels random but unfair; some generated levels are impossible to finish; players see the same room again and again |
 | [L-systems](lessons/l-systems.md) (Lindenmayer systems, L-system trees, turtle graphics, procedural trees, procedural plants, branching structures) | trees all look the same or are copy pasted; branches look hand drawn and not grown; i need many different plants or trees without modeling each |
-| [Dungeon and level generation](lessons/dungeon-generation.md) (procedural dungeon, roguelike level generation, cellular automata caves, drunkard's walk, BSP dungeon, room and corridor) | generated levels have unreachable rooms or an exit that is walled off; caves split into disconnected islands; generated levels feel random and have no pacing |
+| [Gradient noise and fBm](lessons/gradient-noise-fbm.md) (Perlin noise, simplex noise, fBm, fractal Brownian motion, octaves, lacunarity) | terrain looks like static; noise terrain looks blobby and all the same size; my noise has visible grid lines or creases |
+| [Poisson disk sampling](lessons/poisson-disk-sampling.md) (Poisson disk sampling, Bridson's algorithm, blue noise, Poisson disc, dart throwing, minimum distance scatter) | trees spawn inside each other; random scatter looks clumpy with bare patches; pickups overlap or appear in a pile |
+| [Voronoi diagrams and Worley noise](lessons/voronoi-and-worley.md) (Voronoi diagram, Worley noise, cellular noise, F1, F2, Voronoi regions) | my cracks and cells look blurry; voronoi regions are cut along straight lines; the voronoi shader is too slow with many points |
 | [Procedural scattering and biomes](lessons/procedural-scattering.md) (PCG framework, Poisson disk sampling, blue noise scatter, procedural foliage, biome generation, ecotope) | my forest looks random and clumpy; trees overlap each other or sit on roads; the world changes when i come back from another direction |
 | [Splines: Bezier, Catmull-Rom and arc length](lessons/splines.md) (Bezier curve, cubic Bezier, Hermite spline, Catmull-Rom, centripetal Catmull-Rom, B-spline) | the car speeds up and slows down along my path; my camera path has kinks or loops at some points; the road mesh twists or flips along the curve |
+| [Dungeon and level generation](lessons/dungeon-generation.md) (procedural dungeon, roguelike level generation, cellular automata caves, drunkard's walk, BSP dungeon, room and corridor) | generated levels have unreachable rooms or an exit that is walled off; caves split into disconnected islands; generated levels feel random and have no pacing |
+| [Room templates (Spelunky-style)](lessons/room-templates.md) (Spelunky level generation, room templates, critical path, chunk-based level generation, room grid, Derek Yu) | random platformer levels are sometimes impossible; the exit is sealed off in my cave generator; random rooms feel samey and undesigned |
+| [Wave function collapse](lessons/wave-function-collapse.md) (WFC, tiled model, overlapping model, constraint solving tiles, Maxim Gumin, model synthesis) | generated levels look random and not designed; tile edges do not line up or seams show between pieces; the generator sometimes fails or never finishes |
+| [Hydraulic erosion](lessons/hydraulic-erosion.md) (hydraulic erosion, thermal erosion, droplet erosion, terrain erosion, sediment, talus angle) | noise terrain looks fake and lumpy; my terrain has no valleys or rivers; erosion leaves spikes and pits |

@@ -25,6 +25,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Architecture
 
 - memory keeps growing across level loads: [Event bus and observer](../../game-architecture/lessons/event-bus.md)
+- allocation fails even though memory is free; garbage collector spikes every few seconds; memory fragmentation after long play sessions: [Memory arenas and pools](../../game-architecture/lessons/memory-arenas-and-pools.md)
 
 ## Textures & materials
 
@@ -35,6 +36,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - memory grows over a session and there is no per-system breakdown: [Profiling and instrumentation](../../game-performance/lessons/profiling-instrumentation.md)
 - the profiler shows GC or CollectGarbage spikes; heavy per-frame allocations from string building, LINQ or temporary arrays; spawning and destroying many short-lived objects such as projectiles or effects: [Garbage collection hitches](../../game-performance/lessons/garbage-collection-hitches.md)
 - profiler shows high DRAM traffic or memory-bound passes: [Memory bandwidth budgets](../../game-performance/lessons/memory-bandwidth.md)
+
+## Tools & pipeline
+
+- rewind mechanic uses too much memory: [Replay systems](../../game-tools/lessons/replay-systems.md)
 
 ## Retro hardware tricks
 

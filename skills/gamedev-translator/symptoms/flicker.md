@@ -28,6 +28,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS: [From click to photon](../../game-loop/lessons/input-latency.md)
 
+## AI & navigation
+
+- the ai flickers between two actions: [Sense, think, act](../../game-ai/lessons/sense-think-act.md)
+
 ## 3D graphics
 
 - stripes or moiré on lit surfaces (shadow acne); shadow edges shimmer when the camera turns: [Shadow maps](../../game-rendering/lessons/shadow-maps.md)
