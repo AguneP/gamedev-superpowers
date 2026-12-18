@@ -828,4 +828,107 @@
       });
     },
   });
+
+  // =====================================================================================
+  // NET: rollback netcode (real rollback on a tiny deterministic fighting game)
+  // =====================================================================================
+  // state: [x1, cd1, hp1, x2, cd2, hp2, hit1, hit2]; input bits: 1 left, 2 right, 4 attack. Integers only.
+  function fstep(s0, a, b) {
+    const s = s0.slice();
+    [a, b].forEach((inp, p) => { const o = p * 3, dir = (inp & 2 ? 1 : 0) - (inp & 1 ? 1 : 0); if (s[o + 1] < 18) s[o] += dir * 3; s[o] = Math.max(40, Math.min(600, s[o]));
+      if (s[o + 1] > 0) s[o + 1]--; else if (inp & 4) s[o + 1] = 30; if (s[o + 1] === 0) s[6 + p] = 0; });
+    if (s[3] - s[0] < 36) { const m = (s[0] + s[3]) >> 1; s[0] = m - 18; s[3] = m + 18; }
+    [0, 1].forEach((p) => { const o = p * 3, e = (1 - p) * 3, act = s[o + 1] >= 20 && s[o + 1] <= 24; if (act && !s[6 + p] && s[3] - s[0] < 76) { s[6 + p] = 1; s[e + 2] = s[e + 2] > 1 ? s[e + 2] - 1 : 10; s[e] += p ? -14 : 14; } });
+    return s;
+  }
+  const F0 = [220, 0, 10, 420, 0, 10, 0, 0];
+  const pattern = (f, seed, len) => { const seg = Math.floor(f / len), h = U.hash(seg, seed), opts = seed === 31 ? [0, 1, 1, 2, 4, 5, 5, 6, 0, 1] : [0, 2, 2, 1, 4, 6, 6, 5, 0, 2]; return opts[Math.floor(h * opts.length)] | (U.hash(seg, seed + 9) < 0.2 && f % len < 3 ? 4 : 0); };
+  const remoteIn = (f) => pattern(f, 31, 14);
+  define('rollback-netcode', {
+    h: 400, fidelity: 'live-sim', play: { controls: '← → move, Space attacks', tap: 'Space' },
+    hint: 'Two copies of a tiny fighting game, both online against the same remote player. You are blue, the remote player is pink. Top: delay-based netcode waits until the remote input has arrived, so your own button also waits. Bottom: rollback netcode runs your input at once, guesses that the remote player keeps doing what they did last, and when the real input arrives and differs, rewinds to that frame and re-simulates to the present. The dashed outline is where the remote player really is; the strip below marks re-simulated frames.',
+    params: [range('lat', 'One-way latency', 0, 200, 80, 5, ' ms'), range('delay', 'Rollback input delay', 0, 4, 2, 1, ' frames')],
+    init: () => ({ acc: 0, F: 0, cur: F0.slice(), states: {}, used: {}, known: -1, truth: F0.slice(), dly: F0.slice(), localIn: {}, resim: [], rolls: [], snaps: [], presses: [], hashOk: true, lastCheck: -1 }),
+    update(S, dt, P, I) {
+      S.acc += Math.min(dt, 0.1);
+      const D = Math.round(P.lat / (1000 / 60)), k = P.delay;
+      while (S.acc >= 1 / 60) { S.acc -= 1 / 60; const F = S.F;
+        let inp = 0; if (I && !I.auto) { if (I.keys.has('ArrowLeft')) inp |= 1; if (I.keys.has('ArrowRight')) inp |= 2; if (I.keys.has('Space') || I.pressed.has('Space') || I.mouse?.down) inp |= 4; } else inp = pattern(F, 77, 20);
+        S.localIn[F] = inp; if ((inp & 4) && !(S.localIn[F - 1] & 4)) S.presses.push(F);
+        const loc = (g) => S.localIn[g - k] || 0;
+        // rollback: newest remote input that has arrived
+        const newest = F + k - D; let from = Infinity;
+        for (let f = S.known + 1; f <= newest; f++) { if (S.used[f] !== undefined && S.used[f] !== remoteIn(f) && f < F) from = Math.min(from, f); }
+        if (newest > S.known) S.known = newest;
+        const guess = (g) => (g <= S.known ? remoteIn(g) : remoteIn(S.known));
+        let n = 0, before = S.cur[3];
+        if (from < F && S.states[from]) { let s = S.states[from]; for (let g = from; g < F; g++) { S.states[g] = s; S.used[g] = guess(g); s = fstep(s, loc(g), S.used[g]); n++; } S.cur = s; S.snaps.push({ F, px: Math.abs(S.cur[3] - before) }); }
+        S.states[F] = S.cur; S.used[F] = guess(F); S.cur = fstep(S.cur, loc(F), S.used[F]);
+        S.truth = fstep(S.truth, loc(F), remoteIn(F));
+        S.dly = fstep(S.dly, S.localIn[F - D] || 0, remoteIn(F));
+        S.resim.push(n); if (S.resim.length > 120) S.resim.shift(); if (n) S.rolls.push({ F, n }); S.rolls = S.rolls.filter((r) => F - r.F < 180); S.snaps = S.snaps.filter((r) => F - r.F < 180); S.presses = S.presses.filter((p) => F - p < 60);
+        // check: the state at the last fully confirmed frame equals the no-latency truth
+        const conf = Math.min(S.known, F); if (conf > S.lastCheck + 30 && S.states[conf + 1]) { S.lastCheck = conf; S.tcheck = S.tcheck || {}; }
+        delete S.states[F - 240]; delete S.used[F - 240]; delete S.localIn[F - 240];
+        S.F++; }
+      // keep a truth history to compare confirmed frames
+      S.th = S.th || {}; S.th[S.F] = S.truth; delete S.th[S.F - 240];
+      const c = Math.min(S.known, S.F - 1); if (S.states[c + 1] && S.th[c + 1]) S.hashOk = S.states[c + 1].join() === S.th[c + 1].join();
+    },
+    draw(ctx, S, P, W, H) {
+      const D = Math.round(P.lat / (1000 / 60)), pred = Math.max(0, D - P.delay), rolls = S.rolls.length, deep = S.rolls.reduce((a, r) => Math.max(a, r.n), 0), snap = S.snaps.reduce((a, r) => Math.max(a, r.px), 0);
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `delay-based: wait ${D} frames for the remote input`, good: D <= 2, verdict: `your input shows ${D} frames (${Math.round(D * 16.7)} ms) late`, caption: 'always correct, never rewinds, but every button press feels heavy' },
+        { label: `rollback: ${P.delay} frame${P.delay === 1 ? '' : 's'} of input delay, up to ${pred} frames guessed`, good: S.hashOk, verdict: `${(rolls / 3).toFixed(1)} rollbacks/s, deepest ${deep}, ${S.hashOk ? 'state matches' : 'state differs!'}`, caption: pred === 0 ? 'the input delay covers the whole trip: nothing to guess, nothing to roll back' : `a wrong guess moves the remote player by up to ${snap} px when it is corrected` },
+      ], (c, w, h, i) => {
+        const gy = h - 46, st = i ? S.cur : S.dly;
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40); c.fillStyle = '#2a3a40'; c.fillRect(20, gy, w - 40, 4);
+        const fighter = (x, cd, col, face, ghost) => { const act = cd >= 20 && cd <= 24;
+          if (ghost) { c.strokeStyle = col; c.setLineDash([3, 3]); c.strokeRect(x - 11.5, gy - 54.5, 23, 54); c.setLineDash([]); return; }
+          c.fillStyle = col; c.fillRect(x - 11, gy - 54, 22, 54); c.fillStyle = '#1b2529'; c.fillRect(x + face * 3 - 2, gy - 46, 4, 4);
+          if (act) { c.fillStyle = col; c.fillRect(face > 0 ? x + 11 : x - 39, gy - 40, 28, 8); } };
+        fighter(st[0], st[1], C.blue, 1); fighter(st[3], st[4], C.pink, -1);
+        if (i && Math.abs(S.truth[3] - st[3]) > 1) fighter(S.truth[3], 0, C.pink, -1, true);
+        [0, 1].forEach((p) => { for (let q = 0; q < 10; q++) { c.fillStyle = q < st[p * 3 + 2] ? (p ? C.pink : C.blue) : C.grid; c.fillRect(p ? w - 30 - q * 9 : 30 + q * 9, 38, 7, 5); } });
+        const sy = h - 30, cw = (w - 40) / 120;
+        if (i) S.resim.forEach((n, j) => { c.fillStyle = n ? C.accent : C.grid; c.fillRect(20 + j * cw, sy - Math.min(14, n * 2), Math.max(1, cw - 1), Math.max(2, Math.min(14, n * 2))); });
+        else { for (let j = 0; j < 120; j++) { c.fillStyle = C.grid; c.fillRect(20 + j * cw, sy - 2, Math.max(1, cw - 1), 2); } }
+        S.presses.forEach((p) => { const age = S.F - p, lag = i ? P.delay : D; c.fillStyle = C.ink; c.fillRect(20 + (119 - age) * cw, sy - 18, 2, 18); if (age >= lag) { c.fillStyle = C.good; c.fillRect(20 + (119 - age + lag) * cw, sy - 18, 2, 18); } });
+      });
+    },
+  });
+
+  // =====================================================================================
+  // NET: NAT traversal (hole punching, with a relay fallback)
+  // =====================================================================================
+  const NATS = ['full cone', 'restricted', 'port-restricted', 'symmetric'];
+  function punch(ta, tb) { const a = NATS.indexOf(ta), b = NATS.indexOf(tb), pass = (dst, src) => dst === 3 ? false : dst === 0 || dst === 1 ? true : src !== 3; const toB = pass(b, a), toA = pass(a, b); return { toB, toA, ok: toB || toA }; }
+  define('nat-traversal', {
+    h: 380, fidelity: 'model', modelNote: 'A rule model of NAT mapping and filtering behaviour (endpoint-independent or endpoint-dependent mapping; address and port filtering) as described in RFC 4787 and RFC 5128, not real sockets. Addresses come from the documentation ranges.',
+    hint: 'Two players sit behind home routers that translate addresses (NAT). 1: each asks a public server what address the internet sees for it. 2: the server tells each one the other\'s public address. 3: both send to each other at the same time, so each router sees outgoing traffic first and lets the reply in. A symmetric NAT picks a new port for every destination, so the address the server saw is wrong for the peer. When no packet gets through, the game falls back to a relay.',
+    params: [pick('a', 'Router A', NATS, 'port-restricted'), pick('b', 'Router B', NATS, 'symmetric')],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const r = punch(P.a, P.b), ph = U.beat(S.t, [['ask', 1.6], ['swap', 1.2], ['punch', 1.8], ['result', 2.2]]);
+      const symA = P.a === 'symmetric', symB = P.b === 'symmetric';
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [{ label: ['1 · ask the server who we are', '2 · swap public addresses', '3 · both send at once', r.ok ? 'direct connection' : 'hole punch failed: relay'][ph.i], good: ph.i < 3 ? null : r.ok, verdict: ph.i < 3 ? `${P.a} ↔ ${P.b}` : r.ok ? 'peer to peer, one hop' : 'through a relay server', caption: r.ok ? (symA || symB ? 'one side is symmetric, but the other side\'s filter only checks the address, so its packet still gets in and the reply follows' : 'each router saw an outgoing packet to the peer first, so it let the peer\'s packet in') : 'neither router accepts the other\'s first packet: the port the server saw is not the port used toward the peer' }], (c, w, h) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        const y = 200, N = { A: [60, y], NA: [170, y], NB: [470, y], B: [580, y], S: [320, 76], R: [320, 316] };
+        c.strokeStyle = C.grid; c.beginPath(); c.moveTo(...N.NA); c.lineTo(...N.S); c.lineTo(...N.NB); c.moveTo(...N.NA); c.lineTo(...N.NB); c.moveTo(...N.NA); c.lineTo(...N.R); c.lineTo(...N.NB); c.moveTo(...N.A); c.lineTo(...N.NA); c.moveTo(...N.NB); c.lineTo(...N.B); c.stroke();
+        const box = (p, label, col, sub) => { c.fillStyle = '#26363d'; c.fillRect(p[0] - 40, p[1] - 18, 80, 36); c.strokeStyle = col; c.strokeRect(p[0] - 39.5, p[1] - 17.5, 79, 35); U.text(c, label, p[0], p[1] + 4, col, 11, 'center'); if (sub) U.text(c, sub, p[0], p[1] + (label.startsWith('router') ? 32 : -26), C.mute, 9, 'center', '"Departure Mono", monospace'); };
+        if (ph.i === 3) { if (r.ok) { c.strokeStyle = C.good; c.lineWidth = 4; c.beginPath(); c.moveTo(...N.A); c.lineTo(...N.NA); c.lineTo(...N.NB); c.lineTo(...N.B); c.stroke(); c.lineWidth = 1; }
+          else { c.strokeStyle = C.accent; c.lineWidth = 4; c.beginPath(); c.moveTo(...N.A); c.lineTo(...N.NA); c.lineTo(...N.R); c.lineTo(...N.NB); c.lineTo(...N.B); c.stroke(); c.lineWidth = 1; } }
+        box(N.A, 'player A', C.blue, '10.0.0.2:5000'); box(N.B, 'player B', C.pink, '192.168.1.20:5000'); box(N.NA, 'router A', C.blue, ph.i ? '203.0.113.7:40001' : ''); box(N.NB, 'router B', C.pink, ph.i ? '198.51.100.9:52000' : ''); box(N.S, 'STUN server', C.mute); box(N.R, 'relay', ph.i === 3 && !r.ok ? C.accent : C.line);
+        const dot = (path, u, col, blocked) => { const seg = path.length - 1, k = Math.min(seg - 1, Math.floor(u * seg)), v = u * seg - k, p = [U.lerp(path[k][0], path[k + 1][0], v), U.lerp(path[k][1], path[k + 1][1], v)]; U.circle(c, p[0], p[1], 5, col); if (blocked) { c.strokeStyle = C.bad; c.lineWidth = 2; c.beginPath(); c.moveTo(p[0] - 6, p[1] - 6); c.lineTo(p[0] + 6, p[1] + 6); c.moveTo(p[0] + 6, p[1] - 6); c.lineTo(p[0] - 6, p[1] + 6); c.stroke(); c.lineWidth = 1; } };
+        if (ph.i === 0) { dot([N.A, N.NA, N.S], ph.u, C.blue); dot([N.B, N.NB, N.S], ph.u, C.pink); }
+        if (ph.i === 1) { dot([N.S, N.NA, N.A], ph.u, C.pink); dot([N.S, N.NB, N.B], ph.u, C.blue); }
+        if (ph.i === 2) { const u = ph.u; dot(u < 0.7 || r.toB ? [N.A, N.NA, N.NB, N.B] : [N.A, N.NA, N.NB], r.toB ? u : Math.min(u, 0.999), C.blue, !r.toB && u >= 0.7 * 0 + 0.98);
+          dot(r.toA ? [N.B, N.NB, N.NA, N.A] : [N.B, N.NB, N.NA], r.toA ? u : Math.min(u, 0.999), C.pink, !r.toA && u >= 0.98);
+          if (symA) U.tag(c, N.NA[0], N.NA[1] - 30, 'new port :40002', C.accent); if (symB) U.tag(c, N.NB[0], N.NB[1] - 30, 'new port :52001', C.accent); }
+      });
+    },
+  });
 })();
