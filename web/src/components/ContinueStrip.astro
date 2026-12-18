@@ -1,0 +1,105 @@
+---
+// Home-page strip for returning learners: the lesson to open next and overall progress.
+// Hidden until this browser has progress, so first-time visitors see the normal home page.
+import { courseOrder } from '../lib/handbook';
+import { stripMarks } from '../lib/markdown';
+import { lessonPageUrl, url } from '../lib/site';
+
+const order = courseOrder.map((lesson) => [lesson.slug, lesson.name, stripMarks(lesson.tagline), lessonPageUrl(lesson.slug)]);
+const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
+---
+
+<section class="container continue" data-continue hidden aria-labelledby="continue-title">
+  <div class="continue-card">
+    <div class="continue-text">
+      <p class="kicker" id="continue-title" data-continue-label>Continue where you left off</p>
+      <a class="continue-name" href={url('lessons/')} data-continue-link><strong data-continue-name></strong></a>
+      <p class="muted" data-continue-tagline></p>
+    </div>
+    <div class="continue-progress">
+      <p class="progress-count" data-progress-count={allSlugs}></p>
+      <progress class="meter" data-progress-of={allSlugs} max={courseOrder.length} value="0">Course progress</progress>
+      <a href={url('lessons/')}>See the whole course</a>
+    </div>
+  </div>
+  <script type="application/json" data-continue-order set:html={JSON.stringify(order)} />
+</section>
+
+<script>
+  import { doneSet, last, onProgress, paintProgress } from '../scripts/progress';
+
+  const box = document.querySelector<HTMLElement>('[data-continue]');
+  if (box) {
+    const order = JSON.parse(box.querySelector('[data-continue-order]')!.textContent!) as [string, string, string, string][];
+    const index = new Map(order.map((entry, i) => [entry[0], i]));
+    const paint = () => {
+      const done = doneSet();
+      const lastSlug = last();
+      if (!done.size && !lastSlug) return;
+      let target: [string, string, string, string] | undefined;
+      let label = 'Up next';
+      const from = lastSlug !== undefined ? index.get(lastSlug) : undefined;
+      if (from !== undefined && !done.has(order[from][0])) {
+        target = order[from];
+        label = 'Continue where you left off';
+      } else {
+        const start = from === undefined ? 0 : from + 1;
+        target = [...order.slice(start), ...order.slice(0, start)].find(([slug]) => !done.has(slug));
+      }
+      if (!target) label = 'Course complete';
+      box.querySelector('[data-continue-label]')!.textContent = label;
+      box.querySelector('[data-continue-name]')!.textContent = target ? target[1] : 'You finished every lesson.';
+      box.querySelector('[data-continue-tagline]')!.textContent = target ? target[2] : '';
+      if (target) box.querySelector<HTMLAnchorElement>('[data-continue-link]')!.href = target[3];
+      paintProgress(box);
+      box.hidden = false;
+    };
+    onProgress(paint);
+    paint();
+  }
+</script>
+
+<style>
+  .continue {
+    padding-top: var(--space-6);
+  }
+
+  .continue-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-accent-soft);
+  }
+
+  .continue-text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .continue-name {
+    color: var(--color-text);
+    font-size: var(--text-title);
+    text-decoration: none;
+  }
+
+  .continue-name:hover strong {
+    text-decoration: underline;
+  }
+
+  .continue-progress {
+    display: grid;
+    gap: var(--space-2);
+    align-content: center;
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 48rem) {
+    .continue-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-rail));
+      align-items: center;
+    }
+  }
+</style>

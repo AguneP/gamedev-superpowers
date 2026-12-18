@@ -18,13 +18,19 @@ const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
       <h1>How shipped games solved it</h1>
       <p class="lead">{cases.length} talks and postmortems from the people who made the games, each with the takeaway and the lessons behind it.</p>
     </header>
-    <ul class="cases">
+    <ul class="tile-grid">
       {
         sorted.map((study) => (
           <li>
-            <span class="game">{study.game}</span>
-            <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
-            <span class="muted">{study.concepts.map((slug) => getLesson(slug).name).join(', ')}</span>
+            <a class="tile" href={casePageUrl(caseSlug(study))}>
+              <span class="tile-kicker">{study.game}</span>
+              <span class="tile-title">{study.title}</span>
+              <ul class="chips" aria-label="Lessons it teaches">
+                {study.concepts.map((slug) => (
+                  <li>{getLesson(slug).name}</li>
+                ))}
+              </ul>
+            </a>
           </li>
         ))
       }
@@ -48,28 +54,5 @@ const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
     font-size: var(--text-heading);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
-  }
-
-  .cases {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
-    gap: var(--space-5);
-  }
-
-  .cases li {
-    display: grid;
-    gap: var(--space-1);
-    align-content: start;
-  }
-
-  .game {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-  }
-
-  .muted {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
   }
 </style>
