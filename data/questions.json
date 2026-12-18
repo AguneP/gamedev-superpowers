@@ -2385,176 +2385,276 @@
   ]
  },
  "first-video-games": {
-  "question": "Tennis for Two (1958) rendered a smooth parabolic ball arc on an oscilloscope without a single CPU instruction or pixel buffer. How did it compute and draw the ball?",
+  "question": "The same serve lands short at 15 Hz. Turning off the trail changes nothing. What should you compare first?",
   "answers": [
-   "Analog operational-amplifier integrators solved gravity continuously and drove the CRT beam X/Y directly",
-   "A 1 MHz microprocessor rasterized 256x240 bitmaps into SRAM and scanned them onto a broadcast TV",
-   "A mainframe compiled BASIC physics scripts onto punch cards and refreshed the display at 60 FPS"
+   "Replay the launch with smaller physics steps and log the first bounce",
+   "Keep the steps and draw more points between recorded positions",
+   "Increase the glow lifetime and measure the length of the streak"
   ],
-  "why": "William Higinbotham used a Donner Model 30 analog computer whose integrator circuits modeled projectile motion in continuous voltage, deflecting the oscilloscope beam directly with zero frame buffer or software loop.",
+  "why": "A finer integration changes the simulated positions. A longer trail only changes how long you can see the old ones.",
   "practice": [
    {
-    "question": "Spacewar! (1962) ran on a PDP-1 with a vector CRT that drew points wherever the program steered the beam, rather than scanning fixed rows. What happened when too many stars and ships were plotted?",
+    "question": "How can you make a low-gravity exhibit feel different while keeping the visitor’s controls familiar?",
     "answers": [
-     "Frame time stretched proportionally to plotted points, causing the whole display to dim and flicker",
-     "Excess sprites were clipped past column 256 while the frame rate stayed locked to a 60 Hz scanline",
-     "The PDP-1 automatically downscaled texture mipmaps to keep pixel fill rate inside its 16 ms budget"
+     "Keep the launch controls and reduce downward acceleration",
+     "Keep the flight model and slow the whole exhibit clock",
+     "Keep the trajectory and lengthen the trace on the screen"
     ],
-    "why": "Random-deflection vector CRTs only glow briefly after the beam visits each point. Because drawing more vertices takes more real time before the beam returns, heavy scenes drop refresh rate and flicker directly."
+    "why": "Reduced acceleration changes the path for a given launch. Slowing everything preserves the shape and also delays the controls."
    },
    {
-    "question": "A modern simulation sampling a bouncing ball at 15 Hz shows choppy polygonal chords instead of the smooth curve seen at 240 Hz. What changed between the two runs?",
+    "question": "The throw looks jerky, yet the logged positions match a smooth run at every physics tick. What can improve presentation?",
     "answers": [
-     "The discrete sampling interval grew 16x wider, leaving coarse straight segments between updates",
-     "Gravitational acceleration weakens proportionally whenever simulation frequency drops below 60 Hz",
-     "Modern monitors shorten phosphor persistence automatically whenever an app updates below 30 Hz"
+     "Interpolate between adjacent simulation states for display",
+     "Add gravity on display frames between simulation updates",
+     "Change the launch speed in proportion to display refresh"
     ],
-    "why": "Continuous physics (like an analog integrator) traces an exact curve, whereas discrete digital loops sample motion once per tick. Coarser timesteps widen visible chords and magnify integration error."
+    "why": "Interpolation smooths the image without modifying the recorded flight."
    }
   ]
  },
  "arcade-hardware": {
-  "question": "Early 1972 Pong arcade cabinets contained zero CPU, zero RAM, and zero software ROM. If a technician wanted to tweak paddle height or scoring rules, what had to change?",
+  "question": "Players return every shot but cannot direct it. The code always reverses horizontal speed. Which change gives them aim?",
   "answers": [
-   "Physical discrete TTL logic chips, counters, and board wiring had to be redesigned or resoldered",
-   "A programmer recompiled C code and flashed a new EPROM cartridge onto the cabinet motherboard",
-   "An operator edited dip-switch text scripts stored inside the cabinet's magnetic tape drive"
+   "Use the signed hit height to select the outgoing direction",
+   "Use the incoming horizontal speed to select the bounce angle",
+   "Use the total rally length to scale the speed after contact"
   ],
-  "why": "Allan Alcorn built Pong purely out of ~66 discrete TTL logic chips (sync counters, comparators, flip-flops). Every gameplay rule—paddle bounds, net line, ball bounce—was literally wired in silicon.",
+  "why": "Only the hit height lets a player aim by choosing where to meet the ball.",
   "practice": [
    {
-    "question": "A Pong clone reflects the ball off the paddle like a flat mirror (negating vx regardless of hit spot). Why do rallies quickly become dull and non-interactive?",
+    "question": "The top and bottom ends of the paddle send the ball upward. Which input would cause that?",
     "answers": [
-     "Players cannot steer outgoing angles, locking rallies into repetitive, predictable bounce loops",
-     "Pure mirror reflection increases ball velocity exponentially until it tunnels past the screen",
-     "Discrete TTL comparators cannot detect ball collisions unless the paddle surface is curved"
+     "Taking the absolute value of the offset before binning",
+     "Clamping the signed offset to the height of the paddle",
+     "Reducing both speed components by the same fraction"
     ],
-    "why": "Real Pong divided the paddle into 8 discrete segments mapping impact offset to outgoing vertical speed, giving players deliberate aim control and creating escalating skill rallies."
+    "why": "Taking the magnitude discards which half made contact."
    },
    {
-    "question": "Pong's hardware paddle divides its face into 8 equal segments, each wired to a distinct vertical velocity step. What gameplay trade-off did that tiny lookup table solve?",
+    "question": "A ball jitters against a paddle for several frames after a hit. Which fix preserves the aim zones?",
     "answers": [
-     "It delivered 8 aimable bounce angles with cheap counters instead of expensive trig or multiplier chips",
-     "It allowed infinite continuous floating-point bounce angles at zero extra hardware circuit cost",
-     "It forced every volley to travel strictly horizontally so new players would never miss a return"
+     "Resolve the overlap and accept only an approaching ball",
+     "Increase the number of zones near the paddle center",
+     "Recompute the outgoing direction on every overlapping frame"
     ],
-    "why": "Hardware multiplication and trigonometry were far too costly for 1972 arcade margins. Mapping an 8-bin segment counter to preset vertical velocities delivered expressive player control with a handful of logic gates."
+    "why": "An outgoing ball can still overlap. Treating each overlap as another hit can trap it."
    }
   ]
  },
  "racing-the-beam": {
-  "question": "Why couldn't an Atari 2600 game simply draw a 160x192 pixel frame into RAM and flip buffers at VBlank like a modern engine?",
+  "question": "A display loop needs 77 cycles even on its shortest path. Which schedule can show a stable rocket on the VCS?",
   "answers": [
-   "The console had only 128 bytes of RAM total—nowhere near enough to hold even a 1-bit full screen",
-   "NTSC cathode-ray televisions rejected any composite video signal produced from a digital buffer",
-   "The 6507 CPU could only write to graphics registers during vertical blanking and never mid-frame"
+   "Plan a two-line update and hold the row between writes",
+   "Use a one-line update and borrow time from the next frame",
+   "Use a one-line update and ask WSYNC for a longer blank"
   ],
-  "why": "Even a monochrome 160x192 bitmap requires 3,840 bytes—30x the Atari VCS's entire 128-byte RAM (which also held stack and gameplay state). The CPU had to feed the TIA video chip one scanline at a time as the electron beam swept across the CRT.",
+  "why": "A line has 76 CPU cycles. A deliberate pair gives 152. Synchronization waits for the next line and cannot stretch the current one.",
   "practice": [
    {
-    "question": "On an Atari 2600, each horizontal scanline lasts exactly 76 CPU cycles. If your scanline display kernel takes 110 cycles to update playfield registers, what appears on screen?",
+    "question": "A background color write at the end of CPU cycle 24 sometimes leaves a sliver of the previous color. Why?",
     "answers": [
-     "Updates miss the next line's deadline, halving vertical detail to two-line bands or tearing mid-line",
-     "The CRT electron beam automatically pauses at the right bezel until the 6507 finishes its loop",
-     "The TIA hardware buffers the late register writes and replays them cleanly on the following frame"
+     "The write completes after the 68 blank color clocks",
+     "The write is too early for a line with 160 visible clocks",
+     "The write is ignored until the next vertical blank"
     ],
-    "why": "A CRT beam never waits for software—it advances relentlessly at 15.7 kHz. Exceeding the 76-cycle line budget means you either design an intentional 2-line kernel (152 cycles) or suffer corrupted mid-scanline glitches."
+    "why": "Cycle 24 ends at color clock 72. The visible interval has already started."
    },
    {
-    "question": "Which modern PC/console rendering artifact is the direct descendant of losing the race against the display scanout?",
+    "question": "A kernel fits on most rows but glitches on the row where a condition changes. What do you measure?",
     "answers": [
-     "Horizontal screen tearing when a swap flips the front buffer mid-scanout without VSync or VRR",
-     "Shader compilation hitches when a pipeline state object compiles lazily on the render thread",
-     "Texture mipmap pop-in when high-resolution pages finish streaming in from disk mid-camera pan"
+     "Cycle totals on each branch up to the affected write",
+     "Average cycles across all rows of the completed frame",
+     "Number of distinct colors across both branch outcomes"
     ],
-    "why": "Screen tearing happens when the GPU overwrites the scanned buffer while the display is halfway down the frame, showing the top of frame N and the bottom of frame N+1 across one visible seam."
+    "why": "A single longer path can miss the local deadline even when average time looks safe."
    }
   ]
  },
  "tiles-and-sprites": {
-  "question": "An NES background screen is 256x240 pixels (61,440 pixels), yet the console has only 2 KB of nametable VRAM. How did the PPU display rich scrolling worlds inside that budget?",
+  "question": "Nine bullets share a row and the last bullet vanishes. You have unused sprite entries. What restores it without flicker?",
   "answers": [
-   "It stored a 32x30 grid of 1-byte tile indices (960 bytes) referencing reusable 8x8 tile patterns in CHR",
-   "It decoded lossy compressed JPEG backdrops directly out of cartridge ROM during horizontal blanking",
-   "It lowered display output to 64x60 chunky pixels and stretched each pixel 4x in analog video hardware"
+   "Stagger the bullets so at most eight cross any scanline",
+   "Move the hidden bullet into an unused later sprite slot",
+   "Give the last bullet a different background palette"
   ],
-  "why": "A raw 2-bit 256x240 bitmap would eat 15.3 KB—nearly 8x the NES's 2 KB internal VRAM. Indirection through a 960-byte tilemap lets the PPU compose full screens by repeating compact 8x8 patterns.",
+  "why": "Selection counts vertical overlap. A later slot still loses on a crowded row.",
   "practice": [
    {
-    "question": "The NES PPU can draw at most 8 hardware sprites on any single horizontal scanline. When 11 enemies and bullets align on one row, why do classic games shuffle OAM sprite order every frame?",
+    "question": "Every cloud changes when you repaint a pattern. How do you change one cloud only?",
     "answers": [
-     "Rotating priority spreads the drops across frames as flicker so no bullet or enemy vanishes completely",
-     "Shuffling OAM addresses compresses sprite pixels in hardware so all 11 objects draw simultaneously",
-     "Reordering sprites every frame cuts CPU game-logic cost in half by skipping off-screen AI updates"
+     "Duplicate its pattern and change the target cell’s index",
+     "Repaint the shared pattern after scrolling the camera",
+     "Update the sprite priority of the target background cell"
     ],
-    "why": "If OAM slots stay fixed, sprites #9-#11 disappear completely whenever a row gets crowded—making invisible bullets kill the player. Rotating OAM priority trades solid visibility for readable 30 Hz flicker."
+    "why": "All cells that point to one pattern reuse its pixels. A private copy breaks that link."
    },
    {
-    "question": "On NES hardware, painting a single 8x8 grass tile next to a brick tile unexpectedly recolors the neighboring 8x8 brick tile too. What hardware quirk causes this attribute clash?",
+    "question": "A row of aligned enemies flickers after you rotate sprite order. How do you tell whether rotation works?",
     "answers": [
-     "The PPU attribute table assigns one 2-bit palette per 16x16 pixel block (2x2 tiles), not per 8x8 tile",
-     "The NES PPU can display only one 4-color background palette across the entire 256x240 viewport",
-     "Horizontal scrolling shifts tile indices by half a byte whenever camera X is an odd pixel number"
+     "Check that the missing entries change between frames",
+     "Check that all entries now draw on every crowded row",
+     "Check that the background uses fewer tile references"
     ],
-    "why": "To cram color data into just 64 bytes per screen, NES attribute bytes map one palette to each 16x16 meta-tile. Artists either design levels on a 16x16 palette grid or layer hardware sprites to break the boundary."
+    "why": "Rotation shares the loss over time. It cannot raise the per-line limit."
    }
   ]
  },
  "raycast-rendering": {
-  "question": "In your Wolfenstein-style 2D grid raycaster, flat walls directly in front of the player visibly bulge outward like a fisheye lens near the screen edges. What math fixes the distortion?",
+  "question": "A straight wall bows at the edges even after doubling the ray count. What belongs in the height calculation?",
   "answers": [
-   "Project each ray's Euclidean hit distance onto the camera plane (dist * cos(rayAngle - viewAngle))",
-   "Cast four times as many rays per vertical screen column and average their hit depths together",
-   "Widen the horizontal field of view past 120 degrees so edge rays strike walls more perpendicularly"
+   "The hit displacement projected onto the forward direction",
+   "The full distance traveled along each individual ray",
+   "The number of horizontal and vertical grid crossings"
   ],
-  "why": "Edge rays travel diagonally farther to reach the same flat wall than the center ray, making wall edges draw shorter and curve inward. Using perpendicular distance to the camera plane matches true perspective projection.",
+  "why": "Against a front-facing wall only the forward component stays constant across the picture.",
   "practice": [
    {
-    "question": "You double your raycaster map from 32x32 cells to 64x64 cells while keeping the viewport at 320x200. Why does render time barely change inside dense indoor rooms?",
+    "question": "An empty hallway runs slower than a cupboard with the same screen width. Which counter explains the change?",
     "answers": [
-     "Ray count scales with screen width (320 columns), and DDA steps stop at the first nearby solid wall",
-     "Raycasters pre-bake every possible camera view into ROM so map size never affects runtime stepping",
-     "DDA automatically switches to rendering only 160 columns whenever the grid exceeds 32 cells wide"
+     "Grid crossings before the first solid cell on each ray",
+     "Texture width of the nearest wall behind the player",
+     "Number of walls in the entire map outside the view"
     ],
-    "why": "Unlike brute-force polygon rendering, a 2D DDA raycaster casts one ray per screen column and terminates on first wall hit. Cost tracks viewport width and average sightline length, not total world area."
+    "why": "The number of rays stays fixed but the work per ray grows with the sightline."
    },
    {
-    "question": "Why can't a classic single-layer 2D grid raycaster render multi-story bridges where you walk both over and under the same (x, y) map cell?",
+    "question": "A north-facing wall shows the same strip of bricks across its width. Which value should select the texture column?",
     "answers": [
-     "Each 2D grid cell holds one uniform wall/empty state, preventing two heights at the same footprint",
-     "Fixed-point arithmetic cannot represent vertical elevation values without overflowing 16-bit registers",
-     "Vertical column texturing requires a hardware GPU depth buffer that 1990s PCs completely lacked"
+     "The fractional hit coordinate running along the wall",
+     "The fractional hit coordinate perpendicular to the wall",
+     "The integer row number of the wall in the grid"
     ],
-    "why": "A 2D tile grid maps each (x, y) coordinate to a single block with uniform floor and ceiling height. Stacked rooms require portals, 2.5D sectors with overlapping ceilings/floors, or full 3D geometry."
+    "why": "An axis-aligned wall has a constant coordinate along its normal. Movement along its face changes the other component."
    }
   ]
  },
  "hardware-generations": {
-  "question": "A 64×64 RGBA8 texture takes 16 KB. Roughly how many fit in the PlayStation's 2 MB of main RAM, ignoring code?",
+  "question": "A texture budget fits exactly. Artists double both dimensions of every image at the same format. What fits now?",
   "answers": [
-   "128",
-   "2,000",
-   "16"
+   "One quarter of the original number of images",
+   "One half of the original number of images",
+   "The original count with twice the upload time"
   ],
-  "why": "2 MB is 2,048 KB, and 2,048 / 16 = 128. On the NES's 2 KB, not even one fits.",
+  "why": "The number of rows and the pixels per row both double. Each image consumes four times the memory.",
   "practice": [
    {
-    "question": "Why is clock speed a poor way to compare a 1977 console CPU with a 2020 one?",
+    "question": "Each room fits in memory by itself, yet the device crashes between rooms. Where should you capture memory?",
     "answers": [
-     "Cores, caches and work per cycle also grew",
-     "Old clocks were measured differently",
-     "Modern CPUs run slower to save power"
+     "While incoming resources overlap the outgoing room",
+     "After the new room has finished releasing the old one",
+     "Before any gameplay assets have started loading"
     ],
-    "why": "A modern eight-core CPU completes several instructions per cycle on each core. Clock speed captures only one of the factors."
+    "why": "A steady-state capture can miss the overlap that causes the peak."
    },
    {
-    "question": "Which technique from memory-starved eras is still common on phones and standalone VR?",
+    "question": "Two signs share the same art. What actually saves texture memory?",
     "answers": [
-     "Texture atlases and streaming",
-     "Racing the beam",
-     "Analog trajectory computers"
+     "Point both materials at one resident image",
+     "Create separate images with identical dimensions",
+     "Pack both copies into the same download archive"
     ],
-    "why": "Tight memory and bandwidth budgets still reward packing textures and loading only what is nearby."
+    "why": "Storage compression and allocation are separate. Referencing one allocation avoids a duplicate at runtime."
+   }
+  ]
+ },
+ "mode-7": {
+  "question": "The track rotates, but the road looks just as wide in the distance as it does under the car. How do you add depth?",
+  "answers": [
+   "Sample more map units per pixel near the horizon",
+   "Use the same larger sampling step on every row",
+   "Rotate the complete background a few degrees farther"
+  ],
+  "why": "A single affine transform preserves parallel lines. Row-dependent sampling lets the apparent width shrink with distance.",
+  "practice": [
+   {
+    "question": "Only the distant checks sparkle when you drive. Which change targets that artifact?",
+    "answers": [
+     "Choose a coarser filtered image for distant rows",
+     "Increase the contrast of neighboring source texels",
+     "Keep the near-row sampling rate for all rows"
+    ],
+    "why": "Distant pixels represent a large area. Averaging that footprint limits aliasing."
+   }
+  ]
+ },
+ "build-portals": {
+  "question": "A room disappears through a wide doorway after you also see it through a narrow slit. Which change avoids the hole?",
+  "answers": [
+   "Track which parts of the window each visit covered",
+   "Keep only the first visited flag for the whole room",
+   "Always process the closest opening to that room first"
+  ],
+  "why": "A narrow first visit cannot rule out other openings. Process newly visible ranges as they arrive.",
+  "practice": [
+   {
+    "question": "Through two offset doors you see a room that should be blocked. What must travel to the second door?",
+    "answers": [
+     "The visible window remaining after the first door",
+     "The full original field of view of the camera",
+     "The distance from the eye to the nearest door"
+    ],
+    "why": "Each successive opening can only narrow the view on that path."
+   }
+  ]
+ },
+ "playstation-polygons": {
+  "question": "Rounding is off and corners move smoothly. The painted stripe still kinks where two triangles meet. What repairs it?",
+  "answers": [
+   "Interpolate UV over depth and reciprocal depth, then divide",
+   "Filter the nearest texture samples with a wider kernel",
+   "Reverse which of the two triangles enters the draw list"
+  ],
+  "why": "The bend comes from how texture coordinates vary across a receding surface. Filtering and draw order do not change those coordinates.",
+  "practice": [
+   {
+    "question": "Intersecting panels swap which one is on top during a pan. Each uses a single average depth. Why can finer buckets fail?",
+    "answers": [
+     "A panel can be nearer on one side and farther on the other",
+     "Both panels need more precision in their texture samples",
+     "The vertex positions need rounding before depth averaging"
+    ],
+    "why": "No single order can describe intersecting surfaces. Split them or test depth per pixel."
+   }
+  ]
+ },
+ "doom-renderer": {
+  "question": "A stair riser looks correct but the upper room goes black. Which clipping update should you inspect?",
+  "answers": [
+   "Raise the bottom clip without sealing the full column",
+   "Seal the column as soon as the lower wall is painted",
+   "Defer all steps until after the far room has been drawn"
+  ],
+  "why": "A step hides only the lower portion. Adding its whole horizontal interval to solidsegs rejects the distant wall above it.",
+  "practice": [
+   {
+    "question": "A floor texture bridges a gap between two visible patches. Which change fixes the span builder?",
+    "answers": [
+     "Close each run when the row leaves plane coverage",
+     "Stretch a single run from the first to last marked pixel",
+     "Sort runs by their average distance from the camera"
+    ],
+    "why": "One plane can have disjoint visible pieces. The gap belongs to a different surface."
+   }
+  ]
+ },
+ "quake-surface-cache": {
+  "question": "A lamp moves off a wall, leaving a bright square until the camera changes detail. Which cache check is missing?",
+  "answers": [
+   "Invalidate when the previous build included a light that left",
+   "Invalidate only when the new frame has an active light",
+   "Invalidate whenever the eye moves inside the same room"
+  ],
+  "why": "The old patch still contains dynamic illumination. The transition back to baked lighting also requires a rebuild.",
+  "practice": [
+   {
+    "question": "A PVS marks a room as potentially visible, but a closed door hides it. What should you do?",
+    "answers": [
+     "Keep it as a candidate and test current occlusion",
+     "Draw every marked surface over the closed door",
+     "Delete the room from the baked set for future frames"
+    ],
+    "why": "A conservative set can include false positives. Current visibility can change when the door opens."
    }
   ]
  },
@@ -3755,6 +3855,26 @@
      "Splitting 200 items across 8 threads leaves 4 threads permanently deadlocked waiting for a mutex"
     ],
     "why": "Parallel dispatch has fixed per-job overhead (often several microseconds) plus cache ping-pong when adjacent outputs share 64-byte cache lines. Batch items into coarse chunks (e.g., 64+ items per job) and profile against the single-threaded baseline."
+   }
+  ]
+ },
+ "spacewar-gravity": {
+  "question": "Adding a star makes the display flicker. Every frame also interprets the same ship outline. Which change keeps the new steering behavior?",
+  "answers": [
+   "Compile the outline once and reuse its drawing commands",
+   "Compute the star’s pull once at launch and keep it constant",
+   "Redraw the ship only when the player presses a control"
+  ],
+  "why": "The outline is stable. Gravity depends on the current position, and the ship moves even when the player releases the controls.",
+  "practice": [
+   {
+    "question": "Your probe circles the star but a shot fired alongside it travels straight. What isolates the cause?",
+    "answers": [
+     "Log which bodies receive the attraction update",
+     "Compare the persistence of the two glowing trails",
+     "Count the vertices used to draw each body"
+    ],
+    "why": "The force selection changes motion. The two display choices change how the path looks."
    }
   ]
  },

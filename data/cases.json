@@ -731,5 +731,31 @@
    "input-buffering"
   ],
   "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs."
+ },
+ {
+  "game": "DOOM",
+  "studio": "id Software",
+  "venue": "GDC 2011",
+  "concepts": [
+   "doom-renderer"
+  ],
+  "takeaway": "Tom Hall and John Romero revisit how a level designer could make a place feel larger and less predictable by using height changes and different lighting across connected spaces.",
+  "title": "Classic Game Postmortem - DOOM",
+  "by": "Tom Hall and John Romero",
+  "year": 2011,
+  "url": "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem"
+ },
+ {
+  "game": "Quake",
+  "studio": "id Software",
+  "venue": "Graphics Programming Black Book",
+  "concepts": [
+   "quake-surface-cache"
+  ],
+  "takeaway": "Quake kept lit wall texels in surface space. The software renderer could turn the camera and resample the wall without combining each brick with its lighting all over again.",
+  "title": "Quake’s Lighting Model: Surface Caching",
+  "by": "Michael Abrash",
+  "year": 1997,
+  "url": "https://valvedev.info/archives/abrash/chap68.html"
  }
 ]

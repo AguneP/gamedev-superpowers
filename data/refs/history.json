@@ -1,6 +1,9 @@
 {
  "first-video-games": {
-  "symptoms": [],
+  "symptoms": [
+   "Ball lands short at low update rates",
+   "Changing the render rate changes a throw"
+  ],
   "engines": {
    "unity": "Rigidbody2D applies gravity (Gravity Scale) and Linear Damping in FixedUpdate at Time.fixedDeltaTime.",
    "unreal": "Projectile Movement Component: Projectile Gravity Scale, Bounciness and Friction.",
@@ -21,6 +24,16 @@
    },
    {
     "kind": "article",
+    "title": "The Origin of Spacewar!",
+    "by": "J. M. Graetz",
+    "year": 1981,
+    "venue": "www.masswerk.at",
+    "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
+    "where": "Spacewar! Complete",
+    "why": "One of the designers recalls the computational cost of adding a star that pulls on the ships."
+   },
+   {
+    "kind": "article",
     "title": "Spacewar!",
     "by": "Computer History Museum",
     "year": "",
@@ -31,7 +44,7 @@
    }
   ],
   "avoid": "Don't write your own ball integrator in a project that already uses the engine's rigidbody physics, unless the arc must be exactly the same on every run or machine (artillery, golf, replays). For a teaching demo or a retro look it is fine; for ordinary props let the engine do it. Never apply drag as velocity *= 0.99 per frame, because it depends on frame rate.",
-  "verify": "Step the same throw at dt = 1/15, 1/60 and 1/240 and compare where it lands: with semi-implicit Euler the 1/60 and 1/240 results should differ by under 2%. After each bounce the apex height should shrink by the restitution squared (e.g. e = 0.8 gives 0.64 of the previous height, +/- 2%). Run the same simulation twice with a fixed step and assert the positions are bit-identical."
+  "verify": "Replay one launch at fixed physics frequency across several display rates. Compare the first landing against a much finer integration of the same launch. Record the drift separately from display smoothness."
  },
  "arcade-hardware": {
   "symptoms": [
@@ -47,38 +60,53 @@
   "refs": [
    {
     "kind": "article",
-    "title": "Pong — World Video Game Hall of Fame",
-    "by": "The Strong National Museum of Play",
-    "year": "2015",
-    "venue": "museumofplay.org",
-    "url": "https://www.museumofplay.org/games/pong/",
-    "where": "Whole page",
-    "why": "Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey.",
+    "title": "Pong: Vertical Ball Control",
+    "by": "Paul Falstad",
+    "year": "",
+    "venue": "www.falstad.com",
+    "url": "https://www.falstad.com/pong/vbc.html",
+    "where": "HIT and the paddle position bits",
+    "why": "Trace the actual position inputs to the change in vertical speed.",
     "first": true
    },
    {
     "kind": "article",
-    "title": "Timeline of Computer History: 1972",
-    "by": "Computer History Museum",
+    "title": "Pong",
+    "by": "Paul Falstad",
     "year": "",
-    "venue": "computerhistory.org",
-    "url": "https://www.computerhistory.org/timeline/1972/",
-    "where": "1972 entries",
-    "why": "Dates for the Odyssey and Pong in the wider computing timeline."
+    "venue": "www.falstad.com",
+    "url": "https://www.falstad.com/pong/index.html",
+    "where": "Circuit simulation and schematics",
+    "why": "Inspect the mix of logic chips and timers and the linked board diagrams."
    },
    {
-    "book": "gamefeel",
-    "where": "Chapter 10, Game Feel in Asteroids & Classic Arcade Controls",
-    "why": "Shows how simple mechanical input-to-angle curves created lasting skill expression on early hardware."
+    "kind": "article",
+    "title": "50 Years of Fun With Pong",
+    "by": "Dag Spicer",
+    "year": 2022,
+    "venue": "computerhistory.org",
+    "url": "https://computerhistory.org/blog/50-years-of-fun-with-pong/",
+    "where": "The first prototype",
+    "why": "Places Alcorn’s prototype at Atari and explains the constraints of building a cabinet."
+   },
+   {
+    "kind": "article",
+    "title": "Odyssey video game system",
+    "by": "Computer History Museum",
+    "year": "",
+    "venue": "CHM Revolution",
+    "url": "https://www.computerhistory.org/revolution/computer-games/16/190/782",
+    "where": "Date introduced",
+    "why": "Dates the home console and explains why its games used screen overlays."
    }
   ],
   "avoid": "Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.",
-  "verify": "Simulate 1,000 hits at random offsets and assert the outgoing angle stays within -60 to +60 degrees and rises steadily with the offset, that the ball's speed is unchanged within 0.1%, and that the vertical speed never falls below a minimum so the ball cannot go flat. Then run a bot that aims for a corner: it should reach the target within one segment. Compare mean rally length with a mirror bounce, which should be endless for the same bot."
+  "verify": "Sweep the hit point from top to bottom with one incoming vector. Check monotone vertical speed, bounded angles and a single response per hit. The plain paddle must preserve vertical speed and the model must preserve total speed."
  },
  "racing-the-beam": {
   "symptoms": [
-   "Screen tearing",
-   "Horizontal line where two frames meet"
+   "A register change splits a scanline",
+   "An extra branch makes a row of pixels slip"
   ],
   "engines": {
    "unity": "QualitySettings.vSyncCount = 1 waits for vertical blank before presenting a frame.",
@@ -92,20 +120,40 @@
     "title": "Stella Programmer's Guide",
     "by": "Steve Wright",
     "year": "1979",
-    "venue": "Atari (reproduced at AtariHQ)",
-    "url": "https://atarihq.com/danb/files/stella.pdf",
-    "where": "Section 3: TV protocol and synchronization",
-    "why": "The original developer manual: 228 color clocks and 76 CPU cycles per scanline, and the registers written each line.",
+    "venue": "Atari, transcribed at AtariAge",
+    "url": "https://www.atariage.com/2600/programming/2600_101/docs/stella.html",
+    "where": "Sections 3.1 and 3.2 on horizontal timing and synchronization",
+    "why": "Relates 228 color clocks to 76 CPU cycles and explains how the program waits for a new line.",
     "first": true
    },
    {
     "book": "racingbeam",
     "where": "Chapter 2, Combat",
     "why": "How the Atari VCS hardware constraints shaped every game that ran on it."
+   },
+   {
+    "kind": "article",
+    "title": "Atari 2600 Programming for Newbies - Sessions 3 and 6: The TIA and the 6502",
+    "by": "Andrew Davie",
+    "year": "",
+    "venue": "www.randomterrain.com",
+    "url": "https://www.randomterrain.com/atari-2600-memories-tutorial-andrew-davie-03.html",
+    "where": "The TIA and the 6502",
+    "why": "Works through the three color clocks per CPU cycle and synchronization with WSYNC."
+   },
+   {
+    "kind": "article",
+    "title": "Atari Video Computer System 2600",
+    "by": "Marko Mäkelä",
+    "year": "",
+    "venue": "www.ktverkko.fi",
+    "url": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html",
+    "where": "Internal memory",
+    "why": "Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip."
    }
   ],
-  "avoid": "Don't emulate a cycle-counted scanline kernel in a modern engine; for a retro look use a post-process or fragment shader that varies per line (palette swaps, wobble). V-Sync in an engine is not 'racing the beam', it just picks when the finished frame is shown. Only count CPU cycles per line if you are writing an emulator or a real 2600 program.",
-  "verify": "Print the budget per line and assert it adds up: 76 cycles, about 22.7 in horizontal blank plus 53.3 visible. Assert the rewrite interval is ceil(W / 76) lines (W = 76 gives 1, 100 gives 2, 200 gives 3) and that vertical detail is 192 divided by that number. For the V-Sync notes, record frame times with it on: they should cluster at multiples of the refresh interval (16.7 ms at 60 Hz) within 1 ms."
+  "avoid": "Use a scanline shader for a visual effect. Count cycles when targeting the VCS or emulating its timing. Display synchronization alone cannot reproduce writes inside a line.",
+  "verify": "Compare planned loops of 76 and 77 cycles. Check each register write against its pixel deadline, including taken branches. A two-line plan has 152 cycles in total. Confirm actual timing in an emulator trace."
  },
  "tiles-and-sprites": {
   "symptoms": [
@@ -120,25 +168,45 @@
   "vr": "Flat tilemaps can be used as floors or wall panels in VR; there is no sprite limit to emulate.",
   "refs": [
    {
-    "kind": "article",
-    "title": "NES Architecture: A Practical Analysis",
-    "by": "Rodrigo Copetti",
-    "year": "2019",
-    "venue": "copetti.org",
-    "url": "https://www.copetti.org/writings/consoles/nes/",
-    "where": "Graphics: tiles, background layer and sprites",
-    "why": "Memory sizes, nametables, tiles and the sprite limits explained with diagrams.",
+    "kind": "source",
+    "title": "NesPpu.cpp",
+    "by": "Mesen 2 contributors",
+    "year": "",
+    "venue": "Mesen 2",
+    "url": "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp",
+    "where": "ProcessSpriteEvaluation",
+    "why": "Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.",
     "first": true
    },
    {
-    "kind": "docs",
-    "title": "PPU sprite evaluation",
-    "by": "NESdev Wiki",
+    "kind": "article",
+    "title": "NES / Famicom Architecture | A Practical Analysis",
+    "by": "Rodrigo Copetti",
     "year": "",
-    "venue": "nesdev.org",
-    "url": "https://www.nesdev.org/wiki/PPU_sprite_evaluation",
-    "where": "Whole page",
-    "why": "Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag."
+    "venue": "www.copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/nes/",
+    "where": "Model, memory and graphics",
+    "why": "Covers the Famicom launch, work RAM, background tiles and limits on sprites."
+   },
+   {
+    "kind": "article",
+    "title": "Sprite Rendering on the NES",
+    "by": "Emulation Online",
+    "year": "",
+    "venue": "www.emulationonline.com",
+    "url": "https://www.emulationonline.com/systems/nes/sprite-rendering/",
+    "where": "OAM layout and test ROM",
+    "why": "Follows the sprite attributes from CPU memory into the PPU."
+   },
+   {
+    "kind": "docs",
+    "title": "Nintendo Entertainment System Documentation",
+    "by": "NES documentation contributors",
+    "year": "",
+    "venue": "raw.githubusercontent.com",
+    "url": "https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt",
+    "where": "PPU, Name Tables and Attribute Tables",
+    "why": "Check the background layout against the sprite storage."
    }
   ],
   "avoid": "Don't use a tilemap for free-form, rotated or per-pixel destructible worlds; use sprites, meshes or a pixel simulation. Don't copy the 8-sprites-per-line limit or the flicker unless the person asks for retro authenticity, and then make it a toggle. If the engine has a tilemap component, use it instead of a hand-written array and draw loop.",
@@ -157,15 +225,25 @@
   "vr": "Column raycasting cannot look up or down correctly, so it breaks in a headset. VR needs a true perspective view per eye.",
   "refs": [
    {
-    "kind": "article",
-    "title": "Raycasting",
-    "by": "Lode Vandevenne",
-    "year": "2004",
-    "venue": "Lode's Computer Graphics Tutorial",
-    "url": "https://lodev.org/cgtutor/raycasting.html",
-    "where": "The basic idea; DDA; perpendicular distance",
-    "why": "The standard tutorial: camera plane, DDA stepping and the fisheye correction, with code.",
+    "kind": "source",
+    "title": "WL_DR_A.ASM",
+    "by": "id Software",
+    "year": "",
+    "venue": "raw.githubusercontent.com",
+    "url": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM",
+    "where": "AsmRefresh, vertentry and horizentry",
+    "why": "Follow alternating grid intercepts and tile lookups in the original assembly.",
     "first": true
+   },
+   {
+    "kind": "source",
+    "title": "WL_DRAW.C",
+    "by": "id Software",
+    "year": "",
+    "venue": "raw.githubusercontent.com",
+    "url": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DRAW.C",
+    "where": "CalcHeight and HitVertWall",
+    "why": "Find the forward projection and the offset into the texture."
    },
    {
     "book": "gebb-wolf3d",
@@ -174,15 +252,37 @@
    },
    {
     "book": "gebb-doom",
-    "where": "Chapter 3, Moving from Raycasting to BSP",
-    "why": "Explains exactly which limits of 2D grid raycasting led id Software to invent DOOM's sector/BSP renderer."
+    "where": "Software renderer",
+    "why": "Places the 1993 move to sectors and wall segments in context."
+   },
+   {
+    "kind": "article",
+    "title": "Raycasting",
+    "by": "Lode Vandevenne",
+    "year": "",
+    "venue": "lodev.org",
+    "url": "https://lodev.org/cgtutor/raycasting.html",
+    "where": "DDA and perpendicular wall distance",
+    "why": "Derives the camera-plane form used in the demo."
+   },
+   {
+    "kind": "article",
+    "title": "Wolfenstein 3D",
+    "by": "id Software",
+    "year": "",
+    "venue": "store.steampowered.com",
+    "url": "https://store.steampowered.com/app/2270/Wolfenstein_3D/",
+    "where": "About This Game",
+    "why": "Dates the original PC game to 1992."
    }
   ],
-  "avoid": "Don't use column raycasting when you need slopes, floors at different heights, rooms above rooms, looking up and down, or VR; use the engine's 3D renderer. Don't write a software raycaster in an engine that already has 3D unless the point is a retro look or learning. A per-pixel CPU loop at 1080p is too slow, so render at a low resolution such as 320 x 200 or use a shader.",
-  "verify": "Put a wall at a known perpendicular distance d and assert the strip height equals screenHeight / d within 1 px. Face a flat wall head-on: with the correction on, all column heights must be equal within 1 px; with it off the center must differ visibly from the edges (a quick way to catch fisheye). Compare 10,000 random DDA ray results with a brute-force grid test, and log CPU time per frame at the chosen resolution (aim for under 2 ms)."
+  "avoid": "Use this first-hit column renderer for a level camera and opaque grid walls. Choose a renderer with vertical clipping for windows or stairs. Measure cost per column on the target hardware before choosing a resolution.",
+  "verify": "Face a perpendicular wall at depth d. Require a projected unit height of focalLength / d within one pixel. Switch to Euclidean distance and check for shorter outer columns. Log crossed cells as well as ray count."
  },
  "hardware-generations": {
-  "symptoms": [],
+  "symptoms": [
+   "A texture pack fits on disk but exceeds the device memory budget"
+  ],
   "engines": {
    "unity": "The Memory Profiler package captures snapshots on target hardware.",
    "unreal": "memreport -full and Memory Insights in Unreal Insights.",
@@ -191,33 +291,78 @@
   "vr": "Standalone headsets share mobile-class memory between both eyes' render targets, so budgets are tight.",
   "refs": [
    {
-    "kind": "article",
-    "title": "Architecture of Consoles",
-    "by": "Rodrigo Copetti",
-    "year": "",
-    "venue": "copetti.org",
-    "url": "https://www.copetti.org/writings/consoles/",
-    "where": "Choose a console; see CPU and memory sections",
-    "why": "Detailed, sourced hardware write-ups for each console generation.",
+    "kind": "docs",
+    "title": "PS5: The Ultimate FAQ",
+    "by": "Sid Shuman",
+    "year": 2020,
+    "venue": "blog.playstation.com",
+    "url": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/",
+    "where": "Launch dates and hardware specifications",
+    "why": "Lists system memory separately from storage capacity.",
     "first": true
    },
    {
     "kind": "article",
-    "title": "PlayStation Architecture: A Practical Analysis",
-    "by": "Rodrigo Copetti",
-    "year": "2020",
-    "venue": "copetti.org",
-    "url": "https://www.copetti.org/writings/consoles/playstation/",
-    "where": "CPU; memory",
-    "why": "The 33.87 MHz R3000A, 2 MB of main RAM and the move to hardware polygons."
+    "title": "Atari Video Computer System 2600",
+    "by": "Marko Mäkelä",
+    "year": "",
+    "venue": "www.ktverkko.fi",
+    "url": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html",
+    "where": "Internal memory",
+    "why": "Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip."
    },
    {
-    "book": "gea3",
-    "where": "Ch. 3 Fundamentals of Software Engineering for Games",
-    "why": "Connects console CPU caches, SIMD, memory hierarchy and GPU evolution to modern engine design."
+    "kind": "article",
+    "title": "NES / Famicom Architecture | A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "",
+    "venue": "www.copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/nes/",
+    "where": "Model, memory and graphics",
+    "why": "Covers the Famicom launch, work RAM, background tiles and limits on sprites."
+   },
+   {
+    "kind": "article",
+    "title": "Super Nintendo / Famicom Architecture | A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "",
+    "venue": "www.copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+    "where": "Model, WRAM and graphics",
+    "why": "Dates the Super Famicom, documents its work RAM and breaks down the F-Zero track effect."
+   },
+   {
+    "kind": "article",
+    "title": "PlayStation Architecture | A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "",
+    "venue": "www.copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/playstation/",
+    "where": "Model, memory and graphics",
+    "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion."
+   },
+   {
+    "kind": "article",
+    "title": "Nintendo 64 Architecture | A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "",
+    "venue": "www.copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+    "where": "Model and memory layout",
+    "why": "Distinguishes the base CPU-addressable memory from the extra bits used by the graphics hardware."
+   },
+   {
+    "kind": "article",
+    "title": "PlayStation 2 Architecture | A Practical Analysis",
+    "by": "Rodrigo Copetti",
+    "year": "",
+    "venue": "www.copetti.org",
+    "url": "https://www.copetti.org/writings/consoles/playstation-2/",
+    "where": "Model and Emotion Engine",
+    "why": "Dates the Japanese launch and identifies the two banks of main memory."
    }
   ],
   "avoid": "Don't use the old-hardware numbers as a budget for a modern project, and don't compare clock speeds across generations. Real limits come from profiling the target device. Don't spend time on memory savings until a snapshot shows memory is the problem.",
-  "verify": "Add assertions for the conversions: a 64 x 64 RGBA8 texture is 16,384 bytes, so 128 bytes holds none and 16 GB holds 1,048,576. Capture a memory snapshot on the target device (not only the editor) and keep peak use below about 80% of that device's RAM. Log the largest categories (textures, meshes, audio) so the next saving goes where the bytes are."
+  "verify": "For the capacity model, verify that 64 × 64 × 4 bytes fits 128 times into 2 MiB. For the real budget, capture the peak during a level transition on the target device, including old and new resources alive together."
  }
 }
