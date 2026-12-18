@@ -2285,13 +2285,13 @@
   ]
  },
  "pixel-scaling": {
-  "question": "A 320 × 180 canvas must fit wholly inside 1366 × 768 with equal pixel widths and heights. What is the largest usable integer scale?",
+  "question": "A 320×180 pixel-art game runs fullscreen on a 1366×768 laptop, stretched to fill the screen. Players say thin lines change thickness and checkered floors crawl when the camera pans. What is the cause and the usual fix?",
   "answers": [
-   "4× with borders",
-   "5× with cropping",
-   "4.27× stretched to the edges"
+   "A 4.27× scale makes art pixels 4 or 5 screen pixels wide; scale by 4× with nearest sampling and fill the rest with a border",
+   "Nearest sampling is the problem; switch to bilinear filtering so pixels blend smoothly",
+   "The camera moves at fractional speeds; round the camera speed to whole pixels per second"
   ],
-  "why": "Four times gives 1280 × 720. Five times exceeds the viewport and a fractional scale produces unequal pixel widths.",
+  "why": "At a non-integer scale some art columns must cover one more screen pixel than others, and as the camera moves the extra pixel shifts. Integer scaling makes every art pixel identical; bilinear blurs the art, and camera speed does not change the uneven widths.",
   "practice": [
    {
     "question": "At 2.5× scale, how many output columns cover two adjacent source columns together?",
@@ -2305,13 +2305,13 @@
   ]
  },
  "parallax-layers": {
-  "question": "The camera moves 240 px right. The mountains should drift 60 px left on screen. Which factor gives that motion?",
+  "question": "A side-scroller's far mountains move at factor 0.3 and look great, but the trees the player walks in front of also scroll at 0.8 instead of 1.0, and enemies standing by them seem to slide. What is wrong?",
   "answers": [
-   "0.25",
-   "0.75",
-   "4.0"
+   "Gameplay objects and the layer they stand on must use factor 1.0; parallax belongs only to purely decorative layers",
+   "The factors must sum to 1.0 across all layers, so the trees need 0.7",
+   "Parallax only works with a perspective camera; switch the 2D camera to perspective"
   ],
-  "why": "Divide 60 by 240 to get 0.25. The negative sign in the screen offset makes the mountains move left.",
+  "why": "Factor 1.0 means 'moves with the world'. Enemies live in world space, so any layer they visually stand on must scroll at 1.0 or the two drift apart. Factors are independent per layer, and an orthographic camera is the usual choice for 2D parallax.",
   "practice": [
    {
     "question": "The camera travels right. Both hills and trees scroll at 1×. What change makes the hills feel farther away?",

@@ -70,14 +70,6 @@
     "first": true
    },
    {
-    "kind": "docs",
-    "title": "League of Legends VFX Style Guide",
-    "by": "Riot Games",
-    "year": "2017",
-    "why": "Rules for value, saturation and color that keep gameplay effects readable over the map.",
-    "url": "https://nexus.leagueoflegends.com/wp-content/uploads/2017/10/VFX_Styleguide_final_public_hidpjqwx7lqyx0pjj3ss.pdf"
-   },
-   {
     "kind": "talk",
     "title": "Visual Effects Bootcamp: Artistic Principles of VFX",
     "by": "Hadidjah Chamberlain, Jason Keyser",

@@ -41,6 +41,14 @@
     "book": "animatorskit",
     "where": "Poses & Silhouettes",
     "why": "Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action."
+   },
+   {
+    "kind": "article",
+    "title": "Clarity in League",
+    "by": "Riot Games",
+    "year": "dev blog",
+    "why": "Silhouettes as the first test of champion readability in a fast game.",
+    "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
    }
   ],
   "avoid": "Don't spend a silhouette pass on characters that are always seen small, from one angle, or that are told apart by colour (top-down crowds, background NPCs). Don't force it on a style that relies on interior detail or colour on purpose, such as 16 px pixel art or flat-colour icons. Treat the check as a gate for heroes, enemies and pickups the player must identify fast, not a reason to redraw every asset. If a shape fails at gameplay size, fix the pose or outline rather than adding rim lights or outlines to rescue it.",
@@ -135,6 +143,14 @@
     "book": "rtr4",
     "where": "Chapter 6, Magnification & Point Sampling",
     "why": "Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints."
+   },
+   {
+    "kind": "article",
+    "title": "Choosing the resolution of your 2D art assets",
+    "by": "Unity",
+    "year": "blog",
+    "why": "Reference resolutions, pixels per unit and scaling for 2D games.",
+    "url": "https://unity.com/blog/engine-platform/choosing-the-resolution-of-your-2d-art-assets"
    }
   ],
   "avoid": "Don't force integer scaling for games that are not pixel art (filtered 3D, high-resolution or vector art). Don't force it when window sizes are unknown and the black bars would be large, as on many phones and ultrawide monitors. Rotated or smoothly scaled sprites and sub-pixel camera moves are part of some looks and conflict with it. In those cases scale to fit with filtering, or render at a larger internal resolution.",
@@ -177,6 +193,14 @@
     "book": "colorandlight",
     "where": "Atmospheric Perspective",
     "why": "Shows how combining slower motion with reduced contrast and cooler haze separates far parallax planes."
+   },
+   {
+    "kind": "docs",
+    "title": "Parallax2D",
+    "by": "Godot Engine",
+    "year": "stable",
+    "why": "Scroll scale, repeat size and how parallax layers follow the camera.",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_parallax2d.html"
    }
   ],
   "avoid": "Don't add parallax to a game with a fixed single screen, or to a 3D game with a perspective camera, where real depth already makes distant things move less. Keep it to about three to five layers: each full-screen layer adds overdraw, which matters on mobile and the web. Skip it where the background has to line up with gameplay, such as platforms or collision drawn in the art.",
@@ -261,6 +285,14 @@
     "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html",
     "where": "Custom split & weighted normals",
     "why": "Shows how a 1-segment bevel plus face-weighted normals gives clean rounded edges without baking a normal map."
+   },
+   {
+    "kind": "talk",
+    "title": "The Ultimate Trim: Texturing Techniques of Sunset Overdrive",
+    "by": "Morten Olsen (Insomniac Games)",
+    "year": "GDC 2015",
+    "why": "Beveled edges faked in normal maps across a whole city.",
+    "url": "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques"
    }
   ],
   "avoid": "Don't bevel meshes that are seen small or far away, in flat-shaded low-poly styles, or on mobile where extra segments cost triangles. A normal map baked from a high-poly mesh, or custom normals (smooth by angle, weighted normals), can give the same highlight without geometry. Don't add segments when the bevel is narrower than a pixel at gameplay distance, and skip hidden faces and interior edges.",
@@ -279,6 +311,15 @@
   "vr": "Check the silhouette from several head positions.",
   "refs": [
    {
+    "kind": "paper",
+    "title": "Continuous Shading of Curved Surfaces",
+    "by": "Henri Gouraud",
+    "year": "1971",
+    "why": "Interpolating vertex shading across polygons so a faceted mesh looks smooth.",
+    "doi": "10.1109/T-C.1971.223313",
+    "first": true
+   },
+   {
     "kind": "docs",
     "title": "Shading",
     "by": "Blender Foundation",
@@ -286,8 +327,7 @@
     "venue": "Blender manual",
     "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html",
     "where": "Shade Smooth and Shade Flat",
-    "why": "See how normals affect shading while geometry stays fixed.",
-    "first": true
+    "why": "See how normals affect shading while geometry stays fixed."
    },
    {
     "book": "rtr4",
@@ -298,6 +338,22 @@
     "book": "fged2",
     "where": "Chapter 7, Shading & Surface Normals",
     "why": "Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries."
+   },
+   {
+    "kind": "paper",
+    "title": "Illumination for computer generated pictures",
+    "by": "Bui Tuong Phong",
+    "year": "1975",
+    "why": "Interpolating normals, not colors, across each polygon.",
+    "doi": "10.1145/360825.360839"
+   },
+   {
+    "kind": "docs",
+    "title": "Normals",
+    "by": "Blender",
+    "year": "manual",
+    "why": "Split normals, sharp edges and auto smooth for hard-surface models.",
+    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html"
    }
   ],
   "avoid": "Don't use smooth shading or a normal map to fix an angular silhouette: the outline stays faceted, so add geometry or accept the style. Don't smooth a hard-surface mesh across its whole surface, which gives dark smudges at sharp corners; use an angle threshold (about 30° to 60°), smoothing groups or split normals. For a deliberate low-poly look, keep flat shading and don't smooth it to \"clean it up\".",

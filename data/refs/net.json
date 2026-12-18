@@ -35,6 +35,14 @@
     "book": "mgp",
     "where": "Chapter 5, Object Replication & Chapter 6, RPCs",
     "why": "Step-by-step C++ design of stateful object replication alongside remote procedure calls."
+   },
+   {
+    "kind": "docs",
+    "title": "High-level multiplayer",
+    "by": "Godot Engine",
+    "year": "stable",
+    "why": "RPC modes, authority and MultiplayerSynchronizer for replicated state.",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
    }
   ],
   "avoid": "Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.",
@@ -76,6 +84,14 @@
     "book": "mgp",
     "where": "Chapter 10, Scalability & Bandwidth Filtering",
     "why": "Practical techniques for spatial relevancy, update priority queues and packet budgets."
+   },
+   {
+    "kind": "article",
+    "title": "State Synchronization",
+    "by": "Glenn Fiedler",
+    "year": "2015",
+    "why": "Priority accumulators that decide which objects fit in each packet.",
+    "url": "https://gafferongames.com/post/state_synchronization/"
    }
   ],
   "avoid": "Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.",
@@ -117,6 +133,14 @@
     "book": "mgp",
     "where": "Chapter 10, Dedicated Servers & Sharding",
     "why": "Covers server authority handoffs, session state and cross-zone persistence."
+   },
+   {
+    "kind": "slides",
+    "title": "Shared World Shooter: Destiny's Networked Mission Architecture (slides)",
+    "by": "Justin Truman (Bungie)",
+    "year": "GDC 2015",
+    "why": "Slides on moving players between activity hosts and the shared world.",
+    "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
    }
   ],
   "avoid": "Do not build a multi-server handoff protocol for a game that runs in one server process, uses lobbies and matches, or changes areas behind a loading screen; a scene change that saves state through a session service is enough. Signals that you need it: one continuous world split across several server processes, and players crossing the border during play. Start with the loading screen version and add early preparation only when the measured pause at the border is unacceptable.",
@@ -158,6 +182,14 @@
     "book": "mgp",
     "where": "Chapter 6, Peer-to-Peer & Host Migration",
     "why": "Explains host election, state snapshots and resuming cleanly after a host disconnects."
+   },
+   {
+    "kind": "talk",
+    "title": "Shared World Shooter: Destiny's Networked Mission Architecture",
+    "by": "Justin Truman (Bungie)",
+    "year": "GDC 2015",
+    "why": "Host migration of mission hosts in a shipped console game.",
+    "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
    }
   ],
   "avoid": "Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.",
