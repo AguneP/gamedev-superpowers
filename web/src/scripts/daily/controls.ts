@@ -86,12 +86,11 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
   try {
     const kit = await loadKit();
     if (!controls.isConnected) return;
-    let playing = animated && !reduced;
+    let playing = animated;
     for (const [i, option] of options.entries()) {
       const draw = lookScene(kit, round.scene, round.shown[i]);
       const view = mountStage(option.querySelector('canvas')!, LOOK_SIZE.width, LOOK_SIZE.height, draw, playing);
       views.push(view);
-      if (reduced) view.play(false, keyFrame[round.scene]);
     }
     if (!animated) return;
     const play = button(playing ? 'Ⅱ Pause' : '▶ Play both', 'daily-text');
@@ -276,13 +275,12 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
     if (tune && views.length) {
       state.shots.push(guess);
       const duration = tuneSeconds(round, guess);
-      const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       less.disabled = more.disabled = submit.disabled = input.disabled = true;
-      views[0].play(animate, 0);
+      views[0].play(true, 0);
       setTimeout(() => {
         views[0].play(false, duration);
         finish();
-      }, animate ? duration * 1000 : 0);
+      }, duration * 1000);
     } else finish();
   };
   input.onkeydown = (event) => { if (event.key === 'Enter') submit.click(); };
