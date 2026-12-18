@@ -683,7 +683,7 @@
       if (I.auto) {
         const bt = S.bot; bt.wait -= dt;
         if (!S.charging && !S.ball && bt.wait <= 0) { press = true; if (P.auto) S.pick = bt.n % 3; bt.aim = this.need(BASKETS[P.auto ? S.pick : S.assigned].x - 80) + (Math.random() - 0.5) * (P.comp ? 0.24 * Math.exp(-bt.n / 8) + 0.03 : 0.24); }
-        hold = S.charging && S.charge < bt.aim;
+        hold = S.charge < bt.aim;
       } else { press = I.pressed.has('Space'); hold = I.keys.has('Space'); left = I.pressed.has('ArrowLeft'); right = I.pressed.has('ArrowRight'); }
       if (P.auto && !S.charging) S.pick = U.clamp(S.pick + (right ? 1 : 0) - (left ? 1 : 0), 0, 2);
       if (press && !S.ball && !S.charging) { S.charging = true; S.charge = 0; }
@@ -830,7 +830,7 @@
         const ranked = [...S.r].sort((a, b) => b.d - a.d);
         S.r.forEach((r) => {
           const rank = ranked.indexOf(r), behind = lead - r.d;
-          r.boost = P.loop === 'none' ? 1 : P.loop.startsWith('positive') ? [2.2, 1.2, 0.6, 0.2][rank] : U.clamp(behind / 25, 0, 3);
+          r.boost = P.loop === 'none' ? 1 : P.loop.startsWith('positive') ? [2.2, 1.2, 0.6, 0.2][rank] : U.clamp(behind / 8, 0, 3);
         });
       }
       S.r.forEach((r, k) => {
@@ -860,7 +860,7 @@
         S.r.forEach((r, k) => { const y = 104 + k * 32; U.shadow(ctx, X(r.d), y, 0, 16); U.hero(ctx, X(r.d), y, { h: 22, color: RACER_COLORS[k], run: r.d * 0.8 }); if (r.boost > 1.5) U.fx.draw(ctx, [{ x: X(r.d) - 14, y: y - 8, r: 2, life: 1, max: 1, color: RACER_COLORS[k] }]); });
         if (S.done > 0) S.order.forEach((k, place) => U.tag(ctx, X(S.r[k].d) + 22, 100 + k * 32, `${place + 1}`, place ? C.mute : C.yellow));
         // behind-the-leader graph
-        const gy = 226, gh = h - gy - 18, gx = 20, gw = w - 40, max = Math.max(60, ...S.gaps.flat());
+        const gy = 226, gh = h - gy - 18, gx = 20, gw = w - 40, max = Math.max(15, ...S.gaps.flat());
         U.panel(ctx, gx - 8, gy - 6, gw + 16, gh + 12);
         for (let k = 0; k < 4; k++) U.curve(ctx, S.gaps.map((g, j) => [gx + (j / 450) * gw, gy + (g[k] / max) * gh]), RACER_COLORS[k], 2);
       });
