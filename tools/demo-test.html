@@ -20,6 +20,11 @@
 const [hashList, filmArg] = location.hash.slice(1).split('@'); const only = (hashList || '').split(',').filter(Boolean);
 const film = filmArg ? filmArg.split(',').map(Number) : null; // e.g. #coyote-time@0.6,1.2,1.8 = snapshots at those seconds
 if (film) document.getElementById('g').style.gridTemplateColumns = `repeat(${film.length}, 320px)`;
+// What must happen when a demo plays itself for a minute. A character stuck on a wall throws no error.
+const stories = {
+  'sense-think-act': [(S) => S.state === 'chase', 'the guard never spots the thief'],
+  'perception-and-stealth': [(S) => S.meter > 0.3, 'the guard never sees the thief'],
+};
 const { defs, U } = Demo; const log = []; const g = document.getElementById('g');
 for (const [slug, def] of Object.entries(defs)) {
   if (only.length && !only.includes(slug)) continue;
@@ -37,7 +42,19 @@ for (const [slug, def] of Object.entries(defs)) {
     // every param at min and max
     for (const p of def.params) { const P2 = { ...P }; if (def.visible && !def.visible(p,P2)) P2.view='Analysis'; const vals = p.type === 'bool' ? [true, false] : p.type === 'select' ? p.options : [p.min, p.max];
       for (const v of vals) { P2[p.k] = v; const S2 = def.init(P2); for (let k = 0; k < 20; k++) def.update(S2, 1 / 60, P2, I); def.draw(ctx, S2, P2, 640, H, I); def.dispose?.(S2); } }
-    const S3 = def.init(P); for (let k = 0; k < 150; k++) def.update(S3, 1 / 60, P, I); Demo._mouse = I.mouse; def.draw(ctx, S3, P, 640, H, I); def.dispose?.(S3);
+    const S3 = def.init(P); for (let k = 0; k < 150; k++) def.update(S3, 1 / 60, P, I); Demo._mouse = I.mouse; def.draw(ctx, S3, P, 640, H, I);
+    // draw() must repaint the whole canvas, or moving things smear: no pixel may keep this fill color
+    ctx.fillStyle = '#f0f'; ctx.fillRect(0, 0, 640, H); def.draw(ctx, S3, P, 640, H, I);
+    const px = ctx.getImageData(0, 0, 640, H).data; let left = 0;
+    for (let k = 0; k < px.length; k += 4) if (px[k] === 255 && px[k + 1] === 0 && px[k + 2] === 255) left++;
+    def.dispose?.(S3);
+    if (left > 640 * H * 0.001) throw new Error(`draw() leaves ${(left / 6.4 / H).toFixed(1)}% of the previous frame on screen`);
+    if (stories[slug]) {
+      const [happens, problem] = stories[slug], S4 = def.init(P); let seen = false;
+      for (let k = 0; k < 3600 && !seen; k++) { def.update(S4, 1 / 60, P, I); seen = happens(S4); }
+      def.dispose?.(S4);
+      if (!seen) throw new Error(`${problem} in 60 s of self-play`);
+    }
   } catch (e) { err = e.stack.split('\n').slice(0, 2).join(' | '); }
   const ms = (performance.now() - t0);
   log.push(`${err ? 'FAIL' : 'ok  '} ${slug.padEnd(26)} ${ms.toFixed(0).padStart(5)} ms ${err || ''}`);

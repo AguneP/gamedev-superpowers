@@ -309,8 +309,8 @@
         // the two indirect argument records and the packed instance-ID buffer they point into
         const bx = 340, by = 240, mono = (t, y, col = C.mute) => U.text(c, t, bx, y, col, 9, 'left', U.MONO);
         U.text(c, 'DrawIndexedIndirect args (indexCount 36)', bx, by - 6, C.ink, 11);
-        mono(`cmd[0] { instanceCount: ${n1}, firstInstance: 0 }`, by + 12, C.yellow);
-        mono(`cmd[1] { instanceCount: ${n2}, firstInstance: ${n1} }`, by + 28, P.twoPhase ? C.good : C.mute);
+        mono(`cmd[0] instanceCount ${n1} firstInstance 0`, by + 12, C.yellow);
+        mono(`cmd[1] instanceCount ${n2} firstInstance ${n1}`, by + 28, P.twoPhase ? C.good : C.mute);
         mono(`CPU-driven: ${n1 + n2} draw calls, culled on CPU`, by + 52);
         mono(`GPU-driven: ${P.twoPhase ? 2 : 1} drawIndirect, 0 readback`, by + 68, C.ink);
         const ids = S.ids[0].concat(S.ids[1]), cell = Math.min(10, 616 / Math.max(1, ids.length)), iy = 340;
