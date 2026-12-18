@@ -196,7 +196,7 @@
   "level": "core",
   "tagline": "Separate a bent checkerboard from a jumping corner.",
   "text": "Tilt the platform slowly. The corners jump and the checks bend across a diagonal. The original PlayStation used ==fixed-point math== for geometry and sent whole-pixel screen positions to its GPU. Rounding caused the jumps. Inside a triangle, ==affine interpolation== advanced texture coordinates evenly across the screen even when the far edge receded. Smaller triangles reduce the bend, at the price of more geometry to transform and submit.",
-  "prompt": "Rasterize the same tilted quad with affine UVs and with interpolated UV over depth divided by interpolated reciprocal depth. Toggle vertex rounding independently. Subdivide in object space. Keep the comparison camera, texture and silhouette fixed apart from rounding.",
+  "prompt": "Rasterize the same tilted quad with affine UVs and with interpolated UV over depth divided by interpolated reciprocal depth. Toggle vertex rounding independently. Subdivide in object space. Keep the comparison camera, texture and silhouette fixed apart from rounding. For crossing panels, compare far-to-near depth buckets against a per-pixel depth test and count mismatches.",
   "sections": [
    [
     "Implementation example",
@@ -208,7 +208,7 @@
    ],
    [
     "Why it matters today",
-    "A third failure looks like a wall punching through another wall. With no per-pixel depth buffer, games could bucket primitives by estimated depth in an ==ordering table== and send distant ones first. A crossing pair has no single correct order. Modern depth tests resolve individual pixels, though very close depths can still tie."
+    "A third failure looks like a wall punching through another wall. With no per-pixel depth buffer, games could bucket primitives by estimated depth in an ==ordering table== and send distant ones first. Try Crossing panels and move sideways. One end of a panel is in front and the other is behind. A single bucket cannot express both. Subdivision helps only if it puts the split near the intersection. Modern depth tests resolve individual pixels, though very close depths can still tie."
    ],
    [
     "Timeline",

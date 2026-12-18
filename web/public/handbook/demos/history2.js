@@ -457,21 +457,62 @@
       triangle(a, b, e); triangle(a, e, d);
     }
   }
+  // Two crossing panels under orthographic projection. Both paths use the same
+  // fragments, so a wrong color can only come from visibility, not UVs or rounding.
+  function panels(s, divisions) {
+    const sorted = s.frame.pixels, tested = s.reference.pixels;
+    sorted.fill(0); tested.fill(0); s.depth.fill(Infinity);
+    const buckets = Array.from({ length: 32 }, () => []);
+    const depth = (x, sign) => 128 + sign * (x - 80 - 28 * s.turn);
+    for (const sign of [-1, 1]) for (let i = 0; i < divisions; i++) {
+      const x0 = 16 + Math.round(i * 128 / divisions), x1 = 16 + Math.round((i + 1) * 128 / divisions);
+      const average = (depth(x0, sign) + depth(x1, sign)) / 2;
+      buckets[Math.floor(average / 8)].push({ x0, x1, sign });
+    }
+    for (const bucket of buckets.reverse()) for (const { x0, x1, sign } of bucket) {
+      for (let x = x0; x < x1; x++) {
+        const z = depth(x + .5, sign), top = Math.round(36 + sign * (x - 80) * .36);
+        for (let v = 0; v < 42; v++) {
+          const at = (v + top) * 160 + x;
+          const trim = v < 3 || v >= 39 || x < 19 || x >= 141;
+          const shade = trim ? 0 : (x + v) & 8 ? 5 : 9;
+          const color = tables[shade][sign < 0 ? 5 : 7];
+          sorted[at] = color;
+          if (z <= s.depth[at]) { tested[at] = color; s.depth[at] = z; }
+        }
+      }
+    }
+    let wrong = 0;
+    for (let i = 0; i < sorted.length; i++) if (sorted[i] !== tested[i]) wrong++;
+    return wrong;
+  }
   define('playstation-polygons', {
-    h: 284, params: [range('tiles', 'Divisions per edge', 1, 10, 1), toggle('snap', 'Round left vertices', true)],
-    tip: 'Drag to tilt the platform',
+    h: 284,
+    params: [{ k: 'mode', label: 'Experiment', type: 'select', options: ['Texture warp', 'Crossing panels'], v: 'Texture warp' },
+      range('tiles', 'Divisions per edge', 1, 10, 1), toggle('snap', 'Round left vertices', true)],
+    visible: (p, P) => p.k !== 'snap' || P.mode === 'Texture warp',
+    tip: 'Move sideways to change the depth',
     hint: 'Watch the checks cross the diagonal. Split the left surface into smaller triangles, then move slowly with rounding on and off. The right side always uses the original two triangles.',
-    init: () => ({ t: 0, frame: buffer(160, 114) }),
+    help(P) {
+      return P.mode === 'Crossing panels'
+        ? 'Left draws panels from distant buckets to near ones. Right tests depth at each pixel. Move sideways to slide the intersection and compare the errors as you divide each panel into strips.'
+        : this.hint;
+    },
+    init: () => ({ t: 0, frame: buffer(160, 114), reference: buffer(160, 114), depth: new Float64Array(160 * 114) }),
     update(s, dt, P, I) { s.t += dt; s.turn = I.mouse.inside ? (I.mouse.x - 320) / 300 : Math.sin(s.t * 1.3); },
     draw(c, s, P, w, h) {
       U.clear(c, h);
-      U.pair(c, h, [
+      const crossing = P.mode === 'Crossing panels', wrong = crossing && panels(s, P.tiles);
+      U.pair(c, h, crossing ? [
+        { label: 'Ordering table', verdict: `${2 * P.tiles} strips · ${wrong} wrong pixels`, good: !wrong },
+        { label: 'Per-pixel depth', verdict: 'Nearest surface at each pixel', good: true },
+      ] : [
         { label: 'PlayStation · affine', verdict: `${2 * P.tiles ** 2} triangles · ${P.snap ? 'integer' : 'subpixel'} vertices`, good: false },
         { label: 'Perspective correct', verdict: '2 triangles · subpixel vertices', good: true },
       ], (c, width, top, bottom, i) => {
         U.world(c, 0, top, width, bottom - top, { theme: 'space', line: bottom, sun: false });
-        platform(s.frame, s.turn, i === 1, i ? 1 : P.tiles, !i && P.snap);
-        s.frame.show(c, 0, top);
+        if (!crossing) platform(s.frame, s.turn, i === 1, i ? 1 : P.tiles, !i && P.snap);
+        (crossing && i ? s.reference : s.frame).show(c, 0, top);
       });
     },
   });
@@ -551,4 +592,3 @@
     },
   });
 })();
-
