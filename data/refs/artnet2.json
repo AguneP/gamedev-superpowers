@@ -804,6 +804,14 @@
     "year": "Web Audio",
     "why": "Reading the output latency in the browser, as this lesson's demo does.",
     "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency"
+   },
+   {
+    "kind": "article",
+    "title": "Real-time audio programming 101: time waits for nothing",
+    "by": "Ross Bencina",
+    "year": 2011,
+    "why": "The rules for a real-time-safe audio callback: no locks, allocation or I/O, and why.",
+    "url": "http://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing"
    }
   ],
   "avoid": "Do not chase the smallest buffer for games where sound does not answer input (ambient, story games, background music apps); a larger buffer saves battery and avoids crackles.",
