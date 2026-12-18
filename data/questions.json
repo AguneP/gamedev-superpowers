@@ -3039,13 +3039,13 @@
   ]
  },
  "gpu-driven-rendering": {
-  "question": "Why does GPU-driven two-phase occlusion culling run a second culling and draw phase in the same frame?",
+  "question": "You moved culling to a compute shader with indirect draws. The CPU frame time dropped from 9 ms to 2 ms, but GPU time barely changed. Is something wrong?",
   "answers": [
-   "Objects hidden last frame might be newly visible now, so phase 2 rebuilds Hi-Z from phase 1 and rescues skipped draws",
-   "Phase 1 renders opaque geometry while phase 2 sorts and draws alpha-blended transparent meshes",
-   "Phase 2 re-renders the exact same visible objects at double resolution to fill subpixel depth cracks"
+   "No: GPU-driven rendering mainly removes CPU work; the GPU still draws the same visible triangles",
+   "Yes: the compute pass must be reading results back to the CPU, which hides the GPU saving",
+   "Yes: indirect draws cannot use the depth buffer, so the GPU now draws everything twice"
   ],
-  "why": "Phase 1 tests instances against last frame's Hi-Z pyramid, which can falsely cull objects that just stepped out from behind a wall. Building a fresh Hi-Z from phase 1's survivors and re-testing the culled list catches every newly exposed mesh with zero pop-in.",
+  "why": "Ubisoft's SIGGRAPH 2015 talk reports one to two orders of magnitude fewer draw calls but only a modest GPU saving. The win is CPU time that no longer grows with object count. GPU savings come later, from finer culling such as clusters and Hi-Z occlusion.",
   "practice": [
    {
     "question": "A scene with 25,000 props uses instancing, yet the CPU render thread still burns 7 ms culling bounds and recording draw calls. How does GPU-driven culling remove that CPU bottleneck?",
@@ -3079,13 +3079,13 @@
   ]
  },
  "raymarching-sdf": {
-  "question": "Why can a sphere-tracing ray safely advance by the full distance value returned by an exact signed distance field?",
+  "question": "Your SDF raymarcher runs at 2 ms on most of the screen, but the GPU profiler shows pixels along object silhouettes and grazing floors hitting the 128-step limit. Why there?",
   "answers": [
-   "That distance defines an empty sphere around the current point, guaranteeing no surface lies closer along the ray",
-   "Normalizing the ray direction ensures every returned distance step stays shorter than one screen pixel",
-   "The distance field is pre-sampled on a voxel grid so marching steps always land exactly on cell faces"
+   "Rays that skim past a surface keep getting tiny distances, so they crawl forward in many short steps",
+   "Silhouette pixels are shaded twice because the normal estimate samples both sides of the edge",
+   "The far plane is hit first at silhouettes, so the loop runs to the limit before it can exit"
   ],
-  "why": "An SDF guarantees the nearest surface in any direction is at least d units away, so advancing d along the ray cannot cross a surface. If the field overestimates distance, rays can punch straight through thin shapes.",
+  "why": "Sphere tracing steps by the distance to the nearest surface. A ray passing close to a surface without hitting it gets small distances for a long stretch, so it takes many steps. Relaxed or over-relaxed stepping, a looser hit epsilon that grows with distance, and bounding volumes cut the cost.",
   "practice": [
    {
     "question": "In an SDF raymarcher, you squash a sphere non-uniformly via map(vec3(p.x * 2.0, p.y, p.z)) without scaling the returned distance, and rays punch holes through the stretched side. Why?",
@@ -3099,13 +3099,13 @@
   ]
  },
  "hdr-bloom": {
-  "question": "Why does Jimenez's 2014 mip-chain bloom produce a wide, soft lens glow much more cheaply than running a single large Gaussian blur at full resolution?",
+  "question": "You added bloom, and now a sword's specular glint becomes a blob of light that flickers on and off as the sword moves a few pixels. The bloom has no threshold. What fixes the flicker without losing the glow?",
   "answers": [
-   "Each halved mip covers 4x the area per texel, so summing small filters across 6 mips builds wide tails cheaply",
-   "It skips blurring entirely and instead stamps additive glow sprites behind pixels brighter than 1.0",
-   "It evaluates a full-resolution Gaussian kernel only on the top 1% brightest pixels using compute atomics"
+   "Weight pixels by 1 / (1 + brightness) in the first downsample so single hot pixels cannot dominate",
+   "Lower the render target from 16-bit float to 8-bit so the glint cannot exceed the value 1.0",
+   "Apply the bloom after tone mapping, where the glint is already clamped to white"
   ],
-  "why": "A single tap in a 1/32-resolution mip already spans 32 screen pixels. Downsampling through 6 mips and progressively tent-upsampling gives a huge multi-scale glow for under 1 ms at 1080p.",
+  "why": "One very bright pixel that appears and disappears as geometry moves gets spread by the mip chain into a large flickering blob (a firefly). Jimenez's Karis-average weighting in the first downsample tames such outliers while keeping real bright areas bright. Moving bloom after tone mapping or to 8-bit kills the glow you wanted.",
   "practice": [
    {
     "question": "A single 1-pixel specular sparkle on a car chrome bumper causes the whole screen's bloom to flash and pulse wildly as the camera pans. How does mip-chain bloom suppress these fireflies?",
@@ -3119,13 +3119,13 @@
   ]
  },
  "tone-mapping": {
-  "question": "Why do rendering pipelines apply camera exposure before the tone-mapping curve instead of after it?",
+  "question": "Your night city looks right, but after a designer doubles the brightness of the neon signs, the orange signs turn yellow-white and the blue ones drift toward purple. Exposure is unchanged. What is the likely cause?",
   "answers": [
-   "Exposure sets which scene-referred radiance maps to middle gray so the curve can roll off highlights smoothly above it",
-   "Tone-mapping curves require inputs strictly between 0 and 1, so exposure must clamp the buffer first",
-   "Applying exposure before tone mapping removes HDR noise before the curve compresses dark shadows"
+   "A per-channel curve like the ACES fit saturates each channel separately, shifting the hue of very bright colors",
+   "Exposure is computed after the tone mapper, so the signs are clipped before the curve can touch them",
+   "The sRGB encode runs twice, once in the tone mapper and once in the swapchain, which shifts hues"
   ],
-  "why": "HDR radiance spans arbitrary physical ranges. Exposure shifts scene brightness into the working window first; the tone mapper then softly compresses bright highlights instead of hard-clipping them.",
+  "why": "Per-channel tone curves compress the brightest channel most, so a saturated color's channel ratios change as it gets brighter: orange skews yellow, then white, and blue skews purple. Curves that compress luminance first and preserve hue, such as AgX or Khronos PBR Neutral, avoid it.",
   "practice": [
    {
     "question": "Under simple per-channel Reinhard tone mapping, a vivid neon blue sign (0.0, 0.2, 12.0) shifts toward washed-out pastel cyan-white as intensity rises. Why does this happen?",
@@ -3199,13 +3199,13 @@
   ]
  },
  "volumetric-fog": {
-  "question": "Why are the Z depth slices of a froxel volumetric fog grid spaced exponentially instead of uniformly from near to far?",
+  "question": "Your froxel fog looks great, but a spotlight sweeping across a room leaves a smeared glowing trail through the haze for a fraction of a second. What is causing it?",
   "answers": [
-   "Near-camera fog needs fine detail while distant fog varies slowly, so exponential slices keep froxels roughly cubic in view space",
-   "GPU 3D textures only allow exponential slice indexing when sampled with trilinear filtering",
-   "Exponential slices align every froxel boundary with the exact split planes of cascaded shadow maps"
+   "Temporal reprojection keeps 90 percent of last frame's fog, so fast light changes fade in slowly",
+   "The froxel depth slices are linear instead of exponential, so the cone is drawn in the wrong slice",
+   "The phase function is set to g = 0, which scatters light equally and spreads it into a trail"
   ],
-  "why": "Linear slices over-allocate resolution at 60 m and leave nearby fog blocky and coarse. Exponential depth distribution puts dense slices close to the camera where perspective magnifies detail.",
+  "why": "Froxel fog is jittered per frame and blended with reprojected history to hide its coarse grid. When the lighting itself changes quickly, the history still holds the old light and fades out over several frames. Lower the history weight where in-scattering changes sharply, or reject history by comparing it to the current froxel's value.",
   "practice": [
    {
     "question": "Visible concentric banding slices cut across volumetric light shafts in a 160x90x64 froxel grid. What eliminates the slicing without quadrupling Z slices?",
