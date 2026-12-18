@@ -1,6 +1,7 @@
 """Merge concepts + researched references into web/public/handbook/data.js and web/public/gamedev-superpowers.md.
 Usage: python tools/build.py"""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -159,7 +160,8 @@ for c in concepts:
     if c.get("brain"):
         b = c["brain"]; md.append(f"**Why it works (brain):** {b['fact']}" + (f" *Caveat: {b['caveat']}*" if b.get("caveat") else "") + f" — [{b['source']['title']}]({b['source']['url']}), {b['source']['by']}, {b['source']['year']}\n")
 
-(ROOT / "web/public/gamedev-superpowers.md").write_text("\n".join(md), encoding="utf-8")
+# ==term== is a reader-facing highlight on the website; the agent bundle gets plain text.
+(ROOT / "web/public/gamedev-superpowers.md").write_text(re.sub(r"==([^=\n]+?)==", r"\1", "\n".join(md)), encoding="utf-8")
 
 n = sum(len(c["refs"]) for c in concepts)
 bad = [(c["slug"], r["title"]) for c in concepts for r in c["refs"] + ([c["brain"]["source"]] if c.get("brain") else []) + [row["src"] for row in (c.get("family") or {}).get("rows", []) if row.get("src")] if r["check"] in ("broken", "unchecked")]

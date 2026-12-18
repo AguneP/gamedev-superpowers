@@ -25,6 +25,7 @@ const inline = (text: string) => {
     return `\u0000CODE${idx}\u0000`;
   });
   return escape(withPlaceholders)
+    .replace(/==([^=\n]+?)==/g, '<mark class="kw">$1</mark>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
@@ -281,4 +282,14 @@ export function splitIntoBullets(text: string): string[] {
     }
   }
   return bullets;
+}
+
+/** Inline-only render for short plain fields (lesson.text, taglines): code spans, bold, links and ==key terms==. */
+export function renderInline(text: string): string {
+  return inline(text);
+}
+
+/** Remove ==key term== highlight marks, for meta descriptions and other plain-text outputs. */
+export function stripMarks(text: string): string {
+  return text.replace(/==([^=\n]+?)==/g, '$1');
 }

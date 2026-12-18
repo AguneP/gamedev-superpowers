@@ -266,8 +266,12 @@ Use a guide as a map, not a script. Match the step to where the project is now, 
 """
 
 
+MARK = re.compile(r"==([^=\n]+?)==")
+
+
 def write(path, text):
-    path.write_text(text, encoding="utf-8", newline="\n")
+    # ==term== is a reader-facing highlight on the website; agents get plain text.
+    path.write_text(MARK.sub(r"\1", text), encoding="utf-8", newline="\n")
 
 
 def main():

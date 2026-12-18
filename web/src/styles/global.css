@@ -199,3 +199,12 @@ main:focus {
     transition: none !important;
   }
 }
+
+/* ==key term== highlights from lesson text (see data/WRITING.md) */
+mark.kw {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  font-weight: 600;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
