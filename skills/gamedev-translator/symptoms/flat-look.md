@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Origins
+
+- A rotated track still looks like a flat map: [Mode 7 and the road to the horizon](../../game-history/lessons/mode-7.md)
+
 ## Visual foundations
 
 - Character pose is hard to read: [Silhouette readability](../../game-art-foundations/lessons/silhouette-readability.md)

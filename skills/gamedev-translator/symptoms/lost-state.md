@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Engines that changed games
+
+- A moving light leaves a stale patch: [Quake and the cost of lighting a wall](../../game-classic-engines/lessons/quake-surface-cache.md)
+
 ## Systems design
 
 - removing an item leaves part of its bonus behind: [Stat systems and modifiers](../../game-balance/lessons/stat-modifiers.md)

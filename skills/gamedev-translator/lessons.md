@@ -2,14 +2,23 @@
 
 Search this file for a word from the symptom or the technique instead of reading it whole.
 
-## Origins of video games
+## Origins
 
-- [The first video games (1952–1962)](../game-history/lessons/first-video-games.md): Games began as physics simulations on laboratory equipment
-- [Arcades and hardwired games (1971–1978)](../game-history/lessons/arcade-hardware.md): Rallies repeat the same bounce; Player can't aim the ball
-- [Racing the beam (1977)](../game-history/lessons/racing-the-beam.md): Screen tearing; Horizontal line where two frames meet
-- [Tiles and sprites (1980s)](../game-history/lessons/tiles-and-sprites.md): Sprites flicker when many share a row; Sprites vanish on crowded lines
-- [Raycasting: 3D from a 2D map (1992)](../game-history/lessons/raycast-rendering.md): Walls bend outward at the screen edges; Fisheye walls
-- [From bytes to gigabytes](../game-history/lessons/hardware-generations.md): Console memory grew about 134 million times between 1977 and 2020
+- [From Tennis for Two to Spacewar!](../game-history/lessons/first-video-games.md): Ball lands short at low update rates; Changing the render rate changes a throw
+- [Spacewar! and selective gravity](../game-history/lessons/spacewar-gravity.md): Too many projectiles consume the simulation budget; Some projectiles ignore a gravity field
+- [Pong and the hardwired paddle](../game-history/lessons/arcade-hardware.md): Rallies repeat the same bounce; Player can't aim the ball
+- [What fits in a console?](../game-history/lessons/hardware-generations.md): A texture pack fits on disk but exceeds the device memory budget
+- [NES tiles and the missing ninth sprite](../game-history/lessons/tiles-and-sprites.md): Sprites flicker when many share a row; Sprites vanish on crowded lines
+- [Mode 7 and the road to the horizon](../game-history/lessons/mode-7.md): A rotated track still looks like a flat map; Road shimmers at the horizon
+- [Racing the Atari 2600 beam](../game-history/lessons/racing-the-beam.md): A register change splits a scanline; An extra branch makes a row of pixels slip
+
+## Engines that changed games
+
+- [Wolfenstein 3D and the grid maze](../game-classic-engines/lessons/raycast-rendering.md): Walls bend outward at the screen edges; Fisheye walls
+- [Build and the view through a door](../game-classic-engines/lessons/build-portals.md): Rendering rooms hidden around corners; A linked room disappears at a door edge
+- [Why PlayStation textures wobble](../game-classic-engines/lessons/playstation-polygons.md): A checkerboard bends at the triangle seam; Vertices crawl during a slow pan; Polygons pop through each other
+- [Inside the DOOM renderer](../game-classic-engines/lessons/doom-renderer.md): A step seals the view behind it; Ceiling leaks through a doorway; Hidden walls still consume fill time
+- [Quake and the cost of lighting a wall](../game-classic-engines/lessons/quake-surface-cache.md): Static walls relight on every frame; A moving light leaves a stale patch
 
 ## Creative craft & ideation
 

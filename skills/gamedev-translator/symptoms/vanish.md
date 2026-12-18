@@ -6,9 +6,14 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
-## Origins of video games
+## Origins
 
-- Sprites vanish on crowded lines: [Tiles and sprites (1980s)](../../game-history/lessons/tiles-and-sprites.md)
+- Sprites vanish on crowded lines: [NES tiles and the missing ninth sprite](../../game-history/lessons/tiles-and-sprites.md)
+
+## Engines that changed games
+
+- A linked room disappears at a door edge: [Build and the view through a door](../../game-classic-engines/lessons/build-portals.md)
+- Polygons pop through each other: [Why PlayStation textures wobble](../../game-classic-engines/lessons/playstation-polygons.md)
 
 ## Visual foundations
 

@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Engines that changed games
+
+- Ceiling leaks through a doorway: [Inside the DOOM renderer](../../game-classic-engines/lessons/doom-renderer.md)
+
 ## 2D game art
 
 - frames bleed into each other: [Sprite sheet animation](../../game-art-2d/lessons/sprite-sheet-animation.md)
