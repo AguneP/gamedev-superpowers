@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## 3D modeling
+
+- bumps look inverted: [Baking normal maps](../../game-art-3d/lessons/normal-map-baking.md)
+
 ## 3D graphics
 
 - lighting looks faceted or inverted: [Normals](../../game-rendering/lessons/normals.md)

@@ -5,7 +5,7 @@ description: "Multiplayer and netcode: interpolation, client prediction, RPCs an
 
 # Multiplayer
 
-Send requests, predict motion, filter updates and transfer players between servers.
+Who owns the truth, how state travels, how latency is hidden, how bandwidth is budgeted, and how peers connect and recover.
 
 ## Workflow
 
@@ -22,11 +22,16 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Authority models](lessons/authority-models.md) (authority, authoritative server, client authority, host authority, dedicated server, cheat prevention) | items duplicated between players; cheaters teleport or grant items; two players both win the same pickup |
+| [RPCs & replicated state](lessons/rpc-replication.md) (RPC, remote procedure call, NetworkVariable, RepNotify, replicated variables, late joiner) | gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch |
 | [Interpolation and extrapolation (netcode)](lessons/network-interpolation.md) (snapshot interpolation, entity interpolation, dead reckoning, extrapolation, jitter buffer, interpolation delay) | other players jitter or teleport; remote players move smoothly but are hard to hit; characters slide past corners and snap back |
 | [Client-side prediction and reconciliation](lessons/client-prediction.md) (prediction and reconciliation, server reconciliation, input prediction, rubber banding, CharacterMovementComponent prediction, Mover plugin) | your own character responds a ping-length after you press a key; you snap back or rubber-band when the server corrects you; you shot right at someone but the hit did not count |
-| [RPCs & replicated state](lessons/rpc-replication.md) (RPC, remote procedure call, NetworkVariable, RepNotify, replicated variables, late joiner) | gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch |
-| [Lag compensation (server rewind)](lessons/lag-compensation.md) (server rewind, hit registration, hitreg, favor the shooter, backwards reconciliation, shot behind cover) | players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt |
-| [Deterministic lockstep and input replays](lessons/deterministic-lockstep.md) (lockstep, input replay, replays, RTS netcode, deterministic simulation, desync) | players see different outcomes of the same battle; a replay plays back correctly at first, then units walk into walls; the whole game stutters when one player's connection hiccups |
+| [Tick rate and bandwidth budgets](lessons/tick-rate-bandwidth.md) (tick rate, send rate, update rate, bandwidth budget, snapshot rate, cl_updaterate) | enemies are behind where they appear; server bandwidth bill too high; players on mobile data lag |
 | [Interest management](lessons/interest-management.md) (relevancy, area of interest, AOI, network culling, NetCullDistanceSquared, Replication Graph) | bandwidth spikes in crowds; players pop in near a boundary; replication graph sends too much |
+| [Lag compensation (server rewind)](lessons/lag-compensation.md) (server rewind, hit registration, hitreg, favor the shooter, backwards reconciliation, shot behind cover) | players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt |
+| [NAT traversal and relays](lessons/nat-traversal.md) (NAT, NAT traversal, hole punching, STUN, TURN, ICE) | some players can never join each other; connection works on LAN but not online; peer-to-peer connection drops in lobby |
+| [Snapshot compression and delta encoding](lessons/snapshot-delta-compression.md) (delta compression, delta encoding, quantization, smallest three, baseline, bit packing) | snapshots too large; bandwidth spikes under packet loss; client state corrupted after a lost packet |
+| [Deterministic lockstep and input replays](lessons/deterministic-lockstep.md) (lockstep, input replay, replays, RTS netcode, deterministic simulation, desync) | players see different outcomes of the same battle; a replay plays back correctly at first, then units walk into walls; the whole game stutters when one player's connection hiccups |
+| [Rollback netcode](lessons/rollback-netcode.md) (rollback netcode, GGPO, input delay, delay-based netcode, resimulation, prediction) | online inputs feel delayed; opponent teleports during online matches; desync after rollback |
 | [Server transfer](lessons/server-transfer.md) (seamless zone transfer, zone handoff, server meshing, sharding, cross-server travel, seamless travel) | freeze at zone border; server handoff duplicates inventory; seamless travel stalls |
 | [Host migration](lessons/host-migration.md) (host leaves, host disconnect, migrate host, peer-to-peer session recovery, HostMigrationToken, Photon Fusion) | host quits and match ends; progress rolls back after disconnect; two hosts after reconnect |

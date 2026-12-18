@@ -42,6 +42,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Visual foundations
 
 - Players miss the objective: [Value grouping](../../game-art-foundations/lessons/value-grouping.md)
+- color-blind players miss enemies: [Color and value hierarchy](../../game-art-foundations/lessons/color-value-hierarchy.md)
 
 ## Lighting & ray tracing
 

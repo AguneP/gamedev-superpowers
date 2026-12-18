@@ -47,6 +47,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Interest management for distributed virtual environments](https://doi.org/10.1145/2535417) (Elvis S. Liu & Georgios K. Theodoropoulos, 2014, ACM Computing Surveys · spatial filtering). Compare ways to partition space and select recipients.
 - [Actor Relevancy](https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine) (Epic Games, UE 5, Relevancy checks). Shows how owner and distance rules interact per connection.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Scalability & Bandwidth Filtering). Practical techniques for spatial relevancy, update priority queues and packet budgets.
+- [State Synchronization](https://gafferongames.com/post/state_synchronization/) (Glenn Fiedler, 2015). Priority accumulators that decide which objects fit in each packet.
 
 Shipped games:
 

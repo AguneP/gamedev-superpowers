@@ -18,8 +18,13 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - animation speed changes with frame rate: [Sprite sheet animation](../../game-art-2d/lessons/sprite-sheet-animation.md)
 
+## 3D modeling
+
+- checker squares differ in size: [Texel density](../../game-art-3d/lessons/texel-density.md)
+
 ## Audio
 
+- footsteps out of sync with feet: [Sound variation and footstep systems](../../game-audio/lessons/sound-variation.md)
 - layers drift out of sync with each other: [Adaptive music](../../game-audio/lessons/adaptive-music.md)
 
 ## Game loop & time
@@ -56,7 +61,9 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Multiplayer
 
+- game state differs per player: [Authority models](../../game-networking/lessons/authority-models.md)
 - players see different outcomes of the same battle; desyncs only between PC builds from different compilers or CPUs: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
+- desync after rollback: [Rollback netcode](../../game-networking/lessons/rollback-netcode.md)
 
 ## Physics engines
 

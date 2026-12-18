@@ -1,0 +1,51 @@
+# Motion-to-photon latency
+
+Also called: motion-to-photon latency, head tracking latency, pose prediction, late latching, predicted display time, swimming.
+
+When you turn your head, the world must not turn with it. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/motion-to-photon/
+
+## Symptoms
+
+- world swims when turning the head
+- VR feels laggy
+- nausea during head turns
+- world wobbles at turn starts
+
+## Use it when
+
+In every VR and head-mounted AR application, from the first prototype. It also explains why a smooth 60 fps flat game can make people sick when run in a headset at the same frame times.
+
+## Do not use it when
+
+Do not add camera smoothing, lag or interpolation to the head pose in VR, even for cinematic moments; move the world or fade instead.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Read the predicted display-time head pose from the runtime (OpenXR xrLocateViews with the frame's predictedDisplayTime) as late as possible in the frame, and never cache poses across frames. Keep the render pipeline to one frame in flight. Submit depth (and motion vectors where supported) so the compositor can reproject. Measure motion-to-photon latency with the platform's performance tools and keep the app's share within the frame budget.
+
+- **Unity:** Let the XR Plugin drive the camera with a Tracked Pose Driver set to Update and Before Render; avoid scripts that move the camera afterward. Check latency with the OVR Metrics Tool or the platform's overlay.
+- **Unreal:** Leave late update enabled on the motion controller and camera components and keep frames in flight at one; use the stat commands and platform tools to check timing.
+- **Godot:** Use XRCamera3D driven by the OpenXR interface and avoid tweening it; keep the renderer at the headset's refresh with V-Sync handled by the XR runtime.
+
+## Traps
+
+Reading the head pose at the start of the game update and rendering with it a frame later. Moving the camera with smoothing or interpolation, which adds latency on purpose. Letting the GPU queue several frames. Copying the camera pose into gameplay code and using that stale copy for rendering.
+
+## Check that it worked
+
+Check the runtime's reported motion-to-photon or app latency in its performance overlay during fast head turns; keep it stable. Film a high-speed video of the headset lens and a physical marker while turning (the method Carmack describes) to measure end-to-end latency. Confirm no script modifies the camera after the tracked pose is applied.
+
+## In VR
+
+This lesson is VR-specific; it is the first number to check when a VR build feels wrong.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [Latency Mitigation Strategies](https://danluu.com/latency-mitigation/) (John Carmack, 2013). Where VR latency comes from and the strategies (late latching, prediction, time warp) that reduce it.
+- [The Latent Power of Prediction](https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/) (Meta, developer blog). How the runtime predicts head pose for the display time and why short frames make prediction accurate.
+- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), GDC 2015). Latency, prediction and the rendering choices that keep it low.
+- [OpenXR Specification (xrWaitFrame, xrLocateViews)](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html) (Khronos, 1.1). The frame loop and predicted display time that standard runtimes expose.

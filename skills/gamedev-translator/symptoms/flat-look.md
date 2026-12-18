@@ -18,11 +18,16 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## 2D game art
 
 - Background looks flat: [Parallax layers](../../game-art-2d/lessons/parallax-layers.md)
+- sprites look flat: [Palette ramps and hue shifting](../../game-art-2d/lessons/palette-ramps.md)
 
 ## 3D modeling
 
-- Hard edges look razor sharp; Prop corners never catch highlights: [Beveled edges](../../game-art-3d/lessons/beveled-edges.md)
 - Round mesh looks faceted; Smooth shading still has angular outline: [Flat and smooth shading](../../game-art-3d/lessons/flat-smooth-shading.md)
+- Hard edges look razor sharp; Prop corners never catch highlights: [Beveled edges](../../game-art-3d/lessons/beveled-edges.md)
+
+## Audio
+
+- VR audio feels flat: [HRTF and spatial audio](../../game-audio/lessons/hrtf-spatial-audio.md)
 
 ## Collisions & queries
 
@@ -50,6 +55,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - objects look like they float above the ground: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; the character looks pasted on and does not match the environment: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
 - moving characters receive flat ambient light: [Light probes and spherical harmonics](../../game-lighting/lessons/light-probes.md)
+
+## VR
+
+- VR text is blurry or hard to read: [UI in VR](../../game-vr/lessons/vr-ui.md)
 
 ## Physics engines
 

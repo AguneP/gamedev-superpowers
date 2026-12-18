@@ -23,6 +23,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - far sounds are too loud then cut off suddenly: [Audio attenuation](../../game-audio/lessons/audio-attenuation.md)
 - sounds randomly drop out in big fights: [Voice limiting and priority](../../game-audio/lessons/voice-limiting.md)
+- audio crackles or pops: [Audio latency and buffer size](../../game-audio/lessons/audio-latency.md)
 
 ## Collisions & queries
 

@@ -22,6 +22,8 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Pixel aspect ratio](lessons/pixel-aspect-ratio.md) (pixel aspect ratio, PAR, 8:7, display aspect ratio, non-square pixels) | circles look squashed in emulator; retro art looks too wide; uneven pixel columns after stretching |
+| [CRT blending and composite video](lessons/crt-blending.md) (CRT, composite video, dither transparency, CRT shader, scanlines, NTSC filter) | dithered waterfall looks striped; retro art looks harsher than on original hardware; CRT filter blurs everything |
 | [Indexed color and palette tricks](lessons/palette-tricks.md) (palette swap, palette cycling, color cycling, indexed palette, CLUT, recolor sprites) | need enemy or team variants without drawing new sprites; recoloring sprites duplicates the whole sprite sheet; want animated water, sky or fire without frame animation |
 | [Dithering: ordered, error diffusion and blue noise](lessons/ordered-dithering.md) (Bayer matrix, Bayer dithering, Floyd-Steinberg, error diffusion, blue noise, dither pattern) | gradients show visible bands in fog, sky or dark scenes; want a 1-bit or limited-palette look in a 3D game; dither pattern swims or shimmers when the camera moves |
 | [Tiles, deduplication and tile budgets](lessons/tile-reuse.md) (tile deduplication, tile dedup, tile budget, NES tile limit, tileset compression, tile hashing) | tileset or atlas has hundreds of near-identical tiles; level art does not fit the tile or memory budget; texture memory is dominated by repeated or flat areas |

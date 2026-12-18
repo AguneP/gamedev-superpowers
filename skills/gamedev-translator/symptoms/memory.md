@@ -10,6 +10,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - A texture pack fits on disk but exceeds the device memory budget: [What fits in a console?](../../game-history/lessons/hardware-generations.md)
 
+## 3D modeling
+
+- texture memory over budget: [Texel density](../../game-art-3d/lessons/texel-density.md)
+- texture memory over budget: [Trim sheets](../../game-art-3d/lessons/trim-sheets.md)
+
 ## Gameplay systems
 
 - effects allocate every frame: [Particle system](../../gameplay-systems/lessons/particle-system.md)

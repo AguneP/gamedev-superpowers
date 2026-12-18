@@ -9,6 +9,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## 3D modeling
 
 - texture is stretched or blurry on some faces: [UV mapping](../../game-art-3d/lessons/uv-mapping.md)
+- one prop sharp, the next one blurry: [Texel density](../../game-art-3d/lessons/texel-density.md)
+- black spots or smears in the bake: [Baking normal maps](../../game-art-3d/lessons/normal-map-baking.md)
 
 ## 3D graphics
 
@@ -38,8 +40,13 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## VR
 
+- VR text is blurry or hard to read: [UI in VR](../../game-vr/lessons/vr-ui.md)
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
 - black or smeared edges at the side of the view during fast turns: [Reprojection and missed frames](../../game-vr/lessons/reprojection.md)
+
+## Retro hardware tricks
+
+- CRT filter blurs everything: [CRT blending and composite video](../../game-retro/lessons/crt-blending.md)
 
 ## Materials & surfaces
 

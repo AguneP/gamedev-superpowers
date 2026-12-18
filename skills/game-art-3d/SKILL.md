@@ -5,7 +5,7 @@ description: "3D asset preparation: modular kits, bevels, flat and smooth shadin
 
 # 3D modeling
 
-Build reusable pieces, shape highlights and unwrap surfaces for paint.
+Shade and bevel, unwrap and keep texel density, build with kits and trim sheets, model for deformation and bake detail into normal maps.
 
 ## Workflow
 
@@ -22,7 +22,11 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Modular environment kits](lessons/modular-kits.md) (modular level kit, snap grid, kitbashing, grid snapping, pivot placement, modular walls) | Seams between wall pieces; Modular tiles overlap |
-| [Beveled edges](lessons/beveled-edges.md) (bevel, chamfer, edge highlights, weighted normals, hard surface bevel, beveled corners) | Hard edges look razor sharp; Prop corners never catch highlights |
 | [Flat and smooth shading](lessons/flat-smooth-shading.md) (smooth normals, Gouraud shading, Phong shading, faceted look, low poly look, shade smooth) | Round mesh looks faceted; Smooth shading still has angular outline |
+| [Beveled edges](lessons/beveled-edges.md) (bevel, chamfer, edge highlights, weighted normals, hard surface bevel, beveled corners) | Hard edges look razor sharp; Prop corners never catch highlights |
 | [UV mapping](lessons/uv-mapping.md) (UVs, UV unwrap, unwrapping, UV coordinates, UV channels, texture coordinates) | texture is stretched or blurry on some faces; visible seams; lightmap artifacts or bleeding |
+| [Modular environment kits](lessons/modular-kits.md) (modular level kit, snap grid, kitbashing, grid snapping, pivot placement, modular walls) | Seams between wall pieces; Modular tiles overlap |
+| [Texel density](lessons/texel-density.md) (texel density, pixels per meter, px/m, texture budget, checker texture) | one prop sharp, the next one blurry; texture memory over budget; checker squares differ in size |
+| [Trim sheets](lessons/trim-sheets.md) (trim sheet, trim texture, tileable strips, atlas, Sunset Overdrive) | too many materials and textures; texture memory over budget; seams every time a strip repeats |
+| [Topology for deformation](lessons/topology-for-deformation.md) (edge loops, topology, deformation, linear blend skinning, candy-wrapper artifact, range of motion) | elbow pinches when bent; knee collapses; wrist twists like a candy wrapper |
+| [Baking normal maps](lessons/normal-map-baking.md) (normal map baking, high poly to low poly, cage, tangent space, MikkTSpace, OpenGL vs DirectX normal map) | baked normal map has seams; bumps look inverted; black spots or smears in the bake |
