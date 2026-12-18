@@ -2767,5 +2767,103 @@
   "Impostor Baker",
   "tree LOD",
   "imposter"
+ ],
+ "cpu-vs-gpu-bound": [
+  "CPU-bound",
+  "GPU-bound",
+  "bottleneck",
+  "stat unit",
+  "game thread",
+  "render thread",
+  "frame timing",
+  "input latency",
+  "pipelining"
+ ],
+ "hi-z-occlusion-culling": [
+  "Hi-Z",
+  "HZB",
+  "hierarchical Z-buffer",
+  "depth pyramid",
+  "two-phase occlusion culling",
+  "GPU occlusion culling",
+  "Z-pyramid"
+ ],
+ "virtualized-geometry": [
+  "Nanite",
+  "virtual geometry",
+  "cluster LOD",
+  "cluster DAG",
+  "visibility buffer",
+  "software rasterization",
+  "micropolygon"
+ ],
+ "mesh-shaders": [
+  "mesh shader",
+  "task shader",
+  "amplification shader",
+  "meshlet",
+  "cone culling",
+  "VK_EXT_mesh_shader",
+  "DispatchMesh"
+ ],
+ "variable-rate-shading": [
+  "VRS",
+  "variable rate shading",
+  "coarse pixel shading",
+  "shading rate image",
+  "foveated rendering",
+  "contrast adaptive shading",
+  "Tier 2 VRS"
+ ],
+ "frame-generation": [
+  "frame generation",
+  "DLSS 3",
+  "DLSS Frame Generation",
+  "FSR 3",
+  "frame interpolation",
+  "Reflex",
+  "Anti-Lag",
+  "optical flow"
+ ],
+ "gpu-architecture": [
+  "warp",
+  "wavefront",
+  "SIMT",
+  "occupancy",
+  "latency hiding",
+  "streaming multiprocessor",
+  "compute unit",
+  "register pressure",
+  "divergence"
+ ],
+ "parallel-prefix-sum": [
+  "prefix sum",
+  "scan",
+  "exclusive scan",
+  "inclusive scan",
+  "stream compaction",
+  "Blelloch scan",
+  "decoupled look-back",
+  "WavePrefixSum"
+ ],
+ "gpu-radix-sort": [
+  "radix sort",
+  "LSD radix sort",
+  "Onesweep",
+  "GPU sort",
+  "FidelityFX Parallel Sort",
+  "digit histogram",
+  "key-value sort",
+  "bitonic sort"
+ ],
+ "gpu-particles": [
+  "GPU particles",
+  "compute particles",
+  "dead list",
+  "depth buffer collision",
+  "Niagara GPU",
+  "VFX Graph",
+  "GPUParticles3D",
+  "indirect draw"
  ]
 }

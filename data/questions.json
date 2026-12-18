@@ -3820,5 +3820,95 @@
    "Draw the full tree mesh at a lower resolution render target and composite it over the terrain"
   ],
   "why": "A single side view has no information about the tree's top. An octahedral impostor stores views over the hemisphere, so looking down selects a top-down capture while the geometry stays one quad. Turning the quad toward the camera from above just shows the side view lying down."
+ },
+ "cpu-vs-gpu-bound": {
+  "question": "Profiling shows 22 ms per frame. `stat unit` reads Game 21 ms, Draw 6 ms, GPU 9 ms. The art team proposes halving shadow map resolution. What should you expect?",
+  "answers": [
+   "Almost no change, because the frame is bound by the game thread and the GPU is already waiting",
+   "About a 50 percent speedup, because shadow maps are usually the most expensive part of a frame",
+   "A slower frame, because lower shadow resolution forces the GPU to filter shadows more often"
+  ],
+  "why": "The frame time matches the game thread, so the GPU (9 ms) idles for most of each frame. Making GPU work cheaper only lengthens that idle time. Look at gameplay code, animation or physics on the game thread instead."
+ },
+ "hi-z-occlusion-culling": {
+  "question": "A Hi-Z cull test for a large building reads its 2 x 2 texels at mip 6 and keeps the building, even though it is fully hidden behind a wall that has a doorway in it. Is this a bug?",
+  "answers": [
+   "No: a coarse texel spans the doorway, so it stores the far depth behind it and the test stays conservative",
+   "Yes: the pyramid must store the nearest depth of each 2 x 2 block so the doorway cannot affect it",
+   "Yes: the test should read every pixel under the building at mip 0 for large objects instead of four"
+  ],
+  "why": "Each Hi-Z texel keeps the farthest depth in its area. If the area includes a doorway, that texel holds the depth behind it, so the test cannot prove the building hidden. A wasted draw is the accepted cost; storing the nearest depth would cull visible objects."
+ },
+ "virtualized-geometry": {
+  "question": "A homemade cluster LOD system simplifies each 128-triangle cluster on its own. Up close it looks perfect, but where clusters of different levels meet, thin cracks flicker. What did Nanite do differently?",
+  "answers": [
+   "It simplifies groups of neighbouring clusters with the group's outer edges locked, so shared borders always match",
+   "It always draws neighbouring clusters from the same level, so borders between levels never appear",
+   "It renders every cluster twice, at its own level and its parent's, to cover any gaps between them"
+  ],
+  "why": "If each cluster moves its own border vertices during simplification, two neighbours at different levels no longer share an edge. Nanite simplifies groups of clusters and locks the group boundary, then regroups differently at the next level so no edge stays locked forever."
+ },
+ "mesh-shaders": {
+  "question": "After switching to meshlets of 256 triangles, cone culling almost never rejects anything, while 64-triangle meshlets rejected about 40 percent. Why?",
+  "answers": [
+   "Bigger meshlets cover more curved surface, so their normal cones get too wide to ever face fully away",
+   "Bigger meshlets exceed the task shader's thread count, so the culling test is skipped for them",
+   "Bigger meshlets share fewer vertices, so their bounding spheres no longer pass the frustum test"
+  ],
+  "why": "A meshlet is only rejected when every triangle in it faces away. On a curved mesh a large patch contains normals pointing in many directions, its cone opens past 90 degrees, and the test can never pass. Smaller meshlets have tighter cones."
+ },
+ "variable-rate-shading": {
+  "question": "With content-adaptive VRS on, 55 percent of tiles shade at 2 x 2 or coarser, yet the GPU frame only drops from 11.0 to 10.6 ms. Which explanation fits best?",
+  "answers": [
+   "The pixel shaders are cheap, so most of the frame is rasterization, bandwidth and passes VRS does not touch",
+   "The rate image is computed from last frame, so VRS needs a few seconds to settle before it saves work",
+   "VRS also lowers depth resolution, so the depth pre-pass gets slower and cancels the shading savings"
+  ],
+  "why": "VRS only skips pixel-shader invocations; depth, coverage, blending and memory traffic stay at full rate. If shading is a small part of the frame, even big rate reductions save little. Depth is still per pixel, so it does not get cheaper or slower."
+ },
+ "frame-generation": {
+  "question": "A studio turns on frame generation to take its 30 fps console build to \"60 fps\". Testers say aiming feels worse than before. Why?",
+  "answers": [
+   "Input still updates at 30 fps, and the real frame now waits for the generated one, so latency grows",
+   "Generated frames are rendered at half resolution, so the reticle jitters between real and invented frames",
+   "Frame generation runs on the CPU, which takes time from the game thread that reads the controller"
+  ],
+  "why": "The in-between frame needs the next rendered frame, so each real frame is shown about half a base frame later. The game still samples input and simulates 30 times per second. Smoother motion, slower response, worst at low base rates."
+ },
+ "gpu-architecture": {
+  "question": "Adding one more texture lookup and a few temporaries pushed a post-process shader from 48 to 96 registers per thread. Its math barely changed, but it got 40 percent slower. What is the likely reason?",
+  "answers": [
+   "Half as many warps fit on each core, so there are too few to switch to while texture reads are in flight",
+   "The shader now exceeds the warp size of 32, so each pixel is split across two warps and runs twice",
+   "More registers force the GPU to lower its clock speed, slowing every instruction of the shader"
+  ],
+  "why": "Registers per core are fixed. Doubling registers per thread halves resident warps, so while some warps wait hundreds of cycles on memory, there may be nothing left to run. Lower occupancy, worse latency hiding, slower shader."
+ },
+ "parallel-prefix-sum": {
+  "question": "A compaction pass uses one atomicAdd per live particle to get output slots. It is correct, but particles flicker in draw order every frame and sorting by depth breaks. What does a scan-based compaction add?",
+  "answers": [
+   "Stable slots: each live particle's slot equals the number of live particles before it in the input order",
+   "Fewer live particles, because the scan drops duplicate particles that atomics write twice",
+   "Faster atomics, because the scan pre-reserves memory banks so threads no longer contend"
+  ],
+  "why": "Atomic counters hand out slots in whatever order threads happen to arrive, which changes every frame. An exclusive scan over the alive flags gives each particle the count of live particles before it, so the compacted order matches the input order every frame."
+ },
+ "gpu-radix-sort": {
+  "question": "A GPU radix sort of particle depths comes out almost sorted, but particles at equal low digits are scrambled after later passes. The histogram and scan check out. What is wrong?",
+  "answers": [
+   "The scatter is not stable: keys with the same digit lose the order earlier passes gave them",
+   "The digit is too small: 4-bit digits cannot represent depths with more than 16 distinct values",
+   "The histogram uses atomics, so counts are approximate and slots overlap between blocks"
+  ],
+  "why": "LSD radix sort works only because each pass keeps the previous order among keys with equal digits. If threads write equal-digit keys in arbitrary order (for example with a per-digit atomic counter), the work of earlier passes is undone."
+ },
+ "gpu-particles": {
+  "question": "A GPU particle system reads the alive count back each frame to issue the draw call with the right instance count. The effect looks right but the frame rate halves. What is the standard fix?",
+  "answers": [
+   "Write the count into an indirect argument buffer on the GPU and draw with DrawIndirect",
+   "Read the count back every fourth frame and draw the maximum particle count in between",
+   "Move the simulation back to the CPU so the count is known before the draw is recorded"
+  ],
+  "why": "Reading back forces the CPU to wait for the GPU to finish the simulation (or to use stale data from frames ago), serializing the pipeline. An indirect draw takes its instance count from GPU memory, so the CPU never needs to know it."
  }
 }

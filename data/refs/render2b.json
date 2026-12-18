@@ -445,5 +445,630 @@
   "vr": "Impostors look flat in stereo up close, because both eyes see the same picture; keep the switch distance beyond roughly 30-50 m in VR. Parallax impostors (with baked depth) hold up closer.",
   "avoid": "Do not use impostors for objects near the camera or ones that deform (wind-swept branches up close, destructible props). For a few unique distant landmarks a low-poly LOD mesh is simpler. If memory is tighter than triangle budget, prefer low-poly LODs.",
   "verify": "Orbit a lone impostor tree 360 degrees and from above: it must keep showing the matching side with no visible jumps between cells. Compare a screenshot of mesh and impostor at the switch distance: silhouette, color and lighting should match. Log triangles and draw calls for the forest with impostors on and off, and the atlas memory per species. Fly through and confirm there is no ring of popping where the switch happens."
+ },
+ "cpu-vs-gpu-bound": {
+  "symptoms": [
+   "lowering graphics settings does not raise the frame rate",
+   "the game is slow but the GPU usage is low",
+   "removing gameplay systems does not help the frame rate",
+   "the game feels sluggish even at a good frame rate",
+   "frame rate drops in crowded scenes only"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "article",
+    "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload",
+    "by": "Louis Bavoil (NVIDIA)",
+    "year": 2018,
+    "url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/",
+    "why": "How to tell from GPU counters whether a frame is limited by the GPU at all, and which unit inside it is the limiter."
+   },
+   {
+    "kind": "article",
+    "title": "A trip through the Graphics Pipeline 2011",
+    "by": "Fabian Giesen",
+    "year": 2011,
+    "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/",
+    "why": "What happens between your draw call and the GPU: the driver, the command buffer and the queues that let CPU and GPU run frames apart."
+   },
+   {
+    "kind": "docs",
+    "title": "Stat Commands in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2025,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine",
+    "why": "`stat unit` shows Frame, Game, Draw and GPU times side by side: the standard first look at which stage is late."
+   },
+   {
+    "kind": "docs",
+    "title": "Frame timing manager introduction",
+    "by": "Unity Technologies",
+    "year": 2025,
+    "url": "https://docs.unity3d.com/Manual/frame-timing-manager.html",
+    "why": "Per-frame CPU main thread, render thread and GPU times in a build, and how to read them to find the bottleneck."
+   },
+   {
+    "kind": "docs",
+    "title": "The Profiler",
+    "by": "Godot Engine",
+    "year": 2025,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html",
+    "why": "Godot's profiler and visual profiler, which split CPU and GPU frame time per rendering step."
+   },
+   {
+    "kind": "code",
+    "title": "Tracy Profiler",
+    "by": "Bartosz Taudul",
+    "year": 2025,
+    "url": "https://github.com/wolfpld/tracy",
+    "why": "An open-source frame profiler that draws CPU threads and GPU zones on one timeline, the same picture as the demo."
+   }
+  ],
+  "engines": {
+   "unity": "Enable Frame Timing Stats in Player Settings, then read FrameTimingManager in a development build; the Profiler's CPU Usage module shows the main and render threads, and the GPU module (where supported) shows GPU time. `Gfx.WaitForPresentOnGfxThread` means GPU-bound; `Gfx.WaitForCommands` on the render thread means the main thread is late.",
+   "unreal": "`stat unit` (Frame, Game, Draw, GPU, RHIT) and `stat unitgraph`; `r.ScreenPercentage 50` as the resolution test. Unreal Insights shows the game, render and RHI threads on one timeline with GPU timing; `ProfileGPU` breaks GPU time down by pass.",
+   "godot": "Debugger > Monitors shows frame time and process times; Debugger > Visual Profiler splits CPU and GPU time per rendering step. Scale the 3D viewport with Rendering > Scaling 3D > Scale as the resolution test."
+  },
+  "vr": "VR runtimes report CPU and GPU frame times separately (SteamVR frame timing, the Meta Performance HUD); missing the budget on either triggers reprojection. GPU-bound is the common case in VR because of the high resolution; use fixed or eye-tracked foveation before cutting content.",
+  "avoid": "Do not use this classification alone for hitches: a single 80 ms spike is usually a shader compile, a garbage collection or a loading stall, not a bound stage. Profile spikes with a timeline capture of the exact frame.",
+  "verify": "Log game, render and GPU times for 300 frames with VSync off and report their medians and 99th percentiles. Halve render resolution and check the frame-time change: over 25 percent faster means GPU-bound. Freeze gameplay (pause AI, physics, animation) and check the change: faster means game-thread bound. After an optimisation, re-run both tests to see where the bottleneck moved."
+ },
+ "hi-z-occlusion-culling": {
+  "symptoms": [
+   "objects behind walls still cost draw calls",
+   "objects pop in a frame late after a fast camera turn",
+   "occlusion culling removes objects that should be visible",
+   "occlusion queries stall the CPU",
+   "frame time does not drop indoors"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Hierarchical Z-Buffer Visibility",
+    "by": "Ned Greene, Michael Kass, Gavin Miller",
+    "year": 1993,
+    "venue": "SIGGRAPH 1993",
+    "doi": "10.1145/166117.166147",
+    "why": "The original Z-pyramid: a hierarchy of depth values that rejects hidden geometry with a few comparisons."
+   },
+   {
+    "kind": "talk",
+    "title": "GPU-Driven Rendering Pipelines",
+    "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
+    "year": 2015,
+    "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+    "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+    "why": "Hi-Z occlusion culling of clusters and instances in compute, with the two-phase scheme against last frame's and this frame's depth, as shipped in Assassin's Creed Unity."
+   },
+   {
+    "kind": "article",
+    "title": "Hierarchical-Z map based occlusion culling",
+    "by": "Daniel Rákos (RasterGrid)",
+    "year": 2010,
+    "url": "https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/",
+    "why": "A clear walkthrough with shaders: building the max-depth mip chain, handling odd sizes, choosing the level and the four-texel test."
+   },
+   {
+    "kind": "talk",
+    "title": "Optimizing the Graphics Pipeline With Compute",
+    "by": "Graham Wihlidal (Frostbite, EA)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With",
+    "why": "Compute culling of clusters and triangles in Frostbite, including depth-pyramid tests and their cost."
+   },
+   {
+    "kind": "code",
+    "title": "niagara",
+    "by": "Arseny Kapoulkine",
+    "year": 2024,
+    "url": "https://github.com/zeux/niagara",
+    "why": "A small open-source Vulkan renderer with a complete depth pyramid build and two-phase occlusion culling you can read in an afternoon."
+   }
+  ],
+  "engines": {
+   "unity": "Unity's built-in occlusion culling is baked (Umbra), not Hi-Z. GPU Resident Drawer in Unity 6 adds GPU occlusion culling based on a depth pyramid for instanced renderers; enable it in the URP/HDRP asset with GPU Occlusion Culling. For custom instancing, build the pyramid in a compute shader and cull into a Graphics.RenderMeshIndirect args buffer.",
+   "unreal": "Hardware occlusion queries are the default for regular meshes (`r.HZBOcclusion 1` switches to HZB tests). Nanite always culls clusters against the HZB in two passes. Visualize culled objects with `r.VisualizeOccludedPrimitives 1`.",
+   "godot": "Godot 4 uses a CPU occlusion culler: bake OccluderInstance3D nodes and enable Rendering > Occlusion Culling. It rasterizes occluders into a small depth buffer with Embree and tests bounding boxes against it, the same idea on the CPU."
+  },
+  "vr": "Build one pyramid that covers both eyes (or test against both eye pyramids) so an object visible to one eye is not culled. A shared frustum and a conservative test are usually enough; never cull per eye independently.",
+  "avoid": "Skip it for open, flat scenes with little occlusion and for small object counts where frustum culling suffices. For static levels that never change, baked visibility (PVS, portals) is cheaper at runtime.",
+  "verify": "Render a debug view coloring culled objects; walk behind a large wall and check most objects behind it are culled. Spin the camera 180 degrees in one frame and confirm no object appears a frame late (phase 2 catches it). Count tests, culls and draws per frame and log the compute pass time; it should be a small fraction of the draw time it saves. Check objects crossing the near plane are always visible."
+ },
+ "virtualized-geometry": {
+  "symptoms": [
+   "LOD switches pop visibly",
+   "huge meshes need hand-made LODs",
+   "cracks between parts of a mesh at different detail",
+   "triangle count limits the art",
+   "tiny triangles make the GPU slow"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Nanite: A Deep Dive",
+    "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
+    "year": 2021,
+    "venue": "SIGGRAPH 2021, Advances in Real-Time Rendering",
+    "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+    "first": true,
+    "why": "The full design: 128-triangle clusters, the group-simplify-split DAG with locked boundaries, error-based cut, two-pass occlusion culling, software rasterization of small triangles, the visibility buffer and streaming."
+   },
+   {
+    "kind": "docs",
+    "title": "Nanite Virtualized Geometry in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2025,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+    "why": "What Nanite supports and what it does not, its visualization modes, fallback meshes and performance advice."
+   },
+   {
+    "kind": "code",
+    "title": "meshoptimizer",
+    "by": "Arseny Kapoulkine",
+    "year": 2025,
+    "url": "https://github.com/zeux/meshoptimizer",
+    "why": "Open-source cluster building, border-locked simplification and cluster LOD tools, the building blocks for a Nanite-style hierarchy in any engine."
+   },
+   {
+    "kind": "article",
+    "title": "Virtual Geometry in Bevy 0.14",
+    "by": "JMS55",
+    "year": 2024,
+    "url": "https://jms55.github.io/posts/2024-06-09-virtual-geometry-bevy-0-14/",
+    "why": "A from-scratch reimplementation in an open-source engine, explaining each step and what went wrong along the way."
+   },
+   {
+    "kind": "talk",
+    "title": "GPU-Driven Rendering Pipelines",
+    "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
+    "year": 2015,
+    "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+    "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+    "why": "The earlier cluster-based GPU-driven pipeline (64-triangle clusters culled in compute) that Nanite builds on."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in virtualized geometry in Unity 6. The GPU Resident Drawer and LOD Groups cover instancing and classic LOD; a Nanite-style system would need a custom SRP pass with meshoptimizer-built clusters and compute culling.",
+   "unreal": "Enable Nanite per static mesh (or on import). Check with the Nanite visualization modes (Triangles, Clusters, Overdraw). `r.Nanite.MaxPixelsPerEdge` trades detail for speed. Use Nanite foliage carefully: masked materials cost more; recent 5.x versions add experimental Nanite skinned meshes.",
+   "godot": "No virtualized geometry in Godot 4.4. Godot generates automatic mesh LODs on import (meshoptimizer-based) and supports visibility ranges for HLOD, which cover part of the same need."
+  },
+  "vr": "Virtualized geometry works in VR but its fixed per-pixel overhead (visibility buffer, material pass) doubles with two eyes at high resolution. Measure against classic LODs on standalone headsets, where it is usually not available.",
+  "avoid": "Avoid it for skinned or heavily deforming meshes, masked foliage and translucent surfaces, and for low-poly stylized games where triangle count is not the bottleneck. On hardware without fast compute and 64-bit atomics it may not run at all.",
+  "verify": "View clusters colored by LOD level and fly toward a large mesh: detail should increase smoothly with no visible pop. Check for cracks by rendering on a bright background. Log triangles drawn per frame; it should track screen resolution, not scene triangle count. Compare GPU time and disk size against a three-LOD version of the same scene."
+ },
+ "mesh-shaders": {
+  "symptoms": [
+   "vertex shading is the bottleneck on dense meshes",
+   "back faces of dense meshes still cost vertex work",
+   "GPU-driven culling is per object and too coarse",
+   "the input assembler limits throughput",
+   "need to generate geometry on the GPU"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Introduction to Turing Mesh Shaders",
+    "by": "Christoph Kubisch (NVIDIA)",
+    "year": 2018,
+    "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+    "first": true,
+    "why": "The introduction of mesh and task shaders: meshlets of up to 64 vertices and 126 primitives, cone culling in the task shader, and why the classic pipeline wastes work."
+   },
+   {
+    "kind": "docs",
+    "title": "Mesh Shader (DirectX-Specs)",
+    "by": "Microsoft",
+    "year": 2020,
+    "url": "https://microsoft.github.io/DirectX-Specs/d3d/MeshShader.html",
+    "why": "The DirectX 12 specification: amplification and mesh shader stages, output limits (256 vertices and primitives), payloads and SetMeshOutputCounts."
+   },
+   {
+    "kind": "article",
+    "title": "Mesh shaders on AMD RDNA graphics cards",
+    "by": "AMD GPUOpen",
+    "year": 2024,
+    "url": "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-index/",
+    "why": "How mesh shaders map to RDNA hardware, with measured guidance on meshlet sizes and workgroup sizes."
+   },
+   {
+    "kind": "code",
+    "title": "meshoptimizer",
+    "by": "Arseny Kapoulkine",
+    "year": 2025,
+    "url": "https://github.com/zeux/meshoptimizer",
+    "why": "meshopt_buildMeshlets and meshopt_computeMeshletBounds: the standard open-source meshlet builder and cone computation."
+   },
+   {
+    "kind": "article",
+    "title": "Mesh Shading for Vulkan",
+    "by": "Khronos Group",
+    "year": 2022,
+    "url": "https://www.khronos.org/blog/mesh-shading-for-vulkan",
+    "why": "The cross-vendor VK_EXT_mesh_shader extension and how it differs from the NVIDIA-only version."
+   },
+   {
+    "kind": "article",
+    "title": "Advanced API Performance: Mesh Shaders",
+    "by": "NVIDIA",
+    "year": 2021,
+    "url": "https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/",
+    "why": "Short do and don't list for mesh shader performance: meshlet sizes, output counts and when the classic pipeline is faster."
+   }
+  ],
+  "engines": {
+   "unity": "Unity 6 does not expose mesh shaders in its render pipelines. Use GPU instancing and compute culling into Graphics.RenderMeshIndirect, or a native rendering plugin for DX12/Vulkan mesh shaders.",
+   "unreal": "Nanite uses mesh shaders for hardware-rasterized clusters where supported (DX12 SM6.6+ and Vulkan with the extension); there is no general mesh shader material path for regular meshes.",
+   "godot": "Godot 4.4 does not support mesh shaders. Godot's RenderingDevice compute can cull meshlets and write indirect draw arguments as an alternative."
+  },
+  "vr": "Mesh shaders help VR scenes that are vertex-bound; cull meshlets against the union of both eye frustums, or use multiview with per-view culling in the task shader.",
+  "avoid": "Skip mesh shaders for low-poly or stylized games, mobile targets without support, and teams without a GPU-driven renderer to plug them into. They do not reduce pixel shading cost, which is the usual bottleneck.",
+  "verify": "Count meshlets tested and culled per test per frame; on a closed mesh roughly a third to half should be cone-culled from any view if meshlets are small. Compare vertex shader invocations (pipeline statistics query) between the classic and mesh path. Profile the task shader pass; it should cost far less than the vertex work it saves. Check the fallback path renders identically."
+ },
+ "variable-rate-shading": {
+  "symptoms": [
+   "pixel shading cost dominates the GPU frame",
+   "4K output is too expensive",
+   "lowering resolution blurs edges too much",
+   "large calm areas of the screen cost as much as detailed ones",
+   "VR frame misses the budget at full resolution"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "docs",
+    "title": "Variable Rate Shading (DirectX-Specs)",
+    "by": "Microsoft",
+    "year": 2019,
+    "url": "https://microsoft.github.io/DirectX-Specs/d3d/VariableRateShading.html",
+    "why": "The specification: Tier 1 per-draw rates, Tier 2 per-primitive and screen-space rate images, tile sizes, combiners and which rates are optional."
+   },
+   {
+    "kind": "article",
+    "title": "Turing Variable Rate Shading in VRWorks",
+    "by": "NVIDIA",
+    "year": 2018,
+    "url": "https://developer.nvidia.com/blog/turing-variable-rate-shading-vrworks/",
+    "why": "The hardware that introduced it, with content-adaptive, motion-adaptive and foveated rate selection."
+   },
+   {
+    "kind": "code",
+    "title": "AMD FidelityFX Variable Shading",
+    "by": "AMD GPUOpen",
+    "year": 2020,
+    "url": "https://gpuopen.com/fidelityfx-variable-shading/",
+    "why": "Open-source rate-image generation from last frame's luminance and motion vectors, ready to drop in."
+   },
+   {
+    "kind": "article",
+    "title": "Moving Gears to Tier 2 Variable Rate Shading",
+    "by": "Microsoft and The Coalition",
+    "year": 2020,
+    "url": "https://devblogs.microsoft.com/directx/gears-vrs-tier2/",
+    "why": "A shipped game's experience: how The Coalition built the rate image, what they excluded and what it saved."
+   },
+   {
+    "kind": "article",
+    "title": "Advanced API Performance: Variable Rate Shading",
+    "by": "NVIDIA",
+    "year": 2022,
+    "url": "https://developer.nvidia.com/blog/advanced-api-performance-variable-rate-shading/",
+    "why": "Short performance rules: when VRS pays off, what it does not save, and how to combine it with other techniques."
+   },
+   {
+    "kind": "docs",
+    "title": "Variable rate shading",
+    "by": "Godot Engine",
+    "year": 2025,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html",
+    "why": "Godot's texture-based VRS mode, how to author a rate texture and its XR foveation use."
+   }
+  ],
+  "engines": {
+   "unity": "Unity 6.1 adds variable rate shading for custom render passes on supported DX12, Vulkan and console platforms; check support at runtime before using it. For VR use the XR foveated rendering setting, which drives VRS or the platform's foveation.",
+   "unreal": "VRS is controlled by `r.VRS.Enable` on supported hardware; the engine can build a contrast-adaptive rate image from the previous frame, and XR fixed or eye-tracked foveation uses the same path.",
+   "godot": "Viewport > VRS Mode: Texture (you supply a rate image) or XR (foveation); Forward+ and Mobile renderers with Vulkan on supported GPUs. Project Settings > Rendering > VRS sets the default."
+  },
+  "vr": "VRS is a main tool for foveated rendering: full rate in the center or where the eye tracker says the user looks, coarse rates in the periphery that the lens already blurs. Keep the transition gradual and test for visible blocks in the periphery during head motion.",
+  "avoid": "Skip VRS when pixel shading is cheap, on hardware without Tier 2 for content-adaptive use, and on 2D, pixel-art or text-heavy games. Never coarsen UI or post-processing passes.",
+  "verify": "Show the rate overlay and check calm areas are coarse while edges, text and detailed materials stay at 1x1. Compare screenshots with VRS on and off at 100 percent zoom; differences should be invisible at normal viewing. Measure GPU time of the geometry and lighting passes on and off in the same view; report saved percentage alongside the share of tiles at each rate."
+ },
+ "frame-generation": {
+  "symptoms": [
+   "the frame counter is high but the game feels laggy",
+   "HUD text smears or ghosts with frame generation on",
+   "one blurry frame after every camera cut",
+   "uneven frame pacing with frame generation",
+   "artifacts around fast-moving objects at low frame rates"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "docs",
+    "title": "AMD FidelityFX Super Resolution 3 (FSR 3)",
+    "by": "AMD GPUOpen",
+    "year": 2023,
+    "url": "https://gpuopen.com/fidelityfx-super-resolution-3/",
+    "why": "The open-source frame interpolation: inputs it needs, UI handling, frame pacing and its integration guidance."
+   },
+   {
+    "kind": "article",
+    "title": "Introducing NVIDIA DLSS 3",
+    "by": "NVIDIA",
+    "year": 2022,
+    "url": "https://www.nvidia.com/en-us/geforce/news/dlss3-ai-powered-neural-graphics-innovations/",
+    "why": "How DLSS Frame Generation combines motion vectors with the optical flow accelerator, and why Reflex is part of the package."
+   },
+   {
+    "kind": "docs",
+    "title": "Reflex SDK",
+    "by": "NVIDIA",
+    "year": 2025,
+    "url": "https://developer.nvidia.com/performance-rendering-tools/reflex",
+    "why": "The latency side: removing the render queue so the CPU starts each frame just in time, and measuring input-to-photon latency."
+   },
+   {
+    "kind": "code",
+    "title": "FidelityFX SDK",
+    "by": "AMD GPUOpen",
+    "year": 2025,
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+    "why": "The source of FSR 3 frame interpolation and optical flow, so you can read exactly how the in-between frame is built."
+   },
+   {
+    "kind": "docs",
+    "title": "NVIDIA DLSS",
+    "by": "NVIDIA",
+    "year": 2025,
+    "url": "https://developer.nvidia.com/rtx/dlss",
+    "why": "The developer entry point for DLSS Super Resolution and Frame Generation through Streamline, with integration guides."
+   }
+  ],
+  "engines": {
+   "unity": "HDRP supports DLSS (and FSR through the upscaler settings); frame generation requires a vendor plugin or a native integration. Keep UI on a separate camera or overlay so it can be excluded.",
+   "unreal": "Install the NVIDIA DLSS (Streamline) or AMD FSR plugins; enable Frame Generation and Reflex or Anti-Lag in the plugin settings. UI drawn by Slate/UMG is composited after generation when the plugin's UI hint is set up.",
+   "godot": "Godot 4.4 has FSR 2 upscaling but no built-in frame generation; it requires a GDExtension integration of the vendor SDK."
+  },
+  "vr": "Desktop frame generation is not used in VR; VR runtimes have their own reprojection (asynchronous timewarp and spacewarp), which synthesizes frames from head pose and motion vectors with tight latency rules.",
+  "avoid": "Do not use it in competitive multiplayer, rhythm or fighting games where latency matters most, from base rates under about 60 fps, or as a way to meet a frame-rate target on paper. Do not interpolate across camera cuts or menus.",
+  "verify": "Measure input-to-photon latency (Reflex latency analyzer, a high-speed camera or the SDK's markers) with generation off, on, and on with the latency mode; report all three. Record frame pacing: presented frames should arrive at even intervals. Check HUD elements in a screen recording at 1/4 speed for smearing. Cut the camera and confirm no blended frame appears."
+ },
+ "gpu-architecture": {
+  "symptoms": [
+   "a shader got slower after removing math",
+   "GPU utilization is high but throughput is low",
+   "compute shader is slower than the CPU version",
+   "branchy shader is much slower than expected",
+   "profiler reports low occupancy or memory stalls"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "docs",
+    "title": "CUDA C++ Programming Guide",
+    "by": "NVIDIA",
+    "year": 2025,
+    "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
+    "why": "The SIMT execution model from the source: warps, scheduling, divergence, the memory hierarchy and occupancy limits per architecture."
+   },
+   {
+    "kind": "article",
+    "title": "Occupancy explained",
+    "by": "AMD GPUOpen",
+    "year": 2023,
+    "url": "https://gpuopen.com/learn/occupancy-explained/",
+    "why": "How registers, LDS and wave limits set occupancy on RDNA, why it hides latency, and when higher occupancy does not help."
+   },
+   {
+    "kind": "paper",
+    "title": "RDNA Architecture (white paper)",
+    "by": "AMD",
+    "year": 2019,
+    "url": "https://www.amd.com/system/files/documents/rdna-whitepaper.pdf",
+    "why": "AMD's compute unit in detail: wave32 and wave64, SIMD units, schedulers and caches."
+   },
+   {
+    "kind": "article",
+    "title": "A trip through the Graphics Pipeline 2011",
+    "by": "Fabian Giesen",
+    "year": 2011,
+    "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/",
+    "why": "Shader cores, warps and latency hiding explained from a programmer's point of view, inside a walk through the whole pipeline."
+   },
+   {
+    "kind": "article",
+    "title": "Using CUDA Warp-Level Primitives",
+    "by": "NVIDIA",
+    "year": 2018,
+    "url": "https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/",
+    "why": "Shows threads of a warp cooperating directly (shuffles, ballots), which makes the warp as a unit concrete."
+   }
+  ],
+  "engines": {
+   "unity": "Compile a shader and use Unity's shader compiler output or a platform profiler (PIX, Nsight, RGP via a native build) to read register counts. Size compute [numthreads] as 64 or a multiple; wave intrinsics need `#pragma require wavebasic`.",
+   "unreal": "`r.ShaderDevelopmentMode` and the shader compiler stats show instruction counts; PIX or RGP captures show occupancy and stall reasons per dispatch. Wave intrinsics are available in global shaders on SM6 platforms.",
+   "godot": "RenderingDevice compute shaders declare local_size; use 64. Godot does not show register counts; capture with RenderDoc or a vendor profiler on Vulkan to see occupancy."
+  },
+  "vr": "VR pushes pixel throughput, so shader occupancy matters more; mobile VR GPUs (tile-based) have their own register limits and smaller warps. Profile on the headset GPU with its vendor tools.",
+  "avoid": "Do not chase maximum occupancy for its own sake: kernels that reuse data in registers can be faster at lower occupancy. Do not move small, branch-heavy or sequential tasks to the GPU just because it has more cores.",
+  "verify": "Read registers per thread and computed occupancy for the kernel from the profiler; after a change, compare both and the measured GPU time. Check stall reasons (memory dependency vs execution) to confirm latency is the limiter. Test workgroup sizes 32, 64, 128 and 256 and keep the fastest on each target vendor."
+ },
+ "parallel-prefix-sum": {
+  "symptoms": [
+   "need to pack live items without a CPU round trip",
+   "atomic counter compaction produces random order",
+   "GPU scan gives wrong results at tile boundaries",
+   "compaction is the slowest pass in a GPU pipeline",
+   "need per-item output offsets on the GPU"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "book-chapter",
+    "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
+    "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
+    "year": 2007,
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+    "why": "Naive and work-efficient scan in shared memory with code, bank-conflict avoidance, arrays of arbitrary size, and stream compaction and radix sort built on it."
+   },
+   {
+    "kind": "paper",
+    "title": "Prefix Sums and Their Applications",
+    "by": "Guy E. Blelloch",
+    "year": 1990,
+    "venue": "Carnegie Mellon University technical report CMU-CS-90-190",
+    "url": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf",
+    "why": "The work-efficient up-sweep and down-sweep scan and a catalogue of algorithms built from it."
+   },
+   {
+    "kind": "paper",
+    "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back",
+    "by": "Duane Merrill, Michael Garland (NVIDIA)",
+    "year": 2016,
+    "venue": "NVIDIA Technical Report NVR-2016-002",
+    "url": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back",
+    "why": "Scan in one pass over memory: each tile looks back at its predecessors' published sums, reaching nearly memcpy speed."
+   },
+   {
+    "kind": "article",
+    "title": "Prefix sum on portable compute shaders",
+    "by": "Raph Levien",
+    "year": 2021,
+    "url": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html",
+    "why": "What it takes to run decoupled look-back on Vulkan, Metal and WebGPU, and where forward-progress guarantees break it."
+   }
+  ],
+  "engines": {
+   "unity": "Write it in a compute shader with groupshared memory; HLSL wave intrinsics (WavePrefixSum) are available on supported platforms (`#pragma require wavebasic`). Unity's Graphics.RenderMeshIndirect consumes the compacted count from a GraphicsBuffer args buffer.",
+   "unreal": "Niagara's GPU simulation uses scans internally for spawning and compaction; in custom global shaders use FRDGBuilder passes and wave intrinsics on SM6 (WavePrefixSum, WaveActiveCountBits).",
+   "godot": "Write it as a GLSL compute shader through RenderingDevice with shared memory and barrier(); subgroup operations need the GL_KHR_shader_subgroup_arithmetic extension where supported."
+  },
+  "vr": "No VR-specific concerns; scan is a compute building block. Keep it off the critical path of the frame on standalone headsets with weak compute.",
+  "avoid": "Do not write a scan when an atomic counter is enough (order does not matter, low contention) or when a reduction (just the total) is all you need. For tiny arrays, a single workgroup or even the CPU is simpler.",
+  "verify": "Compare against a CPU scan for sizes 1, 255, 256, 257, 65,537 and 16,777,216 with random values, plus all zeros and all ones. Check exclusive output starts at 0 and that the last value plus the last input equals the total. Time it against a plain buffer copy of the same size; a good scan reaches a large fraction of copy bandwidth."
+ },
+ "gpu-radix-sort": {
+  "symptoms": [
+   "transparent particles draw in the wrong order",
+   "sorting on the CPU stalls the frame",
+   "GPU sort result is almost sorted but wrong",
+   "negative depths sort in the wrong place",
+   "bitonic sort is too slow for large arrays"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs",
+    "by": "Andy Adinets, Duane Merrill (NVIDIA)",
+    "year": 2022,
+    "venue": "arXiv 2206.01784",
+    "url": "https://arxiv.org/abs/2206.01784",
+    "why": "The current state of the art: single-pass digit binning with decoupled look-back, about 2n instead of 3n memory operations per pass, 29.4 GKey/s on an A100."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
+    "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
+    "year": 2007,
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+    "why": "Radix sort built from scan step by step, the classic GPU formulation."
+   },
+   {
+    "kind": "code",
+    "title": "AMD FidelityFX Parallel Sort",
+    "by": "AMD GPUOpen",
+    "year": 2020,
+    "url": "https://gpuopen.com/fidelityfx-parallel-sort/",
+    "why": "A production radix sort in HLSL compute (4 bits per pass, count, scan, scatter) with indirect dispatch for GPU-sized inputs, used for particle sorting."
+   },
+   {
+    "kind": "code",
+    "title": "GPUSorting",
+    "by": "Thomas Smith",
+    "year": 2024,
+    "url": "https://github.com/b0nes164/GPUSorting",
+    "why": "Open-source Onesweep and other sorts in HLSL, CUDA and WGSL, with benchmarks across GPUs."
+   }
+  ],
+  "engines": {
+   "unity": "VFX Graph sorts particles on the GPU when Sort is enabled on an output; for custom data, port FidelityFX Parallel Sort to a ComputeShader with GraphicsBuffers. Use Graphics.ExecuteCommandBuffer to keep the passes on the GPU.",
+   "unreal": "Niagara GPU emitters sort translucent particles on the GPU (Sort Mode on the renderer); the engine's GPUSort utility implements a radix sort for global shaders.",
+   "godot": "GPUParticles3D sorts by view depth, lifetime or reverse lifetime (draw_order); a custom sort needs a RenderingDevice compute implementation."
+  },
+  "vr": "Sort once for both eyes using the center eye's view depth; per-eye sorting doubles the cost and the difference is rarely visible.",
+  "avoid": "Do not radix sort a few hundred items (a bitonic sort in one workgroup or a CPU sort is simpler), or data that must come back to the CPU anyway. If you only need approximate order, bucket by depth slice instead.",
+  "verify": "Compare GPU output with std::stable_sort for random, pre-sorted, reversed, all-equal and negative-float inputs, including payload order for equal keys. Measure keys per second at 1M and 16M keys; check it scales with memory bandwidth. Count passes against key bits actually used."
+ },
+ "gpu-particles": {
+  "symptoms": [
+   "particle update takes several milliseconds on the CPU",
+   "uploading particle positions every frame is slow",
+   "particles fall through the floor or walls",
+   "GPU particle count flickers or stalls the frame",
+   "particles stop colliding when the surface is off screen"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems",
+    "by": "Gareth Thomas (AMD)",
+    "year": 2014,
+    "venue": "GDC 2014",
+    "url": "https://www.gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX",
+    "why": "The compute-shader design used since: particle pool, dead list, depth-buffer collisions, sorting and tiled rendering."
+   },
+   {
+    "kind": "code",
+    "title": "GPUParticles11",
+    "by": "AMD GPUOpen",
+    "year": 2016,
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/GPUParticles11",
+    "why": "The full source of that talk's system: emit, simulate, depth collision, bitonic sort and the tiled renderer."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "High-Speed, Off-Screen Particles, GPU Gems 3 chapter 23",
+    "by": "Iain Cantlay (NVIDIA)",
+    "year": 2007,
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+    "why": "The other half of the cost: rendering large particle effects to a low-resolution target to cut fill rate and overdraw."
+   },
+   {
+    "kind": "docs",
+    "title": "Visual Effect Graph",
+    "by": "Unity Technologies",
+    "year": 2025,
+    "url": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/index.html",
+    "why": "Unity's GPU particle system: compute-based simulation, depth-buffer collision blocks, GPU events and sorting."
+   },
+   {
+    "kind": "docs",
+    "title": "Overview of Niagara Effects for Unreal Engine",
+    "by": "Epic Games",
+    "year": 2025,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine",
+    "why": "Niagara's CPU and GPU simulation targets, and what each one can and cannot do."
+   },
+   {
+    "kind": "docs",
+    "title": "GPUParticles3D",
+    "by": "Godot Engine",
+    "year": 2025,
+    "url": "https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html",
+    "why": "Godot's GPU particle node: amount, lifetime, draw order, collision with GPUParticlesCollision shapes and heightfields."
+   }
+  ],
+  "engines": {
+   "unity": "VFX Graph (HDRP and URP) for GPU particles: Spawn, Initialize, Update and Output contexts compile to compute shaders. Use Collide with Depth Buffer in Update for scene collisions. The Shuriken Particle System is CPU-side.",
+   "unreal": "Niagara emitter > Emitter Properties > Sim Target: GPUCompute Sim. Use the Collision module with Depth Buffer or Distance Fields mode. GPU emitters need Fixed Bounds set, since bounds are not read back.",
+   "godot": "GPUParticles3D with a ParticleProcessMaterial or a custom particle shader; add GPUParticlesCollisionBox3D, SDF or HeightField nodes for collisions. CPUParticles3D is the fallback for the Compatibility renderer."
+  },
+  "vr": "Simulate once and draw for both eyes; depth-buffer collision must use one eye's depth (or a combined one), so particles near edges can collide differently per eye. Watch overdraw, which costs double in stereo.",
+  "avoid": "Keep particles on the CPU when they must drive gameplay (damage, pickups), when counts are small (a few hundred), or on targets without compute. Avoid depth-buffer collision for effects that must collide with off-screen geometry; use distance fields or simple shapes.",
+  "verify": "Capture a frame and confirm there is no GPU-to-CPU readback and no per-frame buffer upload larger than the emitter parameters. Raise the count to the target (for example 1M) and measure simulate and draw GPU time separately. Check the alive count stays stable with constant emission. Drop particles on a floor and walls and confirm they do not tunnel at the expected maximum speed."
  }
 }

@@ -333,6 +333,7 @@
     "title": "Performance",
     "description": "Where the frame goes and how to win it back: finding the bottleneck, drawing less, hiding hitches, rendering fewer pixels, and the modern GPU features (Hi-Z culling, VRS, mesh shaders, virtual geometry, frame generation) built for it.",
     "lessons": [
+     "cpu-vs-gpu-bound",
      "profiling-instrumentation",
      "draw-calls",
      "frustum-culling",
@@ -347,15 +348,24 @@
      "gpu-frame-captures",
      "multithreading",
      "temporal-reprojection",
-     "upscaling"
+     "upscaling",
+     "frame-generation",
+     "hi-z-occlusion-culling",
+     "variable-rate-shading",
+     "mesh-shaders",
+     "virtualized-geometry"
     ]
    },
    "gpu": {
     "title": "GPU programming",
     "description": "How a GPU actually runs your code, and the parallel building blocks on top of it: compute shaders, scan, sort, GPU particles, GPU-driven rendering and WebGPU.",
     "lessons": [
+     "gpu-architecture",
      "compute-shaders",
      "webgpu",
+     "gpu-particles",
+     "parallel-prefix-sum",
+     "gpu-radix-sort",
      "gpu-driven-rendering"
     ]
    }

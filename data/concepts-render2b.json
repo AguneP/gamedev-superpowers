@@ -327,5 +327,475 @@
   "category": "Environment rendering",
   "num": "386",
   "level": "core"
+ },
+ {
+  "slug": "cpu-vs-gpu-bound",
+  "name": "CPU-bound or GPU-bound: where did my frame go",
+  "tagline": "three workers pass each frame along, and the slowest one sets the frame rate",
+  "text": "The game runs at 45 fps and someone suggests lowering the shadow quality. Nothing changes. Someone else removes half the enemies' AI. Still 45. Before you optimise anything you have to know who is late, because a frame is not made by one worker but by several in a row.\n\nOn the CPU, the ==game thread== runs input, gameplay, physics and animation for frame 5. Meanwhile the ==render thread== turns frame 4 into draw calls, and the GPU draws frame 3. They work like a ==pipeline==: each passes its frame to the next and starts on a new one. The frame rate is set by the slowest stage. If the GPU needs 20 ms and the CPU threads 8 ms each, you get 50 fps and the CPU spends 12 ms of every frame waiting. The game is ==GPU-bound==, and cutting AI saves nothing you can see.\n\nThe quick test is resolution. Halve it: if the frame gets faster, the GPU was the bottleneck; if not, look at the CPU threads. Engines show the three numbers directly (`stat unit` in Unreal, the Frame Timing Manager in Unity, the Monitors tab in Godot). The pipeline has a second cost: a frame passes through every stage before it reaches the screen, so your input waits two or three frame times, not one.",
+  "prompt": "Before optimizing, classify the frame. Record per-frame CPU game-thread time, render-thread time and GPU time (Unreal `stat unit`, Unity FrameTimingManager cpuMainThreadFrameTime / cpuRenderThreadFrameTime / gpuFrameTime, Godot Performance monitors plus RenderingServer.get_frame_setup_time_cpu and viewport_get_measured_render_time_gpu) for at least 300 frames in the slow scene, with VSync off. The bound stage is the one whose time is closest to the frame time. Confirm with two tests: drop render resolution to 50 percent (GPU-bound frames speed up), and pause gameplay systems or freeze the camera (CPU-bound frames speed up). Then profile only the bound stage: a CPU profiler (Tracy, Unreal Insights, Unity Profiler) for CPU-bound, a GPU capture (PIX, RenderDoc, Nsight, RGP) for GPU-bound. Report frame time, each stage's time and the input-to-display latency.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it first, every time a game misses its frame budget, and again after each optimisation, because fixing one stage often hands the bottleneck to another. Use the latency view when a game feels sluggish even though the frame rate looks fine."
+   ],
+   [
+    "Implementation example",
+    "```\n// Unity: log the three numbers every frame\nFrameTimingManager.CaptureFrameTimings();\nvar t = new FrameTiming[1];\nif (FrameTimingManager.GetLatestTimings(1, t) > 0) {\n    var f = t[0];\n    Debug.Log($\"frame {f.cpuFrameTime:F1} ms | main {f.cpuMainThreadFrameTime:F1} | \" +\n              $\"render {f.cpuRenderThreadFrameTime:F1} | gpu {f.gpuFrameTime:F1}\");\n}\n// bound stage = the largest of main, render and gpu; the others are waiting\n```"
+   ],
+   [
+    "Common mistakes",
+    "Optimising whatever looks expensive in a profiler without checking which stage is late. Measuring with VSync on, where every stage looks idle because all of them wait for the display. Reading the GPU time as the time the GPU was busy when it includes waiting for the CPU. Profiling in the editor instead of a build. Forgetting that the bottleneck moves: lowering resolution on a GPU-bound game can leave it CPU-bound at a frame rate only slightly higher."
+   ],
+   [
+    "Why it matters today",
+    "Modern games run more threads and longer pipelines than ever, and features like upscaling and frame generation change which stage is late. Every platform holder's certification asks for a steady frame time, and the first question in any performance review is still: CPU or GPU?"
+   ]
+  ],
+  "related": [
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "draw-calls",
+    "Draw calls"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "387",
+  "level": "intro"
+ },
+ {
+  "slug": "hi-z-occlusion-culling",
+  "name": "Hi-Z occlusion culling",
+  "tagline": "a pyramid of farthest depths answers \"is this hidden?\" in four reads",
+  "text": "Stand in a city street and most of the buildings in the level are behind the ones in front of you, yet frustum culling still sends every one of them to the GPU. You want to skip objects that are hidden, and you want to know it before drawing them, for thousands of objects, every frame.\n\nThe answer, from Greene, Kass and Miller (SIGGRAPH 1993), is a ==Hi-Z pyramid==. Take the depth buffer and build a mip chain where every texel holds the farthest depth of the four below it. A texel at level 5 then says: everything in this 32 by 32 pixel square is at least this close. To test an object, project its bounding box to the screen, pick the level where the box covers at most 2 by 2 texels, and read those ==four texels==. If the object's nearest point is farther than all four, nothing of it can show, and it is culled. Every test costs four reads, whether the object covers 10 pixels or 10,000.\n\nThe test is ==conservative==: a coarse texel that covers a gap in a wall stores the depth of the sky behind it, so an object hidden behind that wall may survive. That only costs a wasted draw, never a missing object. GPU-driven engines run it in a compute shader against last frame's depth and then re-test the rejects against this frame's (two-phase culling), so objects never pop in.",
+  "prompt": "Implement Hi-Z occlusion culling in a compute pass. Build a max-depth mip pyramid from the depth buffer (min-depth if using reversed Z), with power-of-two dimensions and odd-size edges handled by reading the extra row or column. For each object: project its bounding sphere or AABB to a screen rectangle and its nearest view depth; choose mip = ceil(log2(max(width, height) in pixels)) clamped to the pyramid, read the 2 x 2 texels covering the rectangle, and cull if the object's nearest depth is farther than all four. Run first against last frame's pyramid reprojected with the current camera (phase 1), draw the survivors, rebuild the pyramid from this frame's depth, re-test objects rejected in phase 1 (phase 2) and draw any that pass. Treat objects that cross the near plane as visible. Write survivors into an indirect draw buffer; do not read results back to the CPU. Report objects tested, culled and drawn per phase.",
+  "sections": [
+   [
+    "When to use it",
+    "Use Hi-Z culling in scenes with heavy occlusion: cities, interiors, forests, terrain with hills, and in GPU-driven renderers with thousands of instances. Its value is low in open, flat scenes where little hides anything, and in small scenes where the culling pass costs more than the draws it removes."
+   ],
+   [
+    "Implementation example",
+    "```\n// compute: one thread per object\nvec4 r = projectAABB(obj.bounds, viewProj);        // screen rect in pixels\nfloat zNear = nearestDepth(obj.bounds, view);        // 0 near .. 1 far\nfloat lod = ceil(log2(max(r.z - r.x, r.w - r.y)));  // 2x2 texels at this level\nvec2 uv0 = r.xy / screenSize, uv1 = r.zw / screenSize;\nfloat d = max(max(textureLod(hiz, uv0, lod).r, textureLod(hiz, vec2(uv1.x, uv0.y), lod).r),\n              max(textureLod(hiz, vec2(uv0.x, uv1.y), lod).r, textureLod(hiz, uv1, lod).r));\nbool visible = zNear <= d;                            // farther than all four: hidden\nif (visible) appendDraw(obj);                         // indirect draw, no CPU readback\n```"
+   ],
+   [
+    "Common mistakes",
+    "Building the pyramid with min instead of max (or the reverse with reversed Z), which culls visible objects. Picking a mip level so fine that the box covers more than 2 by 2 texels and reading only four of them. Non-power-of-two depth sizes where the last row or column is dropped from the pyramid. Using only last frame's depth, so objects revealed by a fast camera turn pop in a frame late. Reading the visibility results back to the CPU, which stalls or lags two frames."
+   ],
+   [
+    "Why it matters today",
+    "Hi-Z culling is the occlusion test inside almost every GPU-driven renderer, including Nanite's cluster culling and the Assassin's Creed Unity pipeline. It needs nothing but the depth buffer you already have, so it also works where precomputed visibility cannot, like dynamic and procedural worlds."
+   ]
+  ],
+  "related": [
+   [
+    "occlusion-culling",
+    "Occlusion culling"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "frustum-culling",
+    "Frustum culling"
+   ],
+   [
+    "virtualized-geometry",
+    "Virtualized geometry"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "388",
+  "level": "deep"
+ },
+ {
+  "slug": "virtualized-geometry",
+  "name": "Virtualized geometry (Nanite)",
+  "tagline": "a hierarchy of triangle clusters, cut every frame so each pixel gets about one triangle",
+  "text": "Film-quality assets have millions of triangles. Classic level of detail swaps a whole mesh for a cheaper one at set distances, so a 500-metre cliff is either all high detail or all low, and the switch pops. You want the near end of the cliff in full detail and the far end coarse, inside one object, with no seams and no pop.\n\nUnreal Engine 5's ==Nanite== (Karis, Stubbe and Wihlidal, SIGGRAPH 2021) cuts every mesh into ==clusters== of 128 triangles. Offline, it groups neighbouring clusters, simplifies each group to half the triangles while keeping the group's outer edges fixed, and splits the result into new clusters. Repeating this builds a hierarchy (a DAG) from full detail down to a handful of triangles, and each cluster records how far its simplified surface strays from the original: its ==error==.\n\nEvery frame, the GPU walks the hierarchy and picks, for each part of the mesh, the coarsest cluster whose error projected onto the screen is under about one pixel. Because the error is smaller than a pixel, the switch is invisible, and because shared edges were locked, neighbours at different levels still meet without cracks. Triangles that come out smaller than a pixel are rasterized in a compute shader, which handles them faster than the hardware rasterizer. The cost: an offline build, disk space for the hierarchy, and poor fits for deforming or alpha-tested meshes.",
+  "prompt": "For static, opaque, high-poly meshes, build a cluster hierarchy offline: partition triangles into clusters of up to 128 triangles (meshoptimizer meshopt_buildMeshlets or METIS-style graph partitioning), group 8-32 adjacent clusters, simplify each group to half its triangles with group-boundary vertices locked (meshopt_simplify with meshopt_SimplifyLockBorder), split into new clusters, and repeat to a single root. Store per cluster a bounding sphere and a monotonic error (max of its own simplification error and its children's) and the same for its parent group. At runtime in compute: traverse with a persistent-thread queue, cull clusters by frustum and two-phase Hi-Z, and select a cluster when its projected error is at most 1 pixel and its parent's is above 1 pixel. Rasterize large triangles with the hardware rasterizer and small ones in a compute rasterizer into a 64-bit visibility buffer (depth, cluster id, triangle id), then shade in a deferred material pass. Stream cluster pages on demand.",
+  "sections": [
+   [
+    "When to use it",
+    "Use virtualized geometry for dense static environment art: photogrammetry, sculpted rock and architecture, kitbashed cities, where artists want film-quality meshes without authoring LODs. Keep classic LODs or impostors for skinned characters, heavy deformation, and foliage with lots of alpha testing, which the system handles less well."
+   ],
+   [
+    "Implementation example",
+    "```\n// LOD selection for one cluster (runs in a compute shader)\nbool shouldDraw(Cluster c, Camera cam) {\n  float own    = projectedError(c.lodBounds,    c.lodError,    cam);  // pixels\n  float parent = projectedError(c.parentBounds, c.parentError, cam);\n  return own <= 1.0 && parent > 1.0;   // exactly one level covers each surface patch\n}\nfloat projectedError(Sphere s, float err, Camera cam) {\n  float d = max(length(s.center - cam.pos) - s.radius, cam.near);\n  return err * cam.pixelsPerUnitAtOneMeter / d;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Simplifying each cluster alone without locking shared edges, which opens cracks between clusters at different levels. Errors that are not monotonic up the hierarchy, so a child and its parent can both be selected (overdraw) or neither (holes). Using it for masked foliage, where alpha testing defeats the visibility buffer and costs more than LOD meshes. Forgetting that disk size grows: a hierarchy plus full-detail source can be several times the size of a mesh with three LODs."
+   ],
+   [
+    "Why it matters today",
+    "Nanite made triangle count largely stop mattering for static scenes in Unreal Engine 5 games, and the idea is spreading: Bevy ships virtual geometry, and meshoptimizer added cluster LOD building so any engine can build the hierarchy. It pairs with mesh shaders and visibility buffers, which are becoming the standard way to draw dense scenes."
+   ]
+  ],
+  "related": [
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "mesh-shaders",
+    "Meshlets and mesh shaders"
+   ],
+   [
+    "hi-z-occlusion-culling",
+    "Hi-Z occlusion culling"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "389",
+  "level": "deep"
+ },
+ {
+  "slug": "mesh-shaders",
+  "name": "Meshlets and mesh shaders",
+  "tagline": "cut meshes into small chunks the GPU can cull and expand like compute work",
+  "text": "In the classic pipeline the GPU must run the vertex shader on every vertex of a draw before it can find out that half of the triangles face away from the camera. For a dense mesh that is a lot of wasted vertex work, and the input assembler that feeds it was designed in another era.\n\n==Mesh shaders==, introduced with NVIDIA Turing (2018) and now in DirectX 12, Vulkan and Metal, replace the vertex stage with something that works like compute. The mesh is cut offline into ==meshlets==: small chunks of up to 64 vertices and about 124 triangles that share vertices. A ==task shader== (amplification shader in DirectX) runs first, one thread per meshlet, and tests each one: is it outside the view, hidden by the depth pyramid, or are all of its triangles facing away? For the last test each meshlet stores a cone that bounds its normals; if the camera sits outside the cone, every triangle is a back face. Only the survivors launch mesh shader groups, which load the vertices, transform them and output triangles straight to the rasterizer.\n\nThe gain is culling before any vertex work, at a granularity of a few dozen triangles, and freedom to generate geometry on the fly. The cost is a new build step, a pipeline that older hardware and some engines do not support, and small meshes where the extra stage is pure overhead.",
+  "prompt": "Build meshlets offline with meshoptimizer (meshopt_buildMeshlets, max 64 vertices and 124 triangles, then meshopt_computeMeshletBounds for sphere and normal cone). Store per meshlet: vertex index list, packed 8-bit local triangle indices, bounding sphere, cone apex, axis and cutoff. Task/amplification shader: one thread per meshlet; cull if the sphere is outside the frustum, if it fails the Hi-Z test, or if dot(normalize(center - cameraPos), coneAxis) >= coneCutoff (backfacing cone); compact survivors with a wave/subgroup ballot and dispatch mesh groups for them. Mesh shader: one workgroup per meshlet, 64-128 threads; load and transform vertices, write primitive indices, SetMeshOutputCounts before writes. Fall back to an index-buffer path where mesh shaders are unsupported. Report meshlets tested, culled by each test, and vertices shaded per frame.",
+  "sections": [
+   [
+    "When to use it",
+    "Use mesh shaders for dense static geometry, GPU-driven renderers and procedural geometry (terrain, hair, particles expanded on the GPU). Keep the classic pipeline for low-poly content, skinned characters where your engine's path is already fast, and any platform that lacks mesh shader support."
+   ],
+   [
+    "Implementation example",
+    "```\n// task (amplification) shader, HLSL: one thread per meshlet\ngroupshared Payload p;\n[numthreads(32, 1, 1)]\nvoid AS(uint tid : SV_DispatchThreadID) {\n    Meshlet m = meshlets[tid];\n    float3 v = normalize(m.center - cameraPos);\n    bool visible = inFrustum(m.center, m.radius)\n                && dot(v, m.coneAxis) < m.coneCutoff;        // not all back-facing\n    uint slot = WavePrefixCountBits(visible);\n    if (visible) p.ids[slot] = tid;\n    DispatchMesh(WaveActiveCountBits(visible), 1, 1, p);   // launch only the survivors\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Meshlets that are too big, so the normal cones are wide and almost never cull, or too small, so per-meshlet overhead dominates. Building meshlets in index order instead of by adjacency, which duplicates vertices across meshlets. Writing outputs before calling SetMeshOutputCounts. Shipping without a fallback on hardware or drivers that lack mesh shaders. Expecting a speedup on low-poly scenes that were never vertex-bound."
+   ],
+   [
+    "Why it matters today",
+    "Mesh shaders are supported on every current desktop GPU and current consoles, and engines built for dense geometry use them: Unreal's Nanite uses them for its hardware-rasterized clusters where available, and the meshlet idea underlies most new GPU-driven renderers."
+   ]
+  ],
+  "related": [
+   [
+    "virtualized-geometry",
+    "Virtualized geometry (Nanite)"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "hi-z-occlusion-culling",
+    "Hi-Z occlusion culling"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "390",
+  "level": "deep"
+ },
+ {
+  "slug": "variable-rate-shading",
+  "name": "Variable rate shading",
+  "tagline": "run the pixel shader once per 2 x 2 or 4 x 4 pixels where nobody will notice",
+  "text": "Look at a frame of a racing game: a third of it is a clear sky and a motion-blurred road. The GPU runs the full pixel shader on every one of those pixels, exactly as hard as on the car's badge. Lowering the resolution would save the work but blur the edges of everything.\n\n==Variable rate shading== (VRS), in DirectX 12, Vulkan and Metal since 2018, lets the GPU run the pixel shader once for a block of pixels, a ==coarse pixel== of 1 by 2, 2 by 2 or up to 4 by 4, and copy the result to all of them. Depth and coverage are still computed per pixel, so triangle edges stay sharp; only the shading inside them gets coarser. Tier 2 hardware takes a ==shading rate image==: a small texture with one rate per 8 by 8 or 16 by 16 tile.\n\nThe art is choosing the rate. Games look at last frame's image: tiles with little contrast get coarse rates, tiles with detail stay at full rate (AMD's FidelityFX Variable Shading works this way). Others coarsen where motion blur, depth of field or fog will smear the image anyway, or, in VR with eye tracking, everywhere except where you look. Savings depend on the scene and on how heavy the pixel shaders are; a light shader saves little because the rasterizer and memory still run at full rate.",
+  "prompt": "Add Tier 2 VRS with a screen-space shading rate image. Each frame, run a compute pass over last frame's tone-mapped luminance (reprojected if the camera moved) per hardware tile (query the tile size: 8, 16 or 32): compute the maximum luminance difference between horizontal and vertical neighbor pairs; pick 1x1 above a threshold, 2x2 (or 2x1/1x2 by dominant gradient direction) in between, 4x4 below a lower threshold if supported. Force 1x1 on UI, text, the reticle and high-frequency materials; optionally coarsen tiles with high motion or strong depth-of-field blur. Bind the rate image for the opaque and translucent geometry passes only, not post-processing. Expose thresholds and a debug overlay tinting tiles by rate; log the fraction of pixel-shader invocations saved and the GPU time of the affected passes.",
+  "sections": [
+   [
+    "When to use it",
+    "Use VRS when a game is bound by pixel shading cost: heavy deferred lighting, complex materials, 4K output, or VR. It works best on scenes with large calm or blurred areas. Expect little from it if shaders are cheap or if the frame is bound by bandwidth, geometry or the CPU."
+   ],
+   [
+    "Implementation example",
+    "```\n// compute: one thread per VRS tile, reads last frame's luminance\nfloat c = 0.0;\nfor (int y = 0; y < TILE; y++) for (int x = 0; x < TILE; x++) {\n  float l = lum(tile0 + ivec2(x, y));\n  c = max(c, max(abs(l - lum(tile0 + ivec2(x + 1, y))), abs(l - lum(tile0 + ivec2(x, y + 1)))));\n}\nuint rate = c > T_FULL ? RATE_1X1 : c > T_HALF ? RATE_2X2 : RATE_4X4;\nimageStore(shadingRateImage, tileId, uvec4(rate));\n// D3D12: cmd->RSSetShadingRateImage(rateTex); cmd->RSSetShadingRate(D3D12_SHADING_RATE_1X1, combiners);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Coarsening text, UI and thin high-contrast detail, which then looks blocky. Applying VRS to post-processing passes, where it blurs the final image. Choosing rates from the current frame instead of last frame's, which is impossible without a second pass. Ignoring that savings scale with pixel shader cost: measuring only total frame time on a CPU-bound scene and declaring that VRS does nothing. Not providing a fallback on hardware without Tier 2."
+   ],
+   [
+    "Why it matters today",
+    "VRS shipped in console and PC games (Gears 5 and Gears Tactics moved to Tier 2, and Microsoft's blog reports the gains) and is standard for foveated rendering in VR headsets with eye tracking. Its importance shrinks somewhat as upscalers render fewer pixels to begin with, but the two combine."
+   ]
+  ],
+  "related": [
+   [
+    "render-scale",
+    "Render scale and dynamic resolution"
+   ],
+   [
+    "upscaling",
+    "Upscaling: spatial and temporal"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "foveated-rendering",
+    "Foveated rendering"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "391",
+  "level": "deep"
+ },
+ {
+  "slug": "frame-generation",
+  "name": "Frame generation",
+  "tagline": "invent a frame between two real ones: smoother motion, not faster response",
+  "text": "The counter says 120 fps, but the game feels like it is running at 60 when you flick the mouse. Both are true. Half of those frames were never rendered by the game: they were made up between two real ones by ==frame generation==, DLSS 3 on NVIDIA's RTX 40 cards (2022) and FSR 3 on AMD (2023), which open-sourced its version.\n\nThe idea is ==interpolation==. Render frame 1, render frame 2, then build an image halfway between them using the game's motion vectors (and, for DLSS, an optical-flow unit in hardware) to move each pixel along its path, and show it before frame 2. Motion on screen gets twice as smooth, at the cost of one small extra pass instead of a whole frame.\n\nThe catch is the order. The in-between frame needs frame 2, so frame 2 must wait: it reaches the screen about half a rendered frame later than it would have. Your input still only enters the game at the rendered rate, plus that extra delay. That is why vendors pair it with ==latency reduction== (NVIDIA Reflex, AMD Anti-Lag) that removes the queue in front of the GPU, and why it works best from an already decent base, around 60 fps: at a base of 30 the delay is large and the invented frames, which guess at uncovered areas and UI, show their mistakes for longer.",
+  "prompt": "Integrate frame generation through the vendor SDK (FSR 3 frame generation via the FidelityFX SDK, DLSS Frame Generation via Streamline, XeSS Frame Generation) after upscaling. Provide per frame: color before UI, depth, motion vectors (with jitter removed, dilated), the camera matrices and a flag on camera cuts to reset. Render UI to a separate texture or use the SDK's UI callback so HUD elements are not interpolated. Enable the paired latency mode (Reflex or Anti-Lag 2) whenever generation is on. Pace presentation so generated and rendered frames alternate at even intervals. Expose it as a player option, off by default when the base frame rate is under about 60 fps, and show base and output frame rates separately in the performance overlay. Measure input-to-photon latency with and without it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it to make motion smoother on high-refresh displays when the game already runs at a good base rate, in single-player games where smoothness matters more than the last few milliseconds of latency. Avoid it in competitive games and from low base frame rates."
+   ],
+   [
+    "Implementation example",
+    "```\n// timeline at a base of 60 fps (16.7 ms per rendered frame), generation cost ~1-3 ms\n// without:  render N ........ show N\n// with:     render N, render N+1 -> build N+0.5 -> show N+0.5 -> 8.3 ms later show N+1\n//\n// latency of frame N+1 grows by about half a rendered frame plus the generation pass.\n// Reflex / Anti-Lag removes the CPU queue (often a whole frame), which is why it is required.\nstruct FrameGenInputs {\n  Texture color;           // before UI\n  Texture depth;\n  Texture motionVectors;   // jitter removed\n  float4x4 viewProj, prevViewProj;\n  bool cameraCut;          // reset history, do not interpolate across a cut\n};\n```"
+   ],
+   [
+    "Common mistakes",
+    "Generating frames from the composited image including the HUD, so UI text smears and ghosts. Forgetting to reset on camera cuts, so one frame blends two shots. Turning it on from a low base rate to hit a 60 fps target and calling the game 60 fps. Not enabling the latency mode. Reporting only the output frame rate in benchmarks."
+   ],
+   [
+    "Common myths",
+    "\"Frame generation doubles performance.\" It doubles the number of images shown, not the rate at which the game reads input and simulates. Responsiveness follows the base frame rate, and gets slightly worse, not better."
+   ]
+  ],
+  "related": [
+   [
+    "upscaling",
+    "Upscaling: spatial and temporal"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ],
+   [
+    "cpu-vs-gpu-bound",
+    "CPU-bound or GPU-bound: where did my frame go"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "392",
+  "level": "deep"
+ },
+ {
+  "slug": "gpu-architecture",
+  "name": "How a GPU runs your code",
+  "tagline": "thousands of tiny threads, run in lockstep groups, hiding slow memory by switching",
+  "text": "A CPU core is a sprinter: it runs one thread very fast, with big caches and clever prediction so it rarely waits. A GPU is a crowd. It has thousands of simple lanes and keeps tens of thousands of threads in flight, and it is fast only if you give it that many.\n\nThreads are grouped into ==warps== (NVIDIA, 32 threads) or ==wavefronts== (AMD, 32 or 64). A warp shares one instruction stream: all 32 threads do the same instruction at once, each on its own pixel or vertex. When a warp asks memory for data, the answer takes hundreds of cycles. Instead of waiting, the scheduler switches to another warp that is ready, at no cost, and comes back later. That is the GPU's trick: it does not avoid waiting, it ==hides latency== by always having other work.\n\nHow much other work depends on ==occupancy==: how many warps fit on a core at once. They share a fixed register file, about 64,000 registers per NVIDIA streaming multiprocessor. A shader that uses 32 registers per thread lets many warps fit; one that uses 128 lets only a quarter as many, and then there is nobody to switch to while memory answers. This is why a shader can run slower after a change that made it do less math, and why branches that send threads of a warp different ways cost both paths.",
+  "prompt": "When writing or reviewing GPU code, check occupancy and latency hiding. Read register and shared-memory use per thread from the compiler (RGA / RGP for AMD, Nsight Compute or the -Xptxas -v report for CUDA, the shader compiler statistics in PIX) and compute resident warps per core = min(hardware max, register file / (registers per thread x warp size), shared memory / per-group use). For memory-bound kernels aim for enough warps to cover memory latency (warps >= latency / instructions between loads). Keep threads of a warp on the same branch where possible (sort or bin work so neighbours take the same path), size workgroups as multiples of the warp/wave width (64 covers both vendors), and coalesce memory access so consecutive threads read consecutive addresses. Measure with a GPU profiler's occupancy and stall-reason counters before and after each change.",
+  "sections": [
+   [
+    "When to use it",
+    "Use this model whenever you write shaders or compute kernels and want to know why one version is faster: heavy post-processing, particles, culling, simulation, anything that runs per pixel or per element. It also explains why GPUs are bad at small or branchy jobs that a CPU finishes faster."
+   ],
+   [
+    "Implementation example",
+    "```\n// Back-of-the-envelope occupancy (NVIDIA-style numbers)\n// register file per SM:    65,536 x 32-bit\n// max warps per SM:        48-64 depending on the chip\n// shader uses 64 registers/thread -> 64 * 32 = 2,048 registers per warp\nwarps = min(64, 65536 / 2048);          // = 32 warps resident\n// memory latency ~400 cycles, 20 math instructions between loads:\nneeded = ceil(400 / (20 + 1));           // ~20 warps to keep the math units busy\n// 32 >= 20: latency hidden. At 128 registers/thread only 16 warps fit: not hidden.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Launching too few threads (a few hundred) and expecting GPU speed. Workgroup sizes that are not multiples of 32 or 64, leaving lanes idle in every warp. Large per-thread arrays that spill to slow memory or eat registers. Data-dependent branches that split warps, so both sides run. Uncoalesced memory access, where neighbouring threads read far-apart addresses and each warp makes 32 trips instead of one."
+   ],
+   [
+    "Common myths",
+    "\"A GPU core is a slow CPU core.\" A GPU lane has no independent instruction stream; the real unit is the warp scheduler, which is closer to a very wide SIMD processor juggling dozens of threads. Comparing core counts between CPUs and GPUs compares different things."
+   ]
+  ],
+  "related": [
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "multithreading",
+    "Multithreading and job systems"
+   ]
+  ],
+  "category_id": "gpu",
+  "category": "GPU programming",
+  "num": "393",
+  "level": "intro"
+ },
+ {
+  "slug": "parallel-prefix-sum",
+  "name": "Parallel prefix sum (scan)",
+  "tagline": "turn counts into starting positions, for a million items at once",
+  "text": "A particle system has a million slots and a few hundred thousand of them died this frame. You want the live ones packed at the front so the next draw only touches those. On a CPU you would loop and keep a counter. On a GPU, a million threads each hold one particle and none of them knows how many live particles come before it.\n\nThe ==prefix sum==, or ==scan==, answers that. Given a list of numbers it returns, for each position, the sum of everything before it: [1, 0, 1, 1] becomes [0, 1, 1, 2]. Feed it 1 for every live particle and 0 for every dead one, and each live particle gets its new slot. That is ==stream compaction==, and scan is also the core of radix sort, building lists of lights per tile, and allocating memory on the GPU.\n\nIt sounds sequential, but it parallelises. Hillis and Steele's version adds the value 1, 2, 4, 8... places to the left in log2(n) steps, which is simple but does n log n additions. Blelloch's work-efficient version (1990) sums up a tree and pushes the partial sums back down: twice the steps but only about 2n additions. GPU Gems 3 (chapter 39) shows it in shared memory; modern single-pass versions, Merrill and Garland's decoupled look-back (2016), scan billions of items at nearly the speed of copying them.",
+  "prompt": "Implement an exclusive scan in compute for arrays of up to 2^24 uint32. Level 1: each workgroup of 256-1024 threads loads a tile into shared memory (or uses subgroup/wave prefix ops: subgroupExclusiveAdd / WavePrefixSum), scans it, and writes the tile total to a partials buffer. Level 2: scan the partials (recursively or with one workgroup). Level 3: add each tile's scanned partial to its elements. Avoid shared-memory bank conflicts with padding if using the Blelloch tree. For large arrays on hardware with forward-progress guarantees, use single-pass decoupled look-back instead. Validate against a CPU scan on random input of sizes 1, 255, 256, 257, 65,537 and 2^24. Build stream compaction on it: flags -> exclusive scan -> scatter live items to scan[i], and the last scan value plus last flag is the live count written for an indirect dispatch.",
+  "sections": [
+   [
+    "When to use it",
+    "Use scan whenever many GPU threads must each find their place in an output: compacting live particles or visible instances, radix sort, building per-tile light lists, histogram offsets, and allocating variable-size outputs. If only a total is needed, a reduction is enough; if order does not matter, an atomic counter is simpler."
+   ],
+   [
+    "Implementation example",
+    "```\n// Blelloch exclusive scan of one tile in shared memory (n = 2 * threads)\nfor (uint d = 1; d < n; d <<= 1) {               // up-sweep: build partial sums\n  barrier();\n  uint i = (tid + 1) * 2 * d - 1;\n  if (i < n) s[i] += s[i - d];\n}\nif (tid == 0) { total = s[n - 1]; s[n - 1] = 0; }\nfor (uint d = n >> 1; d >= 1; d >>= 1) {        // down-sweep: push them back down\n  barrier();\n  uint i = (tid + 1) * 2 * d - 1;\n  if (i < n) { uint t = s[i - d]; s[i - d] = s[i]; s[i] += t; }\n}\nbarrier();\n```"
+   ],
+   [
+    "Common mistakes",
+    "Missing barriers between steps, so threads read sums that are half written. Confusing inclusive and exclusive scans, which shifts every output by one. Using one global atomic counter for compaction and expecting stable order. Shared-memory bank conflicts in the tree version that make it several times slower. Reading the total back to the CPU to size the next dispatch instead of writing it into an indirect argument buffer."
+   ],
+   [
+    "Why it matters today",
+    "Scan is one of the handful of GPU building blocks every engine needs: Unreal's Niagara, GPU-driven culling, Nanite's cluster queues and every GPU radix sort rely on it. Modern APIs added wave and subgroup prefix operations so a warp can scan 32 values in one instruction."
+   ]
+  ],
+  "related": [
+   [
+    "gpu-radix-sort",
+    "GPU radix sort"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "gpu-particles",
+    "GPU particles"
+   ],
+   [
+    "gpu-architecture",
+    "How a GPU runs your code"
+   ]
+  ],
+  "category_id": "gpu",
+  "category": "GPU programming",
+  "num": "394",
+  "level": "core"
+ },
+ {
+  "slug": "gpu-radix-sort",
+  "name": "GPU radix sort",
+  "tagline": "sort millions of keys without comparing any two of them",
+  "text": "Transparent particles must be drawn back to front, so every frame you need a million depths sorted. Quicksort on a CPU takes tens of milliseconds and would also need the data copied back from the GPU. Comparison sorts parallelise badly anyway: every comparison depends on the last.\n\n==Radix sort== never compares two keys. It looks at a few bits of each key at a time, the ==digit==, and sorts by that digit only, keeping the previous order among equal digits. Least significant digit first: after the pass over the lowest 4 bits, then the next 4, and so on, the list is sorted, because each stable pass keeps the order set by the earlier ones. For 32-bit keys and 4-bit digits that is 8 passes, each pass a fixed amount of work per key, whatever the data.\n\nOn a GPU each pass is three steps. Every workgroup counts how many keys of each digit its block holds (a histogram). A ==prefix sum== over all those counts gives each block the exact slot where its first key of each digit goes. Then every key scatters to its slot. That is two trips through memory per pass, about 3n reads and writes. Onesweep (Adinets and Merrill, 2022) fuses the scan into the scatter with decoupled look-back, cutting it to about 2n and sorting around 29 billion 32-bit keys per second on an A100.",
+  "prompt": "Implement an LSD radix sort in compute for 32-bit keys (with an optional 32-bit payload, such as a particle index). Use 8-bit digits for large arrays or 4-bit for small (AMD FidelityFX Parallel Sort uses 4). Per pass: (1) histogram kernel: each workgroup counts digit occurrences in its tile into shared memory with atomics, writes counts to a digit-major global table; (2) exclusive scan of the table (see parallel prefix sum); (3) scatter kernel: each workgroup ranks its keys within the tile stably (local scan of digit flags, or wave match/ballot), adds the global offset and writes keys and payloads to the output buffer; ping-pong buffers between passes. For depth sorting, convert floats to sortable uints (flip all bits if negative, else flip the sign bit) and sort as many bits as needed. Validate against std::stable_sort on random, sorted, reversed and all-equal inputs; report keys per second.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a GPU radix sort for large arrays that already live on the GPU: sorting particles by depth for blending, sorting draw keys or instances by material, building spatial hashes (sort by cell id), and BVH construction (sort by Morton code). For under a few thousand keys a bitonic sort in one workgroup is simpler."
+   ],
+   [
+    "Implementation example",
+    "```\n// one pass, digit = (key >> shift) & 0xF\n// 1) histogram: count[block][digit]\nfor each key in my tile: atomicAdd(localCount[digit(key)], 1);\nglobalCount[digit * numBlocks + block] = localCount[digit];\n// 2) exclusive scan over globalCount (digit-major, then block)\n// 3) scatter, stable within the block\nuint rank = localRankWithinTile(key);            // keys before me in my tile with my digit\nout[offset[digit(key) * numBlocks + block] + rank] = key;\n\n// float depth -> sortable uint\nuint f2u(float f) { uint u = floatBitsToUint(f); return (u & 0x80000000u) != 0u ? ~u : u | 0x80000000u; }\n```"
+   ],
+   [
+    "Common mistakes",
+    "A scatter that is not stable inside each block, which breaks the result of earlier passes. Sorting float bits directly, which puts negative numbers in the wrong order. Laying out the histogram block-major instead of digit-major before the scan. Sorting all 32 bits when the keys only use 16. Sorting the full particle struct instead of (key, index) pairs, which moves far more memory."
+   ],
+   [
+    "Why it matters today",
+    "GPU sorting is behind transparency sorting in particle systems (Niagara, VFX Graph), GPU-built ray-tracing acceleration structures, and Gaussian splatting renderers, which sort millions of splats by depth every frame."
+   ]
+  ],
+  "related": [
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-particles",
+    "GPU particles"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ]
+  ],
+  "category_id": "gpu",
+  "category": "GPU programming",
+  "num": "395",
+  "level": "deep"
+ },
+ {
+  "slug": "gpu-particles",
+  "name": "GPU particles",
+  "tagline": "keep a million particles on the GPU and never bring them back",
+  "text": "A CPU particle system updates each particle in a loop, then uploads all the positions to the GPU to draw them. At a few thousand sparks that is fine. At a million it is not: the loop alone takes tens of milliseconds, and so does the upload, every frame.\n\n==GPU particles== keep the whole system on the GPU. Each particle's state, position, velocity, age, lives in GPU memory. Every frame a shader updates all of them in parallel, one thread per particle, and the draw call reads the same memory to place the sprites. Nothing travels back to the CPU except a few numbers: time, wind, the emitter's position. Lutz Latta's 2004 talk did it with ==ping-pong textures== in pixel shaders, the way the demo here does; modern engines use compute shaders and buffers, a ==dead list== of free slots for spawning and a scan or counter to compact the live ones.\n\nCollisions work differently too. The GPU does not know the level's physics shapes, so particles collide with what the GPU does know: the ==depth buffer==. A particle whose new position falls behind the depth at its screen pixel has hit a surface, and the normal comes from neighbouring depths. It is fast and needs no setup, but particles cannot hit anything off screen or hidden. Effects that must affect gameplay, like a grenade's shrapnel, stay on the CPU.",
+  "prompt": "Implement GPU particles in compute with structured buffers: a particle buffer (position, velocity, age, lifetime, size, color index), a dead-list index buffer with an atomic counter, and an alive list built each frame. Emit kernel: for each requested spawn, pop an index from the dead list and initialize it. Simulate kernel: one thread per alive particle; integrate with semi-implicit Euler (gravity, drag, curl noise or vector field), collide against the depth buffer (project, compare with scene depth, reconstruct normal from neighboring depths, reflect with restitution), age, and on death push the index back to the dead list; otherwise append to the next alive list. Write the alive count into an indirect draw argument buffer; draw camera-facing quads with DrawIndirect, sorted by depth (radix sort on keys) only if alpha-blended. No GPU-to-CPU readback. Cap particles per emitter, and expose spawn rate, lifetime and the collision toggle.",
+  "sections": [
+   [
+    "When to use it",
+    "Use GPU particles for large visual-only effects: sparks, rain, snow, dust, smoke, magic, swarms of debris, anything with thousands to millions of particles that do not feed back into gameplay. Keep CPU particles for small counts, effects that must trigger gameplay events, or platforms without compute shaders."
+   ],
+   [
+    "Implementation example",
+    "```\n// simulate: one thread per alive particle (HLSL)\n[numthreads(64, 1, 1)]\nvoid Simulate(uint id : SV_DispatchThreadID) {\n  if (id >= aliveCount) return;\n  uint i = aliveIn[id]; Particle p = particles[i];\n  p.vel += (gravity + curlNoise(p.pos)) * dt;\n  float3 next = p.pos + p.vel * dt;\n  float4 clip = mul(viewProj, float4(next, 1));\n  float2 uv = clip.xy / clip.w * float2(0.5, -0.5) + 0.5;\n  if (linearDepth(clip) > sceneDepth(uv)) {            // went behind a surface\n    float3 n = normalFromDepth(uv);\n    p.vel = reflect(p.vel, n) * 0.5; next = p.pos;\n  }\n  p.pos = next; p.age += dt;\n  if (p.age > p.life) { uint d; InterlockedAdd(deadCount, 1, d); deadList[d] = i; }\n  else { uint a; InterlockedAdd(args.instanceCount, 1, a); aliveOut[a] = i; }\n  particles[i] = p;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading particle counts back to the CPU to decide how many to draw, which stalls; use indirect draws. Allocating new buffers when the effect grows instead of a fixed pool. Sorting every particle system even when it is additive and order does not matter. Expecting depth collisions to work against geometry off screen or behind other objects. Huge overlapping alpha-blended quads, where overdraw costs far more than the simulation."
+   ],
+   [
+    "Why it matters today",
+    "Every major engine simulates large effects on the GPU: Unreal's Niagara GPU emitters, Unity's VFX Graph and Godot's GPUParticles3D. The same pattern (state in buffers, compute update, indirect draw) drives GPU crowds, foliage interaction and fluid sims."
+   ]
+  ],
+  "related": [
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-radix-sort",
+    "GPU radix sort"
+   ]
+  ],
+  "category_id": "gpu",
+  "category": "GPU programming",
+  "num": "396",
+  "level": "core"
  }
 ]
