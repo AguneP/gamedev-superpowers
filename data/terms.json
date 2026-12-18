@@ -195,6 +195,17 @@
   "inverse square law",
   "6 dB per doubling"
  ],
+ "automated-playtest-bots": [
+  "automated testing",
+  "playtest bots",
+  "gameplay tests",
+  "functional tests",
+  "continuous integration",
+  "test automation",
+  "Gauntlet",
+  "Unity Test Framework",
+  "smoke test"
+ ],
  "balancing-with-simulation": [
   "game balance",
   "Monte Carlo",
@@ -868,6 +879,15 @@
   "culling bounds",
   "off-screen culling"
  ],
+ "game-state-stack": [
+  "state stack",
+  "pushdown automaton",
+  "screen stack",
+  "menu stack",
+  "game states",
+  "pause menu",
+  "scene management"
+ ],
  "gameplay-ability-system": [
   "GAS",
   "gameplay effects",
@@ -1175,6 +1195,17 @@
   "ambient light (Godot)",
   "skybox lighting"
  ],
+ "in-game-console": [
+  "developer console",
+  "cvar",
+  "console variable",
+  "cheat codes",
+  "debug commands",
+  "noclip",
+  "god mode",
+  "IConsoleManager",
+  "CheatManager"
+ ],
  "input-buffering": [
   "jump buffering",
   "input queue",
@@ -1366,6 +1397,17 @@
   "KHR_materials_sheen",
   "KHR_materials_anisotropy",
   "KHR_materials_iridescence"
+ ],
+ "memory-arenas-and-pools": [
+  "memory arena",
+  "linear allocator",
+  "bump allocator",
+  "frame allocator",
+  "pool allocator",
+  "fragmentation",
+  "Allocator.Temp",
+  "FMemStack",
+  "region allocation"
  ],
  "microfacet-brdf": [
   "GGX",
@@ -1980,6 +2022,16 @@
   "ScalableBufferManager",
   "lower resolution rendering"
  ],
+ "replay-systems": [
+  "replay system",
+  "input recording",
+  "kill cam",
+  "ghost",
+  "deterministic replay",
+  "snapshot replay",
+  "rewind",
+  "desync detection"
+ ],
  "reprojection": [
   "timewarp",
   "asynchronous timewarp",
@@ -2458,6 +2510,15 @@
   "Anim Notify State",
   "attack tokens"
  ],
+ "telemetry-heatmaps": [
+  "telemetry",
+  "game analytics",
+  "heatmap",
+  "gameplay metrics",
+  "death map",
+  "player tracking",
+  "event logging"
+ ],
  "temporal-reprojection": [
   "TAA",
   "temporal anti-aliasing",
@@ -2605,6 +2666,15 @@
   "thin wall",
   "continuous_cd",
   "falling through the floor"
+ ],
+ "untangling-the-update-loop": [
+  "update loop",
+  "frame phases",
+  "update order",
+  "LateUpdate",
+  "tick groups",
+  "deferred destruction",
+  "game loop architecture"
  ],
  "update-order-and-tick-groups": [
   "execution order",

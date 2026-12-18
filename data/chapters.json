@@ -224,25 +224,32 @@
    },
    "arch": {
     "title": "Architecture",
-    "description": "ECS, components, events, commands, update order and data-driven design: how game code is put together.",
+    "description": "How game code is put together: a frame in phases, components, events and commands, a stack of game states, data-driven design, ECS, data-oriented layout and memory allocated by lifetime.",
     "lessons": [
+     "untangling-the-update-loop",
      "component-composition",
      "event-bus",
      "command-pattern",
+     "game-state-stack",
      "service-locator-and-dependency-injection",
      "data-driven-design",
      "update-order-and-tick-groups",
      "entity-component-system",
-     "data-oriented-design"
+     "data-oriented-design",
+     "memory-arenas-and-pools"
     ]
    },
    "tools": {
     "title": "Tools & pipeline",
-    "description": "Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible.",
+    "description": "The tools that make iteration fast and bugs visible: consoles and cheats, debug drawing, hot reload, asset pipelines, replays, telemetry heatmaps and bots that test every build.",
     "lessons": [
-     "asset-pipeline",
+     "in-game-console",
+     "debug-visualization",
      "hot-reload",
-     "debug-visualization"
+     "asset-pipeline",
+     "replay-systems",
+     "telemetry-heatmaps",
+     "automated-playtest-bots"
     ]
    }
   }

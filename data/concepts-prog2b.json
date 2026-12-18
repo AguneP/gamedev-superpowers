@@ -620,5 +620,314 @@
   "category_id": "ai",
   "category": "",
   "num": "333"
+ },
+ {
+  "slug": "untangling-the-update-loop",
+  "name": "Untangling the update loop",
+  "tagline": "run the frame in fixed phases so every object reads a consistent world",
+  "level": "intro",
+  "text": "Your character jitters on screen while the background scrolls smoothly. A homing missile sometimes hits and sometimes passes through its target. A bullet fired this frame moves twice. None of these bugs is in the object that misbehaves; they all come from when each object updates relative to the others.\n\nIn a small game every object has an update function, and the loop calls them in the order they sit in a list, usually the order they were created. Then order becomes hidden behavior: the camera, created first, follows the player's position from ==last frame==, and the gap between the two changes with every frame time, which is the jitter. Objects created mid-update run in the same frame or not depending on where they land in the list. Robert Nystrom's Game Loop and Update Method chapters describe this trap.\n\nThe fix is to split the frame into ==phases== that always run in the same order: read input, run gameplay logic, step physics, move cameras, then draw. Inside a phase, order should not matter; between phases it is fixed. Spawns and deletions made during a phase wait in a queue and apply at the phase boundary (==deferred changes==). Overwatch runs its systems in a fixed order every tick for exactly this reason. The cost is a little planning: each piece of code must declare which phase it belongs to.",
+  "prompt": "Define explicit frame phases and run them in a fixed order: Input -> Gameplay (fixed step) -> Physics -> PostPhysics (cameras, attachments, IK targets) -> Render. Every updatable registers with one phase; within a phase, no update may depend on another's result from the same phase. Queue spawns and destroys during a phase and apply them between phases. Cameras update after everything they follow. Add a debug overlay that lists phases with per-phase time, and an assert that fires if an object is created and updated in the same frame.",
+  "sections": [
+   [
+    "When to use it",
+    "Use phases from the first prototype that has a camera, physics and more than a handful of interacting objects. Engines already have them (Unity's Update/FixedUpdate/LateUpdate, Unreal's tick groups); the lesson is to put each script in the right one. When you find yourself writing 'execution order' numbers on dozens of scripts, the phases are too coarse: add one, rather than ordering scripts one by one."
+   ],
+   [
+    "Implementation example",
+    "```\nPHASES = [INPUT, GAMEPLAY, PHYSICS, POST_PHYSICS, RENDER]\nfunction frame(dt):\n    for phase in PHASES:\n        for obj in registered[phase]: obj.update(dt)\n        applyQueuedSpawnsAndDestroys()    // never mid-phase\n\ncamera.register(POST_PHYSICS)   // reads the player after it moved\nplayer.register(GAMEPLAY)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Relying on list or creation order, which changes when someone adds an object. Following the player with the camera in the same phase as the player, so it lags one frame depending on order. Creating or deleting objects while iterating the list, so some updates are skipped or doubled. Fixing order bugs with per-script priority numbers until nobody knows the real order. Reading another object's state in the same phase where it is being written, which is a data race the moment the phase goes multithreaded."
+   ],
+   [
+    "Why it matters today",
+    "Order bugs grow with team size and with multithreading. Unity's LateUpdate, Unreal's tick groups and ECS system ordering are all the same idea, and knowing it is the difference between fixing jitter in a minute and chasing it for a week."
+   ]
+  ],
+  "related": [
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ]
+  ],
+  "category_id": "arch",
+  "category": "",
+  "num": "334"
+ },
+ {
+  "slug": "game-state-stack",
+  "name": "Game state stack",
+  "tagline": "screens on a stack: push to open, pop to go back, only the top one runs",
+  "level": "core",
+  "text": "Open the inventory, press pause, unpause, and enemies start walking behind the inventory screen. Talk to a merchant from inside the inventory, close the dialog, and the game unpauses with the inventory still on screen. Each screen kept its own flag and decided on its own whether gameplay runs, and the flags disagree.\n\nA ==state stack== (a pushdown automaton, in Nystrom's Game Programming Patterns) keeps the active screens in order. Opening a screen ==pushes== it, closing ==pops== it and returns to exactly the screen below. Only the top state receives input. Each state also says whether states below it still update (a transparent HUD lets gameplay run; a pause menu does not) and whether they still draw (a dialog box over the world draws the world underneath).\n\nBecause the stack is the only source of truth, 'is the game paused' is a question with one answer. The same idea organizes the whole game: boot, main menu, loading, gameplay and results are states, and loading a level is a transition with clear enter and exit steps. The cost is discipline: every screen must go through push and pop, never toggle visibility on its own.",
+  "prompt": "Implement a state stack: State { onEnter, onExit, onPause (covered), onResume (uncovered), update, draw, handleInput, blocksUpdate: bool, blocksDraw: bool }. push(state), pop(), replace(state). Each frame: deliver input only to the top; update states from the top down until one blocksUpdate; draw from the lowest visible state (the highest that blocksDraw) upward. Apply push/pop requests at the end of the frame, not mid-update. Gameplay time advances only when gameplay updates. Debug overlay: the stack top to bottom with flags.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a stack for any game with nested screens: pause over gameplay, inventory over gameplay, confirm dialog over inventory, and for top-level flow (menu, loading, play, results). Use a flat state machine instead when screens never nest. Keep in-world UI that does not stop the game (a HUD, a minimap) outside the stack."
+   ],
+   [
+    "Implementation example",
+    "```\nclass StateStack:\n    stack = []; pending = []\n    push(s): pending.append(('push', s))\n    pop():   pending.append(('pop', None))\n    frame(dt, input):\n        stack[-1].handleInput(input)                    // top only\n        for s in reversed(stack):\n            s.update(dt)\n            if s.blocksUpdate: break                   // pause stops gameplay\n        first = max(i for i, s in enumerate(stack) if s.blocksDraw or i == 0)\n        for s in stack[first:]: s.draw()\n        for (op, s) in pending: apply(op, s)          // onExit/onEnter/onPause/onResume\n        pending = []\n```"
+   ],
+   [
+    "Common mistakes",
+    "Screens that set a global paused flag directly, which brings back the disagreement the stack removes. Changing the stack in the middle of iterating it. Sending input to every state, so pressing Escape closes two menus at once. Forgetting onResume, so the state below does not refresh (for example the inventory does not show an item bought in the dialog on top). Using real time instead of gameplay time for in-game timers, so cooldowns tick under a pause menu."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "untangling-the-update-loop",
+    "Untangling the update loop"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ]
+  ],
+  "category_id": "arch",
+  "category": "",
+  "num": "335"
+ },
+ {
+  "slug": "memory-arenas-and-pools",
+  "name": "Memory arenas and pools",
+  "tagline": "allocate by lifetime: a frame arena that resets, pools for same-size objects",
+  "level": "deep",
+  "text": "The game runs fine for an hour, then a level load fails to allocate 40 MB on a console with 300 MB free. Elsewhere, a profiler shows 3,000 calls to malloc per frame, each a few hundred nanoseconds. Both problems come from asking a general-purpose heap to manage objects whose lifetimes you already know.\n\nA general heap must handle any size freed in any order, so it searches free lists and leaves holes: ==fragmentation==. Free memory exists, just not in one piece. Games know their lifetimes: most allocations live for one frame (strings, path results, temporary arrays), one level, or the whole run. A ==linear arena== (bump allocator) hands out memory by moving a pointer forward and frees everything at once by resetting it; a ==frame arena== is reset every frame, so per-frame allocations cost one addition and never fragment. A ==pool== holds slots of one size (bullets, particles, enemies) and keeps a free list, so allocation and freeing are O(1) and holes are always the right size.\n\nThe cost is that lifetimes become rules you must follow: a pointer into the frame arena that survives the frame points at garbage next frame. Naughty Dog's engine used tagged per-frame heaps for its job system, and Unity's Collections package exposes the same idea as Allocator.Temp.",
+  "prompt": "Replace per-frame heap traffic with lifetime-based allocators. FrameArena: one big block (size from profiling peak x 1.5), alloc(size, align) bumps an offset, reset() at end of frame, assert on overflow; double-buffer it if data must live into the next frame (GPU upload). LevelArena: reset on level unload. Pool<T>: fixed capacity array + intrusive free list, O(1) alloc/free, generation counters in handles to catch use-after-free. Track per-allocator high-water marks and print them. In debug builds, fill reset arenas with a pattern (0xCD) to expose dangling pointers.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a frame arena for anything that dies within the frame: temporary strings, query results, command lists, scratch arrays in systems. Use a level or scene arena for data that lives exactly as long as a level. Use pools for many objects of one type created and destroyed often: bullets, particles, network messages, pathfinding nodes. Keep the general heap for rare, long-lived or variable-size data. In managed languages (C#, GDScript) the same idea is object pooling and reusing buffers to avoid garbage collector spikes."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct Arena { u8* base; size_t cap, top; }\nvoid* arena_alloc(Arena* a, size_t n, size_t align) {\n    size_t p = (a->top + align - 1) & ~(align - 1);\n    assert(p + n <= a->cap);              // overflow: raise cap from the high-water mark\n    a->top = p + n; return a->base + p;\n}\nvoid arena_reset(Arena* a) { a->top = 0; }   // end of frame: frees everything\n\n// pool: free list threaded through unused slots\nT* pool_alloc(Pool* p) { T* s = p->free; p->free = *(T**)s; return s; }\nvoid pool_free(Pool* p, T* s) { *(T**)s = p->free; p->free = s; }\n```"
+   ],
+   [
+    "Common mistakes",
+    "Keeping a pointer into the frame arena past the end of the frame (caching it on an entity); give arena data a lifetime you can check, and fill reset memory with a pattern in debug. Ignoring alignment, which crashes or slows SIMD code on some platforms. Sizing arenas by guess instead of a measured high-water mark. A pool without handle generations, so a freed and reused slot is mistaken for the old object. Pooling objects that are created once, which only adds complexity."
+   ]
+  ],
+  "related": [
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "data-oriented-design",
+    "Data-oriented design"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ],
+  "category_id": "arch",
+  "category": "",
+  "num": "336"
+ },
+ {
+  "slug": "in-game-console",
+  "name": "In-game console and cheats",
+  "tagline": "type a command into the running game instead of rebuilding to test it",
+  "level": "intro",
+  "text": "You want to know if the jump feels better at gravity 1,400 instead of 1,200. Change the number, rebuild, launch, load the level, walk to the spot: two minutes for one try. Testing a boss fight means playing 20 minutes to reach it every time. Iteration speed decides how many ideas you can try in a day.\n\nA ==developer console== lets you type into the running game. Quake made it famous in 1996: press the tilde key and a text box drops down. Two kinds of things are registered by name. ==Console variables== (cvars) are named settings you can read and change live, such as gravity, timescale or the field of view. ==Commands== run code with arguments: spawn brute 3, god 1, give rocketlauncher, noclip. A line is split into words, the first word is looked up in the registry, and the rest are passed as arguments. Cvars can also be saved to a config file and set from the command line, so a tester can launch straight into a level with cheats on.\n\nThe cost is small but real: every command is code that ships unless you strip it, and cheats in a multiplayer build are an exploit. Mark cheat commands, disable them in release and on servers, and log their use in bug reports.",
+  "prompt": "Add a console: registry map name -> {cvar: value, type, min, max, flags} or {command: fn(args), help, flags}. Parse a line by splitting on whitespace (support quoted strings); look up the first token; cvars with no argument print the value, with one argument set it (validate type and range). Flags: CHEAT (only when sv_cheats/dev build), SAVED (write to config), READONLY. Autocomplete on prefix, history with up/down, 'help' lists commands. Run lines from a startup config and from command-line args (+map test +god 1). Strip or disable cheat commands in release builds and log every command into bug reports.",
+  "sections": [
+   [
+    "When to use it",
+    "Add a console in the first weeks of a project: tuning values, spawning test situations, toggling debug drawing, jumping to levels. Expose the same registry to an on-screen tuning menu for controllers and to automated tests. Keep cheat commands available to QA builds, because testers need them to reach content fast."
+   ],
+   [
+    "Implementation example",
+    "```\nCVARS = { 'gravity': CVar(1200, min=0, max=5000), 'timescale': CVar(1.0, min=0.01, max=10) }\nCOMMANDS = { 'spawn': Cmd(spawn, flags=CHEAT, help='spawn <type> [count]') }\n\nfunction run(line):\n    words = split(line)\n    if not words: return\n    name, args = words[0], words[1:]\n    if name in CVARS:\n        if not args: print(name, '=', CVARS[name].value)\n        else: CVARS[name].set(parse(args[0]))          // validates range\n    elif name in COMMANDS:\n        c = COMMANDS[name]\n        if c.flags & CHEAT and not cheatsAllowed: print('cheats disabled'); return\n        c.fn(args)\n    else: print('unknown command', name, suggest(name))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard-coded tuning values with no cvar, so every tweak needs a rebuild. No range validation, so timescale 0 or gravity -1 crashes or freezes the game. Cheat commands left enabled in a multiplayer release. Typed values never saved, so the perfect jump tuning found in a session is lost; print the final values or save them. A console that only works with a keyboard, so console and VR testers cannot use it; add a menu over the same registry."
+   ]
+  ],
+  "related": [
+   [
+    "debug-visualization",
+    "Debug visualization"
+   ],
+   [
+    "hot-reload",
+    "Hot reload"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "337"
+ },
+ {
+  "slug": "replay-systems",
+  "name": "Replay systems",
+  "tagline": "record inputs or snapshots so any run can be played back exactly",
+  "level": "core",
+  "text": "A tester says 'the boss got stuck in the wall, once, an hour into the session'. Without a recording you have a sentence. With a replay you press play and watch it happen again, then pause and inspect. Players want replays too: kill cams, ghosts in racing games, match theaters.\n\nThere are two ways to record. ==Input recording== stores only what the players pressed each tick plus the starting state and random seed. Playback feeds the same inputs into the same simulation and gets the same result, for a few bytes per tick. It only works if the simulation is ==deterministic==: a fixed timestep, seeded random numbers, no dependence on frame time, iteration order of hash maps, or floating-point differences between machines. ==Snapshot recording== stores the state of relevant objects (positions, animations, health) every few ticks and interpolates between them on playback. It costs more memory but survives non-determinism and lets you scrub backward. Braid's rewind stored compressed state every frame; Overwatch's kill cam replays recent snapshots of the networked state.\n\nMost shipped systems mix both: input logs for bug reproduction and lockstep games, snapshots for scrubbing and for spectators.",
+  "prompt": "Choose: input replay (requires determinism) or snapshot replay. Input replay: record {tick, input bitfield/axes} for every player each fixed tick, plus initial state hash, RNG seed and build version; playback uses the same fixed dt and seeded RNG, ignores live input. Add a desync detector: store a hash of key state every N ticks and compare on playback; stop and report the first mismatching tick. Snapshot replay: record transforms and anim state every 2-4 ticks into a ring buffer, delta-compress, interpolate on playback; scrubbing seeks to nearest keyframe. Attach the replay file to every bug report.",
+  "sections": [
+   [
+    "When to use it",
+    "Use input recording for deterministic games (fighting games, RTS, puzzle games, lockstep multiplayer) and for reproducing bugs in any game you can make deterministic. Use snapshots for kill cams, sports highlights, rewind mechanics, spectators and games that are not deterministic (most physics-heavy 3D games). Ghosts in racing games can be either: a ghost is just a recorded transform track."
+   ],
+   [
+    "Implementation example",
+    "```\n// recording, once per fixed tick\nrec.header = { version, seed, startStateHash }\nrec.ticks.append(packInputs(players))\nif tick % 60 == 0: rec.hashes[tick] = hash(gameState)\n\n// playback\nreset(world, rec.header.seed)\nfor tick, inputs in enumerate(rec.ticks):\n    simulate(world, inputs, FIXED_DT)\n    if tick in rec.hashes and hash(world) != rec.hashes[tick]:\n        report('desync at tick', tick); break\n```"
+   ],
+   [
+    "Common mistakes",
+    "Stepping the simulation with variable frame time during recording or playback, so the same inputs give a different run. Any unseeded or shared random generator, including inside libraries and particle code that affects gameplay. Iterating unordered containers whose order varies run to run. Not storing the build version, so a replay from last week's build silently plays a different game. No desync detection, so you only notice divergence when the replay looks wrong minutes later."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "338"
+ },
+ {
+  "slug": "telemetry-heatmaps",
+  "name": "Telemetry and heatmaps",
+  "tagline": "log what players do with positions, then aggregate it into maps you can read",
+  "level": "core",
+  "text": "Your playtest notes say 'level 3 feels hard'. Hard where? Twelve testers die, quit and retry in different places, and nobody remembers the details. Designers need to know the exact corner where half the deaths happen before they can fix it.\n\n==Telemetry== means the game logs events as it is played: a death, a kill, a purchase, a quit, each with a time, a ==position== and context (weapon, enemy type, build). Sent to a server or written to files, thousands of sessions become data. A ==heatmap== turns positional events into a picture: divide the map into cells, count events per cell, blur the counts with a small kernel so single cells become readable regions, and color by count. Bungie published Halo 3 death heatmaps per map in 2007, and studios such as BioWare built internal telemetry tools to watch levels during development.\n\nPlotting raw dots does not work past a few hundred events: dots overlap and 300 deaths look like 30. Binning keeps the totals, and a log color scale keeps rare spots visible next to a hot one. The cost is privacy and bandwidth: log what answers a design question, sample when volume is large, and tell players what you collect.",
+  "prompt": "Add an event logger: event {name, time, session id, build, map, position (x,y,z), context dict}; batch to disk or HTTP every N seconds, never per event; schema-version events. Heatmap tool: filter by map, build, event name and context; bin positions into a grid (cell size ~1-2 m), splat with a Gaussian kernel (sigma 1-2 cells), normalize by max or by total sessions, offer linear and log color scales, overlay on the level's top-down render. Show counts per region on hover. Sample high-volume events (footsteps) and cap events per session.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it once more than a handful of people play builds: playtests, betas, live games. Deaths, quits and time spent per area answer level design questions; purchases and progression answer economy questions. Pair numbers with watching sessions: telemetry tells you where, recordings and interviews tell you why. For very small playtests, watching players directly beats any dashboard."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction log(name, pos, ctx):\n    buffer.append({ name, t: now(), session, build, map, pos, ctx })\n    if len(buffer) > 200 or sinceFlush > 10s: flushAsync(buffer); buffer = []\n\nfunction heatmap(events, cell, sigma):\n    bins = zeros(W/cell, H/cell)\n    for e in events: bins[floor(e.pos / cell)] += 1\n    heat = convolve(bins, gaussian(sigma))\n    return heat / max(heat)          // or log1p(heat) / log1p(max) for a log scale\n```"
+   ],
+   [
+    "Common mistakes",
+    "Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot."
+   ]
+  ],
+  "related": [
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting"
+   ],
+   [
+    "ai-director",
+    "AI director"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "339"
+ },
+ {
+  "slug": "automated-playtest-bots",
+  "name": "Automated playtest bots",
+  "tagline": "let bots play every level on every build and report what broke",
+  "level": "core",
+  "text": "A designer lowers the jump height by 10% to make platforming feel tighter. Two weeks later a tester finds that three levels can no longer be finished. Nobody connected the two, and the build shipped to a milestone that way. With 200 levels, no human can replay everything after every change.\n\n==Automated tests== for games come in layers. ==Unit tests== check pure logic (damage formulas, inventory rules) in milliseconds. ==Functional or gameplay tests== load a small test map, script a situation (spawn a player above a pressure plate, press jump) and assert the outcome; Rare's Sea of Thieves team ran thousands of these on every check-in. ==Playtest bots== go further: an agent plays real levels with the game's real movement rules, using search (breadth-first over jumps), navmesh queries or learned policies, and reports levels it cannot finish, places it gets stuck and crashes. Run on every build in continuous integration, they turn 'someone noticed weeks later' into 'the build that broke it is red'.\n\nBots are not players: they do not judge fun, and a bot that knows the map can solve what a human cannot see. The cost is engineering time and keeping tests fast and reliable; a flaky test that fails randomly is soon ignored.",
+  "prompt": "Build a test pyramid: unit tests for pure logic; gameplay tests that load a tiny map, set up a situation, advance a fixed number of ticks headless and assert outcomes; reachability bots that, for every level, search from start to goal using the game's real movement capabilities (jump height/distance from the character settings, not hard-coded) and report unreachable goals and stuck points. Run headless in CI on every commit for unit/gameplay tests and nightly for full-level bots; fail the build on new failures; attach seed, level and the bot's path to the report. Track flaky tests and quarantine them.",
+  "sections": [
+   [
+    "When to use it",
+    "Use unit and gameplay tests as soon as systems have rules that can regress (combat math, progression, save data). Use reachability bots for games with many levels or generated content, and smoke-test bots (load every level, walk around, check for crashes and frame spikes) for any shipped game. Use learned agents (reinforcement learning) only when scripted search cannot cover the space, as in large open worlds."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction testAllLevels(build):\n    caps = build.characterSettings            // real jump height and distance\n    failures = []\n    for level in build.levels:\n        start, goal = level.start, level.goal\n        path = bfs(start, goal, neighbors = reachableJumps(level, caps))\n        if not path: failures.append((level.name, furthestReached(level)))\n    report(failures)\n    return len(failures) == 0                 // CI turns red on regressions\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard-coding the jump in the bot instead of reading the character's real settings, so the bot keeps passing after the player can no longer finish. Tests that depend on frame rate or real time and fail randomly; run gameplay tests on a fixed tick. Only testing in the editor, never in a packaged build. Long nightly suites nobody reads; report only new failures, with a link to the replay. Treating bots as a replacement for human playtests; they find breakage, not boredom."
+   ],
+   [
+    "Why it matters today",
+    "Live games ship updates every few weeks to content made over years; automated tests and bots are the only way to know an update did not break an old level. Engines now ship test frameworks (Unreal Automation and Gauntlet, Unity Test Framework) that run headless in CI."
+   ]
+  ],
+  "related": [
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "in-game-console",
+    "In-game console and cheats"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "340"
  }
 ]

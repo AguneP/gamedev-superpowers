@@ -3883,5 +3883,68 @@
    "Lower the peak threshold to 0.2 for every player so the director reaches its peak more quickly"
   ],
   "why": "If stress only counts damage, a player who kills everything before it hurts them looks calm forever. Booth's director also raised intensity for enemies killed nearby. Dropping relax removes pacing, and a low peak for everyone overwhelms weak players."
+ },
+ "untangling-the-update-loop": {
+  "question": "Your follow camera makes the player sprite shake a few pixels while the background scrolls smoothly, and the shake gets worse when the frame rate is uneven. Smoothing is off. What is the likely cause?",
+  "answers": [
+   "The camera updates before the player in the frame, so it frames last frame's position, off by one frame of movement",
+   "The sprite uses linear texture filtering, so sub-pixel camera positions blur the player into a visible shake",
+   "Delta time is too small at high frame rates, so floating-point rounding moves the player in pixel steps"
+  ],
+  "why": "A one-frame order lag puts the player off center by speed × frame time, which changes every frame when frame times vary: a shake that grows with uneven frames. Update the camera after movement (LateUpdate, a post-physics tick group)."
+ },
+ "game-state-stack": {
+  "question": "After 'open inventory, pause, unpause', enemies attack the player behind the inventory screen. Your pause menu sets paused = false when closed. What design change removes this class of bug?",
+  "answers": [
+   "Derive whether gameplay updates from a stack of screens, where only the top state decides, not per-screen flags",
+   "Make the inventory set paused = true every frame while it is open so that it wins over the pause menu",
+   "Use Time.timeScale for the inventory and a separate boolean for the pause menu so the two never touch"
+  ],
+  "why": "Two screens each writing one global flag will always disagree in some order. A stack gives one answer: gameplay runs only if no state above it blocks updates. Rewriting the flag every frame or splitting it hides the race."
+ },
+ "memory-arenas-and-pools": {
+  "question": "After two hours of play, loading a level fails to allocate 40 MB though the heap reports 300 MB free. Most per-frame allocations are small temporary buffers freed at different times. What is the best fix?",
+  "answers": [
+   "Move short-lived allocations to a frame arena reset each frame, so they stop scattering holes across the general heap",
+   "Call the allocator's compaction function before each level load to defragment memory, as heaps do automatically",
+   "Raise the heap size by 40 MB, because the failure means the game simply needs more memory than it reserved"
+  ],
+  "why": "300 MB free but no 40 MB block means fragmentation: small blocks freed in mixed order leave holes. Giving temporaries their own arena that resets in bulk keeps them out of the general heap. C/C++ heaps cannot compact (pointers would move), and more memory only delays it."
+ },
+ "in-game-console": {
+  "question": "A tester's video shows a player flying through walls in your live multiplayer game. Your console has 'noclip' for QA. What is the most likely gap?",
+  "answers": [
+   "Cheat commands are not flagged and checked on the server, so the client can run them in a release build",
+   "The console should be hidden behind a key combination so that ordinary players cannot open it",
+   "Noclip must be removed entirely, because any cheat command in the code can be triggered by players"
+  ],
+  "why": "Hiding the console does not stop a modified client. Cheats must be flagged, compiled out or disabled in release, and checked by the server in multiplayer. Removing QA tools entirely costs testers far more time than it saves."
+ },
+ "replay-systems": {
+  "question": "Your input-recording replay matches for 20 seconds, then the AI makes a different choice and everything diverges. Inputs and seed are stored. What should you look for first?",
+  "answers": [
+   "Something non-deterministic in the AI, such as a shared random generator, frame-time-based logic or unordered iteration",
+   "The replay file is too large, so its last ticks were dropped by the compressor and the inputs ran out",
+   "Floating-point rounding always accumulates past 20 seconds, so input replays only work for short clips"
+  ],
+  "why": "Divergence at one decision points at that system reading something the replay does not reproduce: a random draw from another stream, real time, or hash map order. A hash check every N ticks finds the first divergent tick. Float math on the same build and machine is repeatable."
+ },
+ "telemetry-heatmaps": {
+  "question": "Your death heatmap shows one bright red blob at the boss arena and nothing anywhere else, though testers complain about a trap corridor. What change makes the corridor visible?",
+  "answers": [
+   "Use a log color scale or normalize per area, so a moderate hot spot is not drowned out by the much larger peak",
+   "Remove the blur kernel, because blurring always spreads the boss deaths over the corridor and hides it",
+   "Log fewer boss deaths by sampling one in ten, so that the remaining events balance the map"
+  ],
+  "why": "A linear scale normalized to the maximum maps everything far below the boss peak to near-black. A log scale (or per-area normalization) keeps the corridor's real counts visible. Sampling only one event type distorts the data, and the blur is not what hides it."
+ },
+ "automated-playtest-bots": {
+  "question": "Your reachability bot passed every level for months, but players now report that two levels can't be finished after a movement tweak. The bot reads jump height from a constant in its own code. What is the fix?",
+  "answers": [
+   "Read jump capabilities from the same character settings the game uses, so the bot tests the current movement",
+   "Run the bot more often, such as every hour instead of nightly, so the regression is caught sooner",
+   "Replace the search bot with recorded human playthroughs, because bots cannot test platforming"
+  ],
+  "why": "A bot testing its own copy of the rules keeps passing after the real rules change. It must read the shipped settings. Running more often does not help a test that checks the wrong thing, and recorded playthroughs break with every level edit."
  }
 }
