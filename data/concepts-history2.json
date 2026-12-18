@@ -58,6 +58,10 @@
   "prompt": "Build a separating BSP over convex rooms. Visit the eye side first, project front-facing segs and subtract a sorted union of solid column intervals. Draw upper and lower portions and narrow vertical clips at openings. Group exposed flats by plane, shade horizontal spans through distance colormaps and show the current leaf and seg.",
   "sections": [
    [
+    "Implementation example",
+    "Take a view 200 columns wide. A near pillar covers columns 60 to 90, so the ==solid-segment list== holds one interval, [60, 90). A far wall spanning 40 to 120 comes out as two gaps, [40, 60) and [90, 120). The renderer draws 50 columns and skips 30 without touching a texel. A step spanning 70 to 140 is an opening. It paints its riser and raises the floor clip in those columns, but leaves the list alone, so the room above stays visible. Once the list holds [0, 200), every later seg is hidden. DOOM tested node bounding boxes against the same list to skip whole branches."
+   ],
+   [
     "When to use it",
     "Project ordered wall segments when a level camera looks through connected spaces with horizontal floors and ceilings."
    ],
@@ -151,6 +155,10 @@
   "text": "Stop the light. The wall still has bright brick edges and dark mortar, but the rebuild counter drops to zero. Quake’s software renderer combined the wall texture with a coarse ==lightmap== and kept the lit texels in a ==surface cache==. A new viewpoint could sample that work again. A moving light, a changed texture or a different level of detail could make the old result unusable.",
   "prompt": "Filter candidate surfaces by a per-leaf visibility set. Cache lit patches per surface and mip level. Validate texture and lighting state including removal of a dynamic contribution. Compare per-frame rebuilds, cache hits and the output against always shading the same visible patches.",
   "sections": [
+   [
+    "Implementation example",
+    "Take a wall 128 texels wide and 64 tall. With one light sample every 16 texels plus the far edge, its lightmap is 9 × 5 values. Building the lit surface writes 8,192 texels once. If the wall stays in view for 60 frames under the same light, the cache saves 59 of those builds. A distant wall uses the half-size mip, 64 × 32 or 2,048 texels, so it costs a quarter as much to build and store. A flickering light that changes every frame turns every one of those frames back into a build."
+   ],
    [
     "When to use it",
     "Cache lit texture patches when many views reuse the same surface colors and the active set fits in memory."

@@ -240,7 +240,7 @@
       s.a += 1.95 * dt * (key('ArrowRight') - key('ArrowLeft'));
       const forward = key('KeyW') + key('ArrowUp') - key('KeyS') - key('ArrowDown'), side = key('KeyD') - key('KeyA');
       const dx = Math.cos(s.a), dy = Math.sin(s.a);
-      const free = (x, y) => [-.16, .16].every(a => [-.16, .16].every(b => roomAt(x + a, y + b)));
+      const free = (x, y) => [-.3, .3].every(a => [-.3, .3].every(b => roomAt(x + a, y + b)));
       const x = s.x + (forward * dx - side * dy) * dt * 2.5, y = s.y + (forward * dy + side * dx) * dt * 2.5;
       if (free(x, s.y)) s.x = x;
       if (free(s.x, y)) s.y = y;
