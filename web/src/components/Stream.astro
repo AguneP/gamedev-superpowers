@@ -6,7 +6,7 @@ interface Props {
 const words = Astro.props.text.split(' ');
 ---
 
-{words.map((word, index) => <span style={`--index: ${index}`}>{word}{' '}</span>)}
+{words.map((word, index) => <span data-i={Math.min(index, 63)}>{word}{' '}</span>)}
 
 <style>
   :global([data-live] [data-shown]) > span {

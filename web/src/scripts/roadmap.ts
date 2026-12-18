@@ -1,45 +1,50 @@
-import { mountDemo } from './demo-player';
-import { esc } from './handbook-ui';
-import { loadScript } from './pixel-kit';
+// Filters on the roadmap page: status (all/open/done), chapter and kind. The choice is kept in
+// the URL query (?status=open&chapter=physics), so a filtered view can be shared.
 
-// The roadmap keeps its place in the hash: #/learn, #/learn/<chapter>, #/learn/review and
-// #/study/<lesson>[/review], so the back button and shared links work.
-export async function mountRoadmap(root: HTMLElement) {
-  const inlineData = document.getElementById('roadmap-data')?.textContent;
-  if (inlineData) {
-    (window as unknown as { DATA?: unknown }).DATA = JSON.parse(inlineData);
-  } else {
-    await loadScript('data');
+export function mountPlanFilters(root: HTMLElement) {
+  const form = root.querySelector<HTMLFormElement>('[data-plan-filters]');
+  if (!form) return;
+  const items = [...root.querySelectorAll<HTMLElement>('[data-plan-item]')];
+  const tracks = [...root.querySelectorAll<HTMLElement>('[data-plan-track]')];
+  const count = root.querySelector<HTMLElement>('[data-plan-count]')!;
+  const empty = root.querySelector<HTMLElement>('[data-plan-empty]')!;
+
+  const params = new URLSearchParams(location.search);
+  for (const name of ['status', 'chapter', 'kind']) {
+    const value = params.get(name);
+    if (!value) continue;
+    const field = form.elements.namedItem(name);
+    if (field instanceof RadioNodeList) field.value = value;
+    else if (field instanceof HTMLSelectElement && [...field.options].some((option) => option.value === value)) field.value = value;
   }
-  await loadScript('ui/learning');
-  const demoScripts = JSON.parse(document.getElementById('demo-scripts')!.textContent!) as Record<string, string>;
-  const bySlug = new Map(window.DATA.concepts.map((lesson) => [lesson.slug, lesson]));
-  const learn = window.Handbook.learning(root, esc);
 
-  const route = () => {
-    const [view, arg, extra] = location.hash.replace(/^#\/?/, '').split('/');
-    learn.stop();
-    const lesson = view === 'study' ? bySlug.get(arg) : undefined;
-    if (!lesson) return learn.roadmap(view === 'learn' ? arg : undefined);
-    learn.study(lesson, extra);
-    root.querySelectorAll<HTMLElement>('.demo[data-slug]').forEach((host) => {
-      const scripts = demoScripts[host.dataset.slug!];
-      if (!scripts) return host.remove();
-      host.dataset.scripts = scripts;
-      mountDemo(host).catch(console.error);
-    });
+  const apply = () => {
+    const data = new FormData(form);
+    const status = String(data.get('status') ?? 'all');
+    const chapter = String(data.get('chapter') ?? '');
+    const kind = String(data.get('kind') ?? '');
+    let visible = 0;
+    for (const item of items) {
+      const show =
+        (status === 'all' || item.dataset.status === status) &&
+        (!chapter || item.dataset.chapter === chapter) &&
+        (!kind || item.dataset.kind === kind);
+      item.hidden = !show;
+      if (show) visible++;
+    }
+    for (const track of tracks) track.hidden = !track.querySelector('[data-plan-item]:not([hidden])');
+    count.textContent = `${visible} of ${items.length} items`;
+    empty.hidden = visible > 0;
+
+    const query = new URLSearchParams();
+    if (status !== 'all') query.set('status', status);
+    if (chapter) query.set('chapter', chapter);
+    if (kind) query.set('kind', kind);
+    const search = query.toString();
+    history.replaceState(null, '', `${location.pathname}${search ? `?${search}` : ''}${location.hash}`);
   };
 
-  root.addEventListener('click', (event) => {
-    const button = (event.target as Element).closest('button');
-    if (button?.hasAttribute('data-reset') && confirm('Clear quiz results and XP on this device?')) {
-      learn.reset();
-      route();
-    }
-  });
-  addEventListener('hashchange', () => {
-    route();
-    scrollTo(0, 0);
-  });
-  route();
+  form.addEventListener('change', apply);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  apply();
 }

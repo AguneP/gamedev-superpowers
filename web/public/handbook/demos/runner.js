@@ -6,7 +6,24 @@
     play: 'M5 3l8 5-8 5z',
     restart: 'M12.5 9A4.7 4.7 0 1 1 11.5 4.7M12 2v3.2H8.8',
     expand: 'M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5l-4 4M2.5 13.5l4-4',
+    collapse: 'M13.5 6.5h-4v-4M2.5 9.5h4v4M9.5 6.5l4-4M6.5 9.5l-4 4',
+    pad: 'M4.5 5h7a3 3 0 0 1 3 3v.5a2.5 2.5 0 0 1-4.6 1.3L9.3 9H6.7l-.6.8A2.5 2.5 0 0 1 1.5 8.5V8a3 3 0 0 1 3-3zM4.5 7v2M3.5 8h2M11 7.5h.01M12 8.5h.01',
   };
+  const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // Caption colours come from the demo palette. They reach the page through one shared
+  // constructable stylesheet (a rule per colour), never through inline style.
+  const toneSheet = typeof CSSStyleSheet === 'function' && 'adoptedStyleSheets' in document ? new CSSStyleSheet() : null;
+  if (toneSheet) document.adoptedStyleSheets = [...document.adoptedStyleSheets, toneSheet];
+  const tones = new Map();
+  function toneId(color) {
+    if (!color || !toneSheet || !CSS.supports('color', color)) return '';
+    if (!tones.has(color)) {
+      const id = `t${tones.size}`;
+      tones.set(color, id);
+      toneSheet.insertRule(`[data-tone="${id}"] { --tone: ${color}; }`, toneSheet.cssRules.length);
+    }
+    return tones.get(color);
+  }
   const icon = (name) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
   // How real a demo is, so a teaching model is never mistaken for a measurement of real hardware.
   const FIDELITY = {
@@ -30,25 +47,32 @@
     def.prepare?.(P);
     tuned[slug] = P;
     const fidelity = fidelityOf(def), [fidelityLabel, fidelityTitle] = FIDELITY[fidelity];
-    host.innerHTML = `<canvas tabindex="0"></canvas>
+    const playable = Boolean(def.play);
+    host.classList.toggle('is-playable', playable);
+    host.innerHTML = `<div class="demo-stage">
+        <canvas width="${U.W}" height="${H}" tabindex="0"></canvas>
+        ${playable ? `<p class="demo-turn" aria-hidden="true">Your turn: ${esc(def.play.controls)}</p>` : ''}
+        <button type="button" class="demo-start" data-a="start" hidden>${icon('play')}<span>Play the demo</span></button>
+      </div>
       ${def.duration ? `<label class="demo-scrub">Time <input type="range" min="0" max="${def.duration}" step="0.01" value="0"><output></output></label>` : ''}
       <div class="demo-bar">
-        <button class="icon-button" data-a="pause" aria-label="Pause"></button>
-        <button class="icon-button" data-a="reset" aria-label="Restart">${icon('restart')}</button>
-        ${def.play ? '<button class="quiet" data-a="mode">Play it yourself</button>' : def.tip ? `<p class="demo-tip">${def.tip}</p>` : ''}
+        <button type="button" class="icon-button" data-a="pause" aria-label="Pause"></button>
+        <button type="button" class="icon-button" data-a="reset" aria-label="Restart">${icon('restart')}</button>
+        ${playable ? `<button type="button" class="demo-mode" data-a="mode" aria-pressed="false">${icon('pad')}<span data-mode-label>Play it yourself</span></button>` : def.tip ? `<p class="demo-tip">${def.tip}</p>` : ''}
+        <span class="demo-spacer"></span>
         <span class="demo-fidelity" data-fidelity="${fidelity}" title="${esc(fidelityTitle)}">${fidelityLabel}</span>
         <details class="demo-more"><summary>Options</summary><div>
           <label>Speed <select class="field" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></label>
-          <button class="quiet" data-a="step">Step one frame</button>
-          <button class="quiet" data-a="defaults">Default values</button></div></details>
-        <button class="icon-button" data-a="expand" aria-label="Full window">${icon('expand')}</button>
+          <button type="button" class="quiet" data-a="step">Step one frame</button>
+          <button type="button" class="quiet" data-a="defaults">Default values</button></div></details>
+        <button type="button" class="icon-button" data-a="expand" aria-label="Full window">${icon('expand')}</button>
       </div>
       ${def.modelNote ? `<p class="demo-note" data-fidelity="${fidelity}"><b>${fidelityLabel}:</b> ${esc(def.modelNote)}</p>` : ''}
-      <ul class="demo-captions"></ul>
+      <ul class="demo-captions" aria-label="What each view shows"></ul>
       <div class="demo-params"></div>
       <details class="demo-help"><summary>What you are looking at</summary><p class="demo-hint">${def.hint || ''}</p></details>`;
     const canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d');
-    canvas.style.aspectRatio = `${U.W} / ${H}`; let sc = 1;
+    let sc = 1; // the canvas keeps the demo's aspect ratio through its width and height attributes
     // render at the size the canvas is shown at (times the screen's pixel ratio), so text and lines stay sharp when it is stretched
     const fit = () => { const css = canvas.clientWidth || U.W; sc = Math.min(3, (css * (window.devicePixelRatio || 1)) / U.W); const w = Math.round(U.W * sc), h = Math.round(H * sc); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } };
     let dirty = true;
@@ -70,12 +94,18 @@
     renderParams();
     const st = { S: def.init(P), visible: false, paused: false, last: 0 };
     function restart() { def.dispose?.(st.S); st.S = def.init(P); }
+    const start = host.querySelector('.demo-start');
     function setPaused(value) {
       st.paused = value;
       pause.innerHTML = icon(value ? 'play' : 'pause');
       pause.setAttribute('aria-label', value ? 'Play' : 'Pause');
+      host.classList.toggle('is-paused', value);
+      if (!value) start.hidden = true;
     }
-    setPaused(false); // always autoplay, even when the OS asks for reduced motion
+    // When the system asks for less motion, show the first frame and wait for a click.
+    const waitForPlay = reduceMotion();
+    setPaused(waitForPlay);
+    start.hidden = !waitForPlay;
     const scrub = host.querySelector('.demo-scrub input');
     scrub?.addEventListener('input', () => {
       setPaused(true);
@@ -105,12 +135,35 @@
       const a = e.target.closest('button')?.dataset.a; if (!a) return;
       dirty = true;
       if (a === 'pause') setPaused(!st.paused);
+      if (a === 'start') { setPaused(false); canvas.focus({ preventScroll: true }); }
       if (a === 'step') { setPaused(true); st.step = true; }
       if (a === 'reset') { restart(); I.auto = true; I.pinned = false; }
       if (a === 'mode') { restart(); I.pinned = I.auto; I.auto = !I.auto; setPaused(false); if (!I.auto) canvas.focus({ preventScroll: true }); }
       if (a === 'defaults') { def.params.forEach((p) => (P[p.k] = p.v)); def.prepare?.(P); renderParams(); restart(); }
-      if (a === 'expand') { const on = !host.classList.contains('expanded'); document.querySelectorAll('.demo.expanded').forEach((d) => d.classList.remove('expanded')); host.classList.toggle('expanded', on); document.body.classList.toggle('noscroll', on); }
+      if (a === 'expand') expand(!host.classList.contains('expanded'));
     });
+    // Full screen where the browser allows it, otherwise a window-filling overlay.
+    const expandButton = host.querySelector('[data-a="expand"]');
+    function syncExpand(on) {
+      host.classList.toggle('expanded', on);
+      document.body.classList.toggle('noscroll', on && !document.fullscreenElement);
+      expandButton.innerHTML = icon(on ? 'collapse' : 'expand');
+      expandButton.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      dirty = true;
+    }
+    function expand(on) {
+      if (on) {
+        document.querySelectorAll('.demo.expanded').forEach((d) => d !== host && d.classList.remove('expanded'));
+        if (host.requestFullscreen && document.fullscreenEnabled) host.requestFullscreen().catch(() => syncExpand(true));
+        syncExpand(true);
+      } else {
+        if (document.fullscreenElement === host) document.exitFullscreen?.().catch(() => {});
+        syncExpand(false);
+      }
+    }
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && host.classList.contains('expanded')) syncExpand(false); });
+    expandButton.innerHTML = icon('expand');
+    expandButton.setAttribute('aria-label', 'Full screen');
     // touch and mouse stand in for the keys of playable demos: a tap is one key, 'steer' holds the arrow toward the pressed side
     let held = null;
     function press() {
@@ -122,7 +175,7 @@
     const pos = (e) => { const r = canvas.getBoundingClientRect(); I.mouse.x = ((e.clientX - r.left) / r.width) * U.W; I.mouse.y = ((e.clientY - r.top) / r.height) * H; };
     canvas.addEventListener('pointermove', (e) => { pos(e); I.mouse.inside = true; dirty = true; });
     canvas.addEventListener('pointerleave', () => { I.mouse.inside = false; release(); dirty = true; });
-    canvas.addEventListener('pointerdown', (e) => { pos(e); I.mouse.inside = true; I.mouse.down = true; I.mouse.clicked = true; I.auto = false; I.lastInput = performance.now(); canvas.focus(); press(); });
+    canvas.addEventListener('pointerdown', (e) => { if (st.paused && !start.hidden) setPaused(false); pos(e); I.mouse.inside = true; I.mouse.down = true; I.mouse.clicked = true; I.auto = false; I.lastInput = performance.now(); canvas.focus(); press(); });
     const release = () => { I.mouse.down = false; if (held) I.keys.delete(held); held = null; };
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
@@ -132,14 +185,25 @@
 
     canvas.setAttribute('aria-label', (window.DATA?.concepts.find(c=>c.slug===slug)?.name || slug)+' demo');
     const modeBtn = host.querySelector('[data-a="mode"]');
+    const modeLabel = modeBtn?.querySelector('[data-mode-label]');
     const captionsEl = host.querySelector('.demo-captions');
     const captionItems = [];
+    // One line per distinct caption: lanes that say the same thing share a line, without a colour.
     function syncCaptions() {
-      U.captions.filter(({ caption }) => caption).forEach(({ color, caption }, k) => {
+      const lines = [];
+      U.captions.filter(({ caption }) => caption).forEach(({ color, caption }) => {
+        const same = lines.find((line) => line.caption === caption);
+        if (same) same.color = same.color === color ? color : null;
+        else lines.push({ caption, color });
+      });
+      lines.forEach(({ color, caption }, k) => {
         const item = captionItems[k] ||= captionsEl.appendChild(document.createElement('li'));
         if (item.textContent !== caption) item.textContent = caption;
-        item.style.setProperty('--tone', color);
+        const tone = color ? toneId(color) : '';
+        if (item.dataset.tone !== tone) item.dataset.tone = tone;
+        item.hidden = false;
       });
+      for (let k = lines.length; k < captionItems.length; k++) captionItems[k].hidden = true;
     }
     const demo = { visible: false };
     host._demo = demo; io.observe(host);
@@ -150,9 +214,9 @@
       if (!demo.visible) return;
       if (!I.auto && !I.pinned && !I.keys.size && !I.mouse.down && performance.now() - (I.lastInput || 0) > 3000) I.auto = true; // back to the self-playing demo after 3 s idle
       if (modeBtn) {
-        const label = I.auto ? 'Play it yourself' : `Your turn: ${def.play.controls}`;
-        if (modeBtn.textContent !== label) modeBtn.textContent = label;
-        modeBtn.setAttribute('aria-pressed', String(!I.auto));
+        const label = I.auto ? 'Play it yourself' : 'Playing: back to auto';
+        if (modeLabel.textContent !== label) modeLabel.textContent = label;
+        if (modeBtn.getAttribute('aria-pressed') !== String(!I.auto)) { modeBtn.setAttribute('aria-pressed', String(!I.auto)); host.classList.toggle('is-your-turn', !I.auto); }
       }
       if (st.paused && !dirty) return;
       dirty = false;
@@ -184,7 +248,7 @@
     catch (err) { console.error('poster', slug, err); return false; }
     finally { if (S) def.dispose?.(S); }
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.querySelectorAll('.demo.expanded').forEach((d) => d.classList.remove('expanded')); document.body.classList.remove('noscroll'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.fullscreenElement) { document.querySelectorAll('.demo.expanded').forEach((d) => { d.classList.remove('expanded'); d.querySelector('[data-a="expand"]')?.setAttribute('aria-label', 'Full screen'); }); document.body.classList.remove('noscroll'); } });
   function tunedText(slug) {
     const def = defs[slug], P = tuned[slug]; if (!def || !P) return '';
     const ch = def.params.filter((p) => (!def.visible || def.visible(p,P)) && P[p.k] !== p.v);

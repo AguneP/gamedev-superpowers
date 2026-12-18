@@ -1,0 +1,293 @@
+/* Long-form reading: lesson text, deep dives, build guides and case studies.
+   Serif body at 17-19 px, about 68 characters a line, headings in the interface face
+   with space above them so a long lesson reads as parts, not as one wall. */
+
+.prose {
+  max-width: var(--size-measure);
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: var(--text-prose);
+  font-optical-sizing: auto;
+  line-height: var(--leading-prose);
+  overflow-wrap: break-word;
+}
+
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose :is(h2, h3, h4) {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-strong);
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+.prose h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.prose h3 {
+  margin-top: var(--space-6);
+  font-size: var(--text-h3);
+  line-height: var(--leading-tight);
+}
+
+.prose :is(h2, h3) + * {
+  margin-top: var(--space-3);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent-line);
+  text-decoration-thickness: var(--size-hairline);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--duration-fast);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.prose strong {
+  font-weight: var(--weight-bold);
+}
+
+.prose :is(ul, ol) {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose :not(pre) > code {
+  padding: var(--space-code-inline);
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-mark);
+  background: var(--color-surface-raised);
+  font-size: var(--text-code);
+  white-space: break-spaces;
+}
+
+.prose blockquote {
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: var(--size-accent-bar) solid var(--color-line-strong);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.prose hr {
+  height: var(--size-hairline);
+  margin-block: var(--space-7);
+  border: 0;
+  background: var(--color-line);
+}
+
+.prose figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.prose figcaption {
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+}
+
+/* Callouts: a coloured rule on the left and a small label, never a heavy box. */
+.callout {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--size-accent-bar) solid var(--color-info);
+  background: var(--color-info-soft);
+  font-size: var(--text-prose-small);
+}
+
+.callout > * {
+  margin: 0;
+}
+
+.callout-title {
+  color: var(--color-info);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.callout-warning {
+  border-left-color: var(--color-negative);
+  background: var(--color-negative-soft);
+}
+
+.callout-warning .callout-title {
+  color: var(--color-negative);
+}
+
+.callout-tip {
+  border-left-color: var(--color-positive);
+  background: var(--color-positive-soft);
+}
+
+.callout-tip .callout-title {
+  color: var(--color-positive);
+}
+
+.callout-important {
+  border-left-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.callout-important .callout-title {
+  color: var(--color-accent);
+}
+
+/* Code blocks (rendered by lib/markdown.ts) */
+.code-block {
+  overflow: hidden;
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-code-bg);
+  font-family: var(--font-code);
+}
+
+.prose .code-block {
+  max-width: none;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  border-bottom: var(--size-hairline) solid var(--color-line);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.code-copy {
+  min-height: var(--size-control-small);
+  padding: 0 var(--space-3);
+  border: var(--size-hairline) solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color var(--duration-fast), color var(--duration-fast);
+}
+
+.code-copy:hover {
+  border-color: var(--color-line-strong);
+  color: var(--color-text);
+}
+
+.code-block pre {
+  overflow-x: auto;
+  max-height: var(--size-code-max);
+  padding: var(--space-4);
+  font-size: var(--text-small);
+  line-height: var(--leading-code);
+  tab-size: 2;
+}
+
+.code-block code {
+  font-size: inherit;
+}
+
+.tok-kw { color: var(--color-code-kw); }
+.tok-fn { color: var(--color-code-fn); }
+.tok-str { color: var(--color-code-str); }
+.tok-num { color: var(--color-code-num); }
+.tok-cmt { color: var(--color-code-cmt); font-style: italic; }
+.tok-type { color: var(--color-code-type); }
+
+/* Tables scroll sideways inside their frame instead of squeezing on a phone. */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  overscroll-behavior-x: contain;
+}
+
+.prose .table-wrap {
+  max-width: none;
+}
+
+.table-wrap table {
+  width: 100%;
+  min-width: var(--size-table-min);
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap :is(th, td) {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--size-hairline) solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-wrap th {
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==key term== highlights (data/WRITING.md): the term keeps a strong text colour and sits
+   on a soft marker band, so it pops while scanning but never shouts. */
+mark.kw {
+  padding: 0 var(--space-kw);
+  border-radius: var(--radius-mark);
+  background: linear-gradient(to top, var(--color-kw-band) 0 0.42em, transparent 0.42em);
+  color: var(--color-kw);
+  font-weight: var(--weight-strong);
+  box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  mark.kw {
+    background: Mark;
+    color: MarkText;
+  }
+}

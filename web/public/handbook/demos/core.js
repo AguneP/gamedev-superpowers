@@ -8,6 +8,7 @@
   const C = {
     bg: '#0d1413', bg2: '#17211f', grid: '#1f2c29', line: '#3b4b46', ink: '#f3efe0', mute: '#94a69e',
     accent: '#ffb454', good: '#b5d96b', bad: '#ff7d66', info: '#6fd3cf', blue: '#8fc1e8', violet: '#c3aef0', yellow: '#f6d365', pink: '#f3a9c4', teal: '#4fc3a8',
+    rule: 'rgba(255,255,255,0.07)', // hairline under header strips
   };
   const SANS = '"Host Grotesk Variable", system-ui, sans-serif';
   const MONO = '"Departure Mono", ui-monospace, monospace';
@@ -34,6 +35,14 @@
   }
 
   const tone = (good) => (good == null ? C.ink : good ? C.good : C.bad);
+
+  // soft tinted pill behind a measured result in a header strip, so results read at a glance
+  function chip(ctx, x, width, color, top = 0) {
+    ctx.save();
+    ctx.globalAlpha = 0.14; ctx.fillStyle = color;
+    shape(ctx, Math.round(x) - 7, top + 5, Math.round(width) + 14, HEADER - 10, color);
+    ctx.restore();
+  }
 
   const U = {
     W, C, SANS, MONO, font, shape,
@@ -90,9 +99,12 @@
         const { label = '', good, verdict, verdictGood = good } = lane;
         const result = (verdict || '').replace(/ ?[✓✗]/g, '');
         ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, HEADER); ctx.fillRect(0, h - FOOTER, W, FOOTER);
+        ctx.fillStyle = C.rule; ctx.fillRect(0, HEADER - 1, W, 1);
         if (good != null) U.circle(ctx, 16, HEADER / 2, 3.5, tone(good));
-        ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = tone(verdictGood);
+        ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
         const taken = fitText(ctx, result, W * 0.5, 12, 600);
+        if (result) chip(ctx, W - 12 - taken, taken, tone(verdictGood));
+        ctx.fillStyle = tone(verdictGood);
         ctx.fillText(result, W - 12, HEADER / 2 + 4);
         ctx.textAlign = 'left'; ctx.fillStyle = C.ink;
         fitText(ctx, label, W - taken - 56, 12.5, 600);
@@ -114,7 +126,10 @@
         if (good != null) U.circle(ctx, 16, HEADER / 2, 3.5, tone(good));
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = C.ink; fitText(ctx, label, w - 40, 12.5, 600); ctx.fillText(label, good == null ? 12 : 27, HEADER / 2 + 4);
-        ctx.fillStyle = tone(verdictGood); fitText(ctx, verdict, w - 24, 12, 600); ctx.fillText(verdict, 12, base + HEADER / 2 + 4);
+        ctx.fillStyle = C.rule; ctx.fillRect(0, HEADER - 1, w, 1); ctx.fillRect(0, base, w, 1);
+        const vw = fitText(ctx, verdict, w - 24, 12, 600);
+        if (verdict) chip(ctx, 12, vw, tone(verdictGood), base);
+        ctx.fillStyle = tone(verdictGood); ctx.fillText(verdict, 12, base + HEADER / 2 + 4);
         ctx.restore();
       });
     },

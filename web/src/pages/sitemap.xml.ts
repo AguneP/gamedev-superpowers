@@ -10,6 +10,7 @@ const pages = [
   'daily/',
   'newsletter/',
   'roadmap/',
+  'learn/',
   'demos/',
   'sources/',
   'books/',

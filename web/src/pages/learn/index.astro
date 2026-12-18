@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  chapterIds,
+  chapterSummary,
+  chapterTitle,
+  findDemoScripts,
+  isDeepDive,
+  lessonSection,
+  lessons,
+  questions,
+  stages,
+  totals,
+} from '../../lib/handbook';
+import { renderInline } from '../../lib/markdown';
+import { url } from '../../lib/site';
+import '../../styles/demo.css';
+import '../../styles/handbook-views.css';
+
+const demoScripts = Object.fromEntries(
+  lessons.flatMap((lesson) => {
+    const scripts = findDemoScripts(lesson.slug);
+    return scripts ? [[lesson.slug, scripts]] : [];
+  }),
+);
+
+// Slim payload built at compile time (~80% smaller than loading the 2 MB handbook/data.js).
+const roadmapData = {
+  stages: stages.map((stage) => ({ name: stage.name, ids: stage.chapters.map((c) => c.id) })),
+  chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
+  questions,
+  concepts: lessons.map((lesson) => {
+    const rawCode = lessonSection(lesson, 'Implementation example');
+    const code = rawCode ? rawCode.replace(/^```[\w+-]*\n?|\n?```$/g, '').trim() : '';
+    return {
+      slug: lesson.slug,
+      name: lesson.name,
+      tagline: lesson.tagline,
+      taglineHtml: renderInline(lesson.tagline),
+      category_id: lesson.category_id,
+      text: lesson.text,
+      textHtml: renderInline(lesson.text),
+      code,
+      deepDive: isDeepDive(lesson.slug),
+    };
+  }),
+};
+---
+
+<Base
+  title="Study path: learn game development step by step | GameDev Superpowers"
+  description={`Learn game development one technique at a time: read a lesson, play with its demo, then answer one question. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
+>
+  <div class="container learn-intro">
+    <p class="kicker">Study path</p>
+    <h1 class="page-title">Read, play, answer</h1>
+    <p class="lead">
+      Go chapter by chapter: read a short lesson, play with its demo, then answer one question. Right answers count as done in <a
+        href={url('lessons/')}>the course</a> too.
+    </p>
+  </div>
+  <div class="container hb roadmap-page" data-roadmap>
+    <noscript>
+      <p>The study path needs JavaScript to track your progress. You can still read every lesson in <a href={url('lessons/')}>the course</a>.</p>
+    </noscript>
+  </div>
+  <script type="application/json" id="demo-scripts" set:html={JSON.stringify(demoScripts)} />
+  <script type="application/json" id="roadmap-data" set:html={JSON.stringify(roadmapData)} />
+</Base>
+
+<script>
+  import { mountRoadmap } from '../../scripts/study-path';
+
+  document.querySelectorAll<HTMLElement>('[data-roadmap]').forEach((root) => mountRoadmap(root).catch(console.error));
+</script>
+
+<style>
+  .learn-intro {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-7);
+  }
+
+  .learn-intro .lead {
+    max-width: var(--size-measure);
+  }
+
+  .roadmap-page {
+    padding-top: var(--space-6);
+  }
+</style>

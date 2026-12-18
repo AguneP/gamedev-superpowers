@@ -11,7 +11,8 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = (ROOT / "web/public/handbook/index.html").as_uri()
+# demo-test.html loads every demo script; the hash names no demo, so it runs no stress test.
+PAGE = (ROOT / "tools/demo-test.html").as_uri() + "#__none__"
 COLUMNS, ROWS, GAP, LABEL = 3, 4, 10, 18
 STEP = 1 / 60
 
@@ -42,7 +43,7 @@ def capture(only, at, scale):
         page.goto(PAGE)
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(800)
-        slugs = page.evaluate("DATA.concepts.map((concept) => concept.slug)")
+        slugs = page.evaluate("Object.keys(Demo.defs)")
         for slug in only or slugs:
             data = page.evaluate(CAPTURE, [slug, at, STEP, scale]).split(",")[1]
             yield slug, Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")

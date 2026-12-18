@@ -1,5 +1,5 @@
 ---
-import { stages, totals } from '../lib/handbook';
+import { stageTone, stages, totals } from '../lib/handbook';
 import { chapterUrl, url } from '../lib/site';
 import Button from './Button.astro';
 
@@ -17,7 +17,7 @@ const themes = ['city', 'dusk', 'desert', 'castle', 'snow', 'space'];
 
   <ol data-journey>
     {stages.map(({ name, chapters }, index) => (
-      <li class="card" data-stage-scene={themes[index]} style={`--stage: var(--stage-${index + 1})`}>
+      <li class="card" data-stage-scene={themes[index % themes.length]} data-stage={stageTone(index + 1)}>
         <div class="view"><canvas class="scene" aria-hidden="true"></canvas></div>
         <h3>{name}</h3>
         <ul>
@@ -33,7 +33,7 @@ const themes = ['city', 'dusk', 'desert', 'castle', 'snow', 'space'];
       </li>
     ))}
   </ol>
-  <Button href={url('roadmap/')} variant="secondary">Open the roadmap</Button>
+  <Button href={url('learn/')} variant="secondary">Take the study path</Button>
 </section>
 
 <script>

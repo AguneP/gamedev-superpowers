@@ -10,7 +10,7 @@ Handbook.learning = function (main, esc) {
   const label = id => esc(chapters[id][0]);
   const stageOf = id => {
     const idx = stages.findIndex(s => s.ids.includes(id));
-    return idx >= 0 ? {index: idx, name: stages[idx].name, token: `var(--stage-${idx + 1})`} : {index: 0, name: '', token: 'var(--color-accent)'};
+    return idx >= 0 ? {index: idx, name: stages[idx].name, tone: String((idx % 6) + 1)} : {index: 0, name: '', tone: '1'};
   };
   const ICONS = {
     arrow: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/></svg>',
@@ -157,7 +157,7 @@ Handbook.learning = function (main, esc) {
     const pos = random ? deck.total - deck.remaining.length + 1 : list.indexOf(c) + 1;
     const total = random ? deck.total : list.length;
     localStorage.setItem('gfg.unit',unit);
-    main.innerHTML = `<section class="study-session" style="--stage: ${reviewing ? 'var(--color-negative)' : stage.token}" data-random="${random}" data-review="${reviewing}" data-phase="read">
+    main.innerHTML = `<section class="study-session" data-stage="${reviewing ? 'review' : stage.tone}" data-random="${random}" data-review="${reviewing}" data-phase="read">
       <div class="session-top">
         <a class="session-back" href="#/learn/${reviewing?'review':unit}">${ICONS.back}<span>${reviewing?'Review mistakes':label(unit)}</span></a>
         <div class="session-pos">
@@ -178,9 +178,9 @@ Handbook.learning = function (main, esc) {
         <header class="reading-head">
           <p class="kicker">${reviewing ? 'Review queue' : esc(stage.name)} · ${label(unit)}</p>
           <h1>${esc(c.name)}</h1>
-          <p class="tagline">${esc(c.tagline)}</p>
+          <p class="tagline">${c.taglineHtml ?? esc(c.tagline)}</p>
         </header>
-        <p class="lead">${esc(c.text)}</p>
+        <p class="lead">${c.textHtml ?? esc(c.text)}</p>
         <div class="demo" data-slug="${c.slug}"></div>
         ${c.code ? `<section class="apply-card">
           <h2>Core implementation</h2>
@@ -267,11 +267,11 @@ Handbook.learning = function (main, esc) {
         ${stages.map(stage=>`<optgroup label="${esc(stage.name)}">${stage.ids.map(key=>
           `<option value="${key}" ${!reviewing && unit===key?'selected':''}>${label(key)}, ${count(group(key))}</option>`).join('')}</optgroup>`).join('')}
       </select>
-      <nav class="toc" aria-label="Chapters">${stages.map((st, idx)=>`<h2 style="--stage: var(--stage-${idx+1})">${esc(st.name)}</h2>${st.ids.map(key=>{
+      <nav class="toc" aria-label="Chapters">${stages.map((st, idx)=>`<h2 data-stage="${(idx % 6) + 1}">${esc(st.name)}</h2>${st.ids.map(key=>{
         const lessons = group(key), done = doneIn(lessons);
-        return `<a href="#/learn/${key}" style="--stage: var(--stage-${idx+1})" ${!reviewing && unit===key?'aria-current="page"':''} ${done===lessons.length?'data-complete="true"':''}><span>${label(key)}</span><small>${done}/${lessons.length}</small></a>`;
+        return `<a href="#/learn/${key}" data-stage="${(idx % 6) + 1}" ${!reviewing && unit===key?'aria-current="page"':''} ${done===lessons.length?'data-complete="true"':''}><span>${label(key)}</span><small>${done}/${lessons.length}</small></a>`;
       }).join('')}`).join('')}</nav>
-      <div class="trail" style="--stage: ${reviewing ? 'var(--color-negative)' : stage.token}">
+      <div class="trail" data-stage="${reviewing ? 'review' : stage.tone}">
         <header class="trail-head" ${unitComplete ? 'data-complete="true"' : ''}>
           <div class="trail-kicker">
             <span class="stage-tag">${reviewing ? 'Spaced review' : `Stage ${stage.index + 1} · ${esc(stage.name)}`}</span>
@@ -299,7 +299,7 @@ Handbook.learning = function (main, esc) {
           const st = status(c);
           return `<li><a href="${route(c,reviewing)}" class="step" data-status="${st}">
             <b aria-hidden="true">${st === 'Done' ? ICONS.check : i + 1}</b>
-            <span class="step-body"><strong>${esc(c.name)}</strong><span class="step-tag">${esc(c.tagline)}</span></span>
+            <span class="step-body"><strong>${esc(c.name)}</strong><span class="step-tag">${c.taglineHtml ?? esc(c.tagline)}</span></span>
             <small>${st}</small></a></li>`;
         }).join('')}</ol>` : `<div class="empty-state"><strong>No mistakes to review.</strong><p>Every missed question has been cleared. Jump back into the course to keep going.</p><a class="button primary" href="#/learn/${active ? active.category_id : concepts[0].category_id}"><span>Back to roadmap</span>${ICONS.arrow}</a></div>`}
         <p class="page-foot">${review.size && !reviewing ? `<a href="#/learn/review">Review ${review.size} ${review.size===1?'mistake':'mistakes'}</a>` : ''}

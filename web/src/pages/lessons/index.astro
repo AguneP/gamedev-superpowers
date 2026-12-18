@@ -1,76 +1,244 @@
 ---
+import LessonCard from '../../components/LessonCard.astro';
 import ListFilter from '../../components/ListFilter.astro';
 import Base from '../../layouts/Base.astro';
-import { chapterIds, chapterSummary, chapterTitle, isDeepDive, lessons, totals } from '../../lib/handbook';
-import { lessonPageUrl, url } from '../../lib/site';
+import { LEVELS, courseChapters, courseOrder, isDeepDive, lessonLevel, levelMix, totals, type Level } from '../../lib/handbook';
+import { renderInline, stripMarks } from '../../lib/markdown';
+import { lessonPageUrl } from '../../lib/site';
 
-const chapters = chapterIds
-  .map((id) => ({ id, title: chapterTitle(id), summary: chapterSummary(id), lessons: lessons.filter(({ category_id }) => category_id === id) }))
-  .filter((chapter) => chapter.lessons.length > 0);
+const first = courseOrder[0];
+const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
+const anyLevels = courseOrder.some((lesson) => lessonLevel(lesson));
+// Lesson order for the resume banner: slug -> [name, next slug]
+const order = Object.fromEntries(
+  courseOrder.map((lesson, index) => [lesson.slug, [lesson.name, courseOrder[index + 1]?.slug ?? '', stripMarks(lesson.tagline)]]),
+);
+const mixLabel = (mix: ReturnType<typeof levelMix>) =>
+  (Object.keys(LEVELS) as Level[])
+    .filter((level) => mix[level] > 0)
+    .map((level) => `${mix[level]} ${LEVELS[level].label.toLowerCase()}`)
+    .join(' · ');
 ---
 
 <Base
-  title="All game development lessons | GameDev Superpowers"
-  description={`${totals.lessons} free, interactive lessons on how games work: game feel, physics, rendering, networking, audio, AI, design and more, each with a playable demo and real sources.`}
+  title="The game development course | GameDev Superpowers"
+  description={`${totals.lessons} free, interactive lessons in ${courseChapters.length} chapters on how games work: game feel, physics, rendering, networking, audio, AI, design and more, each with a playable demo and real sources.`}
 >
-  <section class="container index" data-list-filter>
-    <header class="index-head">
-      <h1>All {totals.lessons} lessons</h1>
-      <p class="lead">
-        Each lesson explains one technique with a playable demo, starting values, common mistakes and the talks and papers it comes from.
-        Prefer a guided path? Follow the <a href={url('roadmap/')}>roadmap</a>.
-      </p>
-      <ListFilter label="Filter lessons" placeholder="Filter by topic, technique or term…" total={totals.lessons} noun="lessons" />
-      <nav class="jumps" aria-label="Jump to chapter">
-        {chapters.map((chapter) => (
-          <a href={`#${chapter.id}`}>
+  <section class="container course" data-list-filter>
+    <header class="course-head">
+      <div class="page-head">
+        <p class="kicker">The course</p>
+        <h1>How games work, one technique at a time</h1>
+        <p class="lead">
+          {totals.lessons} lessons in {courseChapters.length} chapters. Each lesson is one idea with a demo you can play, the numbers that
+          matter and the talk or paper it came from. Chapters climb from what you can see and feel to the internals.
+        </p>
+      </div>
+
+      <div class="course-status">
+        <div class="resume" data-resume>
+          <div>
+            <p class="muted" data-resume-label>Start here</p>
+            <strong data-resume-name>{first.name}</strong>
+            <p class="muted" data-resume-tagline set:html={renderInline(first.tagline)} />
+          </div>
+          <a class="resume-go" href={lessonPageUrl(first.slug)} data-resume-link>Start lesson 1 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="overall">
+          <p class="progress-count" data-progress-count={allSlugs}>0 of {totals.lessons} done</p>
+          <progress class="meter" data-progress-of={allSlugs} max={totals.lessons} value="0">Course progress</progress>
+          <p class="muted small">Progress is saved in this browser only.</p>
+        </div>
+      </div>
+
+      {
+        anyLevels && (
+          <ul class="legend" aria-label="Lesson levels">
+            {(Object.keys(LEVELS) as Level[]).map((level) => (
+              <li>
+                <span class="level" data-level={level}>
+                  <span class="level-steps" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  {LEVELS[level].label}
+                </span>
+                <span class="muted">{LEVELS[level].reader}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <ListFilter label="Filter lessons" placeholder="Filter by topic, technique, term or level…" total={totals.lessons} noun="lessons" />
+
+      <nav class="jumps" aria-label="Chapters">
+        {courseChapters.map((chapter) => (
+          <a href={`#${chapter.id}`} data-lesson-slug-list={chapter.lessons.map(({ slug }) => slug).join(' ')}>
+            <span class="jump-number">{String(chapter.number).padStart(2, '0')}</span>
             {chapter.title}
-            <small>{chapter.lessons.length}</small>
           </a>
         ))}
       </nav>
     </header>
+
     {
-      chapters.map((chapter) => (
-        <section class="chapter" id={chapter.id} data-chapter>
-          <h2>{chapter.title}</h2>
-          <p class="summary">{chapter.summary}</p>
-          <ul>
-            {chapter.lessons.map((lesson) => (
-              <li
-                data-item
-                data-search={[lesson.name, lesson.tagline, chapter.title, isDeepDive(lesson.slug) ? 'deep dive' : '', ...(lesson.terms ?? [])].join(' ').toLowerCase()}
-              >
-                <span class="lesson-row">
-                  <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
-                  {isDeepDive(lesson.slug) && <em class="deep-pill">Deep dive</em>}
-                </span>
-                <span>{lesson.tagline}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
+      courseChapters.map((chapter) => {
+        const slugs = chapter.lessons.map(({ slug }) => slug).join(' ');
+        const mix = levelMix(chapter.lessons);
+        return (
+          <section class="chapter" id={chapter.id} data-chapter aria-labelledby={`${chapter.id}-title`}>
+            <header class="chapter-head">
+              <span class="chapter-number" aria-hidden="true">
+                {String(chapter.number).padStart(2, '0')}
+              </span>
+              <div class="chapter-text">
+                <p class="kicker">{chapter.stageName}</p>
+                <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
+                <p class="summary" set:html={renderInline(chapter.summary)} />
+              </div>
+              <div class="chapter-progress">
+                <p class="progress-count" data-progress-count={slugs}>
+                  {chapter.lessons.length} lessons
+                </p>
+                <progress class="meter" data-progress-of={slugs} max={chapter.lessons.length} value="0">
+                  {chapter.title} progress
+                </progress>
+                {mixLabel(mix) && <p class="muted small">{mixLabel(mix)}</p>}
+              </div>
+            </header>
+            <ol class="lesson-grid">
+              {chapter.lessons.map((lesson, index) => (
+                <LessonCard
+                  lesson={lesson}
+                  number={index + 1}
+                  search={[
+                    lesson.name,
+                    stripMarks(lesson.tagline),
+                    chapter.title,
+                    lessonLevel(lesson) ?? '',
+                    isDeepDive(lesson.slug) ? 'deep dive' : '',
+                    ...(lesson.terms ?? []),
+                  ]
+                    .join(' ')
+                    .toLowerCase()}
+                />
+              ))}
+            </ol>
+          </section>
+        );
+      })
     }
   </section>
+  <script type="application/json" id="course-order" set:html={JSON.stringify(order)} />
 </Base>
 
+<script>
+  import { doneSet, last, onProgress, paintProgress } from '../../scripts/progress';
+
+  const order = JSON.parse(document.getElementById('course-order')!.textContent!) as Record<string, [string, string, string]>;
+  const slugs = Object.keys(order);
+
+  // Resume: the last lesson opened if it is not done yet, otherwise the first lesson after it
+  // (or anywhere in the course) that is not done.
+  function paintResume() {
+    const done = doneSet();
+    const box = document.querySelector<HTMLElement>('[data-resume]');
+    if (!box) return;
+    const lastSlug = last();
+    let target: string | undefined;
+    let label = 'Start here';
+    if (lastSlug && order[lastSlug] && !done.has(lastSlug)) {
+      target = lastSlug;
+      label = 'Continue where you left off';
+    } else if (lastSlug && order[lastSlug]) {
+      const from = slugs.indexOf(lastSlug);
+      target = [...slugs.slice(from + 1), ...slugs.slice(0, from)].find((slug) => !done.has(slug));
+      label = 'Up next';
+    } else if (done.size) {
+      target = slugs.find((slug) => !done.has(slug));
+      label = 'Up next';
+    }
+    if (!target) {
+      if (done.size >= slugs.length) {
+        box.querySelector('[data-resume-label]')!.textContent = 'Course complete';
+        box.querySelector('[data-resume-name]')!.textContent = 'You finished every lesson.';
+      }
+      return;
+    }
+    const [name, , tagline] = order[target];
+    box.querySelector('[data-resume-label]')!.textContent = label;
+    box.querySelector('[data-resume-name]')!.textContent = name;
+    box.querySelector('[data-resume-tagline]')!.textContent = tagline;
+    const link = box.querySelector<HTMLAnchorElement>('[data-resume-link]')!;
+    link.href = `${link.pathname.replace(/[^/]+\/$/, '')}${target}/`;
+    link.firstChild!.textContent = label === 'Continue where you left off' ? 'Continue ' : 'Open lesson ';
+  }
+
+  function paintJumps() {
+    const done = doneSet();
+    document.querySelectorAll<HTMLElement>('[data-lesson-slug-list]').forEach((jump) => {
+      const list = jump.dataset.lessonSlugList!.split(' ');
+      jump.toggleAttribute('data-complete', list.every((slug) => done.has(slug)));
+    });
+  }
+
+  const paint = () => {
+    paintProgress();
+    paintResume();
+    paintJumps();
+  };
+  onProgress(paint);
+  paint();
+</script>
+
 <style>
-  .index {
+  .course {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-8);
     padding-top: var(--space-7);
   }
 
-  .index-head {
+  .course-head {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
   }
 
-  h1 {
-    font-size: var(--text-heading);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
+  .course-status {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  @media (max-width: 50rem) {
+    .course-status {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .overall {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .small {
+    font-size: var(--text-small);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-small);
+  }
+
+  .legend li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .jumps {
@@ -86,7 +254,7 @@ const chapters = chapterIds
     min-height: var(--size-control-small);
     padding-inline: var(--space-3);
     border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background: var(--color-surface);
     color: var(--color-text-muted);
     font-size: var(--text-small);
@@ -95,63 +263,69 @@ const chapters = chapterIds
   }
 
   .jumps a:hover {
-    border-color: var(--color-accent);
+    border-color: var(--color-control-line);
     color: var(--color-text);
   }
 
-  .jumps small {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
+  .jumps a[data-complete] {
+    border-color: var(--color-positive-line);
+    color: var(--color-positive);
+  }
+
+  .jump-number {
+    font-family: var(--font-pixel);
     font-size: var(--text-tiny);
-    font-variant-numeric: tabular-nums;
   }
 
   .chapter {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-5);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
   }
 
-  .chapter h2 {
-    font-size: var(--text-title);
+  .chapter-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(var(--size-progress-mini), var(--size-progress-wide));
+    align-items: start;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-5);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .chapter-number {
+    color: var(--color-accent);
+    font-family: var(--font-pixel);
+    font-size: var(--text-heading);
+    line-height: var(--leading-display);
+  }
+
+  .chapter-text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .chapter-text h2 {
+    font-size: var(--text-h2);
   }
 
   .summary {
-    max-width: var(--size-prose);
+    max-width: var(--size-measure);
     color: var(--color-text-muted);
   }
 
-  .chapter ul {
+  .chapter-progress {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
-    gap: var(--space-3) var(--space-5);
-  }
-
-  .chapter li {
-    display: grid;
-  }
-
-  .chapter span {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .lesson-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
     gap: var(--space-2);
-    color: var(--color-text);
-    font-size: var(--text-body);
+    padding-top: var(--space-2);
   }
 
-  .deep-pill {
-    padding: 0 var(--space-2);
-    border: var(--size-hairline) solid var(--color-accent-line);
-    border-radius: var(--radius-full);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-style: normal;
+  @media (max-width: 45rem) {
+    .chapter-head {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .chapter-progress {
+      grid-column: 1 / -1;
+    }
   }
 </style>

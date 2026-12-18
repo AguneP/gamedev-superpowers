@@ -1,0 +1,33 @@
+---
+// One lesson in a list: number in its chapter, name, tagline with key terms, level and
+// deep-dive marks, and a done check that scripts/progress.ts fills in on this device.
+import { isDeepDive, lessonLevel, type Lesson } from '../lib/handbook';
+import { renderInline } from '../lib/markdown';
+import { lessonPageUrl } from '../lib/site';
+import LevelBadge from './LevelBadge.astro';
+
+interface Props {
+  lesson: Lesson;
+  number?: number;
+  search?: string;
+  headingLevel?: 'h3' | 'h4';
+}
+
+const { lesson, number, search, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const deep = isDeepDive(lesson.slug);
+---
+
+<li class="lesson-card" data-lesson-slug={lesson.slug} data-item={search ? '' : undefined} data-search={search}>
+  <a href={lessonPageUrl(lesson.slug)}>
+    <span class="lesson-card-top">
+      {number !== undefined && <span class="lesson-card-number">{String(number).padStart(2, '0')}</span>}
+      <LevelBadge level={lessonLevel(lesson)} />
+      {deep && <span class="tag tag-deep">Deep dive</span>}
+      <span class="lesson-card-check" aria-hidden="true"></span>
+      <span class="visually-hidden lesson-card-done">(done)</span>
+    </span>
+    <Heading class="lesson-card-name">{lesson.name}</Heading>
+    <span class="lesson-card-tagline" set:html={renderInline(lesson.tagline)} />
+  </a>
+</li>

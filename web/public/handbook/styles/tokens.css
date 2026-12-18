@@ -47,6 +47,16 @@
   --color-action-hover: light-dark(var(--pine-800), var(--pine-200));
   --color-on-action: light-dark(var(--pine-0), var(--pine-1000));
   --color-focus: var(--color-accent);
+  /* ==key term== highlight: tinted text over a marker band; text contrast >= 7:1 in both themes */
+  --color-kw: light-dark(#7a3410, #ffd58a);
+  --color-kw-band: light-dark(rgb(246 211 101 / 50%), rgb(246 211 101 / 16%));
+  /* Lesson levels: the climb from intro to deep */
+  --color-level-intro: light-dark(var(--sage-700), var(--sage-300));
+  --color-level-core: light-dark(#1d5f9e, var(--sky-300));
+  --color-level-deep: light-dark(#6b3fb8, var(--iris-300));
+  /* The coding-agent area, set apart from the human lesson */
+  --color-agent-bg: light-dark(var(--pine-100), var(--pine-1000));
+  --color-agent-line: light-dark(var(--pine-200), var(--pine-700));
   --color-on-stage: var(--pine-1000);
 
   --stage-1: var(--coin-300);
@@ -56,11 +66,17 @@
   --stage-5: var(--iris-300);
   --stage-6: var(--sky-300);
 
+  /* Type: Host Grotesk for interface and headings, Source Serif 4 for long reading,
+     JetBrains Mono for code, Departure Mono (pixel) for small labels only. */
   --font-sans: 'Host Grotesk Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
+  --font-code: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Menlo, monospace;
   --font-mono: 'Departure Mono', ui-monospace, monospace;
+  --font-pixel: var(--font-mono);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-strong: 600;
+  --weight-bold: 700;
 
   --text-tiny: 0.6875rem;
   --text-small: 0.8125rem;
@@ -74,6 +90,15 @@
   --leading-heading: 1.08;
   --leading-tight: 1.3;
   --leading-body: 1.55;
+  --leading-prose: 1.7;
+  --leading-snug: 1.45;
+  --tracking-label: 0.06em;
+  --text-prose: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead-prose: clamp(1.1875rem, 1.1rem + 0.35vw, 1.3125rem);
+  --text-prose-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0313rem);
+  --text-code: 0.875em;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.3125rem);
   --tracking-display: -0.045em;
   --tracking-heading: -0.03em;
 
@@ -93,6 +118,7 @@
   --size-focus: 2px;
   --size-content: 72rem;
   --size-prose: 38rem;
+  --size-measure: 68ch;
   --size-column-min: 19rem;
   --size-button-stable: 5.5rem;
   --size-control: 2.5rem;
@@ -105,6 +131,7 @@
   --radius-control: 0.5rem;
   --radius-panel: 0.875rem;
   --radius-full: 999px;
+  --radius-mark: 2px;
 
   --duration-fast: 140ms;
   --duration-slow: 320ms;

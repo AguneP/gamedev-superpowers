@@ -1,0 +1,25 @@
+---
+// Shows where a lesson sits on its chapter's climb: three steps, filled up to the level.
+// Lessons without a level show nothing.
+import { LEVELS, type Level } from '../lib/handbook';
+
+interface Props {
+  level?: Level;
+}
+
+const { level } = Astro.props;
+const info = level ? LEVELS[level] : undefined;
+---
+
+{
+  info && (
+    <span class="level" data-level={level} title={`${info.label}: ${info.reader}`}>
+      <span class="level-steps" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      {info.label}
+    </span>
+  )
+}

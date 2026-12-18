@@ -1,70 +1,450 @@
 ---
+// The project roadmap: what is planned and what is done, read from data/roadmap.json.
+// The learner's guided path lives on /learn/.
+import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
-import {
-  chapterIds,
-  chapterSummary,
-  chapterTitle,
-  findDemoScripts,
-  isDeepDive,
-  lessonSection,
-  lessons,
-  questions,
-  stages,
-  totals,
-} from '../../lib/handbook';
-import { url } from '../../lib/site';
-import '../../styles/demo.css';
-import '../../styles/handbook-views.css';
+import { courseChapters } from '../../lib/handbook';
+import { renderInline } from '../../lib/markdown';
+import { kindLabel, roadmap, roadmapItems, statusLabel } from '../../lib/roadmap';
+import { lessonPageUrl, repositoryUrl, url } from '../../lib/site';
 
-const demoScripts = Object.fromEntries(
-  lessons.flatMap((lesson) => {
-    const scripts = findDemoScripts(lesson.slug);
-    return scripts ? [[lesson.slug, scripts]] : [];
-  }),
-);
-
-// Slim payload built at compile time (~80% smaller than loading the 2 MB handbook/data.js).
-const roadmapData = {
-  stages: stages.map((stage) => ({ name: stage.name, ids: stage.chapters.map((c) => c.id) })),
-  chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
-  questions,
-  concepts: lessons.map((lesson) => {
-    const rawCode = lessonSection(lesson, 'Implementation example');
-    const code = rawCode ? rawCode.replace(/^```[\w+-]*\n?|\n?```$/g, '').trim() : '';
-    return {
-      slug: lesson.slug,
-      name: lesson.name,
-      tagline: lesson.tagline,
-      category_id: lesson.category_id,
-      text: lesson.text,
-      code,
-      deepDive: isDeepDive(lesson.slug),
-    };
-  }),
-};
+const open = roadmapItems.filter(({ status }) => status !== 'done').length;
+const done = roadmapItems.length - open;
+const chapterIds = new Set(roadmapItems.map(({ chapter }) => chapter).filter(Boolean));
+const chapters = [
+  ...courseChapters.filter(({ id }) => chapterIds.has(id)).map(({ id, title }) => ({ id, title })),
+  ...[...chapterIds]
+    .filter((id) => !courseChapters.some((chapter) => chapter.id === id))
+    .map((id) => ({ id, title: roadmapItems.find((item) => item.chapter === id)!.chapterTitle })),
+];
+const kinds = [...new Set(roadmapItems.map(({ kind }) => kind).filter(Boolean))];
+const updated = roadmap.updated
+  ? new Date(`${roadmap.updated}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  : '';
 ---
 
 <Base
-  title="Game development roadmap | GameDev Superpowers"
-  description={`Learn game development one technique at a time: read a lesson, play with its demo, then answer one question. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
+  title="Roadmap: what is next for the course | GameDev Superpowers"
+  description={`The plan for GameDev Superpowers: ${open} open and ${done} finished items across lessons, demos, questions and tooling.`}
 >
-  <div class="container hb roadmap-page" data-roadmap>
-    <noscript>
-      <p>The roadmap needs JavaScript to track your progress. You can still read every lesson in the <a href={url('lessons/')}>lesson list</a>.</p>
-    </noscript>
+  <script is:inline>
+    // Old study-path links (/roadmap/#/learn/…, #/study/…) moved to /learn/.
+    if (/^#\/(learn|study)/.test(location.hash)) location.replace('/learn/' + location.hash);
+  </script>
+  <div class="container plan" data-plan>
+    <header class="page-head">
+      <p class="kicker">Roadmap</p>
+      <h1>What is next for the course</h1>
+      {roadmap.mission && <p class="lead" set:html={renderInline(roadmap.mission)} />}
+      <p class="muted small">
+        {updated && <>Updated {updated}. </>}Looking for a guided way through the lessons? Take <a href={url('learn/')}>the study path</a>.
+      </p>
+    </header>
+
+    <section class="overview" aria-label="Overview">
+      <dl class="stats">
+        <div>
+          <dt>Open</dt>
+          <dd>{open}</dd>
+        </div>
+        <div>
+          <dt>Done</dt>
+          <dd>{done}</dd>
+        </div>
+        <div>
+          <dt>Tracks</dt>
+          <dd>{roadmap.tracks.length}</dd>
+        </div>
+      </dl>
+      <progress class="meter" max={roadmapItems.length || 1} value={done}>{done} of {roadmapItems.length} done</progress>
+    </section>
+
+    <form class="filters" aria-label="Filter the roadmap" data-plan-filters>
+      <fieldset class="segmented">
+        <legend class="visually-hidden">Status</legend>
+        <label><input type="radio" name="status" value="all" checked />All <small>{roadmapItems.length}</small></label>
+        <label><input type="radio" name="status" value="open" />Open <small>{open}</small></label>
+        <label><input type="radio" name="status" value="done" />Done <small>{done}</small></label>
+      </fieldset>
+      {
+        chapters.length > 0 && (
+          <label class="select">
+            <span>Chapter</span>
+            <select name="chapter">
+              <option value="">All chapters</option>
+              {chapters.map(({ id, title }) => (
+                <option value={id}>{title}</option>
+              ))}
+            </select>
+          </label>
+        )
+      }
+      {
+        kinds.length > 1 && (
+          <label class="select">
+            <span>Kind</span>
+            <select name="kind">
+              <option value="">All kinds</option>
+              {kinds.map((kind) => (
+                <option value={kind}>{kindLabel(kind)}</option>
+              ))}
+            </select>
+          </label>
+        )
+      }
+      <p class="muted small" role="status" data-plan-count>{roadmapItems.length} items</p>
+    </form>
+
+    {
+      roadmap.tracks.map((track) => {
+        const trackDone = track.items.filter(({ status }) => status === 'done').length;
+        const sorted = [...track.items].sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done'));
+        return (
+          <section class="track" id={track.id} data-plan-track aria-labelledby={`${track.id}-title`}>
+            <header class="track-head">
+              <div>
+                <h2 id={`${track.id}-title`}>{track.title}</h2>
+                {track.description && <p class="muted" set:html={renderInline(track.description)} />}
+              </div>
+              <div class="track-progress">
+                <p class="progress-count" data-complete={trackDone === track.items.length ? '' : undefined}>
+                  {trackDone} of {track.items.length} done
+                </p>
+                <progress class="meter" max={track.items.length || 1} value={trackDone}>
+                  {trackDone} of {track.items.length}
+                </progress>
+              </div>
+            </header>
+            <ul class="items">
+              {sorted.map((item) => (
+                <li class="item" data-plan-item data-status={item.status === 'done' ? 'done' : 'open'} data-chapter={item.chapter} data-kind={item.kind}>
+                  <span class="status" data-status={item.status}>
+                    {statusLabel(item.status)}
+                  </span>
+                  <div class="item-body">
+                    <h3>{item.lessonSlug ? <a href={lessonPageUrl(item.lessonSlug)}>{item.title}</a> : item.title}</h3>
+                    {item.summary && <p set:html={renderInline(item.summary)} />}
+                    <p class="item-meta">
+                      {item.kind && <span class="tag">{kindLabel(item.kind)}</span>}
+                      {item.chapterTitle && <span>{item.chapterTitle}</span>}
+                      <LevelBadge level={item.level} />
+                    </p>
+                    {item.sources.length > 0 && (
+                      <ul class="item-sources" aria-label="Sources">
+                        {item.sources.map((source) => (
+                          <li>
+                            <a href={source.url}>{source.title}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+
+    <p class="empty" data-plan-empty hidden>Nothing matches these filters.</p>
+
+    <section class="contribute" aria-labelledby="contribute-title">
+      <h2 id="contribute-title">Take an open item</h2>
+      {roadmap.howToContribute && <p set:html={renderInline(roadmap.howToContribute)} />}
+      {
+        roadmap.standards.length > 0 && (
+          <div class="standards">
+            {roadmap.standards.map(({ name, rules }) => (
+              <details>
+                <summary>{name}</summary>
+                <ul>
+                  {rules.map((rule) => (
+                    <li set:html={renderInline(rule)} />
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        )
+      }
+      <p class="links">
+        <a href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>Contributing guide</a>
+        <a href={`${repositoryUrl}/blob/main/data/roadmap.json`}>roadmap.json</a>
+        <a href={`${repositoryUrl}/pulls`}>Open pull requests</a>
+      </p>
+    </section>
   </div>
-  <script type="application/json" id="demo-scripts" set:html={JSON.stringify(demoScripts)} />
-  <script type="application/json" id="roadmap-data" set:html={JSON.stringify(roadmapData)} />
 </Base>
 
 <script>
-  import { mountRoadmap } from '../../scripts/roadmap';
+  import { mountPlanFilters } from '../../scripts/roadmap';
 
-  document.querySelectorAll<HTMLElement>('[data-roadmap]').forEach((root) => mountRoadmap(root).catch(console.error));
+  document.querySelectorAll<HTMLElement>('[data-plan]').forEach(mountPlanFilters);
 </script>
 
 <style>
-  .roadmap-page {
+  .plan {
+    display: grid;
+    gap: var(--space-6);
     padding-top: var(--space-7);
+  }
+
+  .small {
+    font-size: var(--text-small);
+  }
+
+  .overview {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--size-measure);
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--space-7);
+  }
+
+  .stats dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .stats dd {
+    font-size: var(--text-heading);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-heading);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filters {
+    position: sticky;
+    top: var(--header-height);
+    z-index: var(--layer-popover);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-top-bg);
+    backdrop-filter: blur(var(--size-blur));
+  }
+
+  .segmented {
+    display: inline-flex;
+    padding: 0;
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+  }
+
+  .segmented label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  .segmented label + label {
+    border-left: var(--size-hairline) solid var(--color-line-strong);
+  }
+
+  .segmented input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .segmented label:has(:checked) {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .segmented label:has(:focus-visible) {
+    outline: var(--size-focus) solid var(--color-focus);
+    outline-offset: calc(-1 * var(--size-focus));
+  }
+
+  .segmented small {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .select {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .select select {
+    min-height: var(--size-control);
+    padding-inline: var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .track {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: calc(var(--header-height) + var(--space-8));
+  }
+
+  .track-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(var(--size-progress-mini), var(--size-progress-wide));
+    gap: var(--space-3) var(--space-6);
+    padding-top: var(--space-5);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .track-head h2 {
+    font-size: var(--text-h2);
+  }
+
+  .track-head p {
+    max-width: var(--size-measure);
+    margin-top: var(--space-2);
+  }
+
+  .track-progress {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-top: var(--space-2);
+  }
+
+  @media (max-width: 45rem) {
+    .track-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
+    gap: var(--space-3);
+  }
+
+  .item {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-left: var(--size-accent-bar) solid var(--color-accent);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  .item[data-status='done'] {
+    border-left-color: var(--color-positive);
+  }
+
+  .status {
+    width: fit-content;
+    color: var(--color-accent);
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .status[data-status='done'] {
+    color: var(--color-positive);
+  }
+
+  .item-body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .item h3 {
+    font-size: var(--text-title);
+    line-height: var(--leading-tight);
+  }
+
+  .item h3 a {
+    text-decoration: none;
+  }
+
+  .item h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .item-body > p {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .item-sources {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-small);
+  }
+
+  .empty {
+    color: var(--color-text-muted);
+  }
+
+  .contribute {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--size-measure);
+    padding: var(--space-5);
+    border: var(--size-hairline) dashed var(--color-agent-line);
+    border-radius: var(--radius-control);
+    background: var(--color-agent-bg);
+  }
+
+  .contribute h2 {
+    font-size: var(--text-h3);
+  }
+
+  .standards {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .standards summary {
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .standards ul {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    list-style: disc;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    font-size: var(--text-small);
   }
 </style>
