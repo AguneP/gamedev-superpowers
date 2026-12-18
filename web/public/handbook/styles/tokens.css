@@ -22,6 +22,7 @@
   --clay-300: #f29b88;
   --clay-700: #a5351d;
   --coin-300: #f6d365;
+  --coin-700: #7f5a00;
   --blossom-300: #f2a3c0;
   --sky-300: #8fc1f5;
   --lagoon-300: #6fd3cf;
@@ -43,6 +44,7 @@
   --color-accent: light-dark(var(--persimmon-700), var(--persimmon-400));
   --color-positive: light-dark(var(--sage-700), var(--sage-300));
   --color-negative: light-dark(var(--clay-700), var(--clay-300));
+  --color-hint: light-dark(var(--coin-700), var(--coin-300));
   --color-action: light-dark(var(--pine-950), var(--pine-0));
   --color-action-hover: light-dark(var(--pine-800), var(--pine-200));
   --color-on-action: light-dark(var(--pine-0), var(--pine-1000));
@@ -197,6 +199,7 @@
   --color-positive-line: light-dark(rgb(47 111 56 / 35%), rgb(165 211 154 / 38%));
   --color-negative-soft: light-dark(rgb(165 53 29 / 10%), rgb(242 155 136 / 12%));
   --color-negative-line: light-dark(rgb(165 53 29 / 35%), rgb(242 155 136 / 38%));
+  --color-hint-soft: light-dark(rgb(127 90 0 / 10%), rgb(246 211 101 / 13%));
   --motion-slide: 0.5rem;
   --shadow-subtle: 0 0.5rem 1.5rem -0.75rem rgb(5 8 12 / 35%);
 }

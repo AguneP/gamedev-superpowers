@@ -54,7 +54,7 @@
 }
 .daily-summary .daily-actions { gap: var(--space-2); }
 .daily-summary .daily-actions button { flex: 1; }
-.daily-archive form {
+.daily-archive-panel {
   position: absolute;
   z-index: var(--layer-popover);
   top: 100%;
@@ -67,13 +67,33 @@
   display: grid;
   gap: var(--space-3);
   width: var(--size-search);
+  white-space: normal;
 }
-.daily-archive input {
-  display: block;
-  width: 100%;
-  min-height: var(--size-control);
-  margin-top: var(--space-2);
+.daily-archive ol {
+  display: grid;
+  gap: var(--space-1);
+  max-height: 50vh;
+  overflow-y: auto;
 }
+.daily-archive a {
+  display: grid;
+  grid-template-columns: 4ch 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-small);
+}
+.daily-archive a:hover, .daily-archive a[aria-current] { background: var(--color-accent-soft); }
+.daily-day-number { font-family: var(--font-mono); color: var(--color-text-muted); }
+.daily-day-score {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+.daily-day-score[data-win='true'] { color: var(--color-positive); }
+.daily-day-score[data-win='false'] { color: var(--color-text-muted); }
 .daily-track {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -93,7 +113,7 @@
   border-color: currentColor;
 }
 .daily [data-grade='2'] { --result: var(--color-positive); }
-.daily [data-grade='1'] { --result: var(--color-accent); }
+.daily [data-grade='1'] { --result: var(--color-hint); }
 .daily [data-grade='0'] { --result: var(--color-negative); }
 
 .daily-key {
@@ -131,6 +151,66 @@
 }
 .daily-step span:last-child { color: var(--color-text-muted); }
 .daily-step span[data-combo] { color: var(--color-positive); }
+.daily-score { font-variant-numeric: tabular-nums; }
+.daily-track-points {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.daily-tip[data-used] summary { color: var(--color-hint); }
+.daily-squares { display: inline-flex; gap: var(--space-1); vertical-align: middle; }
+.daily-squares i {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  border-radius: var(--radius-mark);
+  background: var(--color-line-strong);
+}
+.daily-squares [data-square='miss'] { background: var(--color-negative); }
+.daily-squares [data-square='hint'] { background: var(--color-hint); }
+.daily-squares [data-square='hit'] { background: var(--color-positive); }
+.daily-pips .daily-squares i { width: var(--size-thumb); height: var(--size-thumb); }
+.daily-result .daily-row { flex-wrap: nowrap; align-items: center; }
+.daily-result h3 .daily-squares i { width: var(--size-keycap); height: var(--size-keycap); }
+.daily-gain {
+  font: var(--weight-strong) var(--text-heading) var(--font-mono);
+  color: var(--result);
+  animation: daily-gain var(--duration-slow) var(--ease-spring) both;
+}
+.daily-total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  color: var(--result);
+}
+.daily-total-value {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-variant-numeric: tabular-nums;
+}
+.daily-total-max { font-size: var(--text-feature); color: var(--color-text-muted); }
+.daily-share { display: grid; gap: var(--space-3); }
+.daily-share-text {
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+  font: var(--text-small) / 1.5 var(--font-mono);
+  white-space: pre;
+  overflow-x: auto;
+}
+.daily .daily-action[data-done] { background: var(--color-positive); border-color: var(--color-positive); }
+.daily-more { display: grid; gap: var(--space-2); }
+.daily a.daily-day {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-control);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+}
+.daily a.daily-day:hover { border-color: var(--color-accent); }
 .daily-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -301,7 +381,7 @@
 .daily-result .daily-actions { font-size: var(--text-small); }
 .daily-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   text-align: center;
   padding-block: var(--space-3);
   background: var(--color-surface-raised);
@@ -315,33 +395,61 @@
   font: var(--text-small) var(--font-mono);
   gap: var(--space-2);
 }
-.daily-recap li { display: flex; gap: var(--space-3); align-items: center; }
-.daily-recap .daily-key { flex-shrink: 0; }
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes daily-rise {
-    from { opacity: 0; transform: translateY(var(--space-2)); }
-  }
-  .daily button:enabled:active { transform: scale(0.97); }
-  .daily-round:is([data-grade='1'], [data-grade='2']) {
-    animation: daily-impact var(--duration-slow) var(--ease-out);
-  }
-  .daily [data-right] { animation: daily-pop var(--duration-slow) var(--ease-spring); }
-  @keyframes daily-impact {
-    0%, 24% { transform: scale(0.993); border-color: var(--result); }
-    35% { transform: translateX(var(--size-focus)); }
-    58% { transform: translateX(calc(-1 * var(--size-hairline))); }
-  }
-  @keyframes daily-pop {
-    0%, 24% { transform: scale(0.975); }
-  }
+.daily-recap li {
+  display: grid;
+  grid-template-columns: 9ch auto 1fr 4ch;
+  grid-template-areas: 'name marks bar points' '. lesson lesson lesson';
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  font-family: var(--font-mono);
 }
+.daily-recap-name { grid-area: name; }
+.daily-recap .daily-squares { grid-area: marks; }
+.daily-recap meter { grid-area: bar; width: 100%; accent-color: var(--result); }
+.daily-recap-points { grid-area: points; text-align: right; color: var(--result); font-variant-numeric: tabular-nums; }
+.daily-recap .daily-link { grid-area: lesson; font: var(--text-small) var(--font-sans); }
+.daily-chart label[data-current] { color: var(--color-accent); }
+
+@keyframes daily-rise {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
+}
+@keyframes daily-impact {
+  0%, 24% { transform: scale(0.993); border-color: var(--result); }
+  35% { transform: translateX(var(--size-focus)); }
+  58% { transform: translateX(calc(-1 * var(--size-hairline))); }
+}
+@keyframes daily-pop {
+  0%, 24% { transform: scale(0.975); }
+}
+@keyframes daily-shake {
+  20%, 60% { transform: translateX(calc(-1 * var(--space-2))); }
+  40%, 80% { transform: translateX(var(--space-2)); }
+}
+@keyframes daily-flash {
+  0%, 40% { border-color: var(--color-negative); box-shadow: 0 0 0 var(--size-focus) var(--color-negative-soft); }
+}
+@keyframes daily-gain {
+  0% { opacity: 0; transform: translateY(var(--space-3)) scale(0.6); }
+  60% { opacity: 1; transform: scale(1.25); }
+}
+.daily button:enabled:active { transform: scale(0.97); }
+.daily-round:is([data-grade='1'], [data-grade='2']):not(.daily-summary) {
+  animation: daily-impact var(--duration-slow) var(--ease-out);
+}
+.daily-round[data-flash='miss'] { animation: daily-flash var(--duration-slow) var(--ease-out); }
+.daily [data-right] { animation: daily-pop var(--duration-slow) var(--ease-spring); }
+.daily [data-wrong] { animation: daily-shake var(--duration-slow) var(--ease-out); }
+.daily-track [data-grade] .daily-key { animation: daily-pop var(--duration-slow) var(--ease-spring); }
 
 @media (max-width: 40rem) {
   .daily { margin-top: var(--space-4); gap: var(--space-3); }
   .daily-head h1 { font-size: var(--text-feature); }
   .daily-round { padding: var(--space-3); gap: var(--space-3); }
   .daily-track li { flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-2); }
+  .daily-track-points { margin-left: 0; }
+  .daily-recap li { grid-template-columns: 10ch auto 1fr 3ch; gap: var(--space-1) var(--space-2); font-size: var(--text-small); }
+  .daily-recap-name { white-space: nowrap; }
+  .daily-share-text { font-size: var(--text-tiny); padding: var(--space-3); }
   .daily-track, .daily-step { font-size: var(--text-tiny); }
   .daily-value { font-size: var(--text-feature); }
   .daily-pair, .daily-row { gap: var(--space-2); }

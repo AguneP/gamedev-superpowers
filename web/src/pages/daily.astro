@@ -6,7 +6,7 @@ import '../styles/daily.css';
 
 <Base
   title="GameDev Daily: five game tech questions a day"
-  description="Compare two live scenes, sort a timeline, solve a lesson question, tune a number and find the bug. Five fresh rounds at midnight UTC."
+  description="Compare two live scenes, sort a timeline, solve a lesson question, tune a number and find the bug. Five fresh rounds at midnight UTC, 500 points a day, and every past day to replay."
 >
   <section class="container daily" data-daily data-pool={url('daily.json')} data-lesson-url={url('lessons/')}>
     <header class="daily-head">
@@ -16,12 +16,12 @@ import '../styles/daily.css';
       </div>
       <div class="daily-row">
         <p data-intro>Five rounds · New at midnight UTC</p>
-        <details class="daily-archive">
-          <summary>Archive</summary>
-          <form method="get">
-            <label>Practice a past day<input name="date" type="date" required /></label>
-            <button class="daily-action">Play</button>
-          </form>
+        <details class="daily-archive" data-archive hidden>
+          <summary>Past days</summary>
+          <div class="daily-archive-panel">
+            <p class="daily-note">Play any day you missed. Archive runs count toward your stats, not your streak.</p>
+            <ol data-days></ol>
+          </div>
         </details>
       </div>
     </header>

@@ -2,7 +2,8 @@ import { type LookScene, type Round, tuneDistance, tuneSeconds } from './puzzle'
 import { LOOK_SIZE, TUNE_SIZE, type TuneState, keyFrame, loadKit, lookScene, mountStage, tuneScene } from './scenes';
 import { button, element } from './ui';
 
-type Answer = (correct: boolean, detail?: string) => boolean;
+/** Reports a try. `near` (0 to 1) says how close a wrong try came; a final miss earns points for it. */
+export type Answer = (correct: boolean, detail?: string, near?: number) => boolean;
 type View = ReturnType<typeof mountStage>;
 
 const descriptions: Record<string, string> = {
@@ -190,7 +191,7 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
   }
   check.onclick = () => {
     const count = order.filter((item, i) => round.items[i] === item).length;
-    if (answer(count === order.length)) {
+    if (answer(count === order.length, undefined, count / order.length)) {
       status.textContent = count === order.length ? 'Your order is correct.' : 'Correct order';
       list.replaceChildren(...round.items.map((item, i) => {
         const row = element('li');
@@ -261,11 +262,13 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
     const target = tune ? round.target : round.answer;
     const tolerance = tune ? target * 0.07 : round.tolerance;
     const correct = Math.abs(actual - target) <= tolerance + 1e-9;
+    const span = tune ? target : Math.max(target - Number(input.min), max - target, 1);
+    const near = 1 - Math.abs(actual - target) / span;
     const detail = tune ? `${guess} px/s reached ${Math.round(actual)} px. Target ${target} px.` :
       `You chose ${guess} ${unit}. Target ${target} ${unit}.`;
     const finish = () => {
       last.textContent = '';
-      if (!answer(correct, detail)) {
+      if (!answer(correct, detail, near)) {
         last.textContent = `${guess} ${unit}${tune ? ' reached ' + Math.round(actual) + ' px' : ''} · Try ${actual < target ? 'higher ↑' : 'lower ↓'}`;
         less.disabled = more.disabled = input.disabled = false;
         submit.disabled = true;

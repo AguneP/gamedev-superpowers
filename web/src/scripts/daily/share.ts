@@ -1,27 +1,41 @@
-import { formats, type Grade, type Round } from './puzzle';
+import { dayDate, formats, type Round } from './puzzle';
 import { loadKit } from './scenes';
-import { score } from './stats';
+import { gradeOf, MAX_POINTS, type Played, score, squares, tries } from './stats';
 import { element, button } from './ui';
 
 interface Result {
   day: number;
   rounds: Round[];
-  grades: Grade[];
+  results: Played[];
   streak: number;
+  late: boolean;
   url: string;
 }
 
-export function shareText({ day, rounds, grades, streak, url }: Result) {
+const dayLink = (url: string, day: number) => `${url}?day=${day}`;
+
+/** One line per round: emoji, round name, squares (🟥 miss, 🟨 solved with the hint, 🟩 solved, ⬜ unused), points. */
+export function shareText({ day, rounds, results, streak, late, url }: Result) {
+  const width = Math.max(...rounds.map((r) => formats[r.kind][0].length));
+  const slots = Math.max(...rounds.map(tries));
+  const lines = rounds.map((round, i) => {
+    const [name, , emoji] = formats[round.kind];
+    const marks = squares(results[i], tries(round));
+    // Pad shorter rows with spaces so the points line up in a monospace chat.
+    const pad = '  '.repeat(slots - tries(round));
+    return `${emoji} ${name.padEnd(width)} ${marks}${pad} ${results[i].points}`;
+  });
   return [
-    `GameDev Daily #${day} · ${score(grades)}/10`,
-    rounds.map((r) => formats[r.kind][2]).join(''),
-    grades.map((grade) => ['🟥', '🟨', '🟩'][grade]).join(''),
-    `🔥 ${streak}-day streak`,
-    url,
+    `GameDev Daily #${day}` + (late ? ` (${dayDate(day)})` : streak > 1 ? ` 🔥${streak}` : ''),
+    `Score: ${score(results)}/${MAX_POINTS}`,
+    '',
+    ...lines,
+    '',
+    dayLink(url, day),
   ].join('\n');
 }
 
-async function shareFile({ day, rounds, grades, streak, url }: Result) {
+async function shareFile({ day, rounds, results, streak, late, url }: Result) {
   const kit = await loadKit();
   await document.fonts.ready;
   const canvas = element('canvas');
@@ -49,17 +63,24 @@ async function shareFile({ day, rounds, grades, streak, url }: Result) {
     ctx.fillStyle = fill;
     ctx.fillText(text, x, y);
   };
-  print('GameDev Daily #' + day, 64, 92, 44, accent);
-  print(score(grades) + '/10', 56, 252, 138);
-  print(streak + '-day streak', 66, 318, 30);
+  print('GameDev Daily #' + day + (late ? ' · ' + dayDate(day) : ''), 64, 92, 44, accent);
+  print(String(score(results)), 56, 236, 132);
+  ctx.font = '132px "Departure Mono", monospace';
+  print('/' + MAX_POINTS, 64 + ctx.measureText(String(score(results))).width, 236, 52, color('pine-400'));
+  if (streak > 1 && !late) print(streak + '-day streak', 66, 300, 30);
   const fills = ['clay-300', 'coin-300', 'sage-300'].map(color);
-  grades.forEach((grade, i) => {
+  const track = color('pine-800');
+  results.forEach((played, i) => {
     const x = 64 + i * 140;
-    ctx.fillStyle = fills[grade];
-    ctx.fillRect(x, 374, 122, 78);
+    // A bar per round fills to the points it earned, like a meter.
+    ctx.fillStyle = track;
+    ctx.fillRect(x, 352, 122, 110);
+    ctx.fillStyle = fills[gradeOf(played)];
+    const h = Math.max(6, (110 * played.points) / 100);
+    ctx.fillRect(x, 462 - h, 122, h);
     ctx.textAlign = 'center';
-    print('+' + grade, x + 61, 428, 42, color('pine-1000'));
-    print(formats[rounds[i].kind][0], x + 61, 494, 25);
+    print(String(played.points), x + 61, 424, 40, played.points > 45 ? color('pine-1000') : ink);
+    print(formats[rounds[i].kind][0], x + 61, 504, 25);
   });
   ctx.textAlign = 'left';
   print(url.replace(/^https?:\/\//, ''), 64, 586, 26);
@@ -69,24 +90,24 @@ async function shareFile({ day, rounds, grades, streak, url }: Result) {
 }
 
 export function shareControls(result: Result) {
+  const wrap = element('div', 'daily-share');
+  const text = shareText(result);
+  const preview = element('pre', 'daily-share-text', text);
+  preview.setAttribute('aria-label', 'Your result as it will be shared');
   const controls = element('div', 'daily-actions');
   const status = element('p', 'daily-note');
   status.setAttribute('role', 'status');
   const copy = button('Copy result');
-  const download = button('Save PNG', 'daily-secondary');
-  const text = shareText(result);
+  const download = button('Save image', 'daily-secondary');
   const copyText = async () => {
     try {
       await navigator.clipboard.writeText(text);
       status.textContent = 'Copied. Paste your result anywhere.';
+      copy.dataset.done = '';
+      setTimeout(() => delete copy.dataset.done, 1600);
     } catch {
-      const manual = element('textarea');
-      manual.readOnly = true;
-      manual.rows = 5;
-      manual.value = text;
-      manual.setAttribute('aria-label', 'Select and copy your result');
-      status.replaceChildren(manual);
-      manual.select();
+      status.textContent = 'Select the text above and copy it.';
+      getSelection()?.selectAllChildren(preview);
     }
   };
   copy.onclick = copyText;
@@ -95,7 +116,7 @@ export function shareControls(result: Result) {
   shareFile(result).then(({ canvas, file }) => {
     canvas.setAttribute('aria-hidden', 'true');
     canvas.className = 'daily-card';
-    controls.prepend(canvas);
+    wrap.append(canvas);
     download.disabled = false;
     download.onclick = () => {
       const link = element('a');
@@ -106,7 +127,7 @@ export function shareControls(result: Result) {
     };
     const payload = { files: [file], text };
     if (typeof navigator.share === 'function' && navigator.canShare?.(payload)) {
-      const share = button('Share card');
+      const share = button('Share');
       share.onclick = async () => {
         try {
           await navigator.share(payload);
@@ -119,9 +140,9 @@ export function shareControls(result: Result) {
     }
   }).catch(() => {
     download.remove();
-    status.textContent = 'The card is unavailable. You can still copy the result.';
+    status.textContent = 'The image is unavailable. You can still copy the result.';
   });
   download.disabled = true;
-  controls.append(status);
-  return controls;
+  wrap.prepend(preview, controls, status);
+  return wrap;
 }
