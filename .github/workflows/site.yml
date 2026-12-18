@@ -27,8 +27,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: python tools/build.py && python tools/build_skills.py
-      - name: Check that the committed skills match the data
-        run: git diff --exit-code -- skills
+      - name: Check that the committed skills and README counts match the data
+        run: git diff --exit-code -- skills README.md
       - run: npm ci
         working-directory: web
       - run: npm run check
