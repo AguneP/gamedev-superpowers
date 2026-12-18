@@ -19,10 +19,48 @@
  {
   "name": "Design & feel",
   "chapters": {
+   "design": {
+    "title": "Game design",
+    "description": "Start with what the player does and feels: core loops, verbs and the MDA lens, then teaching, readable threats, difficulty, rewards and motivation, and the interface laws behind fast decisions.",
+    "lessons": [
+     "core-loop-and-verbs",
+     "mda-framework",
+     "teaching-through-level-design",
+     "telegraphing",
+     "feedback-latency",
+     "flow-and-difficulty",
+     "risk-reward",
+     "reward-schedules",
+     "player-motivation-sdt",
+     "dynamic-difficulty-adjustment",
+     "hicks-law-choice",
+     "fitts-law"
+    ]
+   },
+   "feel": {
+    "title": "Game feel",
+    "description": "What makes controls feel good, felt first and then built: the three layers of feel and juice, forgiveness timers, acceleration and cameras, then attack timing, jump math and hit stop.",
+    "lessons": [
+     "what-is-game-feel",
+     "juice-and-feedback-layers",
+     "coyote-time",
+     "screen-shake",
+     "acceleration-and-friction",
+     "easing",
+     "input-buffering",
+     "invincibility-frames",
+     "camera-deadzone",
+     "camera-look-ahead",
+     "attack-phases-and-cancel-windows",
+     "jump-arcs-from-height-and-time",
+     "hit-stop"
+    ]
+   },
    "creativity": {
     "title": "Creative craft & ideation",
-    "description": "How human designers spark original mechanics: constraints, rapid grayboxing, remixes, systemic emergence, incubation and honest playtesting.",
+    "description": "How designers find original mechanics: toys before goals, constraints, fast grayboxes, remixes, systemic emergence, incubation and honest playtesting.",
     "lessons": [
+     "toys-and-goals",
      "creative-constraints",
      "rapid-prototyping",
      "combinatorial-ideation",
@@ -31,40 +69,14 @@
      "playtesting-and-kill-your-darlings"
     ]
    },
-   "design": {
-    "title": "Game design",
-    "description": "Difficulty, rewards, readability and teaching — and the brain science behind why they work.",
-    "lessons": [
-     "teaching-through-level-design",
-     "telegraphing",
-     "feedback-latency",
-     "hicks-law-choice",
-     "fitts-law",
-     "flow-and-difficulty",
-     "risk-reward",
-     "reward-schedules"
-    ]
-   },
-   "feel": {
-    "title": "Game feel",
-    "description": "The small timing tricks that make controls feel responsive and hits feel heavy.",
-    "lessons": [
-     "acceleration-and-friction",
-     "easing",
-     "coyote-time",
-     "input-buffering",
-     "camera-deadzone",
-     "hit-stop",
-     "screen-shake",
-     "invincibility-frames"
-    ]
-   },
    "sysdesign": {
     "title": "Systems design",
-    "description": "Economies, progression, loot, damage and stats: the numbers behind long-term play, and how to balance them.",
+    "description": "The numbers behind long-term play: feedback loops, progression, economies and their flow diagrams, loot, damage and stats, and balancing by simulation.",
     "lessons": [
+     "feedback-loops",
      "progression-curves",
      "economy-sinks-and-faucets",
+     "resource-flow-diagrams",
      "loot-tables-and-pity",
      "damage-formulas",
      "stat-modifiers",

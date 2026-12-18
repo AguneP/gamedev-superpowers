@@ -3757,5 +3757,113 @@
     "why": "Parallel dispatch has fixed per-job overhead (often several microseconds) plus cache ping-pong when adjacent outputs share 64-byte cache lines. Batch items into coarse chunks (e.g., 64+ items per job) and profile against the single-threaded baseline."
    }
   ]
+ },
+ "what-is-game-feel": {
+  "question": "Playtesters say a platformer 'feels floaty'. The team adds landing dust, a camera shake and a louder jump sound, but the complaint stays. The jump takes 0.75 s to reach its peak and the run takes 0.5 s to reach full speed. What should they change first?",
+  "answers": [
+   "Shorten time to apex and acceleration time; those are control values, and polish only amplifies them",
+   "Add more particles and stronger shake until the landings feel heavy enough",
+   "Raise the frame rate to 120 fps so the same values feel tighter"
+  ],
+  "why": "Floaty is a control-layer problem: slow acceleration and a long rise. Polish sells contact but cannot fix how the body responds to the stick. A higher frame rate does not change times measured in seconds."
+ },
+ "juice-and-feedback-layers": {
+  "question": "After adding screen shake, white flashes and big particles to every bullet in a twin-stick shooter, playtesters say it feels great for a minute, then start losing to bullets they 'never saw'. What is the best fix?",
+  "answers": [
+   "Scale feedback by importance: small for each shot, big for kills and hits on you, and keep enemy bullets readable above every effect",
+   "Remove all juice and return to the plain version, since feedback always hurts readability",
+   "Keep every effect but make enemy bullets slower so players have time to see them through the noise"
+  ],
+  "why": "Juice is information as well as decoration. When every shot shouts, the important events stop standing out. Reserve the loud layers for rare, meaningful moments and protect the readability of threats."
+ },
+ "jump-arcs-from-height-and-time": {
+  "question": "A designer asks for 'the same height, but snappier'. The programmer raises gravity by 30%, and now the jump no longer reaches a ledge built 4 tiles up. What should the code do instead?",
+  "answers": [
+   "Keep height fixed and shorten time to apex, deriving gravity = 2h/t² and launch speed = 2h/t from those two values",
+   "Raise launch speed by the same 30% as gravity so both stay in proportion",
+   "Keep the higher gravity and lower the ledge to 3 tiles in the level"
+  ],
+  "why": "Height is v²/2g, so raising gravity alone lowers the jump, and raising both by 30% still changes it. Solving from height and time keeps the height exactly fixed while the jump gets faster."
+ },
+ "camera-look-ahead": {
+  "question": "A runner-platformer camera leads by velocity: target = player.x + vx * 0.4. Players complain the screen 'sloshes' when they tap left and right to line up a jump. What change fixes this while keeping the lead at full run?",
+  "answers": [
+   "Switch the lead side only after the player commits to a direction for a distance or time threshold",
+   "Raise the smoothing time to 2 seconds so the camera barely moves",
+   "Remove look-ahead entirely and lock the camera to the player's position"
+  ],
+  "why": "Velocity-led cameras react to every correction. A commitment threshold (forward focus) keeps the lead stable during small adjustments and still gives room when the player runs. Heavy smoothing makes the lead arrive too late; locking loses the room ahead."
+ },
+ "attack-phases-and-cancel-windows": {
+  "question": "In an action game, players say heavy attacks 'eat' their dodge: they press dodge during the swing's recovery and nothing happens. The attack has a cancel window into dodge that opens 0.25 s in. What is the most likely bug?",
+  "answers": [
+   "The dodge press is read only on the frame it happens and is not buffered until the cancel window opens",
+   "The cancel window is too long and should open later to stop players spamming dodge",
+   "The attack's active frames are too short, so the hitbox ends before the dodge"
+  ],
+  "why": "Players press dodge a little early, during the part of recovery that cannot be cancelled. Without a buffer the press is lost before the window opens. Buffer it briefly and execute it on the first cancellable frame."
+ },
+ "core-loop-and-verbs": {
+  "question": "A team adds a grappling hook to their platformer. Playtesters use it only on the three marked grapple points and forget it exists elsewhere. What does that suggest about the design?",
+  "answers": [
+   "The new verb does not combine with jump, dash or enemies, so it lives outside the core loop",
+   "The grappling hook needs a bigger particle effect so players notice it",
+   "Players need a longer tutorial explaining the grappling hook's controls"
+  ],
+  "why": "A verb earns its place by interacting with the others and with many challenges. If it is only useful on special markers, it is a separate mini-game. Let it pull enemies, extend jumps or cancel a dash, and it joins the loop."
+ },
+ "mda-framework": {
+  "question": "A designer wants a stealth level to feel 'more tense'. The team doubles guard vision range. Playtesters now say it feels 'frustrating, not tense'. In MDA terms, what went wrong?",
+  "answers": [
+   "They changed a mechanic without checking the dynamic: players are now spotted constantly instead of narrowly escaping",
+   "Tension is an aesthetic that can only come from music and lighting, not from mechanics",
+   "The guards need to be faster as well, since vision alone cannot create tension"
+  ],
+  "why": "Tension comes from a dynamic of near misses, being almost seen. Doubling vision range turned near misses into certain detection. Measure the dynamic (how often players are nearly seen versus caught) and tune the mechanic toward it."
+ },
+ "player-motivation-sdt": {
+  "question": "A puzzle game's players drop off after day 3. The team plans to double daily login rewards. Surveys show players enjoy the puzzles but 'can't tell if they're getting better'. What change does SDT suggest first?",
+  "answers": [
+   "Show competence feedback: solve times, personal bests and harder puzzles unlocked by skill",
+   "Double the login rewards, since bigger external rewards raise motivation for any activity",
+   "Remove the puzzle choice and assign a daily puzzle, so players have a clear goal"
+  ],
+  "why": "The survey points to an unmet competence need. External rewards do not fix that and can crowd out enjoyment. Assigning puzzles would also cut autonomy."
+ },
+ "dynamic-difficulty-adjustment": {
+  "question": "A DDA system lowers enemy count by 30% after each player death. Players discover that dying twice before a boss makes it much easier and start doing it on purpose. Which change best fixes this?",
+  "answers": [
+   "Adjust in small bounded steps over time based on overall performance, with a floor near the boss",
+   "Raise the reduction to 50% so the first death is enough and players do not need to die twice",
+   "Show the current difficulty level on screen so players can see the system working"
+  ],
+  "why": "Large, immediate, per-death changes are easy to exploit and make difficulty swing. Small, bounded steps from a running performance measure, with designer limits at key fights, track the player without rewarding failure."
+ },
+ "feedback-loops": {
+  "question": "In a 4-player strategy game, the player who controls the most cities after 10 minutes wins 95% of 40-minute matches. Players quit early once behind. Which change targets the cause?",
+  "answers": [
+   "Weaken the positive loop (city income compounding) and add a limited catch-up such as cheaper costs for trailing players",
+   "Shorten the match to 10 minutes, since the result is known by then anyway",
+   "Give every player a random bonus each minute so the outcome is less predictable"
+  ],
+  "why": "A 95% early-leader win rate means a strong positive loop decides the match. Weakening it and adding a bounded negative loop keeps the outcome open while still rewarding early success. Randomness hides the problem and devalues skill."
+ },
+ "resource-flow-diagrams": {
+  "question": "A crafting game's model has a constant mine rate, and gold looked fine in the spreadsheet. In playtests, players have millions of gold after three hours. The mine can be upgraded with gold. What did the model miss?",
+  "answers": [
+   "The feedback edge from upgrades to mine rate, which turns linear income into exponential growth",
+   "A drain on gold, which would hide the problem but is the only possible fix",
+   "The number of players, since economies only break in multiplayer"
+  ],
+  "why": "Upgrading the mine with its own output is a positive feedback loop. A constant-rate model can only produce linear growth. Model the feedback edge and the exponential curve appears before playtests."
+ },
+ "toys-and-goals": {
+  "question": "A team's grappling-hook prototype is a hit at the office: everyone swings around for minutes. After adding 20 timed levels, playtesters finish two and stop. What is the most likely issue?",
+  "answers": [
+   "The timer limit fights the toy: players liked free swinging, and the levels removed the freedom that made it fun",
+   "The prototype was never fun, since office colleagues are not real players",
+   "There are too few levels, so players run out of content quickly"
+  ],
+  "why": "The toy was fun as free exploration. A strict time limit turns every swing into a test and removes the play that worked. Add goals that reward the swinging players already enjoy, such as reaching places or style, and tune the limit after."
  }
 }
