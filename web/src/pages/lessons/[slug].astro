@@ -68,12 +68,6 @@ const timeline = lessonSection(lesson, 'Timeline')
 const primarySource = lesson.refs.find((ref) => ref.first) ?? lesson.refs[0];
 const sources = [primarySource, ...lesson.refs.filter((ref) => ref !== primarySource)].filter(Boolean);
 
-const engineEntries = [
-  { id: 'unity', label: 'Unity', note: lesson.engines.unity },
-  { id: 'unreal', label: 'Unreal', note: lesson.engines.unreal },
-  { id: 'godot', label: 'Godot', note: lesson.engines.godot },
-].filter(({ note }) => Boolean(note));
-
 const { brain } = lesson;
 const plainTagline = stripMarks(lesson.tagline);
 const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + (lesson.tagline.endsWith('.') ? '' : '.');
@@ -97,7 +91,6 @@ const outline = [
         ...extraSections.map(({ id, title }) => ({ id, text: title })),
       ]),
   lesson.family && { id: 'variants', text: 'Trade-offs across variants' },
-  engineEntries.length > 0 && { id: 'engines', text: 'In your engine' },
   studies.length > 0 && { id: 'shipped-games', text: 'Shipped games' },
   quiz && { id: 'check', text: 'Check your understanding' },
   sources.length > 0 && { id: 'sources', text: 'Sources' },
@@ -247,50 +240,6 @@ const schema = {
                 </table>
               </div>
             </>
-          )
-        }
-
-        {
-          engineEntries.length > 0 && (
-            <section class="engines" data-engine-tabs aria-labelledby="engines">
-              <h2 id="engines">In your engine</h2>
-              <div class="engine-bar" role="tablist" aria-label="Engine">
-                {engineEntries.map(({ id, label }, index) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    id={`eng-tab-${id}`}
-                    aria-controls={`eng-panel-${id}`}
-                    aria-selected={index === 0 ? 'true' : 'false'}
-                    tabindex={index === 0 ? undefined : '-1'}
-                    data-engine-tab={id}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              {engineEntries.map(({ id, note }, index) => (
-                <div
-                  class="engine-panel"
-                  role="tabpanel"
-                  id={`eng-panel-${id}`}
-                  aria-labelledby={`eng-tab-${id}`}
-                  hidden={index !== 0}
-                  data-engine-panel={id}
-                >
-                  <p set:html={renderInline(note)} />
-                </div>
-              ))}
-            </section>
-          )
-        }
-
-        {
-          lesson.vr && (
-            <aside class="callout callout-note">
-              <p class="callout-title">In VR</p>
-              <p set:html={renderInline(lesson.vr)} />
-            </aside>
           )
         }
 
@@ -515,30 +464,6 @@ const schema = {
     });
   });
 
-  // Engine tabs, with arrow keys between tabs
-  document.querySelectorAll<HTMLElement>('[data-engine-tabs]').forEach((box) => {
-    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-engine-tab]')];
-    const panels = [...box.querySelectorAll<HTMLElement>('[data-engine-panel]')];
-    const select = (tab: HTMLButtonElement) => {
-      tabs.forEach((item) => {
-        const active = item === tab;
-        item.setAttribute('aria-selected', String(active));
-        item.tabIndex = active ? 0 : -1;
-      });
-      panels.forEach((panel) => (panel.hidden = panel.dataset.enginePanel !== tab.dataset.engineTab));
-    };
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(tab));
-      tab.addEventListener('keydown', (event) => {
-        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-        if (!step) return;
-        const target = tabs[(index + step + tabs.length) % tabs.length];
-        select(target);
-        target.focus();
-      });
-    });
-  });
-
   // Quick check: answer once, then show the right answer and why. A right answer counts as done.
   document.querySelectorAll<HTMLElement>('[data-lesson-quiz]').forEach((box) => {
     const buttons = [...box.querySelectorAll<HTMLButtonElement>('.check-option')];
@@ -735,38 +660,6 @@ const schema = {
 
   .toc-inline a {
     display: inline;
-  }
-
-  .engine-bar {
-    display: flex;
-    gap: var(--space-1);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    font-family: var(--font-sans);
-  }
-
-  .engine-bar button {
-    min-height: var(--size-control);
-    margin-bottom: calc(-1 * var(--size-hairline));
-    padding-inline: var(--space-4);
-    border: 0;
-    border-bottom: var(--size-indicator) solid transparent;
-    background: none;
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-  }
-
-  .engine-bar button:hover {
-    color: var(--color-text);
-  }
-
-  .engine-bar button[aria-selected='true'] {
-    border-bottom-color: var(--color-accent);
-    color: var(--color-text);
-  }
-
-  .engine-panel {
-    padding-top: var(--space-3);
   }
 
   .source-line {

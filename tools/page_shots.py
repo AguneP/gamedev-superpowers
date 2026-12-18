@@ -28,6 +28,8 @@ PAGES = [
     "/symptoms/",
     "/demos/",
     "/case-studies/",
+    "/daily/",
+    "/learn/",
 ]
 WIDTHS = {"desktop": (1280, 900), "phone": (390, 844)}
 
@@ -37,8 +39,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def serve():
-    handler = functools.partial(Quiet, directory=str(DIST))
+def serve(dist):
+    handler = functools.partial(Quiet, directory=str(dist))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
@@ -49,10 +51,11 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--pages", default=",".join(PAGES))
     parser.add_argument("--themes", default="dark,light")
+    parser.add_argument("--dist", type=Path, default=DIST, help="built site to serve (default web/dist)")
     parser.add_argument("--full", action="store_true", help="capture the full page, not only the first screen")
     options = parser.parse_args()
     options.out.mkdir(parents=True, exist_ok=True)
-    server = serve()
+    server = serve(options.dist)
     base = f"http://127.0.0.1:{server.server_address[1]}"
     overflow = []
     with sync_playwright() as playwright:

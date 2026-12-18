@@ -2,7 +2,7 @@ window.Handbook ||= {};
 Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND}) {
   const {concepts, cases, chapters} = DATA, ENGINE_NAMES = engines.names;
   const bySlug = Object.fromEntries(concepts.map(c=>[c.slug,c]));
-  const saved = new Set(JSON.parse(localStorage.getItem('gfg.saved') || '[]'));
+  const saved = new Set((() => { try { return JSON.parse(localStorage.getItem('gfg.saved') || '[]'); } catch { return []; } })());
   const ext = (url,title) => `<a target="_blank" rel="noopener" href="${esc(url)}">${esc(title)}</a>`;
   const option = (key,title) => `<option value="${esc(key)}">${esc(title)}</option>`;
   const chapterOptions = Object.entries(chapters).map(([id,[title]])=>option(id,title)).join('');
@@ -127,7 +127,7 @@ Handbook.resources = function(main,{esc, inline, refHtml, engines, shelf, KIND})
       if(b.dataset.save) {
         const key=b.dataset.save;
         if(saved.has(key)) saved.delete(key); else saved.add(key);
-        localStorage.setItem('gfg.saved',JSON.stringify([...saved]));
+        try { localStorage.setItem('gfg.saved',JSON.stringify([...saved])); } catch {}
         b.setAttribute('aria-pressed',String(saved.has(key)));
         b.textContent=saved.has(key)?'Saved':'Save';
         if(get('saved').checked) filter();

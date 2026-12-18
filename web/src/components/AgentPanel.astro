@@ -16,7 +16,8 @@ const parts = [
   lesson.avoid && 'when not to use it',
   lesson.symptoms.length > 0 && 'the symptoms it fixes',
   lesson.verify && 'how to check it worked',
-  'engine notes',
+  Object.values(lesson.engines).some(Boolean) && 'engine notes',
+  lesson.vr && 'VR notes',
 ].filter(Boolean);
 ---
 

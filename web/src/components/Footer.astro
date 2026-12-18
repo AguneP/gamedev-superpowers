@@ -52,6 +52,17 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
     margin-top: var(--space-section);
   }
 
+  /* On a phone the page's own bottom margin already separates it from the band. */
+  @media (width < 40rem) {
+    footer {
+      margin-top: var(--space-6);
+    }
+
+    :global(main > :last-child) {
+      margin-bottom: 0;
+    }
+  }
+
   .camp {
     position: relative;
     isolation: isolate;

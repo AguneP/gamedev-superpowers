@@ -94,7 +94,11 @@ const isCurrent = (match?: string) => Boolean(match && pathname.startsWith(match
     const { theme } = root.dataset;
     const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     root.dataset.theme = isDark ? 'light' : 'dark';
-    localStorage.setItem('gfg.theme', root.dataset.theme);
+    try {
+      localStorage.setItem('gfg.theme', root.dataset.theme);
+    } catch {
+      // Storage blocked: the theme still applies for this page view.
+    }
     syncThemeLabel();
   });
 

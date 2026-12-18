@@ -86,7 +86,13 @@ export async function mountSources(root: HTMLElement, view: 'sources' | 'library
   let books: Book[] | undefined;
   const engines = {
     names: { unity: 'Unity', unreal: 'Unreal', godot: 'Godot' },
-    current: localStorage.getItem('gfg.engine') || 'unity',
+    current: (() => {
+      try {
+        return localStorage.getItem('gfg.engine') || 'unity';
+      } catch {
+        return 'unity';
+      }
+    })(),
   };
   const render = window.Handbook.resources(root, { esc, inline, refHtml, engines, shelf: () => (books ??= shelf(data)), KIND });
   const arg = decodeURIComponent(location.hash.slice(1));
