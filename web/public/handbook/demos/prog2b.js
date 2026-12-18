@@ -1100,21 +1100,21 @@
     const spawn = (n) => { for (let k = 0; k < n; k++) L.enemies.push({ a: Math.random() * Math.PI * 2, d: 1 + Math.random() * 0.3 }); };
     if (L.kind === 'timer') { if (L.spawnT >= 7) { L.spawnT = 0; spawn(6); } }
     else {
-      if (L.phase === 'build up') { if (L.spawnT >= 2.2) { L.spawnT = 0; spawn(3); } if (L.intensity >= P.peak) { L.phase = 'peak'; L.phaseT = 0; } }
-      else if (L.phase === 'peak') { if (L.phaseT > 3) { L.phase = 'fade'; L.phaseT = 0; } }
-      else if (L.phase === 'fade') { if (L.intensity < 0.3 && !L.enemies.length) { L.phase = 'relax'; L.phaseT = 0; } }
+      if (L.phase === 'build up') { if (L.spawnT >= 2 && L.enemies.length < 7) { L.spawnT = 0; spawn(Math.min(4, 2 + Math.floor(L.phaseT / 3))); } /* waves grow until the player feels it */ if (L.intensity >= P.peak || L.hp < 50) { L.phase = 'peak'; L.phaseT = 0; } }
+      else if (L.phase === 'peak') { if (L.phaseT > 3 || L.hp < 35) { L.phase = 'fade'; L.phaseT = 0; } }
+      else if (L.phase === 'fade') { L.enemies.forEach((e) => { e.d = Math.min(1.3, e.d + dt * 0.6); }); if (L.intensity < 0.3) { L.enemies = []; L.phase = 'relax'; L.phaseT = 0; } }
       else if (L.phase === 'relax') { if (L.phaseT > P.relax) { L.phase = 'build up'; L.phaseT = 0; L.spawnT = 99; } }
     }
     let damage = 0;
     L.enemies.forEach((e) => { e.d = Math.max(0.12, e.d - dt / 3); if (e.d <= 0.12) damage += 3.2 * dt; });
     L.killT += dt;
-    if (L.enemies.length && L.killT >= 1 / P.skill) { L.killT = 0; L.enemies.sort((a, b) => a.d - b.d); const e = L.enemies.shift(); L.intensity += e.d < 0.3 ? 0.04 : 0.01; }
-    if (damage > 0) { L.hp -= damage; L.intensity += damage * 0.03; L.lastHit = 0; }
+    if (L.enemies.length && L.killT >= 1 / P.skill) { L.killT = 0; L.enemies.sort((a, b) => a.d - b.d); const e = L.enemies.shift(); L.intensity += e.d < 0.4 ? 0.05 : 0.015; }
+    if (damage > 0) { L.hp -= damage; L.intensity += damage * 0.012; L.lastHit = 0; }
     if (L.hp <= 0) { L.downs++; L.hp = 100; L.enemies = []; }
     L.hp = Math.min(100, L.hp + 1.5 * dt);
     if (L.lastHit > 1.5) L.intensity -= 0.07 * dt;
     L.intensity = U.clamp(L.intensity, 0, 1);
-    if (L.intensity > 0.9) L.over += dt; if (!L.enemies.length && L.intensity < 0.15) L.bored += dt;
+    if (L.hp < 30) L.over += dt; if (!L.enemies.length && L.intensity < 0.15) L.bored += dt;
   }
   define('ai-director', {
     h: 340, tip: 'Click to set off an alarm: a big wave in both lanes',
