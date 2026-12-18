@@ -10,8 +10,9 @@
     const g = canvas.getContext('2d'), image = g.createImageData(w, h);
     return {
       pixels: new Uint32Array(image.data.buffer),
+      upload() { g.putImageData(image, 0, 0); return canvas; },
       show(c, x, y, scale = 2) {
-        g.putImageData(image, 0, 0);
+        this.upload();
         c.imageSmoothingEnabled = false;
         c.drawImage(canvas, x, y, w * scale, h * scale);
       },
@@ -476,29 +477,32 @@
   });
 
   // A wall divided into independently cached surfaces with coarse light samples.
-  function relight(tile, level) {
-    const cv = document.createElement('canvas');
-    cv.width = cv.height = 48;
-    const g = cv.getContext('2d'), lamp = level / 6;
-    const samples = Array.from({ length: 4 }, (_, i) => Array.from({ length: 4 }, (_, j) =>
-      Math.min(1, .2 + lamp * 1.3 / (1 + (i - 1.5) ** 2 + (j - 1.1) ** 2))));
-    for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) {
+  const lampRadius = 36;
+  function relight(patch, tile, lamp, mip) {
+    const stride = 1 << mip, size = 48 / stride;
+    // Four samples span three intervals. Adjacent patches share their boundary values.
+    const samples = Array.from({ length: 4 }, (_, i) => Array.from({ length: 4 }, (_, j) => {
+      const d = Math.hypot(16 * i - lamp, 16 * j - 15);
+      return .18 + .82 * Math.max(0, 1 - d / lampRadius);
+    }));
+    for (let y = 0; y < 48; y += stride) for (let x = 0; x < 48; x += stride) {
       const i = x >> 4, j = y >> 4, u = x % 16 / 16, v = y % 16 / 16;
       const row = k => U.lerp(samples[i][k], samples[i + 1][k], u);
       const light = U.lerp(row(j), row(j + 1), v);
       const edge = (x + ((y >> 3) % 2) * 8) % 16;
-      const brick = !edge || !(y % 8) ? C.bg2 : edge === 1 || y % 8 === 1 ? C.ink : tile % 2 ? C.accent : C.info;
-      g.fillStyle = U.mix(C.bg, brick, light * (.84 + U.hash(x, y) * .16)); g.fillRect(x, y, 1, 1);
+      const brick = !edge || !(y % 8) ? 0 : edge === stride || y % 8 === stride ? 4 : tile % 2 ? 7 : 5;
+      const shade = Math.round(23 * (1 - light * (.84 + U.hash(x, y) * .16)));
+      patch.pixels[(y * size + x) / stride] = tables[shade][brick];
     }
-    return cv;
+    return patch.upload();
   }
   define('quake-surface-cache', {
     h: 312, fidelity: 'model',
     modelNote: 'Builds and reuses lit wall patches. A short strip of rooms with preset visibility stands in for a compiled 3D level and its PVS.',
-    params: [toggle('reuse', 'Reuse lit surfaces', true), toggle('move', 'Moving light', true), range('room', 'Camera room', 1, 5, 2)],
+    params: [toggle('reuse', 'Reuse lit surfaces', true), toggle('move', 'Moving light', true), range('room', 'Camera room', 1, 5, 2), toggle('coarse', 'Half-size mip', false)],
     tip: 'Point at a wall to move the light',
-    hint: 'The lower strip shows all five surfaces. Gray ones are outside the selected room’s candidate set. Gold flashes on rebuilds, then turns green on reuse. Stop the light, then turn caching off.',
-    init: () => ({ t: 0, cache: [], marks: [], light: 1 }),
+    hint: 'The lower strip shows all five surfaces. Gray ones are outside the selected room’s candidate set. Gold flashes on rebuilds, then turns green on reuse. Stop the light and try the smaller mip. Switch back to reuse the first copy. Turn caching off to rebuild every frame.',
+    init: () => ({ t: 0, cache: [[], []], marks: [], light: 1 }),
     update(s, dt, P, I) {
       s.t += dt;
       if (I.mouse.inside) s.light = clamp(I.mouse.x / 128 - .5, 0, 4);
@@ -506,31 +510,43 @@
     },
     draw(c, s, P, w, h) {
       const visible = [[0, 1], [0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4]][P.room - 1];
+      const mip = +P.coarse, size = 48 >> mip, cache = s.cache[mip];
       let builds = 0;
       for (const i of visible) {
-        const level = Math.max(0, Math.round(6 - Math.abs(s.light - i) * 5));
-        if (P.reuse && s.cache[i]?.level === level) continue;
-        s.cache[i] = { level, image: relight(i, level) }; s.marks[i] = s.t; builds++;
+        const offset = Math.round((s.light + .5 - i) * 48);
+        // Outside the lamp radius the baked patch has just one key, even as the lamp moves.
+        const lamp = offset <= -lampRadius || offset >= 48 + lampRadius ? Infinity : offset;
+        const patch = cache[i] ||= buffer(size, size);
+        if (P.reuse && patch.lamp === lamp) continue;
+        patch.image = relight(patch, i, lamp, mip);
+        patch.lamp = lamp;
+        s.marks[i] = s.t;
+        builds++;
       }
       U.clear(c, h);
-      U.lanes(c, h, [{ label: `Quake · ${visible.length} candidate walls`, verdict: `${builds} rebuilt · ${visible.length - builds} reused this frame`, good: P.reuse }], () => {
+      U.lanes(c, h, [{ label: `Quake · ${visible.length} walls at ${size} × ${size}`, verdict: `${builds} rebuilt · ${visible.length - builds} reused this frame`, good: P.reuse }], () => {
         c.imageSmoothingEnabled = false;
         for (let i = 0; i < 5; i++) {
           const x = i * 128;
           c.fillStyle = C.grid; c.fillRect(x + 1, 55, 126, 128);
           if (visible.includes(i)) {
-            c.drawImage(s.cache[i].image, x, 55, 128, 128);
+            c.drawImage(cache[i].image, x, 55, 128, 128);
             c.fillStyle = s.t - s.marks[i] < .12 ? C.accent : C.good;
             c.fillRect(x + 1, 184, 126, 5);
           }
           c.fillStyle = visible.includes(i) ? C.line : C.grid;
           c.fillRect(x + 3, 218, 122, 63);
+          if (visible.includes(i)) {
+            c.drawImage(cache[i].image, x + 3, 218, 122, 14);
+            c.fillStyle = C.bg;
+            if (i > 0) c.fillRect(x - 4, 244, 8, 15);
+          }
         }
         U.glow(c, 64 + 128 * s.light, 95, 28, C.yellow, 1);
         U.circle(c, 64 + 128 * s.light, 95, 6, C.ink);
         const camera = (P.room - .5) * 128;
         U.circle(c, camera, 258, 7, C.info);
-        U.arrow(c, camera, 254, camera, 228, C.info);
+        U.arrow(c, camera, 254, camera, 234, C.info);
       });
     },
   });

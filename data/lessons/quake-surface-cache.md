@@ -10,7 +10,7 @@ A map compiler can compute a conservative ==potentially visible set== (PVS) for 
 
 Pick another camera room. The demo uses a strip of five rooms and a small hand-written visibility table. A gray room is outside the candidate set. A candidate still needs a visibility test in a full renderer. A closed door could hide every brick in that room.
 
-Distance also affects which copy of a wall you need. A ==mip level== is a progressively smaller version of the texture. A cached close-up may be a poor match for the work needed across a courtyard. Quake kept separate cache slots for different levels.
+Distance also affects which copy of a wall you need. A ==mip level== is a progressively smaller version of the texture. A cached close-up may be a poor match for the work needed across a courtyard. Quake kept separate cache slots for different levels. With the lamp stopped, turn on **Half-size mip**. Each 48 × 48 patch now needs only 24 × 24 texels, a quarter of the work on a miss. Switch back. The full-size patch is still in its own slot, so the counter should show no new builds.
 
 ## Light the mortar without storing a second wall
 
@@ -82,7 +82,7 @@ You should get five builds, two hits and 1,280 bytes of output texels. That last
 
 Read [D_CacheSurface](https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c). Check what must be true for the function to return a stored patch. There must be a patch in the requested slot. The source texture and light adjustments must still match. A dynamic light touching the surface now, or baked into the cached result last time, defeats reuse.
 
-The exercise puts the lamp coordinate in the ==cache key==. It can reuse a stationary lamp because the color depends only on that coordinate and the fixed pattern. Quake’s conservative dynamic-light checks avoid having to encode every possible moving light in the key. Delete the lamp from the exercise key and the first illuminated comparison fails. Ignoring the change back to darkness leaves a ghost after the light moves away.
+The exercise puts the lamp coordinate in the ==cache key==. The browser also collapses all lamp positions beyond the radius of a patch into a single unlit state. It can reuse a stationary lamp because the color depends only on that coordinate and the fixed pattern. Quake’s conservative dynamic-light checks avoid having to encode every possible moving light in the key. Delete the lamp from the exercise key and the first illuminated comparison fails. Ignoring the change back to darkness leaves a ghost after the light moves away.
 
 ## When reuse loses
 
