@@ -257,14 +257,11 @@ progress.meter::-moz-progress-bar {
 }
 
 .lesson-card[data-done] > a {
-  border-left: var(--size-accent-bar) solid var(--color-positive);
-  border-radius: var(--radius-none);
+  border-color: var(--color-positive-line);
 }
 
 .lesson-card[data-current] > a {
   border-color: var(--color-accent-line);
-  border-radius: var(--radius-none);
-  box-shadow: inset var(--size-accent-bar) 0 0 var(--color-accent);
 }
 
 /* "Continue where you left off" */
@@ -275,8 +272,7 @@ progress.meter::-moz-progress-bar {
   gap: var(--space-2) var(--space-5);
   padding: var(--space-4) var(--space-5);
   border: var(--size-hairline) solid var(--color-accent-line);
-  border-left: var(--size-accent-bar) solid var(--color-accent);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   background: var(--color-accent-soft);
 }
 

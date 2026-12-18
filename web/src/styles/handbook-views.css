@@ -961,7 +961,6 @@
     gap: var(--space-4);
     padding: var(--space-5);
     border: var(--size-hairline) solid var(--color-line-strong);
-    border-left: var(--size-accent-bar) solid var(--color-accent);
     border-radius: var(--radius-control);
     background: var(--color-surface);
   }
@@ -1285,13 +1284,12 @@
     gap: var(--space-3);
     padding: var(--space-5) var(--space-6);
     border: var(--size-hairline) solid var(--color-line);
-    border-left: var(--size-accent-bar) solid var(--stage, var(--color-accent));
     border-radius: var(--radius-control);
     background: var(--color-surface);
   }
 
   .trail-head[data-complete='true'] {
-    border-left-color: var(--color-positive);
+    border-color: var(--color-positive-line);
   }
 
   .trail-kicker {
@@ -1428,7 +1426,6 @@
 
   .step[data-status='Next'] {
     border-color: var(--color-accent-line);
-    border-left: var(--size-accent-bar) solid var(--color-accent);
   }
 
   .step[data-status='Next']:hover {
@@ -1436,7 +1433,7 @@
   }
 
   .step[data-status='Done'] {
-    border-left: var(--size-accent-bar) solid var(--color-positive);
+    border-color: var(--color-positive-line);
   }
 
   .step[data-status='Review'] {
@@ -1681,7 +1678,6 @@
     gap: var(--space-3) var(--space-4);
     padding: var(--space-3) var(--space-4);
     border: var(--size-hairline) solid var(--color-accent-line);
-    border-left: var(--size-accent-bar) solid var(--color-accent);
     border-radius: var(--radius-control);
     background: var(--color-surface);
     box-shadow: var(--shadow-subtle);
@@ -1721,7 +1717,6 @@
 
   .clock.urgent {
     border-color: var(--color-negative);
-    border-left-color: var(--color-negative);
     background: var(--color-negative-soft);
   }
 
@@ -1867,7 +1862,6 @@
     gap: var(--space-4);
     padding: var(--space-5) var(--space-6);
     border: var(--size-hairline) solid var(--color-line-strong);
-    border-top: var(--size-accent-bar) solid var(--color-accent);
     border-radius: var(--radius-control);
     background: var(--color-surface);
   }
@@ -1922,7 +1916,6 @@
     gap: var(--space-5);
     padding: var(--space-6);
     border: var(--size-hairline) solid var(--color-line-strong);
-    border-top: var(--size-accent-bar) solid var(--color-accent);
     border-radius: var(--radius-control);
     background: var(--color-surface);
   }
@@ -2065,8 +2058,8 @@
     display: grid;
     gap: var(--space-4);
     padding: var(--space-5);
-    border-left: var(--size-accent-bar) solid var(--mark, var(--color-line-strong));
-    border-radius: var(--radius-mark);
+    border: var(--size-hairline) solid var(--mark-line, var(--color-line-strong));
+    border-radius: var(--radius-control);
     background: var(--mark-soft, var(--color-bg));
     animation: view-rise var(--duration-slow) var(--ease-out) both;
   }
