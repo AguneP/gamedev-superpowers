@@ -89,4 +89,4 @@ Build three short rooms that teach and then test one mechanic, such as a double 
 - Add moving platforms the player rides, using the remainder method.
 - Write the whole feel test suite as a headless run with scripted input.
 
-On the website: https://gamedevsuperpowers.com/build/platformer-that-feels-great/
+Background for people: https://gamedevsuperpowers.com/build/platformer-that-feels-great/

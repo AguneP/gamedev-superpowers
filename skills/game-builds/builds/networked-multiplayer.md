@@ -93,4 +93,4 @@ Run 8 bots for 10 minutes with 200 ms, 10% loss and 50 ms jitter. Add a visual d
 - Run the server on a cheap VPS and play with a friend across a continent.
 - Add a replay system from the recorded inputs.
 
-On the website: https://gamedevsuperpowers.com/build/networked-multiplayer/
+Background for people: https://gamedevsuperpowers.com/build/networked-multiplayer/

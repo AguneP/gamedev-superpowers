@@ -94,4 +94,4 @@ Profile the inner loop. Skip empty bounding box rows, step edge functions increm
 - Add a tile-based binning pass and measure the speed-up.
 - Run your own shader interface on a second renderer (WebGPU) and compare the images.
 
-On the website: https://gamedevsuperpowers.com/build/software-rasterizer/
+Background for people: https://gamedevsuperpowers.com/build/software-rasterizer/

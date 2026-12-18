@@ -1,17 +1,20 @@
 ---
 name: game-builds
-description: "Read before teaching or building a game technology from scratch, such as a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or a software 3D engine. For adding features to a retro game, use game-retro."
+description: "Step-by-step guides for building game technology from scratch: a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation or software 3D engine. Use when the user wants to build or learn one of these from first principles. Not for adding a feature to an existing game (use that area's skill) or for retro games under hardware limits (game-retro)."
 ---
 
 # Build it
 
-Projects that teach by building, in learning order. Each guide is a sequence of steps; every step says what to build, how to check it works, which lessons cover it and which sources teach it best.
+Projects that teach by building, in learning order. Each guide is a sequence of steps; each step says what to build, how to check it works, which lessons cover it and which sources teach it best.
 
-Use a guide as a map, not a script. Match the step to where the project is now, build the smallest version that passes the step's check, then move on. When the user is learning, explain the idea behind each step in a sentence before writing the code, and let them try the next step themselves if they want to.
+## Workflow
 
-In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+1. **Find where the project is.** Match the existing code to a step instead of starting at step 1.
+2. **Build the smallest version that passes the step's check**, run the check, then move on.
+3. **Teach when the user is learning.** Explain the idea behind each step in a sentence before the code, and offer to let them write the next step themselves.
+4. **Reply** with what was built, the check you ran and its result, and the source the step relied on, linked by name.
 
-Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
+## Guides
 
 | Guide | Level | What it is |
 | --- | --- | --- |

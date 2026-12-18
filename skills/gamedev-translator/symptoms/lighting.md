@@ -1,8 +1,10 @@
 # Wrong brightness, color or lighting
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Check the color space first, because it skews every other lighting setting. Then turn off one light feature at a time until the fault goes away.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## 3D graphics
 

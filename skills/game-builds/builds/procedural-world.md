@@ -91,4 +91,4 @@ Place trees and rocks with a blue-noise or minimum-distance rule. Grow tree shap
 - Run generation on a worker thread and measure the main-thread frame time.
 - Use your generator as the level source for the platformer or the raycaster.
 
-On the website: https://gamedevsuperpowers.com/build/procedural-world/
+Background for people: https://gamedevsuperpowers.com/build/procedural-world/
