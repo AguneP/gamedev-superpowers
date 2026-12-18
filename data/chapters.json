@@ -244,14 +244,14 @@
     "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse and erosion, each kept playable.",
     "lessons": [
      "designed-randomness",
+     "l-systems",
      "gradient-noise-fbm",
      "poisson-disk-sampling",
      "voronoi-and-worley",
      "procedural-scattering",
      "splines",
-     "l-systems",
-     "room-templates",
      "dungeon-generation",
+     "room-templates",
      "wave-function-collapse",
      "hydraulic-erosion"
     ]
@@ -267,8 +267,8 @@
      "behavior-trees",
      "utility-ai",
      "perception-and-stealth",
-     "ai-director",
      "flow-fields",
+     "ai-director",
      "navmesh-generation",
      "goap-planning",
      "rvo-crowd-avoidance"
@@ -280,14 +280,14 @@
     "lessons": [
      "untangling-the-update-loop",
      "component-composition",
+     "data-driven-design",
      "event-bus",
      "command-pattern",
      "game-state-stack",
-     "service-locator-and-dependency-injection",
-     "data-driven-design",
      "update-order-and-tick-groups",
-     "entity-component-system",
+     "service-locator-and-dependency-injection",
      "data-oriented-design",
+     "entity-component-system",
      "memory-arenas-and-pools"
     ]
    },
