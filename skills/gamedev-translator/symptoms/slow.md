@@ -77,6 +77,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../../game-vr/lessons/single-pass-stereo.md)
 - GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../../game-vr/lessons/foveated-rendering.md)
+- VR frame rate drops: [VR frame budgets](../../game-vr/lessons/vr-frame-budget.md)
 
 ## Retro hardware tricks
 

@@ -1,0 +1,51 @@
+# Trim sheets
+
+Also called: trim sheet, trim texture, tileable strips, atlas, Sunset Overdrive.
+
+One texture of tileable strips textures a whole building. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/trim-sheets/
+
+## Symptoms
+
+- too many materials and textures
+- texture memory over budget
+- seams every time a strip repeats
+- mip bleeding between strips
+
+## Use it when
+
+For architecture, vehicles, sci-fi panels and any kit made of long, repeated profiles. It pairs naturally with modular kits and with a fixed texel density, and it suits large worlds built by small teams.
+
+## Do not use it when
+
+Do not use trims for organic, unique hero assets (characters, sculpted rocks) whose surface does not repeat. Avoid them when a project has very few, very close-up assets that deserve unique texturing.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Design the trim sheet first: fixed strip heights in a power-of-two layout, each strip tileable horizontally, with matching albedo, normal and roughness. Model pieces so their UVs run along one strip with U unbounded (tile) and V inside the strip, at the project texel density. Keep one or two shared materials per kit. Add variation with vertex color, decals and a small set of unique hero textures.
+
+- **Unity:** Share one material per trim sheet so the SRP Batcher can batch all pieces; set texture Wrap Mode U to Repeat and keep padding between strips for mips.
+- **Unreal:** Use one master material with the trim textures and material instances for tint; set Address X to Wrap and check mip bleeding with the Mip Level view.
+- **Godot:** Share one StandardMaterial3D, enable texture repeat, and leave padding rows between strips so lower mips do not mix them.
+
+## Traps
+
+Strips that do not tile, leaving a seam every repeat. Mixing pieces at different densities so the same brick is two sizes on one wall. Packing strips with no padding, so mips bleed one strip into the next. Using trims for everything until the city looks copy-pasted.
+
+## Check that it worked
+
+Count materials and texture memory for a representative building before and after; the trim version should use one or two materials. Fly the camera along long pieces and check for seams at every tile. View mip levels 3–5 and confirm strips do not bleed into neighbors.
+
+## In VR
+
+Trim-sheet geometry close to the player reveals missing bevels; use the sheet's beveled normals and keep strip density high for surfaces within arm's reach.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [The Ultimate Trim: Texturing Techniques of Sunset Overdrive](https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques) (Morten Olsen (Insomniac Games), GDC 2015). A standard trim layout, a UV script and beveled normals used across an open-world city.
+- [Trimsheets](https://www.beyondextent.com/deep-dives/trimsheets) (Beyond Extent, deep dive). How trim sheets are laid out, modeled against and combined with decals.
+- [Texels Per Meter](https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429) (Crytek, CRYENGINE 5 docs). The density target trims must match so pieces line up.
+- [UV Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender, manual). Tools for snapping UV strips onto a sheet.

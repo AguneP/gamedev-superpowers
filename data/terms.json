@@ -3118,5 +3118,196 @@
   "paidia",
   "ludus",
   "find the fun"
+ ],
+ "shape-language": [
+  "shape language",
+  "character silhouette",
+  "circle square triangle",
+  "design readability"
+ ],
+ "color-value-hierarchy": [
+  "visual hierarchy",
+  "value contrast",
+  "CIELAB",
+  "L*",
+  "saturation",
+  "readability",
+  "color-blind accessibility"
+ ],
+ "timing-and-spacing": [
+  "timing",
+  "spacing",
+  "slow in slow out",
+  "ease in ease out",
+  "twelve principles of animation",
+  "onion skin"
+ ],
+ "palette-ramps": [
+  "color ramp",
+  "hue shifting",
+  "palette",
+  "pixel art shading",
+  "chroma"
+ ],
+ "subpixel-animation": [
+  "sub-pixel animation",
+  "pixel snapping",
+  "anti-aliasing",
+  "pixel perfect camera"
+ ],
+ "crt-blending": [
+  "CRT",
+  "composite video",
+  "dither transparency",
+  "CRT shader",
+  "scanlines",
+  "NTSC filter"
+ ],
+ "pixel-aspect-ratio": [
+  "pixel aspect ratio",
+  "PAR",
+  "8:7",
+  "display aspect ratio",
+  "non-square pixels"
+ ],
+ "texel-density": [
+  "texel density",
+  "pixels per meter",
+  "px/m",
+  "texture budget",
+  "checker texture"
+ ],
+ "trim-sheets": [
+  "trim sheet",
+  "trim texture",
+  "tileable strips",
+  "atlas",
+  "Sunset Overdrive"
+ ],
+ "topology-for-deformation": [
+  "edge loops",
+  "topology",
+  "deformation",
+  "linear blend skinning",
+  "candy-wrapper artifact",
+  "range of motion"
+ ],
+ "normal-map-baking": [
+  "normal map baking",
+  "high poly to low poly",
+  "cage",
+  "tangent space",
+  "MikkTSpace",
+  "OpenGL vs DirectX normal map"
+ ],
+ "sound-variation": [
+  "random container",
+  "footstep system",
+  "pitch randomization",
+  "sound variation",
+  "surface types",
+  "physical material"
+ ],
+ "audio-ducking": [
+  "ducking",
+  "sidechain",
+  "audio mixer",
+  "bus",
+  "submix",
+  "snapshot",
+  "dialogue intelligibility"
+ ],
+ "hrtf-spatial-audio": [
+  "HRTF",
+  "head-related transfer function",
+  "binaural audio",
+  "spatial audio",
+  "ITD",
+  "ILD",
+  "Steam Audio",
+  "spatializer"
+ ],
+ "audio-latency": [
+  "audio latency",
+  "buffer size",
+  "underrun",
+  "audio callback",
+  "DSP buffer",
+  "Oboe",
+  "AAudio",
+  "real-time audio thread"
+ ],
+ "authority-models": [
+  "authority",
+  "authoritative server",
+  "client authority",
+  "host authority",
+  "dedicated server",
+  "cheat prevention"
+ ],
+ "tick-rate-bandwidth": [
+  "tick rate",
+  "send rate",
+  "update rate",
+  "bandwidth budget",
+  "snapshot rate",
+  "cl_updaterate",
+  "128 tick"
+ ],
+ "snapshot-delta-compression": [
+  "delta compression",
+  "delta encoding",
+  "quantization",
+  "smallest three",
+  "baseline",
+  "bit packing",
+  "snapshot compression"
+ ],
+ "rollback-netcode": [
+  "rollback netcode",
+  "GGPO",
+  "input delay",
+  "delay-based netcode",
+  "resimulation",
+  "prediction",
+  "fighting game netcode"
+ ],
+ "nat-traversal": [
+  "NAT",
+  "NAT traversal",
+  "hole punching",
+  "STUN",
+  "TURN",
+  "ICE",
+  "relay",
+  "symmetric NAT",
+  "Steam Datagram Relay"
+ ],
+ "motion-to-photon": [
+  "motion-to-photon latency",
+  "head tracking latency",
+  "pose prediction",
+  "late latching",
+  "predicted display time",
+  "swimming"
+ ],
+ "vr-ui": [
+  "VR UI",
+  "world-space UI",
+  "angular size",
+  "pixels per degree",
+  "PPD",
+  "head-locked",
+  "body-locked",
+  "diegetic UI"
+ ],
+ "vr-frame-budget": [
+  "VR frame budget",
+  "render scale",
+  "adaptive resolution",
+  "stale frames",
+  "GPU bound",
+  "OVR Metrics Tool",
+  "multiview"
  ]
 }

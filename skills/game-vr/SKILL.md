@@ -5,7 +5,7 @@ description: "VR (Quest, PSVR2, PC VR): comfort and locomotion, world scale and 
 
 # VR
 
-Quest, PSVR2 and PC VR: frame pacing, comfort, hands and stereo.
+Latency, comfort, scale, hands, UI and the frame budget that every VR frame must fit.
 
 ## Workflow
 
@@ -22,10 +22,13 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Motion-to-photon latency](lessons/motion-to-photon.md) (motion-to-photon latency, head tracking latency, pose prediction, late latching, predicted display time, swimming) | world swims when turning the head; VR feels laggy; nausea during head turns |
 | [Comfort: vignette, snap turn, teleport](lessons/vr-comfort.md) (motion sickness, VR sickness, simulator sickness, cybersickness, snap turning, teleport locomotion) | players feel sick after a few minutes of moving; turning with the stick makes people nauseous; playtesters close their eyes during cutscenes |
 | [World scale and IPD](lessons/world-scale-ipd.md) (IPD, interpupillary distance, VR scale, giant feeling, miniature world effect, World to Meters) | the world looks like a dollhouse; player feels like a giant or a child; objects look the wrong distance away |
-| [Physics hands](lessons/physics-hands.md) (physical hands, hand physics, hands clip through walls, hand collision, ConfigurableJoint hands, Boneworks) | hands go through walls and tables; held weapons pass through shields and enemies; pushing a door with the hand does nothing |
 | [Haptics](lessons/haptics.md) (vibration, rumble, force feedback, controller vibration, haptic feedback, Meta Haptics SDK) | haptics feel like a cheap buzz; players cannot tell a light tap from a heavy hit; controller vibrates constantly and players turn it off |
+| [Physics hands](lessons/physics-hands.md) (physical hands, hand physics, hands clip through walls, hand collision, ConfigurableJoint hands, Boneworks) | hands go through walls and tables; held weapons pass through shields and enemies; pushing a door with the hand does nothing |
+| [UI in VR](lessons/vr-ui.md) (VR UI, world-space UI, angular size, pixels per degree, PPD, head-locked) | VR text is blurry or hard to read; menu follows the head uncomfortably; players struggle to press UI buttons |
 | [Single-pass stereo](lessons/single-pass-stereo.md) (single pass instanced, multiview, instanced stereo, OVR_multiview, mobile multiview, stereo instancing) | CPU render thread doubles in VR; a custom shader only shows in one eye; post effect is offset or missing in the right eye |
 | [Foveated rendering](lessons/foveated-rendering.md) (FFR, fixed foveated rendering, eye-tracked foveation, ETFR, dynamic foveation, VRS) | GPU-bound in VR even though the scene is simple; blocky or shimmering pixels at the edge of the headset view; standalone headset too hot or dropping frames on fill-rate heavy scenes |
 | [Reprojection and missed frames](lessons/reprojection.md) (timewarp, asynchronous timewarp, ATW, asynchronous spacewarp, ASW, Application SpaceWarp) | the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine; black or smeared edges at the side of the view during fast turns |
+| [VR frame budgets](lessons/vr-frame-budget.md) (VR frame budget, render scale, adaptive resolution, stale frames, GPU bound, OVR Metrics Tool) | VR frame rate drops; judder in VR; stale or reprojected frames |

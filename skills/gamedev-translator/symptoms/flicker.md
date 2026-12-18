@@ -15,9 +15,14 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - Vertices crawl during a slow pan: [Why PlayStation textures wobble](../../game-classic-engines/lessons/playstation-polygons.md)
 
+## Visual foundations
+
+- level looks noisy: [Color and value hierarchy](../../game-art-foundations/lessons/color-value-hierarchy.md)
+
 ## 2D game art
 
 - Pixel art shimmers: [Integer pixel scaling](../../game-art-2d/lessons/pixel-scaling.md)
+- pixel art shimmers while camera moves: [Sub-pixel animation](../../game-art-2d/lessons/subpixel-animation.md)
 
 ## Game loop & time
 

@@ -26,6 +26,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - one build hits damage numbers far beyond anything else because multipliers chain: [Stat systems and modifiers](../../game-balance/lessons/stat-modifiers.md)
 - the spreadsheet and the game disagree on a weapon's damage: [Balancing with spreadsheets and simulation](../../game-balance/lessons/balancing-with-simulation.md)
 
+## Visual foundations
+
+- players attack the friendly NPC: [Shape language](../../game-art-foundations/lessons/shape-language.md)
+- attacks feel sluggish: [Timing and spacing](../../game-art-foundations/lessons/timing-and-spacing.md)
+
 ## Collisions & queries
 
 - attacks hit during wind-up or recovery; one swing hits the same enemy many times; hits register on sprite overlap that looks wrong: [Hitbox and hurtbox](../../game-collision/lessons/hitbox-hurtbox.md)
@@ -36,6 +41,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - remote players move smoothly but are hard to hit: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
 - you shot right at someone but the hit did not count: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
+- hit registration feels off: [Tick rate and bandwidth budgets](../../game-networking/lessons/tick-rate-bandwidth.md)
 - players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt: [Lag compensation (server rewind)](../../game-networking/lessons/lag-compensation.md)
 
 ## Tools & pipeline

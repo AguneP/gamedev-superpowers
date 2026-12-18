@@ -5,7 +5,7 @@ description: "2D game art: pixel art scaling, sprite sheets, frame animation and
 
 # 2D game art
 
-Keep pixels crisp, animate sprites and build depth with scrolling layers.
+Animate sprites, build depth, keep pixels crisp, shade with hue-shifted ramps and move by less than a pixel.
 
 ## Workflow
 
@@ -22,6 +22,8 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
-| [Integer pixel scaling](lessons/pixel-scaling.md) (pixel perfect, Pixel Perfect Camera, integer scaling, nearest neighbor scaling, uneven pixels, pixel art scaling) | Pixel art shimmers; Sprite outlines have uneven widths |
 | [Sprite sheet animation](lessons/sprite-sheet-animation.md) (flipbook, frame animation, AnimatedSprite2D, SpriteFrames, Paper2D Flipbook, SubUV) | animation speed changes with frame rate; wrong frame shown at sheet edges; frames bleed into each other |
 | [Parallax layers](lessons/parallax-layers.md) (parallax scrolling, Parallax2D, ParallaxBackground, background layers, scroll scale, 2D depth illusion) | Background looks flat; Scrolling backdrop jumps at the seam |
+| [Integer pixel scaling](lessons/pixel-scaling.md) (pixel perfect, Pixel Perfect Camera, integer scaling, nearest neighbor scaling, uneven pixels, pixel art scaling) | Pixel art shimmers; Sprite outlines have uneven widths |
+| [Palette ramps and hue shifting](lessons/palette-ramps.md) (color ramp, hue shifting, palette, pixel art shading, chroma) | shadows look gray and muddy; sprites look flat; palette keeps growing |
+| [Sub-pixel animation](lessons/subpixel-animation.md) (sub-pixel animation, pixel snapping, anti-aliasing, pixel perfect camera) | slow sprite motion hops; pixel art shimmers while camera moves; idle animation looks jerky |

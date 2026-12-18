@@ -22,6 +22,11 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Visual foundations
 
 - landings feel stiff; fast objects look static; characters feel rigid: [Squash and stretch](../../game-art-foundations/lessons/squash-and-stretch.md)
+- animation looks robotic; movement feels floaty; UI tween looks cheap: [Timing and spacing](../../game-art-foundations/lessons/timing-and-spacing.md)
+
+## Audio
+
+- gunfire sounds robotic: [Sound variation and footstep systems](../../game-audio/lessons/sound-variation.md)
 
 ## Gameplay systems
 

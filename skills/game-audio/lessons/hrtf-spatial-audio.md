@@ -1,0 +1,52 @@
+# HRTF and spatial audio
+
+Also called: HRTF, head-related transfer function, binaural audio, spatial audio, ITD, ILD, Steam Audio, spatializer.
+
+Two ears, one head: how a sound gets a direction. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/hrtf-spatial-audio/
+
+## Symptoms
+
+- cannot tell if a sound is in front or behind
+- footsteps hard to locate
+- sounds feel inside the head
+- VR audio feels flat
+
+## Use it when
+
+In VR, where it is expected, and in first-person or competitive games where locating sounds (footsteps above, a reload behind) is part of play. Not for speaker setups, where the room already supplies the cues and HRTF colors the sound.
+
+## Do not use it when
+
+Do not use HRTF for speaker output, music, UI or 2D sounds. Avoid it on low-end platforms where the convolution budget is better spent on voices.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Resonance-style plugins, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.
+
+- **Unity:** Install a spatializer plugin (Steam Audio, Meta XR Audio) and select it in Project Settings > Audio > Spatializer Plugin; enable Spatialize on 3D AudioSources.
+- **Unreal:** Enable a binaural spatialization plugin (Steam Audio, Resonance or the platform's) in Project Settings > Platforms > Audio, and set attenuation settings to use binaural spatialization.
+- **Godot:** Godot's built-in 3D audio pans across speakers; for binaural HRTF use an extension such as Steam Audio's Godot integration where available.
+
+## Traps
+
+Turning HRTF on for speakers. Running HRTF on every voice, including ambient beds and music. Expecting HRTF to work without head tracking or camera-relative listener orientation (in VR the listener must follow the head). Using HRTF but no distance cues (attenuation, air absorption, reverb), so sounds feel close-up and inside the head.
+
+## Check that it worked
+
+Blind test with headphones: play a click from 12 random azimuths (including mirrored front and back pairs) and have testers point; front/back errors should drop clearly versus panning. Profile the audio thread with the maximum HRTF voice count and keep it under the platform's DSP budget. Confirm the listener transform updates every frame from the camera.
+
+## In VR
+
+Required: the listener must follow the tracked head every frame, and sources must stay world-locked. Even small listener lag breaks the illusion that sounds come from the world.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [The CIPIC HRTF Database](https://doi.org/10.1109/ASPAA.2001.969552) (Algazi, Duda, Thompson, Avendano, 2001). Measured HRTFs of 45 subjects, showing how much ears differ.
+- [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html) (Gardner, Martin (MIT Media Lab), 1994). A widely used public HRTF set measured on a dummy head.
+- [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, SDK). HRTF binaural rendering, occlusion and propagation for games.
+- [Overwatch: The Elusive Goal: Play by Sound](https://www.gdcvault.com/play/1023010/) (Blizzard Entertainment, GDC 2016). Mixing and spatial cues designed so players can locate threats by ear.
+- [PannerNode.panningModel](https://developer.mozilla.org/en-US/docs/Web/API/PannerNode/panningModel) (MDN, Web Audio). The browser's HRTF and equal-power panners used in this lesson's demo.

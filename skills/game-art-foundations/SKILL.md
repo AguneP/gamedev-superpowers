@@ -5,7 +5,7 @@ description: "Visual readability: silhouettes, value grouping and squash and str
 
 # Visual foundations
 
-Read poses at a glance, guide attention with light and dark, and give movement weight.
+Shape, silhouette, value and motion: what makes a character and a scene read at a glance, from first impressions to a measured color hierarchy.
 
 ## Workflow
 
@@ -22,6 +22,9 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Shape language](lessons/shape-language.md) (shape language, character silhouette, circle square triangle, design readability) | players attack the friendly NPC; enemies look interchangeable; faction reads only by color |
 | [Silhouette readability](lessons/silhouette-readability.md) (silhouette test, character silhouette, readable shapes, shape language, readability at small size, thumbnail test) | Character pose is hard to read; Arms disappear against the body |
-| [Value grouping](lessons/value-grouping.md) (value structure, grayscale test, squint test, tonal values, visual hierarchy, focal point) | Exit blends into scenery; Players miss the objective |
 | [Squash and stretch](lessons/squash-and-stretch.md) (stretch animation, 12 principles of animation, jump squash, elasticity, cartoon animation, volume preservation) | landings feel stiff; fast objects look static; characters feel rigid |
+| [Value grouping](lessons/value-grouping.md) (value structure, grayscale test, squint test, tonal values, visual hierarchy, focal point) | Exit blends into scenery; Players miss the objective |
+| [Timing and spacing](lessons/timing-and-spacing.md) (timing, spacing, slow in slow out, ease in ease out, twelve principles of animation, onion skin) | animation looks robotic; movement feels floaty; attacks feel sluggish |
+| [Color and value hierarchy](lessons/color-value-hierarchy.md) (visual hierarchy, value contrast, CIELAB, L*, saturation, readability) | players cannot find pickups; character gets lost in busy scenes; level looks noisy |

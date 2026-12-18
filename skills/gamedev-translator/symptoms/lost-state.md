@@ -34,9 +34,14 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Multiplayer
 
+- items duplicated between players: [Authority models](../../game-networking/lessons/authority-models.md)
 - gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch: [RPCs & replicated state](../../game-networking/lessons/rpc-replication.md)
 - server handoff duplicates inventory: [Server transfer](../../game-networking/lessons/server-transfer.md)
 - progress rolls back after disconnect; two hosts after reconnect: [Host migration](../../game-networking/lessons/host-migration.md)
+
+## VR
+
+- stale or reprojected frames: [VR frame budgets](../../game-vr/lessons/vr-frame-budget.md)
 
 ## Tools & pipeline
 

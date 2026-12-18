@@ -5,7 +5,7 @@ description: "Game audio: attenuation, occlusion, voice limiting, mixing and ada
 
 # Audio
 
-Distance, walls, voice budgets and music that follows the game.
+Distance, variation, mixing, walls, voice budgets and adaptive music, down to HRTF spatialization and the buffers between a tap and the sound.
 
 ## Workflow
 
@@ -23,6 +23,10 @@ Lesson numbers are starting points; the project's conventions, engine and design
 | Lesson | Read it when |
 | --- | --- |
 | [Audio attenuation](lessons/audio-attenuation.md) (distance falloff, rolloff, inverse distance, 3D audio, spatial audio, spatial blend) | far sounds are too loud then cut off suddenly; cannot tell how far away an enemy is by sound; sounds behind walls sound like they are in the room |
+| [Sound variation and footstep systems](lessons/sound-variation.md) (random container, footstep system, pitch randomization, sound variation, surface types, physical material) | footsteps sound like a loop; gunfire sounds robotic; same sound on every floor |
+| [Mixing, ducking and sidechain](lessons/audio-ducking.md) (ducking, sidechain, audio mixer, bus, submix, snapshot) | dialogue is hard to hear; music drowns out voices; mix sounds muddy in combat |
 | [Sound occlusion and obstruction](lessons/sound-occlusion.md) (obstruction, audio occlusion, muffled sound behind walls, low pass filter walls, sound through walls, Steam Audio) | you hear enemies clearly through solid walls; a sound behind a pillar is as loud as one in plain view; audio jumps abruptly when walking around a corner |
 | [Voice limiting and priority](lessons/voice-limiting.md) (voice management, polyphony, max polyphony, virtual voices, voice stealing, Sound Concurrency) | sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix |
 | [Adaptive music](lessons/adaptive-music.md) (dynamic music, interactive music, vertical layering, horizontal resequencing, music stems, music transitions) | combat music cuts in mid-phrase with a jarring jump; the same loop repeats until players mute the music; music stays intense long after the fight ends |
+| [HRTF and spatial audio](lessons/hrtf-spatial-audio.md) (HRTF, head-related transfer function, binaural audio, spatial audio, ITD, ILD) | cannot tell if a sound is in front or behind; footsteps hard to locate; sounds feel inside the head |
+| [Audio latency and buffer size](lessons/audio-latency.md) (audio latency, buffer size, underrun, audio callback, DSP buffer, Oboe) | audio crackles or pops; sound lags behind input; rhythm timing feels off |

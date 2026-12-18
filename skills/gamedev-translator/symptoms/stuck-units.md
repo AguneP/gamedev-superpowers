@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Visual foundations
+
+- players attack the friendly NPC: [Shape language](../../game-art-foundations/lessons/shape-language.md)
+
 ## AI & navigation
 
 - NPC flips between two actions every frame; AI logic is a huge if/else nobody can change; cannot tell why the NPC chose an action: [Behavior trees and utility AI](../../game-ai/lessons/behavior-trees.md)

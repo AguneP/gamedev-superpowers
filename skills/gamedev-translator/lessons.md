@@ -74,29 +74,42 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Visual foundations
 
+- [Shape language](../game-art-foundations/lessons/shape-language.md): players attack the friendly NPC; enemies look interchangeable; faction reads only by color
 - [Silhouette readability](../game-art-foundations/lessons/silhouette-readability.md): Character pose is hard to read; Arms disappear against the body
-- [Value grouping](../game-art-foundations/lessons/value-grouping.md): Exit blends into scenery; Players miss the objective
 - [Squash and stretch](../game-art-foundations/lessons/squash-and-stretch.md): landings feel stiff; fast objects look static; characters feel rigid
+- [Value grouping](../game-art-foundations/lessons/value-grouping.md): Exit blends into scenery; Players miss the objective
+- [Timing and spacing](../game-art-foundations/lessons/timing-and-spacing.md): animation looks robotic; movement feels floaty; attacks feel sluggish; UI tween looks cheap
+- [Color and value hierarchy](../game-art-foundations/lessons/color-value-hierarchy.md): players cannot find pickups; character gets lost in busy scenes; level looks noisy; color-blind players miss enemies
 
 ## 2D game art
 
-- [Integer pixel scaling](../game-art-2d/lessons/pixel-scaling.md): Pixel art shimmers; Sprite outlines have uneven widths
 - [Sprite sheet animation](../game-art-2d/lessons/sprite-sheet-animation.md): animation speed changes with frame rate; wrong frame shown at sheet edges; frames bleed into each other
 - [Parallax layers](../game-art-2d/lessons/parallax-layers.md): Background looks flat; Scrolling backdrop jumps at the seam
+- [Integer pixel scaling](../game-art-2d/lessons/pixel-scaling.md): Pixel art shimmers; Sprite outlines have uneven widths
+- [Palette ramps and hue shifting](../game-art-2d/lessons/palette-ramps.md): shadows look gray and muddy; sprites look flat; palette keeps growing; objects look lit by different lights
+- [Sub-pixel animation](../game-art-2d/lessons/subpixel-animation.md): slow sprite motion hops; pixel art shimmers while camera moves; idle animation looks jerky
 
 ## 3D modeling
 
-- [Modular environment kits](../game-art-3d/lessons/modular-kits.md): Seams between wall pieces; Modular tiles overlap
-- [Beveled edges](../game-art-3d/lessons/beveled-edges.md): Hard edges look razor sharp; Prop corners never catch highlights
 - [Flat and smooth shading](../game-art-3d/lessons/flat-smooth-shading.md): Round mesh looks faceted; Smooth shading still has angular outline
+- [Beveled edges](../game-art-3d/lessons/beveled-edges.md): Hard edges look razor sharp; Prop corners never catch highlights
 - [UV mapping](../game-art-3d/lessons/uv-mapping.md): texture is stretched or blurry on some faces; visible seams; lightmap artifacts or bleeding
+- [Modular environment kits](../game-art-3d/lessons/modular-kits.md): Seams between wall pieces; Modular tiles overlap
+- [Texel density](../game-art-3d/lessons/texel-density.md): one prop sharp, the next one blurry; texture memory over budget; checker squares differ in size
+- [Trim sheets](../game-art-3d/lessons/trim-sheets.md): too many materials and textures; texture memory over budget; seams every time a strip repeats; mip bleeding between strips
+- [Topology for deformation](../game-art-3d/lessons/topology-for-deformation.md): elbow pinches when bent; knee collapses; wrist twists like a candy wrapper; shoulder loses volume
+- [Baking normal maps](../game-art-3d/lessons/normal-map-baking.md): baked normal map has seams; bumps look inverted; black spots or smears in the bake; faint creases on smooth surfaces
 
 ## Audio
 
 - [Audio attenuation](../game-audio/lessons/audio-attenuation.md): far sounds are too loud then cut off suddenly; cannot tell how far away an enemy is by sound; sounds behind walls sound like they are in the room; too many sounds play at once and the mix turns to mush
+- [Sound variation and footstep systems](../game-audio/lessons/sound-variation.md): footsteps sound like a loop; gunfire sounds robotic; same sound on every floor; footsteps out of sync with feet
+- [Mixing, ducking and sidechain](../game-audio/lessons/audio-ducking.md): dialogue is hard to hear; music drowns out voices; mix sounds muddy in combat; music pumps between words
 - [Sound occlusion and obstruction](../game-audio/lessons/sound-occlusion.md): you hear enemies clearly through solid walls; a sound behind a pillar is as loud as one in plain view; audio jumps abruptly when walking around a corner; sounds in another room seem to come through the wall instead of the doorway; dozens of raycasts per sound every frame show up in the profiler
 - [Voice limiting and priority](../game-audio/lessons/voice-limiting.md): sounds randomly drop out in big fights; an important line of dialogue gets cut by footsteps; a wall of identical gunshot or impact sounds clips the mix; audio crackles or distorts when many enemies die or explode at once; audio CPU spikes when many emitters are in range; looping sounds restart from the beginning when you return to them
 - [Adaptive music](../game-audio/lessons/adaptive-music.md): combat music cuts in mid-phrase with a jarring jump; the same loop repeats until players mute the music; music stays intense long after the fight ends; layers drift out of sync with each other; transitions land off the beat
+- [HRTF and spatial audio](../game-audio/lessons/hrtf-spatial-audio.md): cannot tell if a sound is in front or behind; footsteps hard to locate; sounds feel inside the head; VR audio feels flat
+- [Audio latency and buffer size](../game-audio/lessons/audio-latency.md): audio crackles or pops; sound lags behind input; rhythm timing feels off; clicks on some phones only
 
 ## Game loop & time
 
@@ -227,24 +240,32 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Multiplayer
 
+- [Authority models](../game-networking/lessons/authority-models.md): items duplicated between players; cheaters teleport or grant items; two players both win the same pickup; game state differs per player
+- [RPCs & replicated state](../game-networking/lessons/rpc-replication.md): gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch
 - [Interpolation and extrapolation (netcode)](../game-networking/lessons/network-interpolation.md): other players jitter or teleport; remote players move smoothly but are hard to hit; characters slide past corners and snap back; movement is choppy at 20 Hz send rate
 - [Client-side prediction and reconciliation](../game-networking/lessons/client-prediction.md): your own character responds a ping-length after you press a key; you snap back or rubber-band when the server corrects you; you shot right at someone but the hit did not count; movement feels fine on LAN but terrible at 100 ms; client and server disagree on doors, lifts or physics objects
-- [RPCs & replicated state](../game-networking/lessons/rpc-replication.md): gate stays closed for late joiners; RPC arrived before the state; reconnecting loses a switch
-- [Lag compensation (server rewind)](../game-networking/lessons/lag-compensation.md): players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt; high-ping players dominate or are useless, depending on the build; hitboxes in a debug view trail behind the character models
-- [Deterministic lockstep and input replays](../game-networking/lessons/deterministic-lockstep.md): players see different outcomes of the same battle; a replay plays back correctly at first, then units walk into walls; the whole game stutters when one player's connection hiccups; desyncs only between PC builds from different compilers or CPUs; input feels delayed by a fixed amount even on a LAN
+- [Tick rate and bandwidth budgets](../game-networking/lessons/tick-rate-bandwidth.md): enemies are behind where they appear; server bandwidth bill too high; players on mobile data lag; hit registration feels off
 - [Interest management](../game-networking/lessons/interest-management.md): bandwidth spikes in crowds; players pop in near a boundary; replication graph sends too much
+- [Lag compensation (server rewind)](../game-networking/lessons/lag-compensation.md): players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt; high-ping players dominate or are useless, depending on the build; hitboxes in a debug view trail behind the character models
+- [NAT traversal and relays](../game-networking/lessons/nat-traversal.md): some players can never join each other; connection works on LAN but not online; peer-to-peer connection drops in lobby; players get attacked after matches
+- [Snapshot compression and delta encoding](../game-networking/lessons/snapshot-delta-compression.md): snapshots too large; bandwidth spikes under packet loss; client state corrupted after a lost packet; objects jitter by a millimeter
+- [Deterministic lockstep and input replays](../game-networking/lessons/deterministic-lockstep.md): players see different outcomes of the same battle; a replay plays back correctly at first, then units walk into walls; the whole game stutters when one player's connection hiccups; desyncs only between PC builds from different compilers or CPUs; input feels delayed by a fixed amount even on a LAN
+- [Rollback netcode](../game-networking/lessons/rollback-netcode.md): online inputs feel delayed; opponent teleports during online matches; desync after rollback; effects play twice
 - [Server transfer](../game-networking/lessons/server-transfer.md): freeze at zone border; server handoff duplicates inventory; seamless travel stalls
 - [Host migration](../game-networking/lessons/host-migration.md): host quits and match ends; progress rolls back after disconnect; two hosts after reconnect
 
 ## VR
 
+- [Motion-to-photon latency](../game-vr/lessons/motion-to-photon.md): world swims when turning the head; VR feels laggy; nausea during head turns; world wobbles at turn starts
 - [Comfort: vignette, snap turn, teleport](../game-vr/lessons/vr-comfort.md): players feel sick after a few minutes of moving; turning with the stick makes people nauseous; playtesters close their eyes during cutscenes
 - [World scale and IPD](../game-vr/lessons/world-scale-ipd.md): the world looks like a dollhouse; player feels like a giant or a child; objects look the wrong distance away; seated and tall players see the floor at the wrong height
-- [Physics hands](../game-vr/lessons/physics-hands.md): hands go through walls and tables; held weapons pass through shields and enemies; pushing a door with the hand does nothing; hand jitters or explodes when pressed into geometry
 - [Haptics](../game-vr/lessons/haptics.md): haptics feel like a cheap buzz; players cannot tell a light tap from a heavy hit; controller vibrates constantly and players turn it off
+- [Physics hands](../game-vr/lessons/physics-hands.md): hands go through walls and tables; held weapons pass through shields and enemies; pushing a door with the hand does nothing; hand jitters or explodes when pressed into geometry
+- [UI in VR](../game-vr/lessons/vr-ui.md): VR text is blurry or hard to read; menu follows the head uncomfortably; players struggle to press UI buttons; eyestrain in menus
 - [Single-pass stereo](../game-vr/lessons/single-pass-stereo.md): CPU render thread doubles in VR; a custom shader only shows in one eye; post effect is offset or missing in the right eye; draw calls twice as high as the flat build
 - [Foveated rendering](../game-vr/lessons/foveated-rendering.md): GPU-bound in VR even though the scene is simple; blocky or shimmering pixels at the edge of the headset view; standalone headset too hot or dropping frames on fill-rate heavy scenes
 - [Reprojection and missed frames](../game-vr/lessons/reprojection.md): the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine; black or smeared edges at the side of the view during fast turns; wobbly, warping edges around hands and moving objects
+- [VR frame budgets](../game-vr/lessons/vr-frame-budget.md): VR frame rate drops; judder in VR; stale or reprojected frames; headset overheats or throttles
 
 ## Physics engines
 
@@ -275,6 +296,8 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Retro hardware tricks
 
+- [Pixel aspect ratio](../game-retro/lessons/pixel-aspect-ratio.md): circles look squashed in emulator; retro art looks too wide; uneven pixel columns after stretching
+- [CRT blending and composite video](../game-retro/lessons/crt-blending.md): dithered waterfall looks striped; retro art looks harsher than on original hardware; CRT filter blurs everything
 - [Indexed color and palette tricks](../game-retro/lessons/palette-tricks.md): need enemy or team variants without drawing new sprites; recoloring sprites duplicates the whole sprite sheet; want animated water, sky or fire without frame animation; want a limited-color retro look; pixel art colors turn muddy after filtering or compression
 - [Dithering: ordered, error diffusion and blue noise](../game-retro/lessons/ordered-dithering.md): gradients show visible bands in fog, sky or dark scenes; want a 1-bit or limited-palette look in a 3D game; dither pattern swims or shimmers when the camera moves; alpha transparency needs sorting and looks wrong; LOD switch pops and needs a cross-fade without blending
 - [Tiles, deduplication and tile budgets](../game-retro/lessons/tile-reuse.md): tileset or atlas has hundreds of near-identical tiles; level art does not fit the tile or memory budget; texture memory is dominated by repeated or flat areas; pre-rendered or baked images are too big to ship; want a retro tile-limited look built from a modern image

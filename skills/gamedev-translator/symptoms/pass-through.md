@@ -17,6 +17,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## 3D modeling
 
 - lightmap artifacts or bleeding: [UV mapping](../../game-art-3d/lessons/uv-mapping.md)
+- mip bleeding between strips: [Trim sheets](../../game-art-3d/lessons/trim-sheets.md)
 
 ## Audio
 

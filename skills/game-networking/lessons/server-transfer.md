@@ -47,6 +47,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [High-Level Development of Multiserver Online Games](https://doi.org/10.1155/2008/327387) (Frank Glinka et al., 2008, Section 7 · Seamless Game World and Zone Migration). Explains how overlapping regions can prepare a destination before the crossing.
 - [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s) (Justin Truman, 2015, GDC 2015 · Public bubbles and physics hosts). Bungie separates mission continuity from the machines simulating a local encounter.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Dedicated Servers & Sharding). Covers server authority handoffs, session state and cross-zone persistence.
+- [Shared World Shooter: Destiny's Networked Mission Architecture (slides)](https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf) (Justin Truman (Bungie), GDC 2015). Slides on moving players between activity hosts and the shared world.
 
 Shipped games:
 

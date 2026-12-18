@@ -17,6 +17,14 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering: [Input buffering](../../game-feel/lessons/input-buffering.md)
 - attacks feel sluggish or unresponsive; a dodge pressed during an attack is ignored: [Attack phases and cancel windows](../../game-feel/lessons/attack-phases-and-cancel-windows.md)
 
+## Visual foundations
+
+- attacks feel sluggish: [Timing and spacing](../../game-art-foundations/lessons/timing-and-spacing.md)
+
+## Audio
+
+- sound lags behind input: [Audio latency and buffer size](../../game-audio/lessons/audio-latency.md)
+
 ## Game loop & time
 
 - Aim lags behind the mouse when the GPU queue fills: [From click to photon](../../game-loop/lessons/input-latency.md)
@@ -33,3 +41,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 - your own character responds a ping-length after you press a key; movement feels fine on LAN but terrible at 100 ms: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
 - input feels delayed by a fixed amount even on a LAN: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
+- online inputs feel delayed: [Rollback netcode](../../game-networking/lessons/rollback-netcode.md)
+
+## VR
+
+- VR feels laggy: [Motion-to-photon latency](../../game-vr/lessons/motion-to-photon.md)

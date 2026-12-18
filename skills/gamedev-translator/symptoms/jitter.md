@@ -38,14 +38,18 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Multiplayer
 
+- cheaters teleport or grant items: [Authority models](../../game-networking/lessons/authority-models.md)
 - other players jitter or teleport; characters slide past corners and snap back; movement is choppy at 20 Hz send rate: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
 - you snap back or rubber-band when the server corrects you: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
+- objects jitter by a millimeter: [Snapshot compression and delta encoding](../../game-networking/lessons/snapshot-delta-compression.md)
 - the whole game stutters when one player's connection hiccups: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
+- opponent teleports during online matches: [Rollback netcode](../../game-networking/lessons/rollback-netcode.md)
 
 ## VR
 
 - hand jitters or explodes when pressed into geometry: [Physics hands](../../game-vr/lessons/physics-hands.md)
 - the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine: [Reprojection and missed frames](../../game-vr/lessons/reprojection.md)
+- judder in VR: [VR frame budgets](../../game-vr/lessons/vr-frame-budget.md)
 
 ## Physics engines
 
