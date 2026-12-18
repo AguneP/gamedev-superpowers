@@ -1421,6 +1421,7 @@
 
   .reading-prose .lead {
     max-width: none;
+    white-space: pre-line; /* lesson text separates paragraphs with blank lines */
     color: var(--color-text);
     font-size: var(--text-lead-prose);
     line-height: var(--leading-snug);
