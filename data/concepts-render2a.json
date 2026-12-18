@@ -1,0 +1,601 @@
+[
+ {
+  "slug": "triangle-to-pixel",
+  "num": "350",
+  "category_id": "3d",
+  "category": "3D graphics",
+  "level": "intro",
+  "name": "From triangle to pixel",
+  "tagline": "Scrub through the steps that decide which surface you see",
+  "text": "A sail slides behind a rock. How does the game know which bits of cloth to hide? The game sends three corners, or ==vertices==, at a time. A vertex shader puts them in ==clip space==, where the renderer can trim the sail to the view. After projection, ==rasterization== finds the screen samples inside the triangle. A depth test keeps the nearer surface. Even hidden cloth can cost work before it loses that test.",
+  "prompt": "Expose vertex, clip, coverage and depth views of one opaque draw. Clip before dividing by w. Clear depth once per view and compare both draw orders.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag from left to right. Watch the corners connect, the part beyond the frame get cut away and the remaining shape fill with squares. At the last stop, move the rock in depth. Only the overlap should change."
+   ],
+   [
+    "Common mistakes",
+    "A triangle with one corner outside can still fill half the screen. Dropping the whole triangle makes large holes at the edge of the view."
+   ]
+  ],
+  "related": [
+   [
+    "camera-projection",
+    "Cameras and projection"
+   ],
+   [
+    "coordinate-spaces",
+    "Coordinate spaces"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "rasterization",
+    "Rasterization and barycentric coordinates"
+   ]
+  ]
+ },
+ {
+  "slug": "camera-projection",
+  "num": "351",
+  "category_id": "3d",
+  "category": "3D graphics",
+  "level": "intro",
+  "name": "Cameras and projection",
+  "tagline": "Keep tiles the same size or make the road narrow into the distance",
+  "text": "Two identical sentries stand at opposite ends of a bridge. In ==perspective== the far one looks smaller. An ==orthographic camera== keeps both the same size, handy when you count tiles. A wider ==field of view== fits more into a perspective shot, but distant targets occupy fewer pixels and the edges can look stretched.",
+  "prompt": "Render the same transforms with perspective and orthographic cameras. Expose vertical FOV and orthographic span independently. Preserve aspect ratio on resize.",
+  "sections": [
+   [
+    "Implementation example",
+    "Orbit the bridge. Set a narrow lens, then widen it without moving the camera. The two sentries shrink together in the perspective view. The map view keeps its own scale."
+   ],
+   [
+    "Common mistakes",
+    "Walking closer changes the relative size of the two sentries. Zooming from a fixed spot changes their framing together. A matching foreground size can hide a very different background."
+   ]
+  ],
+  "related": [
+   [
+    "coordinate-spaces",
+    "Coordinate spaces"
+   ],
+   [
+    "billboarding",
+    "Billboarding"
+   ],
+   [
+    "z-fighting",
+    "Z-fighting"
+   ]
+  ]
+ },
+ {
+  "slug": "coordinate-spaces",
+  "num": "352",
+  "category_id": "3d",
+  "category": "3D graphics",
+  "level": "intro",
+  "name": "Coordinate spaces",
+  "tagline": "Follow one point from a moving hand to a screen marker",
+  "text": "A spark sits by the robot’s hand until it turns. Then the spark hangs in midair. A point in ==local space== is measured from the robot along axes that turn with it. Convert it into ==world space== to place the spark on the bridge, then into ==view space== to see where the camera finds it. Keeping both a parent and a manual copy of its motion can move the spark twice.",
+  "prompt": "Transform the local socket point once through its parent. Apply the inverse camera transform before projection. Keep direction vectors free of translation. Test after animation updates.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag to turn the robot. Compare a fixed world offset with a point carried by the hand. Now orbit the camera. Both markers move on screen, even though their world positions stay put."
+   ],
+   [
+    "Common mistakes",
+    "A rigged hand can move relative to the body. Use the animated bone or socket transform. For a point on deforming cloth, several bones may contribute through skinning."
+   ]
+  ],
+  "related": [
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
+   ],
+   [
+    "camera-projection",
+    "Cameras and projection"
+   ],
+   [
+    "normals",
+    "Normals"
+   ]
+  ]
+ },
+ {
+  "slug": "rasterization",
+  "num": "353",
+  "category_id": "3d",
+  "category": "3D graphics",
+  "level": "deep",
+  "name": "Rasterization and barycentric coordinates",
+  "tagline": "Give a shared edge one owner and interpolate through perspective",
+  "text": "Two triangles make a sail, yet a bright diagonal appears when you blend them. A sample on the seam got shaded twice. An oriented ==edge function== measures which side of a line the sample occupies. A ==top-left rule== settles exact ties. Divide the three opposite-edge values by the triangle area to get ==barycentric coordinates==. Those weights interpolate screen values directly, but surface attributes need a correction for depth.",
+  "prompt": "Normalize winding. Evaluate oriented edges at pixel centers with a consistent half-open rule. Compute attribute weights as (lambda_i / w_i) / sum(lambda_j / w_j). Keep coverage biases out of interpolation.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the gold corner. Each corner contributes a color. White squares on the diagonal mark double coverage. Turn off shared ties, then vary the depth ratio. The edge stays put while the mix of colors changes."
+   ],
+   [
+    "Common mistakes",
+    "Quantizing the shared vertices differently can open a crack even with correct tie handling. Reject zero-area triangles. Post-divide depth already varies linearly on screen, so correcting it like a UV bends the depth plane."
+   ]
+  ],
+  "related": [
+   [
+    "triangle-to-pixel",
+    "From triangle to pixel"
+   ],
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ]
+  ]
+ },
+ {
+  "slug": "visibility-buffer",
+  "num": "354",
+  "category_id": "3d",
+  "category": "3D graphics",
+  "level": "deep",
+  "name": "The visibility buffer",
+  "tagline": "Store the winning triangle and fetch its material later",
+  "text": "A wall hides most of a painted sail. Why write a normal, color and roughness for every tentative winner? A ==visibility buffer== records the visible instance and primitive at each sample. A second pass fetches its vertices and reconstructs the attributes. Burns and Hunt describe a four-byte encoding. That saves traffic only if the extra indirection, interpolation and scattered vertex reads cost less.\n\nThe numbers explain the appeal. At 3840×2160 there are about 8.3 million pixels; a G-buffer with five 32-bit targets writes roughly 166 MB a frame, and every overdrawn fragment pays its full material cost before losing the depth test. A 32-bit visibility buffer is about 33 MB, and materials run once per visible pixel. Unreal's ==Nanite== takes this further with a 64-bit buffer that packs depth above the IDs, so a single atomic max resolves visibility for tiny triangles.\n\nThe second pass has no quads of neighbouring pixels to compare, so it must compute ==analytic derivatives== from the triangle's barycentric gradients to pick mip levels, and it should group pixels by material so one tile does not run every shader. Scenes with few, large triangles and cheap materials often gain nothing.",
+  "prompt": "Reserve an empty ID. Pack stable draw and primitive identifiers with overflow checks. After depth testing, fetch the matching deformed vertices and reconstruct perspective-correct UVs and analytic gradients for explicit texture LOD.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the front sail across the back one. The left panel stores only winners. The right pass reads those IDs and rebuilds a pattern from the three vertices. Compare the storage totals at the same sample count."
+   ],
+   [
+    "Common mistakes",
+    "Two adjacent pixels can belong to unrelated triangles. Differencing their reconstructed UVs creates huge gradients and blurry seams. Alpha cutouts also need coverage information before an ID can win."
+   ]
+  ],
+  "related": [
+   [
+    "rasterization",
+    "Rasterization and barycentric coordinates"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
+   ]
+  ]
+ },
+ {
+  "slug": "texture-compression",
+  "num": "355",
+  "category_id": "textures",
+  "category": "Textures & materials",
+  "level": "core",
+  "name": "Texture block compression",
+  "tagline": "Find the four-by-four squares hiding in a damaged gradient",
+  "text": "A tiny gold star turns brown where it touches a blue banner. With opaque ==BC1==, sixteen texels share two RGB565 endpoints and two interpolated colors. Each texel gets a two-bit choice. That makes eight bytes per 4×4 block, down from 64 bytes of RGBA8. More flexible ==BCn== formats can spend more bits. ==ASTC== keeps 16 bytes per block and lets you choose how many texels share them.",
+  "prompt": "Inspect target GPU support. Compare an opaque BC1 encode against the uncompressed source, evaluate BC5 for paired normal channels and sweep supported ASTC footprints. Report padded bytes for every mip.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the artwork across block boundaries and raise the zoom until the 4×4 blocks are visible. The encoder picks the farthest color pair in each block and snaps every texel to the nearest of four colors on the line between them. The hue ramp along the bottom fails first, because green, cyan and blue in one block do not lie on one line through RGB. Turn on the error view to see the loss multiplied by eight, and read the PSNR under the right panel. A production encoder searches harder for endpoints, but it cannot add a fifth color."
+   ],
+   [
+    "Why it matters today",
+    "At 6×6, an ASTC block averages about 3.56 bits per texel. At 8×8 that drops to 2. Now more edges compete for the same 128 bits. Check the smallest letters and the ends of normal-map grooves for lost detail. Even the 1×1 mip still takes one full block."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ]
+  ]
+ },
+ {
+  "slug": "texture-streaming",
+  "num": "356",
+  "category_id": "textures",
+  "category": "Textures & materials",
+  "level": "core",
+  "name": "Texture streaming",
+  "tagline": "Get the sharp copy to the camera before the player notices",
+  "text": "A shop sign stays blurry for a second after a fast turn. The small ==mip levels== were ready, but the sharp copy was still traveling to the GPU. A streamer estimates how many texels the view needs and fits them into a ==residency budget==. Loading early hides delay at the cost of keeping some textures you may never see.",
+  "prompt": "Pin a coarse tail. Rank finer mip requests by projected footprint and priority. Cap uploads per frame, cancel stale work and preload known camera cuts. Log wanted versus resident mip and pool occupancy.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag between signs faster than uploads finish. Compare demand-only requests with an early request for the next sign. Lower the pool limit until keeping a neighbor sharp evicts the previous one."
+   ],
+   [
+    "Common mistakes",
+    "One 2048² BC1 top level needs 2 MiB. Two such requests cannot fit in 3 MiB even if reads are instantaneous. Repeatedly loading and evicting the same mip points to pressure, while idle room and a long queue point to latency."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "virtual-texturing",
+    "Virtual texturing"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
+   ]
+  ]
+ },
+ {
+  "slug": "virtual-texturing",
+  "num": "357",
+  "category_id": "textures",
+  "category": "Textures & materials",
+  "level": "deep",
+  "name": "Virtual texturing",
+  "tagline": "Bring in just the tiles under the camera",
+  "text": "A cliff fills the horizon, but your player can read one tiny patch of graffiti. Whole-mip streaming brings in detail for the entire cliff. A ==virtual texture== divides each level into pages. A ==page table== points into a smaller physical cache, and feedback tells the streamer which tiles are missing. The extra lookup, page borders and delayed requests are the price of a smaller working set.\n\nid Software shipped this idea in id Tech 5 for Rage: every surface of a level drew from one huge unique texture, streamed in small ==pages== with a few border texels so filtering never reads a neighbour's data. A low-resolution ==feedback pass== writes which page and mip each pixel wants; the CPU reads it back, loads the missing pages into the physical cache, and updates the page table.\n\nThe cost shows when the camera turns quickly: requests arrive a frame or more late, so the shader falls back to a coarser mip and detail pops in. Every texture read also becomes two dependent reads, and anisotropic filtering needs wider borders. Engines today use it for terrain and large unique surfaces rather than for every material.",
+  "prompt": "Build a tiled mip pyramid with filter borders and a pinned root. Deduplicate feedback, prioritize visible parents, upload within budget and publish mappings only after their data is ready. Invalidate old mappings before reusing slots.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the viewport across the map. Colored frames show which fine pages are ready. Shrink the cache and revisit the same spot. A missing page should show a coarser parent until the upload finishes."
+   ],
+   [
+    "Why it matters today",
+    "Barrett’s sparse texture demonstration separates logical addresses from physical storage. The id Tech 5 MegaTexture work shows why feedback order matters. If a camera cut requests thousands of children first, entire regions can stay blurry while one corner gets sharp."
+   ]
+  ],
+  "related": [
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ]
+  ]
+ },
+ {
+  "slug": "surface-finish",
+  "num": "358",
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "level": "intro",
+  "name": "A moving highlight",
+  "tagline": "Tell polished metal from matte paint by moving a lamp",
+  "text": "Drag a lamp past two red balls. On one, a bright dot races over the paint. On the other, a broad patch fades in and out. That bright reflection is a ==highlight==. More ==roughness== spreads the reflected light across more directions. A polished surface can flash between pixels, so very sharp highlights need careful filtering.",
+  "prompt": "Render two equal spheres under the same white light with a GGX distribution, Smith visibility and Schlick Fresnel. Expose roughness and metalness separately and keep exposure fixed.",
+  "sections": [
+   [
+    "Implementation example",
+    "Keep the lamp moving and match the two finishes. Then switch the right ball to metal. Look at the color in the highlight and the loss of diffuse paint color away from it."
+   ],
+   [
+    "Why it matters today",
+    "Darkening an entire texture to hide a hot spot changes the shadow side too. Check the finish under a second lamp direction. The SIGGRAPH Physically Based Shading in Theory and Practice course connects Hoffman’s light model to the artist controls in Burley’s Disney material and Karis’s Unreal implementation."
+   ]
+  ],
+  "related": [
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ]
+  ]
+ },
+ {
+  "slug": "hair-shading",
+  "num": "359",
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "level": "deep",
+  "name": "Hair and fiber scattering",
+  "tagline": "Follow the two highlights that travel across a lock of hair",
+  "text": "A glossy ponytail looks like a plastic helmet. Rotate a lamp and real strands show different bands of light. The ==Marschner model== separates surface reflection (R), transmission through the fiber (TT) and a path with an internal reflection (TRT). The last two pass through pigment. Tracking this directional response needs a stable ==strand tangent== and more work than a single surface highlight.",
+  "prompt": "Build consistent root-to-tip tangents. Isolate R, TT and TRT in reference views. Test shifted longitudinal lobes and absorption against a fiber reference under a moving light. Profile transparent overdraw separately.",
+  "sections": [
+   [
+    "Implementation example",
+    "Move the light across the lock. Compare a single band with two shifted bands. Increase pigment absorption and watch the secondary band fade first. This front-lit approximation leaves out backlit TT."
+   ],
+   [
+    "Common mistakes",
+    "A mirrored card can reverse the tangent and swap the highlight shifts. Draw tangent directions before compensating with a painted bright stripe. At distance, filter the strand response as many fibers collapse into a pixel."
+   ]
+  ],
+  "related": [
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ]
+  ]
+ },
+ {
+  "slug": "eye-shading",
+  "num": "360",
+  "category_id": "materials",
+  "category": "Materials & surfaces",
+  "level": "deep",
+  "name": "Cornea, iris and catchlights",
+  "tagline": "Keep the reflected window separate from the iris beneath it",
+  "text": "A character looks sideways and a painted white dot follows the pupil. A real ==catchlight== reflects off the smooth outer ==cornea==. The colored iris sits deeper, seen along a refracted ray. Separating those surfaces gives the eye depth, at the cost of another intersection and careful handling where the iris meets the white of the eye.",
+  "prompt": "Intersect the outer eye, compute reflection from its normal, refract the view ray into a recessed iris plane and reject invalid intersections. Keep the sharp reflected component out of skin diffusion.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the gaze left and right. Compare a baked glint with reflection from the curved surface. Move the lamp independently. The reflected spot should answer the lamp even when the pupil holds still."
+   ],
+   [
+    "Common mistakes",
+    "A second transparent shell can double the highlight if the underlying eye also reflects the same interface. At grazing angles a nearly parallel ray may miss the iris. Fall back to the surrounding eye surface instead of stretching its last texel."
+   ]
+  ],
+  "related": [
+   [
+    "subsurface-scattering",
+    "Subsurface scattering and translucency"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ]
+  ]
+ },
+ {
+  "slug": "shadow-resolution",
+  "num": "361",
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "level": "core",
+  "name": "Cascades and virtual shadow maps",
+  "tagline": "Spend shadow texels where the player can see them",
+  "text": "Sunlight cuts a staircase across the doorstep, and the thin shadow of a fence rail breaks into dashes. The shadow map is not too small; it is spread too thin. A 2048-wide map stretched over 512 m gives each texel 25 cm, while a pixel near the camera covers a few millimetres of ground. The ground right in front of the player needs the most texels and gets the same share as the hills on the horizon.\n\n==Cascaded shadow maps== cut the view into depth slices and fit a separate map to each one. Cover just the first 32 m with the same 2048 texels and each spans about 1.6 cm. Where to cut is the ==split scheme==: uniform splits waste the near map, purely logarithmic splits leave the far ones huge, so engines blend the two. When the camera moves, each map must also slide in whole texels (==texel snapping==), or the shadow edges crawl every frame.\n\nThe cost is draws and memory. Every cascade renders its casters again, so a tree in two slices is drawn twice, and the slices need blending at their borders so the switch in sharpness does not show as a line on the ground.",
+  "prompt": "Fit stable light-space bounds to each split, snap the origin to a texel and blend across split boundaries. Compare caster draws with virtual page requests and invalidations on an equivalent camera route.",
+  "sections": [
+   [
+    "Implementation example",
+    "The camera walks down a fenced path. The left view uses one 1024-texel map out to 100 m, about 15 cm per texel at 5 m, so the rail shadows near the bottom become staircases and post shadows drop out. The right view splits the same distance into cascades with the practical split scheme. Drag sideways to swing the sun, move the log/uniform slider to see the splits move, turn on cascade colors to see each map's slice, and switch off snapping to watch the near shadow edges crawl as the camera moves."
+   ],
+   [
+    "Why it matters today",
+    "==Virtual shadow maps== subdivide a large logical map into pages. Directional clipmaps cover different scales. Rendering requested pages and reusing cached ones helps a static street, but wind moving every tree can invalidate many pages every frame."
+   ]
+  ],
+  "related": [
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "virtual-texturing",
+    "Virtual texturing"
+   ],
+   [
+    "soft-shadows",
+    "Contact-hardening shadows"
+   ]
+  ]
+ },
+ {
+  "slug": "soft-shadows",
+  "num": "362",
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "level": "deep",
+  "name": "Contact-hardening shadows",
+  "tagline": "Find the blocker before choosing a blur radius",
+  "text": "A chair touches the floor with sharp shadows at its feet and a soft shadow under the seat. ==Percentage-closer filtering== (PCF) averages nearby lit-or-shadowed answers. A fixed radius gives both parts the same softness. ==PCSS== first searches for blockers, estimates their mean depth and widens the filter as the gap grows. That search costs extra shadow reads.\n\nPCSS uses similar triangles. If the light has width w, the blocker sits at depth d_b and the receiver at d_r, the ==penumbra== is about w·(d_r − d_b)/d_b wide. Near contact d_r ≈ d_b and the edge is sharp; under the seat the gap grows and so does the blur.\n\nThe price is texture reads. A fixed 3×3 or 4×4 PCF kernel costs 9–16 shadow-map taps per pixel. PCSS adds a ==blocker search== of 16–32 taps and then filters with a kernel that can reach 32–64 taps for wide penumbrae, so engines cap the radius, use Poisson disks with per-pixel rotation and let temporal anti-aliasing hide the remaining noise. Ray-traced shadows get the same contact hardening from the light's real shape but need a denoiser.",
+  "prompt": "Search a bounded region in linear light distance, reject non-blockers, return lit when none remain and estimate penumbra width as sourceWidth × (receiver − blocker) / blocker. Convert to map texels using the projection. Filter comparisons.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the blocker up from near the receiver. Compare the fixed kernel with the radius computed from the depth map. Double the emitter width while holding the gap steady."
+   ],
+   [
+    "Common mistakes",
+    "Averaging raw depth first creates an imaginary blocker. A single average blocker distance also fails when a near pole overlaps a distant roof. Check thin blockers and bias at the largest radius."
+   ]
+  ],
+  "related": [
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "shadow-resolution",
+    "Cascades and virtual shadow maps"
+   ],
+   [
+    "area-lights",
+    "Area lights and light shapes"
+   ]
+  ]
+ },
+ {
+  "slug": "light-probes",
+  "num": "363",
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "level": "deep",
+  "name": "Light probes and spherical harmonics",
+  "tagline": "Rotate a surface under a compressed sky",
+  "text": "A moving hero stands between a blue skylight and a warm floor. One ambient color cannot light the helmet blue on top and orange underneath. A ==light probe== records light by direction. Diffuse surfaces smooth out much of that variation, so three bands of ==spherical harmonics== can approximate the result with nine coefficients per color. Sharp mirror images need another representation.\n\nNine coefficients for each of red, green and blue makes 27 numbers per probe, small enough to place thousands through a level and blend between the nearest eight at runtime. Ramamoorthi and Hanrahan showed why it works: the cosine lobe of a diffuse surface acts as a strong low-pass filter, so almost all of the energy of ==irradiance== sits in the first three bands.\n\nIt breaks in two places. A single bright, small light needs higher bands than you kept, and the truncated series rings, painting a dark negative lobe on the far side; ==windowing== the coefficients trades sharpness for no ringing. And a grid of probes knows nothing about walls, so a probe outside a dark room can light the inside of it. That leak is what the visibility data in DDGI is for.",
+  "prompt": "Project linear incident radiance onto real orthonormal SH with solid-angle weights. Apply Lambertian band factors π, 2π/3 and π/4 once, then divide by π for unit diffuse reflection. Interpolate matching coefficients in a common frame.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the bright patch around the sphere. Compare a constant average with the reconstructed directional response. Drop the last band and inspect the change along the boundary between light and dark."
+   ],
+   [
+    "Why it matters today",
+    "Ramamoorthi and Hanrahan exploit the smoothing of diffuse irradiance. Sloan, Kautz and Snyder’s ==precomputed radiance transfer== also bakes how static geometry blocks or redirects light. Moving a baked occluder invalidates that transfer even if the incident lighting stays low frequency."
+   ]
+  ],
+  "related": [
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "image-based-lighting",
+    "Image-based lighting"
+   ],
+   [
+    "dynamic-gi",
+    "Dynamic bounce light with DDGI and Lumen"
+   ]
+  ]
+ },
+ {
+  "slug": "dynamic-gi",
+  "num": "364",
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "level": "deep",
+  "name": "Dynamic bounce light with DDGI and Lumen",
+  "tagline": "Track what a probe can see as a room changes",
+  "text": "Close a door and the wall stays bright for several frames. ==Dynamic diffuse global illumination== (DDGI) updates probes with traced rays and keeps some previous lighting to hide noise. RTXGI stores directional irradiance and distance statistics. High ==hysteresis== smooths sampling noise but preserves yesterday’s light after a change.\n\nEach DDGI probe traces a few hundred rays per frame, shades the hits using last frame's probes for the extra bounces, and blends the result into a small ==octahedral map== of irradiance. It also stores the mean and squared mean of hit distances; a Chebyshev test on those moments stops a probe behind a wall from lighting the room it cannot see.\n\nUnreal's ==Lumen== attacks the same problem differently: it traces screen-space rays first, then signed distance fields or hardware ray tracing against a simplified surface cache, and gathers the result per pixel instead of only per probe. Both depend on temporal accumulation. Lower the hysteresis and light responds in a frame or two but flickers; raise it and doors take half a second to darken.",
+  "prompt": "Track directional mean distance and second moment per probe. Weight interpolation by estimated visibility, normalize surviving weights and invalidate history on large changes. Record the probe update budget and lag.",
+  "sections": [
+   [
+    "Implementation example",
+    "Move the lamp across the partition. The upper estimate blends nearby probes by distance alone. The lower estimate also uses blocker distance moments. Increase history weight and watch how long the old pool of light survives."
+   ],
+   [
+    "Why it matters today",
+    "==Lumen== takes a different route. Screen traces can use visible detail, scene traces cover misses and a surface cache supplies lighting at hits. In the SIGGRAPH 2022 presentation Wright and colleagues show how screen probes gather that light. Check cache coverage when an off-screen wall stops contributing, and probe visibility when light crosses an opaque wall."
+   ]
+  ],
+  "related": [
+   [
+    "light-probes",
+    "Light probes and spherical harmonics"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "ray-tracing",
+    "Real-time ray tracing"
+   ]
+  ]
+ },
+ {
+  "slug": "bvh-construction",
+  "num": "365",
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "level": "deep",
+  "name": "Building a BVH with surface area costs",
+  "tagline": "Trade build time for fewer ray tests",
+  "text": "A ray misses the crowd, yet it enters a child box and tests half the scene. Splitting at the median kept the counts even, but one box spans the empty courtyard. The ==surface area heuristic== (SAH) estimates traversal cost from child surface areas and primitive counts. Wald’s ==binned SAH== tests a handful of boundaries instead of sorting every possible split.\n\nThe SAH prices a split as C = C_trav + (A_L/A)·N_L·C_isect + (A_R/A)·N_R·C_isect, where A_L/A is the chance a random ray that hits the parent also hits the left child. A big empty box is expensive even with few triangles in it. Binning sorts primitive centroids into 16 or 32 buckets per axis and evaluates only the bucket boundaries, which keeps a build close to linear time.\n\nAnimated scenes change the trade. ==Refitting== only grows the existing boxes and costs almost nothing, but quality decays as characters move. Karras's ==LBVH== sorts triangles along a Morton curve and builds the whole tree in parallel on the GPU in milliseconds, with worse boxes than SAH. Ray tracing APIs expose this choice as fast-build versus fast-trace flags.",
+  "prompt": "Bin centroids per axis, accumulate counts and full primitive bounds from both ends, then minimize Ctrav + Cisect × (AL NL + AR NR) / Aparent. Compare against the leaf cost and reject empty partitions.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the ray through the gap. Compare equal counts with a split chosen from bins. Look at both child boxes and the actual primitive test count. A lower estimated cost can still lose on one particular ray."
+   ],
+   [
+    "Common mistakes",
+    "Centroids choose bins, but surface areas must bound whole primitives. Coincident centroids need a leaf or a forced fallback for a hard leaf cap. For deforming geometry, compare refit cost plus tracing time with periodic rebuilds."
+   ]
+  ],
+  "related": [
+   [
+    "ray-tracing",
+    "Real-time ray tracing"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "path-tracing",
+    "Path tracing"
+   ]
+  ]
+ },
+ {
+  "slug": "restir",
+  "num": "366",
+  "category_id": "light",
+  "category": "Lighting & ray tracing",
+  "level": "deep",
+  "name": "ReSTIR for many lights",
+  "tagline": "Reuse promising light samples without counting them twice",
+  "text": "A neon alley has hundreds of lamps, but a random shadow ray usually finds one too dim to matter. A ==reservoir== keeps one candidate, the sum of weights and the number represented. A new weight w replaces the winner with probability w divided by the updated sum. ==ReSTIR== reuses candidates across time and nearby pixels. It saves visibility rays but adds history, validation and correlated noise.",
+  "prompt": "Use candidate weight target / proposal. Store winner, weight sum and M. Re-evaluate the target at the destination before merging compatible reservoirs. Normalize by M times the selected target and test final visibility. Reject stale light IDs and invalid reprojections.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the brightest lamp across the floor. Compare one uniformly sampled light with weighted selection and temporal reuse. Both panels spend one visibility test per pixel. Increase the candidate count and watch the noise near the brightest patch."
+   ],
+   [
+    "Common mistakes",
+    "A retained winner represents many draws. Counting it once while keeping its full weight brightens the frame. Reusing an old shadow decision can also leave light behind moving blockers. Compare the time average against exhaustive direct lighting before adding a denoiser."
+   ]
+  ],
+  "related": [
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "path-tracing",
+    "Path tracing"
+   ],
+   [
+    "denoising",
+    "Ray tracing denoisers"
+   ]
+  ]
+ }
+]

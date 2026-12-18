@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Systems design
+
+- progress stalls with no way to earn: [Resource flow diagrams (Machinations)](../../game-balance/lessons/resource-flow-diagrams.md)
+
 ## Audio
 
 - audio CPU spikes when many emitters are in range: [Voice limiting and priority](../../game-audio/lessons/voice-limiting.md)
@@ -43,6 +47,10 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Multiplayer
 
 - freeze at zone border; seamless travel stalls: [Server transfer](../../game-networking/lessons/server-transfer.md)
+
+## Physics engines
+
+- A pendulum freezes at the top of its arc: [Sleeping and simulation islands](../../game-physics/lessons/simulation-islands.md)
 
 ## GPU programming
 

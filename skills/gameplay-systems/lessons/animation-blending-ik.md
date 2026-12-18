@@ -51,6 +51,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Blend Trees](https://docs.unity3d.com/Manual/class-BlendTree.html) (Unity, 2024). 1D and 2D blend trees, threshold setup and foot-timing considerations.
 - [Half-Life SDK: StudioModelRenderer.cpp](https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp) (Valve, 1999). Skeletal models: bones set up per frame, with StudioSlerpBones blending two animations by spherical interpolation of bone rotations.
 - [Faceposer](https://developer.valvesoftware.com/wiki/Faceposer) (Valve, 2026). Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions.
+- [FABRIK Animation Blueprint in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine) (Epic Games). Compare precision, chain roots and iteration caps.
 
 Shipped games:
 

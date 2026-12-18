@@ -24,7 +24,7 @@ For each screen column, build a ray from the camera and the camera plane and ste
 
 **Check:** In a square room with the camera at the center, the four wall hit distances along the axes are equal (within 1e-6). Every ray in the debug view ends on a wall cell, none inside one.
 
-**Lessons:** [Raycasting](../../game-collision/lessons/raycasting.md), [Raycasting: 3D from a 2D map (1992)](../../game-history/lessons/raycast-rendering.md)
+**Lessons:** [Raycasting](../../game-collision/lessons/raycasting.md), [Wolfenstein 3D and the grid maze](../../game-classic-engines/lessons/raycast-rendering.md)
 
 - [Raycasting (Lode's Computer Graphics Tutorial)](https://lodev.org/cgtutor/raycasting.html) (Lode Vandevenne, 2004). The grid walk in detail with a diagram of the step variables.
 - [Super Fast Ray Casting in Tiled Worlds using DDA](https://www.youtube.com/watch?v=NbSee-XM7WA) (javidx9 (OneLoneCoder), 2021). A video build of the same algorithm that shows each ray step by step.
@@ -35,7 +35,7 @@ Use the distance perpendicular to the camera plane, not the length of the ray, a
 
 **Check:** A straight wall seen face-on has a perfectly straight top edge: every column's height is within 1 px of the next. Switching to the ray length makes it bow, which shows the fisheye error you removed.
 
-**Lessons:** [Raycasting: 3D from a 2D map (1992)](../../game-history/lessons/raycast-rendering.md)
+**Lessons:** [Wolfenstein 3D and the grid maze](../../game-classic-engines/lessons/raycast-rendering.md)
 
 - [Raycasting (Lode's Computer Graphics Tutorial)](https://lodev.org/cgtutor/raycasting.html) (Lode Vandevenne, 2004). Explains the perpendicular distance and why it removes the fisheye effect.
 - [Ray-Casting Tutorial](https://permadi.com/1996/05/ray-casting-tutorial-table-of-contents/) (F. Permadi, 1996). Derives the projection with trigonometry for comparison.

@@ -2,7 +2,7 @@
 
 Also called: procedural walk, procedural locomotion, procedural legs, foot IK, foot placement, leg IK, pelvis offset, Full Body IK, FBIK, PBIK, Animation Rigging, Control Rig, IK Rig, look at, aim constraint, Multi-Aim Constraint, Two Bone IK, OnAnimatorIK, Stride Warping, Slope Warping, spring bones, critically damped spring, second-order dynamics.
 
-Motion computed by code: feet that find the ground and parts that lag behind. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/procedural-animation/
+Adapt a stride to uneven ground. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/procedural-animation/
 
 ## Symptoms
 

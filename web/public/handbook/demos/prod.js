@@ -144,30 +144,35 @@
 
   // ---------- Async asset loading ----------
   define('async-asset-loading', {
+    tip: 'Tap along the corridor to set the preload marker and restart',
     h: 400, fidelity: 'model',
     modelNote: 'Models blocking versus prefetched streaming from a chosen storage bandwidth and arena size; no files are read from your drive.',
     hint: 'The player walks to a door, and behind it is a 300 MB arena. The only difference is when the loading starts.',
     params: [{ k: 'mb', label: 'Arena size', min: 50, max: 800, step: 50, v: 300, unit: ' MB' }, { k: 'disk', label: 'Storage speed', type: 'select', options: ['HDD 100 MB/s', 'SATA SSD 500 MB/s', 'NVMe 3000 MB/s'], v: 'SATA SSD 500 MB/s' },
       { k: 'ahead', label: 'Bottom: request ahead', min: 0, max: 400, step: 20, v: 260, unit: ' px' }],
     init: () => ({ t: 0, L: [{ x: 40, state: 'idle', p: 0, stall: 0, f: [] }, { x: 40, state: 'idle', p: 0, stall: 0, f: [] }] }),
-    update(S, dt, P) {
+    update(S, dt, P, I) {
+      if (I.mouse.clicked) Object.assign(S, this.init(), { ahead: U.clamp(470 - I.mouse.x, 0, 430), setting: P.ahead });
+      if (S.setting !== P.ahead) S.ahead = null;
+      const ahead = S.ahead ?? P.ahead;
       S.t += dt; const rate = parseInt(P.disk.split(' ').slice(-2)[0], 10), loadS = P.mb / rate, door = 470;
       S.L.forEach((l, i) => {
         if (l.x > 640) Object.assign(l, { x: 40, state: 'idle', p: 0, stall: 0 });
         let ms = 16 * (0.9 + 0.2 * U.hash(Math.floor(S.t * 60), i));
         if (l.stall > 0) { l.stall -= dt; if (l.stall <= 0) { l.state = 'loaded'; l.freeze = loadS * 1000; l.f.push(l.freeze); } return; }
-        if (i === 0 && l.x >= door - 14 && l.state === 'idle') l.stall = Math.min(2.5, loadS);
-        if (i === 1 && l.x >= door - P.ahead && l.state === 'idle') l.state = 'loading';
+        if (i === 0 && l.x >= door - 14 && l.state === 'idle') l.stall = loadS;
+        if (i === 1 && l.x >= door - Math.max(6, ahead) && l.state === 'idle') l.state = 'loading';
         if (l.state === 'loading') { l.p += dt / loadS; ms += 0.6; if (l.p >= 1) l.state = 'loaded'; }
         const blocked = i === 1 && l.x >= door - 6 && l.state !== 'loaded'; if (!blocked) l.x += 90 * dt; l.waiting = blocked;
         l.f.push(ms); if (l.f.length > 240) l.f.shift(); });
     },
     draw(ctx, S, P, W, H) {
+      const ahead = S.ahead ?? P.ahead;
       const slowest = [Math.max(worst(S.L[0].f), Math.round(S.L[0].freeze || 0)), worst(S.L[1].f)], rate = parseInt(P.disk.split(' ').slice(-2)[0], 10);
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: 'load at the door', good: false, verdict: S.L[0].stall > 0 ? 'frozen' : `${slowest[0] > 100 ? `${(slowest[0] / 1000).toFixed(2)} s frozen` : `worst frame ${slowest[0]} ms`}`, caption: `${P.mb} MB at ${rate} MB/s must be read first, and the whole game waits` },
-        { label: 'start loading on the way', good: true, verdict: S.L[1].waiting ? 'the door waits' : `worst frame ${slowest[1]} ms`, verdictGood: !S.L[1].waiting, caption: P.ahead ? 'the room loads while the player walks, so the door just opens' : 'the door has to wait, but the game does not freeze' },
+        { label: 'start loading on the way', good: true, verdict: S.L[1].waiting ? 'the door waits' : `worst frame ${slowest[1]} ms`, verdictGood: !S.L[1].waiting, caption: Math.max(0, ahead - 6) / 90 >= P.mb / rate ? 'the room can finish loading during the walk' : 'the door has to wait, but the game keeps running' },
       ], (ctx, w, h, i) => {
         const lane = S.L[i], ground = 138, door = 470, ready = lane.state === 'loaded', frozen = lane.stall > 0, time = frozen ? 0 : S.t;
         U.world(ctx, 0, 0, door, ground + 12, { theme: 'castle', line: ground, ground: true, seed: 3 });
@@ -186,7 +191,7 @@
         ctx.restore();
         U.wall(ctx, door - 14, 30, 28, ground - 92);
         U.prop(ctx, ready && lane.x > door - 40 ? 'doorOpen' : 'door', door, ground, 62);
-        if (i && P.ahead) { const x = door - P.ahead; ctx.fillStyle = C.info; for (let y = 40; y < ground; y += 8) ctx.fillRect(x - 1, y, 2, 4); U.tag(ctx, x, 54, 'start loading', C.info); }
+        if (i && ahead) { const x = door - ahead; ctx.fillStyle = C.info; for (let y = 40; y < ground; y += 8) ctx.fillRect(x - 1, y, 2, 4); U.tag(ctx, x, 54, 'start loading', C.info); }
         U.shadow(ctx, lane.x, ground);
         U.hero(ctx, lane.x, ground, { h: 36, color: i ? C.good : C.accent, run: lane.waiting || frozen ? null : S.t * 16 });
         if (frozen) { ctx.globalAlpha = 0.5; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, ground + 12); ctx.globalAlpha = 1; U.tag(ctx, door, 84, `game frozen: reading ${P.mb} MB`, C.bad); }
@@ -254,15 +259,21 @@
   // ---------- Ability systems ----------
   const ABS = [['Fireball', 20, 4, C.accent], ['Dash', 10, 2, C.info], ['Heal', 30, 8, C.good]];
   define('gameplay-ability-system', {
+    tip: 'Tap an ability to cast it or tap the scene to apply silence',
     h: 420, fidelity: 'model',
     modelNote: 'Compares ad-hoc per-ability checks against a centralized state-and-cooldown gate on simulated button mashes to illustrate rule-drift bugs.',
     hint: 'A player presses every button while the brute stuns them now and then. A red robot used something it should not.',
     params: [{ k: 'mash', label: 'Button presses per second', min: 1, max: 12, step: 1, v: 6 }, { k: 'stun', label: 'Stun / silence frequency', min: 0, max: 1, step: 0.1, v: 0.5 }],
     init: () => ({ t: 0, acc: 0, k: 0, L: [0, 1].map(() => ({ mana: 100, cd: [0, 0, 0], log: [], bad: [] })), stun: 0, sil: 0 }),
-    update(S, dt, P) {
+    update(S, dt, P, I) {
       S.t += dt; S.stun = Math.max(0, S.stun - dt); S.sil = Math.max(0, S.sil - dt); if (U.hash(Math.floor(S.t * 2), 77) < P.stun * 0.12 && !S.stun && !S.sil) { if (U.hash(Math.floor(S.t * 2), 78) < 0.5) S.stun = 1.5; else S.sil = 2; }
       S.L.forEach((l) => { l.mana = Math.min(100, l.mana + 8 * dt); l.cd = l.cd.map((c) => Math.max(0, c - dt)); l.log = l.log.filter((e) => S.t - e.t < 6); l.bad = l.bad.filter((t) => S.t - t < 10); });
-      S.acc += dt * P.mash; while (S.acc >= 1) { S.acc -= 1; const a = Math.floor(U.hash(S.k++, 5) * 3), [name, cost, cd] = ABS[a];
+      const tapped = I.mouse.clicked && I.mouse.x >= 456;
+      if (I.mouse.clicked && !tapped) S.sil = 2;
+      if (I.mouse.clicked) S.manualUntil = S.t + 2;
+      if (tapped) S.acc = 1;
+      else if (!(S.manualUntil > S.t)) S.acc += dt * P.mash;
+      while (S.acc >= 1) { S.acc -= 1; const a = tapped ? U.clamp(Math.floor((I.mouse.x - 456) / 56), 0, 2) : Math.floor(U.hash(S.k++, 5) * 3), [name, cost, cd] = ABS[a];
         S.L.forEach((l, i) => { let ok, why = '';
           if (i) { ok = !S.stun && !(S.sil && a !== 1) && l.mana >= cost && !l.cd[a]; why = S.stun ? 'stunned' : S.sil && a !== 1 ? 'silenced' : l.mana < cost ? 'no mana' : l.cd[a] ? 'cooldown' : ''; }
           else { ok = a === 0 ? !S.stun && !S.sil && l.mana >= cost && !l.cd[a] : a === 1 ? l.mana >= cost && !l.cd[a] : !S.stun && !S.sil && l.mana >= cost; why = ok ? '' : 'blocked'; }
@@ -305,6 +316,7 @@
   // ---------- Save games ----------
   const CRASHES = { 'During write': 2.1, 'Before replacement': 3.7, 'After commit': 4.5, 'No crash': Infinity };
   define('save-games', {
+    tip: 'Drag along the save timeline to inspect a checkpoint',
     h: 400, duration: 7, fidelity: 'model',
     modelNote: 'A deterministic timeline model of in-place overwrites versus temp-file atomic replacement and schema migration; it performs no real disk I/O.',
     hint: 'Choose when power fails. Scrub to reload and compare the last readable checkpoint. The model assumes an atomic replacement on one filesystem and a durable commit.',
@@ -314,7 +326,7 @@
       { k: 'migrate', label: 'Migration available', type: 'bool', v: true },
     ],
     init: () => ({ t: 0 }),
-    update(S, dt) { S.t = (S.t + dt) % 7; },
+    update(S, dt, P, I) { S.t = I.mouse.down ? U.clamp((I.mouse.x - 270) / 350, 0, 1) * 7 : (S.t + dt) % 7; },
     draw(ctx, S, P, W, H) {
       const cutoff = CRASHES[P.failure], time = Math.min(S.t, cutoff), crashed = S.t >= cutoff, reload = S.t >= 5, written = U.clamp((time - 1) / 2.4, 0, 1), committed = time >= 4;
       const lanes = [0, 1].map((i) => {

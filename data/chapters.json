@@ -3,15 +3,27 @@
   "name": "Start here",
   "chapters": {
    "history": {
-    "title": "Origins of video games",
-    "description": "Where games came from: lab experiments, hardwired arcade boards, tiny consoles and the jump to 3D, and how each limit shaped design.",
+    "title": "Origins",
+    "description": "Trace a ball on a lab display, aim a hardwired paddle and build a console picture before the TV outruns you.",
     "lessons": [
      "first-video-games",
+     "spacewar-gravity",
      "arcade-hardware",
-     "racing-the-beam",
+     "hardware-generations",
      "tiles-and-sprites",
+     "mode-7",
+     "racing-the-beam"
+    ]
+   },
+   "landmark-engines": {
+    "title": "Engines that changed games",
+    "description": "Walk a grid maze, open a sightline through several rooms and step through a software renderer one wall at a time.",
+    "lessons": [
      "raycast-rendering",
-     "hardware-generations"
+     "build-portals",
+     "playstation-polygons",
+     "doom-renderer",
+     "quake-surface-cache"
     ]
    }
   }
@@ -19,10 +31,48 @@
  {
   "name": "Design & feel",
   "chapters": {
+   "design": {
+    "title": "Game design",
+    "description": "Start with what the player does and feels: core loops, verbs and the MDA lens, then teaching, readable threats, difficulty, rewards and motivation, and the interface laws behind fast decisions.",
+    "lessons": [
+     "core-loop-and-verbs",
+     "mda-framework",
+     "teaching-through-level-design",
+     "telegraphing",
+     "feedback-latency",
+     "flow-and-difficulty",
+     "risk-reward",
+     "reward-schedules",
+     "player-motivation-sdt",
+     "dynamic-difficulty-adjustment",
+     "hicks-law-choice",
+     "fitts-law"
+    ]
+   },
+   "feel": {
+    "title": "Game feel",
+    "description": "What makes controls feel good, felt first and then built: the three layers of feel and juice, forgiveness timers, acceleration and cameras, then attack timing, jump math and hit stop.",
+    "lessons": [
+     "what-is-game-feel",
+     "juice-and-feedback-layers",
+     "coyote-time",
+     "screen-shake",
+     "acceleration-and-friction",
+     "easing",
+     "input-buffering",
+     "invincibility-frames",
+     "camera-deadzone",
+     "camera-look-ahead",
+     "attack-phases-and-cancel-windows",
+     "jump-arcs-from-height-and-time",
+     "hit-stop"
+    ]
+   },
    "creativity": {
     "title": "Creative craft & ideation",
-    "description": "How human designers spark original mechanics: constraints, rapid grayboxing, remixes, systemic emergence, incubation and honest playtesting.",
+    "description": "How designers find original mechanics: toys before goals, constraints, fast grayboxes, remixes, systemic emergence, incubation and honest playtesting.",
     "lessons": [
+     "toys-and-goals",
      "creative-constraints",
      "rapid-prototyping",
      "combinatorial-ideation",
@@ -31,40 +81,14 @@
      "playtesting-and-kill-your-darlings"
     ]
    },
-   "design": {
-    "title": "Game design",
-    "description": "Difficulty, rewards, readability and teaching — and the brain science behind why they work.",
-    "lessons": [
-     "teaching-through-level-design",
-     "telegraphing",
-     "feedback-latency",
-     "hicks-law-choice",
-     "fitts-law",
-     "flow-and-difficulty",
-     "risk-reward",
-     "reward-schedules"
-    ]
-   },
-   "feel": {
-    "title": "Game feel",
-    "description": "The small timing tricks that make controls feel responsive and hits feel heavy.",
-    "lessons": [
-     "acceleration-and-friction",
-     "easing",
-     "coyote-time",
-     "input-buffering",
-     "camera-deadzone",
-     "hit-stop",
-     "screen-shake",
-     "invincibility-frames"
-    ]
-   },
    "sysdesign": {
     "title": "Systems design",
-    "description": "Economies, progression, loot, damage and stats: the numbers behind long-term play, and how to balance them.",
+    "description": "The numbers behind long-term play: feedback loops, progression, economies and their flow diagrams, loot, damage and stats, and balancing by simulation.",
     "lessons": [
+     "feedback-loops",
      "progression-curves",
      "economy-sinks-and-faucets",
+     "resource-flow-diagrams",
      "loot-tables-and-pity",
      "damage-formulas",
      "stat-modifiers",
@@ -146,12 +170,17 @@
   "chapters": {
    "time": {
     "title": "Game loop & time",
-    "description": "Frame pacing, fixed steps and distributing work across frames.",
+    "description": "Follow a button press through simulation, rendering and display. Measure pacing, latency and replay drift.",
     "lessons": [
+     "anatomy-of-a-frame",
      "delta-time",
-     "fixed-timestep",
      "frame-budget",
-     "time-slicing"
+     "fixed-timestep",
+     "physics-interpolation",
+     "time-slicing",
+     "frame-pacing",
+     "input-latency",
+     "simulation-determinism"
     ]
    },
    "collision": {
@@ -161,44 +190,67 @@
      "hitbox-hurtbox",
      "raycasting",
      "tunneling",
-     "spatial-partitioning"
+     "spatial-partitioning",
+     "sweep-and-prune",
+     "separating-axis",
+     "kinematic-controller",
+     "conservative-advancement",
+     "gjk-epa"
     ]
    },
    "physics": {
     "title": "Physics engines",
-    "description": "How a physics step works inside: integrators, constraints and solvers, and why simulations explode, jitter or stretch.",
+    "description": "From one spinning crate to sleeping islands, stable stacks, cloth and deformable bodies.",
     "lessons": [
+     "rigid-bodies",
+     "friction-restitution",
      "integrators",
-     "constraint-solvers"
+     "physics-joints",
+     "constraint-solvers",
+     "simulation-islands",
+     "stacking-stability",
+     "position-based-dynamics",
+     "cloth-simulation",
+     "soft-bodies"
     ]
    },
    "animation": {
     "title": "Animation",
     "description": "How characters move: skinning, root motion, motion matching, procedural animation, ragdolls, secondary motion, faces and retargeting.",
     "lessons": [
+     "keyframe-animation",
      "skeletal-skinning",
      "root-motion",
-     "motion-matching",
+     "retargeting",
      "procedural-animation",
-     "ragdolls",
      "secondary-motion",
      "facial-animation",
-     "retargeting"
+     "ragdolls",
+     "chain-ik",
+     "dual-quaternion-skinning",
+     "animation-compression",
+     "inertialization",
+     "motion-matching",
+     "learned-motion-matching"
     ]
    },
    "systems": {
     "title": "Gameplay systems",
-    "description": "Organize behavior, reuse objects, stream worlds and save player progress.",
+    "description": "Route inputs, select cameras, reuse objects, stream worlds, migrate saves and run scripts.",
     "lessons": [
+     "input-actions",
      "state-machine",
-     "gameplay-ability-system",
-     "animation-blending-ik",
+     "camera-system",
      "particle-system",
      "object-pooling",
      "seeded-noise",
+     "gameplay-ability-system",
+     "animation-blending-ik",
      "async-asset-loading",
      "chunk-streaming",
      "save-games",
+     "save-migrations",
+     "script-vm",
      "fixed-point-math"
     ]
    },
@@ -253,61 +305,78 @@
   "chapters": {
    "3d": {
     "title": "3D graphics",
-    "description": "Depth, normals, rotations, shadows and edges.",
+    "description": "Follow a triangle through a camera, test its depth and recover its surface.",
     "lessons": [
+     "triangle-to-pixel",
+     "camera-projection",
+     "coordinate-spaces",
      "normals",
-     "fragment-shader",
-     "quaternions",
      "billboarding",
-     "z-fighting",
-     "anti-aliasing",
+     "fragment-shader",
      "shadow-maps",
+     "quaternions",
+     "anti-aliasing",
+     "rasterization",
+     "z-fighting",
+     "visibility-buffer",
      "bsp-trees"
     ]
    },
    "textures": {
     "title": "Textures & materials",
-    "description": "Pack, filter and combine textures to describe surface materials.",
+    "description": "Sample an image, store surface detail and stream a world a tile at a time.",
     "lessons": [
-     "texture-atlas",
      "texture-filtering",
+     "texture-atlas",
      "mipmaps",
      "gamma-linear",
      "pbr-maps",
      "normal-map",
      "height-maps",
-     "signed-distance-fields"
+     "texture-compression",
+     "texture-streaming",
+     "signed-distance-fields",
+     "virtual-texturing"
     ]
    },
    "materials": {
     "title": "Materials & surfaces",
-    "description": "How surfaces respond to light and how they are layered and aged: microfacet BRDFs, clear coat and sheen, subsurface scattering, triplanar mapping, blending, anti-tiling, decals and weathering.",
+    "description": "Move a highlight, paint a surface and follow light through layers, skin, eyes and hair.",
     "lessons": [
-     "microfacet-brdf",
-     "material-lobes",
-     "subsurface-scattering",
+     "surface-finish",
+     "decals",
+     "weathering-masks",
      "triplanar-mapping",
      "height-blending",
      "anti-tiling",
-     "decals",
-     "weathering-masks"
+     "subsurface-scattering",
+     "microfacet-brdf",
+     "material-lobes",
+     "eye-shading",
+     "hair-shading"
     ]
    },
    "light": {
     "title": "Lighting & ray tracing",
-    "description": "Shading many lights, bounce light, AO, reflections, ray and path tracing, and denoising.",
+    "description": "Move a lamp, follow a bounce and measure how renderers spend their shadow rays.",
     "lessons": [
-     "lighting-models",
+     "global-illumination",
+     "area-lights",
+     "light-units",
+     "lightmaps",
      "ambient-occlusion",
      "reflections",
-     "global-illumination",
-     "lightmaps",
-     "ray-tracing",
-     "path-tracing",
-     "denoising",
      "image-based-lighting",
-     "area-lights",
-     "light-units"
+     "lighting-models",
+     "shadow-resolution",
+     "ray-tracing",
+     "soft-shadows",
+     "light-probes",
+     "dynamic-gi",
+     "bvh-construction",
+     "path-tracing",
+     "restir",
+     "denoising"
     ]
    },
    "post": {

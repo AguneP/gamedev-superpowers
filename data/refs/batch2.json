@@ -9,13 +9,13 @@
   ],
   "refs": [
    {
-    "kind": "article",
-    "title": "Parallax Mapping",
-    "by": "Joey de Vries",
-    "year": 2015,
-    "venue": "LearnOpenGL",
-    "url": "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping",
-    "why": "Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each.",
+    "kind": "talk",
+    "title": "Terrain Rendering in 'Far Cry 5'",
+    "by": "Jeremy Moore (Ubisoft)",
+    "year": 2018,
+    "venue": "GDC 2018",
+    "url": "https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry",
+    "why": "A shipped GPU pipeline for height-field terrain: quadtree LOD, culling, stitching, and procedural cliffs and displacement.",
     "first": true
    },
    {
@@ -47,15 +47,6 @@
     "why": "Precomputes cone maps so the height-field ray march takes far fewer steps without missing thin features."
    },
    {
-    "kind": "talk",
-    "title": "Terrain Rendering in 'Far Cry 5'",
-    "by": "Jeremy Moore (Ubisoft)",
-    "year": 2018,
-    "venue": "GDC 2018",
-    "url": "https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry",
-    "why": "A shipped GPU pipeline for height-field terrain: quadtree LOD, culling, stitching, and procedural cliffs and displacement."
-   },
-   {
     "kind": "slides",
     "title": "Terrain in Battlefield 3: A modern, complete and scalable system",
     "by": "Mattias Widmark (DICE)",
@@ -63,6 +54,15 @@
     "venue": "GDC 2012",
     "url": "https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf",
     "why": "Height-map hierarchies, streaming, in-game editing and procedural virtual texturing for big Frostbite terrains."
+   },
+   {
+    "kind": "article",
+    "title": "Parallax Mapping",
+    "by": "Joey de Vries",
+    "year": 2015,
+    "venue": "LearnOpenGL",
+    "url": "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping",
+    "why": "Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each."
    }
   ],
   "engines": {

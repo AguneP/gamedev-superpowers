@@ -4,9 +4,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "65",
+  "level": "core",
   "name": "Flow and difficulty curves",
   "tagline": "hard enough to need you, easy enough to win",
-  "text": "Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Because skill grows as they play, difficulty has to rise with it, usually in a sawtooth: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. Dynamic difficulty adjustment (DDA) watches how the player is doing (deaths, damage taken, retries) and nudges supply, enemy accuracy or spawn rate within narrow bounds. It works best when it is invisible and gentle; players who notice the game going easy on them often feel patronised. Explicit difficulty modes and optional challenges let players choose for themselves, which many prefer.",
+  "text": "Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Psychologist Mihaly Csikszentmihalyi called the state in between ==flow==, and Jenova Chen brought it to game design.\n\nBecause skill grows as people play, difficulty has to rise with it, usually in a ==sawtooth==: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. In the demo the top lane only gets harder and the bottom one rises, then lets you breathe; the header shows how much of the time each player spends in flow.\n\nThe cost is that players differ. One curve cannot fit everyone, so games add difficulty modes, optional challenges, and sometimes dynamic difficulty adjustment, each with its own trade-offs.",
   "prompt": "Shape each level as a sawtooth curve (ramp for 60-120 s, peak, ~20 s recovery), keep a rolling skill estimate from the last 5-10 encounters (deaths, damage taken per minute, retries), let DDA move only a few hidden knobs (health-pickup rate, enemy accuracy, spawn delay) by at most ±15% from the designed value at checkpoints rather than mid-fight, log every adjustment, and always ship explicit difficulty modes alongside it.",
   "sections": [
    [
@@ -59,9 +60,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "66",
+  "level": "core",
   "name": "Reward schedules and drops",
   "tagline": "when rewards arrive shapes how people play",
-  "text": "A reward schedule is the rule that decides when a player gets something: every time, every Nth time, or at random. Fixed schedules are predictable; players pause after each reward and push hard just before the next. Variable schedules, where each attempt has some chance, produce steady, persistent play, which is why random loot is so compelling. Pure randomness also produces long dry streaks that feel unfair, so most games add a pity timer (bad-luck protection): the chance rises with every miss and resets on a hit, or a guaranteed drop arrives after N tries. Variable rewards bought with real money (loot boxes) behave like gambling for some players and are regulated in several countries. Use the same tools to make play feel generous, not to extract spending.",
+  "text": "Why do players keep opening chests long after they have stopped needing the loot? Part of the answer is the ==reward schedule==: the rule that decides when a reward arrives. Fixed schedules (every tenth kill) are predictable; players pause after each reward and push just before the next. ==Variable schedules==, where each try has some chance, produce steady, persistent play.\n\nPure chance also produces long dry streaks that feel unfair. In the demo each try has a 5% chance; the top histogram shows how many tries players need, with a long tail of unlucky ones who give up. The bottom lane adds a ==pity timer==: the chance rises after 15 misses, and nobody is left behind.\n\nThe cost is responsibility. Variable rewards bought with real money (loot boxes) behave like gambling for some players and are regulated in several countries. Use these tools to make play feel generous, not to extract spending.",
   "prompt": "Give each drop table a base chance p and a pity rule: after each miss add p·0.5 to the chance (capped at 1) and guarantee the drop after ceil(2.5/p) misses, reset on a hit; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.",
   "sections": [
    [
@@ -114,9 +116,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "67",
+  "level": "intro",
   "name": "Telegraphing attacks",
   "tagline": "show it coming, then make it hurt",
-  "text": "A telegraph is the warning before an attack: a wind-up pose, a glow, a sound, a ground marker. It makes damage feel fair, because a hit the player could have avoided is a lesson, while one they could not see is a cheat. Reacting takes time: a quarter of a second just to respond to a simple light, more when the player must choose which way to dodge. So the gap between the first clear warning and the damage frame has to be longer than that, and longer still for new players, crowds of enemies or attacks from off-screen. Strong telegraphs differ from everything else in one basic feature (color, a sudden pause, a distinct sound) so they stand out without searching. Difficulty can then come from shorter windows, feints and overlapping attacks, not from hidden information.",
+  "text": "Getting hit by an attack you never saw coming feels like cheating; getting hit by one you saw and misjudged feels like a lesson. The difference is the ==telegraph==: the wind-up pose, glow, sound or ground marker before damage.\n\nPeople need about a ==quarter of a second== just to react to a simple light, and more when they must choose which way to dodge. So the gap between the first clear warning and the damage frame has to be longer than that, and longer still for new players, crowds and attacks from off-screen. Strong telegraphs differ from everything else in one basic feature (color, a sudden pause, a distinct sound) so they pop out without searching. In the demo the top brute attacks with no warning and the bottom one winds up with a flash; watch the dodge rate.\n\nThe cost is predictability. Once every attack is readable, difficulty has to come from shorter windows, feints and overlapping attacks, not from hidden information.",
   "prompt": "Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.",
   "sections": [
    [
@@ -172,9 +175,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "68",
+  "level": "deep",
   "name": "Fitts's law and aim assist",
   "tagline": "big, close targets are fast; small, far ones are slow",
-  "text": "Fitts's law says the time to hit a target grows with the distance to it and shrinks with its size: movement time = a + b · log2(distance / width + 1). Doubling a button's size or halving its distance saves the same time. In menus this means important buttons should be large and near where the cursor or thumb already is, and screen edges and corners count as huge targets for a mouse because the pointer stops there. In aiming, the same law explains why small, distant enemies on a gamepad are so hard. Aim assist effectively makes targets bigger (bullet magnetism, larger hitboxes) or the cursor slower near them (friction, stickiness), and good assist does this without the player noticing.",
+  "text": "Small buttons far from the cursor are slow to hit, and everybody knows it. ==Fitts's law== puts a number on it: movement time = a + b × log2(distance / width + 1). The log term is the ==index of difficulty== in bits, so doubling a button's size or halving its distance saves the same time.\n\nIn menus, important buttons should be large and near where the cursor or thumb already rests, and screen edges and corners act as huge targets for a mouse because the pointer stops there. In the demo the top lane has small, far buttons and the bottom lane big, near ones; the graph shows milliseconds per click and misses. In aiming, the same law explains why small, distant enemies are hard with a gamepad, and ==aim assist== works by making targets effectively bigger (magnetism, larger hitboxes) or the cursor slower near them.\n\nThe cost is screen space and honesty. Big targets crowd the screen, and aim assist strong enough to notice makes players feel the game is playing for them.",
   "prompt": "Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.",
   "sections": [
    [
@@ -226,9 +230,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "69",
+  "level": "core",
   "name": "Hick's law and choices",
   "tagline": "every extra option costs decision time",
-  "text": "Hick's law says the time to choose grows with the logarithm of the number of equally likely options. Going from 2 to 4 choices costs as much extra time as going from 4 to 8. Frequent choices are faster than rare ones, so ordering by frequency helps too. People also hold only a few items in working memory, so long flat lists force them to scan back and forth. Progressive disclosure keeps the first screen small, showing the common actions and moving the rest one level down. In play, the same idea limits how many abilities a new player meets at once and why radial menus with 4-8 slots work under pressure. The law applies to choosing among known options; searching an unfamiliar list is slower and grows linearly with its length.",
+  "text": "Open an inventory with 24 icons in a flat grid and you stare at it before you find the potion. ==Hick's law== says the time to choose grows with the logarithm of the number of equally likely options: going from 2 to 4 choices costs as much extra time as going from 4 to 8. People also hold only a few items in working memory, so long flat lists make them scan back and forth.\n\nIn the demo the top menu shows all 24 items at once; the bottom one puts favorites first and the rest in groups. Watch the decision time. ==Progressive disclosure== keeps the first screen small and moves the rest one level down; radial menus with 4 to 8 slots work under pressure for the same reason.\n\nThe cost is reach. Every level of hiding adds a step for the item that is not a favorite. The law also covers choosing among known options only: searching an unfamiliar list is slower and grows with its length.",
   "prompt": "Keep time-pressured choices (combat wheels, quick menus) to 4-8 options in stable positions, order other menus by frequency of use with the default focused, group long lists into chunks of 3-5 under clear headings, and move rarely used settings behind an 'Advanced' level; introduce new abilities one at a time and measure time-to-first-action in playtests.",
   "sections": [
    [
@@ -276,9 +281,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "70",
+  "level": "intro",
   "name": "Teaching through level design",
   "tagline": "introduce, practise, twist, test",
-  "text": "Players learn mechanics better by doing than by reading. A common structure is the four-step stage that Koichi Hayashida described for Super Mario 3D Land: introduce a mechanic safely, develop it with a little more pressure, twist it by combining it with something else or changing context, then conclude with a final test. The safe introduction lets the player discover the rule themselves; the twist checks they understood it rather than memorised one layout. Spreading a mechanic across several levels, with gaps between, makes it stick far better than one long tutorial. When something is not learned, change the level so the lesson is visible, rather than adding more text.",
+  "text": "Most players skip tutorial text, and the ones who read it forget it. Players learn by doing. A common structure is the ==four-step stage== Koichi Hayashida described for Super Mario 3D Land: introduce a mechanic where failure is safe, develop it with a little more pressure, twist it by combining it with something else, then conclude with a final test.\n\nThe safe introduction lets players discover the rule themselves; the twist checks that they understood it instead of memorizing one layout. In the demo the top lane explains everything at the start and the bottom one uses one idea again and again; the header shows how much each player remembers at the final test. Learning research agrees: ==spaced practice== and being tested beat one long explanation.\n\nThe cost is level space. Teaching through levels takes rooms and time that a text box would not, and it needs playtesting to see whether the lesson landed. When players miss something, change the level so the lesson is visible, rather than adding text.",
   "prompt": "Build each mechanic's first appearance as introduce (no fail state, ~30 s), develop (2-3 uses with mild risk), twist (combine with one earlier mechanic or change the context), conclude (a short test with a checkpoint just before); bring it back in later levels at increasing gaps, keep any text prompt to a single verb + button shown only after the player hesitates for ~5 s, and track first-attempt success per step in playtests.",
   "sections": [
    [
@@ -330,9 +336,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "71",
+  "level": "core",
   "name": "Risk and reward",
   "tagline": "the bigger the gamble, the better it should pay",
-  "text": "Good decisions in games trade safety for payoff: stay back and play safe, or push in for a bigger reward. For that choice to matter, the riskier option has to pay noticeably more, because people weigh losses about twice as heavily as equal gains. A risk that is only fairly paid looks like a bad deal. Push-your-luck mechanics (bank now or keep going) and near misses (losing by a hair) keep players engaged because almost winning feels like progress. The same effects drive gambling, so a fair design shows the odds, lets players bank progress, and does not fake near misses.",
+  "text": "Every good choice in a game trades safety for payoff: stay back and play safe, or push in for more. For that choice to matter, the risky option has to pay noticeably more, because people weigh a loss about ==twice as heavily== as an equal gain. Kahneman and Tversky called this ==loss aversion==. A risk that is only fairly paid looks like a bad deal, and players never take it.\n\nIn the demo the top lane's risky chest pays a little more than the safe coins, and nobody takes it. The bottom lane pays 1.8 times as much and keeps a checkpoint, and half the players go for it. ==Push-your-luck== mechanics (bank now or keep going) and near misses work on the same instincts.\n\nThe cost is ethical. The same effects drive gambling. A fair design shows the odds, lets players bank progress and never fakes a near miss.",
   "prompt": "Make the risky option's expected value at least ~1.5-2× the safe option's to overcome loss aversion, show the stake and the payoff explicitly before commitment, let players bank partial progress (checkpoints, cash-out), compute near misses from real outcomes only (never inflate their frequency), and log how often each option is chosen to check both are viable.",
   "sections": [
    [
@@ -381,9 +388,10 @@
   "category_id": "design",
   "category": "Game design",
   "num": "72",
+  "level": "core",
   "name": "Feedback latency",
   "tagline": "under 100 ms it feels like you did it",
-  "text": "When a press is followed by a response within about a tenth of a second, people feel they caused it directly; longer gaps feel like the game reacting, and beyond about a second their attention drifts. In fast games, every stage adds delay: input polling, the game update, rendering, the display and the monitor itself. A game can feel sluggish at a high frame rate if the pipeline is deep. Give an immediate local response to every input (a sound, a flash, an animation starting) even when the real result is decided later, for example by a server. Measure end-to-end latency with a high-speed camera or a latency tester rather than guessing.",
+  "text": "Press a button and nothing happens for a fifth of a second: the game did respond, but it no longer feels like you did it. When a response arrives within about ==100 ms==, people feel they caused it directly. Longer gaps feel like the game reacting, and beyond about a second attention drifts.\n\nIn fast games every stage adds delay: input polling, the game update, rendering, the display queue and the monitor itself. A game can feel sluggish at a high frame rate if this ==input pipeline== is deep. In the demo the top button waits for the server before reacting and the bottom one flashes and plays a sound at once, while the real result still comes later.\n\nThe cost of fixing it is design work, not only optimization: give every input an ==immediate local response==, then reconcile with the real result. Measure end-to-end latency with a high-speed camera or a latency tester instead of guessing.",
   "prompt": "Budget input-to-photon latency below ~50 ms for action games and ~100 ms for everything else (≤20 ms motion-to-photon in VR), poll input as late as possible in the frame, cap the render queue to one frame in flight, start a local audio/visual response on the same frame as the input even when the authoritative result comes later, and measure the full chain with a 240 fps camera or a hardware latency tester at every milestone.",
   "sections": [
    [

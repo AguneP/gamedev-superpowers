@@ -44,16 +44,18 @@ Controller laser pointers, hand-tracking pinch rays and eye-tracked gaze (PSVR2,
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.3 Intersecting Lines, Rays, and (Directed) Segments). Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges.
 - [Fast, Minimum Storage Ray-Triangle Intersection](https://doi.org/10.1080/10867651.1997.10487468) (Tomas Möller, Ben Trumbore, 1997). The ray-triangle test used almost everywhere.
+- [Real-Time Collision Detection](https://realtimecollisiondetection.net/) (Christer Ericson, 2004, §5.3 Intersecting Lines, Rays, and (Directed) Segments). Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges.
 - [A Fast Voxel Traversal Algorithm for Ray Tracing](http://www.cse.yorku.ca/~amana/research/grid.pdf) (John Amanatides, Andrew Woo, 1987). DDA grid walking: how to raycast through tile maps and voxel worlds cell by cell.
 - [Ray Tracing Complex Scenes](https://doi.org/10.1145/15922.15916) (Timothy L. Kay, James T. Kajiya, 1986). Origin of the slab method for ray vs bounding box.
 - [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) (Tom Looman, 2026). Shows asynchronous traces: `ARoguePlayerCharacter::FindCrosshairTarget()` uses `AsyncSweepByChannel` so the query runs on a worker thread and the result is read next frame. Notes the trade-off: one frame of extra latency.
 - [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, Software chapter, §Action Phase: 3D Renderer (Drawing Walls, Fisheye Effect Corrected)). One ray per screen column, a grid walk to find the wall, and the distance fix that removes fisheye.
-- [DOOM source: p_sight.c — REJECT and line of sight](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c) (id Software, 1997). Checks the precomputed REJECT table to skip impossible sector-to-sector sight tests before tracing through the BSP.
+- [DOOM source: p_sight.c — REJECT and line of sight](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_sight.c) (id Software, 1997). Checks the precomputed REJECT table to skip impossible sector-to-sector sight tests before tracing through the BSP.
 - [Ray Tracing Gems: High-Quality and Real-Time Rendering with DXR and Other APIs](https://link.springer.com/book/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Möller (eds.), 2019, Ch. 2 What is a Ray?; Ch. 6 A Fast and Robust Method for Avoiding Self-Intersection). How to define a ray and offset its origin so hit tests do not report the surface you started on.
 - [Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX](https://link.springer.com/book/10.1007/978-1-4842-7185-8) (Adam Marrs, Peter Shirley, Ingo Wald (eds.), 2021, Ch. 2 Ray Axis-Aligned Bounding Box Intersection; Ch. 34 Improving Numerical Precision in Intersection Programs). The slab test written carefully, plus how to keep intersection results stable in floating point.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §3.3 Lines and Rays; §3.4 Planes). The geometry behind ray-plane and distance tests.
+- [Ray-casting](https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html) (Godot Engine). Check exclusions, layer masks and when physics queries are valid.
+- [Collision](https://box2d.org/documentation/md_collision.html) (Box2D). Compare shape casts, distance queries, manifolds and time of impact.
 
 Shipped games:
 

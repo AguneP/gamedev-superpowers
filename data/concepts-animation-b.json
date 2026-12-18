@@ -3,7 +3,7 @@
   "slug": "ragdolls",
   "name": "Ragdolls and physical animation",
   "tagline": "bodies that fall, push back and get up again",
-  "text": "A ragdoll turns a skeleton into a chain of physics bodies: one capsule or box per bone, a joint with angle limits between neighbours, and then gravity and collisions do the work. The classic use is death: stop the animation, hand every bone to the physics engine, and the body falls in a way no clip could cover. Two more modes are just as useful. In a blend, animation is switched off around a knock-down, the body comes to rest, and a get-up clip starts from the pose the ragdoll ended in. In a powered (active) ragdoll, every joint has a motor that pulls its bone toward the pose the animation wants, so the body follows the clip but still gives way when something shoves it. The motor is a PD controller, a spring plus a damper: torque = kp x angle error - kd x angular velocity. Scale the strength down and the character goes limp; scale it up and it is animation again. Stability is the hard part. Keep the masses of connected bodies within about 10:1, give every joint real limits, and step physics at 60 Hz or faster with extra substeps. NaturalMotion's Euphoria went further and synthesised balance and reflexes.",
+  "text": "Your sprinter goes limp and drops straight down when struck. Switching to a ==ragdoll== gives bones to the physics solver, which needs their velocities as well as the current pose. Carrying momentum through the handoff preserves the fall. More bodies and joint limits improve the silhouette but make contacts harder to solve.",
   "prompt": "Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, snap the root to the pelvis, blend 0.3 s. Debug view: joint limits and per-bone pose error.",
   "sections": [
    [
@@ -43,13 +43,14 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "162"
+  "num": "162",
+  "level": "core"
  },
  {
   "slug": "secondary-motion",
   "name": "Secondary motion: spring bones, cloth and hair",
   "tagline": "hair, tails and capes that lag, swing and settle",
-  "text": "Secondary motion is everything that moves because the character moved: a ponytail that swings after a turn, a cape that trails, a tail that overshoots and settles. Animators call it follow-through and overlapping action. In code the cheap version is a damped spring: each point is pulled toward where the animation says it should be, and a damper removes energy, so it lags, overshoots a little and settles. Spring bones run this along a chain of bones. Each tip moves with Verlet integration (next = tail + (tail - previous) x (1 - drag) + a stiffness pull + gravity), then is pushed back to the bone length and out of collision spheres and capsules. Cloth is the same idea on a mesh: particles joined by distance constraints, solved by position-based dynamics (PBD) or its stiffness-independent form, XPBD. Hair uses either cards with a few spring bones, or real strands made of simulated points: in one Frostbite test, about 10,000 strands (240,000 points) took 4.7 ms of physics on a PS4. The rule is the same everywhere. State the response in time, as a half-life in seconds, not as a per-frame blend, and step at a fixed rate, so the motion looks the same at 30 and at 144 fps.",
+  "text": "Your hero stops and the ponytail freezes in midair. ==Secondary motion== lets each strand lag behind its moving root. A ==half-life== of 0.1 s halves the remaining gap every tenth of a second for a stationary target. It gives predictable follow without overshoot. A bouncing tail needs velocity, constraints and more work.",
   "prompt": "Add a SpringChain component to a bone chain of 3 to 6 bones. Per joint keep tail and previous tail. Run it in a fixed 60 Hz loop. For each joint, root to tip: inertia = (tail - prev) x (1 - drag); pull = parent rotation x rest direction x stiffness x dt; external = gravity x dt + wind x dt; next = tail + inertia + pull + external; restore the bone length from the head; push out of sphere and capsule colliders on head, neck, shoulders and torso, then fix the length again; aim the bone at the tail. Starting values: drag 0.4, stiffness 1.0, gravity 0.2. Add a half-life damper for single values. Debug view: tails, colliders, length error. Reset after teleports.",
   "sections": [
    [
@@ -93,13 +94,14 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "163"
+  "num": "163",
+  "level": "core"
  },
  {
   "slug": "facial-animation",
   "name": "Blend shapes and facial animation",
   "tagline": "faces from weights: blend shapes, face bones and lip sync",
-  "text": "A face is animated by a handful of numbers, each pushing the mesh toward one pose. A blend shape (morph target) stores the offset of every changed vertex for one pose: jaw open, left brow up, a smile. At runtime the face is the neutral mesh plus the weighted sum of those offsets, with weights usually from 0 to 1. A face-bone rig does the same job with joints that move groups of vertices. Games mix both: bones for big motion such as the jaw and eyes, blend shapes for the fine shapes of lips and brows. To make shapes reusable, studios follow FACS, the Facial Action Coding System, which splits a face into muscle-based action units. Apple's ARKit reports 52 such coefficients from a phone camera (eyeBlinkLeft, jawOpen, mouthSmileRight and so on), and many pipelines use that set so capture, lip sync and sliders can all drive any character. Two shapes together can look wrong, so artists add corrective shapes that switch on only for a combination. Speech adds visemes, mouth shapes that stand for groups of sounds: Meta's lipsync uses 15, Rhubarb uses 6 to 9. Eyes need their own motion, quick jumps called saccades plus blinks. The price is memory: 52 shapes on a 20,000-vertex head is about 12 MB for positions alone.",
+  "text": "A smile works. An open jaw works. Combine them and the lips cross. A ==blend shape== stores a change from a neutral mesh. Adding two changes can move the same vertex twice. A ==corrective shape== adds a third change only where both controls are active. Each new combination costs authoring time and memory.",
   "prompt": "Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), smoothed with a half-life of about 40 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.",
   "sections": [
    [
@@ -139,13 +141,14 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "164"
+  "num": "164",
+  "level": "core"
  },
  {
   "slug": "retargeting",
   "name": "Animation retargeting",
   "tagline": "one clip, many bodies, feet still on the ground",
-  "text": "Retargeting plays an animation made for one skeleton on another with different bones, proportions or rest pose. Copying joint rotations by bone name is the easy start, and it works when both rigs share the same bone axes and rest pose. It fails when one rig stands in a T-pose and the other in an A-pose, because the same rotation number then points the limb somewhere else. So a retargeter first agrees on a reference pose and stores each bone's motion as a rotation away from its own rest. Unity's Humanoid avatar maps your bones onto a fixed set and asks for a T-stance; Unreal's IK Retargeter matches chains of bones and lets you edit a retarget pose; Godot maps bones with a BoneMap and the humanoid profile. Rotations are not enough, because positions do not copy: the hips travel in proportion to leg length, and feet must stay planted. So the pelvis motion is scaled by the ratio of hip heights, and IK then places feet and hands where the source touched the world. A character with legs 20 percent longer takes a longer stride. Without IK on the feet, it skates.",
+  "text": "A giant takes a child’s stride and skates across the floor. ==Retargeting== maps equivalent bones through their rest poses and adapts travel to the new proportions. Scaling root travel by leg length is a useful first guess. Different limb ratios can still miss a handhold, so important contacts need a second pose correction.",
   "prompt": "Write a retargeter from skeleton S to skeleton T. 1) Bone map: a name table or auto-match for pelvis, spine, neck, head, arms, legs; unmapped bones keep their rest pose and are listed. 2) Retarget pose: put both skeletons in the same reference pose (T or A) and store each bone's global rest rotation. 3) Per frame, root to tip: dWorld = Gs x inverse(GsRest); Gt = dWorld x GtRest; local = inverse(Gt of the parent) x Gt. 4) Pelvis translation x (T hip height / S hip height). 5) Two-bone IK for feet and hands, goal = source contact position x the same ratio, weighted by a contact flag. Debug view: both skeletons side by side, stance foot speed, and an identity test (retarget onto a copy).",
   "sections": [
    [
@@ -185,6 +188,7 @@
   ],
   "category_id": "animation",
   "category": "Animation",
-  "num": "165"
+  "num": "165",
+  "level": "core"
  }
 ]

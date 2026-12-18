@@ -5,7 +5,7 @@ description: "Creative process for games: creative constraints, rapid prototypin
 
 # Creative craft & ideation
 
-How human designers spark original mechanics: constraints, rapid grayboxing, remixes, systemic emergence, incubation and honest playtesting.
+How designers find original mechanics: toys before goals, constraints, fast grayboxes, remixes, systemic emergence, incubation and honest playtesting.
 
 ## Workflow
 
@@ -22,6 +22,7 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Toys, goals and limits](lessons/toys-and-goals.md) (toy, toys vs games, sandbox, goals, constraints, paidia) | the prototype is fun to mess with but nobody plays it twice; the game feels like a chore despite good content; the team is building levels before the core action is fun |
 | [Creative constraints](lessons/creative-constraints.md) (game jam, limitations breed creativity, one button game, Ludum Dare, Global Game Jam, 48 hour jam) | Blank-page paralysis; Scope explodes before a prototype exists; Pitch doc keeps growing without playable code |
 | [Rapid graybox prototyping](lessons/rapid-prototyping.md) (graybox, greybox, blockout, whitebox, paper prototype, prototype first) | Weeks of art spent on a dull core loop; Team refuses to cut an unfun feature; First playtest happens right before milestone |
 | [Combinatorial ideation & remixes](lessons/combinatorial-ideation.md) (game mashup, genre mashup, genre blending, remix ideas, brainstorming game ideas, idea generation) | Game feels like a generic clone; Pitch has too many unrelated twists; Two genres feel stapled together instead of unified |

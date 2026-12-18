@@ -1,0 +1,715 @@
+{
+ "triangle-to-pixel": {
+  "symptoms": [
+   "triangles pop at the edge of the viewport",
+   "hidden surfaces draw through opaque meshes"
+  ],
+  "refs": [
+   {
+    "by": "Microsoft",
+    "title": "Rasterization Rules",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
+    "why": "Check sample coverage and the top-left tie rule.",
+    "kind": "docs",
+    "first": true
+   },
+   {
+    "by": "MDN contributors",
+    "title": "WebGL model view projection",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+    "why": "Follow one vertex through a working WebGL example.",
+    "kind": "docs"
+   },
+   {
+    "by": "Microsoft",
+    "title": "Pixel Shader Stage",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
+    "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
+    "kind": "docs"
+   },
+   {
+    "by": "Nathan Reed",
+    "title": "Visualizing Depth Precision",
+    "url": "https://developer.nvidia.com/blog/visualizing-depth-precision/",
+    "why": "Compare the float distributions before and after reversing depth.",
+    "kind": "article"
+   }
+  ],
+  "engines": {
+   "unity": "Inspect the mesh and depth state in Frame Debugger.",
+   "unreal": "Compare wireframe and SceneDepth in the same view.",
+   "godot": "Compare wireframe and depth output on the same Camera3D."
+  },
+  "vr": "Clip against each eye’s own projection.",
+  "avoid": "Use sprite order for a purely ordered 2D interface.",
+  "verify": "Reverse two opaque draws and diff the overlap away from equal depths."
+ },
+ "camera-projection": {
+  "symptoms": [
+   "map tiles shrink in the distance",
+   "matching vertical field of view across cameras"
+  ],
+  "refs": [
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Projective Camera Models",
+    "url": "https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models",
+    "why": "Compare the origins and directions of camera rays for both projections.",
+    "kind": "book",
+    "first": true
+   },
+   {
+    "by": "Godot contributors",
+    "title": "Camera3D",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_camera3d.html",
+    "why": "Try the projection modes and inspect which axis keeps its field of view.",
+    "kind": "docs"
+   },
+   {
+    "by": "MDN contributors",
+    "title": "WebGL model view projection",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+    "why": "Follow one vertex through a working WebGL example.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Set Camera.fieldOfView or twice orthographicSize for the vertical span.",
+   "unreal": "Check CameraComponent projection mode and the FOV axis before matching shots.",
+   "godot": "Check Camera3D.keep_aspect when matching fov and size."
+  },
+  "vr": "Keep headset projections supplied by the runtime. Test lens changes on a monitor.",
+  "avoid": "Use the existing projection for HUD elements anchored to a visible actor.",
+  "verify": "Measure two equal upright targets at twice the view depth. Expect half the perspective height and equal orthographic heights."
+ },
+ "coordinate-spaces": {
+  "symptoms": [
+   "attached effects drift on turns",
+   "a socket moves twice with its parent"
+  ],
+  "refs": [
+   {
+    "by": "MDN contributors",
+    "title": "WebGL model view projection",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+    "why": "Follow one vertex through a working WebGL example.",
+    "kind": "docs",
+    "first": true
+   },
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Transformations",
+    "url": "https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations",
+    "why": "Check inverse transforms and the distinction between points and vectors.",
+    "kind": "book"
+   },
+   {
+    "by": "Godot contributors",
+    "title": "Transform3D",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_transform3d.html",
+    "why": "Compare composing in local and parent coordinates.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Compare TransformPoint with TransformDirection on the hand transform.",
+   "unreal": "Read the socket transform in the requested space before attaching effects.",
+   "godot": "Use Node3D.to_global for a point and Basis for a direction."
+  },
+  "vr": "Share one world anchor and project it per eye.",
+  "avoid": "Keep an effect parented locally if no world query needs the position.",
+  "verify": "Rotate the parent 90°, move it 2 m, then move only the camera. Log socket error in world units."
+ },
+ "rasterization": {
+  "symptoms": [
+   "double coverage on shared edges",
+   "textures warp across a slanted triangle"
+  ],
+  "refs": [
+   {
+    "by": "Microsoft",
+    "title": "Rasterization Rules",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
+    "why": "Check sample coverage and the top-left tie rule.",
+    "kind": "docs",
+    "first": true
+   },
+   {
+    "by": "Fabian Giesen",
+    "title": "Triangle rasterization in practice",
+    "url": "https://fgiesen.wordpress.com/2013/02/08/triangle-rasterization-in-practice/",
+    "why": "Build an edge test and budget fixed-point precision.",
+    "kind": "article",
+    "year": 2013
+   },
+   {
+    "by": "AMD GPUOpen",
+    "title": "Barycentrics DirectX® Shader Extension Samples",
+    "url": "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/",
+    "why": "See how a shader can access triangle weights.",
+    "kind": "docs"
+   },
+   {
+    "by": "Christopher A. Burns and Warren A. Hunt",
+    "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
+    "url": "https://jcgt.org/published/0002/02/04/",
+    "why": "Compare attribute bandwidth with reconstructing the visible surface from IDs.",
+    "kind": "paper",
+    "year": 2013
+   }
+  ],
+  "engines": {
+   "unity": "Compare hardware coverage against a small CPU reference texture.",
+   "unreal": "Check the RHI viewport origin before reproducing edge tests.",
+   "godot": "Match the viewport Y convention in a RenderingDevice test."
+  },
+  "vr": "Use the matching eye’s clip w for interpolation.",
+  "avoid": "Keep fixed-function coverage for ordinary meshes.",
+  "verify": "Rasterize a rectangle with both diagonals. Count exactly one hit per interior sample, including ties."
+ },
+ "visibility-buffer": {
+  "symptoms": [
+   "G-buffer bandwidth dominates",
+   "material resolve shows blurry seams"
+  ],
+  "refs": [
+   {
+    "by": "Christopher A. Burns and Warren A. Hunt",
+    "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
+    "url": "https://jcgt.org/published/0002/02/04/",
+    "why": "Compare attribute bandwidth with reconstructing the visible surface from IDs.",
+    "kind": "paper",
+    "year": 2013,
+    "first": true
+   },
+   {
+    "by": "AMD GPUOpen",
+    "title": "Barycentrics DirectX® Shader Extension Samples",
+    "url": "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/",
+    "why": "See how a shader can access triangle weights.",
+    "kind": "docs"
+   },
+   {
+    "by": "Microsoft",
+    "title": "Rasterization Rules",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
+    "why": "Check sample coverage and the top-left tie rule.",
+    "kind": "docs"
+   },
+   {
+    "by": "Microsoft",
+    "title": "Pixel Shader Stage",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
+    "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Prototype a uint render target in a custom SRP pass.",
+   "unreal": "Inspect Nanite visibility output separately from the material resolve.",
+   "godot": "Use RenderingDevice storage buffers and an integer attachment for a prototype."
+  },
+  "vr": "Budget ID storage per eye and per covered MSAA sample.",
+  "avoid": "Prefer a conventional forward pass for blended layers and a simple material set.",
+  "verify": "Compare a reference G-buffer at silhouettes, alpha cutouts and skinned poses. Time visibility and resolve together."
+ },
+ "texture-compression": {
+  "symptoms": [
+   "four by four color blocks in gradients",
+   "normal map looks worse after compression"
+  ],
+  "refs": [
+   {
+    "by": "Microsoft",
+    "title": "Block Compression",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression",
+    "why": "Choose a block layout for color, alpha or two independent signals.",
+    "kind": "docs",
+    "first": true
+   },
+   {
+    "by": "Arm",
+    "title": "ASTC Format Overview",
+    "url": "https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md",
+    "why": "Compare footprints, weights and partitions in one 128-bit block.",
+    "kind": "docs"
+   },
+   {
+    "by": "Microsoft",
+    "title": "Block compression",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression",
+    "why": "Work through endpoints and selectors in a BC1 block.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Set platform overrides in Texture Import Settings and inspect the build format.",
+   "unreal": "Check cooked texture format and resident size on target hardware.",
+   "godot": "Test VRAM Compressed imports on each export target."
+  },
+  "vr": "Check high-contrast icons and normal highlights in both eyes at headset resolution.",
+  "avoid": "Keep small precision lookup tables uncompressed when block errors change the algorithm.",
+  "verify": "Count ceil(width/blockWidth) × ceil(height/blockHeight) blocks per level and inspect worst-error crops."
+ },
+ "texture-streaming": {
+  "symptoms": [
+   "blurry signs after a camera cut",
+   "high resolution mips repeatedly evicted"
+  ],
+  "refs": [
+   {
+    "by": "Epic Games",
+    "title": "Texture Streaming Overview",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-overview-for-unreal-engine",
+    "why": "Follow the update cycle from wanted resolution to scheduled transfers.",
+    "kind": "docs",
+    "first": true
+   },
+   {
+    "by": "Unity",
+    "title": "The Mipmap Streaming system",
+    "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+    "why": "Set priorities, a memory budget and cameras for preloading.",
+    "kind": "docs"
+   },
+   {
+    "by": "Epic Games",
+    "title": "Streaming Virtual Texturing",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+    "why": "Inspect feedback latency, tile borders and the page table.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Inspect requestedMipmapLevel and loadedMipmapLevel on streaming textures.",
+   "unreal": "Compare wanted and resident mips in stat streaming.",
+   "godot": "Prototype explicit low and high texture resources with threaded loading and a bounded cache."
+  },
+  "vr": "Rank by the larger footprint across both eyes.",
+  "avoid": "Keep critical UI resident and avoid streaming tiny assets whose metadata costs dominate.",
+  "verify": "Replay a camera cut cold and warm. Record frames to sharpness, peak bytes and repeated uploads."
+ },
+ "virtual-texturing": {
+  "symptoms": [
+   "terrain pages flash old data",
+   "virtual texture cache thrashes after a teleport"
+  ],
+  "refs": [
+   {
+    "by": "Sean Barrett",
+    "title": "Sparse Virtual Textures",
+    "url": "https://silverspaceship.com/src/svt/",
+    "why": "Follow a sparse lookup through an indirection texture and a physical cache.",
+    "kind": "talk",
+    "year": 2008,
+    "first": true
+   },
+   {
+    "by": "J.M.P. van Waveren",
+    "title": "id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization",
+    "url": "https://notkyon.moe/vt/05-JP_id_Tech_5_Challenges.pdf",
+    "why": "Study the page feedback and streaming pipeline for a world with unique texture detail.",
+    "kind": "talk"
+   },
+   {
+    "by": "Epic Games",
+    "title": "Streaming Virtual Texturing",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+    "why": "Inspect feedback latency, tile borders and the page table.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Compare Streaming Virtual Texturing with ordinary mip streaming in a supported HDRP project.",
+   "unreal": "Inspect tile borders and page requests with the virtual texture stats.",
+   "godot": "Prototype an indirection texture and physical atlas in a spatial shader."
+  },
+  "vr": "Combine requests from both eyes before choosing evictions.",
+  "avoid": "Use whole mips when most of each texture is visible together.",
+  "verify": "Teleport across the map. Verify zero invalid reads, bounded cache size and fallback coverage during every miss."
+ },
+ "surface-finish": {
+  "symptoms": [
+   "paint looks too polished",
+   "highlights spread too far"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Physically-Based Shading at Disney",
+    "by": "Brent Burley (Walt Disney Animation Studios)",
+    "year": 2012,
+    "venue": "SIGGRAPH 2012 course notes",
+    "url": "https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf",
+    "why": "Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Background: Physics and Math of Shading",
+    "by": "Naty Hoffman",
+    "year": 2013,
+    "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+    "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
+   },
+   {
+    "kind": "talk",
+    "title": "Real Shading in Unreal Engine 4",
+    "by": "Brian Karis (Epic Games)",
+    "year": 2013,
+    "venue": "SIGGRAPH 2013 course notes",
+    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf",
+    "why": "A shipped game's decisions one by one: GGX, Schlick-Smith with k = alpha/2, Schlick Fresnel with a Spherical Gaussian power, and the warning that the roughness remap for G is for analytic lights only."
+   },
+   {
+    "kind": "docs",
+    "title": "Physically Based Rendering in Filament",
+    "by": "Romain Guy, Mathias Agopian (Google)",
+    "year": 2018,
+    "url": "https://google.github.io/filament/Filament.md.html",
+    "why": "The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first."
+   }
+  ],
+  "engines": {
+   "unity": "Compare Lit material smoothness with one minus roughness.",
+   "unreal": "Drive Roughness and Metallic from separate material parameters.",
+   "godot": "Set StandardMaterial3D roughness and metallic independently."
+  },
+  "vr": "Inspect tiny specular highlights in motion at eye resolution.",
+  "avoid": "Use a simpler unlit material when the artwork must stay constant under changing light.",
+  "verify": "Sweep roughness at fixed metalness and compare highlight width at the same exposure."
+ },
+ "hair-shading": {
+  "symptoms": [
+   "hair looks like plastic",
+   "strand highlights flip on mirrored cards"
+  ],
+  "refs": [
+   {
+    "by": "Marschner et al.",
+    "title": "Light Scattering from Human Hair Fibers",
+    "url": "https://www.cs.cornell.edu/~srm/publications/SG03-hair-abstract.html",
+    "why": "Compare measured highlights with the paths through a fiber.",
+    "kind": "paper",
+    "year": 2003,
+    "first": true
+   },
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Scattering from Hair",
+    "url": "https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair",
+    "why": "Trace reflection, refraction and internal bounces in code.",
+    "kind": "book"
+   },
+   {
+    "by": "Epic Games",
+    "title": "Digital Humans",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+    "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Check root-to-tip direction on HDRP Hair materials.",
+   "unreal": "Inspect Tangent and Scatter in the Hair shading model.",
+   "godot": "Supply an oriented tangent attribute to a custom hair-card shader."
+  },
+  "vr": "Test coverage stability and overdraw separately for each eye.",
+  "avoid": "Use a simpler anisotropic highlight on distant clumps.",
+  "verify": "Rotate a white key through front and back views. Compare the hue and peak angle of each isolated path."
+ },
+ "eye-shading": {
+  "symptoms": [
+   "reflected glints follow the iris",
+   "eyes look flat from the side"
+  ],
+  "refs": [
+   {
+    "by": "Disney Research",
+    "title": "High-Quality Capture of Eyes",
+    "url": "https://studios.disneyresearch.com/2014/11/19/high-quality-capture-of-eyes/",
+    "why": "See how the iris and the transparent cornea have different geometry.",
+    "kind": "paper",
+    "year": 2014,
+    "first": true
+   },
+   {
+    "by": "Epic Games",
+    "title": "Digital Humans",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+    "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+    "kind": "docs"
+   },
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Specular Reflection and Transmission",
+    "url": "https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission",
+    "why": "Implement refraction and Fresnel reflection at an interface.",
+    "kind": "book"
+   }
+  ],
+  "engines": {
+   "unity": "Separate corneal smoothness from the iris mask in HDRP.",
+   "unreal": "Check the eye material against the geometry and iris depth it expects.",
+   "godot": "Use separate normal inputs for the outer highlight and iris lookup in a spatial shader."
+  },
+  "vr": "Intersect the iris from each eye position independently.",
+  "avoid": "Use a painted eye for small characters when gaze and lighting stay fixed.",
+  "verify": "Freeze gaze, sweep the lamp and check that the glint moves without shifting the pupil. Repeat from grazing views."
+ },
+ "shadow-resolution": {
+  "symptoms": [
+   "sun shadows swim when the camera pans",
+   "shadow page cache keeps invalidating"
+  ],
+  "refs": [
+   {
+    "by": "NVIDIA",
+    "title": "Parallel-Split Shadow Maps on Programmable GPUs",
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus",
+    "why": "Compare uniform and logarithmic split distributions.",
+    "kind": "book",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Cascaded Shadow Maps",
+    "by": "Microsoft",
+    "year": 2020,
+    "venue": "Windows DirectX technical articles",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps",
+    "why": "Splitting the view into cascades, fitting and stabilising them."
+   },
+   {
+    "by": "Epic Games",
+    "title": "Virtual Shadow Maps",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine",
+    "why": "Inspect clipmaps, page requests and cache invalidation.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Compare URP cascade splits and shadow distance.",
+   "unreal": "Use Virtual Shadow Map cache visualization and inspect moving casters.",
+   "godot": "Tune DirectionalLight3D split distances and blend splits."
+  },
+  "vr": "Fit shared cascades to both eye frusta to prevent unilateral cutoffs.",
+  "avoid": "Use one map for a small fixed arena if the smallest required shadow already resolves.",
+  "verify": "Measure near texel size, seam movement under a slow pan and caster work with wind on and off."
+ },
+ "soft-shadows": {
+  "symptoms": [
+   "shadows look equally blurry at every height",
+   "contact shadows are too soft"
+  ],
+  "refs": [
+   {
+    "by": "Randima Fernando",
+    "title": "Percentage-Closer Soft Shadows",
+    "url": "https://download.nvidia.com/developer/SDK/Individual_Samples/MEDIA/docPix/docs/PCSS.pdf",
+    "why": "Derive penumbra width from similar triangles.",
+    "kind": "whitepaper",
+    "first": true
+   },
+   {
+    "by": "Kevin Myers, Randima Fernando and Louis Bavoil",
+    "title": "Integrating Realistic Soft Shadows Into Your Game Engine",
+    "url": "https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf",
+    "why": "Turn a blocker search into a variable filter radius.",
+    "kind": "whitepaper",
+    "year": 2008
+   },
+   {
+    "kind": "article",
+    "title": "Common Techniques to Improve Shadow Depth Maps",
+    "by": "Microsoft",
+    "year": 2020,
+    "venue": "Windows DirectX technical articles",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps",
+    "why": "Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams."
+   }
+  ],
+  "engines": {
+   "unity": "Inspect HDRP area shadow filtering and PCSS settings where supported.",
+   "unreal": "Compare contact hardening under source radius changes and profile shadow filtering.",
+   "godot": "Use light size and shadow filter controls on a supported renderer."
+  },
+  "vr": "Keep sample patterns consistent between eyes and inspect moving grain.",
+  "avoid": "Use fixed PCF when contact width barely changes or the search dominates GPU cost.",
+  "verify": "Check zero gap, no blockers and a twofold change in source width at fixed depths."
+ },
+ "light-probes": {
+  "symptoms": [
+   "moving characters receive flat ambient light",
+   "probe lighting rotates with the camera"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "An Efficient Representation for Irradiance Environment Maps",
+    "by": "Ravi Ramamoorthi, Pat Hanrahan",
+    "year": 2001,
+    "venue": "SIGGRAPH 2001",
+    "url": "https://graphics.stanford.edu/papers/envmap/",
+    "why": "Why nine SH coefficients are enough for diffuse light (about 1 percent average error, 9 percent worst case) and the closed form with the constants c1 to c5 that fits in a few lines of shader code.",
+    "first": true
+   },
+   {
+    "by": "Sloan, Kautz and Snyder",
+    "title": "Precomputed Radiance Transfer for Real-Time Rendering in Dynamic, Low-Frequency Lighting Environments",
+    "url": "https://www.microsoft.com/en-us/research/publication/precomputed-radiance-transfer-real-time-rendering-dynamic-low-frequency-lighting-environments/",
+    "why": "See what remains fixed when incident lighting changes.",
+    "kind": "paper",
+    "year": 2002
+   },
+   {
+    "kind": "paper",
+    "title": "Stupid Spherical Harmonics (SH) Tricks",
+    "by": "Peter-Pike Sloan",
+    "year": 2008,
+    "venue": "GDC 2008",
+    "url": "https://www.ppsloan.org/publications/StupidSH36.pdf",
+    "why": "What ringing (Gibbs) is, why SH lighting can go negative next to a bright source, and how a windowing function trades ringing against blur."
+   }
+  ],
+  "engines": {
+   "unity": "Check LightProbes.GetInterpolatedProbe against a matte test sphere.",
+   "unreal": "Visualize volumetric lightmap samples near doorways.",
+   "godot": "Compare LightmapGIProbe placements along the character path."
+  },
+  "vr": "Share world-space coefficients and evaluate per-eye surface normals consistently.",
+  "avoid": "Keep a filtered environment map for sharp view-dependent reflections.",
+  "verify": "Project constant radiance and recover uniform output. Rotate a directional source by 90° and check the lobe follows it."
+ },
+ "dynamic-gi": {
+  "symptoms": [
+   "indirect light leaks through a wall",
+   "bounce light changes too slowly"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields",
+    "by": "Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire",
+    "year": 2019,
+    "venue": "Journal of Computer Graphics Techniques 8(2)",
+    "url": "https://jcgt.org/published/0008/02/01/",
+    "why": "DDGI: ray-traced probe grid with irradiance and distance in octahedral maps, visibility tests to stop leaks, and hysteresis to spread cost over frames. The basis of RTXGI.",
+    "first": true
+   },
+   {
+    "by": "NVIDIA",
+    "title": "RTXGI-DDGI",
+    "url": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI",
+    "why": "Inspect probe update shaders and visibility weighting.",
+    "kind": "code"
+   },
+   {
+    "by": "Daniel Wright et al.",
+    "title": "Lumen: Real-time Global Illumination in Unreal Engine 5",
+    "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf",
+    "why": "Compare the surface cache with the screen probes used in the final gather.",
+    "kind": "talk",
+    "year": 2022
+   },
+   {
+    "by": "Epic Games",
+    "title": "Lumen Technical Details",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine",
+    "why": "Find uncovered surfaces and compare tracing modes.",
+    "kind": "docs"
+   }
+  ],
+  "engines": {
+   "unity": "Compare probe volume coverage with an HDRP real-time GI reference.",
+   "unreal": "Inspect Lumen Surface Cache coverage and isolate screen traces.",
+   "godot": "Inspect VoxelGI or SDFGI coverage before implementing a custom probe grid."
+  },
+  "vr": "Share the world cache and budget view-dependent traces for both eyes.",
+  "avoid": "Use baked lightmaps when geometry and lighting never change.",
+  "verify": "Close a door and plot leak intensity and frames to settle. Check probes inside geometry before raising ray count."
+ },
+ "bvh-construction": {
+  "symptoms": [
+   "rays visit both children too often",
+   "BVH misses long thin triangles"
+  ],
+  "refs": [
+   {
+    "by": "Ingo Wald",
+    "title": "On fast Construction of SAH-based Bounding Volume Hierarchies",
+    "url": "https://publications.sci.utah.edu/publications/wald07/fastbuild.pdf",
+    "why": "Compare binning with testing every possible split plane.",
+    "kind": "paper",
+    "year": 2007,
+    "first": true
+   },
+   {
+    "by": "Pharr, Jakob and Humphreys",
+    "title": "Bounding Volume Hierarchies",
+    "url": "https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies",
+    "why": "Follow the scan over buckets and the decision to emit a leaf.",
+    "kind": "book"
+   },
+   {
+    "kind": "paper",
+    "title": "Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d Trees",
+    "by": "Tero Karras",
+    "year": 2012,
+    "venue": "High-Performance Graphics 2012",
+    "doi": "10.2312/EGGH/HPG12/033-037",
+    "why": "Fast parallel BVH builds on the GPU, the kind of build behind per-frame acceleration structure updates."
+   }
+  ],
+  "engines": {
+   "unity": "Benchmark a CPU or compute BVH separately from the opaque hardware builder.",
+   "unreal": "Separate mesh build and trace timings in ray tracing diagnostics.",
+   "godot": "Prototype a flat node array with AABB bounds in a compute buffer."
+  },
+  "vr": "Reuse geometry acceleration across both eye views.",
+  "avoid": "Prefer a fast rebuild if the object disappears before enough rays amortize the search.",
+  "verify": "Replay the same rays through both trees and brute force. Compare nearest hits, build time and total node and primitive tests."
+ },
+ "restir": {
+  "symptoms": [
+   "too many shadow rays for thousands of lights",
+   "reservoir reuse changes brightness"
+  ],
+  "refs": [
+   {
+    "by": "Bitterli et al.",
+    "title": "Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting",
+    "url": "https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct",
+    "why": "Check reservoir normalization, reuse and bias in direct lighting.",
+    "kind": "paper",
+    "year": 2020,
+    "first": true
+   },
+   {
+    "by": "NVIDIA",
+    "title": "RTXDI",
+    "url": "https://github.com/NVIDIA-RTX/RTXDI",
+    "why": "Trace the initial, temporal and spatial passes in a real implementation.",
+    "kind": "code"
+   },
+   {
+    "kind": "paper",
+    "title": "ReSTIR GI: Path Resampling for Real-Time Path Tracing",
+    "by": "Y. Ouyang, S. Liu, M. Kettunen, M. Pharr, J. Pantaleoni",
+    "year": 2021,
+    "venue": "Computer Graphics Forum 40(8) (HPG 2021)",
+    "doi": "10.1111/cgf.14378",
+    "why": "Extends ReSTIR from direct light to indirect bounces by reusing secondary path samples."
+   }
+  ],
+  "engines": {
+   "unity": "Prototype reservoirs in compute buffers and reset on camera cuts.",
+   "unreal": "Validate a custom direct-light pass against the path tracer.",
+   "godot": "Use ping-pong storage buffers in RenderingDevice and compare with a small exhaustive loop."
+  },
+  "vr": "Keep screen history separate per eye and check binocular noise.",
+  "avoid": "Sum a short culled light list exactly when it costs less than reuse and validation.",
+  "verify": "Freeze a small light set. Compare long-run means with exhaustive shading and check brightness after changing the number of candidates."
+ }
+}

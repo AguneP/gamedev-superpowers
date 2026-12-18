@@ -1,0 +1,590 @@
+{
+ "what-is-game-feel": {
+  "symptoms": [
+   "the controls feel floaty, mushy or stiff but the numbers look fine",
+   "the game works but feels lifeless",
+   "playtesters say the character is hard to steer"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "gamefeel",
+    "where": "Ch. 1 Defining Game Feel (real-time control, simulated space, polish)",
+    "why": "The source of the three-layer definition, with measurements of classic games' controllers."
+   },
+   {
+    "kind": "article",
+    "title": "Game Feel: The Secret Ingredient",
+    "by": "Steve Swink",
+    "year": 2007,
+    "url": "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient",
+    "why": "Swink's short article version of the idea, with Super Mario 64 and other examples of control that feels physical."
+   },
+   {
+    "kind": "article",
+    "title": "Principles of Virtual Sensation",
+    "by": "Steve Swink",
+    "year": 2006,
+    "url": "https://www.gamedeveloper.com/design/principles-of-virtual-sensation",
+    "why": "Swink's earlier essay on how input, response and context combine into the feeling of handling a virtual object."
+   },
+   {
+    "kind": "talk",
+    "title": "Juice It or Lose It",
+    "by": "Martin Jonasson, Petri Purho",
+    "year": 2012,
+    "venue": "GDC Europe 2012",
+    "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+    "why": "The classic live demo: one plain breakout clone gains feel one effect at a time."
+   },
+   {
+    "kind": "interactive",
+    "title": "Platformer Toolkit",
+    "by": "Mark Brown (Game Maker's Toolkit)",
+    "year": 2022,
+    "url": "https://gmtk.itch.io/platformer-toolkit",
+    "why": "Playable sandbox that changes acceleration, jump and gravity values while you play; the quickest way to feel what each number does."
+   }
+  ],
+  "engines": {
+   "unity": "Keep handling values on a ScriptableObject so they can be tuned in Play Mode. Read input in Update and apply it in the same frame for kinematic controllers; a Rigidbody driven from FixedUpdate adds up to one physics step of delay.",
+   "unreal": "UCharacterMovementComponent exposes MaxAcceleration, BrakingDecelerationWalking, GroundFriction, GravityScale and AirControl; tune them live with the Details panel during PIE.",
+   "godot": "Put handling values in an exported Resource and apply input in _physics_process with move_and_slide(); enable physics interpolation if rendering runs faster than physics."
+  },
+  "vr": "In VR the player's own head and hands are the real-time control layer; never add latency or smoothing to head tracking. Polish such as screen shake is a comfort risk; use controller haptics and sound instead.",
+  "avoid": "Do not start with polish when the complaint is about control: measure latency and acceleration first. Do not copy another game's numbers blindly; they depend on its camera distance, character size and level scale.",
+  "verify": "Measure input-to-motion latency with a high-speed camera or frame capture (press to first moved pixel) and keep it under 50 ms. Record a short A/B clip with each polish switch off and on. Have two or three players try both versions blind and say which feels better and why."
+ },
+ "juice-and-feedback-layers": {
+  "symptoms": [
+   "hits feel weak even though the damage numbers are right",
+   "the game feels like a spreadsheet",
+   "the screen is so busy that players miss bullets"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Juice It or Lose It",
+    "by": "Martin Jonasson, Petri Purho",
+    "year": 2012,
+    "venue": "GDC Europe 2012",
+    "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+    "first": true,
+    "why": "Builds a breakout clone from flat to juicy one effect at a time, which is exactly the layering this lesson's demo does."
+   },
+   {
+    "kind": "talk",
+    "title": "The Art of Screenshake",
+    "by": "Jan Willem Nijman (Vlambeer)",
+    "year": 2013,
+    "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+    "why": "Nijman adds around thirty small tricks to a shooter live, from bigger bullets to permanence and camera kick, and shows the effect of each."
+   },
+   {
+    "kind": "paper",
+    "title": "Juicy Game Design: Understanding the Impact of Visual Embellishments on Player Experience",
+    "by": "Kieran Hicks, Kathrin Gerling, Patrick Dickinson, Vero Vanden Abeele",
+    "year": 2019,
+    "venue": "CHI PLAY 2019",
+    "doi": "10.1145/3311350.3347171",
+    "why": "A controlled study of how levels of visual juiciness change player experience in the same game."
+   },
+   {
+    "book": "gamefeel",
+    "where": "Polish chapter (effects that sell impacts)",
+    "why": "Explains polish as the layer that emphasizes interactions without changing the simulation."
+   }
+  ],
+  "engines": {
+   "unity": "Group feedback on one component per action (or use a package like Feel by More Mountains) so each layer can be toggled; drive shake with Cinemachine Impulse.",
+   "unreal": "Use Gameplay Cues (GAS) or a per-weapon feedback data asset: Niagara system, camera shake class, sound cue and force feedback effect, each optional.",
+   "godot": "Put each layer on a child node (GPUParticles2D, AudioStreamPlayer, an AnimationPlayer for flash) and trigger them from one signal on hit."
+  },
+  "vr": "Replace screen shake and full-screen flashes with controller haptics, spatial audio and effects on the object itself; moving the player's view without head motion causes discomfort.",
+  "avoid": "Do not use juice to cover slow, imprecise controls; fix control first. Do not add layers that hide gameplay information such as projectiles or telegraphs.",
+  "verify": "Record the same 10-second action clip with each layer off and on. Confirm all layers trigger in the same frame as the hit (frame step the capture). With every layer on, check that a new player can still spot every enemy projectile. Provide and test a reduced-motion setting."
+ },
+ "jump-arcs-from-height-and-time": {
+  "symptoms": [
+   "the jump feels floaty",
+   "changing gravity breaks every jump in the level",
+   "the jump reaches a different height at 30 and 144 fps",
+   "players cannot do a short hop"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Math for Game Programmers: Building a Better Jump",
+    "by": "Kyle Pittman (Minor Key Games)",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+    "first": true,
+    "why": "Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here."
+   },
+   {
+    "kind": "article",
+    "title": "Celeste & Forgiveness",
+    "by": "Maddy Thorson",
+    "year": 2020,
+    "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+    "why": "Celeste's jump details: variable height, halved gravity near the apex while the button is held, and other forgiveness rules around the jump."
+   },
+   {
+    "kind": "interactive",
+    "title": "Platformer Toolkit",
+    "by": "Mark Brown (Game Maker's Toolkit)",
+    "year": 2022,
+    "url": "https://gmtk.itch.io/platformer-toolkit",
+    "why": "Playable: change jump height, duration and fall gravity while you play and see the arc."
+   },
+   {
+    "book": "gamefeel",
+    "where": "Case study: Super Mario Brothers (measured jump and gravity values)",
+    "why": "Frame measurements of a classic jump with different rising and falling gravity."
+   }
+  ],
+  "engines": {
+   "unity": "Compute gravity from height and time in OnValidate; apply it yourself to a kinematic controller or set Rigidbody2D.gravityScale = g / Physics2D.gravity.magnitude. Apply the fall multiplier in FixedUpdate.",
+   "unreal": "Set JumpZVelocity = 2h/t and GravityScale = (2h/t^2) / 980 on UCharacterMovementComponent; use JumpMaxHoldTime or a custom StopJumping cut for variable height, and raise GravityScale while Velocity.Z < 0 for faster falls.",
+   "godot": "Export jump_height and time_to_apex; compute gravity and jump_velocity in _ready() and apply them in _physics_process with move_and_slide()."
+  },
+  "vr": "Artificial jumping is a strong comfort risk in VR. If you must have it, keep it short and symmetric, never add a fall multiplier, and offer a teleport alternative.",
+  "avoid": "Do not use this for jumps that must follow a hand-made animation curve; drive those by the animation. Do not add a fall multiplier to a game about precise, readable arcs such as artillery or golf.",
+  "verify": "Write a test that runs the jump at a fixed timestep and asserts the measured apex height and time are within 1% of the tuning values. Repeat at 30, 60 and 144 Hz render rates with fixed physics and confirm the apex does not change. Draw the predicted arc in a debug view and compare it with the trajectory."
+ },
+ "camera-look-ahead": {
+  "symptoms": [
+   "players run into enemies they could not see coming",
+   "the camera bounces on every jump",
+   "quick turns make the view swing and feel seasick",
+   "half the screen shows where the player has already been"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+    "by": "Itay Keren (Untame)",
+    "year": 2015,
+    "venue": "GDC 2015, Independent Games Summit",
+    "url": "https://www.gdcvault.com/play/1022243/Scroll-Back-The-Theory-and",
+    "first": true,
+    "why": "The talk that catalogs side-scroller camera techniques: position locking, camera windows, platform snapping, forward focus, dual forward focus and more."
+   },
+   {
+    "kind": "article",
+    "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+    "by": "Itay Keren",
+    "year": 2015,
+    "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+    "why": "The illustrated written version of the talk, with an animated example of each technique from shipped games."
+   },
+   {
+    "kind": "talk",
+    "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+    "by": "Squirrel Eiserloh",
+    "year": 2016,
+    "venue": "GDC 2016",
+    "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+    "why": "The math for smoothing, trauma-based shake and framing several targets, with frame-rate independent filters."
+   }
+  ],
+  "engines": {
+   "unity": "Cinemachine Position Composer (Framing Transposer) has Lookahead Time, Lookahead Smoothing, Dead Zone and Soft Zone settings; use a Cinemachine Confiner 2D for level bounds.",
+   "unreal": "Spring arm lag (bEnableCameraLag, CameraLagSpeed) smooths but does not lead; add the forward offset yourself in the camera manager or a custom camera component.",
+   "godot": "Camera2D has drag margins (deadzone), position smoothing and limits; add the forward offset by moving the camera's offset or a child target node."
+  },
+  "vr": "Never move the VR camera on its own: look-ahead and smoothing apply only to third-person spectator views or a miniature world in front of the player.",
+  "avoid": "Do not use velocity-based look-ahead in games with frequent direction changes, such as fighting or tight platforming; use a deadzone. Do not apply vertical look-ahead when falls are short and frequent.",
+  "verify": "Log the screen distance ahead of the player in the facing direction and check it stays above the design value (for example 35% of the screen) while running. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths."
+ },
+ "attack-phases-and-cancel-windows": {
+  "symptoms": [
+   "attacks feel sluggish or unresponsive",
+   "players can spam an attack with no risk",
+   "enemies hit you before you can react",
+   "a dodge pressed during an attack is ignored"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "SF Seminar, Hour 9: The Basics of Attacking – Attack Composition",
+    "by": "Capcom (Shadaloo C.R.I.)",
+    "year": 2019,
+    "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+    "first": true,
+    "why": "Capcom's own explanation of startup, active and recovery frames and how they decide which attacks are safe."
+   },
+   {
+    "kind": "talk",
+    "title": "Master of the Katana: Melee Combat in Ghost of Tsushima",
+    "by": "Chris Zimmerman (Sucker Punch)",
+    "year": 2021,
+    "venue": "GDC 2021",
+    "url": "https://gdcvault.com/play/1027019/Master-of-the-Katana-Melee",
+    "why": "Sucker Punch on building Ghost of Tsushima's melee: commitment, enemy attack timing, and making hard fights readable."
+   },
+   {
+    "kind": "article",
+    "title": "Anatomy of an Enemy Attack in Dark Souls 3",
+    "by": "Jerry Zhang",
+    "year": 2022,
+    "url": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3",
+    "why": "Breaks a Dark Souls 3 enemy attack into anticipation, attack and recovery phases and explains how each gives the player a choice."
+   },
+   {
+    "kind": "paper",
+    "title": "Principles of traditional animation applied to 3D computer animation",
+    "by": "John Lasseter",
+    "year": 1987,
+    "venue": "SIGGRAPH 1987 (Computer Graphics 21(4))",
+    "doi": "10.1145/37402.37407",
+    "why": "Anticipation, follow-through and timing from traditional animation; the wind-up and recovery phases are these principles applied to combat."
+   }
+  ],
+  "engines": {
+   "unity": "Drive phases from code on a fixed step, not from Animator state exit times; use Animation Events only for cosmetic cues. Enable hitbox colliders from the phase state.",
+   "unreal": "Use Anim Notify States for active and cancel windows on montages, but keep authoritative timing in the ability (GAS) so it does not depend on frame rate; montages can be interrupted with Montage_Stop or a section jump.",
+   "godot": "Use an AnimationPlayer with method tracks for cosmetic cues and a state machine in _physics_process for phases; enable the hitbox Area2D or Area3D only in the active state."
+  },
+  "vr": "Physical VR melee has no startup set by the game: the player's arm is the wind-up. Use these phases for enemy attacks (telegraph and recovery windows) and for abilities, not for the player's own swing.",
+  "avoid": "Do not add cancel windows that let every attack chain into every other; that removes commitment. Do not use frame counts at a variable frame rate.",
+  "verify": "Log phase start and end times for each attack and compare them with the tuning data at 30, 60 and 144 fps. Test that a dodge pressed during recovery fires exactly when the cancel window opens, and that the hitbox is off outside the active frames (debug-draw it)."
+ },
+ "core-loop-and-verbs": {
+  "symptoms": [
+   "playtesters ask what they are supposed to be doing",
+   "the game feels repetitive after ten minutes",
+   "new abilities feel tacked on",
+   "rewards do not change how the player plays"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "The Chemistry Of Game Design",
+    "by": "Daniel Cook",
+    "year": 2007,
+    "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+    "first": true,
+    "why": "Introduces skill atoms: the loop of action, simulation, feedback and the player's updated model, and how atoms chain into a game."
+   },
+   {
+    "kind": "article",
+    "title": "Loops and Arcs",
+    "by": "Daniel Cook",
+    "year": 2012,
+    "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/",
+    "why": "Cook on loops (repeatable systems the player learns) versus arcs (one-time content such as story), and how games combine them."
+   },
+   {
+    "kind": "paper",
+    "title": "MDA: A Formal Approach to Game Design and Game Research",
+    "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+    "year": 2004,
+    "venue": "AAAI Workshop on Challenges in Game AI",
+    "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+    "why": "Mechanics, dynamics and aesthetics: verbs and rules are mechanics, and the loop is the dynamic that play produces."
+   },
+   {
+    "book": "theoryoffun",
+    "where": "Chapters on fun as learning patterns",
+    "why": "Why players stay while the loop still has patterns to master, and drift away once it is solved."
+   }
+  ],
+  "engines": {
+   "unity": "Instrument loop steps with analytics events (verb used, challenge met, reward granted) and timestamps to measure seconds per loop.",
+   "unreal": "Log loop steps with gameplay tags and the Analytics plugin or Insights trace events, so loop timing can be graphed per playtest.",
+   "godot": "Emit signals for each loop step and log them with timestamps to a CSV for playtest analysis."
+  },
+  "vr": "In VR the verbs are often physical (grab, throw, duck). Keep loops short and comfortable: avoid verbs that require long arm-raised poses or fast turning.",
+  "avoid": "Do not add a verb because another game has it; add one when it combines with existing verbs or opens a new kind of challenge.",
+  "verify": "In playtests, log the time between loop completions and the share of time spent in the core loop versus menus and travel. For each verb, count how many level challenges need it and how many combine it with another verb."
+ },
+ "mda-framework": {
+  "symptoms": [
+   "design notes say 'make it more fun' with no concrete change",
+   "a rule change made the game feel worse in an unexpected way",
+   "the team argues about feelings without data"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "MDA: A Formal Approach to Game Design and Game Research",
+    "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+    "year": 2004,
+    "venue": "AAAI Workshop on Challenges in Game AI",
+    "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+    "first": true,
+    "why": "The original six-page paper: mechanics, dynamics, aesthetics, the eight kinds of fun and worked examples."
+   },
+   {
+    "kind": "article",
+    "title": "The Chemistry Of Game Design",
+    "by": "Daniel Cook",
+    "year": 2007,
+    "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+    "why": "Skill atoms give a concrete way to model dynamics as loops the player learns."
+   },
+   {
+    "book": "rulesofplay",
+    "where": "Unit 2 Rules and Unit 3 Play (emergence, systems)",
+    "why": "How simple formal rules produce complex play, the foundation for reading dynamics."
+   },
+   {
+    "book": "schell3",
+    "where": "Lens chapters on experience and the elemental tetrad",
+    "why": "A designer's toolkit for turning a target experience into mechanics, story, aesthetics and technology."
+   }
+  ],
+  "engines": {
+   "unity": "Log dynamics (distances, resource counts, time between events) with a small telemetry script and graph them per session.",
+   "unreal": "Record dynamics with Unreal Insights custom trace channels or the Analytics plugin.",
+   "godot": "Log dynamics from a singleton every second to CSV and graph them after a playtest."
+  },
+  "vr": "Physical effort and comfort are part of the aesthetics in VR: the same mechanics feel very different when the player must stand and move.",
+  "avoid": "Do not use MDA as a checklist to justify a design after the fact; use it to decide what to measure before playtesting.",
+  "verify": "For each goal, show a graph of the target dynamic from at least three playtests before and after the mechanic change, and the players' own words about how it felt."
+ },
+ "player-motivation-sdt": {
+  "symptoms": [
+   "players stop after the rewards run out",
+   "players say they play because they have to, not because they want to",
+   "a feature is used only when required",
+   "retention drops after the tutorial"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+    "by": "Richard M. Ryan, C. Scott Rigby, Andrew Przybylski",
+    "year": 2006,
+    "venue": "Motivation and Emotion 30(4)",
+    "doi": "10.1007/s11031-006-9051-8",
+    "first": true,
+    "why": "Four studies applying self-determination theory to games: autonomy, competence and relatedness predicted enjoyment and future play. Introduces the PENS measure."
+   },
+   {
+    "kind": "paper",
+    "title": "A Motivational Model of Video Game Engagement",
+    "by": "Andrew K. Przybylski, C. Scott Rigby, Richard M. Ryan",
+    "year": 2010,
+    "venue": "Review of General Psychology 14(2)",
+    "doi": "10.1037/a0019440",
+    "why": "A motivational model of engagement: need satisfaction explains healthy and obsessive play better than rewards alone."
+   },
+   {
+    "kind": "paper",
+    "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+    "by": "Richard M. Ryan, Edward L. Deci",
+    "year": 2000,
+    "venue": "American Psychologist 55(1)",
+    "doi": "10.1037/0003-066X.55.1.68",
+    "why": "The core statement of self-determination theory and the evidence that external rewards can undermine intrinsic motivation."
+   }
+  ],
+  "engines": {
+   "unity": "Log choices taken (route, loadout) and improvement metrics (best times, accuracy over sessions) with Unity Analytics or your own telemetry.",
+   "unreal": "Track choices and skill metrics through the Analytics plugin; show personal bests in the HUD with CommonUI.",
+   "godot": "Save personal bests and choice history in a user:// save file and display improvement between sessions."
+  },
+  "vr": "VR adds strong relatedness through presence (seeing other players' bodies and gestures) and strong competence through physical skill; avoid making players feel clumsy by hiding feedback about what went wrong.",
+  "avoid": "Do not use SDT language to justify manipulative retention design such as streak punishments; those pressure players instead of serving their needs.",
+  "verify": "Run the PENS questionnaire or a short need-satisfaction survey after playtests, before and after a change. Compare the share of players who return for a second session. Check that each choice offered changes at least one outcome."
+ },
+ "dynamic-difficulty-adjustment": {
+  "symptoms": [
+   "playtesters are split between 'too easy' and 'too hard'",
+   "players quit at the same difficulty spike",
+   "skilled players are bored in the first hours"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "AI for Dynamic Difficulty Adjustment in Games",
+    "by": "Robin Hunicke, Vernell Chapman",
+    "year": 2004,
+    "venue": "AAAI Workshop on Challenges in Game AI",
+    "url": "https://users.cs.northwestern.edu/~hunicke/pubs/Hamlet.pdf",
+    "first": true,
+    "why": "Hamlet: DDA in Half-Life that adjusts item supply and enemy demand using inventory theory, designed to intervene as little as possible."
+   },
+   {
+    "kind": "paper",
+    "title": "The case for dynamic difficulty adjustment in games",
+    "by": "Robin Hunicke",
+    "year": 2005,
+    "venue": "ACE 2005",
+    "doi": "10.1145/1178477.1178573",
+    "why": "Hunicke's player study of Hamlet in Half-Life: adjustment raised player performance, and most players did not notice it."
+   },
+   {
+    "kind": "article",
+    "title": "The Designer's Notebook: Difficulty Modes and Dynamic Difficulty Adjustment",
+    "by": "Ernest Adams",
+    "year": 2008,
+    "url": "https://www.gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment",
+    "why": "A designer's view of difficulty modes versus DDA, and the exploits and trust problems DDA can cause."
+   },
+   {
+    "kind": "paper",
+    "title": "Flow in games (and everything else)",
+    "by": "Jenova Chen",
+    "year": 2007,
+    "venue": "Communications of the ACM 50(4)",
+    "doi": "10.1145/1232743.1232769",
+    "why": "Flow and the case for letting players choose their own challenge, an alternative to automatic adjustment."
+   }
+  ],
+  "engines": {
+   "unity": "Keep difficulty parameters on a ScriptableObject or a service that spawners and AI read each spawn; log adjustments with analytics events.",
+   "unreal": "Store difficulty parameters in a subsystem and read them from spawners and AI blackboards; expose limits in a Data Asset.",
+   "godot": "Use an autoload singleton for the difficulty parameters, updated on a Timer, and read it from spawners and enemy scripts."
+  },
+  "vr": "In VR, adjust physical demand as well as skill demand: slower projectiles and fewer enemies from behind reduce fatigue and neck strain.",
+  "avoid": "Do not use DDA in competitive multiplayer or where players compare scores. Do not hide it in a game sold on fixed, hard challenge.",
+  "verify": "Simulate bots of low, medium and high skill and check each converges to the target band within a minute without oscillating. Log adjustments per session and confirm parameters stay within designer limits. Survey whether players noticed the adjustment."
+ },
+ "feedback-loops": {
+  "symptoms": [
+   "matches are decided in the first minutes",
+   "players quit once they fall behind",
+   "leaders complain the game punishes them",
+   "rubber banding feels unfair"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)",
+    "by": "Joris Dormans",
+    "year": 2012,
+    "venue": "University of Amsterdam",
+    "url": "https://eprints.illc.uva.nl/id/document/11998",
+    "first": true,
+    "why": "Dormans' thesis formalizes feedback in game economies, with Machinations diagrams for positive and negative loops and their effects on play."
+   },
+   {
+    "kind": "article",
+    "title": "Systemic Feedback in Competitive Games",
+    "by": "Fabian Fischer",
+    "year": 2016,
+    "url": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games",
+    "why": "Systemic feedback in competitive games: how positive and negative loops change match length, comebacks and the value of skill."
+   },
+   {
+    "book": "rulesofplay",
+    "where": "Ch. 18 Games as Cybernetic Systems",
+    "why": "Positive and negative feedback loops in games, including LeBlanc's examples."
+   },
+   {
+    "kind": "docs",
+    "title": "Machinations documentation",
+    "by": "Machinations",
+    "year": 2024,
+    "url": "https://docs.machinations.io/",
+    "why": "Tool documentation for modelling feedback loops in a running diagram."
+   }
+  ],
+  "engines": {
+   "unity": "Log per-player resource or position every second to analytics and graph the spread between first and last.",
+   "unreal": "Record match state in a replay or with the Analytics plugin and compute the leader-to-last gap after the match.",
+   "godot": "Log per-player state from a singleton timer to CSV and graph the gap curves."
+  },
+  "vr": "Same as flat games; physical fatigue can act as a hidden negative loop in long VR matches.",
+  "avoid": "Do not add catch-up mechanics to games where players expect pure skill comparison (speedruns, ranked esports) without making them visible and limited.",
+  "verify": "Run many simulated matches with bots of equal and unequal skill. Plot the leader-to-last gap over time and how often the leader at the halfway point wins. Aim for a target such as 'the halfway leader wins 60-75% of matches' and tune loop strength toward it."
+ },
+ "resource-flow-diagrams": {
+  "symptoms": [
+   "the economy breaks after a few hours of play",
+   "players hoard a currency with nothing to spend it on",
+   "late-game resources grow without bound",
+   "progress stalls with no way to earn"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)",
+    "by": "Joris Dormans",
+    "year": 2012,
+    "venue": "University of Amsterdam",
+    "url": "https://eprints.illc.uva.nl/id/document/11998",
+    "first": true,
+    "why": "Dormans' thesis defines the Machinations notation (pools, sources, drains, converters, gates, feedback) and analyzes real game economies with it."
+   },
+   {
+    "kind": "docs",
+    "title": "Machinations documentation",
+    "by": "Machinations",
+    "year": 2024,
+    "url": "https://docs.machinations.io/",
+    "why": "Documentation of the current Machinations tool, with the node types and how to run diagrams."
+   },
+   {
+    "kind": "article",
+    "title": "Value chains: A method for creating and balancing faucet-and-drain game economies",
+    "by": "Daniel Cook",
+    "year": 2021,
+    "url": "https://lostgarden.com/2021/12/12/value-chains/",
+    "why": "Value chains: a practical method for mapping and balancing faucet-and-drain economies step by step."
+   },
+   {
+    "book": "gamebalance",
+    "where": "Chapters on economic systems and simulation",
+    "why": "How to model and tune resource economies with spreadsheets and simulations."
+   }
+  ],
+  "engines": {
+   "unity": "Write the economy model as plain C# with no engine dependencies so it can run in edit-mode tests and in the game.",
+   "unreal": "Keep economy rules in a plain C++ or data-driven module that a commandlet or automation test can step without a world.",
+   "godot": "Keep the economy model in a plain GDScript or C# class that a headless run (godot --headless) can simulate."
+  },
+  "vr": "Same as flat games.",
+  "avoid": "Do not trust the diagram's numbers for live tuning without telemetry; use it for shapes and trends. Do not model rare one-off rewards as steady flows.",
+  "verify": "Run the model for the full intended play length and plot every pool. Confirm no unintended exponential growth (fit the curve), no permanent stall, and that the time to each milestone matches the design. After playtests, overlay telemetry on the model curves."
+ },
+ "toys-and-goals": {
+  "symptoms": [
+   "the prototype is fun to mess with but nobody plays it twice",
+   "the game feels like a chore despite good content",
+   "the team is building levels before the core action is fun"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "book": "rulesofplay",
+    "where": "Ch. 7 Defining Games",
+    "why": "A definition of games that shows exactly what a toy lacks: an outcome and the rules that make it uncertain."
+   },
+   {
+    "kind": "article",
+    "title": "The Chemistry Of Game Design",
+    "by": "Daniel Cook",
+    "year": 2007,
+    "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+    "why": "Skill atoms: a toy is an action with feedback; a goal adds the reason to learn it."
+   },
+   {
+    "kind": "paper",
+    "title": "MDA: A Formal Approach to Game Design and Game Research",
+    "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+    "year": 2004,
+    "venue": "AAAI Workshop on Challenges in Game AI",
+    "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+    "why": "Shows how the same mechanics produce different dynamics and feelings once goals and limits are added."
+   },
+   {
+    "book": "schell3",
+    "where": "The Lens of the Toy",
+    "why": "Schell's advice to make the core of a game fun to play with before adding goals."
+   }
+  ],
+  "engines": {
+   "unity": "Prototype the toy in an empty scene with one script; add goals as separate components you can disable.",
+   "unreal": "Build the toy in a test map with one actor; put goals and limits in the game mode so they can be swapped.",
+   "godot": "Prototype the toy as one scene; add goals and limits in a separate parent scene that instances it."
+  },
+  "vr": "Physical toys (throwing, stacking, swinging) are especially strong in VR; many successful VR games began as a physics toy.",
+  "avoid": "Do not use toy-first prototyping for games whose core is narrative or strategic planning, where the interesting part only exists with goals.",
+  "verify": "In playtests, log how long players play with the toy before stopping, then how long with each added stage. Note the stage at which players first react to a failure (sighs, retries)."
+ }
+}

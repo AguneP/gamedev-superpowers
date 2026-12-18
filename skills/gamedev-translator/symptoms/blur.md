@@ -12,18 +12,21 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## 3D graphics
 
-- image is blurry or ghosts behind moving objects: [Anti-aliasing](../../game-rendering/lessons/anti-aliasing.md)
 - blocky, jagged shadow edges: [Shadow maps](../../game-rendering/lessons/shadow-maps.md)
+- image is blurry or ghosts behind moving objects: [Anti-aliasing](../../game-rendering/lessons/anti-aliasing.md)
+- material resolve shows blurry seams: [The visibility buffer](../../game-rendering/lessons/visibility-buffer.md)
 
 ## Textures & materials
 
 - pixel art looks blurry; textures look blocky up close; floors smear at grazing angles: [Texture filtering](../../game-textures/lessons/texture-filtering.md)
 - UI looks blurry (mips on by mistake): [Mipmaps](../../game-textures/lessons/mipmaps.md)
+- blurry signs after a camera cut: [Texture streaming](../../game-textures/lessons/texture-streaming.md)
 - text looks blurry or blocky when the camera gets close: [Signed distance fields](../../game-textures/lessons/signed-distance-fields.md)
 
 ## Lighting & ray tracing
 
 - blocky or blurry shadows that vary from wall to wall: [Lightmaps (baked lighting)](../../game-lighting/lessons/lightmaps.md)
+- shadows look equally blurry at every height: [Contact-hardening shadows](../../game-lighting/lessons/soft-shadows.md)
 - frame time is fine but the denoised image is blurry or smeared: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - ghost trails behind moving characters in reflections or GI; textures look smeared on surfaces with ray-traced lighting: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
 
@@ -40,8 +43,8 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Materials & surfaces
 
-- bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
 - terrain texture transitions look like a blurry cross-fade; grass to dirt blend looks smeared and fake: [Height-based material blending](../../game-materials/lessons/height-blending.md)
+- bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
 
 ## Environment rendering
 

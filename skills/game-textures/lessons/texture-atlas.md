@@ -22,7 +22,7 @@ Do not build an atlas until the capture shows texture switches or batches are th
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Pack sprites that appear together into one texture of up to 2048 or 4096 pixels. Save each sprite's rectangle and its original size. Repeat the edge pixels of each sprite outward by 2 pixels or more, and by more if you use mipmaps. Draw everything that shares the atlas, the shader and the blend mode in one batch.
+Pack sprites that appear together within the target texture limit. Save each rectangle and original size. Extrude edge texels into separate gutters and verify isolation at every sampled mip. Batch compatible draws without changing transparent order. Count overflows and extra pages.
 
 - **Unity:** Sprite Atlas asset (V2); check batches in the Frame Debugger. Texture2DArray for 3D tiling textures.
 - **Unreal:** Paper2D Sprite Sheets / atlas groups; for 3D, Texture2DArray or virtual textures.
@@ -45,8 +45,8 @@ Atlases are fine; prefer texture arrays for tiling 3D materials because atlas pa
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Improve Batching Using Texture Atlases](https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf) (NVIDIA, 2004). Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them.
+- [Streaming Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine) (Epic Games). Inspect feedback latency, tile borders and the page table.
 - [A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing](https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf) (Jukka Jylänki, 2010). Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools.
-- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.5 Texture Atlases and Arrays). Atlas vs texture array trade-offs (arrays avoid bleeding and wrap problems).
 
 Shipped games:
 

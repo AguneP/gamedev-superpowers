@@ -30,12 +30,18 @@
     "why": "Explains the difference between sweep-based and speculative CCD in PhysX and which body types each covers."
    },
    {
-    "kind": "article",
-    "title": "Speculative Contacts — a continuous collision engine approach",
-    "by": "Paul Firth",
-    "year": 2011,
-    "url": "https://www.wildbunny.co.uk/blog/2011/03/25/speculative-contacts-an-continuous-collision-engine-approach-part-1/",
-    "why": "Clear explanation of speculative contacts, the cheap CCD most engines now offer, with its ghost-collision failure mode."
+    "title": "Box2D distance.c",
+    "by": "Box2D",
+    "why": "Trace support vertices, simplex caching and time-of-impact iterations.",
+    "kind": "source",
+    "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c"
+   },
+   {
+    "title": "Advanced Collision Detection",
+    "by": "NVIDIA PhysX",
+    "why": "Review CCD passes, thresholds and remaining-time behavior.",
+    "kind": "doc",
+    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html"
    }
   ],
   "engines": {
@@ -55,19 +61,19 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "rtcd",
-    "where": "Ch. 7 Spatial Partitioning (uniform grids, hashed grids, trees, sort and sweep)",
-    "why": "The reference chapter: how to pick a cell size, how to hash infinite grids, when trees beat grids."
-   },
-   {
     "kind": "paper",
     "title": "Optimized Spatial Hashing for Collision Detection of Deformable Objects",
     "by": "Matthias Teschner, Bruno Heidelberger, Matthias Müller, Danat Pomeranets, Markus Gross",
     "year": 2003,
     "venue": "Vision, Modeling, and Visualization (VMV) 2003",
     "url": "https://matthias-research.github.io/pages/publications/tetraederCollision.pdf",
-    "why": "The standard hash function and analysis of hash table size and cell size for a hashed uniform grid."
+    "why": "The standard hash function and analysis of hash table size and cell size for a hashed uniform grid.",
+    "first": true
+   },
+   {
+    "book": "rtcd",
+    "where": "Ch. 7 Spatial Partitioning (uniform grids, hashed grids, trees, sort and sweep)",
+    "why": "The reference chapter: how to pick a cell size, how to hash infinite grids, when trees beat grids."
    },
    {
     "book": "gpp",
@@ -96,13 +102,13 @@
    {
     "book": "gpbb",
     "where": "Ch. 59: The Idea of BSP Trees",
-    "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-59.md",
+    "url": "https://raw.githubusercontent.com/jagregory/abrash-black-book/master/src/chapter-59.md",
     "why": "A plain-language explanation of BSP trees and how walking them gives a visibility order, written by the Quake renderer's co-author."
    },
    {
     "book": "gpbb",
     "where": "Ch. 60: Compiling BSP Trees",
-    "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md",
+    "url": "https://raw.githubusercontent.com/jagregory/abrash-black-book/master/src/chapter-60.md",
     "why": "How a BSP tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits."
    },
    {
@@ -137,6 +143,13 @@
     "book": "gpbb",
     "where": "Ch. 59 The Idea of BSP Trees; Ch. 60 Compiling BSP Trees",
     "why": "BSP trees explained from scratch, then built."
+   },
+   {
+    "title": "Chapter 32. Broad-Phase Collision Detection with CUDA",
+    "by": "NVIDIA",
+    "why": "Compare sort and sweep with a parallel spatial subdivision.",
+    "kind": "doc",
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda"
    }
   ],
   "engines": {
@@ -156,19 +169,19 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "rtcd",
-    "where": "§5.3 Intersecting Lines, Rays, and (Directed) Segments",
-    "why": "Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges."
-   },
-   {
     "kind": "paper",
     "title": "Fast, Minimum Storage Ray-Triangle Intersection",
     "by": "Tomas Möller, Ben Trumbore",
     "year": 1997,
     "venue": "Journal of Graphics Tools 2(1)",
     "doi": "10.1080/10867651.1997.10487468",
-    "why": "The ray-triangle test used almost everywhere."
+    "why": "The ray-triangle test used almost everywhere.",
+    "first": true
+   },
+   {
+    "book": "rtcd",
+    "where": "§5.3 Intersecting Lines, Rays, and (Directed) Segments",
+    "why": "Ray vs sphere, box (slab test), triangle, and the numerical-robustness notes that keep them from missing at edges."
    },
    {
     "kind": "paper",
@@ -208,7 +221,7 @@
     "by": "id Software",
     "year": 1997,
     "venue": "GitHub (id-Software/DOOM)",
-    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_sight.c",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_sight.c",
     "why": "Checks the precomputed REJECT table to skip impossible sector-to-sector sight tests before tracing through the BSP."
    },
    {
@@ -225,6 +238,20 @@
     "book": "fged1",
     "where": "§3.3 Lines and Rays; §3.4 Planes",
     "why": "The geometry behind ray-plane and distance tests."
+   },
+   {
+    "title": "Ray-casting",
+    "by": "Godot Engine",
+    "why": "Check exclusions, layer masks and when physics queries are valid.",
+    "kind": "doc",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html"
+   },
+   {
+    "title": "Collision",
+    "by": "Box2D",
+    "why": "Compare shape casts, distance queries, manifolds and time of impact.",
+    "kind": "doc",
+    "url": "https://box2d.org/documentation/md_collision.html"
    }
   ],
   "engines": {
@@ -261,17 +288,30 @@
     "why": "How an attack is built from startup, active and recovery frames, which decide when a hitbox exists. From the Street Fighter team."
    },
    {
-    "kind": "video",
-    "title": "Masahiro Sakurai on Creating Games (channel)",
-    "by": "Masahiro Sakurai",
-    "year": 2023,
-    "url": "https://www.youtube.com/@sora_sakurai_en",
-    "why": "Episodes on hit detection shape and generosity in action games."
-   },
-   {
     "book": "rtcd",
     "where": "Ch. 4 Bounding Volumes",
     "why": "Choosing capsule vs box vs sphere for hurtboxes and how to test them cheaply."
+   },
+   {
+    "title": "Using Area2D",
+    "by": "Godot Engine",
+    "why": "Implement damage zones with overlap events.",
+    "kind": "doc",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html"
+   },
+   {
+    "title": "Area2D",
+    "by": "Godot Engine",
+    "why": "Distinguish shape-level notifications from body-level contact.",
+    "kind": "doc",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_area2d.html"
+   },
+   {
+    "title": "Physics introduction",
+    "by": "Godot Engine",
+    "why": "Compare layers, masks and query types before wiring combat triggers.",
+    "kind": "doc",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html"
    }
   ],
   "engines": {

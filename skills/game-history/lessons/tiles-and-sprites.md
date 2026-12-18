@@ -1,13 +1,17 @@
-# Tiles and sprites (1980s)
+# NES tiles and the missing ninth sprite
 
 Also called: NES, PPU, tilemap, hardware sprites, sprite limit, background tiles, nametable, CHR ROM, sprite flicker, 8x8 tiles, Famicom, TileMapLayer.
 
-Store the level as tile numbers, and let the video chip draw moving objects on top. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/tiles-and-sprites/
+An enemy can disappear even when most of the screen is empty. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/tiles-and-sprites/
 
 ## Symptoms
 
 - Sprites flicker when many share a row
 - Sprites vanish on crowded lines
+
+## Use it when
+
+Reuse tile patterns for a repeating background. Check per-line occupancy when a target limits overlapping sprites.
 
 ## Do not use it when
 
@@ -17,7 +21,7 @@ Don't use a tilemap for free-form, rotated or per-pixel destructible worlds; use
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Store the background as a 2D array of tile indices into a tile set, and draw by looking up each cell. For sprites, walk each scanline, take the first 8 sprites in priority order that cover it and skip the rest. Rotate the starting index each frame to spread the dropout across sprites.
+Store the background as tile indices. For each scanline select the first eight in-range OAM entries by vertical extent before testing opaque pixels. Rotate order optionally. Count sprites losing at least one row. Compare pattern plus index bytes against a two-bit bitmap.
 
 - **Unity:** Tilemap with a Tile Palette; TilemapRenderer in Chunk mode batches tiles.
 - **Unreal:** Paper 2D Tile Set and Tile Map assets.
@@ -35,5 +39,7 @@ Flat tilemaps can be used as floors or wall panels in VR; there is no sprite lim
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [NES Architecture: A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, 2019, Graphics: tiles, background layer and sprites). Memory sizes, nametables, tiles and the sprite limits explained with diagrams.
-- [PPU sprite evaluation](https://www.nesdev.org/wiki/PPU_sprite_evaluation) (NESdev Wiki, Whole page). Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag.
+- [NES / Famicom Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, Model, memory and graphics). Covers the Famicom launch, work RAM, background tiles and limits on sprites.
+- [NesPpu.cpp](https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp) (Mesen 2 contributors, ProcessSpriteEvaluation). Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.
+- [Sprite Rendering on the NES](https://www.emulationonline.com/systems/nes/sprite-rendering/) (Emulation Online, OAM layout and test ROM). Follows the sprite attributes from CPU memory into the PPU.
+- [Nintendo Entertainment System Documentation](https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt) (NES documentation contributors, PPU, Name Tables and Attribute Tables). Check the background layout against the sprite storage.

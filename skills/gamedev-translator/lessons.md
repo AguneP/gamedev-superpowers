@@ -2,17 +2,27 @@
 
 Search this file for a word from the symptom or the technique instead of reading it whole.
 
-## Origins of video games
+## Origins
 
-- [The first video games (1952–1962)](../game-history/lessons/first-video-games.md): Games began as physics simulations on laboratory equipment
-- [Arcades and hardwired games (1971–1978)](../game-history/lessons/arcade-hardware.md): Rallies repeat the same bounce; Player can't aim the ball
-- [Racing the beam (1977)](../game-history/lessons/racing-the-beam.md): Screen tearing; Horizontal line where two frames meet
-- [Tiles and sprites (1980s)](../game-history/lessons/tiles-and-sprites.md): Sprites flicker when many share a row; Sprites vanish on crowded lines
-- [Raycasting: 3D from a 2D map (1992)](../game-history/lessons/raycast-rendering.md): Walls bend outward at the screen edges; Fisheye walls
-- [From bytes to gigabytes](../game-history/lessons/hardware-generations.md): Console memory grew about 134 million times between 1977 and 2020
+- [From Tennis for Two to Spacewar!](../game-history/lessons/first-video-games.md): Ball lands short at low update rates; Changing the render rate changes a throw
+- [Spacewar! and selective gravity](../game-history/lessons/spacewar-gravity.md): Too many projectiles consume the simulation budget; Some projectiles ignore a gravity field
+- [Pong and the hardwired paddle](../game-history/lessons/arcade-hardware.md): Rallies repeat the same bounce; Player can't aim the ball
+- [What fits in a console?](../game-history/lessons/hardware-generations.md): A texture pack fits on disk but exceeds the device memory budget
+- [NES tiles and the missing ninth sprite](../game-history/lessons/tiles-and-sprites.md): Sprites flicker when many share a row; Sprites vanish on crowded lines
+- [Mode 7 and the road to the horizon](../game-history/lessons/mode-7.md): A rotated track still looks like a flat map; Road shimmers at the horizon
+- [Racing the Atari 2600 beam](../game-history/lessons/racing-the-beam.md): A register change splits a scanline; An extra branch makes a row of pixels slip
+
+## Engines that changed games
+
+- [Wolfenstein 3D and the grid maze](../game-classic-engines/lessons/raycast-rendering.md): Walls bend outward at the screen edges; Fisheye walls
+- [Build and the view through a door](../game-classic-engines/lessons/build-portals.md): Rendering rooms hidden around corners; A linked room disappears at a door edge
+- [Why PlayStation textures wobble](../game-classic-engines/lessons/playstation-polygons.md): A checkerboard bends at the triangle seam; Vertices crawl during a slow pan; Polygons pop through each other
+- [Inside the DOOM renderer](../game-classic-engines/lessons/doom-renderer.md): A step seals the view behind it; Ceiling leaks through a doorway; Hidden walls still consume fill time
+- [Quake and the cost of lighting a wall](../game-classic-engines/lessons/quake-surface-cache.md): Static walls relight on every frame; A moving light leaves a stale patch
 
 ## Creative craft & ideation
 
+- [Toys, goals and limits](../game-ideation/lessons/toys-and-goals.md): the prototype is fun to mess with but nobody plays it twice; the game feels like a chore despite good content; the team is building levels before the core action is fun
 - [Creative constraints](../game-ideation/lessons/creative-constraints.md): Blank-page paralysis; Scope explodes before a prototype exists; Pitch doc keeps growing without playable code
 - [Rapid graybox prototyping](../game-ideation/lessons/rapid-prototyping.md): Weeks of art spent on a dull core loop; Team refuses to cut an unfun feature; First playtest happens right before milestone
 - [Combinatorial ideation & remixes](../game-ideation/lessons/combinatorial-ideation.md): Game feels like a generic clone; Pitch has too many unrelated twists; Two genres feel stapled together instead of unified
@@ -22,30 +32,41 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Game design
 
+- [Core loop and verbs](../game-design/lessons/core-loop-and-verbs.md): playtesters ask what they are supposed to be doing; the game feels repetitive after ten minutes; new abilities feel tacked on; rewards do not change how the player plays
+- [The MDA framework](../game-design/lessons/mda-framework.md): design notes say 'make it more fun' with no concrete change; a rule change made the game feel worse in an unexpected way; the team argues about feelings without data
 - [Teaching through level design](../game-design/lessons/teaching-through-level-design.md): players forget a mechanic two levels later; tutorial completion is high but later deaths cluster on that mechanic; players skip tutorial text; playtesters solve a puzzle by accident and cannot repeat it; the first real use of a mechanic causes a wall of deaths
 - [Telegraphing attacks](../game-design/lessons/telegraphing.md): players say they got hit by nothing; deaths cluster on one enemy type; players mash dodge constantly instead of reacting; hard mode feels unfair rather than hard; players cannot tell which enemy is about to attack
 - [Feedback latency](../game-design/lessons/feedback-latency.md): controls feel floaty or heavy; players press buttons twice; rhythm inputs feel off on TVs; online shooting feels unresponsive; the game feels worse at the same frame rate after an engine update
-- [Hick's law and choices](../game-design/lessons/hicks-law-choice.md): new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat; playtesters ask what to do after a long tutorial; dialogue timers expire before players read the choices
-- [Fitts's law and aim assist](../game-design/lessons/fitts-law.md): players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies; aim assist feels like the game is playing itself; mouse players complain about aim assist
 - [Flow and difficulty curves](../game-design/lessons/flow-and-difficulty.md): new players quit in the first level; experienced players are bored for hours; difficulty spikes at one boss; players notice the game going easy on them; players die on purpose to get an easier fight
 - [Risk and reward](../game-design/lessons/risk-reward.md): players always pick the safe option; the optional challenge room is never entered; one strategy dominates every run; players quit after one big loss; players feel cheated by near misses
 - [Reward schedules and drops](../game-design/lessons/reward-schedules.md): players stop after getting the rare item and never return; forum threads about 200-kill dry streaks; players save-scum chests; engagement spikes only right before a guaranteed reward; complaints that drops feel rigged
+- [Player motivation and self-determination theory](../game-design/lessons/player-motivation-sdt.md): players stop after the rewards run out; players say they play because they have to, not because they want to; a feature is used only when required; retention drops after the tutorial
+- [Dynamic difficulty adjustment](../game-design/lessons/dynamic-difficulty-adjustment.md): playtesters are split between 'too easy' and 'too hard'; players quit at the same difficulty spike; skilled players are bored in the first hours
+- [Hick's law and choices](../game-design/lessons/hicks-law-choice.md): new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat; playtesters ask what to do after a long tutorial; dialogue timers expire before players read the choices
+- [Fitts's law and aim assist](../game-design/lessons/fitts-law.md): players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies; aim assist feels like the game is playing itself; mouse players complain about aim assist
 
 ## Game feel
 
+- [What is game feel?](../game-feel/lessons/what-is-game-feel.md): the controls feel floaty, mushy or stiff but the numbers look fine; the game works but feels lifeless; playtesters say the character is hard to steer
+- [Juice and feedback layers](../game-feel/lessons/juice-and-feedback-layers.md): hits feel weak even though the damage numbers are right; the game feels like a spreadsheet; the screen is so busy that players miss bullets
+- [Coyote time](../game-feel/lessons/coyote-time.md): players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten
+- [Screen shake](../game-feel/lessons/screen-shake.md): shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent
 - [Acceleration and friction](../game-feel/lessons/acceleration-and-friction.md): movement feels icy; movement feels robotic or too twitchy; turning around is sluggish
 - [Easing](../game-feel/lessons/easing.md): UI motion feels mechanical; tweens start or stop abruptly; overshoot looks wrong
-- [Coyote time](../game-feel/lessons/coyote-time.md): players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten
 - [Input buffering](../game-feel/lessons/input-buffering.md): inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering
-- [Camera deadzone](../game-feel/lessons/camera-deadzone.md): camera jitters with every small movement; player can't see ahead in the direction of travel
-- [Hit stop](../game-feel/lessons/hit-stop.md): hits feel weightless; players can't tell whether an attack connected; combat feels floaty
-- [Screen shake](../game-feel/lessons/screen-shake.md): shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent
 - [Invincibility frames](../game-feel/lessons/invincibility-frames.md): player dies instantly from overlapping hits; damage ticks every frame while touching an enemy
+- [Camera deadzone](../game-feel/lessons/camera-deadzone.md): camera jitters with every small movement; player can't see ahead in the direction of travel
+- [Camera look-ahead and forward focus](../game-feel/lessons/camera-look-ahead.md): players run into enemies they could not see coming; the camera bounces on every jump; quick turns make the view swing and feel seasick; half the screen shows where the player has already been
+- [Attack phases and cancel windows](../game-feel/lessons/attack-phases-and-cancel-windows.md): attacks feel sluggish or unresponsive; players can spam an attack with no risk; enemies hit you before you can react; a dodge pressed during an attack is ignored
+- [Jump arcs from height and time](../game-feel/lessons/jump-arcs-from-height-and-time.md): the jump feels floaty; changing gravity breaks every jump in the level; the jump reaches a different height at 30 and 144 fps; players cannot do a short hop
+- [Hit stop](../game-feel/lessons/hit-stop.md): hits feel weightless; players can't tell whether an attack connected; combat feels floaty
 
 ## Systems design
 
+- [Positive and negative feedback loops](../game-balance/lessons/feedback-loops.md): matches are decided in the first minutes; players quit once they fall behind; leaders complain the game punishes them; rubber banding feels unfair
 - [Progression curves](../game-balance/lessons/progression-curves.md): players quit at a specific level where time per level suddenly jumps; early levels fly by so fast that unlocks overwhelm the player; max-level players outnumber everyone else within weeks; content at the player's level is too easy or too hard; players grind old content because it gives better XP per minute
 - [Economy sinks and faucets](../game-balance/lessons/economy-sinks-and-faucets.md): late-game players have millions of gold and nothing to spend it on; player market prices keep rising patch after patch; new players cannot afford anything in trading hubs; rewards stop motivating because the currency is worthless; players hoard consumables instead of using them
+- [Resource flow diagrams (Machinations)](../game-balance/lessons/resource-flow-diagrams.md): the economy breaks after a few hours of play; players hoard a currency with nothing to spend it on; late-game resources grow without bound; progress stalls with no way to earn
 - [Loot tables and pity systems](../game-balance/lessons/loot-tables-and-pity.md): forum threads about 'cursed' accounts that never drop an item; a crit or stun lands three times in a row and the fight feels unfair; observed drop rates in telemetry differ from the design document; players farm the same boss for hours with no reward; a tweak to one table changes drops elsewhere
 - [Damage formulas and armor](../game-balance/lessons/damage-formulas.md): some enemies take 0 damage from fast weapons; stacking defensive items makes a character immortal; players say armor is useless past a point (they are reading the percentage, not effective HP); tooltips show different numbers from what is dealt; one stat dominates every build
 - [Stat systems and modifiers](../game-balance/lessons/stat-modifiers.md): move speed slowly drifts after many buffs are applied and removed; tooltips disagree with actual numbers; one build hits damage numbers far beyond anything else because multipliers chain; the same buff from several sources stacks when it should not; removing an item leaves part of its bonus behind
@@ -79,10 +100,15 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Game loop & time
 
+- [What happens in a frame?](../game-loop/lessons/anatomy-of-a-frame.md): Adding a spectator view doubles movement; A second viewport spends jump twice
 - [Delta time](../game-loop/lessons/delta-time.md): the game feels different on another computer or refresh rate; game runs faster on faster machines; smoothing/follow speed changes with frame rate; objects teleport after a hitch
-- [Fixed timestep](../game-loop/lessons/fixed-timestep.md): pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
 - [Frame budget](../game-loop/lessons/frame-budget.md): frame rate drops but you don't know why; optimizing something didn't help; CPU and GPU both look busy
+- [Fixed timestep](../game-loop/lessons/fixed-timestep.md): pushing a physics body makes it vibrate or overlap a wall; physics behaves differently at different frame rates; jumps reach different heights; objects jitter relative to the camera
+- [Rendering between physics ticks](../game-loop/lessons/physics-interpolation.md): A portal leaves a one-frame streak across the level; The camera judders at physics frequency even at 144 fps
 - [Time slicing](../game-loop/lessons/time-slicing.md): spikes when many AI agents think on the same frame; pathfinding requests cause hitches; cost scales with agent count
+- [Frame pacing and present modes](../game-loop/lessons/frame-pacing.md): Three frames finish before the next refresh; The camera tears during fast pans with VSync disabled
+- [From click to photon](../game-loop/lessons/input-latency.md): A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS; Aim lags behind the mouse when the GPU queue fills
+- [Deterministic simulation](../game-loop/lessons/simulation-determinism.md): A replay diverges only when jobs complete in reverse order; A replay awards a pickup to the wrong player on another CPU
 
 ## Collisions & queries
 
@@ -90,18 +116,27 @@ Search this file for a word from the symptom or the technique instead of reading
 - [Raycasting](../game-collision/lessons/raycasting.md): hitscan hits the shooter; impact effects appear at the wrong spot; raycasts miss thin or fast targets
 - [Tunneling](../game-collision/lessons/tunneling.md): bullets or fast objects pass through walls; thin colliders are ignored at high speed; it only happens at low frame rates
 - [Spatial partitioning](../game-collision/lessons/spatial-partitioning.md): collision or proximity checks scale as N²; 'find enemies near me' is slow; frame time grows with object count
+- [Sweep and prune](../game-collision/lessons/sweep-and-prune.md): A hallway produces almost every possible candidate when swept across its width; Two touching crates disappear from the broad phase on an axis change
+- [Separating axis test](../game-collision/lessons/separating-axis.md): A small crate stays embedded after moving it by the length of the interval intersection; A pair of rotated boxes passes the AABB test but has a visible gap
+- [Kinematic character movement](../game-collision/lessons/kinematic-controller.md): A character speeds up parallel to walls after a late collision; The player sticks to a flat wall while moving diagonally
+- [Conservative advancement](../game-collision/lessons/conservative-advancement.md): A rotating blade has a stationary center; A fast puck passes through a post between two samples
+- [GJK and EPA](../game-collision/lessons/gjk-epa.md): GJK finds contact across the open notch of a U-shaped collider; A convex overlap test reports a hit but gives no push-out vector
 
 ## Gameplay systems
 
+- [Input actions and bindings](../gameplay-systems/lessons/input-actions.md): Jump fires twice when two bound buttons overlap; Releasing a gamepad button cancels a held keyboard action
 - [Finite state machine](../gameplay-systems/lessons/state-machine.md): boolean flags like isJumping && !isAttacking everywhere; impossible state combinations; behavior bugs on transitions
-- [Ability systems: tags, costs, cooldowns](../gameplay-systems/lessons/gameplay-ability-system.md): every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts; buffs stack or expire wrongly when several apply at once; multiplayer abilities desync or feel laggy because prediction was added per ability
-- [Animation blending and IK](../gameplay-systems/lessons/animation-blending-ik.md): feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking; hands do not touch the weapon grip
+- [Camera selection and blending](../gameplay-systems/lessons/camera-system.md): A cinematic interrupted halfway jumps back toward the player before moving on; Two active cameras fight for the last update
 - [Particle system](../gameplay-systems/lessons/particle-system.md): effects allocate every frame; spawning many particles spikes the CPU; effects look uniform and fake
 - [Object pooling](../gameplay-systems/lessons/object-pooling.md): GC spikes when many things spawn; Instantiate/Destroy shows in the profiler; frame hitches during combat
 - [Seeded noise](../gameplay-systems/lessons/seeded-noise.md): the same seed gives a different world; worlds look blobby or repetitive; generation differs between platforms
+- [Ability systems: tags, costs, cooldowns](../gameplay-systems/lessons/gameplay-ability-system.md): every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts; buffs stack or expire wrongly when several apply at once; multiplayer abilities desync or feel laggy because prediction was added per ability
+- [Animation blending and IK](../gameplay-systems/lessons/animation-blending-ik.md): feet float or sink on stairs and slopes; character pops between walk and run; feet slide while walking; hands do not touch the weapon grip
 - [Soft references and async loading](../gameplay-systems/lessons/async-asset-loading.md): opening one menu or spawning one item freezes the game for a moment; memory use is far higher than what is on screen; the load screen gets longer every time content is added; an asset pops in late or appears untextured after being requested; deleting an unused asset breaks references in unrelated levels
 - [Chunk streaming](../gameplay-systems/lessons/chunk-streaming.md): startup gets slower as the world grows; hitches when crossing area borders; memory grows the further the player travels; load/unload thrashing at a boundary
 - [Save games](../gameplay-systems/lessons/save-games.md): opened chests or killed bosses reset after loading; a patch breaks existing saves; loading a save shows the default state for a frame before the saved state pops in; saving causes a visible hitch; a crash or power loss during save corrupts the file
+- [Save formats and migrations](../gameplay-systems/lessons/save-migrations.md): A reordered catalog corrupts old numeric inventory IDs; A missing count defaults to zero and deletes old items
+- [A tiny scripting VM](../gameplay-systems/lessons/script-vm.md): A script jumps to itself and never executes WAIT; One guard waiting at a gate blocks all patrols
 - [Fixed-point math](../gameplay-systems/lessons/fixed-point-math.md): objects teleport or wrap around when they go far from the origin; slow movement stops completely because small steps round to 0; replays diverge only between platforms or compiler settings; jittery rotation from a coarse sine table; audio crackles or clips after gain changes in integer DSP code
 
 ## AI & navigation
@@ -124,39 +159,53 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## 3D graphics
 
+- [From triangle to pixel](../game-rendering/lessons/triangle-to-pixel.md): triangles pop at the edge of the viewport; hidden surfaces draw through opaque meshes
+- [Cameras and projection](../game-rendering/lessons/camera-projection.md): map tiles shrink in the distance; matching vertical field of view across cameras
+- [Coordinate spaces](../game-rendering/lessons/coordinate-spaces.md): attached effects drift on turns; a socket moves twice with its parent
 - [Normals](../game-rendering/lessons/normals.md): bounces go the wrong way; character can walk up walls or slides off gentle slopes; lighting looks faceted or inverted
-- [Fragment shader](../game-rendering/lessons/fragment-shader.md): effect needs per-pixel animation (dissolve, scrolling, tint); GPU time dominated by pixel cost; effect looks different at other resolutions
-- [Quaternions](../game-rendering/lessons/quaternions.md): rotation flips or spins the long way when interpolating; gimbal lock at ±90° pitch; accumulated rotations drift and skew
 - [Billboarding](../game-rendering/lessons/billboarding.md): health bars or name tags unreadable from some angles; trees made of quads look flat or turn edge-on; sprites roll strangely
-- [Z-fighting](../game-rendering/lessons/z-fighting.md): two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera
-- [Anti-aliasing](../game-rendering/lessons/anti-aliasing.md): jagged, crawling edges when the camera moves; thin wires and fences flicker; image is blurry or ghosts behind moving objects; foliage shimmers
+- [Fragment shader](../game-rendering/lessons/fragment-shader.md): effect needs per-pixel animation (dissolve, scrolling, tint); GPU time dominated by pixel cost; effect looks different at other resolutions
 - [Shadow maps](../game-rendering/lessons/shadow-maps.md): stripes or moiré on lit surfaces (shadow acne); shadows float away from objects (peter-panning); blocky, jagged shadow edges; shadow edges shimmer when the camera turns
+- [Quaternions](../game-rendering/lessons/quaternions.md): rotation flips or spins the long way when interpolating; gimbal lock at ±90° pitch; accumulated rotations drift and skew
+- [Anti-aliasing](../game-rendering/lessons/anti-aliasing.md): jagged, crawling edges when the camera moves; thin wires and fences flicker; image is blurry or ghosts behind moving objects; foliage shimmers
+- [Rasterization and barycentric coordinates](../game-rendering/lessons/rasterization.md): double coverage on shared edges; textures warp across a slanted triangle
+- [Z-fighting](../game-rendering/lessons/z-fighting.md): two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera
+- [The visibility buffer](../game-rendering/lessons/visibility-buffer.md): G-buffer bandwidth dominates; material resolve shows blurry seams
 - [BSP trees](../game-rendering/lessons/bsp-trees.md): level compile takes minutes and the polygon count doubles after building; thin cracks or 'hall of mirrors' smearing where walls meet; moving doors or platforms need special-case code to draw and collide; the camera sees through walls at certain angles (leaks); editing one wall forces a full rebuild of the level
 
 ## Textures & materials
 
-- [Texture atlas](../game-textures/lessons/texture-atlas.md): hundreds of draw calls for sprites or UI; batches break between sprites; edges bleed neighboring sprites
 - [Texture filtering](../game-textures/lessons/texture-filtering.md): pixel art looks blurry; textures look blocky up close; floors smear at grazing angles
+- [Texture atlas](../game-textures/lessons/texture-atlas.md): hundreds of draw calls for sprites or UI; batches break between sprites; edges bleed neighboring sprites
 - [Mipmaps](../game-textures/lessons/mipmaps.md): distant textures sparkle or shimmer; moire patterns on fences or tiles; UI looks blurry (mips on by mistake)
 - [Gamma and linear color](../game-textures/lessons/gamma-linear.md): colors look washed out or too dark; lighting looks harsh with dark midtones and blown highlights; overlapping lights make a bright ring; normal maps look wrong (imported as sRGB); colors look different from the mockup
 - [PBR maps](../game-textures/lessons/pbr-maps.md): metal looks like plastic; materials look different under each light; baked shadows in textures
 - [Normal map](../game-textures/lessons/normal-map.md): bumps look inverted; seams visible on mirrored UVs; lighting looks wrong after baking
 - [Height maps](../game-textures/lessons/height-maps.md): terrain looks like stair steps or terraces up close; lighting on terrain is flat or faceted along the triangle grid; bricks and cobbles look painted on at grazing angles; parallax surfaces swim or flatten when seen edge-on; terrain uses too much memory or too many triangles in the distance
+- [Texture block compression](../game-textures/lessons/texture-compression.md): four by four color blocks in gradients; normal map looks worse after compression
+- [Texture streaming](../game-textures/lessons/texture-streaming.md): blurry signs after a camera cut; high resolution mips repeatedly evicted
 - [Signed distance fields](../game-textures/lessons/signed-distance-fields.md): text looks blurry or blocky when the camera gets close; rounded corners on letters and icons that should be sharp; outlines that are cut off or uneven; shimmering text edges on world-space UI as it moves; neighboring glyphs leak into each other as faint lines
+- [Virtual texturing](../game-textures/lessons/virtual-texturing.md): terrain pages flash old data; virtual texture cache thrashes after a teleport
 
 ## Lighting & ray tracing
 
-- [Forward, deferred and clustered shading](../game-lighting/lessons/lighting-models.md): frame time jumps when a few more point lights are added; lights pop on and off as objects move between them; objects only receive the 4-8 nearest lights; MSAA does not work with the deferred path; high GPU bandwidth even with simple materials
-- [Ambient occlusion](../game-lighting/lessons/ambient-occlusion.md): objects look like they float above the ground; dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; AO gets much stronger when the camera moves close; sunlit surfaces look dirty
-- [Reflections](../game-lighting/lessons/reflections.md): reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky; a reflection slides across the floor as the player walks; a mirror shows nothing behind the player
 - [Global illumination](../game-lighting/lessons/global-illumination.md): lighting looks flat and shadows are filled with one ambient color; characters look pasted on top of a nicely baked level; light leaks through walls into a dark room; turning a light off leaves a glow that fades over a second; lightmap bakes take hours and every change needs a rebake
-- [Lightmaps (baked lighting)](../game-lighting/lessons/lightmaps.md): dark lines or light leaks along mesh seams and corners; blocky or blurry shadows that vary from wall to wall; moving characters look too bright or too dark against the level; shadows remain where a moved object used to be; bake times of hours for a small edit
-- [Real-time ray tracing](../game-lighting/lessons/ray-tracing.md): GPU frame time spikes when many skinned characters appear; ray-traced shadows look noisy or speckled; frame time scales with how many rough reflective surfaces are on screen; foliage makes ray tracing much slower; acne or dark speckles on surfaces with RT shadows
-- [Path tracing](../game-lighting/lessons/path-tracing.md): image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; small bright lights are lost in noise; frame time is fine but the denoised image is blurry or smeared; scenes with many lights are much noisier than scenes with one
-- [Ray tracing denoisers](../game-lighting/lessons/denoising.md): ghost trails behind moving characters in reflections or GI; a light switches off but the room fades to dark over a second; noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls; textures look smeared on surfaces with ray-traced lighting
-- [Image-based lighting](../game-lighting/lessons/image-based-lighting.md): indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the character looks pasted on and does not match the environment; the sun makes everything too bright because it is counted twice
 - [Area lights and light shapes](../game-lighting/lessons/area-lights.md): highlights on glossy surfaces are tiny dots or missing; metal and plastic look fake under point lights; a window or tube light should reflect as a rectangle or a line; a bigger light changes the brightness of the whole room; emissive mesh glows but lights nothing around it
 - [Physical light units, color temperature and exposure](../game-lighting/lessons/light-units.md): the indoor scene is pitch black with the outdoor camera settings; the sun is far too bright or the room lamps are invisible; bloom covers everything or nothing after changing a light; lights imported from another tool have the wrong brightness; warm lights look white or the whole scene turns blue
+- [Lightmaps (baked lighting)](../game-lighting/lessons/lightmaps.md): dark lines or light leaks along mesh seams and corners; blocky or blurry shadows that vary from wall to wall; moving characters look too bright or too dark against the level; shadows remain where a moved object used to be; bake times of hours for a small edit
+- [Ambient occlusion](../game-lighting/lessons/ambient-occlusion.md): objects look like they float above the ground; dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; AO gets much stronger when the camera moves close; sunlit surfaces look dirty
+- [Reflections](../game-lighting/lessons/reflections.md): reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky; a reflection slides across the floor as the player walks; a mirror shows nothing behind the player
+- [Image-based lighting](../game-lighting/lessons/image-based-lighting.md): indoor lighting looks flat and dull even with several lights; metal looks black or flat gray; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the character looks pasted on and does not match the environment; the sun makes everything too bright because it is counted twice
+- [Forward, deferred and clustered shading](../game-lighting/lessons/lighting-models.md): frame time jumps when a few more point lights are added; lights pop on and off as objects move between them; objects only receive the 4-8 nearest lights; MSAA does not work with the deferred path; high GPU bandwidth even with simple materials
+- [Cascades and virtual shadow maps](../game-lighting/lessons/shadow-resolution.md): sun shadows swim when the camera pans; shadow page cache keeps invalidating
+- [Real-time ray tracing](../game-lighting/lessons/ray-tracing.md): GPU frame time spikes when many skinned characters appear; ray-traced shadows look noisy or speckled; frame time scales with how many rough reflective surfaces are on screen; foliage makes ray tracing much slower; acne or dark speckles on surfaces with RT shadows
+- [Contact-hardening shadows](../game-lighting/lessons/soft-shadows.md): shadows look equally blurry at every height; contact shadows are too soft
+- [Light probes and spherical harmonics](../game-lighting/lessons/light-probes.md): moving characters receive flat ambient light; probe lighting rotates with the camera
+- [Dynamic bounce light with DDGI and Lumen](../game-lighting/lessons/dynamic-gi.md): indirect light leaks through a wall; bounce light changes too slowly
+- [Building a BVH with surface area costs](../game-lighting/lessons/bvh-construction.md): rays visit both children too often; BVH misses long thin triangles
+- [Path tracing](../game-lighting/lessons/path-tracing.md): image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; small bright lights are lost in noise; frame time is fine but the denoised image is blurry or smeared; scenes with many lights are much noisier than scenes with one
+- [ReSTIR for many lights](../game-lighting/lessons/restir.md): too many shadow rays for thousands of lights; reservoir reuse changes brightness
+- [Ray tracing denoisers](../game-lighting/lessons/denoising.md): ghost trails behind moving characters in reflections or GI; a light switches off but the room fades to dark over a second; noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls; textures look smeared on surfaces with ray-traced lighting
 
 ## Performance
 
@@ -199,8 +248,16 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Physics engines
 
+- [Rigid bodies and impulses](../game-physics/lessons/rigid-bodies.md): A puck spins when struck above center; A hard kick at the corner moves a crate without spinning it
+- [Friction and restitution](../game-physics/lessons/friction-restitution.md): A block with restitution 0.5 rebounds a quarter of its drop height; A resting ball keeps bouncing a few millimeters off the floor
 - [Numerical integration](../game-physics/lessons/integrators.md): a spring or pendulum swings higher every cycle; objects gain energy and fly apart; an orbit spirals outward; the simulation explodes when i make a spring stiffer; motion changes when i change the physics rate
+- [Joints and limits](../game-physics/lessons/physics-joints.md): A door jumps when physics starts despite zero gravity; A hanging sign swings through its angular stop
 - [Constraints and solvers](../game-physics/lessons/constraint-solvers.md): ropes or chains stretch like rubber; stacked boxes jitter or slowly sink; joints drift apart or separate under load; a heavy object on a light one explodes or drags it through; cloth is too stretchy unless i add many iterations; stiffness changes when i change the frame rate
+- [Sleeping and simulation islands](../game-physics/lessons/simulation-islands.md): Every pile wakes when one crate lands anywhere on a static floor; A pendulum freezes at the top of its arc
+- [Stable stacks and warm starting](../game-physics/lessons/stacking-stability.md): A cached floor impulse launches a stack after the top crate is removed; The lowest box sinks further as the pile grows
+- [Position-based dynamics and XPBD](../game-physics/lessons/position-based-dynamics.md): An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles
+- [Cloth as a constraint mesh](../game-physics/lessons/cloth-simulation.md): A flag collapses sideways although every horizontal and vertical thread is the right length; A diagonal pull turns a square patch of cloth into a diamond
+- [Soft bodies and volume](../game-physics/lessons/soft-bodies.md): A blob’s total area is correct but a few triangles flip under the pointer; A jelly character loses volume under compression
 
 ## Tools & pipeline
 
@@ -242,25 +299,34 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Animation
 
+- [From keyframes to poses](../game-animation/lessons/keyframe-animation.md): A hand needs to pass above a cup; An arm jumps between the two authored poses
 - [Skeletal animation and skinning](../game-animation/lessons/skeletal-skinning.md): character's forearm collapses like a candy wrapper when it twists; elbows and knees pinch or lose volume when bent; skinned mesh explodes or shrinks to the origin; animation files are too big or eat too much memory; skinned characters are expensive on the cpu or gpu
 - [Root motion and motion warping](../game-animation/lessons/root-motion.md): feet slide on the ground when the character walks; animation and collider drift apart; attack animation should move the character forward but it stays in place; vault or mantle never lines up with the ledge; root motion character desyncs or rubber-bands in multiplayer
-- [Motion matching](../game-animation/lessons/motion-matching.md): state machine for locomotion has hundreds of transitions; character pops or slides when starting, stopping and turning; adding a new locomotion animation means rewiring transitions; mocap locomotion looks great in the clip but stiff in game; character cannot turn sharply or stop on a dime without a canned animation
+- [Animation retargeting](../game-animation/lessons/retargeting.md): retargeted animation makes the arms cross the body; feet slide or skate after retargeting; character is in an A-pose but the animation expects a T-pose; animation from one character looks wrong on a taller or shorter one; feet sink into the floor on another skeleton
 - [Procedural animation and foot placement](../game-animation/lessons/procedural-animation.md): feet float or sink on stairs and slopes; character on uneven terrain with legs stretched straight; i need legs that step to the ground for a creature with no walk clips; tail, ears or head follow too stiffly or with no overshoot; head or gun should aim at a target without snapping
-- [Ragdolls and physical animation](../game-animation/lessons/ragdolls.md): ragdoll jitters or stretches at the joints; character pops to a different pose when it turns into a ragdoll; dead body twists into impossible poses; character snaps or faces the wrong way when it gets up; i want the animation to stay but get pushed by physics
 - [Secondary motion: spring bones, cloth and hair](../game-animation/lessons/secondary-motion.md): hair and capes do not move when the character moves; hair or cape clips through the shoulders; cloth looks stiff at low frame rate and floppy at high frame rate; ponytail whips around after a teleport or camera cut; cloth stretches like rubber
 - [Blend shapes and facial animation](../game-animation/lessons/facial-animation.md): mouth does not match the voice lines; face looks dead or the eyes just stare; smile and jaw open together look broken; facial animation uses too much memory; iphone face capture drives the wrong eye
-- [Animation retargeting](../game-animation/lessons/retargeting.md): retargeted animation makes the arms cross the body; feet slide or skate after retargeting; character is in an A-pose but the animation expects a T-pose; animation from one character looks wrong on a taller or shorter one; feet sink into the floor on another skeleton
+- [Ragdolls and physical animation](../game-animation/lessons/ragdolls.md): ragdoll jitters or stretches at the joints; character pops to a different pose when it turns into a ragdoll; dead body twists into impossible poses; character snaps or faces the wrong way when it gets up; i want the animation to stay but get pushed by physics
+- [Reaching with FABRIK and CCD](../game-animation/lessons/chain-ik.md): A 120 cm chain cannot reach a handle 145 cm away after 100 passes; A hand misses the target after one pass through the joints
+- [Dual quaternion skinning](../game-animation/lessons/dual-quaternion-skinning.md): Negating a joint quaternion moves the sleeve sideways after blending; A sleeve pinches shut under a half turn
+- [Animation compression](../game-animation/lessons/animation-compression.md): A wrist track meets its local angle tolerance but a long tool visibly jitters; A sword tip shakes after reducing rotation bits
+- [Inertialization](../game-animation/lessons/inertialization.md): The first interrupted transition is smooth but the second pops midway through the fade; Cutting from a run to idle snaps the shoulders
+- [Motion matching](../game-animation/lessons/motion-matching.md): state machine for locomotion has hundreds of transitions; character pops or slides when starting, stopping and turning; adding a new locomotion animation means rewiring transitions; mocap locomotion looks great in the clip but stiff in game; character cannot turn sharply or stop on a dime without a canned animation
+- [Learned motion matching](../game-animation/lessons/learned-motion-matching.md): A learned controller looks accurate for one frame but slides after several seconds; Predicted feet drift on turns outside the training set
 
 ## Materials & surfaces
 
-- [Microfacet BRDF: GGX, Fresnel and energy](../game-materials/lessons/microfacet-brdf.md): rough metal looks dark and muddy next to polished metal; specular highlights sparkle or crawl on glossy normal-mapped surfaces; the highlight on a very smooth surface is a single hot pixel or vanishes; the roughness slider does nothing for half its range and then jumps; metal and plastic look like the same material
-- [Clear coat, sheen, anisotropy and thin film](../game-materials/lessons/material-lobes.md): car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges; brushed metal highlight is a round dot instead of a streak; need a soap bubble, oil slick or beetle shell color shift with angle; adding a coat or sheen layer makes the material brighter than the original
-- [Subsurface scattering and translucency](../game-materials/lessons/subsurface-scattering.md): skin looks like plastic or wax; ears and fingers do not glow when lit from behind; leaves and grass look opaque and flat against the sun; bright halo around a character's silhouette or ears after the skin blur; marble, candle or jade looks like painted stone
+- [A moving highlight](../game-materials/lessons/surface-finish.md): paint looks too polished; highlights spread too far
+- [Decals](../game-materials/lessons/decals.md): bullet holes or grime need to go onto any surface, including curved and moving ones; my decal flickers or z-fights with the wall; the decal stretches on steep or curved surfaces; decals look flat and ignore lighting and the normal map; frame time rises when many decals overlap or one decal covers the screen; i need to hide the seam between two materials or break up a repeating texture
+- [Weathering: wear, dirt, wetness and snow](../game-materials/lessons/weathering-masks.md): dirt and wear need to appear on any asset without hand painting each one; i want rain to make the world wet and leave puddles; snow should cover only the tops of objects and not the undersides; wet surfaces look like plastic or are too dark everywhere, even on metal; the edges of my props look too clean and brand new
 - [Triplanar mapping](../game-materials/lessons/triplanar-mapping.md): texture stretches on cliffs and steep terrain; voxel or marching-cubes mesh has no UVs to texture with; terrain texture streaks down vertical faces; triplanar normals look flat or lit from the wrong side; visible seam or muddy band where two projections meet
 - [Height-based material blending](../game-materials/lessons/height-blending.md): terrain texture transitions look like a blurry cross-fade; sand fades over the rocks instead of settling between them; grass to dirt blend looks smeared and fake; a vertex color blend between two materials looks like a low-opacity overlay; the border between two terrain layers is a straight soft line that ignores the stone shapes
 - [Hiding texture tiling](../game-materials/lessons/anti-tiling.md): i can see the texture repeating on the ground from far away; the terrain shows a grid of bright and dark blobs; large floors or walls look like wallpaper; the texture is seamless but the repetition still shows; randomizing uv offsets made visible lines appear at the tile borders
-- [Decals](../game-materials/lessons/decals.md): bullet holes or grime need to go onto any surface, including curved and moving ones; my decal flickers or z-fights with the wall; the decal stretches on steep or curved surfaces; decals look flat and ignore lighting and the normal map; frame time rises when many decals overlap or one decal covers the screen; i need to hide the seam between two materials or break up a repeating texture
-- [Weathering: wear, dirt, wetness and snow](../game-materials/lessons/weathering-masks.md): dirt and wear need to appear on any asset without hand painting each one; i want rain to make the world wet and leave puddles; snow should cover only the tops of objects and not the undersides; wet surfaces look like plastic or are too dark everywhere, even on metal; the edges of my props look too clean and brand new
+- [Subsurface scattering and translucency](../game-materials/lessons/subsurface-scattering.md): skin looks like plastic or wax; ears and fingers do not glow when lit from behind; leaves and grass look opaque and flat against the sun; bright halo around a character's silhouette or ears after the skin blur; marble, candle or jade looks like painted stone
+- [Microfacet BRDF: GGX, Fresnel and energy](../game-materials/lessons/microfacet-brdf.md): rough metal looks dark and muddy next to polished metal; specular highlights sparkle or crawl on glossy normal-mapped surfaces; the highlight on a very smooth surface is a single hot pixel or vanishes; the roughness slider does nothing for half its range and then jumps; metal and plastic look like the same material
+- [Clear coat, sheen, anisotropy and thin film](../game-materials/lessons/material-lobes.md): car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges; brushed metal highlight is a round dot instead of a streak; need a soap bubble, oil slick or beetle shell color shift with angle; adding a coat or sheen layer makes the material brighter than the original
+- [Cornea, iris and catchlights](../game-materials/lessons/eye-shading.md): reflected glints follow the iris; eyes look flat from the side
+- [Hair and fiber scattering](../game-materials/lessons/hair-shading.md): hair looks like plastic; strand highlights flip on mirrored cards
 
 ## Environment rendering
 

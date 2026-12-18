@@ -50,9 +50,10 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Integration Basics](https://gafferongames.com/post/integration_basics/) (Glenn Fiedler, 2004). Why the integrator (Euler vs semi-implicit vs RK4) matters, and why a fixed step makes it predictable.
 - [Physics interpolation (introduction)](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html) (Godot docs, 2024). Clear engine-side explanation of tick vs frame with diagrams.
 - [DOOM source: g_game.c — demo record/playback](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c) (id Software, 1997). Demos store only each tic's player input (ticcmd); playback feeds those inputs back into the same deterministic game loop.
-- [DOOM source: d_net.c — lockstep netplay](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c) (id Software, 1997). Peers swap only ticcmds; no game tic runs until every player's input for it has arrived.
+- [DOOM source: d_net.c — lockstep netplay](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/d_net.c) (id Software, 1997). Peers swap only ticcmds; no game tic runs until every player's input for it has arrived.
 - [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, Software chapter, §Action Phase: 3D Renderer (Life of a Frame)). Variable tics made demo playback machine-dependent; the book compares this with DOOM's locked 35 Hz tic.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software chapter, §Fixed Time Steps). DOOM's 35 Hz game tic: why it made demos and netplay deterministic and what it cost.
+- [Determinism](https://box2d.org/posts/2024/08/determinism/) (Erin Catto). See why parallel creation order and floating-point contraction affect repeatability.
 
 Shipped games:
 

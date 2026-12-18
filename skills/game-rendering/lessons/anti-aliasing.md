@@ -23,7 +23,7 @@ Do not stack AA methods (for example TAA plus FXAA plus an upscaler). Do not use
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-In VR use 4× MSAA (forward rendering) and keep thin geometry and specular highlights under control; on flat screens with deferred rendering use TAA or the engine's temporal upscaler with a sharpening pass and motion vectors on everything that moves; never stack several AA methods; check thin geometry (fences, wires, foliage) in motion, not in screenshots.
+Compare single-sample rendering against MSAA in a forward pass and temporal filtering where motion vectors are available. Record edge stability on wire fences, specular shimmer on a stationary roof and trails after disocclusion. Measure GPU time and attachment bytes at the target eye or screen resolution.
 
 - **Unity:** URP: MSAA on the pipeline asset (forward), FXAA/SMAA/TAA on the camera; Unity 6 STP for temporal upscaling + AA.
 - **Unreal:** r.AntiAliasingMethod: 4 TSR (default), 2 TAA, 1 FXAA, 3 MSAA (forward renderer only, typical for VR), 5 SMAA (experimental since UE 5.7; r.Mobile.AntiAliasing=5 on mobile).
@@ -60,9 +60,9 @@ In the reply, link the source behind one design decision by name and say what yo
 - [A Survey of Temporal Antialiasing Techniques](https://doi.org/10.1111/cgf.14018) (Lei Yang, Shiqiu Liu, Marco Salvi, 2020). How TAA works, why it ghosts and blurs, and the fixes used in shipped engines.
 - [High Quality Temporal Supersampling](https://advances.realtimerendering.com/s2014/index.html) (Brian Karis (Epic Games), 2014). Unreal's TAA: jitter, history reprojection and neighborhood clamping.
 - [FXAA](https://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf) (Timothy Lottes (NVIDIA), 2009). The cheap post-process filter that made AA possible on deferred renderers.
-- [Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4](https://www.youtube.com/watch?v=JSub3PQz76M) (Tom Looman, 2021). Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article.
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.
 - [Filtering Approaches for Real-Time Anti-Aliasing](http://www.iryoku.com/aacourse/) (Jorge Jimenez, Diego Gutierrez, Jason Yang, Alexander Reshetov, Timothy Lottes, Tiago Sousa et al., 2011). Slides from the authors of MLAA, FXAA, SMAA, DLAA and the console AA variants, side by side with costs.
+- [Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4](https://www.youtube.com/watch?v=JSub3PQz76M) (Tom Looman, 2021). Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article.
 
 Shipped games:
 
