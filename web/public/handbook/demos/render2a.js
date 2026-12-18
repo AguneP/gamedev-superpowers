@@ -60,6 +60,7 @@
       let covered = 0, hidden = 0;
       const names = ['1   Vertices','2   Clip to the view','3   Rasterize','4   Depth test'];
       const info = panel(names[stage],'','The blue rock wins only if its depth is less than the sail’s depth of five.');
+      U.clear(c,h);
       U.lanes(c,h,[info],(g)=>{
         U.gridBg(g,w,h,20);
         g.save(); g.translate(-40,20); g.scale(.93,1);
@@ -369,9 +370,10 @@
     },
     draw(c,s,p,w,h){
       const count=s.want.filter(id=>!s.pages.has(id)).length;
+      U.clear(c,h);
       U.pair(c,h,[panel('Page map',s.pages.size+' of '+p.slots+' slots used','Each framed square is resident.'),panel('Visible detail',count+' missing pages','Coarse parents fill gaps.',count===0)],(g,w,t,b,i)=>{
         rect(g,0,t,w,b-t,C.bg2);
-        g.beginPath();g.rect(32,t,256,256);g.clip();
+        g.save();g.beginPath();g.rect(32,t,256,256);g.clip();
         if(!i) {
           g.drawImage(s.fine,32,t,256,256);rect(g,32,t,256,256,C.bg+'99');
           g.lineWidth=2;g.strokeStyle=C.good;
@@ -383,6 +385,7 @@
           if(s.pages.has(id))g.drawImage(s.pages.get(id),dx,dy,86,86);
           else g.drawImage(s.coarse,x*4,y*4,4,4,dx,dy,86,86);
         }
+        g.restore(); // the panel header and result are painted after this
       });
     }
   });
@@ -576,6 +579,7 @@
       const gap=s.y==null?42+39*motion(s):clamp(204-s.y,1,90),z=160-gap;
       const map=Float32Array.from({length:320},(_,x)=>Math.abs(x-160)<32*160/z?z:160);
       const fetch=x=>map[clamp(Math.round(x),0,319)];
+      U.clear(c,h);
       U.pair(c,h,[panel('Fixed PCF','24 px filter','Same radius at every height.'),panel('Blocker search + PCSS',(p.width*gap/z).toFixed(1)+' px estimated width','A nearby blocker casts a sharper edge.')],(g,w,t,b,i)=>{
         U.gridBg(g,w,b,24);
         U.glow(g,160,44,92,C.accent,.45);
@@ -708,6 +712,7 @@
       const x=s.x??(320+255*Math.sin(s.t*1.45));
       if(s.bins!==p.bins){s.groups=split(s.items,p.bins);s.bins=p.bins;}
       const panels=s.groups.map((list,i)=>panel(i?'Binned surface area cost':'Equal counts','','Both rays test the same cubes in different groupings.'));
+      U.clear(c,h);
       U.lanes(c,h,panels,(g,w,h,i)=>{
         U.gridBg(g,w,h,20);
         const root=bounds(s.items);

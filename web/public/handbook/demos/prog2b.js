@@ -499,13 +499,14 @@
     for (let k = 1; k < n; k++) { const x = U.lerp(ax, bx, k / n), y = U.lerp(ay, by, k / n); if (map.solid(Math.floor(x / cell), Math.floor(y / cell))) return false; }
     return true;
   }
+  // Returns false on arrival or when a wall stops the move, so callers can pick another target.
   function moveIn(map, cell, p, tx, ty, speed, dt, r = 6) {
-    const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy); if (d < 0.5) return 0;
+    const ox = p.x, oy = p.y, dx = tx - ox, dy = ty - oy, d = Math.hypot(dx, dy); if (d < 0.5) return false;
     const step = Math.min(d, speed * dt), nx = p.x + (dx / d) * step, ny = p.y + (dy / d) * step;
     const free = (x, y) => !map.solid(Math.floor((x - r) / cell), Math.floor((y - r) / cell)) && !map.solid(Math.floor((x + r) / cell), Math.floor((y - r) / cell)) && !map.solid(Math.floor((x - r) / cell), Math.floor((y + r) / cell)) && !map.solid(Math.floor((x + r) / cell), Math.floor((y + r) / cell));
     if (free(nx, p.y)) p.x = nx; if (free(p.x, ny)) p.y = ny;
     p.face = Math.atan2(dy, dx);
-    return step;
+    return Math.hypot(p.x - ox, p.y - oy) > step * 0.1;
   }
   function drawTiles(c, map, cell, ox, oy) {
     for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
@@ -535,16 +536,16 @@
     '#####################', '#...................#', '#...................#', '#....##.......##....#', '#....##.......##....#', '#...................#', '#.........#.........#',
     '#.........#.........#', '#...................#', '#....##.......##....#', '#....##.......##....#', '#...................#', '#...................#', '#####################']);
   const STA_PATROL = [[3, 2], [17, 2], [17, 11], [3, 11]];
-  const STA_THIEF = [[8, 5.5], [12, 5.5], [12, 8.5], [16.5, 8.5], [16.5, 5], [12, 1.5], [8, 1.5], [3.5, 5.5], [3.5, 8.5], [8, 8.5]];
+  const STA_THIEF = [[8, 5], [12, 5], [12, 8], [16, 8], [16, 5], [16, 2], [12, 2], [8, 2], [8, 5], [3, 5], [3, 8], [8, 8]];
   define('sense-think-act', {
     h: 320, tip: 'Move the pointer over the map to sneak around as the thief',
     hint: 'The guard repeats three steps: sense (what is in the cone and not behind a wall), think (pick a state), act (walk toward a target). It only updates what it believes on each think tick, so a slow brain reacts late. The cross is where it thinks you are.',
     params: [range('hz', 'Think rate', 1, 30, 4, 1, ' per s'), range('fov', 'Field of view', 30, 160, 90, 5, '°'), range('reach', 'Sight range', 60, 260, 150, 10, ' px'), toggle('memory', 'Remember where it last saw you', true)],
-    init: () => ({ t: 0, tick: 0, g: { x: 3.5 * 20, y: 2.5 * 20, face: 0, wp: 1 }, p: { x: 8 * 20, y: 5.5 * 20, face: 0, wp: 0 }, state: 'patrol', belief: null, seen: false, flash: [0, 0, 0], caught: 0, look: 0, react: null, spotAt: null }),
+    init: () => ({ t: 0, tick: 0, g: { x: 3.5 * 20, y: 2.5 * 20, face: 0, wp: 1 }, p: { x: 12.5 * 20, y: 5.5 * 20, face: 0, wp: 2 }, state: 'patrol', belief: null, seen: false, flash: [0, 0, 0], caught: 0, look: 0, react: null, spotAt: null }),
     update(S, dt, P, I) {
       const cell = 20, map = STA_MAP, g = S.g, p = S.p; S.t += dt;
       if (inPanel(I.mouse, 0, HEADER, 420, 280) && !I.auto) moveIn(map, cell, p, I.mouse.x, I.mouse.y - HEADER, 110, dt);
-      else { const [wx, wy] = STA_THIEF[p.wp]; if (moveIn(map, cell, p, (wx + 0.5) * cell, (wy + 0.5) * cell, 62, dt) < 0.2) p.wp = (p.wp + 1) % STA_THIEF.length; }
+      else { const [wx, wy] = STA_THIEF[p.wp]; if (!moveIn(map, cell, p, (wx + 0.5) * cell, (wy + 0.5) * cell, 62, dt)) p.wp = (p.wp + 1) % STA_THIEF.length; }
       const visible = Math.hypot(p.x - g.x, p.y - g.y) < P.reach && Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - g.y, p.x - g.x) - g.face), Math.cos(Math.atan2(p.y - g.y, p.x - g.x) - g.face))) < (P.fov * Math.PI) / 360 && lineOfSight(map, cell, g.x, g.y, p.x, p.y);
       if (visible && !S.spotAt) S.spotAt = S.t;
       if (!visible) S.spotAt = null;
@@ -556,9 +557,9 @@
         else if (S.state === 'search' && S.look > 2.2) { S.state = 'patrol'; S.belief = null; }
       }
       const speed = S.state === 'chase' ? 92 : S.state === 'search' ? 80 : 58;
-      if (S.state === 'patrol') { const [wx, wy] = STA_PATROL[g.wp]; if (moveIn(map, cell, g, (wx + 0.5) * cell, (wy + 0.5) * cell, speed, dt) < 0.2) g.wp = (g.wp + 1) % STA_PATROL.length; }
-      else if (S.belief) { const moved = moveIn(map, cell, g, S.belief[0], S.belief[1], speed, dt); if (S.state === 'search' && moved < 0.3) { S.look += dt; g.face += dt * 2.6; } }
-      if (Math.hypot(p.x - g.x, p.y - g.y) < 16) { S.caught++; S.state = 'patrol'; S.belief = null; Object.assign(p, { x: 8.5 * cell, y: 5.5 * cell, wp: 0 }); Object.assign(g, { x: 3.5 * cell, y: 2.5 * cell, wp: 1 }); }
+      if (S.state === 'patrol') { const [wx, wy] = STA_PATROL[g.wp]; if (!moveIn(map, cell, g, (wx + 0.5) * cell, (wy + 0.5) * cell, speed, dt)) g.wp = (g.wp + 1) % STA_PATROL.length; }
+      else if (S.belief) { const moved = moveIn(map, cell, g, S.belief[0], S.belief[1], speed, dt); if (S.state === 'search' && !moved) { S.look += dt; g.face += dt * 2.6; } }
+      if (Math.hypot(p.x - g.x, p.y - g.y) < 16) { S.caught++; S.state = 'patrol'; S.belief = null; Object.assign(p, { x: 12.5 * cell, y: 5.5 * cell, wp: 2 }); Object.assign(g, { x: 3.5 * cell, y: 2.5 * cell, wp: 1 }); }
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
@@ -667,13 +668,13 @@
   const CURVES = { linear: (x) => x, quadratic: (x) => x * x, logistic: (x) => 1 / (1 + Math.exp(-12 * (x - 0.5))), inverse: (x) => 1 - x, 'inverse²': (x) => (1 - x) * (1 - x) };
   const SPOTS = { eat: 50, sleep: 330, work: 190 };
   define('utility-ai', {
-    h: 340, tip: 'Move the pointer over the scene to bring the brute closer',
+    h: 388, tip: 'Move the pointer over the scene to bring the brute closer',
     hint: 'Each action multiplies a few considerations. A consideration turns one input (hunger, tiredness, danger, distance) into 0–1 through a response curve. The highest score wins, re-checked four times a second.',
     params: [choose('curve', 'Danger curve for Flee', ['linear', 'quadratic', 'logistic'], 'logistic'), range('bonus', 'Bonus for the current action', 0, 0.4, 0.1, 0.02), range('hunger', 'Hunger rate', 0.01, 0.12, 0.05, 0.01, ' /s'), range('noise', 'Noise on inputs', 0, 0.15, 0.04, 0.01)],
     init: () => ({ t: 0, tick: 0, x: 190, ex: 600, hunger: 0.3, tired: 0.2, act: 'work', sw: [], scores: {}, k: 0 }),
     update(S, dt, P, I) {
       S.t += dt;
-      if (inPanel(I.mouse, 0, HEADER, 370, 300) && !I.auto) S.ex = U.clamp(I.mouse.x, 0, 370);
+      if (inPanel(I.mouse, 0, HEADER, 370, 348) && !I.auto) S.ex = U.clamp(I.mouse.x, 0, 370);
       else if (I.auto) S.ex = 280 + 200 * Math.sin(S.t * 0.35) + 60 * Math.sin(S.t * 1.3);
       S.hunger = U.clamp(S.hunger + P.hunger * dt, 0, 1); S.tired = U.clamp(S.tired + 0.03 * dt, 0, 1);
       const dist = Math.abs(S.ex - S.x), danger = U.clamp(1 - dist / 220, 0, 1);
@@ -682,7 +683,7 @@
         S.tick = 0; const k = S.k++, n = (s) => (U.hash(k, s) - 0.5) * 2 * P.noise;
         const inp = { hunger: U.clamp(S.hunger + n(1), 0, 1), tired: U.clamp(S.tired + n(2), 0, 1), danger: U.clamp(danger + n(3), 0, 1), food: U.clamp(Math.abs(S.x - SPOTS.eat) / 300, 0, 1) };
         const acts = {
-          eat: [['hunger', 'quadratic', inp.hunger], ['distance to food', 'inverse', inp.food], ['danger', 'inverse²', inp.danger]],
+          eat: [['hunger', 'quadratic', inp.hunger], ['food distance', 'inverse', inp.food], ['danger', 'inverse²', inp.danger]],
           sleep: [['tiredness', 'logistic', inp.tired], ['danger', 'inverse²', inp.danger]],
           work: [['always', 'linear', 0.4], ['danger', 'inverse', inp.danger]],
           flee: [['danger', P.curve, inp.danger]],
@@ -718,8 +719,8 @@
         if (!S.cons) return;
         const left = view + 14, room = w - left - 12, rows = Object.keys(S.cons), best = S.act;
         rows.forEach((name, r) => {
-          const y = HEADER + 10 + r * 72, on = name === best, list = S.cons[name], score = S.scores[name] || 0;
-          U.shape(c, left, y, room, 64, on ? U.mix(C.bg2, tones[name], 0.25) : C.bg2, on ? tones[name] : C.line);
+          const y = HEADER + 10 + r * 84, on = name === best, list = S.cons[name], score = S.scores[name] || 0;
+          U.shape(c, left, y, room, 76, on ? U.mix(C.bg2, tones[name], 0.25) : C.bg2, on ? tones[name] : C.line);
           U.text(c, name, left + 8, y + 16, C.ink, 11.5);
           U.text(c, score.toFixed(2), left + room - 8, y + 16, on ? C.ink : C.mute, 11, 'right');
           c.fillStyle = C.grid; c.fillRect(left + 8, y + 22, room - 16, 4); c.fillStyle = tones[name]; c.fillRect(left + 8, y + 22, (room - 16) * U.clamp(score, 0, 1), 4);
@@ -728,7 +729,7 @@
             c.fillStyle = C.bg; c.fillRect(gx, gy, gw, gh);
             U.curve(c, Array.from({ length: 16 }, (_, j) => [gx + (j / 15) * gw, gy + gh - fn(j / 15) * gh]), U.mix(tones[name], C.mute, 0.3), 2);
             U.circle(c, gx + x * gw, gy + gh - fn(x) * gh, 3, C.ink);
-            U.text(c, label, gx + gw + 2, gy + gh, C.mute, 8.5);
+            U.text(c, label, gx, gy + gh + 13, C.mute, 8.5);
           });
         });
       });
@@ -737,7 +738,7 @@
 
   // ---------- Perception and stealth ----------
   const PS_MAP = tileMap(['################', '#......#.......#', '#......#.......#', '#..mm......dd..#', '#......#..dd...#', '####.###..dd...#', '#.........dd...#', '#..##..#.......#', '#..##..#####.###', '#......#.......#', '#......m.......#', '################']);
-  const PS_ROUTE = [[2, 1.5], [5, 1.5], [5, 4], [4.5, 6.5], [2, 6.5], [1.5, 10], [6, 10], [9, 10], [13, 10], [13, 7], [12, 3.5], [9, 2], [6.5, 3.5], [3, 3.5]];
+  const PS_ROUTE = [[2, 1], [5, 1], [5, 3], [4, 3], [4, 6], [2, 6], [2, 10], [6, 10], [9, 10], [12, 10], [12, 6], [12, 3], [9, 3], [6, 3], [3, 3]];
   function soundField(map, sx, sy) {
     const dist = new Map([[sy * map.w + sx, 0]]), q = [[sx, sy]];
     while (q.length) { const [x, y] = q.shift(), d = dist.get(y * map.w + x);
@@ -753,7 +754,7 @@
       const cell = 20, map = PS_MAP, p = S.p, g = S.g; S.t += dt;
       const mx = I.mouse.x % 320, my = I.mouse.y - HEADER;
       if (!I.auto && I.mouse.inside && my > 0 && my < 240) moveIn(map, cell, p, mx, my, 90, dt);
-      else { const [wx, wy] = PS_ROUTE[p.wp]; if (moveIn(map, cell, p, (wx + 0.5) * cell, (wy + 0.5) * cell, 55, dt) < 0.2) p.wp = (p.wp + 1) % PS_ROUTE.length; }
+      else { const [wx, wy] = PS_ROUTE[p.wp]; if (!moveIn(map, cell, p, (wx + 0.5) * cell, (wy + 0.5) * cell, 55, dt)) p.wp = (p.wp + 1) % PS_ROUTE.length; }
       g.face = Math.PI + Math.sin(S.t * 0.5) * 1.3;
       const d = Math.hypot(p.x - g.x, p.y - g.y), ang = Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - g.y, p.x - g.x) - g.face), Math.cos(Math.atan2(p.y - g.y, p.x - g.x) - g.face)));
       const los = lineOfSight(map, cell, g.x, g.y, p.x, p.y), inCone = d < P.reach && ang < (P.fov * Math.PI) / 360 && los;

@@ -138,6 +138,7 @@
     draw(ctx, S, P, W, H) {
       const comp = P.energy === 'Alternate' ? S.t % 6 > 2.8 : P.energy === 'Compensated';
       const hot = glints(S, P);
+      U.clear(ctx, H);
       U.lanes(ctx, H, [{ label: comp ? 'White furnace · compensated' : 'White furnace · single bounce',
         verdict: 'Roughest metal returns ' + pct(comp ? 1 : furnace.means[4]), good: comp }], () => {
         ctx.fillStyle = C.ink; ctx.fillRect(0, 28, W, 92);
