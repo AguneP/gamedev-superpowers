@@ -1,10 +1,10 @@
 import { type LookScene, type Round, tuneDistance, tuneSeconds } from './puzzle';
-import { LOOK_SIZE, TUNE_SIZE, type TuneState, keyFrame, loadKit, lookScene, mountStage, tuneScene } from './scenes';
+import { LOOK_SIZE, TUNE_SIZE, type TuneState, keyFrame, loadKit, lookScene, mountDailyDemo, mountStage, tuneScene } from './scenes';
 import { button, element } from './ui';
 
 /** Reports a try. `near` (0 to 1) says how close a wrong try came; a final miss earns points for it. */
 export type Answer = (correct: boolean, detail?: string, near?: number) => boolean;
-type View = ReturnType<typeof mountStage>;
+export type Stoppable = { stop: () => void; play?: (playing: boolean, position?: number) => void; keepOnResult?: boolean };
 
 const descriptions: Record<string, string> = {
   wide: 'The cursor travels to a wide button.',
@@ -27,9 +27,87 @@ const descriptions: Record<string, string> = {
   snap: 'The runner jumps between fixed positions.',
   interpolate: 'The runner moves smoothly and stays between the posts.',
   extrapolate: 'The runner sometimes passes a post and jumps back.',
+  deadzone: 'The camera stays still while the runner paces inside the central dashed lines.',
+  follow: 'The background and pillar shift back and forth with every tiny step.',
+  parallax: 'Distant mountains scroll slowly while nearby trees and ground move faster.',
+  flat: 'Mountains, trees, and ground all scroll together at the same speed.',
+  culled: 'Only the squares inside the cyan view cone are highlighted and counted.',
+  all: 'Every square is drawn and counted even when outside the view cone.',
+  bayer: 'Crosshatched Bayer patterns blend adjacent shades smoothly.',
+  banded: 'Solid vertical stripes jump abruptly from one shade to the next.',
 };
 
-function choices(body: HTMLElement, round: Extract<Round, { kind: 'look' | 'quiz' | 'bug' }>, answer: Answer) {
+/** Builds a 2-column studio split with the lesson's live interactive demo on the left and the challenge on the right. */
+function withLiveDemo(body: HTMLElement, round: Round, views: Stoppable[]): HTMLElement {
+  if (!round.scripts) return body;
+  const split = element('div', 'daily-split');
+  const viewport = element('figure', 'daily-viewport');
+  const stageWrap = element('div', 'daily-viewport-stage');
+  const canvas = element('canvas');
+  canvas.width = 640;
+  canvas.height = 340;
+  canvas.setAttribute('aria-label', `Live simulation for ${round.topic ?? 'this round'}`);
+  stageWrap.append(canvas);
+
+  const bar = element('figcaption', 'daily-viewport-bar');
+  const badge = element('span', 'daily-live-badge');
+  badge.append(element('i', 'daily-live-dot'), element('span', '', 'Live demo'));
+  const controls = element('div', 'daily-viewport-actions');
+  const toggle = button('Pause', 'daily-mini-btn');
+  const restart = button('↻', 'daily-mini-btn');
+  restart.setAttribute('aria-label', 'Restart simulation');
+  restart.title = 'Restart simulation';
+  controls.append(toggle, restart);
+  bar.append(badge, controls);
+  viewport.append(stageWrap, bar);
+
+  const interact = element('div', 'daily-interact');
+  split.append(viewport, interact);
+  body.append(split);
+
+  let disposed = false;
+  let handle: Awaited<ReturnType<typeof mountDailyDemo>> = null;
+  const entry: Stoppable = {
+    keepOnResult: true,
+    stop: () => {
+      disposed = true;
+      handle?.stop();
+    },
+  };
+  views.push(entry);
+
+  mountDailyDemo(canvas, round.lesson, round.scripts)
+    .then((mounted) => {
+      if (!mounted) {
+        viewport.remove();
+        split.classList.add('is-solo');
+        return;
+      }
+      if (disposed || !canvas.isConnected) {
+        mounted.stop();
+        return;
+      }
+      handle = mounted;
+      viewport.dataset.ready = 'true';
+      if (mounted.interactive) {
+        badge.lastChild!.textContent = 'Interactive · hover or click';
+      }
+      toggle.onclick = () => {
+        const nextPlay = mounted.paused();
+        mounted.play(nextPlay);
+        toggle.textContent = nextPlay ? 'Pause' : 'Play';
+      };
+      restart.onclick = () => mounted.restart();
+    })
+    .catch(() => {
+      viewport.remove();
+      split.classList.add('is-solo');
+    });
+
+  return interact;
+}
+
+function choices(host: HTMLElement, round: Extract<Round, { kind: 'look' | 'quiz' | 'bug' }>, answer: Answer) {
   const look = round.kind === 'look';
   const code = round.kind === 'bug';
   const list = element('div', look ? 'daily-pair' : code ? 'daily-code' : 'daily-options');
@@ -69,18 +147,18 @@ function choices(body: HTMLElement, round: Extract<Round, { kind: 'look' | 'quiz
   if (code) {
     const frame = element('div', 'daily-code-frame');
     const bar = element('div', 'daily-code-bar');
-    bar.append(element('span', '', 'Select the faulty line'), element('span', '', 'Keys 1–' + items.length));
+    bar.append(element('span', '', 'Click the faulty line'), element('span', '', 'Keys 1–' + items.length));
     frame.append(bar, list);
-    body.append(frame);
+    host.append(frame);
   } else {
-    body.append(list);
+    host.append(list);
   }
   return options;
 }
 
-async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }>, answer: Answer, views: View[]) {
+async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }>, answer: Answer, views: Stoppable[]) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animated = round.scene !== 'filtering';
+  const animated = round.scene !== 'filtering' && round.scene !== 'dithering';
   const options = choices(body, round, answer);
   const controls = element('div', 'daily-actions daily-playback');
   const describe = button('Descriptions', 'daily-text');
@@ -92,29 +170,34 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
   describe.onclick = () => captions(!body.hasAttribute('data-captions'));
   controls.append(describe);
   body.append(controls);
-  options.forEach((option) => option.disabled = true);
+  options.forEach((option) => (option.disabled = true));
   try {
     const kit = await loadKit();
     if (!controls.isConnected) return;
     let playing = animated;
+    const localViews: ReturnType<typeof mountStage>[] = [];
     for (const [i, option] of options.entries()) {
       const draw = lookScene(kit, round.scene, round.shown[i]);
       const view = mountStage(option.querySelector('canvas')!, LOOK_SIZE.width, LOOK_SIZE.height, draw, playing);
+      localViews.push(view);
       views.push(view);
     }
     if (!animated) return;
     const play = button(playing ? 'Ⅱ Pause' : '▶ Play both', 'daily-text');
     // Start both simulations at the input so the player can repeat the same test.
     const actions: Partial<Record<LookScene, [string, number]>> = {
-      hitstop: ['Strike', 0.52], ledge: ['Jump late', 0.77], landing: ['Jump early', 0.73],
-      bounce: ['Drop', 0], easing: ['Open gates', 0],
+      hitstop: ['Strike', 0.52],
+      ledge: ['Jump late', 0.77],
+      landing: ['Jump early', 0.73],
+      bounce: ['Drop', 0],
+      easing: ['Open gates', 0],
     };
     const [action, time] = actions[round.scene] ?? ['↻ Replay', 0];
     const replay = button(action, 'daily-secondary');
     const freeze = button('Key frame', 'daily-text');
     const run = (start: boolean, position?: number) => {
       playing = start;
-      for (const view of views) view.play(playing, position);
+      for (const view of localViews) view.play(playing, position);
       play.textContent = playing ? 'Ⅱ Pause' : '▶ Play both';
     };
     play.onclick = () => run(!playing);
@@ -122,24 +205,29 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
     freeze.onclick = () => run(false, keyFrame[round.scene]);
     controls.prepend(replay, play, freeze);
     for (const option of options) {
-      option.addEventListener('click', () => {
-        run(false, keyFrame[round.scene]);
-        captions(true);
-      }, { capture: true });
+      option.addEventListener(
+        'click',
+        () => {
+          run(false, keyFrame[round.scene]);
+          captions(true);
+        },
+        { capture: true },
+      );
     }
   } catch {
     captions(true);
     body.querySelectorAll('canvas').forEach((canvas) => canvas.remove());
     controls.remove();
   } finally {
-    options.forEach((option) => option.disabled = false);
+    options.forEach((option) => (option.disabled = false));
   }
 }
 
-function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, answer: Answer) {
-  const list = element('ol', 'daily-sort');
-  const check = button('Check order');
-  const status = element('p', 'daily-note', 'Drag the handles or use the arrows. First event goes at the top.');
+function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, answer: Answer, views: Stoppable[]) {
+  const host = withLiveDemo(body, round, views);
+  const list = element('ol', 'daily-sort daily-pipeline');
+  const check = button('Check pipeline order');
+  const status = element('p', 'daily-note', 'Drag handles or use ↑/↓ arrows. Step 1 happens first.');
   status.setAttribute('role', 'status');
   const order = [...round.shown];
   let dragging: number | null = null;
@@ -148,7 +236,7 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
     const [name] = order.splice(from, 1);
     order.splice(to, 0, name);
     check.disabled = false;
-    status.textContent = `${name} moved to position ${to + 1} of ${order.length}.`;
+    status.textContent = `${name} moved to step ${to + 1} of ${order.length}.`;
     render();
     if (focus) {
       const buttons = list.children[to].querySelectorAll('button');
@@ -157,75 +245,89 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
     }
   }
   function render() {
-    list.replaceChildren(...order.map((name, i) => {
-      const row = element('li');
-      const grip = element('span', 'daily-grip', '⠿');
-      grip.setAttribute('aria-hidden', 'true');
-      grip.onpointerdown = (event) => {
-        grip.setPointerCapture(event.pointerId);
-        dragging = i;
-        row.dataset.dragging = '';
-      };
-      grip.onpointermove = (event) => {
-        if (dragging !== i) return;
-        const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
-        for (const item of list.children) item.toggleAttribute('data-over', over === item);
-      };
-      grip.onpointerup = (event) => {
-        if (dragging !== i) return;
-        const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
-        dragging = null;
-        for (const item of list.children) item.removeAttribute('data-over');
-        delete row.dataset.dragging;
-        if (over) move(i, Array.from(list.children).indexOf(over));
-      };
-      grip.onpointercancel = () => { dragging = null; render(); };
-      row.append(grip, element('span', '', name));
-      for (const direction of [-1, 1]) {
-        const up = direction === -1;
-        const arrow = button(up ? '↑' : '↓', 'daily-secondary');
-        arrow.setAttribute('aria-label', `Move ${name} ${up ? 'up' : 'down'}`);
-        arrow.disabled = i + direction < 0 || i + direction >= order.length;
-        arrow.onclick = () => move(i, i + direction, up ? 'up' : 'down');
-        arrow.onkeydown = (event) => {
-          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-          event.preventDefault();
-          const delta = event.key === 'ArrowUp' ? -1 : 1;
-          move(i, i + delta, delta < 0 ? 'up' : 'down');
+    list.replaceChildren(
+      ...order.map((name, i) => {
+        const row = element('li');
+        const stepBadge = element('span', 'daily-pipe-num', String(i + 1));
+        stepBadge.setAttribute('aria-hidden', 'true');
+        const grip = element('span', 'daily-grip', '⠿');
+        grip.setAttribute('aria-hidden', 'true');
+        grip.onpointerdown = (event) => {
+          grip.setPointerCapture(event.pointerId);
+          dragging = i;
+          row.dataset.dragging = '';
         };
-        row.append(arrow);
-      }
-      return row;
-    }));
+        grip.onpointermove = (event) => {
+          if (dragging !== i) return;
+          const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
+          for (const item of list.children) item.toggleAttribute('data-over', over === item);
+        };
+        grip.onpointerup = (event) => {
+          if (dragging !== i) return;
+          const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
+          dragging = null;
+          for (const item of list.children) item.removeAttribute('data-over');
+          delete row.dataset.dragging;
+          if (over) move(i, Array.from(list.children).indexOf(over));
+        };
+        grip.onpointercancel = () => {
+          dragging = null;
+          render();
+        };
+        row.append(stepBadge, grip, element('span', 'daily-pipe-label', name));
+        for (const direction of [-1, 1]) {
+          const up = direction === -1;
+          const arrow = button(up ? '↑' : '↓', 'daily-secondary');
+          arrow.setAttribute('aria-label', `Move ${name} ${up ? 'up' : 'down'}`);
+          arrow.disabled = i + direction < 0 || i + direction >= order.length;
+          arrow.onclick = () => move(i, i + direction, up ? 'up' : 'down');
+          arrow.onkeydown = (event) => {
+            if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+            event.preventDefault();
+            const delta = event.key === 'ArrowUp' ? -1 : 1;
+            move(i, i + delta, delta < 0 ? 'up' : 'down');
+          };
+          row.append(arrow);
+        }
+        return row;
+      }),
+    );
   }
   check.onclick = () => {
     const count = order.filter((item, i) => round.items[i] === item).length;
     if (answer(count === order.length, undefined, count / order.length)) {
-      status.textContent = count === order.length ? 'Your order is correct.' : 'Correct order';
-      list.replaceChildren(...round.items.map((item, i) => {
-        const row = element('li');
-        row.append(element('span', 'daily-key', String(i + 1)), element('span', '', item));
-        return row;
-      }));
+      status.textContent = count === order.length ? 'Your pipeline order is exact.' : 'Correct pipeline order';
+      list.replaceChildren(
+        ...round.items.map((item, i) => {
+          const row = element('li');
+          const matched = order[i] === item;
+          row.dataset.right = matched ? '' : undefined!;
+          if (!matched) delete row.dataset.right;
+          row.append(element('span', 'daily-key', String(i + 1)), element('span', 'daily-pipe-label', item));
+          return row;
+        }),
+      );
     } else {
-      status.textContent = `${count} of ${order.length} in the right spot. Try rearranging the list.`;
+      status.textContent = `${count} of ${order.length} in the right spot. Rearrange and try again.`;
       check.disabled = true;
       list.querySelector<HTMLButtonElement>('button:enabled')?.focus();
     }
   };
   render();
-  body.append(status, list, check);
+  host.append(status, list, check);
 }
 
-async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 'estimate' }>, answer: Answer, views: View[]) {
+async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 'estimate' }>, answer: Answer, views: Stoppable[]) {
   const tune = round.kind === 'tune';
+  const host = tune ? body : withLiveDemo(body, round, views);
   const unit = tune ? 'px/s' : round.unit;
   const max = tune ? round.fastest : round.max;
+  const min = tune ? 100 : 0;
   const input = element('input');
-  Object.assign(input, { type: 'range', min: tune ? 100 : 0, max, step: tune ? 5 : round.step, value: tune ? round.reference : max / 2 });
+  Object.assign(input, { type: 'range', min, max, step: tune ? 5 : round.step, value: tune ? round.reference : max / 2 });
   input.setAttribute('aria-label', 'Your estimate in ' + unit);
   const output = element('output', 'daily-value');
-  const submit = button(tune ? round.verb : 'Lock in');
+  const submit = button(tune ? round.verb : 'Lock in estimate');
   // Some ranges have more steps than a phone has pixels across the slider.
   const adjust = element('div', 'daily-adjust');
   const less = button('−', 'daily-secondary');
@@ -233,37 +335,68 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
   less.setAttribute('aria-label', `Decrease by ${input.step} ${unit}`);
   more.setAttribute('aria-label', `Increase by ${input.step} ${unit}`);
   adjust.append(less, output, more);
+
+  // Live graduated visual ruler synchronized with the slider (used by Gauge rounds).
+  const rulerWrap = element('div', 'daily-gauge');
+  const rulerTrack = element('div', 'daily-gauge-track');
+  const rulerFill = element('span', 'daily-gauge-fill');
+  const rulerLivePin = element('span', 'daily-gauge-live');
+  rulerTrack.append(rulerFill, rulerLivePin);
+  const ticks = element('div', 'daily-ruler-ticks');
+  for (let i = 0; i <= 4; i++) {
+    const val = min + ((max - min) * i) / 4;
+    const text = Number.isInteger(val) ? String(val) : Number(val.toFixed(2)).toString();
+    ticks.append(element('span', '', i === 4 ? `${text} ${unit}` : text));
+  }
+  rulerWrap.append(rulerTrack, ticks);
+
+  const pctOf = (v: number, lo = min, hi = max) => `${Math.max(0, Math.min(100, ((v - lo) / Math.max(hi - lo, 1e-6)) * 100)).toFixed(2)}%`;
+
   let previous: number | undefined;
   const update = () => {
     output.value = `${input.value} ${unit}`;
     input.setAttribute('aria-valuetext', output.value);
     submit.disabled = previous === input.valueAsNumber;
+    const p = pctOf(input.valueAsNumber);
+    rulerFill.style.width = p;
+    rulerLivePin.style.left = p;
   };
-  less.onclick = () => { input.stepDown(); update(); };
-  more.onclick = () => { input.stepUp(); update(); };
+  less.onclick = () => {
+    input.stepDown();
+    update();
+  };
+  more.onclick = () => {
+    input.stepUp();
+    update();
+  };
   input.oninput = update;
   update();
-  const note = element('p', 'daily-note', tune ? 'Land within 7% of the target.' :
-    round.tolerance ? `Within ±${round.tolerance} ${unit} counts.` : 'Find the exact number.');
-  const limits = element('div', 'daily-row daily-note');
-  limits.append(element('span', '', input.min), element('span', '', input.max + ' ' + unit));
+
+  const note = element(
+    'p',
+    'daily-note',
+    tune ? 'Land within 7% of the target.' : round.tolerance ? `Within ±${round.tolerance} ${unit} counts.` : 'Find the exact number.',
+  );
   const controls = element('div', 'daily-slider');
-  controls.append(input, limits);
+  controls.append(input);
   const state: TuneState = { shots: [], launched: 0 };
+  let tuneView: ReturnType<typeof mountStage> | undefined;
   if (tune) {
     try {
       const kit = await loadKit();
       const canvas = element('canvas', 'daily-tune');
       canvas.setAttribute('aria-label', round.prompt);
-      body.append(canvas);
-      views.push(mountStage(canvas, TUNE_SIZE.width, TUNE_SIZE.height, tuneScene(kit, round, state), false));
+      host.append(canvas);
+      tuneView = mountStage(canvas, TUNE_SIZE.width, TUNE_SIZE.height, tuneScene(kit, round, state), false);
+      views.push(tuneView);
     } catch {
       // The text gives the same reference and target if the demo scripts cannot load.
     }
   }
   const last = element('p', 'daily-note');
   last.setAttribute('role', 'status');
-  body.append(adjust, controls, note, submit, last);
+  host.append(adjust, rulerWrap, controls, note, submit, last);
+
   submit.onclick = () => {
     const guess = input.valueAsNumber;
     previous = guess;
@@ -271,65 +404,222 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
     const target = tune ? round.target : round.answer;
     const tolerance = tune ? target * 0.07 : round.tolerance;
     const correct = Math.abs(actual - target) <= tolerance + 1e-9;
-    const span = tune ? target : Math.max(target - Number(input.min), max - target, 1);
+    const span = tune ? target : Math.max(target - min, max - target, 1);
     const near = 1 - Math.abs(actual - target) / span;
-    const detail = tune ? `${guess} px/s reached ${Math.round(actual)} px. Target ${target} px.` :
-      `You chose ${guess} ${unit}. Target ${target} ${unit}.`;
+    const detail = tune
+      ? `${guess} px/s reached ${Math.round(actual)} px. Target ${target} px.`
+      : `You chose ${guess} ${unit}. Target ${target} ${unit}.`;
+
     const finish = () => {
       last.textContent = '';
       if (!answer(correct, detail, near)) {
+        // Mark the missed attempt directly on the visual ruler so retry is spatial.
+        if (!tune) {
+          const missPin = element('span', 'daily-gauge-miss');
+          missPin.style.left = pctOf(guess);
+          missPin.title = `First try: ${guess} ${unit}`;
+          rulerTrack.append(missPin);
+        }
         last.textContent = `${guess} ${unit}${tune ? ' reached ' + Math.round(actual) + ' px' : ''} · Try ${actual < target ? 'higher ↑' : 'lower ↓'}`;
         less.disabled = more.disabled = input.disabled = false;
         submit.disabled = true;
         input.focus({ preventScroll: true });
       } else {
-        // Show a clean visual accuracy scale comparing your guess against the target & tolerance band.
-        const minVal = tune ? 0 : Number(input.min);
-        const maxVal = tune ? Math.max(target * 1.4, actual * 1.15, round.referenceDistance * 1.2) : max;
-        const pct = (v: number) => `${Math.max(0, Math.min(100, ((v - minVal) / Math.max(maxVal - minVal, 1e-6)) * 100)).toFixed(2)}%`;
-        const zoneStart = pct(target - tolerance);
-        const zoneWidth = `${Math.max(1.5, ((Math.min(maxVal, target + tolerance) - Math.max(minVal, target - tolerance)) / Math.max(maxVal - minVal, 1e-6)) * 100).toFixed(2)}%`;
-        const gauge = element('div', 'daily-gauge');
-        const track = element('div', 'daily-gauge-track');
+        // Reveal the tolerance band and target pin right on the ruler (or show distance ruler for tune).
+        const lo = tune ? 0 : min;
+        const hi = tune ? Math.max(target * 1.35, actual * 1.15, round.referenceDistance * 1.2) : max;
+        rulerLivePin.hidden = true;
+        rulerFill.hidden = true;
         const zone = element('span', 'daily-gauge-zone');
-        zone.style.left = zoneStart;
-        zone.style.width = zoneWidth;
+        zone.style.left = pctOf(target - tolerance, lo, hi);
+        zone.style.width = `${Math.max(1.5, ((Math.min(hi, target + tolerance) - Math.max(lo, target - tolerance)) / Math.max(hi - lo, 1e-6)) * 100).toFixed(2)}%`;
         const targetPin = element('span', 'daily-gauge-target');
-        targetPin.style.left = pct(target);
+        targetPin.style.left = pctOf(target, lo, hi);
         const guessPin = element('span', 'daily-gauge-guess');
-        guessPin.style.left = pct(actual);
+        guessPin.style.left = pctOf(actual, lo, hi);
         guessPin.dataset.hit = String(correct);
-        track.append(zone, targetPin, guessPin);
-        const legend = element('div', 'daily-row daily-note');
+        rulerTrack.append(zone, targetPin, guessPin);
         const unitLabel = tune ? 'px' : unit;
+        const legend = element('div', 'daily-row daily-note');
         legend.append(
           element('span', '', `Your ${tune ? 'landing' : 'guess'}: ${tune ? Math.round(actual) : guess} ${unitLabel}`),
           element('span', '', `Target: ${target} ${unitLabel}${tolerance ? ` (±${Number(tolerance.toFixed(2))})` : ''}`),
         );
-        gauge.append(track, legend);
-        body.append(gauge);
+        rulerWrap.append(legend);
       }
     };
-    if (tune && views.length) {
+
+    if (tune && tuneView) {
       state.shots.push(guess);
       const duration = tuneSeconds(round, guess);
       less.disabled = more.disabled = submit.disabled = input.disabled = true;
-      views[0].play(true, 0);
+      tuneView.play(true, 0);
       setTimeout(() => {
-        views[0].play(false, duration);
+        tuneView!.play(false, duration);
         finish();
       }, duration * 1000);
     } else finish();
   };
-  input.onkeydown = (event) => { if (event.key === 'Enter') submit.click(); };
+  input.onkeydown = (event) => {
+    if (event.key === 'Enter') submit.click();
+  };
 }
 
-export function mountControls(body: HTMLElement, round: Round, answer: Answer, views: View[]) {
+export function mountControls(body: HTMLElement, round: Round, answer: Answer, views: Stoppable[]) {
   switch (round.kind) {
-    case 'look': return compare(body, round, answer, views);
-    case 'order': return timeline(body, round, answer);
+    case 'look':
+      return compare(body, round, answer, views);
+    case 'order':
+      return timeline(body, round, answer, views);
     case 'estimate':
-    case 'tune': return slider(body, round, answer, views);
-    default: choices(body, round, answer);
+    case 'tune':
+      return slider(body, round, answer, views);
+    case 'quiz':
+    case 'bug': {
+      const host = withLiveDemo(body, round, views);
+      return choices(host, round, answer);
+    }
+  }
+}
+
+/** Renders a completed round in read-only review mode with live visuals and the correct answer highlighted. */
+export async function mountReview(body: HTMLElement, round: Round, views: Stoppable[]) {
+  if (round.kind === 'look') {
+    const animated = round.scene !== 'filtering' && round.scene !== 'dithering';
+    const list = element('div', 'daily-pair');
+    const correct = round.shown.indexOf(round.variants[0]);
+    body.setAttribute('data-captions', '');
+    const cards = round.shown.map((text, i) => {
+      const key = 'AB'[i];
+      const card = element('div', 'daily-scene daily-review-scene');
+      if (i === correct) card.dataset.right = '';
+      const canvas = element('canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      const description = descriptions[text] ?? (round.scene === 'ledge' ? 'The runner falls into the gap.' : 'The runner stays on the ground.');
+      card.append(
+        canvas,
+        element('span', '', i === correct ? `Scene ${key} · Match` : `Scene ${key}`),
+        element('span', 'daily-caption', description),
+      );
+      if (i === correct) card.append(element('span', 'daily-mark', '✓'));
+      list.append(card);
+      return card;
+    });
+    body.append(list);
+    try {
+      const kit = await loadKit();
+      if (!list.isConnected) return;
+      let playing = animated;
+      const localViews: ReturnType<typeof mountStage>[] = [];
+      for (const [i, card] of cards.entries()) {
+        const draw = lookScene(kit, round.scene, round.shown[i]);
+        const view = mountStage(card.querySelector('canvas')!, LOOK_SIZE.width, LOOK_SIZE.height, draw, playing);
+        localViews.push(view);
+        views.push(view);
+      }
+      if (animated) {
+        const controls = element('div', 'daily-actions daily-playback');
+        const play = button('Ⅱ Pause', 'daily-text');
+        const freeze = button('Key frame', 'daily-text');
+        play.onclick = () => {
+          playing = !playing;
+          for (const view of localViews) view.play(playing);
+          play.textContent = playing ? 'Ⅱ Pause' : '▶ Play both';
+        };
+        freeze.onclick = () => {
+          playing = false;
+          for (const view of localViews) view.play(false, keyFrame[round.scene]);
+          play.textContent = '▶ Play both';
+        };
+        controls.append(play, freeze);
+        body.append(controls);
+      }
+    } catch {
+      body.querySelectorAll('canvas').forEach((canvas) => canvas.remove());
+    }
+    return;
+  }
+
+  if (round.kind === 'order') {
+    const host = withLiveDemo(body, round, views);
+    const list = element('ol', 'daily-sort daily-pipeline');
+    round.items.forEach((item, i) => {
+      const row = element('li');
+      row.dataset.right = '';
+      row.append(element('span', 'daily-key', String(i + 1)), element('span', 'daily-pipe-label', item));
+      list.append(row);
+    });
+    host.append(element('p', 'daily-note', 'Correct pipeline order'), list);
+    return;
+  }
+
+  if (round.kind === 'quiz' || round.kind === 'bug') {
+    const host = withLiveDemo(body, round, views);
+    const code = round.kind === 'bug';
+    const items = code ? round.lines : round.shown;
+    const correct = code ? round.answer : items.indexOf(round.answers[0]);
+    const list = element('div', code ? 'daily-code' : 'daily-options');
+    items.forEach((text, i) => {
+      const row = element('div', code ? 'daily-code-line daily-review-row' : 'daily-option daily-review-row');
+      if (i === correct) row.dataset.right = '';
+      const marker = element('span', code ? 'daily-line-num' : 'daily-key', code ? String(i + 1) : 'ABC'[i]);
+      row.append(marker, element(code ? 'code' : 'span', '', text));
+      if (i === correct) row.append(element('span', 'daily-mark', '✓'));
+      list.append(row);
+    });
+    if (code) {
+      const frame = element('div', 'daily-code-frame');
+      const bar = element('div', 'daily-code-bar');
+      bar.append(element('span', '', `Faulty line: line ${correct + 1}`), element('span', '', 'Review'));
+      frame.append(bar, list);
+      host.append(frame);
+    } else {
+      host.append(list);
+    }
+    return;
+  }
+
+  if (round.kind === 'estimate') {
+    const host = withLiveDemo(body, round, views);
+    const { answer: target, unit, max, tolerance } = round;
+    const pct = (v: number) => `${Math.max(0, Math.min(100, (v / Math.max(max, 1e-6)) * 100)).toFixed(2)}%`;
+    const rulerWrap = element('div', 'daily-gauge');
+    const rulerTrack = element('div', 'daily-gauge-track');
+    const zone = element('span', 'daily-gauge-zone');
+    zone.style.left = pct(Math.max(0, target - tolerance));
+    zone.style.width = `${Math.max(2, ((Math.min(max, target + tolerance) - Math.max(0, target - tolerance)) / Math.max(max, 1e-6)) * 100).toFixed(2)}%`;
+    const targetPin = element('span', 'daily-gauge-target');
+    targetPin.style.left = pct(target);
+    rulerTrack.append(zone, targetPin);
+    const ticks = element('div', 'daily-ruler-ticks');
+    ticks.append(element('span', '', '0'), element('span', '', `${max} ${unit}`));
+    const readout = element('p', 'daily-value', `${target} ${unit}`);
+    const note = element('p', 'daily-note', tolerance ? `Accepted window: ±${tolerance} ${unit}` : 'Exact target');
+    rulerWrap.append(readout, rulerTrack, ticks, note);
+    host.append(rulerWrap);
+    return;
+  }
+
+  if (round.kind === 'tune') {
+    const idealSpeed = Math.round((round.reference * Math.sqrt(round.target / round.referenceDistance)) / 5) * 5;
+    const state: TuneState = { shots: [idealSpeed], launched: 0 };
+    try {
+      const kit = await loadKit();
+      const canvas = element('canvas', 'daily-tune');
+      canvas.setAttribute('aria-label', round.prompt);
+      body.append(canvas);
+      const duration = tuneSeconds(round, idealSpeed);
+      const view = mountStage(canvas, TUNE_SIZE.width, TUNE_SIZE.height, tuneScene(kit, round, state), false);
+      views.push(view);
+      view.play(false, duration);
+      const replay = button(`▶ Replay winning ${round.verb.toLowerCase()} (${idealSpeed} px/s)`, 'daily-secondary');
+      replay.onclick = () => {
+        view.play(true, 0);
+        setTimeout(() => view.play(false, duration), duration * 1000);
+      };
+      body.append(replay);
+    } catch {
+      body.append(element('p', 'daily-value', `Target speed: ${idealSpeed} px/s → ${round.target} px`));
+    }
   }
 }

@@ -1442,5 +1442,139 @@
     "hint": "When player.x is to the right of cam.x, which way should cam.x move?",
     "why": "Use cam.x += (dx - deadzoneHalf). Moving the camera forward by the overshoot keeps the player pinned smoothly to the deadzone edge.",
     "source": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers"
+  },
+  {
+    "kind": "look",
+    "lesson": "camera-deadzone",
+    "prompt": "Which camera uses a deadzone so small player nudges don't jitter the whole screen?",
+    "scene": "deadzone",
+    "variants": [
+      "deadzone",
+      "follow"
+    ],
+    "hint": "Watch the stone pillar on the left while the runner steps back and forth.",
+    "why": "A camera deadzone keeps the viewport anchored while the player moves inside a central band, eliminating micro-panning jitter.",
+    "source": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers"
+  },
+  {
+    "kind": "look",
+    "lesson": "camera-deadzone",
+    "prompt": "Which camera is locked straight to the player's X position with zero deadzone?",
+    "scene": "deadzone",
+    "variants": [
+      "follow",
+      "deadzone"
+    ],
+    "hint": "Notice which background shifts left and right on every tiny turnaround.",
+    "why": "Without a deadzone, every micro-adjustment drags the entire background along with the character.",
+    "source": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers"
+  },
+  {
+    "kind": "look",
+    "lesson": "parallax-layers",
+    "prompt": "Which scene uses parallax scrolling to give the mountains and trees depth?",
+    "scene": "parallax",
+    "variants": [
+      "parallax",
+      "flat"
+    ],
+    "hint": "Compare how fast the distant mountains move relative to the grass under the runner's feet.",
+    "why": "Scaling background scroll speed by distance (e.g., 0.25× for mountains, 0.55× for trees) creates immediate 2D depth.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html"
+  },
+  {
+    "kind": "look",
+    "lesson": "frustum-culling",
+    "prompt": "Which renderer runs frustum culling to skip objects outside the camera's view cone?",
+    "scene": "culling",
+    "variants": [
+      "culled",
+      "all"
+    ],
+    "hint": "Watch the squares outside the cyan view cone and the draw counter at top right.",
+    "why": "Frustum culling tests bounding volumes against the camera's six view planes and skips submitting off-screen objects to the GPU.",
+    "source": "https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/"
+  },
+  {
+    "kind": "look",
+    "lesson": "frustum-culling",
+    "prompt": "Which renderer submits every object in the level even when it lies outside the camera cone?",
+    "scene": "culling",
+    "variants": [
+      "all",
+      "culled"
+    ],
+    "hint": "Compare the draw count as the view cone sweeps across the room.",
+    "why": "Without frustum culling, off-screen geometry still costs draw calls and vertex shader work before clipping discards it.",
+    "source": "https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/"
+  },
+  {
+    "kind": "look",
+    "lesson": "ordered-dithering",
+    "prompt": "Which 4-color ramp uses ordered Bayer dithering to soften the harsh color bands?",
+    "scene": "dithering",
+    "variants": [
+      "bayer",
+      "banded"
+    ],
+    "hint": "Look at the borders where one shade transitions into the next.",
+    "why": "Ordered dithering compares each pixel against a repeating Bayer threshold matrix, trading solid contour bands for fine crosshatched transitions.",
+    "source": "https://bisqwit.iki.fi/story/howto/dither/jy/"
+  },
+  {
+    "kind": "tune",
+    "lesson": "jump-arcs-from-height-and-time",
+    "prompt": "At 250 px/s you peak 40 px high. With the same gravity, pick a takeoff speed to kiss the coin, 90 px up.",
+    "scene": "jump",
+    "reference": 250,
+    "referenceDistance": 40,
+    "target": 90,
+    "fastest": 500,
+    "verb": "Jump",
+    "hint": "90 ÷ 40 = 2.25, and √2.25 = 1.5.",
+    "why": "Peak height scales with v². Multiplying 250 by √(90 ÷ 40) = 1.5 gives 375 px/s.",
+    "source": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building"
+  },
+  {
+    "kind": "tune",
+    "lesson": "acceleration-and-friction",
+    "prompt": "At 160 px/s your dash slides 45 px to a halt. Pick a launch speed that stops right at the flag, 180 px away.",
+    "scene": "slide",
+    "reference": 160,
+    "referenceDistance": 45,
+    "target": 180,
+    "fastest": 440,
+    "verb": "Slide",
+    "hint": "Four times the stopping distance takes twice the launch speed.",
+    "why": "With constant deceleration, stopping distance grows as v². Reaching 4× the distance (180 px) requires 2× the speed: 320 px/s.",
+    "source": "https://openstax.org/books/physics/pages/3-2-representing-acceleration-with-equations-and-graphs"
+  },
+  {
+    "kind": "tune",
+    "lesson": "rigid-bodies",
+    "prompt": "A 45° lob at 180 px/s travels 64 px horizontally. Ignore air drag and pick a throw speed for the basket 144 px away.",
+    "scene": "throw",
+    "reference": 180,
+    "referenceDistance": 64,
+    "target": 144,
+    "fastest": 420,
+    "verb": "Throw",
+    "hint": "Notice that both 64 and 144 are perfect squares (8² and 12²).",
+    "why": "Horizontal range grows with launch speed squared. Scaling 180 by √(144 ÷ 64) = 12/8 = 1.5 gives 270 px/s.",
+    "source": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
+  },
+  {
+    "kind": "tune",
+    "lesson": "integrators",
+    "prompt": "At 280 px/s a springboard launches you 64 px high. Pick the speed to reach the coin 100 px up under the same gravity.",
+    "scene": "jump",
+    "reference": 280,
+    "referenceDistance": 64,
+    "target": 100,
+    "fastest": 500,
+    "verb": "Jump",
+    "hint": "Compare √100 and √64 to get the speed ratio.",
+    "why": "Scaling by √(100 ÷ 64) = 10/8 = 1.25 multiplies 280 px/s to 350 px/s.",
+    "source": "https://gafferongames.com/post/integration_basics/"
   }
 ]

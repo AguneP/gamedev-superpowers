@@ -164,10 +164,17 @@ def main():
         page.goto(f"{base}/build/game-loop-arcade/", wait_until="networkidle")
         assert page.locator(".scaffold .code-block pre").count() == 1
 
-        # 6. GameDev Daily
+        # 6. GameDev Daily: Spot canvases on R1, live demo viewport on R2, click-to-review on R1
         page.goto(f"{base}/daily/", wait_until="networkidle")
         page.wait_for_selector(".daily-round")
         assert page.locator(".daily-topic").count() == 1, "Daily round missing topic tag"
+        page.wait_for_selector(".daily-pair canvas")
+        page.keyboard.press("a")
+        page.wait_for_selector(".daily-result")
+        page.keyboard.press("Enter")
+        page.wait_for_selector(".daily-viewport[data-ready='true'] canvas")
+        page.locator(".daily-track button.daily-track-btn").first.click()
+        page.wait_for_selector(".daily-review-card")
 
         if "--all" in sys.argv:
             page.goto((ROOT / "tools/demo-test.html").as_uri(), timeout=420000)

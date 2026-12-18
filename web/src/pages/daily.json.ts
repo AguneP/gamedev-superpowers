@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { chapterTitle, getLesson, questions } from '../lib/handbook';
+import { chapterTitle, findDemoScripts, getLesson, questions } from '../lib/handbook';
 import { stripMarks } from '../lib/markdown';
 import type { Puzzle } from '../scripts/daily/puzzle';
 
@@ -27,6 +27,7 @@ export function GET() {
         ...round,
         name: info.name,
         topic: chapterTitle(info.category_id),
+        scripts: findDemoScripts(round.lesson) ?? '',
       };
     }),
   );

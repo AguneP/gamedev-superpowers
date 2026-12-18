@@ -11,6 +11,7 @@ export const TUNE_SIZE = { width: 480, height: 220 };
 export const keyFrame: Record<LookScene, number> = {
   ledge: 1.08, landing: 1.16, hitstop: 0.8, fps: 0.49, network: 0.69,
   easing: 0.93, filtering: 0, bounce: 0.7, pointing: 0.84,
+  deadzone: 0.65, parallax: 1.2, culling: 0.75, dithering: 0,
 };
 const BACKING = '#0d1413';
 
@@ -116,6 +117,151 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   const C = U.C as Record<string, string>;
   const { width: W, height: H } = LOOK_SIZE;
   const line = 122;
+
+  if (scene === 'deadzone') {
+    return (context, time) => {
+      // Hero paces back and forth nervously near the center; direct follow shifts the whole world, deadzone holds steady.
+      const pace = Math.sin(time * 4.4) * 18;
+      const camX = variant === 'deadzone' ? 0 : pace;
+      U.world(context, -Math.round(camX) - 24, 0, W + 48, H, { theme: 'city', line, ground: true, seed: 2 });
+      // Draw a subtle landmark pillar so camera movement is unmistakable.
+      const pillarX = Math.round(44 - camX);
+      context.fillStyle = C.line;
+      context.fillRect(pillarX, line - 44, 8, 44);
+      context.fillStyle = C.ink;
+      context.fillRect(pillarX - 2, line - 48, 12, 4);
+      if (variant === 'deadzone') {
+        dashed(context, W / 2 - 28, 34, W / 2 - 28, line - 2, C.info);
+        dashed(context, W / 2 + 28, 34, W / 2 + 28, line - 2, C.info);
+      }
+      const heroX = Math.round(W / 2 + pace - camX);
+      U.shadow(context, heroX, line);
+      U.hero(context, heroX, line + 2, { h: 28, color: C.accent, run: time * 12, face: Math.cos(time * 4.4) >= 0 ? 1 : -1 });
+    };
+  }
+
+  if (scene === 'parallax') {
+    return (context, time) => {
+      const cam = (time * 54) % 240;
+      const farShift = variant === 'parallax' ? cam * 0.25 : cam;
+      const midShift = variant === 'parallax' ? cam * 0.55 : cam;
+      context.fillStyle = '#142934';
+      context.fillRect(0, 0, W, H);
+      // Far mountain ridge
+      context.fillStyle = '#2d5762';
+      for (let i = -1; i < 4; i++) {
+        const bx = Math.round(i * 120 - (farShift % 120));
+        context.beginPath();
+        context.moveTo(bx, line);
+        context.lineTo(bx + 60, 46);
+        context.lineTo(bx + 120, line);
+        context.closePath();
+        context.fill();
+      }
+      // Mid trees
+      context.fillStyle = '#1c4246';
+      for (let i = -1; i < 6; i++) {
+        const tx = Math.round(i * 60 - (midShift % 60));
+        context.fillRect(tx + 8, line - 26, 6, 26);
+        context.beginPath();
+        context.moveTo(tx - 4, line - 18);
+        context.lineTo(tx + 11, line - 52);
+        context.lineTo(tx + 26, line - 18);
+        context.closePath();
+        context.fill();
+      }
+      // Foreground ground scrolling at 1x
+      context.fillStyle = '#3f5b44';
+      context.fillRect(0, line, W, H - line);
+      context.fillStyle = C.good;
+      for (let i = -1; i < 12; i++) {
+        const gx = Math.round(i * 28 - (cam % 28));
+        context.fillRect(gx, line, 14, 4);
+      }
+      U.shadow(context, 74, line);
+      U.hero(context, 74, line + 2, { h: 28, color: C.accent, run: time * 14, face: 1 });
+    };
+  }
+
+  if (scene === 'culling') {
+    const props = [
+      [42, 34], [96, 28], [156, 36], [206, 44],
+      [34, 82], [92, 74], [148, 86], [202, 92],
+      [54, 126], [122, 122], [184, 126], [214, 124],
+    ];
+    return (context, time) => {
+      context.fillStyle = C.bg2;
+      context.fillRect(0, 0, W, H);
+      const cx = 36, cy = 76;
+      const aim = Math.sin(time * 1.4) * 0.58;
+      const halfFov = 0.42;
+      const reach = 190;
+      // Camera frustum cone
+      context.save();
+      context.fillStyle = 'rgba(111, 211, 207, 0.14)';
+      context.beginPath();
+      context.moveTo(cx, cy);
+      context.lineTo(cx + Math.cos(aim - halfFov) * reach, cy + Math.sin(aim - halfFov) * reach);
+      context.lineTo(cx + Math.cos(aim + halfFov) * reach, cy + Math.sin(aim + halfFov) * reach);
+      context.closePath();
+      context.fill();
+      context.strokeStyle = C.info;
+      context.lineWidth = 1.5;
+      context.stroke();
+      context.restore();
+      let drawn = 0;
+      for (const [px, py] of props) {
+        const angle = Math.atan2(py - cy, px - cx);
+        let diff = angle - aim;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const inside = Math.abs(diff) <= halfFov;
+        const active = variant === 'culled' ? inside : true;
+        if (active) drawn++;
+        context.fillStyle = active ? C.accent : C.line;
+        context.globalAlpha = active ? 1 : 0.35;
+        context.fillRect(px - 5, py - 5, 10, 10);
+      }
+      context.globalAlpha = 1;
+      context.fillStyle = C.ink;
+      context.beginPath();
+      context.arc(cx, cy, 5, 0, Math.PI * 2);
+      context.fill();
+      label(context, `DRAW ${drawn}/${props.length}`, W - 10, 20, variant === 'culled' ? C.good : C.accent, 'right');
+    };
+  }
+
+  if (scene === 'dithering') {
+    const bayer = [
+      [0, 8, 2, 10],
+      [12, 4, 14, 6],
+      [3, 11, 1, 9],
+      [15, 7, 13, 5],
+    ];
+    const palette = ['#0f1312', '#2b4744', '#6d9b85', '#f3d99b'];
+    return (context) => {
+      const cell = 3;
+      const cols = Math.ceil(W / cell);
+      const rows = Math.ceil(H / cell);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const t = x / (cols - 1);
+          const scaled = t * (palette.length - 1);
+          const base = Math.floor(scaled);
+          const frac = scaled - base;
+          let idx = base;
+          if (variant === 'bayer') {
+            const threshold = (bayer[y & 3][x & 3] + 0.5) / 16;
+            if (frac > threshold && base < palette.length - 1) idx = base + 1;
+          } else {
+            idx = Math.round(scaled);
+          }
+          context.fillStyle = palette[Math.min(palette.length - 1, Math.max(0, idx))];
+          context.fillRect(x * cell, y * cell, cell, cell);
+        }
+      }
+    };
+  }
 
   if (scene === 'bounce') {
     return (context, time) => {
@@ -550,5 +696,155 @@ export function tuneScene(U: PixelKit, round: TuneRound, state: TuneState): Draw
     }
     U.shadow(context, x, line);
     U.hero(context, x, line + 2, { h: 30, color: C.accent, face: 1, lean: moving ? -0.14 : 0, sx: moving ? 1.08 : 1, sy: moving ? 0.94 : 1 });
+  };
+}
+
+/**
+ * Mounts any lesson's real interactive demo simulation inside a Daily round viewport,
+ * passing live pointer position/clicks into the demo and disposing cleanly on round exit.
+ */
+export async function mountDailyDemo(
+  canvas: HTMLCanvasElement,
+  slug: string,
+  scripts: string,
+): Promise<{ play: (active: boolean) => void; restart: () => void; stop: () => void; interactive: boolean; paused: () => boolean } | null> {
+  const engine = await loadEngine(...scripts.split(' ').filter(Boolean));
+  const definition = engine.defs[slug] as
+    | (typeof engine.defs)[string] & {
+        prepare?: (params: Record<string, unknown>) => void;
+        dispose?: (state: unknown) => void;
+        play?: { controls?: string };
+        tip?: string;
+      }
+    | undefined;
+  if (!definition) return null;
+
+  const context = canvas.getContext('2d')!;
+  const width = engine.U.W;
+  const height = definition.h ?? 300;
+  const params = Object.fromEntries(definition.params.map(({ k, v }) => [k, v]));
+  definition.prepare?.(params);
+
+  const mouse = { x: -1, y: -1, down: false, clicked: false, inside: false };
+  const input = { keys: new Set<string>(), pressed: new Set<string>(), mouse, auto: true };
+  let state = definition.init(params);
+  let frame = 0;
+  let previous = 0;
+  let accumulator = 0;
+  let playing = true;
+  let stopped = false;
+
+  const fit = () => {
+    const css = canvas.clientWidth || width;
+    const scale = Math.min(2, Math.max(0.65, (css * (window.devicePixelRatio || 1)) / width));
+    const w = Math.round(width * scale);
+    const h = Math.round(height * scale);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    context.setTransform(w / width, 0, 0, h / height, 0, 0);
+  };
+  fit();
+  const resize = new ResizeObserver(() => {
+    fit();
+    if (!playing) drawFrame();
+  });
+  resize.observe(canvas);
+
+  const mapPoint = (event: PointerEvent) => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    mouse.x = ((event.clientX - rect.left) / rect.width) * width;
+    mouse.y = ((event.clientY - rect.top) / rect.height) * height;
+  };
+  const onMove = (event: PointerEvent) => {
+    mouse.inside = true;
+    mapPoint(event);
+  };
+  const onDown = (event: PointerEvent) => {
+    mouse.inside = true;
+    mouse.down = true;
+    mouse.clicked = true;
+    mapPoint(event);
+  };
+  const onUp = () => {
+    mouse.down = false;
+  };
+  const onLeave = () => {
+    mouse.inside = false;
+    mouse.down = false;
+  };
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointerleave', onLeave);
+
+  const STEP = 1 / 60;
+  const drawFrame = () => {
+    engine._mouse = mouse;
+    definition.draw(context, state, params, width, height, input);
+  };
+
+  // Warm up briefly so the very first visible frame is mid-action instead of static/blank.
+  const t0 = performance.now();
+  engine._mouse = mouse;
+  for (let elapsed = 0; elapsed < 0.8 && performance.now() - t0 < 24; elapsed += STEP) {
+    definition.update(state, STEP, params, input);
+  }
+  drawFrame();
+
+  const tick = (now: number) => {
+    if (stopped || !playing) return;
+    frame = requestAnimationFrame(tick);
+    const dt = previous ? Math.min((now - previous) / 1000, 0.1) : STEP;
+    previous = now;
+    accumulator += dt;
+    engine._mouse = mouse;
+    for (; accumulator >= STEP; accumulator -= STEP) {
+      definition.update(state, STEP, params, input);
+      mouse.clicked = false;
+      input.pressed.clear();
+    }
+    definition.draw(context, state, params, width, height, input);
+  };
+
+  const play = (active: boolean) => {
+    if (stopped) return;
+    playing = active;
+    cancelAnimationFrame(frame);
+    if (playing) {
+      previous = 0;
+      frame = requestAnimationFrame(tick);
+    }
+  };
+
+  const restart = () => {
+    if (stopped) return;
+    definition.dispose?.(state);
+    state = definition.init(params);
+    accumulator = 0;
+    drawFrame();
+  };
+
+  const stop = () => {
+    stopped = true;
+    playing = false;
+    cancelAnimationFrame(frame);
+    resize.disconnect();
+    canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointerup', onUp);
+    canvas.removeEventListener('pointerleave', onLeave);
+    definition.dispose?.(state);
+  };
+
+  play(true);
+  return {
+    play,
+    restart,
+    stop,
+    interactive: Boolean(definition.tip || definition.play),
+    paused: () => !playing,
   };
 }

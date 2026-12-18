@@ -1,4 +1,17 @@
-export type LookScene = 'fps' | 'easing' | 'filtering' | 'network' | 'hitstop' | 'ledge' | 'landing' | 'pointing' | 'bounce';
+export type LookScene =
+  | 'fps'
+  | 'easing'
+  | 'filtering'
+  | 'network'
+  | 'hitstop'
+  | 'ledge'
+  | 'landing'
+  | 'pointing'
+  | 'bounce'
+  | 'deadzone'
+  | 'parallax'
+  | 'culling'
+  | 'dithering';
 type TuneScene = 'jump' | 'throw' | 'slide';
 
 interface Base {
@@ -20,6 +33,7 @@ export type Puzzle = Base & { hint: string } & (
 export type Question = (Puzzle | (Base & { kind: 'quiz'; answers: string[]; hint?: string })) & {
   name: string;
   topic?: string;
+  scripts?: string;
 };
 export type Round = Question & { shown: string[] };
 
@@ -70,11 +84,11 @@ export function buildPuzzle(day: number, pool: Question[]): Round[] {
     if (question.kind === 'order' && shown.every((s, i) => s === options[i])) shown.push(shown.shift()!);
     return { ...question, shown };
   };
-  const physics = Math.floor((day + 1) / 4);
+  const physics = Math.floor(day / 2);
   const look = deal('look');
   const order = deal('order');
-  // Reserve the physics deck before choosing from the full lesson bank.
-  const tune = day % 4 === 2 ? deal('tune', physics) : null;
+  // Alternate between interactive physics tuning and live-demo estimation every other day.
+  const tune = day % 2 === 0 ? deal('tune', physics - 1) : null;
   return [look, order, deal('quiz'), tune ?? deal('estimate', day - 1 - physics), deal('bug')];
 }
 

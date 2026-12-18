@@ -1,6 +1,5 @@
-import { mountControls } from './controls';
+import { mountControls, mountReview, type Stoppable } from './controls';
 import { buildPuzzle, dayDate, dayNumber, formats, type Question } from './puzzle';
-import type { mountStage } from './scenes';
 import { shareControls } from './share';
 import { sound } from './sound';
 import {
@@ -89,8 +88,14 @@ export async function mountDaily(root: HTMLElement) {
     if (practice) return null;
     return (days[day] ??= { rounds: results, ...(day !== today && { late: true }) });
   };
-  const views: ReturnType<typeof mountStage>[] = [];
-  const clearScenes = () => views.splice(0).forEach((view) => view.stop());
+  const views: Stoppable[] = [];
+  const clearScenes = (all = true) => {
+    for (let i = views.length - 1; i >= 0; i--) {
+      if (!all && views[i].keepOnResult) continue;
+      views[i].stop();
+      views.splice(i, 1);
+    }
+  };
 
   function drawArchive() {
     archive.hidden = today === 1;
@@ -121,7 +126,7 @@ export async function mountDaily(root: HTMLElement) {
     if (event.relatedTarget instanceof Node && !archive.contains(event.relatedTarget)) archive.open = false;
   });
 
-  function drawTrack(index: number) {
+  function drawTrack(activeIndex: number, viewingIndex = activeIndex) {
     track.replaceChildren(
       ...rounds.map((round, i) => {
         const item = element('li');
@@ -129,15 +134,117 @@ export async function mountDaily(root: HTMLElement) {
         const grade = played && gradeOf(played);
         const marker = element('span', 'daily-key', played ? marks[grade!] : String(i + 1));
         marker.setAttribute('aria-hidden', 'true');
-        item.append(marker, element('span', '', formats[round.kind][0]));
+        const canOpen = Boolean(played) || (i === results.length && viewingIndex !== i);
+        const target = canOpen ? button('', 'daily-track-btn') : element('span', 'daily-track-static');
+        target.append(marker, element('span', '', formats[round.kind][0]));
         if (played) {
           item.dataset.grade = String(grade);
-          item.append(element('span', 'daily-track-points', String(played.points)));
-          item.append(element('span', 'visually-hidden', `${labels[grade!]}, ${played.points} points`));
-        } else if (i === index) item.setAttribute('aria-current', 'step');
+          target.append(element('span', 'daily-track-points', String(played.points)));
+          target.append(element('span', 'visually-hidden', `${labels[grade!]}, ${played.points} points. Click to review.`));
+          if (target instanceof HTMLButtonElement) {
+            target.title = `Review round ${i + 1}: ${formats[round.kind][0]}`;
+            target.onclick = () => reviewRound(i);
+          }
+        } else if (i === results.length && target instanceof HTMLButtonElement) {
+          target.title = `Return to active round ${i + 1}`;
+          target.onclick = () => showRound(results.length);
+        }
+        if (i === viewingIndex) {
+          item.setAttribute('aria-current', 'step');
+          if (played) item.dataset.reviewing = '';
+        }
+        item.append(target);
         return item;
       }),
     );
+  }
+
+  function reviewRound(index: number) {
+    const played = results[index];
+    if (!played) return;
+    clearScenes(true);
+    clearKeyHandler();
+    clearCountdown();
+    root.removeAttribute('data-summary-view');
+    const round = rounds[index];
+    const slots = tries(round);
+    const grade = gradeOf(played);
+    const allDone = results.length === rounds.length;
+    drawTrack(allDone ? -1 : results.length, index);
+
+    const card = element('article', 'daily-round daily-review-card');
+    card.dataset.grade = String(grade);
+
+    const top = element('div', 'daily-row daily-step');
+    const topLeft = element('div', 'daily-step-left');
+    topLeft.append(element('span', '', `Review · ${index + 1}/5 · ${formats[round.kind][1]}`));
+    if (round.topic) topLeft.append(element('span', 'daily-topic', round.topic));
+    const badge = element('span', 'daily-score', `${played.points}/${ROUND_POINTS} pts`);
+    top.append(topLeft, badge);
+
+    const prompt = element('h2', '', round.prompt);
+    prompt.tabIndex = -1;
+    const body = element('div', 'daily-body');
+    const result = element('div', 'daily-result');
+
+    const verdict = element('h3', '');
+    const title = played.solved ? (played.hint ? 'With the hint' : labels[played.misses ? 1 : 2]) : played.points ? 'Close' : labels[0];
+    verdict.append(squareRow(squares(played, slots)), ' ' + title);
+    const gain = element('span', 'daily-gain', '+' + played.points);
+    gain.setAttribute('aria-label', `${played.points} points`);
+    const head = element('div', 'daily-row');
+    head.append(verdict, gain);
+    result.append(head, element('p', 'daily-why', round.why));
+
+    const links = element('div', 'daily-actions');
+    links.append(lessonLink(root, round));
+    const source = element('a', 'daily-link', round.kind === 'quiz' ? 'Lesson source ↗' : 'Source ↗');
+    source.href = round.source;
+    source.target = '_blank';
+    links.append(source);
+    const learnBase = root.dataset.learnUrl || '/learn/';
+    const study = element('a', 'daily-link', 'Practice in Study path →');
+    study.href = `${learnBase}#/study/${round.lesson}`;
+    links.append(study);
+
+    const nav = element('div', 'daily-row daily-review-nav');
+    const stepBtns = element('div', 'daily-actions');
+    if (index > 0) {
+      const prev = button('← Prev', 'daily-secondary');
+      prev.onclick = () => reviewRound(index - 1);
+      stepBtns.append(prev);
+    }
+    if (index + 1 < results.length) {
+      const next = button('Next →', 'daily-secondary');
+      next.onclick = () => reviewRound(index + 1);
+      stepBtns.append(next);
+    }
+    const back = button(allDone ? 'Back to results →' : `Resume round ${results.length + 1} →`);
+    back.onclick = () => (allDone ? summary() : showRound(results.length));
+    nav.append(stepBtns, back);
+
+    result.append(links, nav);
+    card.append(top, prompt, body, result);
+    stage.replaceChildren(card);
+    prompt.focus({ preventScroll: true });
+
+    activeKeyHandler = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+      if (event.key === 'ArrowLeft' && index > 0) {
+        event.preventDefault();
+        reviewRound(index - 1);
+      } else if (event.key === 'ArrowRight' && index + 1 < results.length) {
+        event.preventDefault();
+        reviewRound(index + 1);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        back.click();
+      }
+    };
+    document.addEventListener('keydown', activeKeyHandler);
+
+    mountReview(body, round, views);
   }
 
   function showRound(index: number, focus = true) {
@@ -302,11 +409,13 @@ export async function mountDaily(root: HTMLElement) {
       const grade = gradeOf(played);
       chime(grade, combo(results));
       setScore(before);
-      clearScenes();
+      clearScenes(false);
       drawTrack(index);
       tip.remove();
       keyHint.remove();
-      body.querySelectorAll<HTMLButtonElement | HTMLInputElement>('button,input').forEach((control) => (control.disabled = true));
+      body
+        .querySelectorAll<HTMLButtonElement | HTMLInputElement>('.daily-interact button, .daily-interact input, .daily-pair button, .daily-slider input, .daily-adjust button')
+        .forEach((control) => (control.disabled = true));
       body.querySelectorAll('.daily-actions, .daily-action').forEach((control) => control.remove());
       card.dataset.grade = String(grade);
       const result = element('div', 'daily-result');
@@ -344,6 +453,7 @@ export async function mountDaily(root: HTMLElement) {
   }
 
   function summary() {
+    clearScenes(true);
     clearKeyHandler();
     clearCountdown();
     root.setAttribute('data-summary-view', '');
@@ -394,7 +504,9 @@ export async function mountDaily(root: HTMLElement) {
       bar.setAttribute('aria-hidden', 'true');
       const name = element('span', 'daily-recap-name', `${formats[round.kind][2]} ${formats[round.kind][0]}`);
       const linksWrap = element('span', 'daily-recap-links');
-      linksWrap.append(lessonLink(root, round));
+      const inspect = button('Review question', 'daily-mini-btn');
+      inspect.onclick = () => reviewRound(i);
+      linksWrap.append(inspect, lessonLink(root, round));
       if (grade < 2) {
         const study = element('a', 'daily-study-pill', 'Practice in Study path →');
         study.href = `${learnBase}#/study/${round.lesson}`;
