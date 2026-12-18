@@ -1,8 +1,10 @@
 # Late, lost or ignored input
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Is the press lost or only late? A lost press needs a timing window. A late one needs you to find where the delay enters: display, animation, update order or network.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Game design
 

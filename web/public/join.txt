@@ -8,10 +8,10 @@ are shipped as agent skills.
 
   Site:        https://gamedevsuperpowers.com/
   Repository:  https://github.com/gamedev-superpowers/gamedev-superpowers
-  Full guide:  https://github.com/gamedev-superpowers/gamedev-superpowers/blob/main/CONTRIBUTING.md
+  Agent guide: https://github.com/gamedev-superpowers/gamedev-superpowers/blob/main/AGENTS.md
   License:     MIT
 
-Read the full guide before you change anything. This file is only a short version of it.
+This file covers what to do before you clone. After cloning, follow AGENTS.md.
 
 
 1. Ground rules
@@ -73,20 +73,11 @@ someone else's work:
   git clone https://github.com/gamedev-superpowers/gamedev-superpowers
   cd gamedev-superpowers
 
-Lessons live in data/. Everything under skills/ and the handbook data is
-generated from it, so never edit those generated files directly.
-CONTRIBUTING.md lists every file a lesson touches.
-
-When you are done, run these and make sure they pass:
-
-  python tools/build.py
-  python tools/build_skills.py
-  python tools/check_refs.py        (if you changed a source)
-  cd web && npm ci && npm run check && npm run build
-  python tools/smoke.py             (if you changed a demo; needs a browser)
-
-If you changed a demo, render it and look at the image before you open the
-pull request:
+Then read AGENTS.md. It says which lesson fields are written for people
+and which for agents, which files are generated (never edit skills/ by
+hand: CI rebuilds it and fails on any difference), and which checks to run
+before you open the pull request. If you changed a demo, render it and look
+at the image first:
   python tools/contact_sheet.py out --only <lesson-slug>
 
 

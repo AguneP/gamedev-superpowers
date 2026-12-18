@@ -1,8 +1,10 @@
 # Freezes and hitches
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Is it only the first time, on a regular beat, or at a place or event? First time points to shaders and loading, a regular beat to garbage collection, and a place or event to streaming, saving or spawning.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Audio
 

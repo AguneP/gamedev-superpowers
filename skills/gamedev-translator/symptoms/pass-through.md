@@ -1,8 +1,10 @@
 # Things pass through walls or leak
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** What gets through: an object, light, sound, the view or a neighboring texture? Each belongs to a different system, so fixing colliders only helps with the first.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## 2D game art
 

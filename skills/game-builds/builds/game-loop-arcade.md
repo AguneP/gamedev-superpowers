@@ -78,4 +78,4 @@ Reuse particle and bullet objects from a pool instead of creating them. Record a
 - Add gamepad support and show the input latency of keyboard against pad.
 - Port the loop to another language or runtime and keep the same step counts.
 
-On the website: https://gamedevsuperpowers.com/build/game-loop-arcade/
+Background for people: https://gamedevsuperpowers.com/build/game-loop-arcade/

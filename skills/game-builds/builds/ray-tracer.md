@@ -77,4 +77,4 @@ Replace purely random bounces with importance sampling toward the light and comb
 - Move the tracer to WebGPU compute and compare the speed.
 - Add a physically based microfacet material from the book's chapters.
 
-On the website: https://gamedevsuperpowers.com/build/ray-tracer/
+Background for people: https://gamedevsuperpowers.com/build/ray-tracer/
