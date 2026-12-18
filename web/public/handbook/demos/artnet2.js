@@ -931,4 +931,97 @@
       });
     },
   });
+
+  // =====================================================================================
+  // VR: motion-to-photon latency and pose prediction
+  // =====================================================================================
+  const yawAt = (t) => 28 * Math.sin(t * 1.25) + 9 * Math.sin(t * 3.4 + 1) + (t % 7 > 5.6 ? 22 * Math.sin(((t % 7) - 5.6) / 1.4 * Math.PI) : 0);
+  define('motion-to-photon', {
+    h: 360, fidelity: 'live-sim',
+    hint: 'A player turns their head. Each window is what the headset shows; the posts belong to the world and should stay put. Top: the image was drawn for the head pose read one latency ago, so the world slides with every turn and snaps back when the head stops. Bottom: the same latency, but the renderer predicts where the head will be when the photons leave the screen. The plot shows the error over the last two seconds.',
+    params: [range('lat', 'Motion-to-photon latency', 5, 80, 45, 1, ' ms'), toggle('predict', 'Predict the pose (bottom)', true)],
+    init: () => ({ t: 0, hist: [] }),
+    update(S, dt, P) {
+      S.t += dt; const L = P.lat / 1000, t = S.t, real = yawAt(t), old = yawAt(t - L), vel = (yawAt(t - L) - yawAt(t - L - 0.011)) / 0.011, pred = P.predict ? old + vel * L : old;
+      S.hist.push({ t, e: [real - old, real - pred] }); while (S.hist.length && t - S.hist[0].t > 2) S.hist.shift();
+    },
+    draw(ctx, S, P, W, H) {
+      const peak = [0, 1].map((k) => S.hist.reduce((a, h) => Math.max(a, Math.abs(h.e[k])), 0)), now = S.hist[S.hist.length - 1] || { e: [0, 0] };
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `pose read ${P.lat} ms before the photons`, good: peak[0] < 1, verdict: `world slips up to ${peak[0].toFixed(1)}°`, caption: 'past about 20 ms the world visibly swims as you turn; it is one of the fastest routes to nausea' },
+        { label: P.predict ? `same ${P.lat} ms, pose predicted ahead` : 'no prediction', good: peak[1] < 1, verdict: `world slips up to ${peak[1].toFixed(1)}°`, caption: P.predict ? 'prediction is nearly perfect while the turn is steady; the error left is at starts and reversals, so it only works when the latency is already small' : 'turn prediction on to see how much of the slip it removes' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        const vx = 20, vw = 380, vy = 36, vh = h - 56, err = now.e[i], ppd = 9;
+        c.save(); c.beginPath(); c.rect(vx, vy, vw, vh); c.clip(); c.fillStyle = '#29424a'; c.fillRect(vx, vy, vw, vh); c.fillStyle = '#3d5a44'; c.fillRect(vx, vy + vh * 0.7, vw, vh * 0.3);
+        for (let k = -6; k <= 6; k++) { const x = vx + vw / 2 + (k * 12 - 0) * ppd * 0.5 + err * ppd; c.fillStyle = k % 3 ? '#8aa39b' : C.yellow; c.fillRect(x - 3, vy + vh * 0.25, 6, vh * 0.5); }
+        c.restore(); c.strokeStyle = C.line; c.strokeRect(vx + 0.5, vy + 0.5, vw - 1, vh - 1);
+        const gx = 420, gw = w - gx - 16, my = vy + vh / 2, sc = (vh / 2 - 6) / 6;
+        c.fillStyle = C.grid; c.fillRect(gx, my, gw, 1); c.fillStyle = C.good + '30'; c.fillRect(gx, my - sc, gw, sc * 2);
+        c.strokeStyle = i ? C.good : C.bad; c.lineWidth = 2; c.beginPath(); S.hist.forEach((p, k) => { const x = gx + ((p.t - S.t + 2) / 2) * gw, y = my - U.clamp(p.e[i], -6, 6) * sc; k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.lineWidth = 1;
+        U.text(c, '±1°', gx + gw - 2, my - sc - 4, C.good, 9, 'right');
+      });
+    },
+  });
+
+  // =====================================================================================
+  // VR: UI size and distance (angular size, pixels per degree)
+  // =====================================================================================
+  define('vr-ui', {
+    h: 340, fidelity: 'live-sim',
+    hint: 'Top: seen from the side, a label floats in front of the player. What matters is the angle it covers, not its size in meters. The dim band is the middle distance that is too far to touch and awkwardly near for a pointer. Bottom: the same word drawn at the number of headset pixels that angle gets, then enlarged so you can see it.',
+    params: [range('dist', 'Panel distance', 0.3, 5, 1.2, 0.1, ' m'), range('size', 'Text height', 5, 120, 24, 1, ' mm'), range('ppd', 'Headset pixels per degree', 10, 40, 20, 1)],
+    init: () => ({}),
+    update() {},
+    draw(ctx, S, P, W, H) {
+      const ang = (2 * Math.atan(P.size / 1000 / 2 / P.dist) * 180) / Math.PI, px = ang * P.ppd, mid = P.dist > 0.5 && P.dist < 0.8;
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `${P.size} mm text at ${P.dist.toFixed(1)} m`, good: !mid, verdict: `${ang.toFixed(2)}° tall${mid ? ', in the awkward middle band' : ''}`, caption: 'twice as far needs twice as large: keep the angle, not the size' },
+        { label: `${P.ppd} pixels per degree`, good: px >= 14, verdict: `${px.toFixed(1)} px tall on the display`, caption: px < 10 ? 'under about 10 px the letters merge and the player leans in to read' : 'readable; thin fonts and small sizes need more pixels than bold ones' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        if (i === 0) { const ex = 40, ey = 28 + (h - 40) * 0.42, M = (m) => ex + (m / 5.2) * (w - 70);
+          c.fillStyle = '#ffffff10'; c.fillRect(M(0.5), 32, M(0.8) - M(0.5), h - 48); c.fillStyle = C.good + '14'; c.fillRect(M(0.3), 32, M(0.46) - M(0.3), h - 48);
+          for (let m = 0; m <= 5; m++) { c.fillStyle = C.line; c.fillRect(M(m), h - 22, 1, 5); U.text(c, `${m} m`, M(m), h - 26, C.mute, 9, 'center'); }
+          U.circle(c, ex, ey, 9, '#d9c3a5'); const half = Math.max(2, (P.size / 1000 / 2) * 900), px2 = M(P.dist);
+          c.fillStyle = C.info + '22'; c.beginPath(); c.moveTo(ex + 6, ey); c.lineTo(px2, ey - half); c.lineTo(px2, ey + half); c.fill();
+          c.fillStyle = C.ink; c.fillRect(px2 - 2, ey - half, 4, half * 2); return; }
+        const cv = pad('vrui', 240, 64), g = cv.getContext('2d'), hpx = Math.max(1, Math.round(px)); g.fillStyle = '#20343a'; g.fillRect(0, 0, 240, 64); g.fillStyle = '#f3efe0'; g.font = `600 ${hpx}px "Host Grotesk Variable", sans-serif`; g.textBaseline = 'top'; g.fillText('Inventory · Map', 2, 2);
+        const tw = Math.min(238, Math.ceil(g.measureText('Inventory · Map').width) + 4), th = Math.min(62, hpx + 6), scale = Math.min((w - 60) / tw, (h - 60) / th);
+        c.imageSmoothingEnabled = true; c.drawImage(cv, 0, 0, tw, th, w / 2 - (tw * scale) / 2, 34 + (h - 46 - th * scale) / 2, tw * scale, th * scale);
+      });
+    },
+  });
+
+  // =====================================================================================
+  // VR: frame budget
+  // =====================================================================================
+  define('vr-frame-budget', {
+    h: 360, fidelity: 'model', modelNote: 'Costs are a model of a mobile-class headset (a fixed CPU cost per draw call and a GPU cost proportional to shaded pixels), not measurements. The budget arithmetic (1000 ms ÷ refresh rate) and what happens on a miss are real.',
+    hint: 'Top: the CPU and GPU time of one frame against the time between two refreshes. Bottom: sixteen refreshes in a row. A green block is a new frame; when a frame is late the headset shows the previous one again, warped to the new head pose (orange). Change refresh rate, resolution and the other settings and watch the frame fit or miss.',
+    params: [pick('hz', 'Refresh rate', ['72', '90', '120'], '90'), range('scale', 'Render resolution', 0.6, 1.5, 1.1, 0.05, '×'), pick('msaa', 'MSAA', ['1', '2', '4'], '4'), pick('stereo', 'Stereo', ['multi-pass', 'single-pass'], 'multi-pass'), pick('fov', 'Foveation', ['off', 'low', 'high'], 'off')],
+    init: () => ({ t: 0, rng: U.rng(3) }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const hz = +P.hz, budget = 1000 / hz, calls = 700, cpu = 2.2 + calls * (P.stereo === 'single-pass' ? 0.006 : 0.012), fov = { off: 1, low: 0.85, high: 0.68 }[P.fov], ms = { 1: 1, 2: 1.18, 4: 1.45 }[P.msaa];
+      const gpu = 1.0 + 6.2 * P.scale * P.scale * ms * fov, frame = Math.max(cpu, gpu), r = U.rng(Math.floor(S.t * 2));
+      const slots = []; let carry = 0; for (let k = 0; k < 16; k++) { const need = frame * (0.94 + r() * 0.12); if (carry > 0) { slots.push(0); carry -= budget; continue; } if (need <= budget - 0.8) slots.push(1); else { slots.push(1); carry = need - budget; } }
+      const fresh = slots.filter(Boolean).length;
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `${hz} Hz: ${budget.toFixed(1)} ms per frame`, good: frame <= budget - 0.8, verdict: `CPU ${cpu.toFixed(1)} ms, GPU ${gpu.toFixed(1)} ms`, caption: frame > budget - 0.8 ? `${gpu > cpu ? 'GPU' : 'CPU'} bound: lower resolution, MSAA or add foveation${P.stereo === 'multi-pass' ? ', or draw both eyes in one pass' : ''}` : 'fits with room for the compositor and a spike' },
+        { label: '16 refreshes', good: fresh === 16, verdict: `${fresh} new frames, ${16 - fresh} reprojected`, caption: 'a late frame is not shown late: the old one is warped again, and moving objects stutter' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        if (i === 0) { const x0 = 90, max = Math.max(budget * 1.6, frame * 1.1), X = (v) => x0 + (v / max) * (w - x0 - 30);
+          [['CPU', cpu, 60], ['GPU', gpu, 104]].forEach(([n, v, y]) => { U.text(c, n, 50, y + 15, C.mute, 11); c.fillStyle = C.grid; c.fillRect(x0, y, w - x0 - 30, 22); c.fillStyle = v <= budget - 0.8 ? C.good : C.bad; c.fillRect(x0, y, X(v) - x0, 22); });
+          c.fillStyle = C.ink; c.fillRect(X(budget), 48, 2, 88); U.text(c, 'vsync', X(budget), 44, C.ink, 10, 'center'); c.fillStyle = C.accent + '55'; c.fillRect(X(budget - 0.8), 52, X(budget) - X(budget - 0.8), 82);
+          return; }
+        const sw = (w - 60) / 16; slots.forEach((s, k) => { c.fillStyle = s ? C.good : C.accent; c.fillRect(30 + k * sw, 60, sw - 4, 50); });
+        for (let k = 0; k <= 16; k++) { c.fillStyle = C.line; c.fillRect(30 + k * sw - 2, 52, 1, 66); }
+      });
+    },
+  });
 })();
