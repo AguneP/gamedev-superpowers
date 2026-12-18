@@ -61,7 +61,7 @@ void main(){
       float beer=exp(-od);
       float E=nice>.5?mix(beer,2.*beer*(1.-exp(-2.*od)),.55-.45*mu):beer;
       float hh=(pos.y-1.5)/2.5;
-      vec3 amb=mix(ZEN*.45+MID*.15,vec3(.3,.34,.4),hh*hh)*(nice>.5?.75:.85);
+      vec3 amb=mix(ZEN*.35+MID*.1,vec3(.22,.25,.3),hh*hh)*(nice>.5?.5:.6);
       vec3 S=SUN*E*ph*(nice>.5?.045:.085)+amb;
       float tt=t0+(float(i)+j)*dt;
       S=mix(S,mix(HOR,MID,.5)*.75,1.-exp(-tt*.03));
@@ -75,7 +75,7 @@ void main(){
 }`;
   const SHOW = `
 uniform sampler2D img;
-void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*1.05)); o=vec4(floor(c*26.+.5)/26.,1.); }`;
+void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*.8)); o=vec4(floor(c*26.+.5)/26.,1.); }`;
 
   function ridge(ctx, x0, y, w, h, seed) {
     for (let x = 0; x < w; x += 2) {
@@ -93,7 +93,7 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
     hint: 'Both skies march the same cloud field through a 1.5-4 km slab. The left one uses Beer-Lambert light only: smoky, flat, no rim. The right one adds the Henyey-Greenstein phase function (bright silver lining toward the sun) and the powder term (darker edges that face it), with jittered steps. Turn on "update 1 of 16 pixels" to see how games afford it.',
     params: [
       { k: 'steps', label: 'Steps per ray', min: 8, max: 64, step: 1, v: 28 },
-      { k: 'cover', label: 'Coverage', min: 0.2, max: 0.95, step: 0.01, v: 0.45 },
+      { k: 'cover', label: 'Coverage', min: 0.2, max: 0.95, step: 0.01, v: 0.36 },
       { k: 'g', label: 'Forward scattering (g)', min: 0, max: 0.9, step: 0.05, v: 0.7 },
       { k: 'amort', label: 'Update 1 of 16 pixels per frame', type: 'bool', v: false },
     ],
