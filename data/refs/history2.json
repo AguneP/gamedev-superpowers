@@ -303,6 +303,17 @@
   ],
   "refs": [
    {
+    "kind": "paper",
+    "title": "Spacewar! Real-Time Capability of the PDP-1",
+    "by": "J. M. Graetz",
+    "year": 1962,
+    "venue": "DECUS Proceedings",
+    "url": "https://www.masswerk.at/spacewar/decus1962/",
+    "where": "The Game and The Heavy Star",
+    "why": "The contemporary paper spells out which objects the star pulls and what happens near its center.",
+    "first": true
+   },
+   {
     "kind": "article",
     "title": "The Origin of Spacewar!",
     "by": "J. M. Graetz",
@@ -310,8 +321,7 @@
     "venue": "www.masswerk.at",
     "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
     "where": "Spacewar! Complete",
-    "why": "One of the designers recalls the computational cost of adding a star that pulls on the ships.",
-    "first": true
+    "why": "One of the designers recalls the computational cost of adding a star that pulls on the ships."
    },
    {
     "kind": "article",

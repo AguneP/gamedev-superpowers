@@ -91,13 +91,13 @@
    },
    {
     "kind": "article",
-    "title": "Pong — World Video Game Hall of Fame",
-    "by": "The Strong National Museum of Play",
-    "year": "2015",
-    "venue": "museumofplay.org",
-    "url": "https://www.museumofplay.org/games/pong/",
-    "where": "Whole page",
-    "why": "Pong's origin at Atari, Allan Alcorn's prototype and the earlier Magnavox Odyssey."
+    "title": "Odyssey video game system",
+    "by": "Computer History Museum",
+    "year": "",
+    "venue": "CHM Revolution",
+    "url": "https://www.computerhistory.org/revolution/computer-games/16/190/782",
+    "where": "Date introduced",
+    "why": "Dates the home console and explains why its games used screen overlays."
    }
   ],
   "avoid": "Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.",
@@ -105,8 +105,8 @@
  },
  "racing-the-beam": {
   "symptoms": [
-   "Screen tearing",
-   "Horizontal line where two frames meet"
+   "A register change splits a scanline",
+   "An extra branch makes a row of pixels slip"
   ],
   "engines": {
    "unity": "QualitySettings.vSyncCount = 1 waits for vertical blank before presenting a frame.",
@@ -120,10 +120,10 @@
     "title": "Stella Programmer's Guide",
     "by": "Steve Wright",
     "year": "1979",
-    "venue": "Atari (reproduced at AtariHQ)",
-    "url": "https://atarihq.com/danb/files/stella.pdf",
-    "where": "Section 3: TV protocol and synchronization",
-    "why": "The original developer manual: 228 color clocks and 76 CPU cycles per scanline, and the registers written each line.",
+    "venue": "Atari, transcribed at AtariAge",
+    "url": "https://www.atariage.com/2600/programming/2600_101/docs/stella.html",
+    "where": "Sections 3.1 and 3.2 on horizontal timing and synchronization",
+    "why": "Relates 228 color clocks to 76 CPU cycles and explains how the program waits for a new line.",
     "first": true
    },
    {
@@ -152,7 +152,7 @@
     "why": "Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip."
    }
   ],
-  "avoid": "Don't emulate a cycle-counted scanline kernel in a modern engine; for a retro look use a post-process or fragment shader that varies per line (palette swaps, wobble). V-Sync in an engine is not 'racing the beam', it just picks when the finished frame is shown. Only count CPU cycles per line if you are writing an emulator or a real 2600 program.",
+  "avoid": "Use a scanline shader for a visual effect. Count cycles when targeting the VCS or emulating its timing. Display synchronization alone cannot reproduce writes inside a line.",
   "verify": "Compare planned loops of 76 and 77 cycles. Check each register write against its pixel deadline, including taken branches. A two-line plan has 152 cycles in total. Confirm actual timing in an emulator trace."
  },
  "tiles-and-sprites": {
@@ -168,14 +168,14 @@
   "vr": "Flat tilemaps can be used as floors or wall panels in VR; there is no sprite limit to emulate.",
   "refs": [
    {
-    "kind": "docs",
-    "title": "PPU sprite evaluation",
-    "by": "NESdev Wiki",
+    "kind": "source",
+    "title": "NesPpu.cpp",
+    "by": "Mesen 2 contributors",
     "year": "",
-    "venue": "nesdev.org",
-    "url": "https://www.nesdev.org/wiki/PPU_sprite_evaluation",
-    "where": "Whole page",
-    "why": "Exactly how the video chip picks the first 8 sprites on each scanline and sets the overflow flag.",
+    "venue": "Mesen 2",
+    "url": "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp",
+    "where": "ProcessSpriteEvaluation",
+    "why": "Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.",
     "first": true
    },
    {
@@ -276,7 +276,7 @@
     "why": "Dates the original PC game to 1992."
    }
   ],
-  "avoid": "Don't use column raycasting when you need slopes, floors at different heights, rooms above rooms, looking up and down, or VR; use the engine's 3D renderer. Don't write a software raycaster in an engine that already has 3D unless the point is a retro look or learning. A per-pixel CPU loop at 1080p is too slow, so render at a low resolution such as 320 x 200 or use a shader.",
+  "avoid": "Use this first-hit column renderer for a level camera and opaque grid walls. Choose a renderer with vertical clipping for windows or stairs. Measure cost per column on the target hardware before choosing a resolution.",
   "verify": "Face a perpendicular wall at depth d. Require a projected unit height of focalLength / d within one pixel. Switch to Euclidean distance and check for shorter outer columns. Log crossed cells as well as ray count."
  },
  "hardware-generations": {

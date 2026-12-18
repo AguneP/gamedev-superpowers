@@ -59,7 +59,7 @@
    ],
    [
     "Timeline",
-    "1972|The Magnavox Odyssey brings table tennis to home televisions.\n1972|Allan Alcorn builds Atari’s Pong prototype, with the game rules wired into its board."
+    "1972|The Magnavox Odyssey brings games into homes with plastic overlays for the TV screen.\n1972|Allan Alcorn builds Atari’s Pong prototype, with the game rules wired into its board."
    ],
    [
     "Common myths",
@@ -88,6 +88,10 @@
   "text": "Set the work slider to 76, then 77. The rocket loses detail. The Atari VCS had 128 bytes of RAM. Even a monochrome 160 × 192 image needs 3,840 bytes. The machine fed the television as it scanned. A tight display loop called a ==kernel== wrote the graphics chip’s registers while the beam advanced. If the work would overrun a line, you could deliberately repeat rows to buy time.",
   "prompt": "Model each NTSC scanline as 228 color clocks, with 68 blank and 160 visible. Advance three clocks per CPU cycle. Round an explicitly scheduled kernel up to whole lines and hold its previous row between updates. Show the beam only during visible clocks.",
   "sections": [
+   [
+    "Implementation example",
+    "On an NTSC line, the chip counts 68 color clocks while the beam returns and 160 while it draws. The CPU gets one cycle for every three clocks. That leaves (68 + 160) ? 3 = 76 cycles for the entire line. A color change due at the left edge has a tighter deadline. After 23 cycles the beam is already one clock into the visible picture. Point at the rocket to see which row and clock you are racing."
+   ],
    [
     "Why it matters today",
     "A whole frame can fit its ==frame budget== and still miss an intermediate deadline. Inspect when a result becomes available relative to its consumer. A modern compositor also needs the right image ready before scan-out."
@@ -128,6 +132,10 @@
   "prompt": "Store the background as tile indices. For each scanline select the first eight in-range OAM entries by vertical extent before testing opaque pixels. Rotate order optionally. Count sprites losing at least one row. Compare pattern plus index bytes against a two-bit bitmap.",
   "sections": [
    [
+    "Implementation example",
+    "The sprite list lives in object attribute memory (==OAM==). The chip checks each entry?s height against the next line and copies matching records into a 32-byte buffer. Each record needs four bytes. Even a transparent row can occupy one of those eight places. Set Sprites to 9, align them and stop rotation. Move the outlined creature one row at a time and look for the missing rows returning."
+   ],
+   [
     "Why it matters today",
     "Point at a cloud. Each outlined copy needs just an index into the same art. A full NES ==nametable== uses 32 × 30 tile numbers, or 960 bytes, plus 64 attribute bytes for palettes. Each shared 8 × 8 pattern costs 16 bytes at two bits per pixel. Modern tilemaps keep that reuse while letting you budget moving objects separately."
    ],
@@ -166,6 +174,10 @@
   "text": "Face the flat wall and switch off correction. The edges retreat even though every brick sits on the same wall. A ==raycaster== finds a wall for each column of the picture. An outer ray travels farther sideways than a central ray. Use only its ==forward depth== to size the strip of bricks and the wall straightens out. One hit per column is cheap, but it leaves no opening for a window above a low wall.",
   "prompt": "Form unnormalized camera-plane rays through column centers. Advance to the nearer grid crossing until the first solid cell. Sample a texture column from the fractional hit coordinate. Compare focal length divided by forward depth with focal length divided by ray length. Expose the visited cells.",
   "sections": [
+   [
+    "Implementation example",
+    "Start in the square containing the eye. If the ray will cross a vertical grid line sooner than a horizontal one, step into the next column of the map. Otherwise step into the next row. Stop at a solid tile. On a vertical wall, the fraction of the hit?s height on the map picks a strip of the wall texture. The depth of the hit tells you how tall to draw that strip."
+   ],
    [
     "Why it matters today",
     "Follow the gold squares. A ==digital differential analyzer== (DDA) compares the next vertical and horizontal grid crossings. A long corridor costs more crossings than a closet. The same walk tests line of sight in a tile game or visits cells in a voxel world."
