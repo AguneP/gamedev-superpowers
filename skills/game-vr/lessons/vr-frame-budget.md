@@ -50,3 +50,8 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf) (Alex Vlachos (Valve), GDC 2016). Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame.
 - [Rendering best practices](https://developers.meta.com/horizon/resources/bp-rendering) (Meta, Horizon developer resources). Frame budgets, MSAA and post-processing guidance for standalone headsets.
 - [VRWorks](https://developer.nvidia.com/vrworks) (NVIDIA, developer). Multi-view and variable-rate shading features for VR rendering on PC GPUs.
+
+Shipped games:
+
+- **The Lab / Aperture Robot Repair**: Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs. [Advanced VR Rendering Performance](https://www.gdcvault.com/play/1023522/Advanced-VR-)
+- **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)

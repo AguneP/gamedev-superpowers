@@ -196,15 +196,6 @@ main:focus {
   html {
     scroll-behavior: smooth;
   }
-
-  @supports (animation-timeline: view()) {
-    .reveal,
-    .section-head {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

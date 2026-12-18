@@ -1,6 +1,7 @@
 ---
+import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
-import { symptomFamilies } from '../../lib/handbook';
+import { chapterOf, lessonLevel, stageTone, symptomFamilies } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
 import { lessonPageUrl, symptomPageUrl, url } from '../../lib/site';
 
@@ -18,11 +19,16 @@ const linkFamilies = (text: string) =>
       const target = symptomFamilies.find((item) => item.slug === slug);
       return target ? `<a href="${symptomPageUrl(slug)}">${target.name.toLowerCase()}</a>` : slug;
     });
+
 const lessonCount = family.areas.reduce((sum, area) => sum + area.rows.length, 0);
+const primaryLesson = family.areas[0]?.rows[0]?.lesson;
+const primaryTone = stageTone(primaryLesson ? chapterOf(primaryLesson)?.stage ?? 1 : 1);
+
 const description = `${family.name}: a checklist to find the cause, and ${lessonCount} game development lessons across ${family.areas.length} areas that fix it, from ${family.areas
   .slice(0, 3)
   .map((area) => area.title.toLowerCase())
   .join(', ')} and more.`;
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -35,38 +41,69 @@ const schema = {
 ---
 
 <Base title={`${family.question} | GameDev Superpowers`} description={description} type="article" schema={schema}>
-  <article class="container page">
+  <article class="container page" data-stage={primaryTone}>
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href={url('symptoms/')}>Symptoms</a>
+      <span aria-hidden="true">/</span>
+      <span>{family.name}</span>
     </nav>
+
     <header class="page-head">
-      <h1>{family.question}</h1>
-      <p class="lead">{family.name}. The same problem can come from {family.areas.length} different parts of a game. Start with the check below, then read the lesson that matches what you see.</p>
+      <p class="kicker">{family.name}</p>
+      <h1 class="page-title">{family.question}</h1>
+      <p class="lead">
+        This symptom can come from {family.areas.length} different parts of a game ({lessonCount} lessons). Start with the quick check below, then
+        open the lesson that matches what you see.
+      </p>
     </header>
-    <section class="check">
-      <h2>Check first</h2>
-      <p set:html={linkFamilies(family.check)} />
+
+    <section class="check" aria-labelledby="check-first-title">
+      <p class="kicker" id="check-first-title">Check first</p>
+      <p class="check-body" set:html={linkFamilies(family.check)} />
     </section>
-    {
-      family.areas.map((area) => (
-        <section class="area">
-          <h2>{area.title}</h2>
-          <ul>
-            {area.rows.map(({ lesson, symptoms }) => (
-              <li>
-                <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
-                <span class="tagline" set:html={renderInline(lesson.tagline)} />
-                <span class="said">Read it when: {symptoms.join('; ')}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-    <section class="area">
-      <h2>Other symptoms</h2>
-      <ul class="others">
-        {others.map((other) => <li><a href={symptomPageUrl(other.slug)}>{other.question}</a></li>)}
+
+    <div class="areas">
+      {
+        family.areas.map((area) => {
+          const areaTone = stageTone(area.rows[0] ? chapterOf(area.rows[0].lesson)?.stage ?? 1 : 1);
+          return (
+            <section class="area" data-stage={areaTone}>
+              <div class="area-head">
+                <i class="stage-dot" aria-hidden="true" />
+                <h2>{area.title}</h2>
+                <span class="area-count">{area.rows.length} {area.rows.length === 1 ? 'lesson' : 'lessons'}</span>
+              </div>
+              <ul class="area-grid">
+                {area.rows.map(({ lesson, symptoms }) => (
+                  <li class="fix-card">
+                    <a href={lessonPageUrl(lesson.slug)}>
+                      <span class="fix-top">
+                        <strong>{lesson.name}</strong>
+                        <LevelBadge level={lessonLevel(lesson)} />
+                      </span>
+                      <span class="tagline" set:html={renderInline(lesson.tagline)} />
+                      <span class="said">Read it when: {symptoms.join('; ')}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      }
+    </div>
+
+    <section class="others-section" aria-labelledby="others-title">
+      <p class="kicker">Keep diagnosing</p>
+      <h2 id="others-title">Other symptom families</h2>
+      <ul class="others-grid">
+        {
+          others.map((other) => (
+            <li>
+              <a href={symptomPageUrl(other.slug)}>{other.question}</a>
+            </li>
+          ))
+        }
       </ul>
     </section>
   </article>
@@ -75,12 +112,17 @@ const schema = {
 <style>
   .page {
     display: grid;
-    gap: var(--space-6);
-    max-width: var(--size-lesson);
+    gap: var(--space-7);
+    max-width: var(--size-summary);
     padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
   }
 
   .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-small);
@@ -91,51 +133,178 @@ const schema = {
     gap: var(--space-3);
   }
 
-  h1 {
-    font-size: var(--text-heading);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
-  }
-
-  h2 {
-    font-size: var(--text-title);
+  .page-head .kicker {
+    color: var(--stage, var(--color-accent));
   }
 
   .check {
     display: grid;
     gap: var(--space-2);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
+    padding: var(--space-5) var(--space-6);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-accent-line));
     border-radius: var(--radius-panel);
-    background: var(--color-surface);
+    background: var(--stage-soft, var(--color-accent-soft));
+  }
+
+  .check .kicker {
+    color: var(--stage, var(--color-accent));
+  }
+
+  .check-body {
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    font-size: var(--text-lead-prose);
+    line-height: var(--leading-prose);
+  }
+
+  .areas {
+    display: grid;
+    gap: var(--space-7);
   }
 
   .area {
     display: grid;
-    gap: var(--space-3);
-  }
-
-  .area ul {
-    display: grid;
     gap: var(--space-4);
   }
 
-  .area li {
+  .area-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+  }
+
+  .stage-dot {
+    display: inline-block;
+    flex: none;
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--stage, var(--color-accent));
+  }
+
+  .area-head h2 {
+    font-size: var(--text-feature);
+    line-height: var(--leading-tight);
+  }
+
+  .area-count {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .area-grid {
     display: grid;
-    gap: var(--space-1);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
+    gap: var(--space-4);
+  }
+
+  .fix-card {
+    display: grid;
+    min-width: 0;
+  }
+
+  .fix-card > a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-slow) var(--ease-out);
+  }
+
+  .fix-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+    transform: translateY(calc(-1 * var(--space-half)));
+  }
+
+  .fix-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .fix-top strong {
+    color: var(--color-text);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .fix-card > a:hover .fix-top strong {
+    color: var(--stage, var(--color-accent));
   }
 
   .tagline,
   .said {
     color: var(--color-text-muted);
     font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .tagline :global(mark.kw) {
+    padding: 0;
+    background: none;
+    color: var(--color-kw);
+    font-weight: var(--weight-medium);
   }
 
   .said {
+    padding-top: var(--space-2);
+    border-top: var(--size-hairline) solid var(--color-line);
+    color: var(--color-text);
     font-style: italic;
   }
 
-  .area .others {
-    gap: var(--space-2);
+  .others-section {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .others-section h2 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .others-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-course)), 1fr));
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .others-grid a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .others-grid a:hover {
+    border-color: var(--color-accent-line);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  @media (max-width: 38rem) {
+    .check {
+      padding: var(--space-4);
+    }
   }
 </style>

@@ -67,3 +67,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) (Arseny Kapoulkine, 2026). Open-source builder of meshlets with bounding cones for backface cluster culling, and the recommended sizes. Build clusters offline with it instead of writing your own.
 - [Reducing rendering work on the CPU: GPU Resident Drawer (URP)](https://docs.unity3d.com/Manual/urp/gpu-resident-drawer.html) (Unity, 2026). What Unity 6 does for you: Mesh Renderers go through BatchRendererGroup as instanced batches, with optional GPU occlusion culling. Lists the requirements and the platforms that are left out.
 - [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine) (Epic Games, 2026). What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw.
+
+Shipped games:
+
+- **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)

@@ -49,3 +49,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [The Latent Power of Prediction](https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/) (Meta, developer blog). How the runtime predicts head pose for the display time and why short frames make prediction accurate.
 - [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), GDC 2015). Latency, prediction and the rendering choices that keep it low.
 - [OpenXR Specification (xrWaitFrame, xrLocateViews)](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html) (Khronos, 1.1). The frame loop and predicted display time that standard runtimes expose.
+
+Shipped games:
+
+- **The Lab / SteamVR**: Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz. [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR)

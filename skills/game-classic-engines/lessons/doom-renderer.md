@@ -50,4 +50,5 @@ In the reply, link the source behind one design decision by name and say what yo
 
 Shipped games:
 
-- **DOOM**: Tom Hall and John Romero revisit how a level designer could make a place feel larger and less predictable by using height changes and different lighting across connected spaces. [Classic Game Postmortem - DOOM](https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem)
+- **DOOM (1993)**: DOOM walks a BSP tree built offline, so walls come out in front-to-back order. Each wall column it draws is marked as solid, so walls behind it are skipped with no depth buffer. Floors and ceilings are filled afterward from visplanes, and too many of them crashes the game (128 max). [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php)
+- **DOOM (1993)**: Tom Hall and John Romero revisit how a level designer could make a place feel larger and less predictable by using height changes and different lighting across connected spaces. [Classic Game Postmortem - DOOM](https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem)

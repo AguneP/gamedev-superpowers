@@ -7,7 +7,6 @@ import '../../styles/handbook-views.css';
 const sourcesData = {
   chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
   library,
-  cases: [],
   concepts: lessons.map(({ slug, name, category_id, terms, refs }) => ({ slug, name, category_id, terms, refs })),
 };
 ---
@@ -17,6 +16,14 @@ const sourcesData = {
   description={`${totals.sources} citations behind ${totals.lessons} game development lessons: GDC talks, SIGGRAPH papers, engine docs and books, each with why it matters and which lessons use it.`}
 >
   <div class="container hb resources-page" data-sources="sources">
+    <div class="resources-skeleton" aria-hidden="true">
+      <span class="skeleton skeleton-heading"></span>
+      <span class="skeleton skeleton-line-short"></span>
+      <span class="skeleton skeleton-line"></span>
+      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+    </div>
     <noscript><p>Filtering the sources needs JavaScript. Every lesson in the <a href={url('lessons/')}>lesson list</a> ends with its sources.</p></noscript>
   </div>
   <script type="application/json" id="sources-data" set:html={JSON.stringify(sourcesData)} />
@@ -31,5 +38,12 @@ const sourcesData = {
 <style>
   .resources-page {
     padding-top: var(--space-7);
+  }
+
+  .resources-skeleton {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--size-lesson);
+    margin-inline: auto;
   }
 </style>

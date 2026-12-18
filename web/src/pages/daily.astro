@@ -25,9 +25,20 @@ import '../styles/daily.css';
         </details>
       </div>
     </header>
-    <ol class="daily-track" data-track aria-label="Rounds"></ol>
+    <ol class="daily-track" data-track aria-label="Rounds">
+      <li><span class="skeleton skeleton-line"></span></li>
+      <li><span class="skeleton skeleton-line"></span></li>
+      <li><span class="skeleton skeleton-line"></span></li>
+      <li><span class="skeleton skeleton-line"></span></li>
+      <li><span class="skeleton skeleton-line"></span></li>
+    </ol>
     <div data-stage>
-      <p role="status">Loading the five rounds…</p>
+      <div class="skeleton-card" role="status" aria-label="Loading the five rounds">
+        <span class="skeleton skeleton-kicker"></span>
+        <span class="skeleton skeleton-heading"></span>
+        <span class="skeleton skeleton-media"></span>
+        <span class="skeleton skeleton-line-short"></span>
+      </div>
     </div>
     <p class="daily-note" role="status" data-storage></p>
   </section>

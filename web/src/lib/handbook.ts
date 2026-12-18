@@ -50,12 +50,15 @@ export interface Lesson {
 export interface CaseStudy {
   game: string;
   studio?: string;
+  engine?: string;
   title: string;
   by: string;
-  year: number;
+  year?: number;
   venue: string;
   url: string;
+  problem?: string;
   takeaway: string;
+  tradeoff?: string;
   concepts: string[];
 }
 

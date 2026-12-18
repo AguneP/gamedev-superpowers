@@ -65,3 +65,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Dead Blending](https://www.theorangeduck.com/page/dead-blending) (Daniel Holden, 2023). A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails.
 - [Motion graphs](https://doi.org/10.1145/566654.566605) (Lucas Kovar, Michael Gleicher, Frederic Pighin, 2002). The offline ancestor: build a graph of allowed transitions between mocap clips and walk it. Read it to see what motion matching replaced with a runtime search.
 - [Motion Matching in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine) (Epic Games, 2026). A full reference for the Pose Search plugin: schema channels, database search modes, blend and search-throttle settings, and the advice to use as few channels and samples as possible.
+
+Shipped games:
+
+- **For Honor**: Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input. [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road)

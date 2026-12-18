@@ -1,6 +1,6 @@
-/* Shared interface pieces: page heads, labels, tags, level badges, progress meters and
-   cards. Cards use a hairline border and a small radius; state shows through colour and
-   a left accent rule, never through thick rounded outlines. */
+/* Shared interface pieces: page heads, labels, tags, level badges, progress meters,
+   skeletons and cards. Cards use a uniform hairline border and subtle surface tint;
+   never thick colored left or top accent bars around rounded corners. */
 
 .page-head {
   display: grid;
@@ -196,7 +196,6 @@ progress.meter::-moz-progress-bar {
   position: relative;
   display: block;
   overflow: hidden;
-  border-top: var(--size-accent-bar) solid var(--stage, var(--color-accent));
   border-bottom: var(--size-hairline) solid var(--color-line);
   background: var(--color-stage);
   aspect-ratio: 16 / 10;
@@ -312,101 +311,79 @@ progress.meter::-moz-progress-bar {
   border-color: var(--stage, var(--color-accent-line));
 }
 
-/* "Continue where you left off" */
-.resume {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-2) var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  border: var(--size-hairline) solid var(--color-accent-line);
-  border-radius: var(--radius-control);
-  background: var(--color-accent-soft);
-}
+/* Shadcn-style pulsing skeletons & calm canvas reveal (prevents layout jumpscares). */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
 
-.resume p {
-  font-size: var(--text-small);
-}
-
-.resume strong {
-  display: block;
-  font-size: var(--text-title);
-  font-weight: var(--weight-medium);
-}
-
-.resume a.resume-go {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--size-control);
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--color-action);
-  color: var(--color-on-action);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.resume a.resume-go:hover {
-  background: var(--color-action-hover);
-}
-
-@media (max-width: 35rem) {
-  .resume {
-    grid-template-columns: minmax(0, 1fr);
+  50% {
+    opacity: 0.45;
   }
 }
 
-/* Tile: a whole-card link for index pages (case studies, symptoms, builds). */
-.tile-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
-  gap: var(--space-3);
-}
-
-.tile {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-4) var(--space-5);
-  border: var(--size-hairline) solid var(--color-line);
+.skeleton {
+  display: block;
   border-radius: var(--radius-control);
+  background: var(--color-skeleton);
+  animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite;
+}
+
+.skeleton-kicker {
+  width: 22%;
+  height: var(--space-3);
+}
+
+.skeleton-heading {
+  width: 62%;
+  height: var(--size-control);
+}
+
+.skeleton-line {
+  width: 100%;
+  height: var(--space-4);
+}
+
+.skeleton-line-short {
+  width: 72%;
+  height: var(--space-4);
+}
+
+.skeleton-pill {
+  width: var(--size-progress-mini);
+  height: var(--size-control-small);
+  border-radius: var(--radius-full);
+}
+
+.skeleton-media {
+  width: 100%;
+  border-radius: var(--radius-control);
+  aspect-ratio: 16 / 10;
+}
+
+.skeleton-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-panel);
   background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: border-color var(--duration-fast), background-color var(--duration-fast);
 }
 
-.tile:hover {
-  border-color: var(--color-control-line);
-  background: var(--color-surface-raised);
+canvas[data-demo] {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
 }
 
-.tile-kicker {
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-tiny);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+canvas[data-demo][data-ready] {
+  opacity: 1;
 }
 
-.tile-title {
-  font-size: var(--text-title);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
-}
-
-.tile:hover .tile-title {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.tile-body {
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
-  line-height: var(--leading-snug);
+:is(.lesson-card-media, .build-card-media, .case-media, .tech-media, .step-thumb, .hero-preview):has(> canvas[data-demo]:not([data-ready])),
+:is(.stage-banner, .trail-banner, .stage-card-view, .hub-art, .study-banner):has(> canvas.scene:not([data-ready])) {
+  background: var(--color-skeleton);
+  animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite;
 }
 
 .chips {

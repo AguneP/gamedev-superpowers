@@ -1,42 +1,160 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { lessons, symptomFamilies } from '../../lib/handbook';
-import { lessonPageUrl, symptomPageUrl } from '../../lib/site';
+import { chapterOf, lessons, stageTone, symptomFamilies } from '../../lib/handbook';
+import { lessonPageUrl, symptomPageUrl, url } from '../../lib/site';
 
 const every = lessons
-  .flatMap((lesson) => lesson.symptoms.map((symptom) => ({ symptom, lesson })))
+  .flatMap((lesson) => {
+    const chapter = chapterOf(lesson);
+    const tone = stageTone(chapter?.stage ?? 1);
+    return lesson.symptoms.map((symptom) => ({
+      symptom,
+      lesson,
+      chapterTitle: chapter?.title ?? lesson.category,
+      tone,
+      search: `${symptom} ${lesson.name} ${chapter?.title ?? lesson.category}`.toLowerCase(),
+    }));
+  })
   .sort((a, b) => a.symptom.localeCompare(b.symptom));
+
+const families = symptomFamilies.map((family) => {
+  const lessonCount = family.areas.reduce((sum, area) => sum + area.rows.length, 0);
+  const firstLesson = family.areas[0]?.rows[0]?.lesson;
+  const firstStage = firstLesson ? chapterOf(firstLesson)?.stage ?? 1 : 1;
+  const tone = stageTone(firstStage);
+  const plainCheck = family.check.replace(/`([a-z-]+)\.md`/g, '$1');
+  const search = [
+    family.question,
+    family.name,
+    plainCheck,
+    ...family.areas.map((a) => a.title),
+    ...family.areas.flatMap((a) => a.rows.flatMap((r) => [r.lesson.name, ...r.symptoms])),
+  ]
+    .join(' ')
+    .toLowerCase();
+  return { family, lessonCount, tone, plainCheck, search };
+});
+
+const suggestions = [
+  'movement jitters',
+  'bullets pass through walls',
+  'frame stutter',
+  'floaty jump',
+  'surfaces flicker',
+  'hits feel weightless',
+  'blurry textures',
+  'rubber banding',
+];
 ---
 
 <Base
   title="Game development symptoms: find why your game feels wrong | GameDev Superpowers"
   description={`Stutter, floaty jumps, things passing through walls, blurry textures, players quitting: ${symptomFamilies.length} common game problems and ${every.length} symptoms, each linked to the lesson that fixes it.`}
 >
-  <section class="container page">
-    <header class="page-head">
-      <h1>What is wrong with your game?</h1>
-      <p class="lead">Pick the problem you see. Each page lists the parts of a game that can cause it and the lesson that fixes each one.</p>
+  <section
+    class="container page"
+    data-symptoms-page
+    data-symptoms-url={url('symptoms.json')}
+    data-lesson-base={url('lessons/')}
+  >
+    <header class="sym-hero">
+      <p class="kicker">Diagnostic guide</p>
+      <h1 class="page-title">What is wrong with your game?</h1>
+      <p class="lead">
+        Describe what you see in plain words to jump straight to the cause, or pick a problem family below to walk through its checklist.
+      </p>
+      <ul class="hero-stats" aria-label="Symptoms overview">
+        <li><strong>{families.length}</strong><span>problem families</span></li>
+        <li><strong>{every.length}</strong><span>specific symptoms</span></li>
+        <li><strong>{lessons.length}</strong><span>lessons indexed</span></li>
+      </ul>
     </header>
-    <ul class="tile-grid">
-      {
-        symptomFamilies.map((family) => (
-          <li>
-            <a class="tile" href={symptomPageUrl(family.slug)}>
-              <span class="tile-title">{family.question}</span>
-              <span class="tile-body">Look in: {family.areas.map((area) => area.title).join(', ')}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <section class="every">
-      <h2>Every symptom, A to Z</h2>
-      <ul>
+
+    <section class="search-panel" aria-label="Search symptoms">
+      <div class="search-bar">
+        <label class="visually-hidden" for="symptoms-search">Describe what is wrong with your game</label>
+        <input
+          id="symptoms-search"
+          type="search"
+          placeholder="Describe the bug — e.g. camera jitters, bullets pass through walls, floaty jump…"
+          autocomplete="off"
+          data-sym-input
+        />
+        <button type="button" class="clear-btn" data-sym-clear hidden>Clear</button>
+        <kbd class="key-hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="suggestions" role="group" aria-label="Common searches">
+        {suggestions.map((text) => <button type="button" data-sym-chip={text} aria-pressed="false">{text}</button>)}
+      </div>
+
+      <div class="ranked-panel" data-sym-ranked hidden>
+        <div class="ranked-head">
+          <p class="kicker">Best matching fixes</p>
+          <p class="ranked-status" role="status" data-sym-status></p>
+        </div>
+        <ul class="ranked-grid" data-sym-results></ul>
+        <p class="ranked-empty" data-sym-empty hidden>
+          No lessons matched that exact wording. Try fewer words (like <strong>jitter</strong>, <strong>blur</strong>, or <strong>walls</strong>) or
+          browse the problem families below.
+        </p>
+      </div>
+    </section>
+
+    <section class="families-section" data-families-section aria-labelledby="families-title">
+      <div class="section-bar">
+        <div>
+          <p class="kicker">Start with a checklist</p>
+          <h2 id="families-title">Common problem families</h2>
+        </div>
+        <p class="count" data-families-count>{families.length} families</p>
+      </div>
+
+      <ul class="families-grid">
         {
-          every.map(({ symptom, lesson }) => (
-            <li>
-              <span>{symptom.charAt(0).toUpperCase() + symptom.slice(1)}</span>
-              <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+          families.map(({ family, lessonCount, tone, plainCheck, search }) => (
+            <li class="family-card" data-family-item data-stage={tone} data-search={search}>
+              <a href={symptomPageUrl(family.slug)}>
+                <span class="family-top">
+                  <span class="family-name">{family.name}</span>
+                  <span class="family-count">{lessonCount} lessons</span>
+                </span>
+                <strong class="family-question">{family.question}</strong>
+                <span class="family-check">{plainCheck}</span>
+                <ul class="chips family-chips" aria-label="Areas to check">
+                  {family.areas.slice(0, 4).map((area) => (
+                    <li>{area.title}</li>
+                  ))}
+                  {family.areas.length > 4 && <li>+{family.areas.length - 4} more</li>}
+                </ul>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="every" data-every-section aria-labelledby="every-title">
+      <div class="section-bar">
+        <div>
+          <p class="kicker">Full index</p>
+          <h2 id="every-title">Every symptom, A to Z</h2>
+        </div>
+        <p class="count" data-every-count>{every.length} symptoms</p>
+      </div>
+
+      <ul class="every-grid">
+        {
+          every.map(({ symptom, lesson, chapterTitle, tone, search }) => (
+            <li class="symptom-row" data-symptom-item data-stage={tone} data-search={search}>
+              <a href={lessonPageUrl(lesson.slug)}>
+                <span class="symptom-text">{symptom.charAt(0).toUpperCase() + symptom.slice(1)}</span>
+                <span class="symptom-foot">
+                  <i class="stage-dot" aria-hidden="true" />
+                  <span class="symptom-lesson">{lesson.name}</span>
+                  <span class="symptom-chapter">{chapterTitle}</span>
+                </span>
+              </a>
             </li>
           ))
         }
@@ -45,45 +163,598 @@ const every = lessons
   </section>
 </Base>
 
+<script>
+  import { rankSymptoms, type SymptomEntry } from '../../scripts/symptom-search';
+
+  const root = document.querySelector<HTMLElement>('[data-symptoms-page]')!;
+  const input = root.querySelector<HTMLInputElement>('[data-sym-input]')!;
+  const clearBtn = root.querySelector<HTMLButtonElement>('[data-sym-clear]')!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-sym-chip]')];
+  const rankedPanel = root.querySelector<HTMLElement>('[data-sym-ranked]')!;
+  const rankedList = root.querySelector<HTMLUListElement>('[data-sym-results]')!;
+  const rankedStatus = root.querySelector<HTMLElement>('[data-sym-status]')!;
+  const rankedEmpty = root.querySelector<HTMLElement>('[data-sym-empty]')!;
+
+  const familyItems = [...root.querySelectorAll<HTMLElement>('[data-family-item]')];
+  const familiesSection = root.querySelector<HTMLElement>('[data-families-section]')!;
+  const familiesCount = root.querySelector<HTMLElement>('[data-families-count]')!;
+
+  const symptomItems = [...root.querySelectorAll<HTMLElement>('[data-symptom-item]')];
+  const everySection = root.querySelector<HTMLElement>('[data-every-section]')!;
+  const everyCount = root.querySelector<HTMLElement>('[data-every-count]')!;
+
+  const lessonBase = root.dataset.lessonBase!;
+  let entriesPromise: Promise<SymptomEntry[]> | undefined;
+  const loadEntries = () => (entriesPromise ??= fetch(root.dataset.symptomsUrl!).then((r) => r.json()));
+
+  function buildRankedItem(entry: SymptomEntry): HTMLLIElement {
+    const li = document.createElement('li');
+    li.className = 'ranked-card';
+    if (entry.stage) li.dataset.stage = entry.stage;
+
+    const a = document.createElement('a');
+    a.href = `${lessonBase}${entry.slug}/`;
+
+    const top = document.createElement('span');
+    top.className = 'ranked-top';
+    const chapter = document.createElement('span');
+    chapter.className = 'ranked-chapter';
+    chapter.textContent = entry.chapter;
+    const go = document.createElement('span');
+    go.className = 'ranked-go';
+    go.textContent = 'Fix →';
+    top.append(chapter, go);
+
+    const title = document.createElement('strong');
+    title.className = 'ranked-lesson';
+    title.textContent = entry.lesson;
+
+    const match = document.createElement('span');
+    match.className = 'ranked-symptom';
+    match.textContent = entry.symptom.charAt(0).toUpperCase() + entry.symptom.slice(1);
+
+    a.append(top, title, match);
+    if (entry.tagline) {
+      const tag = document.createElement('span');
+      tag.className = 'ranked-tagline';
+      tag.textContent = entry.tagline;
+      a.append(tag);
+    }
+
+    li.append(a);
+    return li;
+  }
+
+  function syncUrl(query: string) {
+    const next = new URL(location.href);
+    if (query) next.searchParams.set('q', query);
+    else next.searchParams.delete('q');
+    history.replaceState(null, '', `${next.pathname}${next.search}`);
+  }
+
+  async function runSearch() {
+    const raw = input.value;
+    const query = raw.trim();
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+
+    clearBtn.hidden = !query;
+    chips.forEach((chip) => {
+      const active = Boolean(query) && chip.dataset.symChip!.toLowerCase() === query.toLowerCase();
+      chip.setAttribute('aria-pressed', String(active));
+    });
+
+    // Filter problem families
+    let visibleFamilies = 0;
+    for (const item of familyItems) {
+      const show = terms.length === 0 || terms.every((t) => (item.dataset.search ?? '').includes(t));
+      item.hidden = !show;
+      if (show) visibleFamilies++;
+    }
+    familiesSection.hidden = query.length > 0 && visibleFamilies === 0;
+    familiesCount.textContent = query ? `${visibleFamilies} of ${familyItems.length} families` : `${familyItems.length} families`;
+
+    // Filter A-Z list
+    let visibleSymptoms = 0;
+    for (const item of symptomItems) {
+      const show = terms.length === 0 || terms.every((t) => (item.dataset.search ?? '').includes(t));
+      item.hidden = !show;
+      if (show) visibleSymptoms++;
+    }
+    everySection.hidden = query.length > 0 && visibleSymptoms === 0;
+    everyCount.textContent = query ? `${visibleSymptoms} of ${symptomItems.length} symptoms` : `${symptomItems.length} symptoms`;
+
+    syncUrl(query);
+
+    if (!query) {
+      rankedPanel.hidden = true;
+      rankedList.replaceChildren();
+      rankedStatus.textContent = '';
+      rankedEmpty.hidden = true;
+      return;
+    }
+
+    rankedPanel.hidden = false;
+    const entries = await loadEntries();
+    if (input.value.trim() !== query) return;
+    const matches = rankSymptoms(entries, query, 8);
+    rankedList.replaceChildren(...matches.map(buildRankedItem));
+    rankedEmpty.hidden = matches.length > 0;
+    rankedStatus.textContent =
+      matches.length > 0 ? `${matches.length} top ${matches.length === 1 ? 'lesson' : 'lessons'} matched` : 'No direct matches';
+  }
+
+  input.addEventListener('input', runSearch);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      input.value = '';
+      runSearch();
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    runSearch();
+    input.focus();
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const text = chip.dataset.symChip!;
+      input.value = input.value.trim().toLowerCase() === text.toLowerCase() ? '' : text;
+      runSearch();
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+    event.preventDefault();
+    input.focus();
+  });
+
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery) {
+    input.value = initialQuery;
+    runSearch();
+  }
+</script>
+
 <style>
   .page {
     display: grid;
     gap: var(--space-7);
+    max-width: var(--size-wide);
     padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
   }
 
-  .page-head {
+  .sym-hero {
     display: grid;
+    gap: var(--space-4);
+    max-width: var(--size-measure);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .hero-stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hero-stats strong {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-stats span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* Prominent diagnostic search panel */
+  .search-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-bar input {
+    width: 100%;
+    min-height: var(--size-control-large);
+    padding: var(--space-2) var(--space-8) var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-control-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    font-size: var(--text-lead);
+  }
+
+  .search-bar input:focus {
+    border-color: var(--color-accent);
+  }
+
+  .search-bar input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: var(--space-3);
+    min-height: var(--size-control-small);
+    padding: 0 var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .clear-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .key-hint {
+    position: absolute;
+    right: var(--space-3);
+    display: grid;
+    place-items: center;
+    width: var(--size-keycap);
+    height: var(--size-keycap);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-display);
+    pointer-events: none;
+    transition: opacity var(--duration-fast);
+  }
+
+  .search-bar:focus-within .key-hint,
+  .search-bar input:not(:placeholder-shown) ~ .key-hint {
+    opacity: 0;
+  }
+
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .suggestions button {
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .suggestions button:hover {
+    border-color: var(--color-accent-line);
+    color: var(--color-text);
+  }
+
+  .suggestions button[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: var(--weight-medium);
+  }
+
+  /* Ranked diagnostic results */
+  .ranked-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .ranked-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .ranked-status {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ranked-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
+    gap: var(--space-4);
+  }
+
+  .ranked-grid :global(.ranked-card) {
+    display: grid;
+    min-width: 0;
+  }
+
+  .ranked-grid :global(.ranked-card > a) {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border-radius: var(--radius-panel);
+    background: var(--stage-soft, var(--color-bg));
+    text-decoration: none;
+    transition: border-color var(--duration-fast), transform var(--duration-slow) var(--ease-out);
+  }
+
+  .ranked-grid :global(.ranked-card > a:hover) {
+    border-color: var(--stage, var(--color-accent));
+    transform: translateY(calc(-1 * var(--space-half)));
+  }
+
+  .ranked-grid :global(.ranked-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .ranked-grid :global(.ranked-chapter) {
+    color: var(--stage, var(--color-accent));
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  .ranked-grid :global(.ranked-go) {
+    color: var(--stage, var(--color-accent));
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  .ranked-grid :global(.ranked-lesson) {
+    color: var(--color-text);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .ranked-grid :global(.ranked-symptom) {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .ranked-grid :global(.ranked-tagline) {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .ranked-empty {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* Section header bar */
+  .section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: var(--space-3);
   }
 
-  h1 {
+  .section-bar h2 {
+    margin-top: var(--space-1);
     font-size: var(--text-heading);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
   }
 
-  h2 {
-    font-size: var(--text-title);
+  .count {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
   }
 
-  .every li {
-    display: grid;
-  }
-
+  /* Problem families grid */
+  .families-section,
   .every {
     display: grid;
+    gap: var(--space-5);
+  }
+
+  .families-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
     gap: var(--space-4);
   }
 
-  .every ul {
+  .family-card {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--size-search), 1fr));
-    gap: var(--space-3) var(--space-5);
+    min-width: 0;
   }
 
-  .every a {
+  .family-card > a {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
+  }
+
+  .family-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(calc(-1 * var(--space-half)));
+  }
+
+  .family-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .family-name {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .family-count {
+    flex: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .family-question {
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+    transition: color var(--duration-fast);
+  }
+
+  .family-card > a:hover .family-question {
+    color: var(--stage, var(--color-accent));
+  }
+
+  .family-check {
+    display: -webkit-box;
+    align-self: start;
+    overflow: hidden;
     color: var(--color-text-muted);
     font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .family-chips {
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .family-chips li {
+    border-color: var(--stage-line, var(--color-line));
+    background: var(--stage-soft, transparent);
+    color: var(--stage, var(--color-text-muted));
+  }
+
+  /* Every symptom A-Z */
+  .every {
+    padding-top: var(--space-6);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .every-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-course)), 1fr));
+    gap: var(--space-3);
+  }
+
+  .symptom-row {
+    display: grid;
+    min-width: 0;
+  }
+
+  .symptom-row > a {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .symptom-row > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+  }
+
+  .symptom-text {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .symptom-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-tiny);
+  }
+
+  .stage-dot {
+    display: inline-block;
+    flex: none;
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--stage, var(--color-accent));
+  }
+
+  .symptom-lesson {
+    color: var(--stage, var(--color-accent));
+    font-weight: var(--weight-medium);
+  }
+
+  .symptom-chapter {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 38rem) {
+    .search-panel {
+      padding: var(--space-4);
+    }
+
+    .search-bar input {
+      font-size: var(--text-body);
+    }
   }
 </style>

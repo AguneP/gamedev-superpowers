@@ -37,6 +37,7 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       accumulator += seconds;
       for (; accumulator >= STEP; accumulator -= STEP) definition.update(state, STEP, params, input);
       definition.draw(context, state, params, width, height, input);
+    canvas.dataset.ready = '';
     };
 
     // Draw one crisp poster frame immediately (capped so a grid of cards never janks)
@@ -46,6 +47,7 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       definition.update(state, STEP, params, input);
     }
     definition.draw(context, state, params, width, height, input);
+    canvas.dataset.ready = '';
 
     const interval = canvas.dataset.rate ? 1000 / Number(canvas.dataset.rate) : 0;
 

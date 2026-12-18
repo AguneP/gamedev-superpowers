@@ -72,6 +72,47 @@ const roadmapData = {
   description={`Learn game development one technique at a time: read a lesson, play with its demo, then check your understanding — at your own pace or timed. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
 >
   <div class="container hb study-page" data-roadmap>
+    <div class="study-skeleton" aria-hidden="true">
+      <div class="sk-hero">
+        <div class="sk-stack">
+          <span class="skeleton skeleton-kicker"></span>
+          <span class="skeleton skeleton-heading"></span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line-short"></span>
+        </div>
+        <div class="skeleton-card">
+          <span class="skeleton skeleton-line-short"></span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line-short"></span>
+        </div>
+      </div>
+      <div class="sk-stages">
+        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+      </div>
+      <div class="sk-body">
+        <div class="sk-rail">
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line-short"></span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line-short"></span>
+        </div>
+        <div class="sk-stack">
+          <div class="skeleton-card">
+            <span class="skeleton sk-banner"></span>
+            <span class="skeleton skeleton-heading"></span>
+            <span class="skeleton skeleton-line"></span>
+          </div>
+          <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+          <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+          <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+        </div>
+      </div>
+    </div>
     <noscript>
       <div class="noscript-note">
         <p class="kicker">Study path</p>
@@ -101,5 +142,54 @@ const roadmapData = {
     display: grid;
     gap: var(--space-3);
     max-width: var(--size-measure);
+  }
+
+  .study-skeleton,
+  .sk-stack {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .sk-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .sk-stages {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .sk-body {
+    display: grid;
+    grid-template-columns: var(--size-rail-wide) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .sk-rail {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .sk-banner {
+    height: var(--size-trail-banner);
+  }
+
+  @media (max-width: 64rem) {
+    .sk-hero,
+    .sk-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sk-rail {
+      display: none;
+    }
+
+    .sk-stages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

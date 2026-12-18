@@ -51,3 +51,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Hierarchical-Z map based occlusion culling](https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/) (Daniel Rákos (RasterGrid), 2010). A clear walkthrough with shaders: building the max-depth mip chain, handling odd sizes, choosing the level and the four-texel test.
 - [Optimizing the Graphics Pipeline With Compute](https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite, EA), 2016). Compute culling of clusters and triangles in Frostbite, including depth-pyramid tests and their cost.
 - [niagara](https://github.com/zeux/niagara) (Arseny Kapoulkine, 2024). A small open-source Vulkan renderer with a complete depth pyramid build and two-phase occlusion culling you can read in an afternoon.
+
+Shipped games:
+
+- **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
