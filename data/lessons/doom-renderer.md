@@ -2,6 +2,8 @@
 
 Walk toward the striped steps. You can see the riser, the underside of the low doorway and a wall beyond both. A renderer that stops at its first wall loses the room. A renderer that simply keeps painting lets the room cover the stair.
 
+A grid raycaster could stop at the first opaque tile in each column. DOOM projected each wall across a range of columns. With a whole range in hand the renderer could discard a hidden wall before touching a single texel. Modern occlusion tests ask the same question. Does closer geometry cover the entire area this object could occupy?
+
 Set **Seg limit** to 1. The tour stops. Each click to the right admits another projected wall segment, or ==seg==. The gold path leads from the root of the tree to the current room. The matching edge on the map projects to the gold bar above the view. When a seg is marked **hidden**, every column under that bar was sealed earlier. The renderer can skip the whole seg. Watch the green line below the picture. A column only turns green when a solid wall seals the view. At zero you see the complete frame with a cycling highlight.
 
 The map, textures and numbers below are original teaching examples. The historical design comes from [John Carmack’s release notes](https://github.com/id-Software/DOOM), [Hall and Romero’s postmortem](https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem) and [Fabien Sanglard’s Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/).

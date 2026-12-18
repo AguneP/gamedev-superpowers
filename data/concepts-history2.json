@@ -7,9 +7,17 @@
   "num": "200",
   "level": "core",
   "tagline": "Turn a flat track into a road by changing the scale between rows.",
-  "text": "Switch off the line changes and steer. The whole map swings like a sheet of paper. In ==Mode 7== the Super Nintendo could rotate and scale a background with an ==affine transform==. A single transform keeps parallel road edges parallel. For a convincing horizon, distant rows need to cover more ground per pixel than the rows under your car.",
+  "text": "Switch off the line changes and steer. The whole map swings like a sheet of paper. In ==Mode 7== the Super Nintendo could rotate and scale a background with an ==affine transform==. A single transform keeps parallel lines parallel. For a convincing horizon, distant rows need to cover more ground per pixel than the rows under your car.",
   "prompt": "Sample a flat road with a row origin and a constant UV step per row. Rotate the steps with heading. Compare constant scale against scale proportional to camera height divided by distance below the horizon. Clamp the horizon and wrap the source coordinates.",
   "sections": [
+   [
+    "Implementation example",
+    "Take a stripe 20 map units wide on a straight piece of road. Near the car, a pixel might cover half a unit, making the stripe 40 pixels wide. Near the horizon, two units per pixel shrink it to ten pixels. The demo divides camera height by the number of rows below the horizon to get that step. Sampling starts below the horizon to avoid dividing by zero."
+   ],
+   [
+    "When to use it",
+    "Use row transforms for a flat track or floor when the camera stays level across the screen."
+   ],
    [
     "Why it matters today",
     "The machine could load new transform values between lines using ==HDMA==, a timed memory transfer. Today a shader can find the same ground point per pixel. Watch the distant checks shimmer as one pixel spans many checks. A filtered, lower-resolution copy helps there."
@@ -49,6 +57,10 @@
   "text": "A stair riser covers the bottom of the view. You still need to see the room above it. DOOM gave each ==sector== a floor and ceiling height. A ==BSP tree== visits nearby pieces first, letting the renderer seal columns behind solid walls and leave a gap between a step and a low ceiling. The tradeoff is a floor plan with one floor and ceiling at a given location.",
   "prompt": "Build a separating BSP over convex rooms. Visit the eye side first, project front-facing segs and subtract a sorted union of solid column intervals. Draw upper and lower portions and narrow vertical clips at openings. Group exposed flats by plane, shade horizontal spans through distance colormaps and show the current leaf and seg.",
   "sections": [
+   [
+    "When to use it",
+    "Project ordered wall segments when a level camera looks through connected spaces with horizontal floors and ceilings."
+   ],
    [
     "Why it matters today",
     "Modern occlusion systems also use near geometry to reject distant work. The key is proof of ==coverage==. An opening as thin as a single pixel can still reveal a far wall."
@@ -93,6 +105,14 @@
   "prompt": "Propagate the intersection of the incoming angular interval and each projected opening through a chain of convex rooms. Reject empty windows. Count candidates against unfiltered connectivity. In a general graph, revisit a room only for newly exposed portions of the window.",
   "sections": [
    [
+    "Implementation example",
+    "Imagine the first door admits rays from 10° to 30° right of center. The next door spans 25° to 40° from the same eye. Only 25° to 30° survives both. Move the middle door until those intervals separate. The rooms remain connected, but the candidate count drops. This experiment isolates the geometry of an opening. Build also sorted groups of walls as it drew."
+   ],
+   [
+    "When to use it",
+    "Clip sightlines at openings when solid room boundaries and narrow doors hide large parts of the level."
+   ],
+   [
     "Why it matters today",
     "The demo clips a cone on a floor plan. Build grouped projected wall chains into ==bunches==, ordered overlapping groups and narrowed the unfilled vertical range of each column. Today a visibility system can clip a view volume at each doorway before submitting room geometry."
    ],
@@ -128,9 +148,13 @@
   "num": "203",
   "level": "deep",
   "tagline": "A moving camera can reuse yesterday’s lighting. A moving lamp can spoil it.",
-  "text": "Stop the light. The wall still has bright mortar and dark bricks, but the rebuild counter drops to zero. Quake’s software renderer combined the wall texture with a coarse ==lightmap== and kept the lit texels in a ==surface cache==. A new viewpoint could sample that work again. A moving light, a changed texture or a different level of detail could make the old result unusable.",
+  "text": "Stop the light. The wall still has bright brick edges and dark mortar, but the rebuild counter drops to zero. Quake’s software renderer combined the wall texture with a coarse ==lightmap== and kept the lit texels in a ==surface cache==. A new viewpoint could sample that work again. A moving light, a changed texture or a different level of detail could make the old result unusable.",
   "prompt": "Filter candidate surfaces by a per-leaf visibility set. Cache lit patches per surface and mip level. Validate texture and lighting state including removal of a dynamic contribution. Compare per-frame rebuilds, cache hits and the output against always shading the same visible patches.",
   "sections": [
+   [
+    "When to use it",
+    "Cache lit texture patches when many views reuse the same surface colors and the active set fits in memory."
+   ],
    [
     "Why it matters today",
     "Quake first narrowed the candidate set using a precomputed ==potentially visible set== (PVS). A candidate can still be hidden. Today a renderer can likewise cull before shading, then sample a lightmap separately instead of storing every lit texture combination."
@@ -175,6 +199,14 @@
   "prompt": "Rasterize the same tilted quad with affine UVs and with interpolated UV over depth divided by interpolated reciprocal depth. Toggle vertex rounding independently. Subdivide in object space. Keep the comparison camera, texture and silhouette fixed apart from rounding.",
   "sections": [
    [
+    "Implementation example",
+    "Look halfway along a projected edge. Its endpoints have texture coordinates 0 and 1 at depths 1 and 3. The affine answer is 0.5. For perspective, first average each coordinate divided by its depth, giving 1/6. Then divide by the average reciprocal depth, 2/3. The correct coordinate is 0.25. Splitting the edge shortens the distance over which the affine estimate can drift."
+   ],
+   [
+    "When to use it",
+    "Compare interpolation and vertex precision separately when texture details swim as the camera moves."
+   ],
+   [
     "Why it matters today",
     "A third failure looks like a wall punching through another wall. With no per-pixel depth buffer, games could bucket primitives by estimated depth in an ==ordering table== and send distant ones first. A crossing pair has no single correct order. Modern depth tests resolve individual pixels, though very close depths can still tie."
    ],
@@ -214,6 +246,14 @@
   "prompt": "Launch a probe and a nearby reference shot with identical velocities. Integrate central attraction at fixed intervals for the probe. Toggle the same pull for the shot. Record both paths, count force evaluations and terminate an attracted trajectory before the distance reaches zero.",
   "sections": [
    [
+    "Implementation example",
+    "Send the probe high over the star and watch the two trails separate. Turn on the pull for the second object. Before either object hits the star, every simulation step now needs two force calculations. That count measures the extra work in this experiment. The original program had its own arithmetic and display timing."
+   ],
+   [
+    "When to use it",
+    "Spend force calculations on objects whose curved paths affect play, provided players can recognize which paths stay straight."
+   ],
+   [
     "Why it matters today",
     "When the extra work made the display flicker, Dan Edwards moved repeated ship-outline interpretation to the start of the game. This kind of ==precomputation== still buys time for the parts that change. Try applying gravity to both objects and compare the work before either hits the star."
    ],
@@ -237,7 +277,7 @@
    ],
    [
     "integrators",
-    "Integrators"
+    "Numerical integration"
    ]
   ]
  }

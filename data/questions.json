@@ -2559,7 +2559,7 @@
   ]
  },
  "mode-7": {
-  "question": "The track rotates, but both road edges stay parallel to the horizon as you turn the map sideways. How do you add depth?",
+  "question": "The track rotates, but the road looks just as wide in the distance as it does under the car. How do you add depth?",
   "answers": [
    "Sample more map units per pixel near the horizon",
    "Use the same larger sampling step on every row",
