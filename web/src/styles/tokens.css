@@ -62,6 +62,24 @@
   --size-level-bar: 0.25rem;
   --size-progress: 0.375rem;
   --size-rail: 15rem;
+  --size-rail-wide: 17rem;
+  --size-wide: 82rem;
+  --size-trail: 58rem;
+  --size-session: 52rem;
+  --size-summary: 64rem;
+  --size-card-course: 19.5rem;
+  --size-filter-min: 14rem;
+  --size-filter-max: 24rem;
+  --size-progress-col-min: 9rem;
+  --size-progress-col-max: 15rem;
+  --size-duration-input: 4.5rem;
+  --size-stage-dot: 0.5rem;
+  --size-line-num: 2.5rem;
+  --size-gauge-track: 0.75rem;
+  --space-half: 0.125rem;
+  --space-toolbar-offset: 4.5rem;
+  --space-toolbar-pad: 5.5rem;
+  --radius-control-inner: 0.375rem;
   --size-check: 1.25rem;
   --size-code-max: 36rem;
 }

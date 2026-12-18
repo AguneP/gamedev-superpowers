@@ -1,18 +1,41 @@
 ---
 import LessonCard from '../../components/LessonCard.astro';
-import ListFilter from '../../components/ListFilter.astro';
 import Base from '../../layouts/Base.astro';
-import { LEVELS, courseChapters, courseOrder, isDeepDive, lessonLevel, levelMix, totals, type Level } from '../../lib/handbook';
+import {
+  LEVELS,
+  courseChapters,
+  courseOrder,
+  isDeepDive,
+  lessonLevel,
+  levelMix,
+  stageTone,
+  stages,
+  totals,
+  type Level,
+} from '../../lib/handbook';
 import { renderInline, stripMarks } from '../../lib/markdown';
-import { lessonPageUrl } from '../../lib/site';
+import { lessonPageUrl, url } from '../../lib/site';
 
 const first = courseOrder[0];
 const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
-const anyLevels = courseOrder.some((lesson) => lessonLevel(lesson));
-// Lesson order for the resume banner: slug -> [name, next slug]
 const order = Object.fromEntries(
   courseOrder.map((lesson, index) => [lesson.slug, [lesson.name, courseOrder[index + 1]?.slug ?? '', stripMarks(lesson.tagline)]]),
 );
+
+const stageGroups = stages.map((stage, index) => {
+  const number = index + 1;
+  const chapters = courseChapters.filter((chapter) => chapter.stage === number);
+  const slugs = chapters.flatMap((chapter) => chapter.lessons.map(({ slug }) => slug));
+  return {
+    number,
+    tone: stageTone(number),
+    name: stage.name,
+    chapters,
+    slugs,
+    slugsAttr: slugs.join(' '),
+  };
+});
+
 const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   (Object.keys(LEVELS) as Level[])
     .filter((level) => mix[level] > 0)
@@ -24,112 +47,221 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   title="The game development course | GameDev Superpowers"
   description={`${totals.lessons} free, interactive lessons in ${courseChapters.length} chapters on how games work: game feel, physics, rendering, networking, audio, AI, design and more, each with a playable demo and real sources.`}
 >
-  <section class="container course" data-list-filter>
-    <header class="course-head">
-      <div class="page-head">
+  <section class="container course" data-course>
+    <header class="course-hero">
+      <div class="course-intro">
         <p class="kicker">The course</p>
-        <h1>How games work, one technique at a time</h1>
+        <h1 class="page-title">How games work, one technique at a time</h1>
         <p class="lead">
-          {totals.lessons} lessons in {courseChapters.length} chapters. Each lesson is one idea with a demo you can play, the numbers that
-          matter and the talk or paper it came from. Chapters climb from what you can see and feel to the internals.
+          {totals.lessons} interactive lessons across {stageGroups.length} stages and {courseChapters.length} chapters. Browse any topic here, or
+          follow <a href={url('learn/')}>the guided study path</a> with timed reading and quizzes.
         </p>
       </div>
 
-      <div class="course-status">
-        <div class="resume" data-resume>
-          <div>
-            <p class="muted" data-resume-label>Start here</p>
+      <aside class="course-hub" aria-label="Your progress">
+        <div class="hub-next" data-resume>
+          <div class="hub-next-copy">
+            <p class="kicker" data-resume-label>Start here</p>
             <strong data-resume-name>{first.name}</strong>
-            <p class="muted" data-resume-tagline set:html={renderInline(first.tagline)} />
+            <p class="muted small" data-resume-tagline set:html={renderInline(first.tagline)} />
           </div>
-          <a class="resume-go" href={lessonPageUrl(first.slug)} data-resume-link>Start lesson 1 <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="overall">
-          <p class="progress-count" data-progress-count={allSlugs}>0 of {totals.lessons} done</p>
-          <progress class="meter" data-progress-of={allSlugs} max={totals.lessons} value="0">Course progress</progress>
-          <p class="muted small">Progress is saved in this browser only.</p>
-        </div>
-      </div>
-
-      {
-        anyLevels && (
-          <ul class="legend" aria-label="Lesson levels">
-            {(Object.keys(LEVELS) as Level[]).map((level) => (
-              <li>
-                <span class="level" data-level={level}>
-                  <span class="level-steps" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  {LEVELS[level].label}
-                </span>
-                <span class="muted">{LEVELS[level].reader}</span>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-
-      <ListFilter label="Filter lessons" placeholder="Filter by topic, technique, term or level…" total={totals.lessons} noun="lessons" />
-
-      <nav class="jumps" aria-label="Chapters">
-        {courseChapters.map((chapter) => (
-          <a href={`#${chapter.id}`} data-lesson-slug-list={chapter.lessons.map(({ slug }) => slug).join(' ')}>
-            <span class="jump-number">{String(chapter.number).padStart(2, '0')}</span>
-            {chapter.title}
+          <a class="hub-go" href={lessonPageUrl(first.slug)} data-resume-link>
+            <span>Start lesson 1</span>
+            <span aria-hidden="true">→</span>
           </a>
-        ))}
-      </nav>
+        </div>
+        <div class="hub-meter">
+          <div class="hub-meter-head">
+            <p class="progress-count" data-progress-count={allSlugs}>0 of {totals.lessons} done</p>
+            <a class="hub-study-link" href={url('learn/')}>Study path & quizzes →</a>
+          </div>
+          <progress class="meter" data-progress-of={allSlugs} max={totals.lessons} value="0">Course progress</progress>
+        </div>
+      </aside>
     </header>
 
-    {
-      courseChapters.map((chapter) => {
-        const slugs = chapter.lessons.map(({ slug }) => slug).join(' ');
-        const mix = levelMix(chapter.lessons);
-        return (
-          <section class="chapter" id={chapter.id} data-chapter aria-labelledby={`${chapter.id}-title`}>
-            <header class="chapter-head">
-              <span class="chapter-number" aria-hidden="true">
-                {String(chapter.number).padStart(2, '0')}
-              </span>
-              <div class="chapter-text">
-                <p class="kicker">{chapter.stageName}</p>
-                <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
-                <p class="summary" set:html={renderInline(chapter.summary)} />
+    <div class="course-toolbar" role="region" aria-label="Filter course">
+      <div class="filter-field">
+        <label class="visually-hidden" for="course-filter">Filter lessons</label>
+        <input id="course-filter" type="search" placeholder="Search topic, technique or term…" autocomplete="off" data-filter />
+        <kbd class="key-hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Filter by level" data-level-group>
+        <button type="button" data-level-filter="all" aria-pressed="true">All levels</button>
+        <button type="button" data-level-filter="intro" aria-pressed="false" title={LEVELS.intro.reader}>Intro</button>
+        <button type="button" data-level-filter="core" aria-pressed="false" title={LEVELS.core.reader}>Core</button>
+        <button type="button" data-level-filter="deep" aria-pressed="false" title={LEVELS.deep.reader}>Deep</button>
+        <button type="button" data-level-filter="deep-dive" aria-pressed="false" title="Full first-principles essays with complete code">
+          Deep dives
+        </button>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Filter by progress" data-status-group>
+        <button type="button" data-status-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-status-filter="todo" aria-pressed="false">To do</button>
+        <button type="button" data-status-filter="done" aria-pressed="false">Done</button>
+      </div>
+
+      <label class="mobile-jump">
+        <span class="visually-hidden">Jump to chapter</span>
+        <select data-mobile-jump>
+          <option value="">Jump to chapter…</option>
+          {
+            stageGroups.map((stage) => (
+              <optgroup label={`${stage.number}. ${stage.name}`}>
+                {stage.chapters.map((chapter) => (
+                  <option value={chapter.id}>
+                    {String(chapter.number).padStart(2, '0')} · {chapter.title} ({chapter.lessons.length})
+                  </option>
+                ))}
+              </optgroup>
+            ))
+          }
+        </select>
+      </label>
+
+      <p class="count" role="status" data-count>{totals.lessons} lessons</p>
+    </div>
+
+    <div class="stage-strip" role="tablist" aria-label="Course stages" data-stage-strip>
+      <button type="button" role="tab" aria-selected="true" data-stage-tab="all">
+        <span>All stages</span>
+        <small>{totals.lessons}</small>
+      </button>
+      {
+        stageGroups.map((stage) => (
+          <button type="button" role="tab" aria-selected="false" data-stage-tab={String(stage.number)} data-stage={stage.tone}>
+            <i class="stage-dot" aria-hidden="true" />
+            <span>{stage.name}</span>
+            <small>{stage.slugs.length}</small>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="course-shell">
+      <aside class="course-rail" aria-label="Course map">
+        <div class="rail-sticky">
+          <div class="rail-head">
+            <span class="kicker">Chapters</span>
+            <button type="button" class="rail-toggle-all" data-rail-expand>Expand all</button>
+          </div>
+          {
+            stageGroups.map((stage, index) => (
+              <details class="rail-stage" data-rail-stage={String(stage.number)} data-stage={stage.tone} open={index < 2}>
+                <summary>
+                  <span class="rail-stage-title">
+                    <i class="stage-dot" aria-hidden="true" />
+                    <span>{stage.name}</span>
+                  </span>
+                  <small class="rail-stage-count" data-rail-slugs={stage.slugsAttr}>
+                    0/{stage.slugs.length}
+                  </small>
+                </summary>
+                <ol class="rail-chapters">
+                  {stage.chapters.map((chapter) => {
+                    const slugs = chapter.lessons.map(({ slug }) => slug).join(' ');
+                    return (
+                      <li>
+                        <a href={`#${chapter.id}`} data-rail-chapter={chapter.id} data-rail-slugs={slugs}>
+                          <span class="rail-num">{String(chapter.number).padStart(2, '0')}</span>
+                          <span class="rail-name">{chapter.title}</span>
+                          <small class="rail-ch-count">0/{chapter.lessons.length}</small>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </details>
+            ))
+          }
+        </div>
+      </aside>
+
+      <div class="course-main">
+        <div class="empty" data-empty hidden>
+          <div>
+            <strong>No lessons match these filters.</strong>
+            <p class="muted small">Try clearing the search, level filter, or switching back to all stages.</p>
+          </div>
+          <button type="button" data-clear>Reset filters</button>
+        </div>
+
+        {
+          stageGroups.map((stage) => (
+            <section class="stage-section" data-stage-section={String(stage.number)} data-stage={stage.tone} aria-labelledby={`stage-${stage.number}`}>
+              <header class="stage-head">
+                <div class="stage-head-copy">
+                  <p class="stage-eyebrow">
+                    <i class="stage-dot" aria-hidden="true" />
+                    <span>Stage {stage.number}</span>
+                  </p>
+                  <h2 id={`stage-${stage.number}`}>{stage.name}</h2>
+                </div>
+                <div class="stage-head-progress">
+                  <p class="progress-count" data-progress-count={stage.slugsAttr}>
+                    0 of {stage.slugs.length} done
+                  </p>
+                  <progress class="meter" data-progress-of={stage.slugsAttr} max={stage.slugs.length} value="0">
+                    {stage.name} progress
+                  </progress>
+                </div>
+              </header>
+
+              <div class="stage-chapters">
+                {stage.chapters.map((chapter) => {
+                  const slugs = chapter.lessons.map(({ slug }) => slug).join(' ');
+                  const mix = levelMix(chapter.lessons);
+                  return (
+                    <section class="chapter" id={chapter.id} data-chapter data-chapter-stage={String(stage.number)} aria-labelledby={`${chapter.id}-title`}>
+                      <header class="chapter-head">
+                        <span class="chapter-number" aria-hidden="true">
+                          {String(chapter.number).padStart(2, '0')}
+                        </span>
+                        <div class="chapter-text">
+                          <h3 id={`${chapter.id}-title`}>{chapter.title}</h3>
+                          <p class="summary" set:html={renderInline(chapter.summary)} />
+                        </div>
+                        <div class="chapter-progress">
+                          <p class="progress-count" data-progress-count={slugs}>
+                            {chapter.lessons.length} lessons
+                          </p>
+                          <progress class="meter" data-progress-of={slugs} max={chapter.lessons.length} value="0">
+                            {chapter.title} progress
+                          </progress>
+                          {mixLabel(mix) && <p class="muted small">{mixLabel(mix)}</p>}
+                        </div>
+                      </header>
+                      <ol class="lesson-grid">
+                        {chapter.lessons.map((lesson, index) => (
+                          <LessonCard
+                            lesson={lesson}
+                            number={index + 1}
+                            headingLevel="h4"
+                            search={[
+                              lesson.name,
+                              stripMarks(lesson.tagline),
+                              chapter.title,
+                              stage.name,
+                              lessonLevel(lesson) ?? '',
+                              isDeepDive(lesson.slug) ? 'deep dive' : '',
+                              ...(lesson.terms ?? []),
+                            ]
+                              .join(' ')
+                              .toLowerCase()}
+                          />
+                        ))}
+                      </ol>
+                    </section>
+                  );
+                })}
               </div>
-              <div class="chapter-progress">
-                <p class="progress-count" data-progress-count={slugs}>
-                  {chapter.lessons.length} lessons
-                </p>
-                <progress class="meter" data-progress-of={slugs} max={chapter.lessons.length} value="0">
-                  {chapter.title} progress
-                </progress>
-                {mixLabel(mix) && <p class="muted small">{mixLabel(mix)}</p>}
-              </div>
-            </header>
-            <ol class="lesson-grid">
-              {chapter.lessons.map((lesson, index) => (
-                <LessonCard
-                  lesson={lesson}
-                  number={index + 1}
-                  search={[
-                    lesson.name,
-                    stripMarks(lesson.tagline),
-                    chapter.title,
-                    lessonLevel(lesson) ?? '',
-                    isDeepDive(lesson.slug) ? 'deep dive' : '',
-                    ...(lesson.terms ?? []),
-                  ]
-                    .join(' ')
-                    .toLowerCase()}
-                />
-              ))}
-            </ol>
-          </section>
-        );
-      })
-    }
+            </section>
+          ))
+        }
+      </div>
+    </div>
   </section>
   <script type="application/json" id="course-order" set:html={JSON.stringify(order)} />
 </Base>
@@ -137,14 +269,35 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 <script>
   import { doneSet, last, onProgress, paintProgress } from '../../scripts/progress';
 
+  const root = document.querySelector<HTMLElement>('[data-course]')!;
   const order = JSON.parse(document.getElementById('course-order')!.textContent!) as Record<string, [string, string, string]>;
   const slugs = Object.keys(order);
 
-  // Resume: the last lesson opened if it is not done yet, otherwise the first lesson after it
-  // (or anywhere in the course) that is not done.
+  const input = root.querySelector<HTMLInputElement>('[data-filter]')!;
+  const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+  const emptyEl = root.querySelector<HTMLElement>('[data-empty]')!;
+  const clearBtn = root.querySelector<HTMLButtonElement>('[data-clear]')!;
+  const mobileJump = root.querySelector<HTMLSelectElement>('[data-mobile-jump]')!;
+  const expandAllBtn = root.querySelector<HTMLButtonElement>('[data-rail-expand]')!;
+
+  const stageTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-stage-tab]')];
+  const levelBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-level-filter]')];
+  const statusBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-status-filter]')];
+  const stageSections = [...root.querySelectorAll<HTMLElement>('[data-stage-section]')];
+  const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
+  const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+  const railStages = [...root.querySelectorAll<HTMLDetailsElement>('[data-rail-stage]')];
+  const railLinks = new Map(
+    [...root.querySelectorAll<HTMLAnchorElement>('[data-rail-chapter]')].map((link) => [link.dataset.railChapter!, link]),
+  );
+
+  let activeStage = 'all';
+  let activeLevel = 'all';
+  let activeStatus = 'all';
+
   function paintResume() {
     const done = doneSet();
-    const box = document.querySelector<HTMLElement>('[data-resume]');
+    const box = root.querySelector<HTMLElement>('[data-resume]');
     if (!box) return;
     const lastSlug = last();
     let target: string | undefined;
@@ -164,6 +317,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
       if (done.size >= slugs.length) {
         box.querySelector('[data-resume-label]')!.textContent = 'Course complete';
         box.querySelector('[data-resume-name]')!.textContent = 'You finished every lesson.';
+        box.querySelector('[data-resume-tagline]')!.textContent = 'Revisit any chapter or test yourself in the study path.';
       }
       return;
     }
@@ -173,159 +327,791 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     box.querySelector('[data-resume-tagline]')!.textContent = tagline;
     const link = box.querySelector<HTMLAnchorElement>('[data-resume-link]')!;
     link.href = `${link.pathname.replace(/[^/]+\/$/, '')}${target}/`;
-    link.firstChild!.textContent = label === 'Continue where you left off' ? 'Continue ' : 'Open lesson ';
+    const span = link.querySelector('span');
+    if (span) span.textContent = label === 'Continue where you left off' ? 'Continue' : 'Open lesson';
   }
 
-  function paintJumps() {
+  function paintRail() {
     const done = doneSet();
-    document.querySelectorAll<HTMLElement>('[data-lesson-slug-list]').forEach((jump) => {
-      const list = jump.dataset.lessonSlugList!.split(' ');
-      jump.toggleAttribute('data-complete', list.every((slug) => done.has(slug)));
+    root.querySelectorAll<HTMLElement>('[data-rail-slugs]').forEach((node) => {
+      const list = node.dataset.railSlugs!.split(' ').filter(Boolean);
+      const count = list.filter((slug) => done.has(slug)).length;
+      const target = node.matches('a') ? node.querySelector('small') : node;
+      if (target) target.textContent = `${count}/${list.length}`;
+      node.toggleAttribute('data-complete', list.length > 0 && count === list.length);
     });
+  }
+
+  function applyFilters() {
+    const done = doneSet();
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+
+    for (const section of stageSections) {
+      const stageId = section.dataset.stageSection!;
+      const stageAllowed = activeStage === 'all' || activeStage === stageId;
+      let stageVisible = 0;
+
+      for (const chapter of section.querySelectorAll<HTMLElement>('[data-chapter]')) {
+        let chapterVisible = 0;
+        for (const item of chapter.querySelectorAll<HTMLElement>('[data-item]')) {
+          const slug = item.dataset.lessonSlug!;
+          const isDone = done.has(slug);
+          const matchStage = stageAllowed;
+          const matchLevel =
+            activeLevel === 'all' ||
+            (activeLevel === 'deep-dive' ? item.dataset.deep === 'true' : item.dataset.level === activeLevel);
+          const matchStatus = activeStatus === 'all' || (activeStatus === 'done' ? isDone : !isDone);
+          const matchText = terms.length === 0 || terms.every((term) => (item.dataset.search ?? '').includes(term));
+          const show = matchStage && matchLevel && matchStatus && matchText;
+          item.hidden = !show;
+          if (show) chapterVisible++;
+        }
+        chapter.hidden = chapterVisible === 0;
+        stageVisible += chapterVisible;
+      }
+
+      section.hidden = stageVisible === 0;
+      visible += stageVisible;
+    }
+
+    const filtered = activeStage !== 'all' || activeLevel !== 'all' || activeStatus !== 'all' || terms.length > 0;
+    emptyEl.hidden = visible > 0;
+    countEl.textContent = filtered ? `${visible} of ${items.length} lessons` : `${items.length} lessons`;
+  }
+
+  function setStage(stage: string) {
+    activeStage = stage;
+    stageTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.stageTab === stage)));
+    if (stage !== 'all') {
+      railStages.forEach((details) => {
+        details.open = details.dataset.railStage === stage;
+      });
+    }
+    applyFilters();
+  }
+
+  stageTabs.forEach((tab) => {
+    tab.addEventListener('click', () => setStage(tab.dataset.stageTab!));
+  });
+
+  levelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeLevel = btn.dataset.levelFilter!;
+      levelBtns.forEach((other) => other.setAttribute('aria-pressed', String(other === btn)));
+      applyFilters();
+    });
+  });
+
+  statusBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStatus = btn.dataset.statusFilter!;
+      statusBtns.forEach((other) => other.setAttribute('aria-pressed', String(other === btn)));
+      applyFilters();
+    });
+  });
+
+  input.addEventListener('input', applyFilters);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      input.value = '';
+      applyFilters();
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    activeStage = 'all';
+    activeLevel = 'all';
+    activeStatus = 'all';
+    stageTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.stageTab === 'all')));
+    levelBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.levelFilter === 'all')));
+    statusBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.statusFilter === 'all')));
+    applyFilters();
+    input.focus();
+  });
+
+  function jumpToChapter(chapterId: string) {
+    const chapter = document.getElementById(chapterId);
+    if (!chapter) return;
+    const chapterStage = chapter.dataset.chapterStage;
+    if (activeStage !== 'all' && chapterStage && activeStage !== chapterStage) {
+      setStage(chapterStage);
+    }
+    if (chapter.hidden) {
+      activeLevel = 'all';
+      activeStatus = 'all';
+      input.value = '';
+      levelBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.levelFilter === 'all')));
+      statusBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.statusFilter === 'all')));
+      applyFilters();
+    }
+    chapter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', `#${chapterId}`);
+  }
+
+  railLinks.forEach((link, chapterId) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      jumpToChapter(chapterId);
+    });
+  });
+
+  mobileJump.addEventListener('change', () => {
+    if (!mobileJump.value) return;
+    jumpToChapter(mobileJump.value);
+    mobileJump.value = '';
+  });
+
+  expandAllBtn.addEventListener('click', () => {
+    const allOpen = railStages.every((d) => d.open);
+    railStages.forEach((d) => (d.open = !allOpen));
+    expandAllBtn.textContent = allOpen ? 'Expand all' : 'Collapse all';
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+    event.preventDefault();
+    input.focus();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.id;
+          railLinks.forEach((link) => link.removeAttribute('aria-current'));
+          const active = railLinks.get(id);
+          if (active) {
+            active.setAttribute('aria-current', 'location');
+            const parentStage = active.closest<HTMLDetailsElement>('[data-rail-stage]');
+            if (parentStage && !parentStage.open && activeStage !== 'all') parentStage.open = true;
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    chapters.forEach((chapter) => observer.observe(chapter));
   }
 
   const paint = () => {
     paintProgress();
     paintResume();
-    paintJumps();
+    paintRail();
+    applyFilters();
   };
   onProgress(paint);
   paint();
+
+  // Honor hash links like /lessons/#feel cleanly on load.
+  if (location.hash.length > 1) {
+    const targetId = location.hash.slice(1);
+    const targetChapter = document.getElementById(targetId);
+    if (targetChapter) {
+      const parentStage = targetChapter.dataset.chapterStage;
+      if (parentStage) {
+        const details = root.querySelector<HTMLDetailsElement>(`[data-rail-stage="${parentStage}"]`);
+        if (details) details.open = true;
+      }
+    }
+  }
 </script>
 
 <style>
   .course {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-6);
+    max-width: var(--size-wide);
     padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
   }
 
-  .course-head {
+  /* Hero split: calm intro left, compact progress & resume hub right */
+  .course-hero {
     display: grid;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
   }
 
-  .course-status {
+  .course-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .course-intro .lead {
+    max-width: 58ch;
+  }
+
+  .course-hub {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-left: var(--size-accent-bar) solid var(--color-accent);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  .hub-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--space-4) var(--space-6);
+    gap: var(--space-3) var(--space-4);
   }
 
-  @media (max-width: 50rem) {
-    .course-status {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .hub-next-copy {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
   }
 
-  .overall {
+  .hub-next-copy strong {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+  }
+
+  .hub-go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-control);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--duration-fast);
+  }
+
+  .hub-go:hover {
+    background: var(--color-action-hover);
+  }
+
+  .hub-meter {
     display: grid;
     gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .hub-meter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .hub-study-link {
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .hub-study-link:hover {
+    text-decoration: underline;
   }
 
   .small {
     font-size: var(--text-small);
   }
 
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    font-size: var(--text-small);
-  }
-
-  .legend li {
+  /* Slim sticky filter bar */
+  .course-toolbar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: var(--layer-popover);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-top-bg);
+    backdrop-filter: blur(var(--size-blur));
   }
 
-  .jumps {
+  .filter-field {
+    position: relative;
+    flex: 1 1 var(--size-filter-min);
+    max-width: var(--size-filter-max);
+  }
+
+  .filter-field input {
+    width: 100%;
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .filter-field input:focus {
+    border-color: var(--color-control-line);
+  }
+
+  .filter-field input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .key-hint {
+    position: absolute;
+    top: 50%;
+    right: var(--space-2);
+    display: grid;
+    place-items: center;
+    width: var(--size-keycap);
+    height: var(--size-keycap);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-display);
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity var(--duration-fast);
+  }
+
+  .filter-field:focus-within .key-hint,
+  .filter-field input:not(:placeholder-shown) + .key-hint {
+    opacity: 0;
+  }
+
+  .pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: var(--space-half);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  .pill-group button {
+    min-height: calc(var(--size-control-small) - var(--space-1));
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-control-inner);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    white-space: nowrap;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .pill-group button:hover {
+    color: var(--color-text);
+  }
+
+  .pill-group button[aria-pressed='true'] {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .mobile-jump {
+    display: none;
+  }
+
+  .mobile-jump select {
+    width: 100%;
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-small);
+  }
+
+  .count {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Stage focus tabs */
+  .stage-strip {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
 
-  .jumps a {
+  .stage-strip button {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     min-height: var(--size-control-small);
-    padding-inline: var(--space-3);
+    padding: var(--space-1) var(--space-3);
     border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-full);
     background: var(--color-surface);
     color: var(--color-text-muted);
     font-size: var(--text-small);
-    text-decoration: none;
-    transition: border-color var(--duration-fast), color var(--duration-fast);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
   }
 
-  .jumps a:hover {
+  .stage-strip button:hover {
     border-color: var(--color-control-line);
     color: var(--color-text);
   }
 
-  .jumps a[data-complete] {
-    border-color: var(--color-positive-line);
+  .stage-strip button[aria-selected='true'] {
+    border-color: var(--stage, var(--color-accent));
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .stage-strip small {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-dot {
+    display: inline-block;
+    flex: none;
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--stage, var(--color-accent));
+  }
+
+  /* Two-column layout: sticky stage/chapter rail + spacious main column */
+  .course-shell {
+    display: grid;
+    grid-template-columns: var(--size-rail-wide) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .course-rail {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-toolbar-offset));
+    max-height: calc(100dvh - var(--header-height) - var(--space-toolbar-pad));
+    overflow-y: auto;
+    padding-right: var(--space-3);
+    border-right: var(--size-hairline) solid var(--color-line);
+    scrollbar-width: thin;
+  }
+
+  .rail-sticky {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-2);
+  }
+
+  .rail-toggle-all {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  .rail-toggle-all:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .rail-stage {
+    border-radius: var(--radius-control);
+  }
+
+  .rail-stage summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--duration-fast);
+  }
+
+  .rail-stage summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rail-stage summary:hover {
+    background: var(--color-surface-raised);
+  }
+
+  .rail-stage-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .rail-stage-count {
+    flex: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rail-stage-count[data-complete] {
     color: var(--color-positive);
   }
 
-  .jump-number {
+  .rail-chapters {
+    display: grid;
+    gap: var(--space-half);
+    padding: var(--space-1) 0 var(--space-2) var(--space-3);
+  }
+
+  .rail-chapters a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-mark);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .rail-chapters a:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .rail-chapters a[aria-current] {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .rail-num {
     font-family: var(--font-pixel);
     font-size: var(--text-tiny);
+    opacity: 0.7;
+  }
+
+  .rail-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rail-ch-count {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rail-chapters a[data-complete] .rail-ch-count {
+    color: var(--color-positive);
+  }
+
+  /* Main content column */
+  .course-main {
+    display: grid;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+
+  .stage-section {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .stage-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(var(--size-progress-col-min), var(--size-progress-col-max));
+    align-items: end;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-left: var(--size-accent-bar) solid var(--stage, var(--color-accent));
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  .stage-head-copy {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .stage-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .stage-head h2 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+  }
+
+  .stage-head-progress {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .stage-chapters {
+    display: grid;
+    gap: var(--space-7);
   }
 
   .chapter {
     display: grid;
-    gap: var(--space-5);
-    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+    gap: var(--space-4);
+    scroll-margin-top: calc(var(--header-height) + 5rem);
   }
 
   .chapter-head {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(var(--size-progress-mini), var(--size-progress-wide));
+    grid-template-columns: auto minmax(0, 1fr) minmax(var(--size-progress-col-min), var(--size-progress-col-max));
     align-items: start;
-    gap: var(--space-2) var(--space-5);
-    padding-top: var(--space-5);
+    gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-4);
     border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .stage-chapters > .chapter:first-child .chapter-head {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .chapter-number {
     color: var(--color-accent);
     font-family: var(--font-pixel);
-    font-size: var(--text-heading);
-    line-height: var(--leading-display);
+    font-size: var(--text-feature);
+    line-height: var(--leading-tight);
+    padding-top: var(--space-half);
   }
 
   .chapter-text {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
-  .chapter-text h2 {
+  .chapter-text h3 {
     font-size: var(--text-h2);
+    line-height: var(--leading-tight);
   }
 
   .summary {
-    max-width: var(--size-measure);
+    max-width: 60ch;
     color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
   }
 
   .chapter-progress {
     display: grid;
     gap: var(--space-2);
-    padding-top: var(--space-2);
+    padding-top: var(--space-1);
+  }
+
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .empty > div {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .empty button {
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .empty button:hover {
+    border-color: var(--color-control-line);
+  }
+
+  @media (max-width: 64rem) {
+    .course-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-rail {
+      display: none;
+    }
+
+    .mobile-jump {
+      display: block;
+      flex: 1 1 var(--size-filter-min);
+    }
   }
 
   @media (max-width: 45rem) {
+    .hub-next,
+    .stage-head,
+    .chapter-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .chapter-head {
       grid-template-columns: auto minmax(0, 1fr);
     }
 
     .chapter-progress {
       grid-column: 1 / -1;
+    }
+
+    .count {
+      margin-left: 0;
     }
   }
 </style>

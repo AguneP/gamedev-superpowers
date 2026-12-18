@@ -1113,5 +1113,334 @@
     "hint": "A partial group still counts as a whole group.",
     "why": "Fifteen groups cover 960 particles. The sixteenth brings you to 1,024 threads. Check the index before writing so the last 24 threads skip the buffer.",
     "source": "https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders.html"
+  },
+  {
+    "kind": "tune",
+    "lesson": "jump-arcs-from-height-and-time",
+    "prompt": "At 240 px/s your jump peaks at 36 px. With the same gravity, pick a takeoff speed that peaks at the coin, 144 px up.",
+    "scene": "jump",
+    "reference": 240,
+    "referenceDistance": 36,
+    "target": 144,
+    "fastest": 540,
+    "verb": "Jump",
+    "hint": "Four times the height needs how many times the launch speed?",
+    "why": "Peak height scales with launch speed squared (h = v² / 2g). Reaching 4× the height takes √4 = 2× the speed, so 480 px/s.",
+    "source": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building"
+  },
+  {
+    "kind": "tune",
+    "lesson": "rigid-bodies",
+    "prompt": "A crate launched at 200 px/s skids 80 px across ice before stopping. Pick a speed that parks it at the flag, 320 px away.",
+    "scene": "slide",
+    "reference": 200,
+    "referenceDistance": 80,
+    "target": 320,
+    "fastest": 480,
+    "verb": "Slide",
+    "hint": "Constant kinetic friction scales stopping distance with speed squared.",
+    "why": "Stopping distance equals v² / 2μg. Four times the skid distance requires twice the initial speed: 400 px/s.",
+    "source": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
+  },
+  {
+    "kind": "tune",
+    "lesson": "integrators",
+    "prompt": "A 45° throw at 220 px/s lands 100 px away. Ignore drag and set the launch speed to drop it in the basket, 225 px away.",
+    "scene": "throw",
+    "reference": 220,
+    "referenceDistance": 100,
+    "target": 225,
+    "fastest": 440,
+    "verb": "Throw",
+    "hint": "Notice that 225 ÷ 100 = 2.25, which has a clean square root.",
+    "why": "Range at a fixed angle grows with v². Scaling by √(225 ÷ 100) = 1.5 gives 220 × 1.5 = 330 px/s.",
+    "source": "https://gafferongames.com/post/integration_basics/"
+  },
+  {
+    "kind": "order",
+    "lesson": "shadow-maps",
+    "prompt": "Cast a directional shadow with a standard shadow map.",
+    "items": [
+      "Render scene depth from the light's view",
+      "Project the shaded surface point into light space",
+      "Compare its depth against the stored shadow map"
+    ],
+    "hint": "The light needs its depth map before the camera pass can sample it.",
+    "why": "First you record the closest surface the light can see. During camera shading, any point farther from the light than that stored depth lies in shadow.",
+    "source": "https://doi.org/10.1145/965139.807402"
+  },
+  {
+    "kind": "order",
+    "lesson": "tone-mapping",
+    "prompt": "Turn raw HDR lighting into a display-ready frame.",
+    "items": [
+      "Accumulate lighting in linear HDR",
+      "Compress bright highlights with a tone mapper",
+      "Encode the result into sRGB for the monitor"
+    ],
+    "hint": "Lighting math needs unbounded linear values before display compression.",
+    "why": "Light adds linearly in HDR. Tone mapping pulls highlights above 1.0 into display range, and gamma encoding prepares the image for the panel.",
+    "source": "http://filmicworlds.com/blog/filmic-tonemapping-operators/"
+  },
+  {
+    "kind": "order",
+    "lesson": "rollback-netcode",
+    "prompt": "Recover from a mispredicted remote punch in rollback netcode.",
+    "items": [
+      "Receive the opponent's real input for a past frame",
+      "Restore the saved state from that frame",
+      "Resimulate forward to the current frame"
+    ],
+    "hint": "You can't replay the real input until you jump back to when it happened.",
+    "why": "Rollback rewinds to the mispredicted frame, applies the true remote input, and fast-forwards silently through the remaining frames in one tick.",
+    "source": "https://github.com/pond3r/ggpo"
+  },
+  {
+    "kind": "order",
+    "lesson": "wave-function-collapse",
+    "prompt": "Run one step of Wave Function Collapse on a tile grid.",
+    "items": [
+      "Choose an uncollapsed cell with fewest legal tiles",
+      "Collapse that cell to one allowed tile",
+      "Propagate neighbor constraints across the grid"
+    ],
+    "hint": "Start where the grid is already most constrained.",
+    "why": "Picking the lowest-entropy cell reduces dead ends. Choosing one tile then prunes impossible neighbors, which cascades outward.",
+    "source": "https://github.com/mxgmn/WaveFunctionCollapse"
+  },
+  {
+    "kind": "order",
+    "lesson": "navmesh-generation",
+    "prompt": "Bake a Recast-style navigation mesh from raw level geometry.",
+    "items": [
+      "Voxelize walkable surfaces into a heightfield",
+      "Merge open regions into convex polygons",
+      "Link shared polygon edges for pathfinding"
+    ],
+    "hint": "A heightfield turns messy overlapping triangles into clean walkable floor.",
+    "why": "Voxelizing handles overlapping ramps and props cleanly, polygonization shrinks the graph, and edge links let A* traverse rooms quickly.",
+    "source": "https://github.com/recastnavigation/recastnavigation"
+  },
+  {
+    "kind": "order",
+    "lesson": "entity-component-system",
+    "prompt": "Move every physics entity cleanly in an ECS frame.",
+    "items": [
+      "Query archetypes holding Position and Velocity",
+      "Walk the tightly packed component arrays",
+      "Write each updated Position back in place"
+    ],
+    "hint": "Matching archetypes happens before iterating component data.",
+    "why": "Archetype queries locate contiguous memory chunks once, letting the tight inner loop stream linearly through CPU cache lines.",
+    "source": "https://github.com/SanderMertens/ecs-faq"
+  },
+  {
+    "kind": "order",
+    "lesson": "sound-occlusion",
+    "prompt": "Muffle a gunshot fired behind a concrete wall.",
+    "items": [
+      "Cast a ray between listener and sound source",
+      "Measure the blocking walls along that path",
+      "Apply low-pass filtering and volume attenuation"
+    ],
+    "hint": "High frequencies die first when sound passes through solid geometry.",
+    "why": "First detect whether solid geometry blocks the direct path, then cut high frequencies and gain so the shot sounds convincingly behind cover.",
+    "source": "https://www.audiokinetic.com/en/library/edge/?source=SDK&id=spatial_audio.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "damage-formulas",
+    "prompt": "Armor reduces damage via damage × 100 ÷ (100 + armor). A knight with 100 armor takes a 200-damage hit. How much damage lands?",
+    "answer": 100,
+    "unit": "dmg",
+    "max": 200,
+    "step": 5,
+    "tolerance": 0,
+    "hint": "Plug 100 into the denominator first.",
+    "why": "100 ÷ (100 + 100) is 0.5, cutting 200 damage in half to 100. Every 100 armor adds another 100% effective HP without ever hitting 100% immunity.",
+    "source": "https://doi.org/10.1201/9781315156422"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "loot-tables-and-pity",
+    "prompt": "A boss chest has a 10% drop chance with no pity system. After opening 2 independent chests, what percentage of players still have zero drops?",
+    "answer": 81,
+    "unit": "%",
+    "max": 100,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Multiply the miss probability by itself.",
+    "why": "Missing once is 0.9; missing twice in a row is 0.9 × 0.9 = 0.81, or 81% — not 80%, because independent rolls don't simply add.",
+    "source": "https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "gamma-linear",
+    "prompt": "An artist paints mid-gray at 0.50 in sRGB (gamma ≈ 2.2). Roughly what linear light intensity (0.5^2.2) does that represent?",
+    "answer": 0.22,
+    "unit": "linear",
+    "max": 1,
+    "step": 0.01,
+    "tolerance": 0.03,
+    "hint": "Half brightness on screen is much less than half the physical light.",
+    "why": "0.5^2.2 ≈ 0.218. Human vision is far more sensitive to darks than brights, so sRGB dedicates half its range to the bottom ~22% of physical light.",
+    "source": "http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "vr-frame-budget",
+    "prompt": "A 120 Hz VR headset allows 8.33 ms per frame. Rendering each eye separately takes 5.4 ms per eye. How many milliseconds over budget are you?",
+    "answer": 2.47,
+    "unit": "ms",
+    "max": 8,
+    "step": 0.05,
+    "tolerance": 0.25,
+    "hint": "Double the single-eye cost before subtracting the frame budget.",
+    "why": "Two eyes cost 10.8 ms total, exceeding the 8.33 ms budget by 2.47 ms. Single-pass stereo and foveation exist to win back that gap.",
+    "source": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "snapshot-delta-compression",
+    "prompt": "An arena spans 0 to 1,000 meters and you quantize coordinates to whole meters (1,001 distinct values). What is the minimum bit width per axis?",
+    "answer": 10,
+    "unit": "bits",
+    "max": 20,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Find the smallest power of two that is at least 1,001.",
+    "why": "9 bits hold only 512 values; 10 bits hold 1,024 values (0–1023), covering all 1,001 meter positions cleanly.",
+    "source": "https://gafferongames.com/post/snapshot_compression/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "draw-calls",
+    "prompt": "A forest holds 400 trees, each built from 3 separate meshes (trunk, branches, leaves) with no batching or instancing. How many draw calls is the forest?",
+    "answer": 1200,
+    "unit": "calls",
+    "max": 2400,
+    "step": 20,
+    "tolerance": 0,
+    "hint": "Every unbatched mesh on every tree submits its own draw call.",
+    "why": "400 × 3 = 1,200 draw calls. Merging materials or using GPU instancing collapses that entire forest into a handful of calls.",
+    "source": "https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "bvh-construction",
+    "prompt": "A perfectly balanced binary BVH splits 1,024 triangles in half at every level until each leaf holds 1 triangle. How many splits deep is the tree?",
+    "answer": 10,
+    "unit": "levels",
+    "max": 20,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Count how many times you can halve 1,024 down to 1.",
+    "why": "2^10 = 1,024, so a balanced binary BVH reaches any triangle in 10 bounding-box tests instead of testing all 1,024.",
+    "source": "https://publications.sci.utah.edu/publications/wald07/fastbuild.pdf"
+  },
+  {
+    "kind": "bug",
+    "lesson": "shadow-maps",
+    "prompt": "Lit floors are covered in dark striped shadow acne, and raising bias makes it worse. Which line pushes depth the wrong way?",
+    "lines": [
+      "mapDepth = sampleShadow(lightUV)",
+      "bias = 0.005",
+      "inShadow = (fragDepth + bias) > mapDepth",
+      "return inShadow ? 0.2 : 1.0"
+    ],
+    "answer": 2,
+    "hint": "Adding bias makes the surface appear even farther from the light.",
+    "why": "Subtract bias with (fragDepth - bias) > mapDepth (or add bias to mapDepth). Pushing fragDepth closer to the light prevents a surface from shadowing itself.",
+    "source": "https://doi.org/10.1145/965139.807402"
+  },
+  {
+    "kind": "bug",
+    "lesson": "invincibility-frames",
+    "prompt": "Players only take damage during their post-hit blink and are immune the rest of the time. Which line flips the guard?",
+    "lines": [
+      "if invulnTimer > 0:",
+      "    hp -= damage",
+      "    invulnTimer = 0.8",
+      "    triggerBlink()"
+    ],
+    "answer": 0,
+    "hint": "When should incoming damage be ignored?",
+    "why": "Guard with if invulnTimer <= 0 (or return early when invulnTimer > 0). Checking > 0 inverted the protection window.",
+    "source": "https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility"
+  },
+  {
+    "kind": "bug",
+    "lesson": "steering-behaviors",
+    "prompt": "Enemies using Seek flee straight away from the player instead of chasing. Which line reverses the target vector?",
+    "lines": [
+      "toTarget = enemy.pos - player.pos",
+      "desired = normalize(toTarget) * maxSpeed",
+      "steer = desired - enemy.vel",
+      "enemy.vel += steer * dt"
+    ],
+    "answer": 0,
+    "hint": "A vector from A to B is B minus A.",
+    "why": "Compute toTarget = player.pos - enemy.pos. Subtracting target from agent points away from the player, turning Seek into Flee.",
+    "source": "https://www.red3d.com/cwr/steer/gdc99/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "gamma-linear",
+    "prompt": "Blending red and green lights produces muddy dark brown at the midpoint. Which line blends in the wrong color space?",
+    "lines": [
+      "a = sampleSRGB(texA)",
+      "b = sampleSRGB(texB)",
+      "out = mix(a, b, 0.5)",
+      "return toSRGB(out)"
+    ],
+    "answer": 2,
+    "hint": "Were a and b converted to linear light before mixing?",
+    "why": "Convert sRGB textures to linear space before mixing (or let the GPU hardware sRGB sampler decode them). Mixing encoded values darkens midtones and double-encodes on output.",
+    "source": "http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "quaternions",
+    "prompt": "Spinning a spaceship by a small yaw increment distorts its orientation and eventually breaks normalization. Which line combines rotations wrong?",
+    "lines": [
+      "delta = quatFromAxisAngle(UP, yaw * dt)",
+      "ship.rot = ship.rot + delta",
+      "ship.rot = normalize(ship.rot)",
+      "applyTransform(ship)"
+    ],
+    "answer": 1,
+    "hint": "How do you compose two 3D rotations represented as quaternions?",
+    "why": "Compose rotations with quaternion multiplication: ship.rot = delta * ship.rot. Component-wise addition blends axes linearly rather than composing rotations.",
+    "source": "https://doi.org/10.1145/325165.325242"
+  },
+  {
+    "kind": "bug",
+    "lesson": "z-fighting",
+    "prompt": "Distant walls shimmer and flicker through decals across a 10 km landscape. Which line throws away most of the depth buffer's precision?",
+    "lines": [
+      "fov = 60",
+      "nearPlane = 0.0001",
+      "farPlane = 10000",
+      "proj = perspective(fov, aspect, nearPlane, farPlane)"
+    ],
+    "answer": 1,
+    "hint": "Standard perspective depth precision is concentrated close to the near clip plane.",
+    "why": "Setting nearPlane = 0.0001 spends nearly all precision within the first meter. Pushing nearPlane out (e.g., 0.1–0.5) or using reversed-Z restores distant depth resolution.",
+    "source": "https://developer.nvidia.com/content/depth-precision-visualized"
+  },
+  {
+    "kind": "bug",
+    "lesson": "camera-deadzone",
+    "prompt": "Walking past the right edge of the deadzone snaps the camera backward to the left. Which line applies the wrong sign?",
+    "lines": [
+      "dx = player.x - cam.x",
+      "if dx > deadzoneHalf:",
+      "    cam.x -= (dx - deadzoneHalf)",
+      "applyCamera(cam.x)"
+    ],
+    "answer": 2,
+    "hint": "When player.x is to the right of cam.x, which way should cam.x move?",
+    "why": "Use cam.x += (dx - deadzoneHalf). Moving the camera forward by the overshoot keeps the player pinned smoothly to the deadzone edge.",
+    "source": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers"
   }
 ]

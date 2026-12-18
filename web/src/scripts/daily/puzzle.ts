@@ -17,7 +17,10 @@ export type Puzzle = Base & { hint: string } & (
   | { kind: 'tune'; scene: TuneScene; reference: number; referenceDistance: number; target: number; fastest: number; verb: string }
 );
 
-export type Question = (Puzzle | (Base & { kind: 'quiz'; answers: string[] })) & { name: string };
+export type Question = (Puzzle | (Base & { kind: 'quiz'; answers: string[]; hint?: string })) & {
+  name: string;
+  topic?: string;
+};
 export type Round = Question & { shown: string[] };
 
 export const formats = {
@@ -67,11 +70,11 @@ export function buildPuzzle(day: number, pool: Question[]): Round[] {
     if (question.kind === 'order' && shown.every((s, i) => s === options[i])) shown.push(shown.shift()!);
     return { ...question, shown };
   };
-  const physics = Math.floor((day + 3) / 6);
+  const physics = Math.floor((day + 1) / 4);
   const look = deal('look');
   const order = deal('order');
-  // Reserve the narrow physics deck before choosing from the full lesson bank.
-  const tune = day % 6 === 2 ? deal('tune', physics) : null;
+  // Reserve the physics deck before choosing from the full lesson bank.
+  const tune = day % 4 === 2 ? deal('tune', physics) : null;
   return [look, order, deal('quiz'), tune ?? deal('estimate', day - 1 - physics), deal('bug')];
 }
 

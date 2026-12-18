@@ -6,13 +6,16 @@ import {
   chapterTitle,
   findDemoScripts,
   isDeepDive,
+  lessonLevel,
   lessonSection,
+  lessonWords,
   lessons,
   questions,
+  readingMinutes,
   stages,
   totals,
 } from '../../lib/handbook';
-import { renderInline } from '../../lib/markdown';
+import { renderInline, splitIntoBullets } from '../../lib/markdown';
 import { url } from '../../lib/site';
 import '../../styles/demo.css';
 import '../../styles/handbook-views.css';
@@ -24,7 +27,7 @@ const demoScripts = Object.fromEntries(
   }),
 );
 
-// Slim payload built at compile time (~80% smaller than loading the 2 MB handbook/data.js).
+// Slim payload built at compile time (no 2 MB handbook/data.js fetch).
 const roadmapData = {
   stages: stages.map((stage) => ({ name: stage.name, ids: stage.chapters.map((c) => c.id) })),
   chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
@@ -32,14 +35,25 @@ const roadmapData = {
   concepts: lessons.map((lesson) => {
     const rawCode = lessonSection(lesson, 'Implementation example');
     const code = rawCode ? rawCode.replace(/^```[\w+-]*\n?|\n?```$/g, '').trim() : '';
+    const whyToday = lessonSection(lesson, 'Why it matters today');
+    const whenToUse = lessonSection(lesson, 'When to use it');
+    const mistakesRaw = lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths');
+    const mistakesTitle = lessonSection(lesson, 'Common mistakes') ? 'Common mistakes' : 'Common myths';
+    const mistakes = mistakesRaw ? splitIntoBullets(mistakesRaw).slice(0, 4).map((item) => renderInline(item)) : [];
     return {
       slug: lesson.slug,
       name: lesson.name,
+      level: lessonLevel(lesson) ?? '',
+      minutes: readingMinutes(lessonWords(lesson)),
       tagline: lesson.tagline,
       taglineHtml: renderInline(lesson.tagline),
       category_id: lesson.category_id,
       text: lesson.text,
       textHtml: renderInline(lesson.text),
+      whyTodayHtml: whyToday ? renderInline(whyToday) : '',
+      whenToUseHtml: whenToUse ? renderInline(whenToUse) : '',
+      mistakesTitle,
+      mistakes,
       code,
       deepDive: isDeepDive(lesson.slug),
     };
@@ -49,19 +63,15 @@ const roadmapData = {
 
 <Base
   title="Study path: learn game development step by step | GameDev Superpowers"
-  description={`Learn game development one technique at a time: read a lesson, play with its demo, then answer one question. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
+  description={`Learn game development one technique at a time: read a lesson, play with its demo, then check your understanding — at your own pace or timed. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
 >
-  <div class="container learn-intro">
-    <p class="kicker">Study path</p>
-    <h1 class="page-title">Read, play, answer</h1>
-    <p class="lead">
-      Go chapter by chapter: read a short lesson, play with its demo, then answer one question. Right answers count as done in <a
-        href={url('lessons/')}>the course</a> too.
-    </p>
-  </div>
-  <div class="container hb roadmap-page" data-roadmap>
+  <div class="container hb study-page" data-roadmap>
     <noscript>
-      <p>The study path needs JavaScript to track your progress. You can still read every lesson in <a href={url('lessons/')}>the course</a>.</p>
+      <div class="noscript-note">
+        <p class="kicker">Study path</p>
+        <h1 class="page-title">Read, play, check your understanding</h1>
+        <p>The study path needs JavaScript to track your progress and run timed reading sessions. You can still read every lesson in <a href={url('lessons/')}>the course</a>.</p>
+      </div>
     </noscript>
   </div>
   <script type="application/json" id="demo-scripts" set:html={JSON.stringify(demoScripts)} />
@@ -75,17 +85,15 @@ const roadmapData = {
 </script>
 
 <style>
-  .learn-intro {
+  .study-page {
+    max-width: var(--size-wide);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
+  }
+
+  .noscript-note {
     display: grid;
     gap: var(--space-3);
-    padding-top: var(--space-7);
-  }
-
-  .learn-intro .lead {
     max-width: var(--size-measure);
-  }
-
-  .roadmap-page {
-    padding-top: var(--space-6);
   }
 </style>

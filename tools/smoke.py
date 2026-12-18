@@ -124,17 +124,31 @@ def main():
         page.goto(f"{base}/demos/", wait_until="networkidle")
         assert page.locator('canvas[data-demo]').count() >= 180
 
-        # 4. Study path, Roadmap, Sources, Books: must render WITHOUT downloading 2 MB handbook/data.js
+        # 4. Course, Study path, Roadmap, Sources, Books: must render WITHOUT downloading 2 MB handbook/data.js
+        page.goto(f"{base}/lessons/", wait_until="networkidle")
+        assert page.locator("[data-stage-tab]").count() >= 7, "Course missing stage tabs"
+        page.locator('[data-stage-tab="2"]').click()
+        assert page.locator('[data-stage-section="2"]').is_visible()
+        assert not page.locator('[data-stage-section="1"]').is_visible()
+        page.locator('[data-stage-tab="all"]').click()
+
         page.goto(f"{base}/roadmap/", wait_until="networkidle")
         assert page.locator("[data-plan-item]").count() > 0, "Roadmap shows no items"
 
         page.goto(f"{base}/learn/", wait_until="networkidle")
         page.wait_for_selector(".trail .step")
+        # Timed mode toggle and presets are directly visible on the Study path
+        page.locator('[data-mode="timed"]').click()
+        assert page.locator('[data-preset="30"]').is_visible(), "Timed duration presets should appear"
+        page.locator('[data-preset="30"]').click()
         page.locator(".trail .step").first.click()
         page.wait_for_selector(".study-session .demo canvas")
+        assert page.locator("[data-clock]").is_visible(), "Timed countdown bar should be visible in timed mode"
         page.locator("[data-ready]").first.click()
+        assert page.locator(".reading-recall[data-locked='true']").count() == 1, "Notes should lock during recall"
         page.locator("[data-answer='0']").click()
         assert "10 XP" in page.locator(".feedback").inner_text()
+        assert page.locator(".reading-recall[data-locked='true']").count() == 0, "Notes should unlock after answering"
 
         page.goto(f"{base}/sources/", wait_until="networkidle")
         page.wait_for_selector(".results article")
@@ -153,6 +167,7 @@ def main():
         # 6. GameDev Daily
         page.goto(f"{base}/daily/", wait_until="networkidle")
         page.wait_for_selector(".daily-round")
+        assert page.locator(".daily-topic").count() == 1, "Daily round missing topic tag"
 
         if "--all" in sys.argv:
             page.goto((ROOT / "tools/demo-test.html").as_uri(), timeout=420000)

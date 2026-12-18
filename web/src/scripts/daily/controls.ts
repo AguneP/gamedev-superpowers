@@ -32,13 +32,14 @@ const descriptions: Record<string, string> = {
 function choices(body: HTMLElement, round: Extract<Round, { kind: 'look' | 'quiz' | 'bug' }>, answer: Answer) {
   const look = round.kind === 'look';
   const code = round.kind === 'bug';
-  const list = element('div', look ? 'daily-pair' : 'daily-options');
+  const list = element('div', look ? 'daily-pair' : code ? 'daily-code' : 'daily-options');
   const items = code ? round.lines : round.shown;
   const correct = code ? round.answer : items.indexOf(look ? round.variants[0] : round.answers[0]);
   const options = items.map((text, i) => {
     const key = code ? String(i + 1) : 'ABC'[i];
-    const option = button('', look ? 'daily-scene' : 'daily-option');
-    const marker = element('span', 'daily-key', key);
+    const option = button('', look ? 'daily-scene' : code ? 'daily-code-line' : 'daily-option');
+    option.dataset.choiceIndex = String(i);
+    const marker = element('span', code ? 'daily-line-num' : 'daily-key', key);
     if (look) {
       const description = descriptions[text] ?? (round.scene === 'ledge' ? 'The runner falls into the gap.' : 'The runner stays on the ground.');
       const canvas = element('canvas');
@@ -65,7 +66,15 @@ function choices(body: HTMLElement, round: Extract<Round, { kind: 'look' | 'quiz
     list.append(option);
     return option;
   });
-  body.append(list);
+  if (code) {
+    const frame = element('div', 'daily-code-frame');
+    const bar = element('div', 'daily-code-bar');
+    bar.append(element('span', '', 'Select the faulty line'), element('span', '', 'Keys 1–' + items.length));
+    frame.append(bar, list);
+    body.append(frame);
+  } else {
+    body.append(list);
+  }
   return options;
 }
 
@@ -273,6 +282,32 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
         less.disabled = more.disabled = input.disabled = false;
         submit.disabled = true;
         input.focus({ preventScroll: true });
+      } else {
+        // Show a clean visual accuracy scale comparing your guess against the target & tolerance band.
+        const minVal = tune ? 0 : Number(input.min);
+        const maxVal = tune ? Math.max(target * 1.4, actual * 1.15, round.referenceDistance * 1.2) : max;
+        const pct = (v: number) => `${Math.max(0, Math.min(100, ((v - minVal) / Math.max(maxVal - minVal, 1e-6)) * 100)).toFixed(2)}%`;
+        const zoneStart = pct(target - tolerance);
+        const zoneWidth = `${Math.max(1.5, ((Math.min(maxVal, target + tolerance) - Math.max(minVal, target - tolerance)) / Math.max(maxVal - minVal, 1e-6)) * 100).toFixed(2)}%`;
+        const gauge = element('div', 'daily-gauge');
+        const track = element('div', 'daily-gauge-track');
+        const zone = element('span', 'daily-gauge-zone');
+        zone.style.left = zoneStart;
+        zone.style.width = zoneWidth;
+        const targetPin = element('span', 'daily-gauge-target');
+        targetPin.style.left = pct(target);
+        const guessPin = element('span', 'daily-gauge-guess');
+        guessPin.style.left = pct(actual);
+        guessPin.dataset.hit = String(correct);
+        track.append(zone, targetPin, guessPin);
+        const legend = element('div', 'daily-row daily-note');
+        const unitLabel = tune ? 'px' : unit;
+        legend.append(
+          element('span', '', `Your ${tune ? 'landing' : 'guess'}: ${tune ? Math.round(actual) : guess} ${unitLabel}`),
+          element('span', '', `Target: ${target} ${unitLabel}${tolerance ? ` (±${Number(tolerance.toFixed(2))})` : ''}`),
+        );
+        gauge.append(track, legend);
+        body.append(gauge);
       }
     };
     if (tune && views.length) {

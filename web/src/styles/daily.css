@@ -1,9 +1,14 @@
 .daily {
-  max-width: var(--size-lesson);
+  max-width: var(--size-session);
   margin-block: var(--space-7) var(--space-section);
   display: grid;
   gap: var(--space-5);
   overflow-wrap: anywhere;
+  transition: max-width var(--duration-slow) var(--ease-out);
+}
+
+.daily[data-summary-view] {
+  max-width: var(--size-summary);
 }
 
 .daily-head,
@@ -145,8 +150,33 @@
   font: var(--text-small) var(--font-mono);
   color: var(--color-accent);
 }
-.daily-step span:last-child { color: var(--color-text-muted); }
+.daily-step-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.daily-topic {
+  padding: var(--space-half) var(--space-2);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-mark);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+}
+.daily-step .daily-score { color: var(--color-text-muted); }
 .daily-step span[data-combo] { color: var(--color-positive); }
+.daily-keys-note {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tiny);
+  opacity: 0.8;
+}
+.daily-why {
+  font-family: var(--font-serif);
+  font-size: var(--text-prose-small);
+  line-height: var(--leading-prose);
+}
 .daily-score { font-variant-numeric: tabular-nums; }
 .daily-track-points {
   margin-left: auto;
@@ -313,6 +343,108 @@
   background: var(--color-code-bg);
   padding-block: var(--space-2);
 }
+
+/* Code editor frame for Debug rounds */
+.daily-code-frame {
+  overflow: hidden;
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-code-bg);
+}
+.daily-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--size-hairline) solid var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tiny);
+}
+.daily-code {
+  display: grid;
+}
+.daily .daily-code-line {
+  display: grid;
+  grid-template-columns: var(--size-line-num) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-none);
+  background: transparent;
+  text-align: left;
+}
+.daily .daily-code-line:last-child {
+  border-bottom: 0;
+}
+.daily .daily-code-line:enabled:hover {
+  background: var(--color-accent-soft);
+}
+.daily-line-num {
+  color: var(--color-text-muted);
+  font-family: var(--font-code);
+  font-size: var(--text-tiny);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+.daily-code-line code {
+  white-space: pre-wrap;
+  font-family: var(--font-code);
+  font-size: var(--text-small);
+  color: var(--color-text);
+}
+
+/* Visual accuracy gauge for Gauge / Tune results */
+.daily-gauge {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--size-hairline) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+.daily-gauge-track {
+  position: relative;
+  height: var(--size-gauge-track);
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+}
+.daily-gauge-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-positive-line);
+}
+.daily-gauge-target {
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  width: var(--size-accent-bar);
+  border-radius: var(--radius-full);
+  background: var(--color-positive);
+  transform: translateX(-50%);
+}
+.daily-gauge-guess {
+  position: absolute;
+  top: 50%;
+  width: var(--size-thumb);
+  height: var(--size-thumb);
+  border: var(--size-focus) solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-negative);
+  transform: translate(-50%, -50%);
+}
+.daily-gauge-guess[data-hit='true'] {
+  background: var(--color-positive);
+}
 .daily .daily-sort li {
   grid-template-columns: auto 1fr auto auto;
   border: var(--size-hairline) solid var(--color-line);
@@ -403,8 +535,52 @@
 .daily-recap .daily-squares { grid-area: marks; }
 .daily-recap meter { grid-area: bar; width: 100%; accent-color: var(--result); }
 .daily-recap-points { grid-area: points; text-align: right; color: var(--result); font-variant-numeric: tabular-nums; }
-.daily-recap .daily-link { grid-area: lesson; font: var(--text-small) var(--font-sans); }
+.daily-recap-links {
+  grid-area: lesson;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font: var(--text-small) var(--font-sans);
+}
+.daily-study-pill {
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  text-decoration: none;
+}
+.daily-study-pill:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.daily-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.daily-summary-col {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.daily-summary-hero {
+  display: grid;
+  gap: var(--space-2);
+}
+.daily-countdown {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
 .daily-chart label[data-current] { color: var(--color-accent); }
+
+@media (max-width: 56rem) {
+  .daily-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
 
 @keyframes daily-rise {
   from { opacity: 0; transform: translateY(var(--space-2)); }

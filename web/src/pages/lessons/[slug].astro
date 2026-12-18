@@ -314,6 +314,9 @@ const schema = {
           <progress class="meter" data-progress-of={chapter.lessons.map(({ slug }) => slug).join(' ')} max={chapter.lessons.length} value="0"
             >{chapter.title} progress</progress
           >
+          <a class="study-check-link" href={`${url('learn/')}#/study/${lesson.slug}`}>
+            Practice this lesson in the Study path (timed &amp; quiz) →
+          </a>
         </div>
         {
           next && (
@@ -713,6 +716,18 @@ const schema = {
     display: grid;
     align-content: start;
     gap: var(--space-3);
+  }
+
+  .study-check-link {
+    width: fit-content;
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .study-check-link:hover {
+    text-decoration: underline;
   }
 
   .done-button {

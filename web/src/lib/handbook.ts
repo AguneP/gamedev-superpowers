@@ -62,6 +62,7 @@ export interface LessonQuestion {
   question: string;
   answers: string[];
   why: string;
+  practice?: { question: string; answers: string[]; why: string }[];
 }
 
 interface Handbook {

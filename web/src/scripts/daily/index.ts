@@ -12,6 +12,14 @@ import { button, element, labels, lessonLink, marks, squareRow } from './ui';
 const shortDate = (day: number) =>
   new Date(dayDate(day) + 'T12:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
+function formatCountdown(ms: number) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = String(Math.floor(total / 3600)).padStart(2, '0');
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+  const s = String(total % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
 /** Counts a number up to its new value so a score change reads as a gain. */
 function countUp(node: HTMLElement, from: number, to: number, format: (n: number) => string) {
   const start = performance.now();
@@ -46,19 +54,36 @@ export async function mountDaily(root: HTMLElement) {
   const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href;
   const response = await fetch(root.dataset.pool!);
   if (!response.ok) throw new Error('Daily questions unavailable');
-  const rounds = buildPuzzle(day, await response.json() as Question[]);
+  const rounds = buildPuzzle(day, (await response.json()) as Question[]);
   const days = load(notice);
   const dayUrl = (n: number) => (n === today ? location.pathname : `${location.pathname}?day=${n}`);
 
   // Keep an open tab on its current puzzle. Offer the next one when UTC rolls over.
+  const nextMidnight = Date.parse(dayDate(today + 1));
   setTimeout(() => {
     const next = element('a', 'daily-link', 'A new day is ready. Play today’s five rounds →');
     next.href = location.pathname;
     track.before(next);
-  }, Date.parse(dayDate(today + 1)) - Date.now());
+  }, Math.max(0, nextMidnight - Date.now()));
 
   let practice = false;
   let results: Played[] = days[day]?.rounds ?? [];
+  let countdownTimer: number | undefined;
+  let activeKeyHandler: ((event: KeyboardEvent) => void) | undefined;
+
+  const clearKeyHandler = () => {
+    if (activeKeyHandler) {
+      document.removeEventListener('keydown', activeKeyHandler);
+      activeKeyHandler = undefined;
+    }
+  };
+  const clearCountdown = () => {
+    if (countdownTimer !== undefined) {
+      window.clearInterval(countdownTimer);
+      countdownTimer = undefined;
+    }
+  };
+
   // The saved entry appears on the first answer, so opening an old day does not mark it started.
   const entry = (): Day | null => {
     if (practice) return null;
@@ -70,19 +95,21 @@ export async function mountDaily(root: HTMLElement) {
   function drawArchive() {
     archive.hidden = today === 1;
     const list = archive.querySelector('[data-days]')!;
-    list.replaceChildren(...Array.from({ length: today }, (_, i) => today - i).map((n) => {
-      const saved = days[n];
-      const item = element('li');
-      const link = element('a');
-      link.href = dayUrl(n);
-      if (n === day) link.setAttribute('aria-current', 'page');
-      const status = finished(saved) ? `${score(saved!.rounds)}` : saved?.rounds.length ? `${saved.rounds.length}/5` : 'Play';
-      const tag = element('span', 'daily-day-score', status);
-      if (finished(saved)) tag.dataset.win = String(score(saved!.rounds) >= WIN);
-      link.append(element('span', 'daily-day-number', '#' + n), element('span', '', n === today ? 'Today' : shortDate(n)), tag);
-      item.append(link);
-      return item;
-    }));
+    list.replaceChildren(
+      ...Array.from({ length: today }, (_, i) => today - i).map((n) => {
+        const saved = days[n];
+        const item = element('li');
+        const link = element('a');
+        link.href = dayUrl(n);
+        if (n === day) link.setAttribute('aria-current', 'page');
+        const status = finished(saved) ? `${score(saved!.rounds)}` : saved?.rounds.length ? `${saved.rounds.length}/5` : 'Play';
+        const tag = element('span', 'daily-day-score', status);
+        if (finished(saved)) tag.dataset.win = String(score(saved!.rounds) >= WIN);
+        link.append(element('span', 'daily-day-number', '#' + n), element('span', '', n === today ? 'Today' : shortDate(n)), tag);
+        item.append(link);
+        return item;
+      }),
+    );
   }
   archive.onkeydown = (event) => {
     if (event.key === 'Escape' && archive.open) {
@@ -95,29 +122,37 @@ export async function mountDaily(root: HTMLElement) {
   });
 
   function drawTrack(index: number) {
-    track.replaceChildren(...rounds.map((round, i) => {
-      const item = element('li');
-      const played = results[i];
-      const grade = played && gradeOf(played);
-      const marker = element('span', 'daily-key', played ? marks[grade!] : String(i + 1));
-      marker.setAttribute('aria-hidden', 'true');
-      item.append(marker, element('span', '', formats[round.kind][0]));
-      if (played) {
-        item.dataset.grade = String(grade);
-        item.append(element('span', 'daily-track-points', String(played.points)));
-        item.append(element('span', 'visually-hidden', `${labels[grade!]}, ${played.points} points`));
-      } else if (i === index) item.setAttribute('aria-current', 'step');
-      return item;
-    }));
+    track.replaceChildren(
+      ...rounds.map((round, i) => {
+        const item = element('li');
+        const played = results[i];
+        const grade = played && gradeOf(played);
+        const marker = element('span', 'daily-key', played ? marks[grade!] : String(i + 1));
+        marker.setAttribute('aria-hidden', 'true');
+        item.append(marker, element('span', '', formats[round.kind][0]));
+        if (played) {
+          item.dataset.grade = String(grade);
+          item.append(element('span', 'daily-track-points', String(played.points)));
+          item.append(element('span', 'visually-hidden', `${labels[grade!]}, ${played.points} points`));
+        } else if (i === index) item.setAttribute('aria-current', 'step');
+        return item;
+      }),
+    );
   }
 
   function showRound(index: number, focus = true) {
     clearScenes();
+    clearKeyHandler();
+    clearCountdown();
+    root.removeAttribute('data-summary-view');
     const round = rounds[index];
     const slots = tries(round);
     drawTrack(index);
     const card = element('article', 'daily-round');
     const top = element('div', 'daily-row daily-step');
+    const topLeft = element('div', 'daily-step-left');
+    topLeft.append(element('span', '', `${index + 1}/5 · ${formats[round.kind][1]}`));
+    if (round.topic) topLeft.append(element('span', 'daily-topic', round.topic));
     const counter = element('span', 'daily-score');
     const setScore = (from = score(results)) => {
       const run = combo(results);
@@ -125,7 +160,7 @@ export async function mountDaily(root: HTMLElement) {
       counter.toggleAttribute('data-combo', run > 1);
     };
     setScore();
-    top.append(element('span', '', `${index + 1}/5 · ${formats[round.kind][1]}`), counter);
+    top.append(topLeft, counter);
     const prompt = element('h2', '', round.prompt);
     prompt.tabIndex = -1;
     const body = element('div', 'daily-body');
@@ -133,17 +168,34 @@ export async function mountDaily(root: HTMLElement) {
     const help = element('summary', '', `Hint · −${HINT_COST}`);
     hint.append(help);
     if (round.kind === 'quiz') {
+      const clue = round.hint ? `${round.hint}. ` : '';
       const lesson = lessonLink(root, round);
       lesson.target = '_blank';
-      hint.append('Review the lesson in a new tab · ', lesson);
-    } else hint.append(round.hint);
+      hint.append(clue, 'Lesson: ', lesson);
+    } else {
+      hint.append(round.hint);
+    }
     const tip = element('div', 'daily-row daily-note');
-    const feedback = element('span', '', slots === 1 ? `One pick · ${ROUND_POINTS} points` :
-      `${ROUND_POINTS} first try · ${RETRY_POINTS} on retry`);
+    const feedback = element(
+      'span',
+      '',
+      slots === 1 ? `One pick · ${ROUND_POINTS} points` : `${ROUND_POINTS} first try · ${RETRY_POINTS} on retry`,
+    );
     feedback.setAttribute('role', 'status');
     const pips = element('span', 'daily-pips');
     tip.append(feedback, pips, hint);
-    card.append(top, prompt, body, tip);
+
+    const keyHintText =
+      round.kind === 'look'
+        ? 'Keys: A/B pick · H hint'
+        : round.kind === 'quiz'
+          ? 'Keys: A–C pick · H hint'
+          : round.kind === 'bug'
+            ? 'Keys: 1–4 pick line · H hint'
+            : 'Key: H hint';
+    const keyHint = element('p', 'daily-keys-note', keyHintText);
+
+    card.append(top, prompt, body, tip, keyHint);
     stage.replaceChildren(card);
     if (focus) {
       prompt.focus({ preventScroll: true });
@@ -154,6 +206,9 @@ export async function mountDaily(root: HTMLElement) {
     let misses = pending?.misses ?? 0;
     let hinted = pending?.hint ?? false;
     let autoOpen = false;
+    let done = false;
+    let nextButton: HTMLButtonElement | undefined;
+
     const drawPips = () => pips.replaceChildren(squareRow(squares({ misses, solved: false, hint: false, points: 0 }, slots)));
     drawPips();
     const remember = () => {
@@ -186,6 +241,37 @@ export async function mountDaily(root: HTMLElement) {
       hint.open = true;
     }
 
+    activeKeyHandler = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+      const k = event.key.toLowerCase();
+      if (done) {
+        if (event.key === 'Enter' && nextButton) {
+          event.preventDefault();
+          nextButton.click();
+        }
+        return;
+      }
+      if (k === 'h' && hint.isConnected) {
+        event.preventDefault();
+        hint.open = !hint.open;
+        return;
+      }
+      const choices = [...body.querySelectorAll<HTMLButtonElement>('[data-choice-index]')];
+      if (!choices.length) return;
+      let idx = -1;
+      if (round.kind === 'bug' && ['1', '2', '3', '4'].includes(k)) idx = Number(k) - 1;
+      else if (round.kind === 'look' && ['a', 'b', '1', '2'].includes(k)) idx = k === 'a' || k === '1' ? 0 : 1;
+      else if (round.kind === 'quiz' && ['a', 'b', 'c', '1', '2', '3'].includes(k)) {
+        idx = { a: 0, b: 1, c: 2, '1': 0, '2': 1, '3': 2 }[k]!;
+      }
+      if (idx >= 0 && choices[idx] && !choices[idx].disabled) {
+        event.preventDefault();
+        choices[idx].click();
+      }
+    };
+    document.addEventListener('keydown', activeKeyHandler);
+
     function answer(correct: boolean, detail?: string, near?: number) {
       if (!correct && misses + 1 < slots) {
         misses++;
@@ -203,6 +289,7 @@ export async function mountDaily(root: HTMLElement) {
         tip.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         return false;
       }
+      done = true;
       if (!correct) misses++;
       const before = score(results);
       const played: Played = { misses: Math.min(misses, slots), solved: correct, hint: hinted, points: pointsFor(correct, misses, hinted, near) };
@@ -218,7 +305,8 @@ export async function mountDaily(root: HTMLElement) {
       clearScenes();
       drawTrack(index);
       tip.remove();
-      body.querySelectorAll<HTMLButtonElement | HTMLInputElement>('button,input').forEach((control) => control.disabled = true);
+      keyHint.remove();
+      body.querySelectorAll<HTMLButtonElement | HTMLInputElement>('button,input').forEach((control) => (control.disabled = true));
       body.querySelectorAll('.daily-actions, .daily-action').forEach((control) => control.remove());
       card.dataset.grade = String(grade);
       const result = element('div', 'daily-result');
@@ -232,7 +320,7 @@ export async function mountDaily(root: HTMLElement) {
       head.append(verdict, gain);
       result.append(head);
       if (detail) result.append(element('p', 'daily-detail', detail));
-      result.append(element('p', '', round.why));
+      result.append(element('p', 'daily-why', round.why));
       const links = element('div', 'daily-actions');
       links.append(lessonLink(root, round));
       const source = element('a', 'daily-link', round.kind === 'quiz' ? 'Lesson source ↗' : 'Source ↗');
@@ -241,8 +329,11 @@ export async function mountDaily(root: HTMLElement) {
       links.append(source);
       const last = index === rounds.length - 1;
       const next = button(last ? 'See results →' : 'Next round →');
-      next.onclick = () => last ? summary() : showRound(index + 1);
-      result.append(links, next);
+      next.onclick = () => (last ? summary() : showRound(index + 1));
+      nextButton = next;
+      const foot = element('div', 'daily-row');
+      foot.append(next, element('span', 'daily-note', 'Press Enter'));
+      result.append(links, foot);
       card.append(result);
       verdict.focus({ preventScroll: true });
       // Wait until the controls have been replaced with the corrected answer.
@@ -253,6 +344,9 @@ export async function mountDaily(root: HTMLElement) {
   }
 
   function summary() {
+    clearKeyHandler();
+    clearCountdown();
+    root.setAttribute('data-summary-view', '');
     intro();
     drawTrack(-1);
     drawArchive();
@@ -260,6 +354,12 @@ export async function mountDaily(root: HTMLElement) {
     const late = !!days[day]?.late;
     const { played, winRate, average, current, best, distribution } = stats(days, today);
     const card = element('article', 'daily-round daily-summary');
+
+    const grid = element('div', 'daily-summary-grid');
+    const leftCol = element('div', 'daily-summary-col');
+    const rightCol = element('div', 'daily-summary-col');
+
+    const hero = element('div', 'daily-summary-hero');
     const total = element('p', 'daily-total');
     const value = element('span', 'daily-total-value');
     total.append(value, element('span', 'daily-total-max', '/' + MAX_POINTS));
@@ -267,30 +367,62 @@ export async function mountDaily(root: HTMLElement) {
     const title = element('h2', '', points === MAX_POINTS ? 'Perfect run' : points >= WIN ? 'You win' : 'Run complete');
     title.tabIndex = -1;
     card.dataset.grade = points === MAX_POINTS ? '2' : points >= WIN ? '1' : '0';
-    card.append(total, title);
+    hero.append(total, title);
+
+    if (day === today) {
+      const clock = element('p', 'daily-countdown', `Next Daily in ${formatCountdown(nextMidnight - Date.now())}`);
+      countdownTimer = window.setInterval(() => {
+        if (!clock.isConnected) return clearCountdown();
+        const left = nextMidnight - Date.now();
+        clock.textContent = left > 0 ? `Next Daily in ${formatCountdown(left)}` : 'Today’s new Daily is ready!';
+      }, 1000);
+      hero.append(clock);
+    }
+
+    leftCol.append(hero);
 
     const recap = element('ul', 'daily-recap');
+    const learnBase = root.dataset.learnUrl || '/learn/';
     rounds.forEach((round, i) => {
       const result = results[i];
+      const grade = gradeOf(result);
       const row = element('li');
-      row.dataset.grade = String(gradeOf(result));
+      row.dataset.grade = String(grade);
       const bar = element('meter');
       bar.max = ROUND_POINTS;
       bar.value = result.points;
       bar.setAttribute('aria-hidden', 'true');
       const name = element('span', 'daily-recap-name', `${formats[round.kind][2]} ${formats[round.kind][0]}`);
-      row.append(name, squareRow(squares(result, tries(round))), bar,
-        element('span', 'daily-recap-points', String(result.points)), lessonLink(root, round));
+      const linksWrap = element('span', 'daily-recap-links');
+      linksWrap.append(lessonLink(root, round));
+      if (grade < 2) {
+        const study = element('a', 'daily-study-pill', 'Practice in Study path →');
+        study.href = `${learnBase}#/study/${round.lesson}`;
+        linksWrap.append(study);
+      }
+      row.append(
+        name,
+        squareRow(squares(result, tries(round))),
+        bar,
+        element('span', 'daily-recap-points', String(result.points)),
+        linksWrap,
+      );
       recap.append(row);
     });
-    card.append(recap);
+    leftCol.append(recap);
 
     if (!practice) {
-      card.append(shareControls({ rounds, results, day, streak: current, late, url }));
+      rightCol.append(shareControls({ rounds, results, day, streak: current, late, url }));
       const metrics = element('dl', 'daily-stats');
-      for (const [key, value] of [['Played', played], ['Win rate', winRate + '%'], ['Average', average], ['Streak', current], ['Best', best]]) {
+      for (const [key, val] of [
+        ['Played', played],
+        ['Win rate', winRate + '%'],
+        ['Average', average],
+        ['Streak', current],
+        ['Best', best],
+      ]) {
         const item = element('div');
-        item.append(element('dt', '', String(key)), element('dd', '', String(value)));
+        item.append(element('dt', '', String(key)), element('dd', '', String(val)));
         metrics.append(item);
       }
       const chart = element('details', 'daily-chart');
@@ -302,19 +434,26 @@ export async function mountDaily(root: HTMLElement) {
         bar.value = count;
         const from = i * 50;
         bar.setAttribute('aria-label', `${count} runs scoring ${from === MAX_POINTS ? MAX_POINTS : `${from} to ${from + 49}`}`);
-        if (points >= from && points < from + 50 || (i === 10 && points === MAX_POINTS)) row.dataset.current = '';
+        if ((points >= from && points < from + 50) || (i === 10 && points === MAX_POINTS)) row.dataset.current = '';
         row.append(String(from), bar, String(count));
         chart.append(row);
       });
-      card.append(metrics, chart);
-      card.append(element('p', 'daily-note', late ?
-        'Archive runs count toward your stats, not your streak.' :
-        `Finish each day to keep your streak. Score ${WIN} or more to win.`));
-    } else card.append(element('p', 'daily-note', 'Practice leaves your saved score unchanged.'));
+      rightCol.append(metrics, chart);
+      rightCol.append(
+        element(
+          'p',
+          'daily-note',
+          late ? 'Archive runs count toward your stats, not your streak.' : `Finish each day to keep your streak. Score ${WIN} or more to win.`,
+        ),
+      );
+    } else {
+      rightCol.append(element('p', 'daily-note', 'Practice leaves your saved score unchanged.'));
+    }
 
     // Past days you have not finished, newest first, so one run leads to the next.
-    const open = Array.from({ length: today }, (_, i) => today - i).filter((n) => n !== day && !finished(days[n])).slice(0, 6);
-    const actions = element('div', 'daily-actions');
+    const open = Array.from({ length: today }, (_, i) => today - i)
+      .filter((n) => n !== day && !finished(days[n]))
+      .slice(0, 6);
     if (open.length) {
       const more = element('div', 'daily-more');
       more.append(element('h3', '', 'Play another day'));
@@ -325,8 +464,10 @@ export async function mountDaily(root: HTMLElement) {
         list.append(link);
       }
       more.append(list);
-      card.append(more);
+      rightCol.append(more);
     }
+
+    const actions = element('div', 'daily-actions');
     const again = button('Practice this day again', 'daily-secondary');
     again.onclick = () => {
       practice = true;
@@ -335,7 +476,10 @@ export async function mountDaily(root: HTMLElement) {
       showRound(0);
     };
     actions.append(again);
-    card.append(actions);
+    rightCol.append(actions);
+
+    grid.append(leftCol, rightCol);
+    card.append(grid);
     stage.replaceChildren(card);
     title.focus({ preventScroll: true });
     root.scrollIntoView({ block: 'start', behavior: 'instant' });
