@@ -6,7 +6,8 @@
   "name": "Silhouette readability",
   "num": "111",
   "tagline": "Can you recognize a pose with all the detail removed?",
-  "text": "Fill a character with one dark color. The outline and the holes between limbs now carry the whole pose. A bent arm against a jacket disappears. Move the elbow out and the wedge of sky tells you where the arm goes.",
+  "level": "intro",
+  "text": "In a fight you rarely see a character clearly. They are small, moving, half in shadow, and you still have to tell a wind-up from a wave in a fraction of a second. What survives all that is the outline. Fill a character with one dark color and the ==silhouette== carries the whole pose: the shape of the edge and the ==negative space==, the gaps of background between limbs.\n\nIn the demo the same swordsman strikes twice. With the arm in front of the body, the arm and blade vanish into the torso and 0% of them read. Move the elbow out and the wedge of sky between arm and body tells you where the sword is. Animators have tested key poses this way for decades, and game teams do it at the size the player actually sees, because a pose that reads in a close-up can turn into a blob at 32 pixels.\n\nThe cost is that some natural poses have to be pushed: attacks are angled toward the camera, weapons held away from the body, and the clearest pose wins over the most realistic one.",
   "prompt": "Compare the same key pose as a solid shape at gameplay size and at thumbnail size. Keep a visible gap between the hand and the torso at the smallest size.",
   "sections": [
    [
@@ -40,7 +41,8 @@
   "name": "Value grouping",
   "num": "112",
   "tagline": "Make the exit easy to spot even in grayscale.",
-  "text": "Value is how light or dark a shape looks. Group background details into a narrow range and reserve a strong light–dark boundary for a landmark. Compare the two scenes in grayscale to check whether the landmark still stands out.",
+  "level": "core",
+  "text": "A player running through a busy castle courtyard should find the exit without thinking. What the eye finds first is not color but ==value==, how light or dark a shape is. If every window glows, the exit is one bright patch among many; if the background is held in a few close values and only the exit gets a strong light-against-dark edge, it pops even in grayscale.\n\n==Value grouping== means sorting a scene into a few bands (dark, middle, light) and reserving the strongest ==local contrast== for the thing that matters. The demo shows the same courtyard twice and measures the contrast at the exit and at the windows: in the grouped version the exit's contrast is many times the windows'. Squint, or switch the screenshot to grayscale, and you can check it yourself.\n\nThe cost is restraint again: decorative lights, bright props and busy textures have to give up contrast they would like to have, and lighting, fog and post-processing must keep the grouping rather than flatten it.",
   "prompt": "Group scenery into dark, middle and light shapes. Give the exit the strongest local contrast and test the scene without color.",
   "sections": [
    [
@@ -74,7 +76,8 @@
   "name": "Integer pixel scaling",
   "num": "113",
   "tagline": "Keep every texel the same width on screen.",
-  "text": "Nearest sampling keeps edges hard. It cannot divide a display pixel in half. At 2.5×, two source columns must share five output columns, so one gets two and the other three. The bar under each character shows the width of every column.",
+  "level": "core",
+  "text": "Pixel art drawn at 320×180 has to fill a 1920×1080 screen, and a 1366×768 laptop, and a phone. Scale it by a whole number and every art pixel becomes the same block of screen pixels. Scale it by 2.5 and the renderer cannot split a screen pixel in half, so neighbouring art pixels come out two and three screen pixels wide. Lines wobble in thickness and checkerboards turn into stripes; when the camera moves, that unevenness crawls across the image.\n\n==Integer scaling== avoids it: take the largest whole factor that fits, draw with ==nearest-neighbour== sampling, and fill the rest of the screen with a border or extra view. The bar under each character in the demo shows the width of every column: uneven at 2.5×, identical at 3×.\n\nThe cost is the border, and on some screens it is large (1366×768 fits only 4× of 320×180 vertically, leaving bands). Many games accept it, add a little extra visible world, or offer a 'sharp bilinear' option that scales by an integer first and smooths only the last fraction.",
   "prompt": "Use nearest sampling. For a viewport that fits the base image, take the floor of the smaller width and height ratios, then center the integer-scaled result.",
   "sections": [
    [
@@ -108,7 +111,8 @@
   "name": "Parallax layers",
   "num": "114",
   "tagline": "Create depth by scrolling distant scenery more slowly.",
-  "text": "As a camera travels right, nearby objects slide left quickly while distant mountains barely move. Multiply camera travel by a separate factor for each layer. A factor of zero pins a layer to the screen and one follows the world.",
+  "level": "intro",
+  "text": "Look out of a train window and the fence posts whip past while the mountains barely move. That difference in speed, ==motion parallax==, is one of the strongest depth cues we have, and 2D games fake it with ==parallax layers==: the scenery is split into strips, and each strip scrolls at its own fraction of the camera's movement.\n\nMultiply the camera's travel by a ==scroll factor== per layer. A factor of 1 moves with the world (the ground the player walks on), 0 stays pinned to the screen (a far sky), and values between give the layers in between. In the demo the top scene moves everything together and looks like a flat painting; the bottom one moves the hills at 40% and the flat picture becomes a deep valley.\n\nThe costs are small but real: every layer is another full-screen draw with overdraw, layers must repeat seamlessly, and gameplay objects must live on the factor-1 layer, or collisions and visuals stop lining up.",
   "prompt": "Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.",
   "sections": [
    [
@@ -142,7 +146,8 @@
   "name": "Modular environment kits",
   "num": "115",
   "tagline": "Build a reusable wall kit that snaps together without seams.",
-  "text": "A grid places pivots. It does not guarantee the meshes meet. With matching left-edge pivots, the next wall begins one grid step away. Subtract the mesh width from that step to find a gap or overlap.",
+  "level": "core",
+  "text": "Building every room of a game by hand would take forever, so environment artists build a ==modular kit==: a set of walls, floors, doorways and corners that snap together like construction pieces. Skyrim's dungeons were built this way from a few kits reused across hundreds of spaces. The kit only works if every piece fits every other one.\n\nA ==grid== places the ==pivots==; it does not make the meshes meet. If walls snap every 2 m but each mesh is 1.96 m wide, every joint leaves a 4 cm crack that leaks light. The demo shows exactly that: matching left-edge pivots, one grid step apart, and the gap or overlap you get from the mesh width. The rules are dull and essential: one grid unit for the project, consistent pivot corners, widths in whole multiples of the unit, and a test of a straight run and a corner in the engine, not just in the modeling tool.",
   "prompt": "Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.",
   "sections": [
    [
@@ -176,7 +181,8 @@
   "name": "Beveled edges",
   "num": "116",
   "tagline": "Give a hard corner a strip of surface that can catch light.",
-  "text": "A mathematically sharp corner jumps from one face direction to another. A bevel cuts across it and adds intermediate directions. Width controls the size of the cut. Segments divide the cut into more faces. Watch the highlight move across the rim.",
+  "level": "intro",
+  "text": "Real objects have no perfectly sharp corners. Even a machined steel block has a tiny rounded edge, and that edge catches a line of light that tells your eye where one face ends and the next begins. A 3D corner with no width cannot catch anything: the shading jumps straight from one face's brightness to the other's, and the model looks like cardboard.\n\nA ==bevel== cuts across the corner and adds faces with in-between directions. Its ==width== decides how big the highlight is; its ==segments== decide how round the profile is. In the demo the light moves across two crates: the sharp one shows no rim at all, the beveled one draws a bright line along every edge. Games also fake bevels in the ==normal map== (Sunset Overdrive's trim sheets did this for whole buildings), which costs no triangles but only works when the bevel is wide enough to cover a few pixels at gameplay distance.",
   "prompt": "Compare a sharp copy and a beveled copy under a moving light. Choose the smallest width that reads at the target distance, then add segments only where the profile looks faceted.",
   "sections": [
    [
@@ -210,7 +216,8 @@
   "name": "Flat and smooth shading",
   "num": "117",
   "tagline": "Change how light crosses a mesh without changing its outline.",
-  "text": "Flat shading uses one normal direction per face. Smooth shading interpolates vertex normals across each triangle. The shading can look round even when the contour is still made of straight edges. Compare both meshes and toggle the wireframe.",
+  "level": "intro",
+  "text": "Look at a low-poly ball in a game and it may look perfectly round inside but still have straight edges around the outside. That is the difference between shading and shape. Lighting depends on the ==normal==, the direction a surface faces. ==Flat shading== gives each triangle one normal, so every face gets one brightness and the facets show. ==Smooth shading== stores a normal at each vertex, averaged from the faces around it, and the GPU interpolates it across each triangle, so the brightness changes gradually and the facets disappear.\n\nIn the demo both balls have the same 80 triangles. The right one looks round in its shading, but its outline is still made of ten straight sides: smoothing changes the light, never the ==silhouette==. That tells you where to spend triangles: along the outline the player sees, not across flat interiors. It also explains hard edges on mechanical models: a 90° corner should keep split normals, or the shading smears across it.",
   "prompt": "Compare flat and interpolated normals on identical geometry. Inspect the contour against a plain background before increasing mesh density.",
   "sections": [
    [

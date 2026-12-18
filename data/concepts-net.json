@@ -6,7 +6,8 @@
   "category_id": "net",
   "category": "Multiplayer",
   "tagline": "What should a late joiner see?",
-  "text": "A remote procedure call (RPC) asks another machine to run code. Replicated state describes what is true now. Move the join time past the gate opening. Even reliable delivery to everyone connected at that instant leaves the newcomer with a closed gate.",
+  "level": "intro",
+  "text": "Every networked game sends two kinds of things: events and facts. An ==RPC== (remote procedure call) is an event: 'play this sound', 'open this gate now'. ==Replicated state== is a fact: 'the gate is open'. The difference only shows when someone arrives late.\n\nIn the demo a gate opens with a single message to everyone connected. Move the join time past the moment it opened: the newcomer never received the message and sees a closed gate, even though delivery was reliable. With the open flag kept as replicated state, every new or reconnecting player starts from the truth.\n\nThe rule of thumb: anything that is still true later (doors, scores, ownership, health) is state; anything that only matters at that moment (a muzzle flash, a hit sound, a chat bubble) can be an event. Requests from clients are RPCs too, and the server must validate them before it changes any state.",
   "prompt": "Send an open request with a gate ID. Validate the sender and range on the server, set the open flag once and initialize each observer from that flag. Test joining before and after the change.",
   "sections": [
    [
@@ -40,7 +41,8 @@
   "category_id": "net",
   "category": "Multiplayer",
   "tagline": "Which entities need an update?",
-  "text": "Compute a separate set of relevant entities for each connection. The ring tracks one observer. Bright columns are inside its area of interest. Increase the radius and compare payload per second with broadcasting every entity.",
+  "level": "core",
+  "text": "A 100-player match where every client receives every other player 20 times a second sends traffic that grows with the square of the player count. Most of it is wasted: a player at the far side of the map does not need to know where you are. ==Interest management== computes, for each connection, the set of entities it should receive, its ==area of interest==, and sends only those.\n\nThe demo tracks one observer: the bright robots inside the ring are sent, the rest are not, and the header compares the bytes per second with broadcasting everything. The query is usually a spatial grid plus rules (teammates always, enemies in sight, loud events in a larger radius). When an entity enters the set the client gets a full baseline; while it stays, only changes; when it leaves, the client destroys its copy.\n\nIt also fights cheating, because a wallhack cannot reveal a player the server never sent. The cost is CPU on the server (a query per client per update) and the edge cases at the boundary, where entities pop in late if the radius is too tight.",
   "prompt": "Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.",
   "sections": [
    [
@@ -74,7 +76,8 @@
   "category_id": "net",
   "category": "Multiplayer",
   "tagline": "Cross a zone without losing authority",
-  "text": "As a player approaches a boundary, server A can prepare server B while A still simulates movement. Compare a cold transfer with one that starts early. The pause is the preparation time left at the crossing. This simplified model assumes an instantaneous final commit.",
+  "level": "deep",
+  "text": "Large worlds are often split across several servers, each owning a region. When a player walks from one region into the next, ownership of that player has to move from server A to server B without a pause, without losing the last few inputs, and without both servers believing they own the player. That is a ==server transfer== (or handoff).\n\nA cold transfer waits until the player crosses the line, then copies their state, and the player freezes while B loads it. A ==staged transfer== starts earlier: as the player approaches the border, A sends a snapshot to B while A keeps simulating, so at the crossing only a small final delta remains. The demo compares the two; the pause is the preparation time left at the crossing.\n\nThe hard part is correctness. Ownership must change atomically at an agreed tick, with an ==epoch== number that increases on every transfer, so late writes from the old owner (a delayed save, a queued trade) are rejected instead of overwriting newer state. Without it you get duplicated items and rolled-back progress.",
   "prompt": "Stage a snapshot at B while A owns the player. Freeze at an agreed tick, apply the final delta and atomically change the owner and epoch. Reject stale writes and resume from the next input.",
   "sections": [
    [
@@ -112,7 +115,8 @@
   "category_id": "net",
   "category": "Multiplayer",
   "tagline": "Recover a session after the host leaves",
-  "text": "When a player-host disconnects, the replacement may have only a checkpoint. Compare the last confirmed tick with the last saved tick. A retained input log can close the gap if the simulation replays deterministically.",
+  "level": "deep",
+  "text": "In player-hosted games one player's machine is the server. When that player quits or their connection drops, everyone else would be thrown out, unless the session can pick a new host and continue: ==host migration==.\n\nThe new host needs the game state, and that is the hard part. If it only has the last ==checkpoint== the host broadcast, everything since then is lost and players see the world jump back. The demo compares the last confirmed tick with the last saved one. Peers that also keep the confirmed inputs since the checkpoint can replay them, if the simulation is deterministic, and recover the exact state.\n\nThe rest is coordination. Exactly one successor must be chosen (a session service or a fixed rule such as best connection), the old host must lose its authority even if it comes back, and every client must reconnect to the new host within a few seconds. Destiny's mission architecture and Photon's reconnect samples show both halves.",
   "prompt": "Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.",
   "sections": [
    [

@@ -9620,5 +9620,511 @@
   "ok": true,
   "how": "manual",
   "note": "fetched 2026-12-18 (HTTP 200, serves DS-2012-12.text.pdf); server unreachable on a later re-run"
+ },
+ "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques",
+  "blocked": false,
+  "page_title": "GDC Vault - The Ultimate Trim: Texturing Techniques of Sunset Overdrive"
+ },
+ "https://www.fmod.com/docs/2.03/studio/instruments.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.fmod.com/docs/2.03/studio/instruments.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gabrielgambetta.com/client-server-game-architecture.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gabrielgambetta.com/client-server-game-architecture.html",
+  "blocked": false,
+  "page_title": "Client-Server Game Architecture - Gabriel Gambetta"
+ },
+ "https://www.beyondextent.com/deep-dives/trimsheets": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.beyondextent.com/deep-dives/trimsheets",
+  "blocked": false,
+  "page_title": "Beyond Extent │ Trimsheets"
+ },
+ "http://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing",
+  "blocked": false,
+  "page_title": "Ross Bencina &raquo; Real-time audio programming 101: time waits for nothing"
+ },
+ "https://www.slynyrd.com/pixelblog-catalogue": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slynyrd.com/pixelblog-catalogue",
+  "blocked": false,
+  "page_title": "Pixel Art Tutorials - The complete Pixelblog catalogue &mdash; SLYNYRD"
+ },
+ "https://developer.mozilla.org/en-US/docs/Web/API/PannerNode/panningModel": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/PannerNode/panningModel",
+  "blocked": false,
+  "page_title": "PannerNode: panningModel property - Web APIs | MDN"
+ },
+ "https://lospec.com/palette-list": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lospec.com/palette-list",
+  "blocked": false,
+  "page_title": "Palette List"
+ },
+ "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/",
+  "blocked": false,
+  "page_title": "Clarity in League"
+ },
+ "https://words.infil.net/w02-netcode.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://words.infil.net/w02-netcode.html",
+  "blocked": false,
+  "page_title": "Netcode [p1]: Fightin' Words"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine",
+  "blocked": false,
+  "page_title": "MetaSounds in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.ggpo.net/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ggpo.net/",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1025897": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025897",
+  "blocked": false,
+  "page_title": "GDC Vault - Art Direction Bootcamp: Building Worlds Through Shape Language"
+ },
+ "https://www.audiokinetic.com/download/documents/Wwise_SideChaining_Tutorial.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.audiokinetic.com/en/public-library/2026.1.5_9357/?source=Help&id=using_sidechaining",
+  "blocked": false,
+  "page_title": "Using RTPCs to fine-tune the audio mix | Documentation | Audiokinetic"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_parallax2d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_parallax2d.html",
+  "blocked": false,
+  "page_title": "Parallax2D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes",
+  "blocked": false,
+  "page_title": "Pixelblog - 1 - Color Palettes &mdash; SLYNYRD"
+ },
+ "https://technology.riotgames.com/news/valorants-128-tick-servers": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/valorants-128-tick-servers",
+  "blocked": false,
+  "page_title": "VALORANT&#x27;s 128-Tick Servers | Riot Games"
+ },
+ "https://www.audiokinetic.com/en/blog/wwise-hdr-overview-and-best-practices-for-game-mixing": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.audiokinetic.com/en/community/blog/wwise-hdr-overview-and-best-practices-for-game-mixing/",
+  "blocked": false,
+  "page_title": "Audiokinetic"
+ },
+ "https://sound.media.mit.edu/resources/KEMAR.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sound.media.mit.edu/resources/KEMAR.html",
+  "blocked": false,
+  "page_title": "HRTF Measurements of a KEMAR Dummy-Head Microphone"
+ },
+ "https://developer.valvesoftware.com/wiki/Tickrate": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.valvesoftware.com/.within.website/?redir=https://developer.valvesoftware.com/wiki/Tickrate",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html",
+  "blocked": false,
+  "page_title": "AudioStreamRandomizer &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles",
+  "blocked": false,
+  "page_title": "GDC Vault - Visual Effects Bootcamp: Artistic Principles of VFX"
+ },
+ "https://marmoset.co/posts/toolbag-baking-tutorial/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://marmoset.co/posts/toolbag-baking-tutorial/",
+  "blocked": false,
+  "page_title": "The Toolbag Baking Tutorial | Marmoset Toolbag"
+ },
+ "https://docs.blender.org/manual/en/latest/render/cycles/baking.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+  "blocked": false,
+  "page_title": "Render Baking - Blender 5.3 Manual"
+ },
+ "https://www.rfc-editor.org/rfc/rfc5128": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.rfc-editor.org/info/rfc5128/",
+  "blocked": false,
+  "page_title": "RFC 5128: State of Peer-to-Peer (P2P) Communication across Network Address Translators (NATs) | RFC Editor"
+ },
+ "https://developer.nvidia.com/vrworks": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/topics/ai/xr/vrworks",
+  "blocked": false,
+  "page_title": "VRWorks for High-Performance VR Graphics | NVIDIA Developer"
+ },
+ "https://crtdatabase.com/articles/art-design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://crtdatabase.com/articles/art-design",
+  "blocked": false,
+  "page_title": "Developers Speak on Designing Game Artwork for CRTs | CRT Database"
+ },
+ "https://github.com/libretro/slang-shaders": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/libretro/slang-shaders",
+  "blocked": false,
+  "page_title": "GitHub - libretro/slang-shaders · GitHub"
+ },
+ "https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429",
+  "blocked": false,
+  "page_title": "CRYENGINE | Documentation - Texels Per Meter"
+ },
+ "https://learn.foundry.com/modo/content/help/pages/uving/texel_density.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.foundry.com/modo/content/help/pages/uving/texel_density.html",
+  "blocked": false,
+  "page_title": "Texel Density"
+ },
+ "https://bford.info/pub/net/p2pnat/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bford.info/pub/net/p2pnat/",
+  "blocked": false,
+  "page_title": "&ndash; Bryan Ford&#39;s Home Page"
+ },
+ "https://unity.com/blog/engine-platform/choosing-the-resolution-of-your-2d-art-assets": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unity.com/blog/engine-platform/choosing-the-resolution-of-your-2d-art-assets",
+  "blocked": false,
+  "page_title": "Choosing the resolution of your 2D art assets"
+ },
+ "https://lospec.com/pixel-art-tutorials": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lospec.com/pixel-art-tutorials",
+  "blocked": false,
+  "page_title": "Pixel Art Tutorials"
+ },
+ "https://www.rfc-editor.org/rfc/rfc8445": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.rfc-editor.org/info/rfc8445/",
+  "blocked": false,
+  "page_title": "RFC 8445: Interactive Connectivity Establishment (ICE): A Protocol for Network Address Translator (NAT) Traversal | RFC "
+ },
+ "https://www.nesdev.org/wiki/Overscan": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.nesdev.org/wiki/Overscan",
+  "blocked": true
+ },
+ "https://www.gamedeveloper.com/audio/footsteps-informal-game-sound-study": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/audio/footsteps-informal-game-sound-study",
+  "blocked": false,
+  "page_title": "Footsteps – Informal Game Sound Study"
+ },
+ "https://datadrivengamer.blogspot.com/2025/11/superauthenticity-nes-aspect-ratios.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://datadrivengamer.blogspot.com/2025/11/superauthenticity-nes-aspect-ratios.html",
+  "blocked": false,
+  "page_title": "Data Driven Gamer: Superauthenticity: NES aspect ratios"
+ },
+ "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html",
+  "blocked": false,
+  "page_title": "UDIMs - Blender 5.3 Manual"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine",
+  "blocked": false,
+  "page_title": "Networking Overview for Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gafferongames.com/post/snapshot_compression/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/snapshot_compression/",
+  "blocked": false,
+  "page_title": "Snapshot Compression | Gaffer On Games"
+ },
+ "https://developers.meta.com/horizon/essentials/horizon-os-panel-sizing/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/essentials/horizon-os-panel-sizing/",
+  "blocked": true
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_tween.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+  "blocked": false,
+  "page_title": "Tween &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gafferongames.com/post/state_synchronization/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gafferongames.com/post/state_synchronization/",
+  "blocked": false,
+  "page_title": "State Synchronization | Gaffer On Games"
+ },
+ "https://waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/",
+  "blocked": true
+ },
+ "https://www.rfc-editor.org/rfc/rfc4787": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.rfc-editor.org/info/rfc4787/",
+  "blocked": false,
+  "page_title": "RFC 4787: Network Address Translation (NAT) Behavioral Requirements for Unicast UDP | RFC Editor"
+ },
+ "https://developers.meta.com/horizon/design/styles_typography/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/design/styles_typography/",
+  "blocked": true
+ },
+ "https://gdcvault.com/play/1012704/Procedural-Audio-for-Video-Games": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1012704/Procedural-Audio-for-Video-Games",
+  "blocked": false,
+  "page_title": "GDC Vault - Procedural Audio for Video Games: Are we there yet?"
+ },
+ "https://www.gdcvault.com/play/1023010/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023010/",
+  "blocked": false,
+  "page_title": "GDC Vault - Overwatch -  The Elusive Goal: Play by Sound"
+ },
+ "https://github.com/google/oboe": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/google/oboe",
+  "blocked": false,
+  "page_title": "GitHub - google/oboe: Oboe is a C++ library that makes it easy to build high-performance audio apps on Android. · GitHub"
+ },
+ "https://rasterscroll.com/mdgraphics/graphical-effects/transparency/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://rasterscroll.com/mdgraphics/graphical-effects/transparency/",
+  "blocked": false,
+  "page_title": "Transparency &#8211; Raster Scroll Books"
+ },
+ "https://source.android.com/docs/core/audio/latency/contrib": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://source.android.com/docs/core/audio/latency/contrib?auto_signin=false",
+  "blocked": false,
+  "page_title": "Contributors to audio latency &nbsp;|&nbsp; Android OS core topics &nbsp;|&nbsp; Android Open Source Project"
+ },
+ "https://developer.apple.com/documentation/avfaudio/avaudiosession/preferredioBufferDuration": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.apple.com/documentation/avfaudio/avaudiosession/preferredioBufferDuration",
+  "blocked": false,
+  "page_title": "preferredIOBufferDuration | Apple Developer Documentation"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_audioeffectcompressor.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_audioeffectcompressor.html",
+  "blocked": false,
+  "page_title": "AudioEffectCompressor &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/Manual/AudioMixer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/audio/mixer/mixer",
+  "blocked": false,
+  "page_title": "Audio Mixer window • Audio Mixer • 6000.7 • Unity Editor"
+ },
+ "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency",
+  "blocked": false,
+  "page_title": "AudioContext: outputLatency property - Web APIs | MDN"
+ },
+ "https://developers.meta.com/horizon/resources/bp-rendering": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/resources/bp-rendering",
+  "blocked": true
+ },
+ "https://www.fmod.com/docs/2.03/studio/mixing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.fmod.com/docs/2.03/studio/mixing.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developers.meta.com/horizon/design/hands-ui-best-practices/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/design/hands-ui-best-practices/",
+  "blocked": true
+ },
+ "https://developer.android.com/ndk/guides/audio/audio-latency": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.android.com/ndk/guides/audio/audio-latency?auto_signin=false",
+  "blocked": false,
+  "page_title": "Audio latency &nbsp;|&nbsp; Android NDK &nbsp;|&nbsp; Android Developers"
+ },
+ "https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay",
+  "blocked": false,
+  "page_title": "Steam Datagram Relay (Steamworks Documentation)"
+ },
+ "https://docs.libretro.com/shader/crt/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.libretro.com/shader/crt/",
+  "blocked": false,
+  "page_title": "crt - Libretro Docs"
+ },
+ "https://danluu.com/latency-mitigation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://danluu.com/latency-mitigation/",
+  "blocked": false,
+  "page_title": "Latency mitigation strategies (by John Carmack)"
+ },
+ "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html",
+  "blocked": false,
+  "page_title": "Skinning - Blender 5.3 Manual"
  }
 }
