@@ -46,7 +46,6 @@ In the reply, link the source behind one design decision by name and say what yo
 
 - [Fundamentals of Texture Mapping and Image Warping](https://www.cs.cmu.edu/~ph/texfund/texfund.pdf) (Paul S. Heckbert, 1989). Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate.
 - [Survey of Texture Mapping](https://doi.org/10.1109/MCG.1986.276672) (Paul S. Heckbert, 1986). Short overview of the mapping and filtering choices.
-- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §6.2.1 Magnification, §6.2.2 Minification). Nearest, bilinear, trilinear and anisotropic filtering, with images.
 - [Physically Based Rendering, 4th ed.](https://pbr-book.org/) (Pharr, Jakob, Humphreys, 2023, Texture sampling and antialiasing (Ch. 10 Textures and Materials)). Rigorous treatment of filter footprints and ray differentials.
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.
 

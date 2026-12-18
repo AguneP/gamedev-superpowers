@@ -182,20 +182,20 @@
   ],
   "refs": [
    {
-    "first": true,
-    "book": "gpp",
-    "where": "State chapter",
-    "url": "https://gameprogrammingpatterns.com/state.html",
-    "why": "Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples."
-   },
-   {
     "kind": "paper",
     "title": "Statecharts: A Visual Formalism for Complex Systems",
     "by": "David Harel",
     "year": 1987,
     "venue": "Science of Computer Programming 8(3)",
     "doi": "10.1016/0167-6423(87)90035-9",
-    "why": "Hierarchical and parallel states, the answer when a flat FSM explodes in transitions."
+    "why": "Hierarchical and parallel states, the answer when a flat FSM explodes in transitions.",
+    "first": true
+   },
+   {
+    "book": "gpp",
+    "where": "State chapter",
+    "url": "https://gameprogrammingpatterns.com/state.html",
+    "why": "Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples."
    },
    {
     "book": "pgaibe",
@@ -378,12 +378,11 @@
     "why": "Original noise and the idea of summing octaves (fractal sums)."
    },
    {
-    "kind": "report",
-    "title": "Simplex Noise Demystified",
+    "kind": "code",
+    "title": "simplexnoise1234.c",
     "by": "Stefan Gustavson",
-    "year": 2005,
-    "url": "https://itn-web.it.liu.se/~stegu76/simplexnoise/simplexnoise.pdf",
-    "why": "Readable explanation and reference code for simplex noise."
+    "url": "https://raw.githubusercontent.com/stegu/perlin-noise/master/src/simplexnoise1234.c",
+    "why": "Follow lattice selection and gradient contributions in the reference implementation."
    },
    {
     "kind": "interactive",

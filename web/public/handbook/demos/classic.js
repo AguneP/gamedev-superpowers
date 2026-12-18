@@ -589,10 +589,16 @@
   // ---------- Fixed-point math ----------
   const FP_N = 50, FP_TAB = (() => { const t = new Int32Array(4096); for (let k = 0; k < 4096; k++) t[k] = Math.round(Math.sin((k / 4096) * 2 * Math.PI) * 65536); return t; })();
   define('fixed-point-math', {
-    h: 380, hint: 'Two computers move the same fifty stars, and tiny errors grow very fast. Red stars are in the wrong place.',
+    tip: 'Tap to restart with both star fields centered there',
+    h: 380, hint: 'The top pair uses 64-bit and 32-bit floats. The bottom pair shares an integer lookup table and rounding rule. Red stars are in the wrong place.',
     params: [{ k: 'K', label: 'Chaos K', min: 0.5, max: 3, step: 0.1, v: 1.6 }, { k: 'bits', label: 'Fraction bits (bottom)', min: 6, max: 16, step: 1, v: 16 }],
     init: () => ({ t: 0, key: '' }),
-    update(S, dt, P) { const key = `${P.K}|${P.bits}`; if (key !== S.key || S.step >= 1000) { S.key = key; S.step = 0; S.acc = 0; const r = U.rng(9); const init = Array.from({ length: FP_N }, () => [0.3 + r() * 0.4, 0.3 + r() * 0.4]);
+    update(S, dt, P, I) {
+      if (I.mouse.clicked) {
+        S.key = '';
+        S.center = [U.clamp((I.mouse.x % 320) / 320, 0.2, 0.8), U.clamp((I.mouse.y % 190 - 28) / 150, 0.2, 0.8)];
+      }
+      const key = `${P.K}|${P.bits}`; if (key !== S.key || S.step >= 1000) { S.key = key; S.step = 0; S.acc = 0; const r = U.rng(9); const init = Array.from({ length: FP_N }, () => [(S.center?.[0] ?? 0.5) + (r() - 0.5) * 0.4, (S.center?.[1] ?? 0.5) + (r() - 0.5) * 0.4]);
         S.f = [init.map((p) => p.slice()), init.map((p) => [Math.fround(p[0]), Math.fround(p[1])])]; const q = 1 << (16 - P.bits); S.x = [0, 1].map(() => init.map((p) => [Math.round((p[0] * 65536) / q) * q, Math.round((p[1] * 65536) / q) * q])); }
       S.acc += dt; const k = P.K / (2 * Math.PI), kf = Math.round(k * 65536), q = 1 << (16 - P.bits);
       while (S.acc > 1 / 90 && S.step < 1000) { S.acc -= 1 / 90; S.step++;

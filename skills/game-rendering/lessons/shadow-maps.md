@@ -23,7 +23,7 @@ Do not make every light cast shadows: a point light can render six faces every u
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Use cascaded shadow maps for the sun (3–4 cascades fitted to the view, stabilised against camera rotation), a small constant depth bias plus slope-scaled bias and a normal offset of ~1 texel, PCF or a similar soft filter, and tune bias against the worst case: grazing light on flat ground and thin objects touching the floor.
+Start with one depth map and a fixed light. Sweep constant and slope-scaled bias on a ramp with a touching crate. Measure false shadow coverage and contact gap in pixels. Compare a small PCF kernel at the same resolution. For long sun views, test stable cascades under a slow pan.
 
 - **Unity:** Light → Shadows: Depth Bias, Normal Bias; URP asset: Cascade Count, Shadow Resolution, Soft Shadows.
 - **Unreal:** Virtual Shadow Maps (default with Nanite) or cascaded shadow maps; Shadow Bias / Shadow Slope Bias per light. For VSM cost, find invalidations with the Shadow Casters view mode and cut moving casters and WPO (World Position Offset Disable Distance).
@@ -62,10 +62,10 @@ Shadow passes render once for both eyes (they depend on the light, not the eye),
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Casting Curved Shadows on Curved Surfaces](https://doi.org/10.1145/965139.807402) (Lance Williams, 1978). The original shadow-map paper: render depth from the light and compare.
+- [Integrating Realistic Soft Shadows Into Your Game Engine](https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf) (Kevin Myers, Randima Fernando and Louis Bavoil, 2008). Turn a blocker search into a variable filter radius.
+- [Parallel-Split Shadow Maps on Programmable GPUs](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus) (NVIDIA). Compare uniform and logarithmic split distributions.
 - [Common Techniques to Improve Shadow Depth Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps) (Microsoft, 2020). Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams.
 - [Cascaded Shadow Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps) (Microsoft, 2020). Splitting the view into cascades, fitting and stabilising them.
-- [Shadow Mapping](https://learnopengl.com/Advanced-Lighting/Shadows/Shadow-Mapping) (Joey de Vries, 2016). A step-by-step implementation that shows acne, bias, peter-panning and PCF in pictures.
-- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 7 Shadows). Shadow maps, biasing, filtering (PCF, PCSS, VSM) and cascades.
 - [Real-World UE5 Optimization: Lighting & Shadows](https://www.youtube.com/watch?v=1uFR9lXrpyQ) (Tom Looman, 2026). Production audit of lighting and shadows in Far Far West (UE 5.8): Virtual Shadow Map invalidations, the Shadow Casters view mode, light draw distance and scalability.
 - [GPU Profiling & Optimization in Unreal Engine 5 “Far Far West”](https://tomlooman.com/unreal-engine-optimization-farfarwest/) (Tom Looman, 2026). Written companion: GPU profiling CVars, Nanite masked foliage, WPO disable distance, and why distance-field shadows were turned off where Virtual Shadow Maps already cover distant shadows (`r.DistanceFieldShadowing 0`).
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 11 Shadow Map Antialiasing; Ch. 12 Omnidirectional Shadow Mapping). Percentage-closer filtering for soft edges and cube shadow maps for point lights.

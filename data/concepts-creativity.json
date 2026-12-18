@@ -4,9 +4,10 @@
   "category_id": "creativity",
   "category": "Creative craft & ideation",
   "num": "124",
+  "level": "intro",
   "name": "Creative constraints",
   "tagline": "tight limits spark original mechanics",
-  "text": "A blank canvas feels freeing, yet infinite options usually stall a project in endless pitch revisions. Deliberate creative constraints — one button, four colors, a 64×64 grid, a single room, or a 48-hour jam clock — slash the search space so you stop debating what genre to make and start discovering what makes one interaction sing. Many enduring game mechanics were born from strict hardware or self-imposed limits: Downwell's three-button gunboots, Papers Please's single booth, and Baba Is You's word-tile ruleset all emerged by taking choices away until the core idea had to carry the whole experience.",
+  "text": "A blank page with infinite options is where projects stall: every genre, every art style, every mechanic is still possible, so nothing gets made. ==Creative constraints== (one button, four colors, a single room, a 48-hour jam) cut the search space so you stop debating what to make and start finding what makes one interaction good.\n\nIn the demo the top lane leaves eight open choices, thousands of possible games and none started; the bottom lane fixes one button, one rule and four colors and is playable at once. A 2019 review of research on creativity under constraints by Acar, Tarakci and van Knippenberg found the same pattern: limits often help, up to a point. Downwell's gunboots and Papers, Please's single booth came from taking choices away until one core idea had to carry the game.\n\nThe cost is the wrong constraint. A limit only helps if it points at something worth exploring; pick constraints that force a decision about the core, not ones that only remove polish.",
   "prompt": "Pick 2–3 hard constraints before opening the engine (for example: max 2 inputs, 4 colors, 1 core verb, 10-second loop, 1 screen), write them at the top of the project brief, refuse any feature that breaks a constraint during the prototype week, and test at least three distinct mechanics inside that same box before loosening a single limit.",
   "sections": [
    [
@@ -59,9 +60,10 @@
   "category_id": "creativity",
   "category": "Creative craft & ideation",
   "num": "125",
+  "level": "intro",
   "name": "Rapid graybox prototyping",
   "tagline": "find the fun before polishing the art",
-  "text": "The most expensive mistake in game development is building months of art, shaders, menus and lore on top of an unproven core loop. Rapid graybox prototyping separates finding the fun from making it pretty: you assemble a rough playable toy out of untextured boxes and debug lines in a few days, put it in someone's hands, and ask one question — is the 30-second loop compelling on its own? If not, you change the rule or throw the prototype away in an afternoon. Keeping prototypes visually ugly is a deliberate defense against emotional attachment.",
+  "text": "The most expensive mistake in game development is months of art, menus and lore built on a core loop nobody has played. ==Rapid prototyping== separates finding the fun from making it pretty: build a rough playable ==graybox== from untextured shapes in a few days, put it in someone's hands, and ask one question: is the short loop fun on its own?\n\nIn the demo the top team spends 14 days on art before anyone plays; the bottom team makes a new gray prototype every two days, drops the ones that fail, and finds a keeper before the first team has tested anything. Keeping prototypes ugly is deliberate: it is easier to throw away something that looks cheap.\n\nThe cost is discipline. Prototype code is not production code, and the temptation to ship it is strong. Rebuild the winner properly, and resist the ==sunk cost== that makes a long-polished idea hard to drop.",
   "prompt": "Timebox every new mechanic prototype to 1–3 days using untextured primitives, zero menus, and hot-reloadable tuning values; define one falsifiable fun question beforehand; playtest with 2–3 people who did not build it; and either cut it or iterate on the core loop before commissioning a single final art asset.",
   "sections": [
    [
@@ -114,9 +116,10 @@
   "category_id": "creativity",
   "category": "Creative craft & ideation",
   "num": "126",
+  "level": "core",
   "name": "Combinatorial ideation & remixes",
   "tagline": "new genres come from colliding two familiar verbs",
-  "text": "Original games rarely appear out of thin air; they come from colliding a familiar foundation with one unexpected twist. Players need enough recognizable grounding to grasp the controls in seconds, paired with one fresh mechanic that rewires every decision: deckbuilding + dungeon crawler (Slay the Spire), pinball + metroidvania (Yoku's Island Express), Sokoban + grammar rules (Baba Is You), or physics portals + first-person shooter (Portal). Structured remix tools — verb × space × twist matrices, SCAMPER prompts, and reverse assumptions — let human designers generate dozens of surprising hooks systematically instead of waiting for lightning to strike.",
+  "text": "Original games rarely appear from nothing. They usually collide a familiar foundation with one unexpected twist: deckbuilding and dungeon crawling (Slay the Spire), pinball and a Metroidvania (Yoku's Island Express), Sokoban and grammar (Baba Is You). That is ==combinatorial ideation==. Players get enough familiar ground to understand the controls in seconds, plus one new rule that changes every decision.\n\nIn the demo rows are games you know and columns are one new rule; click a square to run that mix. A study of 17.9 million scientific papers by Uzzi and colleagues found the same pattern: the most cited work is mostly conventional with a small dose of ==atypical combination==.\n\nThe cost is shallow mashups. Two genres side by side are not a design; the combination is worth keeping only when the twist changes how the base game is played.",
   "prompt": "Build a 3-column remix matrix (Core Verb × Genre Space × Rule Twist), generate at least 20 raw pairings without filtering, score each for familiarity (can a player grasp it in 10 seconds?) and twist depth (does the twist change strategy every minute?), and pick the top two to graybox.",
   "sections": [
    [
@@ -169,9 +172,10 @@
   "category_id": "creativity",
   "category": "Creative craft & ideation",
   "num": "127",
+  "level": "core",
   "name": "Systemic toys & emergence",
   "tagline": "simple overlapping rules create stories you never scripted",
-  "text": "In a scripted puzzle, key A opens door A and every other experiment fails silently. In a systemic game, objects carry shared physical or elemental properties — wood burns, metal conducts, water extinguishes fire and spreads electricity, wind pushes smoke and gliders — so a handful of consistent rules multiply into hundreds of unscripted solutions. Players remember the stories they invented themselves far longer than cutscenes you wrote for them. The art is keeping the rule matrix small and legible enough that players can predict what will happen before they try it.",
+  "text": "In a scripted puzzle, key A opens door A and every other experiment fails silently. In a ==systemic game==, objects share consistent properties (wood burns, metal conducts, water puts out fire, wind spreads it), so a handful of rules multiply into hundreds of solutions nobody scripted. That is ==emergent play==, and the Breath of the Wild team described building their whole game on a \"chemistry engine\" of this kind.\n\nIn the demo the top room has one scripted solution; in the bottom room every material reacts, and the counter of unplanned reactions keeps climbing. Players remember stories they invented far longer than ones they were told.\n\nThe cost is control and testing. Systems produce exploits and broken sequences, and a rule set too large to predict feels random. Keep the rule matrix small and readable, so players can guess what will happen before they try.",
   "prompt": "Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire, Electricity, Wind), write a compact interaction matrix where every pair has a visible, consistent rule, apply those rules uniformly to player tools, enemies and environment props alike, and build puzzles with a goal rather than a single hardcoded solution.",
   "sections": [
    [
@@ -223,9 +227,10 @@
   "category_id": "creativity",
   "category": "Creative craft & ideation",
   "num": "128",
+  "level": "core",
   "name": "Divergence, convergence & incubation",
   "tagline": "separate generating from judging — and take walks",
-  "text": "Trying to invent new ideas and critique them in the same sentence is like driving with one foot on the gas and the other on the brake. Strong creative work splits the process into distinct phases: diverge first (generate volume rapidly, defer judgment, explore weird dead ends), incubate (step away from the screen for a walk, shower or overnight break so remote associations surface), and then converge ruthlessly with clear criteria. Judging idea #1 right away traps you on the first decent local hill while far better designs sit one valley over.",
+  "text": "Trying to invent ideas and judge them in the same breath is driving with one foot on each pedal. Strong creative work splits it: ==diverge== first (many ideas, judgment deferred), ==incubate== (step away, walk, sleep on it) and only then converge with clear criteria.\n\nIn the demo the top climber judges one idea from the start and stops on the first decent hill; the bottom team spreads eight ideas out, takes a break and finds a much higher peak. Oppezzo and Schwartz measured the walking part: people produced more creative uses for everyday objects while walking than while sitting.\n\nThe cost is time and an end point. Divergence without a deadline never converges. Put a clock on each phase, and write the criteria for choosing before you start generating.",
   "prompt": "Run ideation in three timed blocks: 20 minutes of pure divergence (target 15+ sketches or mechanics with zero criticism allowed), a mandatory incubation break away from the desk (a 15-minute walk or overnight sleep), and a 20-minute convergence pass that scores candidates against your constraints and picks two to prototype.",
   "sections": [
    [
@@ -278,9 +283,10 @@
   "category_id": "creativity",
   "category": "Creative craft & ideation",
   "num": "129",
+  "level": "core",
   "name": "Playtesting & killing your darlings",
   "tagline": "watch players silently, fix the problem not their solution",
-  "text": "Once you have built a level or mechanic, you suffer from designer blindness: you can no longer experience it as a newcomer. The fastest cure is silent observation — put a fresh player in front of your build, ask them to think aloud, and resist every urge to explain the controls or defend a choice. Watch where their eyes linger, where they hesitate, and what they misread. Players are uncanny at pointing to real friction, even when their suggested fix is wrong. And when a clever gimmick you spent a week crafting confuses players or drags down pacing, killing that darling almost always makes the rest of the game shine.",
+  "text": "Once you have built a level, you can no longer see it as a newcomer; economists call this the ==curse of knowledge==. The cure is ==playtesting== in silence: put a fresh player in front of the build, ask them to think aloud, and resist every urge to explain.\n\nIn the demo the top team keeps a side room the designer loves, and players keep getting lost in it; the bottom team watches, cuts the room and adds a clear exit. Players are very good at pointing to real friction, even when the fix they suggest is wrong, so fix the problem they hit, not their proposal.\n\nThe cost is pride. The feature you spent a week on may be the one that confuses everyone. ==Killing your darlings== is a habit you build by deciding in advance what a playtest has to show for a feature to stay.",
   "prompt": "Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions.",
   "sections": [
    [

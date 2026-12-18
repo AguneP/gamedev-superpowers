@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Origins
+
+- A texture pack fits on disk but exceeds the device memory budget: [What fits in a console?](../../game-history/lessons/hardware-generations.md)
+
 ## Gameplay systems
 
 - effects allocate every frame: [Particle system](../../gameplay-systems/lessons/particle-system.md)

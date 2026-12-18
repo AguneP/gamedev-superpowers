@@ -22,7 +22,7 @@ Do not use a normal map for detail that shows in the silhouette against the sky,
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Use a tangent-space normal map for detail smaller than a few centimeters. Import it as data, not as an sRGB color. Convert each pixel from 0 to 1 into -1 to 1, normalize it, and rotate it by the surface's tangent, bitangent and normal. Check which way green points, since OpenGL and DirectX disagree.
+Match the tangent basis used for baking. Decode normal channels as linear data and reconstruct missing Z if needed. Apply the tangent handedness when building the bitangent. Normalize after transforming. Test a mirrored seam under a rotating light before changing the green-channel convention.
 
 - **Unity:** Texture Type = Normal map (sets linear and the right packing). Unity expects OpenGL-style (Y+, green up).
 - **Unreal:** Compression = Normalmap. Unreal expects DirectX-style (Y−); tick 'Flip Green Channel' for Y+ maps.
@@ -44,10 +44,9 @@ Normal maps look flat up close in stereo because the parallax is missing. Use re
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [MikkTSpace](http://www.mikktspace.com/) (Morten S. Mikkelsen, 2011). Defines MikkTSpace, the tangent basis Blender, Substance, Unity and Unreal agree on, with the reference implementation. Baker and renderer must match or seams appear on mirrored UVs.
+- [MikkTSpace](https://github.com/mmikk/MikkTSpace) (Morten S. Mikkelsen). Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker.
 - [Simulation of Wrinkled Surfaces](https://doi.org/10.1145/965139.507101) (James F. Blinn, 1978). Bump mapping: perturbing the normal to fake detail without geometry.
 - [Appearance-Preserving Simplification](https://doi.org/10.1145/280814.280832) (Jonathan Cohen, Marc Olano, Dinesh Manocha, 1998). Baking a high-poly model's normals into a map for a low-poly mesh, the workflow every game uses.
-- [Simulation of Wrinkled Surfaces Revisited](https://scholar.google.com/scholar?q=%22Simulation+of+Wrinkled+Surfaces+Revisited%22+Mikkelsen) (Morten S. Mikkelsen, 2008). The thesis behind MikkTSpace (the original university link is offline; this searches for a current copy). Baker and renderer must use the same tangent basis or seams appear.
 - [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) (Jason L. Mitchell, Gary McTaggart, Chris Green, 2006). Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction.
 - [Half-Life 2 / Valve Source Shading](https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf) (Gary McTaggart, 2004). The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §7.5 Tangent Space; §7.6 Bump Mapping). Building the tangent frame and using it to apply normal maps.

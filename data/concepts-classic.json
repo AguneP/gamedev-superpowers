@@ -6,7 +6,7 @@
   "num": "99",
   "name": "BSP trees",
   "tagline": "split the level by its own walls once, and every view gets a free draw order",
-  "text": "A binary space partitioning (BSP) tree cuts space with a plane, then cuts each half again, until every leaf is a simple convex region. Built offline from a level's walls, it answers 'which side of this wall is the camera on?' at every node, and visiting the near side first gives an exact front-to-back order for any viewpoint, with no sorting at runtime. DOOM (1993) used this with no depth buffer: it walked the tree front to back, marked screen columns as solid once a wall covered them (solidsegs), and skipped whole subtrees whose bounding box was already hidden. Quake added a precomputed visibility set per leaf and used separate BSP hulls for collision against brushes; Source and Unreal kept brush-based BSP for level geometry. The cost is that the tree is static: building it splits polygons, rebuilding is slow, and moving objects have to live outside it. As GPUs got depth buffers and levels became mostly meshes, engines moved to bounding volume hierarchies (BVHs) and grids, which handle moving and arbitrary geometry and can be rebuilt every frame.",
+  "text": "Two crossing walls trade places as you turn. Sorting by wall center can never put both halves in the right order. A ==binary space partition== cuts straddling walls at a dividing line, then repeats on each side. Visit the camera side first and covered columns can stop early. A poor choice of cuts leaves many extra pieces, and moving walls can invalidate the order.",
   "prompt": "Build a 2D BSP tree from a set of wall segments offline: pick a splitter (score = splits*8 + |front-back|), split any segment that straddles it, recurse until each leaf is convex. Store per node the plane and a bounding box per child. At runtime, traverse from the camera: visit the near child first, test the far child's box against the view frustum and a 1D 'covered columns' array, and stop once every screen column is covered. Use the same tree for point-in-leaf queries and segment-vs-world collision. Keep moving objects in a separate BVH or grid. Show a debug view of leaf ids and traversal order.",
   "sections": [
    [
@@ -51,7 +51,8 @@
     "frustum-culling",
     "Frustum culling"
    ]
-  ]
+  ],
+  "level": "deep"
  },
  {
   "slug": "potentially-visible-sets",
@@ -168,7 +169,7 @@
   "num": "102",
   "name": "Lightmaps (baked lighting)",
   "tagline": "pay for bounce light once at build time, read it back as a texture forever",
-  "text": "A lightmap is a texture that stores the lighting on static surfaces, computed offline and sampled at runtime with a second UV set. Because it is baked, it can include expensive effects such as soft shadows and several bounces of indirect light, and the runtime cost is one texture fetch. Quake (1996) stored low-resolution lightmaps per surface and combined them with textures in a surface cache; Source's VRAD compiler bounces light with radiosity, and Half-Life 2 baked three lightmaps per surface, one per basis direction, so normal maps still react to baked light (radiosity normal mapping), and lit moving characters from an ambient cube sampled from the bake. Modern engines bake with path tracers (Unity Progressive Lightmapper, Unreal Lightmass and GPU Lightmass, Godot LightmapGI). The hard parts are UVs and limits: every face needs its own non-overlapping space in the lightmap UVs with padding between charts, texel density must be even, and nothing that moves can change the bake.",
+  "text": "A sunlit ceiling casts a thin bright stripe along the basement wall. The two surfaces sit side by side in a ==lightmap==, a texture of baked lighting. Small copies blend across the seam. Give each surface a unique chart and extend edge colors into a gap. Those margins use space and the bake stays frozen when a wall moves.",
   "prompt": "Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, charts padded by at least 2 texels at the target resolution, texel density matched within 2x across the scene), pack into atlases, path-trace each texel with N bounces and denoise. At runtime sample the lightmap with UV2 for static objects and add realtime direct light only where needed. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.",
   "sections": [
    [
@@ -205,7 +206,8 @@
     "ambient-occlusion",
     "Ambient occlusion"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "deterministic-lockstep",
@@ -317,8 +319,8 @@
   "category": "Systems",
   "num": "105",
   "name": "Fixed-point math",
-  "tagline": "fractions stored in plain integers: fast on old CPUs, identical on every machine",
-  "text": "Fixed-point numbers store a fraction as an integer with an implied scale. DOOM's fixed_t is 16.16: a 32-bit int whose low 16 bits (FRACBITS) are the fraction, so 1.0 is 65536 (FRACUNIT). Addition is a plain integer add; multiplication needs a wider intermediate and a shift back, (a*b) >> 16; division shifts first. Trig comes from lookup tables such as finesine (8192 fine angles). Early-90s 3D used this because floating point was too slow (or absent) on 386 and 486 PCs; Abrash notes that with the Pentium's fast FPU Quake used floats even in the rasteriser inner loop. Fixed point is still used where results must be bit-identical across machines (lockstep networking, replays, cross-platform physics), on DSPs and microcontrollers for audio (q15 and q31 formats), and anywhere you want uniform precision over a known range. The pitfalls are overflow (16.16 tops out near 32768), lost precision for small values, and the need to choose a scale per quantity.",
+  "tagline": "Trade range for predictable rounding",
+  "text": "Two replays drift after tiny rounding differences change a collision. ==Fixed-point arithmetic== stores an integer number of equal-sized units. With 16 fractional bits each unit is 1/65,536. Every machine must still agree on rounding, overflow and update order. More fractional bits leave fewer for the size of the world.",
   "prompt": "Introduce a Fixed type for all simulation state: int64 storage with 32 fractional bits (or int32 with 16 if range allows), operators +,-,* (128-bit or split multiply, then >> FRAC with rounding), / (pre-shift, check divide-by-zero), comparisons, saturating variants, and conversions from float only at load time or for display. Provide sin/cos via a 4096-entry table with interpolation, sqrt via integer Newton steps, and atan2 via table. Add unit tests that compare with double precision over the expected range and a fuzz test for overflow. Ban float in the simulation module with a lint rule.",
   "sections": [
    [
@@ -359,7 +361,8 @@
     "audio-attenuation",
     "Audio attenuation"
    ]
-  ]
+  ],
+  "level": "deep"
  },
  {
   "slug": "signed-distance-fields",
@@ -368,7 +371,7 @@
   "num": "106",
   "name": "Signed distance fields",
   "tagline": "store how far each pixel is from the edge, and the edge stays sharp at any size",
-  "text": "A signed distance field (SDF) stores, at each sample, the distance to the nearest edge of a shape, negative inside and positive outside (or the reverse). Because distance varies smoothly, bilinear filtering of a small SDF texture reconstructs a sharp edge at any magnification: threshold at 0.5 and the shape stays crisp. Chris Green (Valve, 2007) showed this with text and decals stored in 64x64 and 128x128 textures, plus nearly free outlines, glows, soft edges and drop shadows by reading other distance values. Plain SDFs round off sharp corners; multi-channel SDFs (msdf, Chlumský 2015) store three distance channels and take the median to keep corners. Beyond textures, SDFs describe 3D shapes as functions that can be ray-marched (sphere tracing, Hart 1996; Inigo Quilez's shape and blending formulas), and engines bake mesh distance fields for soft shadows, AO and GI (Unreal's Mesh Distance Fields, Godot's SDFGI). TextMeshPro, Godot fonts and many UI systems render text this way.",
+  "text": "Zoom in on a star icon and the tips dissolve. A ==signed distance field== stores how far each texel lies inside or outside the outline. The shader finds the zero crossing and softens it over roughly one screen pixel using derivatives. A single value rounds tight corners. A ==multi-channel field== can preserve them by storing different edges separately, at extra texture and generation cost.",
   "prompt": "Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = range * (screen size of one atlas texel), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.",
   "sections": [
    [
@@ -405,6 +408,7 @@
     "ray-tracing",
     "Ray tracing"
    ]
-  ]
+  ],
+  "level": "deep"
  }
 ]

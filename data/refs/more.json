@@ -231,6 +231,13 @@
     "venue": "Valve Developer Community",
     "url": "https://developer.valvesoftware.com/wiki/Faceposer",
     "why": "Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions."
+   },
+   {
+    "title": "FABRIK Animation Blueprint in Unreal Engine",
+    "by": "Epic Games",
+    "why": "Compare precision, chain roots and iteration caps.",
+    "kind": "doc",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
    }
   ],
   "engines": {
@@ -316,6 +323,21 @@
     "first": true
    },
    {
+    "by": "Kevin Myers, Randima Fernando and Louis Bavoil",
+    "title": "Integrating Realistic Soft Shadows Into Your Game Engine",
+    "url": "https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf",
+    "why": "Turn a blocker search into a variable filter radius.",
+    "kind": "whitepaper",
+    "year": 2008
+   },
+   {
+    "by": "NVIDIA",
+    "title": "Parallel-Split Shadow Maps on Programmable GPUs",
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus",
+    "why": "Compare uniform and logarithmic split distributions.",
+    "kind": "book"
+   },
+   {
     "kind": "article",
     "title": "Common Techniques to Improve Shadow Depth Maps",
     "by": "Microsoft",
@@ -332,20 +354,6 @@
     "venue": "Windows DirectX technical articles",
     "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps",
     "why": "Splitting the view into cascades, fitting and stabilising them."
-   },
-   {
-    "kind": "article",
-    "title": "Shadow Mapping",
-    "by": "Joey de Vries",
-    "year": 2016,
-    "venue": "LearnOpenGL",
-    "url": "https://learnopengl.com/Advanced-Lighting/Shadows/Shadow-Mapping",
-    "why": "A step-by-step implementation that shows acne, bias, peter-panning and PCF in pictures."
-   },
-   {
-    "book": "rtr4",
-    "where": "Ch. 7 Shadows",
-    "why": "Shadow maps, biasing, filtering (PCF, PCSS, VSM) and cascades."
    },
    {
     "kind": "video",
@@ -441,15 +449,6 @@
     "why": "The cheap post-process filter that made AA possible on deferred renderers."
    },
    {
-    "kind": "video",
-    "title": "Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4",
-    "by": "Tom Looman",
-    "year": 2021,
-    "venue": "YouTube (@tom.looman)",
-    "url": "https://www.youtube.com/watch?v=JSub3PQz76M",
-    "why": "Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article."
-   },
-   {
     "kind": "paper",
     "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
     "by": "Chris Green",
@@ -467,6 +466,15 @@
     "venue": "SIGGRAPH 2011 Course",
     "url": "http://www.iryoku.com/aacourse/",
     "why": "Slides from the authors of MLAA, FXAA, SMAA, DLAA and the console AA variants, side by side with costs."
+   },
+   {
+    "kind": "video",
+    "title": "Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4",
+    "by": "Tom Looman",
+    "year": 2021,
+    "venue": "YouTube (@tom.looman)",
+    "url": "https://www.youtube.com/watch?v=JSub3PQz76M",
+    "why": "Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article."
    }
   ],
   "engines": {
@@ -514,15 +522,6 @@
     "venue": "Unity Manual",
     "url": "https://docs.unity3d.com/Manual/LinearLighting.html",
     "why": "Color space setting, sRGB texture flags and what changes when switching."
-   },
-   {
-    "kind": "article",
-    "title": "Gamma Correction",
-    "by": "Joey de Vries",
-    "year": 2016,
-    "venue": "LearnOpenGL",
-    "url": "https://learnopengl.com/Advanced-Lighting/Gamma-Correction",
-    "why": "sRGB textures and framebuffers in practice."
    },
    {
     "kind": "talk",

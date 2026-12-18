@@ -6,8 +6,8 @@
   "num": "79",
   "name": "Forward, deferred and clustered shading",
   "tagline": "how many lights can touch one pixel before the frame dies",
-  "text": "Forward shading lights each object as it is drawn: the pixel shader loops over the lights that affect it. It is simple, handles transparency and MSAA, but cost grows with objects times lights, so engines cap lights per object (often 4-8). Deferred shading first writes surface data (albedo, normal, roughness, depth) into a G-buffer, then lights each screen pixel once per light that covers it. Lighting cost no longer depends on scene complexity, but the G-buffer is heavy: 4-5 render targets at about 20 bytes per pixel is roughly 40 MB written and read every frame at 1080p, MSAA is awkward, and transparent objects still need a forward pass. Tiled and clustered shading fix the many-lights problem for both: the screen is split into tiles (and clusters add depth slices), a compute pass builds a short list of lights per cell, and each pixel only loops over its cell's list. Clustered forward (Forward+) is the common modern default because it keeps forward's flexibility with deferred-like scaling to hundreds of lights.",
-  "prompt": "Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 screen tiles x 24 exponential depth slices), run a compute pass each frame that tests every visible light's bounding sphere against each cluster and writes a compact light-index list, then in the pixel shader find the cluster from screen position and view depth and loop only over its lights. Give every light a finite range so culling works, keep a per-cluster cap (e.g. 64) and show a heatmap debug view of lights per cluster.",
+  "text": "One lantern lights the doorway, yet your shader checks every streetlight in town. ==Tiled shading== lists lights by screen region. Split each tile into depth ranges and you get ==clustered shading==, so the alley behind the door can have its own list. Building and storing lists costs time, and a full list needs a plan for overflow.",
+  "prompt": "Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 screen tiles x 24 exponential depth slices), run a compute pass each frame that tests every visible light's bounding sphere against each cluster and writes a compact light-index list, then in the pixel shader find the cluster from screen position and view depth and loop only over its lights. Give every light a finite range so culling works, keep a per-cluster cap (e.g. 64) and show a heatmap debug view of lights per cluster. On overflow, fall back to a conservative light list and count affected clusters. Compare against an uncapped reference.",
   "sections": [
    [
     "When to use it",
@@ -42,8 +42,17 @@
    [
     "global-illumination",
     "Global illumination"
+   ],
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "restir",
+    "ReSTIR for many lights"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "global-illumination",
@@ -52,24 +61,28 @@
   "num": "80",
   "name": "Global illumination",
   "tagline": "light that bounces before it reaches the eye",
-  "text": "Direct lighting only covers the path light -> surface -> eye. Global illumination (GI) adds the bounces: a red wall tints the floor, a sunlit room lights its own shadowed corners. Baked lightmaps store precomputed bounced light in a texture per static object. They look great and cost almost nothing at runtime, but cannot change when lights or geometry move, need UV2 unwraps, and take minutes to hours to bake. Light probes (irradiance volumes) store bounced light at points in space, often as spherical harmonics (9 coefficients per color channel for order 2), so moving objects can pick it up. Dynamic GI recomputes bounces at runtime: DDGI/RTXGI updates a grid of probes with a few hundred rays each per frame; Lumen traces against distance fields or hardware ray tracing and caches lighting on surfaces; Godot SDFGI traces cascaded signed distance fields. Dynamic GI typically costs several milliseconds per frame and lags a few frames behind sudden changes.",
-  "prompt": "Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for walls, less for distant terrain), place light probes on a grid in playable space (denser near light transitions, ~1-2 m apart) so dynamic objects receive bounce light, and only use a dynamic GI system (DDGI probes with distance-based visibility, Lumen or SDFGI) if lights or geometry change at runtime. Budget dynamic GI at a fixed ms cost, update a subset of probes per frame, and hide the multi-frame lag with hysteresis around 0.95-0.98.",
+  "text": "Move a lamp near a red wall. Even the pale floor in shadow picks up a warm tint. Light struck the paint first and bounced into the room. This indirect light is part of ==global illumination==. Games can remember it at a few points called ==probes==. Blend across a wall by mistake and the dark room next door lights up too.",
+  "prompt": "Bake static indirect lighting and interpolate visibility-aware probes for moving receivers. Add dynamic updates only for changing scenes. Compare direct-only, indirect-only and combined views. Measure wall leakage, update time and frames to settle after a light switch. Reset invalid history.",
   "sections": [
    [
     "When to use it",
-    "Baked when lighting is static (most interiors, stylised games, VR, mobile). Probes always, so characters and props match the baked world. Dynamic GI for time-of-day, destructible or player-built levels, and doors or lights that change the room's lighting, on desktop and current consoles."
+    "Bake a room when its walls and lights stay put. Sample nearby probes for moving characters. A door that opens onto bright sunlight may justify updating the indirect light as you play."
    ],
    [
-    "When a room looks flat",
-    "Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count the exact shadowed point lights (six cube views each) and check which meshes have castShadow enabled: disable castShadow on flat floors and reserve cube-shadow updates for the key or nearest lights, comparing draw calls from the same camera."
+    "Why it matters today",
+    "A baked room can look right until a moving character walks into it. The wall has a lightmap, but the character needs a sample where it stands. Slide the lamp toward the red wall and follow the tinted bounce. A probe beyond a closed partition can be physically close and still be a poor sample."
    ],
    [
     "Implementation example",
-    "```\n// DDGI-style probe update, per frame\nfor probe in probesToUpdate(budget):\n    for i in 0..RAYS_PER_PROBE:\n        dir = sphericalFibonacci(i, RAYS_PER_PROBE) rotated by randomFrameRotation\n        hit = traceRay(probe.pos, dir)\n        radiance[i] = hit ? shadeDirect(hit) + sampleProbes(hit.pos, hit.normal) * albedo : sky(dir)\n    probe.irradiance = lerp(newIrradiance(radiance), probe.irradiance, HYSTERESIS)  // 0.97\n    probe.depth      = lerp(newMeanDistance(radiance), probe.depth, HYSTERESIS)\n\n// shading: trilinear over 8 surrounding probes, weight by Chebyshev visibility from probe.depth\n```"
+    "In the top view, every spot gets the same gray fill. The other two views store a color at each dot. Each dot gathers light from wall patches it can see. The middle view blends the four surrounding dots. The bottom view drops any dot hidden behind a wall, then divides by the remaining weight. If none are visible, only the lamp contributes."
    ],
    [
     "Common mistakes",
     "Light leaking through thin walls because probes on the other side are sampled without a visibility test. Lightmap seams from too little UV padding. Dynamic objects that look pasted-on because no probes were placed. Turning on dynamic GI everywhere when nothing in the level moves. Expecting instant response: probe and surface caches converge over several frames, so a light switched off leaves a fading glow."
+   ],
+   [
+    "Audit local lights before adding fill",
+    "Fix exposure, check color texture decoding and inspect normal maps. In three.js, test a prefiltered room capture as scene.environment with direct lights disabled. Keep the PMREM render target alive until replacement and dispose of it then. Count shadowed point lights, six cube views per update and actual shadow casters. Remove unnecessary casters only after checking for leaks. Report texture bytes, draw calls and frame time from the same camera."
    ]
   ],
   "related": [
@@ -92,6 +105,14 @@
    [
     "uv-mapping",
     "UV mapping"
+   ],
+   [
+    "dynamic-gi",
+    "Dynamic bounce light with DDGI and Lumen"
+   ],
+   [
+    "light-probes",
+    "Light probes and spherical harmonics"
    ]
   ],
   "brain": {
@@ -106,7 +127,8 @@
     "why": "Shows observers are largely insensitive to illumination inconsistencies once regular grid layouts are removed."
    },
    "caveat": "This is about lighting direction on objects, not about color bleeding or overall brightness; missing GI often reads as flat, dark corners, which people do notice."
-  }
+  },
+  "level": "intro"
  },
  {
   "slug": "ambient-occlusion",
@@ -115,7 +137,7 @@
   "num": "81",
   "name": "Ambient occlusion",
   "tagline": "darkening the corners light cannot reach",
-  "text": "Ambient occlusion (AO) estimates how much of the sky or ambient light each point can see. Creases, corners and contact points see less, so they get darker. Screen-space AO (SSAO) samples the depth buffer around each pixel and counts how many samples are blocked. It is cheap (often run at half resolution) but only knows what is on screen: geometry behind or outside the view casts nothing, edges get dark halos, and the result changes as the camera turns. HBAO marches along a few directions in the depth buffer to find the horizon angle, which is more accurate per sample. GTAO integrates the horizon angles with a cosine weight to match ground-truth AO closely, and adds a multi-bounce fit so bright surfaces do not get as dark. Ray-traced AO casts short rays (say 0.5-2 m) against the real scene, so off-screen and hidden geometry occludes correctly, but needs a denoiser at 1 ray per pixel. AO should only darken ambient/indirect light, never direct sunlight.",
+  "text": "A crate seems to float even though it touches the floor. The corner under it sees less of the room, so less indirect light reaches it. ==Ambient occlusion== estimates how much of that surrounding light is blocked. A screen-depth estimate is cheap enough to update as the crate moves, but misses what leaves the picture and can darken the same corner twice.",
   "prompt": "Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise with a depth-aware spatial blur and temporal accumulation. Multiply AO only into indirect diffuse and specular occlusion, not direct lights.",
   "sections": [
    [
@@ -165,7 +187,8 @@
     "why": "First psychophysics on shape-from-shading under uniform diffuse light; supports a dark-means-deep model."
    },
    "caveat": "Observers did better than dark-means-deep alone predicts, so they also use other cues; the study used rendered terrain, not game scenes."
-  }
+  },
+  "level": "core"
  },
  {
   "slug": "reflections",
@@ -174,7 +197,7 @@
   "num": "82",
   "name": "Reflections",
   "tagline": "probes, screen space or rays: pick where it breaks",
-  "text": "Glossy and mirror surfaces need to show what is around them. Reflection probes (cube maps) capture the scene from one point into six faces, prefiltered into mip levels for rough surfaces. They are cheap to sample but only correct at the capture point; parallax correction with a box or sphere proxy helps in rooms. Screen-space reflections (SSR) ray-march the depth buffer in the reflected direction. They line up perfectly with on-screen geometry, but anything off-screen, behind an object or facing away from the camera cannot be reflected, so reflections cut off at screen edges and vanish when you look down. SSR must fall back to probes where the ray fails. Ray-traced reflections trace real rays against the scene, so they work off-screen, but each hit needs shading (materials, lights, shadows), which is the expensive part. Common budgets are half resolution, rays only on surfaces below a roughness cutoff, and a denoiser for glossy results.",
+  "text": "Tilt the camera up and the reflected robot loses its feet. A ==screen-space reflection== follows the reflected direction through the depth image. It has no record of a foot outside the frame or behind another surface. Fade uncertain hits into a ==reflection probe== or render another view for a flat mirror. The probe can be stale and another view costs another draw of the scene.",
   "prompt": "Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.",
   "sections": [
    [
@@ -224,7 +247,8 @@
     "why": "Surface reflectance matching under real versus artificial illumination maps."
    },
    "caveat": "It shows plausible environment statistics matter more than recognizable objects in the reflection; it does not measure tolerance to SSR artifacts in motion."
-  }
+  },
+  "level": "core"
  },
  {
   "slug": "ray-tracing",
@@ -233,7 +257,7 @@
   "num": "83",
   "name": "Real-time ray tracing",
   "tagline": "rays are cheap to cast, expensive to shade",
-  "text": "Ray tracing finds what a ray hits by walking an acceleration structure instead of testing every triangle. GPUs use a two-level bounding volume hierarchy (BVH): a bottom-level structure (BLAS) per mesh holding its triangles, and a top-level structure (TLAS) holding instances of those meshes with transforms. Static meshes build their BLAS once; skinned or deforming meshes must refit or rebuild every frame, and the TLAS is rebuilt every frame. Games use hybrid rendering: rasterise primary visibility as usual, then trace rays only for effects raster does badly (shadows, reflections, GI, AO). The budget is rays per pixel: 1 ray per pixel at 1080p is about 2 million rays, or about 124 million rays per second at 60 fps, per effect. Pipeline ray tracing (DXR 1.0 / Vulkan ray tracing pipelines) uses shader tables to run per-material hit shaders; inline ray tracing (RayQuery in DXR 1.1) traces from any shader and is simpler for shadow or AO rays. The costs are BVH builds, incoherent memory access, and shading at hit points.",
+  "text": "A mirror should show the guard behind you. Send a ==ray== from the mirror into the scene and ask what it hits first. A hierarchy of nested boxes, a ==BVH==, lets one miss skip many triangles. The boxes cost memory and moving a skinned guard can force updates before any ray runs.",
   "prompt": "Add hybrid ray-traced shadows: keep rasterised G-buffer, build one BLAS per static mesh at load (prefer fast trace), refit skinned meshes each frame with full rebuilds every N frames, rebuild the TLAS each frame, and in a compute pass use inline ray queries (RayQuery) from each pixel toward one jittered point on the light with ACCEPT_FIRST_HIT_AND_END_SEARCH. Trace at 1 ray per pixel, mark alpha-tested geometry non-opaque only where needed, then denoise. Log BLAS build time, TLAS build time and trace time separately.",
   "sections": [
    [
@@ -269,8 +293,13 @@
    [
     "shadow-maps",
     "Shadow maps"
+   ],
+   [
+    "bvh-construction",
+    "Building a BVH with surface area costs"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "path-tracing",
@@ -279,7 +308,7 @@
   "num": "84",
   "name": "Path tracing",
   "tagline": "random paths, averaged until the noise goes away",
-  "text": "Path tracing solves lighting by following random light paths from the camera: hit a surface, pick a random bounce direction, repeat, and add up the light found along the way. Averaging many paths per pixel converges to the correct image, with all bounces, soft shadows, glossy reflections and color bleeding. The catch is noise: the error falls with 1/sqrt(N), so halving the noise needs 4x the samples. Offline renderers use hundreds to thousands of samples per pixel; real-time games get about 1-2. Importance sampling picks directions where light is likely (towards bright lights, along the BRDF lobe), and multiple importance sampling (MIS) combines strategies safely. ReSTIR goes further: each pixel keeps a small reservoir of candidate light samples and reuses good candidates from its own history and its neighbors, which makes millions of lights tractable at 1 sample per pixel. Even so, the output is far too noisy to show, so real-time path tracing always ends in a denoiser, often combined with upscaling.",
+  "text": "One frame of the room looks like a sandstorm. Each pixel followed only a few possible routes from the camera to a light. A ==path tracer== divides each contribution by its sampling probability and averages the results. Under independent sampling with finite variance, halving the standard error takes about four times as many paths. ==Importance sampling== spends more of those paths on likely sources of light.",
   "prompt": "Write a path tracer for the reference/photo mode: per pixel, trace a camera ray, at each hit do next-event estimation to one light chosen by power (with MIS against BRDF sampling), sample the next direction from the BRDF, apply Russian roulette after 3 bounces, accumulate progressively while the camera is still, and reset on any change. For real-time, use ReSTIR DI for direct lighting with temporal and spatial reuse at 1 spp, and feed the result plus albedo, normal, depth and motion vectors to a denoiser.",
   "sections": [
    [
@@ -315,8 +344,13 @@
    [
     "gamma-linear",
     "Gamma and linear color"
+   ],
+   [
+    "restir",
+    "ReSTIR for many lights"
    ]
-  ]
+  ],
+  "level": "deep"
  },
  {
   "slug": "denoising",
@@ -325,7 +359,7 @@
   "num": "85",
   "name": "Ray tracing denoisers",
   "tagline": "reuse last frame's samples without dragging its ghosts",
-  "text": "At 1 sample per pixel, ray-traced shadows, reflections and GI are speckled noise. A real-time denoiser turns them into a clean image in 1-3 ms by reusing samples across time and space. Temporal accumulation reprojects each pixel into last frame using motion vectors and blends, often keeping 90-95% of history, which gives the equivalent of 10-30 samples. When history is invalid (disocclusion: a surface that was hidden last frame, or lighting that changed), the pixel has no history and must lean on a spatial filter. SVGF estimates per-pixel variance from history and blurs more where variance is high, using an edge-aware à-trous wavelet filter guided by depth, normal and luminance. NVIDIA NRD packages production denoisers: ReBLUR and ReLAX for diffuse and specular signals and SIGMA for shadows. DLSS Ray Reconstruction replaces the hand-tuned denoiser and upscaler with one neural network. The trade-off is always the same: more history gives less noise but more ghosting and lag; less history gives faster response but more flicker.",
+  "text": "A moving ball leaves a bright ghost on the wall. A ==denoiser== reuses older samples to quiet the noise, but those samples belong to the ball. Follow motion vectors back to the previous frame and reject history where depth or normals disagree. A newly uncovered patch, a ==disocclusion==, then needs spatial filtering until fresh samples arrive.",
   "prompt": "Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history where depth or normal differ beyond thresholds, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping; clamp history to the neighborhood color box to limit ghosting; remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.",
   "sections": [
    [
@@ -362,6 +396,7 @@
     "reprojection",
     "Reprojection"
    ]
-  ]
+  ],
+  "level": "deep"
  }
 ]

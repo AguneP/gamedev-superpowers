@@ -5,7 +5,7 @@ description: "Systems design and balance: XP and progression curves, economies w
 
 # Systems design
 
-Economies, progression, loot, damage and stats: the numbers behind long-term play, and how to balance them.
+The numbers behind long-term play: feedback loops, progression, economies and their flow diagrams, loot, damage and stats, and balancing by simulation.
 
 ## Workflow
 
@@ -22,8 +22,10 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Positive and negative feedback loops](lessons/feedback-loops.md) (positive feedback loop, negative feedback loop, snowballing, rubber banding, catch-up mechanic, rich get richer) | matches are decided in the first minutes; players quit once they fall behind; leaders complain the game punishes them |
 | [Progression curves](lessons/progression-curves.md) (XP curve, leveling curve, experience curve, level-up curve, XP table, exponential XP) | players quit at a specific level where time per level suddenly jumps; early levels fly by so fast that unlocks overwhelm the player; max-level players outnumber everyone else within weeks |
 | [Economy sinks and faucets](lessons/economy-sinks-and-faucets.md) (game economy, virtual economy, inflation, currency sink, money sink, faucet and drain) | late-game players have millions of gold and nothing to spend it on; player market prices keep rising patch after patch; new players cannot afford anything in trading hubs |
+| [Resource flow diagrams (Machinations)](lessons/resource-flow-diagrams.md) (Machinations, resource flow, economy diagram, source, pool, drain) | the economy breaks after a few hours of play; players hoard a currency with nothing to spend it on; late-game resources grow without bound |
 | [Loot tables and pity systems](lessons/loot-tables-and-pity.md) (drop tables, drop rate, weighted random, pity timer, bad luck protection, gacha) | forum threads about 'cursed' accounts that never drop an item; a crit or stun lands three times in a row and the fight feels unfair; observed drop rates in telemetry differ from the design document |
 | [Damage formulas and armor](lessons/damage-formulas.md) (armor formula, damage reduction, armor penetration, diminishing returns armor, damage mitigation, defense stat) | some enemies take 0 damage from fast weapons; stacking defensive items makes a character immortal; players say armor is useless past a point (they are reading the percentage, not effective HP) |
 | [Stat systems and modifiers](lessons/stat-modifiers.md) (buffs and debuffs, stat stacking, modifier stack, additive vs multiplicative, attributes, FGameplayAttributeData) | move speed slowly drifts after many buffs are applied and removed; tooltips disagree with actual numbers; one build hits damage numbers far beyond anything else because multipliers chain |

@@ -25,7 +25,10 @@
     }));
   }
   define('texture-atlas', {
-    h: 340, hint: 'Set the padding to 0 and look at the enlarged corner: the colors of neighboring icons mix at the borders.',
+    h: 340, fidelity: 'model',
+    modelNote: 'The sheet is packed and downsampled here. Draw counts assume one texture per batch and compatible states.',
+    tip: 'Drag over the packed sheet to inspect its smaller mip',
+    hint: 'Set padding to zero and inspect the boundary between neighboring icons. Increase padding until the edges separate.',
     params: [{ k: 'n', label: 'Sprites', min: 6, max: 32, step: 1, v: 18, reset: true }, { k: 'pad', label: 'Padding', min: 0, max: 8, step: 1, v: 2, unit: ' px', reset: true }],
     init(P) {
       const r = U.rng(7), sprites = Array.from({ length: P.n }, (_, i) => ({
@@ -44,8 +47,19 @@
       sprites.forEach((s) => {
         if (s.ay + s.h > size) return;
         // The edge color is repeated outwards so a smaller mip still averages its own pixels.
-        if (P.pad >= 2) { g.fillStyle = s.color; g.fillRect(s.ax - 1, s.ay - 1, s.w + 2, s.h + 2); }
         drawIcon(g, s.pat, s.ax, s.ay, s.w, s.h, s.color);
+        const border = Math.floor(P.pad / 2);
+        if (border) {
+          g.imageSmoothingEnabled = false;
+          for (const side of [0, 1]) {
+            g.drawImage(atlas, s.ax + side * (s.w - 1), s.ay, 1, s.h,
+              s.ax + (side ? s.w : -border), s.ay, border, s.h);
+          }
+          for (const side of [0, 1]) {
+            g.drawImage(atlas, s.ax - border, s.ay + side * (s.h - 1), s.w + 2 * border, 1,
+              s.ax - border, s.ay + (side ? s.h : -border), s.w + 2 * border, border);
+          }
+        }
       });
       const mip = canvas(size / 2, size / 2), mg = mip.getContext('2d');
       mg.imageSmoothingQuality = 'high'; mg.drawImage(atlas, 0, 0, size / 2, size / 2);
@@ -53,13 +67,21 @@
       const fill = Math.round((100 * packed.reduce((a, s) => a + s.w * s.h, 0)) / (size * size));
       return { t: 0, sprites, packed, atlas, mip, fill, focus: order[1] || order[0] };
     },
-    update(S, dt) { S.t += dt; },
+    update(S, dt, P, I) {
+      S.t += dt;
+      if (I.mouse.down) {
+        S.sx = U.clamp(Math.round((I.mouse.x - 154) * 64 / 120) - 10, 0, 44);
+        S.sy = U.clamp(Math.round((I.mouse.y - 203) * 64 / 120) - 10, 0, 44);
+      }
+    },
     draw(ctx, S, P, W, H) {
       const n = S.sprites.length, drawn = Math.min(n, Math.floor((S.t * 9) % (n + 14))), bleed = P.pad < 2;
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: 'one file per icon', good: false, verdict: `${n} draw calls`, caption: 'the GPU stops and changes texture before every icon' },
-        { label: 'all icons in one atlas', good: !bleed, verdict: bleed ? '1 draw call, colors bleed' : '1 draw call', caption: bleed ? 'too little padding: the small version mixes neighboring icons' : 'one texture, one draw, and the padding keeps neighbors apart' },
+        { label: 'First atlas page', good: !bleed && S.packed.length === n,
+          verdict: S.packed.length < n ? `${n - S.packed.length} need another page` : bleed ? '1 draw · bleed risk' : '1 draw · padded',
+          caption: 'The inset shows a half-size copy. Wider gutters protect edges but leave less room for icons.' },
       ], (c, w, h, i) => {
         c.fillStyle = C.bg2; c.fillRect(0, 0, w, h);
         if (!i) {
@@ -71,7 +93,7 @@
           });
           return;
         }
-        const size = 120, left = 154, right = 366, top = 33, f = S.focus, sx = U.clamp(Math.floor((f.ax - 12) / 2), 0, 44), sy = U.clamp(Math.floor((f.ay - 8) / 2), 0, 44), k = size / 128;
+        const size = 120, left = 154, right = 366, top = 33, f = S.focus, sx = S.sx ?? U.clamp(Math.floor((f.ax - 12) / 2), 0, 44), sy = S.sy ?? U.clamp(Math.floor((f.ay - 8) / 2), 0, 44), k = size / 128;
         c.globalAlpha = drawn ? 1 : 0.2; U.blit(c, S.atlas, left, top, size, size); c.globalAlpha = 1;
         c.imageSmoothingEnabled = false; c.drawImage(S.mip, sx, sy, 20, 20, right, top, size, size); c.imageSmoothingEnabled = true;
         const box = [left + sx * 2 * k, top + sy * 2 * k, 40 * k];
@@ -237,11 +259,16 @@
   const prescaled = {};
   const sharpSource = (k) => prescaled[k] ||= (() => { const c = canvas(16 * k, 16 * k), g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(sprite, 0, 0, 16 * k, 16 * k); return c; })();
   define('texture-filtering', {
-    h: 320, hint: 'The boxes enlarge the edge of the left eye. Try a whole number such as 5, then 5.5.',
+    h: 320, tip: 'Drag sideways to slide the bird in fractions of a pixel', hint: 'The boxes enlarge the edge of the left eye. Try a whole number such as 5, then 5.5.',
     params: [{ k: 'zoom', label: 'Scale', min: 1.5, max: 10, step: 0.25, v: 5.5, unit: '×' }, { k: 'drift', label: 'Sub-pixel drift', type: 'bool', v: true }],
-    init: () => ({ t: 0 }), update(S, dt) { S.t += dt; },
+    init: () => ({ t: 0 }),
+    update(S, dt, P, I) {
+      S.t += dt;
+      S.shift = I.mouse.down ? (I.mouse.x - 320) / 24 : null;
+    },
     draw(ctx, S, P, W, H) {
-      const z = P.zoom, s = 16 * z, k = Math.max(1, Math.floor(z)), drift = P.drift ? Math.sin(S.t * 0.8) * 4.3 : 0, cy = 118, dpr = ctx.getTransform().a || 1;
+      const z = P.zoom, s = 16 * z, k = Math.max(1, Math.floor(z)), cy = 118, dpr = ctx.getTransform().a || 1;
+      const drift = S.shift ?? (P.drift ? Math.sin(S.t * 1.4) * 12 : 0);
       const left = W / 6 - s / 2 + drift, top = cy - s / 2, widths = new Set(Array.from({ length: 16 }, (_, t) => Math.round(left + (t + 1) * z) - Math.round(left + t * z)));
       const even = widths.size === 1, soft = z > 2;
       U.clear(ctx, H);

@@ -5,7 +5,7 @@ description: "Physics simulation: integrators and constraint solvers for rigid b
 
 # Physics engines
 
-How a physics step works inside: integrators, constraints and solvers, and why simulations explode, jitter or stretch.
+From one spinning crate to sleeping islands, stable stacks, cloth and deformable bodies.
 
 ## Workflow
 
@@ -22,5 +22,13 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Rigid bodies and impulses](lessons/rigid-bodies.md) (center of mass, moment of inertia, angular impulse) | A puck spins when struck above center; A hard kick at the corner moves a crate without spinning it |
+| [Friction and restitution](lessons/friction-restitution.md) (Coulomb friction, coefficient of restitution, contact impulse) | A block with restitution 0.5 rebounds a quarter of its drop height; A resting ball keeps bouncing a few millimeters off the floor |
 | [Numerical integration](lessons/integrators.md) (Euler integration, semi-implicit Euler, symplectic Euler, Verlet, velocity Verlet, RK4) | a spring or pendulum swings higher every cycle; objects gain energy and fly apart; an orbit spirals outward |
+| [Joints and limits](lessons/physics-joints.md) (hinge, revolute joint, joint anchor) | A door jumps when physics starts despite zero gravity; A hanging sign swings through its angular stop |
 | [Constraints and solvers](lessons/constraint-solvers.md) (PBD, XPBD, position based dynamics, sequential impulses, Gauss-Seidel, substepping) | ropes or chains stretch like rubber; stacked boxes jitter or slowly sink; joints drift apart or separate under load |
+| [Sleeping and simulation islands](lessons/simulation-islands.md) (sleep threshold, wake propagation, island graph) | Every pile wakes when one crate lands anywhere on a static floor; A pendulum freezes at the top of its arc |
+| [Stable stacks and warm starting](lessons/stacking-stability.md) (warm start, sequential impulses, contact cache) | A cached floor impulse launches a stack after the top crate is removed; The lowest box sinks further as the pile grows |
+| [Position-based dynamics and XPBD](lessons/position-based-dynamics.md) (PBD, XPBD, compliance, Lagrange multiplier) | An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles |
+| [Cloth as a constraint mesh](lessons/cloth-simulation.md) (stretch constraints, shear constraints, bending) | A flag collapses sideways although every horizontal and vertical thread is the right length; A diagonal pull turns a square patch of cloth into a diamond |
+| [Soft bodies and volume](lessons/soft-bodies.md) (volume preservation, signed area, tetrahedral mesh) | A blob’s total area is correct but a few triangles flip under the pointer; A jelly character loses volume under compression |
