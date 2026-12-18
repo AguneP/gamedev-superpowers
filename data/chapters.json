@@ -78,26 +78,33 @@
   "chapters": {
    "art": {
     "title": "Visual foundations",
-    "description": "Read poses at a glance, guide attention with light and dark, and give movement weight.",
+    "description": "Shape, silhouette, value and motion: what makes a character and a scene read at a glance, from first impressions to a measured color hierarchy.",
     "lessons": [
+     "shape-language",
      "silhouette-readability",
+     "squash-and-stretch",
      "value-grouping",
-     "squash-and-stretch"
+     "timing-and-spacing",
+     "color-value-hierarchy"
     ]
    },
    "art2d": {
     "title": "2D game art",
-    "description": "Keep pixels crisp, animate sprites and build depth with scrolling layers.",
+    "description": "Animate sprites, build depth, keep pixels crisp, shade with hue-shifted ramps and move by less than a pixel.",
     "lessons": [
-     "pixel-scaling",
      "sprite-sheet-animation",
-     "parallax-layers"
+     "parallax-layers",
+     "pixel-scaling",
+     "palette-ramps",
+     "subpixel-animation"
     ]
    },
    "retro": {
     "title": "Retro hardware tricks",
     "description": "Palettes, dithering, tiles and pre-rendered views: tricks born from tight hardware limits that still make small games look rich.",
     "lessons": [
+     "pixel-aspect-ratio",
+     "crt-blending",
      "palette-tricks",
      "ordered-dithering",
      "tile-reuse",
@@ -106,22 +113,30 @@
    },
    "art3d": {
     "title": "3D modeling",
-    "description": "Build reusable pieces, shape highlights and unwrap surfaces for paint.",
+    "description": "Shade and bevel, unwrap and keep texel density, build with kits and trim sheets, model for deformation and bake detail into normal maps.",
     "lessons": [
-     "modular-kits",
-     "beveled-edges",
      "flat-smooth-shading",
-     "uv-mapping"
+     "beveled-edges",
+     "uv-mapping",
+     "modular-kits",
+     "texel-density",
+     "trim-sheets",
+     "topology-for-deformation",
+     "normal-map-baking"
     ]
    },
    "audio": {
     "title": "Audio",
-    "description": "Distance, walls, voice budgets and music that follows the game.",
+    "description": "Distance, variation, mixing, walls, voice budgets and adaptive music, down to HRTF spatialization and the buffers between a tap and the sound.",
     "lessons": [
      "audio-attenuation",
+     "sound-variation",
+     "audio-ducking",
      "sound-occlusion",
      "voice-limiting",
-     "adaptive-music"
+     "adaptive-music",
+     "hrtf-spatial-audio",
+     "audio-latency"
     ]
    }
   }
@@ -359,29 +374,37 @@
   "chapters": {
    "net": {
     "title": "Multiplayer",
-    "description": "Send requests, predict motion, filter updates and transfer players between servers.",
+    "description": "Who owns the truth, how state travels, how latency is hidden, how bandwidth is budgeted, and how peers connect and recover.",
     "lessons": [
+     "authority-models",
+     "rpc-replication",
      "network-interpolation",
      "client-prediction",
-     "rpc-replication",
-     "lag-compensation",
-     "deterministic-lockstep",
+     "tick-rate-bandwidth",
      "interest-management",
+     "lag-compensation",
+     "nat-traversal",
+     "snapshot-delta-compression",
+     "deterministic-lockstep",
+     "rollback-netcode",
      "server-transfer",
      "host-migration"
     ]
    },
    "vr": {
     "title": "VR",
-    "description": "Quest, PSVR2 and PC VR: frame pacing, comfort, hands and stereo.",
+    "description": "Latency, comfort, scale, hands, UI and the frame budget that every VR frame must fit.",
     "lessons": [
+     "motion-to-photon",
      "vr-comfort",
      "world-scale-ipd",
-     "physics-hands",
      "haptics",
+     "physics-hands",
+     "vr-ui",
      "single-pass-stereo",
      "foveated-rendering",
-     "reprojection"
+     "reprojection",
+     "vr-frame-budget"
     ]
    }
   }
