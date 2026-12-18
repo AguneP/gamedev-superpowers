@@ -268,7 +268,7 @@
       "M.U.L.E.",
       "Tetris"
     ],
-    "hint": "The multiplayer colony came between the two puzzles of timing and placement.",
+    "hint": "The multiplayer colony arrived after the arcade platformer and before the falling blocks.",
     "why": "Donkey Kong arrived in 1981. M.U.L.E. put players in a shared economy in 1983, a year before Alexey Pajitnov created Tetris.",
     "source": "https://www.museumofplay.org/video-game-history-timeline/"
   },
@@ -548,7 +548,7 @@
   {
     "kind": "tune",
     "lesson": "acceleration-and-friction",
-    "prompt": "At 300 px/s you rise 50 px. Set the takeoff speed to peak at the coin, 128 px up.",
+    "prompt": "At 300 px/s you rise 50 px. With constant gravity, set the takeoff speed to peak at the coin, 128 px up.",
     "scene": "jump",
     "reference": 300,
     "referenceDistance": 50,
@@ -562,7 +562,7 @@
   {
     "kind": "tune",
     "lesson": "acceleration-and-friction",
-    "prompt": "At 180 px/s you slide 60 px. Set your starting speed to stop at the flag, 240 px away.",
+    "prompt": "At 180 px/s you slide 60 px. With constant braking, pick a speed that stops you at the flag, 240 px away.",
     "scene": "slide",
     "reference": 180,
     "referenceDistance": 60,
@@ -576,7 +576,7 @@
   {
     "kind": "tune",
     "lesson": "acceleration-and-friction",
-    "prompt": "At 200 px/s the ball goes 80 px. Keep the same 45° angle and land it in the basket, 245 px away.",
+    "prompt": "A 45° throw at 200 px/s goes 80 px. Hit the basket 245 px away at the same height. Keep the angle fixed and ignore drag.",
     "scene": "throw",
     "reference": 200,
     "referenceDistance": 80,
@@ -635,7 +635,7 @@
   {
     "kind": "bug",
     "lesson": "network-interpolation",
-    "prompt": "Your opponent jumps forward by the same amount as the starting position. Which line breaks the blend from a to b?",
+    "prompt": "The first frame of a blend jumps straight to the destination. Which line breaks interpolation from a to b?",
     "lines": [
       "t = elapsed / interval",
       "span = b - a",
@@ -725,12 +725,12 @@
   {
     "kind": "bug",
     "lesson": "coyote-time",
-    "prompt": "A player can jump forever after walking off a ledge. Which line makes the grace window grow?",
+    "prompt": "After walking off a ledge you can wait forever to jump. Which line makes the grace window grow?",
     "lines": [
       "if grounded: left = grace",
       "else: left += dt",
       "allowed = left > 0",
-      "if pressed and allowed: jump()"
+      "if pressed and allowed: jumpOnce()"
     ],
     "answer": 1,
     "hint": "Watch the timer as another airborne frame passes.",
@@ -856,5 +856,262 @@
     "hint": "Test sequence 11 when latest is 10.",
     "why": "Reject id <= latest for this newest-only stream. The reversed check drops new snapshots and admits older ones, pulling the world backward.",
     "source": "https://gafferongames.com/post/snapshot_interpolation/"
+  },
+  {
+    "kind": "order",
+    "lesson": "rapid-prototyping",
+    "prompt": "You want to know if one button can carry a whole duel. Put the first playtest in order.",
+    "items": [
+      "Make a rough one-button duel",
+      "Watch two players try it",
+      "Revise the timing based on their misses"
+    ],
+    "hint": "What evidence do you need before you tune the timing?",
+    "why": "Build just enough to test the timing. Watching two people miss the same counter gives you something concrete to change before you spend time on art.",
+    "source": "https://www.gamedesignworkshop.com/"
+  },
+  {
+    "kind": "look",
+    "lesson": "fitts-law",
+    "prompt": "Two menus put a button the same distance from your cursor. Which target should be quicker to click?",
+    "scene": "pointing",
+    "variants": [
+      "wide",
+      "narrow"
+    ],
+    "hint": "Watch how much room the cursor has to stop inside each target.",
+    "why": "A wider target allows more error. At the same distance, Fitts’s law predicts a shorter pointing time for the wider button.",
+    "source": "https://www.nngroup.com/articles/fitts-law/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "economy-sinks-and-faucets",
+    "prompt": "Each of 40 players earns 50 coins and pays the game 15 in repairs. How many new coins stay in circulation after this round?",
+    "answer": 1400,
+    "unit": "coins",
+    "max": 4000,
+    "step": 10,
+    "tolerance": 0,
+    "hint": "Repairs remove coins. Work out the change for one player first.",
+    "why": "Each player keeps 35 new coins, so the total grows by 40 × 35 = 1,400. A trade between players would move coins around without removing any.",
+    "source": "https://lostgarden.com/2021/12/12/value-chains/"
+  },
+  {
+    "kind": "look",
+    "lesson": "squash-and-stretch",
+    "prompt": "Which landing makes the ball feel softer without changing its bounce height?",
+    "scene": "bounce",
+    "variants": [
+      "squash",
+      "rigid"
+    ],
+    "hint": "Watch the silhouette at the instant the ball touches down.",
+    "why": "Squash makes the ball look soft on impact. Widening it as it flattens keeps it from looking as if it lost material.",
+    "source": "https://learn.toonboom.com/modules/animation-principles/topic/squash-and-stretch-principle"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "tile-reuse",
+    "prompt": "A map uses one byte per tile index. Each of 12 rooms has 20 columns and 15 rows. How many bytes do the room grids use, excluding the shared artwork?",
+    "answer": 3600,
+    "unit": "bytes",
+    "max": 10000,
+    "step": 100,
+    "tolerance": 0,
+    "hint": "Count the cells in one room. The same tile can appear in many cells.",
+    "why": "20 × 15 gives 300 indices per room. Twelve rooms take 3,600 bytes. Reusing one drawing for every stone still costs one index per cell.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "uv-mapping",
+    "prompt": "The image starts at the left edge where u = 0. Which line should mirror it horizontally but leaves it unchanged?",
+    "lines": [
+      "uv = meshUV",
+      "u = uv.x",
+      "v = uv.y",
+      "return sample(image, u, v)"
+    ],
+    "answer": 1,
+    "hint": "Which coordinate should swap zero and one?",
+    "why": "Use u = 1 - uv.x to swap the left and right edges. Keep v unchanged so the top of the image stays at the top.",
+    "source": "https://learnopengl.com/Getting-started/Textures"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "integrators",
+    "prompt": "A cart starts at rest. Each one-second tick adds 2 m/s to its speed, then moves it using that new speed. How far does it go in three ticks?",
+    "answer": 12,
+    "unit": "m",
+    "max": 30,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Write down the speed used on each tick.",
+    "why": "The cart moves 2, then 4, then 6 meters, for 12 in all. Updating velocity before position is called semi-implicit Euler. Reversing those updates gives just 6 meters.",
+    "source": "https://gafferongames.com/post/integration_basics/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "skeletal-skinning",
+    "prompt": "Two joints would put a vertex at x = 10 and x = 50. Linear skinning gives the first joint 75% influence. Where does the vertex end up?",
+    "answer": 20,
+    "unit": "units",
+    "max": 60,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "The other joint gets the remaining 25%.",
+    "why": "The weighted positions add up to 0.75 × 10 + 0.25 × 50 = 20. The vertex stays closer to the joint with the larger weight.",
+    "source": "https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_020_Skins.html"
+  },
+  {
+    "kind": "bug",
+    "lesson": "object-pooling",
+    "prompt": "A reused spark keeps the last spark’s downward drift. Which line carries old motion into the new effect?",
+    "lines": [
+      "spark = pool.take()",
+      "spark.pos = hitPoint",
+      "spark.vel += launchVelocity",
+      "spark.life = duration"
+    ],
+    "answer": 2,
+    "hint": "What velocity was in the slot before you took it?",
+    "why": "Assign spark.vel = launchVelocity. A pooled object still holds its old values, so adding an impulse to the previous velocity makes each reuse depend on the last one.",
+    "source": "https://gameprogrammingpatterns.com/object-pool.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "l-systems",
+    "prompt": "A plant starts as F. Each growth pass replaces every F with F+F−F. How many F symbols are there after four passes?",
+    "answer": 81,
+    "unit": "symbols",
+    "max": 150,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "Each F produces three new F symbols at once. Ignore the turns.",
+    "why": "The counts go from 1 to 3, 9, 27 and 81. Each pass of this L-system rewrites the previous string. Rewriting freshly added symbols in the same pass would never finish.",
+    "source": "https://natureofcode.com/fractals/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "pathfinding",
+    "prompt": "A guard has already spent 6 movement points. Its neighbor costs 4 more, but the pathfinder records only 4. Which line forgets the journey so far?",
+    "lines": [
+      "next = neighbor(current)",
+      "cost = enterCost(next)",
+      "if cost < best[next]:",
+      "    best[next] = cost"
+    ],
+    "answer": 1,
+    "hint": "The price of entering the next tile is just one part of a route.",
+    "why": "Use cost = best[current] + enterCost(next). Comparing total costs lets a cheaper route replace an expensive one even when both take the same last step.",
+    "source": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "command-pattern",
+    "prompt": "Your editor can undo a move. Rebuild the life of that move command.",
+    "items": [
+      "Record the piece’s starting square",
+      "Move the piece to its destination",
+      "Undo by restoring the saved square"
+    ],
+    "hint": "Which value would be lost if you moved first?",
+    "why": "The command keeps enough history to reverse its own change. Recording the starting square after the move would send the piece right back to its destination.",
+    "source": "https://gameprogrammingpatterns.com/command.html"
+  },
+  {
+    "kind": "order",
+    "lesson": "hot-reload",
+    "prompt": "You change a damage calculation in C++ while Unreal is running. Trace a successful Live Coding update.",
+    "items": [
+      "Save the edited source file",
+      "Compile and apply the patch",
+      "Test the new damage in the running game"
+    ],
+    "hint": "The running game still has the old machine code until you rebuild it.",
+    "why": "Live Coding patches the running program. Trigger a fresh hit to test the changed calculation. A hit you already resolved won’t run again.",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime"
+  },
+  {
+    "kind": "bug",
+    "lesson": "triplanar-mapping",
+    "prompt": "A cliff shader blends three textures using the surface normal. Which line lets a face pointing left get a negative weight?",
+    "lines": [
+      "n = normalize(normal)",
+      "weights = n",
+      "weights /= sum(weights)",
+      "return blend(samples, weights)"
+    ],
+    "answer": 1,
+    "hint": "Opposite faces should favor the same projection axis.",
+    "why": "Start with weights = abs(n). Normal components can be negative. Their magnitudes give nonnegative weights that you can divide by their sum.",
+    "source": "https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/"
+  },
+  {
+    "kind": "bug",
+    "lesson": "lighting-models",
+    "prompt": "A diffuse light makes the back of a wall subtract light from the scene. Which line allows negative brightness?",
+    "lines": [
+      "L = normalize(lightPos - pos)",
+      "N = normalize(normal)",
+      "brightness = dot(N, L)",
+      "return albedo * brightness"
+    ],
+    "answer": 2,
+    "hint": "The dot product becomes negative when the light is behind the wall.",
+    "why": "Use max(dot(N, L), 0). A lamp behind this opaque surface contributes zero diffuse light on the front. A negative contribution would darken other lights.",
+    "source": "https://learnopengl.com/Lighting/Basic-Lighting"
+  },
+  {
+    "kind": "order",
+    "lesson": "hdr-bloom",
+    "prompt": "Build a glow around bright signs with a brightness threshold.",
+    "items": [
+      "Keep pixels above the threshold",
+      "Blur the bright image",
+      "Add the blurred light to the original"
+    ],
+    "hint": "Which image can you blur without smearing the whole street?",
+    "why": "The threshold isolates the bright signs. Blurring only that image spreads their light while the original street stays sharp underneath.",
+    "source": "https://learnopengl.com/Advanced-Lighting/Bloom"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "ocean-waves",
+    "prompt": "Adjacent crests are 6 meters apart. The wave pattern travels 3 meters each second. How long between crests passing a stationary buoy?",
+    "answer": 2,
+    "unit": "s",
+    "max": 7,
+    "step": 0.1,
+    "tolerance": 0.1,
+    "hint": "One crest has to travel one wavelength.",
+    "why": "A crest travels 6 meters at 3 meters per second in 2 seconds. That interval is the period. The buoy can bob in place while the crests pass.",
+    "source": "https://catlikecoding.com/unity/tutorials/flow/waves/"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "render-scale",
+    "prompt": "You render at 75% of the display width and 75% of its height. What percentage of the original pixels do you shade for a single full-screen pass?",
+    "answer": 56.25,
+    "unit": "%",
+    "max": 100,
+    "step": 0.25,
+    "tolerance": 2,
+    "hint": "The number of rows and the pixels in each row both change.",
+    "why": "0.75 × 0.75 gives 56.25% of the pixels. Geometry and other work can still cost just as much, so the frame time may fall by less.",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html"
+  },
+  {
+    "kind": "estimate",
+    "lesson": "compute-shaders",
+    "prompt": "Each workgroup runs 64 threads. You need one thread per particle for 1,000 particles. How many groups must you dispatch at minimum?",
+    "answer": 16,
+    "unit": "groups",
+    "max": 40,
+    "step": 1,
+    "tolerance": 0,
+    "hint": "A partial group still counts as a whole group.",
+    "why": "Fifteen groups cover 960 particles. The sixteenth brings you to 1,024 threads. Check the index before writing so the last 24 threads skip the buffer.",
+    "source": "https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders.html"
   }
 ]

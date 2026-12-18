@@ -1,11 +1,15 @@
 import { type Round, tuneDistance, tuneSeconds } from './puzzle';
-import { LOOK_SIZE, TUNE_SIZE, type TuneState, loadKit, lookScene, mountStage, tuneScene } from './scenes';
+import { LOOK_SIZE, TUNE_SIZE, type TuneState, keyFrame, loadKit, lookScene, mountStage, tuneScene } from './scenes';
 import { button, element } from './ui';
 
 type Answer = (correct: boolean, detail?: string) => boolean;
 type View = ReturnType<typeof mountStage>;
 
 const descriptions: Record<string, string> = {
+  wide: 'The cursor travels to a wide button.',
+  narrow: 'The cursor travels the same distance to a narrow button.',
+  squash: 'The ball flattens and widens on landing.',
+  rigid: 'The ball stays round on landing.',
   '8': 'The runner jumps ahead in large steps.',
   '30': 'The runner moves in small, frequent steps.',
   grace: 'The runner springs up from just beyond the edge.',
@@ -81,25 +85,33 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
   body.append(controls);
   try {
     const kit = await loadKit();
-    if (!body.isConnected) return;
+    if (!controls.isConnected) return;
     let playing = animated && !reduced;
     for (const [i, option] of options.entries()) {
       const draw = lookScene(kit, round.scene, round.shown[i]);
       const view = mountStage(option.querySelector('canvas')!, LOOK_SIZE.width, LOOK_SIZE.height, draw, playing);
       views.push(view);
-      if (reduced) view.play(false, 1.15);
+      if (reduced) view.play(false, keyFrame[round.scene]);
     }
     if (!animated) return;
     const play = button(playing ? 'Ⅱ Pause' : '▶ Play both', 'daily-text');
     const replay = button('↻ Replay', 'daily-text');
-    const run = (reset: boolean) => {
-      playing = reset || !playing;
-      for (const view of views) view.play(playing, reset ? 0 : undefined);
+    const freeze = button('Freeze frame', 'daily-text');
+    const run = (start: boolean, position?: number) => {
+      playing = start;
+      for (const view of views) view.play(playing, position);
       play.textContent = playing ? 'Ⅱ Pause' : '▶ Play both';
     };
-    play.onclick = () => run(false);
-    replay.onclick = () => run(true);
-    controls.prepend(play, replay);
+    play.onclick = () => run(!playing);
+    replay.onclick = () => run(true, 0);
+    freeze.onclick = () => run(false, keyFrame[round.scene]);
+    controls.prepend(play, replay, freeze);
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        run(false, keyFrame[round.scene]);
+        captions(true);
+      }, { capture: true });
+    }
   } catch {
     captions(true);
     body.querySelectorAll('canvas').forEach((canvas) => canvas.remove());

@@ -7,6 +7,11 @@ type TuneRound = Extract<Round, { kind: 'tune' }>;
 
 export const LOOK_SIZE = { width: 240, height: 150 };
 export const TUNE_SIZE = { width: 480, height: 220 };
+// Freeze both alternatives at the same revealing instant during review.
+export const keyFrame: Record<LookScene, number> = {
+  ledge: 1.08, landing: 1.16, hitstop: 0.8, fps: 0.49, network: 0.69,
+  easing: 0.93, filtering: 0, bounce: 0.7, pointing: 0.84,
+};
 const BACKING = '#0d1413';
 
 let kit: Promise<PixelKit> | undefined;
@@ -112,6 +117,47 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   const { width: W, height: H } = LOOK_SIZE;
   const line = 122;
 
+  if (scene === 'bounce') {
+    return (context, time) => {
+      const t = Math.abs(time % 1.4 - 0.7);
+      const height = 68 * (1 - ((0.7 - t) / 0.7) ** 2);
+      const squash = variant === 'squash' ? 0.43 * (1 - smooth(t / 0.18)) : 0;
+      const radius = 16 * (1 - squash);
+      U.world(context, 0, 0, W, H, { theme: 'city', line, ground: true, seed: 6 });
+      U.shadow(context, W / 2, line, height);
+      context.fillStyle = C.accent;
+      context.beginPath();
+      context.ellipse(W / 2, line - height - radius, 16 / (1 - squash), radius, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = C.ink;
+      context.fillRect(W / 2 - 7, line - height - radius * 1.55, 6, 4);
+    };
+  }
+
+  if (scene === 'pointing') {
+    return (context, time) => {
+      const width = variant === 'wide' ? 84 : 24;
+      const x = Math.round(28 + 152 * smooth((time % 1.8) / 0.9));
+      context.fillStyle = C.bg2;
+      context.fillRect(0, 0, W, H);
+      dashed(context, 28, 75, 180, 75, C.ink);
+      context.fillStyle = C.accent;
+      context.fillRect(180 - width / 2, 51, width, 48);
+      context.fillStyle = BACKING;
+      context.fillRect(178, 73, 4, 4);
+      context.beginPath();
+      context.moveTo(x, 75);
+      context.lineTo(x + 17, 87);
+      context.lineTo(x + 7, 88);
+      context.lineTo(x, 96);
+      context.closePath();
+      context.fillStyle = C.ink;
+      context.fill();
+      context.strokeStyle = BACKING;
+      context.stroke();
+    };
+  }
+
   if (scene === 'ledge' || scene === 'landing') {
     const late = scene === 'ledge';
     return (context, time) => {
@@ -121,14 +167,16 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
       const launch = Math.max(0, t - (late ? 0.77 : 0.85));
       const jumping = variant !== 'strict' && launch > 0;
       const ground = late ? 96 : line;
-      const y = jumping ? ground - 255 * launch + 255 * launch ** 2 :
+      const drop = late ? 255 * (0.77 - 0.65) ** 2 : 0;
+      const y = jumping ? ground + drop - 255 * launch + 255 * launch ** 2 :
         late ? ground + 255 * fall ** 2 : Math.min(line, 28 + 94 * (t / 0.85) ** 2);
       U.world(context, 0, 0, W, H, { theme: 'dusk', line: H + 20, ground: false, seed: 4 });
       if (late) {
         U.platform(context, 0, ground, 89, H - ground);
         U.platform(context, 168, ground, W - 168, H - ground);
       } else U.platform(context, 0, ground, W, H - ground);
-      U.hero(context, x, Math.min(y, jumping ? ground : H + 40), { h: 28, color: C.accent, air: y !== ground, run: t * 14 });
+      const landed = jumping && launch > 0.5 && y >= ground;
+      U.hero(context, x, landed ? ground : Math.min(y, H + 40), { h: 28, color: C.accent, air: !landed && y !== ground, run: t * 14 });
       if (t > (late ? 0.77 : 0.73) && t < 1.12) label(context, 'JUMP', W / 2, 18, C.ink);
     };
   }

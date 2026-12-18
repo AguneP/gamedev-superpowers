@@ -1,5 +1,5 @@
 export type Grade = 0 | 1 | 2;
-export type LookScene = 'fps' | 'easing' | 'filtering' | 'network' | 'hitstop' | 'ledge' | 'landing';
+export type LookScene = 'fps' | 'easing' | 'filtering' | 'network' | 'hitstop' | 'ledge' | 'landing' | 'pointing' | 'bounce';
 type TuneScene = 'jump' | 'throw' | 'slide';
 
 interface Base {
