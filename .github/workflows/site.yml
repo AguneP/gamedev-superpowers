@@ -35,6 +35,8 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
+      - name: Check for inline styles
+        run: python tools/check_no_inline_style.py
       - name: Keep the build that is live now
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/checkout@v7

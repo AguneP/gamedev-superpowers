@@ -8,7 +8,7 @@
   const C = {
     bg: '#0d1413', bg2: '#17211f', grid: '#1f2c29', line: '#3b4b46', ink: '#f3efe0', mute: '#94a69e',
     accent: '#ffb454', good: '#b5d96b', bad: '#ff7d66', info: '#6fd3cf', blue: '#8fc1e8', violet: '#c3aef0', yellow: '#f6d365', pink: '#f3a9c4', teal: '#4fc3a8',
-    rule: 'rgba(255,255,255,0.07)', // hairline under header strips
+    rule: '#ffffff12', // hairline under header strips (hex so palette-to-shader code can parse it)
   };
   const SANS = '"Host Grotesk Variable", system-ui, sans-serif';
   const MONO = '"Departure Mono", ui-monospace, monospace';

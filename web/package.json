@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check:style": "python ../tools/check_no_inline_style.py",
     "check": "astro check && stylelint \"src/**/*.{css,astro}\" \"public/handbook/styles/*.css\""
   },
   "dependencies": {

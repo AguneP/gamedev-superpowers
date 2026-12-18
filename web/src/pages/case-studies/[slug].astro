@@ -2,6 +2,7 @@
 import Button from '../../components/Button.astro';
 import Base from '../../layouts/Base.astro';
 import { caseSlug, cases, firstSentences, getLesson } from '../../lib/handbook';
+import { renderInline } from '../../lib/markdown';
 import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -45,8 +46,8 @@ const schema = {
           techniques.map((lesson) => (
             <li>
               <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
-              <span class="muted">{lesson.tagline}</span>
-              <p>{firstSentences(lesson.text, 2)}</p>
+              <span class="muted" set:html={renderInline(lesson.tagline)} />
+              <p set:html={renderInline(firstSentences(lesson.text, 2))} />
             </li>
           ))
         }

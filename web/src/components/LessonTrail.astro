@@ -1,5 +1,6 @@
 ---
 import { firstSentences, getCase, getDemoScripts, getLesson } from '../lib/handbook';
+import { renderInline } from '../lib/markdown';
 import { lessonUrl } from '../lib/site';
 import Button from './Button.astro';
 import Tabs from './Tabs.astro';
@@ -39,7 +40,7 @@ const byline = (...parts: (string | number | undefined)[]) => parts.filter(Boole
               <dt>What it is called</dt>
               <dd>
                 <strong>{lesson.name}</strong>
-                <p>{firstSentences(lesson.text, 2)}</p>
+                <p set:html={renderInline(firstSentences(lesson.text, 2))} />
               </dd>
             </div>
             <div data-i="2">

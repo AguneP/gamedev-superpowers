@@ -51,7 +51,7 @@ def main():
         page.on("console", lambda m: errors.append(f"console {page.url}: {m.text}") if m.type == "error" else None)
 
         def on_request(req):
-            if "handbook/data.js" in req.url and any(p in page.url for p in ("/roadmap/", "/sources/", "/books/")):
+            if "handbook/data.js" in req.url and any(p in page.url for p in ("/learn/", "/roadmap/", "/sources/", "/books/")):
                 heavy_data_fetches.append((page.url, req.url))
 
         page.on("request", on_request)
@@ -121,8 +121,11 @@ def main():
         page.goto(f"{base}/demos/", wait_until="networkidle")
         assert page.locator('canvas[data-poster="true"]').count() >= 180
 
-        # 4. Roadmap, Sources, Books: must render WITHOUT downloading 2 MB handbook/data.js
+        # 4. Study path, Roadmap, Sources, Books: must render WITHOUT downloading 2 MB handbook/data.js
         page.goto(f"{base}/roadmap/", wait_until="networkidle")
+        assert page.locator("[data-plan-item]").count() > 0, "Roadmap shows no items"
+
+        page.goto(f"{base}/learn/", wait_until="networkidle")
         page.wait_for_selector(".trail .step")
         page.locator(".trail .step").first.click()
         page.wait_for_selector(".study-session .demo canvas")
@@ -160,7 +163,7 @@ def main():
     if errors:
         print("FAIL errors:", errors)
         sys.exit(1)
-    print(f"Smoke test passed cleanly ({len(checked_lessons)} lessons + home/demos/roadmap/sources/books/build/daily).")
+    print(f"Smoke test passed cleanly ({len(checked_lessons)} lessons + home/demos/learn/roadmap/sources/books/build/daily).")
 
 
 if __name__ == "__main__":
