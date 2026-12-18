@@ -1,5 +1,7 @@
 # Verify in Godot 4
 
+**Contents:** Run without a window · A probe scene: press jump, log every physics frame · Make it repeatable · Screenshots need rendering · Frame time · Test frameworks · Common traps · Sources
+
 Run the game from the command line, press buttons from code, write numbers to a file and read them back. Checked against the Godot 4 stable docs (the pages say 4.8). Nothing here was run on a local Godot install, so run each command once before you trust it.
 
 ## Run without a window

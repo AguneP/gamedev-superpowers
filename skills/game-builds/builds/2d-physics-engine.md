@@ -95,4 +95,4 @@ Step with a fixed time step, sort bodies and contacts in a stable order and add 
 - Add polygon shapes and a convex hull builder.
 - Port the engine to run 10,000 circles on the GPU in the particle build.
 
-On the website: https://gamedevsuperpowers.com/build/2d-physics-engine/
+Background for people: https://gamedevsuperpowers.com/build/2d-physics-engine/

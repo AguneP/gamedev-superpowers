@@ -2,27 +2,7 @@
 
 Also called: slerp, gimbal lock, Euler angles, rotation interpolation, FQuat, FRotator, LookRotation, eulerAngles, rotation representation, axis-angle, nlerp, shortest rotation path.
 
-Three angles are easy to read, but a poor way to turn. Blend them one by one and the object swings through directions nobody asked for, and at some angles two of the three axes coincide, so the object can no longer turn every way. A quaternion stores the whole orientation as four numbers that work together. Slerp travels from one to the other on the most direct arc, at an even speed. Both ships in the demo start and end in the same pose, and the trails show how far each nose had to travel.
-
-**Read first** [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) by Ben Eater, Grant Sanderson (3Blue1Brown). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
-
-## When to use it
-
-Use them for anything that turns freely: ships, cameras, bones, thrown objects, network updates. Plain angles are fine when there is only one, such as a top-down character or a door, and for a first-person camera that keeps yaw and pitch as two numbers.
-
-## When not to use it
-
-Don't convert a project to quaternions just because they are the textbook answer. A top-down or side-scrolling character, a door or a turret that turns around one axis is simpler and easier to tune as a single angle. A first-person camera should keep yaw and pitch as two clamped numbers and build the rotation from them each frame. Unity, Unreal and Godot already store orientation as quaternions, so only code that reads and rewrites Euler angles every frame needs to change. Don't write your own quaternion class.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.
-
-- **Unity:** Quaternion.Slerp/Lerp already take the short path. Quaternion.Angle, Quaternion.LookRotation. Avoid feeding back transform.eulerAngles each frame.
-- **Unreal:** FQuat (math) vs FRotator (Euler, editor-facing). FQuat::Slerp, FQuat::FindBetweenNormals. Combine with `A * B` (applies B first).
-- **Godot:** Quaternion.slerp(); Basis.get_rotation_quaternion(). Node3D.quaternion property.
+Rotation without the strange detours. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/quaternions/
 
 ## Symptoms
 
@@ -30,7 +10,25 @@ Store orientation as a unit quaternion. Combine turns by multiplying, in the ord
 - gimbal lock at ±90° pitch
 - accumulated rotations drift and skew
 
-## Mistakes to avoid
+## Use it when
+
+Use them for anything that turns freely: ships, cameras, bones, thrown objects, network updates. Plain angles are fine when there is only one, such as a top-down character or a door, and for a first-person camera that keeps yaw and pitch as two numbers.
+
+## Do not use it when
+
+Don't convert a project to quaternions just because they are the textbook answer. A top-down or side-scrolling character, a door or a turret that turns around one axis is simpler and easier to tune as a single angle. A first-person camera should keep yaw and pitch as two clamped numbers and build the rotation from them each frame. Unity, Unreal and Godot already store orientation as quaternions, so only code that reads and rewrites Euler angles every frame needs to change. Don't write your own quaternion class.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.
+
+- **Unity:** Quaternion.Slerp/Lerp already take the short path. Quaternion.Angle, Quaternion.LookRotation. Avoid feeding back transform.eulerAngles each frame.
+- **Unreal:** FQuat (math) vs FRotator (Euler, editor-facing). FQuat::Slerp, FQuat::FindBetweenNormals. Combine with `A * B` (applies B first).
+- **Godot:** Quaternion.slerp(); Basis.get_rotation_quaternion(). Node3D.quaternion property.
+
+## Traps
 
 Reading one of the four numbers as if it were an angle. Multiplying in the wrong order, so the ship turns around the world's axis and not its own. Converting to angles, adding a few degrees and converting back every frame. Storing a turn of more than half a circle, when a quaternion only knows the final pose. Keep the speed or the number of turns separately.
 
@@ -44,13 +42,11 @@ Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses i
 
 ## Sources
 
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
 - [Visualizing quaternions (interactive explorable)](https://eater.net/quaternions) (Ben Eater, Grant Sanderson (3Blue1Brown), 2018). The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.
 - [Animating Rotation with Quaternion Curves](https://doi.org/10.1145/325165.325242) (Ken Shoemake, 1985). Introduced quaternions to computer graphics and defined slerp.
 - [Quaternions, Interpolation and Animation (DIKU-TR-98/5)](https://web.mit.edu/2.998/www/QuaternionReport1.pdf) (Erik B. Dam, Martin Koch, Martin Lillholm, 1998). Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'.
 - [Understanding Slerp, Then Not Using It](http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/) (Jonathan Blow, 2004). When normalized lerp (nlerp) is the better, cheaper choice, which it often is in animation blending.
 - [Mathematics for 3D Game Programming and Computer Graphics, 3rd ed.](https://mathfor3dgameprogramming.com/) (Eric Lengyel, 2011, Ch. 4 Transforms — §4.6 Quaternions). Derivations of conversion to/from matrices and Euler angles.
 - [Foundations of Game Engine Development, Volume 1: Mathematics](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2016, §2.7 Quaternions). Quaternions derived and used for rotation, with conversion to and from matrices.
-
-Interactive demo: https://gamedevsuperpowers.com/lessons/quaternions/
-
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -2,27 +2,7 @@
 
 Also called: BT, utility AI, GOAP, HTN, goal oriented action planning, selector and sequence, AI decision making, blackboard, State Tree, LimboAI, Beehave, Unity Behavior.
 
-A behavior tree is a tree of small tasks that is ticked every frame or a few times a second. Selectors try their children in priority order until one succeeds, sequences run their children in order until one fails, and leaves are conditions (can I see the player?) and actions (move to cover). It reads like a prioritised plan and is easy to debug, because you can watch which branch is running. Utility AI instead scores every possible action from the current situation, such as health, distance and ammo, and picks the highest score, which handles many competing needs smoothly. Both need commitment: without it an NPC whose scores are close flips between two actions every tick.
-
-**Read first** [The Behavior Tree Starter Kit](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf) by Alex J. Champandard, Philip Dunstan. A practical implementation guide: node types, memory layout and event-driven ticking.
-
-## When to use it
-
-Behavior trees for most action-game enemies and companions. Utility AI when the right choice depends on many continuous factors. Finite state machines remain fine for small, fixed sets of states such as animation or door logic.
-
-## When not to use it
-
-Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Use a behavior tree for authored, readable behavior (combat flow, bosses, scripted roles) with conditions as decorators that can abort lower-priority branches; use utility scoring where many needs compete (survival NPCs, squad tactics), with response curves per input, a bonus for the current action (~10–25 %) and a minimum time before re-deciding; log or visualize the active branch or the scores in a debug view.
-
-- **Unity:** Unity Behavior package (graph-based behavior trees); utility AI is usually custom code or an asset.
-- **Unreal:** Behavior Trees + Blackboard with decorators and services; State Tree for newer projects; Utility AI via the experimental plugin or custom.
-- **Godot:** No built-in BT; LimboAI and Beehave are the common addons.
+How an NPC picks what to do next. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/behavior-trees/
 
 ## Symptoms
 
@@ -31,13 +11,27 @@ Use a behavior tree for authored, readable behavior (combat flow, bosses, script
 - cannot tell why the NPC chose an action
 - AI tick is expensive with many NPCs
 
-## Mistakes to avoid
+## Use it when
+
+Behavior trees for most action-game enemies and companions. Utility AI when the right choice depends on many continuous factors. Finite state machines remain fine for small, fixed sets of states such as animation or door logic.
+
+## Do not use it when
+
+Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Use a behavior tree for authored, readable behavior (combat flow, bosses, scripted roles) with conditions as decorators that can abort lower-priority branches; use utility scoring where many needs compete (survival NPCs, squad tactics), with response curves per input, a bonus for the current action (~10–25 %) and a minimum time before re-deciding; log or visualize the active branch or the scores in a debug view.
+
+- **Unity:** Unity Behavior package (graph-based behavior trees); utility AI is usually custom code or an asset.
+- **Unreal:** Behavior Trees + Blackboard with decorators and services; State Tree for newer projects; Utility AI via the experimental plugin or custom.
+- **Godot:** No built-in BT; LimboAI and Beehave are the common addons.
+
+## Traps
 
 Ticking the whole tree every frame for hundreds of NPCs instead of event-driven or time-sliced ticks. Huge trees with no subtrees. Utility scores with no commitment, so NPCs dither. Curves that are never visualized, so nobody knows why an action wins.
-
-## Check that it worked
-
-Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz).
 
 ## Variants
 
@@ -49,17 +43,17 @@ Game AI architectures trade strict designer predictability against reactive scor
 - **Utility AI** (2000 → (The Sims)): Score every candidate action continuously via response curves (health, distance, ammo) and pick the highest. Cost: low–medium. Good: organic nuance and graceful trade-offs in open-ended sims and combat. Watch out: can oscillate between close scores without inertia/hysteresis bonuses.
 - **GOAP / HTN Planners** (2005 → (F.E.A.R., Horizon)): Search forward/backward over preconditions and effects to assemble multi-step action plans at run time. Cost: medium. Good: emergent tactical improvisation (kick table for cover, flank, reload). Watch out: harder to author and debug when a designer wants exact scripted beats.
 
+## Check that it worked
+
+Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz).
+
 ## In VR
 
 In VR the player is close to NPCs and watches them for longer, so decision dithering and robotic switching are more visible; add commitment and blend animations between actions.
 
-## Shipped games
-
-- **F.E.A.R.**: A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions. [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf)
-- **Half-Life (1998)**: Half-Life's monsters run schedules, short scripts of tasks like 'find cover' or 'reload'. Conditions such as seeing the enemy or hearing a sound interrupt the current schedule and choose a new one. Designers could also take a monster over with scripted_sequence for story beats. [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp)
-- **Left 4 Dead**: The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [The Behavior Tree Starter Kit](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf) (Alex J. Champandard, Philip Dunstan, 2013). A practical implementation guide: node types, memory layout and event-driven ticking.
 - [GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai) (Damian Isla (Bungie), 2005). The talk that popularised behavior trees in games: prioritised behaviors, impulses and stimulus.
@@ -71,6 +65,8 @@ In VR the player is close to NPCs and watches them for longer, so decision dithe
 - [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp) (Valve, 1999). Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one.
 - [Game AI Pro: Collected Wisdom of Game AI Professionals](http://www.gameaipro.com/) (Steve Rabin (ed.), 2013, Ch. 10 Building Utility Decisions into Your Existing Behavior Tree). Adding utility scoring to a behavior tree instead of replacing it.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/behavior-trees/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **F.E.A.R.**: A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions. [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf)
+- **Half-Life (1998)**: Half-Life's monsters run schedules, short scripts of tasks like 'find cover' or 'reload'. Conditions such as seeing the enemy or hearing a sound interrupt the current schedule and choose a new one. Designers could also take a monster over with scripted_sequence for story beats. [Half-Life SDK: schedule.cpp](https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp)
+- **Left 4 Dead**: The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)

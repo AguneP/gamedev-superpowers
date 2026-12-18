@@ -1,8 +1,10 @@
 # Motion feels stiff, floaty or weightless
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Turn sound and effects off and watch only the movement. If it is still wrong, tune acceleration and timing. If it is fine, the missing part is feedback.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Game design
 

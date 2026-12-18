@@ -2,27 +2,7 @@
 
 Also called: ragdoll physics, active ragdoll, powered ragdoll, physics-based animation, physical animation, Physical Animation component, Physics Asset, PhysicalBone3D, PhysicalBoneSimulator3D, Euphoria, NaturalMotion, Gang Beasts, pose matching, get-up animation, partial ragdoll, hit reaction, Ragdoll Wizard, ConfigurableJoint, PD controller.
 
-A ragdoll turns a skeleton into a chain of physics bodies: one capsule or box per bone, a joint with angle limits between neighbours, and then gravity and collisions do the work. The classic use is death: stop the animation, hand every bone to the physics engine, and the body falls in a way no clip could cover. Two more modes are just as useful. In a blend, animation is switched off around a knock-down, the body comes to rest, and a get-up clip starts from the pose the ragdoll ended in. In a powered (active) ragdoll, every joint has a motor that pulls its bone toward the pose the animation wants, so the body follows the clip but still gives way when something shoves it. The motor is a PD controller, a spring plus a damper: torque = kp x angle error - kd x angular velocity. Scale the strength down and the character goes limp; scale it up and it is animation again. Stability is the hard part. Keep the masses of connected bodies within about 10:1, give every joint real limits, and step physics at 60 Hz or faster with extra substeps. NaturalMotion's Euphoria went further and synthesised balance and reflexes.
-
-**Read first** [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) by Thomas Jakobsen (IO Interactive). The Hitman paper behind game ragdolls: bodies as Verlet particles tied by distance constraints, solved by relaxation, giving 'unique death animations' that react to the level. Section 6 extends it to articulated bodies with angle limits.
-
-## When to use it
-
-Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. Do not use one where the pose matters to gameplay (hitboxes, ledge grabs, cover), or expect it to match on every machine in a networked game. Physics is not deterministic across machines, so send the trigger and the start pose, and let each client simulate its own body.
-
-## When not to use it
-
-Do not build a powered ragdoll just to get hit flinches or a feeling of weight: an additive hit clip, a short IK offset or a procedural shake gives most of it with no instability. Do not ragdoll a body whose pose gameplay depends on, or one that must match on every machine. If you only need the body to fall at death, switch to a plain ragdoll at that moment and skip the motors and the get-up logic.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, snap the root to the pelvis, blend 0.3 s. Debug view: joint limits and per-bone pose error.
-
-- **Unity:** GameObject > 3D Object > Ragdoll opens the Ragdoll Builder: Auto-Fill needs a Humanoid avatar, and it adds a Rigidbody, Character Joint and collider to each bone. For a powered ragdoll use ConfigurableJoint instead: Rotation Drive Mode Slerp (or X and YZ), Position Spring, Position Damper, Maximum Force, and write Target Rotation in FixedUpdate. Target Rotation is relative to the joint's own frame, the usual bug. Raise Rigidbody.solverIterations on the bones (project defaults: Physics.defaultSolverIterations 6, velocity iterations 1), set Projection Mode to Position and Rotation if joints drift, and raise Rigidbody.maxAngularVelocity (default 7). ArticulationBody has a Spherical joint its manual calls well suited to humanoid limbs, with Stiffness, Damping and Force limit drives.
-- **Unreal:** The Physics Asset Editor holds the capsule bodies and constraints. The Physics Constraint Reference gives Swing 1, Swing 2 and Twist Motion (Free, Limited, Locked) with Soft Constraint, Stiffness and Damping, Disable Collision, and Enable Shock Propagation, which Epic suggests for ragdolls. For a pose-following body, add a Physical Animation Profile in the Physics Asset (Epic's starting values 1000, 100, 1000, 100, 0, 0), then call Apply Physical Animation Profile Below on a PhysicalAnimationComponent and Set All Bodies Below Simulate Physics on the bone you want physical (spine_01 in Epic's example). Set the mesh's collision preset so it does not collide with Pawns, or it ejects itself from the capsule. Angular motors on the constraint (Angular Drive Mode, Target Orientation, Strength, Max Force) are the lower-level option.
-- **Godot:** Select the Skeleton3D and choose Create Physical Skeleton: you get a PhysicalBoneSimulator3D with one PhysicalBone3D per bone, whose default joint is an unconstrained pin that the manual says leads to crumpling, so set Cone or Hinge per limb and fit the collision shapes. Call physical_bones_start_simulation() on the PhysicalBoneSimulator3D, or pass an array of bone names for a partial ragdoll, and physical_bones_stop_simulation() to end it; the same calls on Skeleton3D are deprecated. The modifier's influence (default 1.0) blends animation and physics. Use physical_bones_add_collision_exception with the character body's RID. Godot has no built-in pose-driving motor, so a powered ragdoll needs your own PD loop.
+Bodies that fall, push back and get up again. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/ragdolls/
 
 ## Symptoms
 
@@ -32,13 +12,27 @@ Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spin
 - character snaps or faces the wrong way when it gets up
 - i want the animation to stay but get pushed by physics
 
-## Mistakes to avoid
+## Use it when
+
+Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. Do not use one where the pose matters to gameplay (hitboxes, ledge grabs, cover), or expect it to match on every machine in a networked game. Physics is not deterministic across machines, so send the trigger and the start pose, and let each client simulate its own body.
+
+## Do not use it when
+
+Do not build a powered ragdoll just to get hit flinches or a feeling of weight: an additive hit clip, a short IK offset or a procedural shake gives most of it with no instability. Do not ragdoll a body whose pose gameplay depends on, or one that must match on every machine. If you only need the body to fall at death, switch to a plain ragdoll at that moment and skip the motors and the get-up logic.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, snap the root to the pelvis, blend 0.3 s. Debug view: joint limits and per-bone pose error.
+
+- **Unity:** GameObject > 3D Object > Ragdoll opens the Ragdoll Builder: Auto-Fill needs a Humanoid avatar, and it adds a Rigidbody, Character Joint and collider to each bone. For a powered ragdoll use ConfigurableJoint instead: Rotation Drive Mode Slerp (or X and YZ), Position Spring, Position Damper, Maximum Force, and write Target Rotation in FixedUpdate. Target Rotation is relative to the joint's own frame, the usual bug. Raise Rigidbody.solverIterations on the bones (project defaults: Physics.defaultSolverIterations 6, velocity iterations 1), set Projection Mode to Position and Rotation if joints drift, and raise Rigidbody.maxAngularVelocity (default 7). ArticulationBody has a Spherical joint its manual calls well suited to humanoid limbs, with Stiffness, Damping and Force limit drives.
+- **Unreal:** The Physics Asset Editor holds the capsule bodies and constraints. The Physics Constraint Reference gives Swing 1, Swing 2 and Twist Motion (Free, Limited, Locked) with Soft Constraint, Stiffness and Damping, Disable Collision, and Enable Shock Propagation, which Epic suggests for ragdolls. For a pose-following body, add a Physical Animation Profile in the Physics Asset (Epic's starting values 1000, 100, 1000, 100, 0, 0), then call Apply Physical Animation Profile Below on a PhysicalAnimationComponent and Set All Bodies Below Simulate Physics on the bone you want physical (spine_01 in Epic's example). Set the mesh's collision preset so it does not collide with Pawns, or it ejects itself from the capsule. Angular motors on the constraint (Angular Drive Mode, Target Orientation, Strength, Max Force) are the lower-level option.
+- **Godot:** Select the Skeleton3D and choose Create Physical Skeleton: you get a PhysicalBoneSimulator3D with one PhysicalBone3D per bone, whose default joint is an unconstrained pin that the manual says leads to crumpling, so set Cone or Hinge per limb and fit the collision shapes. Call physical_bones_start_simulation() on the PhysicalBoneSimulator3D, or pass an array of bone names for a partial ragdoll, and physical_bones_stop_simulation() to end it; the same calls on Skeleton3D are deprecated. The modifier's influence (default 1.0) blends animation and physics. Use physical_bones_add_collision_exception with the character body's RID. Godot has no built-in pose-driving motor, so a powered ragdoll needs your own PD loop.
+
+## Traps
 
 Making connected bodies too different in mass. A light hand on a heavy forearm, or a torso 20 times heavier than a thigh, makes joints stretch and jitter, and more solver iterations only hide it. Leaving the ragdoll bodies free to collide with the character's own movement capsule or with their parent bone, so the body ejects itself or shakes at every joint. Setting joint axes by eye: a joint frame turned 90 degrees gives a knee that bends sideways, so draw the swing and twist limits as a debug view. Driving the motors with a very high gain at a long step, which makes the PD loop itself unstable (keep the motor frequency below half the physics rate, as Jolt's docs state). Switching to ragdoll without copying velocities, so a running character freezes in the air. Choosing the get-up clip from the root direction instead of the chest, or cutting to it in one frame, so the character stands up facing the wrong way or pops.
-
-## Check that it worked
-
-Log the largest joint anchor gap each step (stay under 1 cm) and the largest body speed (after a 3 m drop nothing should pass about 15 m/s without an impulse). Drop the ragdoll from 2 m onto flat ground at 60 and 120 Hz: every body should be under 0.05 m/s or asleep within 5 s, with no limb folded past a limit. For a powered ragdoll, plot the mean angle between each body and its animated bone: under about 5 degrees at strength 1 while idle, rising when you shove it, and back under 5 degrees within 0.5 s of the shove.
 
 ## Variants
 
@@ -51,11 +45,17 @@ Ways to put physics into a character, from the cheapest to the most ambitious.
 - **Stable PD tracking** (2011): Compute the PD torque from the next step's state so gains can be very high without exploding. Cost: a small linear solve per character. Good: Stiff, accurate pose tracking at normal game time steps.. Watch out: Needs an articulated-body or reduced-coordinate solver to get the full benefit..
 - **Learned controllers (DeepMimic)** (2018): Train a policy with reinforcement learning to imitate motion clips under physics, with balance and recovery learned. Cost: hours of training and a small network at runtime. Good: Robust, balanced motion that recovers from pushes and follows a task.. Watch out: Heavy tooling and little hand control after training..
 
+## Check that it worked
+
+Log the largest joint anchor gap each step (stay under 1 cm) and the largest body speed (after a 3 m drop nothing should pass about 15 m/s without an impulse). Drop the ragdoll from 2 m onto flat ground at 60 and 120 Hz: every body should be under 0.05 m/s or asleep within 5 s, with no limb folded past a limit. For a powered ragdoll, plot the mean angle between each body and its animated bone: under about 5 degrees at strength 1 while idle, rising when you shove it, and back under 5 degrees within 0.5 s of the shove.
+
 ## In VR
 
 Never move the player's own camera with a ragdoll or a get-up clip: it is a fast way to cause nausea. Ragdoll NPCs and remote avatars freely. For the player's own hands, use physics hands instead of a full-body ragdoll.
 
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf) (Thomas Jakobsen (IO Interactive), 2001). The Hitman paper behind game ragdolls: bodies as Verlet particles tied by distance constraints, solved by relaxation, giving 'unique death animations' that react to the level. Section 6 extends it to articulated bodies with angle limits.
 - [Jolt Physics: Ragdoll.h](https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h) (Jorrit Rouwe, 2026). A shipping ragdoll API in one header: SetPose and GetPose, DriveToPoseUsingKinematics, DriveToPoseUsingMotors (previous and current pose give the target velocity too), DisableParentChildCollisions, CalculateConstraintPriorities and Stabilize.
@@ -67,7 +67,3 @@ Never move the player's own camera with a ragdoll or a get-up clip: it is a fast
 - [Ragdoll System (Godot manual)](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html) (Godot Engine contributors, 2026). Create Physical Skeleton, PhysicalBone3D joints and partial ragdolls with PhysicalBoneSimulator3D, including the default pin joint that 'crumples' until you set cone and hinge limits.
 - [Hairibar.Ragdoll: powered ragdolls for Unity](https://github.com/hairibar/Hairibar.Ragdoll) (Aitor Iribar, 2021). A readable open-source powered ragdoll: an animated Target and a physical Ragdoll, forces each step to follow, alpha from physics to animation, and a README listing the real problems (shock stability, collision vibration, snapping on switch) and the fixes.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems and Ch. 13 Collision and Rigid Body Dynamics). Places ragdolls between the animation pipeline and the physics engine: how a pose becomes bodies and joints, and how the result is blended back.
-
-Interactive demo: https://gamedevsuperpowers.com/lessons/ragdolls/
-
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
