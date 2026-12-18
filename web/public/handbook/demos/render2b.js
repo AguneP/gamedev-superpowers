@@ -831,8 +831,8 @@ void main(){
       const lat = n ? done.reduce((a, f) => a + f.p - f.m0, 0) / n : 0;
       const busy = STAGES.map(([, s, e]) => n > 1 ? done.slice(1).reduce((a, f) => a + f[e] - f[s], 0) / (per * (n - 1)) : 0);
       const k = busy.indexOf(Math.max(...busy)), vsyncBound = P.vsync && busy[k] < 0.9;
-      const name = !n ? 'warming up' : vsyncBound ? 'waiting for VSync' : k === 2 ? 'GPU-bound' : 'CPU-bound (' + STAGES[k][0] + ')';
-      U.lanes(ctx, H, [{ label: name, good: !n || vsyncBound || per <= 1000 / 60 + 0.5, verdict: n ? `${per.toFixed(1)} ms per frame · ${(1000 / per).toFixed(0)} fps · input to screen ${lat.toFixed(0)} ms` : '',
+      const name = n < 2 ? 'warming up' : vsyncBound ? 'waiting for VSync' : k === 2 ? 'GPU-bound' : 'CPU-bound (' + STAGES[k][0] + ')';
+      U.lanes(ctx, H, [{ label: name, good: n < 2 || vsyncBound || per <= 1000 / 60 + 0.5, verdict: n > 1 ? `${per.toFixed(1)} ms per frame · ${(1000 / per).toFixed(0)} fps · input to screen ${lat.toFixed(0)} ms` : '',
         caption: k === 2 ? 'The CPU threads finish early and wait for the GPU. Cutting draw calls will not help; cut pixels or shader cost.' : vsyncBound ? 'Every stage has spare time; the display refresh sets the pace.' :
           'The GPU sits idle waiting for the CPU. A smaller resolution will not help; cut gameplay or draw-call work on the slow thread.' }], () => {});
       const rowH = 44, y0 = TOP + 18;

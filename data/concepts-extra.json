@@ -550,7 +550,7 @@
   "num": "55",
   "name": "Occlusion culling",
   "tagline": "skip what is behind the wall",
-  "text": "Frustum culling removes what is outside the camera's view, but in a city or an interior most of what is inside the view is hidden behind closer walls. Occlusion culling finds those hidden objects and skips them. Baked systems (Umbra in Unity, precomputed visibility in Unreal) cut the level into cells and store what each cell can see. Runtime systems test object bounds against a depth buffer of the big occluders, often a low-resolution hierarchical Z built on the GPU or the previous frame's depth. The test itself costs time, so it pays off where large occluders hide many objects.",
+  "text": "In a city street the camera's view contains hundreds of buildings, but you can only see the few nearest ones; the rest are hidden behind them. Frustum culling keeps all of them, because they are all inside the view.\n\n==Occlusion culling== skips objects hidden behind closer ones. Baked systems (Umbra in Unity, precomputed visibility in Unreal) cut a static level into cells offline and store what each cell can see. Runtime systems test object bounds against a depth image of the big ==occluders==: hardware occlusion queries, a small software-rasterized depth buffer on the CPU, or a ==hierarchical Z pyramid== built on the GPU from the previous frame's depth.\n\nThe test itself costs time and has a delay, so it pays off only where large occluders hide many objects: cities, interiors, hills. Mark big walls and buildings as occluders and small or see-through props (fences, lamps) only as occludees, then check with the culling visualization and draw-call counts that it removes more than it costs.",
   "prompt": "Enable occlusion culling where large opaque occluders hide many objects (cities, interiors, terrain ridges): mark big static walls, buildings and terrain as occluders, small props only as occludees, bake visibility for static levels or use GPU hierarchical-Z culling for dynamic ones, and confirm with the engine's culling visualization and draw-call counts that it removes more than it costs.",
   "sections": [
    [
@@ -579,7 +579,8 @@
     "level-of-detail",
     "Level of detail"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "render-scale",
@@ -588,7 +589,7 @@
   "num": "56",
   "name": "Render scale and dynamic resolution",
   "tagline": "shade fewer pixels when the frame is late",
-  "text": "The GPU's cost grows with the number of pixels it shades, and pixels grow with the square of the resolution: rendering at 70 % of the width and height shades only 49 % of the pixels. Render scale is that factor. Dynamic resolution changes it every frame from the measured GPU time, dropping it when a heavy scene would miss the deadline and raising it again when there is headroom, so the frame rate holds and sharpness gives way instead. The controller needs hysteresis and smoothing, or the resolution pumps up and down every second, which players notice more than a steady lower resolution. The UI is drawn afterwards at native resolution so text stays sharp.",
+  "text": "A big explosion fills the screen and the frame takes 22 ms instead of 16. You could ship a game that always runs at a lower resolution to survive the worst moment, or you could lower it only during that moment.\n\nGPU cost grows with the number of pixels shaded, and pixels grow with the square of the resolution: rendering at 70 percent width and height shades 49 percent of the pixels. That factor is the ==render scale==. ==Dynamic resolution== changes it every frame from the measured GPU time, dropping when a heavy scene would miss the deadline and rising again when there is room, so the frame rate holds and sharpness gives way instead.\n\nThe controller is the hard part. Without ==hysteresis== and smoothing the resolution pumps up and down every second, which players notice more than a steady lower resolution. Drive it from GPU time, not frame rate, aim about 10 percent under budget, and grow slowly. Draw the UI afterwards at native resolution so text stays sharp, and pair it with a good upscaler so the drop is hard to see.",
   "prompt": "Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and bias texture mip selection by log2(renderScale) so textures do not blur.",
   "sections": [
    [
@@ -617,7 +618,8 @@
     "foveated-rendering",
     "Foveated rendering"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "upscaling",
@@ -626,7 +628,7 @@
   "num": "57",
   "name": "Upscaling: spatial and temporal",
   "tagline": "render small, show big, keep the detail",
-  "text": "Once the scene is rendered below output resolution, something has to fill in the missing pixels. A bilinear stretch just blends neighbors, so the image goes soft and thin details break up. Spatial upscalers (FSR 1, NIS) work from that one frame: they find edges, stretch along them rather than across, and sharpen, which is cheap and looks crisper but cannot invent detail that was never sampled. Temporal upscalers (DLSS, FSR 2 and 3, XeSS, Unreal's TSR, Unity's STP, PS5 Pro's PSSR) move the camera by a different sub-pixel offset every frame and accumulate the samples into a full-resolution history, moved along by motion vectors, so over a few frames a still image recovers close to native detail. Their weak points are ghosting and smearing wherever motion vectors are missing or wrong.",
+  "text": "A 4K screen has 8.3 million pixels, and shading every one of them in a modern game can cost more than the whole frame budget. Rendering at 1440p and stretching saves more than half the work, but a plain stretch looks soft, and thin wires and fences break into dashes.\n\n==Spatial upscalers== (FSR 1, NVIDIA Image Scaling) work from the one frame: they find edges, stretch along them rather than across, and sharpen. They are cheap and crisper than bilinear, but cannot invent detail that was never sampled. ==Temporal upscalers== (DLSS, FSR 2 and later, XeSS, Unreal's TSR, Unity's STP, PS5 Pro's PSSR) jitter the camera by a different sub-pixel offset each frame and accumulate the samples into a full-resolution history moved along by motion vectors, so a still image recovers close to native detail over a few frames; DLSS and XeSS use a neural network to decide how much history to trust.\n\nThe price is the temporal loop's: ghosting and smearing wherever motion vectors are missing or wrong, particles and transparent effects that need a ==reactive mask==, and a negative mip bias so textures are sampled for the output resolution. Quality, Balanced and Performance presets render at about 67, 58 and 50 percent of the output width.",
   "prompt": "Feed the upscaler the low-resolution color, depth, per-pixel motion vectors for everything that moves (skinned meshes, particles, scrolling UVs), the sub-pixel jitter (Halton sequence) and a reactive mask for transparent effects; apply a negative mip bias of log2(renderScale); upscale before post-processing that should run at output resolution and before the UI; reset history on camera cuts; and offer quality presets (Quality ≈ 67 %, Balanced ≈ 58 %, Performance 50 %) on PC.",
   "sections": [
    [
@@ -655,7 +657,8 @@
     "mipmaps",
     "Mipmaps"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "height-maps",
@@ -935,7 +938,7 @@
   "num": "73",
   "name": "Profiling and instrumentation",
   "tagline": "measure first, then name what you measured",
-  "text": "Profiling means measuring where frame time and memory actually go before changing anything. Instrumentation is adding named timing scopes and counters to your own code so it shows up in the profiler next to the engine's work. Without it, game code appears as one big 'Tick' block and you end up optimizing by guessing. Profile a release-like build on target hardware with vsync off, find which thread is the bottleneck, then go deeper.",
+  "text": "You spend two days making the AI faster, and the game runs at exactly the same frame rate. The AI was never the problem, and nothing told you that because nothing was measured.\n\n==Profiling== means measuring where frame time and memory actually go before you change anything. ==Instrumentation== is adding named timing scopes and counters to your own code, so it shows up in the profiler next to the engine's work. Without it, all of your gameplay appears as one big 'Tick' block and you optimize by guessing. Unreal Insights, the Unity Profiler, Godot's profiler and Tracy all show these scopes on a timeline per thread.\n\nThe discipline is the order. Profile a release-like build on the target hardware with vsync off, along a repeatable path. First find which thread is the bottleneck: game thread, render thread or GPU (see CPU-bound or GPU-bound). Then go deeper on that one, and watch the ==worst frames== and the 99th percentile, not the average, because players feel the hitches. Keep the scopes in the code; a profiler is only useful if the next person can read it.",
   "prompt": "Profile a packaged development build on the target device with vsync off and a repeatable capture path (a flythrough or a replay). First find the bound thread (game, render, GPU) with the frame-time overview, then add named scopes around every game system (AI, abilities, UI, spawning) and counters for the things that scale (active AI, projectiles, draw calls). Track the worst frames and the 99th percentile, not the average, and keep the captures so before/after comparisons are real.",
   "sections": [
    [
@@ -964,7 +967,8 @@
     "garbage-collection-hitches",
     "Garbage collection hitches"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "shader-compilation-hitches",
@@ -973,7 +977,7 @@
   "num": "74",
   "name": "Shader compilation hitches",
   "tagline": "compile it during loading, not during the explosion",
-  "text": "Modern graphics APIs need a compiled pipeline state object (shaders plus blend, depth and vertex-layout state) before something can be drawn. If that combination was never compiled on this machine, the CPU compiles it on the spot, which can take from a few to hundreds of milliseconds and shows up as a hitch the first time an effect, material or enemy appears. The fix is to know which pipelines the game uses and compile them ahead of time: during loading, from a recorded cache shipped with the game, or by the platform. Consoles usually ship precompiled pipelines, so this matters most on PC, but the same first-use pattern applies to any lazy shader work.",
+  "text": "The first time a boss casts its fire spell, the game freezes for a tenth of a second. The second time it is smooth. After a driver update, the freeze is back. On PC this is one of the most common complaints about modern games.\n\nModern graphics APIs need a compiled ==pipeline state object (PSO)==, the shaders plus blend, depth and vertex-layout state, before anything can be drawn. If that combination was never compiled on this machine, the driver compiles it on the spot, which takes from a few to hundreds of milliseconds, the first time that effect, material or enemy appears. The fix is to know which pipelines the game uses and compile them early: during loading, from a ==PSO cache== recorded in playtests and shipped with the game, or in the background with a simpler fallback drawn meanwhile.\n\nConsoles ship precompiled pipelines for one known GPU, so this is mostly a PC problem, and it grows with the number of material ==permutations==. Unreal's PSO precaching, Unity's shader warm-up and Godot 4's ubershaders are the engine tools; the Dolphin emulator's ubershaders showed the fallback idea in 2017.",
   "prompt": "Collect every pipeline state the game uses (record during playtests or use the engine's PSO precaching), ship that cache, and compile it during loading screens or the first boot with a progress bar. Precache the states for effects that appear for the first time mid-game (first explosion, first boss, weather). Keep material permutations under control, and as a fallback draw with a simpler or ubershader variant until the specialised one is ready instead of stalling the frame.",
   "sections": [
    [
@@ -1002,7 +1006,8 @@
     "profiling-instrumentation",
     "Profiling and instrumentation"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "async-asset-loading",
@@ -1054,7 +1059,7 @@
   "num": "76",
   "name": "Garbage collection hitches",
   "tagline": "stop making trash every frame",
-  "text": "In engines with a garbage collector, memory for objects that are no longer referenced is reclaimed by a collector that runs periodically. If a lot of garbage has piled up, or the collector has to scan many live objects, a collection can take several milliseconds and cause a visible hitch. The two levers are producing less garbage (pooling, avoiding per-frame allocations) and controlling when and how collection runs: incremental collection spread over frames, or deferring it to quiet moments such as menus or loading.",
+  "text": "Your game runs at a locked 60 fps, then every few seconds it stutters for a frame, and the stutters come more often in big fights. Nothing in the profiler looks slow, except one spike labeled GC.\n\nIn C#, Java, Lua or Unreal's UObject system, memory for objects nobody references any more is reclaimed by a ==garbage collector== that runs now and then. Every new list, string or closure created in Update adds to the pile, and when the collector runs it may have to scan many live objects and can take several milliseconds: a ==hitch==. Big fights make more garbage, so the hitches come faster.\n\nThere are two levers. Make less garbage: reuse lists and buffers, ==pool== spawned objects, and avoid string building, boxing, LINQ and closures in per-frame code; the profiler's GC Alloc column should read zero for most frames. And control when collection runs: turn on incremental collection, which spreads the work over several frames, and collect explicitly at natural pauses such as loading screens and menus.",
   "prompt": "Keep per-frame managed allocation near zero in gameplay code: reuse buffers and lists, pool spawned objects, avoid string building, boxing, closures and LINQ in hot paths. Turn on the engine's incremental or time-sliced collection, collect explicitly at natural pauses (loading, menus), and track GC allocations per frame and collection time in the profiler as a budget like any other.",
   "sections": [
    [
@@ -1083,7 +1088,8 @@
     "frame-budget",
     "Frame budget"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "gameplay-ability-system",

@@ -61,7 +61,7 @@
   "num": "100",
   "name": "Potentially visible sets (PVS)",
   "tagline": "work out offline which rooms can ever see which, then skip the rest for free",
-  "text": "A potentially visible set lists, for each region of a level, every other region that might be visible from anywhere inside it. It is computed offline: split the level into cells or BSP leaves, find the openings (portals) between them, and test whether a line of sight can pass through a chain of portals (Teller & Séquin 1991). At runtime the engine finds the camera's cell and draws only the cells in its list; the lookup is one bit test per cell. Quake stored the PVS as a run-length compressed bit vector per leaf; Source compiles it with VVIS into visleaves and clusters; Unity's baked occlusion culling divides the scene into cells and stores visibility between them; Unreal has Precomputed Visibility Volumes. The set is conservative (it may include things that are actually hidden) and static: it knows nothing about doors, moving walls or anything placed after the bake. Runtime occlusion culling (hardware queries, Hi-Z, software rasterised occluders) handles dynamic scenes but costs GPU or CPU time every frame; many engines use both.",
+  "text": "Quake had to run on a 1996 Pentium, and its levels were mazes of rooms. From any room you can only ever see a few of the others, and that fact never changes, so why work it out again every frame?\n\nA ==potentially visible set (PVS)== lists, for each region of a level, every other region that might be visible from anywhere inside it. It is computed offline: split the level into cells (BSP leaves in Quake), find the openings between them, the ==portals==, and test whether a line of sight can pass through a chain of portals (Teller and Séquin, 1991). At runtime the engine finds the camera's cell and draws only the cells on its list, one bit test each. Quake stored each list as a run-length compressed bit vector; Source compiles them with VVIS; Unity's baked occlusion and Unreal's precomputed visibility volumes are the same idea.\n\nThe set is ==conservative== (it may include cells that are actually hidden) and static: it knows nothing about doors, moving walls or anything placed after the bake, and one small leak in the level can flood visibility everywhere. Runtime occlusion handles dynamic scenes, so many engines use both.",
   "prompt": "Add baked PVS: divide static geometry into convex cells (or reuse BSP leaves), find portals between neighboring cells, and for each cell flood outward through portals, keeping a portal only if a separating-plane or sampled ray test shows a line of sight through the whole chain. Store one bit per (cell, cell), compressed per row. At runtime: find the camera cell, fetch its row, and cull objects whose cell bit is 0 before frustum culling. Make doors toggle portals at runtime, rebake automatically on level save, and add a debug view that tints visible cells.",
   "sections": [
    [
@@ -106,7 +106,8 @@
     "level-of-detail",
     "Level of detail"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "portal-rendering",
@@ -115,7 +116,7 @@
   "num": "101",
   "name": "Portal rendering",
   "tagline": "look through a doorway or a mirror by rendering only what fits through it",
-  "text": "Portal rendering covers two related ideas. For culling, a level is split into cells joined by portals (doorways, windows); starting in the camera's cell, the renderer projects each portal to the screen, shrinks the view to that rectangle, and recurses into the next cell only if anything is left (Luebke & Georges 1995 'Portals and mirrors'). Unlike a PVS it runs at runtime, so it handles doors and changing views exactly. For see-through effects, a portal is a window into another place or a mirror: render the scene again from a virtual camera transformed through the portal, and show it only inside the portal's outline, using a stencil mask or a render texture. Anything between the virtual camera and the portal plane must be clipped, and the clean way is an oblique projection that moves the near plane onto the portal plane (Lengyel 2005). Portal (2007) uses this kind of recursive view with a capped recursion depth, because each level of recursion adds another scene render.",
+  "text": "Look through a doorway into the next room and you see a slice of it: only what fits through the door frame. A renderer can use that shape directly, both to skip what you cannot see and to show you somewhere else entirely.\n\nFor culling, a level is split into cells joined by ==portals== (doors, windows). Starting in the camera's cell, the renderer projects each portal to the screen, shrinks the view to that rectangle, and recurses into the next cell only if anything is left (Luebke and Georges, 1995). Unlike a PVS it runs live, so opening a door just works. For see-through effects, a portal is a window into another place or a mirror: render the scene again from a ==virtual camera== moved through the portal and show it only inside the portal's outline, with a stencil mask or a render texture. Anything between the virtual camera and the portal must be cut away, and the clean way is an ==oblique projection== that puts the near plane on the portal plane (Lengyel, 2005).\n\nEach visible see-through portal is another scene render, and a portal seen through a portal is another one again, so games cap the recursion depth (Portal, 2007) and draw a flat fallback at the limit.",
   "prompt": "Implement see-through portals: for each visible portal (frustum test plus screen size above a threshold), compute virtualCam = otherPortal.world * inverse(thisPortal.world) * mainCam.world, build an oblique projection whose near plane is the destination portal plane, and render into either a stencil-masked region of the main target or a render texture sampled in screen space on the portal mesh. Recurse to depth 2 at most, drawing a flat fallback color at the limit. Also cull the scene through cells and portals: clip the view rectangle by each portal's screen bounds and only recurse into neighbors whose rectangle is non-empty.",
   "sections": [
    [
@@ -160,7 +161,8 @@
     "draw-calls",
     "Draw calls"
    ]
-  ]
+  ],
+  "level": "core"
  },
  {
   "slug": "lightmaps",
