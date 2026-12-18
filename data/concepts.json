@@ -1509,7 +1509,7 @@
   "num": "36",
   "name": "Draw calls",
   "tagline": "Fewer, larger orders for the GPU",
-  "text": "Before the GPU draws anything, the CPU has to say what: this mesh, this material, at this place. Each order has a cost, and 400 crates mean 400 orders. Instancing sends one: this crate, at these 400 places. The GPU draws the same triangles, and the CPU is free to do something else. Both villages in the demo are identical, and the counter shows the difference.",
+  "text": "Fill a courtyard with 400 crates and the frame rate drops, even though each crate is twelve triangles and the GPU is barely working. The slow part is not drawing; it is asking.\n\nBefore the GPU draws anything, the CPU has to tell it what: this mesh, with this material, at this place. Each of those orders is a ==draw call==, and each one costs CPU time in the engine and the driver, whether the object is a crate or a cathedral. 400 crates mean 400 orders. ==Instancing== sends one instead: this crate, at these 400 places, with a buffer of positions and colors. The GPU draws exactly the same triangles; the CPU is free.\n\nInstancing only works for objects that share a mesh and a ==material==, so the real work is cutting down unique materials: a slightly different tint per crate should be a per-instance value, not a new material. Small static props that share a material can also be merged into one mesh. In the demo both villages are identical, and the call counter shows the difference.",
   "prompt": "Group objects by mesh and material and draw each group with one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.",
   "sections": [
    [
@@ -1546,7 +1546,8 @@
     "overdraw",
     "Overdraw"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "overdraw",
@@ -1555,7 +1556,7 @@
   "num": "37",
   "name": "Overdraw",
   "tagline": "Painting the same pixel again and again",
-  "text": "Solid objects hide what is behind them, and the GPU can skip the hidden part. Smoke cannot hide anything. Twenty puffs in front of each other mean that one pixel is calculated twenty times. The corners of a puff look empty, but they cost the same as the middle. The heat map in the demo counts it: the white area, where the puffs pile up, was painted eight times or more.",
+  "text": "A campfire runs at 60 fps until the player walks into the smoke, and then the frame rate halves. Nothing new appeared; the same puffs just cover more of the screen.\n\nSolid objects hide what is behind them, and the GPU can skip the hidden parts with the depth test. Smoke hides nothing: each transparent puff is blended on top of the ones behind it, so twenty puffs in a stack mean one pixel is shaded twenty times. That is ==overdraw==, and its cost grows with how much of the screen the stack covers, which is why walking into the cloud is the worst case. The empty-looking corners of each sprite cost as much as the middle.\n\nYou find it with the engine's ==overdraw view==, a heat map like the one in the demo, where white means eight layers or more. You fix it with fewer, larger particles with more detail painted in, sprite meshes cut close to the visible shape, fading particles out near the camera, and drawing heavy smoke at ==half resolution== and blending it back.",
   "prompt": "Measure it with the engine's overdraw view. Draw solid objects from front to back. For transparent effects, use fewer and larger textures with more detail in them, cut the sprite's shape close to the visible part, and fade them out near the camera. Draw heavy smoke at half resolution and blend it back.",
   "sections": [
    [
@@ -1588,7 +1589,8 @@
     "render-scale",
     "Render scale and dynamic resolution"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "frustum-culling",
@@ -1597,7 +1599,7 @@
   "num": "38",
   "name": "Frustum culling",
   "tagline": "Do not draw what the camera cannot see",
-  "text": "A camera sees a pyramid of space with its tip cut off, called the frustum. Anything outside it cannot appear on screen, so there is no reason to send it to the GPU. The test is cheap because it does not look at the mesh. It checks a simple sphere or box around the object against the six sides of the pyramid. In the demo the top version still draws every red object outside the yellow view.",
+  "text": "Turn around in a big level and the frame rate should not care what is behind you. But if the game sends every object to the GPU every frame, the town behind your back costs as much as the town in front.\n\nA camera sees a pyramid of space with its tip cut off, the ==view frustum==. Anything entirely outside it cannot appear on screen, so it should never be sent. The test is cheap because it never looks at the mesh: it checks a simple ==bounding sphere or box== around each object against the frustum's six planes. Engines do it for you, usually with a tree or grid so whole groups are skipped at once.\n\nCulling is only as good as the bounds. A skinned boss whose bounding box was taken from its rest pose vanishes when its raised arm is the only part on screen, and grass bent by a shader pops out at the edges. Shadow casters need their own test against the light's view, because a tree behind you can still throw its shadow in front of you. In the demo the top village still draws every red object outside the yellow view.",
   "prompt": "Leave the engine's culling on. Make sure each object's bounds cover everything it can show, including animation, particles and vertices moved by a shader. Split very large meshes so parts of them can be skipped. Test shadow casters against the light's view, because something behind you can still throw a shadow in front of you.",
   "sections": [
    [
@@ -1630,7 +1632,8 @@
     "draw-calls",
     "Draw calls"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "level-of-detail",
@@ -1639,7 +1642,7 @@
   "num": "39",
   "name": "Level of detail",
   "tagline": "Simpler models for things far away",
-  "text": "A rock with 1,280 triangles looks great at your feet. A hundred meters away it covers ten pixels, and the GPU still works through every triangle. Keep two or three simpler versions and swap them as the rock gets smaller on screen. In the demo the rocks go from 1,280 to 80 to 20 triangles, and with the wireframe turned off the change is hard to spot.",
+  "text": "A rock with 1,280 triangles looks great at your feet. A hundred meters away it covers ten pixels, and the GPU still transforms all 1,280 vertices and shades lots of tiny, wasteful triangles.\n\n==Level of detail (LOD)== keeps two to four simpler versions of a model and swaps them as it shrinks on screen. In the demo the rocks go from 1,280 to 80 to 20 triangles, and with the wireframe off the change is hard to spot. Pick the version by ==screen size==, the share of the screen the object covers, not by distance alone, so zooming a sniper scope brings the detail back.\n\nThe cost is the swap you can see, called popping, and the extra memory and art time for each version. Switch back up at a slightly larger size than you switch down, about 10 percent, so an object at the boundary does not flicker between versions, and crossfade where the pop is visible. Tools such as meshoptimizer generate the simpler meshes automatically.",
   "prompt": "Make two to four versions, each with a half to a quarter of the triangles before it. Choose by the share of the screen the object covers, not by distance alone, so zoom and field of view are included. Switch back at a slightly larger size than you switch down, about 10%, to stop flicker. Fade between versions where the swap is visible.",
   "sections": [
    [
@@ -1672,7 +1675,8 @@
     "billboarding",
     "Billboarding"
    ]
-  ]
+  ],
+  "level": "intro"
  },
  {
   "slug": "quaternions",

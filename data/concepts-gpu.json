@@ -3,7 +3,7 @@
   "slug": "compute-shaders",
   "name": "Compute shaders",
   "tagline": "run one small job on thousands of items at once, without drawing anything",
-  "text": "A compute shader is a function the GPU runs thousands of times at once, with no triangles or pixels involved. You say how many copies to start, and each copy gets an index that picks its slice of the data. The copies are called threads, but they behave like SIMD lanes: 32 or 64 of them run in lockstep as one bundle (a warp or wave). Threads are grouped into workgroups (thread groups in D3D and Unity). A group sits on one core, so its threads can share a small, fast scratchpad (shared memory, 16 to 32 KB) and wait for each other at a barrier. Different groups cannot wait for each other. You dispatch groups, not threads: groups = ceil(n / groupSize), and 64 is a safe group size. Speed comes from two habits. Keep the lanes of a bundle on the same branch, or the bundle runs both sides. Let neighboring threads touch neighboring memory, so one fetch serves many of them (coalescing). Buffers hold any data and allow atomics; textures suit 2D neighborhoods. Games use compute for particles, culling, skinning, terrain, fluid and light lists. The hidden cost is reading results back to the CPU, which stalls the GPU or arrives a few frames late.",
+  "text": "Updating 100,000 particles in a CPU loop takes milliseconds every frame, and the results must then be copied to the GPU to be drawn. The GPU, meanwhile, has thousands of arithmetic units waiting for something to do.\n\nA ==compute shader== is a function the GPU runs thousands of times at once, with no triangles or pixels involved. You say how many copies to start, and each gets an index that picks its slice of the data. The copies are called threads, but they run in lockstep bundles of 32 or 64 (a ==warp== or wave), so keep the lanes of a bundle on the same branch. Threads come in ==workgroups== of your chosen size, 64 being a safe default; a group runs on one core and can share a small fast scratchpad (shared memory) and wait at a barrier, but different groups cannot wait for each other. You dispatch groups, not threads: ceil(n / 64).\n\nTwo habits decide speed: lanes branching the same way, and neighboring threads reading neighboring memory so one fetch serves many (coalescing). The hidden cost is reading results back to the CPU, which stalls the GPU or arrives frames late, so keep data on the GPU and draw straight from the buffer. Games use compute for particles, culling, skinning, terrain, fluids and light lists.",
   "prompt": "Build a compute pass that updates 100,000 particles. Keep position and velocity in storage buffers (structure of arrays). Kernel: workgroup size 64, one thread per particle, an early return when id >= n, fixed dt, no other branches. Dispatch ceil(n / 64) groups. Add a second kernel that counts living particles with a sum in shared memory and one atomic add per group. Draw straight from the same buffer so nothing returns to the CPU. Debug build only: rerun the first 1,000 particles on the CPU each frame and print the largest difference, print the pass time in ms from GPU timestamps, and add a key that cycles group sizes 32, 64, 128 and 256.",
   "sections": [
    [
@@ -51,13 +51,14 @@
   ],
   "category_id": "gpu",
   "category": "GPU programming",
-  "num": "142"
+  "num": "142",
+  "level": "core"
  },
  {
   "slug": "gpu-driven-rendering",
   "name": "GPU-driven rendering",
   "tagline": "let the gpu decide what to draw, so the cpu cost stops growing with the scene",
-  "text": "In a normal renderer the CPU decides what to draw. It culls objects, sorts them and sends one draw call each. In a GPU-driven renderer the CPU uploads the scene once and the GPU decides. A compute shader tests every object against the camera and writes the survivors into a buffer. An indirect draw (DrawIndirect, ExecuteIndirect, multi-draw indirect) then reads its arguments from that buffer instead of from the CPU. The CPU cost no longer depends on how many objects are visible. The next step is to cut meshes into clusters of 64 to 128 triangles (meshlets) and cull those too. Occlusion culling uses a Hi-Z pyramid: the depth image shrunk level by level, keeping the farthest surface in each block. Two-phase culling draws what was visible last frame, builds the pyramid from that, then tests everything else against it. Nanite takes the idea to the end: clusters, a hierarchy of detail levels and a software rasterizer for tiny triangles. Ubisoft's 2015 talk reports 1 to 2 orders of magnitude fewer draw calls but only a modest GPU saving, so the main win is the CPU. For a few thousand objects, instancing and CPU culling are enough.",
+  "text": "A scene with 100,000 objects can be cheap for the GPU and still miss 60 fps, because the CPU spends the whole frame deciding what to draw: culling, sorting and issuing one draw call per object. The CPU cost grows with the scene, whatever the GPU could handle.\n\nIn ==GPU-driven rendering== the CPU uploads the scene once and the GPU decides. A compute shader tests every object against the camera and writes the survivors into a buffer; an ==indirect draw== (DrawIndirect, ExecuteIndirect, multi-draw indirect) then reads its arguments from that buffer instead of from the CPU. Occlusion comes from a Hi-Z pyramid, and ==two-phase culling== draws what was visible last frame, builds the pyramid from it, then tests everything else and draws what was wrongly skipped. Cutting meshes into clusters of 64 to 128 triangles lets the GPU cull pieces of objects too; Nanite takes the idea to the end.\n\nUbisoft's Assassin's Creed Unity talk (SIGGRAPH 2015) reported one to two orders of magnitude fewer draw calls but a modest GPU saving, so the win is mostly CPU time. It costs a large rewrite: materials must be bindless or batched, and debugging moves into compute buffers. For a few thousand objects, instancing and CPU culling are enough.",
   "prompt": "Add a GPU culling path beside the CPU path, behind a toggle. Upload per-instance bounding spheres and mesh ids once, and update only objects that moved. Each frame: reset the per-mesh draw arguments, run a 64-thread compute pass that tests the frustum and then last frame's Hi-Z pyramid, append survivors with one atomic add into a fixed slot range per mesh, and issue one indirect draw per mesh (or a single multi-draw). Build the Hi-Z from the finished depth and run a second pass over objects that were skipped. Debug view: tint objects by visible or culled, a freeze-culling mode with a second free camera, and an on-screen submitted-versus-visible count read two frames late.",
   "sections": [
    [
@@ -105,13 +106,14 @@
   ],
   "category_id": "gpu",
   "category": "GPU programming",
-  "num": "143"
+  "num": "143",
+  "level": "deep"
  },
  {
   "slug": "webgpu",
   "name": "WebGPU for games",
   "tagline": "compute, storage buffers and explicit pipelines in the browser, with a fallback for everyone else",
-  "text": "WebGPU is the browser's modern graphics API and the successor to WebGL. WebGL2 is modeled on OpenGL ES 3.0, a global state machine from the 2000s. WebGPU follows Vulkan, Metal and D3D12. You build pipelines up front (all state in one immutable object), group resources into bind groups, record commands into an encoder and submit them. It adds what WebGL2 never had: compute shaders, large writable storage buffers, indirect draws, render bundles (pre-recorded draw lists that cut CPU cost) and timestamp queries for GPU timing. Shaders are written in WGSL. Errors arrive asynchronously, so you must listen for them. Support is wide but not complete. In late 2026 Chrome and Edge have it since version 113, Safari since version 26 on Apple platforms, and Firefox on Windows and on Apple Silicon Macs, while Linux and Android are patchy. caniuse puts it near 88% of users in November 2026. So most games ship a fallback. Three.js (WebGPURenderer, with its TSL shader language) and Babylon.js do it for you. Unity 6.6 calls WebGPU supported, Unreal 5.9 calls its web platform experimental, and Godot has none.",
+  "text": "WebGL gave the browser real 3D, but it is OpenGL ES from the 2000s: no compute shaders, no storage buffers, a global state machine, and CPU overhead on every call. Browser games that wanted modern techniques had to fake them.\n\n==WebGPU== is the browser's modern API, modeled on Vulkan, Metal and D3D12. You build ==pipelines== up front, all state in one immutable object; group resources into ==bind groups==; record commands into an encoder and submit them. It adds what WebGL2 never had: compute shaders, large writable storage buffers, indirect draws, render bundles that cut CPU cost, and timestamp queries for GPU timing. Shaders are written in WGSL, and errors arrive asynchronously, so you must listen for them.\n\nThe cost is reach. In late 2026 it ships in Chrome and Edge (since 113), Safari 26 on Apple platforms and Firefox on Windows and Apple Silicon Macs, with Linux and Android patchy; caniuse puts it near 88 percent of users. Most games therefore keep a WebGL2 fallback, which three.js and Babylon.js handle for you.",
   "prompt": "Add a WebGPU renderer path with a WebGL2 fallback. At startup feature-detect navigator.gpu, request an adapter and device (ask for timestamp-query only if the adapter lists it), log adapter info, features and key limits, and register device.lost and uncapturederror handlers. Build shader modules, pipelines (createRenderPipelineAsync) and bind groups during loading, not per frame. Move one heavy job, for example 100,000 particles, to a compute pass with workgroup_size(64) and draw from the same storage buffer. Debug overlay: backend in use, GPU pass time averaged over 120 frames, and a ?webgl=1 flag that forces the fallback.",
   "sections": [
    [
@@ -151,6 +153,7 @@
   ],
   "category_id": "gpu",
   "category": "GPU programming",
-  "num": "144"
+  "num": "144",
+  "level": "core"
  }
 ]

@@ -381,59 +381,78 @@
    },
    "post": {
     "title": "Shaders & post-processing",
-    "description": "The look of the image: raymarched shapes, bloom, tone mapping, color grading, toon shading, outlines, fog and skies.",
+    "description": "The image after the image: the post stack, bloom, tone mapping, grading, lens effects, depth of field, motion blur, screen-space reflections, toon looks and raymarched shapes.",
     "lessons": [
-     "raymarching-sdf",
+     "post-stack",
      "hdr-bloom",
      "tone-mapping",
      "color-grading",
+     "lens-effects",
      "toon-shading",
      "outline-rendering",
-     "volumetric-fog",
-     "atmospheric-scattering"
+     "depth-of-field",
+     "motion-blur",
+     "screen-space-reflections",
+     "raymarching-sdf"
     ]
    },
    "environment": {
     "title": "Environment rendering",
-    "description": "Water, clouds, wind, grass and weather: the big outdoor systems that make a world feel alive, and how games fake them at 60 fps.",
+    "description": "Wind, grass, weather, water, ocean, sky, fog, clouds, terrain and far forests: the big outdoor systems that make a world feel alive, and how games fit them into a frame.",
     "lessons": [
-     "volumetric-clouds",
-     "ocean-waves",
-     "water-shading",
-     "flow-maps",
      "foliage-wind",
+     "weather-effects",
      "grass-rendering",
-     "weather-effects"
+     "flow-maps",
+     "water-shading",
+     "vegetation-impostors",
+     "atmospheric-scattering",
+     "volumetric-fog",
+     "ocean-waves",
+     "volumetric-clouds",
+     "terrain-clipmaps"
     ]
    },
    "perf": {
     "title": "Performance",
-    "description": "Profile a frame, cut unnecessary rendering work and diagnose stalls.",
+    "description": "Where the frame goes and how to win it back: finding the bottleneck, drawing less, hiding hitches, rendering fewer pixels, and the modern GPU features (Hi-Z culling, VRS, mesh shaders, virtual geometry, frame generation) built for it.",
     "lessons": [
-     "profiling-instrumentation",
+     "cpu-vs-gpu-bound",
      "draw-calls",
-     "overdraw",
      "frustum-culling",
+     "overdraw",
      "level-of-detail",
+     "profiling-instrumentation",
+     "render-scale",
      "occlusion-culling",
      "potentially-visible-sets",
      "portal-rendering",
-     "render-scale",
-     "upscaling",
-     "shader-compilation-hitches",
      "garbage-collection-hitches",
-     "temporal-reprojection",
+     "shader-compilation-hitches",
+     "multithreading",
      "gpu-frame-captures",
-     "multithreading"
+     "memory-bandwidth",
+     "temporal-reprojection",
+     "upscaling",
+     "hi-z-occlusion-culling",
+     "frame-generation",
+     "variable-rate-shading",
+     "mesh-shaders",
+     "virtualized-geometry"
     ]
    },
    "gpu": {
     "title": "GPU programming",
-    "description": "Compute shaders, GPU-driven rendering and WebGPU: moving work from the CPU to the GPU, and when it pays off.",
+    "description": "How a GPU actually runs your code, and the parallel building blocks on top of it: compute shaders, scan, sort, GPU particles, GPU-driven rendering and WebGPU.",
     "lessons": [
+     "gpu-architecture",
      "compute-shaders",
-     "gpu-driven-rendering",
-     "webgpu"
+     "webgpu",
+     "gpu-particles",
+     "parallel-prefix-sum",
+     "async-compute",
+     "gpu-radix-sort",
+     "gpu-driven-rendering"
     ]
    }
   }

@@ -3039,13 +3039,13 @@
   ]
  },
  "gpu-driven-rendering": {
-  "question": "Why does GPU-driven two-phase occlusion culling run a second culling and draw phase in the same frame?",
+  "question": "You moved culling to a compute shader with indirect draws. The CPU frame time dropped from 9 ms to 2 ms, but GPU time barely changed. Is something wrong?",
   "answers": [
-   "Objects hidden last frame might be newly visible now, so phase 2 rebuilds Hi-Z from phase 1 and rescues skipped draws",
-   "Phase 1 renders opaque geometry while phase 2 sorts and draws alpha-blended transparent meshes",
-   "Phase 2 re-renders the exact same visible objects at double resolution to fill subpixel depth cracks"
+   "No: GPU-driven rendering mainly removes CPU work; the GPU still draws the same visible triangles",
+   "Yes: the compute pass must be reading results back to the CPU, which hides the GPU saving",
+   "Yes: indirect draws cannot use the depth buffer, so the GPU now draws everything twice"
   ],
-  "why": "Phase 1 tests instances against last frame's Hi-Z pyramid, which can falsely cull objects that just stepped out from behind a wall. Building a fresh Hi-Z from phase 1's survivors and re-testing the culled list catches every newly exposed mesh with zero pop-in.",
+  "why": "Ubisoft's SIGGRAPH 2015 talk reports one to two orders of magnitude fewer draw calls but only a modest GPU saving. The win is CPU time that no longer grows with object count. GPU savings come later, from finer culling such as clusters and Hi-Z occlusion.",
   "practice": [
    {
     "question": "A scene with 25,000 props uses instancing, yet the CPU render thread still burns 7 ms culling bounds and recording draw calls. How does GPU-driven culling remove that CPU bottleneck?",
@@ -3079,13 +3079,13 @@
   ]
  },
  "raymarching-sdf": {
-  "question": "Why can a sphere-tracing ray safely advance by the full distance value returned by an exact signed distance field?",
+  "question": "Your SDF raymarcher runs at 2 ms on most of the screen, but the GPU profiler shows pixels along object silhouettes and grazing floors hitting the 128-step limit. Why there?",
   "answers": [
-   "That distance defines an empty sphere around the current point, guaranteeing no surface lies closer along the ray",
-   "Normalizing the ray direction ensures every returned distance step stays shorter than one screen pixel",
-   "The distance field is pre-sampled on a voxel grid so marching steps always land exactly on cell faces"
+   "Rays that skim past a surface keep getting tiny distances, so they crawl forward in many short steps",
+   "Silhouette pixels are shaded twice because the normal estimate samples both sides of the edge",
+   "The far plane is hit first at silhouettes, so the loop runs to the limit before it can exit"
   ],
-  "why": "An SDF guarantees the nearest surface in any direction is at least d units away, so advancing d along the ray cannot cross a surface. If the field overestimates distance, rays can punch straight through thin shapes.",
+  "why": "Sphere tracing steps by the distance to the nearest surface. A ray passing close to a surface without hitting it gets small distances for a long stretch, so it takes many steps. Relaxed or over-relaxed stepping, a looser hit epsilon that grows with distance, and bounding volumes cut the cost.",
   "practice": [
    {
     "question": "In an SDF raymarcher, you squash a sphere non-uniformly via map(vec3(p.x * 2.0, p.y, p.z)) without scaling the returned distance, and rays punch holes through the stretched side. Why?",
@@ -3099,13 +3099,13 @@
   ]
  },
  "hdr-bloom": {
-  "question": "Why does Jimenez's 2014 mip-chain bloom produce a wide, soft lens glow much more cheaply than running a single large Gaussian blur at full resolution?",
+  "question": "You added bloom, and now a sword's specular glint becomes a blob of light that flickers on and off as the sword moves a few pixels. The bloom has no threshold. What fixes the flicker without losing the glow?",
   "answers": [
-   "Each halved mip covers 4x the area per texel, so summing small filters across 6 mips builds wide tails cheaply",
-   "It skips blurring entirely and instead stamps additive glow sprites behind pixels brighter than 1.0",
-   "It evaluates a full-resolution Gaussian kernel only on the top 1% brightest pixels using compute atomics"
+   "Weight pixels by 1 / (1 + brightness) in the first downsample so single hot pixels cannot dominate",
+   "Lower the render target from 16-bit float to 8-bit so the glint cannot exceed the value 1.0",
+   "Apply the bloom after tone mapping, where the glint is already clamped to white"
   ],
-  "why": "A single tap in a 1/32-resolution mip already spans 32 screen pixels. Downsampling through 6 mips and progressively tent-upsampling gives a huge multi-scale glow for under 1 ms at 1080p.",
+  "why": "One very bright pixel that appears and disappears as geometry moves gets spread by the mip chain into a large flickering blob (a firefly). Jimenez's Karis-average weighting in the first downsample tames such outliers while keeping real bright areas bright. Moving bloom after tone mapping or to 8-bit kills the glow you wanted.",
   "practice": [
    {
     "question": "A single 1-pixel specular sparkle on a car chrome bumper causes the whole screen's bloom to flash and pulse wildly as the camera pans. How does mip-chain bloom suppress these fireflies?",
@@ -3119,13 +3119,13 @@
   ]
  },
  "tone-mapping": {
-  "question": "Why do rendering pipelines apply camera exposure before the tone-mapping curve instead of after it?",
+  "question": "Your night city looks right, but after a designer doubles the brightness of the neon signs, the orange signs turn yellow-white and the blue ones drift toward purple. Exposure is unchanged. What is the likely cause?",
   "answers": [
-   "Exposure sets which scene-referred radiance maps to middle gray so the curve can roll off highlights smoothly above it",
-   "Tone-mapping curves require inputs strictly between 0 and 1, so exposure must clamp the buffer first",
-   "Applying exposure before tone mapping removes HDR noise before the curve compresses dark shadows"
+   "A per-channel curve like the ACES fit saturates each channel separately, shifting the hue of very bright colors",
+   "Exposure is computed after the tone mapper, so the signs are clipped before the curve can touch them",
+   "The sRGB encode runs twice, once in the tone mapper and once in the swapchain, which shifts hues"
   ],
-  "why": "HDR radiance spans arbitrary physical ranges. Exposure shifts scene brightness into the working window first; the tone mapper then softly compresses bright highlights instead of hard-clipping them.",
+  "why": "Per-channel tone curves compress the brightest channel most, so a saturated color's channel ratios change as it gets brighter: orange skews yellow, then white, and blue skews purple. Curves that compress luminance first and preserve hue, such as AgX or Khronos PBR Neutral, avoid it.",
   "practice": [
    {
     "question": "Under simple per-channel Reinhard tone mapping, a vivid neon blue sign (0.0, 0.2, 12.0) shifts toward washed-out pastel cyan-white as intensity rises. Why does this happen?",
@@ -3199,13 +3199,13 @@
   ]
  },
  "volumetric-fog": {
-  "question": "Why are the Z depth slices of a froxel volumetric fog grid spaced exponentially instead of uniformly from near to far?",
+  "question": "Your froxel fog looks great, but a spotlight sweeping across a room leaves a smeared glowing trail through the haze for a fraction of a second. What is causing it?",
   "answers": [
-   "Near-camera fog needs fine detail while distant fog varies slowly, so exponential slices keep froxels roughly cubic in view space",
-   "GPU 3D textures only allow exponential slice indexing when sampled with trilinear filtering",
-   "Exponential slices align every froxel boundary with the exact split planes of cascaded shadow maps"
+   "Temporal reprojection keeps 90 percent of last frame's fog, so fast light changes fade in slowly",
+   "The froxel depth slices are linear instead of exponential, so the cone is drawn in the wrong slice",
+   "The phase function is set to g = 0, which scatters light equally and spreads it into a trail"
   ],
-  "why": "Linear slices over-allocate resolution at 60 m and leave nearby fog blocky and coarse. Exponential depth distribution puts dense slices close to the camera where perspective magnifies detail.",
+  "why": "Froxel fog is jittered per frame and blended with reprojected history to hide its coarse grid. When the lighting itself changes quickly, the history still holds the old light and fades out over several frames. Lower the history weight where in-scattering changes sharply, or reject history by comparing it to the current froxel's value.",
   "practice": [
    {
     "question": "Visible concentric banding slices cut across volumetric light shafts in a 160x90x64 froxel grid. What eliminates the slicing without quadrupling Z slices?",
@@ -4390,6 +4390,177 @@
    "There are too few levels, so players run out of content quickly"
   ],
   "why": "The toy was fun as free exploration. A strict time limit turns every swing into a test and removes the play that worked. Add goals that reward the swinging players already enjoy, such as reaching places or style, and tune the limit after."
+ },
+ "post-stack": {
+  "question": "A designer adds bloom as a post-process material placed after the tone mapper. Lamps now barely glow and white walls glow as much as the lamps. What went wrong?",
+  "answers": [
+   "After tone mapping every value is squeezed into 0-1, so a lamp and a white wall look alike to the bloom pass",
+   "Bloom needs the UI drawn first so it can find the brightest elements on screen to spread",
+   "The tone mapper's curve is too gentle and must be replaced by a hard clamp before the bloom"
+  ],
+  "why": "Bloom works on HDR values, where a lamp at 30 and white paint at 0.8 are far apart. Once the tone mapper compresses both to near 1, the bloom pass cannot tell them apart. Move it before tone mapping."
+ },
+ "depth-of-field": {
+  "question": "Cutscene feedback: a character in focus has a soft glowing halo where the blurred city behind them seems to leak over their shoulders. The DOF shader blurs every pixel by its own circle of confusion. What fixes it?",
+  "answers": [
+   "Clamp background taps to the center pixel's circle so blur from behind cannot spill over a sharper foreground",
+   "Increase the number of taps per pixel so the city's blur converges and the halo averages away",
+   "Compute the circle of confusion after tone mapping so the bright city stops dominating the blur"
+  ],
+  "why": "A gather over neighbours picks up the blurred background around the character's edge. Scatter-as-gather compares each tap's own CoC and depth: a background tap may not contribute more than the sharp center pixel's circle allows, so the halo disappears. More taps only make the halo smoother."
+ },
+ "motion-blur": {
+  "question": "A racing game's spinning wheels blur nicely inside the rims, but the blur stops sharply at the tyre's outline, as if the wheel were a sticker. Each pixel is blurred along its own velocity. What is the standard fix?",
+  "answers": [
+   "Gather along the maximum velocity of the surrounding tiles, with depth deciding which side covers the other",
+   "Double the number of samples per pixel so the blur becomes long enough to cross the outline",
+   "Write the wheel's velocity into the depth buffer so the tone mapper can extend the streak"
+  ],
+  "why": "Background pixels around the wheel have zero velocity, so blurring each pixel by its own motion never spreads the wheel outward. The reconstruction filter uses the largest nearby velocity (TileMax and NeighborMax) and soft depth tests so the moving foreground smears over the still background."
+ },
+ "lens-effects": {
+  "question": "After a patch, players report colored fringes around the health bar text. The chromatic aberration pass looks fine on the 3D scene. What is the likely cause?",
+  "answers": [
+   "The UI is drawn before the final post pass, so the aberration shifts its red and blue channels as well",
+   "The aberration strength grows with distance from the center and the health bar sits too near it",
+   "The tone mapper is clipping the UI's white text and the clipping shows up as colored edges"
+  ],
+  "why": "Lens effects belong to the 3D image. If the UI is composited before the pass, its sharp edges get red and blue offsets like everything else. Draw the UI after the post stack."
+ },
+ "screen-space-reflections": {
+  "question": "In a top-down view of a polished marble hall, the SSR reflections of the chandeliers vanish completely, while at eye level they look great. What explains it?",
+  "answers": [
+   "Looking down, the reflected rays leave the top of the screen, where the depth buffer has nothing to hit",
+   "Marble has a high roughness, and SSR only reflects surfaces below a fixed roughness threshold",
+   "The chandeliers are emissive, and SSR only reflects pixels that receive direct lighting"
+  ],
+  "why": "SSR can only find what is already on screen. With the camera pointing down, the chandeliers above the camera are off screen, so the rays have nothing to hit and fall back to the probe. That is why games layer SSR over probes or ray tracing."
+ },
+ "terrain-clipmaps": {
+  "question": "A clipmap terrain shows flickering hairline gaps along each ring boundary whenever the camera moves, even though heights come from the same heightmap. What is the most likely missing piece?",
+  "answers": [
+   "Blending fine-ring heights toward the coarse ring near each edge so the odd vertices sit on the coarse triangles",
+   "Snapping every ring to its own cell size so each ring moves smoothly by one cell at a time",
+   "Raising the vertex count of every ring so the cell sizes of neighbouring rings become equal"
+  ],
+  "why": "A fine ring's edge has a vertex between every pair of coarse vertices. That vertex's true height differs from the coarse triangle's interpolated height, opening a T-junction crack. The transition blend moves it onto the coarse edge. Snapping to one cell instead of two makes the rings' edges miss the coarse vertices, which is worse."
+ },
+ "vegetation-impostors": {
+  "question": "Distant trees look fine at ground level but turn into thin flat cards when the player flies over the forest. Each far tree is a quad textured with one side view. What fixes it at the same triangle cost?",
+  "answers": [
+   "Bake the tree from many directions into an octahedral atlas and pick the view that matches the camera",
+   "Turn the quad to face the camera on all three axes so it always lies flat toward the player",
+   "Draw the full tree mesh at a lower resolution render target and composite it over the terrain"
+  ],
+  "why": "A single side view has no information about the tree's top. An octahedral impostor stores views over the hemisphere, so looking down selects a top-down capture while the geometry stays one quad. Turning the quad toward the camera from above just shows the side view lying down."
+ },
+ "cpu-vs-gpu-bound": {
+  "question": "Profiling shows 22 ms per frame. `stat unit` reads Game 21 ms, Draw 6 ms, GPU 9 ms. The art team proposes halving shadow map resolution. What should you expect?",
+  "answers": [
+   "Almost no change, because the frame is bound by the game thread and the GPU is already waiting",
+   "About a 50 percent speedup, because shadow maps are usually the most expensive part of a frame",
+   "A slower frame, because lower shadow resolution forces the GPU to filter shadows more often"
+  ],
+  "why": "The frame time matches the game thread, so the GPU (9 ms) idles for most of each frame. Making GPU work cheaper only lengthens that idle time. Look at gameplay code, animation or physics on the game thread instead."
+ },
+ "hi-z-occlusion-culling": {
+  "question": "A Hi-Z cull test for a large building reads its 2 x 2 texels at mip 6 and keeps the building, even though it is fully hidden behind a wall that has a doorway in it. Is this a bug?",
+  "answers": [
+   "No: a coarse texel spans the doorway, so it stores the far depth behind it and the test stays conservative",
+   "Yes: the pyramid must store the nearest depth of each 2 x 2 block so the doorway cannot affect it",
+   "Yes: the test should read every pixel under the building at mip 0 for large objects instead of four"
+  ],
+  "why": "Each Hi-Z texel keeps the farthest depth in its area. If the area includes a doorway, that texel holds the depth behind it, so the test cannot prove the building hidden. A wasted draw is the accepted cost; storing the nearest depth would cull visible objects."
+ },
+ "virtualized-geometry": {
+  "question": "A homemade cluster LOD system simplifies each 128-triangle cluster on its own. Up close it looks perfect, but where clusters of different levels meet, thin cracks flicker. What did Nanite do differently?",
+  "answers": [
+   "It simplifies groups of neighbouring clusters with the group's outer edges locked, so shared borders always match",
+   "It always draws neighbouring clusters from the same level, so borders between levels never appear",
+   "It renders every cluster twice, at its own level and its parent's, to cover any gaps between them"
+  ],
+  "why": "If each cluster moves its own border vertices during simplification, two neighbours at different levels no longer share an edge. Nanite simplifies groups of clusters and locks the group boundary, then regroups differently at the next level so no edge stays locked forever."
+ },
+ "mesh-shaders": {
+  "question": "After switching to meshlets of 256 triangles, cone culling almost never rejects anything, while 64-triangle meshlets rejected about 40 percent. Why?",
+  "answers": [
+   "Bigger meshlets cover more curved surface, so their normal cones get too wide to ever face fully away",
+   "Bigger meshlets exceed the task shader's thread count, so the culling test is skipped for them",
+   "Bigger meshlets share fewer vertices, so their bounding spheres no longer pass the frustum test"
+  ],
+  "why": "A meshlet is only rejected when every triangle in it faces away. On a curved mesh a large patch contains normals pointing in many directions, its cone opens past 90 degrees, and the test can never pass. Smaller meshlets have tighter cones."
+ },
+ "variable-rate-shading": {
+  "question": "With content-adaptive VRS on, 55 percent of tiles shade at 2 x 2 or coarser, yet the GPU frame only drops from 11.0 to 10.6 ms. Which explanation fits best?",
+  "answers": [
+   "The pixel shaders are cheap, so most of the frame is rasterization, bandwidth and passes VRS does not touch",
+   "The rate image is computed from last frame, so VRS needs a few seconds to settle before it saves work",
+   "VRS also lowers depth resolution, so the depth pre-pass gets slower and cancels the shading savings"
+  ],
+  "why": "VRS only skips pixel-shader invocations; depth, coverage, blending and memory traffic stay at full rate. If shading is a small part of the frame, even big rate reductions save little. Depth is still per pixel, so it does not get cheaper or slower."
+ },
+ "frame-generation": {
+  "question": "A studio turns on frame generation to take its 30 fps console build to \"60 fps\". Testers say aiming feels worse than before. Why?",
+  "answers": [
+   "Input still updates at 30 fps, and the real frame now waits for the generated one, so latency grows",
+   "Generated frames are rendered at half resolution, so the reticle jitters between real and invented frames",
+   "Frame generation runs on the CPU, which takes time from the game thread that reads the controller"
+  ],
+  "why": "The in-between frame needs the next rendered frame, so each real frame is shown about half a base frame later. The game still samples input and simulates 30 times per second. Smoother motion, slower response, worst at low base rates."
+ },
+ "gpu-architecture": {
+  "question": "Adding one more texture lookup and a few temporaries pushed a post-process shader from 48 to 96 registers per thread. Its math barely changed, but it got 40 percent slower. What is the likely reason?",
+  "answers": [
+   "Half as many warps fit on each core, so there are too few to switch to while texture reads are in flight",
+   "The shader now exceeds the warp size of 32, so each pixel is split across two warps and runs twice",
+   "More registers force the GPU to lower its clock speed, slowing every instruction of the shader"
+  ],
+  "why": "Registers per core are fixed. Doubling registers per thread halves resident warps, so while some warps wait hundreds of cycles on memory, there may be nothing left to run. Lower occupancy, worse latency hiding, slower shader."
+ },
+ "parallel-prefix-sum": {
+  "question": "A compaction pass uses one atomicAdd per live particle to get output slots. It is correct, but particles flicker in draw order every frame and sorting by depth breaks. What does a scan-based compaction add?",
+  "answers": [
+   "Stable slots: each live particle's slot equals the number of live particles before it in the input order",
+   "Fewer live particles, because the scan drops duplicate particles that atomics write twice",
+   "Faster atomics, because the scan pre-reserves memory banks so threads no longer contend"
+  ],
+  "why": "Atomic counters hand out slots in whatever order threads happen to arrive, which changes every frame. An exclusive scan over the alive flags gives each particle the count of live particles before it, so the compacted order matches the input order every frame."
+ },
+ "gpu-radix-sort": {
+  "question": "A GPU radix sort of particle depths comes out almost sorted, but particles at equal low digits are scrambled after later passes. The histogram and scan check out. What is wrong?",
+  "answers": [
+   "The scatter is not stable: keys with the same digit lose the order earlier passes gave them",
+   "The digit is too small: 4-bit digits cannot represent depths with more than 16 distinct values",
+   "The histogram uses atomics, so counts are approximate and slots overlap between blocks"
+  ],
+  "why": "LSD radix sort works only because each pass keeps the previous order among keys with equal digits. If threads write equal-digit keys in arbitrary order (for example with a per-digit atomic counter), the work of earlier passes is undone."
+ },
+ "gpu-particles": {
+  "question": "A GPU particle system reads the alive count back each frame to issue the draw call with the right instance count. The effect looks right but the frame rate halves. What is the standard fix?",
+  "answers": [
+   "Write the count into an indirect argument buffer on the GPU and draw with DrawIndirect",
+   "Read the count back every fourth frame and draw the maximum particle count in between",
+   "Move the simulation back to the CPU so the count is known before the draw is recorded"
+  ],
+  "why": "Reading back forces the CPU to wait for the GPU to finish the simulation (or to use stale data from frames ago), serializing the pipeline. An indirect draw takes its instance count from GPU memory, so the CPU never needs to know it."
+ },
+ "async-compute": {
+  "question": "You moved SSAO to an async compute queue so it overlaps the G-buffer pass, expecting to hide its 2.5 ms. The frame got 0.3 ms slower instead. What is the most likely cause?",
+  "answers": [
+   "SSAO and the G-buffer are both bandwidth-bound, so they fight over memory and add contention",
+   "Async queues always run at lower clock speeds, so anything moved there takes longer",
+   "The compute queue cannot read textures, so SSAO falls back to a slower buffer path"
+  ],
+  "why": "Async compute only helps when the two jobs are limited by different units. Two bandwidth-bound passes share one saturated bus, so compute gets leftovers, finishes late, the consumer waits on the fence, and cache contention (the async tax) slows both. Pair SSAO with a geometry-bound pass, such as shadow maps, instead."
+ },
+ "memory-bandwidth": {
+  "question": "A six-pass post stack runs in 1.1 ms at 1080p on desktop, but 7 ms at 1440p on a handheld PC. Simplifying the shader math in each pass saves almost nothing. What should you try first?",
+  "answers": [
+   "Cut the bytes: smaller HDR formats, merge passes, run blurs at half resolution",
+   "Raise the shader model so the compiler can emit faster math instructions",
+   "Add more post passes with simpler math so each one finishes sooner"
+  ],
+  "why": "Each full-screen pass reads and writes whole images, so its cost follows bytes moved divided by bus bandwidth, which grows with resolution and is several times lower on a handheld. When math cuts do nothing the pass is memory-bound: shrink formats (R11G11B10F instead of RGBA16F), merge passes and reduce resolution."
  },
  "shape-language": {
   "question": "Playtesters keep running from a healer NPC and walking up to a slow ambush enemy. The healer has a spiked crown and pointed shoulder pads; the enemy is a rounded mushroom. Color and animation are already distinct. What is the first fix?",
