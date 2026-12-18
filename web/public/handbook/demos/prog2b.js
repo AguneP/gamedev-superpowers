@@ -1151,5 +1151,425 @@
     },
   });
 
+  // ---------- Untangling the update loop ----------
+  // A hero runs at a speed that changes over time, the camera follows it. Frame times vary.
+  // Tangled: objects update in list order, and the camera was created first, so it centers on where the hero was last frame.
+  // Phased: input, then movement, then the camera, then drawing: the camera always reads this frame's position.
+  function loopLane() { return { x: 0, camX: 0, v: 0, hist: [], t: 0, frame: 0, worst: 0 } }
+  define('untangling-the-update-loop', {
+    h: 320, tip: 'Click to drop a long frame (a hitch) into both loops',
+    hint: 'The same hero, camera and frame times in both lanes. Top: every object updates in the order it was created, and the camera was created before the hero, so it frames the hero where it stood last frame. Bottom: the loop runs fixed phases (input, movement, camera, draw), so the camera always reads this frame’s position. The graph is where the hero lands on screen, frame by frame.',
+    params: [range('jitter', 'Frame time spread', 0, 12, 8, 1, ' ms'), range('speed', 'Hero top speed', 60, 500, 320, 10, ' px/s'), toggle('ordered', 'Top lane: sort the list by phase', false)],
+    init: () => ({ L: [loopLane(), loopLane()], acc: 0, hitch: 0, rnd: U.rng(5) }),
+    update(S, dt, P, I) {
+      if (I.mouse.clicked) S.hitch = 1;
+      S.acc += dt;
+      while (S.acc >= 1 / 60) {
+        S.acc -= 1 / 60;
+        let fdt = (16.7 + (S.rnd() * 2 - 1) * P.jitter) / 1000;
+        if (S.hitch) { fdt = 0.09; S.hitch = 0; }
+        S.L.forEach((L, i) => {
+          const tangled = i === 0 && !P.ordered;
+          L.t += fdt; L.frame++;
+          const want = P.speed * (0.55 + 0.45 * Math.sin(L.t * 0.9));
+          const follow = () => { L.camX = L.x; };
+          if (tangled) follow();                       // camera first: last frame's hero position
+          L.v = want; L.x += L.v * fdt;                // movement
+          if (!tangled) follow();                      // camera after movement
+          const screen = L.x - L.camX;                 // 0 means centered
+          L.hist.push(screen); if (L.hist.length > 180) L.hist.shift();
+          L.worst = Math.max(...L.hist.map(Math.abs));
+        });
+      }
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      const spread = (L) => { const h = L.hist; if (!h.length) return 0; return Math.max(...h) - Math.min(...h); };
+      U.lanes(ctx, H, S.L.map((L, i) => {
+        const tangled = i === 0 && !P.ordered, s = spread(L);
+        return {
+          label: tangled ? 'list order: camera, then hero' : 'phases: input → move → camera → draw', good: !tangled,
+          verdict: `hero shakes ${s.toFixed(1)} px on screen`, verdictGood: s < 0.5,
+          caption: tangled ? 'the camera reads the hero before it moves, so the hero sits one frame of travel off center, and that distance changes with every frame time' : 'the camera always reads the position this frame will draw, so the hero stays centered however long the frame was',
+        };
+      }), (c, w, h, i) => {
+        const L = S.L[i], vw = 300, top = HEADER + 4, bottom = h - 14, ground = bottom - 18;
+        U.world(c, 0, top, vw, bottom - top, { theme: i ? 'dusk' : 'dawn', line: ground - top, camera: L.camX * 0.6, ground: false });
+        c.fillStyle = '#5b4238'; c.fillRect(0, ground, vw, bottom - ground);
+        c.fillStyle = '#8fae5a'; c.fillRect(0, ground, vw, 3);
+        for (let k = -1; k < 12; k++) { const x = (((k * 40 - L.camX) % 480) + 480) % 480 - 40; c.fillStyle = '#765646'; c.fillRect(x, ground + 8, 10, 3); }
+        c.fillStyle = C.ink + '33'; c.fillRect(vw / 2, top, 1, ground - top);
+        U.hero(c, vw / 2 + (L.x - L.camX), ground, { h: 30, color: i ? C.good : C.bad, run: L.t * 12 });
+        const gx = 316, gw = w - gx - 12, gy = top + 6, gh = bottom - top - 12, mid = gy + gh / 2, sc = 3;
+        c.fillStyle = C.bg2; c.fillRect(gx, gy, gw, gh);
+        c.fillStyle = C.line; c.fillRect(gx, mid, gw, 1);
+        U.text(c, 'hero offset from screen center', gx + 6, gy + 12, C.mute, 9);
+        const pts = L.hist.map((v, k) => [gx + (k / 180) * gw, U.clamp(mid - v * sc, gy, gy + gh)]);
+        U.curve(c, pts, i ? C.good : C.bad, 2);
+      });
+    },
+  });
+
+  // ---------- Game state stack (pushdown automaton) ----------
+  const GS_EVENTS = [['open inventory', 'inv'], ['pause', 'pause'], ['unpause', 'unpause'], ['talk to merchant', 'dialog'], ['close dialog', 'close'], ['close inventory', 'close'], ['pause', 'pause'], ['unpause', 'unpause']];
+  const GS_NAMES = { play: 'Gameplay', inv: 'Inventory', pause: 'Pause menu', dialog: 'Dialog' };
+  function gsApply(m, ev) {
+    if (m.kind === 'flags') {
+      // each screen sets and clears its own flag and decides on its own whether the game should run
+      if (ev === 'inv') { m.f.inv = true; m.running = false; }
+      if (ev === 'pause') { m.f.pause = true; m.running = false; }
+      if (ev === 'unpause') { m.f.pause = false; m.running = true; }
+      if (ev === 'dialog') { m.f.dialog = true; m.running = false; }
+      if (ev === 'close') { if (m.f.dialog) m.f.dialog = false; else m.f.inv = false; m.running = true; }
+    } else {
+      if (ev === 'inv' || ev === 'dialog' || ev === 'pause') m.stack.push(ev);
+      if ((ev === 'unpause' && m.stack[m.stack.length - 1] === 'pause') || (ev === 'close' && m.stack.length > 1 && m.stack[m.stack.length - 1] !== 'pause')) m.stack.pop();
+      m.running = m.stack[m.stack.length - 1] === 'play';
+    }
+  }
+  const gsMenus = (m) => (m.kind === 'flags' ? Object.values(m.f).some(Boolean) : m.stack.length > 1);
+  define('game-state-stack', {
+    h: 320, tip: 'Click to fire the next event now',
+    hint: 'Both games get the same events: open the inventory, pause, unpause, talk to a merchant from inside the inventory, close everything. Left: each screen keeps a flag and decides alone whether gameplay runs. Right: screens live on a stack; only the top one gets input, and gameplay runs only when it is on top.',
+    params: [range('gap', 'Seconds between events', 0.5, 3, 1.4, 0.1)],
+    init: () => ({ t: 0, k: 0, last: '', M: [{ kind: 'flags', f: { inv: false, pause: false, dialog: false }, running: true, leak: 0, x: 0 }, { kind: 'stack', stack: ['play'], running: true, leak: 0, x: 0 }] }),
+    update(S, dt, P, I) {
+      S.t += dt;
+      if (I.mouse.clicked || S.t >= P.gap) {
+        S.t = 0; const [name, ev] = GS_EVENTS[S.k % GS_EVENTS.length]; S.k++; S.last = name;
+        S.M.forEach((m) => gsApply(m, ev));
+        if (S.k % GS_EVENTS.length === 0) S.M.forEach((m) => { if (m.kind === 'flags') { m.f = { inv: false, pause: false, dialog: false }; m.running = true; } else m.stack = ['play']; });
+      }
+      S.M.forEach((m) => { if (m.running) { m.x += dt * 60; if (gsMenus(m)) m.leak += dt; } });
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      U.pair(ctx, H, S.M.map((m, i) => ({
+        label: i ? 'a stack of screens' : 'a flag per screen', good: !!i,
+        verdict: `game ran ${m.leak.toFixed(1)} s behind a menu`, verdictGood: m.leak < 0.05,
+        caption: i ? 'push opens a screen, pop returns to exactly the one below; only the top screen runs and takes input' : 'unpausing sets “running” back to true even though the inventory is still open, so enemies move behind it',
+      })), (c, w, y0, y1, i) => {
+        const m = S.M[i], sx = 14, sw = w - 28, sh = 92, sy = y0 + 10;
+        U.world(c, sx, sy, sw, sh, { theme: 'day', line: sh - 16, camera: m.x, ground: false });
+        c.fillStyle = '#5b4238'; c.fillRect(sx, sy + sh - 16, sw, 16); c.fillStyle = '#8fae5a'; c.fillRect(sx, sy + sh - 16, sw, 3);
+        U.hero(c, sx + 60, sy + sh - 16, { h: 26, color: C.info, run: m.running ? m.x / 5 : null });
+        const ex = sx + sw - ((m.x * 0.8) % (sw - 80)) - 10;
+        U.hero(c, ex, sy + sh - 16, { h: 22, kind: 'brute', color: C.bad, face: -1 });
+        const menus = gsMenus(m);
+        if (menus) { c.fillStyle = C.bg + 'aa'; c.fillRect(sx, sy, sw, sh); }
+        if (m.running && menus) U.tag(c, sx + sw / 2, sy + 20, 'game still running', C.bad);
+        U.text(c, `event: ${S.last || '…'}`, sx, sy + sh + 18, C.mute, 10);
+        const by = sy + sh + 30;
+        if (m.kind === 'flags') {
+          Object.entries(m.f).forEach(([k, v], j) => { const x = sx + j * 98; U.shape(c, x, by, 90, 26, v ? U.mix(C.bg2, C.accent, 0.4) : C.bg2, C.line); U.text(c, `${k} = ${v}`, x + 8, by + 17, v ? C.ink : C.mute, 10, 'left', U.MONO); });
+          U.shape(c, sx, by + 36, 186, 26, m.running ? U.mix(C.bg2, C.good, 0.35) : C.bg2, C.line); U.text(c, `running = ${m.running}`, sx + 8, by + 53, C.ink, 10, 'left', U.MONO);
+        } else {
+          m.stack.forEach((s, j) => { const y = by + 66 - j * 22, top = j === m.stack.length - 1; U.shape(c, sx + j * 6, y - 4, 180, 20, top ? U.mix(C.bg2, C.good, 0.35) : C.bg2, top ? C.good : C.line); U.text(c, GS_NAMES[s], sx + j * 6 + 8, y + 10, top ? C.ink : C.mute, 10); });
+        }
+      });
+    },
+  });
+
+  // ---------- Memory: general heap versus arena and pool ----------
+  const MEM = 192;
+  function heapAlloc(heap, size) { // first fit over a byte map; returns start or -1, counts the slots it scanned
+    let run = 0, scanned = 0;
+    for (let i = 0; i < MEM; i++) { scanned++; run = heap.map[i] ? 0 : run + 1; if (run === size) { const s = i - size + 1; for (let k = s; k <= i; k++) heap.map[k] = heap.next; heap.blocks.set(heap.next, [s, size]); heap.scan += scanned; return heap.next++; } }
+    heap.scan += scanned; return -1;
+  }
+  function heapFree(heap, id) { const b = heap.blocks.get(id); if (!b) return; for (let k = b[0]; k < b[0] + b[1]; k++) heap.map[k] = 0; heap.blocks.delete(id); }
+  function largestFree(map) { let best = 0, run = 0; for (let i = 0; i < MEM; i++) { run = map[i] ? 0 : run + 1; best = Math.max(best, run); } return best; }
+  define('memory-arenas-and-pools', {
+    h: 330, tip: 'Click to start both memories again',
+    hint: 'Each cell is a block of memory. Every frame the game makes short-lived allocations (particles, strings, path results) and a few long-lived ones (spawned enemies). Top: one general heap, first fit, freed one by one. Bottom: the short-lived ones go into a frame arena that is reset at the end of the frame, and enemies come from a pool of fixed-size slots.',
+    params: [range('temp', 'Temporary allocations per frame', 2, 12, 8), range('size', 'Largest request', 2, 16, 12, 1, ' cells'), range('fps', 'Frames per second shown', 2, 30, 10)],
+    init: () => ({ t: 0, rnd: U.rng(11), heap: { map: new Int32Array(MEM), blocks: new Map(), next: 1, scan: 0 }, live: [], frame: 0, fails: 0, aFails: 0, frames: 0, arenaTop: 0, arenaPeak: 0, pool: new Array(24).fill(0), heapScan: 0, arenaOps: 0, temps: [] }),
+    update(S, dt, P, I) {
+      if (I.mouse.clicked) Object.assign(S, this.init(P));
+      S.t += dt;
+      while (S.t >= 1 / P.fps) {
+        S.t -= 1 / P.fps; S.frames++;
+        const r = S.rnd, heap = S.heap, temps = [];
+        // enemies: long-lived, fixed size 4, a few spawn and die
+        if (r() < 0.5) { const id = heapAlloc(heap, 4); if (id < 0) S.fails++; else S.live.push({ id, ttl: 20 + Math.floor(r() * 40) }); const slot = S.pool.indexOf(0); if (slot >= 0) S.pool[slot] = 20 + Math.floor(r() * 40); else S.aFails++; }
+        // temporary allocations of mixed size, freed in random order a little later
+        S.arenaTop = 0;
+        for (let k = 0; k < P.temp; k++) { const size = 1 + Math.floor(r() * P.size); const id = heapAlloc(heap, size); if (id < 0) S.fails++; else temps.push({ id, ttl: 1 + Math.floor(r() * 3) }); S.arenaTop += size; S.arenaOps++; }
+        S.arenaPeak = Math.max(S.arenaPeak, S.arenaTop);
+        S.temps = S.temps.concat(temps).filter((tm) => { tm.ttl--; if (tm.ttl <= 0) { heapFree(heap, tm.id); return false; } return true; });
+        S.live = S.live.filter((e) => { e.ttl--; if (e.ttl <= 0) { heapFree(heap, e.id); return false; } return true; });
+        S.pool = S.pool.map((v) => Math.max(0, v - 1));
+      }
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      const heap = S.heap, used = heap.map.reduce((s, v) => s + (v ? 1 : 0), 0), free = MEM - used, big = largestFree(heap.map);
+      const frag = free ? Math.round(100 * (1 - big / free)) : 0, per = S.frames ? heap.scan / S.frames : 0;
+      U.lanes(ctx, H, [
+        { label: 'one general heap, first fit', good: false, verdict: `${S.fails} failed allocations · ${frag}% of free space in fragments · ${Math.round(per)} cells scanned per frame`, verdictGood: !S.fails, caption: 'short-lived blocks freed in random order leave holes; a big request fails while plenty of memory is free, just not in one piece' },
+        { label: 'frame arena + enemy pool', good: true, verdict: `${S.aFails} failed · arena peak ${S.arenaPeak} cells · 1 step per allocation`, verdictGood: !S.aFails, caption: 'temporary data bumps a pointer and the whole arena resets at the end of the frame; enemies take any free slot of the right size' },
+      ], (c, w, h, i) => {
+        const cw = 9, ch = 20, cols = 64, ox = 14, oy = HEADER + 10;
+        if (i === 0) {
+          for (let k = 0; k < MEM; k++) {
+            const id = heap.map[k], x = ox + (k % cols) * cw, y = oy + Math.floor(k / cols) * (ch + 4);
+            const enemy = id && S.live.some((e) => e.id === id);
+            c.fillStyle = !id ? C.bg2 : enemy ? C.bad : `hsl(${(id * 47) % 360},45%,58%)`; c.fillRect(x, y, cw - 1, ch);
+          }
+          U.bar(c, ox, oy + 3 * (ch + 4) + 12, 300, 8, big / MEM, C.accent, `largest free run ${big} of ${free} free`);
+        } else {
+          U.text(c, 'frame arena', ox, oy + 8, C.mute, 10);
+          for (let k = 0; k < 168; k++) { const x = ox + 90 + (k % 56) * cw, y = oy + Math.floor(k / 56) * (ch / 2 + 3); c.fillStyle = k < S.arenaTop ? C.info : C.bg2; c.fillRect(x, y, cw - 1, ch / 2); }
+          U.text(c, 'enemy pool', ox, oy + 72, C.mute, 10);
+          S.pool.forEach((v, k) => { const x = ox + 90 + k * 21, y = oy + 58; c.fillStyle = v ? C.bad : C.bg2; c.fillRect(x, y, 17, ch); });
+        }
+      });
+    },
+  });
+
+  // ---------- In-game console and cvars ----------
+  const CON_SCRIPT = ['help', 'timescale 0.3', 'god 1', 'spawn brute 3', 'timescale 1', 'gravity 400', 'kill all', 'gravity 1200', 'god 0'];
+  function conRun(S, line) {
+    const [cmd, ...args] = line.trim().split(/\s+/), out = (t, ok = true) => S.log.push([t, ok]);
+    const cv = S.cvars;
+    if (!cmd) return;
+    S.log.push([`> ${line}`, null]);
+    if (cmd === 'help') return out(`commands: ${Object.keys(CON_CMDS).join(', ')}; cvars: ${Object.keys(cv).join(', ')}`);
+    if (cmd in cv) { if (!args.length) return out(`${cmd} = ${cv[cmd]}`); const v = Number(args[0]); if (!Number.isFinite(v)) return out(`${cmd}: expected a number`, false); cv[cmd] = v; S.changes++; return out(`${cmd} = ${v}`); }
+    if (cmd in CON_CMDS) { S.changes++; return CON_CMDS[cmd](S, args, out); }
+    const close = [...Object.keys(CON_CMDS), ...Object.keys(cv)].filter((k) => k.startsWith(cmd[0]));
+    out(`unknown command '${cmd}'${close.length ? `; did you mean ${close.join(' or ')}?` : ''}`, false);
+  }
+  const CON_CMDS = {
+    help: () => {},
+    spawn: (S, a, out) => { const n = U.clamp(Number(a[1]) || 1, 1, 8); for (let k = 0; k < n; k++) S.foes.push({ x: 380 + k * 30, vx: -30 - k * 6 }); out(`spawned ${n} ${a[0] || 'brute'}`); },
+    kill: (S, a, out) => { out(`removed ${S.foes.length} enemies`); S.foes = []; },
+    god: (S, a, out) => { S.cvars.god = Number(a[0]) ? 1 : 0; out(`god mode ${S.cvars.god ? 'on' : 'off'}`); },
+  };
+  const KEYMAP = (code, shift) => (code.startsWith('Key') ? code.slice(3).toLowerCase() : code.startsWith('Digit') ? code.slice(5) : code === 'Space' ? ' ' : code === 'Period' ? '.' : code === 'Minus' ? '-' : null);
+  define('in-game-console', {
+    h: 330, tip: 'Click the canvas, then type a command (try help) and press Enter',
+    hint: 'A tiny game with a developer console. Commands and console variables (cvars) are registered by name; a line is split into words, the first word is looked up, and the rest are its arguments. Changing gravity or time scale takes effect on the next frame, with no rebuild.',
+    params: [toggle('cheats', 'Allow cheat commands', true)],
+    init: () => ({ t: 0, k: 0, typed: '', autoT: 0, log: [], cvars: { timescale: 1, gravity: 1200, god: 0 }, hero: { x: 80, y: 0, vy: 0, hp: 3 }, foes: [{ x: 420, vx: -40 }], changes: 0, hits: 0, hist: [] }),
+    update(S, dt, P, I) {
+      const cv = S.cvars, gdt = dt * cv.timescale, h = S.hero;
+      if (!I.auto) {
+        for (const code of I.pressed) {
+          if (code === 'Enter') { const line = S.typed; S.typed = ''; if (!P.cheats && /^(god|spawn|kill)/.test(line)) { S.log.push([`> ${line}`, null], ['cheats are disabled in this build', false]); } else conRun(S, line); }
+          else if (code === 'Backspace') S.typed = S.typed.slice(0, -1);
+          else { const ch = KEYMAP(code); if (ch && S.typed.length < 28) S.typed += ch; }
+        }
+      } else {
+        S.autoT += dt;
+        const line = CON_SCRIPT[S.k % CON_SCRIPT.length];
+        const n = Math.floor(S.autoT * 14);
+        S.typed = line.slice(0, n);
+        if (n > line.length + 10) { S.autoT = 0; S.k++; S.typed = ''; if (!P.cheats && /^(god|spawn|kill)/.test(line)) S.log.push([`> ${line}`, null], ['cheats are disabled in this build', false]); else conRun(S, line); }
+      }
+      if (S.log.length > 6) S.log.splice(0, S.log.length - 6);
+      // the game: the hero hops, enemies walk in from the right
+      h.vy += cv.gravity * gdt; h.y = Math.min(0, h.y + h.vy * gdt); if (h.y === 0) h.vy = -Math.sqrt(2 * cv.gravity * 40);
+      S.foes.forEach((f) => { f.x += f.vx * gdt; if (f.x < 20) f.x = 420; if (Math.abs(f.x - h.x) < 14 && h.y > -18) { if (!cv.god) { S.hits++; } f.x = 420; } });
+      S.t += gdt;
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      const cv = S.cvars;
+      U.lanes(ctx, H, [{ label: `cvars: timescale ${cv.timescale} · gravity ${cv.gravity} · god ${cv.god}`, good: true, verdict: `${S.changes} changes, 0 rebuilds · hero hit ${S.hits}×`, verdictGood: true, caption: 'every tweak is live: tune a jump, slow time to inspect a bug, or spawn the exact fight you need to test' }], (c, w, h) => {
+        const gy = HEADER + 150;
+        U.world(c, 0, HEADER, w, 150, { theme: 'dusk', line: 128, camera: S.t * 20, ground: false });
+        c.fillStyle = '#5b4238'; c.fillRect(0, gy - 22, w, 22); c.fillStyle = '#8fae5a'; c.fillRect(0, gy - 22, w, 3);
+        U.hero(c, S.hero.x, gy - 22 + S.hero.y, { h: 26, color: cv.god ? C.yellow : C.info, air: S.hero.y < -2 });
+        S.foes.forEach((f) => U.hero(c, f.x, gy - 22, { h: 22, kind: 'brute', color: C.bad, face: -1 }));
+        const cx = 12, cy = gy + 6, cw = w - 24, ch = h - cy - 16;
+        U.shape(c, cx, cy, cw, ch, '#0a100f', C.line);
+        S.log.forEach(([t, ok], k) => U.text(c, t.length > 92 ? t.slice(0, 90) + '…' : t, cx + 10, cy + 16 + k * 14, ok == null ? C.ink : ok ? C.good : C.bad, 10, 'left', U.MONO));
+        const caret = Math.floor(performance.now() / 400) % 2 ? '_' : ' ';
+        U.text(c, `] ${S.typed}${caret}`, cx + 10, cy + ch - 10, C.accent, 11, 'left', U.MONO);
+        const hint = Object.keys({ ...CON_CMDS, ...cv }).filter((k) => S.typed && k.startsWith(S.typed.split(' ')[0]) && !S.typed.includes(' '));
+        if (hint.length) U.text(c, hint.join('  '), cx + cw - 10, cy + ch - 10, C.mute, 10, 'right', U.MONO);
+      });
+    },
+  });
+
+  // ---------- Replays: record inputs, play them back ----------
+  // A ball is steered by inputs through bumpers. Recording stores one input per tick. Playback feeds the same inputs again.
+  function replaySim(det, seed) { return { det, x: 40, y: 150, vx: 0, vy: 0, rng: det ? U.rng(seed) : Math.random, trail: [], tick: 0 }; }
+  const BUMPERS = [[150, 110], [230, 190], [300, 90], [360, 170], [200, 60], [110, 210]];
+  function replayStep(s, input, dt) {
+    s.vx += input * 260 * dt; s.vy += 140 * dt;
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    if (s.y > 250) { s.y = 250; s.vy = -Math.abs(s.vy) * 0.92; s.vx += (s.rng() - 0.5) * 30; }
+    if (s.y < 40) { s.y = 40; s.vy = Math.abs(s.vy); }
+    if (s.x < 16 || s.x > 400) { s.x = U.clamp(s.x, 16, 400); s.vx = -s.vx * 0.9; }
+    for (const [bx, by] of BUMPERS) { const dx = s.x - bx, dy = s.y - by, d = Math.hypot(dx, dy); if (d < 22) { const nx = dx / d, ny = dy / d, vn = s.vx * nx + s.vy * ny; if (vn < 0) { s.vx -= 2 * vn * nx; s.vy -= 2 * vn * ny; } s.x = bx + nx * 22; s.y = by + ny * 22; } }
+    s.tick++; s.trail.push([s.x, s.y]); if (s.trail.length > 400) s.trail.shift();
+  }
+  define('replay-systems', {
+    h: 320, tip: 'Click to record a new run',
+    hint: 'Each lane records 6 seconds of a run (one steering input per tick), then plays the same inputs back from the same start. Top: the simulation steps with the real frame time and uses an unseeded random bounce. Bottom: fixed 60 Hz ticks and a random generator seeded at the start of the recording. The ghost is the recorded run, the solid ball is the playback.',
+    params: [range('len', 'Recording length', 2, 10, 6, 1, ' s'), range('wobble', 'Frame time spread', 0, 8, 4, 1, ' ms')],
+    init: () => ({ phase: 'rec', t: 0, seed: 1, rec: [null, null], play: [null, null], inputs: [[], []], dts: [[], []], i: 0, err: [0, 0], rnd: U.rng(3), steer: 0 }),
+    update(S, dt, P, I) {
+      if (I.mouse.clicked || (!S.rec[0])) { S.seed++; S.phase = 'rec'; S.t = 0; S.rec = [replaySim(false, S.seed), replaySim(true, S.seed)]; S.inputs = [[], []]; S.dts = [[], []]; S.err = [0, 0]; }
+      S.t += dt;
+      if (S.phase === 'rec') {
+        S.steer = Math.sin(S.t * 1.7 + S.seed) + 0.6 * Math.sin(S.t * 4.1);
+        const input = S.steer > 0.3 ? 1 : S.steer < -0.3 ? -1 : 0;
+        const frame = 1 / 60 + ((S.rnd() * 2 - 1) * P.wobble) / 1000;
+        S.inputs[0].push(input); S.dts[0].push(frame); replayStep(S.rec[0], input, frame);
+        S.inputs[1].push(input); replayStep(S.rec[1], input, 1 / 60);
+        if (S.t >= P.len) { S.phase = 'play'; S.t = 0; S.i = 0; S.play = [replaySim(false, S.seed), replaySim(true, S.seed)]; }
+      } else if (S.phase === 'play') {
+        const k = S.i++;
+        if (k < S.inputs[1].length) {
+          // the naive playback runs at whatever the frame time is now, not what it was when recording
+          replayStep(S.play[0], S.inputs[0][k], 1 / 60 + ((S.rnd() * 2 - 1) * P.wobble) / 1000);
+          replayStep(S.play[1], S.inputs[1][k], 1 / 60);
+          [0, 1].forEach((j) => { const a = S.rec[j].trail[Math.min(k, S.rec[j].trail.length - 1)] || [0, 0], b = [S.play[j].x, S.play[j].y]; S.err[j] = Math.max(S.err[j], Math.hypot(a[0] - b[0], a[1] - b[1])); });
+        } else if (S.t > P.len + 1.5) { S.phase = 'done'; S.t = 0; }
+      } else if (S.t > 1.5) { S.rec = [null, null]; }
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      U.pair(ctx, H, [0, 1].map((j) => ({
+        label: j ? 'fixed ticks + seeded random' : 'frame time + unseeded random', good: !!j,
+        verdict: S.phase === 'rec' ? `recording… ${S.inputs[j].length} inputs` : `playback drifted ${S.err[j].toFixed(1)} px`, verdictGood: S.phase === 'rec' ? null : S.err[j] < 0.01,
+        caption: j ? 'same inputs, same steps, same random numbers: the playback is the recording, bit for bit' : 'the same inputs on different frame times and different random bounces give a different run',
+      })), (c, w, y0, y1, j) => {
+        const sc = (w - 20) / 420, ox = 10, oy = y0 - 20 * sc;
+        c.fillStyle = C.bg2; c.fillRect(ox, y0 + 4, 420 * sc, y1 - y0 - 8);
+        BUMPERS.forEach(([bx, by]) => U.circle(c, ox + bx * sc, oy + by * sc, 12 * sc + 2, C.line, C.mute));
+        const rec = S.rec[j]; if (!rec) return;
+        c.globalAlpha = 0.45; U.curve(c, rec.trail.map(([x, y]) => [ox + x * sc, oy + y * sc]), C.mute, 2); c.globalAlpha = 1;
+        if (S.phase === 'rec') { U.circle(c, ox + rec.x * sc, oy + rec.y * sc, 6, C.accent, C.ink); return; }
+        const pl = S.play[j]; if (!pl) return;
+        U.curve(c, pl.trail.map(([x, y]) => [ox + x * sc, oy + y * sc]), j ? C.good : C.bad, 2);
+        const k = Math.min(S.i, rec.trail.length) - 1, g = rec.trail[Math.max(0, k)];
+        if (g) U.circle(c, ox + g[0] * sc, oy + g[1] * sc, 6, null, C.mute);
+        U.circle(c, ox + pl.x * sc, oy + pl.y * sc, 6, j ? C.good : C.bad, C.ink);
+      });
+    },
+  });
+
+  // ---------- Telemetry: death events to a heatmap ----------
+  const TM_W = 32, TM_H = 18, TM_C = 9;
+  function tmMap() { const g = new Uint8Array(TM_W * TM_H); const box = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y * TM_W + x] = 1; }; box(0, 0, TM_W - 1, 0); box(0, TM_H - 1, TM_W - 1, TM_H - 1); box(0, 0, 0, TM_H - 1); box(TM_W - 1, 0, TM_W - 1, TM_H - 1); box(10, 1, 11, 10); box(20, 7, 21, 16); box(14, 13, 17, 14); box(4, 6, 6, 7); box(25, 3, 28, 4); return g; }
+  function tmSight(g, x0, y0, x1, y1) { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2); for (let k = 1; k < n; k++) { const x = Math.floor(x0 + ((x1 - x0) * k) / n), y = Math.floor(y0 + ((y1 - y0) * k) / n); if (g[y * TM_W + x]) return false; } return true; }
+  function tmPath(g, from, to) { // breadth-first search on the grid, 4-way; returns cell centers
+    const start = from[1] * TM_W + from[0], goal = to[1] * TM_W + to[0], prev = new Int32Array(TM_W * TM_H).fill(-1), q = [start]; prev[start] = start;
+    while (q.length) { const k = q.shift(); if (k === goal) break; const x = k % TM_W, y = (k / TM_W) | 0; for (const [dx, dy] of [[1, 0], [0, 1], [0, -1], [-1, 0]]) { const n = (y + dy) * TM_W + x + dx; if (!g[n] && prev[n] < 0) { prev[n] = k; q.push(n); } } }
+    if (prev[goal] < 0) return [];
+    const out = []; for (let k = goal; k !== start; k = prev[k]) out.unshift([(k % TM_W) + 0.5, ((k / TM_W) | 0) + 0.5]); return out;
+  }
+  define('telemetry-heatmaps', {
+    h: 330, tip: 'Drag the turret to a new spot and watch the heatmap move',
+    hint: 'Bots play the level over and over: they walk from the left door toward the right door along random routes. A turret shoots any bot it can see within range. Every death is logged as an event with a position. Left: the raw events as dots. Right: the same events binned into cells, blurred with a small kernel and scaled so the hottest cell is white.',
+    params: [range('runs', 'Bot runs per second', 2, 60, 30), range('range', 'Turret range', 4, 16, 9, 1, ' cells'), range('blur', 'Kernel radius', 0, 3, 1.5, 0.5, ' cells'), toggle('log', 'Log color scale', false)],
+    init: () => ({ g: tmMap(), tur: [16, 6], ev: [], bots: [], acc: 0, rnd: U.rng(21), drag: false, runs: 0 }),
+    update(S, dt, P, I) {
+      const m = I.mouse, half = U.W / 2, ox = 8, oy = HEADER + 8;
+      const toCell = (mx, my) => [Math.floor((((mx % half) - ox) / TM_C)), Math.floor((my - oy) / TM_C)];
+      if (m.down && !I.auto) { const [cx, cy] = toCell(m.x, m.y); if (cx > 0 && cy > 0 && cx < TM_W - 1 && cy < TM_H - 1 && !S.g[cy * TM_W + cx]) { if (cx !== S.tur[0] || cy !== S.tur[1]) { S.tur = [cx, cy]; S.ev = []; S.runs = 0; } } }
+      S.acc += dt * P.runs;
+      while (S.acc >= 1) {
+        S.acc -= 1; S.runs++; const r = S.rnd, cell = () => { for (;;) { const c = [1 + Math.floor(r() * (TM_W - 2)), 1 + Math.floor(r() * (TM_H - 2))]; if (!S.g[c[1] * TM_W + c[0]]) return c; } };
+        // each bot visits two random spots on its way from the left door to the right door, along grid paths
+        const stops = [[1, TM_H >> 1], cell(), cell(), [TM_W - 2, TM_H >> 1]].sort((a, b) => a[0] - b[0]);
+        let route = []; for (let k = 0; k < 3; k++) route = route.concat(tmPath(S.g, stops[k], stops[k + 1]));
+        S.bots.push({ x: 1.5, y: (TM_H >> 1) + 0.5, route, k: 0 });
+      }
+      S.bots = S.bots.filter((b) => {
+        if (b.k >= b.route.length) return false;
+        const [tx, ty] = b.route[b.k], dx = tx - b.x, dy = ty - b.y, d = Math.hypot(dx, dy), sp = 9 * dt;
+        if (d <= sp) { b.x = tx; b.y = ty; b.k++; } else { b.x += (dx / d) * sp; b.y += (dy / d) * sp; }
+        const td = Math.hypot(b.x - S.tur[0] - 0.5, b.y - S.tur[1] - 0.5);
+        if (td < P.range && S.rnd() < dt * 3 && tmSight(S.g, S.tur[0] + 0.5, S.tur[1] + 0.5, b.x, b.y)) { S.ev.push([b.x, b.y]); if (S.ev.length > 4000) S.ev.shift(); return false; }
+        return true;
+      });
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      // bin events into cells, then splat with a small Gaussian kernel
+      const bins = new Float32Array(TM_W * TM_H), heat = new Float32Array(TM_W * TM_H), R = Math.ceil(P.blur);
+      S.ev.forEach(([x, y]) => { bins[Math.floor(y) * TM_W + Math.floor(x)]++; });
+      for (let y = 0; y < TM_H; y++) for (let x = 0; x < TM_W; x++) { const v = bins[y * TM_W + x]; if (!v) continue; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const xx = x + i, yy = y + j; if (xx < 0 || yy < 0 || xx >= TM_W || yy >= TM_H) continue; const wgt = P.blur ? Math.exp(-(i * i + j * j) / (2 * P.blur * P.blur)) : i || j ? 0 : 1; heat[yy * TM_W + xx] += v * wgt; } }
+      let max = 0; heat.forEach((v) => { max = Math.max(max, v); });
+      const hotK = heat.indexOf(max), hotShare = S.ev.length ? Math.round((100 * bins.reduce((s, v, k) => s + (Math.abs((k % TM_W) - (hotK % TM_W)) <= 1 && Math.abs(Math.floor(k / TM_W) - Math.floor(hotK / TM_W)) <= 1 ? v : 0), 0)) / S.ev.length) : 0;
+      const ramp = (u) => u < 0.5 ? U.mix('#1b2b4a', '#e2643d', u * 2) : U.mix('#e2643d', '#fff3cf', (u - 0.5) * 2);
+      U.pair(ctx, H, [
+        { label: `${S.ev.length} death events as dots`, good: false, verdict: `${S.runs} runs · dots pile up, counts hide`, verdictGood: false, caption: 'past a few hundred events the dots overlap, and a spot with 300 deaths looks the same as one with 30' },
+        { label: 'binned and blurred heatmap', good: true, verdict: S.ev.length ? `hottest 3 × 3 cells: ${hotShare}% of all deaths` : 'waiting for events…', verdictGood: true, caption: 'counting per cell keeps the totals; the kernel turns single cells into readable blobs, and the scale shows the share, not just presence' },
+      ], (c, w, y0, y1, i) => {
+        const ox = 8, oy = y0 + 8;
+        for (let y = 0; y < TM_H; y++) for (let x = 0; x < TM_W; x++) {
+          const k = y * TM_W + x, px = ox + x * TM_C, py = oy + y * TM_C;
+          if (S.g[k]) { c.fillStyle = '#566870'; c.fillRect(px, py, TM_C, TM_C); continue; }
+          if (i === 1 && max > 0 && heat[k] > 0) { let u = heat[k] / max; if (P.log) u = Math.log1p(heat[k]) / Math.log1p(max); c.fillStyle = ramp(u); } else c.fillStyle = '#22302f';
+          c.fillRect(px, py, TM_C, TM_C);
+        }
+        if (i === 0) { c.fillStyle = C.bad + 'aa'; S.ev.forEach(([x, y]) => c.fillRect(ox + x * TM_C - 1, oy + y * TM_C - 1, 3, 3)); S.bots.forEach((b) => { c.fillStyle = C.info; c.fillRect(ox + b.x * TM_C - 2, oy + b.y * TM_C - 2, 4, 4); }); }
+        const [tx, ty] = S.tur; c.strokeStyle = C.accent + '66'; c.beginPath(); c.arc(ox + (tx + 0.5) * TM_C, oy + (ty + 0.5) * TM_C, P.range * TM_C, 0, Math.PI * 2); c.stroke();
+        U.circle(c, ox + (tx + 0.5) * TM_C, oy + (ty + 0.5) * TM_C, 5, C.accent, C.ink);
+        U.prop(c, 'door', ox + 1.5 * TM_C, oy + (TM_H / 2 + 1) * TM_C, 14); U.prop(c, 'flag', ox + (TM_W - 1.5) * TM_C, oy + (TM_H / 2 + 1) * TM_C, 14);
+      });
+    },
+  });
+
+  // ---------- Automated playtest bots ----------
+  // 24 small platformer levels. For every build, a bot searches each level for a route to the flag using the jump the build gives it.
+  const BT_COLS = 22;
+  function btLevel(seed) {
+    const r = U.rng(seed * 313 + 9), cols = [];
+    let h = 2;
+    for (let c = 0; c < BT_COLS; c++) {
+      if (c > 1 && c < BT_COLS - 2 && r() < 0.22) { cols.push(0); continue; }
+      if (r() < 0.35) h = U.clamp(h + (r() < 0.5 ? -1 : 1) * (1 + Math.floor(r() * 2)), 1, 6);
+      cols.push(h);
+    }
+    return cols;
+  }
+  // breadth-first search over columns: from a column you can reach any later column within `reach` whose rise is at most `rise`
+  function btSearch(cols, rise, reach) {
+    const prev = new Array(BT_COLS).fill(-2); prev[0] = -1; const q = [0];
+    while (q.length) { const c = q.shift(); for (let n = c + 1; n <= Math.min(BT_COLS - 1, c + reach); n++) { if (!cols[n] || prev[n] !== -2) continue; let blocked = false; for (let k = c + 1; k < n; k++) if (cols[k] > Math.max(cols[c], cols[n]) + 1) blocked = true; if (blocked || cols[n] - cols[c] > rise) continue; prev[n] = c; q.push(n); } }
+    if (prev[BT_COLS - 1] === -2) { let far = 0; prev.forEach((p, k) => { if (p !== -2) far = Math.max(far, k); }); return { ok: false, far, path: btPath(prev, far) }; }
+    return { ok: true, far: BT_COLS - 1, path: btPath(prev, BT_COLS - 1) };
+  }
+  const btPath = (prev, end) => { const p = [end]; while (prev[p[0]] >= 0) p.unshift(prev[p[0]]); return p; };
+  define('automated-playtest-bots', {
+    h: 340, tip: 'Click to ship a new build with the jump nerfed by one tile',
+    hint: 'Every build, a bot plays all 24 levels: a breadth-first search from the start column to the flag, using the jump height and distance the build gives the player. Green levels it finished; red ones it could not, with a mark where it got stuck. Lower the jump and watch which levels a designer would have to fix.',
+    params: [range('rise', 'Jump height', 1, 4, 3, 1, ' tiles'), range('reach', 'Jump distance', 2, 5, 4, 1, ' tiles'), range('levels', 'Levels in the test set', 6, 24, 24, 1)],
+    init: () => ({ build: 1, nerf: 0, t: 0, key: '', res: [], prevFail: 0 }),
+    update(S, dt, P, I) {
+      if (I.mouse.clicked) { S.nerf = S.nerf ? 0 : 1; S.build++; }
+      S.t += dt;
+      const rise = Math.max(1, P.rise - S.nerf), key = `${rise}|${P.reach}|${P.levels}|${S.build}`;
+      if (key !== S.key) {
+        const before = S.res.filter((r) => !r.ok).length;
+        S.key = key; S.t = 0; S.rise = rise; S.prevFail = before;
+        S.res = Array.from({ length: P.levels }, (_, k) => { const cols = btLevel(k + 1); return { cols, ...btSearch(cols, rise, P.reach) }; });
+      }
+    },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      const fails = S.res.filter((r) => !r.ok).length, shown = Math.min(S.res.length, Math.floor(S.t * 12) + 1);
+      U.lanes(ctx, H, [{ label: `build ${S.build}: jump ${S.rise} up, ${P.reach} across${S.nerf ? ' (nerfed)' : ''}`, good: !fails, verdict: shown < S.res.length ? `testing… ${shown}/${S.res.length}` : `${S.res.length - fails}/${S.res.length} levels finished · ${fails} need a fix`, verdictGood: !fails, caption: fails ? `the bot found ${fails} level${fails === 1 ? '' : 's'} a player can no longer finish, before any human played the build` : 'every level is still finishable with this jump; the run took no human time' }], (c, w, h) => {
+        const cols = 6, cw = (w - 24) / cols, chh = (h - HEADER - 24) / 4, T = Math.min((cw - 10) / BT_COLS, (chh - 10) / 8);
+        S.res.slice(0, shown).forEach((r, k) => {
+          const bx = 12 + (k % cols) * cw, by = HEADER + 8 + Math.floor(k / cols) * chh, base = by + chh - 6;
+          U.shape(c, bx, by, cw - 6, chh - 4, C.bg2, r.ok ? C.good : C.bad);
+          r.cols.forEach((hh, x) => { if (!hh) return; c.fillStyle = '#6b4c3e'; c.fillRect(bx + 4 + x * T, base - hh * T, T, hh * T); c.fillStyle = '#8fae5a'; c.fillRect(bx + 4 + x * T, base - hh * T, T, 1.5); });
+          const pts = r.path.map((x) => [bx + 4 + (x + 0.5) * T, base - r.cols[x] * T - 2]);
+          U.curve(c, pts, r.ok ? C.good : C.accent, 1.5);
+          if (!r.ok) { const [px, py] = pts[pts.length - 1]; U.circle(c, px, py - 3, 3, C.bad); }
+          else { c.fillStyle = C.good; c.fillRect(bx + 4 + (BT_COLS - 0.5) * T, base - r.cols[BT_COLS - 1] * T - 8, 2, 7); }
+        });
+      });
+    },
+  });
+
   // @@END@@
 })();
