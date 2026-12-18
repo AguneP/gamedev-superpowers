@@ -713,4 +713,119 @@
       });
     },
   });
+
+  // =====================================================================================
+  // NET: authority models
+  // =====================================================================================
+  define('authority-models', {
+    h: 340, fidelity: 'model', modelNote: 'A slowed-down message diagram: each client\'s request takes its one-way latency to reach the server. Times are real milliseconds, played at a quarter speed so the messages can be seen.',
+    hint: 'Players A and B both reach a coin at almost the same moment, each on their own screen. Top: each client decides for itself and tells the others. Bottom: each client asks, and the server alone decides who got it. Dots are messages, slowed down four times so you can watch them. Turn on the cheat to have B claim the coin from across the map.',
+    params: [range('latA', 'A one-way latency', 10, 150, 80, 5, ' ms'), range('latB', 'B one-way latency', 10, 150, 20, 5, ' ms'), range('gap', 'B touches later by', 0, 100, 30, 5, ' ms'), toggle('cheat', 'B cheats', false)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt * 0.25; },
+    draw(ctx, S, P, W, H) {
+      const T = (S.t % 1) * 1000, tA = 300, tB = 300 + P.gap, arA = tA + P.latA, arB = tB + P.latB, bValid = !P.cheat;
+      const srvWinner = !bValid ? 'A' : arA <= arB ? 'A' : 'B', back = { A: P.latA, B: P.latB };
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: 'each client decides', good: false, verdict: T > Math.max(arA, arB) ? 'coin counted twice: A 1, B 1' : 'waiting…', caption: P.cheat ? 'B grabbed the coin from 40 m away and nobody checked' : 'both screens showed a pickup, both told the others, and nobody can say who was right' },
+        { label: 'the server decides', good: true, verdict: T > Math.min(arA, bValid ? arB : 1e9) ? `one coin: ${srvWinner} gets it` : 'waiting…', caption: !bValid ? 'the server checks the distance and throws B\'s claim away' : srvWinner === 'B' && tA < tB ? `A touched first, but B's request arrived ${arA - arB} ms sooner: first to arrive wins unless the server rewinds` : 'the first request to arrive wins; the loser sees the coin vanish' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        const y = 28 + (h - 40) / 2, xs = { A: 90, S: 320, B: 550 };
+        [['A', C.blue], ['S', C.mute], ['B', C.pink]].forEach(([k, col]) => { c.fillStyle = '#26363d'; c.fillRect(xs[k] - 58, y - 44, 116, 88); c.strokeStyle = col; c.strokeRect(xs[k] - 57.5, y - 43.5, 115, 87); U.text(c, k === 'S' ? 'server' : `client ${k}`, xs[k], y - 50, col, 10, 'center'); });
+        c.strokeStyle = C.line; c.beginPath(); c.moveTo(xs.A + 58, y); c.lineTo(xs.S - 58, y); c.moveTo(xs.S + 58, y); c.lineTo(xs.B - 58, y); c.stroke();
+        ['A', 'B'].forEach((k) => {
+          const touch = k === 'A' ? tA : tB, lat = k === 'A' ? P.latA : P.latB, x0 = xs[k], dir = k === 'A' ? 1 : -1;
+          const cheatFar = k === 'B' && P.cheat, px = cheatFar ? x0 + 40 : x0 + dir * U.lerp(-40, -8, U.clamp(T / touch, 0, 1));
+          c.fillStyle = k === 'A' ? C.blue : C.pink; c.fillRect(px - 5, y + 4, 10, 16);
+          const decided = srvWinner === 'A' ? arA : arB, coinGone = i === 0 ? T >= touch : T >= decided + back[k];
+          if (!coinGone) U.circle(c, x0, y + 12, 6, C.yellow);
+          const sent = T - touch; if (sent >= 0 && sent <= lat) { const u = sent / lat; U.circle(c, U.lerp(x0 + dir * 58, xs.S - dir * 58, u), y, 4, k === 'A' ? C.blue : C.pink); }
+          if (i === 0) { const relay = T - touch - lat, other = k === 'A' ? 'B' : 'A', ol = back[other]; if (relay >= 0 && relay <= ol) U.circle(c, U.lerp(xs.S + dir * 58, xs[other] - dir * 58, relay / ol), y - 8, 4, k === 'A' ? C.blue : C.pink);
+            if (T >= touch) U.tag(c, x0, y - 22, '+1', C.good); }
+          else { const arr = k === 'A' ? arA : arB; if (T >= arr && (k === 'A' || bValid)) { U.tag(c, xs.S + (k === 'A' ? -28 : 28), y + 28, `${k} ${Math.round(arr)} ms`, srvWinner === k ? C.good : C.mute); }
+            const rep = T - (srvWinner === 'A' ? arA : arB); if (rep >= 0 && rep <= back[k]) U.circle(c, U.lerp(xs.S - dir * 58, x0 + dir * 58, rep / back[k]), y + 8, 4, C.good);
+            if (srvWinner === k && T >= (k === 'A' ? arA : arB) + back[k]) U.tag(c, x0, y - 22, '+1', C.good); }
+        });
+      });
+    },
+  });
+
+  // =====================================================================================
+  // NET: tick rate and bandwidth budget
+  // =====================================================================================
+  define('tick-rate-bandwidth', {
+    h: 340, fidelity: 'live-sim',
+    hint: 'Top: an enemy strafes back and forth. The faint outline is where the server has it now; the solid one is what you see, blended between snapshots two ticks in the past, the usual safety margin against a late packet. Dots are the snapshots that arrived. Bottom: the bytes it costs to send every player to every client at that rate, against a per-client budget.',
+    params: [pick('tick', 'Server tick and send rate', ['10', '20', '30', '64', '128'], '30'), range('players', 'Players', 2, 100, 16), range('bytes', 'Bytes per player per snapshot', 6, 64, 20, 2), range('budget', 'Budget per client', 64, 2000, 512, 32, ' kbit/s')],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const hz = +P.tick, step = 1 / hz, delay = 2 * step, pos = (t) => 320 + 130 * Math.sin(t * 1.6), vmax = (130 * 1.6) / 40;
+      const pkt = 28 + 12 + P.players * P.bytes, down = (hz * pkt * 8) / 1000, up = (down * P.players) / 1000;
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `${hz} snapshots a second, drawn ${Math.round(delay * 1000)} ms in the past`, good: delay <= 0.1, verdict: `up to ${(vmax * delay).toFixed(2)} m behind where it is`, caption: 'a slower tick means older snapshots to blend between, so the target you aim at lags further' },
+        { label: `${P.players} players × ${P.bytes} bytes + 40 bytes of headers`, good: down <= P.budget, verdict: `${down.toFixed(0)} kbit/s per client, server sends ${up.toFixed(1)} Mbit/s`, caption: down > P.budget ? 'over budget: lower the rate for far players, send less per player, or send only what changed' : 'fits: the cost grows with tick rate × players, and the server pays it once per client' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        if (i === 0) {
+          const gy = h - 30; c.fillStyle = C.line; c.fillRect(20, gy, w - 40, 2);
+          const t = S.t, shown = t - delay, k0 = Math.floor(shown / step), u = shown / step - k0, x = U.lerp(pos(k0 * step), pos((k0 + 1) * step), u);
+          for (let k = Math.floor(t / step); k > Math.floor((t - 1.2) / step); k--) { const sx = pos(k * step); c.globalAlpha = U.clamp(1 - (t - k * step) / 1.2, 0.1, 1); U.circle(c, sx, gy - 6, 2.5, C.info); c.globalAlpha = 1; }
+          c.strokeStyle = C.mute; c.setLineDash([3, 3]); c.strokeRect(pos(t) - 9.5, gy - 54.5, 19, 44); c.setLineDash([]);
+          c.fillStyle = C.bad; c.fillRect(x - 9, gy - 54, 18, 44); c.fillStyle = C.ink; c.fillRect(x - 5, gy - 48, 10, 6);
+          return;
+        }
+        const bx = 40, bw = w - 80, max = Math.max(P.budget * 1.6, down * 1.15), X = (v) => bx + (v / max) * bw, y0 = 64;
+        c.fillStyle = C.grid; c.fillRect(bx, y0, bw, 26); c.fillStyle = down <= P.budget ? C.good : C.bad; c.fillRect(bx, y0, X(down) - bx, 26);
+        c.fillStyle = C.ink; c.fillRect(X(P.budget), y0 - 8, 2, 42); U.text(c, 'budget', X(P.budget), y0 - 12, C.ink, 10, 'center');
+        const per = (hz * 40 * 8) / 1000; c.fillStyle = '#00000055'; c.fillRect(bx, y0, X(per) - bx, 26);
+        U.text(c, 'headers', bx + 4, y0 + 42, C.mute, 10);
+        ['10', '20', '30', '64', '128'].forEach((r, k) => { const d = (+r * pkt * 8) / 1000; c.fillStyle = r === P.tick ? C.accent : C.line; c.fillRect(X(Math.min(d, max)) - 1, y0 + 56, 2, 12); if (r === P.tick) U.text(c, r + ' Hz', X(Math.min(d, max)), y0 + 82, C.accent, 10, 'center'); });
+      });
+    },
+  });
+
+  // =====================================================================================
+  // NET: snapshot compression (quantization and delta against the acked baseline)
+  // =====================================================================================
+  define('snapshot-delta-compression', {
+    h: 360, fidelity: 'live-sim',
+    hint: 'Sixty-four crates in a 64 m world; some move, most rest. Every 33 ms the server writes a snapshot of all of them. Gray: 32-bit floats for position and rotation. Blue: the same values quantized to the precision you choose. Green: only the crates that changed since the last snapshot the client confirmed. Packet loss makes that baseline older, so more crates count as changed.',
+    params: [range('moving', 'Crates moving', 0, 100, 20, 5, '%'), pick('prec', 'Position precision', ['0.5 mm', '1 mm', '2 mm', '5 mm', '10 mm'], '1 mm'), range('loss', 'Packet loss', 0, 40, 5, 1, '%')],
+    init: () => { const rng = U.rng(5), cubes = []; for (let k = 0; k < 64; k++) cubes.push({ x: (k % 8) * 8 + 4, y: Math.floor(k / 8) * 8 + 4, z: 0.5, a: rng() * 6.28, vx: rng() * 2 - 1, vy: rng() * 2 - 1, w: rng() * 2 - 1, r: rng() });
+      return { t: 0, acc: 0, seq: 0, cubes, snaps: {}, acks: [], acked: -1, hist: [], rng: U.rng(9), last: null }; },
+    update(S, dt, P) {
+      S.t += dt; S.acc += dt; const prec = parseFloat(P.prec) / 1000, pb = Math.ceil(Math.log2(64 / prec)), mv = P.moving / 100;
+      while (S.acc >= 1 / 30) { S.acc -= 1 / 30;
+        S.cubes.forEach((q) => { if (q.r >= mv) return; q.x += q.vx * 0.06; q.y += q.vy * 0.06; q.a += q.w * 0.05; q.z = 0.5 + 0.3 * Math.abs(Math.sin(S.t * 3 + q.r * 9)); if (q.x < 1 || q.x > 63) q.vx *= -1; if (q.y < 1 || q.y > 63) q.vy *= -1; });
+        const snap = S.cubes.map((q) => [Math.round(q.x / prec), Math.round(q.y / prec), Math.round(q.z / prec), Math.round((((q.a % 6.2832) + 6.2832) % 6.2832) / 6.2832 * 511)].join(','));
+        S.acks = S.acks.filter((a) => { if (a.at <= S.seq) { S.acked = Math.max(S.acked, a.seq); return false; } return true; });
+        const base = S.snaps[S.acked], changed = snap.map((s, k) => !base || base[k] !== s);
+        const nc = changed.filter(Boolean).length, raw = 4 + 64 * 28, quant = 4 + Math.ceil((64 * (3 * pb + 29)) / 8), delta = 4 + 2 + Math.ceil((64 + nc * (3 * pb + 29)) / 8);
+        S.snaps[S.seq] = snap; delete S.snaps[S.seq - 90];
+        if (S.rng() >= P.loss / 100) S.acks.push({ seq: S.seq, at: S.seq + 4 });
+        S.hist.push({ raw, quant, delta, base: base ? S.seq - S.acked : null }); if (S.hist.length > 120) S.hist.shift();
+        S.last = { changed, nc, pb, raw, quant, delta, age: base ? S.seq - S.acked : null }; S.seq++; }
+    },
+    draw(ctx, S, P, W, H) {
+      const L = S.last || { changed: [], nc: 0, pb: 16, raw: 1796, quant: 1, delta: 1, age: null }, avg = (k) => S.hist.reduce((a, h) => a + h[k], 0) / Math.max(1, S.hist.length);
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `${L.nc} of 64 crates changed since the confirmed snapshot`, good: null, verdict: L.age == null ? 'no baseline yet: full snapshot' : `baseline is ${L.age} packets old`, caption: `${L.pb} bits per axis for ${P.prec} over 64 m; rotation as 29 bits (smallest three)` },
+        { label: 'bytes per snapshot', good: avg('delta') < avg('raw') * 0.2, verdict: `${Math.round(avg('delta'))} B instead of ${Math.round(avg('raw'))} B (${Math.round((avg('delta') / avg('raw')) * 100)}%)`, caption: `at 30 Hz: ${((avg('raw') * 30 * 8) / 1000).toFixed(0)} kbit/s of floats, ${((avg('quant') * 30 * 8) / 1000).toFixed(0)} quantized, ${((avg('delta') * 30 * 8) / 1000).toFixed(0)} with deltas` },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        if (i === 0) { const sc = (h - 48) / 64, ox = w / 2 - 32 * sc, oy = 32;
+          c.strokeStyle = C.grid; c.strokeRect(ox, oy, 64 * sc, 64 * sc);
+          S.cubes.forEach((q, k) => { const s = 3 + q.z * 3; c.save(); c.translate(ox + q.x * sc, oy + q.y * sc); c.rotate(q.a); c.fillStyle = L.changed[k] ? C.good : '#5a6a66'; c.fillRect(-s, -s, s * 2, s * 2); c.restore(); });
+          return; }
+        const gx = 30, gw = w - 60, base = h - 20, top = 40, max = S.hist.reduce((a, h2) => Math.max(a, h2.raw), 1), Y = (v) => base - (v / max) * (base - top);
+        [['raw', '#7d8a86'], ['quant', C.blue], ['delta', C.good]].forEach(([k, col]) => { c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); S.hist.forEach((p, j) => { const x = gx + (j / 119) * gw; j ? c.lineTo(x, Y(p[k])) : c.moveTo(x, Y(p[k])); }); c.stroke(); });
+        c.lineWidth = 1;
+      });
+    },
+  });
 })();
