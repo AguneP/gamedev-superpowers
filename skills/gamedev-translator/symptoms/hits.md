@@ -1,8 +1,10 @@
 # Hits and damage feel wrong or unfair
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Draw the hitboxes and slow the game down. If the overlap is wrong, fix the shapes, the timing or the network view. If it is right, the player lacked a warning or the numbers are off.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Game design
 

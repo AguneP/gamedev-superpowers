@@ -1,8 +1,10 @@
 # The code is hard to change
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** List the files you touch to add one new item of the same kind. Copied code points to composition or data, scattered flags to states, and unrelated files to events or services.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Creative craft & ideation
 

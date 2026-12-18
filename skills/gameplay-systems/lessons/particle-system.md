@@ -2,27 +2,7 @@
 
 Also called: particles, emitter, VFX Graph, Niagara, Shuriken, GPUParticles3D, CPUParticles, Cascade, particle effects, fire smoke sparks, VFX, ParticleProcessMaterial.
 
-Fire, smoke, sparks and rain are the same machine with different numbers. An emitter releases small sprites at some rate. Each one gets a starting speed and a lifetime, then gravity and drag take over while it fades and changes size. No single particle matters, and the group reads as fire. In the demo every square in the ground is one particle of the pool, lit while it is in use.
-
-**Read first** [Particle Systems — A Technique for Modeling a Class of Fuzzy Objects](https://doi.org/10.1145/357318.357320) by William T. Reeves. The original paper (Star Trek II Genesis effect): emitters, randomized initial attributes, lifetime, and the vocabulary every engine still uses.
-
-## When to use it
-
-Use it for anything loose and short-lived: dust, sparks, smoke, leaves, magic. Run it on the GPU once you need tens of thousands. Use an animated sprite for one explosion that must look the same every time, and real objects for debris the player can touch.
-
-## When not to use it
-
-Do not write your own particle system when the engine has one; configure it. Use an animated sprite for one explosion that must look identical each time, and real physics objects for debris the player can touch. Do not move to GPU particles (VFX Graph, Niagara GPU) for a few hundred particles: the CPU system is simpler and supports collisions. If an effect is slow because of big transparent sprites, adding or removing particles will not help; that is overdraw, so check the overdraw view and test at 50% resolution before changing counts.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Describe an effect with data: rate, lifetime range, starting speed and angle range, gravity, drag, and curves for size and opacity over life. Keep particles in a fixed array and reuse the dead ones. Carry the fraction of unspawned particles to the next frame, so the rate does not depend on frame rate. Set a maximum count for each effect.
-
-- **Unity:** Particle System (CPU) for small counts and collisions; VFX Graph (GPU, compute) for thousands. Set Max Particles to the real peak.
-- **Unreal:** Niagara: CPU or GPU sim per emitter; Fixed Bounds on GPU emitters; Scalability settings per platform. For many short bursts, push events into a Niagara Data Channel instead of spawning a component per effect.
-- **Godot:** GPUParticles3D (GPU) or CPUParticles3D; ParticleProcessMaterial curves for size/colour over life.
+Many small sprites from one set of rules. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/particle-system/
 
 ## Symptoms
 
@@ -30,13 +10,27 @@ Describe an effect with data: rate, lifetime range, starting speed and angle ran
 - spawning many particles spikes the CPU
 - effects look uniform and fake
 
-## Mistakes to avoid
+## Use it when
+
+Use it for anything loose and short-lived: dust, sparks, smoke, leaves, magic. Run it on the GPU once you need tens of thousands. Use an animated sprite for one explosion that must look the same every time, and real objects for debris the player can touch.
+
+## Do not use it when
+
+Do not write your own particle system when the engine has one; configure it. Use an animated sprite for one explosion that must look identical each time, and real physics objects for debris the player can touch. Do not move to GPU particles (VFX Graph, Niagara GPU) for a few hundred particles: the CPU system is simpler and supports collisions. If an effect is slow because of big transparent sprites, adding or removing particles will not help; that is overdraw, so check the overdraw view and test at 50% resolution before changing counts.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Describe an effect with data: rate, lifetime range, starting speed and angle range, gravity, drag, and curves for size and opacity over life. Keep particles in a fixed array and reuse the dead ones. Carry the fraction of unspawned particles to the next frame, so the rate does not depend on frame rate. Set a maximum count for each effect.
+
+- **Unity:** Particle System (CPU) for small counts and collisions; VFX Graph (GPU, compute) for thousands. Set Max Particles to the real peak.
+- **Unreal:** Niagara: CPU or GPU sim per emitter; Fixed Bounds on GPU emitters; Scalability settings per platform. For many short bursts, push events into a Niagara Data Channel instead of spawning a component per effect.
+- **Godot:** GPUParticles3D (GPU) or CPUParticles3D; ParticleProcessMaterial curves for size/colour over life.
+
+## Traps
 
 Spawning a fixed number per frame, so the fire is twice as thick at 120 fps. Adding more particles when bigger or better textures would do. Filling the screen with large transparent sprites, which hurts the GPU far more than the simulation does. Giving every particle the same lifetime, so the whole cloud vanishes at once.
-
-## Check that it worked
-
-Log the live particle count over time and assert the peak stays under the maximum you set. Run at 30 fps and 120 fps for 5 s and assert the number of particles spawned is equal within 2%. Fire 20 effects at once and check p99 frame time stays under budget, with GPU ms at the worst moment compared before and after. Take a screenshot of the effect at 1, 25, 50 and 100% of its life to check the size and opacity curves.
 
 ## Variants
 
@@ -49,21 +43,23 @@ A particle effect has two separate choices: where the simulation runs and what e
 - **Mesh particles** (2010s →): Each particle draws a small 3D mesh (debris, shards, leaves, rocks) instead of a billboard, instanced from the same particle data. Cost: medium; triangles multiplied by the particle count. Good: correct perspective, rotation, depth and shadows; reads as solid objects. Watch out: much heavier than sprites per particle; needs its own LOD or a low count.
 - **Lit particles (six-way lighting)** (2023, Unity VFX Graph): Bake smoke lighting from six directions into textures. At runtime, weight them by the scene's light directions, so a flat sprite shades like a volume under moving lights. Cost: low to medium; extra texture samples per pixel and a baking step. Good: smoke, dust and clouds react to lights from any side without simulating a volume. Watch out: diffuse only (reflection probes do not affect it); a bake per effect; not real shadowing.
 
+## Check that it worked
+
+Log the live particle count over time and assert the peak stays under the maximum you set. Run at 30 fps and 120 fps for 5 s and assert the number of particles spawned is equal within 2%. Fire 20 effects at once and check p99 frame time stays under budget, with GPU ms at the worst moment compared before and after. Take a screenshot of the effect at 1, 25, 50 and 100% of its life to check the size and opacity curves.
+
 ## In VR
 
 Particles are flat quads; stereo makes that obvious when they are close. Use soft particles, mesh particles near the camera, and keep big translucent particles out of the player's face (fill cost x2).
 
-## Shipped games
-
-- **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Particle Systems — A Technique for Modeling a Class of Fuzzy Objects](https://doi.org/10.1145/357318.357320) (William T. Reeves, 1983). The original paper (Star Trek II Genesis effect): emitters, randomized initial attributes, lifetime, and the vocabulary every engine still uses.
 - [High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles) (Iain Cantlay (NVIDIA), 2007). Rendering particles at reduced resolution to cut fill cost, and how to upsample without halos.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §13.8 Particle Systems). Sorting, soft particles, lighting particles, GPU simulation.
 - [Niagara Data Channels for Projectile Impacts](https://tomlooman.com/unreal-engine-niagara-data-channels/) (Tom Looman, 2026). Uses Niagara Data Channels so one or a few Niagara components render thousands of burst effects (impacts, decals) instead of one component per effect. Code from Project Orion.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/particle-system/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **DOOM (2016)**: A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles. [The Devil is in the Details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf)

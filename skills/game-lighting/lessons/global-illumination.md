@@ -2,27 +2,7 @@
 
 Also called: GI, indirect lighting, bounce lighting, light probes, Adaptive Probe Volumes, Lumen, SDFGI, VoxelGI, DDGI, voxel cone tracing, color bleeding, irradiance volumes.
 
-Direct lighting only covers the path light -> surface -> eye. Global illumination (GI) adds the bounces: a red wall tints the floor, a sunlit room lights its own shadowed corners. Baked lightmaps store precomputed bounced light in a texture per static object. They look great and cost almost nothing at runtime, but cannot change when lights or geometry move, need UV2 unwraps, and take minutes to hours to bake. Light probes (irradiance volumes) store bounced light at points in space, often as spherical harmonics (9 coefficients per color channel for order 2), so moving objects can pick it up. Dynamic GI recomputes bounces at runtime: DDGI/RTXGI updates a grid of probes with a few hundred rays each per frame; Lumen traces against distance fields or hardware ray tracing and caches lighting on surfaces; Godot SDFGI traces cascaded signed distance fields. Dynamic GI typically costs several milliseconds per frame and lags a few frames behind sudden changes.
-
-**Read first** [Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields](https://jcgt.org/published/0008/02/01/) by Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire. DDGI: ray-traced probe grid with irradiance and distance in octahedral maps, visibility tests to stop leaks, and hysteresis to spread cost over frames. The basis of RTXGI.
-
-## When to use it
-
-Baked when lighting is static (most interiors, stylised games, VR, mobile). Probes always, so characters and props match the baked world. Dynamic GI for time-of-day, destructible or player-built levels, and doors or lights that change the room's lighting, on desktop and current consoles.
-
-## When not to use it
-
-Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting changes at runtime, or on mobile, standalone VR and low-end PCs; bake lightmaps and probes instead. Don't bake for levels built at runtime or generated procedurally. Don't enable two GI systems at once, because their results add up.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for walls, less for distant terrain), place light probes on a grid in playable space (denser near light transitions, ~1-2 m apart) so dynamic objects receive bounce light, and only use a dynamic GI system (DDGI probes with distance-based visibility, Lumen or SDFGI) if lights or geometry change at runtime. Budget dynamic GI at a fixed ms cost, update a subset of probes per frame, and hide the multi-frame lag with hysteresis around 0.95-0.98.
-
-- **Unity:** Bake with the Progressive Lightmapper; use Light Probe Groups or Adaptive Probe Volumes (URP/HDRP) for dynamic objects. HDRP adds ray-traced GI and screen-space GI on supported hardware.
-- **Unreal:** Lumen is the default dynamic GI (software RT via mesh distance fields, or hardware RT); Lightmass bakes static lighting when Lumen is off, e.g. for mobile and VR.
-- **Godot:** LightmapGI for static scenes (no GI from dynamic lights), VoxelGI for medium-sized dynamic scenes, SDFGI for large open worlds; VoxelGI and SDFGI are Forward+ only.
+Light that bounces before it reaches the eye. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/global-illumination/
 
 ## Symptoms
 
@@ -32,17 +12,31 @@ Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for wa
 - turning a light off leaves a glow that fades over a second
 - lightmap bakes take hours and every change needs a rebake
 
-## When a room looks flat
+## Use it when
 
-Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count the exact shadowed point lights (six cube views each) and check which meshes have castShadow enabled: disable castShadow on flat floors and reserve cube-shadow updates for the key or nearest lights, comparing draw calls from the same camera.
+Baked when lighting is static (most interiors, stylised games, VR, mobile). Probes always, so characters and props match the baked world. Dynamic GI for time-of-day, destructible or player-built levels, and doors or lights that change the room's lighting, on desktop and current consoles.
 
-## Mistakes to avoid
+## Do not use it when
+
+Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting changes at runtime, or on mobile, standalone VR and low-end PCs; bake lightmaps and probes instead. Don't bake for levels built at runtime or generated procedurally. Don't enable two GI systems at once, because their results add up.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Bake GI for static geometry into lightmaps (texel density ~10-20 texels/m for walls, less for distant terrain), place light probes on a grid in playable space (denser near light transitions, ~1-2 m apart) so dynamic objects receive bounce light, and only use a dynamic GI system (DDGI probes with distance-based visibility, Lumen or SDFGI) if lights or geometry change at runtime. Budget dynamic GI at a fixed ms cost, update a subset of probes per frame, and hide the multi-frame lag with hysteresis around 0.95-0.98.
+
+- **Unity:** Bake with the Progressive Lightmapper; use Light Probe Groups or Adaptive Probe Volumes (URP/HDRP) for dynamic objects. HDRP adds ray-traced GI and screen-space GI on supported hardware.
+- **Unreal:** Lumen is the default dynamic GI (software RT via mesh distance fields, or hardware RT); Lightmass bakes static lighting when Lumen is off, e.g. for mobile and VR.
+- **Godot:** LightmapGI for static scenes (no GI from dynamic lights), VoxelGI for medium-sized dynamic scenes, SDFGI for large open worlds; VoxelGI and SDFGI are Forward+ only.
+
+## Traps
 
 Light leaking through thin walls because probes on the other side are sampled without a visibility test. Lightmap seams from too little UV padding. Dynamic objects that look pasted-on because no probes were placed. Turning on dynamic GI everywhere when nothing in the level moves. Expecting instant response: probe and surface caches converge over several frames, so a light switched off leaves a fading glow.
 
-## Check that it worked
+## When a room looks flat
 
-Read the GI pass time in the GPU profiler and compare it with a budget you set (for example 3 ms on the target GPU). Capture screenshots with GI on and off from a fixed camera. Switch a light off and record how many frames pass until a nearby wall's brightness settles within 5%. Check for leaks by sampling the lighting just behind a thin wall (it should be near zero) and use the lightmap density debug view to confirm the texel density, about 10-20 per meter.
+Check color textures, normal maps and the exposure curve first. A hemisphere light changes with orientation but knows nothing about nearby walls. For static geometry bake the diffuse bounce into lightmaps and sample probes on moving objects. Give shiny objects a local reflection probe. In three.js use a filtered room capture as scene.environment and reduce the uniform ambient term. Compare the same camera and exposure with direct lights disabled. Count the exact shadowed point lights (six cube views each) and check which meshes have castShadow enabled: disable castShadow on flat floors and reserve cube-shadow updates for the key or nearest lights, comparing draw calls from the same camera.
 
 ## Variants
 
@@ -59,15 +53,17 @@ GI methods range from fully baked to fully traced; most games mix a baked base w
 - **Radiance cache (world-space probes)** (2022 (GI-1.0, Brixelizer GI)): Two caches. Probes on visible surfaces give screen-sized detail, and a world-space cache (a spatial hash of cells) stores incoming light for the rays they shoot. Lumen and AMD's GI-1.0 both build on screen-space radiance caching. Cost: medium; 3.5-4.2 ms at 1080p on a Radeon RX 6900 XT in the GI-1.0 paper. Good: responsive and leak-resistant, and the rays are shared across pixels and frames. Watch out: two caches, hashing and denoising to build and tune; needs a way to trace the scene, and lagging cache updates after lighting changes.
 - **Path-traced GI** (2023 → (e.g. Cyberpunk 2077 RT Overdrive)): Trace full light paths per pixel with resampling (ReSTIR) and heavy denoising. Cost: very high. Good: closest to ground truth, unified lighting. Watch out: top-end GPUs only; relies on upscaling and frame generation.
 
+## Check that it worked
+
+Read the GI pass time in the GPU profiler and compare it with a budget you set (for example 3 ms on the target GPU). Capture screenshots with GI on and off from a fixed camera. Switch a light off and record how many frames pass until a nearby wall's brightness settles within 5%. Check for leaks by sampling the lighting just behind a thin wall (it should be near zero) and use the lightmap density debug view to confirm the texel density, about 10-20 per meter.
+
 ## In VR
 
 On standalone headsets bake everything: lightmaps plus probes are the only GI that fits a mobile GPU at 72-90 Hz. On PC VR or PSVR2, dynamic GI must be rendered for both eyes at high resolution; prefer baked lighting and reserve dynamic GI for low-frequency probe updates spread over many frames.
 
-## Shipped games
-
-- **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields](https://jcgt.org/published/0008/02/01/) (Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire, 2019). DDGI: ray-traced probe grid with irradiance and distance in octahedral maps, visibility tests to stop leaks, and hysteresis to spread cost over frames. The basis of RTXGI.
 - [The irradiance volume](https://doi.org/10.1109/38.656788) (G. Greger, P. Shirley, P. M. Hubbard, D. P. Greenberg, 1998). The original idea behind light probes: precompute incoming light at points in a volume so moving objects can be lit by it.
@@ -79,6 +75,6 @@ On standalone headsets bake everything: lightmaps plus probes are the only GI th
 - [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) (Jason L. Mitchell, Gary McTaggart, Chris Green, 2006). Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md) (Michael Abrash, 1997, Ch. 68: Quake's Lighting Model). Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/global-illumination/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **Half-Life 2 (2004)**: HL2 bakes radiosity lighting into three lightmaps, one per basis direction, so normal-mapped surfaces still react to the baked light. Moving characters get light from an 'ambient cube' (six colors) sampled from the baked lighting, so they match the room. [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf)

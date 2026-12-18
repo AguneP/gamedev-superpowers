@@ -1,8 +1,10 @@
 # Things pop, vanish or are cut off
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Does it depend on the camera, on distance or on time? The camera points to culling and screen-space effects, distance to detail levels, relevance or audio range, and time to loading.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Origins of video games
 

@@ -2,27 +2,7 @@
 
 Also called: Web Workers, worker threads, job system, Unity Jobs, Burst, WorkerThreadPool, thread pool, parallel for, task graph, multithreading, data races, double buffering, frame synchronization.
 
-A frame finishes when the last piece of work it needs is ready. Moving a slow loop to a worker frees the main thread to do something else, but if it needs the result straight away it just waits in a different place. First count the work. If twice as many objects take four times as long, look for a loop over pairs. A grid can remove most of those tests on one core. For the work that remains, split independent ranges into jobs. A pool of threads takes jobs from a queue as each core becomes free. Give every job the same frozen input and its own slice of the output. If two threads touch the same value at once and one writes without synchronization, that is a data race. Schedule early, do unrelated work, then join the jobs just before the first reader needs their results. The longest chain of dependent jobs sets a lower bound on frame time.
-
-**Read first** [Parallelizing the Naughty Dog Engine Using Fibers](https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine) by Christian Gyrling. How The Last of Us Remastered divided a frame into jobs on PS4, and how Naughty Dog dealt with locks and memory allocation.
-
-## When to use it
-
-Use jobs when CPU work still misses the frame budget after removing wasted work and there are independent batches such as pose sampling, path requests or terrain generation. A browser worker also helps when an expensive task can finish later and the page needs to stay responsive. For a small loop, a GPU bottleneck or a chain where each result depends on the last, keep it serial.
-
-## When not to use it
-
-When asked to move a slow update to another thread, trace the inner loop first. If every object scans every other object for nearby matches, a worker still pays the quadratic cost plus messaging and synchronization. Replace that scan first with spatial partitioning. Bin positions once per tick in cells as wide as the largest query radius, visit adjacent cells and filter by squared distance for each rule. Measure again before adding workers unless running off the main thread is itself a requirement.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Profile a single-threaded baseline first. Split a large update into ranges of 64 items to start. Reuse a worker pool and two state buffers. Each job reads the current tick and writes its own range in the next buffer. Run independent main-thread work, wait for the group, then swap once and apply scene changes on the main thread. Add a timeline showing dispatch, each job, the longest wait and the point where the new tick becomes visible. Compare one worker, several workers and the serial loop on identical input.
-
-- **Unity:** In Unity 6 schedule an IJobParallelFor over NativeArray data. Mark inputs [ReadOnly], write only the output at the current index and pass JobHandle dependencies to later jobs. Use Burst for compatible code. Call Complete before reading results on the main thread or reusing the arrays.
-- **Unreal:** In UE5 use UE::Tasks::Launch with prerequisites to express dependencies. Copy the data the job needs and apply the results to actors on the game thread. Avoid waiting between tasks that can run together.
-- **Godot:** In Godot 4 use WorkerThreadPool.add_group_task with a callable that takes an index. Preallocate output slots. Keep the active scene tree on the main thread and call wait_for_group_task_completion for every group before consuming its results.
+Share the work without making the frame wait. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/multithreading/
 
 ## Symptoms
 
@@ -32,13 +12,31 @@ Profile a single-threaded baseline first. Split a large update into ranges of 64
 - the simulation changes with the worker count
 - the worker falls further behind every frame
 
+## Use it when
+
+Use jobs when CPU work still misses the frame budget after removing wasted work and there are independent batches such as pose sampling, path requests or terrain generation. A browser worker also helps when an expensive task can finish later and the page needs to stay responsive. For a small loop, a GPU bottleneck or a chain where each result depends on the last, keep it serial.
+
+## Do not use it when
+
+When asked to move a slow update to another thread, trace the inner loop first. If every object scans every other object for nearby matches, a worker still pays the quadratic cost plus messaging and synchronization. Replace that scan first with spatial partitioning. Bin positions once per tick in cells as wide as the largest query radius, visit adjacent cells and filter by squared distance for each rule. Measure again before adding workers unless running off the main thread is itself a requirement.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Profile a single-threaded baseline first. Split a large update into ranges of 64 items to start. Reuse a worker pool and two state buffers. Each job reads the current tick and writes its own range in the next buffer. Run independent main-thread work, wait for the group, then swap once and apply scene changes on the main thread. Add a timeline showing dispatch, each job, the longest wait and the point where the new tick becomes visible. Compare one worker, several workers and the serial loop on identical input.
+
+- **Unity:** In Unity 6 schedule an IJobParallelFor over NativeArray data. Mark inputs [ReadOnly], write only the output at the current index and pass JobHandle dependencies to later jobs. Use Burst for compatible code. Call Complete before reading results on the main thread or reusing the arrays.
+- **Unreal:** In UE5 use UE::Tasks::Launch with prerequisites to express dependencies. Copy the data the job needs and apply the results to actors on the game thread. Avoid waiting between tasks that can run together.
+- **Godot:** In Godot 4 use WorkerThreadPool.add_group_task with a callable that takes an index. Preallocate output slots. Keep the active scene tree on the main thread and call wait_for_group_task_completion for every group before consuming its results.
+
+## Traps
+
+Starting a thread per object spends the frame on setup. One job per tiny operation can cost more to queue than to run. Reading a neighbor while another job moves it makes the result depend on scheduling. A lock around the whole loop puts the work back in series. Waiting immediately after dispatch leaves no work to overlap. An unbounded queue can keep rendering smooth while input falls seconds behind.
+
 ## Web workers
 
 Keep a worker alive across frames. Send a compact snapshot with postMessage. Messages normally clone the data. Transferring an ArrayBuffer hands ownership to the receiver and detaches it on the sender, so keep a separate completed snapshot for drawing and transfer the spare back for reuse. Tag replies with the tick and discard stale results. For optional work, coalesce requests while one is in flight. For simulation, preserve tick order and never draw half a tick or block the browser waiting for a message.
-
-## Mistakes to avoid
-
-Starting a thread per object spends the frame on setup. One job per tiny operation can cost more to queue than to run. Reading a neighbor while another job moves it makes the result depend on scheduling. A lock around the whole loop puts the work back in series. Waiting immediately after dispatch leaves no work to overlap. An unbounded queue can keep rendering smooth while input falls seconds behind.
 
 ## Check that it worked
 
@@ -50,6 +48,8 @@ Keep pose sampling late. Measure the worst wait before submitting the eyes, sinc
 
 ## Sources
 
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
 - [Parallelizing the Naughty Dog Engine Using Fibers](https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine) (Christian Gyrling, 2015). How The Last of Us Remastered divided a frame into jobs on PS4, and how Naughty Dog dealt with locks and memory allocation.
 - [Spatial Partition](https://gameprogrammingpatterns.com/spatial-partition.html) (Robert Nystrom). How a fixed grid cuts down the number of nearby pairs a game has to test. Try this before splitting a proximity search across cores.
 - [Using Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) (MDN contributors). How to launch a worker, send messages and get results back without blocking the page.
@@ -59,7 +59,3 @@ Keep pose sampling late. Measure the worst wait before submitting the eyes, sinc
 - [Tasks System](https://dev.epicgames.com/documentation/en-us/unreal-engine/tasks-systems-in-unreal-engine) (Epic Games). How to launch tasks with prerequisites and why waiting in the middle of a chain wastes parallel work.
 - [WorkerThreadPool](https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html) (Godot Engine). How to split a group task by index and collect it when it finishes.
 - [Thread-safe APIs](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html) (Godot Engine). Which operations on the active scene tree and shared resources to keep off worker threads.
-
-Interactive demo: https://gamedevsuperpowers.com/lessons/multithreading/
-
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

@@ -1,5 +1,7 @@
 # Verify in Unity 6
 
+**Contents:** Run from the command line · Unity Test Framework · Press buttons: the Input System test fixture · Step time by hand · Log a trajectory · Screenshots · Frame time and allocations · Performance Testing package · Sources
+
 Run code without the editor window, press buttons from a test, step time by hand, grab a frame and read the profiler. Checked against the Unity 6 manual and script reference. Nothing was run on a local Unity install, so run each recipe once before you trust it.
 
 ## Run from the command line

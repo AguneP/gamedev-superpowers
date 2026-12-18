@@ -2,27 +2,7 @@
 
 Also called: dynamic music, interactive music, vertical layering, horizontal resequencing, music stems, music transitions, FMOD, Wwise, Quartz, MetaSounds, AudioStreamInteractive, beat sync.
 
-Linear music cannot know when a fight starts or ends. Adaptive music changes with the game state using two main tools. Vertical layering (vertical remixing) plays several synced stems and fades layers in and out, for example adding drums and brass as combat intensity rises. Horizontal resequencing switches between sections, but only at musical boundaries (the next bar or beat) and with transition segments or stingers so the change sounds composed. The game sends one or two parameters (intensity, danger, location) and the music system decides when and how to move, with hysteresis so it does not flip between calm and combat every few seconds.
-
-**Read first** [Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-) by Winifred Phillips. Concrete shipped examples of segment-based scores and how to transition between them; the series also covers vertical layering and hybrids.
-
-## When to use it
-
-Games where pacing changes a lot: combat versus exploration, stealth detection, boss phases, open worlds with regions. Linear cutscenes and short arcade loops often do better with plain tracks.
-
-## When not to use it
-
-Don't build an adaptive system for a short game, a single mood, cutscenes or arcade loops: a few tracks with crossfades at scene changes are enough. Without a composer to author stems and transitions, layers made from generic loops sound worse than linear music. For a small project, start with two states (explore, combat) and one stinger instead of a full stem matrix. Don't drive music from a raw gameplay value without smoothing.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Drive music from a small set of smoothed game parameters (intensity 0 to 1, state such as explore/combat/victory). Use synced stems for intensity changes (fade layers over 1 to 4 s), and switch sections only on the next bar or beat with authored transitions and stingers. Add hold times and hysteresis (combat music stays at least 8 s after the last enemy). Build it in middleware (Wwise interactive music, FMOD transition markers, Unreal Quartz/MetaSounds, Godot AudioStreamInteractive) so the composer can tune it without code.
-
-- **Unity:** AudioSource.PlayScheduled / SetScheduledEndTime with AudioSettings.dspTime for bar-aligned stitching; several synced AudioSources + AudioMixer snapshots for layers; or FMOD/Wwise.
-- **Unreal:** Quartz subsystem (clock, quantized PlayQuantized on beat/bar) with MetaSounds for layers and crossfades; Wwise/FMOD plugins for larger scores.
-- **Godot:** AudioStreamInteractive (clips + transition table with beat/bar sync), AudioStreamSynchronized (vertical layers) and AudioStreamPlaylist, all in Godot 4.3+.
+The score follows the fight. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/adaptive-music/
 
 ## Symptoms
 
@@ -32,7 +12,25 @@ Drive music from a small set of smoothed game parameters (intensity 0 to 1, stat
 - layers drift out of sync with each other
 - transitions land off the beat
 
-## Mistakes to avoid
+## Use it when
+
+Games where pacing changes a lot: combat versus exploration, stealth detection, boss phases, open worlds with regions. Linear cutscenes and short arcade loops often do better with plain tracks.
+
+## Do not use it when
+
+Don't build an adaptive system for a short game, a single mood, cutscenes or arcade loops: a few tracks with crossfades at scene changes are enough. Without a composer to author stems and transitions, layers made from generic loops sound worse than linear music. For a small project, start with two states (explore, combat) and one stinger instead of a full stem matrix. Don't drive music from a raw gameplay value without smoothing.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Drive music from a small set of smoothed game parameters (intensity 0 to 1, state such as explore/combat/victory). Use synced stems for intensity changes (fade layers over 1 to 4 s), and switch sections only on the next bar or beat with authored transitions and stingers. Add hold times and hysteresis (combat music stays at least 8 s after the last enemy). Build it in middleware (Wwise interactive music, FMOD transition markers, Unreal Quartz/MetaSounds, Godot AudioStreamInteractive) so the composer can tune it without code.
+
+- **Unity:** AudioSource.PlayScheduled / SetScheduledEndTime with AudioSettings.dspTime for bar-aligned stitching; several synced AudioSources + AudioMixer snapshots for layers; or FMOD/Wwise.
+- **Unreal:** Quartz subsystem (clock, quantized PlayQuantized on beat/bar) with MetaSounds for layers and crossfades; Wwise/FMOD plugins for larger scores.
+- **Godot:** AudioStreamInteractive (clips + transition table with beat/bar sync), AudioStreamSynchronized (vertical layers) and AudioStreamPlaylist, all in Godot 4.3+.
+
+## Traps
 
 Crossfading sections at arbitrary times, which breaks the beat. Driving music directly from a raw value that flickers, so combat music starts and stops every second. Stems that drift out of sync because they are started separately. Changing music for every small event until it feels random. No silence: constant music stops meaning anything.
 
@@ -44,11 +42,9 @@ Log every music change with a timestamp, bar and beat position, and the reason. 
 
 Many VR players turn music down, so use diegetic or spatialized sources and soft layers instead of loud stingers. Tie intensity to actual threat rather than to the player's head or hand speed, because VR players move constantly.
 
-## Shipped games
-
-- **Hi-Fi RUSH**: The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music. [Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama](https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama)
-
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-) (Winifred Phillips, 2021). Concrete shipped examples of segment-based scores and how to transition between them; the series also covers vertical layering and hybrids.
 - [A Composer's Guide to Game Music](https://www.penguinrandomhouse.com/books/656968/a-composers-guide-to-game-music-by-winifred-phillips) (Winifred Phillips, 2014). The standard book on interactive scoring: vertical layering, horizontal resequencing, stingers and how composers deliver them.
@@ -58,6 +54,6 @@ Many VR players turn music down, so use diegetic or spatialized sources and soft
 - [An In-Depth Look at the Sound Design Choices and Technical Solutions in Hitman: Absolution](https://gdcvault.com/play/1017967/An-In-Depth-Look-at) (Mikkel Christiansen, Frans Galschiot Quaade (IO Interactive), 2013). A shipped game where the music system reads AI and gameplay state to drive its transitions.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Interactive Music & Transition Matrices). Vertical layering, horizontal beat-synced transitions and stinger design in engine code.
 
-Interactive demo: https://gamedevsuperpowers.com/lessons/adaptive-music/
+Shipped games:
 
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.
+- **Hi-Fi RUSH**: The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music. [Hi-Fi RUSH was inspired by Shaun of the Dead and Futurama](https://www.unrealengine.com/developer-interviews/hi-fi-rush-was-inspired-by-shaun-of-the-dead-and-futurama)

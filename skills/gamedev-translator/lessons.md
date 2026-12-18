@@ -1,6 +1,6 @@
 # All lessons
 
-Search for a word from the symptom or the technique.
+Search this file for a word from the symptom or the technique instead of reading it whole.
 
 ## Origins of video games
 
