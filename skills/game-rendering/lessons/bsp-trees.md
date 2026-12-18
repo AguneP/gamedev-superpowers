@@ -51,3 +51,8 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Graphics Programming Black Book, Ch. 60: Compiling BSP Trees](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md) (Michael Abrash, 1997). How a tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits.
 - [DOOM source: r_bsp.c — BSP walk and solidsegs](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c) (id Software, 1997). R_RenderBSPNode walks the tree front to back, R_CheckBBox skips whole subtrees whose bounding box is hidden, and the solidsegs array records screen columns already covered.
 - [Thinking Parallel, Part III: Tree Construction on the GPU](https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/) (Tero Karras, 2012). How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees.
+
+Shipped games:
+
+- **DOOM (1993)**: DOOM walks a BSP tree built offline, so walls come out in front-to-back order. Each wall column it draws is marked as solid, so walls behind it are skipped with no depth buffer. Floors and ceilings are filled afterward from visplanes, and too many of them crashes the game (128 max). [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php)
+- **Quake**: After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those. [Quake's Visible-Surface Determination (Graphics Programming Black Book, Ch. 64)](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md)

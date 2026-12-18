@@ -7,7 +7,6 @@ import '../../styles/handbook-views.css';
 const booksData = {
   chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
   library,
-  cases: [],
   concepts: lessons.map(({ slug, name, category_id, terms, refs }) => ({
     slug,
     name,
@@ -23,6 +22,14 @@ const booksData = {
   description="Every game development book the lessons cite, with the chapters they point to, which lessons use each one, and which are free to read online."
 >
   <div class="container hb resources-page" data-sources="library">
+    <div class="resources-skeleton" aria-hidden="true">
+      <span class="skeleton skeleton-heading"></span>
+      <span class="skeleton skeleton-line-short"></span>
+      <span class="skeleton skeleton-line"></span>
+      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+    </div>
     <noscript><p>Filtering the books needs JavaScript. Every lesson in the <a href={url('lessons/')}>lesson list</a> ends with its sources.</p></noscript>
   </div>
   <script type="application/json" id="sources-data" set:html={JSON.stringify(booksData)} />
@@ -37,5 +44,12 @@ const booksData = {
 <style>
   .resources-page {
     padding-top: var(--space-7);
+  }
+
+  .resources-skeleton {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--size-lesson);
+    margin-inline: auto;
   }
 </style>

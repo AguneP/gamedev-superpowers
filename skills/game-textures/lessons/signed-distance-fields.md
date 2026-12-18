@@ -53,3 +53,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Distance functions](https://iquilezles.org/articles/distfunctions/) (Inigo Quilez, 2011). The standard reference list of SDFs for 3D primitives plus union, subtraction, smooth blending and repetition operators used for ray-marched scenes.
 - [About SDF fonts](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsSDF.html) (Unity Technologies, 2024). How TextMesh Pro font assets store contour distance as grayscale gradients so text stays crisp when scaled and supports outlines and shadows.
 - [Mesh Distance Fields in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine) (Epic Games, 2025). Baked per-mesh distance fields used for dynamic soft shadows and ambient occlusion by tracing against distance instead of triangles.
+
+Shipped games:
+
+- **Half-Life 2 (2004)**: Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing. [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)

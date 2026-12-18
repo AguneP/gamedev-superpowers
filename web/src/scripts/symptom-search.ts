@@ -1,8 +1,11 @@
-interface Entry {
+export interface SymptomEntry {
   symptom: string;
   slug: string;
   lesson: string;
   chapter: string;
+  stage?: string;
+  level?: string;
+  tagline?: string;
 }
 
 const RESULT_LIMIT = 6;
@@ -16,12 +19,13 @@ const words = (text: string) => (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).f
 const stem = (word: string) => (word.length > 4 ? word.replace(/(ing|ers|es|ed|s)$/, '') : word);
 const contains = (text: string, term: string) => words(text).some((word) => word.startsWith(term));
 
-function rank(entries: Entry[], query: string): Entry[] {
+export function rankSymptoms(entries: SymptomEntry[], query: string, limit = RESULT_LIMIT): SymptomEntry[] {
   const terms = [...new Set(words(query).map(stem))].map((term) => {
     const frequency = entries.filter(({ symptom, lesson }) => contains(`${symptom} ${lesson}`, term)).length;
     return { term, weight: Math.log(1 + entries.length / (frequency + 1)) };
   });
-  const best = new Map<string, { entry: Entry; score: number }>();
+  if (terms.length === 0) return [];
+  const best = new Map<string, { entry: SymptomEntry; score: number }>();
 
   for (const entry of entries) {
     const score = terms.reduce((sum, { term, weight }) => {
@@ -35,7 +39,7 @@ function rank(entries: Entry[], query: string): Entry[] {
   const cutoff = (ranked[0]?.score ?? 0) / 2;
   return ranked
     .filter(({ score }) => score >= cutoff)
-    .slice(0, RESULT_LIMIT)
+    .slice(0, limit)
     .map(({ entry }) => entry);
 }
 
@@ -46,14 +50,14 @@ export function mountSymptomSearch(root: HTMLElement) {
   const empty = root.querySelector<HTMLElement>('[data-empty]')!;
   const suggestions = [...root.querySelectorAll('button')];
 
-  let entries: Promise<Entry[]> | undefined;
+  let entries: Promise<SymptomEntry[]> | undefined;
   const loadEntries = () => (entries ??= fetch(root.dataset.symptoms!).then((response) => response.json()));
 
   let rows = new Map<string, HTMLLIElement>();
   let demoTimer = 0;
   let userTyped = false;
 
-  const resultRow = ({ symptom, slug, lesson, chapter }: Entry, index: number) => {
+  const resultRow = ({ symptom, slug, lesson, chapter }: SymptomEntry, index: number) => {
     const link = document.createElement('a');
     link.href = `${root.dataset.lessonUrl}${slug}/`;
     for (const text of [lesson, chapter, symptom]) {
@@ -80,7 +84,7 @@ export function mountSymptomSearch(root: HTMLElement) {
   const update = async () => {
     const query = input.value;
     syncSuggestions();
-    const results = rank(await loadEntries(), query);
+    const results = rankSymptoms(await loadEntries(), query);
     if (query !== input.value) return;
     rows = new Map(results.map((entry, index) => [entry.slug, resultRow(entry, index)]));
     list.replaceChildren(...rows.values());

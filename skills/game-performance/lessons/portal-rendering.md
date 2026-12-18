@@ -51,3 +51,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf) (Eric Lengyel, 2005). Turns the near plane into the portal or mirror plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost.
 - [Coding Adventure: Portals](https://www.youtube.com/watch?v=cWpFZbjtSQg) (Sebastian Lague, 2020). A visual, step-by-step walkthrough of building see-through, walk-through portals in a game engine.
 - [Rooms and Portals](https://docs.godotengine.org/en/3.5/tutorials/3d/portals/index.html) (Godot Engine contributors, 2022). A full engine implementation of rooms-and-portals culling, with tips on authoring rooms and the caveats for level designers.
+
+Shipped games:
+
+- **Portal (2007)**: Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost. [Oblique View Frustum Depth Projection and Clipping](https://terathon.com/lengyel/Lengyel-Oblique.pdf)

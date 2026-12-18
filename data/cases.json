@@ -12,7 +12,9 @@
   "title": "Shared World Shooter: Destiny’s Networked Mission Architecture",
   "by": "Justin Truman",
   "year": 2015,
-  "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+  "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s",
+  "problem": "Seamless public zones break down when the player hosting physics leaves or when players cross area boundaries mid-fight.",
+  "tradeoff": "Splitting mission authority from local physics host keeps public spaces alive across migrations, at the cost of extra handoff state and authority boundaries."
  },
  {
   "engine": "unreal",
@@ -27,7 +29,9 @@
    "interest-management",
    "spatial-partitioning"
   ],
-  "takeaway": "Persistent graph nodes reuse lists of relevant actors across frames and connections. Look at the grid node to see how a server avoids repeated distance tests."
+  "takeaway": "Persistent graph nodes reuse lists of relevant actors across frames and connections. Look at the grid node to see how a server avoids repeated distance tests.",
+  "problem": "Evaluating actor relevance from scratch for 100 players every tick causes server CPU time to explode quadratically.",
+  "tradeoff": "Spatial grid nodes and persistent per-connection lists slash server CPU, but require explicit routing rules for actors that do not fit simple distance checks."
  },
  {
   "engine": "godot",
@@ -40,9 +44,12 @@
   "url": "https://godotengine.org/article/godot-showcase-cassette-beasts/",
   "concepts": [
    "data-driven-design",
-   "async-asset-loading"
+   "async-asset-loading",
+   "asset-pipeline"
   ],
-  "takeaway": "Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds."
+  "takeaway": "Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds.",
+  "problem": "A two-person team building an open-world RPG risked drowning in manual level setup and scene-loading hitches.",
+  "tradeoff": "Investing early in custom editor plugins and data-driven content multiplied authoring speed, while asynchronous loading still needed careful workarounds."
  },
  {
   "game": "V Rising",
@@ -55,10 +62,13 @@
   "concepts": [
    "data-oriented-design",
    "chunk-streaming",
-   "draw-calls"
+   "draw-calls",
+   "entity-component-system"
   ],
   "takeaway": "Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5.",
-  "engine": "unity"
+  "engine": "unity",
+  "problem": "A persistent open world with thousands of castles, creatures, and interactive props outgrows traditional object-heavy update loops.",
+  "tradeoff": "Committing to ECS early unlocked high object counts and console performance for a small team, at the cost of steeper onboarding and custom tooling."
  },
  {
   "game": "Hi-Fi RUSH",
@@ -74,7 +84,9 @@
    "teaching-through-level-design",
    "feedback-latency"
   ],
-  "takeaway": "The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music."
+  "takeaway": "The team connected Blueprint events to a shared rhythm system. The first stage teaches timing by making the environment move to the music.",
+  "problem": "Action games that bolt rhythm onto combat late feel disconnected when visuals, audio, and gameplay clocks drift apart.",
+  "tradeoff": "Driving world animations and combat cues from one shared beat system teaches timing naturally, but every level element must be authored around the tempo."
  },
  {
   "game": "Dome Keeper",
@@ -90,7 +102,9 @@
    "economy-sinks-and-faucets",
    "progression-curves"
   ],
-  "takeaway": "Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips."
+  "takeaway": "Compare the benefit of digging deeper with the time needed to return before the next wave. The same resources fund upgrades that change the cost of future trips.",
+  "problem": "Resource-gathering loops turn flat when players have no pressure to stop digging or no hard choice about what to upgrade first.",
+  "tradeoff": "Tying return travel time directly to incoming attack waves creates constant risk-reward tension, requiring careful tuning so early mistakes do not snowball unfairly."
  },
  {
   "game": "Subnautica",
@@ -105,7 +119,9 @@
    "async-asset-loading",
    "chunk-streaming"
   ],
-  "takeaway": "Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region."
+  "takeaway": "Unknown Worlds used Addressables to reorganize memory management across two games. Consider which assets a player needs immediately and which can be loaded as they approach a new region.",
+  "problem": "Shipping a seamless underwater world across PC and memory-constrained consoles causes out-of-memory crashes and streaming hitches.",
+  "tradeoff": "Organizing regions with Addressables keeps memory within console budgets, but demands strict discipline over which assets stay resident versus streamed."
  },
  {
   "game": "Celeste / TowerFall",
@@ -120,7 +136,9 @@
    "hitbox-hurtbox",
    "acceleration-and-friction"
   ],
-  "takeaway": "Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls."
+  "takeaway": "Splitting the world into Solids and Actors that move pixel by pixel keeps platformer collision tight and stops objects passing through walls.",
+  "problem": "Floating-point physics engines often snag on tile seams, bounce unpredictably, or let fast moving bodies tunnel through thin platforms.",
+  "tradeoff": "Integer sub-pixel remainders and moving Solids separately from Actors guarantee crisp, deterministic platforming, at the cost of not supporting arbitrary sloped rigid bodies."
  },
  {
   "game": "Overwatch",
@@ -134,9 +152,12 @@
    "client-prediction",
    "network-interpolation",
    "fixed-timestep",
-   "data-oriented-design"
+   "data-oriented-design",
+   "entity-component-system"
   ],
-  "takeaway": "An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter."
+  "takeaway": "An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter.",
+  "problem": "Fast-paced abilities and competitive hit detection fall apart when client prediction and server reconciliation cannot cleanly rewind gameplay state.",
+  "tradeoff": "Pairing a fixed simulation tick with an ECS layout makes resimulation clean and predictable, but requires every gameplay system to be built around clean state separation."
  },
  {
   "game": "Marvel's Spider-Man",
@@ -151,7 +172,9 @@
    "level-of-detail",
    "frame-budget"
   ],
-  "takeaway": "Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting."
+  "takeaway": "Fitting a dense Manhattan on disc and streaming it at web-swinging speed required rethinking asset counts, streaming and lighting.",
+  "problem": "Swinging rapidly through a dense city leaves milliseconds to stream geometry and textures off a slow mechanical hard drive.",
+  "tradeoff": "Duplicating common assets on disc and tightly budgeting LODs eliminated seek stalls at web-swinging speed, at the cost of larger install sizes and custom build pipelines."
  },
  {
   "game": "Ghost of Tsushima",
@@ -166,7 +189,9 @@
    "frame-budget",
    "time-slicing"
   ],
-  "takeaway": "Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity."
+  "takeaway": "Moving to fine-grained streaming made a seamless open world with fast loads possible, with clear trade-offs in build and runtime complexity.",
+  "problem": "Long loading screens break immersion in open-world games, yet naive background streaming spikes frame times when crossing cell borders.",
+  "tradeoff": "Fine-grained asynchronous streaming delivered near-instant fast travel, while increasing runtime state complexity and build-time asset dependency tracking."
  },
  {
   "game": "Horizon Zero Dawn",
@@ -182,7 +207,9 @@
    "height-maps",
    "level-of-detail"
   ],
-  "takeaway": "Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps."
+  "takeaway": "Artist-authored placement rules evaluated on the GPU around the player generate dense, deterministic vegetation and props from streamed 2D maps.",
+  "problem": "Hand-placing millions of rocks, bushes, and grass blades across a massive world explodes both artist workload and disc memory.",
+  "tradeoff": "Evaluating artist-authored density maps on the GPU around the camera keeps worlds dense and deterministic with minimal storage, while shifting work onto GPU compute budgets."
  },
  {
   "game": "Half-Life: Alyx",
@@ -197,7 +224,9 @@
    "physics-hands",
    "world-scale-ipd"
   ],
-  "takeaway": "Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life."
+  "takeaway": "Valve iterated on teleport and continuous movement, using height changes and audio cues to make comfortable locomotion still feel like Half-Life.",
+  "problem": "Artificial smooth movement makes many VR players sick, while naive teleportation breaks tension, spatial awareness, and combat pacing.",
+  "tradeoff": "Supporting multiple locomotion modes with clear spatial audio and elevation cues kept players comfortable, but every encounter had to be balanced for both teleport and continuous movement."
  },
  {
   "game": "DOOM (2016)",
@@ -213,9 +242,13 @@
    "pbr-maps",
    "texture-atlas",
    "draw-calls",
-   "virtual-texturing"
+   "virtual-texturing",
+   "lighting-models",
+   "tone-mapping"
   ],
-  "takeaway": "A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing."
+  "takeaway": "A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing.",
+  "problem": "Holding a locked 60 fps on consoles with rich dynamic lighting, decals, and complex materials leaves little budget for heavy G-buffers or multi-pass lighting.",
+  "tradeoff": "Clustered forward rendering with unified atlases and TAA hits 60 fps cleanly, at the cost of tight atlas management and careful temporal anti-aliasing tuning."
  },
  {
   "game": "F.E.A.R.",
@@ -230,7 +263,9 @@
    "behavior-trees",
    "pathfinding"
   ],
-  "takeaway": "A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions."
+  "takeaway": "A three-state FSM plus a goal-oriented action planner produced squad tactics that looked smart without hand-scripted transitions.",
+  "problem": "Large hand-wired finite state machines become unmaintainable as soon as enemies need to coordinate flanking, cover, and reactive combat.",
+  "tradeoff": "Separating a tiny three-state execution machine from a goal-oriented planner yielded emergent squad behavior, while making edge-case action costs harder to debug without visualization."
  },
  {
   "game": "For Honor",
@@ -242,9 +277,12 @@
   "url": "https://www.gdcvault.com/play/1022985/Motion-Matching-and-The-Road",
   "concepts": [
    "animation-blending-ik",
-   "state-machine"
+   "state-machine",
+   "motion-matching"
   ],
-  "takeaway": "Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input."
+  "takeaway": "Searching a large mocap database every few frames for the best-matching pose replaced hand-built blend trees and stayed responsive to input.",
+  "problem": "Hand-authored animation state machines grow tangled with hundreds of transition rules and still feel sluggish when players reverse direction suddenly.",
+  "tradeoff": "Continuously searching a tagged mocap database produces responsive, fluid transitions without manual graphs, at the cost of higher animation memory and thorough capture coverage."
  },
  {
   "game": "Rocket League",
@@ -259,7 +297,9 @@
    "client-prediction",
    "network-interpolation"
   ],
-  "takeaway": "A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online."
+  "takeaway": "A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online.",
+  "problem": "Networked car-and-ball physics visibly desync or rubber-band when latency meets high-speed collisions.",
+  "tradeoff": "Running a fixed 120 Hz physics tick with client prediction and smooth server corrections keeps hits feeling tight, at the cost of higher simulation CPU and careful reconciliation tuning."
  },
  {
   "game": "Halo: Reach",
@@ -273,7 +313,9 @@
    "client-prediction",
    "network-interpolation"
   ],
-  "takeaway": "Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair."
+  "takeaway": "Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair.",
+  "problem": "In 16-player console matches over consumer connections, naive client authority invites cheating while pure server authority feels sluggish.",
+  "tradeoff": "Choosing feature-by-feature what to predict locally versus keep authoritative balances fairness and feel, at the cost of per-system replication complexity."
  },
  {
   "game": "INSIDE",
@@ -287,9 +329,13 @@
    "anti-aliasing",
    "gamma-linear",
    "overdraw",
-   "fragment-shader"
+   "fragment-shader",
+   "volumetric-fog",
+   "tone-mapping"
   ],
-  "takeaway": "A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks."
+  "takeaway": "A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks.",
+  "problem": "Dark, moody scenes suffer horribly from 8-bit color banding, shimmering edges, and flat fog when rendered with standard out-of-the-box settings.",
+  "tradeoff": "Adding temporal anti-aliasing, intentional dithering, and atmospheric fog gave a small team a filmic look, while requiring strict linear-space and post-process discipline."
  },
  {
   "game": "The Last of Us",
@@ -304,7 +350,9 @@
    "audio-attenuation",
    "voice-limiting"
   ],
-  "takeaway": "Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable."
+  "takeaway": "Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable.",
+  "problem": "Dense combat audio quickly turns to mud, drowning out crucial stealth cues and dialogue behind walls.",
+  "tradeoff": "Dynamic state-driven mixing, voice limits, and obstruction/occlusion keep important sounds legible, at the cost of extra acoustic markup and mix authoring."
  },
  {
   "game": "Hitman (2016)",
@@ -319,7 +367,9 @@
    "audio-attenuation",
    "pathfinding"
   ],
-  "takeaway": "Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels."
+  "takeaway": "Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels.",
+  "problem": "Simple straight-line distance checks make enemies sound like they are right next to you through thick concrete walls in multi-room buildings.",
+  "tradeoff": "Propagating sound paths through connected room portals makes stealth navigation accurate, while requiring clean room-and-opening level geometry."
  },
  {
   "game": "The Lab / Aperture Robot Repair",
@@ -333,9 +383,12 @@
    "foveated-rendering",
    "render-scale",
    "reprojection",
-   "frame-budget"
+   "frame-budget",
+   "vr-frame-budget"
   ],
-  "takeaway": "Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs."
+  "takeaway": "Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs.",
+  "problem": "Dropping below 90 fps in VR causes immediate visual discomfort, yet stereo rendering multiplies pixel shading work.",
+  "tradeoff": "Adaptive resolution, foveated rendering, and reprojection hold frame rate across varied GPUs, trading peripheral sharpness for rock-solid frame pacing."
  },
  {
   "game": "DOOM (1993)",
@@ -349,8 +402,12 @@
   "concepts": [
    "spatial-partitioning",
    "occlusion-culling",
-   "overdraw"
-  ]
+   "overdraw",
+   "doom-renderer",
+   "bsp-trees"
+  ],
+  "problem": "Early 1990s PCs lacked hardware Z-buffers and could not afford to overdraw hidden walls behind rooms.",
+  "tradeoff": "Offline BSP trees and front-to-back solid-segment clipping eliminated wall overdraw with no depth buffer, at the cost of static level geometry and strict visplane limits."
  },
  {
   "game": "DOOM (1993)",
@@ -363,8 +420,11 @@
   "takeaway": "Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game.",
   "concepts": [
    "fixed-timestep",
-   "seeded-noise"
-  ]
+   "seeded-noise",
+   "deterministic-lockstep"
+  ],
+  "problem": "Dial-up modems and early LANs had almost no bandwidth to sync full enemy and projectile positions every frame.",
+  "tradeoff": "Fixed 35 Hz simulation ticks and a deterministic PRNG table let demos and multiplayer send tiny input streams, at the cost of instant desync if any machine diverges."
  },
  {
   "game": "DOOM (1993)",
@@ -379,7 +439,9 @@
    "frame-budget",
    "lighting-models",
    "billboarding"
-  ]
+  ],
+  "problem": "386 and 486 CPUs could not run floating-point trigonometry or per-pixel lighting fast enough for real-time 3D.",
+  "tradeoff": "16.16 fixed-point arithmetic, trig lookup tables, and distance-indexed COLORMAP tables hit 35 Hz on consumer hardware, at the cost of integer overflow limits and banded lighting."
  },
  {
   "game": "DOOM (1993)",
@@ -393,7 +455,9 @@
   "concepts": [
    "spatial-partitioning",
    "raycasting"
-  ]
+  ],
+  "problem": "Running line-of-sight and collision traces against every linedef in a level brings monster AI to a crawl.",
+  "tradeoff": "Precomputing a sector-to-sector REJECT visibility table and 128-unit blockmap skips impossible checks in O(1), trading offline map compile time and memory for fast queries."
  },
  {
   "game": "Wolfenstein 3D (1992)",
@@ -405,8 +469,11 @@
   "url": "https://fabiensanglard.net/gebbwolf3d/",
   "takeaway": "Wolf3D casts one ray per screen column across a flat tile grid, so walls are always the same height and at right angles. DOOM swapped this for BSP rendering to get varying heights, angled walls and lighting.",
   "concepts": [
-   "raycasting"
-  ]
+   "raycasting",
+   "raycast-rendering"
+  ],
+  "problem": "Full 3D polygon rasterization was too slow for 1992 home PCs to render textured first-person corridors.",
+  "tradeoff": "Casting one vertical ray per screen column across a uniform 2D grid achieved fast textured 3D, at the cost of flat floors, uniform ceiling height, and 90-degree walls."
  },
  {
   "game": "Half-Life (1998)",
@@ -419,8 +486,11 @@
   "takeaway": "Half-Life's client predicts the local player's movement right away so input feels instant, then corrects to the server. When you fire, the server rewinds other players to where you saw them, so you hit what you aimed at even with lag.",
   "concepts": [
    "client-prediction",
-   "network-interpolation"
-  ]
+   "network-interpolation",
+   "lag-compensation"
+  ],
+  "problem": "High-ping players either feel sluggish movement or miss targets they aimed directly at on their own screen.",
+  "tradeoff": "Client-side prediction plus server-side hitbox rewind makes aiming feel responsive over 100+ ms links, at the cost of occasional shot-behind-cover artifacts for defenders."
  },
  {
   "game": "Half-Life (1998)",
@@ -434,7 +504,9 @@
   "concepts": [
    "state-machine",
    "behavior-trees"
-  ]
+  ],
+  "problem": "Simple chase-or-attack loops make enemies look robotic, while purely scripted monsters break when players do the unexpected.",
+  "tradeoff": "Interruptible task schedules driven by sensory conditions let soldiers react dynamically while still supporting designer-authored scripted sequences."
  },
  {
   "game": "Half-Life (1998)",
@@ -447,7 +519,9 @@
   "takeaway": "Quake animated models by storing every vertex for every frame. Half-Life switched to skeletal models, so animations could be blended (e.g. aim while walking) and mouths could move with speech, using far less memory.",
   "concepts": [
    "animation-blending-ik"
-  ]
+  ],
+  "problem": "Vertex-keyframe animation consumes huge memory and cannot blend upper-body aiming with lower-body running.",
+  "tradeoff": "Skeletal bone hierarchies shrank animation footprints and unlocked blending and lip-sync, at the cost of per-frame bone matrix skinning work."
  },
  {
   "game": "Half-Life 2 (2004)",
@@ -462,7 +536,9 @@
    "global-illumination",
    "normal-map",
    "lighting-models"
-  ]
+  ],
+  "problem": "Standard single-color lightmaps flatten out normal maps in shadowed areas and leave moving characters looking pasted onto baked rooms.",
+  "tradeoff": "Directional radiosity lightmaps plus six-direction ambient cubes integrate normal maps and dynamic characters seamlessly, at the cost of 3x lightmap storage."
  },
  {
   "game": "Half-Life 2 (2004)",
@@ -475,8 +551,11 @@
   "takeaway": "Valve stored a distance field in a texture's alpha and alpha-tested it, getting sharp text and decals from tiny textures. Outlines and glows cost almost nothing, and it runs on any GPU that supports alpha testing.",
   "concepts": [
    "texture-filtering",
-   "anti-aliasing"
-  ]
+   "anti-aliasing",
+   "signed-distance-fields"
+  ],
+  "problem": "Low-resolution decals, signs, and text turn blurry or blocky up close under bilinear texture filtering.",
+  "tradeoff": "Encoding signed distance fields in alpha channels keeps silhouettes razor-sharp at any zoom with cheap outlines and glows, while rounding very sharp corners in single-channel SDFs."
  },
  {
   "game": "Half-Life 2 (2004)",
@@ -490,7 +569,9 @@
   "concepts": [
    "teaching-through-level-design",
    "flow-and-difficulty"
-  ]
+  ],
+  "problem": "Developers become blind to confusing layouts and over-explain mechanics with disruptive tutorial popups.",
+  "tradeoff": "Continuous silent playtesting and safe-room mechanic introductions teach players organically, at the cost of cutting or reworking polished levels that fail tests."
  },
  {
   "game": "Portal (2007)",
@@ -504,7 +585,9 @@
   "concepts": [
    "teaching-through-level-design",
    "flow-and-difficulty"
-  ]
+  ],
+  "problem": "Non-Euclidean portal puzzles overwhelm players quickly if mechanics and story beats compete for attention.",
+  "tradeoff": "Isolating one portal concept per test chamber and ruthlessly trimming missed dialogue created tight pacing, requiring frequent playtest iteration."
  },
  {
   "game": "Portal (2007)",
@@ -517,8 +600,11 @@
   "takeaway": "Seeing through a portal means rendering the scene again from a virtual camera behind the other portal. Moving the near plane onto the portal surface with an oblique projection keeps objects behind the portal from showing up, without an extra clip plane. Recursion depth is capped for cost.",
   "concepts": [
    "reflections",
-   "z-fighting"
-  ]
+   "z-fighting",
+   "portal-rendering"
+  ],
+  "problem": "Geometry sitting behind a portal plane pokes into the virtual camera view unless clipped cleanly.",
+  "tradeoff": "Tilting the projection near plane onto the portal surface clips behind-portal geometry without extra clip passes, at the cost of reduced depth-buffer precision near the far plane."
  },
  {
   "game": "DOOM (2016)",
@@ -534,7 +620,9 @@
    "particle-system",
    "render-scale"
   ],
-  "takeaway": "A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles."
+  "takeaway": "A clustered forward renderer applies decals and lights per cluster from one atlas, lights particles into a separate atlas at lower rate, and uses dynamic resolution to hold 60 fps on consoles.",
+  "problem": "Deferred pipelines struggle with MSAA, transparents, and material variety, while classic forward lighting collapses with many lights and decals.",
+  "tradeoff": "Clustered forward shading with single-atlas decals and dynamic resolution hits 60 fps with clean anti-aliasing, at the cost of strict atlas and cluster-list budgeting."
  },
  {
   "game": "DOOM Eternal",
@@ -548,9 +636,13 @@
    "occlusion-culling",
    "draw-calls",
    "level-of-detail",
-   "shader-compilation-hitches"
+   "shader-compilation-hitches",
+   "gpu-driven-rendering",
+   "hi-z-occlusion-culling"
   ],
-  "takeaway": "GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants."
+  "takeaway": "GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants.",
+  "problem": "CPU draw submission and drawing occluded geometry bottleneck dense, high-frame-rate arenas.",
+  "tradeoff": "GPU triangle culling merged into indirect draws reclaimed up to 5 ms per frame, relying on tightly controlled ubershader variants to avoid PSO explosion."
  },
  {
   "game": "DOOM (2016)",
@@ -565,7 +657,9 @@
    "flow-and-difficulty",
    "telegraphing"
   ],
-  "takeaway": "Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it."
+  "takeaway": "Dropping regenerating health and cover, and making health and ammo come from enemies, pushes players toward danger instead of away from it.",
+  "problem": "Regenerating health and chest-high cover train shooter players to hide and wait rather than engage.",
+  "tradeoff": "Tying health and ammo drops to aggressive close-range kills forces kinetic forward momentum, requiring super clear enemy telegraphs so aggression feels fair."
  },
  {
   "game": "Quake",
@@ -578,9 +672,13 @@
   "concepts": [
    "occlusion-culling",
    "spatial-partitioning",
-   "overdraw"
+   "overdraw",
+   "potentially-visible-sets",
+   "bsp-trees"
   ],
-  "takeaway": "After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those."
+  "takeaway": "After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those.",
+  "problem": "True 3D levels with rooms over rooms break DOOM-style 2D occlusion and cause wild frame-time spikes when looking across complex maps.",
+  "tradeoff": "Precomputing a Potentially Visible Set (PVS) between BSP leaves guarantees fast, steady runtime culling, at the cost of lengthy offline map compilation and static world visibility."
  },
  {
   "game": "Quake III Arena",
@@ -592,9 +690,12 @@
   "url": "https://fabiensanglard.net/quake3/network.php",
   "concepts": [
    "client-prediction",
-   "network-interpolation"
+   "network-interpolation",
+   "snapshot-delta-compression"
   ],
-  "takeaway": "The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending."
+  "takeaway": "The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending.",
+  "problem": "TCP head-of-line blocking stalls fast action games whenever a single packet drops.",
+  "tradeoff": "Sending UDP state snapshots delta-compressed against the last client-acknowledged frame avoids stalls completely, at the cost of retaining a ring buffer of recent snapshots on the server."
  },
  {
   "game": "Left 4 Dead",
@@ -609,7 +710,9 @@
    "pathfinding",
    "behavior-trees"
   ],
-  "takeaway": "The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance."
+  "takeaway": "The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance.",
+  "problem": "Fixed enemy placements make co-op levels predictable on replays and either bore skilled teams or crush struggling ones.",
+  "tradeoff": "An AI Director pacing intensity waves and spawning off-screen along nav-mesh flow keeps every run tense, at the cost of extra nav-mesh authoring and tuning heuristics."
  },
  {
   "game": "The Lab / SteamVR",
@@ -623,9 +726,13 @@
    "single-pass-stereo",
    "reprojection",
    "frame-budget",
-   "anti-aliasing"
+   "anti-aliasing",
+   "vr-frame-budget",
+   "motion-to-photon"
   ],
-  "takeaway": "Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz."
+  "takeaway": "Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz.",
+  "problem": "Rendering two high-resolution eyes separately doubles CPU draw overhead and wastes shading on headset lens corners you cannot see.",
+  "tradeoff": "Single-pass instanced stereo, hidden-area stencil masks, and running-start GPU submission hit 90 Hz reliably, requiring dedicated stereo shader paths."
  },
  {
   "game": "Half-Life: Alyx",
@@ -640,7 +747,9 @@
    "fitts-law",
    "haptics"
   ],
-  "takeaway": "The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming."
+  "takeaway": "The gravity gloves add a lock-on step between selecting and pulling, each stage with its own sound, so the player and the game always agree on which object is coming.",
+  "problem": "Grabbing distant objects in VR feels frustrating when hand aim wobbles and the player cannot tell what will fly toward them.",
+  "tradeoff": "Splitting selection lock-on from the flick-to-pull gesture with distinct audio/haptic feedback makes grabbing effortless, adding extra interaction states to polish."
  },
  {
   "game": "The Legend of Zelda: Breath of the Wild",
@@ -655,7 +764,9 @@
    "emergent-play-systems",
    "playtesting-and-kill-your-darlings"
   ],
-  "takeaway": "Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world."
+  "takeaway": "Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world.",
+  "problem": "Scripted one-off puzzle interactions do not scale to an open world where players expect fire, wind, and metal to behave consistently.",
+  "tradeoff": "Prototyping systemic rules in 2D first and unifying world interactions in a Chemistry Engine unlocked limitless emergent solutions, at the cost of far broader QA edge cases."
  },
  {
   "game": "Team Fortress 2",
@@ -669,9 +780,13 @@
   "concepts": [
    "silhouette-readability",
    "value-grouping",
-   "lighting-models"
+   "lighting-models",
+   "shape-language",
+   "color-value-hierarchy"
   ],
-  "takeaway": "Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance."
+  "takeaway": "Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance.",
+  "problem": "High-contrast noisy backgrounds hide players and make class identification slow in chaotic team firefights.",
+  "tradeoff": "Keeping maps in low-contrast desaturated mid-values while giving classes bold silhouettes and rim lighting maximizes instant readability, constraining environment art palettes."
  },
  {
   "game": "Noita",
@@ -686,7 +801,9 @@
    "rapid-prototyping",
    "spatial-partitioning"
   ],
-  "takeaway": "Simulating every pixel as a physical material (oil, fire, acid, gunpowder, water) turned tiny cellular rules into wild emergent combat, with dirty-rectangle chunking keeping it at 60 fps."
+  "takeaway": "Simulating every pixel as a physical material (oil, fire, acid, gunpowder, water) turned tiny cellular rules into wild emergent combat, with dirty-rectangle chunking keeping it at 60 fps.",
+  "problem": "Simulating every pixel as an interactive physical material easily melts the CPU across large worlds.",
+  "tradeoff": "Cellular rules with dirty-rectangle chunk updates keep full-world material chaos at 60 fps, while creating unpredictable chain reactions that challenge balance."
  },
  {
   "game": "Skyrim",
@@ -700,7 +817,9 @@
    "modular-kits",
    "rapid-prototyping"
   ],
-  "takeaway": "Strict grid footprints, shared pivot conventions and a small team of level designers built over 150 distinct dungeons by snapping reusable kits and dressing seams with clutter."
+  "takeaway": "Strict grid footprints, shared pivot conventions and a small team of level designers built over 150 distinct dungeons by snapping reusable kits and dressing seams with clutter.",
+  "problem": "Bespoke hand-modeled dungeons cannot scale to over 150 unique spaces with a small level-design team.",
+  "tradeoff": "Strict grid footprints and shared kit pivots let designers snap rooms together rapidly and hide seams with props, demanding upfront art-engineering discipline on kit dimensions."
  },
  {
   "game": "Spelunky",
@@ -716,7 +835,9 @@
    "emergent-play-systems",
    "seeded-noise"
   ],
-  "takeaway": "Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories."
+  "takeaway": "Combining hand-authored room templates with a guaranteed main path and consistent systemic traps gave procedural levels both readability and unforgettable chain-reaction stories.",
+  "problem": "Purely random level generators produce unreadable layouts, impossible jumps, or dull rooms without authored rhythm.",
+  "tradeoff": "Stitching hand-designed room templates along a guaranteed solution path delivers both replayability and readable traversal, while requiring a rich pool of templates to prevent repetition."
  },
  {
   "game": "Celeste",
@@ -730,7 +851,9 @@
    "coyote-time",
    "input-buffering"
   ],
-  "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs."
+  "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs.",
+  "problem": "Strict frame-exact jump checks punish human reaction latency and make players blame the controls instead of themselves.",
+  "tradeoff": "Coyote time, input buffering, corner correction, and apex hang-time make platforming feel generous and fair, while requiring careful tuning so jumps never feel sloppy."
  },
  {
   "game": "Quake III Arena",
@@ -742,11 +865,14 @@
   "concepts": [
    "kinematic-controller"
   ],
-  "takeaway": "The movement code clips velocity against contact planes. When two planes block the player it tries their crease, preserving motion along the corner."
+  "takeaway": "The movement code clips velocity against contact planes. When two planes block the player it tries their crease, preserving motion along the corner.",
+  "problem": "Stopping player velocity dead on wall contact makes characters snag awkwardly on corners and staircases.",
+  "tradeoff": "Projecting velocity onto contact planes—and along the crease where two planes meet—keeps movement silky around geometry, requiring careful iteration caps against acute corners.",
+  "year": 1999
  },
  {
   "game": "Horizon Forbidden West",
-  "studio": "Guerrilla",
+  "studio": "Guerrilla Games",
   "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
   "by": "Jorrit Rouwe",
   "year": 2022,
@@ -756,20 +882,25 @@
    "simulation-islands",
    "rigid-bodies"
   ],
-  "takeaway": "Jolt splits physics work into jobs. Independent groups can make progress in parallel, while one large connected group needs a different scheduling strategy."
+  "takeaway": "Jolt splits physics work into jobs. Independent groups can make progress in parallel, while one large connected group needs a different scheduling strategy.",
+  "problem": "Single-threaded physics updates bottleneck modern multi-core CPUs in dense open-world simulations.",
+  "tradeoff": "Splitting independent simulation islands across worker jobs scales across cores cleanly, while giant connected body piles require specialized broad-phase and constraint scheduling."
  },
  {
-  "game": "DOOM",
+  "game": "DOOM (1993)",
   "studio": "id Software",
   "venue": "GDC 2011",
   "concepts": [
-   "doom-renderer"
+   "doom-renderer",
+   "teaching-through-level-design"
   ],
   "takeaway": "Tom Hall and John Romero revisit how a level designer could make a place feel larger and less predictable by using height changes and different lighting across connected spaces.",
   "title": "Classic Game Postmortem - DOOM",
   "by": "Tom Hall and John Romero",
   "year": 2011,
-  "url": "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem"
+  "url": "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem",
+  "problem": "Flat, uniformly lit corridors feel cramped and disorienting on low-resolution 1993 displays.",
+  "tradeoff": "Varying sector floor heights, sightlines, and lighting contrast made small maps feel sprawling and memorable, within the strict limits of 2.5D sector geometry."
  },
  {
   "game": "Quake",
@@ -782,6 +913,8 @@
   "title": "Quake’s Lighting Model: Surface Caching",
   "by": "Michael Abrash",
   "year": 1997,
-  "url": "https://valvedev.info/archives/abrash/chap68.html"
+  "url": "https://valvedev.info/archives/abrash/chap68.html",
+  "problem": "Evaluating dynamic lighting per pixel in software on a 1996 Pentium was far too slow for textured 3D polygons.",
+  "tradeoff": "Baking lit textures into a surface-space cache let the camera rotate freely without relighting bricks each frame, at the cost of cache memory management and mip-level rebuilds."
  }
 ]

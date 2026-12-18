@@ -50,3 +50,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [State Synchronization](https://gafferongames.com/post/state_synchronization/) (Glenn Fiedler, 2015). Sending state with priority accumulators when the full snapshot does not fit.
 - [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php) (Fabien Sanglard, 2012). How Quake 3 delta-compressed snapshots against the last acknowledged one.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 4, Object Serialization). Bit packing and compression of replicated state.
+
+Shipped games:
+
+- **Quake III Arena**: The server sends delta-compressed snapshots against the last one the client acknowledged over plain UDP, so lost packets never need resending. [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php)

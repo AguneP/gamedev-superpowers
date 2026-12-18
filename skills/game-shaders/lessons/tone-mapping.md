@@ -68,3 +68,8 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine) (Epic Games, 2025). Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because bright blues drift to purple with ACES-style curves.
 - [Tonemapping in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/tonemapping) (Unity Technologies, 2025). The three modes in Unity 6 URP: None, Neutral and ACES, plus the HDR output options.
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
+
+Shipped games:
+
+- **DOOM (2016)**: A frame-by-frame breakdown of a 60 fps renderer: clustered forward lighting, shadow atlas, megatexture, TAA and post-processing. [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/)
+- **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)

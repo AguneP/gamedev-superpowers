@@ -49,3 +49,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Visual Effects Bootcamp: Artistic Principles of VFX](https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles) (Hadidjah Chamberlain, Jason Keyser, GDC). Contrast, readability and hierarchy in game VFX, with League of Legends and Hearthstone examples.
 - [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games, dev blog). Why gameplay information must win over decoration on screen.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Value, saturation and color relationships). A painter's account of why value carries form and saturation carries attention.
+
+Shipped games:
+
+- **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)

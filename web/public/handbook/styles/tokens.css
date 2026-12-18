@@ -96,6 +96,8 @@
   --banner-scrim-bottom: linear-gradient(180deg, rgb(10 13 12 / 14%) 0%, rgb(10 13 12 / 78%) 100%);
   --banner-scrim-card: linear-gradient(180deg, rgb(10 13 12 / 12%) 0%, rgb(10 13 12 / 86%) 100%);
   --color-hint-line: light-dark(rgb(127 90 0 / 32%), rgb(246 211 101 / 38%));
+  --color-skeleton: light-dark(var(--pine-150), var(--pine-850));
+  --duration-skeleton: 1600ms;
 
   /* Type: Host Grotesk for interface and headings, Source Serif 4 for long reading,
      JetBrains Mono for code, Departure Mono (pixel) for small labels only. */

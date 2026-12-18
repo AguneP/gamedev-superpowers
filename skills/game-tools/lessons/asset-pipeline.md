@@ -56,3 +56,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) (Arseny Kapoulkine, 2026). The library many pipelines use as a mesh step: indexing, vertex cache and overdraw ordering, quantization and simplification. The README gives the order the passes should run in.
 - [Understanding BCn Texture Compression Formats](https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/) (Nathan Reed, 2012). What BC1 to BC7 store and which one to pick for color, normals and masks, the most common texture step in a pipeline.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Section 1.7 Tools and the Asset Pipeline; Ch. 7 Resources and the File System). The asset conditioning pipeline in a shipped engine, and how the runtime resource manager consumes what it produces.
+
+Shipped games:
+
+- **Cassette Beasts**: Bytten tested editor plugins before choosing Godot. The team explains how custom tools helped two developers produce an open world and where threaded loading needed workarounds. [Godot Showcase — Cassette Beasts](https://godotengine.org/article/godot-showcase-cassette-beasts/)

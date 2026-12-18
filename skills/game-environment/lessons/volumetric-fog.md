@@ -64,3 +64,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Local Volumetric Fog reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/local-volumetric-fog-volume-reference.html) (Unity Technologies, 2025). Fog boxes with Blend Distance, Size, a 3D Density Mask Texture, Blending Mode and Priority for mist banks and local effects.
 - [Volumetric fog and fog volumes](https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html) (Godot Engine contributors, 2025). Environment volumetric fog (density, albedo, anisotropy, length, temporal reprojection), FogVolume nodes with FogMaterial, per-light fog energy, and the Forward+ requirement.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 14 Volumetric and Translucency Rendering). The theory of absorption, scattering and phase functions that froxel fog implements, and how it relates to participating media in games.
+
+Shipped games:
+
+- **INSIDE**: A small team got a filmic look in Unity with temporal AA, dithering against banding, and careful fog and lighting tricks. [Low Complexity, High Fidelity - INSIDE Rendering](https://www.gdcvault.com/play/1023002/Low-Complexity-High-Fidelity-INSIDE)

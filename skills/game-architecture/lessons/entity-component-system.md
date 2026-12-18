@@ -53,3 +53,8 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Overview of Mass Entity in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) (Epic Games, 2024). Unreal's archetype-based ECS (fragments, processors) used for crowds and traffic.
 - [ECS](https://bevy.org/learn/quick-start/getting-started/ecs/) (Bevy contributors, 2024). Short, readable introduction to entities, components, systems and queries in an engine that is ECS all the way down.
 - [Data Locality](https://gameprogrammingpatterns.com/data-locality.html) (Robert Nystrom, 2014). Why contiguous arrays beat pointer chasing; the cache argument behind ECS.
+
+Shipped games:
+
+- **V Rising**: Adopting ECS early let a small team ship a persistent open world with thousands of interactive objects on PC and PS5. [V Rising: Behind the vampire realm built on 1,600 ECS systems](https://unity.com/resources/stunlock-studios-v-rising)
+- **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)

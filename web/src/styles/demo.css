@@ -82,6 +82,12 @@ body.noscroll {
   font-family: var(--font-sans);
 }
 
+.demo:empty {
+  min-height: var(--results-height);
+  background: var(--color-skeleton);
+  animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite;
+}
+
 /* The stage: the canvas plus what floats over it (your-turn hint, play button). */
 .demo-stage {
   position: relative;

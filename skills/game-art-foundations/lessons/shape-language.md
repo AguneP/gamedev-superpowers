@@ -48,3 +48,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Shape Language (educator resource)](https://waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf) (The Walt Disney Family Museum, 2020). Circle, square and triangle personalities as taught from the animation tradition.
 - [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games, dev blog). Silhouette and ability clarity as the first test of a champion design.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Character design and appeal). The animation studio practice that shape language comes from.
+
+Shipped games:
+
+- **Team Fortress 2**: Valve kept environments in low-contrast desaturated mid-values and gave all nine classes distinct silhouettes and rim lighting so players identify threats instantly at any distance. [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666)

@@ -31,12 +31,6 @@ const KIND: Record<string, string> = { 'book-chapter': 'chapter', 'course-notes'
 const FREE =
   /gameprogrammingpatterns\.com|developer\.nvidia\.com\/gpugems|pbr-book\.org|learnopengl\.com|natureofcode\.com|redblobgames|gafferongames|raytracing\.github\.io|thebookofshaders\.com/;
 
-const inline = (text: string) =>
-  esc(text)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-
 function refHtml(ref: Reference) {
   const meta = [KIND[ref.kind ?? ''] || ref.kind, ref.by, ref.year, ref.venue, ref.check === 'doi' && 'DOI verified']
     .filter(Boolean)
@@ -84,17 +78,7 @@ export async function mountSources(root: HTMLElement, view: 'sources' | 'library
   await loadScript('ui/resources');
   const data = window.DATA as unknown as Parameters<typeof shelf>[0];
   let books: Book[] | undefined;
-  const engines = {
-    names: { unity: 'Unity', unreal: 'Unreal', godot: 'Godot' },
-    current: (() => {
-      try {
-        return localStorage.getItem('gfg.engine') || 'unity';
-      } catch {
-        return 'unity';
-      }
-    })(),
-  };
-  const render = window.Handbook.resources(root, { esc, inline, refHtml, engines, shelf: () => (books ??= shelf(data)), KIND });
+  const render = window.Handbook.resources(root, { esc, refHtml, shelf: () => (books ??= shelf(data)), KIND });
   const arg = decodeURIComponent(location.hash.slice(1));
   render(view, view === 'library' && arg ? arg : undefined);
 }
