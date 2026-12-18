@@ -225,7 +225,7 @@
         if (!this._a) { const ac = new (window.AudioContext || window.webkitAudioContext)(), len = ac.sampleRate * 0.5, buf = ac.createBuffer(1, len, ac.sampleRate), ch = buf.getChannelData(0);
           for (let k = 0; k < len; k++) { const env = Math.exp(-(k % (len / 4)) / (ac.sampleRate * 0.02)); ch[k] = (Math.random() * 2 - 1) * env * 0.6 + Math.sin(k * 0.08) * env * 0.3; }
           const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; const f = ac.createBiquadFilter(); f.type = 'lowpass'; const g = ac.createGain(); g.gain.value = 0; src.connect(f).connect(g).connect(ac.destination); src.start(); this._a = { ac, f, g }; }
-        const a = this._a, bottom = P.hear.startsWith('bottom'); if (a.ac.state === 'suspended') a.ac.resume();
+        const a = this._a, bottom = P.hear.startsWith('bottom'); if (a.ac.state === 'closed') { this._a = null; return; } if (a.ac.state === 'suspended') a.ac.resume().catch(() => {});
         a.g.gain.setTargetAtTime(this.gain(S.d, P, bottom ? 1 : 0), a.ac.currentTime, 0.03); a.f.frequency.setTargetAtTime(bottom ? this.cutoff(S.d, P) : 20000, a.ac.currentTime, 0.03);
       } catch (e) { /* no audio */ }
     },

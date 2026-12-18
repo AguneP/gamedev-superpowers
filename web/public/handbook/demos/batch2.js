@@ -404,7 +404,7 @@
       S.cut = cut; S.same = same; S.rev = same ? 1 : U.lerp(1, 0.35, S.occ[1]);
       S.hist.push({ t: S.t, g0, g1, cut }); while (S.hist.length && S.t - S.hist[0].t > 6) S.hist.shift();
       if (P.hear === 'off') { if (this._a) this._a.g.gain.value = 0; return; }
-      try { const a = noiseVoice(this), bottom = P.hear.startsWith('bottom'); if (a.ac.state === 'suspended') a.ac.resume(); a.g.gain.setTargetAtTime((bottom ? g1 : g0) * 0.5, a.ac.currentTime, 0.01); a.f.frequency.setTargetAtTime(bottom ? cut : 20000, a.ac.currentTime, 0.02); } catch (e) { /* no audio */ }
+      try { const a = noiseVoice(this), bottom = P.hear.startsWith('bottom'); if (a.ac.state === 'closed') { this._a = null; return; } if (a.ac.state === 'suspended') a.ac.resume().catch(() => {}); a.g.gain.setTargetAtTime((bottom ? g1 : g0) * 0.5, a.ac.currentTime, 0.01); a.f.frequency.setTargetAtTime(bottom ? cut : 20000, a.ac.currentTime, 0.02); } catch (e) { /* no audio */ }
     },
     draw(ctx, S, P, W, H) {
       const pops = S.pops.map((list) => list.length);

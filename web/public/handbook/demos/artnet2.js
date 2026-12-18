@@ -842,11 +842,11 @@
     return s;
   }
   const F0 = [220, 0, 10, 420, 0, 10, 0, 0];
-  const pattern = (f, seed, len) => { const seg = Math.floor(f / len), h = U.hash(seg, seed), opts = seed === 31 ? [0, 1, 1, 2, 4, 5, 5, 6, 0, 1] : [0, 2, 2, 1, 4, 6, 6, 5, 0, 2]; return opts[Math.floor(h * opts.length)] | (U.hash(seg, seed + 9) < 0.2 && f % len < 3 ? 4 : 0); };
+  const pattern = (f, seed, len) => { const seg = Math.floor(f / len), h = U.hash(seg, seed), opts = seed === 31 ? [0, 1, 1, 2, 4, 5, 5, 6, 0, 1] : [0, 2, 2, 1, 4, 6, 6, 5, 0, 2]; return opts[Math.floor(h * opts.length)] | (U.hash(seg, seed + 9) < 0.45 && f % len < 3 ? 4 : 0); };
   const remoteIn = (f) => pattern(f, 31, 14);
   define('rollback-netcode', {
     h: 400, fidelity: 'live-sim', play: { controls: '← → move, Space attacks', tap: 'Space' },
-    hint: 'Two copies of a tiny fighting game, both online against the same remote player. You are blue, the remote player is pink. Top: delay-based netcode waits until the remote input has arrived, so your own button also waits. Bottom: rollback netcode runs your input at once, guesses that the remote player keeps doing what they did last, and when the real input arrives and differs, rewinds to that frame and re-simulates to the present. The dashed outline is where the remote player really is; the strip below marks re-simulated frames.',
+    hint: 'Two copies of a tiny fighting game, both online against the same remote player. You are blue, the remote player is pink. Top: delay-based netcode waits until the remote input has arrived, so your own button also waits. Bottom: rollback netcode runs your input at once, guesses that the remote player keeps doing what they did last, and when the real input arrives and differs, rewinds to that frame and re-simulates to the present. The dashed outline is where the remote player really is; a red box and line flash where a wrong guess was corrected; the strip below marks re-simulated frames.',
     params: [range('lat', 'One-way latency', 0, 200, 80, 5, ' ms'), range('delay', 'Rollback input delay', 0, 4, 2, 1, ' frames')],
     init: () => ({ acc: 0, F: 0, cur: F0.slice(), states: {}, used: {}, known: -1, truth: F0.slice(), dly: F0.slice(), localIn: {}, resim: [], rolls: [], snaps: [], presses: [], hashOk: true, lastCheck: -1 }),
     update(S, dt, P, I) {
@@ -862,13 +862,12 @@
         if (newest > S.known) S.known = newest;
         const guess = (g) => (g <= S.known ? remoteIn(g) : remoteIn(S.known));
         let n = 0, before = S.cur[3];
-        if (from < F && S.states[from]) { let s = S.states[from]; for (let g = from; g < F; g++) { S.states[g] = s; S.used[g] = guess(g); s = fstep(s, loc(g), S.used[g]); n++; } S.cur = s; S.snaps.push({ F, px: Math.abs(S.cur[3] - before) }); }
+        if (from < F && S.states[from]) { let s = S.states[from]; for (let g = from; g < F; g++) { S.states[g] = s; S.used[g] = guess(g); s = fstep(s, loc(g), S.used[g]); n++; } S.cur = s; S.snaps.push({ F, px: Math.abs(S.cur[3] - before), from: before, to: S.cur[3] }); }
         S.states[F] = S.cur; S.used[F] = guess(F); S.cur = fstep(S.cur, loc(F), S.used[F]);
         S.truth = fstep(S.truth, loc(F), remoteIn(F));
         S.dly = fstep(S.dly, S.localIn[F - D] || 0, remoteIn(F));
         S.resim.push(n); if (S.resim.length > 120) S.resim.shift(); if (n) S.rolls.push({ F, n }); S.rolls = S.rolls.filter((r) => F - r.F < 180); S.snaps = S.snaps.filter((r) => F - r.F < 180); S.presses = S.presses.filter((p) => F - p < 60);
         // check: the state at the last fully confirmed frame equals the no-latency truth
-        const conf = Math.min(S.known, F); if (conf > S.lastCheck + 30 && S.states[conf + 1]) { S.lastCheck = conf; S.tcheck = S.tcheck || {}; }
         delete S.states[F - 240]; delete S.used[F - 240]; delete S.localIn[F - 240];
         S.F++; }
       // keep a truth history to compare confirmed frames
@@ -885,11 +884,14 @@
         const gy = h - 46, st = i ? S.cur : S.dly;
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40); c.fillStyle = '#2a3a40'; c.fillRect(20, gy, w - 40, 4);
         const fighter = (x, cd, col, face, ghost) => { const act = cd >= 20 && cd <= 24;
-          if (ghost) { c.strokeStyle = col; c.setLineDash([3, 3]); c.strokeRect(x - 11.5, gy - 54.5, 23, 54); c.setLineDash([]); return; }
-          c.fillStyle = col; c.fillRect(x - 11, gy - 54, 22, 54); c.fillStyle = '#1b2529'; c.fillRect(x + face * 3 - 2, gy - 46, 4, 4);
-          if (act) { c.fillStyle = col; c.fillRect(face > 0 ? x + 11 : x - 39, gy - 40, 28, 8); } };
+          if (ghost) { U.hero(c, x, gy, { h: 54, color: col, face, ghost: true }); return; }
+          if (act) { c.fillStyle = col; c.fillRect(face > 0 ? x + 8 : x - 38, gy - 34, 30, 7); }
+          U.hero(c, x, gy, { h: 54, color: col, face, flash: cd >= 25 && cd <= 27 }); };
         fighter(st[0], st[1], C.blue, 1); fighter(st[3], st[4], C.pink, -1);
         if (i && Math.abs(S.truth[3] - st[3]) > 1) fighter(S.truth[3], 0, C.pink, -1, true);
+        // each correction: where the guess had the remote player, fading, with a line to where the rollback put them
+        if (i) S.snaps.forEach((r) => { const age = S.F - r.F; if (age > 24 || r.px < 2) return; c.globalAlpha = 1 - age / 24; c.strokeStyle = C.bad; c.lineWidth = 2; c.strokeRect(r.from - 11, gy - 54, 22, 54);
+          c.beginPath(); c.moveTo(r.from, gy - 62); c.lineTo(r.to, gy - 62); c.stroke(); c.fillStyle = C.bad; c.fillRect(r.to - 2, gy - 65, 4, 6); c.globalAlpha = 1; c.lineWidth = 1; });
         [0, 1].forEach((p) => { for (let q = 0; q < 10; q++) { c.fillStyle = q < st[p * 3 + 2] ? (p ? C.pink : C.blue) : C.grid; c.fillRect(p ? w - 30 - q * 9 : 30 + q * 9, 38, 7, 5); } });
         const sy = h - 30, cw = (w - 40) / 120;
         if (i) S.resim.forEach((n, j) => { c.fillStyle = n ? C.accent : C.grid; c.fillRect(20 + j * cw, sy - Math.min(14, n * 2), Math.max(1, cw - 1), Math.max(2, Math.min(14, n * 2))); });
