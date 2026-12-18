@@ -91,4 +91,4 @@ Show the step count as a heat map, add a bounding sphere around complex objects,
 - Add a camera path with easing and record a loop.
 - Port the same scene to a WebGPU compute shader and compare the time.
 
-On the website: https://gamedevsuperpowers.com/build/sdf-raymarcher/
+Background for people: https://gamedevsuperpowers.com/build/sdf-raymarcher/

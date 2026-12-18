@@ -2,27 +2,7 @@
 
 Also called: morph targets, blend shapes, blendshapes, shape keys, FACS, action units, ARKit blendshapes, ARKit 52, Live Link Face, MetaHuman Animator, MetaHuman, RigLogic, DNA file, visemes, lip sync, Oculus Lipsync, Meta Lipsync, Rhubarb Lip Sync, JALI, Preston Blair mouth shapes, corrective shapes, combination shapes, pose space deformation, saccades, eye look-at, XRFaceModifier3D, facial rig.
 
-A face is animated by a handful of numbers, each pushing the mesh toward one pose. A blend shape (morph target) stores the offset of every changed vertex for one pose: jaw open, left brow up, a smile. At runtime the face is the neutral mesh plus the weighted sum of those offsets, with weights usually from 0 to 1. A face-bone rig does the same job with joints that move groups of vertices. Games mix both: bones for big motion such as the jaw and eyes, blend shapes for the fine shapes of lips and brows. To make shapes reusable, studios follow FACS, the Facial Action Coding System, which splits a face into muscle-based action units. Apple's ARKit reports 52 such coefficients from a phone camera (eyeBlinkLeft, jawOpen, mouthSmileRight and so on), and many pipelines use that set so capture, lip sync and sliders can all drive any character. Two shapes together can look wrong, so artists add corrective shapes that switch on only for a combination. Speech adds visemes, mouth shapes that stand for groups of sounds: Meta's lipsync uses 15, Rhubarb uses 6 to 9. Eyes need their own motion, quick jumps called saccades plus blinks. The price is memory: 52 shapes on a 20,000-vertex head is about 12 MB for positions alone.
-
-**Read first** [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf) by J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng. The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042.
-
-## When to use it
-
-Use blend shapes for the detail of the face (lips, brows, cheeks, eyelids) and whenever the same weights should come from capture, lip sync and sliders. Use face bones when memory or skinning budgets are tight (mobile, crowds, VR avatars) or the head must scale, stretch or be stylised. Compress shapes into bones for the lowest tier. Use a hybrid of bones, blend shapes and wrinkle maps for hero characters. Do not build a 52-shape face for a character who is small on screen or drawn in 2D: swap 6 to 9 mouth sprites (Rhubarb outputs exactly that) and add a blink. Do not rely on audio-driven lip sync alone for hero cutscenes; use it as a base layer under hand or capture passes.
-
-## When not to use it
-
-Do not build 52 blend shapes for a face that is a few dozen pixels tall, for pixel-art or 2D characters (swap mouth sprites) or for a crowd (use face bones or a texture-based face). Do not use runtime audio lip sync as the only source for a hero close-up; layer it under hand-made or captured brows, eyes and head motion. If you only need talking, a single jawOpen driven by the audio volume is better than a badly mapped viseme set.
-
-## Reference design
-
-This is the complete version. Build the parts this game needs at its current scale, and skip the rest.
-
-Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), smoothed with a half-life of about 40 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.
-
-- **Unity:** SkinnedMeshRenderer.SetBlendShapeWeight(index, weight) uses a 0 to 100 scale (0 no influence, 100 full), unlike ARKit's 0 to 1, so scale on the way in. Export from your DCC with blend shapes enabled (FBX: Enable exporting blend shapes for deformed models); runtime meshes use Mesh.AddBlendShapeFrame with delta arrays the size of the vertex count for positions, normals and tangents (normals and tangents may be null). Mesh deformation can run on the GPU: PlayerSettings.meshDeformation offers CPU, GPU and GPUBatched, which groups many meshes and blend shapes into fewer compute dispatches and suits high-end hardware. Phone capture arrives through AR Foundation's ARKit face tracking. For eyes use the Animator's look-at IK or the Animation Rigging package's Multi-Aim Constraint.
-- **Unreal:** Morph targets are driven by animation curves that share the morph target's name, or by the Set Morph Target node. MetaHuman faces combine joints, blend shapes and animated wrinkle maps, evaluated from a DNA file: its Behavior layer computes corrective expressions, joint transforms, blend shape channel weights and animated map weights at runtime. MetaHuman Animator solves facial animation from real-time mono video, a webcam, a phone running Live Link Face, or audio, and offline from iPhone TrueDepth or stereo head-camera depth data. Epic's MetaHuman DNA Calibration repository states that it is not updated for characters created in UE 5.6 and stays compatible with 5.5 or earlier.
-- **Godot:** MeshInstance3D.set_blend_shape_value(index, value) and find_blend_shape_by_name(name) drive shapes; imported glTF morph targets arrive as blend shapes, and ArrayMesh.blend_shape_mode defaults to relative. XRFaceModifier3D (marked experimental) drives a face mesh from an XRFaceTracker by blend shape name, supporting Unified Expressions, ARKit and SRanipal names; XRFaceTracker itself stores 143 Unified Expressions entries. Aim eyes with LookAtModifier3D. There is no built-in lip sync, so feed visemes (for example Rhubarb's output) to the weights yourself.
+Faces from weights: blend shapes, face bones and lip sync. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/facial-animation/
 
 ## Symptoms
 
@@ -32,13 +12,27 @@ Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names
 - facial animation uses too much memory
 - iphone face capture drives the wrong eye
 
-## Mistakes to avoid
+## Use it when
+
+Use blend shapes for the detail of the face (lips, brows, cheeks, eyelids) and whenever the same weights should come from capture, lip sync and sliders. Use face bones when memory or skinning budgets are tight (mobile, crowds, VR avatars) or the head must scale, stretch or be stylised. Compress shapes into bones for the lowest tier. Use a hybrid of bones, blend shapes and wrinkle maps for hero characters. Do not build a 52-shape face for a character who is small on screen or drawn in 2D: swap 6 to 9 mouth sprites (Rhubarb outputs exactly that) and add a blink. Do not rely on audio-driven lip sync alone for hero cutscenes; use it as a base layer under hand or capture passes.
+
+## Do not use it when
+
+Do not build 52 blend shapes for a face that is a few dozen pixels tall, for pixel-art or 2D characters (swap mouth sprites) or for a crowd (use face bones or a texture-based face). Do not use runtime audio lip sync as the only source for a hero close-up; layer it under hand-made or captured brows, eyes and head motion. If you only need talking, a single jawOpen driven by the audio volume is better than a badly mapped viseme set.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), smoothed with a half-life of about 40 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.
+
+- **Unity:** SkinnedMeshRenderer.SetBlendShapeWeight(index, weight) uses a 0 to 100 scale (0 no influence, 100 full), unlike ARKit's 0 to 1, so scale on the way in. Export from your DCC with blend shapes enabled (FBX: Enable exporting blend shapes for deformed models); runtime meshes use Mesh.AddBlendShapeFrame with delta arrays the size of the vertex count for positions, normals and tangents (normals and tangents may be null). Mesh deformation can run on the GPU: PlayerSettings.meshDeformation offers CPU, GPU and GPUBatched, which groups many meshes and blend shapes into fewer compute dispatches and suits high-end hardware. Phone capture arrives through AR Foundation's ARKit face tracking. For eyes use the Animator's look-at IK or the Animation Rigging package's Multi-Aim Constraint.
+- **Unreal:** Morph targets are driven by animation curves that share the morph target's name, or by the Set Morph Target node. MetaHuman faces combine joints, blend shapes and animated wrinkle maps, evaluated from a DNA file: its Behavior layer computes corrective expressions, joint transforms, blend shape channel weights and animated map weights at runtime. MetaHuman Animator solves facial animation from real-time mono video, a webcam, a phone running Live Link Face, or audio, and offline from iPhone TrueDepth or stereo head-camera depth data. Epic's MetaHuman DNA Calibration repository states that it is not updated for characters created in UE 5.6 and stays compatible with 5.5 or earlier.
+- **Godot:** MeshInstance3D.set_blend_shape_value(index, value) and find_blend_shape_by_name(name) drive shapes; imported glTF morph targets arrive as blend shapes, and ArrayMesh.blend_shape_mode defaults to relative. XRFaceModifier3D (marked experimental) drives a face mesh from an XRFaceTracker by blend shape name, supporting Unified Expressions, ARKit and SRanipal names; XRFaceTracker itself stores 143 Unified Expressions entries. Aim eyes with LookAtModifier3D. There is no built-in lip sync, so feed visemes (for example Rhubarb's output) to the weights yourself.
+
+## Traps
 
 Letting weights run unclamped or driving opposite shapes together (jawOpen with mouthClose), which folds the mouth. Clamp, and add correctives. Mixing up left and right: ARKit's names are relative to the face, not to the viewer, and the camera image is mirrored, so test with a one-eye wink. Feeding raw audio visemes straight to the mouth with no smoothing, so it flickers; smooth the weights and let the shape start slightly before the sound. Keeping every shape at every level of detail: far heads should drop shapes or switch to bones, and the GPU cost scales with the shapes that are active, so skip weights at zero. Giving the eyes no saccades or blinks, which makes a dead stare. Letting lip sync and capture write all 52 channels, so the sync wipes out the brows; split upper face and lower face between sources.
-
-## Check that it worked
-
-Set all 52 weights to 0 and check the mesh equals the neutral shape within 1e-5. Set each weight to 1 alone and compare with the sculpt (worst vertex error under 0.1 mm). Sweep jawOpen from 0 to 1 together with mouthClose and look for self-intersection. For lip sync, feed a recording of 'ba ba ba' and plot the closed-lips viseme (PP) against the waveform: the lips should be closed within about 50 ms of each 'b'. Count blinks over 60 s of idle (about 12 to 20) and saccades. Print blend shape memory per character and keep it under a budget, for example 10 to 20 MB for a hero and under 1 MB for a crowd member.
 
 ## Variants
 
@@ -52,11 +46,17 @@ Ways to deform a face, from the long-standing basics to the full hybrids of toda
 - **FACS-style capture set (ARKit 52)** (2017): A fixed set of 52 named coefficients that a phone camera reports each frame. Cost: a phone with a depth camera; one weight per shape. Good: One standard that capture, lip sync and many avatar formats share.. Watch out: 52 shapes are coarse for hero faces; left and right are relative to the face..
 - **Hybrid joints, shapes and maps (MetaHuman)** (2021): A rig description that evaluates correctives, joint transforms, blend shape weights and animated map weights from a few controls. Cost: a runtime rig evaluation per face. Good: Hero quality with solved capture from a phone or a head camera.. Watch out: Heavy; tied to Epic's tools and licence..
 
+## Check that it worked
+
+Set all 52 weights to 0 and check the mesh equals the neutral shape within 1e-5. Set each weight to 1 alone and compare with the sculpt (worst vertex error under 0.1 mm). Sweep jawOpen from 0 to 1 together with mouthClose and look for self-intersection. For lip sync, feed a recording of 'ba ba ba' and plot the closed-lips viseme (PP) against the waveform: the lips should be closed within about 50 ms of each 'b'. Count blinks over 60 s of idle (about 12 to 20) and saccades. Print blend shape memory per character and keep it under a budget, for example 10 to 20 MB for a hero and under 1 MB for a crowd member.
+
 ## In VR
 
 Headsets with face tracking expose weights that map straight onto blend shapes (Godot's XRFaceTracker, OpenXR face tracking extensions). Meta's Movement SDK can deliver the 15 visemes from audio alone through the XR_META_face_tracking_visemes extension, according to Meta's Unreal page. Faces are seen at arm's length in mirrors, so spend the budget on the eyes and mouth corners and give crowd avatars a bone-only or few-shape face.
 
 ## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
 - [Practice and Theory of Blendshape Facial Models](https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf) (J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng, 2014). The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042.
 - [ARFaceAnchor.BlendShapeLocation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) (Apple, 2026). The reference list of the 52 ARKit coefficients (eyes 14, mouth and jaw 27, brows, cheeks and nose 10, tongue 1), each 0.0 neutral to 1.0 maximum, with left and right relative to the face. The de facto standard set for capture and lip sync.
@@ -68,7 +68,3 @@ Headsets with face tracking expose weights that map straight onto blend shapes (
 - [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) (Daniel S. Wolf, 2015). Command-line lip sync for 2D and simple 3D: a WAV or Ogg file in, a timed list of 6 to 9 mouth shapes (A to H, X) out as TSV, XML or JSON. English by default; a phonetic recogniser works for other languages.
 - [Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters](https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf) (Javier von der Pahlen, Jorge Jimenez, Etienne Danvoye, Paul Debevec, Graham Fyffe, Oleg Alexander, 2014). How a scanned blendshape face was compressed for a game: the blendshape animation fitted to about 70 bones and a 3,000-point mesh, with stress-driven maps for wrinkles on top. A model for trading shapes for bones.
 - [MetaHuman Animator](https://dev.epicgames.com/documentation/metahuman/metahuman-animator-in-unreal-engine) (Epic Games, 2026). Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth. Results arrive as animation curves on an Animation Sequence or Level Sequence.
-
-Interactive demo: https://gamedevsuperpowers.com/lessons/facial-animation/
-
-**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.

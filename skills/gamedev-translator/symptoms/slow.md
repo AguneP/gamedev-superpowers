@@ -1,8 +1,10 @@
 # Low frame rate
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Measure before you change anything. Lower the resolution: if the frame rate rises, the GPU is the limit, otherwise the CPU is. Then find what the cost grows with.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Audio
 

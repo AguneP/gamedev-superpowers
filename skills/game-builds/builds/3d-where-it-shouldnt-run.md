@@ -1,5 +1,7 @@
 # Capstone: 3D where it shouldn't run
 
+**Contents:** 1. Write the budget before the code · 2. Render N views offline with Three.js · 3. Quantize to a legal palette · 4. Dither with an ordered pattern · 5. Cut into tiles and deduplicate within the budget · 6. Write the web canvas runtime · 7. Add a scaled sprite with occlusion · 8. Optional: run it as a ROM · Go further
+
 *render a scene offline, squeeze it into a tile budget and play it back on tiny hardware* · advanced · a month
 
 BX3D shows that a hard limit can become a design tool: pre-render the views, share one small library of tiles between them and let a tiny runtime pick tiles by camera angle. Building a copy of the pipeline ties together palettes, dithering, tile reuse, rendering and a budget, and shows that 3D is a set of tricks that you choose, not one technique.
@@ -116,4 +118,4 @@ Write the runtime in C with the cc65 tools. Start with one view and a fixed pale
 - Compare your tile count and error with the approach in the nes3d project on the same scene.
 - Make the pipeline an agent skill that takes any Three.js scene and outputs a ROM.
 
-On the website: https://gamedevsuperpowers.com/build/3d-where-it-shouldnt-run/
+Background for people: https://gamedevsuperpowers.com/build/3d-where-it-shouldnt-run/

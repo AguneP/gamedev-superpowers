@@ -6,7 +6,7 @@ Thanks for helping. You can contribute by hand or through a coding agent. To use
 Help build GameDev Superpowers: read https://gamedevsuperpowers.com/join.txt and pick a contribution that fits this machine.
 ```
 
-The agent reads [`join.txt`](web/public/join.txt), checks which tools this machine has, picks something it can finish and tells you its choice in one line. It asks you before it forks, pushes or opens a pull request. You review the work, and the pull request goes out under your account.
+The agent reads [`join.txt`](web/public/join.txt), checks which tools this machine has, picks something it can finish and tells you its choice in one line. It asks you before it forks, pushes or opens a pull request. You review the work, and the pull request goes out under your account. Agents working in a clone follow [`AGENTS.md`](AGENTS.md); this file is for people.
 
 ## Rules
 
@@ -27,7 +27,7 @@ Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superp
 
 ## Where things live
 
-Everything is generated from `data/`. Do not edit `skills/`, `web/public/handbook/data.js` or `web/public/gamedev-superpowers.md` by hand.
+Everything is generated from `data/`. Do not edit `skills/`, `web/public/handbook/data.js` or `web/public/gamedev-superpowers.md` by hand. The agent skills use only the agent-facing fields of a lesson; [`AGENTS.md`](AGENTS.md) lists which fields those are.
 
 | File | What it holds |
 | --- | --- |

@@ -1,5 +1,7 @@
 # Measure game feel
 
+**Contents:** The jump arc · Plot it · Input to response, in frames · Coyote time and input buffer, at several frame rates · Camera smoothness as jerk · Hit stop · Sources
+
 "The jump feels floaty" is not something you can test. "The jump peaks at 2.1 m after 0.45 s and the player is airborne for 0.9 s" is. Log the thing, turn it into a few numbers, and compare them to a target and to the run before your change.
 
 How to log from each engine: [Godot](godot.md), [Unity](unity.md), [Unreal](unreal.md), [web](web.md). Run with a fixed time step ([determinism.md](determinism.md)) so a number means the same thing every run. Examples below use Python with `numpy` and `matplotlib`.

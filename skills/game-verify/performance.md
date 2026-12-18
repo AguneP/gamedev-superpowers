@@ -1,5 +1,7 @@
 # Measure performance
 
+**Contents:** Use frame time, not FPS · Measure for a fixed time · CPU or GPU · Allocations and garbage · First-use hitches · Stress: scale the load · Read each profiler as text · Sources
+
 "It lags" becomes a table of numbers: how long each frame took, how often a frame was far worse than usual, and what the CPU, the GPU and the garbage collector did. Take the same measurement before and after a change, on the same machine, with the same scene.
 
 Recipes for each engine's counters: [Godot](godot.md), [Unity](unity.md), [Unreal](unreal.md), [web](web.md).
