@@ -54,19 +54,48 @@
   --color-kw-band: light-dark(rgb(246 211 101 / 50%), rgb(246 211 101 / 16%));
   /* Lesson levels: the climb from intro to deep */
   --color-level-intro: light-dark(var(--sage-700), var(--sage-300));
+  --color-level-intro-soft: light-dark(rgb(47 111 56 / 10%), rgb(165 211 154 / 13%));
+  --color-level-intro-line: light-dark(rgb(47 111 56 / 28%), rgb(165 211 154 / 32%));
   --color-level-core: light-dark(#1d5f9e, var(--sky-300));
+  --color-level-core-soft: light-dark(rgb(29 95 158 / 10%), rgb(143 193 245 / 13%));
+  --color-level-core-line: light-dark(rgb(29 95 158 / 28%), rgb(143 193 245 / 32%));
   --color-level-deep: light-dark(#6b3fb8, var(--iris-300));
+  --color-level-deep-soft: light-dark(rgb(107 63 184 / 10%), rgb(187 164 245 / 13%));
+  --color-level-deep-line: light-dark(rgb(107 63 184 / 28%), rgb(187 164 245 / 34%));
   /* The coding-agent area, set apart from the human lesson */
   --color-agent-bg: light-dark(var(--pine-100), var(--pine-1000));
   --color-agent-line: light-dark(var(--pine-200), var(--pine-700));
   --color-on-stage: var(--pine-1000);
 
-  --stage-1: var(--coin-300);
-  --stage-2: var(--persimmon-400);
-  --stage-3: var(--blossom-300);
-  --stage-4: var(--lagoon-300);
-  --stage-5: var(--iris-300);
-  --stage-6: var(--sky-300);
+  /* Stage palette: accessible ink, soft tint and border line in both themes */
+  --stage-1: light-dark(#9a6b00, var(--coin-300));
+  --stage-1-soft: light-dark(rgb(154 107 0 / 10%), rgb(246 211 101 / 12%));
+  --stage-1-line: light-dark(rgb(154 107 0 / 32%), rgb(246 211 101 / 36%));
+  --stage-2: light-dark(var(--persimmon-700), var(--persimmon-400));
+  --stage-2-soft: light-dark(rgb(184 67 15 / 10%), rgb(255 138 87 / 13%));
+  --stage-2-line: light-dark(rgb(184 67 15 / 32%), rgb(255 138 87 / 38%));
+  --stage-3: light-dark(#a42d5e, var(--blossom-300));
+  --stage-3-soft: light-dark(rgb(164 45 94 / 9%), rgb(242 163 192 / 12%));
+  --stage-3-line: light-dark(rgb(164 45 94 / 30%), rgb(242 163 192 / 36%));
+  --stage-4: light-dark(#0f6b68, var(--lagoon-300));
+  --stage-4-soft: light-dark(rgb(15 107 104 / 9%), rgb(111 211 207 / 12%));
+  --stage-4-line: light-dark(rgb(15 107 104 / 30%), rgb(111 211 207 / 36%));
+  --stage-5: light-dark(#5e3fb3, var(--iris-300));
+  --stage-5-soft: light-dark(rgb(94 63 179 / 10%), rgb(187 164 245 / 13%));
+  --stage-5-line: light-dark(rgb(94 63 179 / 30%), rgb(187 164 245 / 38%));
+  --stage-6: light-dark(#1b5ca3, var(--sky-300));
+  --stage-6-soft: light-dark(rgb(27 92 163 / 10%), rgb(143 193 245 / 13%));
+  --stage-6-line: light-dark(rgb(27 92 163 / 30%), rgb(143 193 245 / 38%));
+
+  /* Banner scrims & text overlays over illustrated pixel worlds */
+  --color-on-banner: #f5f7f5;
+  --color-on-banner-muted: #ced8d2;
+  --color-banner-pill-bg: rgb(10 13 12 / 64%);
+  --color-banner-pill-line: rgb(245 247 245 / 22%);
+  --banner-scrim: linear-gradient(90deg, rgb(10 13 12 / 88%) 0%, rgb(10 13 12 / 66%) 54%, rgb(10 13 12 / 26%) 100%);
+  --banner-scrim-bottom: linear-gradient(180deg, rgb(10 13 12 / 14%) 0%, rgb(10 13 12 / 78%) 100%);
+  --banner-scrim-card: linear-gradient(180deg, rgb(10 13 12 / 12%) 0%, rgb(10 13 12 / 86%) 100%);
+  --color-hint-line: light-dark(rgb(127 90 0 / 32%), rgb(246 211 101 / 38%));
 
   /* Type: Host Grotesk for interface and headings, Source Serif 4 for long reading,
      JetBrains Mono for code, Departure Mono (pixel) for small labels only. */
@@ -151,6 +180,7 @@
   --shadow-panel: 0 1.5rem 3.5rem -1rem rgb(5 8 12 / 60%);
 
   --layer-behind: -1;
+  --layer-content: 1;
   --layer-header: 10;
   --layer-skip-link: 20;
 }

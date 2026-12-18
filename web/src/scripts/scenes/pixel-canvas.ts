@@ -21,6 +21,12 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
   const draw = () => scene?.draw(context, canvas.clientWidth, canvas.clientHeight);
 
   const tick = (now: number) => {
+    if (!canvas.isConnected) {
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      intersectObserver.disconnect();
+      return;
+    }
     frame = requestAnimationFrame(tick);
     if (now - previous < interval) return;
     scene!.update(Math.min((now - previous) / 1000, MAX_FRAME));
@@ -30,27 +36,30 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
 
   const run = () => {
     cancelAnimationFrame(frame);
-    if (!scene || !visible) return;
+    if (!scene || !visible || !canvas.isConnected) return;
     previous = performance.now();
     frame = requestAnimationFrame(tick);
   };
 
   const load = async () => {
     const { U } = await loadEngine();
+    if (!canvas.isConnected) return;
     scene = createScene(U);
     draw();
     canvas.dataset.ready = '';
     run();
   };
 
-  new ResizeObserver(() => {
+  const resizeObserver = new ResizeObserver(() => {
+    if (!canvas.isConnected) return;
     canvas.width = Math.ceil(canvas.clientWidth / PIXEL);
     canvas.height = Math.ceil(canvas.clientHeight / PIXEL);
     context.setTransform(1 / PIXEL, 0, 0, 1 / PIXEL, 0, 0);
     draw();
-  }).observe(canvas);
+  });
+  resizeObserver.observe(canvas);
 
-  new IntersectionObserver(
+  const intersectObserver = new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
       if (visible && !loading) {
@@ -60,5 +69,6 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
       run();
     },
     { rootMargin: '200px' },
-  ).observe(canvas);
+  );
+  intersectObserver.observe(canvas);
 }

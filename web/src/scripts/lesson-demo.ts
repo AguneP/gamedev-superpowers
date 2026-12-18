@@ -50,6 +50,11 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
     const interval = canvas.dataset.rate ? 1000 / Number(canvas.dataset.rate) : 0;
 
     const tick = (now: number) => {
+      if (!canvas.isConnected) {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        return;
+      }
       frame = requestAnimationFrame(tick);
       if (now - previous < interval - TIMER_SLACK) return;
       advance(Math.min((now - previous) / 1000, MAX_FRAME));
@@ -58,14 +63,14 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
 
     play = (active) => {
       cancelAnimationFrame(frame);
-      if (!active) return;
+      if (!active || !canvas.isConnected) return;
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     };
     play(visible);
   };
 
-  new IntersectionObserver(
+  const observer = new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
       play?.(visible);
@@ -74,5 +79,6 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       start().catch(console.error);
     },
     { rootMargin: '160px' },
-  ).observe(canvas);
+  );
+  observer.observe(canvas);
 }

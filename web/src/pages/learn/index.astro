@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {
+  STAGE_THEMES,
+  chapterIconPath,
   chapterIds,
   chapterSummary,
   chapterTitle,
@@ -29,8 +31,12 @@ const demoScripts = Object.fromEntries(
 
 // Slim payload built at compile time (no 2 MB handbook/data.js fetch).
 const roadmapData = {
-  stages: stages.map((stage) => ({ name: stage.name, ids: stage.chapters.map((c) => c.id) })),
-  chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
+  stages: stages.map((stage, index) => ({
+    name: stage.name,
+    theme: STAGE_THEMES[index % STAGE_THEMES.length],
+    ids: stage.chapters.map((c) => c.id),
+  })),
+  chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id), chapterIconPath(id)]])),
   questions,
   concepts: lessons.map((lesson) => {
     const rawCode = lessonSection(lesson, 'Implementation example');

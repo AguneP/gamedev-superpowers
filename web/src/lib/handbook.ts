@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse, resolve } from 'node:path';
 import { stripMarks } from './markdown';
+import { skillIcons } from './skill-icons';
 
 export interface Reference {
   title: string;
@@ -302,6 +303,24 @@ export function levelMix(list: Lesson[]) {
 
 /** Stage number to a theme index 1..6, wrapping if more stages are added. */
 export const stageTone = (stage: number) => String(((Math.max(stage, 1) - 1) % 6) + 1);
+
+/** Pixel-art world theme for each stage. */
+export const STAGE_THEMES = ['city', 'dusk', 'desert', 'dawn', 'snow', 'space'] as const;
+export const stageTheme = (stage: number) => STAGE_THEMES[(Math.max(stage, 1) - 1) % STAGE_THEMES.length];
+
+const skillMeta = JSON.parse(readFileSync(resolve('../data/skills.json'), 'utf8')) as Record<string, { name: string }>;
+
+/** Pixel-art 9x8 icon rows for a chapter, falling back to a default icon if unmapped. */
+export function chapterIconRows(chapterId: string): string[] {
+  const skillName = skillMeta[chapterId]?.name;
+  return (skillName && skillIcons[skillName]) || skillIcons['game-history'];
+}
+
+/** SVG path data for a chapter's pixel-art icon (viewBox 0 0 9 8). */
+export function chapterIconPath(chapterId: string): string {
+  const rows = chapterIconRows(chapterId);
+  return rows.flatMap((row, y) => [...row].flatMap((key, x) => (key === '#' ? `M${x} ${y}h1v1h-1z` : []))).join('');
+}
 
 export const readingMinutes = (words: number) => Math.max(1, Math.round(words / 220));
 

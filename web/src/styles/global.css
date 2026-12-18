@@ -217,10 +217,10 @@ main:focus {
 }
 
 /* Data-driven custom properties, set from attributes instead of inline style. */
-[data-stage='1'] { --stage: var(--stage-1); }
-[data-stage='2'] { --stage: var(--stage-2); }
-[data-stage='3'] { --stage: var(--stage-3); }
-[data-stage='4'] { --stage: var(--stage-4); }
-[data-stage='5'] { --stage: var(--stage-5); }
-[data-stage='6'] { --stage: var(--stage-6); }
-[data-stage='review'] { --stage: var(--color-negative); }
+[data-stage='1'] { --stage: var(--stage-1); --stage-soft: var(--stage-1-soft); --stage-line: var(--stage-1-line); }
+[data-stage='2'] { --stage: var(--stage-2); --stage-soft: var(--stage-2-soft); --stage-line: var(--stage-2-line); }
+[data-stage='3'] { --stage: var(--stage-3); --stage-soft: var(--stage-3-soft); --stage-line: var(--stage-3-line); }
+[data-stage='4'] { --stage: var(--stage-4); --stage-soft: var(--stage-4-soft); --stage-line: var(--stage-4-line); }
+[data-stage='5'] { --stage: var(--stage-5); --stage-soft: var(--stage-5-soft); --stage-line: var(--stage-5-line); }
+[data-stage='6'] { --stage: var(--stage-6); --stage-soft: var(--stage-6-soft); --stage-line: var(--stage-6-line); }
+[data-stage='review'] { --stage: var(--color-negative); --stage-soft: var(--color-negative-soft); --stage-line: var(--color-negative-line); }

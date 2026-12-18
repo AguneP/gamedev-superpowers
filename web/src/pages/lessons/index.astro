@@ -1,13 +1,16 @@
 ---
 import LessonCard from '../../components/LessonCard.astro';
+import PixelIcon from '../../components/PixelIcon.astro';
 import Base from '../../layouts/Base.astro';
 import {
   LEVELS,
+  chapterIconRows,
   courseChapters,
   courseOrder,
   isDeepDive,
   lessonLevel,
   levelMix,
+  stageTheme,
   stageTone,
   stages,
   totals,
@@ -22,6 +25,15 @@ const order = Object.fromEntries(
   courseOrder.map((lesson, index) => [lesson.slug, [lesson.name, courseOrder[index + 1]?.slug ?? '', stripMarks(lesson.tagline)]]),
 );
 
+const stageDescriptions: Record<number, string> = {
+  1: 'From oscilloscope blips and Atari scanlines to DOOM BSP trees and Quake lightmaps.',
+  2: 'Why controls feel crisp, how games teach without walls of text, and how systems stay balanced.',
+  3: 'Silhouettes, pixel craft, 3D topology, spatial audio and retro hardware limits.',
+  4: 'Loops, collision, physics solvers, gameplay state, AI navigation, architecture and procgen.',
+  5: 'Cameras, textures, PBR materials, lighting, shaders, environments, performance and GPU compute.',
+  6: 'Authoritative servers, rollback netcode, lag compensation and comfortable 90 Hz VR.',
+};
+
 const stageGroups = stages.map((stage, index) => {
   const number = index + 1;
   const chapters = courseChapters.filter((chapter) => chapter.stage === number);
@@ -29,18 +41,19 @@ const stageGroups = stages.map((stage, index) => {
   return {
     number,
     tone: stageTone(number),
+    theme: stageTheme(number),
     name: stage.name,
+    description: stageDescriptions[number] ?? '',
     chapters,
     slugs,
     slugsAttr: slugs.join(' '),
   };
 });
 
-const mixLabel = (mix: ReturnType<typeof levelMix>) =>
+const levelEntries = (mix: ReturnType<typeof levelMix>) =>
   (Object.keys(LEVELS) as Level[])
     .filter((level) => mix[level] > 0)
-    .map((level) => `${mix[level]} ${LEVELS[level].label.toLowerCase()}`)
-    .join(' · ');
+    .map((level) => ({ level, count: mix[level], label: LEVELS[level].label }));
 ---
 
 <Base
@@ -53,32 +66,85 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
         <p class="kicker">The course</p>
         <h1 class="page-title">How games work, one technique at a time</h1>
         <p class="lead">
-          {totals.lessons} interactive lessons across {stageGroups.length} stages and {courseChapters.length} chapters. Browse any topic here, or
-          follow <a href={url('learn/')}>the guided study path</a> with timed reading and quizzes.
+          Every lesson pairs an interactive simulation with real code and primary sources. Pick a stage below, or switch to{' '}
+          <a href={url('learn/')}>the guided study path</a> for timed recall and quizzes.
         </p>
+        <ul class="hero-stats" aria-label="Course overview">
+          <li><strong>{totals.lessons}</strong><span>lessons</span></li>
+          <li><strong>{courseChapters.length}</strong><span>chapters</span></li>
+          <li><strong>{stageGroups.length}</strong><span>stages</span></li>
+          <li><strong>{totals.sources}</strong><span>sources</span></li>
+        </ul>
       </div>
 
-      <aside class="course-hub" aria-label="Your progress">
-        <div class="hub-next" data-resume>
-          <div class="hub-next-copy">
-            <p class="kicker" data-resume-label>Start here</p>
-            <strong data-resume-name>{first.name}</strong>
-            <p class="muted small" data-resume-tagline set:html={renderInline(first.tagline)} />
-          </div>
-          <a class="hub-go" href={lessonPageUrl(first.slug)} data-resume-link>
-            <span>Start lesson 1</span>
-            <span aria-hidden="true">→</span>
-          </a>
+      <aside class="course-hub" data-stage="1" aria-label="Your progress">
+        <div class="hub-art" aria-hidden="true">
+          <canvas class="scene" data-world-canvas data-world-theme="city" data-world-seed="2" data-world-hero="right"></canvas>
+          <div class="hub-art-scrim"></div>
+          <span class="hub-art-badge" data-resume-label>Start here</span>
         </div>
-        <div class="hub-meter">
-          <div class="hub-meter-head">
-            <p class="progress-count" data-progress-count={allSlugs}>0 of {totals.lessons} done</p>
-            <a class="hub-study-link" href={url('learn/')}>Study path & quizzes →</a>
+        <div class="hub-body">
+          <div class="hub-next" data-resume>
+            <div class="hub-next-copy">
+              <strong data-resume-name>{first.name}</strong>
+              <p class="muted small" data-resume-tagline set:html={renderInline(first.tagline)} />
+            </div>
+            <a class="hub-go" href={lessonPageUrl(first.slug)} data-resume-link>
+              <span>Start lesson 1</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <progress class="meter" data-progress-of={allSlugs} max={totals.lessons} value="0">Course progress</progress>
+          <div class="hub-meter">
+            <div class="hub-meter-head">
+              <p class="progress-count" data-progress-count={allSlugs}>0 of {totals.lessons} done</p>
+              <a class="hub-study-link" href={url('learn/')}>Guided study path →</a>
+            </div>
+            <progress class="meter" data-progress-of={allSlugs} max={totals.lessons} value="0">Course progress</progress>
+          </div>
         </div>
       </aside>
     </header>
+
+    <section class="stage-picker" aria-label="Course stages">
+      <div class="stage-picker-head">
+        <div>
+          <p class="kicker">Six stages</p>
+          <h2 class="picker-title">Choose a world to focus on</h2>
+        </div>
+        <button type="button" class="stage-all-btn" role="tab" aria-selected="true" data-stage-tab="all">
+          <span>All stages</span>
+          <small>{totals.lessons}</small>
+        </button>
+      </div>
+
+      <div class="stage-cards" role="tablist" aria-label="Filter by stage" data-stage-strip>
+        {
+          stageGroups.map((stage) => (
+            <button
+              type="button"
+              class="stage-card"
+              role="tab"
+              aria-selected="false"
+              data-stage-tab={String(stage.number)}
+              data-stage={stage.tone}
+            >
+              <span class="stage-card-view" aria-hidden="true">
+                <canvas class="scene" data-world-canvas data-world-theme={stage.theme} data-world-seed={String(stage.number + 1)}></canvas>
+                <span class="stage-card-scrim" />
+                <span class="stage-card-num">0{stage.number}</span>
+              </span>
+              <span class="stage-card-info">
+                <span class="stage-card-title">{stage.name}</span>
+                <span class="stage-card-meta">
+                  <small>{stage.chapters.length} ch</small>
+                  <small data-rail-slugs={stage.slugsAttr}>0/{stage.slugs.length}</small>
+                </span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </section>
 
     <div class="course-toolbar" role="region" aria-label="Filter course">
       <div class="filter-field">
@@ -89,10 +155,10 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 
       <div class="pill-group" role="group" aria-label="Filter by level" data-level-group>
         <button type="button" data-level-filter="all" aria-pressed="true">All levels</button>
-        <button type="button" data-level-filter="intro" aria-pressed="false" title={LEVELS.intro.reader}>Intro</button>
-        <button type="button" data-level-filter="core" aria-pressed="false" title={LEVELS.core.reader}>Core</button>
-        <button type="button" data-level-filter="deep" aria-pressed="false" title={LEVELS.deep.reader}>Deep</button>
-        <button type="button" data-level-filter="deep-dive" aria-pressed="false" title="Full first-principles essays with complete code">
+        <button type="button" data-level-filter="intro" data-tone="intro" aria-pressed="false" title={LEVELS.intro.reader}>Intro</button>
+        <button type="button" data-level-filter="core" data-tone="core" aria-pressed="false" title={LEVELS.core.reader}>Core</button>
+        <button type="button" data-level-filter="deep" data-tone="deep" aria-pressed="false" title={LEVELS.deep.reader}>Deep</button>
+        <button type="button" data-level-filter="deep-dive" data-tone="deep-dive" aria-pressed="false" title="Full first-principles essays with complete code">
           Deep dives
         </button>
       </div>
@@ -124,22 +190,6 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
       <p class="count" role="status" data-count>{totals.lessons} lessons</p>
     </div>
 
-    <div class="stage-strip" role="tablist" aria-label="Course stages" data-stage-strip>
-      <button type="button" role="tab" aria-selected="true" data-stage-tab="all">
-        <span>All stages</span>
-        <small>{totals.lessons}</small>
-      </button>
-      {
-        stageGroups.map((stage) => (
-          <button type="button" role="tab" aria-selected="false" data-stage-tab={String(stage.number)} data-stage={stage.tone}>
-            <i class="stage-dot" aria-hidden="true" />
-            <span>{stage.name}</span>
-            <small>{stage.slugs.length}</small>
-          </button>
-        ))
-      }
-    </div>
-
     <div class="course-shell">
       <aside class="course-rail" aria-label="Course map">
         <div class="rail-sticky">
@@ -149,7 +199,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
           </div>
           {
             stageGroups.map((stage, index) => (
-              <details class="rail-stage" data-rail-stage={String(stage.number)} data-stage={stage.tone} open={index < 2}>
+              <details class="rail-stage" data-rail-stage={String(stage.number)} data-stage={stage.tone} open={index === 0}>
                 <summary>
                   <span class="rail-stage-title">
                     <i class="stage-dot" aria-hidden="true" />
@@ -191,46 +241,59 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
         {
           stageGroups.map((stage) => (
             <section class="stage-section" data-stage-section={String(stage.number)} data-stage={stage.tone} aria-labelledby={`stage-${stage.number}`}>
-              <header class="stage-head">
-                <div class="stage-head-copy">
-                  <p class="stage-eyebrow">
-                    <i class="stage-dot" aria-hidden="true" />
-                    <span>Stage {stage.number}</span>
-                  </p>
-                  <h2 id={`stage-${stage.number}`}>{stage.name}</h2>
-                </div>
-                <div class="stage-head-progress">
-                  <p class="progress-count" data-progress-count={stage.slugsAttr}>
-                    0 of {stage.slugs.length} done
-                  </p>
-                  <progress class="meter" data-progress-of={stage.slugsAttr} max={stage.slugs.length} value="0">
-                    {stage.name} progress
-                  </progress>
+              <header class="stage-banner">
+                <canvas class="scene" data-world-canvas data-world-theme={stage.theme} data-world-seed={String(stage.number + 1)} data-world-hero="true" aria-hidden="true"></canvas>
+                <div class="stage-banner-scrim" aria-hidden="true"></div>
+                <div class="stage-banner-inner">
+                  <div class="stage-banner-copy">
+                    <p class="stage-eyebrow">
+                      <i class="stage-dot" aria-hidden="true" />
+                      <span>Stage {stage.number} · {stage.chapters.length} chapters</span>
+                    </p>
+                    <h2 id={`stage-${stage.number}`}>{stage.name}</h2>
+                    {stage.description && <p class="stage-desc">{stage.description}</p>}
+                  </div>
+                  <div class="stage-banner-progress">
+                    <p class="progress-count" data-progress-count={stage.slugsAttr}>
+                      0 of {stage.slugs.length} done
+                    </p>
+                    <progress class="meter stage-meter" data-progress-of={stage.slugsAttr} max={stage.slugs.length} value="0">
+                      {stage.name} progress
+                    </progress>
+                  </div>
                 </div>
               </header>
 
               <div class="stage-chapters">
                 {stage.chapters.map((chapter) => {
                   const slugs = chapter.lessons.map(({ slug }) => slug).join(' ');
-                  const mix = levelMix(chapter.lessons);
+                  const mix = levelEntries(levelMix(chapter.lessons));
                   return (
                     <section class="chapter" id={chapter.id} data-chapter data-chapter-stage={String(stage.number)} aria-labelledby={`${chapter.id}-title`}>
                       <header class="chapter-head">
-                        <span class="chapter-number" aria-hidden="true">
-                          {String(chapter.number).padStart(2, '0')}
+                        <span class="chapter-icon" aria-hidden="true">
+                          <PixelIcon rows={chapterIconRows(chapter.id)} />
                         </span>
                         <div class="chapter-text">
-                          <h3 id={`${chapter.id}-title`}>{chapter.title}</h3>
+                          <div class="chapter-title-row">
+                            <span class="chapter-number">{String(chapter.number).padStart(2, '0')}</span>
+                            <h3 id={`${chapter.id}-title`}>{chapter.title}</h3>
+                          </div>
                           <p class="summary" set:html={renderInline(chapter.summary)} />
+                          <div class="chapter-chips">
+                            {mix.map(({ level, count, label }) => (
+                              <span class="mix-chip" data-level={level}>{count} {label}</span>
+                            ))}
+                            <a class="chapter-study-link" href={url(`learn/#/learn/${chapter.id}`)}>Practice in Study path →</a>
+                          </div>
                         </div>
                         <div class="chapter-progress">
                           <p class="progress-count" data-progress-count={slugs}>
                             {chapter.lessons.length} lessons
                           </p>
-                          <progress class="meter" data-progress-of={slugs} max={chapter.lessons.length} value="0">
+                          <progress class="meter stage-meter" data-progress-of={slugs} max={chapter.lessons.length} value="0">
                             {chapter.title} progress
                           </progress>
-                          {mixLabel(mix) && <p class="muted small">{mixLabel(mix)}</p>}
                         </div>
                       </header>
                       <ol class="lesson-grid">
@@ -267,11 +330,16 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 </Base>
 
 <script>
+  import { mountLessonDemo } from '../../scripts/lesson-demo';
   import { doneSet, last, onProgress, paintProgress } from '../../scripts/progress';
+  import { mountStageBanner } from '../../scripts/scenes/stage-banner';
 
   const root = document.querySelector<HTMLElement>('[data-course]')!;
   const order = JSON.parse(document.getElementById('course-order')!.textContent!) as Record<string, [string, string, string]>;
   const slugs = Object.keys(order);
+
+  root.querySelectorAll<HTMLCanvasElement>('[data-world-canvas]').forEach(mountStageBanner);
+  root.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
 
   const input = root.querySelector<HTMLInputElement>('[data-filter]')!;
   const countEl = root.querySelector<HTMLElement>('[data-count]')!;
@@ -297,8 +365,9 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 
   function paintResume() {
     const done = doneSet();
+    const hub = root.querySelector<HTMLElement>('.course-hub');
     const box = root.querySelector<HTMLElement>('[data-resume]');
-    if (!box) return;
+    if (!box || !hub) return;
     const lastSlug = last();
     let target: string | undefined;
     let label = 'Start here';
@@ -313,16 +382,17 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
       target = slugs.find((slug) => !done.has(slug));
       label = 'Up next';
     }
+    const labelEl = hub.querySelector('[data-resume-label]');
     if (!target) {
       if (done.size >= slugs.length) {
-        box.querySelector('[data-resume-label]')!.textContent = 'Course complete';
+        if (labelEl) labelEl.textContent = 'Course complete';
         box.querySelector('[data-resume-name]')!.textContent = 'You finished every lesson.';
         box.querySelector('[data-resume-tagline]')!.textContent = 'Revisit any chapter or test yourself in the study path.';
       }
       return;
     }
     const [name, , tagline] = order[target];
-    box.querySelector('[data-resume-label]')!.textContent = label;
+    if (labelEl) labelEl.textContent = label;
     box.querySelector('[data-resume-name]')!.textContent = name;
     box.querySelector('[data-resume-tagline]')!.textContent = tagline;
     const link = box.querySelector<HTMLAnchorElement>('[data-resume-link]')!;
@@ -492,7 +562,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
           }
         }
       },
-      { rootMargin: '-20% 0px -70% 0px' },
+      { rootMargin: '-18% 0px -72% 0px' },
     );
     chapters.forEach((chapter) => observer.observe(chapter));
   }
@@ -506,7 +576,6 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   onProgress(paint);
   paint();
 
-  // Honor hash links like /lessons/#feel cleanly on load.
   if (location.hash.length > 1) {
     const targetId = location.hash.slice(1);
     const targetChapter = document.getElementById(targetId);
@@ -523,36 +592,97 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 <style>
   .course {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-7);
     max-width: var(--size-wide);
     padding-top: var(--space-7);
     padding-bottom: var(--space-8);
   }
 
-  /* Hero split: calm intro left, compact progress & resume hub right */
+  /* Hero split: calm intro + stats left, illustrated resume card right */
   .course-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-7);
   }
 
   .course-intro {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-4);
   }
 
   .course-intro .lead {
-    max-width: 58ch;
+    max-width: 56ch;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .hero-stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hero-stats strong {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-stats span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
   }
 
   .course-hub {
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .hub-art {
+    position: relative;
+    height: var(--size-stage-thumb);
+    overflow: hidden;
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-stage);
+  }
+
+  .hub-art-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--banner-scrim-bottom);
+  }
+
+  .hub-art-badge {
+    position: absolute;
+    bottom: var(--space-2);
+    left: var(--space-4);
+    z-index: var(--layer-content);
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-banner-pill-line);
+    border-radius: var(--radius-mark);
+    background: var(--color-banner-pill-bg);
+    color: var(--color-on-banner);
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .hub-body {
     display: grid;
     gap: var(--space-4);
     padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
   }
 
   .hub-next {
@@ -570,7 +700,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 
   .hub-next-copy strong {
     font-size: var(--text-title);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-strong);
     line-height: var(--leading-tight);
   }
 
@@ -587,11 +717,12 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     font-weight: var(--weight-medium);
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--duration-fast);
+    transition: background-color var(--duration-fast), transform var(--duration-fast);
   }
 
   .hub-go:hover {
     background: var(--color-action-hover);
+    transform: translateY(calc(-1 * var(--size-hairline)));
   }
 
   .hub-meter {
@@ -624,20 +755,160 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     font-size: var(--text-small);
   }
 
-  /* Slim sticky filter bar */
+  /* Visual 6-stage world picker */
+  .stage-picker {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .stage-picker-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .picker-title {
+    margin-top: var(--space-1);
+    font-size: var(--text-feature);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .stage-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .stage-all-btn:hover {
+    border-color: var(--color-control-line);
+    color: var(--color-text);
+  }
+
+  .stage-all-btn[aria-selected='true'] {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .stage-all-btn small {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .stage-card {
+    display: grid;
+    grid-template-rows: var(--size-stage-thumb) auto;
+    overflow: hidden;
+    padding: 0;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-align: left;
+    transition: border-color var(--duration-fast), transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
+  }
+
+  .stage-card:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    box-shadow: var(--shadow-subtle);
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+
+  .stage-card[aria-selected='true'] {
+    border-color: var(--stage);
+    background: var(--stage-soft);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .stage-card-view {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-bottom: var(--size-accent-bar) solid var(--stage);
+    background: var(--color-stage);
+  }
+
+  .stage-card-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--banner-scrim-card);
+  }
+
+  .stage-card-num {
+    position: absolute;
+    bottom: var(--space-2);
+    left: var(--space-2);
+    z-index: var(--layer-content);
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-banner-pill-line);
+    border-radius: var(--radius-mark);
+    background: var(--color-banner-pill-bg);
+    color: var(--color-on-banner);
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-tight);
+  }
+
+  .stage-card-info {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+  }
+
+  .stage-card-title {
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .stage-card[aria-selected='true'] .stage-card-title {
+    color: var(--stage);
+  }
+
+  .stage-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-card-meta [data-complete] {
+    color: var(--color-positive);
+  }
+
+  /* Calm, non-sticky filter row */
   .course-toolbar {
-    position: sticky;
-    top: var(--header-height);
-    z-index: var(--layer-popover);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-3);
-    padding-block: var(--space-3);
-    border-top: var(--size-hairline) solid var(--color-line);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-top-bg);
-    backdrop-filter: blur(var(--size-blur));
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
   }
 
   .filter-field {
@@ -652,12 +923,12 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3);
     border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
-    background: var(--color-surface);
+    background: var(--color-bg);
     font-size: var(--text-small);
   }
 
   .filter-field input:focus {
-    border-color: var(--color-control-line);
+    border-color: var(--color-accent);
   }
 
   .filter-field input::placeholder {
@@ -696,7 +967,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     padding: var(--space-half);
     border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
-    background: var(--color-surface);
+    background: var(--color-bg);
   }
 
   .pill-group button {
@@ -721,6 +992,26 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     font-weight: var(--weight-medium);
   }
 
+  .pill-group button[data-tone='intro'][aria-pressed='true'] {
+    background: var(--color-level-intro-soft);
+    color: var(--color-level-intro);
+  }
+
+  .pill-group button[data-tone='core'][aria-pressed='true'] {
+    background: var(--color-level-core-soft);
+    color: var(--color-level-core);
+  }
+
+  .pill-group button[data-tone='deep'][aria-pressed='true'] {
+    background: var(--color-level-deep-soft);
+    color: var(--color-level-deep);
+  }
+
+  .pill-group button[data-tone='deep-dive'][aria-pressed='true'] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
   .mobile-jump {
     display: none;
   }
@@ -731,7 +1022,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     padding: var(--space-1) var(--space-3);
     border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
-    background: var(--color-surface);
+    background: var(--color-bg);
     color: var(--color-text);
     font-size: var(--text-small);
   }
@@ -745,46 +1036,6 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     white-space: nowrap;
   }
 
-  /* Stage focus tabs */
-  .stage-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .stage-strip button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--size-control-small);
-    padding: var(--space-1) var(--space-3);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
-  }
-
-  .stage-strip button:hover {
-    border-color: var(--color-control-line);
-    color: var(--color-text);
-  }
-
-  .stage-strip button[aria-selected='true'] {
-    border-color: var(--stage, var(--color-accent));
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-    font-weight: var(--weight-medium);
-  }
-
-  .stage-strip small {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-variant-numeric: tabular-nums;
-  }
-
   .stage-dot {
     display: inline-block;
     flex: none;
@@ -794,18 +1045,18 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     background: var(--stage, var(--color-accent));
   }
 
-  /* Two-column layout: sticky stage/chapter rail + spacious main column */
+  /* Two-column layout: slim chapter rail + spacious visual main column */
   .course-shell {
     display: grid;
-    grid-template-columns: var(--size-rail-wide) minmax(0, 1fr);
+    grid-template-columns: var(--size-rail) minmax(0, 1fr);
     gap: var(--space-7);
     align-items: start;
   }
 
   .course-rail {
     position: sticky;
-    top: calc(var(--header-height) + var(--space-toolbar-offset));
-    max-height: calc(100dvh - var(--header-height) - var(--space-toolbar-pad));
+    top: calc(var(--header-height) + var(--space-5));
+    max-height: calc(100dvh - var(--header-height) - var(--space-7));
     overflow-y: auto;
     padding-right: var(--space-3);
     border-right: var(--size-hairline) solid var(--color-line);
@@ -839,6 +1090,11 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 
   .rail-stage {
     border-radius: var(--radius-control);
+  }
+
+  .rail-stage[open] {
+    background: var(--stage-soft);
+    padding-bottom: var(--space-1);
   }
 
   .rail-stage summary {
@@ -886,7 +1142,7 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   .rail-chapters {
     display: grid;
     gap: var(--space-half);
-    padding: var(--space-1) 0 var(--space-2) var(--space-3);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
   }
 
   .rail-chapters a {
@@ -909,8 +1165,8 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   }
 
   .rail-chapters a[aria-current] {
-    background: var(--color-accent-soft);
-    color: var(--color-text);
+    background: var(--color-surface);
+    color: var(--stage, var(--color-accent));
     font-weight: var(--weight-medium);
   }
 
@@ -946,63 +1202,110 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
 
   .stage-section {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-7);
   }
 
-  .stage-head {
+  /* Widescreen illustrated stage banner */
+  .stage-banner {
+    position: relative;
+    overflow: hidden;
+    min-height: var(--size-stage-banner);
+    border: var(--size-hairline) solid var(--stage-line);
+    border-left: var(--space-1) solid var(--stage);
+    border-radius: var(--radius-panel);
+    background: var(--color-stage);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .stage-banner-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--banner-scrim);
+  }
+
+  .stage-banner-inner {
+    position: relative;
+    z-index: var(--layer-content);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(var(--size-progress-col-min), var(--size-progress-col-max));
     align-items: end;
-    gap: var(--space-4) var(--space-6);
-    padding: var(--space-4) var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
+    gap: var(--space-5);
+    padding: var(--space-6);
   }
 
-  .stage-head-copy {
+  .stage-banner-copy {
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-2);
   }
 
   .stage-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    color: var(--color-text-muted);
+    justify-self: start;
+    padding: var(--space-half) var(--space-3);
+    border: var(--size-hairline) solid var(--color-banner-pill-line);
+    border-radius: var(--radius-full);
+    background: var(--color-banner-pill-bg);
+    color: var(--color-on-banner);
     font-family: var(--font-mono);
     font-size: var(--text-tiny);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
   }
 
-  .stage-head h2 {
+  .stage-banner h2 {
+    color: var(--color-on-banner);
     font-size: var(--text-heading);
     line-height: var(--leading-heading);
   }
 
-  .stage-head-progress {
-    display: grid;
-    gap: var(--space-2);
+  .stage-desc {
+    max-width: 56ch;
+    color: var(--color-on-banner-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
   }
 
+  .stage-banner-progress {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-banner-pill-line);
+    border-radius: var(--radius-control);
+    background: var(--color-banner-pill-bg);
+  }
+
+  .stage-banner-progress .progress-count {
+    color: var(--color-on-banner);
+  }
+
+  progress.stage-meter::-webkit-progress-value {
+    background: var(--stage, var(--color-positive));
+  }
+
+  progress.stage-meter::-moz-progress-bar {
+    background: var(--stage, var(--color-positive));
+  }
+
+  /* Chapters */
   .stage-chapters {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-8);
   }
 
   .chapter {
     display: grid;
-    gap: var(--space-4);
-    scroll-margin-top: calc(var(--header-height) + 5rem);
+    gap: var(--space-5);
+    scroll-margin-top: calc(var(--header-height) + var(--space-5));
   }
 
   .chapter-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) minmax(var(--size-progress-col-min), var(--size-progress-col-max));
     align-items: start;
-    gap: var(--space-2) var(--space-4);
-    padding-top: var(--space-4);
+    gap: var(--space-4);
+    padding-top: var(--space-6);
     border-top: var(--size-hairline) solid var(--color-line);
   }
 
@@ -1011,17 +1314,33 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     border-top: 0;
   }
 
-  .chapter-number {
-    color: var(--color-accent);
-    font-family: var(--font-pixel);
-    font-size: var(--text-feature);
-    line-height: var(--leading-tight);
-    padding-top: var(--space-half);
+  .chapter-icon {
+    display: grid;
+    place-items: center;
+    width: var(--size-chapter-icon);
+    height: var(--size-chapter-icon);
+    border: var(--size-hairline) solid var(--stage-line);
+    border-radius: var(--radius-control);
+    background: var(--stage-soft);
+    color: var(--stage);
   }
 
   .chapter-text {
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-2);
+  }
+
+  .chapter-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .chapter-number {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-small);
+    line-height: var(--leading-tight);
   }
 
   .chapter-text h3 {
@@ -1030,10 +1349,57 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   }
 
   .summary {
-    max-width: 60ch;
+    max-width: 62ch;
     color: var(--color-text-muted);
     font-size: var(--text-small);
     line-height: var(--leading-snug);
+  }
+
+  .chapter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding-top: var(--space-1);
+  }
+
+  .mix-chip {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-tight);
+  }
+
+  .mix-chip[data-level='intro'] {
+    border-color: var(--color-level-intro-line);
+    background: var(--color-level-intro-soft);
+    color: var(--color-level-intro);
+  }
+
+  .mix-chip[data-level='core'] {
+    border-color: var(--color-level-core-line);
+    background: var(--color-level-core-soft);
+    color: var(--color-level-core);
+  }
+
+  .mix-chip[data-level='deep'] {
+    border-color: var(--color-level-deep-line);
+    background: var(--color-level-deep-soft);
+    color: var(--color-level-deep);
+  }
+
+  .chapter-study-link {
+    margin-left: var(--space-2);
+    color: var(--stage, var(--color-accent));
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .chapter-study-link:hover {
+    text-decoration: underline;
   }
 
   .chapter-progress {
@@ -1074,6 +1440,12 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
     border-color: var(--color-control-line);
   }
 
+  @media (max-width: 72rem) {
+    .stage-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 64rem) {
     .course-hero {
       grid-template-columns: minmax(0, 1fr);
@@ -1094,10 +1466,18 @@ const mixLabel = (mix: ReturnType<typeof levelMix>) =>
   }
 
   @media (max-width: 45rem) {
+    .stage-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .hub-next,
-    .stage-head,
+    .stage-banner-inner,
     .chapter-head {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage-banner-inner {
+      padding: var(--space-5);
     }
 
     .chapter-head {

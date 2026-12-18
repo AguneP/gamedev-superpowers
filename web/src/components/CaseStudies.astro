@@ -27,7 +27,7 @@ const studies = [
       <li class="reveal">
         <h3>{study.game}</h3>
         <p>{study.takeaway}</p>
-        <p class="source"><a href={study.url}>{study.title}</a>, {study.by}, {study.year}</p>
+        <p class="source"><a href={study.url} target="_blank" rel="noopener noreferrer">{study.title}</a>, {study.by}, {study.year}</p>
         <ul>
           {study.concepts.map((slug) => <li><a href={lessonUrl(slug)}>{getLesson(slug).name}</a></li>)}
         </ul>

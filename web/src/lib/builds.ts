@@ -46,3 +46,31 @@ const data: { builds: Build[]; teachers: Teacher[] } = existsSync(path)
 export const builds = data.builds;
 export const teachers = data.teachers;
 export const getBuild = (slug: string) => builds.find((build) => build.slug === slug);
+
+export type BuildLevelTone = 'intro' | 'core' | 'deep';
+
+const levelToneMap: Record<string, BuildLevelTone> = {
+  beginner: 'intro',
+  intermediate: 'core',
+  advanced: 'deep',
+};
+
+export const buildLevelTone = (level: string): BuildLevelTone => levelToneMap[level.toLowerCase()] ?? 'core';
+
+const previewOverrides: Record<string, string> = {
+  'game-loop-arcade': 'fixed-timestep',
+  'platformer-that-feels-great': 'coyote-time',
+  'wolfenstein-raycaster': 'raycast-rendering',
+  'software-rasterizer': 'lighting-models',
+  'ray-tracer': 'ray-tracing',
+  'sdf-raymarcher': 'raymarching-sdf',
+  'procedural-world': 'wave-function-collapse',
+  '2d-physics-engine': 'constraint-solvers',
+  'networked-multiplayer': 'client-prediction',
+  'gpu-particles-webgpu': 'gpu-particles',
+  '3d-where-it-shouldnt-run': 'bsp-trees',
+};
+
+export function buildPreviewSlug(build: Build): string | undefined {
+  return previewOverrides[build.slug] ?? build.steps.flatMap((step) => step.lessons ?? [])[0];
+}

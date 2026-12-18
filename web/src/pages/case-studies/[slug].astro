@@ -1,7 +1,22 @@
 ---
 import Button from '../../components/Button.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
-import { caseSlug, cases, firstSentences, getLesson } from '../../lib/handbook';
+import {
+  caseSlug,
+  cases,
+  chapterOf,
+  findDemoScripts,
+  firstSentences,
+  getLesson,
+  isDeepDive,
+  lessonLevel,
+  lessonWords,
+  readingMinutes,
+  stageTheme,
+  stageTone,
+  stages,
+} from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
 import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
 
@@ -10,9 +25,34 @@ export function getStaticPaths() {
 }
 
 const study = cases.find((item) => caseSlug(item) === Astro.params.slug)!;
-const techniques = study.concepts.map(getLesson);
-const related = cases.filter((item) => item !== study && item.concepts.some((slug) => study.concepts.includes(slug))).slice(0, 6);
-const byline = [study.by, study.studio, study.venue, study.year].filter(Boolean).join(', ');
+const techniques = study.concepts.map((slug) => {
+  const lesson = getLesson(slug);
+  const chapter = chapterOf(lesson);
+  return {
+    lesson,
+    chapter,
+    tone: stageTone(chapter?.stage ?? 1),
+    level: lessonLevel(lesson),
+    deep: isDeepDive(lesson.slug),
+    minutes: readingMinutes(lessonWords(lesson)),
+    scripts: findDemoScripts(lesson.slug),
+  };
+});
+
+const primaryStage = techniques[0]?.chapter?.stage ?? 1;
+const primaryStageName = techniques[0]?.chapter?.stageName ?? stages[0].name;
+const primaryTone = stageTone(primaryStage);
+const primaryTheme = stageTheme(primaryStage);
+
+const related = cases
+  .filter((item) => item !== study && item.concepts.some((slug) => study.concepts.includes(slug)))
+  .slice(0, 6)
+  .map((item) => {
+    const shared = item.concepts.filter((slug) => study.concepts.includes(slug)).map((slug) => getLesson(slug).name);
+    const firstChapter = chapterOf(getLesson(item.concepts[0]));
+    return { item, shared, tone: stageTone(firstChapter?.stage ?? 1) };
+  });
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -26,42 +66,100 @@ const schema = {
 ---
 
 <Base title={`${study.game}: ${study.title} | GameDev Superpowers`} description={study.takeaway} type="article" schema={schema}>
-  <article class="container page">
+  <article class="container page" data-case-detail data-stage={primaryTone}>
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href={url('case-studies/')}>Case studies</a>
       <span aria-hidden="true">/</span>
       <span>{study.game}</span>
     </nav>
-    <header class="page-head">
-      <p class="kicker">How {study.game} did it</p>
-      <h1>{study.title}</h1>
-      <p class="byline">{byline}</p>
-      <p class="lead">{study.takeaway}</p>
-      <div><Button href={study.url} size="small">Watch or read the original</Button></div>
+
+    <header class="study-hero">
+      <div class="study-banner" aria-hidden="true">
+        <canvas class="scene" data-world-canvas data-world-theme={primaryTheme} data-world-seed={String(primaryStage + 1)} data-world-hero="center"></canvas>
+        <div class="study-banner-scrim"></div>
+        <div class="study-banner-meta">
+          <span class="banner-pill">
+            <i class="stage-dot" />
+            <span>Stage {primaryStage} · {primaryStageName}</span>
+          </span>
+          <span class="banner-pill">{[study.venue, study.year].filter(Boolean).join(' · ')}</span>
+        </div>
+      </div>
+
+      <div class="study-hero-body">
+        <p class="kicker">How {study.game} did it</p>
+        <h1 class="page-title">{study.title}</h1>
+        <ul class="byline-pills" aria-label="Source details">
+          {study.by && <li>{study.by}</li>}
+          {study.studio && <li>{study.studio}</li>}
+          {study.venue && <li>{study.venue}</li>}
+          {study.year && <li>{study.year}</li>}
+        </ul>
+        <blockquote class="takeaway">{study.takeaway}</blockquote>
+        <div class="hero-actions">
+          <Button href={study.url} target="_blank">Watch or read the original ↗</Button>
+          <Button href={url('case-studies/')} variant="secondary">All case studies</Button>
+        </div>
+      </div>
     </header>
-    <section class="list">
-      <h2>The techniques behind it</h2>
-      <ul>
+
+    <section class="section-block" aria-labelledby="techniques-title">
+      <div class="section-block-head">
+        <p class="kicker">Interactive lessons</p>
+        <h2 id="techniques-title">The techniques behind it</h2>
+      </div>
+      <ul class="tech-grid">
         {
-          techniques.map((lesson) => (
-            <li>
-              <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
-              <span class="muted" set:html={renderInline(lesson.tagline)} />
-              <p set:html={renderInline(firstSentences(lesson.text, 2))} />
+          techniques.map(({ lesson, chapter, tone, level, deep, minutes, scripts }) => (
+            <li class="tech-card" data-stage={tone}>
+              <a href={lessonPageUrl(lesson.slug)}>
+                {scripts && (
+                  <span class="tech-media" aria-hidden="true">
+                    <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="12" width="320" height="200" />
+                  </span>
+                )}
+                <span class="tech-body">
+                  {chapter && <span class="tech-chapter">{chapter.title}</span>}
+                  <h3>{lesson.name}</h3>
+                  <p class="tech-tagline" set:html={renderInline(lesson.tagline)} />
+                  <p class="tech-excerpt" set:html={renderInline(firstSentences(lesson.text, 2))} />
+                  <span class="tech-foot">
+                    <LevelBadge level={level} />
+                    {deep && <span class="tag tag-deep">Deep dive</span>}
+                    <span class="tech-time">{minutes} min</span>
+                    <span class="tech-go">Open lesson →</span>
+                  </span>
+                </span>
+              </a>
             </li>
           ))
         }
       </ul>
     </section>
+
     {
       related.length > 0 && (
-        <section class="list">
-          <h2>Other games that used the same techniques</h2>
-          <ul>
-            {related.map((item) => (
-              <li>
-                <a href={casePageUrl(caseSlug(item))}>{item.game}: {item.title}</a>
-                <span class="muted">{[item.by, item.venue].filter(Boolean).join(', ')}</span>
+        <section class="section-block" aria-labelledby="related-title">
+          <div class="section-block-head">
+            <p class="kicker">Keep exploring</p>
+            <h2 id="related-title">Other games that used the same techniques</h2>
+          </div>
+          <ul class="related-grid">
+            {related.map(({ item, shared, tone }) => (
+              <li class="related-card" data-stage={tone}>
+                <a href={casePageUrl(caseSlug(item))}>
+                  <span class="related-top">
+                    <span class="related-game">{item.game}</span>
+                    <span class="related-year">{item.year}</span>
+                  </span>
+                  <strong>{item.title}</strong>
+                  <span class="related-by">{[item.by, item.venue].filter(Boolean).join(' · ')}</span>
+                  <ul class="chips" aria-label="Shared techniques">
+                    {shared.map((name) => (
+                      <li>{name}</li>
+                    ))}
+                  </ul>
+                </a>
               </li>
             ))}
           </ul>
@@ -71,62 +169,337 @@ const schema = {
   </article>
 </Base>
 
+<script>
+  import { mountLessonDemo } from '../../scripts/lesson-demo';
+  import { mountStageBanner } from '../../scripts/scenes/stage-banner';
+
+  const root = document.querySelector<HTMLElement>('[data-case-detail]')!;
+  root.querySelectorAll<HTMLCanvasElement>('[data-world-canvas]').forEach(mountStageBanner);
+  root.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
+</script>
+
 <style>
   .page {
     display: grid;
-    gap: var(--space-6);
-    max-width: var(--size-lesson);
+    gap: var(--space-7);
+    max-width: var(--size-summary);
     padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
   }
 
   .crumbs {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-small);
   }
 
-  .page-head {
-    display: grid;
-    gap: var(--space-3);
+  /* Illustrated hero card */
+  .study-hero {
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
   }
 
-  .kicker {
-    color: var(--color-accent);
+  .study-banner {
+    position: relative;
+    height: var(--size-trail-banner);
+    overflow: hidden;
+    border-bottom: var(--size-accent-bar) solid var(--stage, var(--color-accent));
+    background: var(--color-stage);
+  }
+
+  .study-banner-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--banner-scrim-bottom);
+  }
+
+  .study-banner-meta {
+    position: absolute;
+    inset: auto var(--space-5) var(--space-3);
+    z-index: var(--layer-content);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .banner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-banner-pill-line);
+    border-radius: var(--radius-full);
+    background: var(--color-banner-pill-bg);
+    color: var(--color-on-banner);
     font-family: var(--font-mono);
-    font-size: var(--text-small);
+    font-size: var(--text-tiny);
   }
 
-  h1 {
+  .stage-dot {
+    display: inline-block;
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--stage, var(--color-accent));
+  }
+
+  .study-hero-body {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .study-hero-body .kicker {
+    color: var(--stage, var(--color-accent));
+  }
+
+  .byline-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .byline-pills li {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .takeaway {
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-line));
+    border-left: var(--space-1) solid var(--stage, var(--color-accent));
+    border-radius: var(--radius-control);
+    background: var(--stage-soft, var(--color-bg));
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    font-size: var(--text-lead-prose);
+    line-height: var(--leading-prose);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-1);
+  }
+
+  /* Section blocks */
+  .section-block {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .section-block-head {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .section-block-head h2 {
     font-size: var(--text-heading);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
   }
 
-  h2 {
-    font-size: var(--text-title);
-  }
-
-  .byline,
-  .muted {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .list {
+  /* Visual technique cards */
+  .tech-grid {
     display: grid;
-    gap: var(--space-4);
-  }
-
-  .list ul {
-    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
     gap: var(--space-5);
   }
 
-  .list li {
+  .tech-card {
     display: grid;
-    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .tech-card > a {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
+  }
+
+  .tech-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+
+  .tech-media {
+    display: block;
+    overflow: hidden;
+    border-top: var(--size-accent-bar) solid var(--stage, var(--color-accent));
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-stage);
+    aspect-ratio: 16 / 10;
+  }
+
+  .tech-media canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .tech-body {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  .tech-chapter {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .tech-body h3 {
+    font-size: var(--text-feature);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+    transition: color var(--duration-fast);
+  }
+
+  .tech-card > a:hover h3 {
+    color: var(--stage, var(--color-accent));
+  }
+
+  .tech-tagline {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .tech-excerpt {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .tech-tagline :global(mark.kw),
+  .tech-excerpt :global(mark.kw) {
+    padding: 0;
+    background: none;
+    color: var(--color-kw);
+    font-weight: var(--weight-medium);
+  }
+
+  .tech-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .tech-time {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .tech-go {
+    margin-left: auto;
+    color: var(--stage, var(--color-accent));
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  /* Related games */
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
+    gap: var(--space-4);
+  }
+
+  .related-card {
+    display: grid;
+    min-width: 0;
+  }
+
+  .related-card > a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-left: var(--size-accent-bar) solid var(--stage, var(--color-accent));
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .related-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+  }
+
+  .related-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .related-game {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .related-year,
+  .related-by {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .related-card strong {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+  }
+
+  .related-card > a:hover strong {
+    color: var(--stage, var(--color-accent));
+  }
+
+  @media (max-width: 38rem) {
+    .study-hero-body {
+      padding: var(--space-4);
+    }
+
+    .takeaway {
+      padding: var(--space-3) var(--space-4);
+    }
   }
 </style>

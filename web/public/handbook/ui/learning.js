@@ -26,7 +26,18 @@ Handbook.learning = function (main, esc) {
   const label = (id) => esc(chapters[id][0]);
   const stageOf = (id) => {
     const idx = stages.findIndex((s) => s.ids.includes(id));
-    return idx >= 0 ? { index: idx, name: stages[idx].name, tone: String((idx % 6) + 1) } : { index: 0, name: '', tone: '1' };
+    const themes = ['city', 'dusk', 'desert', 'dawn', 'snow', 'space'];
+    return idx >= 0
+      ? { index: idx, name: stages[idx].name, theme: stages[idx].theme || themes[idx % themes.length], tone: String((idx % 6) + 1) }
+      : { index: 0, name: '', theme: 'city', tone: '1' };
+  };
+  const chapterIcon = (id) => {
+    const path = chapters[id]?.[2];
+    return path ? `<svg class="px-icon" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path class="solid" d="${path}"/></svg>` : '';
+  };
+  const levelPill = (level) => {
+    if (!level || !LEVEL_LABELS[level]) return '';
+    return `<span class="level" data-level="${esc(level)}"><span class="level-steps" aria-hidden="true"><i></i><i></i><i></i></span>${LEVEL_LABELS[level]}</span>`;
   };
   const LEVEL_LABELS = { intro: 'Intro', core: 'Core', deep: 'Deep' };
   const PRESETS = [30, 45, 60, 90];
@@ -266,10 +277,7 @@ Handbook.learning = function (main, esc) {
     const total = random ? deck.total : list.length;
     store.set('gfg.unit', unit);
 
-    const levelBadge =
-      c.level && LEVEL_LABELS[c.level]
-        ? `<span class="level-chip" data-level="${esc(c.level)}">${LEVEL_LABELS[c.level]}</span>`
-        : '';
+    const levelBadge = levelPill(c.level);
 
     const readingSections = `
       ${c.whyTodayHtml ? `<section class="study-section"><h2>Why it matters today</h2><p>${c.whyTodayHtml}</p></section>` : ''}
@@ -508,14 +516,20 @@ Handbook.learning = function (main, esc) {
         ? `<a class="button primary go" href="#/learn/${active.category_id}"><span>Continue: ${label(active.category_id)}</span>${ICONS.arrow}</a>`
         : '<span class="complete-badge">All lessons complete</span>';
 
+    const allChapterIds = stages.flatMap((s) => s.ids);
+    const currentUnitIdx = allChapterIds.indexOf(unit);
+    const nextChapterId = !reviewing && currentUnitIdx >= 0 ? allChapterIds[currentUnitIdx + 1] : undefined;
+    const nextChapterStage = nextChapterId ? stageOf(nextChapterId) : undefined;
+    const nextChapterLessons = nextChapterId ? group(nextChapterId) : [];
+
     main.innerHTML = `<section class="roadmap">
       <header class="study-hero">
         <div class="study-hero-copy">
           <p class="kicker">Study path</p>
           <h1 class="page-title">Read, play, check your understanding</h1>
           <p class="lead">
-            Move chapter by chapter through ${concepts.length} lessons: read the page, experiment with its demo, then answer a check question.
-            Passed lessons sync with <a href="/lessons/">the course</a>.
+            Follow one focused chapter at a time across ${concepts.length} interactive lessons, then lock in what stuck with a quick check question.
+            Progress syncs with <a href="/lessons/">the course</a>.
           </p>
         </div>
 
@@ -551,6 +565,29 @@ Handbook.learning = function (main, esc) {
           </div>
         </aside>
       </header>
+
+      <nav class="stage-journey" aria-label="Six stages of the study path">
+        ${stages
+          .map((st, idx) => {
+            const tone = String((idx % 6) + 1);
+            const stageLessons = st.ids.flatMap((key) => group(key));
+            const stageDone = doneIn(stageLessons);
+            const isActive = !reviewing && st.ids.includes(unit);
+            const isComplete = stageLessons.length > 0 && stageDone === stageLessons.length;
+            const stageTarget = st.ids.find((key) => group(key).some(pending)) || st.ids[0];
+            return `<a class="journey-stop" href="#/learn/${stageTarget}" data-stage="${tone}" ${isActive ? 'aria-current="step"' : ''} ${
+              isComplete ? 'data-complete="true"' : ''
+            }>
+              <span class="journey-stop-top">
+                <span class="journey-num">0${idx + 1}</span>
+                <small>${stageDone}/${stageLessons.length}</small>
+              </span>
+              <strong class="journey-name">${esc(st.name)}</strong>
+              <progress class="journey-bar" value="${stageDone}" max="${stageLessons.length}" aria-hidden="true"></progress>
+            </a>`;
+          })
+          .join('')}
+      </nav>
 
       <div class="path-grid">
         <select class="unit-picker field" aria-label="Chapter">
@@ -591,7 +628,7 @@ Handbook.learning = function (main, esc) {
                     const done = doneIn(lessons);
                     return `<a href="#/learn/${key}" ${!reviewing && unit === key ? 'aria-current="page"' : ''} ${
                       done === lessons.length ? 'data-complete="true"' : ''
-                    }><span>${label(key)}</span><small>${done}/${lessons.length}</small></a>`;
+                    }><span class="nav-ch-label">${chapterIcon(key)}<span>${label(key)}</span></span><small>${done}/${lessons.length}</small></a>`;
                   })
                   .join('')}</div>
               </details>`;
@@ -601,21 +638,33 @@ Handbook.learning = function (main, esc) {
 
         <div class="trail" data-stage="${reviewing ? 'review' : stage.tone}">
           <header class="trail-head" ${unitComplete ? 'data-complete="true"' : ''}>
-            <div class="trail-kicker">
-              <span class="stage-tag">${reviewing ? 'Spaced review' : `Stage ${stage.index + 1} · ${esc(stage.name)}`}</span>
-              <span class="unit-stat">${reviewing ? `${list.length} remaining` : `${unitDone} of ${list.length} done`}</span>
+            <div class="trail-banner">
+              <canvas class="scene" data-world-canvas data-world-theme="${reviewing ? 'cavern' : stage.theme}" data-world-seed="${stage.index + 2}" data-world-hero="true" aria-hidden="true"></canvas>
+              <div class="trail-banner-scrim" aria-hidden="true"></div>
+              <div class="trail-banner-meta">
+                <span class="stage-tag">${reviewing ? 'Spaced review' : `Stage ${stage.index + 1} · ${esc(stage.name)}`}</span>
+                <span class="unit-stat">${reviewing ? `${list.length} remaining` : `${unitDone} of ${list.length} done`}</span>
+              </div>
             </div>
-            <h2>${reviewing ? 'Review mistakes' : label(unit)}</h2>
-            <p class="meta">${reviewing ? 'Answer correctly to clear a lesson from your review queue.' : esc(chapters[unit][1])}</p>
-            ${!reviewing ? `<progress class="unit-progress" aria-label="Chapter completion" value="${unitDone}" max="${list.length}"></progress>` : ''}
-            <div class="trail-actions">
-              <div class="actions">${start}${resume}</div>
-              <div class="shuffle-inline">
-                <select class="field" aria-label="Shuffle lessons from" data-pool>
-                  ${list.length ? `<option value="unit">${reviewing ? 'Review queue' : 'This chapter'}</option>` : ''}
-                  <option value="all">All chapters</option>
-                </select>
-                <button type="button" class="button" data-shuffle>${ICONS.shuffle}<span>Shuffle</span></button>
+
+            <div class="trail-head-body">
+              <div class="trail-title-row">
+                ${!reviewing ? `<span class="trail-chapter-icon" aria-hidden="true">${chapterIcon(unit)}</span>` : ''}
+                <div class="trail-title-copy">
+                  <h2>${reviewing ? 'Review mistakes' : label(unit)}</h2>
+                  <p class="meta">${reviewing ? 'Answer correctly to clear a lesson from your review queue.' : esc(chapters[unit][1])}</p>
+                </div>
+              </div>
+              ${!reviewing ? `<progress class="unit-progress" aria-label="Chapter completion" value="${unitDone}" max="${list.length}"></progress>` : ''}
+              <div class="trail-actions">
+                <div class="actions">${start}${resume}</div>
+                <div class="shuffle-inline">
+                  <select class="field" aria-label="Shuffle lessons from" data-pool>
+                    ${list.length ? `<option value="unit">${reviewing ? 'Review queue' : 'This chapter'}</option>` : ''}
+                    <option value="all">All chapters</option>
+                  </select>
+                  <button type="button" class="button" data-shuffle>${ICONS.shuffle}<span>Shuffle</span></button>
+                </div>
               </div>
             </div>
           </header>
@@ -625,23 +674,47 @@ Handbook.learning = function (main, esc) {
               ? `<ol class="steps">${list
                   .map((c, i) => {
                     const st = status(c);
-                    const lvl = c.level && LEVEL_LABELS[c.level] ? `<span class="step-meta">${LEVEL_LABELS[c.level]}</span>` : '';
+                    const lvl = levelPill(c.level);
                     const mins = c.minutes ? `<span class="step-meta">${c.minutes} min</span>` : '';
-                    const deep = c.deepDive ? '<span class="step-meta step-deep">Deep dive</span>' : '';
-                    return `<li><a href="${route(c, reviewing)}" class="step" data-status="${st}">
-                      <b aria-hidden="true">${st === 'Done' ? ICONS.check : i + 1}</b>
-                      <span class="step-body">
-                        <strong>${esc(c.name)}</strong>
-                        <span class="step-tag">${c.taglineHtml ?? esc(c.tagline)}</span>
-                        <span class="step-sub">${lvl}${deep}${mins}</span>
+                    const deep = c.deepDive ? '<span class="tag tag-deep">Deep dive</span>' : '';
+                    const badgeText = st === 'Next' ? 'Up next' : st;
+                    return `<li class="step-row" data-status="${st}">
+                      <span class="step-rail" aria-hidden="true">
+                        <b class="step-node">${st === 'Done' ? ICONS.check : i + 1}</b>
                       </span>
-                      <small>${st}</small>
-                    </a></li>`;
+                      <a href="${route(c, reviewing)}" class="step" data-status="${st}">
+                        <span class="step-body">
+                          <span class="step-head">
+                            <strong>${esc(c.name)}</strong>
+                            ${badgeText ? `<small class="step-status">${badgeText}</small>` : ''}
+                          </span>
+                          <span class="step-tag">${c.taglineHtml ?? esc(c.tagline)}</span>
+                          <span class="step-sub">${lvl}${deep}${mins}</span>
+                        </span>
+                        <span class="step-thumb" aria-hidden="true">
+                          <canvas data-demo="${c.slug}" data-rate="12" width="320" height="200"></canvas>
+                        </span>
+                      </a>
+                    </li>`;
                   })
                   .join('')}</ol>`
               : `<div class="empty-state"><strong>No mistakes to review.</strong><p>Every missed question has been cleared. Jump back into the study path to keep going.</p><a class="button primary" href="#/learn/${
                   active ? active.category_id : concepts[0].category_id
                 }"><span>Back to study path</span>${ICONS.arrow}</a></div>`
+          }
+
+          ${
+            nextChapterId
+              ? `<a class="next-chapter-card" href="#/learn/${nextChapterId}" data-stage="${nextChapterStage.tone}">
+                  <span class="next-chapter-icon" aria-hidden="true">${chapterIcon(nextChapterId)}</span>
+                  <span class="next-chapter-copy">
+                    <span class="next-chapter-kicker">Up next · Stage ${nextChapterStage.index + 1} · ${esc(nextChapterStage.name)}</span>
+                    <strong>${label(nextChapterId)}</strong>
+                    <span class="meta">${nextChapterLessons.length} lessons · ${esc(chapters[nextChapterId][1])}</span>
+                  </span>
+                  <span class="next-chapter-cta"><span>Open chapter</span>${ICONS.arrow}</span>
+                </a>`
+              : ''
           }
 
           <p class="page-foot">

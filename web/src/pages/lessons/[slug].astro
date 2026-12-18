@@ -245,7 +245,7 @@ const schema = {
                 {brain.caveat ? ` ${brain.caveat}` : ''}
               </p>
               <p class="source-line">
-                <a href={brain.source.url}>{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
+                <a href={brain.source.url} target="_blank" rel="noopener noreferrer">{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
               </p>
             </aside>
           )
@@ -292,7 +292,7 @@ const schema = {
             <ol>
               {sources.map((ref) => (
                 <li>
-                  <a href={ref.url}>{ref.title}</a>
+                  <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}</a>
                   <span class="muted"> {[ref.by, ref.year, ref.where].filter(Boolean).join(', ')}</span>
                   {ref.why && <p set:html={renderInline(ref.why)} />}
                 </li>

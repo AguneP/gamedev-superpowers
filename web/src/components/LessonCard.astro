@@ -1,7 +1,7 @@
 ---
-// One lesson in a list: number in its chapter, name, tagline with key terms, level and
-// deep-dive marks, and a done check that scripts/progress.ts fills in on this device.
-import { isDeepDive, lessonLevel, lessonWords, readingMinutes, type Lesson } from '../lib/handbook';
+// One lesson in a list: unobstructed live demo preview canvas, lesson number & done check,
+// name, tagline with key terms, and color-coded level / deep-dive footer.
+import { findDemoScripts, isDeepDive, lessonLevel, lessonWords, readingMinutes, type Lesson } from '../lib/handbook';
 import { renderInline } from '../lib/markdown';
 import { lessonPageUrl } from '../lib/site';
 import LevelBadge from './LevelBadge.astro';
@@ -11,13 +11,15 @@ interface Props {
   number?: number;
   search?: string;
   headingLevel?: 'h3' | 'h4';
+  showPreview?: boolean;
 }
 
-const { lesson, number, search, headingLevel = 'h3' } = Astro.props;
+const { lesson, number, search, headingLevel = 'h3', showPreview = true } = Astro.props;
 const Heading = headingLevel;
 const level = lessonLevel(lesson);
 const deep = isDeepDive(lesson.slug);
 const minutes = readingMinutes(lessonWords(lesson));
+const scripts = showPreview ? findDemoScripts(lesson.slug) : undefined;
 ---
 
 <li
@@ -29,17 +31,26 @@ const minutes = readingMinutes(lessonWords(lesson));
   data-search={search}
 >
   <a href={lessonPageUrl(lesson.slug)}>
-    <span class="lesson-card-top">
-      {number !== undefined && <span class="lesson-card-number">{String(number).padStart(2, '0')}</span>}
-      <span class="lesson-card-check" aria-hidden="true"></span>
-      <span class="visually-hidden lesson-card-done">(done)</span>
-    </span>
-    <Heading class="lesson-card-name">{lesson.name}</Heading>
-    <span class="lesson-card-tagline" set:html={renderInline(lesson.tagline)} />
-    <span class="lesson-card-foot">
-      <LevelBadge level={level} />
-      {deep && <span class="tag tag-deep">Deep dive</span>}
-      <span class="lesson-card-time">{minutes} min</span>
+    {
+      scripts && (
+        <span class="lesson-card-media" aria-hidden="true">
+          <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="12" width="320" height="200" />
+        </span>
+      )
+    }
+    <span class="lesson-card-body">
+      <span class="lesson-card-top">
+        {number !== undefined && <span class="lesson-card-number">{String(number).padStart(2, '0')}</span>}
+        <span class="lesson-card-check" aria-hidden="true" />
+        <span class="visually-hidden lesson-card-done">(done)</span>
+      </span>
+      <Heading class="lesson-card-name">{lesson.name}</Heading>
+      <span class="lesson-card-tagline" set:html={renderInline(lesson.tagline)} />
+      <span class="lesson-card-foot">
+        <LevelBadge level={level} />
+        {deep && <span class="tag tag-deep">Deep dive</span>}
+        <span class="lesson-card-time">{minutes} min</span>
+      </span>
     </span>
   </a>
 </li>

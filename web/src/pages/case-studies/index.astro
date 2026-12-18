@@ -1,9 +1,62 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { caseSlug, cases, getLesson } from '../../lib/handbook';
+import {
+  caseSlug,
+  cases,
+  chapterOf,
+  findDemoScripts,
+  getLesson,
+  stageTone,
+  stages,
+} from '../../lib/handbook';
 import { casePageUrl } from '../../lib/site';
 
 const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
+
+const items = sorted.map((study) => {
+  const lessons = study.concepts.map(getLesson);
+  const primary = lessons[0];
+  const primaryChapter = primary ? chapterOf(primary) : undefined;
+  const stageNumber = primaryChapter?.stage ?? 1;
+  const stageName = primaryChapter?.stageName ?? stages[0].name;
+  const previewLesson = lessons.find((lesson) => Boolean(findDemoScripts(lesson.slug)));
+  const previewScripts = previewLesson ? findDemoScripts(previewLesson.slug) : undefined;
+  const search = [
+    study.game,
+    study.studio ?? '',
+    study.title,
+    study.by,
+    study.venue,
+    String(study.year),
+    study.takeaway,
+    stageName,
+    ...lessons.map((l) => l.name),
+  ]
+    .join(' ')
+    .toLowerCase();
+  return {
+    study,
+    slug: caseSlug(study),
+    lessons,
+    stageNumber,
+    stageName,
+    tone: stageTone(stageNumber),
+    previewSlug: previewLesson?.slug,
+    previewScripts,
+    search,
+  };
+});
+
+const uniqueGames = new Set(cases.map((c) => c.game)).size;
+const uniqueTechniques = new Set(cases.flatMap((c) => c.concepts)).size;
+
+const stageFilters = stages
+  .map((stage, index) => {
+    const number = index + 1;
+    const count = items.filter((item) => item.stageNumber === number).length;
+    return { number, tone: stageTone(number), name: stage.name, count };
+  })
+  .filter((stage) => stage.count > 0);
 ---
 
 <Base
@@ -13,23 +66,80 @@ const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
     .map((study) => study.game)
     .join(', ')}, each summarized and linked to the techniques it teaches.`}
 >
-  <section class="container page">
-    <header class="page-head">
-      <h1>How shipped games solved it</h1>
-      <p class="lead">{cases.length} talks and postmortems from the people who made the games, each with the takeaway and the lessons behind it.</p>
+  <section class="container page" data-cases-page>
+    <header class="cases-hero">
+      <p class="kicker">Case studies</p>
+      <h1 class="page-title">How shipped games solved it</h1>
+      <p class="lead">
+        {cases.length} developer talks, postmortems, and source code breakdowns from shipped games—each distilled to its engineering takeaway and
+        linked straight to the interactive lessons behind it.
+      </p>
+      <ul class="hero-stats" aria-label="Case studies overview">
+        <li><strong>{cases.length}</strong><span>talks &amp; postmortems</span></li>
+        <li><strong>{uniqueGames}</strong><span>shipped games</span></li>
+        <li><strong>{uniqueTechniques}</strong><span>techniques linked</span></li>
+      </ul>
     </header>
-    <ul class="tile-grid">
+
+    <div class="cases-controls" role="region" aria-label="Filter case studies">
+      <div class="controls-top">
+        <div class="filter-field">
+          <label class="visually-hidden" for="cases-filter">Search case studies</label>
+          <input id="cases-filter" type="search" placeholder="Search game, studio, speaker or technique…" autocomplete="off" data-case-search />
+          <kbd class="key-hint" aria-hidden="true">/</kbd>
+        </div>
+        <p class="count" role="status" data-case-count>{cases.length} case studies</p>
+      </div>
+
+      <div class="stage-pills" role="group" aria-label="Filter by stage">
+        <button type="button" data-case-stage="all" aria-pressed="true">
+          <span>All stages</span>
+          <small>{cases.length}</small>
+        </button>
+        {
+          stageFilters.map((stage) => (
+            <button type="button" data-case-stage={String(stage.number)} data-stage={stage.tone} aria-pressed="false">
+              <i class="stage-dot" aria-hidden="true" />
+              <span>{stage.name}</span>
+              <small>{stage.count}</small>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="empty" data-case-empty hidden>
+      <div>
+        <strong>No case studies match these filters.</strong>
+        <p class="muted small">Try clearing the search query or switching back to all stages.</p>
+      </div>
+      <button type="button" data-case-clear>Reset filters</button>
+    </div>
+
+    <ul class="cases-grid">
       {
-        sorted.map((study) => (
-          <li>
-            <a class="tile" href={casePageUrl(caseSlug(study))}>
-              <span class="tile-kicker">{study.game}</span>
-              <span class="tile-title">{study.title}</span>
-              <ul class="chips" aria-label="Lessons it teaches">
-                {study.concepts.map((slug) => (
-                  <li>{getLesson(slug).name}</li>
-                ))}
-              </ul>
+        items.map(({ study, slug, lessons, stageNumber, tone, previewSlug, previewScripts, search }) => (
+          <li class="case-card" data-case-item data-stage={tone} data-stage-num={String(stageNumber)} data-search={search}>
+            <a href={casePageUrl(slug)}>
+              {previewScripts && previewSlug && (
+                <span class="case-media" aria-hidden="true">
+                  <canvas data-demo={previewSlug} data-scripts={previewScripts} data-rate="12" width="320" height="200" />
+                </span>
+              )}
+              <span class="case-body">
+                <span class="case-meta-row">
+                  <span class="case-game">{study.game}</span>
+                  <span class="case-year">{study.year}</span>
+                </span>
+                <strong class="case-title">{study.title}</strong>
+                <span class="case-takeaway">{study.takeaway}</span>
+                <span class="case-byline">{[study.by, study.venue].filter(Boolean).join(' · ')}</span>
+                <ul class="chips case-chips" aria-label="Lessons it teaches">
+                  {lessons.map((lesson) => (
+                    <li>{lesson.name}</li>
+                  ))}
+                </ul>
+              </span>
             </a>
           </li>
         ))
@@ -38,21 +148,381 @@ const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
   </section>
 </Base>
 
+<script>
+  import { mountLessonDemo } from '../../scripts/lesson-demo';
+
+  const root = document.querySelector<HTMLElement>('[data-cases-page]')!;
+  root.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
+
+  const input = root.querySelector<HTMLInputElement>('[data-case-search]')!;
+  const stageBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-case-stage]')];
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-case-item]')];
+  const countEl = root.querySelector<HTMLElement>('[data-case-count]')!;
+  const emptyEl = root.querySelector<HTMLElement>('[data-case-empty]')!;
+  const clearBtn = root.querySelector<HTMLButtonElement>('[data-case-clear]')!;
+
+  let activeStage = 'all';
+
+  function applyFilters() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const card of cards) {
+      const matchStage = activeStage === 'all' || card.dataset.stageNum === activeStage;
+      const matchText = terms.length === 0 || terms.every((term) => (card.dataset.search ?? '').includes(term));
+      const show = matchStage && matchText;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    const filtered = activeStage !== 'all' || terms.length > 0;
+    emptyEl.hidden = visible > 0;
+    countEl.textContent = filtered ? `${visible} of ${cards.length} case studies` : `${cards.length} case studies`;
+  }
+
+  stageBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStage = btn.dataset.caseStage!;
+      stageBtns.forEach((other) => other.setAttribute('aria-pressed', String(other === btn)));
+      applyFilters();
+    });
+  });
+
+  input.addEventListener('input', applyFilters);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      input.value = '';
+      applyFilters();
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    activeStage = 'all';
+    stageBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.caseStage === 'all')));
+    applyFilters();
+    input.focus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+    event.preventDefault();
+    input.focus();
+  });
+</script>
+
 <style>
   .page {
     display: grid;
     gap: var(--space-7);
+    max-width: var(--size-wide);
     padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
   }
 
-  .page-head {
+  .cases-hero {
     display: grid;
+    gap: var(--space-4);
+    max-width: var(--size-measure);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .hero-stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hero-stats strong {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-stats span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* Filter panel */
+  .cases-controls {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .controls-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-3);
   }
 
-  h1 {
-    font-size: var(--text-heading);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
+  .filter-field {
+    position: relative;
+    flex: 1 1 var(--size-filter-min);
+    max-width: var(--size-popover);
+  }
+
+  .filter-field input {
+    width: 100%;
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    font-size: var(--text-small);
+  }
+
+  .filter-field input:focus {
+    border-color: var(--color-accent);
+  }
+
+  .filter-field input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .key-hint {
+    position: absolute;
+    top: 50%;
+    right: var(--space-2);
+    display: grid;
+    place-items: center;
+    width: var(--size-keycap);
+    height: var(--size-keycap);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-display);
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity var(--duration-fast);
+  }
+
+  .filter-field:focus-within .key-hint,
+  .filter-field input:not(:placeholder-shown) + .key-hint {
+    opacity: 0;
+  }
+
+  .count {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .stage-pills button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .stage-pills button:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    color: var(--color-text);
+  }
+
+  .stage-pills button[aria-pressed='true'] {
+    border-color: var(--stage, var(--color-accent));
+    background: var(--stage-soft, var(--color-accent-soft));
+    color: var(--stage, var(--color-accent));
+    font-weight: var(--weight-medium);
+  }
+
+  .stage-pills small {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  .stage-dot {
+    display: inline-block;
+    flex: none;
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--stage, var(--color-accent));
+  }
+
+  /* Empty state */
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .empty > div {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .small {
+    font-size: var(--text-small);
+  }
+
+  .empty button {
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  /* Visual cards grid */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
+    gap: var(--space-5);
+  }
+
+  .case-card {
+    display: grid;
+    min-width: 0;
+  }
+
+  .case-card > a {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
+  }
+
+  .case-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+
+  .case-media {
+    display: block;
+    overflow: hidden;
+    border-top: var(--size-accent-bar) solid var(--stage, var(--color-accent));
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    background: var(--color-stage);
+    aspect-ratio: 16 / 10;
+  }
+
+  .case-media canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  .case-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .case-game {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .case-year {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .case-title {
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+    transition: color var(--duration-fast);
+  }
+
+  .case-card > a:hover .case-title {
+    color: var(--stage, var(--color-accent));
+  }
+
+  .case-takeaway {
+    display: -webkit-box;
+    align-self: start;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .case-byline {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .case-chips {
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .case-chips li {
+    border-color: var(--stage-line, var(--color-line));
+    background: var(--stage-soft, transparent);
+    color: var(--stage, var(--color-text-muted));
   }
 </style>

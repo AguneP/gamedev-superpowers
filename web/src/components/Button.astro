@@ -3,12 +3,15 @@ interface Props {
   href: string;
   variant?: 'primary' | 'secondary';
   size?: 'regular' | 'small';
+  target?: string;
+  rel?: string;
 }
 
-const { href, variant = 'primary', size = 'regular' } = Astro.props;
+const { href, variant = 'primary', size = 'regular', target, rel } = Astro.props;
+const linkRel = rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined);
 ---
 
-<a class:list={['button', variant, size]} href={href}><slot /></a>
+<a class:list={['button', variant, size]} href={href} target={target} rel={linkRel}><slot /></a>
 
 <style>
   .button {
