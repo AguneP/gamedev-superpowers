@@ -1,0 +1,244 @@
+[
+ {
+  "slug": "mode-7",
+  "category_id": "history",
+  "category": "Origins",
+  "name": "Mode 7 and the road to the horizon",
+  "num": "200",
+  "level": "core",
+  "tagline": "Turn a flat track into a road by changing the scale between rows.",
+  "text": "Switch off the line changes and steer. The whole map swings like a sheet of paper. In ==Mode 7== the Super Nintendo could rotate and scale a background with an ==affine transform==. A single transform keeps parallel road edges parallel. For a convincing horizon, distant rows need to cover more ground per pixel than the rows under your car.",
+  "prompt": "Sample a flat road with a row origin and a constant UV step per row. Rotate the steps with heading. Compare constant scale against scale proportional to camera height divided by distance below the horizon. Clamp the horizon and wrap the source coordinates.",
+  "sections": [
+   [
+    "Why it matters today",
+    "The machine could load new transform values between lines using ==HDMA==, a timed memory transfer. Today a shader can find the same ground point per pixel. Watch the distant checks shimmer as one pixel spans many checks. A filtered, lower-resolution copy helps there."
+   ],
+   [
+    "Timeline",
+    "1990|The Super Famicom launches in Japan. F-Zero scales a track toward the horizon.\n1991|The Super Nintendo reaches North America."
+   ],
+   [
+    "Common myths",
+    "“Mode 7 was a polygon engine.” The track is a sampled background. You need separate art or another technique for a car, a vertical wall or a bridge above the track."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "fixed-point-math",
+    "Fixed-point math"
+   ],
+   [
+    "playstation-polygons",
+    "Why PlayStation textures wobble"
+   ]
+  ]
+ },
+ {
+  "slug": "doom-renderer",
+  "category_id": "landmark-engines",
+  "category": "Engines that changed games",
+  "name": "Inside the DOOM renderer",
+  "num": "201",
+  "level": "deep",
+  "tagline": "Walk upstairs, freeze the view and rebuild it one wall segment at a time.",
+  "text": "A stair riser covers the bottom of the view. You still need to see the room above it. DOOM gave each ==sector== a floor and ceiling height. A ==BSP tree== visits nearby pieces first, letting the renderer seal columns behind solid walls and leave a gap between a step and a low ceiling. The tradeoff is a floor plan with one floor and ceiling at a given location.",
+  "prompt": "Build a separating BSP over convex rooms. Visit the eye side first, project front-facing segs and subtract a sorted union of solid column intervals. Draw upper and lower portions and narrow vertical clips at openings. Group exposed flats by plane, shade horizontal spans through distance colormaps and show the current leaf and seg.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Modern occlusion systems also use near geometry to reject distant work. The key is proof of ==coverage==. An opening as thin as a single pixel can still reveal a far wall."
+   ],
+   [
+    "Timeline",
+    "1993|DOOM ships with a sector-based software renderer.\n1997|John Carmack announces the public source release.\n2011|Tom Hall and John Romero revisit the design at GDC."
+   ],
+   [
+    "Common myths",
+    "“DOOM fired one grid ray per screen column.” A wall is projected as a range of columns. The tree establishes an order before the renderer decides which parts of that range still matter."
+   ]
+  ],
+  "related": [
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "portal-rendering",
+    "Portal rendering"
+   ],
+   [
+    "potentially-visible-sets",
+    "Potentially visible sets (PVS)"
+   ],
+   [
+    "quake-surface-cache",
+    "Quake and the cost of lighting a wall"
+   ]
+  ]
+ },
+ {
+  "slug": "build-portals",
+  "category_id": "landmark-engines",
+  "category": "Engines that changed games",
+  "name": "Build and the view through a door",
+  "num": "202",
+  "level": "core",
+  "tagline": "A room can be connected to yours and still be impossible to see.",
+  "text": "Slide the eye down the first room. Can you still see the far wall through every door? In the Build engine behind Duke Nukem 3D, a wall could name a neighboring ==sector==. That opening acts as a ==portal==. Following links lets the engine explore from your room without baking a fixed tree of wall cuts. Now the renderer has to decide which pieces are in front as you move.",
+  "prompt": "Propagate the intersection of the incoming angular interval and each projected opening through a chain of convex rooms. Reject empty windows. Count candidates against unfiltered connectivity. In a general graph, revisit a room only for newly exposed portions of the window.",
+  "sections": [
+   [
+    "Why it matters today",
+    "The demo clips a cone on a floor plan. Build grouped projected wall chains into ==bunches==, ordered overlapping groups and narrowed the unfilled vertical range of each column. Today a visibility system can clip a view volume at each doorway before submitting room geometry."
+   ],
+   [
+    "Timeline",
+    "1994|Ken Silverman dates the start of his sector-based Build engine to this year.\n1996|Duke Nukem 3D ships with Build.\n2000|Silverman publishes the engine source."
+   ],
+   [
+    "Common myths",
+    "“Visiting a room once is enough.” In a window-clipping traversal a second door can expose a different slice. A single visited flag can hide that slice."
+   ]
+  ],
+  "related": [
+   [
+    "portal-rendering",
+    "Portal rendering"
+   ],
+   [
+    "potentially-visible-sets",
+    "Potentially visible sets (PVS)"
+   ],
+   [
+    "doom-renderer",
+    "Inside the DOOM renderer"
+   ]
+  ]
+ },
+ {
+  "slug": "quake-surface-cache",
+  "category_id": "landmark-engines",
+  "category": "Engines that changed games",
+  "name": "Quake and the cost of lighting a wall",
+  "num": "203",
+  "level": "deep",
+  "tagline": "A moving camera can reuse yesterday’s lighting. A moving lamp can spoil it.",
+  "text": "Stop the light. The wall still has bright mortar and dark bricks, but the rebuild counter drops to zero. Quake’s software renderer combined the wall texture with a coarse ==lightmap== and kept the lit texels in a ==surface cache==. A new viewpoint could sample that work again. A moving light, a changed texture or a different level of detail could make the old result unusable.",
+  "prompt": "Filter candidate surfaces by a per-leaf visibility set. Cache lit patches per surface and mip level. Validate texture and lighting state including removal of a dynamic contribution. Compare per-frame rebuilds, cache hits and the output against always shading the same visible patches.",
+  "sections": [
+   [
+    "Why it matters today",
+    "Quake first narrowed the candidate set using a precomputed ==potentially visible set== (PVS). A candidate can still be hidden. Today a renderer can likewise cull before shading, then sample a lightmap separately instead of storing every lit texture combination."
+   ],
+   [
+    "Timeline",
+    "1996|Quake ships with a software renderer for polygonal environments.\n1997|Michael Abrash collects his explanations of Quake visibility and lighting in Graphics Programming Black Book."
+   ],
+   [
+    "Common myths",
+    "“Moving the camera invalidates the whole cache.” The cache holds lit surface texels. Their screen positions change, but they may still have the same color."
+   ]
+  ],
+  "related": [
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "potentially-visible-sets",
+    "Potentially visible sets (PVS)"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ]
+  ]
+ },
+ {
+  "slug": "playstation-polygons",
+  "category_id": "landmark-engines",
+  "category": "Engines that changed games",
+  "name": "Why PlayStation textures wobble",
+  "num": "204",
+  "level": "core",
+  "tagline": "Separate a bent checkerboard from a jumping corner.",
+  "text": "Tilt the platform slowly. The corners jump and the checks bend across a diagonal. The original PlayStation used ==fixed-point math== for geometry and sent whole-pixel screen positions to its GPU. Rounding caused the jumps. Inside a triangle, ==affine interpolation== advanced texture coordinates evenly across the screen even when the far edge receded. Smaller triangles reduce the bend, at the price of more geometry to transform and submit.",
+  "prompt": "Rasterize the same tilted quad with affine UVs and with interpolated UV over depth divided by interpolated reciprocal depth. Toggle vertex rounding independently. Subdivide in object space. Keep the comparison camera, texture and silhouette fixed apart from rounding.",
+  "sections": [
+   [
+    "Why it matters today",
+    "A third failure looks like a wall punching through another wall. With no per-pixel depth buffer, games could bucket primitives by estimated depth in an ==ordering table== and send distant ones first. A crossing pair has no single correct order. Modern depth tests resolve individual pixels, though very close depths can still tie."
+   ],
+   [
+    "Timeline",
+    "1994|PlayStation launches in Japan with a geometry coprocessor and a separate GPU.\n1995|The platform reaches North America and Europe."
+   ],
+   [
+    "Common myths",
+    "“Nearest-neighbor filtering causes the wobble.” Filtering changes which texels blend. It cannot repair a wrong sampling position. Both sides here use hard-edged checks."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-point-math",
+    "Fixed-point math"
+   ],
+   [
+    "z-fighting",
+    "Z-fighting"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ]
+  ]
+ },
+ {
+  "slug": "spacewar-gravity",
+  "category_id": "history",
+  "category": "Origins",
+  "name": "Spacewar! and selective gravity",
+  "num": "205",
+  "level": "intro",
+  "tagline": "One star, two paths and a machine too busy to bend both.",
+  "text": "Fire a shot past a star. Your ship curves and the shot goes straight. Is that a bug? In Spacewar! on MIT’s PDP-1, pulling the ships into a ==gravity well== already stretched the time available to refresh the picture. The team left torpedoes out of that calculation. A pilot could swing around the star while firing straight through it. The shortcut became something you could plan around.",
+  "prompt": "Launch a probe and a nearby reference shot with identical velocities. Integrate central attraction at fixed intervals for the probe. Toggle the same pull for the shot. Record both paths, count force evaluations and terminate an attracted trajectory before the distance reaches zero.",
+  "sections": [
+   [
+    "Why it matters today",
+    "When the extra work made the display flicker, Dan Edwards moved repeated ship-outline interpretation to the start of the game. This kind of ==precomputation== still buys time for the parts that change. Try applying gravity to both objects and compare the work before either hits the star."
+   ],
+   [
+    "Timeline",
+    "1961|Martin Graetz, Steve Russell and Wayne Wiitanen develop the game idea.\n1962|The PDP-1 runs Spacewar! at MIT. Dan Edwards adds the heavy star."
+   ],
+   [
+    "Common myths",
+    "“Everything on the screen obeyed the same physics.” The star affected the ships, while torpedoes could cross it. A consistent exception gives a player something to learn."
+   ]
+  ],
+  "related": [
+   [
+    "first-video-games",
+    "From Tennis for Two to Spacewar!"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "integrators",
+    "Integrators"
+   ]
+  ]
+ }
+]

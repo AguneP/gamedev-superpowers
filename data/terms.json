@@ -2699,5 +2699,51 @@
   "depth buffer precision",
   "polygon offset",
   "Z-buffer fighting"
+ ],
+ "mode-7": [
+  "SNES Mode 7",
+  "HDMA",
+  "affine background",
+  "F-Zero"
+ ],
+ "build-portals": [
+  "Build engine",
+  "Duke Nukem 3D",
+  "Ken Silverman",
+  "wall bunches",
+  "nextsector"
+ ],
+ "playstation-polygons": [
+  "PlayStation 1",
+  "PS1",
+  "PSX",
+  "GTE",
+  "affine texture mapping",
+  "vertex snapping",
+  "ordering table"
+ ],
+ "doom-renderer": [
+  "DOOM",
+  "sectors",
+  "subsectors",
+  "solidsegs",
+  "visplanes",
+  "colormaps",
+  "John Carmack"
+ ],
+ "quake-surface-cache": [
+  "Quake",
+  "surface caching",
+  "software rasterizer",
+  "lightmap cache",
+  "Michael Abrash",
+  "PVS"
+ ],
+ "spacewar-gravity": [
+  "Spacewar!",
+  "PDP-1",
+  "gravity well",
+  "Dan Edwards",
+  "selective gravity"
  ]
 }

@@ -3,15 +3,27 @@
   "name": "Start here",
   "chapters": {
    "history": {
-    "title": "Origins of video games",
-    "description": "Where games came from: lab experiments, hardwired arcade boards, tiny consoles and the jump to 3D, and how each limit shaped design.",
+    "title": "Origins",
+    "description": "Trace a ball on a lab display, aim a hardwired paddle and build a console picture before the TV outruns you.",
     "lessons": [
      "first-video-games",
+     "spacewar-gravity",
      "arcade-hardware",
-     "racing-the-beam",
+     "hardware-generations",
      "tiles-and-sprites",
+     "mode-7",
+     "racing-the-beam"
+    ]
+   },
+   "landmark-engines": {
+    "title": "Engines that changed games",
+    "description": "Walk a grid maze, open a sightline through several rooms and step through a software renderer one wall at a time.",
+    "lessons": [
      "raycast-rendering",
-     "hardware-generations"
+     "build-portals",
+     "playstation-polygons",
+     "doom-renderer",
+     "quake-surface-cache"
     ]
    }
   }
