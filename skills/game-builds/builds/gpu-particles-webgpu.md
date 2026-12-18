@@ -92,4 +92,4 @@ Time each pass with timestamp queries if the device supports them. Add additive 
 - Make the particles react to a depth buffer from your renderer.
 - Run the same simulation on a phone and compare the budget.
 
-On the website: https://gamedevsuperpowers.com/build/gpu-particles-webgpu/
+Background for people: https://gamedevsuperpowers.com/build/gpu-particles-webgpu/

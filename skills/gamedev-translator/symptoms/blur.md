@@ -1,8 +1,10 @@
 # Blur, smearing and ghosting
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Is it one texture, the interface, or the whole image? One texture points to import settings. The whole image points to resolution, anti-aliasing or upscaling, above all if it only shows in motion.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## 3D modeling
 

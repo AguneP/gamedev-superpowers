@@ -1,6 +1,6 @@
 ---
 name: game-verify
-description: "Read after changing gameplay or rendering behavior. Before claiming it works, run the game headless, capture frames, log trajectories or frame times, and confirm the fix instead of guessing."
+description: "Runnable checks for game changes: headless runs and input probes for Godot, Unity, Unreal and browser games, trajectory and frame-time logs, screenshot diffs, network divergence and determinism. Use after changing gameplay, feel, rendering, performance or netcode, before saying the change works. Not for plain code edits with a plain result."
 ---
 
 # Game verify
@@ -9,13 +9,20 @@ You can edit a game, but you cannot see it or feel it. A jump that "feels floaty
 
 This is a toolbox, not a procedure. Open it when you want proof that a change worked. Skip it when the edit is plain code with a plain result.
 
-## The idea
+## The loop
 
 Turn the symptom into a number or an image, take it before the change, take it again after, and compare.
 
 - **Number:** apex height, frame time, packets dropped, pixels changed. Write it to a CSV from inside the game, then summarise it with a few lines of Python.
 - **Image:** a screenshot or a short sequence from a fixed camera. Compare it with the one from before.
 - **Repeatable:** fix the random seed, the time step and the input, so two runs of the same build give the same result. If they do not, the comparison means nothing. See [determinism](determinism.md).
+
+1. **Reproduce first.** Write the probe and run it on the current build. It should show the bug (the late jump is rejected, the frame spikes). A check that already passes before the fix proves nothing.
+2. **Change one thing**, then run the same probe again.
+3. **Try something that should fail.** Push past the edge the fix promises: a press just outside the coyote window, the next frame rate up, twice the objects. The fix should hold up to its limit and stop there.
+4. **Show the output.** Put the numbers, or the before and after image, in the reply with the command that produced them.
+
+Unit tests can all pass while the game is broken, so measure the running game, not just the functions.
 
 Guessing is cheap and often right. Measuring is for when a wrong guess costs a round trip with the user, or when "better" has to be shown.
 
@@ -51,10 +58,9 @@ Headless means no pixels. If you need screenshots, run with a renderer (or a vir
 
 ## Habits that keep a check honest
 
-- Change one thing between the before and the after.
 - Same machine, same scene, same build type (editor numbers are not player numbers).
 - Skip the first seconds. Shaders and caches settle.
-- Report the numbers and what they mean in a line, not a wall of logs. Say what you could not check.
+- Report the numbers and what they mean in a line, not a wall of logs. Say what you could not check and why.
 - Keep the probe small. A 30-line scene or script that logs a CSV beats a framework.
 - A flag you are unsure of is not an error. Each page cites its sources. Run the command once before building on it.
 

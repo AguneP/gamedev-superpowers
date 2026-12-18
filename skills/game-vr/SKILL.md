@@ -1,23 +1,24 @@
 ---
 name: game-vr
-description: "MUST read before building or changing anything for VR (Quest, PSVR2, PC VR). Covers comfort and locomotion, reprojection, foveated rendering, stereo, physics hands, haptics and world scale. Use even for simple requests."
+description: "VR (Quest, PSVR2, PC VR): comfort and locomotion, world scale and IPD, physics hands, haptics, single-pass stereo, foveated rendering and reprojection. Use when building or changing anything for a headset, including small changes: comfort and frame-rate rules differ from flat games."
 ---
 
 # VR
 
 Quest, PSVR2 and PC VR: frame pacing, comfort, hands and stereo.
 
-Inspect the project first: list the files and read the relevant scripts, settings, assets, export notes and platform limits before answering or editing. Never stop after one config file or ask about details already in the repo. Always read the closest lesson below relative to this skill's directory before replying, even in an empty folder. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
+## Workflow
 
-If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
+1. **Read the project.** Open the scripts, scenes, settings and assets the request touches, including the code that triggers the symptom, not only the setting the user named. Do not ask what the repo already answers.
+2. **Open the closest lesson** in the table below (paths are relative to this file), even for a technique you know and even in an empty folder: it lists when not to use it, starting values, engine notes and traps. If nothing fits, the cause may be in another area: open [gamedev-translator](../gamedev-translator/SKILL.md).
+3. **Test a proposed fix against the cause.** If the user named a fix, compare it with the lesson's "Do not use it when". If a smaller change removes the cause, make that change and say when their idea would help.
+4. **Build for this game at its current scale.** Keep existing behavior and check the edge cases the change adds. For a stated target, count each cost at that scale from the project and fix every one over budget, without stopping to ask for numbers the code already gives.
+5. **Check it** with the lesson's "Check that it worked". Runnable recipes: [performance](../game-verify/performance.md); per engine: [godot](../game-verify/godot.md), [unity](../game-verify/unity.md), [unreal](../game-verify/unreal.md), [web](../game-verify/web.md).
+6. **Reply** with the cause, the change, its cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated. Link one source by name for one design decision, say what you took from it, and mark project-specific choices as your own.
 
-In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
+Lesson numbers are starting points; the project's conventions, engine and design goals come first. Plain code edits such as a rename need no lesson.
 
-Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated.
-
-Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
-
-If nothing below fits, the cause may be in another area. [gamedev-translator](../gamedev-translator/SKILL.md) covers symptoms that cross areas.
+## Lessons
 
 | Lesson | Read it when |
 | --- | --- |

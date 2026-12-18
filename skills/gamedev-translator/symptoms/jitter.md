@@ -1,8 +1,10 @@
 # Stutter, jitter or choppy motion
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Does the frame rate drop when it happens? If it does, see `slow.md` or `hitch.md`. If it does not, find what moves at a different rate from the thing it is compared with: physics steps, frames or network updates.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Game feel
 
