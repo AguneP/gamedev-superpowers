@@ -374,12 +374,12 @@
       const key = `${P.seed + S.bump}`;
       if (key !== S.key) { S.key = key; S.t = 0; S.lv = [roomLevel(P.seed + S.bump, true), roomLevel(P.seed + S.bump, false)]; }
       S.t += dt * P.speed;
-      if (S.t > 8.5) { S.bump++; }
+      if (S.t > 7.5) { S.bump++; }
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
       if (!S.lv) return;
-      const walk = U.clamp(S.t / 2, 0, 1), fill = U.clamp((S.t - 2) / 1.5, 0, 1), flood = U.clamp((S.t - 3.5) / 2.5, 0, 1), [a, b] = S.lv;
+      const walk = U.clamp(S.t / 1.2, 0, 1), fill = U.clamp((S.t - 1.2) / 1, 0, 1), flood = U.clamp((S.t - 2.2) / 1.6, 0, 1), [a, b] = S.lv;
       const pct = (lv) => Math.round((100 * lv.order.length) / lv.air);
       U.pair(ctx, H, [
         { label: 'random tiles in every room', good: false, verdict: flood < 1 ? 'checking…' : a.reached ? `exit reached by luck · ${pct(a)}% of air open` : `exit cut off · ${pct(a)}% of air open`, verdictGood: flood >= 1 && a.reached, caption: 'noise makes caves, but nothing promises a way from the door to the exit' },
@@ -864,7 +864,7 @@
 
   // ---------- Navigation mesh generation ----------
   const NW = 30, NH = 24;
-  function navDefault() { const g = new Uint8Array(NW * NH); const box = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y * NW + x] = 1; }; box(7, 0, 9, 14); box(16, 9, 18, 23); box(23, 3, 27, 6); box(2, 18, 10, 19); box(12, 4, 13, 6); return g; }
+  function navDefault() { const g = new Uint8Array(NW * NH); const box = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y * NW + x] = 1; }; box(7, 0, 9, 14); box(16, 9, 18, 23); box(23, 3, 27, 6); box(2, 18, 10, 19); box(23, 13, 25, 15); return g; }
   function navErode(g, r) { const out = new Uint8Array(NW * NH); for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) { let ok = 1; for (let dy = -r; dy <= r && ok; dy++) for (let dx = -r; dx <= r; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= NW || yy >= NH || g[yy * NW + xx]) { ok = 0; break; } } out[y * NW + x] = ok; } return out; }
   function navRects(walk) {
     const id = new Int32Array(NW * NH).fill(-1), rects = [];
@@ -1037,7 +1037,8 @@
     hint: 'Every robot wants the spot straight across the circle. Left: each one aims at its goal and is pushed away by neighbors that get too close. Right: ORCA. Each robot assumes the other will dodge half of the way, turns every neighbor into a half-plane of forbidden velocities, and picks the allowed velocity closest to the one it wants. The inset shows those half-planes for the highlighted robot.',
     params: [range('n', 'Robots', 4, 36, 18, 1, '', { reset: true }), range('tau', 'Time horizon', 0.5, 5, 2, 0.25, ' s'), range('speed', 'Max speed', 30, 120, 60, 5, ' px/s')],
     init(P) {
-      const make = () => Array.from({ length: P.n }, (_, i) => { const a = (i / P.n) * Math.PI * 2, R = 104; return { x: Math.cos(a) * R, y: Math.sin(a) * R, gx: -Math.cos(a) * R, gy: -Math.sin(a) * R, vx: 0, vy: 0, px: 0, py: 0, hue: i / P.n }; });
+      // a perfectly symmetric ring is a known ORCA deadlock (every solution is radial), so starts and goals are jittered a little
+      const make = () => Array.from({ length: P.n }, (_, i) => { const a = (i / P.n) * Math.PI * 2 + Math.sin(i * 12.9898) * 0.12, b = a + Math.PI + Math.sin(i * 78.233) * 0.25, R = 104; return { x: Math.cos(a) * R, y: Math.sin(a) * R, gx: Math.cos(b) * R, gy: Math.sin(b) * R, vx: 0, vy: 0, px: 0, py: 0, hue: i / P.n }; });
       return { t: 0, A: [make(), make()], overlap: [0, 0], done: [null, null], lines: [], n: P.n };
     },
     update(S, dt, P, I) {
@@ -1062,7 +1063,7 @@
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
-      const verdict = (i) => `${S.overlap[i].toFixed(1)} pair·s overlapping · ${S.done[i] != null ? `all home in ${S.done[i].toFixed(1)} s` : 'moving…'}`;
+      const verdict = (i) => { const home = S.A[i].filter((a) => Math.hypot(a.gx - a.x, a.gy - a.y) < 4).length; return `${S.overlap[i].toFixed(1)} pair·s overlapping · ${S.done[i] != null ? `all home in ${S.done[i].toFixed(1)} s` : `${home}/${S.A[i].length} home`}`; };
       U.pair(ctx, H, [
         { label: 'aim at the goal, get pushed apart', good: false, verdict: verdict(0), verdictGood: S.overlap[0] < 0.5, caption: 'pushes only start once robots are already close, so the middle jams and they shove through each other' },
         { label: 'ORCA: pick a velocity that cannot collide', good: true, verdict: verdict(1), verdictGood: S.overlap[1] < 0.5, caption: `each robot plans ${P.tau} s ahead and takes half the dodge; it needs no talk between robots, only their positions and velocities` },
