@@ -6,10 +6,11 @@ interface Base {
   lesson: string;
   prompt: string;
   why: string;
+  source: string;
 }
 
 // For comparisons and quizzes the source lists the correct choice first.
-export type Puzzle = Base & { source: string; hint: string } & (
+export type Puzzle = Base & { hint: string } & (
   | { kind: 'look'; scene: LookScene; variants: string[] }
   | { kind: 'estimate'; unit: string; answer: number; max: number; step: number; tolerance: number }
   | { kind: 'bug'; lines: string[]; answer: number }

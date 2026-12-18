@@ -1,4 +1,4 @@
-import { type Round, tuneDistance, tuneSeconds } from './puzzle';
+import { type LookScene, type Round, tuneDistance, tuneSeconds } from './puzzle';
 import { LOOK_SIZE, TUNE_SIZE, type TuneState, keyFrame, loadKit, lookScene, mountStage, tuneScene } from './scenes';
 import { button, element } from './ui';
 
@@ -58,7 +58,7 @@ function choices(body: HTMLElement, round: Extract<Round, { kind: 'look' | 'quiz
         options[correct].dataset.right = '';
         options[correct].append(element('span', 'daily-mark', '✓'));
       } else {
-        options.find((item) => !item.disabled)?.focus({ preventScroll: true });
+        options.find((item) => !item.disabled)?.focus();
       }
     };
     list.append(option);
@@ -72,17 +72,17 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animated = round.scene !== 'filtering';
   const options = choices(body, round, answer);
-  const controls = element('div', 'daily-actions');
-  const describe = button('Describe scenes', 'daily-text');
+  const controls = element('div', 'daily-actions daily-playback');
+  const describe = button('Descriptions', 'daily-text');
   const captions = (show: boolean) => {
     body.toggleAttribute('data-captions', show);
-    describe.textContent = show ? 'Hide descriptions' : 'Describe scenes';
     describe.setAttribute('aria-pressed', String(show));
   };
   captions(reduced);
   describe.onclick = () => captions(!body.hasAttribute('data-captions'));
   controls.append(describe);
   body.append(controls);
+  options.forEach((option) => option.disabled = true);
   try {
     const kit = await loadKit();
     if (!controls.isConnected) return;
@@ -95,17 +95,23 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
     }
     if (!animated) return;
     const play = button(playing ? 'Ⅱ Pause' : '▶ Play both', 'daily-text');
-    const replay = button('↻ Replay', 'daily-text');
-    const freeze = button('Freeze frame', 'daily-text');
+    // Start both simulations at the input so the player can repeat the same test.
+    const actions: Partial<Record<LookScene, [string, number]>> = {
+      hitstop: ['Strike', 0.52], ledge: ['Jump late', 0.77], landing: ['Jump early', 0.73],
+      bounce: ['Drop', 0], easing: ['Open gates', 0],
+    };
+    const [action, time] = actions[round.scene] ?? ['↻ Replay', 0];
+    const replay = button(action, 'daily-secondary');
+    const freeze = button('Key frame', 'daily-text');
     const run = (start: boolean, position?: number) => {
       playing = start;
       for (const view of views) view.play(playing, position);
       play.textContent = playing ? 'Ⅱ Pause' : '▶ Play both';
     };
     play.onclick = () => run(!playing);
-    replay.onclick = () => run(true, 0);
+    replay.onclick = () => run(true, time);
     freeze.onclick = () => run(false, keyFrame[round.scene]);
-    controls.prepend(play, replay, freeze);
+    controls.prepend(replay, play, freeze);
     for (const option of options) {
       option.addEventListener('click', () => {
         run(false, keyFrame[round.scene]);
@@ -116,13 +122,15 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
     captions(true);
     body.querySelectorAll('canvas').forEach((canvas) => canvas.remove());
     controls.remove();
+  } finally {
+    options.forEach((option) => option.disabled = false);
   }
 }
 
 function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, answer: Answer) {
   const list = element('ol', 'daily-sort');
   const check = button('Check order');
-  const status = element('p', 'daily-note', 'Drag or use the arrows. First event goes at the top.');
+  const status = element('p', 'daily-note', 'Drag the handles or use the arrows. First event goes at the top.');
   status.setAttribute('role', 'status');
   const order = [...round.shown];
   let dragging: number | null = null;
@@ -130,6 +138,7 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
     if (to < 0 || to >= order.length || from === to) return;
     const [name] = order.splice(from, 1);
     order.splice(to, 0, name);
+    check.disabled = false;
     status.textContent = `${name} moved to position ${to + 1} of ${order.length}.`;
     render();
     if (focus) {
@@ -156,9 +165,10 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
       grip.onpointerup = (event) => {
         if (dragging !== i) return;
         const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
-        if (over) move(i, Array.from(list.children).indexOf(over));
         dragging = null;
-        render();
+        for (const item of list.children) item.removeAttribute('data-over');
+        delete row.dataset.dragging;
+        if (over) move(i, Array.from(list.children).indexOf(over));
       };
       grip.onpointercancel = () => { dragging = null; render(); };
       row.append(grip, element('span', '', name));
@@ -168,6 +178,12 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
         arrow.setAttribute('aria-label', `Move ${name} ${up ? 'up' : 'down'}`);
         arrow.disabled = i + direction < 0 || i + direction >= order.length;
         arrow.onclick = () => move(i, i + direction, up ? 'up' : 'down');
+        arrow.onkeydown = (event) => {
+          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+          event.preventDefault();
+          const delta = event.key === 'ArrowUp' ? -1 : 1;
+          move(i, i + delta, delta < 0 ? 'up' : 'down');
+        };
         row.append(arrow);
       }
       return row;
@@ -175,11 +191,17 @@ function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, a
   }
   check.onclick = () => {
     const count = order.filter((item, i) => round.items[i] === item).length;
-    if (answer(count === order.length, count === order.length ? undefined : round.items.join(' → '))) {
-      status.remove();
-      list.querySelectorAll<HTMLElement>('.daily-grip').forEach((grip) => grip.remove());
+    if (answer(count === order.length)) {
+      status.textContent = count === order.length ? 'Your order is correct.' : 'Correct order';
+      list.replaceChildren(...round.items.map((item, i) => {
+        const row = element('li');
+        row.append(element('span', 'daily-key', String(i + 1)), element('span', '', item));
+        return row;
+      }));
     } else {
       status.textContent = `${count} of ${order.length} in the right spot. Try rearranging the list.`;
+      check.disabled = true;
+      list.querySelector<HTMLButtonElement>('button:enabled')?.focus();
     }
   };
   render();
@@ -194,13 +216,14 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
   Object.assign(input, { type: 'range', min: tune ? 100 : 0, max, step: tune ? 5 : round.step, value: tune ? round.reference : max / 2 });
   input.setAttribute('aria-label', 'Your estimate in ' + unit);
   const output = element('output', 'daily-value');
+  const submit = button(tune ? round.verb : 'Lock in');
   const update = () => {
     output.value = `${input.value} ${unit}`;
     input.setAttribute('aria-valuetext', output.value);
+    submit.disabled = false;
   };
   input.oninput = update;
   update();
-  const submit = button(tune ? round.verb : 'Lock in');
   const note = element('p', 'daily-note', tune ? 'Land within 7% of the target.' :
     round.tolerance ? `Within ±${round.tolerance} ${unit} counts.` : 'Find the exact number.');
   const limits = element('div', 'daily-row daily-note');
@@ -234,7 +257,8 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
       last.textContent = '';
       if (!answer(correct, detail)) {
         last.textContent = `${guess} ${unit}${tune ? ' reached ' + Math.round(actual) + ' px' : ''} · Try ${actual < target ? 'higher ↑' : 'lower ↓'}`;
-        submit.disabled = input.disabled = false;
+        input.disabled = false;
+        submit.disabled = true;
         input.focus({ preventScroll: true });
       }
     };

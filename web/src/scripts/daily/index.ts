@@ -19,7 +19,15 @@ export async function mountDaily(root: HTMLElement) {
   calendar.max = dayDate(today - 1);
   calendar.value = dayDate(day === today ? day - 1 : day);
   archive.hidden = today === 1;
-  archive.onkeydown = (event) => { if (event.key === 'Escape') archive.open = false; };
+  archive.onkeydown = (event) => {
+    if (event.key === 'Escape' && archive.open) {
+      archive.open = false;
+      archive.querySelector('summary')!.focus();
+    }
+  };
+  archive.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !archive.contains(event.relatedTarget)) archive.open = false;
+  });
   const chime = sound(root.querySelector<HTMLButtonElement>('[data-sound]')!);
   root.querySelector('[data-number]')!.textContent = '#' + day;
   const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href;
@@ -54,7 +62,7 @@ export async function mountDaily(root: HTMLElement) {
     }));
   }
 
-  function showRound(index: number) {
+  function showRound(index: number, focus = true) {
     clearScenes();
     const round = rounds[index];
     drawTrack(index);
@@ -62,7 +70,8 @@ export async function mountDaily(root: HTMLElement) {
     const top = element('div', 'daily-row daily-step');
     const counter = element('span');
     const updateScore = (run: number) => {
-      counter.textContent = `${score(grades)}/10 · ${run}× combo`;
+      counter.textContent = `${score(grades)}/10` + (run > 1 ? ` · ${run}× combo` : '');
+      counter.toggleAttribute('data-combo', run > 1);
     };
     updateScore(combo(grades));
     top.append(element('span', '', `${index + 1}/5 · ${formats[round.kind][1]}`), counter);
@@ -84,9 +93,9 @@ export async function mountDaily(root: HTMLElement) {
     tip.append(feedback, hint);
     card.append(top, prompt, body, tip);
     stage.replaceChildren(card);
-    if (index || practice) {
+    if (focus) {
       prompt.focus({ preventScroll: true });
-      if (track.getBoundingClientRect().top < 0) track.scrollIntoView({ block: 'start' });
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
 
     let attempt = !practice && days[day].retry ? 1 : 0;
@@ -107,7 +116,7 @@ export async function mountDaily(root: HTMLElement) {
         feedback.textContent = 'Try again · 1 point left';
         hint.open = true;
         feedback.classList.add('daily-miss');
-        tip.scrollIntoView({ block: 'nearest' });
+        tip.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         return false;
       }
       const grade = correct ? (attempt === 1 ? 2 : 1) : 0;
@@ -133,19 +142,18 @@ export async function mountDaily(root: HTMLElement) {
       result.append(element('p', '', round.why));
       const links = element('div', 'daily-actions');
       links.append(lessonLink(root, round));
-      if ('source' in round) {
-        const source = element('a', 'daily-link', 'Source ↗');
-        source.href = round.source;
-        source.target = '_blank';
-        links.append(source);
-      }
+      const source = element('a', 'daily-link', round.kind === 'quiz' ? 'Lesson source ↗' : 'Source ↗');
+      source.href = round.source;
+      source.target = '_blank';
+      links.append(source);
       const last = index === rounds.length - 1;
       const next = button(last ? 'See results →' : 'Next round →');
       next.onclick = () => last ? summary() : showRound(index + 1);
       result.append(links, next);
       card.append(result);
       verdict.focus({ preventScroll: true });
-      result.scrollIntoView({ block: 'nearest' });
+      // Wait until the controls have been replaced with the corrected answer.
+      requestAnimationFrame(() => result.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
       return true;
     }
     mountControls(body, round, answer, views);
@@ -163,7 +171,7 @@ export async function mountDaily(root: HTMLElement) {
     if (!practice) {
       card.append(shareControls({ rounds, grades, day, streak: current, url }));
       const metrics = element('dl', 'daily-stats');
-      for (const [key, value] of [['Played', played], ['Wins', winRate + '%'], ['Streak', current], ['Best', best]]) {
+      for (const [key, value] of [['Played', played], ['Win rate', winRate + '%'], ['Streak', current], ['Best', best]]) {
         const item = element('div');
         item.append(element('dt', '', String(key)), element('dd', '', String(value)));
         metrics.append(item);
@@ -175,10 +183,12 @@ export async function mountDaily(root: HTMLElement) {
         const bar = element('meter');
         bar.max = Math.max(...distribution);
         bar.value = count;
+        bar.setAttribute('aria-label', `${count} runs scoring ${i} out of 10`);
         row.append(String(i), bar, String(count));
         chart.append(row);
       });
       card.append(metrics, chart);
+      card.append(element('p', 'daily-note', `Finish each day to keep your streak. Score ${WIN} or more to win.`));
     } else card.append(element('p', 'daily-note', 'Practice leaves your daily score and streak unchanged.'));
 
     const recap = element('ul', 'daily-recap');
@@ -198,7 +208,7 @@ export async function mountDaily(root: HTMLElement) {
     card.append(element('h3', '', 'Explore the five lessons'), recap, again);
     stage.replaceChildren(card);
     title.focus({ preventScroll: true });
-    if (track.getBoundingClientRect().top < 0) track.scrollIntoView({ block: 'start' });
+    root.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   function intro() {
@@ -214,5 +224,5 @@ export async function mountDaily(root: HTMLElement) {
   }
   intro();
   if (grades.length === rounds.length) summary();
-  else showRound(grades.length);
+  else showRound(grades.length, grades.length > 0);
 }
