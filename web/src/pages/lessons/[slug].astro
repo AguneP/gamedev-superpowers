@@ -17,7 +17,6 @@ import {
   lessonSection,
   lessonWords,
   lessons,
-  questions,
   readingMinutes,
   relatedLessons,
 } from '../../lib/handbook';
@@ -40,7 +39,6 @@ const nextInChapter = chapter.lessons[position + 1];
 const studies = casesFor(lesson.slug);
 const related = relatedLessons(lesson);
 const demo = findDemoScripts(lesson.slug);
-const quiz = questions[lesson.slug];
 const level = lessonLevel(lesson);
 const minutes = readingMinutes(lessonWords(lesson, deepSource));
 
@@ -74,10 +72,6 @@ const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1)
 const description = stripMarks(firstSentences(lesson.text, 2));
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
-// Stable order in the static HTML; the right answer is the first one in the data.
-const quizChoices = quiz
-  ? quiz.answers.map((text, index) => ({ text, correct: index === 0 })).sort((a, b) => a.text.localeCompare(b.text))
-  : [];
 
 // "On this page": the headings a reader can jump to.
 const outline = [
@@ -92,7 +86,6 @@ const outline = [
       ]),
   lesson.family && { id: 'variants', text: 'Trade-offs across variants' },
   studies.length > 0 && { id: 'shipped-games', text: 'Shipped games' },
-  quiz && { id: 'check', text: 'Check your understanding' },
   sources.length > 0 && { id: 'sources', text: 'Sources' },
 ].filter((item): item is { id: string; text: string } => Boolean(item));
 
@@ -293,29 +286,6 @@ const schema = {
       </div>
 
       {
-        quiz && (
-          <section class="quick-check" data-lesson-quiz data-slug={lesson.slug} aria-labelledby="check">
-            <p class="kicker">Check your understanding</p>
-            <h2 id="check" set:html={renderInline(quiz.question)} />
-            <div class="check-choices">
-              {quizChoices.map((choice, index) => (
-                <button type="button" class="check-option" data-correct={choice.correct ? 'true' : 'false'}>
-                  <span class="check-letter" aria-hidden="true">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  <span set:html={renderInline(choice.text)} />
-                </button>
-              ))}
-            </div>
-            <div class="check-feedback" role="status" hidden>
-              <p class="check-verdict" />
-              <p set:html={renderInline(quiz.why)} />
-            </div>
-          </section>
-        )
-      }
-
-      {
         sources.length > 0 && (
           <section class="sources" aria-labelledby="sources">
             <h2 id="sources">Sources</h2>
@@ -426,7 +396,7 @@ const schema = {
 
 <script>
   import { mountDemo } from '../../scripts/demo-player';
-  import { isDone, onProgress, paintProgress, recordQuiz, setDone, setLast } from '../../scripts/progress';
+  import { isDone, onProgress, paintProgress, setDone, setLast } from '../../scripts/progress';
 
   const COPY_FEEDBACK_MS = 1800;
   const root = document.querySelector<HTMLElement>('[data-lesson]')!;
@@ -461,29 +431,6 @@ const schema = {
         button.textContent = 'Copy failed';
       }
       window.setTimeout(() => (button.textContent = 'Copy'), COPY_FEEDBACK_MS);
-    });
-  });
-
-  // Quick check: answer once, then show the right answer and why. A right answer counts as done.
-  document.querySelectorAll<HTMLElement>('[data-lesson-quiz]').forEach((box) => {
-    const buttons = [...box.querySelectorAll<HTMLButtonElement>('.check-option')];
-    const feedback = box.querySelector<HTMLElement>('.check-feedback')!;
-    const verdict = box.querySelector<HTMLElement>('.check-verdict')!;
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        if (box.dataset.answered) return;
-        box.dataset.answered = 'true';
-        const right = button.dataset.correct === 'true';
-        buttons.forEach((option) => {
-          option.disabled = true;
-          if (option.dataset.correct === 'true') option.dataset.state = 'right';
-          else if (option === button) option.dataset.state = 'wrong';
-        });
-        feedback.hidden = false;
-        feedback.dataset.state = right ? 'right' : 'wrong';
-        verdict.textContent = right ? 'Right. Lesson marked as done.' : 'Not quite. The highlighted answer is right, and here is why:';
-        recordQuiz(box.dataset.slug!, right);
-      });
     });
   });
 
@@ -708,118 +655,6 @@ const schema = {
   }
 
   /* Quick check */
-  .quick-check {
-    display: grid;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-top: var(--size-accent-bar) solid var(--color-accent);
-    border-radius: var(--radius-none);
-    background: var(--color-surface);
-  }
-
-  .quick-check h2 {
-    max-width: var(--size-measure);
-    font-size: var(--text-feature);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-normal);
-  }
-
-  .check-choices {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .check-option {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-3);
-    width: 100%;
-    min-height: var(--size-control-large);
-    padding: var(--space-3) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-bg);
-    text-align: left;
-    line-height: var(--leading-snug);
-    transition: border-color var(--duration-fast), background-color var(--duration-fast);
-  }
-
-  .check-option:hover:not(:disabled) {
-    border-color: var(--color-accent);
-  }
-
-  .check-option:disabled {
-    cursor: default;
-  }
-
-  .check-letter {
-    display: grid;
-    place-items: center;
-    width: var(--size-keycap);
-    height: var(--size-keycap);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-mark);
-    color: var(--color-text-muted);
-    font-size: var(--text-tiny);
-    font-weight: var(--weight-strong);
-  }
-
-  .check-option[data-state='right'] {
-    border-color: var(--color-positive);
-    background: var(--color-positive-soft);
-  }
-
-  .check-option[data-state='right'] .check-letter {
-    border-color: var(--color-positive);
-    background: var(--color-positive);
-    color: var(--color-on-action);
-  }
-
-  .check-option[data-state='wrong'] {
-    border-color: var(--color-negative);
-    background: var(--color-negative-soft);
-  }
-
-  .check-option[data-state='wrong'] .check-letter {
-    border-color: var(--color-negative);
-    color: var(--color-negative);
-  }
-
-  .check-option:disabled:not([data-state]) {
-    opacity: 0.6;
-  }
-
-  .check-feedback {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    border-left: var(--size-accent-bar) solid var(--color-negative);
-    background: var(--color-negative-soft);
-    font-family: var(--font-serif);
-    font-size: var(--text-prose-small);
-    line-height: var(--leading-prose);
-  }
-
-  .check-feedback[data-state='right'] {
-    border-left-color: var(--color-positive);
-    background: var(--color-positive-soft);
-  }
-
-  .check-verdict {
-    font-family: var(--font-sans);
-    font-weight: var(--weight-strong);
-  }
-
-  .check-feedback[data-state='right'] .check-verdict {
-    color: var(--color-positive);
-  }
-
-  .check-feedback[data-state='wrong'] .check-verdict {
-    color: var(--color-negative);
-  }
-
   /* Sources */
   .sources {
     display: grid;

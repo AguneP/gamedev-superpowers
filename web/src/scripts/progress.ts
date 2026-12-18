@@ -3,7 +3,7 @@
 // mode, blocked storage): progress then simply is not remembered.
 //
 // The study path (/learn/, ui/learning.js) keeps passed quizzes in 'gfg.passed'; a passed
-// quiz there counts as done here too, and a right answer on a lesson page counts there.
+// quiz there counts as done here too.
 
 const DONE = 'gfg.done';
 const PASSED = 'gfg.passed';
@@ -47,14 +47,6 @@ export function setDone(slug: string, done: boolean) {
     if (passed.delete(slug)) write(PASSED, [...passed]);
   }
   write(DONE, [...marked]);
-  dispatchEvent(new CustomEvent(CHANGE));
-}
-
-export function recordQuiz(slug: string, right: boolean) {
-  if (!right) return;
-  const passed = list(PASSED);
-  passed.add(slug);
-  write(PASSED, [...passed]);
   dispatchEvent(new CustomEvent(CHANGE));
 }
 

@@ -103,17 +103,15 @@ def main():
             page.wait_for_timeout(250)
             assert page.locator(".demo-fidelity").count() == 1, f"Missing fidelity badge on {slug}"
             assert page.locator(".code-block pre").count() >= 1, f"Missing code block on {slug}"
-            assert page.locator("[data-lesson-quiz]").count() == 1, f"Missing quick check on {slug}"
 
-        # Interactive check on bsp-trees: pause, step, quick check click, agent panel
+        # Interactive check on bsp-trees: pause, step, no quiz, agent panel
         page.goto(f"{base}/lessons/bsp-trees/", wait_until="networkidle")
         page.wait_for_selector(".demo canvas")
         page.locator('[data-a="pause"]').click()
         assert page.locator('[data-a="pause"]').get_attribute("aria-label") == "Play"
         page.locator(".demo-more summary").click()
         page.locator('[data-a="step"]').click()
-        page.locator("[data-lesson-quiz] .check-option").first.click()
-        assert page.locator("[data-lesson-quiz] .check-feedback").is_visible()
+        assert page.locator("[data-lesson-quiz]").count() == 0, "Lesson pages should not show a quiz"
         assert page.locator(".agent-panel").count() == 1, "Missing agent panel on bsp-trees"
         assert page.locator("[data-mark-done]").count() == 1, "Missing mark-as-done button"
 
