@@ -1574,3 +1574,156 @@ void main(){ vec2 d=uv-ball.xy; d.x*=res.x/res.y; float l=length(d); if(l>ball.z
     },
   });
 })();
+
+// ---------------------------------------------------------------- async compute and memory bandwidth
+(() => {
+  const { U, define } = window.Demo;
+  const { C } = U;
+
+  // ---------- async compute: two queues sharing one GPU's units ----------
+  // Each pass has a cost in ms when it runs alone and the share of three units it keeps busy then:
+  // [math (ALU), memory bandwidth, geometry front end]. When two passes overlap, graphics keeps
+  // priority (as on AMD GCN and RDNA) and compute gets whatever is left of the tightest unit.
+  const UNITS = [['math', C.info], ['memory', C.violet], ['geometry', C.accent]];
+  const GFX = [
+    { name: 'Shadow maps', ms: 3, d: [0.25, 0.35, 0.85] },
+    { name: 'G-buffer', ms: 4, d: [0.3, 0.85, 0.45] },
+    { name: 'Lighting', ms: 3.5, d: [0.8, 0.5, 0], needs: true },
+    { name: 'Post', ms: 2, d: [0.55, 0.7, 0] },
+  ];
+  const JOBS = {
+    'Light culling (math-heavy)': { name: 'Light culling', ms: 2.5, d: [0.85, 0.2, 0] },
+    'SSAO (memory-heavy)': { name: 'SSAO', ms: 2.5, d: [0.35, 0.85, 0] },
+  };
+  function asyncSim(job, start, async, tax) {
+    const dt = 0.02, seg = { g: [], c: [], use: [] };
+    let t = 0, gi = 0, gLeft = GFX[0].ms, cLeft = job.ms, cStarted = false;
+    let curG = null, curC = null;
+    const open = (list, name, at) => { const s = { name, a: at, b: at }; list.push(s); return s; };
+    for (let guard = 0; guard < 5000 && (gi < GFX.length || cLeft > 1e-6); guard++) {
+      if (!cStarted && (async ? gi >= start : GFX[gi] && GFX[gi].needs)) cStarted = true;
+      const g = gi < GFX.length ? GFX[gi] : null;
+      const blocked = g && g.needs && cLeft > 1e-6;
+      const runC = cStarted && cLeft > 1e-6;
+      const runG = g && !blocked && (async || !runC);
+      let rg = runG ? 1 : 0, rc = 0;
+      if (runC) {
+        if (runG) { rg = 1 / (1 + tax); rc = Math.min(1, ...job.d.map((x, k) => (x > 0 ? Math.max(0, 1 - g.d[k] * rg) / x : 1))) / (1 + tax); }
+        else rc = 1;
+      }
+      const use = UNITS.map((_, k) => (runG ? g.d[k] * rg : 0) + (runC ? job.d[k] * rc : 0));
+      seg.use.push(use);
+      if (runG) { if (!curG || curG.name !== g.name) curG = open(seg.g, g.name, t); curG.b = t + dt; gLeft -= rg * dt; if (gLeft <= 1e-6) { gi++; gLeft = gi < GFX.length ? GFX[gi].ms : 0; curG = null; } }
+      else if (g && blocked) { if (!curG || curG.name !== 'wait') curG = open(seg.g, 'wait', t); curG.b = t + dt; }
+      if (runC) { if (!curC) curC = open(seg.c, job.name, t); curC.b = t + dt; cLeft -= rc * dt; }
+      t += dt;
+    }
+    return { ...seg, total: t, dt };
+  }
+  define('async-compute', {
+    h: 380,
+    fidelity: 'model',
+    modelNote: 'A throughput model, not a GPU: each pass has a fixed cost and a share of math, memory and geometry units, overlapping passes split the tightest unit with graphics first, and the async tax slows both while they overlap. Real overlap depends on the chip, the driver and the cache.',
+    hint: 'One frame of a deferred renderer: shadow maps, G-buffer, lighting and post on the graphics queue, plus one compute job that lighting needs. Top: one queue, so the compute job runs alone just before lighting. Bottom: the job runs on a second, async queue starting at the pass you pick, and the colored strips show how busy each unit is (red means full). Light culling is math-heavy and hides almost for free under the geometry-bound shadow pass. SSAO is memory-heavy: pair it with the G-buffer, which is memory-bound too, and both fight over the same unit, so the frame barely gets faster and the tax can make it slower. The pairing is the whole trick.',
+    params: [
+      { k: 'job', label: 'Compute job', type: 'select', options: Object.keys(JOBS), v: 'Light culling (math-heavy)' },
+      { k: 'start', label: 'Overlap it with', type: 'select', options: ['Shadow maps', 'G-buffer'], v: 'Shadow maps' },
+      { k: 'tax', label: 'Async tax (cache and scheduling contention)', min: 0, max: 30, step: 1, v: 8, unit: ' %' },
+    ],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      const job = JOBS[P.job], start = P.start === 'Shadow maps' ? 0 : 1;
+      const one = asyncSim(job, start, false, 0), two = asyncSim(job, start, true, P.tax / 100);
+      const saved = one.total - two.total;
+      const span = 16, play = (S.t * 4) % (span + 2);
+      U.lanes(ctx, H, [
+        { label: 'one queue: compute waits its turn', good: null, verdict: `${one.total.toFixed(1)} ms per frame`, caption: 'The compute job runs alone, so for 2.5 ms the units the graphics passes were using sit idle and the ones it uses are the only ones busy.' },
+        { label: `async: ${job.name} beside ${P.start}`, good: saved > 0.3, verdict: `${two.total.toFixed(1)} ms · ${saved >= 0 ? 'saves' : 'costs'} ${Math.abs(saved).toFixed(1)} ms`,
+          caption: saved > 0.3 ? 'The two jobs want different units, so the compute job fills gaps the graphics pass left. Fences make lighting wait until it is done.' : 'Both jobs want the same unit. Compute only gets the leftovers, finishes late, and lighting waits for it.' },
+      ], (c, w, h, i) => {
+        const r = i ? two : one, x0 = 104, x1 = w - 14, X = (ms) => x0 + ms / span * (x1 - x0);
+        const rows = [['graphics', 36], ['compute', 60]];
+        rows.forEach(([n, y]) => { U.text(c, n, 12, y + 13, C.mute, 11); c.fillStyle = C.bg2; c.fillRect(x0, y, x1 - x0, 18); });
+        const col = (n) => (n === 'wait' ? C.grid : n === job.name ? C.pink : [C.blue, C.teal, C.yellow, C.good][GFX.findIndex((g) => g.name === n)]);
+        for (const [list, y] of [[r.g, 36], [r.c, 60]]) for (const s of list) {
+          const a = X(s.a), b = X(s.b); c.fillStyle = col(s.name); c.fillRect(a, y, Math.max(1, b - a - 1), 18);
+          if (s.name === 'wait') { c.strokeStyle = C.bad; c.setLineDash([3, 3]); c.strokeRect(a + 0.5, y + 0.5, b - a - 1, 17); c.setLineDash([]); }
+          const label = s.name === 'wait' ? 'idle' : s.name;
+          if (b - a > 42) U.text(c, label, (a + b) / 2, y + 13, s.name === 'wait' ? C.bad : C.bg, 10, 'center');
+        }
+        UNITS.forEach(([n, hue], k) => {
+          const y = 88 + k * 17; U.text(c, n, 12, y + 11, C.mute, 10); c.fillStyle = C.bg2; c.fillRect(x0, y, x1 - x0, 14);
+          r.use.forEach((u, j) => { const v = Math.min(1, u[k]); if (v <= 0) return; c.fillStyle = u[k] > 0.985 ? C.bad : hue; c.globalAlpha = 0.25 + 0.75 * v; c.fillRect(X(j * r.dt), y + 14 - 14 * v, Math.max(1, (x1 - x0) / span * r.dt + 0.5), 14 * v); });
+          c.globalAlpha = 1;
+        });
+        c.fillStyle = C.ink; c.fillRect(X(r.total), 30, 2, 116);
+        U.text(c, `${r.total.toFixed(1)} ms`, X(r.total) + 4, 156, C.ink, 10);
+        if (play < r.total) { c.fillStyle = 'rgba(243,239,224,0.35)'; c.fillRect(X(play), 32, 1, 114); }
+      });
+    },
+  });
+
+  // ---------- memory bandwidth: count the bytes a frame moves ----------
+  const RES = { '1080p': [1920, 1080], '1440p': [2560, 1440], '4K': [3840, 2160] };
+  const GB = {
+    'Lean: 3 × RGBA8 + depth (16 B/px)': 16,
+    'Fat: 4 × RGBA16F + depth (36 B/px)': 36,
+    'Visibility buffer: IDs + depth (8 B/px)': 8,
+  };
+  const BUS = { '~450 GB/s (mid-range desktop GPU)': 450, '~90 GB/s (handheld APU)': 90, '~50 GB/s (phone)': 50 };
+  function bwPasses(P) {
+    const [w, h] = RES[P.res], px = w * h, g = GB[P.gbuf], hdr = P.hdr.startsWith('RGBA16F') ? 8 : 4, vis = g === 8;
+    const L = [
+      { name: 'G-buffer', b: px * g * P.over, hue: C.blue },
+      { name: vis ? 'Material resolve + lighting' : 'Lighting', b: px * (g + hdr) + (vis ? px * 24 : 0), hue: C.teal },
+    ];
+    for (let i = 0; i < P.post; i++) L.push({ name: `Post ${i + 1}`, b: px * hdr * 2, hue: [C.yellow, C.accent, C.pink, C.violet][i % 4] });
+    L.push({ name: 'To screen', b: px * (hdr + 4), hue: C.good });
+    return { L, px, g, hdr, total: L.reduce((a, p) => a + p.b, 0) };
+  }
+  define('memory-bandwidth', {
+    h: 320,
+    fidelity: 'model',
+    modelNote: 'Arithmetic, not a measurement: every full-screen read and write is counted once at its format size, with no cache hits, no tile memory and no framebuffer compression. Real GPUs move less thanks to caches and delta color compression, and the visibility buffer resolve here assumes 24 bytes of material data per pixel.',
+    hint: 'Every full-screen pass reads some targets and writes others, and every byte crosses the memory bus. Top: the bytes one frame moves, pass by pass. Bottom: how much of a 60 fps frame the bus needs just to carry them, before a single shader instruction. Switch to 4K, a fat G-buffer and a handheld: the bus alone eats a large share of the frame. Then try a leaner G-buffer, R11G11B10F instead of RGBA16F, or fewer post passes, and watch the bar shrink. The visibility buffer writes 8 bytes per pixel instead of 16 to 36, which is why Nanite-style renderers use it.',
+    params: [
+      { k: 'res', label: 'Resolution', type: 'select', options: Object.keys(RES), v: '1440p' },
+      { k: 'gbuf', label: 'G-buffer layout', type: 'select', options: Object.keys(GB), v: 'Fat: 4 × RGBA16F + depth (36 B/px)' },
+      { k: 'hdr', label: 'HDR color format', type: 'select', options: ['RGBA16F (8 B/px)', 'R11G11B10F (4 B/px)'], v: 'RGBA16F (8 B/px)' },
+      { k: 'post', label: 'Full-screen post passes', min: 1, max: 10, step: 1, v: 6 },
+      { k: 'over', label: 'G-buffer overdraw', min: 1, max: 3, step: 0.1, v: 1.4, unit: '×' },
+      { k: 'bus', label: 'Memory bandwidth', type: 'select', options: Object.keys(BUS), v: '~90 GB/s (handheld APU)' },
+    ],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      U.clear(ctx, H);
+      const R = bwPasses(P), bus = BUS[P.bus], ms = R.total / (bus * 1e9) * 1000, share = ms / 16.67;
+      const MB = (b) => (b / 1048576).toFixed(0);
+      U.lanes(ctx, H, [
+        { label: 'bytes moved per frame', good: null, verdict: `${MB(R.total)} MB · ${(R.total * 60 / 1e9).toFixed(1)} GB/s at 60 fps`,
+          caption: `${(R.px / 1e6).toFixed(1)} million pixels × ${R.g} bytes of G-buffer, plus every read and write of the ${R.hdr}-byte HDR target.` },
+        { label: `memory bus at ${bus} GB/s`, good: share < 0.25, verdict: `${ms.toFixed(1)} ms of 16.7 · ${(share * 100).toFixed(0)}% of the frame`,
+          caption: share < 0.25 ? 'The bus has room; shader math or geometry is more likely the limit.' : 'Moving bytes alone takes a big share of the frame. Shrink formats and merge passes before optimizing shader math.' },
+      ], (c, w, h, i) => {
+        const x0 = 14, x1 = w - 14;
+        if (i === 0) {
+          let x = x0; const sc = (x1 - x0) / Math.max(R.total, 1);
+          const lit = Math.floor((S.t * 2.5) % R.L.length);
+          R.L.forEach((p, k) => { const pw = p.b * sc; c.fillStyle = p.hue; c.globalAlpha = k === lit ? 1 : 0.7; c.fillRect(x, 46, Math.max(1, pw - 2), 34); c.globalAlpha = 1;
+            if (pw > 46) { U.text(c, p.name, x + 4, 96, C.ink, 10); U.text(c, `${MB(p.b)} MB`, x + 4, 110, C.mute, 10); }
+            x += pw; });
+          return;
+        }
+        const scale = (x1 - x0) / 16.67, y = 46;
+        c.fillStyle = C.bg2; c.fillRect(x0, y, x1 - x0, 34);
+        let x = x0; for (const p of R.L) { const pw = Math.min(p.b / (bus * 1e9) * 1000 * scale, x1 - x); if (pw <= 0) break; c.fillStyle = p.hue; c.fillRect(x, y, Math.max(1, pw - 1), 34); x += pw; }
+        const sweep = x0 + ((S.t * 0.6) % 1) * (x1 - x0); c.fillStyle = 'rgba(243,239,224,0.4)'; c.fillRect(sweep, y - 4, 1, 42);
+        for (let m = 0; m <= 16; m += 4) { U.text(c, `${m} ms`, x0 + m * scale, y + 52, C.mute, 10, m ? 'center' : 'left'); c.fillStyle = C.line; c.fillRect(x0 + m * scale, y + 36, 1, 4); }
+        U.text(c, 'everything else: geometry, shading, shadows', Math.min(x + 8, x1 - 230), y + 22, C.mute, 10);
+      });
+    },
+  });
+})();

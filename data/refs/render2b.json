@@ -1070,5 +1070,135 @@
   "vr": "Simulate once and draw for both eyes; depth-buffer collision must use one eye's depth (or a combined one), so particles near edges can collide differently per eye. Watch overdraw, which costs double in stereo.",
   "avoid": "Keep particles on the CPU when they must drive gameplay (damage, pickups), when counts are small (a few hundred), or on targets without compute. Avoid depth-buffer collision for effects that must collide with off-screen geometry; use distance fields or simple shapes.",
   "verify": "Capture a frame and confirm there is no GPU-to-CPU readback and no per-frame buffer upload larger than the emitter parameters. Raise the count to the target (for example 1M) and measure simulate and draw GPU time separately. Check the alive count stays stable with constant emission. Drop particles on a floor and walls and confirm they do not tunnel at the expected maximum speed."
+ },
+ "async-compute": {
+  "symptoms": [
+   "GPU profiler shows units idle during shadow or depth passes",
+   "async compute made the frame slower",
+   "compute queue work flickers or corrupts on one vendor",
+   "frame time did not improve after moving work to a compute queue",
+   "how to overlap compute and graphics work"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "talk",
+    "title": "Deep Dive: Asynchronous Compute",
+    "by": "Stephan Hodes (AMD) and Alex Dunn (NVIDIA)",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://gpuopen.com/download/GDC2017-Asynchronous-Compute-Deep-Dive.pdf",
+    "why": "The joint AMD and NVIDIA talk: queue types, the async tax, good pairings (geometry-limited shadow rendering beside ALU-heavy light culling) and poor ones (bandwidth-limited G-buffer beside bandwidth-limited SSAO), resource contention and fence models. Always profile async on and off."
+   },
+   {
+    "kind": "article",
+    "title": "Leveraging Asynchronous Queues for Concurrent Execution",
+    "by": "Stephan Hodes (AMD)",
+    "year": 2016,
+    "venue": "AMD GPUOpen",
+    "url": "https://gpuopen.com/learn/concurrent-execution-asynchronous-queues/",
+    "why": "How GCN schedules wavefronts from several queues on the same compute units, what the graphics queue can do that compute queues cannot, and a measured case where moving an upload to a copy queue saved almost 10 percent of the frame."
+   },
+   {
+    "kind": "article",
+    "title": "Advanced API Performance: Async Compute and Overlap",
+    "by": "Vladimir Bondarev and Sriharsha Niverty (NVIDIA)",
+    "year": 2021,
+    "venue": "NVIDIA Technical Blog",
+    "url": "https://developer.nvidia.com/blog/advanced-api-performance-async-compute-and-overlap",
+    "why": "NVIDIA's do and don't list: pick pairs by unit throughput, not only by occupancy; throughputs cannot stack past 100 percent; do not use queue priorities to order work; fences between the async and sync queues."
+   },
+   {
+    "kind": "docs",
+    "title": "Multi-engine synchronization",
+    "by": "Microsoft",
+    "year": 2025,
+    "venue": "Direct3D 12 programming guide",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization",
+    "why": "The D3D12 model of 3D, compute and copy engines, one queue per engine, and fences as the only way to order work between them, with a worked copy, compute and draw example."
+   },
+   {
+    "kind": "code",
+    "title": "Using async compute to saturate GPU",
+    "by": "Khronos Vulkan Samples",
+    "year": null,
+    "venue": "Vulkan Samples (GitHub)",
+    "url": "https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html",
+    "why": "A runnable Vulkan sample that moves a compute post pass to a second queue beside fragment work, with queue family ownership transfers, and reports a modest measured win (21.8 ms against 22.9 ms)."
+   }
+  ],
+  "engines": {
+   "unity": "Unity exposes async compute through CommandBuffer.ExecuteCommandBufferAsync / Graphics.ExecuteCommandBufferAsync with ComputeQueueType and GraphicsFence; HDRP can run some passes (light lists, SSAO, contact shadows, volumetric voxelization) async, toggled in the HDRP frame settings. Check SystemInfo.supportsAsyncCompute.",
+   "unreal": "Unreal's RDG lets passes run async with ERDGPassFlags::AsyncCompute; r.RDG.AsyncCompute toggles it globally and features such as Lumen and DFAO have their own async cvars. Compare with stat gpu and Unreal Insights GPU tracks for async on and off.",
+   "godot": "Godot 4's RenderingDevice does not expose a separate async compute queue to scripts; compute work runs on the main queue. Order compute and draw work in one frame and profile with RenderDoc or a vendor profiler instead."
+  },
+  "vr": "VR frames are tight and often bandwidth-bound; async compute can hide culling or simulation under the eye renders, but measure on the headset GPU, and keep async jobs short so they never delay the compositor's deadline.",
+  "avoid": "Do not pair two passes bound by the same unit. Do not ship async without a measured gain on each target GPU, and keep a synchronous fallback. Do not use queue priorities to order work. Do not add async compute on WebGL or platforms without separate queues.",
+  "verify": "Capture with async off and on and compare GPU frame time over 300 frames per target GPU. In the profiler timeline, confirm the compute work overlaps the intended graphics pass and that the graphics queue does not stall at the fence. Check unit throughput during the overlap: neither unit pinned above its solo peak, and no new cache-thrash stalls."
+ },
+ "memory-bandwidth": {
+  "symptoms": [
+   "a simple post effect got much slower at 4K",
+   "the game is slow on handhelds or phones but fine on desktop",
+   "GPU time does not drop when shaders get cheaper",
+   "G-buffer pass is expensive",
+   "profiler shows high DRAM traffic or memory-bound passes"
+  ],
+  "refs": [
+   {
+    "first": true,
+    "kind": "paper",
+    "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
+    "by": "Christopher A. Burns and Warren A. Hunt",
+    "year": 2013,
+    "venue": "Journal of Computer Graphics Techniques (JCGT), vol. 2, no. 2",
+    "url": "https://jcgt.org/published/0002/02/04/",
+    "why": "Counts the bytes of a deferred G-buffer (16 to 32 bytes per sample, tens of GB/s at 60 Hz with MSAA) and replaces it with a buffer of triangle and instance IDs, shading later from cache. The idea behind Nanite-style visibility buffers."
+   },
+   {
+    "kind": "article",
+    "title": "The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering",
+    "by": "Peter Harris (Arm)",
+    "year": 2014,
+    "venue": "Arm Community blog",
+    "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering",
+    "why": "Why mobile GPUs render in 16x16 tiles: external DRAM costs around 120 mW per GB/s, a 1080p framebuffer working set is 16 MB and 4K is 64 MB, and keeping a tile on chip avoids most of that traffic."
+   },
+   {
+    "kind": "article",
+    "title": "Getting the Most Out of Delta Color Compression",
+    "by": "Chris Brennan (AMD)",
+    "year": 2016,
+    "venue": "AMD GPUOpen",
+    "url": "https://gpuopen.com/dcc-overview/",
+    "why": "How desktop GPUs compress render targets losslessly in blocks to save bandwidth, and what silently turns it off: shader-readable or UAV usage, clears to values other than 0 and 1, and formats the hardware cannot compress."
+   },
+   {
+    "kind": "docs",
+    "title": "RDNA Performance Guide",
+    "by": "AMD GPUOpen",
+    "year": 2023,
+    "venue": "AMD GPUOpen",
+    "url": "https://gpuopen.com/learn/rdna-performance-guide/",
+    "why": "Current render-target advice: avoid storage usage and typeless or mutable formats on render targets, write all channels because partial writes disable compression, and keep mipmapped render-target arrays in mind."
+   },
+   {
+    "kind": "article",
+    "title": "Vulkan Multipass at GDC 2017",
+    "by": "Arm",
+    "year": 2017,
+    "venue": "Arm Community blog",
+    "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/vulkan-multipass-at-gdc-2017",
+    "why": "Deferred shading with Vulkan subpasses on a tile-based GPU: the G-buffer stays in tile memory and is never written to DRAM, with transient attachments and lazily allocated memory."
+   }
+  ],
+  "engines": {
+   "unity": "In URP use the Rendering Debugger and Frame Debugger to see target formats; pick HDR precision (32-bit R11G11B10 vs 64-bit) in the URP asset, enable Native RenderPass for tile GPUs, and set Depth Texture / Opaque Texture only when needed, since each is an extra copy.",
+   "unreal": "r.SceneColorFormat and r.GBufferFormat choose target precision; Unreal Insights and stat gpu show per-pass cost, and the mobile renderer keeps the G-buffer on tile with r.Mobile.ShadingPath and framebuffer fetch where supported.",
+   "godot": "Godot 4's Mobile renderer uses fewer and smaller targets and subpasses for tile GPUs; Compatibility is lighter still. Disable unused screen-space effects in the Environment, each of which adds full-screen passes."
+  },
+  "vr": "Standalone VR runs two high-resolution eyes on a phone-class tile GPU, so bandwidth dominates: keep everything in one render pass, avoid full-screen post effects, use foveated rendering and MSAA resolved on tile, never read back depth or color mid-frame.",
+  "avoid": "Do not upgrade every target to RGBA16F or RGBA32F by default. Do not add a full-screen pass for an effect that can be merged into an existing one. Do not store transient attachments on tile-based GPUs. Do not judge a pass by instruction count when its counters show it is memory-bound.",
+  "verify": "Write the bytes-per-frame table and compare it with DRAM read and write counters from the vendor profiler (RGP, Nsight, Arm Performance Studio, Xcode). After each change, confirm DRAM traffic dropped and the pass time fell; on tile GPUs, confirm no unexpected loads or stores per render pass."
  }
 }

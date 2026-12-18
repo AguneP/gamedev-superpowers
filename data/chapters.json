@@ -416,6 +416,7 @@
      "shader-compilation-hitches",
      "multithreading",
      "gpu-frame-captures",
+     "memory-bandwidth",
      "temporal-reprojection",
      "upscaling",
      "hi-z-occlusion-culling",
@@ -434,6 +435,7 @@
      "webgpu",
      "gpu-particles",
      "parallel-prefix-sum",
+     "async-compute",
      "gpu-radix-sort",
      "gpu-driven-rendering"
     ]

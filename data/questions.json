@@ -4543,5 +4543,23 @@
    "Move the simulation back to the CPU so the count is known before the draw is recorded"
   ],
   "why": "Reading back forces the CPU to wait for the GPU to finish the simulation (or to use stale data from frames ago), serializing the pipeline. An indirect draw takes its instance count from GPU memory, so the CPU never needs to know it."
+ },
+ "async-compute": {
+  "question": "You moved SSAO to an async compute queue so it overlaps the G-buffer pass, expecting to hide its 2.5 ms. The frame got 0.3 ms slower instead. What is the most likely cause?",
+  "answers": [
+   "SSAO and the G-buffer are both bandwidth-bound, so they fight over memory and add contention",
+   "Async queues always run at lower clock speeds, so anything moved there takes longer",
+   "The compute queue cannot read textures, so SSAO falls back to a slower buffer path"
+  ],
+  "why": "Async compute only helps when the two jobs are limited by different units. Two bandwidth-bound passes share one saturated bus, so compute gets leftovers, finishes late, the consumer waits on the fence, and cache contention (the async tax) slows both. Pair SSAO with a geometry-bound pass, such as shadow maps, instead."
+ },
+ "memory-bandwidth": {
+  "question": "A six-pass post stack runs in 1.1 ms at 1080p on desktop, but 7 ms at 1440p on a handheld PC. Simplifying the shader math in each pass saves almost nothing. What should you try first?",
+  "answers": [
+   "Cut the bytes: smaller HDR formats, merge passes, run blurs at half resolution",
+   "Raise the shader model so the compiler can emit faster math instructions",
+   "Add more post passes with simpler math so each one finishes sooner"
+  ],
+  "why": "Each full-screen pass reads and writes whole images, so its cost follows bytes moved divided by bus bandwidth, which grows with resolution and is several times lower on a handheld. When math cuts do nothing the pass is memory-bound: shrink formats (R11G11B10F instead of RGBA16F), merge passes and reduce resolution."
  }
 }

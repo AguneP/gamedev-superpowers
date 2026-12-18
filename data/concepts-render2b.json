@@ -797,5 +797,99 @@
   "category": "GPU programming",
   "num": "396",
   "level": "core"
+ },
+ {
+  "slug": "async-compute",
+  "name": "Async compute",
+  "tagline": "a second queue that fills the units a graphics pass leaves idle, if you pair the jobs well",
+  "text": "Watch a GPU profiler during a shadow-map pass and most of the chip is idle: drawing depth is limited by the geometry front end, so the math units wait with nothing to do. Meanwhile a math-heavy compute job, such as sorting lights into tiles, sits in line behind it.\n\nModern GPUs have more than one ==command queue==: a graphics queue, one or more ==compute queues== and copy queues, and D3D12, Vulkan and the consoles let you feed them separately. Work on the compute queue can run at the same time as graphics work, on the same cores, filling the gaps. That is ==async compute==. The queues are not independent: they share the cores, registers, caches and memory bus, and you join them with ==fences== where one needs the other's result.\n\nSo the gain depends on pairing. AMD and NVIDIA's joint GDC 2017 talk gives the rule with an example: a geometry-limited shadow pass beside ALU-heavy light culling is a good pair; a bandwidth-bound G-buffer beside bandwidth-bound SSAO is a poor one, because both fight over the same unit. Overlap also costs an ==async tax== in cache thrashing and scheduling, so a bad pair can make the frame slower. Typical wins are a few percent of the frame, and you keep a non-async path and profile both on every target.",
+  "prompt": "Move a compute pass to an async compute queue only when profiling shows a candidate pair. 1) Capture a frame and record, per pass, the top limiting unit (geometry/raster, ALU, memory bandwidth) from the vendor profiler. 2) Pair a compute job with a graphics pass that is limited by a different unit (for example ALU-bound light culling or BVH build beside geometry-bound shadow or depth passes). Do not pair two bandwidth-bound passes. 3) Submit the job on a compute queue (D3D12 COMMAND_LIST_TYPE_COMPUTE, a Vulkan queue family with COMPUTE and without GRAPHICS), signal a fence when it finishes, and wait on that fence on the graphics queue just before the first consumer. Transfer resource ownership (Vulkan queue family release/acquire barriers or D3D12 common state) at both ends. 4) Keep the synchronous path behind a toggle and compare GPU frame time over 300 frames for async on and off on each target GPU; ship async only where it wins. 5) Keep async jobs short enough to finish before their consumer, and do not rely on queue priorities to order work.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it on D3D12, Vulkan or consoles when a frame has a compute job (light culling, particle simulation, BVH builds, SSAO, histograms) that could run beside a graphics pass bound by a different unit. Skip it on WebGL, on hardware or drivers that serialize queues, and whenever profiling shows no gain: a synchronous compute pass is simpler and easier to debug."
+   ],
+   [
+    "Implementation example",
+    "```\n// one frame, D3D12-style\ngfx.Execute(shadowPasses);                // geometry-bound\ncomp.Execute(lightCulling);               // ALU-bound, runs beside the shadows\ncomp.Signal(fence, ++value);\ngfx.Execute(gbuffer);\ngfx.Wait(fence, value);                   // lighting needs the light lists\ngfx.Execute(lighting);\ngfx.Execute(post);\n// measure: GPU frame time with the job on comp vs. inlined on gfx\n```"
+   ],
+   [
+    "Common mistakes",
+    "Pairing two passes that are bound by the same unit, such as a G-buffer and SSAO that both need bandwidth. Waiting on the fence too early, so the graphics queue stalls anyway. Forgetting queue ownership transfers, which shows up as flicker or corrupted data on one vendor only. Assuming a gain without measuring async off; the tax from cache contention can make the frame slower. Long async jobs that are still running when their result is needed."
+   ],
+   [
+    "Why it matters today",
+    "Console games have used async compute since the PS4 and Xbox One generation, and it is how modern renderers hide work such as ray-tracing acceleration structure builds, GPU culling and particle simulation. Upscalers and frame generation also schedule work on separate queues, so knowing how queues share a GPU explains many performance surprises."
+   ]
+  ],
+  "related": [
+   [
+    "gpu-architecture",
+    "How a GPU runs your code"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "memory-bandwidth",
+    "Memory bandwidth budgets"
+   ]
+  ],
+  "category_id": "gpu",
+  "category": "GPU programming",
+  "num": "397",
+  "level": "core"
+ },
+ {
+  "slug": "memory-bandwidth",
+  "name": "Memory bandwidth budgets",
+  "tagline": "count the bytes every full-screen pass reads and writes, before you count instructions",
+  "text": "A post effect that is three lines of shader code is cheap at 1080p on your desktop, then takes several times longer at 4K, or on a handheld PC. The math did not change; the bytes did. Every full-screen pass reads whole images from memory and writes whole images back, and that traffic has a speed limit.\n\nThat limit is ==memory bandwidth==: about 450 GB/s on a mid-range desktop card, far less on a handheld or a phone. Count it like money. A 4K frame has 8.3 million pixels; a ==G-buffer== of four RGBA16F targets is 32 bytes per pixel before depth, so writing it once is 265 MB, and the lighting pass reads it all back. An RGBA16F HDR target is 8 bytes per pixel, and every post pass reads it and writes it again. Add the passes up, multiply by 60 frames, and divide by the bus speed: that is the floor under your frame time before a single shader instruction runs.\n\nThe fixes are about bytes. Smaller ==render target formats== (R11G11B10F instead of RGBA16F, packed normals), fewer passes by merging effects into one, and keeping data on chip: tile-based mobile GPUs keep a whole tile in fast memory and never write a transient G-buffer out if the render pass says so. Desktop GPUs compress render targets with ==delta color compression==, which works only if you clear to 0 or 1 and avoid partial writes. The visibility buffer (Burns and Hunt, JCGT 2013) writes only triangle and instance IDs, about 8 bytes per pixel, and shades later.",
+  "prompt": "Build a bandwidth budget before tuning shaders. 1) List every full-screen pass with its input and output targets, their formats (bytes per pixel) and resolution. 2) Compute bytes per frame = sum over passes of pixels x (bytes read + bytes written), with G-buffer writes multiplied by measured overdraw. 3) Divide by the target GPU's DRAM bandwidth to get a minimum time; flag the budget when it exceeds 25 percent of the frame. 4) Cut bytes: use R11G11B10F or RGBA8 where precision allows, pack normals into two channels (octahedral), merge adjacent full-screen passes (tone map, grade, vignette, grain in one), run blur and bloom chains at half resolution. 5) On tile-based GPUs, put G-buffer passes in one render pass with subpasses or framebuffer fetch, use LOAD_OP_CLEAR or DONT_CARE and STORE_OP_DONT_CARE for transient attachments (lazily allocated memory). 6) On desktop, clear render targets to 0 or 1, write all channels, avoid UAV/storage usage and typeless formats on render targets so compression stays enabled. 7) Confirm with the profiler's DRAM read/write counters before and after each change.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a bandwidth budget whenever resolution goes up, when you target handhelds, phones or standalone VR, and whenever a pass got slower after a format or resolution change with no shader change. It matters most for deferred renderers and long post stacks, where whole-screen images are read and written many times per frame."
+   ],
+   [
+    "Implementation example",
+    "```\n// 4K deferred frame, bytes per frame\npx      = 3840 * 2160                 // 8.3 M\ngbuffer = px * 36 * 1.4               // 4 x RGBA16F + depth, 1.4x overdraw = 418 MB\nlight   = px * (36 + 8)               // read G-buffer, write HDR      = 365 MB\npost    = 6 * px * 8 * 2              // six read+write HDR passes     = 796 MB\ntotal   = 1.58 GB -> 95 GB/s at 60 fps\nfloor   = total / 90 GB/s             // ~17.5 ms on a handheld: over budget before any math\n```"
+   ],
+   [
+    "Common mistakes",
+    "Measuring shader instruction counts while the pass is waiting on memory. RGBA16F or RGBA32F for every intermediate target out of habit. One full-screen pass per small effect, each reading and writing the whole image. Storing transient attachments on mobile (STORE_OP_STORE on a depth buffer nobody reads), which writes megabytes per frame for nothing. Partial-channel writes, storage usage or typeless formats on render targets, which silently disable framebuffer compression."
+   ],
+   [
+    "Why it matters today",
+    "Resolution has grown faster than memory bandwidth: 4K has four times the pixels of 1080p, while handheld PCs and phones share a narrow memory bus between CPU and GPU. Tile-based mobile GPUs, framebuffer compression, upscalers that render fewer pixels and visibility buffers in Nanite-style renderers all exist mostly to move fewer bytes."
+   ]
+  ],
+  "related": [
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "render-scale",
+    "Render scale and dynamic resolution"
+   ],
+   [
+    "virtualized-geometry",
+    "Virtualized geometry"
+   ]
+  ],
+  "category_id": "perf",
+  "category": "Performance",
+  "num": "398",
+  "level": "core"
  }
 ]

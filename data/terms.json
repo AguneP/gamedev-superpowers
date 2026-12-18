@@ -3284,5 +3284,33 @@
   "VFX Graph",
   "GPUParticles3D",
   "indirect draw"
+ ],
+ "async-compute": [
+  "async compute",
+  "asynchronous compute",
+  "compute queue",
+  "multiple queues",
+  "queue overlap",
+  "fence",
+  "ExecuteCommandBufferAsync",
+  "ERDGPassFlags::AsyncCompute",
+  "async tax",
+  "concurrent execution",
+  "overlap compute and graphics"
+ ],
+ "memory-bandwidth": [
+  "memory bandwidth",
+  "bandwidth bound",
+  "GB/s",
+  "render target format",
+  "G-buffer size",
+  "bytes per pixel",
+  "R11G11B10F",
+  "delta color compression",
+  "DCC",
+  "tile memory",
+  "transient attachment",
+  "visibility buffer",
+  "DRAM traffic"
  ]
 }
