@@ -29,7 +29,7 @@ David Hanson described the arena idea in 1990: group allocations by lifetime and
 
 ## The complete program
 
-It builds with any C11 compiler: `cc -std=c11 -O2 -DNDEBUG arena.c -o arena`, and runs clean under AddressSanitizer and UBSan. (The numbers here came from `zig cc` on Windows, linking the Windows C runtime's `malloc`; Linux and macOS allocators are faster, so run it on yours.)
+It builds with any C11 compiler: `cc -std=c11 -O2 -DNDEBUG arena.c -o arena`, and runs clean under AddressSanitizer and UBSan. (The numbers here came from `zig cc` on Windows, linking the Windows C runtime's `malloc`; other platforms' allocators differ, so run it on yours.)
 
 ```c
 // Arena, pool and a first-fit heap, side by side. Build: cc -O2 arena.c -o arena && ./arena

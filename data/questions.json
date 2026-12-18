@@ -1116,22 +1116,22 @@
   ]
  },
  "entity-component-system": {
-  "question": "A movement loop reads only position and velocity (16 bytes/entity) across 100,000 entities stored in 192-byte heap objects. Why is a Structure-of-Arrays layout dramatically faster?",
+  "question": "Your archetype ECS stores 15 short combat statuses (burning, wet, stunned...) as tag components. Profiling a big fight shows frame spikes in 'move entity to archetype' and thousands of tiny chunks. What is going on, and what is the usual fix?",
   "answers": [
-   "Every 64-byte cache line holds 16 contiguous floats instead of wasting ~90% of fetched memory on cold fields and pointer chases",
-   "Arrays of floats execute on the GPU automatically without compute shaders",
-   "SoA reduces the number of arithmetic instructions needed to add velocity to position"
+   "Every status toggle changes the entity's component set, so it is copied to another table; keep statuses as a bitmask field in one component",
+   "Tag components are zero bytes, so the spikes come from the scheduler; run the status systems on more worker threads instead",
+   "Each tag adds a query to every system; merge all systems that read statuses into one large system to cut query overhead"
   ],
-  "why": "RAM latency (~80-100 ns) dominates simple math. Packing only hot fields contiguously fills L1 cache lines with useful data, engages the hardware prefetcher, and lets the compiler auto-vectorize.",
+  "why": "In an archetype ECS each unique component combination is its own table. Adding or removing a tag is a structural change that moves the entity's data to another table, and 15 independent tags allow thousands of combinations with a few entities each. Data that toggles often belongs in a field, not in the component set.",
   "practice": [
    {
-    "question": "In an archetype-based ECS, you represent 15 transient combat statuses (burning, wet, stunned...) as separate zero-sized tag components. What happens at runtime?",
+    "question": "A movement system reads only position and velocity (16 bytes) from 100,000 entities that are 192-byte heap objects. After moving to packed component arrays it runs about 8 times faster. Where does most of the gain come from?",
     "answers": [
-     "Entities fracture into thousands of tiny archetypes and pay copy costs every time a status toggles",
-     "All entities stay in a single contiguous array because tags have zero byte size",
-     "Query iteration becomes faster because each archetype holds fewer entities"
+     "Each 64-byte cache line now holds only the fields the loop reads, so far fewer lines are fetched from memory",
+     "Packed arrays let the CPU skip the floating-point additions for entities whose velocity is zero",
+     "Component arrays are moved to the GPU by the engine, which runs the movement loop in parallel"
     ],
-    "why": "Each unique combination of components creates a separate archetype table. Frequently toggling tag components causes constant archetype migrations and fragments chunks; use a bitmask field instead."
+    "why": "The loop is limited by memory, not arithmetic. With 192-byte objects each entity costs three or more cache lines for 16 useful bytes; packed arrays deliver 4 entities per line and a linear pattern the prefetcher can follow."
    }
   ]
  },
