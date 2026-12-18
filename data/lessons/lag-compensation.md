@@ -197,6 +197,59 @@ struct RewindScope {
 };
 ```
 
+### Run it: a self-checking test for the code above
+
+Paste this below the code above and compile it with C++17 (it was built with MSVC `/W4` and runs clean with and without `-DNDEBUG`). It records one second and a half of a target strafing at `6 m/s`, fires from the position the shooter saw `150 ms` ago, and checks four things: the shot misses without a rewind, hits inside `RewindScope`, leaves the live position untouched afterwards, and a forged `600 ms` view time is clamped to `200 ms`.
+
+```cpp
+#include <cstdio>
+#include <cstdlib>
+
+// Self-check that still runs under -DNDEBUG (assert() would vanish).
+static void check(bool ok, const char* what) {
+    std::printf("%s: %s\n", ok ? "ok  " : "FAIL", what);
+    if (!ok) std::exit(1);
+}
+
+int main() {
+    constexpr double kTick = 1.0 / 64.0;  // server tick
+    constexpr float  kSpeed = 6.0f;       // target strafes along +y at 6 m/s
+    const auto bodyAt = [&](double t) {   // standing capsule, 0.3 m radius
+        const float y = float(kSpeed * t);
+        return Capsule{{20.0f, y, 0.3f}, {20.0f, y, 1.5f}, 0.3f, 0};
+    };
+
+    std::vector<PlayerState> players(2);
+    players[0].id = 0; players[0].alive = true;   // shooter
+    players[1].id = 1; players[1].alive = true;   // target
+    for (int tick = 0; tick <= 96; ++tick) {      // 1.5 s of history (the ring keeps the last 32 ticks)
+        players[1].live.capsuleCount = 1;
+        players[1].live.capsules[0] = bodyAt(tick * kTick);
+        players[1].recordSnapshot(tick * kTick);
+    }
+
+    const double now = 96 * kTick;
+    const double viewTime = now - 0.150;          // 100 ms interpolation + 50 ms transit
+    const Vec3 muzzle{0.0f, bodyAt(viewTime).a.y, 1.0f};  // crosshair is on the target's seen position
+    const Vec3 forward{1.0f, 0.0f, 0.0f};
+
+    check(intersectRayCapsule(muzzle, forward, players[1].live.capsules[0], 100.0f) < 0.0f,
+          "without rewind the shot misses (target is 0.9 m away from the crosshair)");
+    {
+        RewindScope rewind(players, 0, now, viewTime);
+        check(intersectRayCapsule(muzzle, forward, players[1].live.capsules[0], 100.0f) >= 0.0f,
+              "inside RewindScope the shot hits");
+    }
+    check(std::fabs(players[1].live.capsules[0].a.y - bodyAt(now).a.y) < 1e-4f,
+          "live position is restored afterwards");
+    {
+        RewindScope rewind(players, 0, now, now - 0.600);   // forged view time, 600 ms in the past
+        check(std::fabs(players[1].live.capsules[0].a.y - bodyAt(now - 0.200).a.y) < 1e-3f,
+              "a forged 600 ms view time is clamped to 200 ms");
+    }
+}
+```
+
 ---
 
 ## Real server memory, CPU, and bandwidth budgets
