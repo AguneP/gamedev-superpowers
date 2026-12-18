@@ -44,15 +44,15 @@
 
   /* Code & human lesson surfaces */
   --color-code-bg: light-dark(var(--pine-100), var(--pine-1000));
-  --color-code-kw: light-dark(#9a3412, var(--persimmon-400));
-  --color-code-fn: light-dark(#0f5e6e, var(--lagoon-300));
-  --color-code-str: light-dark(#2b6a34, var(--sage-300));
-  --color-code-num: light-dark(#7c4d00, var(--coin-300));
-  --color-code-cmt: light-dark(var(--pine-500), var(--pine-500));
-  --color-code-type: light-dark(#5b3a9e, var(--iris-300));
-  --color-info: light-dark(#0f5e6e, var(--lagoon-300));
-  --color-info-soft: light-dark(rgb(15 94 110 / 8%), rgb(111 211 207 / 12%));
-  --color-info-line: light-dark(rgb(15 94 110 / 30%), rgb(111 211 207 / 35%));
+  --color-code-kw: light-dark(#3f6212, var(--persimmon-400));
+  --color-code-fn: light-dark(#006a82, var(--lagoon-300));
+  --color-code-str: light-dark(var(--sage-700), var(--sage-300));
+  --color-code-num: light-dark(var(--coin-700), var(--coin-300));
+  --color-code-cmt: light-dark(var(--pine-600), var(--pine-400));
+  --color-code-type: light-dark(#6d28d9, var(--iris-300));
+  --color-info: light-dark(#006a82, var(--lagoon-300));
+  --color-info-soft: light-dark(rgb(0 106 130 / 8%), rgb(34 229 255 / 12%));
+  --color-info-line: light-dark(rgb(0 106 130 / 30%), rgb(34 229 255 / 38%));
   --leading-code: 1.6;
   --space-code-inline: 0.08em 0.32em;
   --space-kw: 0.12em;
