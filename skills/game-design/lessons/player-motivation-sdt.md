@@ -1,0 +1,50 @@
+# Player motivation and self-determination theory
+
+Also called: self-determination theory, SDT, intrinsic motivation, autonomy, competence, relatedness, PENS, player motivation, player experience of need satisfaction.
+
+Autonomy, competence and relatedness keep people playing. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/player-motivation-sdt/
+
+## Symptoms
+
+- players stop after the rewards run out
+- players say they play because they have to, not because they want to
+- a feature is used only when required
+- retention drops after the tutorial
+
+## Use it when
+
+Use it when players drop off even though the rewards are generous, when a feature is used only because it is required, or when choosing between adding more rewards and adding more choice. It applies to single-player games too: companions and characters can meet relatedness.
+
+## Do not use it when
+
+Do not use SDT language to justify manipulative retention design such as streak punishments; those pressure players instead of serving their needs.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Audit each core activity against three needs and fix gaps. Autonomy: offer meaningful choices (route, build, goal) that change outcomes, and avoid forcing one path. Competence: show clear, immediate feedback on how well the player did and how they improved (personal bests, landing marks, skill graphs). Relatedness: add ways to share, help or recognize other players or characters. Measure with a short validated questionnaire such as the PENS items after playtests, alongside retention.
+
+- **Unity:** Log choices taken (route, loadout) and improvement metrics (best times, accuracy over sessions) with Unity Analytics or your own telemetry.
+- **Unreal:** Track choices and skill metrics through the Analytics plugin; show personal bests in the HUD with CommonUI.
+- **Godot:** Save personal bests and choice history in a user:// save file and display improvement between sessions.
+
+## Traps
+
+Treating more rewards as more motivation. Offering choices that do not change anything, which players see through. Hiding performance feedback, so players cannot tell whether they improved. Making social features mandatory, which hurts autonomy.
+
+## Check that it worked
+
+Run the PENS questionnaire or a short need-satisfaction survey after playtests, before and after a change. Compare the share of players who return for a second session. Check that each choice offered changes at least one outcome.
+
+## In VR
+
+VR adds strong relatedness through presence (seeing other players' bodies and gestures) and strong competence through physical skill; avoid making players feel clumsy by hiding feedback about what went wrong.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [The Motivational Pull of Video Games: A Self-Determination Theory Approach](https://doi.org/10.1007/s11031-006-9051-8) (Richard M. Ryan, C. Scott Rigby, Andrew Przybylski, 2006). Four studies applying self-determination theory to games: autonomy, competence and relatedness predicted enjoyment and future play. Introduces the PENS measure.
+- [A Motivational Model of Video Game Engagement](https://doi.org/10.1037/a0019440) (Andrew K. Przybylski, C. Scott Rigby, Richard M. Ryan, 2010). A motivational model of engagement: need satisfaction explains healthy and obsessive play better than rewards alone.
+- [Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being](https://doi.org/10.1037/0003-066X.55.1.68) (Richard M. Ryan, Edward L. Deci, 2000). The core statement of self-determination theory and the evidence that external rewards can undermine intrinsic motivation.

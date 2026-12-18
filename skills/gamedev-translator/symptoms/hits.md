@@ -13,11 +13,14 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Game feel
 
-- hits feel weightless; players can't tell whether an attack connected: [Hit stop](../../game-feel/lessons/hit-stop.md)
+- hits feel weak even though the damage numbers are right: [Juice and feedback layers](../../game-feel/lessons/juice-and-feedback-layers.md)
 - player dies instantly from overlapping hits; damage ticks every frame while touching an enemy: [Invincibility frames](../../game-feel/lessons/invincibility-frames.md)
+- attacks feel sluggish or unresponsive; players can spam an attack with no risk; enemies hit you before you can react; a dodge pressed during an attack is ignored: [Attack phases and cancel windows](../../game-feel/lessons/attack-phases-and-cancel-windows.md)
+- hits feel weightless; players can't tell whether an attack connected: [Hit stop](../../game-feel/lessons/hit-stop.md)
 
 ## Systems design
 
+- rubber banding feels unfair: [Positive and negative feedback loops](../../game-balance/lessons/feedback-loops.md)
 - a crit or stun lands three times in a row and the fight feels unfair: [Loot tables and pity systems](../../game-balance/lessons/loot-tables-and-pity.md)
 - some enemies take 0 damage from fast weapons: [Damage formulas and armor](../../game-balance/lessons/damage-formulas.md)
 - one build hits damage numbers far beyond anything else because multipliers chain: [Stat systems and modifiers](../../game-balance/lessons/stat-modifiers.md)

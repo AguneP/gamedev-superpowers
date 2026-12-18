@@ -5,7 +5,7 @@ description: "Game design: teaching through level design, telegraphing, feedback
 
 # Game design
 
-Difficulty, rewards, readability and teaching — and the brain science behind why they work.
+Start with what the player does and feels: core loops, verbs and the MDA lens, then teaching, readable threats, difficulty, rewards and motivation, and the interface laws behind fast decisions.
 
 ## Workflow
 
@@ -22,11 +22,15 @@ Lesson numbers are starting points; the project's conventions, engine and design
 
 | Lesson | Read it when |
 | --- | --- |
+| [Core loop and verbs](lessons/core-loop-and-verbs.md) (core loop, gameplay loop, verbs, player verbs, skill atom, compulsion loop) | playtesters ask what they are supposed to be doing; the game feels repetitive after ten minutes; new abilities feel tacked on |
+| [The MDA framework](lessons/mda-framework.md) (MDA, mechanics dynamics aesthetics, Hunicke LeBlanc Zubek, eight kinds of fun, aesthetics of play, DDE framework) | design notes say 'make it more fun' with no concrete change; a rule change made the game feel worse in an unexpected way; the team argues about feelings without data |
 | [Teaching through level design](lessons/teaching-through-level-design.md) (tutorial design, onboarding, introduce develop twist conclude, kishotenketsu, level design teaching, Mario 3D Land) | players forget a mechanic two levels later; tutorial completion is high but later deaths cluster on that mechanic; players skip tutorial text |
 | [Telegraphing attacks](lessons/telegraphing.md) (wind-up, attack telegraph, anticipation, enemy tells, boss tells, fair attacks) | players say they got hit by nothing; deaths cluster on one enemy type; players mash dodge constantly instead of reacting |
 | [Feedback latency](lessons/feedback-latency.md) (input lag, input latency, response time, NVIDIA Reflex, Anti-Lag, frame queue) | controls feel floaty or heavy; players press buttons twice; rhythm inputs feel off on TVs |
-| [Hick's law and choices](lessons/hicks-law-choice.md) (Hick-Hyman law, choice overload, decision time, menu design, progressive disclosure, too many options) | new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat |
-| [Fitts's law and aim assist](lessons/fitts-law.md) (Fitts law, Fitt's law, target size, aim assist, aim snapping, hit area) | players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies |
 | [Flow and difficulty curves](lessons/flow-and-difficulty.md) (flow state, difficulty curve, DDA, dynamic difficulty adjustment, difficulty spike, Csikszentmihalyi) | new players quit in the first level; experienced players are bored for hours; difficulty spikes at one boss |
 | [Risk and reward](lessons/risk-reward.md) (push your luck, loss aversion, prospect theory, gamble, high risk high reward, risk vs reward) | players always pick the safe option; the optional challenge room is never entered; one strategy dominates every run |
 | [Reward schedules and drops](lessons/reward-schedules.md) (variable ratio schedule, fixed ratio schedule, operant conditioning, Skinner box, intermittent reinforcement, daily rewards) | players stop after getting the rare item and never return; forum threads about 200-kill dry streaks; players save-scum chests |
+| [Player motivation and self-determination theory](lessons/player-motivation-sdt.md) (self-determination theory, SDT, intrinsic motivation, autonomy, competence, relatedness) | players stop after the rewards run out; players say they play because they have to, not because they want to; a feature is used only when required |
+| [Dynamic difficulty adjustment](lessons/dynamic-difficulty-adjustment.md) (dynamic difficulty adjustment, DDA, adaptive difficulty, rubber banding, difficulty scaling, Hamlet) | playtesters are split between 'too easy' and 'too hard'; players quit at the same difficulty spike; skilled players are bored in the first hours |
+| [Hick's law and choices](lessons/hicks-law-choice.md) (Hick-Hyman law, choice overload, decision time, menu design, progressive disclosure, too many options) | new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat |
+| [Fitts's law and aim assist](lessons/fitts-law.md) (Fitts law, Fitt's law, target size, aim assist, aim snapping, hit area) | players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies |

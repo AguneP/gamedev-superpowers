@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Systems design
+
+- progress stalls with no way to earn: [Resource flow diagrams (Machinations)](../../game-balance/lessons/resource-flow-diagrams.md)
+
 ## Audio
 
 - audio CPU spikes when many emitters are in range: [Voice limiting and priority](../../game-audio/lessons/voice-limiting.md)

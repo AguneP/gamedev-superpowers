@@ -12,10 +12,12 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Game feel
 
+- the controls feel floaty, mushy or stiff but the numbers look fine: [What is game feel?](../../game-feel/lessons/what-is-game-feel.md)
+- shake feels jittery or cheap: [Screen shake](../../game-feel/lessons/screen-shake.md)
 - movement feels icy; movement feels robotic or too twitchy: [Acceleration and friction](../../game-feel/lessons/acceleration-and-friction.md)
 - UI motion feels mechanical; tweens start or stop abruptly: [Easing](../../game-feel/lessons/easing.md)
+- the jump feels floaty: [Jump arcs from height and time](../../game-feel/lessons/jump-arcs-from-height-and-time.md)
 - hits feel weightless; combat feels floaty: [Hit stop](../../game-feel/lessons/hit-stop.md)
-- shake feels jittery or cheap: [Screen shake](../../game-feel/lessons/screen-shake.md)
 
 ## Visual foundations
 

@@ -13,6 +13,7 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Creative craft & ideation
 
+- [Toys, goals and limits](../game-ideation/lessons/toys-and-goals.md): the prototype is fun to mess with but nobody plays it twice; the game feels like a chore despite good content; the team is building levels before the core action is fun
 - [Creative constraints](../game-ideation/lessons/creative-constraints.md): Blank-page paralysis; Scope explodes before a prototype exists; Pitch doc keeps growing without playable code
 - [Rapid graybox prototyping](../game-ideation/lessons/rapid-prototyping.md): Weeks of art spent on a dull core loop; Team refuses to cut an unfun feature; First playtest happens right before milestone
 - [Combinatorial ideation & remixes](../game-ideation/lessons/combinatorial-ideation.md): Game feels like a generic clone; Pitch has too many unrelated twists; Two genres feel stapled together instead of unified
@@ -22,30 +23,41 @@ Search this file for a word from the symptom or the technique instead of reading
 
 ## Game design
 
+- [Core loop and verbs](../game-design/lessons/core-loop-and-verbs.md): playtesters ask what they are supposed to be doing; the game feels repetitive after ten minutes; new abilities feel tacked on; rewards do not change how the player plays
+- [The MDA framework](../game-design/lessons/mda-framework.md): design notes say 'make it more fun' with no concrete change; a rule change made the game feel worse in an unexpected way; the team argues about feelings without data
 - [Teaching through level design](../game-design/lessons/teaching-through-level-design.md): players forget a mechanic two levels later; tutorial completion is high but later deaths cluster on that mechanic; players skip tutorial text; playtesters solve a puzzle by accident and cannot repeat it; the first real use of a mechanic causes a wall of deaths
 - [Telegraphing attacks](../game-design/lessons/telegraphing.md): players say they got hit by nothing; deaths cluster on one enemy type; players mash dodge constantly instead of reacting; hard mode feels unfair rather than hard; players cannot tell which enemy is about to attack
 - [Feedback latency](../game-design/lessons/feedback-latency.md): controls feel floaty or heavy; players press buttons twice; rhythm inputs feel off on TVs; online shooting feels unresponsive; the game feels worse at the same frame rate after an engine update
-- [Hick's law and choices](../game-design/lessons/hicks-law-choice.md): new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat; playtesters ask what to do after a long tutorial; dialogue timers expire before players read the choices
-- [Fitts's law and aim assist](../game-design/lessons/fitts-law.md): players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies; aim assist feels like the game is playing itself; mouse players complain about aim assist
 - [Flow and difficulty curves](../game-design/lessons/flow-and-difficulty.md): new players quit in the first level; experienced players are bored for hours; difficulty spikes at one boss; players notice the game going easy on them; players die on purpose to get an easier fight
 - [Risk and reward](../game-design/lessons/risk-reward.md): players always pick the safe option; the optional challenge room is never entered; one strategy dominates every run; players quit after one big loss; players feel cheated by near misses
 - [Reward schedules and drops](../game-design/lessons/reward-schedules.md): players stop after getting the rare item and never return; forum threads about 200-kill dry streaks; players save-scum chests; engagement spikes only right before a guaranteed reward; complaints that drops feel rigged
+- [Player motivation and self-determination theory](../game-design/lessons/player-motivation-sdt.md): players stop after the rewards run out; players say they play because they have to, not because they want to; a feature is used only when required; retention drops after the tutorial
+- [Dynamic difficulty adjustment](../game-design/lessons/dynamic-difficulty-adjustment.md): playtesters are split between 'too easy' and 'too hard'; players quit at the same difficulty spike; skilled players are bored in the first hours
+- [Hick's law and choices](../game-design/lessons/hicks-law-choice.md): new players stall on the main menu; players never discover advanced options; the ability wheel is ignored in combat; playtesters ask what to do after a long tutorial; dialogue timers expire before players read the choices
+- [Fitts's law and aim assist](../game-design/lessons/fitts-law.md): players overshoot menu items with the stick; misclicks on small UI buttons; controller players cannot hit distant enemies; aim assist feels like the game is playing itself; mouse players complain about aim assist
 
 ## Game feel
 
+- [What is game feel?](../game-feel/lessons/what-is-game-feel.md): the controls feel floaty, mushy or stiff but the numbers look fine; the game works but feels lifeless; playtesters say the character is hard to steer
+- [Juice and feedback layers](../game-feel/lessons/juice-and-feedback-layers.md): hits feel weak even though the damage numbers are right; the game feels like a spreadsheet; the screen is so busy that players miss bullets
+- [Coyote time](../game-feel/lessons/coyote-time.md): players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten
+- [Screen shake](../game-feel/lessons/screen-shake.md): shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent
 - [Acceleration and friction](../game-feel/lessons/acceleration-and-friction.md): movement feels icy; movement feels robotic or too twitchy; turning around is sluggish
 - [Easing](../game-feel/lessons/easing.md): UI motion feels mechanical; tweens start or stop abruptly; overshoot looks wrong
-- [Coyote time](../game-feel/lessons/coyote-time.md): players say 'I pressed jump!' at ledges; jumps at the end of platforms get eaten
 - [Input buffering](../game-feel/lessons/input-buffering.md): inputs pressed slightly early are ignored; combos drop; game feels unresponsive while landing or recovering
-- [Camera deadzone](../game-feel/lessons/camera-deadzone.md): camera jitters with every small movement; player can't see ahead in the direction of travel
-- [Hit stop](../game-feel/lessons/hit-stop.md): hits feel weightless; players can't tell whether an attack connected; combat feels floaty
-- [Screen shake](../game-feel/lessons/screen-shake.md): shake feels jittery or cheap; many small hits make constant noise; shake is not frame-rate independent
 - [Invincibility frames](../game-feel/lessons/invincibility-frames.md): player dies instantly from overlapping hits; damage ticks every frame while touching an enemy
+- [Camera deadzone](../game-feel/lessons/camera-deadzone.md): camera jitters with every small movement; player can't see ahead in the direction of travel
+- [Camera look-ahead and forward focus](../game-feel/lessons/camera-look-ahead.md): players run into enemies they could not see coming; the camera bounces on every jump; quick turns make the view swing and feel seasick; half the screen shows where the player has already been
+- [Attack phases and cancel windows](../game-feel/lessons/attack-phases-and-cancel-windows.md): attacks feel sluggish or unresponsive; players can spam an attack with no risk; enemies hit you before you can react; a dodge pressed during an attack is ignored
+- [Jump arcs from height and time](../game-feel/lessons/jump-arcs-from-height-and-time.md): the jump feels floaty; changing gravity breaks every jump in the level; the jump reaches a different height at 30 and 144 fps; players cannot do a short hop
+- [Hit stop](../game-feel/lessons/hit-stop.md): hits feel weightless; players can't tell whether an attack connected; combat feels floaty
 
 ## Systems design
 
+- [Positive and negative feedback loops](../game-balance/lessons/feedback-loops.md): matches are decided in the first minutes; players quit once they fall behind; leaders complain the game punishes them; rubber banding feels unfair
 - [Progression curves](../game-balance/lessons/progression-curves.md): players quit at a specific level where time per level suddenly jumps; early levels fly by so fast that unlocks overwhelm the player; max-level players outnumber everyone else within weeks; content at the player's level is too easy or too hard; players grind old content because it gives better XP per minute
 - [Economy sinks and faucets](../game-balance/lessons/economy-sinks-and-faucets.md): late-game players have millions of gold and nothing to spend it on; player market prices keep rising patch after patch; new players cannot afford anything in trading hubs; rewards stop motivating because the currency is worthless; players hoard consumables instead of using them
+- [Resource flow diagrams (Machinations)](../game-balance/lessons/resource-flow-diagrams.md): the economy breaks after a few hours of play; players hoard a currency with nothing to spend it on; late-game resources grow without bound; progress stalls with no way to earn
 - [Loot tables and pity systems](../game-balance/lessons/loot-tables-and-pity.md): forum threads about 'cursed' accounts that never drop an item; a crit or stun lands three times in a row and the fight feels unfair; observed drop rates in telemetry differ from the design document; players farm the same boss for hours with no reward; a tweak to one table changes drops elsewhere
 - [Damage formulas and armor](../game-balance/lessons/damage-formulas.md): some enemies take 0 damage from fast weapons; stacking defensive items makes a character immortal; players say armor is useless past a point (they are reading the percentage, not effective HP); tooltips show different numbers from what is dealt; one stat dominates every build
 - [Stat systems and modifiers](../game-balance/lessons/stat-modifiers.md): move speed slowly drifts after many buffs are applied and removed; tooltips disagree with actual numbers; one build hits damage numbers far beyond anything else because multipliers chain; the same buff from several sources stacks when it should not; removing an item leaves part of its bonus behind

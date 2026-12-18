@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Systems design
+
+- late-game resources grow without bound: [Resource flow diagrams (Machinations)](../../game-balance/lessons/resource-flow-diagrams.md)
+
 ## Audio
 
 - dozens of raycasts per sound every frame show up in the profiler: [Sound occlusion and obstruction](../../game-audio/lessons/sound-occlusion.md)
