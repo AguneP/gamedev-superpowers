@@ -9,7 +9,6 @@
     collapse: 'M13.5 6.5h-4v-4M2.5 9.5h4v4M9.5 6.5l4-4M6.5 9.5l-4 4',
     pad: 'M4.5 5h7a3 3 0 0 1 3 3v.5a2.5 2.5 0 0 1-4.6 1.3L9.3 9H6.7l-.6.8A2.5 2.5 0 0 1 1.5 8.5V8a3 3 0 0 1 3-3zM4.5 7v2M3.5 8h2M11 7.5h.01M12 8.5h.01',
   };
-  const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   // Caption colours come from the demo palette. They reach the page through one shared
   // constructable stylesheet (a rule per colour), never through inline style.
   const toneSheet = typeof CSSStyleSheet === 'function' && 'adoptedStyleSheets' in document ? new CSSStyleSheet() : null;
@@ -52,7 +51,6 @@
     host.innerHTML = `<div class="demo-stage">
         <canvas width="${U.W}" height="${H}" tabindex="0"></canvas>
         ${playable ? `<p class="demo-turn" aria-hidden="true">Your turn: ${esc(def.play.controls)}</p>` : ''}
-        <button type="button" class="demo-start" data-a="start" hidden>${icon('play')}<span>Play the demo</span></button>
       </div>
       ${def.duration ? `<label class="demo-scrub">Time <input type="range" min="0" max="${def.duration}" step="0.01" value="0"><output></output></label>` : ''}
       <div class="demo-bar">
@@ -94,18 +92,14 @@
     renderParams();
     const st = { S: def.init(P), visible: false, paused: false, last: 0 };
     function restart() { def.dispose?.(st.S); st.S = def.init(P); }
-    const start = host.querySelector('.demo-start');
     function setPaused(value) {
       st.paused = value;
       pause.innerHTML = icon(value ? 'play' : 'pause');
       pause.setAttribute('aria-label', value ? 'Play' : 'Pause');
       host.classList.toggle('is-paused', value);
-      if (!value) start.hidden = true;
     }
-    // When the system asks for less motion, show the first frame and wait for a click.
-    const waitForPlay = reduceMotion();
-    setPaused(waitForPlay);
-    start.hidden = !waitForPlay;
+    // Every demo plays as soon as it scrolls into view; the pause button stops it.
+    setPaused(false);
     const scrub = host.querySelector('.demo-scrub input');
     scrub?.addEventListener('input', () => {
       setPaused(true);
@@ -135,7 +129,6 @@
       const a = e.target.closest('button')?.dataset.a; if (!a) return;
       dirty = true;
       if (a === 'pause') setPaused(!st.paused);
-      if (a === 'start') { setPaused(false); canvas.focus({ preventScroll: true }); }
       if (a === 'step') { setPaused(true); st.step = true; }
       if (a === 'reset') { restart(); I.auto = true; I.pinned = false; }
       if (a === 'mode') { restart(); I.pinned = I.auto; I.auto = !I.auto; setPaused(false); if (!I.auto) canvas.focus({ preventScroll: true }); }
@@ -175,7 +168,7 @@
     const pos = (e) => { const r = canvas.getBoundingClientRect(); I.mouse.x = ((e.clientX - r.left) / r.width) * U.W; I.mouse.y = ((e.clientY - r.top) / r.height) * H; };
     canvas.addEventListener('pointermove', (e) => { pos(e); I.mouse.inside = true; dirty = true; });
     canvas.addEventListener('pointerleave', () => { I.mouse.inside = false; release(); dirty = true; });
-    canvas.addEventListener('pointerdown', (e) => { if (st.paused && !start.hidden) setPaused(false); pos(e); I.mouse.inside = true; I.mouse.down = true; I.mouse.clicked = true; I.auto = false; I.lastInput = performance.now(); canvas.focus(); press(); });
+    canvas.addEventListener('pointerdown', (e) => { pos(e); I.mouse.inside = true; I.mouse.down = true; I.mouse.clicked = true; I.auto = false; I.lastInput = performance.now(); canvas.focus(); press(); });
     const release = () => { I.mouse.down = false; if (held) I.keys.delete(held); held = null; };
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);

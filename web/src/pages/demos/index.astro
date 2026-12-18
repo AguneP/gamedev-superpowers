@@ -25,7 +25,7 @@ const total = chapters.reduce((sum, chapter) => sum + chapter.demos.length, 0);
   <section class="container gallery" data-list-filter>
     <header class="head">
       <h1>{total} interactive demos</h1>
-      <p class="lead">Hover any card to animate it, or open the lesson for controls, sliders, real code, and what the demo actually computes.</p>
+      <p class="lead">Every card plays as it scrolls into view. Open the lesson for controls, sliders, real code, and what the demo actually computes.</p>
       <ListFilter label="Filter demos" placeholder="Filter by topic, technique or term…" total={total} noun="demos" />
       <nav class="jumps" aria-label="Jump to chapter">
         {chapters.map((chapter) => <a href={`#${chapter.id}`}>{chapter.title}</a>)}
@@ -39,7 +39,7 @@ const total = chapters.reduce((sum, chapter) => sum + chapter.demos.length, 0);
             {chapter.demos.map(({ lesson, scripts }) => (
               <li data-item data-search={[lesson.name, stripMarks(lesson.tagline), chapter.title, ...lesson.symptoms, ...(lesson.terms ?? [])].join(' ').toLowerCase()}>
                 <a href={lessonPageUrl(lesson.slug)}>
-                  <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="24" data-poster="true" width="640" height="380" aria-hidden="true" />
+                  <canvas data-demo={lesson.slug} data-scripts={scripts} data-rate="24" width="640" height="380" aria-hidden="true" />
                   <b>{lesson.name}</b>
                   <span set:html={renderInline(lesson.tagline)} />
                 </a>

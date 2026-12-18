@@ -27,7 +27,7 @@ const reel = [
     {reel.map(({ slug, name, scripts }, index) => (
       <li data-i={index} data-keep-motion>
         <a href={lessonUrl(slug)}>
-          <canvas data-demo={slug} data-scripts={scripts} data-rate="24" data-poster="true" width="640" height="380" aria-hidden="true"></canvas>
+          <canvas data-demo={slug} data-scripts={scripts} data-rate="24" width="640" height="380" aria-hidden="true"></canvas>
           <span>{name}</span>
         </a>
       </li>

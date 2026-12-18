@@ -128,30 +128,6 @@ body.noscroll {
   transform: none;
 }
 
-.demo-start {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--size-control-large);
-  padding-inline: var(--space-5);
-  border-radius: var(--radius-control);
-  background: var(--color-action);
-  color: var(--color-on-action);
-  font-weight: var(--weight-medium);
-  box-shadow: var(--shadow-panel);
-  transform: translate(-50%, -50%);
-}
-
-.demo .demo-start {
-  text-align: center;
-}
-
-.demo-start:hover {
-  background: var(--color-action-hover);
-}
-
 .demo-bar,
 .demo-scrub {
   display: flex;

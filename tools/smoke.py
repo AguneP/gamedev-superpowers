@@ -122,9 +122,9 @@ def main():
         assert page.locator("h2", has_text="Implementation spec").count() == 1, "Agent page has no spec"
         assert page.locator("h2", has_text="Engine notes").count() == 1, "Agent page has no engine notes"
 
-        # 3. Demos gallery: poster-first canvases
+        # 3. Demos gallery: card canvases that play when visible
         page.goto(f"{base}/demos/", wait_until="networkidle")
-        assert page.locator('canvas[data-poster="true"]').count() >= 180
+        assert page.locator('canvas[data-demo]').count() >= 180
 
         # 4. Study path, Roadmap, Sources, Books: must render WITHOUT downloading 2 MB handbook/data.js
         page.goto(f"{base}/roadmap/", wait_until="networkidle")

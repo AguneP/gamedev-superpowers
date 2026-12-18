@@ -8,14 +8,9 @@ const POSTER_WARMUP_SECONDS = 1.0;
 const POSTER_BUDGET_MS = 28;
 
 export function mountLessonDemo(canvas: HTMLCanvasElement) {
-  const posterOnly = canvas.dataset.poster === 'true';
-  const trigger = canvas.closest<HTMLElement>('a, li') ?? canvas;
   let play: ((shouldPlay: boolean) => void) | undefined;
   let visible = false;
-  let hovered = false;
   let started = false;
-
-  const shouldAnimate = () => visible && (!posterOnly || hovered);
 
   const start = async () => {
     const engine = await loadEngine(...canvas.dataset.scripts!.split(' '));
@@ -67,28 +62,13 @@ export function mountLessonDemo(canvas: HTMLCanvasElement) {
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     };
-    play(shouldAnimate());
+    play(visible);
   };
-
-  if (posterOnly) {
-    const enter = () => {
-      hovered = true;
-      play?.(shouldAnimate());
-    };
-    const leave = () => {
-      hovered = false;
-      play?.(false);
-    };
-    trigger.addEventListener('pointerenter', enter);
-    trigger.addEventListener('pointerleave', leave);
-    trigger.addEventListener('focusin', enter);
-    trigger.addEventListener('focusout', leave);
-  }
 
   new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
-      play?.(shouldAnimate());
+      play?.(visible);
       if (!visible || started) return;
       started = true;
       start().catch(console.error);
