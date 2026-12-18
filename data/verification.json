@@ -6322,11 +6322,12 @@
   "page_title": "Making maps with noise functions"
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Components/USplineComponent?application_version=5.5": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Components/USplineComponent?application_version=5.5",
-  "blocked": true
+  "blocked": false,
+  "page_title": "USplineComponent | Unreal Engine 5.5 Documentation | Epic Developer Community"
  },
  "10.1145/1330511.1330513": {
   "ok": true,
@@ -6336,11 +6337,12 @@
   "score": 1.0
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine": {
-  "ok": false,
+  "ok": true,
   "how": "http",
-  "status": 429,
+  "status": 200,
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine",
-  "blocked": true
+  "blocked": false,
+  "page_title": "Landscape Splines in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
  },
  "https://docs.unity3d.com/Packages/com.unity.splines@2.8/manual/index.html": {
   "ok": true,
@@ -9620,6 +9622,448 @@
   "ok": true,
   "how": "manual",
   "note": "fetched 2026-12-18 (HTTP 200, serves DS-2012-12.text.pdf); server unreachable on a later re-run"
+ },
+ "http://www.ai-blog.net/archives/000152.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ai-blog.net/archives/000152.html",
+  "blocked": false,
+  "page_title": "Fixing Pathfinding Once and For All | Game/AI"
+ },
+ "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+  "blocked": false,
+  "page_title": "GDC Vault - Improving AI Decision Modeling Through Utility Theory"
+ },
+ "https://github.com/henrikglass/erodr": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/henrikglass/erodr",
+  "blocked": false,
+  "page_title": "GitHub - henrikglass/erodr: An implementation of Hans Theobald Beyer&#39;s algorithm for simulated hydraulic erosion · G"
+ },
+ "10.1177/027836499801700706": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Motion Planning in Dynamic Environments Using Velocity Obstacles",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/simplexnoise.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/simplexnoise.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1109/JRA.1986.1087032": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A robust layered control system for a mobile robot",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "https://github.com/recastnavigation/recastnavigation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/recastnavigation/recastnavigation",
+  "blocked": false,
+  "page_title": "GitHub - recastnavigation/recastnavigation: Industry-standard navigation-mesh toolset for games · GitHub"
+ },
+ "10.1007/978-1-4471-4769-5": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Game Analytics",
+  "found_year": 2013,
+  "score": 1.0
+ },
+ "10.1145/237170.237267": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A cellular texture basis function",
+  "found_year": 1996,
+  "score": 1.0
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/snape/RVO2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/snape/RVO2",
+  "blocked": false,
+  "page_title": "GitHub - snape/RVO2: Optimal Reciprocal Collision Avoidance (C++) · GitHub"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Automation Test Framework in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.collections@2.5/manual/allocator-overview.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.collections@2.5/manual/allocator-overview.html",
+  "blocked": false,
+  "page_title": "Allocator overview | Collections | 2.5.7"
+ },
+ "http://tinysubversions.com/spelunkyGen/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://tinysubversions.com/spelunkyGen/",
+  "blocked": false,
+  "page_title": "Spelunky Generator Lessons"
+ },
+ "https://www.gingerbill.org/series/memory-allocation-strategies/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gingerbill.org/series/memory-allocation-strategies/",
+  "blocked": false,
+  "page_title": "Memory Allocation Strategies - gingerBill"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine",
+  "blocked": false,
+  "page_title": null
+ },
+ "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://bost.ocks.org/mike/algorithms/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bost.ocks.org/mike/algorithms/",
+  "blocked": false,
+  "page_title": "Visualizing Algorithms"
+ },
+ "10.1002/spe.4380200104": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Fast allocation and deallocation of memory based on object lifetimes",
+  "found_year": 1990,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
+  "blocked": false,
+  "page_title": "GDC Vault - The Implementation of Rewind in Braid"
+ },
+ "10.1145/1621841.1621878": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Towards gameplay analysis via gameplay metrics",
+  "found_year": 2009,
+  "score": 1.0
+ },
+ "https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator",
+  "blocked": false,
+  "page_title": "So you want to build a generator... - Kate Compton"
+ },
+ "https://docs.unity3d.com/ScriptReference/SceneManagement.SceneManager.LoadScene.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/scenemanagement/scenemanager/loadscene",
+  "blocked": false,
+  "page_title": "LoadScene • SceneManager • 6000.7 • Unity Editor"
+ },
+ "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://technology.riotgames.com/news/determinism-league-legends-introduction": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/determinism-league-legends-introduction",
+  "blocked": false,
+  "page_title": "Determinism in League of Legends: Introduction | Riot Games"
+ },
+ "https://iquilezles.org/articles/fbm/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iquilezles.org/articles/fbm/",
+  "blocked": false,
+  "page_title": "Inigo Quilez :: computer graphics, maths, shaders, fractals, demoscene"
+ },
+ "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Manual/execution-order.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/scripting/managing-update-order/execution-order",
+  "blocked": false,
+  "page_title": "Event function execution order • Control when your code updates • 6000.7 • Unity Editor"
+ },
+ "https://github.com/SebLague/Hydraulic-Erosion": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/SebLague/Hydraulic-Erosion",
+  "blocked": false,
+  "page_title": "GitHub - SebLague/Hydraulic-Erosion · GitHub"
+ },
+ "https://www.rfleury.com/p/untangling-lifetimes-the-arena-allocator": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.dgtlgrove.com/p/untangling-lifetimes-the-arena-allocator",
+  "blocked": false,
+  "page_title": "Untangling Lifetimes: The Arena Allocator - by Ryan Fleury"
+ },
+ "10.1109/CoG47356.2020.9231552": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Augmenting Automated Game Testing with Deep Reinforcement Learning",
+  "found_year": 2020,
+  "score": 1.0
+ },
+ "10.1145/7529.8927": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Stochastic sampling in computer graphics",
+  "found_year": 1986,
+  "score": 1.0
+ },
+ "https://gameprogrammingpatterns.com/double-buffer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameprogrammingpatterns.com/double-buffer.html",
+  "blocked": false,
+  "page_title": "Double Buffer &middot; Sequencing Patterns &middot; Game Programming Patterns"
+ },
+ "https://www.gamedeveloper.com/design/hot-failure-tuning-gameplay-with-simple-player-metrics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/hot-failure-tuning-gameplay-with-simple-player-metrics",
+  "blocked": false,
+  "page_title": "Hot Failure: Tuning Gameplay With Simple Player Metrics"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+  "blocked": false,
+  "page_title": "AI Perception in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gdcvault.com/play/1012769/Development-Telemetry-in-Video-Games": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1012769/Development-Telemetry-in-Video-Games",
+  "blocked": false,
+  "page_title": "GDC Vault - Development Telemetry in Video Games Projects"
+ },
+ "https://www.gdcvault.com/play/1026366/Automated-Testing-of-Gameplay-Features": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1026366/Automated-Testing-of-Gameplay-Features",
+  "blocked": false,
+  "page_title": "GDC Vault - Automated Testing of Gameplay Features in 'Sea of Thieves'"
+ },
+ "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for",
+  "blocked": false,
+  "page_title": "GDC Vault - Practical Procedural Generation for Everyone"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html",
+  "blocked": false,
+  "page_title": "Change scenes manually &mdash; Godot Engine (stable) documentation in English"
+ },
+ "10.1016/0004-3702(71)90010-5": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Strips: A new approach to the application of theorem proving to problem solving",
+  "found_year": 1971,
+  "score": 1.0
+ },
+ "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-commands-reference": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-commands-reference",
+  "blocked": false,
+  "page_title": "Unreal Engine Console Commands Reference | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.digipen.edu/sites/default/files/public/docs/theses/michael-dawe-digipen-master-of-science-in-computer-science-thesis-goal-planning-for-automated-agents.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.digipen.edu/sites/default/files/public/docs/theses/michael-dawe-digipen-master-of-science-in-computer-science-thesis-goal-planning-for-automated-agents.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/abs/1204.1461": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/1204.1461",
+  "blocked": false,
+  "page_title": "[1204.1461] Efficient computational noise in GLSL"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-cplusplus-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-cplusplus-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Console Variables C++ in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "10.1145/116873.116880": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Voronoi diagrams—a survey of a fundamental geometric data structure",
+  "found_year": 1991,
+  "score": 0.99
+ },
+ "https://github.com/id-Software/Quake/blob/master/WinQuake/cmd.c": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/cmd.c",
+  "blocked": true
+ },
+ "https://iquilezles.org/articles/voronoilines/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iquilezles.org/articles/voronoilines/",
+  "blocked": false,
+  "page_title": "Inigo Quilez :: computer graphics, maths, shaders, fractals, demoscene"
+ },
+ "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/74333.74337": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The synthesis and rendering of eroded fractal terrains",
+  "found_year": 1989,
+  "score": 1.0
+ },
+ "http://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html",
+  "blocked": false,
+  "page_title": "Digesting Duck: Simple Stupid Funnel Algorithm"
+ },
+ "10.1007/978-3-642-19457-3_1": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Reciprocal n-Body Collision Avoidance",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://github.com/id-Software/Quake/blob/master/WinQuake/cvar.c": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/cvar.c",
+  "blocked": true
+ },
+ "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html",
+  "blocked": false,
+  "page_title": "About Unity Test Framework | Test Framework | 1.4.6"
+ },
+ "https://mrl.cs.nyu.edu/~perlin/noise/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://mrl.cs.nyu.edu/~perlin/noise/",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://inria.hal.science/inria-00402079": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://inria.hal.science/inria-00402079",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://gdcvault.com/play/1024120/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024120/",
+  "blocked": false,
+  "page_title": "GDC Vault - GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'"
  },
  "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques": {
   "ok": true,

@@ -1,0 +1,933 @@
+[
+ {
+  "slug": "designed-randomness",
+  "name": "Designed randomness",
+  "tagline": "a seed picks between pieces you designed, not between raw tiles",
+  "level": "intro",
+  "text": "Roll a die for every column of a platformer and the first level looks fine. The third has a pit two screens wide and a coin stuck inside a wall. Players do not forgive that: one unfair level and they stop trusting the generator. Pure randomness gives you variety, but nothing in it promises that the result is playable or fun.\n\nThe fix is to move the dice up a level. Instead of rolling for every tile, you roll between ==hand-made chunks==: a short stair, a gap you know is jumpable, a ledge with a coin on it. Each chunk was tested once by a designer, so any sequence of chunks is playable. A ==shuffle bag== (put every chunk in a bag, draw without replacement, refill when empty) stops the same piece coming up five times in a row, and a few rules (no two hard chunks back to back, always a rest after a gap) shape the pacing. Spelunky, Dead Cells and Hades all work this way: the randomness picks and arranges, the designer authors the pieces.\n\nEverything starts from a ==seed==: one number that drives a pseudo-random generator, so the same seed always builds the same level. That is what lets you reproduce a bug a player reports, share a daily challenge, and save a 300-room world as one integer. The cost is authoring: a chunk library needs dozens of pieces before players stop recognizing them, and every new mechanic means new chunks.",
+  "prompt": "Generate levels from authored chunks, not per-tile rolls. Seed one PRNG per level (seed = hash(worldSeed, levelIndex)) and never call the global Math.random/Random. Draw chunks from a shuffle bag; enforce sequencing rules (max one hard chunk in a row, a flat chunk after every gap). Validate every generated level with a reachability check that uses the player's real jump arc (max gap 4 tiles, max rise 2 tiles here) and reroll with the next seed if it fails, logging the seed. Debug view: seed, chunk ids in order, impossible jumps found, and a button to regenerate the same seed.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it whenever a generator must make something players will judge as fair: platformer and roguelike levels, encounter lists, loot tables, quest chains. Use pure per-element randomness only where any value is acceptable, such as grass tufts, cloud shapes or the color of a pebble. Use a fixed seed whenever you need to reproduce a result: bug reports, daily challenges, replays, multiplayer worlds that must match on every machine."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction buildLevel(worldSeed, index):\n    rng = Rng(hash(worldSeed, index))         // one generator per level\n    bag = []; level = [START]; lastHard = false\n    while width(level) < TARGET:\n        if bag.empty(): bag = shuffle(CHUNKS, rng)\n        c = bag.pop()\n        if c.hard and lastHard: bag.insert(0, c); continue  // pacing rule\n        level.append(c); lastHard = c.hard\n    level.append(GOAL)\n    if not reachable(level, JUMP_ARC): return buildLevel(worldSeed, index + 1000)\n    return level\n```"
+   ],
+   [
+    "Common mistakes",
+    "Calling the global random function, so anything else that draws a number (a particle, a sound) changes the level and the seed no longer reproduces it. Rolling per tile and then patching the result with special cases until the generator is a pile of fixes; move the randomness up to chunks instead. Using a plain random pick instead of a shuffle bag, so players see the same chunk three times in a row. Never checking playability, so one seed in a thousand ships with an impossible jump. Too few chunks: with 20 pieces players learn them all in an hour."
+   ],
+   [
+    "Why it matters today",
+    "Roguelikes and roguelites are one of the most common indie genres, and players compare seeds online. A generator that is reproducible and provably playable is the difference between 'every run feels fresh' and 'this game cheated me'."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "room-templates",
+    "Room templates"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ],
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ]
+  ],
+  "category_id": "procgen",
+  "category": "",
+  "num": "320"
+ },
+ {
+  "slug": "gradient-noise-fbm",
+  "name": "Gradient noise and fBm",
+  "tagline": "smooth random hills, then many octaves of them stacked into terrain",
+  "level": "core",
+  "text": "Fill a height map with random numbers and you get static: every pixel jumps from its neighbor. Blur it and you get mush. Terrain, clouds and marble need something in between: values that change smoothly, look random, and can be sampled at any point without storing a table.\n\nKen Perlin's answer in 1985 was ==gradient noise==. Put a random direction (a gradient) at every corner of an integer grid. For a point inside a square, take the dot product of each corner's gradient with the offset to the point, then blend the four values with a smooth fade curve. The result is 0 on every grid corner and swells into soft hills between them. Perlin's 2002 paper 'Improving Noise' swapped the fade curve for 6t⁵ − 15t⁴ + 10t³ so the second derivative is continuous (no creases in lighting) and used a fixed set of gradients. The older ==value noise== puts random heights on corners instead; it is cheaper but shows a blocky grid.\n\nOne layer of noise gives rolling hills of one size. Real land has mountains, hills and pebbles at once, so you add layers: each ==octave== doubles the frequency (the lacunarity, usually 2) and halves the amplitude (the gain, usually 0.5). The sum is fractal Brownian motion, ==fBm==. Each octave costs one more noise call per sample, so 8 octaves on a 1024 × 1024 map is 8 million calls; past the octave whose features are smaller than a pixel you pay for nothing.",
+  "prompt": "Implement 2D gradient noise per Perlin 2002: permutation table of 256 shuffled by the seed (duplicated to 512), 8 gradient directions, fade 6t^5-15t^4+10t^3, bilinear blend of the four corner dot products. fBm: sum octaves k = 0..N-1 with frequency lacunarity^k and amplitude gain^k, offset each octave by a constant so octaves do not align at the origin, and divide by the sum of amplitudes so output stays in [-1, 1]. Clamp octave count so the last octave's wavelength is >= 2 pixels. Expose seed, octaves, lacunarity, gain and base frequency. Debug view: the map, one row split into its octaves, and the noise calls per pixel.",
+  "sections": [
+   [
+    "When to use it",
+    "Use fBm of gradient noise for height maps, clouds, fog density, wood and marble, camera shake, wind and any parameter that should wander smoothly. Use simplex or OpenSimplex noise in 3D and 4D, where its cost grows more slowly with dimensions and it has fewer grid artifacts. Use value noise only for cheap effects where the grid does not show. For terrain with sharp ridges, fold the noise (1 − |n|) into ridged multifractal; for valleys and rivers, follow with erosion."
+   ],
+   [
+    "Implementation example",
+    "```\nfade(t) = t*t*t*(t*(t*6 - 15) + 10)\nfunction noise(x, y):\n    X = floor(x) & 255; Y = floor(y) & 255; fx = x - floor(x); fy = y - floor(y)\n    g = (h, dx, dy) -> GRAD[h & 7] . (dx, dy)\n    a = g(p[p[X] + Y], fx, fy);     b = g(p[p[X+1] + Y], fx-1, fy)\n    c = g(p[p[X] + Y+1], fx, fy-1); d = g(p[p[X+1] + Y+1], fx-1, fy-1)\n    return lerp(lerp(a, b, fade(fx)), lerp(c, d, fade(fx)), fade(fy))\n\nfunction fbm(x, y, octaves, lac = 2, gain = 0.5):\n    sum = 0; amp = 1; freq = 1; norm = 0\n    for k in 0..octaves-1:\n        sum += amp * noise(x*freq + k*31.7, y*freq + k*17.3)\n        norm += amp; amp *= gain; freq *= lac\n    return sum / norm\n```"
+   ],
+   [
+    "Common mistakes",
+    "Expecting noise to fill [−1, 1]: 2D Perlin noise rarely passes ±0.7, so thresholds tuned on 'half the range' miss; measure the real range and remap. Sampling at integer coordinates, where gradient noise is always 0. Forgetting to divide fBm by the sum of amplitudes, so adding octaves raises the contrast. Using a lacunarity of exactly 2 with no offset, so octave grids line up and show axis-aligned seams. Adding octaves smaller than a pixel, which cost time and add only aliasing. Using the old 3t² − 2t³ fade, which leaves creases in normals computed from the height."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "voronoi-and-worley",
+    "Voronoi and Worley noise"
+   ],
+   [
+    "hydraulic-erosion",
+    "Hydraulic erosion"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ]
+  ],
+  "category_id": "procgen",
+  "category": "",
+  "num": "321"
+ },
+ {
+  "slug": "poisson-disk-sampling",
+  "name": "Poisson disk sampling",
+  "tagline": "scatter points that are random but never too close to each other",
+  "level": "core",
+  "text": "Place 200 trees at random positions and look closely: some stand in clumps of three, trunks overlapping, while large patches stay bare. Independent random positions clump because nothing stops two rolls from landing near each other. Players read the clumps as a bug, and the overlaps clip.\n\n==Poisson disk sampling== keeps the randomness but adds one rule: no two points closer than a distance r. Robert Bridson's 2007 algorithm does it in linear time. Start with one point and put it on an ==active list==. Pick an active point, try up to k candidates (k = 30) at random spots between r and 2r away, and keep the first candidate that is at least r from every existing point. If all k fail, remove the point from the active list. Repeat until the list is empty. A ==background grid== with cells of size r/√2 holds at most one point per cell, so each distance check only looks at nearby cells instead of every point.\n\nThe result looks natural, like trees competing for light or cells in an eye, which is why Robert Cook used it for antialiasing in 1986. It costs more than plain random (about k distance tests per point), and you do not choose the exact count: r and the area decide how many points fit.",
+  "prompt": "Implement Bridson 2007: grid cell size r/sqrt(2), one point per cell; active list seeded with one random point; per step pick a random active point, generate k=30 candidates uniformly in the annulus [r, 2r], accept the first whose 5x5 neighboring cells hold no point closer than r, otherwise retire the active point. Seed the RNG. Support a variable radius from a density map (check against max(r_a, r_b)). Debug view: accepted points, active points highlighted, count of pairs closer than r (must be 0), and candidates tried per accepted point.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it to scatter trees, rocks, grass clumps, pickups, enemy spawn points and stars, and for sample patterns in rendering (shadow filtering, AO kernels). Use a variable radius driven by a density texture for forests that thin out at their edges. Use a jittered grid instead when you need a fixed count and speed matters more than a perfect spacing; use plain random for things that should clump, like fallen leaves."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction poisson(w, h, r, k, rng):\n    cell = r / sqrt(2); grid = Grid(ceil(w/cell), ceil(h/cell), EMPTY)\n    first = (rng()*w, rng()*h); pts = [first]; active = [first]; grid.put(first)\n    while active:\n        i = floor(rng() * len(active)); p = active[i]; placed = false\n        repeat k times:\n            a = rng() * TAU; d = r * (1 + rng())          // between r and 2r\n            q = p + (cos(a), sin(a)) * d\n            if inside(q) and grid.noneWithin(q, r):      // 5x5 cells\n                pts.append(q); active.append(q); grid.put(q); placed = true; break\n        if not placed: active.swapRemove(i)\n    return pts\n```"
+   ],
+   [
+    "Common mistakes",
+    "Checking every existing point for every candidate, which turns a linear algorithm into a quadratic one; use the grid. Making grid cells larger than r/√2, so two points can share a cell and the one-slot grid silently drops one. Sampling candidates uniformly in the square around the point instead of the annulus between r and 2r. Expecting an exact count: if you need exactly 200 trees, pick r from the area (about 0.7 × area / count, then adjust) or trim. Restarting with an unseeded RNG so the forest changes every load."
+   ]
+  ],
+  "related": [
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ],
+   [
+    "voronoi-and-worley",
+    "Voronoi and Worley noise"
+   ],
+   [
+    "gradient-noise-fbm",
+    "Gradient noise and fBm"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ],
+  "category_id": "procgen",
+  "category": "",
+  "num": "322"
+ },
+ {
+  "slug": "voronoi-and-worley",
+  "name": "Voronoi diagrams and Worley noise",
+  "tagline": "split space by the nearest point, for regions, cracks and cells",
+  "level": "core",
+  "text": "Countries on a strategy map, cracks in dry mud, scales on a lizard, the cells of a stone wall: all look like space split into regions around scattered centers. Drawing them by hand is slow, and noise does not make clean borders.\n\nA ==Voronoi diagram== gives each point of space to its nearest ==site==. Scatter some sites, and every pixel takes the color of the closest one. Borders appear exactly where two sites are equally far away, and each region is convex. Steven Worley turned the same distances into a texture in 1996: ==Worley noise== returns F1 (the distance to the nearest site) and F2 (to the second nearest). F1 looks like bubbles, F2 − F1 is near zero only on the borders, which gives cracks, cobblestones and cell walls.\n\nChecking every site for every pixel costs N tests per pixel. Worley's trick is one site per grid square, jittered inside it; the nearest site to any pixel must then be in the pixel's square or one of its 8 neighbors, so a 2D lookup costs 9 distance tests no matter how many sites exist. The price is that sites can never be closer together than the grid allows, so the pattern is evenly spaced, which is usually what you want.",
+  "prompt": "Implement jittered-grid Worley noise: one site per integer cell at cell + jitter * hash2(cell, seed), jitter in [0,1]. For a sample point, check the 3x3 neighboring cells (3x3x3 in 3D), track the two smallest distances F1 and F2 and the id of the nearest cell. Output region id (Voronoi), F1, and F2-F1 for borders. Make it tile by wrapping cell coordinates modulo the period. Debug view: regions colored by id, the chosen output, the two nearest sites for the pointer, and distance tests per pixel.",
+  "sections": [
+   [
+    "When to use it",
+    "Use Voronoi regions for map provinces, biome layouts, shattered glass and destruction fracture patterns, and spheres of influence. Use Worley F1 for bubbles, foam and cloud billows, and F2 − F1 for cracks, cobblestones, leather and cell walls. For exact geometric borders (to build meshes or graphs) compute the real diagram with Fortune's algorithm or a Delaunay triangulation instead of per-pixel lookups."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction worley(x, y, seed):\n    cx = floor(x); cy = floor(y); f1 = INF; f2 = INF; id = none\n    for j in -1..1: for i in -1..1:\n        c = (cx + i, cy + j)\n        s = c + JITTER * hash2(c, seed)   // site inside cell c\n        d = distance((x, y), s)\n        if d < f1: f2 = f1; f1 = d; id = c\n        elif d < f2: f2 = d\n    return f1, f2, id     // borders: f2 - f1 near 0\n```"
+   ],
+   [
+    "Common mistakes",
+    "Brute-forcing every site per pixel in a shader, which is fine for 10 sites and a slideshow at 1,000. Searching only the pixel's own cell, so regions get cut along grid lines. Searching only 3×3 when jitter can exceed one cell, so the nearest site is missed; keep jitter ≤ 1. Taking F2 − F1 without a tiny threshold or smoothing, so borders alias into stair steps. Expecting it to tile without wrapping the cell hash by the period."
+   ]
+  ],
+  "related": [
+   [
+    "gradient-noise-fbm",
+    "Gradient noise and fBm"
+   ],
+   [
+    "poisson-disk-sampling",
+    "Poisson disk sampling"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ]
+  ],
+  "category_id": "procgen",
+  "category": "",
+  "num": "323"
+ },
+ {
+  "slug": "room-templates",
+  "name": "Room templates (Spelunky-style)",
+  "tagline": "walk a guaranteed path first, then fill each room from hand-made templates",
+  "level": "core",
+  "text": "Cave generators made of noise look natural, but they lie: half the time the exit is sealed off behind solid rock, and a platformer player cannot dig through. A level that cannot be finished is worse than a boring one.\n\nDerek Yu's Spelunky (2008, remade 2012) splits the problem in two. First, a ==critical path== is walked on a 4 × 4 grid of rooms: start in a random room on the top row, move left or right at random, and sometimes drop down a row, until the walk falls out of the bottom row. Each room gets a type from how the path passes through it: 1 has exits left and right, 2 also opens down, 3 opens up, 0 is a side room off the path. Second, each room is filled from a ==room template==: a 10 × 8 tile layout a designer drew by hand for that type, with some tiles marked 'solid half of the time' and a few spots that become random obstacle chunks.\n\nBecause every template of a type keeps its required exits open, the path is ==guaranteed by construction==: no flood fill, no rerolls. The randomness still makes each run fresh, because templates mix and their random tiles vary. The cost is that the shape of the level is limited to what the grid and the templates allow; players learn the 4 × 4 rhythm after a few dozen runs.",
+  "prompt": "Generate on a 4x4 room grid. Walk the path: random start column on row 0, choose left/right, move until a wall or a 1-in-5 roll, then drop a row; mark types 1 (left-right), 2 (left-right-bottom; set when the walk drops out of it), 3 (left-right-top; set on the room entered from above), 0 (off path). Pick a template per room from a list keyed by type; templates are strings of 10x8 tiles where '1' solid, '0' air, '2' solid with p=0.5. Place entrance in the first path room and exit in the last. Validate templates in a unit test: every template keeps the exits its type promises open. Debug view: room types, the path, the seed.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for platformers and side-view roguelikes where traversal must be guaranteed and rooms need designed moments (a trap, an altar, a shop). The idea generalizes: generate the structure that guarantees playability first (a path, a graph of locks and keys), then fill it with authored pieces. For top-down dungeons with free room shapes, use BSP or graph-based dungeon generation; for tile-level coherence, use wave function collapse."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction walkPath(rng):\n    types = 4x4 of 0; x = rng.int(4); y = 0; types[y][x] = 1; path = [(x,y)]\n    dir = rng.pick(-1, 1)\n    loop:\n        if rng() < 0.8 and 0 <= x + dir < 4: x += dir; types[y][x] = max(types[y][x], 1)\n        else:\n            if y == 3: break                      // exit room\n            types[y][x] = 2; y += 1; types[y][x] = 3; dir = rng.pick(-1, 1)\n        path.append((x, y))\n    return types, path\n\nfor each room: tpl = rng.pick(TEMPLATES[types[ry][rx]]); stamp(tpl, rng)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting a template block an exit its type promises, which breaks the guarantee for every level that picks it; test all templates automatically. Rolling random 'maybe solid' tiles on the exit tiles themselves. A type-2 room under a type-3 room needs both a floor hole and a ceiling hole: handle the room that is entered from above and left downward (Spelunky reuses type 2 there). Too few templates per type, so rooms repeat within one level. Forgetting the side rooms (type 0), which is where optional loot and secrets make the level more than a corridor."
+   ],
+   [
+    "Why it matters today",
+    "The 'structure first, authored pieces second' split is how most modern roguelites keep random levels fair: Dead Cells, Enter the Gungeon and The Binding of Isaac all generate a graph or path and then fill it with designed rooms."
+   ]
+  ],
+  "related": [
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ],
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ],
+   [
+    "tiles-and-sprites",
+    "Tiles and sprites"
+   ]
+  ],
+  "category_id": "procgen",
+  "category": "",
+  "num": "324"
+ },
+ {
+  "slug": "hydraulic-erosion",
+  "name": "Hydraulic erosion",
+  "tagline": "let simulated rain carve valleys and drop silt into fans",
+  "level": "deep",
+  "text": "Terrain from fractal noise has a tell: every slope looks the same, hills are lumpy everywhere, and nothing drains. Real mountains have sharp ridges, valleys that branch downhill and flat fans of sediment where streams slow. Water made them, and you can make them the same way.\n\n==Particle-based hydraulic erosion== simulates raindrops one at a time. A drop starts at a random spot, reads the slope (the gradient of the height map) under it, and rolls downhill, with some ==inertia== so it does not zigzag. As it speeds up on steep ground its ==carrying capacity== grows, so it picks up soil; as it slows on flat ground, or meets an uphill step, it drops what it carries. After 50,000 to 200,000 drops on a 256 × 256 map, the paths that drops share deepen into valleys, and the soil they carried piles up below. Hans Theobald Beyer's 2015 thesis describes this method, and Sebastian Lague's open implementation made it widely used.\n\nIt is expensive: each drop takes up to 30 steps with bilinear reads and a brush of writes, so 200,000 drops is around 6 million steps, seconds on a CPU. Run it offline or at load time, or move to a grid-based GPU method such as Mei, Decaudin and Hu's 2007 shallow-water simulation.",
+  "prompt": "Implement droplet erosion (after Beyer 2015): per drop, random start; per step (max 30) compute height and gradient by bilinear interpolation; dir = dir*inertia - grad*(1-inertia), normalized; move one cell; dh = newHeight - oldHeight; capacity = max(-dh * speed * water * capacityFactor, minCapacity). If carrying more than capacity or dh > 0, deposit (fill up to dh when going uphill, else (sediment-capacity)*depositRate) bilinearly at the old position; else erode min((capacity-sediment)*erodeRate, -dh) using a radius-3 weighted brush. speed = sqrt(speed^2 - dh*gravity), water *= (1 - evaporation). Expose drops, erode, deposit, inertia, seed. Never erode more than -dh in a step. Debug view: drop paths this frame, total soil moved.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it to post-process noise terrain for open worlds, strategy maps and flight games where valleys, ridges and drainage read at a distance. Use thermal erosion (material slides when slope exceeds a talus angle) alongside it for scree and softer cliffs. Use grid-based shallow-water erosion on the GPU when you need rivers and lakes or interactive editing. Skip it for small or stylized maps where the cost buys nothing visible."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each drop:\n    pos = random(); dir = (0,0); speed = 1; water = 1; sed = 0\n    repeat 30:\n        (h, grad) = sample(pos)                  // bilinear\n        dir = normalize(dir*inertia - grad*(1 - inertia)); old = pos; pos += dir\n        if outside(pos): break\n        dh = sample(pos).h - h\n        cap = max(-dh * speed * water * CAP, MIN_CAP)\n        if sed > cap or dh > 0:\n            amt = dh > 0 ? min(dh, sed) : (sed - cap) * DEPOSIT\n            sed -= amt; addBilinear(old, amt)\n        else:\n            amt = min((cap - sed) * ERODE, -dh)\n            sed += takeWithBrush(old, amt, radius = 3)\n        speed = sqrt(max(0, speed*speed - dh*GRAVITY)); water *= 1 - EVAP\n```"
+   ],
+   [
+    "Common mistakes",
+    "Eroding more than the height difference in one step, which digs pits that drops then get stuck in, growing into spikes; clamp to −dh. Eroding at a single cell instead of a brush, which cuts one-pixel trenches. Zero inertia, so drops zigzag down the gradient and valleys look noisy. Running it at runtime every load on the main thread; bake it. Eroding a map whose edges are below sea level without handling drops that leave the map, so sediment vanishes and the coast keeps sinking."
+   ]
+  ],
+  "related": [
+   [
+    "gradient-noise-fbm",
+    "Gradient noise and fBm"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ]
+  ],
+  "category_id": "procgen",
+  "category": "",
+  "num": "325"
+ },
+ {
+  "slug": "sense-think-act",
+  "name": "Sense, think, act",
+  "tagline": "every game AI is a loop: notice the world, decide, then move",
+  "level": "intro",
+  "text": "A guard who sees you through a wall feels like a cheat. A guard who never notices you standing in front of him feels broken. Both bugs come from mixing up what the guard knows with what is true. Players judge an AI by whether its reactions make sense from where it stands.\n\nAlmost every game AI runs the same three-step loop. ==Sense==: gather what this agent could perceive right now, such as what is in its view cone and not behind a wall, or a noise within earshot. ==Think==: turn that knowledge into a choice: patrol, investigate the last place it saw you, chase, attack. ==Act==: carry the choice out over the next frames, walking, aiming, playing animations. Keeping the three apart is what makes the AI debuggable. When the guard does something odd you can ask which step was wrong: did it not see you, did it see you and choose badly, or did it choose well and fail to walk there?\n\nThe think step usually runs slower than the frame rate, 2 to 10 times a second, because deciding is costly and humans react in about 200 ms anyway. That ==think rate== is also a design knob: a slow brain gives the player a moment to escape. Halo 2's AI keeps a ==memory== of what it saw, separate from the truth, so guards search where you were, not where you are.",
+  "prompt": "Structure each agent's update as sense -> think -> act with separate data: a Percepts struct filled by sensing (visible targets with line of sight, heard noises, timestamps), a Beliefs/memory struct (last known position, time since seen), and a Decision (state + target). Run think at a fixed rate (default 5 Hz, staggered across agents), act every frame. Act must only read the Decision, never raw world truth. Debug view: per agent, what it senses now, what it believes, the current decision and why, drawn over the scene.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the split for every AI that players watch: guards, enemies, companions, animals, traffic. Decide which step to make smarter by asking what players notice: unfair perception, silly decisions, or clumsy movement. For crowds of hundreds, keep sensing and thinking coarse and shared (one grid of threats, one flow field) and spend per-agent time only on acting."
+   ],
+   [
+    "Implementation example",
+    "```\nclass Guard:\n    percepts; beliefs; decision; thinkTimer = rand(0, 1/THINK_HZ)  // stagger\n    update(dt):\n        percepts = sense(world)                // cone + line of sight + hearing\n        if percepts.player: beliefs.lastSeen = (percepts.player.pos, now)\n        thinkTimer -= dt\n        if thinkTimer <= 0:\n            thinkTimer += 1 / THINK_HZ\n            decision = think(beliefs)          // patrol, investigate, chase\n        act(decision, dt)                      // steering and animation only\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading the player's true position in think or act, so the AI knows things it never sensed and feels like a cheat. Running think on every agent on the same frame, which spikes the frame time; stagger the timers. Thinking every frame, so decisions flicker between two options. Letting act make decisions ('if blocked, attack') that bypass think, until nobody can tell why the agent did something. No debug drawing, so every bug report is guesswork."
+   ],
+   [
+    "Why it matters today",
+    "Engines ship the split: Unreal's AI Perception feeds a Blackboard that a Behavior Tree reads, and Unity's and Godot's navigation agents are the act layer. Knowing which layer you are in tells you which tool to reach for."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "perception-and-stealth",
+    "Perception and stealth"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "326"
+ },
+ {
+  "slug": "hierarchical-state-machines",
+  "name": "Hierarchical state machines",
+  "tagline": "group states inside parent states so shared transitions are written once",
+  "level": "core",
+  "text": "A guard has six states: Patrol, Investigate, Chase, Attack, Flee, Stunned. Getting hit must stun it from any of them, and seeing the player must interrupt any calm state. In a flat state machine that is a transition from every state to Stunned and back, and the arrows multiply: six states with two global interrupts already need about twenty transitions. Add one state and you edit every other one. And after the stun wears off, which state should it go back to? A flat machine has forgotten.\n\nA ==hierarchical state machine== (HFSM) puts states inside ==parent states==. Patrol and Investigate live inside Calm; Chase and Attack inside Combat. A transition written on a parent applies to every child: 'saw the player' goes from Calm to Combat once, not from every calm state. An interrupt such as Stunned sits on the root and remembers the active child (==history==), so when it ends the guard resumes exactly what it was doing. David Harel introduced this in his 1987 statecharts.\n\nThe cost is a little more machinery: entering a state enters its parents first, leaving exits children first, and a transition must be checked from the deepest active state upward. In return the number of transitions grows with the number of groups, not with the square of the states.",
+  "prompt": "Implement an HFSM: each state has parent, onEnter, onExit, update, and a list of transitions (event or condition -> target). Each tick, check transitions from the active leaf up to the root; the first match wins. On a transition, exit from the active leaf up to the lowest common ancestor, then enter down to the target (and its initial child). Support shallow history: a parent remembers its last active child and re-enters it when targeted with history. Put global interrupts (stun, death) on the root. Debug view: the active path from root to leaf, the transition taken and its trigger, transition count.",
+  "sections": [
+   [
+    "When to use it",
+    "Use an HFSM when a character has clear modes (calm, alert, combat, dead) and inside each mode a few states, and when interrupts must return to what was happening. Use it for player controllers too: Grounded (idle, run, crouch) versus Airborne (jump, fall, glide). Move to a behavior tree or utility AI when choices depend on many scored factors rather than modes. A flat machine is still best under about five states."
+   ],
+   [
+    "Implementation example",
+    "```\nCombat = State(parent=Root, initial=Chase)\nCalm   = State(parent=Root, initial=Patrol, history=true)\nCalm.on('seePlayer', goto=Combat)\nCombat.on('lostPlayer', goto=Calm)\nRoot.on('hit', goto=Stunned, rememberHistory=true)\nStunned.on('timeout', goto=HISTORY)        // back to the state it left\n\nfunction dispatch(event):\n    for s in activeLeaf.pathToRoot():\n        t = s.transitionFor(event)\n        if t: change(activeLeaf, t.target); return\n```"
+   ],
+   [
+    "Common mistakes",
+    "Nesting too deep: past three levels nobody can tell which parent handled an event. Putting transitions on children that belong on the parent, which brings back the duplication. Forgetting to run onExit for every state between the leaf and the common ancestor, so a child's timers or effects leak. Re-entering a parent from the top (its initial child) when you meant to resume (history). Using the hierarchy for code reuse only, when the states do not really share transitions."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "327"
+ },
+ {
+  "slug": "utility-ai",
+  "name": "Utility AI",
+  "tagline": "score every action from 0 to 1 with response curves and pick the best",
+  "level": "core",
+  "text": "Your survivor NPC should eat when hungry, sleep when tired, flee when a monster is near, and work otherwise. With if-statements you write 'if danger > 0.7 flee, else if hunger > 0.6 eat…' and soon the order of the ifs is the real design, and every new need means reordering them. Worse, a hungry, tired NPC near a weak monster does whatever the first branch says, not what makes sense.\n\n==Utility AI== scores every action and picks the highest. Each action multiplies a few ==considerations==. A consideration reads one input (hunger, distance to food, danger) and maps it to 0–1 through a ==response curve==: linear, quadratic, or an S-shaped logistic that stays low and then rises fast. 'Eat' might be hunger (quadratic) × food nearby (inverse distance) × not in danger. Because the result is multiplied, any consideration at 0 vetoes the action. Dave Mark and Kevin Dill presented this approach at GDC 2010 and it ships in games such as The Sims and many strategy titles.\n\nScores change smoothly, so without care the AI dithers between two actions with close scores. Give the current action a small ==momentum bonus== (about 10%) and re-score a few times a second, not every frame. The cost is tuning: curves are easy to read one at a time but their combinations surprise you, so you need a debug view that shows every score.",
+  "prompt": "Implement a utility reasoner: actions own a list of considerations; each consideration = input function (normalized 0..1) + response curve (linear, polynomial with exponent, logistic with slope and midpoint, all clamped 0..1). Action score = product of considerations with compensation for count: score' = s + (1 - s) * (1 - 1/n) * s (Dave Mark's makeup factor). Add a momentum bonus (default x1.1) to the running action. Re-evaluate at 4 Hz staggered. Pick the max; optional weighted random among the top 3 within 5% for variety. Debug view: every action's score and each consideration's value as bars, and the curve with the current input marked.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when an agent juggles many competing needs or options: needs-based life sims, companions choosing what to do next, choosing a target, a weapon or a cover spot, and strategy AI deciding what to build. Combine it with other structures: a behavior tree or HFSM for the mode, utility for choosing inside it. Avoid it for scripted sequences that must happen in a fixed order."
+   ],
+   [
+    "Implementation example",
+    "```\nlogistic(x, k=10, mid=0.5) = 1 / (1 + exp(-k * (x - mid)))\nEAT   = Action([Consider(hunger, quad(2)), Consider(foodDist, inverse), Consider(danger, 1 - logistic)])\nFLEE  = Action([Consider(danger, logistic(k=12, mid=0.6))])\n\nfunction score(action, npc):\n    s = 1\n    for c in action.considerations: s *= clamp(c.curve(c.input(npc)), 0, 1)\n    n = len(action.considerations); s += (1 - s) * (1 - 1/n) * s   // makeup\n    if action == npc.current: s *= 1.1                             // momentum\n    return s\n\nnpc.current = argmax(ACTIONS, score)   // 4 times per second\n```"
+   ],
+   [
+    "Common mistakes",
+    "Unnormalized inputs (distance in meters, health in points) fed straight into curves, so one consideration dominates. Adding scores instead of multiplying, so an action with one zero consideration still wins. Actions with more considerations always scoring lower because more factors under 1 are multiplied; apply the makeup factor. No momentum, so the NPC flips between eat and sleep every tick. Tuning by editing numbers blind, without a view of the scores over time."
+   ]
+  ],
+  "related": [
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ],
+   [
+    "goap-planning",
+    "Goal-oriented action planning"
+   ],
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "328"
+ },
+ {
+  "slug": "perception-and-stealth",
+  "name": "Perception and stealth",
+  "tagline": "view cones, line of sight, awareness meters and sound that follows corridors",
+  "level": "core",
+  "text": "In a stealth game the player's whole plan rests on one question: can that guard see me? If the answer is a circle around the guard, walls do not matter and the player is spotted through solid stone. If the answer is instant, one pixel of exposure ends the run. Both feel unfair, and players stop playing.\n\nGood perception is layered. Sight uses a ==view cone== (an angle, often 90–120°, and a range), then a ==line of sight== ray from the eyes to a few points on the player (head, chest, feet), because seeing a hand around a corner is different from seeing nothing. Instead of an instant yes or no, a visible player fills an ==awareness meter==: faster when close, in the center of the cone and lit, slower at the edge and in the dark. Splinter Cell Blacklist and Thief both work this way, which gives the player time to duck back. Hearing should travel along walkable paths, not through walls: a noise is heard if the shortest path through the level to the guard is within its loudness range.\n\nThe cost is rays: 3 rays per guard per check, 30 guards at 10 checks a second is 900 raycasts a second, which is fine, but checking every frame for every guard is not. Run perception on a timer and only cast rays for targets already inside the cone and range.",
+  "prompt": "Implement perception per guard on a 10 Hz staggered timer: (1) range check, (2) cone check with dot(forward, toTarget) >= cos(fov/2), (3) raycasts from eye to target head, chest and feet; visibility = fraction of rays clear. Awareness meter += dt * rate * visibility * distanceFactor * lightFactor * centerFactor; decays when unseen; thresholds: 0.3 suspicious (investigate), 1.0 alerted. Sounds: emit with position and loudness; a guard hears if navmesh path length to the source <= loudness (cap the path search distance). Store last known position. Debug view: cones, rays (green clear, red blocked), meter per guard, sound rings.",
+  "sections": [
+   [
+    "When to use it",
+    "Use cones, line of sight and a meter in any game where hiding or flanking matters: stealth, shooters with flanking, horror. Use path-based hearing when walls should block sound (stealth, horror); plain distance is fine for loud shooters. For simple arcade enemies, a range check is enough and is honest as long as walls do not exist."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction senses(guard, player, dt):\n    to = player.chest - guard.eye; d = length(to)\n    seen = 0\n    if d < guard.range and dot(guard.fwd, to / d) >= cos(guard.fov / 2):\n        for p in [player.head, player.chest, player.feet]:\n            if not raycast(guard.eye, p, WALLS): seen += 1/3\n    rate = seen * (1 - d / guard.range) * light(player) * 2\n    guard.awareness = clamp(guard.awareness + (seen ? rate : -0.3) * dt, 0, 1)\n    if seen: guard.lastKnown = player.pos\n\nfunction hear(guard, noise):\n    return navPathLength(noise.pos, guard.pos, cap=noise.loud) <= noise.loud\n```"
+   ],
+   [
+    "Common mistakes",
+    "One ray to the player's pivot (at the feet), so a player behind a knee-high crate is invisible and one standing in a doorway with feet hidden is invisible too. Instant detection, so stealth turns into trial and error; use a meter. Hearing through walls with a straight-line distance check. Perception every frame for every guard on the main thread. Not showing the player the meter or the cone in some form, so they cannot learn the rules."
+   ]
+  ],
+  "related": [
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "329"
+ },
+ {
+  "slug": "goap-planning",
+  "name": "Goal-oriented action planning",
+  "tagline": "let the AI search for a sequence of actions that reaches its goal",
+  "level": "deep",
+  "text": "Your soldier should kill the enemy. If it has a loaded gun, shoot. If the gun is empty, reload; if there is no ammo, find some; if there is a grenade and the enemy is behind cover, throw it. Hand-writing every case in a state machine or tree grows fast, and each new action, such as 'pick up a gun from a dead ally', means rewiring the cases.\n\n==Goal-oriented action planning== (GOAP) turns the cases into a search. The world is a set of facts (hasGun, gunLoaded, seesEnemy). Each action lists ==preconditions== (facts that must be true), ==effects== (facts it makes true) and a ==cost==. A goal is a set of facts, such as enemyDead. The planner runs A* through world states: from the current facts, apply every action whose preconditions hold, and stop at the cheapest state that satisfies the goal. The path is the plan. Jeff Orkin built this for F.E.A.R. (2005) from the 1971 STRIPS planner, and his soldiers flanked, took cover and knocked over tables without anyone scripting those sequences.\n\nPlanning is costly next to a tree lookup: each expansion copies a world state and tests every action. Keep facts few (F.E.A.R. used a small fixed set), plan only when the goal or the world changes, and cap expansions. Its sister approach, the ==HTN planner== (hierarchical task network), decomposes tasks with designer-written methods instead of searching freely, which is faster and easier to control.",
+  "prompt": "Implement GOAP: world state = bitset or small fixed struct of booleans; Action { pre: mask/values, post: mask/values, cost, proceduralCheck() }. Plan with A* over states from current to any state satisfying goal (forward search) or regressive from goal; heuristic = number of unsatisfied goal facts. Cap expansions (default 200) and plan only on goal change, plan failure or relevant fact change. Execute actions one at a time; each action validates its preconditions before and during execution and triggers a replan on failure. Keep a 3-state executor (GoTo, Animate, UseObject) as in F.E.A.R. Debug view: facts, open/closed counts, the plan with costs.",
+  "sections": [
+   [
+    "When to use it",
+    "Use GOAP when agents have many actions that combine in different orders to reach a few goals, and when you want emergent but sensible sequences: tactical shooters, survival sims, immersive sims. Use an HTN planner when designers want more control over the shape of plans or when planning must be very cheap. Use behavior trees or state machines when behavior is mostly fixed sequences; a planner adds cost and makes behavior harder to predict."
+   ],
+   [
+    "Implementation example",
+    "```\nACTIONS = [\n  Action('shoot',      pre={gunLoaded, seesEnemy}, post={enemyDead},   cost=1),\n  Action('reload',     pre={hasGun, hasAmmo},      post={gunLoaded},   cost=1),\n  Action('getAmmo',    pre={ammoNearby},           post={hasAmmo},     cost=2),\n  Action('throwNade',  pre={hasGrenade},           post={enemyDead},   cost=3),\n]\nfunction plan(start, goal):\n    open = PQ([(h(start), start, [])]); seen = {}\n    while open and expansions++ < 200:\n        (f, s, path) = open.pop()\n        if goal <= s: return path\n        for a in ACTIONS if a.pre <= s:\n            n = s | a.post; g = cost(path) + a.cost\n            if n not in seen or g < seen[n]: seen[n] = g; open.push((g + h(n), n, path + [a]))\n    return none\n```"
+   ],
+   [
+    "Common mistakes",
+    "Too many facts and actions, so the search explodes; F.E.A.R. kept the state small and pushed details into procedural checks. Replanning every frame instead of on change. Plans that assume the world stays still: each action must re-check its preconditions as it runs and fail fast. Costs that do not reflect what designers want, so the AI picks a weird but cheap plan; tune costs, and add procedural preconditions such as 'path exists'. No debug view, so a missing effect (reload does not set gunLoaded) looks like the AI being stupid."
+   ]
+  ],
+  "related": [
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "330"
+ },
+ {
+  "slug": "navmesh-generation",
+  "name": "Navigation mesh generation",
+  "tagline": "turn level geometry into convex walkable polygons, then path and string-pull through them",
+  "level": "deep",
+  "text": "A* on a grid works, but a 500 × 500 m level at 0.5 m cells is a million nodes, and the path it returns is a staircase that agents walk like robots. Grids also ignore the agent's size, so a large creature plans through a gap it cannot fit.\n\nA ==navigation mesh== stores the walkable space as a few hundred convex polygons. Inside a convex polygon an agent can walk in a straight line between any two points, so the graph is small and paths are smooth. Recast, written by Mikko Mononen and used in Unity, Unreal and Godot, builds it automatically: voxelize the level geometry, mark voxels walkable if the slope and the head clearance fit, ==erode by the agent radius== so walls are grown by the agent's size, split the walkable area into regions, trace their contours and triangulate them into convex polygons. Doors between polygons are ==portals==.\n\nA path query is then A* over polygons, followed by the ==funnel algorithm== (string pulling): walk through the portals keeping a funnel of the left and right edges, and add a corner only where the funnel closes. The result hugs corners at exactly the agent's radius. Building costs milliseconds to seconds per tile, so build offline and rebuild only changed tiles at runtime.",
+  "prompt": "Use the engine's navmesh (Recast-based) rather than writing one. Configure: cell size = agent radius / 2 to / 3, cell height = cell size / 2, agent radius, height, max climb, max slope. Build per-tile (tile size 32-128 cells) so dynamic changes rebuild only affected tiles. Query: A* over polygons then funnel/string-pull through portals; path following steers toward the next corner and replans when off-mesh. Separate navmeshes or agent types per radius class. Debug view: polygons, the polygon corridor, portals and the string-pulled path with corner count.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a navmesh for any 3D game with walking agents and for 2D games with irregular, non-tile spaces. Use a grid when the world already is a grid (tactics, RTS on tiles) or changes every frame everywhere. Use a flow field when hundreds of agents share one goal. Add off-mesh links for jumps, ladders and doors, and a separate mesh per agent size class (human, large creature, vehicle)."
+   ],
+   [
+    "Implementation example",
+    "```\n// string pulling: portals = [(left, right)] between consecutive polygons\nfunction funnel(start, portals, goal):\n    apex = start; left = right = start; path = [start]\n    for (pl, pr) in portals + [(goal, goal)]:\n        if cross(apex, right, pr) <= 0:              // right edge tightens\n            if apex == right or cross(apex, left, pr) > 0: right = pr\n            else: path.append(left); apex = left; restart from left's portal; continue\n        if cross(apex, left, pl) >= 0:               // left edge tightens\n            if apex == left or cross(apex, right, pl) < 0: left = pl\n            else: path.append(right); apex = right; restart from right's portal; continue\n    path.append(goal); return path\n```"
+   ],
+   [
+    "Common mistakes",
+    "Building with a cell size larger than the agent radius, so doorways close or the mesh leaks through thin walls. One navmesh for all agent sizes, so big creatures plan through gaps they cannot fit. Walking polygon centers instead of string pulling, so agents zigzag. Rebuilding the whole mesh when one door opens; use tiles and obstacles (carving). Forgetting off-mesh links, so agents cannot use ladders or jumps that the player uses all the time."
+   ],
+   [
+    "Why it matters today",
+    "Every major engine ships Recast or a descendant, so the parameters (agent radius, cell size, max slope) are the same everywhere; understanding the build steps is what lets you fix 'agents will not go through that door'."
+   ]
+  ],
+  "related": [
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "rvo-crowd-avoidance",
+    "Reciprocal collision avoidance"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "331"
+ },
+ {
+  "slug": "rvo-crowd-avoidance",
+  "name": "Reciprocal collision avoidance (RVO/ORCA)",
+  "tagline": "each agent picks a velocity that cannot collide, assuming the other dodges half",
+  "level": "deep",
+  "text": "Twenty units cross a square from opposite sides. With repulsion forces they jam in the middle, shove each other through and jitter. With pathfinding alone they walk into each other because paths ignore moving agents. Players see a crowd that behaves like marbles, not people.\n\nVelocity obstacles look at speeds, not positions. For a neighbor B, the ==velocity obstacle== is the set of velocities of A that would collide with B within a ==time horizon== (say 2 s). Pick a velocity outside it and you are safe, if B keeps going. But B does the same, and both dodge, then both swing back: oscillation. ==Reciprocal== velocity obstacles (van den Berg, Lin and Manocha, 2008) fix this by having each agent take half the responsibility. ==ORCA== (Optimal Reciprocal Collision Avoidance, 2011) turns each neighbor into a half-plane of allowed velocities and finds the allowed velocity closest to the preferred one with a small linear program, in time linear in the number of neighbors.\n\nIt needs no communication, only neighbors' positions and velocities, and guarantees no collisions when all agents use it and a solution exists. It does not plan: it fixes the next step only, so pair it with pathfinding for the route. Dense, perfectly symmetric scenes can deadlock, which is why the RVO2 library's examples add a tiny random perturbation.",
+  "prompt": "Use ORCA per the RVO2 library: for each neighbor within neighborDist (max N nearest, default 10) build a half-plane line {point = v_A + u/2, direction} from the truncated velocity obstacle with time horizon tau (cutoff circle, left leg, right leg cases; collision case uses 1/dt). Solve linearProgram2 (closest velocity to preferred within max speed satisfying all lines); on failure run linearProgram3 (minimize max violation). Preferred velocity comes from the path's next corner. Use a spatial grid for neighbor queries. Add a tiny deterministic perturbation to preferred velocity to break symmetry. Debug view: per agent velocity and preferred velocity, ORCA half-planes for a selected agent, overlap count.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for crowds of agents moving in open areas: RTS units, pedestrians, zombies, flocks of vehicles, sports players. Use it as the local layer under a navmesh or flow field path. For a few agents, steering separation is simpler. For tightly packed, pushing crowds (concerts, mosh pits), add physics or a density-based model, because ORCA keeps agents apart rather than letting them press together."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each agent a:\n    lines = []\n    for b in neighbors(a, radius = a.neighborDist, max = 10):\n        relPos = b.pos - a.pos; relVel = a.vel - b.vel\n        u = smallestChangeToLeaveVO(relPos, relVel, a.r + b.r, tau)   // vector to VO edge\n        n = outwardNormal(u)\n        lines.append(HalfPlane(point = a.vel + u/2, normal = n))      // take half\n    a.newVel = closestPointInHalfPlanes(a.prefVel, lines, a.maxSpeed) // 2D linear program\nfor each agent a: a.vel = a.newVel; a.pos += a.vel * dt\n```"
+   ],
+   [
+    "Common mistakes",
+    "Updating each agent's velocity in place while others still read it; compute all new velocities, then apply. A time horizon too long (agents dodge things far away and wander) or too short (last-moment swerves). Feeding the goal direction instead of the path's next corner as the preferred velocity, so agents avoid each other into walls. Perfectly symmetric setups that deadlock; perturb. Brute-force neighbor search over all agents; use a grid. Expecting it to handle static walls without obstacle lines (RVO2 adds them separately)."
+   ]
+  ],
+  "related": [
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "navmesh-generation",
+    "Navigation mesh generation"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "332"
+ },
+ {
+  "slug": "ai-director",
+  "name": "AI director",
+  "tagline": "pace the game by tracking player stress: build up, peak, then relax",
+  "level": "core",
+  "text": "Spawn a wave of enemies every 30 seconds and two players have opposite problems. The strong one is bored half the time; the weak one never gets a moment to heal and quits. A fixed timer paces the clock, not the player.\n\nAn ==AI director== watches the players and decides when and how much to spawn. Left 4 Dead's director, designed by Michael Booth, tracks an ==intensity== value for each survivor that rises when they take damage, are incapacitated or kill enemies close by, and decays over time. It then runs a ==pacing cycle==: build up (spawn until intensity hits a peak), sustain the peak for a few seconds, fade (stop spawning new threats, let the current ones finish), and relax (30–45 seconds of quiet before building again). It also places items and special enemies where players are about to go, not where they have been.\n\nThe effect is ==structured unpredictability==: every run has different events, but each one has a rhythm of tension and release, like a film. The cost is that tuning moves from level layouts into numbers and curves, and players who notice the director at work may feel managed; keep its decisions inside the fiction (a horde arrives because of an alarm, not because you healed).",
+  "prompt": "Implement a director: per player intensity in [0,1]; += damageTaken * k1, += 0.1 per nearby kill, += 0.5 on incapacitation; decays at rate r only when no damage for 2 s. State machine on the max intensity across players: BuildUp (spawn waves every N s until intensity >= peak, default 0.8), SustainPeak (3-5 s), PeakFade (no new spawns until intensity < 0.3 and active enemies == 0), Relax (30-45 s, scaled by skill). Spawn only in areas out of view and ahead along the flow (navmesh distance to goal). Log intensity, phase and spawns per minute. Debug view: intensity graph with phase bands, spawn markers.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it in replayable action games where pacing matters more than authored encounters: co-op shooters, horde modes, survival, roguelites, horror (pace scares by stress). Use it lightly to place pickups and to decide when to spawn ambient threats in open worlds. Do not let it replace authored set pieces that need to play the same every time."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction tick(dt):\n    for p in players: p.intensity = decay(p.intensity, dt) if p.calmFor > 2 else p.intensity\n    I = max(p.intensity for p in players)\n    switch phase:\n        BUILD:   if timer.every(waveGap): spawnAhead(wave)\n                 if I >= PEAK: phase = SUSTAIN; t = 0\n        SUSTAIN: if (t += dt) > 4: phase = FADE\n        FADE:    if I < 0.3 and enemies.empty(): phase = RELAX; t = 0\n        RELAX:   if (t += dt) > relaxTime: phase = BUILD\n```"
+   ],
+   [
+    "Common mistakes",
+    "Spawning in view of the player, which breaks immersion. Using only damage taken as stress, so a skilled player is never pushed. Relax phases so long the game is boring, or so short there is no relief. Making difficulty purely adaptive so skilled players are punished and weak ones are carried; keep a skill floor and ceiling. Opaque tuning: without logging intensity and phases per session, nobody can tell why a run felt flat."
+   ],
+   [
+    "Why it matters today",
+    "Directors are now common far beyond Left 4 Dead: horror games pace scares by player stress, and roguelites and co-op shooters adjust spawns live. The intensity graph is also a strong telemetry signal for designers."
+   ]
+  ],
+  "related": [
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ]
+  ],
+  "category_id": "ai",
+  "category": "",
+  "num": "333"
+ },
+ {
+  "slug": "untangling-the-update-loop",
+  "name": "Untangling the update loop",
+  "tagline": "run the frame in fixed phases so every object reads a consistent world",
+  "level": "intro",
+  "text": "Your character jitters on screen while the background scrolls smoothly. A homing missile sometimes hits and sometimes passes through its target. A bullet fired this frame moves twice. None of these bugs is in the object that misbehaves; they all come from when each object updates relative to the others.\n\nIn a small game every object has an update function, and the loop calls them in the order they sit in a list, usually the order they were created. Then order becomes hidden behavior: the camera, created first, follows the player's position from ==last frame==, and the gap between the two changes with every frame time, which is the jitter. Objects created mid-update run in the same frame or not depending on where they land in the list. Robert Nystrom's Game Loop and Update Method chapters describe this trap.\n\nThe fix is to split the frame into ==phases== that always run in the same order: read input, run gameplay logic, step physics, move cameras, then draw. Inside a phase, order should not matter; between phases it is fixed. Spawns and deletions made during a phase wait in a queue and apply at the phase boundary (==deferred changes==). Overwatch runs its systems in a fixed order every tick for exactly this reason. The cost is a little planning: each piece of code must declare which phase it belongs to.",
+  "prompt": "Define explicit frame phases and run them in a fixed order: Input -> Gameplay (fixed step) -> Physics -> PostPhysics (cameras, attachments, IK targets) -> Render. Every updatable registers with one phase; within a phase, no update may depend on another's result from the same phase. Queue spawns and destroys during a phase and apply them between phases. Cameras update after everything they follow. Add a debug overlay that lists phases with per-phase time, and an assert that fires if an object is created and updated in the same frame.",
+  "sections": [
+   [
+    "When to use it",
+    "Use phases from the first prototype that has a camera, physics and more than a handful of interacting objects. Engines already have them (Unity's Update/FixedUpdate/LateUpdate, Unreal's tick groups); the lesson is to put each script in the right one. When you find yourself writing 'execution order' numbers on dozens of scripts, the phases are too coarse: add one, rather than ordering scripts one by one."
+   ],
+   [
+    "Implementation example",
+    "```\nPHASES = [INPUT, GAMEPLAY, PHYSICS, POST_PHYSICS, RENDER]\nfunction frame(dt):\n    for phase in PHASES:\n        for obj in registered[phase]: obj.update(dt)\n        applyQueuedSpawnsAndDestroys()    // never mid-phase\n\ncamera.register(POST_PHYSICS)   // reads the player after it moved\nplayer.register(GAMEPLAY)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Relying on list or creation order, which changes when someone adds an object. Following the player with the camera in the same phase as the player, so it lags one frame depending on order. Creating or deleting objects while iterating the list, so some updates are skipped or doubled. Fixing order bugs with per-script priority numbers until nobody knows the real order. Reading another object's state in the same phase where it is being written, which is a data race the moment the phase goes multithreaded."
+   ],
+   [
+    "Why it matters today",
+    "Order bugs grow with team size and with multithreading. Unity's LateUpdate, Unreal's tick groups and ECS system ordering are all the same idea, and knowing it is the difference between fixing jitter in a minute and chasing it for a week."
+   ]
+  ],
+  "related": [
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ]
+  ],
+  "category_id": "arch",
+  "category": "",
+  "num": "334"
+ },
+ {
+  "slug": "game-state-stack",
+  "name": "Game state stack",
+  "tagline": "screens on a stack: push to open, pop to go back, only the top one runs",
+  "level": "core",
+  "text": "Open the inventory, press pause, unpause, and enemies start walking behind the inventory screen. Talk to a merchant from inside the inventory, close the dialog, and the game unpauses with the inventory still on screen. Each screen kept its own flag and decided on its own whether gameplay runs, and the flags disagree.\n\nA ==state stack== (a pushdown automaton, in Nystrom's Game Programming Patterns) keeps the active screens in order. Opening a screen ==pushes== it, closing ==pops== it and returns to exactly the screen below. Only the top state receives input. Each state also says whether states below it still update (a transparent HUD lets gameplay run; a pause menu does not) and whether they still draw (a dialog box over the world draws the world underneath).\n\nBecause the stack is the only source of truth, 'is the game paused' is a question with one answer. The same idea organizes the whole game: boot, main menu, loading, gameplay and results are states, and loading a level is a transition with clear enter and exit steps. The cost is discipline: every screen must go through push and pop, never toggle visibility on its own.",
+  "prompt": "Implement a state stack: State { onEnter, onExit, onPause (covered), onResume (uncovered), update, draw, handleInput, blocksUpdate: bool, blocksDraw: bool }. push(state), pop(), replace(state). Each frame: deliver input only to the top; update states from the top down until one blocksUpdate; draw from the lowest visible state (the highest that blocksDraw) upward. Apply push/pop requests at the end of the frame, not mid-update. Gameplay time advances only when gameplay updates. Debug overlay: the stack top to bottom with flags.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a stack for any game with nested screens: pause over gameplay, inventory over gameplay, confirm dialog over inventory, and for top-level flow (menu, loading, play, results). Use a flat state machine instead when screens never nest. Keep in-world UI that does not stop the game (a HUD, a minimap) outside the stack."
+   ],
+   [
+    "Implementation example",
+    "```\nclass StateStack:\n    stack = []; pending = []\n    push(s): pending.append(('push', s))\n    pop():   pending.append(('pop', None))\n    frame(dt, input):\n        stack[-1].handleInput(input)                    // top only\n        for s in reversed(stack):\n            s.update(dt)\n            if s.blocksUpdate: break                   // pause stops gameplay\n        first = max(i for i, s in enumerate(stack) if s.blocksDraw or i == 0)\n        for s in stack[first:]: s.draw()\n        for (op, s) in pending: apply(op, s)          // onExit/onEnter/onPause/onResume\n        pending = []\n```"
+   ],
+   [
+    "Common mistakes",
+    "Screens that set a global paused flag directly, which brings back the disagreement the stack removes. Changing the stack in the middle of iterating it. Sending input to every state, so pressing Escape closes two menus at once. Forgetting onResume, so the state below does not refresh (for example the inventory does not show an item bought in the dialog on top). Using real time instead of gameplay time for in-game timers, so cooldowns tick under a pause menu."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "untangling-the-update-loop",
+    "Untangling the update loop"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ]
+  ],
+  "category_id": "arch",
+  "category": "",
+  "num": "335"
+ },
+ {
+  "slug": "memory-arenas-and-pools",
+  "name": "Memory arenas and pools",
+  "tagline": "allocate by lifetime: a frame arena that resets, pools for same-size objects",
+  "level": "deep",
+  "text": "The game runs fine for an hour, then a level load fails to allocate 40 MB on a console with 300 MB free. Elsewhere, a profiler shows 3,000 calls to malloc per frame, each a few hundred nanoseconds. Both problems come from asking a general-purpose heap to manage objects whose lifetimes you already know.\n\nA general heap must handle any size freed in any order, so it searches free lists and leaves holes: ==fragmentation==. Free memory exists, just not in one piece. Games know their lifetimes: most allocations live for one frame (strings, path results, temporary arrays), one level, or the whole run. A ==linear arena== (bump allocator) hands out memory by moving a pointer forward and frees everything at once by resetting it; a ==frame arena== is reset every frame, so per-frame allocations cost one addition and never fragment. A ==pool== holds slots of one size (bullets, particles, enemies) and keeps a free list, so allocation and freeing are O(1) and holes are always the right size.\n\nThe cost is that lifetimes become rules you must follow: a pointer into the frame arena that survives the frame points at garbage next frame. Naughty Dog's engine used tagged per-frame heaps for its job system, and Unity's Collections package exposes the same idea as Allocator.Temp.",
+  "prompt": "Replace per-frame heap traffic with lifetime-based allocators. FrameArena: one big block (size from profiling peak x 1.5), alloc(size, align) bumps an offset, reset() at end of frame, assert on overflow; double-buffer it if data must live into the next frame (GPU upload). LevelArena: reset on level unload. Pool<T>: fixed capacity array + intrusive free list, O(1) alloc/free, generation counters in handles to catch use-after-free. Track per-allocator high-water marks and print them. In debug builds, fill reset arenas with a pattern (0xCD) to expose dangling pointers.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a frame arena for anything that dies within the frame: temporary strings, query results, command lists, scratch arrays in systems. Use a level or scene arena for data that lives exactly as long as a level. Use pools for many objects of one type created and destroyed often: bullets, particles, network messages, pathfinding nodes. Keep the general heap for rare, long-lived or variable-size data. In managed languages (C#, GDScript) the same idea is object pooling and reusing buffers to avoid garbage collector spikes."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct Arena { u8* base; size_t cap, top; }\nvoid* arena_alloc(Arena* a, size_t n, size_t align) {\n    size_t p = (a->top + align - 1) & ~(align - 1);\n    assert(p + n <= a->cap);              // overflow: raise cap from the high-water mark\n    a->top = p + n; return a->base + p;\n}\nvoid arena_reset(Arena* a) { a->top = 0; }   // end of frame: frees everything\n\n// pool: free list threaded through unused slots\nT* pool_alloc(Pool* p) { T* s = p->free; p->free = *(T**)s; return s; }\nvoid pool_free(Pool* p, T* s) { *(T**)s = p->free; p->free = s; }\n```"
+   ],
+   [
+    "Common mistakes",
+    "Keeping a pointer into the frame arena past the end of the frame (caching it on an entity); give arena data a lifetime you can check, and fill reset memory with a pattern in debug. Ignoring alignment, which crashes or slows SIMD code on some platforms. Sizing arenas by guess instead of a measured high-water mark. A pool without handle generations, so a freed and reused slot is mistaken for the old object. Pooling objects that are created once, which only adds complexity."
+   ]
+  ],
+  "related": [
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "data-oriented-design",
+    "Data-oriented design"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ],
+  "category_id": "arch",
+  "category": "",
+  "num": "336"
+ },
+ {
+  "slug": "in-game-console",
+  "name": "In-game console and cheats",
+  "tagline": "type a command into the running game instead of rebuilding to test it",
+  "level": "intro",
+  "text": "You want to know if the jump feels better at gravity 1,400 instead of 1,200. Change the number, rebuild, launch, load the level, walk to the spot: two minutes for one try. Testing a boss fight means playing 20 minutes to reach it every time. Iteration speed decides how many ideas you can try in a day.\n\nA ==developer console== lets you type into the running game. Quake made it famous in 1996: press the tilde key and a text box drops down. Two kinds of things are registered by name. ==Console variables== (cvars) are named settings you can read and change live, such as gravity, timescale or the field of view. ==Commands== run code with arguments: spawn brute 3, god 1, give rocketlauncher, noclip. A line is split into words, the first word is looked up in the registry, and the rest are passed as arguments. Cvars can also be saved to a config file and set from the command line, so a tester can launch straight into a level with cheats on.\n\nThe cost is small but real: every command is code that ships unless you strip it, and cheats in a multiplayer build are an exploit. Mark cheat commands, disable them in release and on servers, and log their use in bug reports.",
+  "prompt": "Add a console: registry map name -> {cvar: value, type, min, max, flags} or {command: fn(args), help, flags}. Parse a line by splitting on whitespace (support quoted strings); look up the first token; cvars with no argument print the value, with one argument set it (validate type and range). Flags: CHEAT (only when sv_cheats/dev build), SAVED (write to config), READONLY. Autocomplete on prefix, history with up/down, 'help' lists commands. Run lines from a startup config and from command-line args (+map test +god 1). Strip or disable cheat commands in release builds and log every command into bug reports.",
+  "sections": [
+   [
+    "When to use it",
+    "Add a console in the first weeks of a project: tuning values, spawning test situations, toggling debug drawing, jumping to levels. Expose the same registry to an on-screen tuning menu for controllers and to automated tests. Keep cheat commands available to QA builds, because testers need them to reach content fast."
+   ],
+   [
+    "Implementation example",
+    "```\nCVARS = { 'gravity': CVar(1200, min=0, max=5000), 'timescale': CVar(1.0, min=0.01, max=10) }\nCOMMANDS = { 'spawn': Cmd(spawn, flags=CHEAT, help='spawn <type> [count]') }\n\nfunction run(line):\n    words = split(line)\n    if not words: return\n    name, args = words[0], words[1:]\n    if name in CVARS:\n        if not args: print(name, '=', CVARS[name].value)\n        else: CVARS[name].set(parse(args[0]))          // validates range\n    elif name in COMMANDS:\n        c = COMMANDS[name]\n        if c.flags & CHEAT and not cheatsAllowed: print('cheats disabled'); return\n        c.fn(args)\n    else: print('unknown command', name, suggest(name))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard-coded tuning values with no cvar, so every tweak needs a rebuild. No range validation, so timescale 0 or gravity -1 crashes or freezes the game. Cheat commands left enabled in a multiplayer release. Typed values never saved, so the perfect jump tuning found in a session is lost; print the final values or save them. A console that only works with a keyboard, so console and VR testers cannot use it; add a menu over the same registry."
+   ]
+  ],
+  "related": [
+   [
+    "debug-visualization",
+    "Debug visualization"
+   ],
+   [
+    "hot-reload",
+    "Hot reload"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "337"
+ },
+ {
+  "slug": "replay-systems",
+  "name": "Replay systems",
+  "tagline": "record inputs or snapshots so any run can be played back exactly",
+  "level": "core",
+  "text": "A tester says 'the boss got stuck in the wall, once, an hour into the session'. Without a recording you have a sentence. With a replay you press play and watch it happen again, then pause and inspect. Players want replays too: kill cams, ghosts in racing games, match theaters.\n\nThere are two ways to record. ==Input recording== stores only what the players pressed each tick plus the starting state and random seed. Playback feeds the same inputs into the same simulation and gets the same result, for a few bytes per tick. It only works if the simulation is ==deterministic==: a fixed timestep, seeded random numbers, no dependence on frame time, iteration order of hash maps, or floating-point differences between machines. ==Snapshot recording== stores the state of relevant objects (positions, animations, health) every few ticks and interpolates between them on playback. It costs more memory but survives non-determinism and lets you scrub backward. Braid's rewind stored compressed state every frame; Overwatch's kill cam replays recent snapshots of the networked state.\n\nMost shipped systems mix both: input logs for bug reproduction and lockstep games, snapshots for scrubbing and for spectators.",
+  "prompt": "Choose: input replay (requires determinism) or snapshot replay. Input replay: record {tick, input bitfield/axes} for every player each fixed tick, plus initial state hash, RNG seed and build version; playback uses the same fixed dt and seeded RNG, ignores live input. Add a desync detector: store a hash of key state every N ticks and compare on playback; stop and report the first mismatching tick. Snapshot replay: record transforms and anim state every 2-4 ticks into a ring buffer, delta-compress, interpolate on playback; scrubbing seeks to nearest keyframe. Attach the replay file to every bug report.",
+  "sections": [
+   [
+    "When to use it",
+    "Use input recording for deterministic games (fighting games, RTS, puzzle games, lockstep multiplayer) and for reproducing bugs in any game you can make deterministic. Use snapshots for kill cams, sports highlights, rewind mechanics, spectators and games that are not deterministic (most physics-heavy 3D games). Ghosts in racing games can be either: a ghost is just a recorded transform track."
+   ],
+   [
+    "Implementation example",
+    "```\n// recording, once per fixed tick\nrec.header = { version, seed, startStateHash }\nrec.ticks.append(packInputs(players))\nif tick % 60 == 0: rec.hashes[tick] = hash(gameState)\n\n// playback\nreset(world, rec.header.seed)\nfor tick, inputs in enumerate(rec.ticks):\n    simulate(world, inputs, FIXED_DT)\n    if tick in rec.hashes and hash(world) != rec.hashes[tick]:\n        report('desync at tick', tick); break\n```"
+   ],
+   [
+    "Common mistakes",
+    "Stepping the simulation with variable frame time during recording or playback, so the same inputs give a different run. Any unseeded or shared random generator, including inside libraries and particle code that affects gameplay. Iterating unordered containers whose order varies run to run. Not storing the build version, so a replay from last week's build silently plays a different game. No desync detection, so you only notice divergence when the replay looks wrong minutes later."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "338"
+ },
+ {
+  "slug": "telemetry-heatmaps",
+  "name": "Telemetry and heatmaps",
+  "tagline": "log what players do with positions, then aggregate it into maps you can read",
+  "level": "core",
+  "text": "Your playtest notes say 'level 3 feels hard'. Hard where? Twelve testers die, quit and retry in different places, and nobody remembers the details. Designers need to know the exact corner where half the deaths happen before they can fix it.\n\n==Telemetry== means the game logs events as it is played: a death, a kill, a purchase, a quit, each with a time, a ==position== and context (weapon, enemy type, build). Sent to a server or written to files, thousands of sessions become data. A ==heatmap== turns positional events into a picture: divide the map into cells, count events per cell, blur the counts with a small kernel so single cells become readable regions, and color by count. Bungie published Halo 3 death heatmaps per map in 2007, and studios such as BioWare built internal telemetry tools to watch levels during development.\n\nPlotting raw dots does not work past a few hundred events: dots overlap and 300 deaths look like 30. Binning keeps the totals, and a log color scale keeps rare spots visible next to a hot one. The cost is privacy and bandwidth: log what answers a design question, sample when volume is large, and tell players what you collect.",
+  "prompt": "Add an event logger: event {name, time, session id, build, map, position (x,y,z), context dict}; batch to disk or HTTP every N seconds, never per event; schema-version events. Heatmap tool: filter by map, build, event name and context; bin positions into a grid (cell size ~1-2 m), splat with a Gaussian kernel (sigma 1-2 cells), normalize by max or by total sessions, offer linear and log color scales, overlay on the level's top-down render. Show counts per region on hover. Sample high-volume events (footsteps) and cap events per session.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it once more than a handful of people play builds: playtests, betas, live games. Deaths, quits and time spent per area answer level design questions; purchases and progression answer economy questions. Pair numbers with watching sessions: telemetry tells you where, recordings and interviews tell you why. For very small playtests, watching players directly beats any dashboard."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction log(name, pos, ctx):\n    buffer.append({ name, t: now(), session, build, map, pos, ctx })\n    if len(buffer) > 200 or sinceFlush > 10s: flushAsync(buffer); buffer = []\n\nfunction heatmap(events, cell, sigma):\n    bins = zeros(W/cell, H/cell)\n    for e in events: bins[floor(e.pos / cell)] += 1\n    heat = convolve(bins, gaussian(sigma))\n    return heat / max(heat)          // or log1p(heat) / log1p(max) for a log scale\n```"
+   ],
+   [
+    "Common mistakes",
+    "Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot."
+   ]
+  ],
+  "related": [
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting"
+   ],
+   [
+    "ai-director",
+    "AI director"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "339"
+ },
+ {
+  "slug": "automated-playtest-bots",
+  "name": "Automated playtest bots",
+  "tagline": "let bots play every level on every build and report what broke",
+  "level": "core",
+  "text": "A designer lowers the jump height by 10% to make platforming feel tighter. Two weeks later a tester finds that three levels can no longer be finished. Nobody connected the two, and the build shipped to a milestone that way. With 200 levels, no human can replay everything after every change.\n\n==Automated tests== for games come in layers. ==Unit tests== check pure logic (damage formulas, inventory rules) in milliseconds. ==Functional or gameplay tests== load a small test map, script a situation (spawn a player above a pressure plate, press jump) and assert the outcome; Rare's Sea of Thieves team ran thousands of these on every check-in. ==Playtest bots== go further: an agent plays real levels with the game's real movement rules, using search (breadth-first over jumps), navmesh queries or learned policies, and reports levels it cannot finish, places it gets stuck and crashes. Run on every build in continuous integration, they turn 'someone noticed weeks later' into 'the build that broke it is red'.\n\nBots are not players: they do not judge fun, and a bot that knows the map can solve what a human cannot see. The cost is engineering time and keeping tests fast and reliable; a flaky test that fails randomly is soon ignored.",
+  "prompt": "Build a test pyramid: unit tests for pure logic; gameplay tests that load a tiny map, set up a situation, advance a fixed number of ticks headless and assert outcomes; reachability bots that, for every level, search from start to goal using the game's real movement capabilities (jump height/distance from the character settings, not hard-coded) and report unreachable goals and stuck points. Run headless in CI on every commit for unit/gameplay tests and nightly for full-level bots; fail the build on new failures; attach seed, level and the bot's path to the report. Track flaky tests and quarantine them.",
+  "sections": [
+   [
+    "When to use it",
+    "Use unit and gameplay tests as soon as systems have rules that can regress (combat math, progression, save data). Use reachability bots for games with many levels or generated content, and smoke-test bots (load every level, walk around, check for crashes and frame spikes) for any shipped game. Use learned agents (reinforcement learning) only when scripted search cannot cover the space, as in large open worlds."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction testAllLevels(build):\n    caps = build.characterSettings            // real jump height and distance\n    failures = []\n    for level in build.levels:\n        start, goal = level.start, level.goal\n        path = bfs(start, goal, neighbors = reachableJumps(level, caps))\n        if not path: failures.append((level.name, furthestReached(level)))\n    report(failures)\n    return len(failures) == 0                 // CI turns red on regressions\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard-coding the jump in the bot instead of reading the character's real settings, so the bot keeps passing after the player can no longer finish. Tests that depend on frame rate or real time and fail randomly; run gameplay tests on a fixed tick. Only testing in the editor, never in a packaged build. Long nightly suites nobody reads; report only new failures, with a link to the replay. Treating bots as a replacement for human playtests; they find breakage, not boredom."
+   ],
+   [
+    "Why it matters today",
+    "Live games ship updates every few weeks to content made over years; automated tests and bots are the only way to know an update did not break an old level. Engines now ship test frameworks (Unreal Automation and Gauntlet, Unity Test Framework) that run headless in CI."
+   ]
+  ],
+  "related": [
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "in-game-console",
+    "In-game console and cheats"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ]
+  ],
+  "category_id": "tools",
+  "category": "",
+  "num": "340"
+ }
+]

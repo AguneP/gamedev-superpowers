@@ -256,46 +256,67 @@
    },
    "procgen": {
     "title": "Procedural generation",
-    "description": "Levels, dungeons, plants and tile worlds made by rules: wave function collapse, L-systems and dungeon generators that stay playable.",
+    "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse and erosion, each kept playable.",
     "lessons": [
-     "wave-function-collapse",
+     "designed-randomness",
      "l-systems",
-     "dungeon-generation",
+     "gradient-noise-fbm",
+     "poisson-disk-sampling",
+     "voronoi-and-worley",
      "procedural-scattering",
-     "splines"
+     "splines",
+     "dungeon-generation",
+     "room-templates",
+     "wave-function-collapse",
+     "hydraulic-erosion"
     ]
    },
    "ai": {
     "title": "AI & navigation",
-    "description": "Choose an action, plan a route and steer individual agents or crowds.",
+    "description": "Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; navmeshes, flow fields and ORCA to move; a director to pace it all.",
     "lessons": [
-     "behavior-trees",
+     "sense-think-act",
      "steering-behaviors",
      "pathfinding",
-     "flow-fields"
+     "hierarchical-state-machines",
+     "behavior-trees",
+     "utility-ai",
+     "perception-and-stealth",
+     "flow-fields",
+     "ai-director",
+     "navmesh-generation",
+     "goap-planning",
+     "rvo-crowd-avoidance"
     ]
    },
    "arch": {
     "title": "Architecture",
-    "description": "ECS, components, events, commands, update order and data-driven design: how game code is put together.",
+    "description": "How game code is put together: a frame in phases, components, events and commands, a stack of game states, data-driven design, ECS, data-oriented layout and memory allocated by lifetime.",
     "lessons": [
+     "untangling-the-update-loop",
      "component-composition",
+     "data-driven-design",
      "event-bus",
      "command-pattern",
-     "service-locator-and-dependency-injection",
-     "data-driven-design",
+     "game-state-stack",
      "update-order-and-tick-groups",
+     "service-locator-and-dependency-injection",
+     "data-oriented-design",
      "entity-component-system",
-     "data-oriented-design"
+     "memory-arenas-and-pools"
     ]
    },
    "tools": {
     "title": "Tools & pipeline",
-    "description": "Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible.",
+    "description": "The tools that make iteration fast and bugs visible: consoles and cheats, debug drawing, hot reload, asset pipelines, replays, telemetry heatmaps and bots that test every build.",
     "lessons": [
-     "asset-pipeline",
+     "in-game-console",
+     "debug-visualization",
      "hot-reload",
-     "debug-visualization"
+     "asset-pipeline",
+     "replay-systems",
+     "telemetry-heatmaps",
+     "automated-playtest-bots"
     ]
    }
   }

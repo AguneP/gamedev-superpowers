@@ -1,0 +1,1136 @@
+{
+ "designed-randomness": {
+  "symptoms": [
+   "every level feels random but unfair",
+   "some generated levels are impossible to finish",
+   "players see the same room again and again",
+   "i cannot reproduce a bug a player saw in a random level",
+   "procedural levels look like noise, not design"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Practical Procedural Generation for Everyone",
+    "by": "Kate Compton",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for",
+    "why": "A tour of generators as authored possibility spaces: what to make by hand, what to leave to chance and how to judge the output.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "So you want to build a generator…",
+    "by": "Kate Compton",
+    "year": 2016,
+    "url": "https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator",
+    "why": "Start from examples of what you want, list the parts and constraints, then pick a method. The best short guide to designing a generator rather than coding one."
+   },
+   {
+    "kind": "article",
+    "title": "Spelunky Generator Lessons",
+    "by": "Darius Kazemi",
+    "year": 2013,
+    "url": "http://tinysubversions.com/spelunkyGen/",
+    "why": "An interactive walk through Spelunky's level code: the room path, the hand-made room templates and the random tweaks on top."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Procedural Content Generation in Games",
+    "by": "Noor Shaker, Julian Togelius, Mark J. Nelson",
+    "year": 2016,
+    "url": "https://pcgbook.com/",
+    "why": "The textbook: chapter 1 frames generators by what they guarantee, chapter 3 covers constructive generation with chunks."
+   }
+  ],
+  "engines": {
+   "unity": "Use a System.Random or Unity.Mathematics.Random created from the seed, never UnityEngine.Random's shared state (other systems draw from it). Store chunks as prefabs or ScriptableObjects with entry and exit heights, and run a reachability check in an editor test over 1,000 seeds.",
+   "unreal": "Use FRandomStream seeded per level. Chunks can be Level Instances or Packed Level Actors placed by a subsystem; the PCG Framework can do the placement with a seeded graph. Run an automation test that builds many seeds and checks reachability.",
+   "godot": "Create a RandomNumberGenerator, set its seed, and pass it to every function that rolls. Store chunks as PackedScenes with metadata for entry and exit, and instance them in order under one parent node."
+  },
+  "vr": "Seeds matter in VR too, but chunk boundaries must also respect comfort: no chunk sequence should force a sudden drop or a fast turn the player did not choose. Add comfort rules (no drop over a set height, no forced rotation) to the sequencing step.",
+  "avoid": "Do not build a chunk library for content that players never judge as fair or unfair, such as ambient decoration; per-element randomness is cheaper there. Do not generate at all when the game has a handful of levels players will master: hand-made levels are better than any generator for that.",
+  "verify": "Generate 10,000 seeds headless and count failures of the reachability check (target: 0 shipped, all rerolled and logged). Generate the same seed twice and diff the results (target: identical). Log chunk frequency over 1,000 levels and check no chunk appears twice in a row more often than the bag allows."
+ },
+ "gradient-noise-fbm": {
+  "symptoms": [
+   "terrain looks like static",
+   "noise terrain looks blobby and all the same size",
+   "my noise has visible grid lines or creases",
+   "adding octaves makes the terrain too contrasty",
+   "noise never reaches the values i expect"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "An image synthesizer",
+    "by": "Ken Perlin",
+    "year": 1985,
+    "venue": "SIGGRAPH 1985",
+    "doi": "10.1145/325165.325247",
+    "why": "The original noise function and the idea of building textures by composing it. Also introduces turbulence (summing |noise| over octaves).",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Improving noise",
+    "by": "Ken Perlin",
+    "year": 2002,
+    "venue": "SIGGRAPH 2002",
+    "doi": "10.1145/566654.566636",
+    "why": "Two fixes to the 1985 function: the quintic fade curve and a fixed gradient set. Two pages, worth reading whole."
+   },
+   {
+    "kind": "source",
+    "title": "Improved Noise reference implementation",
+    "by": "Ken Perlin",
+    "year": 2002,
+    "url": "https://mrl.cs.nyu.edu/~perlin/noise/",
+    "why": "The Java reference code for the 2002 paper, about 40 lines. The permutation table and gradient hash are copied in most engines."
+   },
+   {
+    "kind": "paper",
+    "title": "Simplex noise demystified",
+    "by": "Stefan Gustavson",
+    "year": 2005,
+    "url": "https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/simplexnoise.pdf",
+    "why": "Explains classic and simplex noise step by step with code, and why simplex grows cheaper in higher dimensions."
+   },
+   {
+    "kind": "paper",
+    "title": "Efficient computational noise in GLSL",
+    "by": "Ian McEwan, David Sheets, Stefan Gustavson, Mark Richardson",
+    "year": 2012,
+    "venue": "Journal of Graphics Tools",
+    "url": "https://arxiv.org/abs/1204.1461",
+    "why": "Noise computed in a shader without lookup textures, with timings. Use it when noise must run on the GPU."
+   },
+   {
+    "kind": "article",
+    "title": "fBm",
+    "by": "Inigo Quilez",
+    "url": "https://iquilezles.org/articles/fbm/",
+    "why": "What gain and lacunarity do to the spectrum of fBm, with pictures for each setting."
+   },
+   {
+    "kind": "article",
+    "title": "Making maps with noise functions",
+    "by": "Amit Patel",
+    "year": 2015,
+    "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+    "why": "Interactive: octaves, redistribution with a power curve, and biomes from two noise maps."
+   }
+  ],
+  "engines": {
+   "unity": "Mathf.PerlinNoise is 2D value-style Perlin in [0,1] with a fixed seed (offset the inputs to vary it). Unity.Mathematics has noise.cnoise (classic Perlin) and noise.snoise (simplex), both Burst-friendly, based on the GLSL work by Gustavson. Sum octaves yourself.",
+   "unreal": "FMath::PerlinNoise2D/3D in C++; the material Noise node offers Perlin, simplex and gradient variants with octave controls; the PCG Framework and Landscape tools have noise nodes. For deterministic terrain, compute in C++ with your own seed offset.",
+   "godot": "FastNoiseLite (resource) has Perlin, simplex, cellular and value noise with fractal types fBm, ridged and ping-pong, plus seed, octaves, lacunarity and gain. NoiseTexture2D bakes it into a texture."
+  },
+  "vr": "Noise terrain seen in VR at human scale needs octaves down to roughly 10–50 cm or the ground looks like smooth plastic; add detail with a normal map rather than more geometry octaves.",
+  "avoid": "Do not use noise when a designer needs a specific shape, such as a hill exactly where the castle sits; paint it or blend noise with a hand-made mask. Do not stack 10+ octaves in a per-pixel shader when a baked texture would do.",
+  "verify": "Histogram 1 million samples of your noise and print min, max and standard deviation; remap thresholds to the measured range. Render a height map with lighting and check for creases along grid lines (target: none with the quintic fade). Time the generator for your map size and octave count and keep it under budget, or bake."
+ },
+ "poisson-disk-sampling": {
+  "symptoms": [
+   "trees spawn inside each other",
+   "random scatter looks clumpy with bare patches",
+   "pickups overlap or appear in a pile",
+   "my scatter gets slow with many objects",
+   "forests look like a grid"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Fast Poisson disk sampling in arbitrary dimensions",
+    "by": "Robert Bridson",
+    "year": 2007,
+    "venue": "SIGGRAPH 2007 sketches",
+    "url": "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf",
+    "why": "The one-page algorithm: background grid, active list, k tries in the annulus. Linear time in any dimension.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Stochastic sampling in computer graphics",
+    "by": "Robert L. Cook",
+    "year": 1986,
+    "venue": "ACM Transactions on Graphics",
+    "doi": "10.1145/7529.8927",
+    "why": "Why Poisson disk patterns turn aliasing into noise, with the link to the spacing of cells in the primate retina."
+   },
+   {
+    "kind": "article",
+    "title": "Visualizing Algorithms",
+    "by": "Mike Bostock",
+    "year": 2014,
+    "url": "https://bost.ocks.org/mike/algorithms/",
+    "why": "An animated Bridson sampler next to uniform random and best-candidate sampling, with the active list drawn."
+   },
+   {
+    "kind": "article",
+    "title": "Making maps with noise functions",
+    "by": "Amit Patel",
+    "year": 2015,
+    "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+    "why": "The tree placement section compares noise-based and blue-noise placement on a map."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in sampler; write Bridson in C# (or a Burst job for large areas). Terrain trees can be placed from your points with TerrainData.SetTreeInstances. Store the seed with the scene so the layout is stable.",
+   "unreal": "The PCG Framework's Self Pruning node removes overlapping points by radius after a Surface Sampler, which gives a similar result; Procedural Foliage simulates growth with collision radii. For exact Bridson, write a PCG custom node or C++.",
+   "godot": "No built-in sampler; write it in GDScript or C# and feed the points to a MultiMeshInstance3D. Seed a RandomNumberGenerator."
+  },
+  "vr": "Spacing matters more in VR because players walk between objects at their own scale: set r from the player's capsule so every gap between trunks is walkable, or deliberately smaller where you want a wall of trees.",
+  "avoid": "Do not use it when the count must be exact and spacing is only nice to have (use a jittered grid), or when objects should clump. For millions of grass blades, use a tiled precomputed blue-noise pattern rather than running the sampler at runtime.",
+  "verify": "After generation, count pairs closer than r with a brute-force check on a test map (target: 0). Measure candidates tried per accepted point (about k on average) and total time for your area. Check coverage: the largest empty circle should be under about 2r."
+ },
+ "voronoi-and-worley": {
+  "symptoms": [
+   "my cracks and cells look blurry",
+   "voronoi regions are cut along straight lines",
+   "the voronoi shader is too slow with many points",
+   "cobblestone texture does not tile",
+   "map regions look too regular or too random"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "A cellular texture basis function",
+    "by": "Steven Worley",
+    "year": 1996,
+    "venue": "SIGGRAPH 1996",
+    "doi": "10.1145/237170.237267",
+    "why": "The F1, F2 and Fn distance functions, the jittered grid for speed, and the textures you can build from them.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Voronoi diagrams: a survey of a fundamental geometric data structure",
+    "by": "Franz Aurenhammer",
+    "year": 1991,
+    "venue": "ACM Computing Surveys",
+    "doi": "10.1145/116873.116880",
+    "why": "The standard survey: properties, construction algorithms and uses across science."
+   },
+   {
+    "kind": "article",
+    "title": "Voronoi - distances",
+    "by": "Inigo Quilez",
+    "url": "https://iquilezles.org/articles/voronoilines/",
+    "why": "How to get exact border distances (not just F2 − F1) for clean, even-width cell walls in a shader."
+   },
+   {
+    "kind": "article",
+    "title": "Making maps with noise functions",
+    "by": "Amit Patel",
+    "year": 2015,
+    "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+    "why": "Shows where Voronoi regions fit next to noise when building game maps."
+   }
+  ],
+  "engines": {
+   "unity": "Shader Graph has a Voronoi node (F1 with cell id, jittered grid). Unity.Mathematics has noise.cellular (F1 and F2) for C# and Burst. For mesh fracture use a Delaunay or Voronoi library on the CPU.",
+   "unreal": "The material Noise node has Voronoi variants and there is a VoronoiNoise function with cell id outputs; Chaos Fracture uses Voronoi patterns to break meshes in the editor.",
+   "godot": "FastNoiseLite's Cellular type returns distance, distance2 and their combinations (Distance2Sub is F2 − F1) and cell value; use it in NoiseTexture2D or sample it from code."
+  },
+  "vr": "Fine Worley cracks on surfaces next to the player shimmer in a headset; filter or fade them with distance and prefer normal-mapped cracks to thin unfiltered lines.",
+  "avoid": "Do not compute per-pixel Voronoi when you need region adjacency, area or polygon outlines (for a strategy map); build the real diagram once. Do not use it for organic shapes without borders, where fBm looks better.",
+  "verify": "Compare the 3×3 result against brute force over all sites on a 256 × 256 test image (target: identical ids). Count distance tests per sample. Tile the texture 2 × 2 and look for seams at the edges."
+ },
+ "room-templates": {
+  "symptoms": [
+   "random platformer levels are sometimes impossible",
+   "the exit is sealed off in my cave generator",
+   "random rooms feel samey and undesigned",
+   "i reroll levels until one is valid and it is slow"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "Spelunky Generator Lessons",
+    "by": "Darius Kazemi",
+    "year": 2013,
+    "url": "http://tinysubversions.com/spelunkyGen/",
+    "why": "An interactive breakdown of Spelunky's generator, step by step: the path walk, room types 0–3, templates and probabilistic tiles.",
+    "first": true
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Procedural Content Generation in Games",
+    "by": "Noor Shaker, Julian Togelius, Mark J. Nelson",
+    "year": 2016,
+    "url": "https://pcgbook.com/",
+    "why": "Chapter 3 covers constructive generation and chapter 5 grammars that, like room templates, separate structure from content."
+   },
+   {
+    "kind": "talk",
+    "title": "Practical Procedural Generation for Everyone",
+    "by": "Kate Compton",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for",
+    "why": "Why authored pieces plus generated structure produce more interesting results than raw randomness."
+   }
+  ],
+  "engines": {
+   "unity": "Store templates as text assets or ScriptableObjects and stamp them into a Tilemap with SetTilesBlock. Use a seeded System.Random. An EditMode test can load every template and check its exits.",
+   "unreal": "Represent rooms as Level Instances or Paper2D tile maps per type and place them on the grid from a subsystem with FRandomStream. Validate templates with an automation test.",
+   "godot": "Store templates as strings or as small TileMapLayer scenes; stamp them with set_cell. A tool script (@tool) can preview a seed in the editor."
+  },
+  "vr": "Side-view room grids do not translate directly to VR, but the structure-first idea does: generate a guaranteed route through connected spaces, then fill each space from authored modules sized for comfortable room-scale movement.",
+  "avoid": "Do not use a fixed room grid when your game's appeal is open, irregular spaces; it shows. Do not use it for a few hand-crafted levels players will replay to master.",
+  "verify": "Generate 10,000 seeds and run a platformer-aware reachability search from entrance to exit (target: 100% reachable without rerolls). Run a unit test over all templates that checks the exits for their type are open. Log how often each template appears and make sure none dominates."
+ },
+ "hydraulic-erosion": {
+  "symptoms": [
+   "noise terrain looks fake and lumpy",
+   "my terrain has no valleys or rivers",
+   "erosion leaves spikes and pits",
+   "erosion simulation takes too long",
+   "terrain looks the same at every slope"
+  ],
+  "refs": [
+   {
+    "kind": "source",
+    "title": "Hydraulic-Erosion",
+    "by": "Sebastian Lague",
+    "year": 2019,
+    "url": "https://github.com/SebLague/Hydraulic-Erosion",
+    "why": "The widely copied open implementation of droplet erosion in Unity (C# and compute shader), with a brush, inertia and all parameters.",
+    "first": true
+   },
+   {
+    "kind": "source",
+    "title": "erodr",
+    "by": "Henrik Glass",
+    "year": 2019,
+    "url": "https://github.com/henrikglass/erodr",
+    "why": "A small C implementation of Beyer's droplet algorithm, with a link to Beyer's 2015 thesis that describes it."
+   },
+   {
+    "kind": "paper",
+    "title": "The synthesis and rendering of eroded fractal terrains",
+    "by": "F. Kenton Musgrave, Craig E. Kolb, Robert S. Mace",
+    "year": 1989,
+    "venue": "SIGGRAPH 1989",
+    "doi": "10.1145/74333.74337",
+    "why": "The first erosion of fractal terrain in graphics: hydraulic and thermal erosion on a grid, and why noise alone looks wrong."
+   },
+   {
+    "kind": "paper",
+    "title": "Fast Hydraulic Erosion Simulation and Visualization on GPU",
+    "by": "Xing Mei, Philippe Decaudin, Bao-Gang Hu",
+    "year": 2007,
+    "venue": "Pacific Graphics 2007",
+    "url": "https://inria.hal.science/inria-00402079",
+    "why": "Grid-based shallow-water erosion on the GPU, fast enough to edit interactively. The method to use for rivers and lakes."
+   }
+  ],
+  "engines": {
+   "unity": "Run droplets in a compute shader (Lague's project shows how) or a Burst job over a float array, then write it to TerrainData.SetHeights. Bake in the editor; store the eroded heightmap.",
+   "unreal": "Landscape has an Erosion tool and the Landscape Patch and Water plugins; for procedural maps run droplets in C++ or use an external tool such as Gaea or World Machine and import the height map.",
+   "godot": "Run droplets in C# or a compute shader (RenderingDevice) on an Image or float array, then build a mesh or a HeightMapShape3D. Bake to a 16-bit height texture for runtime."
+  },
+  "vr": "Eroded terrain reads especially well in VR flight and landscape games, where depth cues come from valleys and ridges; bake at high resolution and keep runtime cost at zero.",
+  "avoid": "Do not erode when the terrain is mostly hand-sculpted; use the editor's erosion brush on regions instead. Do not run it at runtime on low-end hardware or when the map regenerates often.",
+  "verify": "Track total soil moved and max height change per 10,000 drops; changes should shrink, not grow (growth means pits or spikes). Check that no cell rises above its neighbors by more than a set amount after erosion. Time the bake and keep it under your load budget, or move it offline."
+ },
+ "sense-think-act": {
+  "symptoms": [
+   "enemies see me through walls",
+   "the guard reacts instantly and feels unfair",
+   "the ai flickers between two actions",
+   "ai causes frame spikes when many enemies think",
+   "i cannot tell why the enemy did that"
+  ],
+  "refs": [
+   {
+    "kind": "article",
+    "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+    "by": "Damian Isla",
+    "year": 2005,
+    "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "A robust layered control system for a mobile robot",
+    "by": "Rodney A. Brooks",
+    "year": 1986,
+    "venue": "IEEE Journal on Robotics and Automation",
+    "doi": "10.1109/JRA.1986.1087032",
+    "why": "The robotics paper behind layered sense-act control, where simple layers react to the world directly; the root of many game AI architectures."
+   },
+   {
+    "kind": "docs",
+    "title": "AI Perception in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+    "why": "Unreal's sense layer: sight, hearing and damage senses that report stimuli to an AI controller, separate from the behavior tree that decides."
+   },
+   {
+    "kind": "talk",
+    "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+    "by": "Jeff Orkin",
+    "year": 2006,
+    "venue": "GDC 2006",
+    "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+    "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game."
+   }
+  ],
+  "engines": {
+   "unity": "Sense with Physics.OverlapSphere plus a dot-product cone and a Physics.Raycast for line of sight; think in a plain C# class or a state machine on a timer; act with NavMeshAgent.SetDestination and the Animator. Stagger think timers with a random start offset.",
+   "unreal": "AIPerceptionComponent (sense) updates the Blackboard (beliefs); a Behavior Tree or State Tree (think) sets tasks; AIController MoveTo and animation (act). The Gameplay Debugger (apostrophe key) shows all three layers live.",
+   "godot": "Sense with an Area3D plus a RayCast3D or PhysicsDirectSpaceState3D.intersect_ray; think in a script on a Timer; act with NavigationAgent3D and AnimationTree."
+  },
+  "vr": "In VR the player's head is the target: sense against the headset position, not the body capsule, and give AI a slower think rate or a short reaction delay, since being noticed instantly at arm's length feels unfair in first person.",
+  "avoid": "Do not build a full sense-think-act stack for objects with no decisions, such as a turret that always tracks or a door; a few lines of logic are enough. Do not simulate perception for agents the player can never see; use cheap abstract simulation off-screen.",
+  "verify": "Log per agent: time from the player becoming visible to the decision changing (should match the think period plus any designed delay). Count think calls per frame across all agents (should be flat, not spiky). Add an assert that act code never reads the player's true transform."
+ },
+ "hierarchical-state-machines": {
+  "symptoms": [
+   "my state machine has too many transitions",
+   "after being stunned the enemy forgets what it was doing",
+   "adding a state means editing every other state",
+   "the ai is stuck because a transition is missing from one state",
+   "state machine spaghetti"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Statecharts: a visual formalism for complex systems",
+    "by": "David Harel",
+    "year": 1987,
+    "venue": "Science of Computer Programming",
+    "doi": "10.1016/0167-6423(87)90035-9",
+    "why": "The paper that added depth (nested states), history and orthogonal regions to state machines. Every HFSM descends from it.",
+    "first": true
+   },
+   {
+    "kind": "book",
+    "title": "State",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/state.html",
+    "why": "A game-focused walk from flags to a state machine, then hierarchical and pushdown machines, with the heroine's jump and duck states."
+   },
+   {
+    "kind": "article",
+    "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+    "by": "Damian Isla",
+    "year": 2005,
+    "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
+   },
+   {
+    "kind": "talk",
+    "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+    "by": "Jeff Orkin",
+    "year": 2006,
+    "venue": "GDC 2006",
+    "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+    "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game."
+   }
+  ],
+  "engines": {
+   "unity": "Animator controllers support sub-state machines, but use them for animation, not AI. For AI logic write a small HFSM in C#, or use Unity's Behavior package (graph-based). Draw the active state path with Handles.Label in OnDrawGizmos.",
+   "unreal": "State Tree is Unreal's hierarchical state machine (states with child states, transitions, enter conditions and tasks) and is the recommended tool for this; the Gameplay Debugger shows the active state path.",
+   "godot": "No built-in HFSM for logic; write state nodes as children of state nodes in the scene tree and dispatch from the deepest active one. AnimationNodeStateMachine nests machines for animation."
+  },
+  "vr": "In VR, interrupts the player causes physically (grabbing, shoving, hitting with a held object) are frequent; put them on the root so every state handles them, and make the resume (history) obvious so the AI does not look reset.",
+  "avoid": "Do not reach for an HFSM when the AI has under about five states with few shared transitions; a flat machine is clearer. Do not use it when decisions are mostly about scoring many options (which target, which cover), where utility AI fits better.",
+  "verify": "Count transitions in the flat and hierarchical versions; the HFSM should need fewer as states grow. Write tests that fire each global interrupt from every leaf and check the machine returns to the same leaf afterward. Log the active path every tick and check onEnter and onExit calls pair up."
+ },
+ "utility-ai": {
+  "symptoms": [
+   "npc keeps switching between two actions",
+   "if else ai is unmanageable",
+   "ai picks a stupid action when several needs compete",
+   "adding a new behavior breaks the priority order",
+   "npc never does one of its actions"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Improving AI Decision Modeling Through Utility Theory",
+    "by": "Dave Mark, Kevin Dill",
+    "year": 2010,
+    "venue": "GDC 2010",
+    "url": "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+    "why": "The GDC talk that popularized utility AI in games: response curves, normalizing inputs and combining considerations.",
+    "first": true
+   },
+   {
+    "kind": "book-chapter",
+    "title": "An Introduction to Utility Theory",
+    "by": "David 'Rez' Graham",
+    "year": 2013,
+    "venue": "Game AI Pro, ch. 9",
+    "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf",
+    "why": "A free chapter that builds a utility system from scratch, with curve types and the problem of oscillation."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Modular Tactical Influence Maps",
+    "by": "Dave Mark",
+    "year": 2015,
+    "venue": "Game AI Pro 2, ch. 30",
+    "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf",
+    "why": "Influence maps as inputs to utility scores: where threats and allies are, combined into positions worth moving to."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in utility system. Write considerations as ScriptableObjects with an AnimationCurve as the response curve, which designers can edit in the inspector. Show scores with a custom editor window or OnGUI bars.",
+   "unreal": "State Tree has utility-based selection of child states (utility considerations on states), and EQS scores positions and actors with tests, which is utility scoring for 'where' and 'what'. Behavior Trees have no utility selector built in.",
+   "godot": "No built-in system. Use Curve resources as response curves (editable in the inspector) and a script that scores actions on a Timer."
+  },
+  "vr": "Companions in VR are watched closely and up close; dithering between two actions reads as broken immediately, so use a larger momentum bonus and a minimum commitment time per action.",
+  "avoid": "Do not use utility AI for linear scripted behavior or when the designers need exact control of 'X always happens when Y'. Do not use it when there are only two or three options with obvious priority; a few ifs are clearer.",
+  "verify": "Log every action's score at each evaluation and plot it over a play session; count action switches per minute (target: low, no ping-pong). Write unit tests for each curve at 0, 0.5 and 1. Check every action wins in at least one test scenario, or remove it."
+ },
+ "perception-and-stealth": {
+  "symptoms": [
+   "enemies see me through walls",
+   "guards spot me instantly",
+   "guards hear me through walls",
+   "the player is invisible when crouching behind low cover",
+   "stealth feels unfair or random",
+   "too many raycasts for ai vision"
+  ],
+  "refs": [
+   {
+    "kind": "book-chapter",
+    "title": "Modeling Perception and Awareness in Tom Clancy's Splinter Cell Blacklist",
+    "by": "Martin Walsh",
+    "year": 2015,
+    "venue": "Game AI Pro 2, ch. 28",
+    "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf",
+    "why": "The shipped system: vision shapes beyond a cone, partial visibility from several body points, awareness that builds over time, and sound propagation through the level.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "AI Perception in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+    "why": "Sight with peripheral angle and lose-sight radius, hearing from noise events, and how stimuli age in memory."
+   },
+   {
+    "kind": "article",
+    "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+    "by": "Damian Isla",
+    "year": 2005,
+    "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
+   }
+  ],
+  "engines": {
+   "unity": "Cone check with Vector3.Angle or a dot product; line of sight with Physics.Raycast or Physics.Linecast on a walls layer; batch many rays with RaycastCommand in a job. Hearing: NavMesh.CalculatePath and sum the corners for path length.",
+   "unreal": "AIPerceptionComponent with UAISenseConfig_Sight (PeripheralVisionAngleDegrees, SightRadius, LoseSightRadius) and UAISenseConfig_Hearing (ReportNoiseEvent). Implement IAISightTargetInterface::CanBeSeenFrom to test several bones. Hearing ignores walls by default; filter with a navigation path query for propagation.",
+   "godot": "Cone via dot product on the facing vector; line of sight with PhysicsDirectSpaceState3D.intersect_ray; hearing via NavigationServer3D.map_get_path and summing segment lengths."
+  },
+  "vr": "In VR the player leans and crouches with their real body: test line of sight against the headset and hands, not only a capsule, and let real crouching behind cover work, because players will try it.",
+  "avoid": "Do not build a full awareness model for enemies in arcade games where being seen is the point; a range check is clearer. Do not propagate sound along paths in wide open levels where walls are rare; straight-line distance is enough.",
+  "verify": "Count raycasts per second at peak guard count and keep under budget. Write test scenes: player behind full wall (never detected), behind half wall crouching (never), standing (detected within designed time), in the dark at range (slower, measure seconds). Check sound through a wall with a long path around is not heard."
+ },
+ "goap-planning": {
+  "symptoms": [
+   "my behavior tree has too many hand written sequences",
+   "adding a new action means rewiring the ai",
+   "the planner takes too long",
+   "the ai picks a strange plan",
+   "the ai keeps executing a plan that no longer works"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+    "by": "Jeff Orkin",
+    "year": 2006,
+    "venue": "GDC 2006",
+    "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+    "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "STRIPS: A new approach to the application of theorem proving to problem solving",
+    "by": "Richard E. Fikes, Nils J. Nilsson",
+    "year": 1971,
+    "venue": "Artificial Intelligence",
+    "doi": "10.1016/0004-3702(71)90010-5",
+    "why": "The planner GOAP descends from: states as facts, operators with preconditions, add and delete lists."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Exploring HTN Planners through Example",
+    "by": "Troy Humphreys",
+    "year": 2013,
+    "venue": "Game AI Pro, ch. 12",
+    "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf",
+    "why": "The hierarchical alternative: compound tasks broken down by methods, with a full troll example and how replanning works."
+   },
+   {
+    "kind": "book-chapter",
+    "title": "Goal Planning for Automated Agents",
+    "by": "Michael Dawe",
+    "year": 2007,
+    "venue": "DigiPen",
+    "url": "https://www.digipen.edu/sites/default/files/public/docs/theses/michael-dawe-digipen-master-of-science-in-computer-science-thesis-goal-planning-for-automated-agents.pdf",
+    "why": "A master's thesis comparing goal planning approaches for game agents, with implementation details and performance."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in planner. Represent facts as a bitmask (ulong) for fast A*. Run planning on a timer or in a job; keep executors as simple MonoBehaviour states driving NavMeshAgent and Animator.",
+   "unreal": "No built-in GOAP; State Tree and Behavior Trees are the shipped tools. Write the planner in C++ and expose actions as UObjects with preconditions; use EQS for procedural checks such as 'cover nearby'.",
+   "godot": "No built-in planner. Write it in GDScript or C# with facts in a Dictionary or bitmask; Godot's NavigationAgent handles the GoTo executor."
+  },
+  "vr": "Planning cost is the same in VR, but frame budget is tighter (90+ Hz): always plan asynchronously or spread expansions across frames, never in a single frame.",
+  "avoid": "Do not use GOAP when behavior is a handful of fixed sequences, or when designers must guarantee exact behavior in set pieces. Do not use it with hundreds of facts; trim the state or switch to HTN.",
+  "verify": "Log plan time and expansions per plan; set a cap and count how often it is hit (target: rare). Write unit tests: given facts X, the plan equals Y. Count replans per agent per minute and look for thrashing. Fuzz: random fact sets must either plan or fail within the cap."
+ },
+ "navmesh-generation": {
+  "symptoms": [
+   "agents walk in zigzags",
+   "large enemies get stuck in doorways",
+   "ai walks into walls or clips corners",
+   "navmesh does not go through a door",
+   "pathfinding is slow on a big map",
+   "rebuilding the navmesh causes a hitch"
+  ],
+  "refs": [
+   {
+    "kind": "source",
+    "title": "Recast & Detour",
+    "by": "Mikko Mononen and contributors",
+    "year": 2009,
+    "url": "https://github.com/recastnavigation/recastnavigation",
+    "why": "The open-source navmesh builder and path query library used directly or as the base in Unity, Unreal and Godot. The build steps in the README map to every engine's settings.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Simple Stupid Funnel Algorithm",
+    "by": "Mikko Mononen",
+    "year": 2010,
+    "url": "http://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html",
+    "why": "The short string-pulling algorithm used by Detour, with pictures of the funnel tightening and code."
+   },
+   {
+    "kind": "article",
+    "title": "Fixing Pathfinding Once and For All",
+    "by": "Paul Tozour",
+    "year": 2008,
+    "url": "http://www.ai-blog.net/archives/000152.html",
+    "why": "Why waypoint graphs fail and navmeshes do not, illustrated with shipped-game bugs."
+   }
+  ],
+  "engines": {
+   "unity": "AI Navigation package: NavMeshSurface (bake per surface, agent type with radius, height, step height and max slope), NavMeshObstacle with carving for dynamic changes, NavMeshLink for jumps. NavMesh.CalculatePath returns the string-pulled corners.",
+   "unreal": "RecastNavMesh actor settings (Cell Size, Agent Radius, Agent Max Slope) with Runtime Generation set to Dynamic for tile rebuilds; NavLinkProxy for jumps; supported agent types in Project Settings > Navigation System. Press P in the editor to see the mesh.",
+   "godot": "NavigationRegion3D bakes a NavigationMesh (cell_size, agent_radius, agent_max_slope); NavigationAgent3D follows paths; NavigationLink3D for jumps; NavigationServer3D can bake at runtime on a thread."
+  },
+  "vr": "In VR, AI companions that walk next to the player need smooth, natural paths; use string pulling plus path smoothing and keep the agent radius slightly larger so they do not brush past the player's body.",
+  "avoid": "Do not build a navmesh for a tile-based game where the grid is the world; A* on the grid is simpler. Do not use per-agent pathfinding for hundreds of agents to one goal; use a flow field.",
+  "verify": "Show the navmesh and check every doorway the player can pass has a polygon for each agent size. Log path query times (target: well under 1 ms) and count path corners. Write automated tests that path between pairs of points that must be connected. Measure tile rebuild time when a door opens."
+ },
+ "rvo-crowd-avoidance": {
+  "symptoms": [
+   "units jam and push through each other",
+   "crowd agents jitter when passing",
+   "agents oscillate left and right when meeting head on",
+   "rts units overlap",
+   "crowd avoidance is slow with many agents"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Reciprocal n-Body Collision Avoidance",
+    "by": "Jur van den Berg, Stephen J. Guy, Ming Lin, Dinesh Manocha",
+    "year": 2011,
+    "venue": "Robotics Research (ISRR 2009)",
+    "doi": "10.1007/978-3-642-19457-3_1",
+    "why": "The ORCA paper: half-planes from truncated velocity obstacles, the linear program, and the collision-free guarantee.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Reciprocal Velocity Obstacles for real-time multi-agent navigation",
+    "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
+    "year": 2008,
+    "venue": "ICRA 2008",
+    "doi": "10.1109/ROBOT.2008.4543489",
+    "why": "The reciprocal idea: each agent takes half the avoidance, which removes the oscillation of plain velocity obstacles."
+   },
+   {
+    "kind": "paper",
+    "title": "Motion Planning in Dynamic Environments Using Velocity Obstacles",
+    "by": "Paolo Fiorini, Zvi Shiller",
+    "year": 1998,
+    "venue": "International Journal of Robotics Research",
+    "doi": "10.1177/027836499801700706",
+    "why": "The original velocity obstacle for robots moving among moving obstacles."
+   },
+   {
+    "kind": "source",
+    "title": "RVO2 Library",
+    "by": "Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha",
+    "url": "https://github.com/snape/RVO2",
+    "why": "The reference C++ implementation with the Circle, Blocks and Roadmap examples; the code is short and readable."
+   }
+  ],
+  "engines": {
+   "unity": "NavMeshAgent's obstacle avoidance is an RVO-style velocity sampling (quality and priority settings), not ORCA. For large crowds with ORCA, port RVO2 to C# (open ports exist) and run it in a Burst job, with NavMesh.CalculatePath for routes.",
+   "unreal": "Detour Crowd (DetourCrowdAIController) uses sampled velocity obstacles with adaptive sampling; the separate RVO Avoidance option on CharacterMovementComponent is a simpler RVO. Mass AI uses its own avoidance for large crowds.",
+   "godot": "NavigationAgent2D/3D with avoidance_enabled uses RVO2 (Godot integrates the RVO2 library, including ORCA for 2D); set radius, neighbor_distance, max_neighbors and time_horizon, and use set_velocity / velocity_computed."
+  },
+  "vr": "Agents avoiding the VR player must treat the headset as a moving obstacle with a larger personal-space radius (about 0.6–1 m); people find it uncomfortable when characters brush past at the edge of their body.",
+  "avoid": "Do not use ORCA for a handful of agents where separation steering looks fine, or for pushing crowds where contact is expected. Do not use it as a pathfinder: it never routes around walls on its own.",
+  "verify": "Count overlapping pairs per second (target: 0 with all agents on ORCA). Measure time per agent per step and neighbors considered. Run the Circle test with 100+ agents and check all reach their goals within a time limit; log deadlocked agents."
+ },
+ "ai-director": {
+  "symptoms": [
+   "the game is boring between waves",
+   "weak players get overwhelmed and quit",
+   "every run plays the same",
+   "difficulty spikes feel random",
+   "enemies spawn in front of the player"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "The AI Systems of Left 4 Dead",
+    "by": "Michael Booth",
+    "year": 2009,
+    "venue": "AIIDE 2009 keynote",
+    "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+    "why": "The director's intensity tracking, the build-up, peak, fade and relax cycle, and procedural population ahead of the survivors.",
+    "first": true
+   },
+   {
+    "kind": "talk",
+    "title": "Replayable Cooperative Game Design: Left 4 Dead",
+    "by": "Michael Booth",
+    "year": 2009,
+    "venue": "GDC 2009",
+    "url": "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf",
+    "why": "The design side: structured unpredictability, adaptive dramatic pacing and why the director serves cooperation."
+   },
+   {
+    "kind": "paper",
+    "title": "The case for dynamic difficulty adjustment in games",
+    "by": "Robin Hunicke",
+    "year": 2005,
+    "venue": "ACE 2005",
+    "doi": "10.1145/1178477.1178573",
+    "why": "Hamlet, an early system that adjusted supply and demand of items from player state, and the design risks of adjusting behind the player's back."
+   }
+  ],
+  "engines": {
+   "unity": "Write the director as a singleton service with a coroutine or update loop; spawn with NavMesh.SamplePosition at points out of the camera frustum (GeometryUtility.TestPlanesAABB) and ahead along the path.",
+   "unreal": "A director fits a World Subsystem or GameMode component; use EQS to find spawn points out of sight and ahead of players, and Mass Spawner for hordes. Track intensity from damage events.",
+   "godot": "An autoload singleton running the phase machine; VisibleOnScreenNotifier3D or frustum checks to reject visible spawn points; NavigationServer3D path distance for 'ahead of the player'."
+  },
+  "vr": "In VR, intensity should include comfort: long peaks in VR are more tiring, so shorten peaks and lengthen relax phases, and never spawn threats directly behind the player's head without an audio cue.",
+  "avoid": "Do not use a director in games whose appeal is mastering fixed encounters (soulslikes, speedrun-focused games). Do not use it to hide unfair difficulty; it should shape pacing, not rubber-band skill.",
+  "verify": "Log per session: time in each phase, intensity curve, deaths, and time spent 'bored' (no enemies, low intensity) and 'overwhelmed' (intensity near 1). Compare strong and weak player sessions; both should show peaks and valleys. Check no spawn ever happens inside the view frustum."
+ },
+ "untangling-the-update-loop": {
+  "symptoms": [
+   "the camera jitters when following the player",
+   "the character shakes on screen but the world is smooth",
+   "bug only happens sometimes depending on spawn order",
+   "bullets move twice on the frame they spawn",
+   "objects deleted during update crash the game"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "Game Loop",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/game-loop.html",
+    "why": "Why a game needs its own loop, and how input, update and render are separated in it.",
+    "first": true
+   },
+   {
+    "kind": "book",
+    "title": "Update Method",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/update-method.html",
+    "why": "The per-object update and its traps: objects modified or deleted during iteration, and order-dependent results."
+   },
+   {
+    "kind": "book",
+    "title": "Double Buffer",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/double-buffer.html",
+    "why": "Keeping a 'current' and a 'next' copy of state so everyone in a phase reads the same consistent world."
+   },
+   {
+    "kind": "talk",
+    "title": "'Overwatch' Gameplay Architecture and Netcode",
+    "by": "Timothy Ford",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+    "why": "Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible."
+   },
+   {
+    "kind": "docs",
+    "title": "Event function execution order",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/Manual/execution-order.html",
+    "why": "Unity's phases (FixedUpdate, Update, LateUpdate) and why cameras belong in LateUpdate."
+   }
+  ],
+  "engines": {
+   "unity": "Use Update for gameplay, FixedUpdate for physics, LateUpdate for cameras and anything that follows; Cinemachine's brain updates in LateUpdate by default. Avoid Script Execution Order numbers except for a few framework scripts. Destroy() is already deferred to the end of the frame; Instantiate is not.",
+   "unreal": "Put actors and components in the right tick group (TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics, TG_PostUpdateWork) and use AddTickPrerequisiteActor for real dependencies. Camera managers update after pawns. Destroy is deferred to the end of the frame.",
+   "godot": "_process and _physics_process are the two phases; set process_priority (lower runs first) for cameras or followers, or let Camera2D/3D smoothing handle following. queue_free defers deletion to the end of the frame."
+  },
+  "vr": "One frame of camera lag in VR is felt, not just seen: the head pose must be read as late as possible and anything attached to the hands must update after the latest tracking data, or held objects swim.",
+  "avoid": "Do not add your own phase system inside an engine that already has one; place code in the engine's phases. Do not split into many phases preemptively; add a phase when two things genuinely depend on each other.",
+  "verify": "Log the hero's screen-space offset from the camera target every frame for a minute with variable frame times (target: constant, 0 for a locked camera). Add an assert or log when objects are spawned and updated in the same frame. Print per-phase timings and check each phase runs exactly once per frame."
+ },
+ "game-state-stack": {
+  "symptoms": [
+   "enemies move while the menu is open",
+   "unpausing from a submenu resumes the game",
+   "escape closes two menus at once",
+   "pause state gets out of sync",
+   "returning from a dialog goes to the wrong screen"
+  ],
+  "refs": [
+   {
+    "kind": "book",
+    "title": "State",
+    "by": "Robert Nystrom",
+    "year": 2014,
+    "venue": "Game Programming Patterns (web edition)",
+    "url": "https://gameprogrammingpatterns.com/state.html",
+    "why": "The pushdown automaton section: a stack of states for going back to the previous state, with game examples.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Change scenes manually",
+    "by": "Godot Engine documentation",
+    "year": 2024,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html",
+    "why": "How to keep scenes alive and switch between them (hide, remove from tree, keep in memory), the building blocks for a state stack in Godot."
+   },
+   {
+    "kind": "docs",
+    "title": "SceneManager.LoadScene",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/ScriptReference/SceneManagement.SceneManager.LoadScene.html",
+    "why": "Single versus additive scene loading; additive scenes are how Unity projects stack menus and levels."
+   }
+  ],
+  "engines": {
+   "unity": "Keep a StateStack MonoBehaviour that owns menu canvases; pause gameplay by not ticking your gameplay systems (or Time.timeScale = 0 only when the top state blocks updates, with UI on unscaled time). Additive scenes work for large screens such as levels and the main menu.",
+   "unreal": "CommonUI's activatable widget stacks (UCommonActivatableWidgetStack) implement push/pop for menus with input routing to the top widget; SetGamePaused when the top widget requests it. Game flow states can live in the GameMode or a subsystem.",
+   "godot": "A stack of Control scenes under a CanvasLayer, with get_tree().paused and process_mode (PROCESS_MODE_WHEN_PAUSED for menus) controlled only by the stack's top state."
+  },
+  "vr": "In VR a menu cannot cover the screen; it floats in the world. Decide per state whether the world keeps simulating (most VR menus should pause) and freeze or dim world interactions while a menu is on top, so the player does not grab things through the menu.",
+  "avoid": "Do not build a stack for a game with one screen and a pause toggle. Do not push gameplay-relevant world events (a cutscene that plays while enemies move) as screens; they are game logic, not UI states.",
+  "verify": "Script the nasty sequences in a test (open inventory, pause, unpause, open dialog, close, close) and assert gameplay time does not advance while any blocking state is on top. Log stack changes with frame numbers. Check input goes to exactly one state per frame."
+ },
+ "memory-arenas-and-pools": {
+  "symptoms": [
+   "allocation fails even though memory is free",
+   "too many mallocs per frame",
+   "garbage collector spikes every few seconds",
+   "memory fragmentation after long play sessions",
+   "use after free crash on a reused object"
+  ],
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Fast allocation and deallocation of memory based on object lifetimes",
+    "by": "David R. Hanson",
+    "year": 1990,
+    "venue": "Software: Practice and Experience",
+    "doi": "10.1002/spe.4380200104",
+    "why": "The arena idea in print: group allocations by lifetime and free each group at once, with measurements against malloc.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Untangling Lifetimes: The Arena Allocator",
+    "by": "Ryan Fleury",
+    "year": 2022,
+    "url": "https://www.rfleury.com/p/untangling-lifetimes-the-arena-allocator",
+    "why": "A clear modern argument for arenas: how they simplify code and ownership, not only speed it up."
+   },
+   {
+    "kind": "article",
+    "title": "Memory Allocation Strategies",
+    "by": "Ginger Bill",
+    "year": 2019,
+    "url": "https://www.gingerbill.org/series/memory-allocation-strategies/",
+    "why": "A series with complete code for linear, stack, pool and free-list allocators, including alignment."
+   },
+   {
+    "kind": "talk",
+    "title": "Parallelizing the Naughty Dog Engine Using Fibers",
+    "by": "Christian Gyrling",
+    "year": 2015,
+    "venue": "GDC 2015",
+    "url": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine",
+    "why": "Shipped engine memory design: tagged per-frame heaps that are freed in bulk once the frames using them are done."
+   },
+   {
+    "kind": "docs",
+    "title": "Allocator overview",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/Packages/com.unity.collections@2.5/manual/allocator-overview.html",
+    "why": "Allocator.Temp, TempJob and Persistent in Unity's Collections package: lifetime-based allocators exposed to C#."
+   }
+  ],
+  "engines": {
+   "unity": "Use NativeArray with Allocator.Temp (frame) or TempJob (up to 4 frames) in jobs and Burst code; pool GameObjects with UnityEngine.Pool.ObjectPool<T>; avoid per-frame managed allocations (check GC Alloc in the Profiler).",
+   "unreal": "FMemStack (FMemMark) is a scoped stack arena; TInlineAllocator and TFixedAllocator keep small arrays off the heap; use object pools for actors (or Mass entities). Track allocations with Memory Insights (-trace=memory).",
+   "godot": "Engine memory is managed internally; in GDScript and C# reuse arrays and PackedArrays instead of creating them per frame, and pool nodes (hide and reuse) instead of instancing and freeing them often. In C++ modules, use your own arenas."
+  },
+  "vr": "VR frame budgets (11 ms at 90 Hz) leave no room for allocator stalls or garbage collector pauses; a 3 ms GC spike is a dropped frame the player feels. Treat zero per-frame heap allocations as a requirement in VR.",
+  "avoid": "Do not write custom allocators before a profiler shows allocation cost or fragmentation. Do not use an arena for data with unpredictable lifetimes; the rules will be broken. In managed engines, prefer the engine's pools and native containers to unsafe custom memory.",
+  "verify": "Count heap allocations per frame (Unity Profiler GC Alloc, Unreal Memory Insights, a malloc hook in C++); target 0 in steady gameplay. Record each arena's high-water mark over a long session and size it with margin. Run a long soak test and track the largest free block over time; it should not shrink."
+ },
+ "in-game-console": {
+  "symptoms": [
+   "tuning a value needs a rebuild every time",
+   "testing a late level takes too long to reach",
+   "i need to reproduce a bug in a specific situation",
+   "testers cannot skip to the content they test",
+   "cheats work in the shipped multiplayer game"
+  ],
+  "refs": [
+   {
+    "kind": "source",
+    "title": "Quake GPL source: cvar.c",
+    "by": "id Software",
+    "year": 1999,
+    "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/cvar.c",
+    "why": "The original cvar system in about 200 lines: registration, lookup by name, set from the console, archive flag for config files.",
+    "first": true
+   },
+   {
+    "kind": "source",
+    "title": "Quake GPL source: cmd.c",
+    "by": "id Software",
+    "year": 1999,
+    "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/cmd.c",
+    "why": "Command buffer, tokenizer and command registry: how a typed line becomes a function call, and how config files run as lines."
+   },
+   {
+    "kind": "docs",
+    "title": "Console Variables C++ in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-cplusplus-in-unreal-engine",
+    "why": "Unreal's console variable system: registration, flags such as ECVF_Cheat, setting from .ini files and the command line."
+   },
+   {
+    "kind": "docs",
+    "title": "Unreal Engine Console Commands Reference",
+    "by": "Epic Games",
+    "year": 2024,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-commands-reference",
+    "why": "A searchable list of built-in commands, a good model for naming and grouping your own."
+   }
+  ],
+  "engines": {
+   "unity": "No built-in runtime console; build a small one (a UI Toolkit text field plus a registry using attributes on static methods) or use an open-source one. Use Debug.isDebugBuild or scripting defines to strip cheats from release.",
+   "unreal": "Built in: the ~ console, IConsoleManager for cvars (TAutoConsoleVariable), Exec functions on UCheatManager for cheats (stripped from shipping builds), and -ExecCmds or DefaultEngine.ini [ConsoleVariables] for startup values.",
+   "godot": "No built-in in-game console; build one with a LineEdit and a Dictionary of Callables, or use the debugger's remote scene tree to edit properties live. Use OS.is_debug_build() to gate cheats."
+  },
+  "vr": "Typing is awkward in a headset: put the same registry behind a wrist or radial debug menu with the most-used commands and sliders for cvars, and allow commands to be sent from the PC over the network while the tester wears the headset.",
+  "avoid": "Do not expose a console to players in competitive multiplayer builds. Do not use cvars for values that designers tune in data assets with proper versioning; cvars are for runtime experiments and debugging, then commit the found value to data.",
+  "verify": "Check that release builds reject cheat commands (automated test that runs 'god 1' in a release build and expects an error). Measure time from idea to seeing the change in game before and after (target: seconds). Make sure the bug reporter attaches the console history."
+ },
+ "replay-systems": {
+  "symptoms": [
+   "i cannot reproduce a bug a tester saw",
+   "replay diverges after a few seconds",
+   "players want kill cams or ghosts",
+   "the replay plays a different match after an update",
+   "rewind mechanic uses too much memory"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "The Implementation of Rewind in Braid",
+    "by": "Jonathan Blow",
+    "year": 2010,
+    "venue": "GDC 2010",
+    "url": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
+    "why": "Recording and compressing the full state every frame to rewind time indefinitely, and the memory budget that made it work.",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Determinism in League of Legends: Introduction",
+    "by": "Riot Games",
+    "year": 2017,
+    "url": "https://technology.riotgames.com/news/determinism-league-legends-introduction",
+    "why": "Making a large existing game deterministic so server recordings replay exactly: sources of divergence and how they were found."
+   },
+   {
+    "kind": "article",
+    "title": "Developing Your Own Replay System",
+    "by": "Cyrille Wagner",
+    "year": 2004,
+    "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+    "why": "A practical overview of input versus state recording, file formats and pitfalls."
+   },
+   {
+    "kind": "docs",
+    "title": "Replay System in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine",
+    "why": "Unreal's built-in replays record the network stream (a snapshot approach) and play it back through the replication system."
+   },
+   {
+    "kind": "talk",
+    "title": "'Overwatch' Gameplay Architecture and Netcode",
+    "by": "Timothy Ford",
+    "year": 2017,
+    "venue": "GDC 2017",
+    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+    "why": "Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible."
+   }
+  ],
+  "engines": {
+   "unity": "Unity physics is not guaranteed deterministic across machines; record snapshots (transforms, Animator state) for kill cams, or keep gameplay in your own fixed-step deterministic code for input replays. Use a seeded System.Random and FixedUpdate.",
+   "unreal": "The DemoNetDriver replay system (DemoRec / DemoPlay, UGameInstance::StartRecordingReplay) records replicated state, so it works without determinism; Chaos physics needs explicit settings for deterministic resimulation.",
+   "godot": "Run gameplay in _physics_process with a fixed tick and a seeded RandomNumberGenerator, record inputs per tick, and replay them; for snapshots, record transforms into a ring buffer and interpolate with a Tween or manual lerp."
+  },
+  "vr": "Replays are valuable for VR comfort testing: record head and hand poses with timestamps and play them back on a desktop camera to see exactly what the tester saw when they felt sick.",
+  "avoid": "Do not chase full determinism in a physics-heavy game just to get kill cams; snapshots are cheaper. Do not build an input replay without a desync check; silent divergence wastes more time than no replay.",
+  "verify": "Record a 10-minute session and play it back three times on two machines, comparing state hashes every second (target: identical for input replay). Measure bytes per second of recording. Change the build version and check old replays are rejected with a clear message."
+ },
+ "telemetry-heatmaps": {
+  "symptoms": [
+   "i do not know where players die or quit",
+   "playtest feedback is vague",
+   "dot plots of events are unreadable",
+   "telemetry causes frame hitches",
+   "heatmaps from different builds cannot be compared"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Development Telemetry in Video Games Projects",
+    "by": "Georg Zoeller",
+    "year": 2010,
+    "venue": "GDC 2010",
+    "url": "https://gdcvault.com/play/1012769/Development-Telemetry-in-Video-Games",
+    "why": "BioWare's internal telemetry on Dragon Age: Origins and Mass Effect: what they logged, the tools they built and how it changed production.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Towards gameplay analysis via gameplay metrics",
+    "by": "Anders Drachen, Alessandro Canossa",
+    "year": 2009,
+    "venue": "MindTrek 2009",
+    "doi": "10.1145/1621841.1621878",
+    "why": "Spatial gameplay metrics from Tomb Raider: Underworld: death and progression maps and what they revealed about level design."
+   },
+   {
+    "kind": "book",
+    "title": "Game Analytics: Maximizing the Value of Player Data",
+    "by": "Magy Seif El-Nasr, Anders Drachen, Alessandro Canossa (eds.)",
+    "year": 2013,
+    "venue": "Springer",
+    "doi": "10.1007/978-1-4471-4769-5",
+    "why": "The reference book: telemetry pipelines, spatial analysis, visualization and the ethics of collecting player data."
+   },
+   {
+    "kind": "article",
+    "title": "Hot Failure: Tuning Gameplay With Simple Player Metrics",
+    "by": "Chris Pruett",
+    "year": 2010,
+    "url": "https://www.gamedeveloper.com/design/hot-failure-tuning-gameplay-with-simple-player-metrics",
+    "why": "A practical example: logging failures with positions and turning them into maps that pointed at concrete level fixes."
+   }
+  ],
+  "engines": {
+   "unity": "Unity Analytics (UGS) records custom events with parameters; for positional heatmaps log x, y, z yourself and build the heatmap in a notebook or an editor window that draws a texture over a top-down capture. Flush on a background thread.",
+   "unreal": "The Analytics provider interface (FAnalytics, IAnalyticsProvider) sends events to a backend; Insights traces are for performance, not player telemetry. Build an editor utility widget to draw heatmaps over a top-down render of the level.",
+   "godot": "No built-in telemetry; batch events to a file or HTTPRequest, then render a heatmap with an Image you fill per cell and display over a top-down screenshot."
+  },
+  "vr": "VR telemetry should include comfort signals: head speed, snap-turn use, play session length and where players take the headset off; a heatmap of where people stop playing is often a comfort map.",
+  "avoid": "Do not build telemetry before you have playtesters; watch players first. Do not log continuous position streams for every player in a live game when a few events answer the question. Do not ship collection without a privacy policy and opt-outs where the law requires them.",
+  "verify": "Compare event counts in the tool with a known scripted session (target: exact). Measure the logger's per-frame cost and bandwidth per minute. Check that heatmaps normalized per session look the same when you double the number of sessions with the same behavior."
+ },
+ "automated-playtest-bots": {
+  "symptoms": [
+   "a change broke old levels and nobody noticed",
+   "testers keep finding the same regressions",
+   "we cannot replay every level after every change",
+   "tests fail randomly",
+   "generated levels are sometimes unwinnable"
+  ],
+  "refs": [
+   {
+    "kind": "talk",
+    "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
+    "by": "Robert Masella",
+    "year": 2019,
+    "venue": "GDC 2019",
+    "url": "https://www.gdcvault.com/play/1026366/Automated-Testing-of-Gameplay-Features",
+    "why": "How Rare wrote thousands of unit, integration and gameplay tests for a live game, ran them on every check-in and kept them fast and reliable.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "Augmenting automated game testing with deep reinforcement learning",
+    "by": "Joakim Bergdahl, Camilo Gordillo, Konrad Tollmar, Linus Gisslén",
+    "year": 2020,
+    "venue": "IEEE Conference on Games 2020",
+    "doi": "10.1109/CoG47356.2020.9231552",
+    "why": "EA SEED's agents that explore levels to find unreachable areas, exploits and stuck spots that scripted bots miss."
+   },
+   {
+    "kind": "docs",
+    "title": "Automation Test Framework in Unreal Engine",
+    "by": "Epic Games",
+    "year": 2024,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine",
+    "why": "Unreal's unit, feature and functional tests, run from the editor or headless on a build machine."
+   },
+   {
+    "kind": "docs",
+    "title": "Unity Test Framework",
+    "by": "Unity Technologies",
+    "year": 2024,
+    "url": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html",
+    "why": "Edit Mode and Play Mode tests with NUnit, run from the command line in CI."
+   }
+  ],
+  "engines": {
+   "unity": "Unity Test Framework (NUnit) for Edit Mode and Play Mode tests, run headless with -batchmode -runTests in CI; use NavMesh.CalculatePath or your own search for reachability bots; ML-Agents for learned exploration.",
+   "unreal": "Automation tests (IMPLEMENT_SIMPLE_AUTOMATION_TEST, Functional Test actors placed in test maps) run with the Session Frontend or -ExecCmds=\"Automation RunTests\"; Gauntlet orchestrates packaged-build tests on devices.",
+   "godot": "Use GUT or GdUnit4 for unit and scene tests and run Godot headless (--headless) in CI; write reachability bots with NavigationServer queries or grid search."
+  },
+  "vr": "Bots cannot judge VR comfort, but they can catch VR breakage: walk every level with a scripted head and hand rig at standing and seated heights, check every interactable is within reach, and flag places where the player's head clips geometry.",
+  "avoid": "Do not write bots for a short game with a few levels you replay yourself every day. Do not let a flaky test stay in the suite; fix or quarantine it. Do not treat a passing bot run as proof a level is fun or fair.",
+  "verify": "Track per build: tests run, new failures, flaky rate (target: under 1%), suite time. Break something on purpose (lower jump height) and check the bot run turns red and names the affected levels. Make sure every failure links to a seed or replay that reproduces it."
+ }
+}

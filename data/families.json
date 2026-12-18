@@ -4689,7 +4689,7 @@
     "good": "Density changes only add points; deterministic and stable at tile borders.",
     "bad": "Needs a good pattern per footprint and layered tests to avoid collisions between sizes.",
     "src": {
-     "ref": "GPU-Based Procedural Placement in Horizon Zero Dawn"
+     "ref": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'"
     }
    },
    {

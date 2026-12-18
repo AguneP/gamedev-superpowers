@@ -1116,22 +1116,22 @@
   ]
  },
  "entity-component-system": {
-  "question": "A movement loop reads only position and velocity (16 bytes/entity) across 100,000 entities stored in 192-byte heap objects. Why is a Structure-of-Arrays layout dramatically faster?",
+  "question": "Your archetype ECS stores 15 short combat statuses (burning, wet, stunned...) as tag components. Profiling a big fight shows frame spikes in 'move entity to archetype' and thousands of tiny chunks. What is going on, and what is the usual fix?",
   "answers": [
-   "Every 64-byte cache line holds 16 contiguous floats instead of wasting ~90% of fetched memory on cold fields and pointer chases",
-   "Arrays of floats execute on the GPU automatically without compute shaders",
-   "SoA reduces the number of arithmetic instructions needed to add velocity to position"
+   "Every status toggle changes the entity's component set, so it is copied to another table; keep statuses as a bitmask field in one component",
+   "Tag components are zero bytes, so the spikes come from the scheduler; run the status systems on more worker threads instead",
+   "Each tag adds a query to every system; merge all systems that read statuses into one large system to cut query overhead"
   ],
-  "why": "RAM latency (~80-100 ns) dominates simple math. Packing only hot fields contiguously fills L1 cache lines with useful data, engages the hardware prefetcher, and lets the compiler auto-vectorize.",
+  "why": "In an archetype ECS each unique component combination is its own table. Adding or removing a tag is a structural change that moves the entity's data to another table, and 15 independent tags allow thousands of combinations with a few entities each. Data that toggles often belongs in a field, not in the component set.",
   "practice": [
    {
-    "question": "In an archetype-based ECS, you represent 15 transient combat statuses (burning, wet, stunned...) as separate zero-sized tag components. What happens at runtime?",
+    "question": "A movement system reads only position and velocity (16 bytes) from 100,000 entities that are 192-byte heap objects. After moving to packed component arrays it runs about 8 times faster. Where does most of the gain come from?",
     "answers": [
-     "Entities fracture into thousands of tiny archetypes and pay copy costs every time a status toggles",
-     "All entities stay in a single contiguous array because tags have zero byte size",
-     "Query iteration becomes faster because each archetype holds fewer entities"
+     "Each 64-byte cache line now holds only the fields the loop reads, so far fewer lines are fetched from memory",
+     "Packed arrays let the CPU skip the floating-point additions for entities whose velocity is zero",
+     "Component arrays are moved to the GPU by the engine, which runs the movement loop in parallel"
     ],
-    "why": "Each unique combination of components creates a separate archetype table. Frequently toggling tag components causes constant archetype migrations and fragments chunks; use a bitmask field instead."
+    "why": "The loop is limited by memory, not arithmetic. With 192-byte objects each entity costs three or more cache lines for 16 useful bytes; packed arrays deliver 4 entities per line and a linear pattern the prefetcher can follow."
    }
   ]
  },
@@ -4390,6 +4390,195 @@
    "There are too few levels, so players run out of content quickly"
   ],
   "why": "The toy was fun as free exploration. A strict time limit turns every swing into a test and removes the play that worked. Add goals that reward the swinging players already enjoy, such as reaching places or style, and tune the limit after."
+ },
+ "designed-randomness": {
+  "question": "Players report that 'seed 4471' in your daily challenge builds a different level for different people, though everyone enters the same seed. What is the most likely cause?",
+  "answers": [
+   "Something else, such as particles or audio, draws from the same shared random generator before or during level building",
+   "The pseudo-random generator gives different results on each CPU, so seeds can never be shared between machines",
+   "The seed is too small; only seeds above 32 bits produce the same sequence on every run of the game"
+  ],
+  "why": "A seed only reproduces a level if nothing else draws from the same generator in between. A particle burst or a sound variation that happens to fire during generation shifts every later number. Give the generator its own PRNG instance; standard PRNGs are deterministic on every machine."
+ },
+ "gradient-noise-fbm": {
+  "question": "Your island generator puts water below noise value −0.5 and mountains above 0.5, using 2D Perlin noise with 6 octaves. Testers say there is almost no water and no mountains. What is wrong?",
+  "answers": [
+   "Perlin noise and normalized fBm rarely reach ±0.5, so both thresholds sit near the tails; measure the range and remap it",
+   "Six octaves is too many; each extra octave pulls the average height toward zero and must be removed",
+   "The fade curve should be linear, because the quintic curve flattens all values toward the middle"
+  ],
+  "why": "2D Perlin noise is mostly within about ±0.7 and summed, normalized octaves bunch even closer to 0, so ±0.5 cuts off only the rare tails. Histogram the output and set thresholds by percentile, or remap the range before thresholding."
+ },
+ "poisson-disk-sampling": {
+  "question": "Your Poisson disk forest occasionally has two trees almost on top of each other, even though every candidate is checked against the grid. The grid cell size is r. What is the bug?",
+  "answers": [
+   "With cells of size r, two points closer than r can fall in neighboring cells the check skips, or share one slot; cells must be r/√2",
+   "The active list should be processed in order instead of picking random entries, which lets later points ignore earlier ones",
+   "k = 30 is too many tries; extra candidates are accepted without checks once the annulus is full of points"
+  ],
+  "why": "The one-point-per-cell grid only works if a cell is too small to hold two valid points, which needs a diagonal of r: cell size r/√2. With the check limited to a fixed neighborhood and cells of size r, close pairs slip through."
+ },
+ "voronoi-and-worley": {
+  "question": "Your Worley shader for cobblestones shows occasional stones with one straight, axis-aligned edge. The jitter is set to 1.4 to make stones less regular. What explains it?",
+  "answers": [
+   "Jitter above 1 can move a site beyond the 3×3 search, so its true nearest site is missed and the region is cut on a cell line",
+   "F2 − F1 is only valid when the jitter is exactly 1; any other value bends the borders into straight lines",
+   "Cobblestones need F1 alone; subtracting F2 always produces straight edges wherever two cells meet"
+  ],
+  "why": "The 9-cell search only holds if every site stays inside its own cell. With jitter 1.4 a site can wander into a cell two squares away, so the search misses it and the pixel takes a farther site; the region then ends on a grid line."
+ },
+ "room-templates": {
+  "question": "Your Spelunky-style generator walks a path and fills rooms from templates, but about one level in 300 has no way down from one row to the next. Rerolling hides it. Where should you look first?",
+  "answers": [
+   "A template for a room that must open downward (or one entered from above) that closes the hole, or random tiles allowed over the hole",
+   "The 4 × 4 room grid is too small; the path walk needs at least 6 rows before every level is reachable",
+   "The random generator repeats after 300 levels, so the path walk starts to produce the same broken layout"
+  ],
+  "why": "The guarantee comes from templates honoring their type's exits. A rare failure means a rarely chosen template, or a probabilistic tile on an exit, breaks it. Test every template's exits in isolation instead of rerolling."
+ },
+ "hydraulic-erosion": {
+  "question": "After 100,000 drops your eroded terrain grows thin spikes and deep one-pixel pits, though early results looked good. Which change most directly fixes it?",
+  "answers": [
+   "Clamp erosion per step to the height drop and erode with a radius brush instead of one cell",
+   "Lower the number of drops; erosion always becomes unstable after about 50,000 particles",
+   "Raise inertia to 1 so drops keep their starting direction and never revisit the same cells"
+  ],
+  "why": "Taking more soil than the height difference digs a hole deeper than the cell the drop came from, so drops collect there and dig further; single-cell erosion concentrates it into pits and leaves spikes between them. Clamping to −dh and spreading erosion with a brush keeps the surface smooth."
+ },
+ "sense-think-act": {
+  "question": "Testers say guards 'track you perfectly' after you break line of sight and hide in a side room. Perception correctly reports the player as not visible. What is the most likely bug?",
+  "answers": [
+   "Chase reads the player's true position each frame instead of the last known position stored in the guard's memory",
+   "The think rate is too slow; at 5 Hz the guard keeps chasing for one extra decision before giving up",
+   "The view cone is too narrow, so the guard cannot see the side room and guesses the right door"
+  ],
+  "why": "If perception is right but the guard still knows where you are, knowledge leaked past the sense step. Chase must steer toward beliefs.lastSeen; reading the true transform gives the AI wall-hacks."
+ },
+ "hierarchical-state-machines": {
+  "question": "Your guard HFSM has Calm (Patrol, Investigate) and Combat (Chase, Attack). A Stunned interrupt on the root works, but after the stun every guard goes back to Patrol, even those that were investigating. What is the fix?",
+  "answers": [
+   "Re-enter Calm with history so it resumes its last active child instead of its initial state",
+   "Move Stunned inside Calm so that it becomes a sibling of Patrol and Investigate",
+   "Add a transition from Stunned to each of the four leaf states and pick one at random"
+  ],
+  "why": "Entering a parent normally starts its initial child. A history transition remembers the last active child of Calm, so a guard that was investigating resumes investigating. Moving Stunned would break Combat interrupts, and many explicit transitions are what the hierarchy exists to avoid."
+ },
+ "utility-ai": {
+  "question": "Your utility NPC switches between Eat and Rest every quarter second when both score about 0.55. Each re-evaluation is correct. What is the standard fix?",
+  "answers": [
+   "Add a momentum bonus to the running action and optionally a minimum time before switching",
+   "Add the considerations instead of multiplying them so that the two scores separate",
+   "Re-evaluate every frame instead of four times a second so the choice settles faster"
+  ],
+  "why": "Close scores that both drift a little will keep crossing. A momentum bonus (about 10%) for the current action, plus a minimum commitment time, adds hysteresis so the NPC switches only when another action is clearly better."
+ },
+ "perception-and-stealth": {
+  "question": "Players hiding behind waist-high cover while crouched are spotted, but standing in a dark doorway with only their legs hidden they are never seen. Your line-of-sight check casts one ray. What is wrong?",
+  "answers": [
+   "The single ray targets one point (likely the pivot or chest), so visibility ignores which body parts are actually exposed",
+   "The view cone angle is too wide, so the guard sees the cover and the doorway as the same direction",
+   "Raycasts cannot detect a crouched capsule; the guard needs a sphere overlap test instead of a ray"
+  ],
+  "why": "One ray answers 'is this one point visible'. Which point it targets decides both bugs. Cast to head, chest and feet and use the fraction clear as partial visibility, as Splinter Cell Blacklist does."
+ },
+ "goap-planning": {
+  "question": "Your GOAP soldier with an empty gun and ammo nearby stands still: the planner returns 'no plan'. Shoot needs gunLoaded; reload needs hasAmmo; getAmmo gives hasAmmo. What should you check first?",
+  "answers": [
+   "Whether reload's effects really set gunLoaded; a missing effect breaks the chain even though every action exists",
+   "Whether A* is using an admissible heuristic; an overestimate always makes the planner return no plan",
+   "Whether the plan is too long; planners cannot chain more than two actions before giving up"
+  ],
+  "why": "The planner only chains actions whose effects meet the next preconditions. A typo or a missing effect breaks the chain silently. An inadmissible heuristic gives worse plans, not none, and three steps is well within any planner's reach."
+ },
+ "navmesh-generation": {
+  "question": "Your ogre (radius 1.2 m) keeps getting stuck in 2 m doorways that humans (radius 0.4 m) walk through. Both use the same navmesh. What is the right fix?",
+  "answers": [
+   "Bake a separate navmesh or agent type for the ogre's radius so narrow doors are excluded from its paths",
+   "Increase the ogre's max slope so it can climb around the door frame instead of walking into it",
+   "Turn off string pulling for the ogre so it walks through polygon centers, away from the walls"
+  ],
+  "why": "A navmesh is eroded by one agent radius. Built for a 0.4 m human, a 2 m door looks passable, but a 2.4 m-wide ogre does not fit. A mesh per size class makes the planner aware of it. Polygon centers do not fix a gap that is too small."
+ },
+ "rvo-crowd-avoidance": {
+  "question": "Your RTS units use ORCA and never overlap, but in a narrow canyon they press against the walls and stop. Open-field crossings work. What is missing?",
+  "answers": [
+   "Static obstacles are not in the linear program, and preferred velocity should come from the path's next corner, not the final goal",
+   "ORCA only works with fewer than ten units; above that the half-planes cancel out and agents freeze",
+   "The time horizon must be zero in canyons so that agents stop predicting collisions with each other"
+  ],
+  "why": "Agent-agent ORCA knows nothing about walls. RVO2 adds obstacle lines separately, and the preferred velocity must follow a path around walls. ORCA scales with neighbor count; a time horizon of zero disables avoidance."
+ },
+ "ai-director": {
+  "question": "Playtests show strong players are bored with your director: intensity rarely passes 0.4, so it rarely reaches its peak. Intensity rises only with damage taken. What change addresses the cause?",
+  "answers": [
+   "Raise intensity from nearby kills and close calls too, so a player fighting well still drives the director toward its peak",
+   "Shorten the relax phase to zero so the director spawns continuously regardless of intensity",
+   "Lower the peak threshold to 0.2 for every player so the director reaches its peak more quickly"
+  ],
+  "why": "If stress only counts damage, a player who kills everything before it hurts them looks calm forever. Booth's director also raised intensity for enemies killed nearby. Dropping relax removes pacing, and a low peak for everyone overwhelms weak players."
+ },
+ "untangling-the-update-loop": {
+  "question": "Your follow camera makes the player sprite shake a few pixels while the background scrolls smoothly, and the shake gets worse when the frame rate is uneven. Smoothing is off. What is the likely cause?",
+  "answers": [
+   "The camera updates before the player in the frame, so it frames last frame's position, off by one frame of movement",
+   "The sprite uses linear texture filtering, so sub-pixel camera positions blur the player into a visible shake",
+   "Delta time is too small at high frame rates, so floating-point rounding moves the player in pixel steps"
+  ],
+  "why": "A one-frame order lag puts the player off center by speed × frame time, which changes every frame when frame times vary: a shake that grows with uneven frames. Update the camera after movement (LateUpdate, a post-physics tick group)."
+ },
+ "game-state-stack": {
+  "question": "After 'open inventory, pause, unpause', enemies attack the player behind the inventory screen. Your pause menu sets paused = false when closed. What design change removes this class of bug?",
+  "answers": [
+   "Derive whether gameplay updates from a stack of screens, where only the top state decides, not per-screen flags",
+   "Make the inventory set paused = true every frame while it is open so that it wins over the pause menu",
+   "Use Time.timeScale for the inventory and a separate boolean for the pause menu so the two never touch"
+  ],
+  "why": "Two screens each writing one global flag will always disagree in some order. A stack gives one answer: gameplay runs only if no state above it blocks updates. Rewriting the flag every frame or splitting it hides the race."
+ },
+ "memory-arenas-and-pools": {
+  "question": "After two hours of play, loading a level fails to allocate 40 MB though the heap reports 300 MB free. Most per-frame allocations are small temporary buffers freed at different times. What is the best fix?",
+  "answers": [
+   "Move short-lived allocations to a frame arena reset each frame, so they stop scattering holes across the general heap",
+   "Call the allocator's compaction function before each level load to defragment memory, as heaps do automatically",
+   "Raise the heap size by 40 MB, because the failure means the game simply needs more memory than it reserved"
+  ],
+  "why": "300 MB free but no 40 MB block means fragmentation: small blocks freed in mixed order leave holes. Giving temporaries their own arena that resets in bulk keeps them out of the general heap. C/C++ heaps cannot compact (pointers would move), and more memory only delays it."
+ },
+ "in-game-console": {
+  "question": "A tester's video shows a player flying through walls in your live multiplayer game. Your console has 'noclip' for QA. What is the most likely gap?",
+  "answers": [
+   "Cheat commands are not flagged and checked on the server, so the client can run them in a release build",
+   "The console should be hidden behind a key combination so that ordinary players cannot open it",
+   "Noclip must be removed entirely, because any cheat command in the code can be triggered by players"
+  ],
+  "why": "Hiding the console does not stop a modified client. Cheats must be flagged, compiled out or disabled in release, and checked by the server in multiplayer. Removing QA tools entirely costs testers far more time than it saves."
+ },
+ "replay-systems": {
+  "question": "Your input-recording replay matches for 20 seconds, then the AI makes a different choice and everything diverges. Inputs and seed are stored. What should you look for first?",
+  "answers": [
+   "Something non-deterministic in the AI, such as a shared random generator, frame-time-based logic or unordered iteration",
+   "The replay file is too large, so its last ticks were dropped by the compressor and the inputs ran out",
+   "Floating-point rounding always accumulates past 20 seconds, so input replays only work for short clips"
+  ],
+  "why": "Divergence at one decision points at that system reading something the replay does not reproduce: a random draw from another stream, real time, or hash map order. A hash check every N ticks finds the first divergent tick. Float math on the same build and machine is repeatable."
+ },
+ "telemetry-heatmaps": {
+  "question": "Your death heatmap shows one bright red blob at the boss arena and nothing anywhere else, though testers complain about a trap corridor. What change makes the corridor visible?",
+  "answers": [
+   "Use a log color scale or normalize per area, so a moderate hot spot is not drowned out by the much larger peak",
+   "Remove the blur kernel, because blurring always spreads the boss deaths over the corridor and hides it",
+   "Log fewer boss deaths by sampling one in ten, so that the remaining events balance the map"
+  ],
+  "why": "A linear scale normalized to the maximum maps everything far below the boss peak to near-black. A log scale (or per-area normalization) keeps the corridor's real counts visible. Sampling only one event type distorts the data, and the blur is not what hides it."
+ },
+ "automated-playtest-bots": {
+  "question": "Your reachability bot passed every level for months, but players now report that two levels can't be finished after a movement tweak. The bot reads jump height from a constant in its own code. What is the fix?",
+  "answers": [
+   "Read jump capabilities from the same character settings the game uses, so the bot tests the current movement",
+   "Run the bot more often, such as every hour instead of nightly, so the regression is caught sooner",
+   "Replace the search bot with recorded human playthroughs, because bots cannot test platforming"
+  ],
+  "why": "A bot testing its own copy of the rules keeps passing after the real rules change. It must read the shipped settings. Running more often does not help a test that checks the wrong thing, and recorded playthroughs break with every level edit."
  },
  "post-stack": {
   "question": "A designer adds bloom as a post-process material placed after the tone mapper. Lamps now barely glow and white walls glow as much as the lamps. What went wrong?",
