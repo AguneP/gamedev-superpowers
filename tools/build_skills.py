@@ -1,5 +1,10 @@
 """Generate skills/ from the built handbook data.
-Usage: python tools/build.py && python tools/build_skills.py"""
+Usage: python tools/build.py && python tools/build_skills.py
+
+Skills are written for a coding agent, not for a person learning. They use only the agent-facing
+fields of a lesson (see AGENTS.md): prompt, avoid, verify, engines, symptoms, vr, terms, refs, the
+"When to use it" and "Common mistakes" sections and any custom section. The human-facing text
+(text, the code example, history and myths) stays on the website, and every lesson file links to it."""
 import json
 import re
 import shutil
@@ -8,6 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://gamedevsuperpowers.com"
 ENGINES = (("unity", "Unity"), ("unreal", "Unreal"), ("godot", "Godot"))
+# Sections written for a person reading the website. Every other section reaches the agent.
+HUMAN_SECTIONS = {"Implementation example", "Why it matters today", "Timeline", "Common myths"}
+# Shared sections that the lesson file places itself, under an agent-facing heading.
+PLACED_SECTIONS = {"When to use it": "Use it when", "Common mistakes": "Traps"}
+VERIFY_ENGINES = "[godot](../game-verify/godot.md), [unity](../game-verify/unity.md), [unreal](../game-verify/unreal.md), [web](../game-verify/web.md)"
 
 
 def load_handbook():
@@ -21,41 +31,35 @@ def citation(ref):
     return f"- [{ref['title']}]({ref['url']}) ({details}{where}). {ref.get('why', '')}".rstrip()
 
 
-REPLY = """In your final reply, credit one design decision in a sentence. Link the original game, talk, paper or documentation by name and say exactly what you borrowed. Use the source that supports the decision, even if the user did not ask for references. Skip unsupported claims and keep your own estimates separate.
-
-Give the cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated."""
+def best_first(refs):
+    # build.py puts the editor's choice first. Prefer a working link when it is unavailable.
+    return next((r for r in refs if r["check"] in ("link", "doi")), refs[0])
 
 
 def lesson_page(lesson, cases):
+    """One lesson as an agent brief: symptoms, when (not) to use it, the spec, traps, a check, sources."""
     sections = dict(lesson["sections"])
-    mistakes = sections.get("Common mistakes") or sections.get("Common myths")
     parts = [f"# {lesson['name']}"]
     if lesson.get("terms"):
         parts.append(f"Also called: {', '.join(lesson['terms'])}.")
-    parts.append(lesson["text"])
-    # build.py puts the editor's choice first. Prefer a working link when it is unavailable.
-    first = next((r for r in lesson["refs"] if r["check"] in ("link", "doi")), lesson["refs"][0])
-    parts.append(f"**Read first** [{first['title']}]({first['url']}) by {first['by']}. {first['why']}")
+    parts.append(f"{lesson['tagline'].rstrip('.')}. Background for people (explanation and interactive demo): {SITE}/lessons/{lesson['slug']}/")
+    if lesson["symptoms"]:
+        parts += ["## Symptoms", "\n".join(f"- {symptom}" for symptom in lesson["symptoms"])]
     if sections.get("When to use it"):
-        parts += ["## When to use it", sections["When to use it"]]
+        parts += ["## Use it when", sections["When to use it"]]
     if lesson.get("avoid"):
-        parts += ["## When not to use it", lesson["avoid"]]
+        parts += ["## Do not use it when", lesson["avoid"]]
     parts += [
-        "## Reference design",
-        "This is the complete version. Build the parts this game needs at its current scale, and skip the rest.",
+        "## Build",
+        "The complete design. Build the parts this game needs at its current scale and skip the rest.",
         lesson["prompt"],
         "\n".join(f"- **{label}:** {lesson['engines'][key]}" for key, label in ENGINES),
-        "## Symptoms",
-        "\n".join(f"- {symptom}" for symptom in lesson["symptoms"]),
     ]
-    known = {"When to use it", "Implementation example", "Common mistakes", "Common myths", "Why it matters today", "Timeline"}
+    if sections.get("Common mistakes"):
+        parts += ["## Traps", sections["Common mistakes"]]
     for title, body in lesson["sections"]:
-        if title not in known:
+        if title not in HUMAN_SECTIONS and title not in PLACED_SECTIONS:
             parts += [f"## {title}", body]
-    if mistakes:
-        parts += ["## Mistakes to avoid", mistakes]
-    if lesson.get("verify"):
-        parts += ["## Check that it worked", lesson["verify"]]
     if lesson.get("family"):
         family = lesson["family"]
         rows = [
@@ -63,13 +67,20 @@ def lesson_page(lesson, cases):
             for row in family["rows"]
         ]
         parts += ["## Variants", family["intro"], "\n".join(rows)]
+    if lesson.get("verify"):
+        parts += ["## Check that it worked", lesson["verify"]]
     if lesson.get("vr"):
         parts += ["## In VR", lesson["vr"]]
+    first = best_first(lesson["refs"])
+    refs = [first] + [ref for ref in lesson["refs"] if ref is not first]
+    parts += [
+        "## Sources",
+        "In the reply, link the source behind one design decision by name and say what you took from it. "
+        "Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.",
+        "\n".join(citation(ref) for ref in refs),
+    ]
     if cases:
-        parts += ["## Shipped games", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
-    parts += ["## Sources", "\n".join(citation(ref) for ref in lesson["refs"])]
-    parts.append(f"Interactive demo: {SITE}/lessons/{lesson['slug']}/")
-    parts.append("**Final reply** Link the source you used alongside the change it informed. Credit only the idea supported by the source. Identify project-specific choices as your own. Include the cost and a specific way to check the result.")
+        parts += ["Shipped games:", "\n".join(f"- **{case['game']}**: {case['takeaway']} [{case['title']}]({case['url']})" for case in cases)]
     return "\n\n".join(parts) + "\n"
 
 
@@ -78,29 +89,44 @@ def also(lesson):
     return f" ({', '.join(terms[:6])})".replace("|", "/") if terms else ""
 
 
+def when(lesson):
+    return ("; ".join(lesson["symptoms"][:3]) or lesson["tagline"]).replace("|", "/")
+
+
+def description(skill):
+    text = skill["use"]
+    if skill.get("not"):
+        text += " " + skill["not"]
+    assert len(text) <= 1024, f"data/skills.json: {skill['name']} description is {len(text)} characters (limit 1024)"
+    return json.dumps(text, ensure_ascii=False)
+
+
 def skill_page(skill, title, summary, lessons, translator):
-    rows = "\n".join(
-        f"| [{lesson['name']}](lessons/{lesson['slug']}.md){also(lesson)} | {'; '.join(lesson['symptoms'][:3]).replace('|', '/')} |"
-        for lesson in lessons
-    )
+    rows = "\n".join(f"| [{lesson['name']}](lessons/{lesson['slug']}.md){also(lesson)} | {when(lesson)} |" for lesson in lessons)
+    recipes = ", ".join(f"[{page}](../game-verify/{page}.md)" for page in skill.get("verify", []))
+    recipes = f"{recipes}; per engine: {VERIFY_ENGINES}" if recipes else VERIFY_ENGINES
+    scope = f" {skill['not']}" if skill.get("not") else ""
     return f"""---
 name: {skill['name']}
-description: {json.dumps(skill['use'], ensure_ascii=False)}
+description: {description(skill)}
 ---
 
 # {title}
 
 {summary}
 
-Inspect the project first: list the files and read the relevant scripts, settings, assets, export notes and platform limits before answering or editing. Never stop after one config file or ask about details already in the repo. Always read the closest lesson below relative to this skill's directory before replying, even in an empty folder. Choose a source that explains the technique you implement. A reference about measuring the problem only supports the measurement.
+## Workflow
 
-If the user suggests a fix, check "When not to use it" against the code before building it. If a smaller change addresses the cause, make that change and explain when their suggestion would help. For a target, count the work at that scale. If several costs already exceed the budget, address each one now. Do not stop after the first fix to ask for counts you can derive from the project. Preserve existing behavior and check the edge cases the change introduces.
+1. **Read the project.** Open the scripts, scenes, settings and assets the request touches, including the code that triggers the symptom, not only the setting the user named. Do not ask what the repo already answers.
+2. **Open the closest lesson** in the table below (paths are relative to this file), even for a technique you know and even in an empty folder: it lists when not to use it, starting values, engine notes and traps. If nothing fits, the cause may be in another area: open [{translator}](../{translator}/SKILL.md).
+3. **Test a proposed fix against the cause.** If the user named a fix, compare it with the lesson's "Do not use it when". If a smaller change removes the cause, make that change and say when their idea would help.
+4. **Build for this game at its current scale.** Keep existing behavior and check the edge cases the change adds. For a stated target, count each cost at that scale from the project and fix every one over budget, without stopping to ask for numbers the code already gives.
+5. **Check it** with the lesson's "Check that it worked". Runnable recipes: {recipes}.
+6. **Reply** with the cause, the change, its cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated. Link one source by name for one design decision, say what you took from it, and mark project-specific choices as your own.
 
-{REPLY}
+Lesson numbers are starting points; the project's conventions, engine and design goals come first. Plain code edits such as a rename need no lesson.{scope}
 
-Treat the numbers as starting points. The project's own conventions, engine and design goals come first.
-
-If nothing below fits, the cause may be in another area. [{translator}](../{translator}/SKILL.md) covers symptoms that cross areas.
+## Lessons
 
 | Lesson | Read it when |
 | --- | --- |
@@ -128,8 +154,9 @@ def match_symptoms(family, lessons):
 def symptom_page(family, areas):
     parts = [
         f"# {family['name']}",
+        "Open this page when the symptom could come from several areas and the checks in the translator did not settle it.",
         f"**Check first:** {family['check']}",
-        "Each area below can cause this. Match the closest description, then read that lesson.",
+        "Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).",
     ]
     for title, skill, rows in areas:
         parts += [
@@ -139,16 +166,16 @@ def symptom_page(family, areas):
     return "\n\n".join(parts) + "\n"
 
 
+REPLY = "Reply with the cause, the change, its cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated. Link one source by name for one design decision and say what you took from it."
+
+
 def translator_page(translator, families, link):
     links = lambda slugs: ", ".join(link(slug) for slug in slugs)
     phrases = "\n\n".join(
         f"### {phrase['says']}\n\n" + "\n".join(f"- {check}: {links(slugs)}" for check, slugs in phrase["checks"])
         for phrase in translator["phrases"]
     )
-    goals = "\n".join(f"| {goal} | {links(slugs)} |" for goal, slugs in translator["goals"])
-    symptoms = "\n".join(
-        f"- [{family['name']}](symptoms/{family['slug']}.md): {len(areas)} areas" for family, areas in families
-    )
+    symptoms = "\n".join(f"- [{family['name']}](symptoms/{family['slug']}.md)" for family, _ in families)
     examples = "\n".join(f"| \"{said}\" | {meaning} | {links(slugs)} |" for said, meaning, slugs in translator["examples"])
     return f"""---
 name: {translator['name']}
@@ -157,21 +184,19 @@ description: {json.dumps(translator['use'], ensure_ascii=False)}
 
 # GameDev translator
 
-People describe what they feel, not what causes it. "It lags" can mean a low frame rate, a network delay, a camera that updates too early or a slow control response. Each one has a different fix. This page turns the request into a cause you can check, then points to the lesson for it.
+People describe what they feel, not what causes it. "It lags" can mean a low frame rate, a network delay, a camera that updates too early or a slow control response, and each has a different fix. This skill turns the request into a cause you can check, then points to the lesson for it.
 
-For a plain mechanical edit such as a rename, go straight to the code. For game behavior, inspect the project and read the matching lesson before editing.
+Skip it when the request already names the technique or area (open that skill directly) and for plain code edits such as a rename.
 
-## Translate the request
+## Workflow
 
-1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If it does not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: a freeze that happens once (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat during play are allocations and garbage collection; slow all the time is a costly loop or too much rendering. Check the expensive operation before choosing a remedy.
-2. **Let the project answer first.** List and read the relevant code and settings files—including the scripts that trigger the symptom, not just the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and how many objects there are. Never ask about something the project already answers.
-3. **Find the phrase below** and use its checks to tell the causes apart. The request can be in any language, so match the meaning.
-4. **Read the one or two lessons that fit.** Do this even if you know the technique: lessons list starting values, engine traps and when to avoid it.
-5. **Ask only if it changes the answer.** If two causes are still likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
+1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: one freeze (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat are allocations and garbage collection; slow all the time is a costly loop or too much rendering.
+2. **Let the project answer.** Read the code and settings involved, including the scripts that trigger the symptom, not only the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and the object counts.
+3. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
+4. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
+5. **Ask only if it changes the answer.** If two causes stay likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
 
-Tell the user the translation in one line, for example: "The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period." Then make the change.
-
-{REPLY}
+Tell the user the translation in one line ("The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period"), then make the change. {REPLY}
 
 ## What they say, what to check
 
@@ -179,19 +204,11 @@ Tell the user the translation in one line, for example: "The jump feels unfair b
 
 {phrases}
 
-## Trace a symptom across areas
+## Symptoms that cross areas
 
-The same symptom can come from very different systems. If the checks above do not settle it, or the first fix did not work, open the page for the symptom. It lists every area that can cause it and the first thing to check.
+If the checks above do not settle it, or the first fix did not work, open the page for the symptom. Each one says what to check first and lists every area that can cause it.
 
 {symptoms}
-
-## What they want to build
-
-Starting points, not a checklist. Pick what the request needs now.
-
-| Goal | Lessons |
-| --- | --- |
-{goals}
 
 ## Examples
 
@@ -199,19 +216,29 @@ Starting points, not a checklist. Pick what the request needs now.
 | --- | --- | --- |
 {examples}
 
-## No match
+## Other requests
 
-Search [lessons.md](lessons.md), which lists every lesson with its symptoms. If no lesson covers the request, use what you know and do not force a fit.
+- A request to build a kind of game ("a platformer", "an open world"): [goals.md](goals.md) lists the lessons to start from.
+- No phrase fits: search [lessons.md](lessons.md), which lists every lesson with its symptoms. If no lesson covers the request, use what you know and do not force a fit.
+"""
+
+
+def goals_page(translator, link):
+    rows = "\n".join(f"| {goal} | {', '.join(link(slug) for slug in slugs)} |" for goal, slugs in translator["goals"])
+    return f"""# What they want to build
+
+Starting points, not a checklist: open the lessons the request needs now. `game-feel/coyote-time` means `../game-feel/lessons/coyote-time.md`, relative to this file.
+
+| Goal | Lessons |
+| --- | --- |
+{rows}
 """
 
 
 def index_page(chapters):
-    parts = ["# All lessons", "Search for a word from the symptom or the technique."]
+    parts = ["# All lessons", "Search this file for a word from the symptom or the technique instead of reading it whole."]
     for title, folder, lessons in chapters:
-        rows = [
-            f"- [{lesson['name']}](../{folder}/lessons/{lesson['slug']}.md): {'; '.join(lesson['symptoms']) or lesson['tagline']}"
-            for lesson in lessons
-        ]
+        rows = [f"- [{lesson['name']}](../{folder}/lessons/{lesson['slug']}.md): {'; '.join(lesson['symptoms']) or lesson['tagline']}" for lesson in lessons]
         parts += [f"## {title}", "\n".join(rows)]
     return "\n\n".join(parts) + "\n"
 
@@ -234,27 +261,38 @@ def build_page(build, lesson_link):
         parts.append("\n\n".join(lines))
     if build.get("stretch"):
         parts += ["## Go further", "\n".join(f"- {idea}" for idea in build["stretch"])]
-    parts.append(f"On the website: {SITE}/build/{build['slug']}/")
-    return "\n\n".join(parts) + "\n"
+    parts.append(f"Background for people: {SITE}/build/{build['slug']}/")
+    return with_contents("\n\n".join(parts) + "\n")
+
+
+BUILDS_USE = (
+    "Step-by-step guides for building game technology from scratch: a raycaster, rasterizer, ray tracer, SDF raymarcher, "
+    "procedural world, physics engine, networked game, GPU simulation or software 3D engine. Use when the user wants to build "
+    "or learn one of these from first principles. Not for adding a feature to an existing game (use that area's skill) or for "
+    "retro games under hardware limits (game-retro)."
+)
 
 
 def builds_index(data):
-    rows = "\n".join(
-        f"| [{build['name']}](builds/{build['slug']}.md) | {build['level']} | {build['tagline']} |" for build in data["builds"]
-    )
+    rows = "\n".join(f"| [{build['name']}](builds/{build['slug']}.md) | {build['level']} | {build['tagline']} |" for build in data["builds"])
     teachers = "\n".join(f"- [{t['name']}]({t['url']}): {t['what']} Best for {t['best_for']}." for t in data["teachers"])
     return f"""---
 name: game-builds
-description: "Read before teaching or building a game technology from scratch, such as a raycaster, rasterizer, ray tracer, SDF raymarcher, procedural world, physics engine, networked game, GPU simulation, or a software 3D engine. For adding features to a retro game, use game-retro."
+description: {json.dumps(BUILDS_USE)}
 ---
 
 # Build it
 
-Projects that teach by building, in learning order. Each guide is a sequence of steps; every step says what to build, how to check it works, which lessons cover it and which sources teach it best.
+Projects that teach by building, in learning order. Each guide is a sequence of steps; each step says what to build, how to check it works, which lessons cover it and which sources teach it best.
 
-Use a guide as a map, not a script. Match the step to where the project is now, build the smallest version that passes the step's check, then move on. When the user is learning, explain the idea behind each step in a sentence before writing the code, and let them try the next step themselves if they want to.
+## Workflow
 
-{REPLY}
+1. **Find where the project is.** Match the existing code to a step instead of starting at step 1.
+2. **Build the smallest version that passes the step's check**, run the check, then move on.
+3. **Teach when the user is learning.** Explain the idea behind each step in a sentence before the code, and offer to let them write the next step themselves.
+4. **Reply** with what was built, the check you ran and its result, and the source the step relied on, linked by name.
+
+## Guides
 
 | Guide | Level | What it is |
 | --- | --- | --- |
@@ -264,6 +302,22 @@ Use a guide as a map, not a script. Match the step to where the project is now, 
 
 {teachers}
 """
+
+
+def with_contents(text, minimum=100):
+    """Long reference files get a list of their sections near the top, so a partial read still shows what is there."""
+    if text.count("\n") <= minimum:
+        return text
+    headings, fenced = [], False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            fenced = not fenced
+        elif not fenced and line.startswith("## "):
+            headings.append(line[3:].strip())
+    if len(headings) < 3:
+        return text
+    head, _, rest = text.partition("\n\n")
+    return f"{head}\n\n**Contents:** {' · '.join(headings)}\n\n{rest}"
 
 
 MARK = re.compile(r"==([^=\n]+?)==")
@@ -278,11 +332,17 @@ def main():
     data = load_handbook()
     skills = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))
     assert set(skills) == set(data["chapters"]), "Every chapter needs an entry in data/skills.json"
+    verify = ROOT / "data/verify"
+    recipes = {page.stem for page in verify.glob("*.md")}
+    for skill in skills.values():
+        missing = set(skill.get("verify", [])) - recipes
+        assert not missing, f"data/skills.json: {skill['name']} names unknown data/verify pages {sorted(missing)}"
 
     translator = json.loads((ROOT / "data/translator.json").read_text(encoding="utf-8"))
     by_slug = {lesson["slug"]: lesson for lesson in data["concepts"]}
 
     def link(slug):
+        assert slug in by_slug, f"data/translator.json: unknown lesson {slug}"
         return f"`{skills[by_slug[slug]['category_id']]['name']}/{slug}`"
 
     families = []
@@ -312,17 +372,19 @@ def main():
 
     folder = output / translator["name"]
     (folder / "symptoms").mkdir(parents=True)
+    assert len(translator["use"]) <= 1024, "data/translator.json: description over 1024 characters"
     write(folder / "SKILL.md", translator_page(translator, families, link))
+    write(folder / "goals.md", goals_page(translator, link))
     for family, areas in families:
         write(folder / "symptoms" / f"{family['slug']}.md", symptom_page(family, areas))
     write(folder / "lessons.md", index_page(index))
 
-    verify = ROOT / "data/verify"
     if verify.exists():
         folder = output / "game-verify"
         folder.mkdir(parents=True)
         for page in sorted(verify.glob("*.md")):
-            write(folder / page.name, page.read_text(encoding="utf-8").replace("\r\n", "\n"))
+            text = page.read_text(encoding="utf-8").replace("\r\n", "\n")
+            write(folder / page.name, text if page.name == "SKILL.md" else with_contents(text))
 
     builds_path = ROOT / "data/builds.json"
     builds = 0

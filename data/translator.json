@@ -1,6 +1,6 @@
 {
   "name": "gamedev-translator",
-  "use": "MUST read first for vague game requests, gameplay bugs and proposed fixes in any engine, even familiar ones. Use when a game feels off on another device, lags, looks flat, or the user suggests an optimization. Maps symptoms to lessons and original sources. Skip mechanical edits such as renaming a variable.",
+  "use": "Turns game requests that describe a feeling, a symptom or a guessed fix into a cause to check and the lesson for it, in any engine or language. Use when a game request is vague (\"feels off\", \"lags\", \"looks flat\", \"make the combat better\"), when a symptom could come from several areas, when a fix such as ECS, threads, pooling or a bigger buffer is proposed for a problem, or when the game plays differently on another device. Not for requests that already name the technique or area (open that skill) or for plain code edits such as renames.",
   "phrases": [
     {
       "says": "It lags, stutters or is not smooth",
@@ -201,7 +201,6 @@
         ["Orbits, springs or pendulums gain energy and blow up over time", ["integrators"]],
         ["Bodies vibrate when pushed or overlap walls during movement", ["fixed-timestep", "update-order-and-tick-groups"]],
         ["Stacks wobble, chains stretch or joints come apart", ["constraint-solvers"]],
-        ["Fast objects pass through thin walls", ["tunneling"]],
         ["It behaves differently at different frame rates", ["fixed-timestep", "delta-time"]],
         ["Ragdolls jitter, stretch or bend knees backward", ["ragdolls"]]
       ]
@@ -257,8 +256,7 @@
         ["Trees and grass stand frozen, or all sway together", ["foliage-wind"]],
         ["Grass looks sparse, ends in a hard line, or costs too much", ["grass-rendering"]],
         ["Rain falls indoors, or the world never gets wet", ["weather-effects"]],
-        ["Placed trees and rocks clump, leave bald patches or stand on roads", ["procedural-scattering"]],
-        ["Roads, rails or camera paths speed up, loop or twist", ["splines"]]
+        ["Placed trees and rocks clump, leave bald patches or stand on roads", ["procedural-scattering"]]
       ]
     }
   ],

@@ -1,8 +1,10 @@
 # Players quit, get bored or get lost
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Find where they stop, then watch someone play that part without helping. Lost, overwhelmed, bored and cheated players all quit, but for different reasons.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Creative craft & ideation
 

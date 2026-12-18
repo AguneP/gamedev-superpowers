@@ -1,8 +1,10 @@
 # Looks flat, fake or pasted on
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Switch off textures and look at plain gray shapes. If it still looks wrong, the cause is shape or lighting. If it looks fine, the cause is the material or texture.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Visual foundations
 

@@ -1,8 +1,10 @@
 # Memory grows or garbage builds up
 
+Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
+
 **Check first:** Compare two memory snapshots a few minutes apart. Objects that should be gone point to references and events. Many short-lived objects point to allocation in the frame loop.
 
-Each area below can cause this. Match the closest description, then read that lesson.
+Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 
 ## Gameplay systems
 
