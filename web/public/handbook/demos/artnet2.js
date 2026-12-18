@@ -1000,29 +1000,44 @@
   // =====================================================================================
   // VR: frame budget
   // =====================================================================================
+  // cost model shared by update (which simulates refreshes) and draw
+  function vrCost(P) {
+    const hz = +P.hz, budget = 1000 / hz, calls = 700, cpu = 2.2 + calls * (P.stereo === 'single-pass' ? 0.006 : 0.012), fov = { off: 1, low: 0.85, high: 0.68 }[P.fov], ms = { 1: 1, 2: 1.18, 4: 1.45 }[P.msaa];
+    const gpu = 1.0 + 6.2 * P.scale * P.scale * ms * fov; return { hz, budget, cpu, gpu, frame: Math.max(cpu, gpu) };
+  }
+  const VR_SLOW = 0.22; // seconds of demo time per refresh: the timeline runs in slow motion
   define('vr-frame-budget', {
-    h: 360, fidelity: 'model', modelNote: 'Costs are a model of a mobile-class headset (a fixed CPU cost per draw call and a GPU cost proportional to shaded pixels), not measurements. The budget arithmetic (1000 ms ÷ refresh rate) and what happens on a miss are real.',
-    hint: 'Top: the CPU and GPU time of one frame against the time between two refreshes. Bottom: sixteen refreshes in a row. A green block is a new frame; when a frame is late the headset shows the previous one again, warped to the new head pose (orange). Change refresh rate, resolution and the other settings and watch the frame fit or miss.',
+    h: 380, fidelity: 'model', modelNote: 'Costs are a model of a mobile-class headset (a fixed CPU cost per draw call and a GPU cost proportional to shaded pixels, with ±6% frame-to-frame jitter), not measurements. The budget arithmetic (1000 ms ÷ refresh rate) and what happens on a miss are real. The timeline runs in slow motion.',
+    hint: 'Top: the CPU and GPU time of one frame against the time between two refreshes. Bottom: refreshes scrolling past in slow motion. A green block is a new frame; when a frame is late the headset shows the previous one again, warped to the new head pose (orange). The ball below moves only when a new frame arrives, so every orange block is a visible hitch. Change refresh rate, resolution and the other settings and watch the frame fit or miss.',
     params: [pick('hz', 'Refresh rate', ['72', '90', '120'], '90'), range('scale', 'Render resolution', 0.6, 1.5, 1.1, 0.05, '×'), pick('msaa', 'MSAA', ['1', '2', '4'], '4'), pick('stereo', 'Stereo', ['multi-pass', 'single-pass'], 'multi-pass'), pick('fov', 'Foveation', ['off', 'low', 'high'], 'off')],
-    init: () => ({ t: 0, rng: U.rng(3) }),
-    update(S, dt) { S.t += dt; },
+    init: () => ({ acc: 0, rng: U.rng(3), slots: [], carry: 0, n: 0, ballAt: 0 }),
+    update(S, dt, P) {
+      S.acc += Math.min(dt, 0.1);
+      while (S.acc >= VR_SLOW) { S.acc -= VR_SLOW; const { budget, frame } = vrCost(P), need = frame * (0.94 + S.rng() * 0.12);
+        let fresh; if (S.carry > 0) { fresh = 0; S.carry -= budget; } else { fresh = 1; if (need > budget - 0.8) S.carry = need - budget; }
+        S.n++; if (fresh) S.ballAt = S.n; S.slots.push(fresh); if (S.slots.length > 40) S.slots.shift(); }
+    },
     draw(ctx, S, P, W, H) {
-      const hz = +P.hz, budget = 1000 / hz, calls = 700, cpu = 2.2 + calls * (P.stereo === 'single-pass' ? 0.006 : 0.012), fov = { off: 1, low: 0.85, high: 0.68 }[P.fov], ms = { 1: 1, 2: 1.18, 4: 1.45 }[P.msaa];
-      const gpu = 1.0 + 6.2 * P.scale * P.scale * ms * fov, frame = Math.max(cpu, gpu), r = U.rng(Math.floor(S.t * 2));
-      const slots = []; let carry = 0; for (let k = 0; k < 16; k++) { const need = frame * (0.94 + r() * 0.12); if (carry > 0) { slots.push(0); carry -= budget; continue; } if (need <= budget - 0.8) slots.push(1); else { slots.push(1); carry = need - budget; } }
-      const fresh = slots.filter(Boolean).length;
+      const { hz, budget, cpu, gpu, frame } = vrCost(P), recent = S.slots.slice(-hz / 6 | 0), fresh = recent.filter(Boolean).length;
       U.clear(ctx, H);
       U.lanes(ctx, H, [
         { label: `${hz} Hz: ${budget.toFixed(1)} ms per frame`, good: frame <= budget - 0.8, verdict: `CPU ${cpu.toFixed(1)} ms, GPU ${gpu.toFixed(1)} ms`, caption: frame > budget - 0.8 ? `${gpu > cpu ? 'GPU' : 'CPU'} bound: lower resolution, MSAA or add foveation${P.stereo === 'multi-pass' ? ', or draw both eyes in one pass' : ''}` : 'fits with room for the compositor and a spike' },
-        { label: '16 refreshes', good: fresh === 16, verdict: `${fresh} new frames, ${16 - fresh} reprojected`, caption: 'a late frame is not shown late: the old one is warped again, and moving objects stutter' },
+        { label: 'refreshes, slow motion', good: !recent.length || fresh === recent.length, verdict: recent.length ? `${fresh} of the last ${recent.length} refreshes are new frames` : 'starting', caption: 'a late frame is not shown late: the old one is warped again, and the ball hitches' },
       ], (c, w, h, i) => {
         c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
         if (i === 0) { const x0 = 90, max = Math.max(budget * 1.6, frame * 1.1), X = (v) => x0 + (v / max) * (w - x0 - 30);
           [['CPU', cpu, 60], ['GPU', gpu, 104]].forEach(([n, v, y]) => { U.text(c, n, 50, y + 15, C.mute, 11); c.fillStyle = C.grid; c.fillRect(x0, y, w - x0 - 30, 22); c.fillStyle = v <= budget - 0.8 ? C.good : C.bad; c.fillRect(x0, y, X(v) - x0, 22); });
           c.fillStyle = C.ink; c.fillRect(X(budget), 48, 2, 88); U.text(c, 'vsync', X(budget), 44, C.ink, 10, 'center'); c.fillStyle = C.accent + '55'; c.fillRect(X(budget - 0.8), 52, X(budget) - X(budget - 0.8), 82);
           return; }
-        const sw = (w - 60) / 16; slots.forEach((s, k) => { c.fillStyle = s ? C.good : C.accent; c.fillRect(30 + k * sw, 60, sw - 4, 50); });
-        for (let k = 0; k <= 16; k++) { c.fillStyle = C.line; c.fillRect(30 + k * sw - 2, 52, 1, 66); }
+        const sw = (w - 40) / 16, off = (S.acc / VR_SLOW) * sw, list = S.slots.slice(-17);
+        c.save(); c.beginPath(); c.rect(20, 40, w - 40, 90); c.clip();
+        list.forEach((f, k) => { const x = 20 + (k - (list.length - 16)) * sw - off + sw; c.fillStyle = f ? C.good : C.accent; c.fillRect(x, 50, sw - 4, 40); });
+        c.restore();
+        // the ball: it advances one step per refresh in a perfect run, but only shows the position of the newest real frame
+        const track = w - 80, pos = ((S.ballAt * 9) % track), want = ((S.n * 9) % track), by = 112;
+        c.fillStyle = C.grid; c.fillRect(40, by, track, 2);
+        c.globalAlpha = 0.35; c.fillStyle = C.ink; c.beginPath(); c.arc(40 + want, by + 1, 7, 0, 7); c.fill(); c.globalAlpha = 1;
+        c.fillStyle = S.ballAt === S.n ? C.good : C.accent; c.beginPath(); c.arc(40 + pos, by + 1, 7, 0, 7); c.fill();
       });
     },
   });
