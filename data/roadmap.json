@@ -1,7 +1,7 @@
 {
-  "version": 3,
-  "updated": "2026-12-17",
-  "mission": "Turn every lesson from a short summary + agent prompt into a first-principles human engineering reference with real runnable code, honest simulations, hardware numbers, and debugging questions.",
+  "version": 4,
+  "updated": "2026-12-18",
+  "mission": "Make every chapter a course a learner can climb from intro to deep: experience first, then the idea, then the cost, with a live demo, real sources and agent instructions kept apart from the human lesson.",
   "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/smoke.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
     "deep_dive_lesson": [
@@ -18,6 +18,993 @@
     ]
   },
   "tracks": [
+    {
+      "id": "next-history",
+      "title": "Next: history and landmark engines",
+      "description": "Each lesson explains the hardware limit, the trick, and the modern technique that descends from it.",
+      "items": [
+        {
+          "slug": "first-raycasters",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Before Wolfenstein: Hovertank 3-D and Catacomb 3-D",
+          "chapter": "landmark-engines",
+          "level": "intro",
+          "summary": "The first id raycasters and what changed on the way to Wolfenstein 3D.",
+          "sources": [
+            {
+              "title": "Hovertank 3-D source",
+              "url": "https://github.com/FlatRockSoft/Hovertank3D"
+            },
+            {
+              "title": "Catacomb 3-D source",
+              "url": "https://github.com/FlatRockSoft/Catacomb3D"
+            }
+          ]
+        },
+        {
+          "slug": "ega-smooth-scrolling",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Smooth scrolling on EGA PCs",
+          "chapter": "history",
+          "level": "core",
+          "summary": "Commander Keen-era adaptive tile refresh.",
+          "sources": [
+            {
+              "title": "Keen Dreams source",
+              "url": "https://github.com/keendreams/keen"
+            }
+          ]
+        },
+        {
+          "slug": "elite-procedural-galaxy",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Elite's galaxy in 32 KB",
+          "chapter": "history",
+          "level": "core",
+          "summary": "Seeded generation of eight galaxies on a BBC Micro.",
+          "sources": [
+            {
+              "title": "Mark Moxon, Elite annotated source",
+              "url": "https://www.bbcelite.com/"
+            }
+          ]
+        },
+        {
+          "slug": "line-and-column-scroll",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Mega Drive line and column scroll",
+          "chapter": "history",
+          "level": "core",
+          "summary": "Per-line scroll registers for parallax.",
+          "sources": [
+            {
+              "title": "Rodrigo Copetti, Mega Drive architecture",
+              "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/"
+            }
+          ]
+        },
+        {
+          "slug": "saturn-quads",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Sega Saturn's quad rendering",
+          "chapter": "landmark-engines",
+          "level": "core",
+          "summary": "Distorted sprites instead of triangles, and what it cost.",
+          "sources": [
+            {
+              "title": "Rodrigo Copetti, Saturn architecture",
+              "url": "https://www.copetti.org/writings/consoles/sega-saturn/"
+            }
+          ]
+        },
+        {
+          "slug": "n64-rdp",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Nintendo 64 RDP and its texture cache",
+          "chapter": "landmark-engines",
+          "level": "core",
+          "summary": "Perspective-correct filtering on a 4 KB texture memory.",
+          "sources": [
+            {
+              "title": "Rodrigo Copetti, N64 architecture",
+              "url": "https://www.copetti.org/writings/consoles/nintendo-64/"
+            }
+          ]
+        },
+        {
+          "slug": "descent-portals",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Descent's six-axis portal engine",
+          "chapter": "landmark-engines",
+          "level": "deep",
+          "summary": "Cube-segment portals for full 3D freedom.",
+          "sources": [
+            {
+              "title": "Descent source",
+              "url": "https://github.com/videogamepreservation/descent"
+            }
+          ]
+        },
+        {
+          "slug": "quake-pvs-build",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Building Quake's PVS",
+          "chapter": "landmark-engines",
+          "level": "deep",
+          "summary": "vis and qbsp in the released source.",
+          "sources": [
+            {
+              "title": "Quake source",
+              "url": "https://github.com/id-Software/Quake"
+            }
+          ]
+        },
+        {
+          "slug": "quake2-hardware-lightmaps",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Quake II: from surface cache to GPU lightmaps",
+          "chapter": "landmark-engines",
+          "level": "deep",
+          "summary": "Multitexture lightmaps replace the software cache.",
+          "sources": [
+            {
+              "title": "Quake II source",
+              "url": "https://github.com/id-Software/Quake-2"
+            }
+          ]
+        },
+        {
+          "slug": "quake3-shaders-patches",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Quake III shader scripts and Bézier patches",
+          "chapter": "landmark-engines",
+          "level": "deep",
+          "summary": "Data-driven multi-pass materials and curved surfaces.",
+          "sources": [
+            {
+              "title": "Quake III Arena source",
+              "url": "https://github.com/id-Software/Quake-III-Arena"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-design",
+      "title": "Next: design and feel",
+      "description": "Playable, feel-able demos first; sources from GDC Vault and practitioners.",
+      "items": [
+        {
+          "slug": "onboarding-tutorials",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Teaching by design: tutorials",
+          "chapter": "design",
+          "level": "intro",
+          "summary": "Teach through level layout instead of text.",
+          "sources": [
+            {
+              "title": "Itay Keren, Teaching by Design (Mushroom 11), GDC 2017",
+              "url": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for"
+            }
+          ]
+        },
+        {
+          "slug": "forgiveness-mechanics",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Forgiveness beyond coyote time",
+          "chapter": "feel",
+          "level": "core",
+          "summary": "Corner correction, apex hang and other invisible help.",
+          "sources": [
+            {
+              "title": "Maddy Thorson, Celeste & Forgiveness",
+              "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+            }
+          ]
+        },
+        {
+          "slug": "combat-lethality",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Lethality and combat balance",
+          "chapter": "design",
+          "level": "core",
+          "summary": "Tuning how fast fights end.",
+          "sources": [
+            {
+              "title": "Theodore Fishman, Honoring the Blade (Ghost of Tsushima), GDC 2021",
+              "url": "https://gdcvault.com/play/1027184/Honoring-the-Blade-Lethality-and"
+            }
+          ]
+        },
+        {
+          "slug": "melee-enemy-behaviour",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Designing melee enemies",
+          "chapter": "design",
+          "level": "core",
+          "summary": "Attack tokens, spacing and readable threat.",
+          "sources": [
+            {
+              "title": "How Naughty Dog defined melee in The Last of Us Part II",
+              "url": "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-"
+            }
+          ]
+        },
+        {
+          "slug": "frame-data-balance",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Frame data for asymmetric balance",
+          "chapter": "feel",
+          "level": "deep",
+          "summary": "Startup, active and recovery frames as a balance tool.",
+          "sources": [
+            {
+              "title": "Matthew DeLucas, Aiding Asymmetrical Balance with Frame Data",
+              "url": "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data"
+            }
+          ]
+        },
+        {
+          "slug": "value-chains",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Value chains in game economies",
+          "chapter": "sysdesign",
+          "level": "core",
+          "summary": "Model what players want and what produces it.",
+          "sources": [
+            {
+              "title": "Daniel Cook, Value chains",
+              "url": "https://lostgarden.com/2021/12/12/value-chains/"
+            }
+          ]
+        },
+        {
+          "slug": "systemic-feedback",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Systemic feedback in competitive games",
+          "chapter": "sysdesign",
+          "level": "deep",
+          "summary": "Positive and negative loops across a match.",
+          "sources": [
+            {
+              "title": "Fabian Fischer, Systemic Feedback in Competitive Games",
+              "url": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-art-audio-net-vr",
+      "title": "Next: art, audio, multiplayer and VR",
+      "description": "Audio demos you hear; netcode you can break with a latency slider.",
+      "items": [
+        {
+          "slug": "xrd-2d-look-3d",
+          "status": "open",
+          "kind": "lesson",
+          "title": "A 2D look from 3D: Guilty Gear Xrd",
+          "chapter": "art3d",
+          "level": "deep",
+          "summary": "Held frames, hand-edited normals and stepped animation.",
+          "sources": [
+            {
+              "title": "Junya C. Motomura, GuiltyGearXrd's Art Style, GDC 2015",
+              "url": "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The"
+            }
+          ]
+        },
+        {
+          "slug": "baked-reverb",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Room acoustics and baked reverb",
+          "chapter": "audio",
+          "level": "deep",
+          "summary": "Simulated impulse responses per room.",
+          "sources": [
+            {
+              "title": "Steam Audio",
+              "url": "https://valvesoftware.github.io/steam-audio/"
+            }
+          ]
+        },
+        {
+          "slug": "ecs-netcode",
+          "status": "open",
+          "kind": "lesson",
+          "title": "ECS netcode: Overwatch",
+          "chapter": "net",
+          "level": "deep",
+          "summary": "Deterministic systems, prediction and rewind in an ECS.",
+          "sources": [
+            {
+              "title": "Timothy Ford, Overwatch Gameplay Architecture and Netcode, GDC 2017",
+              "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and"
+            }
+          ]
+        },
+        {
+          "slug": "who-shot-first",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Who shot first: Halo: Reach networking",
+          "chapter": "net",
+          "level": "deep",
+          "summary": "Priority, authority and shot resolution.",
+          "sources": [
+            {
+              "title": "David Aldridge, I Shot You First, GDC 2011",
+              "url": "https://www.gdcvault.com/play/1014345/I-Shot-You-First-Networking"
+            }
+          ]
+        },
+        {
+          "slug": "state-sync-priority",
+          "status": "open",
+          "kind": "lesson",
+          "title": "State sync with a priority accumulator",
+          "chapter": "net",
+          "level": "core",
+          "summary": "Send what matters most within a bandwidth budget.",
+          "sources": [
+            {
+              "title": "Glenn Fiedler, State Synchronization",
+              "url": "https://gafferongames.com/post/state_synchronization/"
+            }
+          ]
+        },
+        {
+          "slug": "using-ggpo",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Using a rollback library",
+          "chapter": "net",
+          "level": "core",
+          "summary": "Save, load and advance callbacks with GGPO.",
+          "sources": [
+            {
+              "title": "GGPO SDK",
+              "url": "https://github.com/pond3r/ggpo"
+            }
+          ]
+        },
+        {
+          "slug": "vr-stereo-tricks",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Stereo rendering tricks",
+          "chapter": "vr",
+          "level": "deep",
+          "summary": "Hidden-area stencil mesh and adaptive quality.",
+          "sources": [
+            {
+              "title": "Alex Vlachos, Advanced VR Rendering, GDC 2015",
+              "url": "https://www.gdcvault.com/play/1021771/Advanced-VR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-programming",
+      "title": "Next: programming",
+      "description": "Demos run the real algorithm with direct manipulation.",
+      "items": [
+        {
+          "slug": "solver-comparison",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Rigid-body solvers compared",
+          "chapter": "physics",
+          "level": "deep",
+          "summary": "Soft step, TGS and friends side by side.",
+          "sources": [
+            {
+              "title": "Erin Catto, Solver2D",
+              "url": "https://box2d.org/posts/2024/02/solver2d/"
+            }
+          ]
+        },
+        {
+          "slug": "multicore-physics",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Multicore physics architecture",
+          "chapter": "physics",
+          "level": "deep",
+          "summary": "Job-based islands and broadphase in Jolt.",
+          "sources": [
+            {
+              "title": "Jorrit Rouwe, Architecting Jolt Physics, GDC 2022",
+              "url": "https://jrouwe.nl/architectingjolt/"
+            }
+          ]
+        },
+        {
+          "slug": "simd-contact-solving",
+          "status": "open",
+          "kind": "lesson",
+          "title": "SIMD contact solving",
+          "chapter": "physics",
+          "level": "deep",
+          "summary": "Wide solvers and graph colouring.",
+          "sources": [
+            {
+              "title": "Erin Catto, SIMD Matters",
+              "url": "https://box2d.org/posts/2024/08/simd-matters/"
+            }
+          ]
+        },
+        {
+          "slug": "vertex-block-descent",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Vertex Block Descent",
+          "chapter": "physics",
+          "level": "deep",
+          "summary": "Stable cloth and soft bodies at large steps.",
+          "sources": [
+            {
+              "title": "Chen et al., Vertex Block Descent, SIGGRAPH 2024",
+              "url": "https://graphics.cs.utah.edu/research/projects/vbd/"
+            }
+          ]
+        },
+        {
+          "slug": "xpbd-rigid-bodies",
+          "status": "open",
+          "kind": "lesson",
+          "title": "XPBD rigid bodies",
+          "chapter": "physics",
+          "level": "deep",
+          "summary": "Position-based rigid body simulation.",
+          "sources": [
+            {
+              "title": "Müller et al., Detailed Rigid Body Simulation with XPBD",
+              "url": "https://matthias-research.github.io/pages/publications/PBDBodies.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "phase-functioned-nn",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Phase-functioned neural networks",
+          "chapter": "animation",
+          "level": "deep",
+          "summary": "Learned locomotion conditioned on gait phase.",
+          "sources": [
+            {
+              "title": "Daniel Holden et al., PFNN",
+              "url": "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control"
+            }
+          ]
+        },
+        {
+          "slug": "camera-mistakes",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Camera design pitfalls",
+          "chapter": "systems",
+          "level": "core",
+          "summary": "Fifty ways cameras go wrong.",
+          "sources": [
+            {
+              "title": "John Nesky, 50 Camera Mistakes, GDC 2014",
+              "url": "https://www.gdcvault.com/play/1020460/50-Camera"
+            }
+          ]
+        },
+        {
+          "slug": "htn-planning",
+          "status": "open",
+          "kind": "lesson",
+          "title": "HTN planning",
+          "chapter": "ai",
+          "level": "deep",
+          "summary": "Hierarchical task networks for designer-friendly planning.",
+          "sources": [
+            {
+              "title": "Troy Humphreys, Exploring HTN Planners through Example, Game AI Pro",
+              "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "influence-maps",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Influence maps",
+          "chapter": "ai",
+          "level": "core",
+          "summary": "Tactical maps of threat and control.",
+          "sources": [
+            {
+              "title": "Dave Mark, Modular Tactical Influence Maps, Game AI Pro 2",
+              "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "mcts",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Monte Carlo tree search",
+          "chapter": "ai",
+          "level": "deep",
+          "summary": "Search by random playouts.",
+          "sources": [
+            {
+              "title": "Browne et al., A Survey of MCTS Methods, IEEE TCIAIG 2012",
+              "url": "https://doi.org/10.1109/TCIAIG.2012.2186810"
+            }
+          ]
+        },
+        {
+          "slug": "constraint-level-gen",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Constraint-based level generation",
+          "chapter": "procgen",
+          "level": "deep",
+          "summary": "Answer set programming for content.",
+          "sources": [
+            {
+              "title": "Smith & Mateas, ASP for PCG, 2011",
+              "url": "https://doi.org/10.1109/TCIAIG.2011.2158545"
+            }
+          ]
+        },
+        {
+          "slug": "mission-space-grammars",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Mission and space graph grammars",
+          "chapter": "procgen",
+          "level": "deep",
+          "summary": "Generate the quest first, then the map.",
+          "sources": [
+            {
+              "title": "Dormans & Bakkes, Generating Missions and Spaces, 2011",
+              "url": "https://doi.org/10.1109/TCIAIG.2011.2149523"
+            }
+          ]
+        },
+        {
+          "slug": "text-grammars",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Text and quest grammars",
+          "chapter": "procgen",
+          "level": "core",
+          "summary": "Author-focused generative text.",
+          "sources": [
+            {
+              "title": "Compton, Kybartas & Mateas, Tracery, ICIDS 2015",
+              "url": "https://doi.org/10.1007/978-3-319-27036-4_14"
+            }
+          ]
+        },
+        {
+          "slug": "lockstep-architecture",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Network-friendly simulation architecture",
+          "chapter": "arch",
+          "level": "deep",
+          "summary": "Deterministic lockstep for thousands of units.",
+          "sources": [
+            {
+              "title": "Terrano & Bettner, 1500 Archers on a 28.8",
+              "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond"
+            }
+          ]
+        },
+        {
+          "slug": "crash-reporting",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Crash reporting and minidumps",
+          "chapter": "tools",
+          "level": "deep",
+          "summary": "Capture, upload and symbolicate crashes.",
+          "sources": [
+            {
+              "title": "Crashpad overview design",
+              "url": "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md"
+            }
+          ]
+        },
+        {
+          "slug": "asset-pipeline-at-scale",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Content tools at scale",
+          "chapter": "tools",
+          "level": "deep",
+          "summary": "Asset pipelines for a live game.",
+          "sources": [
+            {
+              "title": "Bungie, Destiny 2 asset pipeline, GDC 2018",
+              "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-rendering",
+      "title": "Next: rendering",
+      "description": "Landmark papers from SIGGRAPH, HPG, I3D, JCGT, NVIDIA Research and GPUOpen.",
+      "items": [
+        {
+          "slug": "clustered-shading",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Clustered shading",
+          "chapter": "light",
+          "level": "core",
+          "summary": "Thousands of lights binned in view-space clusters.",
+          "sources": [
+            {
+              "title": "Olsson, Billeter & Assarsson, Clustered Deferred and Forward Shading, HPG 2012",
+              "url": "https://www.cse.chalmers.se/~uffe/clustered_shading_preprint.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "ltc-area-lights",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Area lights with linearly transformed cosines",
+          "chapter": "light",
+          "level": "deep",
+          "summary": "Polygonal light shading in real time.",
+          "sources": [
+            {
+              "title": "Heitz et al., LTC, SIGGRAPH 2016",
+              "url": "https://eheitzresearch.wordpress.com/415-2/"
+            }
+          ]
+        },
+        {
+          "slug": "virtual-shadow-maps",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Virtual shadow maps",
+          "chapter": "light",
+          "level": "deep",
+          "summary": "Paged 16k shadow maps.",
+          "sources": [
+            {
+              "title": "Epic, Virtual Shadow Maps",
+              "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine"
+            }
+          ]
+        },
+        {
+          "slug": "stochastic-texture-filtering",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Stochastic texture filtering",
+          "chapter": "textures",
+          "level": "deep",
+          "summary": "Filter after shading.",
+          "sources": [
+            {
+              "title": "Pharr et al., I3D 2024",
+              "url": "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/"
+            }
+          ]
+        },
+        {
+          "slug": "neural-texture-compression",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Neural texture compression",
+          "chapter": "textures",
+          "level": "deep",
+          "summary": "Random-access neural material compression.",
+          "sources": [
+            {
+              "title": "Vaidyanathan et al., SIGGRAPH 2023",
+              "url": "https://research.nvidia.com/labs/rtr/neural_texture_compression/"
+            }
+          ]
+        },
+        {
+          "slug": "multiscatter-energy",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Multiple-scattering energy compensation",
+          "chapter": "materials",
+          "level": "deep",
+          "summary": "Stop rough metals going dark.",
+          "sources": [
+            {
+              "title": "Physically Based Shading course, SIGGRAPH 2017",
+              "url": "https://blog.selfshadow.com/publications/s2017-shading-course/"
+            }
+          ]
+        },
+        {
+          "slug": "radiance-cascades",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Radiance cascades",
+          "chapter": "light",
+          "level": "deep",
+          "summary": "Hierarchical probes for noise-free GI.",
+          "sources": [
+            {
+              "title": "Radiance Cascades paper repository",
+              "url": "https://github.com/Raikiri/RadianceCascadesPaper"
+            }
+          ]
+        },
+        {
+          "slug": "deformable-snow",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Deformable snow and mud",
+          "chapter": "environment",
+          "level": "core",
+          "summary": "Displacement from a trail height map.",
+          "sources": [
+            {
+              "title": "Colin Barré-Brisebois, Deformable Snow in Batman: Arkham Origins, GDC 2014",
+              "url": "https://www.gdcvault.com/play/1020379/Deformable-Snow-Rendering-in-Batman"
+            }
+          ]
+        },
+        {
+          "slug": "visibility-buffer-materials",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Visibility buffer material resolve",
+          "chapter": "perf",
+          "level": "deep",
+          "summary": "Shade from triangle IDs with material graphs.",
+          "sources": [
+            {
+              "title": "Burns & Hunt, The Visibility Buffer, JCGT 2013",
+              "url": "https://jcgt.org/published/0002/02/04/"
+            },
+            {
+              "title": "John Hable, Visibility Buffer Rendering with Material Graphs",
+              "url": "http://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/"
+            }
+          ]
+        },
+        {
+          "slug": "contrast-adaptive-sharpening",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Sharpening after TAA",
+          "chapter": "post",
+          "level": "core",
+          "summary": "Restore detail without halos.",
+          "sources": [
+            {
+              "title": "AMD FidelityFX CAS",
+              "url": "https://gpuopen.com/fidelityfx-cas/"
+            }
+          ]
+        },
+        {
+          "slug": "svgf-denoising",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Temporal denoising of ray-traced light",
+          "chapter": "perf",
+          "level": "deep",
+          "summary": "Spatiotemporal variance-guided filtering.",
+          "sources": [
+            {
+              "title": "Schied et al., SVGF, HPG 2017",
+              "url": "https://research.nvidia.com/publication/2017-07_spatiotemporal-variance-guided-filtering-real-time-reconstruction-path-traced"
+            }
+          ]
+        },
+        {
+          "slug": "work-graphs",
+          "status": "open",
+          "kind": "lesson",
+          "title": "GPU work graphs",
+          "chapter": "gpu",
+          "level": "deep",
+          "summary": "GPU-generated work without CPU round trips.",
+          "sources": [
+            {
+              "title": "Microsoft, D3D12 Work Graphs",
+              "url": "https://devblogs.microsoft.com/directx/d3d12-work-graphs/"
+            }
+          ]
+        },
+        {
+          "slug": "decoupled-lookback-scan",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Single-pass decoupled look-back scan",
+          "chapter": "gpu",
+          "level": "deep",
+          "summary": "Prefix sum in one pass.",
+          "sources": [
+            {
+              "title": "Merrill & Garland, NVIDIA 2016",
+              "url": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back"
+            }
+          ]
+        },
+        {
+          "slug": "tile-based-gpus",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Tile-based GPUs and load/store",
+          "chapter": "perf",
+          "level": "core",
+          "summary": "Why mobile render passes care about load and store.",
+          "sources": [
+            {
+              "title": "Peter Harris, The Mali GPU: An Abstract Machine, Part 2",
+              "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering"
+            }
+          ]
+        },
+        {
+          "slug": "nubis-cubed",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Voxel clouds: Nubis³",
+          "chapter": "environment",
+          "level": "deep",
+          "summary": "Fluid-grown voxel cloudscapes.",
+          "sources": [
+            {
+              "title": "Andrew Schneider, Nubis³, SIGGRAPH 2023 Advances",
+              "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality-gaps",
+      "title": "Known gaps to close",
+      "description": "Honest list of what this round left weaker than the bar.",
+      "items": [
+        {
+          "slug": "rendering-orbit-demos",
+          "status": "open",
+          "kind": "demo",
+          "title": "3D orbit demos for Rendering I",
+          "summary": "Most new 3D/texture/material/lighting demos are 2D canvas or single-screen shaders; give the spatial ones drag-to-orbit via gl.js/diorama.js.",
+          "chapter": "3d"
+        },
+        {
+          "slug": "rendering-intro-texts",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Longer intro texts in Rendering I",
+          "summary": "Several intro and core lessons in 3d/textures/materials/light are one short paragraph.",
+          "chapter": "3d"
+        },
+        {
+          "slug": "cloth-simulation",
+          "status": "open",
+          "kind": "demo",
+          "title": "Cloth that folds",
+          "summary": "The cloth demo is a 2D sheet; it sways but cannot fold.",
+          "chapter": "physics"
+        },
+        {
+          "slug": "tools-deep-lesson",
+          "status": "open",
+          "kind": "lesson",
+          "title": "A deep lesson for Tools & pipeline",
+          "summary": "The chapter has no deep lesson yet (crash reporting is the candidate above).",
+          "chapter": "tools"
+        },
+        {
+          "slug": "daily-difficulty",
+          "status": "open",
+          "kind": "platform",
+          "title": "Per-puzzle difficulty in GameDev Daily",
+          "summary": "Difficulty ramps only by round format; rate puzzles and ramp within formats."
+        }
+      ]
+    },
+    {
+      "id": "overhaul-2026-12",
+      "title": "Shipped: the December 2026 overhaul",
+      "description": "Every chapter rewritten for a human learner (problem, idea, cost; key terms highlighted), lessons tagged intro/core/deep and ordered to climb, about 110 new lessons, new deep dives, and agent instructions separated from the human lesson.",
+      "items": [
+        {
+          "slug": "doom-renderer",
+          "status": "done",
+          "kind": "demo",
+          "summary": "Flagship: an original-map DOOM-style renderer built in the browser — BSP, solid-segment clipping, visplanes, distance light, top-down view and a slider that draws one seg at a time."
+        },
+        {
+          "slug": "raycast-rendering",
+          "status": "done",
+          "kind": "demo",
+          "summary": "Textured walls, DDA grid crossings and a fisheye toggle."
+        },
+        {
+          "slug": "playstation-polygons",
+          "status": "done",
+          "kind": "demo",
+          "summary": "Affine warping vs perspective, and a live count of pixels the ordering table gets wrong."
+        },
+        {
+          "slug": "what-is-game-feel",
+          "status": "done",
+          "kind": "lesson",
+          "summary": "Design & feel now opens with feel-first intro lessons; hit-stop and jump math moved to the end."
+        },
+        {
+          "slug": "jump-arcs-from-height-and-time",
+          "status": "done",
+          "kind": "deep-dive",
+          "summary": "Closed-form jump design with measured integrator error."
+        },
+        {
+          "slug": "rollback-netcode",
+          "status": "done",
+          "kind": "demo",
+          "summary": "Real rollback with latency and input-delay sliders; corrections flash where the guess was wrong."
+        },
+        {
+          "slug": "gjk-epa",
+          "status": "done",
+          "kind": "demo",
+          "summary": "Real GJK/EPA, SAT, conservative advancement and XPBD demos you can drag."
+        },
+        {
+          "slug": "hydraulic-erosion",
+          "status": "done",
+          "kind": "deep-dive",
+          "summary": "Runnable droplet erosion with four measured failure modes."
+        },
+        {
+          "slug": "restir",
+          "status": "done",
+          "kind": "deep-dive",
+          "summary": "ReSTIR, rasterization, texture compression and microfacet BRDF deep dives."
+        },
+        {
+          "slug": "parallel-prefix-sum",
+          "status": "done",
+          "kind": "deep-dive",
+          "summary": "GPU scan and temporal reprojection deep dives; performance chapter reordered to climb gently."
+        },
+        {
+          "slug": "daily",
+          "status": "done",
+          "kind": "platform",
+          "summary": "GameDev Daily: six round formats, 82 sourced puzzles, share card, stats and archive."
+        }
+      ]
+    },
     {
       "id": "flagship-deep-dives",
       "title": "First-principles deep-dive lessons",
