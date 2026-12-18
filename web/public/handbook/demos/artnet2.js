@@ -526,4 +526,191 @@
       });
     },
   });
+
+  // =====================================================================================
+  // AUDIO: variation against repetition (footsteps)
+  // =====================================================================================
+  const SURF = [['grass', '#5f8f4e', { freq: 900, q: 0.7, dur: 0.13, gain: 0.32 }], ['stone', '#8d8f93', { freq: 2600, q: 2.2, dur: 0.06, gain: 0.42 }], ['wood', '#a8743f', { freq: 520, q: 4, dur: 0.1, gain: 0.45 }]];
+  const VAR = [1, 0.88, 1.13, 0.94, 1.07, 0.82, 1.2, 1.01];
+  const snd = () => toggle('sound', 'Sound on', false);
+  function playStep(ac, dest, t, surf, variant, semis, gainDb) {
+    const s = SURF[surf][2], k = VAR[variant % VAR.length], rate = 2 ** (semis / 12), g = s.gain * 10 ** (gainDb / 20);
+    AU.hit(ac, dest, t, { freq: s.freq * k * rate, q: s.q, dur: s.dur * (2 - k) * 0.9, gain: g, rate });
+    if (surf === 2) AU.tone(ac, dest, t, 170 * k * rate, 0.07, { type: 'sine', gain: g * 0.5 });
+    if (surf === 1) AU.hit(ac, dest, t + 0.012 * k, { freq: 5200 * k, q: 5, dur: 0.025, gain: g * 0.4 });
+  }
+  define('sound-variation', {
+    h: 330, fidelity: 'live-sim', modelNote: 'Footsteps are synthesized from filtered noise rather than recorded samples; the selection logic (surface switch, no-repeat random pick, pitch and volume spread) is the real thing.',
+    hint: 'A robot walks over grass, stone and wood. Top: one footstep sound for every step on every surface. Bottom: the surface picks a set of sounds, each step picks one it did not just play, and nudges pitch and volume a little. Each mark under the path is one step: its color is the sound chosen, its height the pitch. Turn the sound on and pick a lane to hear.',
+    params: [snd(), pick('listen', 'Listen to', ['one sound', 'variations'], 'variations'), range('variants', 'Sounds per surface', 2, 8, 6), range('pitch', 'Pitch spread', 0, 4, 1.5, 0.5, ' semitones')],
+    init: () => ({ t: 0, next: 0.3, n: 0, steps: [[], []], rng: U.rng(7) }),
+    update(S, dt, P) {
+      S.t += dt;
+      while (S.t >= S.next) {
+        const x = (S.next * 88) % 640, surf = Math.min(2, Math.floor(x / 214)), r = S.rng;
+        const prev = S.steps[1][S.steps[1].length - 1];
+        let v = Math.floor(r() * P.variants); if (prev && prev.surf === surf && v === prev.v && P.variants > 1) v = (v + 1 + Math.floor(r() * (P.variants - 1))) % P.variants;
+        const semis = (r() * 2 - 1) * P.pitch, gdb = (r() * 2 - 1) * 1.5;
+        S.steps[0].push({ x, surf: 0, v: 0, semis: 0, at: S.next }); S.steps[1].push({ x, surf, v, semis, at: S.next });
+        S.steps.forEach((l) => { if (l.length > 40) l.shift(); });
+        if (P.sound) { const ac = AU.get(), bus = AU.bus(S, 'bus'); if (ac && bus) { const one = P.listen === 'one sound'; playStep(ac, bus, ac.currentTime + 0.02, one ? 0 : surf, one ? 0 : v, one ? 0 : semis, one ? 0 : gdb); } }
+        else AU.drop(S, 'bus');
+        S.next += 0.36 + (S.n++ % 2) * 0.04;
+      }
+    },
+    draw(ctx, S, P, W, H) {
+      const last = S.steps.map((l) => l.slice(-16)), runs = last.map((l) => { let best = 1, cur = 1; for (let k = 1; k < l.length; k++) { cur = l[k].v === l[k - 1].v && l[k].surf === l[k - 1].surf && Math.abs(l[k].semis - l[k - 1].semis) < 0.05 ? cur + 1 : 1; best = Math.max(best, cur); } return best; });
+      const distinct = last.map((l) => new Set(l.map((s) => `${s.surf}-${s.v}`)).size);
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: 'one footstep sound everywhere', good: false, verdict: `the same sound ${runs[0]} times in a row`, caption: 'after a few steps the ear hears a loop, not a walk; the floor changes and the sound does not' },
+        { label: `${P.variants} sounds per surface, ±${P.pitch} semitones`, good: runs[1] <= 2, verdict: `${distinct[1]} different sounds in the last 16 steps`, caption: 'no sound repeats back to back, and grass, stone and wood each answer with their own set' },
+      ], (c, w, h, i) => {
+        const gy = h - 46;
+        c.fillStyle = '#1f2c33'; c.fillRect(0, 28, w, h - 40);
+        SURF.forEach((s, k) => { c.fillStyle = i ? s[1] : '#6b6f68'; c.fillRect(k * 214, gy, 214, 8); });
+        const rx = (S.t * 88) % 640, bob = Math.abs(Math.sin(S.t * Math.PI / 0.38)) * 3;
+        c.fillStyle = C.ink; c.fillRect(rx - 7, gy - 30 - bob, 14, 18); c.fillStyle = C.accent; c.fillRect(rx - 4, gy - 26 - bob, 8, 4); c.fillStyle = C.ink; c.fillRect(rx - 6, gy - 12, 4, 12 - bob / 2); c.fillRect(rx + 2, gy - 12 + bob / 2, 4, 12 - bob / 2);
+        S.steps[i].forEach((s) => { const age = S.t - s.at; if (age > 7) return; const hh = 10 + (s.semis + 4) * 3; c.globalAlpha = U.clamp(1 - age / 7, 0.15, 1); c.fillStyle = i ? `hsl(${(s.v * 47 + s.surf * 120) % 360},60%,62%)` : C.bad; c.fillRect(s.x - 3, gy + 12, 6, hh); c.globalAlpha = 1; });
+        if (P.sound && (P.listen === 'one sound') === (i === 0)) U.tag(c, w - 40, 46, '♪ on', C.accent);
+      });
+    },
+  });
+
+  // =====================================================================================
+  // AUDIO: mixing, ducking and sidechain
+  // =====================================================================================
+  const LINES = [[0.8, 2.7], [4.1, 6.1]], BOOMS = [3.3, 6.7], LOOP = 8;
+  const voiceOn = (t) => LINES.some(([a, b]) => t >= a && t < b);
+  define('audio-ducking', {
+    h: 340, fidelity: 'live-sim', modelNote: 'Music and the voice are synthesized; the ducking is a real envelope with attack and release that drives the music bus gain.',
+    hint: 'Eight seconds of a level: music plays, a character speaks two lines and two explosions go off. The yellow line is the music level, the blue band is the voice. Top: everything at its authored volume. Bottom: while the voice plays, the music bus is pulled down (ducked) and eased back after the line ends. Turn the sound on and switch lanes to hear the words come forward.',
+    params: [snd(), pick('listen', 'Listen to', ['no ducking', 'ducking'], 'ducking'), range('depth', 'Duck depth', 0, 18, 9, 1, ' dB'), range('release', 'Release', 50, 1500, 450, 50, ' ms')],
+    init: () => ({ t: 0, g: 1, hist: [] }),
+    update(S, dt, P) {
+      S.t += dt; const lt = S.t % LOOP, on = voiceOn(lt), target = on ? 10 ** (-P.depth / 20) : 1, tau = on ? 0.06 : P.release / 1000 / 3;
+      S.g += (target - S.g) * (1 - Math.exp(-dt / tau));
+      S.hist.push({ t: S.t, on, g: S.g, boom: BOOMS.some((b) => Math.abs(lt - b) < dt / 2 + 1e-6) }); while (S.hist.length && S.t - S.hist[0].t > 6) S.hist.shift();
+      if (!P.sound) { AU.drop(S, 'mus', 'vox'); return; }
+      const ac = AU.get(), mus = AU.bus(S, 'mus'), vox = AU.bus(S, 'vox'); if (!ac || !mus) return;
+      mus.gain.setTargetAtTime(P.listen === 'ducking' ? S.g : 1, ac.currentTime, 0.01);
+      const notes = [220, 277.2, 329.6, 415.3, 440, 329.6, 277.2, 246.9];
+      AU.sequence(S, ac, 0.18, (time, k) => {
+        AU.tone(ac, mus, time, notes[k % 8], 0.5, { type: 'sawtooth', gain: 0.07 }); if (k % 4 === 0) AU.tone(ac, mus, time, 110, 0.7, { type: 'triangle', gain: 0.16 });
+        const lt2 = (S.t + (time - ac.currentTime)) % LOOP;
+        if (voiceOn(lt2)) [0, 0.09].forEach((o, j) => { const f = (k + j) % 3 === 0 ? 700 : (k + j) % 3 === 1 ? 1150 : 480, src = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(); src.type = 'sawtooth'; src.frequency.value = 150 + ((k * 7 + j * 3) % 5) * 9; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 5; g.gain.setValueAtTime(0, time + o); g.gain.linearRampToValueAtTime(0.5, time + o + 0.015); g.gain.exponentialRampToValueAtTime(0.001, time + o + 0.08); src.connect(bp).connect(g).connect(vox); src.start(time + o); src.stop(time + o + 0.1); });
+        if (BOOMS.some((b) => lt2 >= b && lt2 < b + 0.18)) AU.hit(ac, mus, time, { freq: 120, q: 0.6, dur: 0.6, gain: 0.7, type: 'lowpass' });
+      });
+    },
+    draw(ctx, S, P, W, H) {
+      const db = (g) => 20 * Math.log10(Math.max(g, 1e-4)), duckDb = db(Math.min(...S.hist.filter((h) => h.on).map((h) => h.g).concat([1]))), voiceDb = -3, musDb = -6;
+      const snr = [voiceDb - musDb, voiceDb - (musDb + duckDb)];
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: 'music at full level under the voice', good: snr[0] >= 6, verdict: `voice only ${snr[0].toFixed(0)} dB above the music`, caption: 'the line plays, but the words sit inside the music and players miss them' },
+        { label: `music ducked ${P.depth} dB, released over ${P.release} ms`, good: snr[1] >= 6, verdict: `voice ${snr[1].toFixed(0)} dB above the music`, caption: P.release < 150 ? 'a very short release pumps: the music jumps back between words' : 'the music steps back for the line and returns once it ends' },
+      ], (c, w, h, i) => {
+        const top = 40, bot = h - 22, Y = (d) => top + ((0 - d) / 24) * (bot - top), X = (t) => w - 20 - (S.t - t) * ((w - 40) / 6);
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        [0, -6, -12, -18].forEach((d) => { c.fillStyle = C.grid; c.fillRect(20, Y(d), w - 40, 1); });
+        S.hist.forEach((p) => { if (p.on) { c.fillStyle = C.info + '55'; c.fillRect(X(p.t), Y(voiceDb) - 4, 2.5, 8); } if (p.boom) { c.fillStyle = C.bad; c.fillRect(X(p.t) - 1, Y(0), 3, Y(-18) - Y(0)); } });
+        c.strokeStyle = C.yellow; c.lineWidth = 2; c.beginPath(); S.hist.forEach((p, k) => { const y = Y(musDb + (i ? db(p.g) : 0)); k ? c.lineTo(X(p.t), y) : c.moveTo(X(p.t), y); }); c.stroke();
+        if (P.sound && (P.listen === 'ducking') === (i === 1)) U.tag(c, w - 40, 46, '♪ on', C.accent);
+      });
+    },
+  });
+
+  // =====================================================================================
+  // AUDIO: HRTF and spatial audio
+  // =====================================================================================
+  define('hrtf-spatial-audio', {
+    h: 340, fidelity: 'model', tip: 'Point anywhere around the heads to place the sound',
+    modelNote: 'The time difference uses the Woodworth spherical-head formula. The spectra are a simplified head-shadow and pinna model for the picture; the sound you hear uses the browser\'s real HRTF panner (Web Audio PannerNode with panningModel HRTF) against its equal-power panner.',
+    hint: 'A sound circles the listener, seen from above (nose up). Left: plain stereo panning sets only left and right volume. Right: a head-related transfer function (HRTF) also delays the far ear and shapes the spectrum the way the head and outer ear do. The faint dot is the mirror position behind (or in front of) the listener. Headphones on, sound on, then switch panners.',
+    params: [snd(), pick('model', 'Hear', ['stereo pan', 'HRTF'], 'HRTF'), range('speed', 'Orbit speed', 0, 60, 25, 5, '°/s')],
+    init: () => ({ t: 0, az: 30 }),
+    update(S, dt, P, I) {
+      S.t += dt; const m = I?.mouse;
+      if (m?.inside && !I.auto) { const pw = 320, cx = (m.x % pw) - pw / 2, cy = m.y - 170; S.az = (Math.atan2(cx, -cy) * 180) / Math.PI; } else S.az += P.speed * dt;
+      if (!P.sound) { AU.drop(S, 'bus', 'pan'); S.panModel = null; return; }
+      const ac = AU.get(), bus = AU.bus(S, 'bus'); if (!ac || !bus) return;
+      const model = P.model === 'HRTF' ? 'HRTF' : 'equalpower';
+      if (!S.pan || S.panModel !== model) { AU.drop(S, 'pan'); S.pan = ac.createPanner(); S.pan.panningModel = model; S.pan.distanceModel = 'inverse'; S.pan.refDistance = 2; S.pan.connect(bus); S.panModel = model; }
+      const a = (S.az * Math.PI) / 180, x = Math.sin(a) * 2, z = -Math.cos(a) * 2;
+      if (S.pan.positionX) { S.pan.positionX.value = x; S.pan.positionY.value = 0; S.pan.positionZ.value = z; } else S.pan.setPosition(x, 0, z);
+      AU.sequence(S, ac, 0.3, (time, k) => { AU.hit(ac, S.pan, time, { freq: 3000, q: 0.5, dur: 0.09, gain: 0.6, type: 'highpass' }); if (k % 2) AU.tone(ac, S.pan, time, 660, 0.12, { type: 'square', gain: 0.05 }); });
+    },
+    draw(ctx, S, P, W, H) {
+      const a = (((S.az % 360) + 540) % 360) - 180, rad = (a * Math.PI) / 180, lat = Math.asin(Math.sin(rad)), itd = (0.0875 / 343) * (lat + Math.sin(lat)) * 1000;
+      const pan = Math.sin(rad), mirror = 180 - a, shadow = 10 * Math.abs(Math.sin(rad)), front = Math.cos(rad) > 0;
+      U.clear(ctx, H);
+      U.pair(ctx, H, [
+        { label: 'stereo pan', good: false, verdict: `pan ${pan >= 0 ? 'R' : 'L'} ${Math.abs(pan).toFixed(2)}: the mirror point gets the same`, caption: 'left and right volume only: a sound in front and one behind are the same pair of numbers' },
+        { label: 'HRTF', good: true, verdict: `far ear ${Math.abs(itd).toFixed(2)} ms later, ${shadow.toFixed(0)} dB darker`, caption: `delay and head shadow place it left or right; the outer-ear notch says ${front ? 'front' : 'behind'}` },
+      ], (c, w, top, bottom, i) => {
+        const cx = w / 2, cy = 170, R = 92;
+        c.fillStyle = '#1b2529'; c.fillRect(0, top, w, bottom - top);
+        c.strokeStyle = C.grid; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+        const pos = (deg) => [cx + Math.sin((deg * Math.PI) / 180) * R, cy - Math.cos((deg * Math.PI) / 180) * R];
+        const [sx, sy] = pos(a), [mx, my] = pos(mirror);
+        U.circle(c, mx, my, 7, null, C.mute); c.setLineDash([3, 3]); c.strokeStyle = C.mute; c.beginPath(); c.moveTo(sx, sy); c.lineTo(mx, my); c.stroke(); c.setLineDash([]);
+        U.circle(c, sx, sy, 9, C.accent); for (let k = 1; k <= 3; k++) { const ph = (S.t * 1.5 + k / 3) % 1; c.strokeStyle = `rgba(255,180,84,${1 - ph})`; c.beginPath(); c.arc(sx, sy, 9 + ph * 22, 0, Math.PI * 2); c.stroke(); }
+        U.circle(c, cx, cy, 20, '#d9c3a5', '#7a6a55'); c.fillStyle = '#d9c3a5'; c.beginPath(); c.moveTo(cx - 6, cy - 18); c.lineTo(cx, cy - 28); c.lineTo(cx + 6, cy - 18); c.fill();
+        const near = pan >= 0 ? 1 : -1, earC = (side) => (i ? (side === near ? C.good : C.bad) : U.clamp(side * pan, -1, 1) > 0 ? C.good : C.bad);
+        [-1, 1].forEach((side) => { c.fillStyle = earC(side); c.fillRect(cx + side * 21 - 3, cy - 6, 6, 12); });
+        const gx = 24, gy = bottom - 52, gw = w - 48, gh = 40;
+        c.fillStyle = C.grid; c.fillRect(gx, gy + gh, gw, 1);
+        const spec = (deg, ear) => (f) => { const r2 = (deg * Math.PI) / 180, s = Math.sin(r2) * ear, fr = Math.cos(r2) > 0; if (!i) return 0.7 * (0.5 + 0.5 * s); let v = 0.75 - (f > 0.3 && s < 0 ? Math.abs(s) * 0.35 * (f - 0.3) / 0.7 : 0); v -= (fr ? 0.3 : 0.12) * Math.exp(-(((f - (fr ? 0.62 : 0.45)) / 0.05) ** 2)); if (!fr) v -= 0.18 * U.clamp((f - 0.5) / 0.5, 0, 1); return v; };
+        [[a, C.accent], [mirror, C.mute]].forEach(([deg, col]) => { c.strokeStyle = col; c.lineWidth = deg === a ? 2 : 1; c.beginPath(); for (let k = 0; k <= 60; k++) { const f = k / 60, v = (spec(deg, 1)(f) + spec(deg, -1)(f)) / 2; const x = gx + f * gw, y = gy + gh - v * gh; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); });
+        c.lineWidth = 1;
+        if (P.sound && (P.model === 'HRTF') === (i === 1)) U.tag(c, w - 36, top + 18, '♪ on', C.accent);
+      });
+    },
+  });
+
+  // =====================================================================================
+  // AUDIO: latency and buffer size
+  // =====================================================================================
+  define('audio-latency', {
+    h: 360, fidelity: 'model', play: { controls: 'Space or tap to hit the drum', tap: 'Space' },
+    modelNote: 'The mixer\'s work per callback is a model (a steady load plus rare scheduling spikes). The latency arithmetic (buffers × frames ÷ sample rate) is exact, and the sound you hear is delayed by that amount on top of your device\'s own output latency.',
+    hint: 'The audio device asks the mixer for a block of samples every buffer period. Top: each bar is one callback; its height is how long the mixer took, and the line is the deadline. A bar over the line is an underrun, heard as a click. Bottom: a drum hit; the gap between the press and the sound is the latency the buffers add. Small buffers answer fast and click; big ones are safe and late.',
+    params: [snd(), pick('frames', 'Buffer size (frames)', ['64', '128', '256', '512', '1024', '2048'], '256'), range('count', 'Buffers in the queue', 2, 4, 3), range('load', 'Mixer load', 10, 90, 45, 5, '%')],
+    init: () => ({ t: 0, cbT: 0, cbs: [], under: [], taps: [], nextTap: 0.5, rng: U.rng(11) }),
+    update(S, dt, P, I) {
+      S.t += dt; const fr = +P.frames, period = fr / 48000, lat = (P.count * fr) / 48000;
+      while (S.cbT < S.t) { const spike = S.rng() < 0.04 ? 1 + S.rng() * 4 : 0, cost = period * (P.load / 100) * (0.85 + S.rng() * 0.3) + spike / 1000 + 0.0002; const bad = cost > period * (P.count - 1);
+        S.cbs.push({ t: S.cbT, cost, period, bad }); if (bad) { S.under.push(S.cbT); if (P.sound) { const ac = AU.get(), bus = AU.bus(S, 'bus'); if (ac && bus) AU.tone(ac, bus, ac.currentTime + 0.01, 3000, 0.012, { type: 'square', gain: 0.25 }); } }
+        S.cbT += period; }
+      while (S.cbs.length && S.t - S.cbs[0].t > 0.5) S.cbs.shift(); while (S.under.length && S.t - S.under[0] > 10) S.under.shift();
+      const hit = I?.auto ? S.t >= S.nextTap : I?.pressed?.has('Space') || I?.mouse?.clicked;
+      if (hit) { S.nextTap = S.t + 0.9; S.taps.push({ t: S.t, lat }); if (P.sound) { const ac = AU.get(), bus = AU.bus(S, 'bus'); if (ac && bus) { const at = ac.currentTime + 0.005 + lat; AU.tone(ac, bus, at, 90, 0.35, { type: 'sine', gain: 0.6, glide: 0.5 }); AU.hit(ac, bus, at, { freq: 1800, q: 0.8, dur: 0.05, gain: 0.25 }); } } }
+      if (!P.sound) AU.drop(S, 'bus');
+      while (S.taps.length > 4) S.taps.shift();
+    },
+    draw(ctx, S, P, W, H) {
+      const fr = +P.frames, period = (fr / 48000) * 1000, lat = P.count * period, n = S.under.length;
+      const ac = P.sound ? AU.ac : null, dev = ac ? ((ac.baseLatency || 0) + (ac.outputLatency || 0)) * 1000 : 0;
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `${fr} frames at 48 kHz: a callback every ${period.toFixed(1)} ms`, good: n === 0, verdict: n ? `${n} underrun${n > 1 ? 's' : ''} in the last 10 s` : 'no underruns in 10 s', caption: `the mixer may run late by up to ${((P.count - 1) * period).toFixed(1)} ms before the device runs dry` },
+        { label: `${P.count} buffers queued`, good: lat <= 20, verdict: `${lat.toFixed(1)} ms from press to sound`, caption: dev ? `your browser adds about ${dev.toFixed(0)} ms of its own on top` : 'a drummer notices a delay of about 10 ms; most players notice past 30–40 ms' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1b2529'; c.fillRect(0, 28, w, h - 40);
+        if (i === 0) {
+          const base = h - 24, span = 500, X = (t) => w - 16 - ((S.t - t) * 1000 / span) * (w - 32), sc = 10, dl = base - (P.count - 1) * period * sc;
+          c.fillStyle = C.bad; c.fillRect(16, Math.max(34, dl), w - 32, 1);
+          S.cbs.forEach((b) => { const x0 = X(b.t), x1 = X(b.t + b.period); c.fillStyle = b.bad ? C.bad : C.info; const hh = Math.min(base - 34, b.cost * 1000 * sc); c.fillRect(x0, base - hh, Math.max(1, x1 - x0 - 1), hh); });
+          return;
+        }
+        const y = h / 2 + 8, X = (ms) => 40 + (ms / 120) * (w - 80);
+        U.strip(c, 40, y + 22, w - 80, { from: 0, to: 0.12, tick: 0.01 });
+        const tap = S.taps[S.taps.length - 1];
+        if (tap) { const age = (S.t - tap.t) * 1000; c.fillStyle = C.ink; c.fillRect(X(0) - 1, y - 30, 2, 40); U.text(c, 'press', X(0), y - 34, C.ink, 10, 'center');
+          c.fillStyle = C.info + '40'; c.fillRect(X(0), y - 8, X(Math.min(lat, 120)) - X(0), 16);
+          for (let k = 0; k < P.count; k++) { c.strokeStyle = C.info; c.strokeRect(X(k * period) + 0.5, y - 8 + 0.5, X(period) - X(0) - 1, 15); }
+          if (age >= lat) { const r = 6 + Math.min(16, (age - lat) / 6); U.circle(c, X(Math.min(lat, 120)), y, r, null, C.accent); U.text(c, 'sound', X(Math.min(lat, 120)), y - 34, C.accent, 10, 'center'); } }
+      });
+    },
+  });
 })();
