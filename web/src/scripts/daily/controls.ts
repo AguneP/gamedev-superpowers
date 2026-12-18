@@ -2,6 +2,25 @@ import { type LookScene, type Round, tuneDistance, tuneSeconds } from './puzzle'
 import { LOOK_SIZE, TUNE_SIZE, type TuneState, keyFrame, loadKit, lookScene, mountDailyDemo, mountStage, tuneScene } from './scenes';
 import { button, element } from './ui';
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function svgNode<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, className?: string) {
+  const node = document.createElementNS(SVG_NS, tag);
+  if (className) node.setAttribute('class', className);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  return node;
+}
+
+function createRulerSvg() {
+  const svg = svgNode('svg', { viewBox: '0 0 1000 28', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, 'daily-ruler-svg');
+  svg.append(svgNode('rect', { x: 0, y: 8, width: 1000, height: 12, rx: 6 }, 'daily-ruler-bg'));
+  for (let i = 1; i < 4; i++) {
+    svg.append(svgNode('line', { x1: i * 250, y1: 8, x2: i * 250, y2: 20 }, 'daily-ruler-tick'));
+  }
+  return svg;
+}
+
+const scaleX = (v: number, lo: number, hi: number) => Math.max(0, Math.min(1000, ((v - lo) / Math.max(hi - lo, 1e-6)) * 1000));
+
 /** Reports a try. `near` (0 to 1) says how close a wrong try came; a final miss earns points for it. */
 export type Answer = (correct: boolean, detail?: string, near?: number) => boolean;
 export type Stoppable = { stop: () => void; play?: (playing: boolean, position?: number) => void; keepOnResult?: boolean };
@@ -336,30 +355,28 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
   more.setAttribute('aria-label', `Increase by ${input.step} ${unit}`);
   adjust.append(less, output, more);
 
-  // Live graduated visual ruler synchronized with the slider (used by Gauge rounds).
+  // Live graduated visual ruler synchronized with the slider (SVG geometry — zero inline styles).
   const rulerWrap = element('div', 'daily-gauge');
-  const rulerTrack = element('div', 'daily-gauge-track');
-  const rulerFill = element('span', 'daily-gauge-fill');
-  const rulerLivePin = element('span', 'daily-gauge-live');
-  rulerTrack.append(rulerFill, rulerLivePin);
+  const rulerSvg = createRulerSvg();
+  const rulerFill = svgNode('rect', { x: 0, y: 8, width: 0, height: 12, rx: 6 }, 'daily-ruler-fill');
+  const rulerLivePin = svgNode('rect', { x: 0, y: 4, width: 12, height: 20, rx: 6 }, 'daily-ruler-live');
+  rulerSvg.append(rulerFill, rulerLivePin);
   const ticks = element('div', 'daily-ruler-ticks');
   for (let i = 0; i <= 4; i++) {
     const val = min + ((max - min) * i) / 4;
     const text = Number.isInteger(val) ? String(val) : Number(val.toFixed(2)).toString();
     ticks.append(element('span', '', i === 4 ? `${text} ${unit}` : text));
   }
-  rulerWrap.append(rulerTrack, ticks);
-
-  const pctOf = (v: number, lo = min, hi = max) => `${Math.max(0, Math.min(100, ((v - lo) / Math.max(hi - lo, 1e-6)) * 100)).toFixed(2)}%`;
+  rulerWrap.append(rulerSvg, ticks);
 
   let previous: number | undefined;
   const update = () => {
     output.value = `${input.value} ${unit}`;
     input.setAttribute('aria-valuetext', output.value);
     submit.disabled = previous === input.valueAsNumber;
-    const p = pctOf(input.valueAsNumber);
-    rulerFill.style.width = p;
-    rulerLivePin.style.left = p;
+    const x = scaleX(input.valueAsNumber, min, max);
+    rulerFill.setAttribute('width', x.toFixed(1));
+    rulerLivePin.setAttribute('x', Math.max(0, Math.min(988, x - 6)).toFixed(1));
   };
   less.onclick = () => {
     input.stepDown();
@@ -415,30 +432,30 @@ async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 
       if (!answer(correct, detail, near)) {
         // Mark the missed attempt directly on the visual ruler so retry is spatial.
         if (!tune) {
-          const missPin = element('span', 'daily-gauge-miss');
-          missPin.style.left = pctOf(guess);
-          missPin.title = `First try: ${guess} ${unit}`;
-          rulerTrack.append(missPin);
+          const mx = scaleX(guess, min, max);
+          const missPin = svgNode('rect', { x: Math.max(0, Math.min(992, mx - 4)).toFixed(1), y: 6, width: 8, height: 16, rx: 4 }, 'daily-ruler-miss');
+          rulerSvg.append(missPin);
         }
         last.textContent = `${guess} ${unit}${tune ? ' reached ' + Math.round(actual) + ' px' : ''} · Try ${actual < target ? 'higher ↑' : 'lower ↓'}`;
         less.disabled = more.disabled = input.disabled = false;
         submit.disabled = true;
         input.focus({ preventScroll: true });
       } else {
-        // Reveal the tolerance band and target pin right on the ruler (or show distance ruler for tune).
+        // Reveal the tolerance band and target pin right on the ruler.
         const lo = tune ? 0 : min;
         const hi = tune ? Math.max(target * 1.35, actual * 1.15, round.referenceDistance * 1.2) : max;
-        rulerLivePin.hidden = true;
-        rulerFill.hidden = true;
-        const zone = element('span', 'daily-gauge-zone');
-        zone.style.left = pctOf(target - tolerance, lo, hi);
-        zone.style.width = `${Math.max(1.5, ((Math.min(hi, target + tolerance) - Math.max(lo, target - tolerance)) / Math.max(hi - lo, 1e-6)) * 100).toFixed(2)}%`;
-        const targetPin = element('span', 'daily-gauge-target');
-        targetPin.style.left = pctOf(target, lo, hi);
-        const guessPin = element('span', 'daily-gauge-guess');
-        guessPin.style.left = pctOf(actual, lo, hi);
+        rulerLivePin.remove();
+        rulerFill.remove();
+        const zx1 = scaleX(target - tolerance, lo, hi);
+        const zx2 = scaleX(target + tolerance, lo, hi);
+        const zoneW = Math.max(16, zx2 - zx1);
+        const zone = svgNode('rect', { x: Math.max(0, Math.min(1000 - zoneW, zx1)).toFixed(1), y: 8, width: zoneW.toFixed(1), height: 12, rx: 6 }, 'daily-ruler-zone');
+        const tx = scaleX(target, lo, hi);
+        const targetPin = svgNode('rect', { x: Math.max(0, Math.min(994, tx - 3)).toFixed(1), y: 3, width: 6, height: 22, rx: 3 }, 'daily-ruler-target');
+        const gx = scaleX(actual, lo, hi);
+        const guessPin = svgNode('rect', { x: Math.max(0, Math.min(986, gx - 7)).toFixed(1), y: 5, width: 14, height: 18, rx: 7 }, 'daily-ruler-guess');
         guessPin.dataset.hit = String(correct);
-        rulerTrack.append(zone, targetPin, guessPin);
+        rulerSvg.append(zone, targetPin, guessPin);
         const unitLabel = tune ? 'px' : unit;
         const legend = element('div', 'daily-row daily-note');
         legend.append(
@@ -582,20 +599,20 @@ export async function mountReview(body: HTMLElement, round: Round, views: Stoppa
   if (round.kind === 'estimate') {
     const host = withLiveDemo(body, round, views);
     const { answer: target, unit, max, tolerance } = round;
-    const pct = (v: number) => `${Math.max(0, Math.min(100, (v / Math.max(max, 1e-6)) * 100)).toFixed(2)}%`;
     const rulerWrap = element('div', 'daily-gauge');
-    const rulerTrack = element('div', 'daily-gauge-track');
-    const zone = element('span', 'daily-gauge-zone');
-    zone.style.left = pct(Math.max(0, target - tolerance));
-    zone.style.width = `${Math.max(2, ((Math.min(max, target + tolerance) - Math.max(0, target - tolerance)) / Math.max(max, 1e-6)) * 100).toFixed(2)}%`;
-    const targetPin = element('span', 'daily-gauge-target');
-    targetPin.style.left = pct(target);
-    rulerTrack.append(zone, targetPin);
+    const rulerSvg = createRulerSvg();
+    const zx1 = scaleX(target - tolerance, 0, max);
+    const zx2 = scaleX(target + tolerance, 0, max);
+    const zoneW = Math.max(16, zx2 - zx1);
+    const zone = svgNode('rect', { x: Math.max(0, Math.min(1000 - zoneW, zx1)).toFixed(1), y: 8, width: zoneW.toFixed(1), height: 12, rx: 6 }, 'daily-ruler-zone');
+    const tx = scaleX(target, 0, max);
+    const targetPin = svgNode('rect', { x: Math.max(0, Math.min(994, tx - 3)).toFixed(1), y: 3, width: 6, height: 22, rx: 3 }, 'daily-ruler-target');
+    rulerSvg.append(zone, targetPin);
     const ticks = element('div', 'daily-ruler-ticks');
     ticks.append(element('span', '', '0'), element('span', '', `${max} ${unit}`));
     const readout = element('p', 'daily-value', `${target} ${unit}`);
     const note = element('p', 'daily-note', tolerance ? `Accepted window: ±${tolerance} ${unit}` : 'Exact target');
-    rulerWrap.append(readout, rulerTrack, ticks, note);
+    rulerWrap.append(readout, rulerSvg, ticks, note);
     host.append(rulerWrap);
     return;
   }

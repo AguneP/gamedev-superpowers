@@ -291,7 +291,7 @@ Handbook.learning = function (main, esc) {
       }`;
 
     main.innerHTML = `<section class="study-session" data-stage="${reviewing ? 'review' : stage.tone}" data-random="${random}" data-review="${reviewing}" data-phase="read">
-      <div class="read-meter" aria-hidden="true"><span data-read-fill></span></div>
+      <progress class="read-meter" data-read-fill max="1000" value="0" aria-hidden="true"></progress>
       <div class="session-top">
         <a class="session-back" href="#/learn/${reviewing ? 'review' : unit}">${ICONS.back}<span>${reviewing ? 'Review mistakes' : label(unit)}</span></a>
         <div class="session-pos">
@@ -376,7 +376,7 @@ Handbook.learning = function (main, esc) {
       const rect = readingEl.getBoundingClientRect();
       const totalScroll = Math.max(1, readingEl.offsetHeight - window.innerHeight * 0.7);
       const passedScroll = Math.min(Math.max(0, -rect.top + window.innerHeight * 0.2), totalScroll);
-      readFill.style.transform = `scaleX(${(passedScroll / totalScroll).toFixed(3)})`;
+      readFill.value = Math.round((passedScroll / totalScroll) * 1000);
     };
     window.addEventListener('scroll', updateScrollFill, { passive: true });
     scrollCleanup = () => window.removeEventListener('scroll', updateScrollFill);
@@ -393,7 +393,7 @@ Handbook.learning = function (main, esc) {
       document.body.classList.remove('noscroll');
       root.dataset.phase = 'question';
       clockEl.hidden = true;
-      readFill.style.transform = 'scaleX(1)';
+      readFill.value = 1000;
 
       // Keep the reading material folded in a locked recall container so learners answer from memory,
       // and unlock it immediately after they submit their choice.

@@ -428,39 +428,20 @@
   border-radius: var(--radius-control);
   background: var(--color-bg);
 }
-.daily-gauge-track {
-  position: relative;
-  height: var(--size-gauge-track);
-  border-radius: var(--radius-full);
-  background: var(--color-line);
+.daily-ruler-svg {
+  display: block;
+  width: 100%;
+  height: var(--size-step-node);
 }
-.daily-gauge-fill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-accent-line);
-}
-.daily-gauge-live {
-  position: absolute;
-  top: 50%;
-  width: var(--size-thumb);
-  height: var(--size-thumb);
-  border: var(--size-focus) solid var(--color-surface);
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
-  transform: translate(-50%, -50%);
-}
-.daily-gauge-miss {
-  position: absolute;
-  top: 50%;
-  width: var(--size-stage-dot);
-  height: var(--size-stage-dot);
-  border-radius: var(--radius-full);
-  background: var(--color-negative);
-  transform: translate(-50%, -50%);
-}
+.daily-ruler-bg { fill: var(--color-line); }
+.daily-ruler-tick { stroke: var(--color-bg); stroke-width: 2; }
+.daily-ruler-fill { fill: var(--color-accent-line); }
+.daily-ruler-live { fill: var(--color-accent); }
+.daily-ruler-miss { fill: var(--color-negative); }
+.daily-ruler-zone { fill: var(--color-positive-line); }
+.daily-ruler-target { fill: var(--color-positive); }
+.daily-ruler-guess { fill: var(--color-negative); }
+.daily-ruler-guess[data-hit='true'] { fill: var(--color-positive); }
 .daily-ruler-ticks {
   display: flex;
   justify-content: space-between;
@@ -469,35 +450,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-tiny);
   font-variant-numeric: tabular-nums;
-}
-.daily-gauge-zone {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-positive-line);
-}
-.daily-gauge-target {
-  position: absolute;
-  top: calc(-1 * var(--space-1));
-  bottom: calc(-1 * var(--space-1));
-  width: var(--size-accent-bar);
-  border-radius: var(--radius-full);
-  background: var(--color-positive);
-  transform: translateX(-50%);
-}
-.daily-gauge-guess {
-  position: absolute;
-  top: 50%;
-  width: var(--size-thumb);
-  height: var(--size-thumb);
-  border: var(--size-focus) solid var(--color-surface);
-  border-radius: var(--radius-full);
-  background: var(--color-negative);
-  transform: translate(-50%, -50%);
-}
-.daily-gauge-guess[data-hit='true'] {
-  background: var(--color-positive);
 }
 .daily .daily-sort li {
   grid-template-columns: auto auto 1fr auto auto;
