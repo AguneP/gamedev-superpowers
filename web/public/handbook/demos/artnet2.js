@@ -1,0 +1,528 @@
+// Demos for the art, 2D art, retro, 3D art, audio, multiplayer and VR lessons added in the artnet2 round.
+// Audio demos synthesize their sounds with WebAudio. Sound starts only after the visitor turns it on
+// (a checkbox or select is a user gesture), and every note is scheduled from update(), so a paused or
+// scrolled-away demo falls silent within a fraction of a second.
+(() => {
+  const { U, define } = window.Demo; const { C } = U;
+  const range = (k, label, min, max, v, step = 1, unit = '') => ({ k, label, min, max, step, v, unit });
+  const toggle = (k, label, v) => ({ k, label, type: 'bool', v });
+  const pick = (k, label, options, v) => ({ k, label, type: 'select', options, v });
+
+  // ---------- color helpers ----------
+  const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const rgb2hex = (c) => '#' + c.map((v) => Math.round(U.clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+  function hsl2rgb(h, s, l) { h = ((h % 360) + 360) % 360 / 360; const f = (n) => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return [f(0), f(8), f(4)]; }
+  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  function lab(rgb) { const [r, g, b] = rgb.map(lin), X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, Y = 0.2126 * r + 0.7152 * g + 0.0722 * b, Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
+    const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116); return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))]; }
+  const Lstar = (rgb) => lab(rgb)[0];
+  const gray = (rgb) => { const v = Lstar(rgb) / 100, y = v > 0.08 ? ((v + 0.16) / 1.16) ** 3 : v / 9.033, s = y <= 0.0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - 0.055; return [s * 255, s * 255, s * 255]; };
+
+  // ---------- audio helpers ----------
+  const AU = {
+    get() {
+      try {
+        if (!AU.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; AU.ac = new A(); AU.out = AU.ac.createGain(); AU.out.gain.value = 0.55; AU.out.connect(AU.ac.destination); }
+        if (AU.ac.state === 'suspended') AU.ac.resume().catch(() => {});
+        return AU.ac;
+      } catch (e) { return null; }
+    },
+    noiseBuf(ac) { if (!AU._n) { const n = ac.sampleRate, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; AU._n = b; } return AU._n; },
+    // filtered noise burst: footsteps, impacts, hats
+    hit(ac, dest, t, { dur = 0.08, freq = 1800, q = 1.2, gain = 0.4, type = 'bandpass', rate = 1, attack = 0.002 } = {}) {
+      const s = ac.createBufferSource(); s.buffer = AU.noiseBuf(ac); s.playbackRate.value = rate;
+      const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      s.connect(f).connect(g).connect(dest); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+    },
+    // pitched note with a simple envelope
+    tone(ac, dest, t, freq, dur, { type = 'triangle', gain = 0.15, attack = 0.005, glide = 0 } = {}) {
+      const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t); if (glide) o.frequency.exponentialRampToValueAtTime(freq * glide, t + dur);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      o.connect(g).connect(dest); o.start(t); o.stop(t + dur + 0.02);
+    },
+    // steps a clock in audio time and calls fn(time, index) for every step that falls in the next `ahead` seconds
+    sequence(S, ac, step, fn, ahead = 0.15) {
+      const now = ac.currentTime;
+      if (S.sqT == null || S.sqT < now - 0.25) { S.sqT = now + 0.05; S.sqI = S.sqI || 0; }
+      while (S.sqT < now + ahead) { fn(S.sqT, S.sqI++); S.sqT += step; }
+    },
+    bus(S, key) { const ac = AU.get(); if (!ac) return null; if (!S[key]) { S[key] = ac.createGain(); S[key].connect(AU.out); } return S[key]; },
+    drop(S, ...keys) { keys.forEach((k) => { try { S[k]?.disconnect(); } catch (e) { /* gone */ } S[k] = null; }); },
+  };
+
+  // a small offscreen canvas reused by key
+  const pads = {};
+  function pad(key, w, h) { let c = pads[key]; if (!c || c.width !== w || c.height !== h) { c = pads[key] = document.createElement('canvas'); c.width = w; c.height = h; } return c; }
+  function blitPad(ctx, cv, x, y, w, h) { ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(cv, x, y, w, h); ctx.restore(); }
+
+  // =====================================================================================
+  // ART: shape language
+  // =====================================================================================
+  // radius of a shape family at angle a: s = 0 circle, 1 square, 2 pointed star with n points
+  function shapeR(a, s, n) {
+    const circle = 1, square = 0.86 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)));
+    const seg = (2 * Math.PI) / n, local = ((((a + Math.PI / 2) % seg) + seg) % seg) - seg / 2, star = (Math.cos(Math.PI / n) / Math.cos(local)) * (1.05 - 0.35 * Math.abs(Math.cos((local / seg) * Math.PI)) ** 0.5) * 1.05;
+    return s <= 1 ? U.lerp(circle, square, s) : U.lerp(square, star, s - 1);
+  }
+  function shapePoly(cx, cy, r, s, n, sy = 1) { const pts = []; for (let k = 0; k < 96; k++) { const a = (k / 96) * Math.PI * 2, rr = r * shapeR(a, s, n); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * sy]); } return pts; }
+  function sharpest(pts) { let m = 0; for (let k = 0; k < pts.length; k++) { const a = pts[(k + pts.length - 1) % pts.length], b = pts[k], c = pts[(k + 1) % pts.length];
+    const t1 = Math.atan2(b[1] - a[1], b[0] - a[0]), t2 = Math.atan2(c[1] - b[1], c[0] - b[0]); let d = Math.abs(t2 - t1); if (d > Math.PI) d = 2 * Math.PI - d; m = Math.max(m, (d * 180) / Math.PI); } return m; }
+  function fillPoly(ctx, pts, fill, stroke) { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); } }
+  function creature(ctx, x, ground, size, s, n, color, t) {
+    const bob = Math.sin(t * 3) * 0.04, body = shapePoly(x, ground - size * (0.62 + bob / 2), size * 0.55, s, n, 1 - bob), head = shapePoly(x, ground - size * (1.38 + bob), size * 0.36, s, Math.max(3, n), 1);
+    ctx.fillStyle = '#00000030'; ctx.beginPath(); ctx.ellipse(x, ground, size * 0.5, size * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+    fillPoly(ctx, body, color, U.mix(color, '#1b2226', 0.45)); fillPoly(ctx, head, U.mix(color, '#ffffff', 0.15), U.mix(color, '#1b2226', 0.45));
+    const ey = ground - size * (1.38 + bob), slant = U.clamp(s - 1, 0, 1);
+    [-1, 1].forEach((side) => {
+      const ex = x + side * size * 0.13; ctx.fillStyle = '#1b2226';
+      ctx.beginPath(); ctx.ellipse(ex, ey, size * 0.05, size * (0.07 - slant * 0.03), 0, 0, Math.PI * 2); ctx.fill();
+      if (slant > 0.2) { ctx.strokeStyle = '#1b2226'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex - side * size * 0.08, ey - size * 0.12); ctx.lineTo(ex + side * size * 0.06, ey - size * (0.12 - 0.06 * slant)); ctx.stroke(); }
+    });
+    return [...body, ...head];
+  }
+  const reading = (deg) => (deg < 30 ? 'soft and friendly' : deg < 105 ? 'solid and dependable' : 'sharp and dangerous');
+  define('shape-language', {
+    h: 300, tip: 'Move the pointer across the right panel to reshape the character',
+    hint: 'Left: the three classic shape families, with no detail at all. Right: one character whose outline moves from round to square to pointed. The header measures its sharpest corner, which is what the eye reads first.',
+    params: [{ ...range('shape', 'Shape', 0, 2, 0.4, 0.05), fmt: (v) => (v < 0.5 ? 'round' : v < 1.5 ? 'square' : 'pointed') + ` (${v.toFixed(2)})` }, range('points', 'Points on the pointed shape', 3, 7, 3, 1)],
+    init: () => ({ t: 0, s: null }),
+    update(S, dt, P, I) {
+      S.t += dt; const m = I.mouse;
+      if (!I.auto && m.inside && m.x > 330) S.s = U.clamp(((m.x - 340) / 280) * 2, 0, 2);
+      else if (I.auto) S.s = null;
+    },
+    draw(ctx, S, P, W, H) {
+      const s = S.s ?? P.shape, n = P.points;
+      const probe = shapePoly(0, 0, 50, s, n), deg = sharpest(probe);
+      U.clear(ctx, H);
+      U.pair(ctx, H, [
+        { label: 'three shape families', good: null, verdict: 'round · square · pointed', caption: 'circles read as safe, squares as sturdy, points as a threat, before any color or face is drawn' },
+        { label: 'your character', good: null, verdict: `sharpest corner ${Math.round(deg)}°: ${reading(deg)}`, caption: `move the pointer across the right panel: one outline, three personalities` },
+      ], (c, w, top, bottom, i) => {
+        const g = c.createLinearGradient(0, top, 0, bottom); g.addColorStop(0, '#24434a'); g.addColorStop(1, '#3d6a63'); c.fillStyle = g; c.fillRect(0, top, w, bottom - top);
+        c.fillStyle = '#2c4f45'; c.fillRect(0, bottom - 46, w, 46); c.fillStyle = '#5c8a5e'; c.fillRect(0, bottom - 46, w, 3);
+        const ground = bottom - 30;
+        if (i === 0) [[0, C.good], [1, C.blue], [2, C.bad]].forEach(([shape, color], k) => creature(c, 58 + k * 102, ground, 62, shape, 3, color, S.t + k));
+        else {
+          const color = s < 1 ? rgb2hex(hex2rgb(C.good).map((v, k) => U.lerp(v, hex2rgb(C.blue)[k], s))) : rgb2hex(hex2rgb(C.blue).map((v, k) => U.lerp(v, hex2rgb(C.bad)[k], s - 1)));
+          creature(c, w / 2, ground, 92, s, n, color, S.t);
+          const bx = 40, bw = w - 80, by = top + 14; c.fillStyle = C.grid; c.fillRect(bx, by, bw, 4); c.fillStyle = C.ink; c.fillRect(bx + (s / 2) * bw - 2, by - 3, 4, 10);
+        }
+      });
+    },
+  });
+
+  // =====================================================================================
+  // ART: color and value hierarchy
+  // =====================================================================================
+  const SCN = { w: 160, h: 108 };
+  function hierScene(S, hold, mono) {
+    const cv = pad('hier' + hold.toFixed(2) + mono, SCN.w, SCN.h), c = cv.getContext('2d'), { w, h } = SCN;
+    const bg = (hue, sat, l) => { const s2 = sat * (1 - 0.8 * hold), l2 = 0.46 + (l - 0.46) * (1 - 0.65 * hold); return hsl2rgb(hue, s2, l2); };
+    const put = (rgb, x, y, ww, hh) => { c.fillStyle = rgb2hex(rgb); c.fillRect(Math.round(x), Math.round(y), ww, hh); };
+    for (let y = 0; y < 62; y++) put(bg(190 - y * 0.6, 0.75, 0.82 - y * 0.004), 0, y, w, 1);
+    for (let x = 0; x < w; x++) { const hh = 40 + Math.sin(x * 0.07) * 6 + Math.sin(x * 0.19 + 1) * 3; put(bg(150, 0.6, 0.62), x, hh, 1, 70 - hh); }
+    for (let k = 0; k < 11; k++) { const tx = ((k * 37) % 170) - 6, th = 22 + ((k * 13) % 14), hue = [95, 330, 45, 120][k % 4];
+      put(bg(28, 0.5, 0.3), tx + 4, 74 - th * 0.3, 3, th * 0.3 + 2);
+      for (let r = 0; r < th * 0.75; r++) { const ww = Math.round(2 + (r / (th * 0.75)) * 10); put(bg(hue, 0.95, 0.55 + ((r + k) % 3) * 0.08), tx + 5 - ww / 2 + 1, 74 - th + r, ww, 1); } }
+    for (let y = 72; y < h; y++) put(bg(80, 0.85, 0.5 + ((y * 7) % 5) * 0.04), 0, y, w, 1);
+    for (let k = 0; k < 40; k++) put(bg([60, 300, 20][k % 3], 1, 0.6), (k * 29) % w, 74 + ((k * 17) % 30), 2, 1);
+    const base = c.getImageData(0, 0, w, h).data;
+    // actors keep their saturation and are designed to contrast
+    const px = 30 + ((Math.sin(S.t * 0.6) + 1) / 2) * 90, actors = [
+      { name: 'player', x: px, y: 84, w: 8, h: 12, rgb: hsl2rgb(195, 0.85, 0.6), dark: hsl2rgb(215, 0.7, 0.22) },
+      { name: 'enemy', x: 124, y: 88 + Math.round(Math.abs(Math.sin(S.t * 3)) * -3), w: 10, h: 8, rgb: hsl2rgb(5, 0.9, 0.52), dark: hsl2rgb(350, 0.8, 0.2) },
+      { name: 'coin', x: 70, y: 66, w: Math.max(1, Math.round(5 * Math.abs(Math.cos(S.t * 3)))), h: 6, rgb: hsl2rgb(48, 1, 0.62), dark: hsl2rgb(30, 0.9, 0.3) },
+    ];
+    for (const a of actors) {
+      let sum = 0, n = 0; for (let y = Math.max(0, a.y - 6); y < Math.min(h, a.y + a.h + 6); y++) for (let x = Math.max(0, Math.round(a.x) - 6); x < Math.min(w, Math.round(a.x) + a.w + 6); x++) { const i = (y * w + x) * 4; sum += Lstar([base[i], base[i + 1], base[i + 2]]); n++; }
+      a.dL = Math.abs(Lstar(a.rgb) - sum / n);
+      put(a.dark, a.x - 1, a.y - 1, a.w + 2, a.h + 2); put(a.rgb, a.x, a.y, a.w, a.h);
+      if (a.name === 'player') { put([250, 250, 240], a.x + 2, a.y + 2, 4, 3); put(a.dark, a.x + 3, a.y + 3, 1, 1); put(a.dark, a.x + 5, a.y + 3, 1, 1); }
+      if (a.name === 'enemy') { put([255, 245, 230], a.x + 2, a.y + 2, 2, 2); put([255, 245, 230], a.x + 6, a.y + 2, 2, 2); }
+    }
+    let m = 0, m2 = 0, cnt = 0; for (let i = 0; i < base.length; i += 16) { const L = Lstar([base[i], base[i + 1], base[i + 2]]); m += L; m2 += L * L; cnt++; }
+    const spread = Math.sqrt(Math.max(0, m2 / cnt - (m / cnt) ** 2));
+    if (mono) { const img = c.getImageData(0, 0, w, h), d = img.data; for (let i = 0; i < d.length; i += 4) { const g2 = gray([d[i], d[i + 1], d[i + 2]]); d[i] = d[i + 1] = d[i + 2] = g2[0]; } c.putImageData(img, 0, 0); }
+    return { cv, actors, spread };
+  }
+  define('color-value-hierarchy', {
+    h: 300, hint: 'The same level twice. On the left the background is as saturated and contrasty as the characters. On the right it is held back: less saturation and a narrower range of light and dark. The header measures how far the faintest character stands apart from what is behind it, in lightness (ΔL*).',
+    params: [range('hold', 'Hold the background back', 0, 1, 0.75, 0.05), toggle('mono', 'Grayscale view', false)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const scenes = [hierScene(S, 0, P.mono), hierScene(S, P.hold, P.mono)];
+      const weak = scenes.map((sc) => sc.actors.reduce((a, b) => (a.dL < b.dL ? a : b)));
+      U.clear(ctx, H);
+      U.pair(ctx, H, scenes.map((sc, i) => ({
+        label: i ? 'background held back' : 'everything at full strength', good: weak[i].dL >= 20,
+        verdict: `faintest: ${weak[i].name}, ΔL* ${Math.round(weak[i].dL)}`,
+        caption: i ? `background lightness spread ${sc.spread.toFixed(0)}: the eye goes to the characters first` : `background lightness spread ${sc.spread.toFixed(0)}: leaves and flowers compete with the characters`,
+      })), (c, w, top, bottom, i) => blitPad(c, scenes[i].cv, 0, top, w, bottom - top));
+    },
+  });
+
+  // =====================================================================================
+  // ART: timing and spacing
+  // =====================================================================================
+  const EASE = { 'ease in and out': (u) => u * u * (3 - 2 * u), 'ease out (fast start)': (u) => 1 - (1 - u) ** 3, 'ease in (slow start)': (u) => u ** 3 };
+  define('timing-and-spacing', {
+    h: 320, hint: 'A ball swings from one post to the other in one second, on the number of drawings you pick. The ghosts are every drawing; the ticks under the arc are the spacing chart an animator draws on the key pose. Even ticks move like a machine; ticks bunched at the ends slow into each pose.',
+    params: [range('frames', 'Drawings per swing (timing)', 3, 24, 12, 1), pick('ease', 'Spacing (bottom)', Object.keys(EASE), 'ease in and out'), range('hold', 'Hold on each pose', 0, 0.6, 0.25, 0.05, ' s')],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const n = P.frames, cyc = 1 + P.hold, ph = S.t % (2 * cyc), back = ph >= cyc, local = ph % cyc, u = Math.min(1, local / 1), k = Math.min(n - 1, Math.floor(u * n));
+      const easeFns = [(x) => x, EASE[P.ease]];
+      const gaps = easeFns.map((f) => { const xs = []; for (let j = 0; j < n; j++) xs.push(f(j / (n - 1))); const d = xs.slice(1).map((x, j) => x - xs[j]); return [Math.min(...d), Math.max(...d)]; });
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `even spacing, ${n} drawings`, good: false, verdict: `every gap ${Math.round(gaps[0][0] * 440)} px: mechanical`, caption: `${n} drawings in 1 s is ${n >= 24 ? 'on ones' : `one drawing held for ${(24 / n).toFixed(1)} frames at 24 fps`}` },
+        { label: `${P.ease}, ${n} drawings`, good: true, verdict: `gaps from ${Math.round(gaps[1][0] * 440)} to ${Math.round(gaps[1][1] * 440)} px`, caption: 'same drawings, same second: only where they sit along the path changed' },
+      ], (c, w, h, i) => {
+        const f = easeFns[i], cx = w / 2, piv = 40, R = 300, a0 = -0.78, a1 = 0.78, pos = (v) => { const a = U.lerp(a0, a1, v); return [cx + Math.sin(a) * R * 0.75, piv + Math.cos(a) * (h - 92) * 0.9 + 30]; };
+        U.world(c, 0, 28, w, h - 40, { theme: 'dusk', line: h - 60, sun: false });
+        c.fillStyle = '#ffffff20'; for (let j = 0; j <= 40; j++) { const p = pos(j / 40); c.fillRect(p[0], p[1], 2, 2); }
+        for (let j = 0; j < n; j++) { const p = pos(f(j / (n - 1))); U.circle(c, p[0], p[1], 9, '#ffffff22'); }
+        const v = f((back ? n - 1 - k : k) / (n - 1)), p = pos(v);
+        c.strokeStyle = '#1b2226'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, 30); c.lineTo(p[0], p[1]); c.stroke();
+        U.circle(c, p[0], p[1], 11, i ? C.good : C.bad, '#1b2226');
+        const ty = h - 22, x0 = pos(0)[0], x1 = pos(1)[0]; c.fillStyle = C.line; c.fillRect(x0, ty, x1 - x0, 1);
+        for (let j = 0; j < n; j++) { const x = pos(f(j / (n - 1)))[0]; c.fillStyle = (back ? n - 1 - k : k) === j ? C.ink : C.mute; c.fillRect(Math.round(x), ty - 5, 2, 10); }
+      });
+    },
+  });
+
+  // =====================================================================================
+  // 2D ART: palette ramps and hue shifting
+  // =====================================================================================
+  function ramp(hue, shift, steps = 5) {
+    const out = []; for (let i = 0; i < steps; i++) { const t = i / (steps - 1) * 2 - 1; // -1 shadow .. +1 light
+      const toward = (target) => { let d = ((target - hue + 540) % 360) - 180; return Math.sign(d) * Math.min(Math.abs(d), Math.abs(t) * shift * 2); };
+      const h = shift ? hue + (t < 0 ? toward(235) : toward(55)) : hue, s = shift ? 0.62 + 0.18 * (1 - Math.abs(t)) - 0.1 * (t > 0.6) : 0.62, l = 0.48 + t * 0.3;
+      out.push(hsl2rgb(h, s, U.clamp(l, 0.08, 0.92))); }
+    return out;
+  }
+  function rampSprite(key, rmp, t) {
+    const N = 44, cv = pad(key, N, N), c = cv.getContext('2d'), img = c.createImageData(N, N), d = img.data, L = [Math.cos(t) * 0.7, -0.55, Math.sin(t) * 0.4 + 0.6], ll = Math.hypot(...L);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const nx = (x - N / 2 + 0.5) / 18, ny = (y - N / 2 + 0.5 - 2) / 18, r2 = nx * nx + ny * ny, i = (y * N + x) * 4; let col = null;
+      if (r2 < 1) { const nz = Math.sqrt(1 - r2), dot = (nx * L[0] + ny * L[1] + nz * L[2]) / ll, v = U.clamp(dot * 0.5 + 0.5, 0, 0.999); col = rmp[Math.floor(v * rmp.length)]; }
+      else if (y > N / 2 + 14 && ((x - N / 2) / 18) ** 2 + ((y - N / 2 - 18) / 3.2) ** 2 < 1) col = rmp[0].map((v) => v * 0.7);
+      if (col) { d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255; }
+    }
+    c.putImageData(img, 0, 0); return cv;
+  }
+  define('palette-ramps', {
+    h: 300, hint: 'The same ball lit by the same moving light, quantized to a five-color ramp. Left: each step is the base color made darker or lighter. Right: the steps also turn in hue, shadows toward blue and lights toward yellow, the way painters handle light. The header measures how saturated the darkest step still is (chroma C*).',
+    params: [range('hue', 'Base hue', 0, 359, 140, 1, '°'), range('shift', 'Hue shift per step', 0, 30, 14, 1, '°')],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt * 0.7; },
+    draw(ctx, S, P, W, H) {
+      const ramps = [ramp(P.hue, 0), ramp(P.hue, P.shift)], stats = ramps.map((r) => { const ls = r.map(lab), C0 = Math.hypot(ls[0][1], ls[0][2]), hues = ls.map((q) => (Math.atan2(q[2], q[1]) * 180) / Math.PI); let span = 0; hues.forEach((a) => hues.forEach((b) => { const d = Math.abs(((a - b + 540) % 360) - 180); span = Math.max(span, d); })); return { C0, span, minStep: Math.min(...ls.slice(1).map((q, k) => q[0] - ls[k][0])) }; });
+      U.clear(ctx, H);
+      U.pair(ctx, H, [
+        { label: 'darker and lighter only', good: false, verdict: `hue span ${Math.round(stats[0].span)}°, shadow chroma ${Math.round(stats[0].C0)}`, caption: 'shadows turn into gray mud; the light looks like a dimmer switch' },
+        { label: `hue shifted ${P.shift}° per step`, good: stats[1].span > 15, verdict: `hue span ${Math.round(stats[1].span)}°, shadow chroma ${Math.round(stats[1].C0)}`, caption: `the steps stay ${Math.round(stats[1].minStep)} L* apart, so every one still reads at a glance` },
+      ], (c, w, top, bottom, i) => {
+        c.fillStyle = '#1d2b33'; c.fillRect(0, top, w, bottom - top);
+        const cv = rampSprite('ramp' + i, ramps[i], S.t), size = 176; blitPad(c, cv, w / 2 - size / 2, top + 8, size, size);
+        const sw = 38; ramps[i].forEach((col, k) => { c.fillStyle = rgb2hex(col); c.fillRect(w / 2 - (sw * 5) / 2 + k * sw, bottom - 40, sw - 4, 26); });
+      });
+    },
+  });
+
+  // =====================================================================================
+  // 2D ART: sub-pixel animation
+  // =====================================================================================
+  define('subpixel-animation', {
+    h: 300, hint: 'A three-pixel ball slides slowly across a strip of big pixels. Top: it is drawn at the nearest whole pixel, so it waits and then jumps. Bottom: each pixel is colored by how much of the ball covers it, picked from a small ramp of in-between colors, so the edge creeps forward every frame.',
+    params: [range('speed', 'Speed', 0.5, 12, 2, 0.5, ' px/s'), range('shades', 'In-between colors', 1, 6, 3, 1)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const cols = 40, span = cols - 6, period = (2 * span) / P.speed, ph = S.t % period, x = 1 + (ph < period / 2 ? ph * P.speed : (period - ph) * P.speed), jumpsPerSec = P.speed;
+      const bg = [36, 58, 72], fg = [246, 211, 101], shade = (cov) => { const q = P.shades + 1, v = Math.round(cov * q) / q; return bg.map((b, k) => U.lerp(b, fg[k], v)); };
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: 'snapped to whole pixels', good: false, verdict: P.speed < 12 ? `moves 1 px every ${(1000 / jumpsPerSec).toFixed(0)} ms` : 'moves 1 px every 83 ms', caption: 'slow motion turns into waiting and hopping' },
+        { label: `sub-pixel, ${P.shades} in-between color${P.shades > 1 ? 's' : ''}`, good: true, verdict: `edge changes ${Math.min(60, Math.round(P.speed * (P.shades + 1)))} times a second`, caption: 'the outline never leaves the grid; only colors change' },
+      ], (c, w, h, i) => {
+        const size = w / cols, rows = Math.floor((h - 44) / size), y0 = 30 + ((h - 42) - rows * size) / 2, mid = Math.floor(rows / 2);
+        for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+          let col = bg;
+          if (Math.abs(r - mid) <= 1) {
+            const vert = Math.abs(r - mid) === 1 ? 0.55 : 1;
+            if (i === 0) { const sx = Math.round(x); col = k >= sx && k < sx + 3 ? (vert < 1 ? shade(1).map((v, j) => U.lerp(bg[j], fg[j], 0.7)) : fg) : bg; }
+            else { const cov = Math.max(0, Math.min(k + 1, x + 3) - Math.max(k, x)); col = shade(cov * (vert < 1 ? 0.7 : 1)); }
+          }
+          c.fillStyle = rgb2hex(col); c.fillRect(Math.floor(k * size), Math.floor(y0 + r * size), Math.ceil(size) - 1, Math.ceil(size) - 1);
+        }
+        const px = (i ? x : Math.round(x)) * size; c.fillStyle = C.accent; c.fillRect(px, h - 14, 2, 4);
+      });
+    },
+  });
+
+  // =====================================================================================
+  // RETRO: CRT blending of dither patterns
+  // =====================================================================================
+  function crtSource() {
+    const w = 80, h = 50, cv = pad('crtsrc', w, h), c = cv.getContext('2d');
+    if (cv._done) return cv; cv._done = true;
+    for (let y = 0; y < h; y++) { c.fillStyle = rgb2hex(hsl2rgb(205, 0.55, 0.55 - y * 0.004)); c.fillRect(0, y, w, 1); }
+    for (let x = 0; x < w; x++) { const top = 14 + Math.round(Math.sin(x * 0.3) * 2); c.fillStyle = '#6b5a4a'; c.fillRect(x, top, 1, h - top); c.fillStyle = '#8a7660'; c.fillRect(x, top, 1, 2); }
+    for (let y = 16; y < h; y++) for (let x = 30; x < 50; x++) { if (x % 2 === 0) { c.fillStyle = (y + x) % 7 ? '#e8f4ff' : '#9fd3f5'; c.fillRect(x, y, 1, 1); } }
+    for (let y = 36; y < h; y++) for (let x = 4; x < 26; x++) if ((x + y) % 2 === 0) { c.fillStyle = '#1b1820'; c.fillRect(x, y, 1, 1); }
+    c.fillStyle = '#e0b35a'; c.fillRect(13, 30, 4, 6); c.fillStyle = '#c94a3c'; c.fillRect(12, 28, 6, 3);
+    return cv;
+  }
+  function crtFilter(src, sigma, scan, out) {
+    const w = src.width, h = src.height, sd = src.getContext('2d').getImageData(0, 0, w, h).data, ow = out.width, oh = out.height, oc = out.getContext('2d'), img = oc.createImageData(ow, oh), d = img.data, sx = ow / w, sy = oh / h;
+    const taps = []; const r = Math.ceil(sigma * 3 * sx); let norm = 0; for (let k = -r; k <= r; k++) { const v = sigma > 0.01 ? Math.exp(-(k * k) / (2 * (sigma * sx) ** 2)) : k === 0 ? 1 : 0; taps.push(v); norm += v; }
+    for (let y = 0; y < oh; y++) { const syy = Math.min(h - 1, Math.floor(y / sy)), lineMul = scan ? 0.62 + 0.38 * Math.sin(((y % sy) / sy) * Math.PI) : 1;
+      for (let x = 0; x < ow; x++) { let R = 0, G = 0, B = 0; for (let k = -r; k <= r; k++) { const xx = U.clamp(Math.floor((x + k) / sx), 0, w - 1), i = (syy * w + xx) * 4, t = taps[k + r]; R += sd[i] * t; G += sd[i + 1] * t; B += sd[i + 2] * t; }
+        const o = (y * ow + x) * 4; d[o] = (R / norm) * lineMul; d[o + 1] = (G / norm) * lineMul; d[o + 2] = (B / norm) * lineMul; d[o + 3] = 255; } }
+    oc.putImageData(img, 0, 0);
+    let a = 0, b = 0; const row = Math.floor(30 * sy) * ow; for (let x = Math.floor(31 * sx); x < Math.floor(48 * sx); x++) { a += Math.abs(d[(row + x) * 4] - d[(row + x + Math.round(sx)) * 4]); b++; }
+    return a / b;
+  }
+  define('crt-blending', {
+    h: 300, fidelity: 'model', modelNote: 'Models the blur of a composite signal as a horizontal Gaussian per scanline, plus optional scanline darkening. Real NTSC artifacts such as dot crawl, color bleed and comb filters are not simulated.',
+    hint: 'A waterfall drawn as one-pixel columns of white and rock, and a checkerboard shadow. Left: sharp square pixels, as an emulator or an RGB cable shows them. Right: the same pixels through a blurry signal, the way a composite cable fed a 1990s TV. Raise the blur and the stripes melt into see-through water.',
+    params: [range('blur', 'Signal blur', 0, 1.6, 0.8, 0.05, ' px'), toggle('scan', 'Scanlines', true)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const src = crtSource(), outs = [pad('crt0', 320, 200), pad('crt1', 320, 200)], key = `${P.blur}|${P.scan}`;
+      if (S.key !== key) { S.key = key; S.c0 = crtFilter(src, 0, false, outs[0]); S.c1 = crtFilter(src, P.blur, P.scan, outs[1]); }
+      const left = Math.round((S.c1 / S.c0) * 100);
+      U.clear(ctx, H);
+      U.pair(ctx, H, [
+        { label: 'sharp pixels (RGB, emulator)', good: false, verdict: 'stripes at 100%', caption: 'the waterfall reads as a comb and the shadow as a checkerboard' },
+        { label: `composite-style blur ${P.blur.toFixed(2)} px`, good: left < 35, verdict: `stripes at ${left}%`, caption: left < 35 ? 'the columns blend into translucent water and a soft shadow' : 'not enough blur yet: the pattern still shows' },
+      ], (c, w, top, bottom, i) => { c.fillStyle = '#000'; c.fillRect(0, top, w, bottom - top); const hh = bottom - top - 8; blitPad(c, outs[i], 0, top + 4, w, hh); });
+    },
+  });
+
+  // =====================================================================================
+  // RETRO: pixel aspect ratio
+  // =====================================================================================
+  const RING = (() => { const rows = []; for (let y = 0; y < 16; y++) { let s = ''; for (let x = 0; x < 16; x++) { const d = Math.hypot(x - 7.5, y - 7.5); s += d < 7.6 ? (d > 5.8 ? 'o' : 'f') : '.'; } rows.push(s); } return rows; })();
+  const RING87 = (() => { const rows = []; for (let y = 0; y < 16; y++) { let s = ''; for (let x = 0; x < 14; x++) { const d = Math.hypot(((x - 6.5) * 8) / 7, y - 7.5); s += d < 7.6 ? (d > 5.8 ? 'o' : 'f') : '.'; } rows.push(s); } return rows; })();
+  define('pixel-aspect-ratio', {
+    h: 300, hint: 'A ball drawn as a perfect 16 × 16 pixel circle. On the left each pixel is square, as on a modern monitor. On the right each pixel is as wide as a console pixel on a 4:3 TV (8:7 for the NES and SNES in NTSC). Turn on the corrected art to see a ball drawn 14 pixels wide so that the TV stretches it round.',
+    params: [range('par', 'Pixel width : height', 0.8, 1.4, 8 / 7, 0.01), toggle('fix', 'Art drawn for wide pixels', false)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const art = P.fix ? RING87 : RING, artW = art[0].length, ratio = (artW * P.par) / 16;
+      U.clear(ctx, H);
+      U.pair(ctx, H, [
+        { label: 'square pixels', good: !P.fix, verdict: `ball is ${(artW / 16).toFixed(2)} × as wide as tall`, caption: P.fix ? 'the corrected art looks squashed on a square-pixel screen' : 'what the artist saw in the paint program' },
+        { label: `pixels ${P.par.toFixed(2)} : 1`, good: Math.abs(ratio - 1) < 0.04, verdict: `ball is ${ratio.toFixed(2)} × as wide as tall`, caption: Math.abs(ratio - 1) < 0.04 ? 'round on the TV: the art was drawn for the screen it ships on' : 'stretched: the same pixels look fat on a 4:3 TV' },
+      ], (c, w, top, bottom, i) => {
+        c.fillStyle = '#20343c'; c.fillRect(0, top, w, bottom - top);
+        const ph = 11, pw = ph * (i ? P.par : 1), x0 = w / 2 - (artW * pw) / 2, y0 = top + (bottom - top - 16 * ph) / 2 + Math.sin(S.t * 3) * 3;
+        art.forEach((row, y) => [...row].forEach((k, x) => { if (k === '.') return; c.fillStyle = k === 'o' ? '#b5482f' : (x + y) % 5 ? '#f08a4b' : '#ffc07a'; c.fillRect(x0 + x * pw, y0 + y * ph, pw + 0.5, ph + 0.5); }));
+        c.strokeStyle = '#ffffff30'; c.lineWidth = 1; c.strokeRect(x0 + 0.5, y0 + 0.5, artW * pw, 16 * ph);
+      });
+    },
+  });
+
+  // =====================================================================================
+  // 3D ART: texel density
+  // =====================================================================================
+  const TD_OBJ = [{ name: 'crate', w: 1, h: 1, color: '#c98a4f' }, { name: 'door', w: 1, h: 2.1, color: '#8d6fb0' }, { name: 'wall', w: 3.6, h: 2.6, color: '#9aa3a0' }, { name: 'barrel', w: 0.7, h: 1.1, color: '#5f9e8c' }];
+  const pow2 = (v) => 2 ** Math.ceil(Math.log2(Math.max(1, v)));
+  define('texel-density', {
+    h: 340, tip: 'Point at an object to read its density',
+    hint: 'Four props, each with a checker texture whose squares are 32 texture pixels wide. Top: every prop got the same 512 × 512 texture, whatever its size, so the crate is sharp and the wall is blurry. Bottom: each texture is sized so every prop gets the target number of pixels per meter, and the squares match.',
+    params: [range('target', 'Target density', 64, 1024, 256, 32, ' px/m'), pick('size', 'Texture per prop (top)', ['256', '512', '1024'], '512')],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H, I) {
+      const sz = +P.size, dens = [TD_OBJ.map((o) => sz / Math.max(o.w, o.h)), TD_OBJ.map(() => P.target)];
+      const mem = [TD_OBJ.length * sz * sz * 4 * 1.33, TD_OBJ.reduce((a, o) => a + pow2(P.target * o.w) * pow2(P.target * o.h) * 4 * 1.33, 0)];
+      const spread = Math.max(...dens[0]) / Math.min(...dens[0]), mb = (b) => (b / 1048576).toFixed(1) + ' MB';
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `same ${sz} × ${sz} texture on every prop`, good: false, verdict: `${Math.round(Math.min(...dens[0]))}–${Math.round(Math.max(...dens[0]))} px/m, ${spread.toFixed(1)}× apart`, caption: `${mb(mem[0])} of textures; the small crate wastes pixels the big wall needs` },
+        { label: `every prop at ${P.target} px/m`, good: true, verdict: `${P.target} px/m everywhere`, caption: `${mb(mem[1])} of textures, sized to power-of-two per prop; detail matches when props sit side by side` },
+      ], (c, w, h, i) => {
+        const ground = h - 18, m = (h - 64) / 2.7; c.fillStyle = '#26363a'; c.fillRect(0, 28, w, h - 40); c.fillStyle = '#3e4d47'; c.fillRect(0, ground, w, 6);
+        let x = 26; TD_OBJ.forEach((o, k) => {
+          const ow = o.w * m, oh = o.h * m, oy = ground - oh, check = (32 / dens[i][k]) * m, base = hex2rgb(o.color);
+          c.save(); c.beginPath(); c.rect(x, oy, ow, oh); c.clip();
+          for (let yy = 0; yy * check < oh; yy++) for (let xx = 0; xx * check < ow; xx++) { c.fillStyle = rgb2hex(base.map((v) => v * ((xx + yy) % 2 ? 0.78 : 1.05))); c.fillRect(x + xx * check, oy + oh - (yy + 1) * check, check + 0.6, check + 0.6); }
+          c.restore(); c.strokeStyle = '#1b2226'; c.lineWidth = 2; c.strokeRect(x, oy, ow, oh);
+          const hover = I?.mouse?.inside && I.mouse.x > x && I.mouse.x < x + ow && I.mouse.y > i * h + oy && I.mouse.y < i * h + ground;
+          U.tag(c, x + ow / 2, oy - 10, hover ? `${o.name} ${Math.round(dens[i][k])} px/m` : `${Math.round(dens[i][k])}`, i || Math.abs(dens[i][k] - dens[0][2]) < 1 ? C.ink : C.mute);
+          x += ow + 34;
+        });
+      });
+    },
+  });
+
+  // =====================================================================================
+  // 3D ART: trim sheets
+  // =====================================================================================
+  const TRIMS = [['cornice', 24, '#b8a58a'], ['brick', 64, '#a8573e'], ['metal edge', 16, '#8fa1a8'], ['window frame', 32, '#e8e0c8'], ['stone base', 48, '#7f8478'], ['pipe', 16, '#5f7f86'], ['panel', 56, '#3f6170']];
+  function trimSheet() {
+    const cv = pad('trim', 128, 256), c = cv.getContext('2d'); if (cv._done) return cv; cv._done = true;
+    let y = 0; TRIMS.forEach(([name, h, col], k) => {
+      const base = hex2rgb(col), put = (rgb, x, yy, w, hh) => { c.fillStyle = rgb2hex(rgb); c.fillRect(x, y + yy, w, hh); };
+      put(base, 0, 0, 128, h);
+      if (name === 'brick') for (let r = 0; r < h; r += 8) { put(base.map((v) => v * 0.6), 0, r, 128, 1); for (let x = (r / 8) % 2 ? 0 : 8; x < 128; x += 16) put(base.map((v) => v * 0.6), x, r, 1, 8); }
+      else if (name === 'stone base') for (let r = 0; r < h; r += 16) { put(base.map((v) => v * 0.7), 0, r, 128, 2); for (let x = (r / 16) % 2 ? 0 : 16; x < 128; x += 32) put(base.map((v) => v * 0.7), x, r, 2, 16); }
+      else if (name === 'pipe') for (let r = 0; r < h; r++) put(base.map((v) => v * (0.6 + 0.7 * Math.sin((r / h) * Math.PI))), 0, r, 128, 1);
+      else if (name === 'panel') { for (let x = 0; x < 128; x += 32) put(base.map((v) => v * 0.65), x, 0, 2, h); put(base.map((v) => v * 1.3), 0, 2, 128, 2); for (let x = 6; x < 128; x += 32) put([230, 220, 200], x, 6, 2, 2); }
+      else { put(base.map((v) => v * 1.25), 0, 0, 128, 2); put(base.map((v) => v * 0.6), 0, h - 3, 128, 3); if (name === 'cornice') for (let x = 0; x < 128; x += 8) put(base.map((v) => v * 0.75), x, 8, 4, 10); if (name === 'metal edge') for (let x = 4; x < 128; x += 16) put([210, 220, 225], x, 7, 2, 2); }
+      TRIMS[k].y = y; y += h;
+    });
+    return cv;
+  }
+  function building(floors) {
+    const q = [], W2 = 250, x0 = 34, fh = 46, base = 34, top = 18 + (4 - floors) * fh;
+    q.push({ s: 0, x: x0 - 8, y: top, w: W2 + 16, h: 14 });
+    for (let f = 0; f < floors; f++) { const y = top + 14 + f * fh; q.push({ s: 1, x: x0, y, w: W2, h: fh - 8 }); q.push({ s: 2, x: x0, y: y + fh - 8, w: W2, h: 8 });
+      for (let k = 0; k < 3; k++) { const wx = x0 + 22 + k * 78; q.push({ s: 6, x: wx + 4, y: y + 8, w: 40, h: 24 }); q.push({ s: 3, x: wx, y: y + 4, w: 48, h: 6 }); q.push({ s: 3, x: wx, y: y + 30, w: 48, h: 6 }); } }
+    const by = top + 14 + floors * fh; q.push({ s: 4, x: x0 - 4, y: by, w: W2 + 8, h: base });
+    q.push({ s: 5, x: x0 + W2 - 14, y: top + 14, w: 8, h: by - top - 14, rot: true });
+    return q;
+  }
+  define('trim-sheets', {
+    h: 320, tip: 'Point at a strip or a piece of the building',
+    hint: 'Left: one texture made of horizontal strips, each a different trim. Right: a building whose every piece is a long rectangle mapped onto one strip, repeated along its length. Point at a strip to light up every piece that uses it, or at a piece to find its strip.',
+    params: [range('floors', 'Floors', 1, 4, 3, 1), toggle('tint', 'Color pieces by strip', false)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H, I) {
+      const sheet = trimSheet(), quads = building(P.floors), m = I?.mouse, sheetX = 60, sheetY = 40, sheetH = H - 80, sc = sheetH / 256, sheetW = 128 * sc;
+      let hot = -1;
+      if (m?.inside) { if (m.x > sheetX && m.x < sheetX + sheetW && m.y > sheetY && m.y < sheetY + sheetH) { const ty = (m.y - sheetY) / sc; hot = TRIMS.findIndex((t) => ty >= t.y && ty < t.y + t[1]); }
+        else if (m.x > 320) { const qq = quads.find((q) => m.x - 320 > q.x && m.x - 320 < q.x + q.w && m.y > q.y + 28 && m.y < q.y + q.h + 28); if (qq) hot = qq.s; } }
+      if (hot < 0 && I?.auto) hot = Math.floor(S.t / 1.6) % TRIMS.length;
+      const texels = quads.reduce((a, q) => a + q.w * q.h * 4, 0), unique = texels * 4 * 1.33, one = 128 * 256 * 4 * 1.33, kb = (b) => Math.round(b / 1024) + ' KB';
+      U.clear(ctx, H);
+      U.pair(ctx, H, [
+        { label: 'one trim sheet', good: null, verdict: `${kb(one)}, ${TRIMS.length} strips`, caption: hot >= 0 ? `strip: ${TRIMS[hot][0]}, ${TRIMS[hot][1]} px tall, used by ${quads.filter((q) => q.s === hot).length} pieces` : 'each strip tiles left to right forever' },
+        { label: `${quads.length} pieces, one material`, good: true, verdict: `unique textures would need ${kb(unique)}`, caption: 'one draw call material for the whole facade; pieces can be any length' },
+      ], (c, w, top, bottom, i) => {
+        c.fillStyle = '#1e2a2e'; c.fillRect(0, top, w, bottom - top);
+        if (i === 0) { blitPad(c, sheet, sheetX, sheetY, sheetW, sheetH); if (hot >= 0) { c.strokeStyle = C.accent; c.lineWidth = 2; c.strokeRect(sheetX - 2, sheetY + TRIMS[hot].y * sc, sheetW + 4, TRIMS[hot][1] * sc); }
+          c.fillStyle = C.mute; TRIMS.forEach((t) => c.fillRect(sheetX + sheetW + 8, sheetY + t.y * sc, 3, t[1] * sc - 2)); return; }
+        c.save(); c.translate(0, top); c.imageSmoothingEnabled = false;
+        quads.forEach((q) => {
+          const t = TRIMS[q.s], len = q.rot ? q.h : q.w, thick = q.rot ? q.w : q.h, tile = (128 / t[1]) * thick;
+          c.save(); c.translate(q.x, q.y); if (q.rot) { c.translate(q.w, 0); c.rotate(Math.PI / 2); }
+          c.beginPath(); c.rect(0, 0, len, thick); c.clip();
+          for (let u = 0; u < len; u += tile) c.drawImage(sheet, 0, t.y, 128, t[1], u, 0, tile, thick);
+          if (P.tint) { c.fillStyle = [C.accent, C.bad, C.blue, C.yellow, C.violet, C.teal, C.pink][q.s] + '66'; c.fillRect(0, 0, len, thick); }
+          c.restore();
+          if (q.s === hot) { c.strokeStyle = C.accent; c.lineWidth = 2; c.strokeRect(q.x + 1, q.y + 1, q.w - 2, q.h - 2); }
+        });
+        c.restore();
+      });
+    },
+  });
+
+  // =====================================================================================
+  // 3D ART: topology for deformation (2D linear blend skinning)
+  // =====================================================================================
+  function armMesh(loops, spread) {
+    const xs = [80, 150, 220, 560, 500, 430], half = 28, elbow = 320, offs = [];
+    for (let k = 0; k < loops; k++) offs.push(loops === 1 ? 0 : (k / (loops - 1) - 0.5) * spread);
+    const cols = [...new Set([...xs, ...offs.map((o) => elbow + o)])].sort((a, b) => a - b), R = loops === 1 ? 1e-3 : spread / 2;
+    return cols.map((x) => { const o = x - elbow, wgt = x <= elbow - R - 1e-6 ? 0 : x >= elbow + R + 1e-6 ? 1 : loops === 1 ? 0.5 : U.clamp((o + R) / (2 * R), 0, 1); const s = wgt * wgt * (3 - 2 * wgt); return { x, top: -half, bot: half, w: loops === 1 ? wgt : s }; });
+  }
+  function skin(mesh, ang, cx, cy) {
+    const cs = Math.cos(ang), sn = Math.sin(ang), rot = (x, y) => [cx + (x - cx) * cs - (y - cy) * sn, cy + (x - cx) * sn + (y - cy) * cs];
+    return mesh.map((v) => [v.top, v.bot].map((dy) => { const p = [v.x, cy + dy], r = rot(p[0], p[1]); return [U.lerp(p[0], r[0], v.w), U.lerp(p[1], r[1], v.w)]; }));
+  }
+  const polyArea = (pts) => Math.abs(pts.reduce((a, p, k) => { const q = pts[(k + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  define('topology-for-deformation', {
+    h: 340, hint: 'An arm bends at the elbow. Every vertex follows the upper arm, the forearm, or a blend of both (linear blend skinning, what every engine does by default). Top: one edge loop at the elbow, so all the bending happens in one ring. Bottom: several loops spread the bend and keep the volume.',
+    params: [range('bend', 'Bend', 30, 150, 120, 5, '°'), range('loops', 'Edge loops at the elbow (bottom)', 2, 7, 4, 1), range('spread', 'Loop spread (bottom)', 30, 140, 80, 5, ' px')],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const ang = -((P.bend * Math.PI) / 180) * (0.5 - 0.5 * Math.cos(S.t * 1.2));
+      const meshes = [armMesh(1, 0), armMesh(P.loops, P.spread)], results = meshes.map((m) => {
+        const cy = 0, sk = skin(m, ang, 320, cy), outline = [...sk.map((p) => p[0]), ...sk.map((p) => p[1]).reverse()], rest = [...m.map((v) => [v.x, v.top]), ...m.map((v) => [v.x, v.bot]).reverse()];
+        let thin = 99; sk.forEach((p) => { thin = Math.min(thin, Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1])); });
+        return { sk, keep: polyArea(outline) / polyArea(rest), thin: thin / 56 };
+      });
+      U.clear(ctx, H);
+      U.lanes(ctx, H, results.map((r, i) => ({
+        label: i ? `${P.loops} loops spread over ${P.spread} px` : 'one loop at the elbow', good: r.thin > 0.6,
+        verdict: `keeps ${Math.round(r.keep * 100)}% of its area, thinnest ring ${Math.round(r.thin * 100)}%`,
+        caption: i ? 'the bend is shared by several rings, so no single ring has to fold in half' : 'the one ring takes half of each bone: the inside collapses and the elbow pinches',
+      })), (c, w, h, i) => {
+        const { sk } = results[i], cy = 28 + (h - 40) * 0.42;
+        c.fillStyle = '#22323a'; c.fillRect(0, 28, w, h - 40);
+        c.save(); c.translate(0, cy);
+        c.beginPath(); sk.forEach((p, k) => (k ? c.lineTo(...p[0]) : c.moveTo(...p[0]))); [...sk].reverse().forEach((p) => c.lineTo(...p[1])); c.closePath();
+        c.fillStyle = '#d9a37a'; c.fill(); c.strokeStyle = '#7a4a34'; c.lineWidth = 2; c.stroke();
+        c.lineWidth = 1; sk.forEach((p, k) => { const wgt = meshes[i][k].w; c.strokeStyle = wgt > 0 && wgt < 1 ? C.accent : '#7a4a3480'; c.beginPath(); c.moveTo(...p[0]); c.lineTo(...p[1]); c.stroke(); });
+        c.strokeStyle = '#7a4a3480'; c.beginPath(); sk.forEach((p, k) => { const mid = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]; k ? c.lineTo(...mid) : c.moveTo(...mid); }); c.stroke();
+        const cs = Math.cos(ang), sn = Math.sin(ang); c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(80, 0); c.lineTo(320, 0); c.lineTo(320 + 240 * cs, 240 * sn); c.stroke();
+        U.circle(c, 320, 0, 5, C.ink); c.restore();
+      });
+    },
+  });
+
+  // =====================================================================================
+  // 3D ART: baking a normal map from a high-poly profile (2D)
+  // =====================================================================================
+  const LOWP = [[40, 150], [200, 92], [440, 92], [600, 150]];
+  const HIGH = (() => {
+    const low = (x) => { for (let k = 0; k < 3; k++) { const a = LOWP[k], b = LOWP[k + 1]; if (x <= b[0]) return U.lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return LOWP[3][1]; };
+    const pts = []; for (let x = 40; x <= 600; x += 2) { let s = 0, n = 0; for (let k = -22; k <= 22; k += 2) { s += low(U.clamp(x + k, 40, 600)); n++; } let y = s / n + 4;
+      [250, 300, 350, 390].forEach((c) => { y -= 7 * Math.exp(-(((x - c) / 6) ** 2)); }); y += 9 * Math.exp(-(((x - 520) / 7) ** 2)); pts.push([x, y]); }
+    return pts;
+  })();
+  const hiNormal = (k) => { const a = HIGH[Math.max(0, k - 1)], b = HIGH[Math.min(HIGH.length - 1, k + 1)], tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty); return [ty / l, -tx / l]; };
+  function bake(T, cage, smooth) {
+    const segs = [0, 1, 2].map((k) => { const a = LOWP[k], b = LOWP[k + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return { a, b, l, n: [(b[1] - a[1]) / l, -(b[0] - a[0]) / l] }; });
+    const total = segs.reduce((s, g) => s + g.l, 0), vn = [segs[0].n, ...[0, 1].map((k) => { const n = [segs[k].n[0] + segs[k + 1].n[0], segs[k].n[1] + segs[k + 1].n[1]], l = Math.hypot(...n); return [n[0] / l, n[1] / l]; }), segs[2].n];
+    const out = []; for (let t = 0; t < T; t++) {
+      let d = ((t + 0.5) / T) * total, k = 0; while (k < 2 && d > segs[k].l) { d -= segs[k].l; k++; } const g = segs[k], u = d / g.l, p = [U.lerp(g.a[0], g.b[0], u), U.lerp(g.a[1], g.b[1], u)];
+      let n = smooth ? [U.lerp(vn[k][0], vn[k + 1][0], u), U.lerp(vn[k][1], vn[k + 1][1], u)] : g.n; const nl = Math.hypot(...n); n = [n[0] / nl, n[1] / nl];
+      const o = [p[0] + n[0] * cage, p[1] + n[1] * cage], dir = [-n[0], -n[1]], maxT = cage * 2 + 1; let best = null;
+      for (let j = 0; j < HIGH.length - 1; j++) { const a = HIGH[j], b = HIGH[j + 1], sx = b[0] - a[0], sy = b[1] - a[1], den = dir[0] * sy - dir[1] * sx; if (Math.abs(den) < 1e-9) continue;
+        const tt = ((a[0] - o[0]) * sy - (a[1] - o[1]) * sx) / den, uu = ((a[0] - o[0]) * dir[1] - (a[1] - o[1]) * dir[0]) / den; if (tt >= 0 && tt <= maxT && uu >= 0 && uu <= 1 && (!best || tt < best.t)) best = { t: tt, j }; }
+      const ideal = hiNormal(Math.round((p[0] - 40) / 2));
+      out.push({ p, n, o, hit: best ? [o[0] + dir[0] * best.t, o[1] + dir[1] * best.t] : null, bn: best ? hiNormal(best.j) : null, ideal, err: best ? (Math.acos(U.clamp(hiNormal(best.j)[0] * ideal[0] + hiNormal(best.j)[1] * ideal[1], -1, 1)) * 180) / Math.PI : 90 });
+    }
+    return out;
+  }
+  define('normal-map-baking', {
+    h: 400, hint: 'A side view. The faint line is the detailed high-poly surface with rivets and a groove; the bold line is the three-segment low-poly mesh that ships. Each texel of the normal map fires a ray from the cage (dashed) back toward the mesh and stores the direction of the high-poly surface where it lands. Bottom: the same light on the low poly alone, on the low poly with the baked map, and on the high poly.',
+    params: [range('cage', 'Cage distance', 0, 40, 14, 1, ' px'), range('texels', 'Map resolution', 16, 160, 96, 8, ' texels'), toggle('smooth', 'Rays follow averaged normals', true)],
+    init: () => ({ t: 0 }),
+    update(S, dt) { S.t += dt; },
+    draw(ctx, S, P, W, H) {
+      const key = `${P.cage}|${P.texels}|${P.smooth}`; if (S.key !== key) { S.key = key; S.b = bake(P.texels, P.cage, P.smooth); }
+      const B = S.b, miss = B.filter((b) => !b.hit).length, bad = B.filter((b) => b.hit && b.err > 25).length, mean = B.filter((b) => b.hit).reduce((a, b) => a + b.err, 0) / Math.max(1, B.length - miss);
+      const la = -Math.PI / 2 + Math.sin(S.t * 0.8) * 1.1, L = [Math.cos(la), Math.sin(la)], shade = (n) => U.clamp(-(n[0] * -L[0] + n[1] * -L[1]) * 0.85 + 0.15, 0.05, 1);
+      U.clear(ctx, H);
+      U.lanes(ctx, H, [
+        { label: `baking ${P.texels} texels with a ${P.cage} px cage`, good: miss + bad === 0, verdict: miss + bad === 0 ? 'every ray found the right surface' : `${miss} missed, ${bad} hit the wrong spot`, caption: P.cage < 9 ? 'the cage sits inside the rivets: rays start under them and miss' : P.smooth ? 'the cage must wrap the whole high poly, and no further than it needs to' : 'face normals fan apart at the corners: texels there see nothing or see the same spot twice' },
+        { label: 'low poly · low poly + baked map · high poly', good: mean < 8 && miss === 0, verdict: `average error ${mean.toFixed(1)}°`, caption: 'the shipped mesh has 3 segments; the map carries the rivets and the groove' },
+      ], (c, w, h, i) => {
+        c.fillStyle = '#1c282d'; c.fillRect(0, 28, w, h - 40);
+        if (i === 0) {
+          c.save(); c.translate(0, 20);
+          c.strokeStyle = '#ffffff40'; c.lineWidth = 6; c.beginPath(); HIGH.forEach((p, k) => (k ? c.lineTo(...p) : c.moveTo(...p))); c.stroke();
+          B.forEach((b, k) => { if (k % Math.max(1, Math.round(P.texels / 48))) return; c.strokeStyle = b.hit ? (b.err > 25 ? C.accent : C.good + 'aa') : C.bad; c.lineWidth = 1; c.beginPath(); c.moveTo(...b.o); c.lineTo(...(b.hit || [b.o[0] - b.n[0] * P.cage * 2, b.o[1] - b.n[1] * P.cage * 2])); c.stroke(); });
+          c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); LOWP.forEach((p, k) => (k ? c.lineTo(...p) : c.moveTo(...p))); c.stroke();
+          c.setLineDash([4, 4]); c.strokeStyle = C.info; c.lineWidth = 1; c.beginPath(); B.forEach((b, k) => (k ? c.lineTo(...b.o) : c.moveTo(...b.o))); c.stroke(); c.setLineDash([]);
+          c.restore(); return;
+        }
+        const strips = [B.map((b) => b.n), B.map((b) => b.bn), B.map((b) => b.ideal)], sh = (h - 64) / 3;
+        strips.forEach((ns, s) => { const y = 34 + s * (sh + 6); ns.forEach((n, k) => { const x0 = 40 + (k / B.length) * 560, x1 = 40 + ((k + 1) / B.length) * 560; if (!n) { c.fillStyle = '#ff3df0'; c.fillRect(x0, y, x1 - x0 + 0.5, sh); return; } const v = shade(n); c.fillStyle = rgb2hex([200 * v + 20, 170 * v + 20, 140 * v + 25]); c.fillRect(x0, y, x1 - x0 + 0.5, sh); }); });
+      });
+    },
+  });
