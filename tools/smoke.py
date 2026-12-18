@@ -78,7 +78,7 @@ def main():
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, f"Horizontal overflow at {width}px"
         page.set_viewport_size({"width": 1366, "height": 900})
 
-        # 2. Core lesson pages: demo canvas, fidelity badge, syntax-highlighted code, engine tabs, inline quiz
+        # 2. Core lesson pages: demo canvas, fidelity badge, syntax-highlighted code, inline quiz
         checked_lessons = [
             "bsp-trees",
             "compute-shaders",
@@ -105,17 +105,22 @@ def main():
             assert page.locator(".code-block pre").count() >= 1, f"Missing code block on {slug}"
             assert page.locator("[data-lesson-quiz]").count() == 1, f"Missing quick check on {slug}"
 
-        # Interactive check on bsp-trees: pause, step, engine tab switch, quick check click
+        # Interactive check on bsp-trees: pause, step, quick check click, agent panel
         page.goto(f"{base}/lessons/bsp-trees/", wait_until="networkidle")
         page.wait_for_selector(".demo canvas")
         page.locator('[data-a="pause"]').click()
         assert page.locator('[data-a="pause"]').get_attribute("aria-label") == "Play"
         page.locator(".demo-more summary").click()
         page.locator('[data-a="step"]').click()
-        page.locator('[data-engine-tab="godot"]').click()
-        assert page.locator('[data-engine-panel="godot"]').is_visible()
         page.locator("[data-lesson-quiz] .check-option").first.click()
         assert page.locator("[data-lesson-quiz] .check-feedback").is_visible()
+        assert page.locator(".agent-panel").count() == 1, "Missing agent panel on bsp-trees"
+        assert page.locator("[data-mark-done]").count() == 1, "Missing mark-as-done button"
+
+        # The agent material lives on its own page: spec and engine notes, kept off the lesson
+        page.goto(f"{base}/lessons/bsp-trees/agent/", wait_until="networkidle")
+        assert page.locator("h2", has_text="Implementation spec").count() == 1, "Agent page has no spec"
+        assert page.locator("h2", has_text="Engine notes").count() == 1, "Agent page has no engine notes"
 
         # 3. Demos gallery: poster-first canvases
         page.goto(f"{base}/demos/", wait_until="networkidle")
