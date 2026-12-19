@@ -150,5 +150,34 @@
    "The avoidance time horizon must drop to zero inside canyons so units stop predicting walls"
   ],
   "why": "Agent-agent ORCA knows nothing about walls. RVO2 adds obstacle lines separately, and the preferred velocity must follow a path around walls. ORCA scales with neighbor count; a time horizon of zero disables avoidance."
+ },
+ "influence-maps": {
+  "question": "A tactics AI stamps each enemy's threat (falloff exponent 4, range 6 cells) into a grid, computes safe = 1 - threat for every cell, and sends the agent to the highest cell. In playtests the agent sometimes sprints to the far corner of the level even though empty ground is three cells away. What is missing?",
+  "answers": [
+   "Multiply the safe map by an interest template that fades to zero at the agent's reach, so nearer cells outscore far ones",
+   "Shrink the threat range so more of the grid scores 1 and the corner is no longer the only empty ground",
+   "Add the ally threat map to the result so cells near allies score higher and pull the agent back toward the group"
+  ],
+  "why": "Every cell outside all the threat circles scores exactly 1 after the inverse, so the highest value is a tie across all of them, and the scan order decides which one wins. Multiplying by a circle around the agent that falls from 1 at its feet to 0 at its reach breaks the tie toward the nearest empty cell. Shrinking the threat range only adds more tied cells, and the ally map answers a different question. This is the interest template in Dave Mark's tactical influence maps.",
+  "practice": [
+   {
+    "question": "A strong enemy has strength 2 and stamps a linear falloff (n = 1) over 8 cells. What value does it write into a cell whose centre is 2 cells away?",
+    "answers": [
+     "1.5, from 2 × (1 − 2/8)",
+     "0.75, from 1 × (1 − 2/8): the strength only changes the range",
+     "About 1.99, from 2 × (1 − (2/8)⁴)"
+    ],
+    "why": "The stamp is strength × (1 − (distance ÷ range)ⁿ). With n = 1 that is 2 × (1 − 0.25) = 1.5. Strength scales the values, not the radius, so a strong unit starts at 2 and still falls to 0 at 8 cells. The last answer uses n = 4, the exponent for threat, which stays near the top across most of the range."
+   },
+   {
+    "question": "Two enemies' threat circles overlap on one cell, each contributing 0.7. The safe-spot recipe computes 1 - threat for that cell and later multiplies it with another inverted map. What goes wrong, and what fixes it?",
+    "answers": [
+     "The sum is 1.4, so 1 − 1.4 = −0.4; clamp or normalise the threat to 0 to 1 before inverting, or a negative times a negative becomes a high score",
+     "Nothing: negative scores simply rank below zero, so the cell is never chosen and the recipe is unaffected",
+     "The cell is counted twice; divide by the number of overlapping enemies so each cell keeps a single enemy's value"
+    ],
+    "why": "Overlapping circles add, so a cell can exceed 1 and the inverse can go below 0. Ranking negatives below zero works only until another multiplication: two negative factors give a positive product, and the most dangerous cell scores highly. Clamping or normalising keeps every map in the 0 to 1 range that the recipe assumes. Dividing by the overlap count would throw away the point of the map, which is that crowded ground is worse."
+   }
+  ]
  }
 }

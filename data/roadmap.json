@@ -1056,7 +1056,7 @@
         },
         {
           "slug": "influence-maps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Influence maps",
           "chapter": "ai",
