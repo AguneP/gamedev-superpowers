@@ -2,7 +2,7 @@
 
 "The jump feels floaty" is not something you can test. "The jump peaks at 2.1 m after 0.45 s and the player is airborne for 0.9 s" is. Log the thing, turn it into a few numbers, and compare them to a target and to the run before your change.
 
-How to log from each engine: [Godot](godot.md), [Unity](unity.md), [Unreal](unreal.md), [web](web.md). Run with a fixed time step ([determinism.md](determinism.md)) so a number means the same thing every run. Examples below use Python with `numpy` and `matplotlib`.
+How to log from each engine: [Godot](../game-verify-godot/SKILL.md), [Unity](../game-verify-unity/SKILL.md), [Unreal](../game-verify-unreal/SKILL.md), [web](../game-verify-web/SKILL.md). Run with a fixed time step ([determinism.md](determinism.md)) so a number means the same thing every run. Examples below use Python with `numpy` and `matplotlib`.
 
 ## The jump arc
 

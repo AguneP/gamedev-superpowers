@@ -41,7 +41,7 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/public/handboo
 | `data/library.json` | Books that lessons cite |
 | `data/terms.json` | Other names for each lesson (acronyms, engine and product names), shown in the skills and used by search |
 | `data/builds.json` | The from-scratch projects on `/build/` and in the `game-builds` skill: steps, each with a check, lessons and sources |
-| `data/verify/*.md` | The `game-verify` skill: how to check a change in each engine and for each kind of problem |
+| `data/verify/` | `game-verify` measurement recipes (`*.md`) and the per-engine verification skills under `data/verify/engines/<engine>/` |
 | `data/incoming/` | Staging area for a new chapter. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <chapter>` |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
 

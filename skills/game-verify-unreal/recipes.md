@@ -1,5 +1,7 @@
 # Verify in Unreal Engine 5
 
+**Contents:** Flags worth knowing · Automation tests · Fix the frame step · Screenshots · Frame time · Common traps · Sources
+
 Run tests without a window, fix the frame rate, take screenshots, record frame time. Checked against the Epic docs (the pages say UE 5.9). Where a command is not on an official page, the text says so. Nothing was run on a local Unreal install, so run each command once before you trust it.
 
 ## Flags worth knowing
@@ -65,7 +67,7 @@ RunUAT.bat RunUnreal -test=UE.TargetAutomation  -runtest=MyGame.Movement -projec
 
 ## Fix the frame step
 
-- `-deterministic` gives a fixed time step and fixed random seed. `-fps=60` sets the fixed tick rate. `-benchmark` turns on benchmark mode. Use them together for a repeatable run, and read [determinism.md](determinism.md).
+- `-deterministic` gives a fixed time step and fixed random seed. `-fps=60` sets the fixed tick rate. `-benchmark` turns on benchmark mode. Use them together for a repeatable run, and read [determinism.md](../game-verify/determinism.md).
 - A fixed step makes every frame the same game time, so a log row means the same thing on a slow and a fast machine.
 
 ## Screenshots
@@ -75,14 +77,14 @@ Needs a renderer, so not `-nullrhi`. Use `-RenderOffScreen` or a real window.
 - Console: `HighResShot 2` (twice the screen resolution), `HighResShot 3840x2160`, or `Shot` (the F9 key). Full form: `HighResShot filename=PATH (XxY or multiplier) CaptureX CaptureY CaptureW CaptureH ...`.
 - Files go to `Saved/Screenshots/Windows` unless you give a path.
 - Run it at startup: `-ExecCmds="HighResShot 1920x1080"`. Give the world a frame or two to finish loading first, in a test with a latent command.
-- View modes for debug pictures: `viewmode wireframe`, `viewmode unlit`, `viewmode lightingonly`, `viewmode shadercomplexity`, `viewmode lightcomplexity`. See [visual.md](visual.md).
+- View modes for debug pictures: `viewmode wireframe`, `viewmode unlit`, `viewmode lightingonly`, `viewmode shadercomplexity`, `viewmode lightcomplexity`. See [visual.md](../game-verify/visual.md).
 
 ## Frame time
 
 On screen, as text you can read from a screenshot or the log:
 
 - `stat unit` shows Frame, Game, Draw, GPU, RHIT and DynRes thread times in ms. The biggest one is the bottleneck.
-- `stat fps` shows frames per second. Prefer ms from `stat unit`. See [performance.md](performance.md).
+- `stat fps` shows frames per second. Prefer ms from `stat unit`. See [performance.md](../game-verify/performance.md).
 - `stat GPU` shows GPU cost per pass. `stat SceneRendering` shows general rendering counts.
 - `stat startfile` and `stat stopfile` record stats over time into `Saved/Profiling/UnrealStats` as a `.uestats` file for the editor's Session Frontend.
 
@@ -90,7 +92,7 @@ On screen, as text you can read from a screenshot or the log:
 
 A light profiler that writes one row per frame. The 4.27 docs give: console `csvprofile start`, `csvprofile stop`, `csvprofile frames=N` for a fixed number of frames, output in `Saved/Profiling/CSV`. The current docs page was empty when I fetched it, so check these names in your build with the console's autocomplete. The command-line reference lists related flags: `csvCaptureFrames`, `csvCategories`, `csvMetadata`, `csvGpuStats` and `ExitAfterCsvProfiling`.
 
-Read the CSV with Python (one column per stat, such as `FrameTime`, `GameThreadTime`, `RenderThreadTime`, `GPUTime`; the names depend on the categories you enabled) and use the code in [performance.md](performance.md).
+Read the CSV with Python (one column per stat, such as `FrameTime`, `GameThreadTime`, `RenderThreadTime`, `GPUTime`; the names depend on the categories you enabled) and use the code in [performance.md](../game-verify/performance.md).
 
 ### Unreal Insights
 
@@ -109,7 +111,7 @@ UnrealEditor.exe MyGame.uproject -game -trace=cpu,frame,bookmark -tracefile=C:\t
 
 - `-nullrhi` plus screenshot commands gives no image. Switch to `-RenderOffScreen`.
 - The editor in PIE has editor overhead. Time a `-game` run or a packaged build.
-- First frames are slow while shaders compile. Skip them or measure twice ([performance.md](performance.md)).
+- First frames are slow while shaders compile. Skip them or measure twice ([performance.md](../game-verify/performance.md)).
 
 ## Sources
 

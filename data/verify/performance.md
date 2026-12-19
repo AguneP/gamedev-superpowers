@@ -2,7 +2,7 @@
 
 "It lags" becomes a table of numbers: how long each frame took, how often a frame was far worse than usual, and what the CPU, the GPU and the garbage collector did. Take the same measurement before and after a change, on the same machine, with the same scene.
 
-Recipes for each engine's counters: [Godot](godot.md), [Unity](unity.md), [Unreal](unreal.md), [web](web.md).
+Recipes for each engine's counters: [Godot](../game-verify-godot/SKILL.md), [Unity](../game-verify-unity/SKILL.md), [Unreal](../game-verify-unreal/SKILL.md), [web](../game-verify-web/SKILL.md).
 
 ## Use frame time, not FPS
 
@@ -26,9 +26,9 @@ Android's game-loop docs use the same figure: a 16.7 ms refresh period at 60 fps
 Frame sources:
 
 - Godot: `var t := Time.get_ticks_usec()`; each `_process`, `frame_ms = (t - last) / 1000.0`.
-- Unity: `Time.unscaledDeltaTime * 1000`. Or the Performance Testing package ([unity.md](unity.md)).
-- Unreal: the CSV Profiler's per-frame rows ([unreal.md](unreal.md)).
-- Web: differences between `requestAnimationFrame` timestamps ([web.md](web.md)).
+- Unity: `Time.unscaledDeltaTime * 1000`. Or the Performance Testing package ([game-verify-unity](../game-verify-unity/recipes.md)).
+- Unreal: the CSV Profiler's per-frame rows ([game-verify-unreal](../game-verify-unreal/recipes.md)).
+- Web: differences between `requestAnimationFrame` timestamps ([game-verify-web](../game-verify-web/recipes.md)).
 
 ```python
 # frame_stats.py  usage: python frame_stats.py frames.csv   (one column or a column named frame_ms; ms per frame)
@@ -114,6 +114,32 @@ A straight line means a fixed cost per object. A curve that bends up points at p
 - Web: `PerformanceObserver` with `long-animation-frame` entries gives JSON for frames over 50 ms. It is Chromium-only and experimental.
 
 Best habit: log numbers to a CSV from inside the game, then run the Python above. It works in every engine and gives you before and after in the same format.
+
+## Vet the number before reporting it
+
+A before-and-after timing is the easiest proof to get wrong by accident: a warm shader cache, thermal throttling, a culled scene, or an untuned build can fake a speedup. Check these before reporting or acting on a number (for a quick ballpark, one run is fine if you say it is one run and still check errors and that the work ran; a choice between designs is never a ballpark):
+
+1. **Write the claim first.** State the exact sentence you intend to report ("p50 frame time at 5,000 units drops from 21 ms to under 16.7 ms") and inspect the probe to see what it times, counts, and ignores.
+2. **Name the limiter ("why not double?").** Find what bounds the frame in a separate profiler or counter run (profilers add overhead, so do not report numbers from the profiled run). A guess from reading code is not a limiter. If a change did not move frame time, the limiter explains why.
+3. **Compare tuned sides.** Run before and after the same way players run it: same build type (standalone/release, not editor), same resolution, camera, vsync off, and warm-up state. An untuned side compares configurations, not code.
+4. **Sanity-check against limits.** Do the arithmetic. Cutting a pass that took 10% of the frame can lower total frame time by at most ~10% (about 11% speedup). A bigger jump means something else stopped running, cached out, or broke.
+5. **Check errors and correctness.** Log console errors, shader warnings, dropped physics steps, and rendered output counts alongside frame time. Fast rejections, broken shaders, or skipped updates look fast on a timer.
+6. **Alternate runs for repeatability.** Run each side at least 5 times, alternating (`A, B, A, B, ...`) so thermal throttling, background OS work, and caches favor neither. Report the **median and range**. A gap smaller than the run-to-run spread is **no measurable difference**.
+7. **Confirm the work actually happened.** Verify the measured objects were on screen (not frustum-culled), shaders compiled, draw calls and entity counts matched the target, and headless mode did not report 0 ms GPU time.
+
+**Report a clear verdict:** lead with **faster**, **slower**, **no measurable difference**, or **inconclusive**, with the unit, run count, range, and limiter (for example: *"faster: p50 21.4 ms -> 11.2 ms, median of 5 alternating runs, range 10.9–11.6 ms after, now bound by shadow-map rendering on GPU"*). Report **inconclusive** when you cannot name the limiter, a side ran untuned, or you could not check that the work ran without errors.
+
+## Order of attack: cheapest cut first
+
+Once the profile names the limiter, try cuts in this order and stop as soon as the frame fits its budget:
+
+1. **Don't do it.** Cut work whose output is invisible, culled, or overwritten before use.
+2. **Don't do it again.** Cache static bounds, materials, lookups, or baked lighting instead of recomputing every frame.
+3. **Do it less.** Replace O(n²) scans with a spatial grid, lower update rate for distant AI, reduce draw calls with instancing, or use LODs.
+4. **Do it later.** Preload or stream chunks and warm shaders ahead of time instead of stalling on first spawn.
+5. **Do it when they are not looking.** Spread heavy rebuilds across frames (time slicing) or hide them behind transitions.
+6. **Do it concurrently.** Move independent CPU work to jobs or workers only after algorithmic and draw-call costs are already under control.
+7. **Do it cheaper.** Micro-optimize shaders, memory layouts, or tight inner loops last.
 
 ## Sources
 

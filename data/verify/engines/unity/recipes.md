@@ -1,7 +1,5 @@
 # Verify in Unity 6
 
-**Contents:** Run from the command line · Unity Test Framework · Press buttons: the Input System test fixture · Step time by hand · Log a trajectory · Screenshots · Frame time and allocations · Performance Testing package · Sources
-
 Run code without the editor window, press buttons from a test, step time by hand, grab a frame and read the profiler. Checked against the Unity 6 manual and script reference. Nothing was run on a local Unity install, so run each recipe once before you trust it.
 
 ## Run from the command line
@@ -105,7 +103,7 @@ public class TrajectoryLog : MonoBehaviour
 }
 ```
 
-Log in `FixedUpdate` for physics objects and in `LateUpdate` for cameras. Analysis is in [feel.md](feel.md).
+Log in `FixedUpdate` for physics objects and in `LateUpdate` for cameras. Analysis is in [feel.md](../game-verify/feel.md).
 
 ## Screenshots
 
@@ -122,7 +120,7 @@ IEnumerator Shot(string path)
 }
 ```
 
-`ScreenCapture.CaptureScreenshot(filename)` saves the final frame shown to the player, not one camera. To get the pixels in memory, use `ScreenCapture.CaptureScreenshotIntoRenderTexture(rt)` after the end of the frame, then `AsyncGPUReadback.Request(rt, 0, TextureFormat.RGBA32, callback)`. Or render a camera into a `RenderTexture`, call `Texture2D.ReadPixels(new Rect(0,0,w,h), 0, 0)` with that texture active, and `ImageConversion.EncodeToPNG(tex)` (the texture must be readable). Compare images in [visual.md](visual.md). In URP, the Rendering Debugger (Ctrl+Backspace in a development build) switches to overdraw and wireframe views.
+`ScreenCapture.CaptureScreenshot(filename)` saves the final frame shown to the player, not one camera. To get the pixels in memory, use `ScreenCapture.CaptureScreenshotIntoRenderTexture(rt)` after the end of the frame, then `AsyncGPUReadback.Request(rt, 0, TextureFormat.RGBA32, callback)`. Or render a camera into a `RenderTexture`, call `Texture2D.ReadPixels(new Rect(0,0,w,h), 0, 0)` with that texture active, and `ImageConversion.EncodeToPNG(tex)` (the texture must be readable). Compare images in [visual.md](../game-verify/visual.md). In URP, the Rendering Debugger (Ctrl+Backspace in a development build) switches to overdraw and wireframe views.
 
 ## Frame time and allocations
 

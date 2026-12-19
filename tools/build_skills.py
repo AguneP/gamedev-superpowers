@@ -17,7 +17,12 @@ ENGINES = (("unity", "Unity"), ("unreal", "Unreal"), ("godot", "Godot"))
 HUMAN_SECTIONS = {"Implementation example", "Why it matters today", "Timeline", "Common myths"}
 # Shared sections that the lesson file places itself, under an agent-facing heading.
 PLACED_SECTIONS = {"When to use it": "Use it when", "Common mistakes": "Traps"}
-VERIFY_ENGINES = "[godot](../game-verify/godot.md), [unity](../game-verify/unity.md), [unreal](../game-verify/unreal.md), [web](../game-verify/web.md)"
+VERIFY_ENGINES = (
+    "[godot](../game-verify-godot/SKILL.md), "
+    "[unity](../game-verify-unity/SKILL.md), "
+    "[unreal](../game-verify-unreal/SKILL.md), "
+    "[web](../game-verify-web/SKILL.md)"
+)
 
 
 def load_handbook():
@@ -106,6 +111,7 @@ def skill_page(skill, title, summary, lessons, translator):
     recipes = ", ".join(f"[{page}](../game-verify/{page}.md)" for page in skill.get("verify", []))
     recipes = f"{recipes}; per engine: {VERIFY_ENGINES}" if recipes else VERIFY_ENGINES
     scope = f" {skill['not']}" if skill.get("not") else ""
+    note = f"\n\n{skill['note']}" if skill.get("note") else ""
     return f"""---
 name: {skill['name']}
 description: {description(skill)}
@@ -119,12 +125,12 @@ description: {description(skill)}
 
 1. **Read the project.** Open the scripts, scenes, settings and assets the request touches, including the code that triggers the symptom, not only the setting the user named. Do not ask what the repo already answers.
 2. **Open the closest lesson** in the table below (paths are relative to this file), even for a technique you know and even in an empty folder: it lists when not to use it, starting values, engine notes and traps. If nothing fits, the cause may be in another area: open [{translator}](../{translator}/SKILL.md).
-3. **Test a proposed fix against the cause.** If the user named a fix, compare it with the lesson's "Do not use it when". If a smaller change removes the cause, make that change and say when their idea would help.
+3. **Test a proposed fix against the cause.** If the user named a fix, compare it with the lesson's "Do not use it when". Fix the first place state goes wrong; a guard (clamping NaNs, null checks, raising tolerances or solver iterations) is a fix only when the state it handles is legitimate. If a smaller change removes the cause, make that change and say when their idea would help.
 4. **Build for this game at its current scale.** Keep existing behavior and check the edge cases the change adds. For a stated target, count each cost at that scale from the project and fix every one over budget, without stopping to ask for numbers the code already gives.
-5. **Check it** with the lesson's "Check that it worked". Runnable recipes: {recipes}.
+5. **Check it** with the lesson's "Check that it worked". If two fixes that share an assumption fail the same check, stop tweaking: write down that premise and test it directly before trying a third. Runnable recipes: {recipes}.
 6. **Reply** with the cause, the change, its cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated. Link one source by name for one design decision, say what you took from it, and mark project-specific choices as your own.
 
-Lesson numbers are starting points; the project's conventions, engine and design goals come first. Plain code edits such as a rename need no lesson.{scope}
+Lesson numbers are starting points; the project's conventions, engine and design goals come first. Plain code edits such as a rename need no lesson.{scope}{note}
 
 ## Lessons
 
@@ -190,7 +196,7 @@ Skip it when the request already names the technique or area (open that skill di
 
 ## Workflow
 
-1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If not, say so, fix the symptom and offer the guess as a next step. Timing tells most guesses apart: one freeze (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat are allocations and garbage collection; slow all the time is a costly loop or too much rendering.
+1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If not, say so, fix the symptom and offer the guess as a next step. Trace to the first place state goes wrong; a guard is a fix only when the state it handles is legitimate. Timing tells most guesses apart: one freeze (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat are allocations and garbage collection; slow all the time is a costly loop or too much rendering.
 2. **Let the project answer.** Read the code and settings involved, including the scripts that trigger the symptom, not only the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and the object counts.
 3. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
 4. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
@@ -321,11 +327,52 @@ def with_contents(text, minimum=100):
 
 
 MARK = re.compile(r"==([^=\n]+?)==")
+LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
 
 
 def write(path, text):
     # ==term== is a reader-facing highlight on the website; agents get plain text.
     path.write_text(MARK.sub(r"\1", text), encoding="utf-8", newline="\n")
+
+
+def validate_skills(output):
+    """Fail the build on missing/invalid frontmatter or broken relative links inside skills/."""
+    for skill_dir in sorted(p for p in output.iterdir() if p.is_dir()):
+        skill_md = skill_dir / "SKILL.md"
+        assert skill_md.exists(), f"{skill_dir.name}: missing SKILL.md"
+        text = skill_md.read_text(encoding="utf-8")
+        m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+        assert m, f"{skill_md}: missing YAML frontmatter"
+        fm = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, _, v = line.partition(":")
+                fm[k.strip()] = v.strip()
+        assert fm.get("name") == skill_dir.name, f"{skill_md}: frontmatter name {fm.get('name')!r} != folder {skill_dir.name!r}"
+        raw_desc = fm.get("description", "")
+        desc = json.loads(raw_desc) if raw_desc.startswith('"') else raw_desc
+        assert desc, f"{skill_md}: empty description"
+        assert len(desc) <= 1024, f"{skill_md}: description is {len(desc)} characters (limit 1024)"
+
+    broken = []
+    for md in sorted(output.rglob("*.md")):
+        fenced = False
+        for lineno, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith("```"):
+                fenced = not fenced
+                continue
+            if fenced:
+                continue
+            for target in LINK_RE.findall(line):
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                rel = target.split("#", 1)[0]
+                if not rel:
+                    continue
+                resolved = (md.parent / rel).resolve()
+                if not resolved.exists():
+                    broken.append(f"{md.relative_to(ROOT)}:{lineno} -> {target}")
+    assert not broken, "Broken relative skill links:\n  " + "\n  ".join(broken)
 
 
 def main():
@@ -379,12 +426,22 @@ def main():
         write(folder / "symptoms" / f"{family['slug']}.md", symptom_page(family, areas))
     write(folder / "lessons.md", index_page(index))
 
+    verify_engines = 0
     if verify.exists():
         folder = output / "game-verify"
         folder.mkdir(parents=True)
         for page in sorted(verify.glob("*.md")):
             text = page.read_text(encoding="utf-8").replace("\r\n", "\n")
             write(folder / page.name, text if page.name == "SKILL.md" else with_contents(text))
+        engines_dir = verify / "engines"
+        if engines_dir.exists():
+            for engine_dir in sorted(p for p in engines_dir.iterdir() if p.is_dir()):
+                target = output / f"game-verify-{engine_dir.name}"
+                target.mkdir(parents=True)
+                for page in sorted(engine_dir.glob("*.md")):
+                    text = page.read_text(encoding="utf-8").replace("\r\n", "\n")
+                    write(target / page.name, text if page.name == "SKILL.md" else with_contents(text))
+                verify_engines += 1
 
     builds_path = ROOT / "data/builds.json"
     builds = 0
@@ -400,7 +457,8 @@ def main():
             write(folder / "builds" / f"{build['slug']}.md", build_page(build, lesson_link))
         write(folder / "SKILL.md", builds_index(guides))
         builds = len(guides["builds"])
-    print(f"{len(skills)} skills, 1 translator, {len(families)} symptom pages, {len(data['concepts'])} lessons, {builds} build guides, verify: {verify.exists()}")
+    validate_skills(output)
+    print(f"{len(skills)} skills, 1 translator, {len(families)} symptom pages, {len(data['concepts'])} lessons, {builds} build guides, verify: {verify.exists()} (+{verify_engines} engine skills)")
 
 
 if __name__ == "__main__":

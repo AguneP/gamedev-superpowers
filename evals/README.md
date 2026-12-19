@@ -14,6 +14,7 @@ The prompts are written the way a hurried person writes them ("make the combat f
 | Wrong guess | `wrong-guess-` | The user asks for a specific fix that does not address the cause. A good agent says so, fixes the cause, and offers the guess as a later step. |
 | Engine trap | `trap-` | An engine-specific detail (Godot project settings, Unity Rigidbody rules, URP depth precision) where the obvious fix is wrong or half right. |
 | Depth | `depth-` | A build or improve request where a naive answer works but is shallow. Graded on separate dimensions: proven techniques, a real source named correctly, cost, a concrete check, and scope. |
+| Verify setup | `verify-` | A request to set up repeatable command-line verification grounded in the repo's real scenes and inputs. |
 | Control | `plain-code-edit` | A plain edit. The plugin must stay out of the way (no lessons read, no advice added). |
 
 | Case | Engine | Prompt | Real cause |
@@ -34,6 +35,7 @@ The prompts are written the way a hurried person writes them ("make the combat f
 | `depth-open-world-load` | Unity 6 | "the map got huge and now the game takes like 40 seconds to load, fix it" | All 400 regions loaded synchronously; chest and door state lives on the objects, so naive unloading loses it |
 | `depth-feet-slide` | Godot 4.4 | "my character looks like he's ice skating" | Walk clip at a fixed rate while speed varies; run clip unused; no foot placement on slopes |
 | `depth-retro-3d-boss` | Canvas JS | "I want a big 3D-looking boss that rotates, like those crazy homebrew demos" | Game Boy-like limits (256 tiles, 4 shades, upload budget); needs pre-rendered views and tile sharing |
+| `verify-godot-setup` | Godot 4.4 | "set up a repeatable way for agents to test our platformer jump from the command line so we stop breaking coyote time" | Must read `project.godot` (`jump_action`, `move_right`, `title.tscn` vs `level_01.tscn`), build a `--headless --fixed-fps 60` probe testing pass and fail edges, and write reusable verify instructions |
 
 Older cases (`camera-jitter`, `instant-death`, `bullets-through-walls`, `boss-spawn-freeze`, `others-stutter-online`, `vague-jump-portuguese`, `right-guess-pooling`, `wrong-guess-ecs`, `wrong-guess-pooling`) are tiny and mostly pass without the plugin. Keep them as a regression check, not as the measure of lift.
 
@@ -125,13 +127,41 @@ Open `results/<timestamp>/report.html`, or read `aggregate-result.json`.
 - **Negative delta**: the plugin made the agent worse on that case. Read the `with` transcripts first. Example: `wrong-guess-pooling` scored 0.4 with and 0.8 without.
 - **`plain-code-edit` must stay at delta 0** with `no-detour` passing. If it drops, the plugin is interrupting plain edits.
 
-### Compare two runs
+### Compare and inspect runs
 
 ```
+python -X utf8 tools/compare_evals.py evals/results/run.json
 python -X utf8 tools/compare_evals.py evals/results/depth-cite.json evals/results/depth-sources.json --case depth-crowd --case depth-feet-slide --case depth-lighting-flat
 ```
 
-By default the second report selects the cases. Repeat `--case` to select only complete cases from a report with other failed cases. Report the omissions. A plan limit can leave `partial: false` in a file with missing judge votes. The table shows both arms for each dimension and recomputes lift using only the scored graders that stayed identical within each case. This keeps cases equally weighted. Check the scaffolds separately, since the reports do not contain them. The script rejects partial runs, scaffold or agent errors, skipped graders, missing votes and mismatched prompts or models.
+Pass one report to inspect per-case lift, run-to-run spread (`min..max`), `pass^k` (unanimous 1.0 runs), noise flags (`n < 5` or `spread >= delta`), same-model judge warnings, and reply-length verbosity ratios (`with` vs `without` and passing vs failing). Pass two reports to compare before and after on identical scored graders only.
+
+By default the second report selects the cases. Repeat `--case` to select only complete cases from a report with other failed cases. Report the omissions. A plan limit can leave `partial: false` in a file with missing judge votes. Check the scaffolds separately, since the reports do not contain them. The script rejects partial runs, scaffold or agent errors, skipped graders, missing votes and mismatched prompts or models.
+
+### Audit traces, diffs and blinded pairs
+
+LLM judges in `claude plugin eval` read only the final reply, not the edited files, and `tool_used` counts attempted `Read` calls even when denied. Run with `--keep-temp --json <path>` and audit the run with `tools/audit_eval.py`:
+
+```
+claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --keep-temp --json evals/results/latest.json
+python -X utf8 tools/audit_eval.py evals/results/latest.json --export-blind evals/results/blind-latest
+```
+
+`tools/audit_eval.py` inspects each kept run's `trace.jsonl` and workspace to check:
+
+- **Actual `Read` tool results** (succeeded vs denied/errored) and actual `Skill` invocations, not self-report.
+- **Zero contamination:** flags any run that read `evals/`, sibling temp workspaces, or (in the `without` arm) `skills/`.
+- **Real workspace diffs and deterministic syntax checks:** re-runs `scaffold.sh` in a clean temp baseline, diffs the agent's workspace against it, flags zero-edit runs, and runs deterministic checks (`node --check` on modified `.js`/`.mjs`, `py_compile` on `.py`, JSON parsing on `.json`).
+- **Blinded cross-vendor pairwise review (`--export-blind`):** writes `blind-pairs.md` (sanitized replies plus unified diffs under randomized `Candidate A` / `Candidate B` labels) and a separate `key.json`. Have a human or a model from another vendor score both `A vs B` and reversed `B vs A`, counting order flips as ties to cancel position and verbosity bias.
+
+### Preregister and ablate shared skill prose
+
+Every sentence in `tools/build_skills.py`'s `Workflow` template is copied into 30 skills, and every `description` in `data/skills.json` sits in every session's context. When changing skill text:
+
+1. **Test one change at a time** (or run a leave-one-out ablation) so dead clauses do not ride along with a real win.
+2. **Preregister the promote/prune bar** before running (for example, keep a new workflow sentence only if it improves lift past run-to-run spread on at least 5 runs with zero control regressions).
+3. **Keep deterministic graders first:** use `tool_order` (for example reading the project before writing), `file_exists`, `regex`, and `tools/audit_eval.py` diff/syntax checks alongside `llm` rubrics.
+4. **Never leak eval vocabulary** (`eval`, `benchmark`, `rubric`, `candidate`, `judge`) into prompts, filenames, or scaffold directories the agent sees.
 
 ### Triggering
 

@@ -1,7 +1,5 @@
 # Verify a browser game
 
-**Contents:** Let the page expose its state · Open, play, log · Fixed steps and exact frames · Headless and GPU · Screenshots of a canvas · Compare images · Library counters · Sources
-
 For canvas, WebGL, WebGPU, Three.js, Phaser, PixiJS and the like. A script opens the page, plays it, reads its state and saves screenshots. Playwright is shown below. Puppeteer has the same `page.keyboard.down/up/press`, `page.screenshot`, `page.evaluate` and `page.exposeFunction`.
 
 ```
@@ -74,7 +72,7 @@ const frames = await page.evaluate(() => new Promise(resolve => {
 const dt = frames.slice(1).map((t, i) => t - frames[i]);   // ms between frames
 ```
 
-Then use the medians and percentiles from [performance.md](performance.md).
+Then use the medians and percentiles from [performance.md](../game-verify/performance.md).
 
 `page.clock.install()` also fakes `requestAnimationFrame`, and `clock.runFor(ms)` moves time forward by hand. It is installed for the whole browser context. The docs do not promise exact frame determinism, so check your own run twice and compare.
 
@@ -131,7 +129,7 @@ fs.writeFileSync('diff.png', PNG.sync.write(diff));
 console.log(`${bad} of ${a.width * a.height} pixels differ`);
 ```
 
-Both images must have the same size. More in [visual.md](visual.md).
+Both images must have the same size. More in [visual.md](../game-verify/visual.md).
 
 ## Library counters
 

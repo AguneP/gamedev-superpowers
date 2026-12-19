@@ -55,13 +55,13 @@ ev.pressed = true
 Input.parse_input_event(ev)
 ```
 
-Read the CSV next: [feel.md](feel.md) has the maths for arcs and windows.
+Read the CSV next: [feel.md](../game-verify/feel.md) has the maths for arcs and windows.
 
 ## Make it repeatable
 
 - Fix the physics rate: `Engine.physics_ticks_per_second` (int, default 60). `Engine.max_physics_steps_per_frame` (default 8) caps catch-up steps on a slow frame.
 - `Engine.time_scale` speeds the game up. It does not change `physics_ticks_per_second`, so a high scale can hit the step cap.
-- Seed randomness: `var rng := RandomNumberGenerator.new(); rng.seed = 12345`. Set the seed before you restore a saved `state`. See [determinism.md](determinism.md).
+- Seed randomness: `var rng := RandomNumberGenerator.new(); rng.seed = 12345`. Set the seed before you restore a saved `state`. See [determinism.md](../game-verify/determinism.md).
 
 ## Screenshots need rendering
 
@@ -76,7 +76,7 @@ img.save_png("user://shot.png")
 - `get_image()` copies from the GPU and the docs warn against doing it every frame. Take a few shots, not hundreds.
 - `Image.save_png(path)` writes the file. `user://` is the project's user data folder. Print `ProjectSettings.globalize_path()` to learn the real path.
 - For a sequence, use Movie Maker: `godot --path . --write-movie out.avi --fixed-fps 30 --quit-after 300`. Use a `.png` name to get one PNG per frame plus a WAV. Relative paths resolve inside the project folder. The docs do not list `--headless` with it. Treat it as needing rendering.
-- Compare screenshots in [visual.md](visual.md).
+- Compare screenshots in [visual.md](../game-verify/visual.md).
 
 ## Frame time
 
@@ -95,7 +95,7 @@ Performance.get_monitor(Performance.OBJECT_COUNT)
 Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)  # 0 headless
 ```
 
-`MEMORY_STATIC` is not in release builds, and some monitors read 0 there. Add your own with `Performance.add_custom_monitor(id, callable)`. For reading frame times, see [performance.md](performance.md).
+`MEMORY_STATIC` is not in release builds, and some monitors read 0 there. Add your own with `Performance.add_custom_monitor(id, callable)`. For reading frame times, see [performance.md](../game-verify/performance.md).
 
 ## Test frameworks
 

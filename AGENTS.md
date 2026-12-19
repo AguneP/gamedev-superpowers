@@ -10,7 +10,7 @@ Each lesson in `data/` serves a person on the website and a coding agent using t
 | --- | --- | --- |
 | Person | `tagline`, `text`, `level`, sections `Implementation example`, `Why it matters today`, `Timeline`, `Common myths`, `data/lessons/<slug>.md`, `data/questions.json`, quiz and demo text | A teacher: problem, idea, cost. See `data/WRITING.md`. |
 | Both | sections `When to use it` and `Common mistakes` (the skills show them as "Use it when" and "Traps"), `data/cases.json`, refs `refs` | Plain and concrete. Both readers see them. |
-| Agent | `prompt` (the spec), refs `avoid`, `verify`, `engines`, `symptoms`, `vr`, `data/terms.json`, `data/skills.json`, `data/translator.json`, `data/symptoms.json`, `data/verify/*.md`, `data/builds.json` | Imperative and checkable: what to build, what to measure, when not to. |
+| Agent | `prompt` (the spec), refs `avoid`, `verify`, `engines`, `symptoms`, `vr`, `data/terms.json`, `data/skills.json`, `data/translator.json`, `data/symptoms.json`, `data/verify/**/*.md`, `data/builds.json` | Imperative and checkable: what to build, what to measure, when not to. |
 
 Any other section title is treated as agent guidance and copied into the skill, so write a custom section imperatively ("Inspect the callers before raising the DSP buffer"). Background for people belongs in `text` or `data/lessons/<slug>.md` instead, which the skills never include.
 

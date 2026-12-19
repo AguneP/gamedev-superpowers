@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "GameDev Superpowers",
     "shortDescription": "Game development techniques with sources",
-    "longDescription": "Skills for game feel, rendering, physics, AI, multiplayer, audio, art and design. Each lesson has an implementation spec, when not to use it, Unity, Unreal and Godot notes, traps, a check that it worked and sources. game-verify has headless check recipes for each engine.",
+    "longDescription": "Skills for game feel, rendering, physics, AI, multiplayer, audio, art and design. Each lesson has an implementation spec, when not to use it, Unity, Unreal and Godot notes, traps, a check that it worked and sources. game-verify and per-engine verify skills (game-verify-godot, game-verify-unity, game-verify-unreal, game-verify-web) provide headless check recipes and project verification setup.",
     "developerName": "GameDev Superpowers",
     "category": "Developer Tools",
     "capabilities": ["Read"],
