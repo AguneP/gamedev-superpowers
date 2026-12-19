@@ -588,5 +588,45 @@
     "Spatial partitioning"
    ]
   ]
+ },
+ {
+  "slug": "influence-maps",
+  "num": "",
+  "name": "Influence maps",
+  "level": "core",
+  "tagline": "Spread danger over a grid, then ask it where to stand",
+  "text": "Drag a red robot across the grid and the squares around it redden. Each robot writes a number into every cell near it: highest under its feet, zero at its threat range, and the numbers from different robots add. Two enemies close together make the ground between them worse than the ground beside either one, and nobody had to compare two robots to find that out. That grid is an ==influence map==. It answers \"how dangerous is it here?\" for the whole level, for every robot at once, instead of one distance check for every pair.\n\nHow fast the numbers fade is your choice, and the ==falloff curve== decides how the map feels: influence = max − max × (distance ÷ range)ⁿ. With n = 1 the numbers drop in a straight line. With n = 4, the exponent Dave Mark uses for threat in his tactical maps, they stay high across most of the circle and collapse only near the edge, which suits a threat that is about as dangerous anywhere inside its range. Switch the falloff control and watch the same three enemies cover much more of the level at n = 4 than at n = 1.\n\nThe right grid is a recipe applied to those maps. To find a safe spot, take one minus the enemy threat so that empty ground scores high, then multiply by an ==interest template==: a circle around the agent that fades to zero at the distance it can reach. Without the circle every empty cell scores the same and the agent might run to the far corner. With it, the nearest good cell wins. Change the recipe to front line and the score becomes enemy threat times ally threat, which is above zero only where both sides reach.\n\nThe price is memory, tuning and a few traps. The map is one float per cell, and every refresh each robot writes up to (2 × range + 1)² cells, so engines precompute a normalised stamp for each radius and add it scaled by the robot's strength. Distance is the bigger trap: straight-line distance lets danger leak through walls, so a real map swaps in path distance, which costs a search per source. And the interest circle trades safety for nearness: on some frames the best cell is two cells away with a little threat left, because a close cell with some threat can outscore a clear cell further off. Raise the agent's reach and it will walk farther to get clear.",
+  "sections": [
+   [
+    "When to use it",
+    "Use an influence map when many agents keep asking the same spatial question: where to take cover, where the front line is, where to spread out, where it is crowded. Build the map once per refresh and every query becomes a lookup, where checking every pair of agents grows with the square of the crowd. Skip it for a single yes-or-no question about one enemy, where a distance check is cheaper; for exact line of sight or cover quality, which need ray casts; and for danger that never changes, which you can bake into the level. The map only supplies information. Pair it with utility scores, a behavior tree or a planner to make the decision."
+   ],
+   [
+    "Implementation example",
+    "```\nCOLS, ROWS = 16, 14\n\ndef stamp(grid, unit, reach, n):\n    for y in range(max(0, int(unit.y - reach)), min(ROWS, int(unit.y + reach) + 1)):\n        for x in range(max(0, int(unit.x - reach)), min(COLS, int(unit.x + reach) + 1)):\n            d = hypot(x + 0.5 - unit.x, y + 0.5 - unit.y)\n            if d < reach:\n                grid[y][x] += unit.strength * (1 - (d / reach) ** n)\n\ndef safe_spot(agent, enemies, threat_range, agent_reach):\n    threat = [[0.0] * COLS for _ in range(ROWS)]   # rebuild on a refresh interval, not every frame\n    for e in enemies:\n        stamp(threat, e, threat_range, 4)\n    best, best_score = None, 0.0\n    for y in range(ROWS):\n        for x in range(COLS):\n            d = hypot(x + 0.5 - agent.x, y + 0.5 - agent.y)\n            if d >= agent_reach:\n                continue                            # outside the interest template\n            safe = max(0.0, 1.0 - threat[y][x])     # inverse; clamp so stacked threat cannot go negative\n            score = safe * (1.0 - d / agent_reach)  # multiply by the interest template\n            if score > best_score:\n                best, best_score = (x + 0.5, y + 0.5), score\n    return best                                     # None when nothing in reach scores above zero\n```"
+   ],
+   [
+    "Common mistakes",
+    "Leaving the stacked sum unclamped: three enemies can push a cell to 3, so one minus the threat goes negative, and a later multiplication of two negatives turns the deadliest cells into high scorers. Clamp or normalise to the 0 to 1 range before inverting. Taking the highest cell of the safe map without the interest template, which sends the agent to whichever empty cell the scan finds first, often across the level. Rebuilding every frame instead of on a refresh interval tied to how far units can move between refreshes. Using straight-line distance in a level with walls, so the agent flees from a room it is already safe from. Giving a strong unit a bigger radius instead of bigger values: a strong enemy should be more dangerous, not just wider. Letting the agent flip between two nearly equal cells on every refresh; keep a small bonus for its current target in the decision, not in the map."
+   ]
+  ],
+  "related": [
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "perception-and-stealth",
+    "Perception and stealth"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ]
+  ]
  }
 ]
