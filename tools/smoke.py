@@ -23,9 +23,14 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class SmokeServer(http.server.ThreadingHTTPServer):
+    # Chromium can request more than five assets together on a cold page load.
+    request_queue_size = 64
+
+
 def serve():
     handler = functools.partial(QuietHandler, directory=str(DIST))
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = SmokeServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
 
@@ -48,7 +53,7 @@ def main():
         page = browser.new_page(viewport={"width": 1366, "height": 900})
         page.set_default_timeout(10000)
         page.on("pageerror", lambda e: errors.append(f"pageerror {page.url}: {e}"))
-        page.on("console", lambda m: errors.append(f"console {page.url}: {m.text}") if m.type == "error" else None)
+        page.on("console", lambda m: errors.append(f"console {page.url} ({m.location.get('url')}): {m.text}") if m.type == "error" else None)
 
         def on_request(req):
             if "handbook/data.js" in req.url and any(p in page.url for p in ("/learn/", "/roadmap/", "/sources/", "/books/")):
@@ -78,7 +83,7 @@ def main():
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, f"Horizontal overflow at {width}px"
         page.set_viewport_size({"width": 1366, "height": 900})
 
-        # 2. Core lesson pages: demo canvas, fidelity badge, syntax-highlighted code, inline quiz
+        # 2. Core lesson pages: demo canvas, fidelity badge, syntax-highlighted code, quiz handoff
         checked_lessons = [
             "bsp-trees",
             "compute-shaders",
