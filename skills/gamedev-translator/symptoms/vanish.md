@@ -43,6 +43,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - corner darkening appears and disappears as the camera turns: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - reflections in puddles disappear when looking down; reflections cut off at the edge of the screen: [Reflections](../../game-lighting/lessons/reflections.md)
 - lights pop on and off as objects move between them: [Forward, deferred and clustered shading](../../game-lighting/lessons/lighting-models.md)
+- bright lamps disappear or flicker in dense areas when the camera turns: [Clustered shading](../../game-lighting/lessons/clustered-shading.md)
 
 ## Performance
 

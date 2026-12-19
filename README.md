@@ -1,6 +1,6 @@
 # GameDev Superpowers
 
-312 game development techniques, each with a playable demo, an implementation spec, when not to use it, how to check it worked, notes for Unity, Unreal and Godot, and the talk, paper or source code it came from.
+313 game development techniques, each with a playable demo, an implementation spec, when not to use it, how to check it worked, notes for Unity, Unreal and Godot, and the talk, paper or source code it came from.
 
 ![A coding agent turns "the jump feels unfair" into the coyote time lesson, then a tour of the demos](media/showcase.gif)
 

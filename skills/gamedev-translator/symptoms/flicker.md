@@ -47,6 +47,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Lighting & ray tracing
 
 - bright sparkles in rough reflections when the sky has a sun: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- bright lamps disappear or flicker in dense areas when the camera turns: [Clustered shading](../../game-lighting/lessons/clustered-shading.md)
 - ray-traced shadows look noisy or speckled; acne or dark speckles on surfaces with RT shadows: [Real-time ray tracing](../../game-lighting/lessons/ray-tracing.md)
 - image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; scenes with many lights are much noisier than scenes with one: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)

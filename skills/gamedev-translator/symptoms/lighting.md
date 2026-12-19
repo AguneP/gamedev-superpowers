@@ -30,6 +30,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - dark halos around characters against the sky or distant walls; corner darkening appears and disappears as the camera turns; sunlit surfaces look dirty: [Ambient occlusion](../../game-lighting/lessons/ambient-occlusion.md)
 - reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky: [Reflections](../../game-lighting/lessons/reflections.md)
 - indoor lighting looks flat and dull even with several lights; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../../game-lighting/lessons/image-based-lighting.md)
+- bright lamps disappear or flicker in dense areas when the camera turns: [Clustered shading](../../game-lighting/lessons/clustered-shading.md)
 - small bright lights are lost in noise: [Path tracing](../../game-lighting/lessons/path-tracing.md)
 - reservoir reuse changes brightness: [ReSTIR for many lights](../../game-lighting/lessons/restir.md)
 - a light switches off but the room fades to dark over a second: [Ray tracing denoisers](../../game-lighting/lessons/denoising.md)
