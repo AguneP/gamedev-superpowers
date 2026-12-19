@@ -1,55 +1,141 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { chapterIds, chapterSummary, chapterTitle, lessons, library } from '../../lib/handbook';
-import { url } from '../../lib/site';
-import '../../styles/handbook-views.css';
+import { chapterIds, chapterTitle } from '../../lib/handbook';
+import { INITIAL_PAGE_SIZE, bookMetaParts, bookRows } from '../../lib/resources';
+import { peopleForSlugs } from '../../lib/people';
+import { lessonPageUrl, personPageUrl, url } from '../../lib/site';
+import '../../styles/resources.css';
 
-const booksData = {
-  chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id)]])),
-  library,
-  concepts: lessons.map(({ slug, name, category_id, terms, refs }) => ({
-    slug,
-    name,
-    category_id,
-    terms,
-    refs: refs.filter((ref) => (ref as { kind?: string }).kind === 'book'),
-  })),
-};
+const initialRows = bookRows.slice(0, INITIAL_PAGE_SIZE);
+const hasMore = bookRows.length > initialRows.length;
+const chapters = chapterIds.map((id) => ({ id, title: chapterTitle(id) }));
 ---
 
 <Base
   title="Game development books cited by the lessons | GameDev Superpowers"
   description="Every game development book the lessons cite, with the chapters they point to, which lessons use each one, and which are free to read online."
 >
-  <div class="container hb resources-page" data-sources="library">
-    <div class="resources-skeleton" aria-hidden="true">
-      <span class="skeleton skeleton-heading"></span>
-      <span class="skeleton skeleton-line-short"></span>
-      <span class="skeleton skeleton-line"></span>
-      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-      <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-    </div>
-    <noscript><p>Filtering the books needs JavaScript. Every lesson in the <a href={url('lessons/')}>lesson list</a> ends with its sources.</p></noscript>
+  <div class="container resources-page">
+    <section
+      class="resources"
+      data-resources-view="library"
+      data-json-url={url('books.json')}
+      data-lesson-base={url('lessons/')}
+    >
+      <header class="page-head">
+        <h1>Books</h1>
+        <p class="lead">Every book the lessons cite, with the lessons that cite it.</p>
+      </header>
+
+      <nav class="segments" aria-label="Source types">
+        <a href={url('sources/')}>Papers and talks</a>
+        <a href={url('books/')} aria-current="page">Books</a>
+        <a href={url('case-studies/')}>Case studies</a>
+        <a href={url('people/')}>People</a>
+      </nav>
+
+      <div class="filters">
+        <input
+          class="field"
+          type="search"
+          aria-label="Filter library"
+          placeholder="Title, author or ISBN"
+          data-res-search
+        />
+        <select class="field" name="chapter" aria-label="Chapter">
+          <option value="">All chapters</option>
+          {chapters.map((ch) => <option value={ch.id}>{ch.title}</option>)}
+        </select>
+      </div>
+
+      <div class="resource-tools">
+        <select class="field" aria-label="Sort results" name="sort">
+          <option value="">Most cited</option>
+          <option value="year">Newest first</option>
+          <option value="az">A–Z</option>
+        </select>
+        <label><input type="checkbox" name="recommended" />Free online</label>
+        <label><input type="checkbox" name="saved" />Saved</label>
+        <button type="button" class="quiet" data-clear>Clear</button>
+        <span role="status">{bookRows.length} of {bookRows.length}</span>
+      </div>
+
+      <div class="results">
+        {
+          initialRows.map((row) => {
+            const meta = bookMetaParts(row).join(' · ');
+            const head = row.lessons.slice(0, 3);
+            const rest = row.lessons.slice(3);
+            const citedPeople = peopleForSlugs(row.personSlugs);
+            return (
+              <article>
+                <h2>
+                  <a href={row.url} target="_blank" rel="noopener noreferrer">
+                    {row.title}
+                  </a>
+                </h2>
+                {meta && <p class="meta">{meta}</p>}
+                <p>{row.blurb ?? ''}</p>
+                {citedPeople.length > 0 && (
+                  <p class="resource-links">
+                    People:{' '}
+                    {citedPeople.map((person, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={personPageUrl(person.slug)}>{person.name}</a>
+                      </>
+                    ))}
+                  </p>
+                )}
+                <p class="resource-links">
+                  Lessons:{' '}
+                  {head.map((lesson, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                      {lesson.where && ` (${lesson.where})`}
+                    </>
+                  ))}
+                  {rest.length > 0 && (
+                    <>
+                      {' '}
+                      <button type="button" class="quiet" data-reveal>
+                        and {rest.length} more
+                      </button>
+                      <span hidden>
+                        {rest.map((lesson) => (
+                          <>
+                            , <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                            {lesson.where && ` (${lesson.where})`}
+                          </>
+                        ))}
+                      </span>
+                    </>
+                  )}
+                </p>
+                <button type="button" class="quiet" data-save={row.key} aria-pressed="false">
+                  Save
+                </button>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <button type="button" class="button more-sources" hidden={!hasMore}>Show more</button>
+
+      <noscript>
+        <p class="noscript-note">
+          Showing the {initialRows.length} most-cited books. Search, filtering and loading all {bookRows.length} books require JavaScript; every lesson in the{' '}
+          <a href={url('lessons/')}>lesson directory</a> also lists its own sources.
+        </p>
+      </noscript>
+    </section>
   </div>
-  <script type="application/json" id="sources-data" set:html={JSON.stringify(booksData)} />
 </Base>
 
 <script>
-  import { mountSources } from '../../scripts/sources';
+  import { mountResourcesPage } from '../../scripts/resources-page';
 
-  document.querySelectorAll<HTMLElement>('[data-sources]').forEach((root) => mountSources(root, 'library').catch(console.error));
+  document.querySelectorAll<HTMLElement>('[data-resources-view]').forEach(mountResourcesPage);
 </script>
-
-<style>
-  .resources-page {
-    padding-top: var(--space-7);
-  }
-
-  .resources-skeleton {
-    display: grid;
-    gap: var(--space-4);
-    max-width: var(--size-lesson);
-    margin-inline: auto;
-  }
-</style>

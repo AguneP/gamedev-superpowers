@@ -8,21 +8,21 @@ Each lesson in `data/` serves a person on the website and a coding agent using t
 
 | Reader | Fields | Write it as |
 | --- | --- | --- |
-| Person | `tagline`, `text`, `level`, sections `Implementation example`, `Why it matters today`, `Timeline`, `Common myths`, `data/lessons/<slug>.md`, `data/questions.json`, quiz and demo text | A teacher: problem, idea, cost. See `data/WRITING.md`. |
-| Both | sections `When to use it` and `Common mistakes` (the skills show them as "Use it when" and "Traps"), `data/cases.json`, refs `refs` | Plain and concrete. Both readers see them. |
-| Agent | `prompt` (the spec), refs `avoid`, `verify`, `engines`, `symptoms`, `vr`, `data/terms.json`, `data/skills.json`, `data/translator.json`, `data/symptoms.json`, `data/verify/**/*.md`, `data/builds.json` | Imperative and checkable: what to build, what to measure, when not to. |
+| Person | `data/chapters/<chapter>/human.json` (`tagline`, `text`, `level`, `brain`, `family`, sections `Implementation example`, `Why it matters today`, `Timeline`, `Common myths`), `data/lessons/<slug>.md`, `data/chapters/<chapter>/questions.json`, `data/people.json`, quiz and demo text | A teacher: problem, idea, cost. See `data/WRITING.md`. |
+| Both | sections `When to use it` and `Common mistakes` (the skills show them as "Use it when" and "Traps"), `data/cases.json`, `data/chapters/<chapter>/refs.json` | Plain and concrete. Both readers see them. |
+| Agent | `data/chapters/<chapter>/agent.json` (`prompt`, `avoid`, `verify`, `engines`, `symptoms`, `vr`, `terms`), `data/skills.json`, `data/translator.json`, `data/symptoms.json`, `data/verify/**/*.md`, `data/builds.json` | Imperative and checkable: what to build, what to measure, when not to. |
 
 Any other section title is treated as agent guidance and copied into the skill, so write a custom section imperatively ("Inspect the callers before raising the DSP buffer"). Background for people belongs in `text` or `data/lessons/<slug>.md` instead, which the skills never include.
 
 ## Generated files
 
-`skills/`, `web/public/handbook/data.js` and `web/public/gamedev-superpowers.md` are built from `data/`. Edit the data or the generator, then rebuild:
+`skills/`, `web/src/generated/handbook.json` and `web/public/gamedev-superpowers.md` are built from `data/`. Edit the data or the generator, then rebuild:
 
 ```
 python tools/build.py && python tools/build_skills.py
 ```
 
-`build.py` also updates the counts in `README.md`. Commit the regenerated `skills/` and `README.md` with the change, because CI runs both scripts and fails on any diff in them. `data.js` and `gamedev-superpowers.md` are ignored by git, so run `build.py` once after cloning or the website will not start. CI rebuilds them for every publish.
+`build.py` also updates the counts in `README.md`. Commit the regenerated `skills/` and `README.md` with the change, because CI runs both scripts and fails on any diff in them. `handbook.json` and `gamedev-superpowers.md` are ignored by git, so run `build.py` once after cloning or the website will not start. CI rebuilds them for every publish.
 
 ## Checks
 

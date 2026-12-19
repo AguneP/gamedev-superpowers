@@ -1,0 +1,276 @@
+{
+ "keyframe-animation": {
+  "question": "A hand needs to pass above a cup. The first and last poses are correct but the straight blend hits it. What changes the route?",
+  "answers": [
+   "Add a raised intermediate pose near the cup",
+   "Sample the same straight blend twice as often",
+   "Lengthen playback without changing the pose curve"
+  ],
+  "why": "Changing timing or sample count does not change the geometric route. A new pose can bend it."
+ },
+ "skeletal-skinning": {
+  "question": "A mesh deforms even when every joint is at its bind pose. What should be identity in mesh space?",
+  "answers": [
+   "Each current joint transform times its inverse bind transform",
+   "Each joint’s local transform times its parent’s local transform",
+   "Each weighted vertex position before applying the joint palette"
+  ],
+  "why": "At bind time the transforms must cancel. A unit weight sum then leaves each rest vertex unchanged.",
+  "practice": [
+   {
+    "question": "When a character's wrist twists 150 degrees under Linear Blend Skinning (LBS), the forearm collapses inward into a narrow 'candy-wrapper' pinch. What causes the volume loss and how is it fixed?",
+    "answers": [
+     "Linearly blending rotation matrices shrinks interpolated lengths; use Dual Quaternion Skinning or twist bones",
+     "Four bone weights per vertex are too many for forearms; limit every wrist vertex to a single weight of 1.0",
+     "Vertex normals were inverted during FBX import; flipping winding order restores full forearm thickness"
+    ],
+    "why": "Averaging opposite rotation matrices passes through a scaled-down interior matrix (at 180 deg, average of +I and -I is 0). Dual Quaternion Skinning preserves rigid volume during twists, and helper forearm twist bones distribute rotation smoothly."
+   }
+  ]
+ },
+ "root-motion": {
+  "question": "A vault travels exactly twice its authored distance in free space. Which pair of values should you trace first?",
+  "answers": [
+   "Extracted displacement on the capsule and translation left on the visual root",
+   "Pelvis height before foot plant and toe height after foot plant during vaults",
+   "Camera displacement across the vault and the landing transition blend window"
+  ],
+  "why": "Applying extracted travel to the capsule while the mesh plays the same translation moves the visible body twice.",
+  "practice": [
+   {
+    "question": "A character triggers a 1.6 m root-motion ledge-vault animation from 2.1 m away, leaving their hands grabbing empty air half a meter short of the wall. What technique closes the gap seamlessly?",
+    "answers": [
+     "Use motion warping to scale root deltas across the approach onto the measured ledge target",
+     "Snap the character 0.5 m forward on frame 0 before playing the original root-motion clip",
+     "Author multiple distance-binned vault clips and blend the two nearest clips by ledge gap"
+    ],
+    "why": "Motion warping dynamically distributes the positional/rotational discrepancy across the root-motion frames leading up to the sync marker, aligning hands and feet cleanly to arbitrary world geometry without authoring dozens of clips."
+   }
+  ]
+ },
+ "retargeting": {
+  "question": "A retargeted hand is rotated by the same 30 degrees throughout every clip, even at rest. What should you check?",
+  "answers": [
+   "The wrist’s source and target rest axes and their mapping",
+   "The character’s leg-length ratio and horizontal root scale",
+   "The sampling rate of the fingers and their curve compression"
+  ],
+  "why": "A constant rest offset points to a coordinate mismatch. More samples cannot repair a wrong reference orientation.",
+  "practice": [
+   {
+    "question": "Retargeting a 1.9 m tall guard's walk cycle onto a 1.1 m goblin preserves arm swings cleanly, yet the goblin's feet slide forward across the floor on every step. What causes the foot skating?",
+    "answers": [
+     "Unscaled root motion moves short legs too far; scale by leg-length ratio and add foot IK",
+     "Fewer spine joints on the goblin shift its center of mass forward across each walk cycle",
+     "Retargeting compresses animation playback speed whenever target bones are shorter than source"
+    ],
+    "why": "Copying angular leg swings onto shorter legs covers less ground per step. Scaling root velocity by the pelvis/leg height ratio (and reinforcing stances with foot-lock IK) keeps planted feet glued to the floor."
+   }
+  ]
+ },
+ "procedural-animation": {
+  "question": "A foot snaps to a railing halfway through its swing. How do you keep the authored arc?",
+  "answers": [
+   "Gate ground correction by stance and filter walkable hits",
+   "Keep the closest hit and increase the foot solver iterations",
+   "Extend every probe upward so it always starts above the railing"
+  ],
+  "why": "Contact belongs to the planted interval. More accurate IK still reaches the wrong target if the probe picked a rail.",
+  "practice": [
+   {
+    "question": "A six-legged procedural spider triggers a step whenever any foot falls 0.6 m behind its rest anchor. When it sprints, all six legs lift off the ground together and it looks like it is hopping. What fixes gait?",
+    "answers": [
+     "Gate step triggers with an alternating tripod/adjacency rule so neighboring legs stay planted during each swing",
+     "Double the distance threshold to 1.2 m so all six legs wait longer before lifting simultaneously",
+     "Shorten each leg's step animation duration to 16 ms so simultaneous airborne frames pass too fast to notice"
+    ],
+    "why": "Real multi-legged gaits coordinate phase across neighbors (e.g. alternating tripod for insects) so a stable support polygon always touches the ground. Blocking a leg from stepping while its adjacent legs are airborne fixes hopping immediately."
+   }
+  ]
+ },
+ "secondary-motion": {
+  "question": "A cape tip follows a stationary target with 100 ms half-life. After a 200 ms hitch, how much of the gap should remain?",
+  "answers": [
+   "One quarter, after two equal decay intervals",
+   "One half, because only one update ran",
+   "Zero, because the hitch exceeded the half-life"
+  ],
+  "why": "Two halvings leave 25%. This exponential follow is a first-order filter, so it cannot oscillate like a spring.",
+  "practice": [
+   {
+    "question": "When a player teleports 150 m through a fast-travel portal, their Verlet-simulated cape stretches into a giant jagged streak across the entire screen for 0.3 s. How do you stop warp explosions?",
+    "answers": [
+     "Snap all cape particle current and previous positions to the teleported rest pose and zero their velocities",
+     "Increase Verlet constraint iterations from 4 to 64 so the solver pulls the 150 m cape back in one tick",
+     "Disable cape rendering for three full seconds after every portal transition until velocities decay"
+    ],
+    "why": "Verlet integration derives velocity from (pos - prevPos). Teleporting only the pinned collar bones leaves free cloth nodes 150 m away with astronomical implied velocity; resetting simulation history on cuts/teleports keeps cloth calm."
+   }
+  ]
+ },
+ "facial-animation": {
+  "question": "The mouth breaks only when smile and jaw opening are both strong. How can you preserve both approved solo poses?",
+  "answers": [
+   "Drive a corrective delta by the product of the two weights",
+   "Scale both shape weights down whenever either one is active",
+   "Bake the combined smile into the neutral mesh for every pose"
+  ],
+  "why": "The product vanishes on either axis. The correction can repair the corner of the control space while leaving each original shape intact.",
+  "practice": [
+   {
+    "question": "A cutscene with 30 full-body NPCs—each storing 52 ARKit blend shapes across its entire 40,000-vertex body mesh—burns 1.2 GB of VRAM. What layout cuts that memory by over 80%?",
+    "answers": [
+     "Isolate blend shapes onto a dedicated head mesh (or sparse delta buffers) in fp16",
+     "Pack all 52 facial targets into vertex-color morph textures streamed via UV offsets",
+     "Bake speech visemes into skeletal bone clips and limit blend shapes to blinking only"
+    ],
+    "why": "Over 85% of a full-body mesh's vertices have zero delta for facial expressions. Isolating blend targets to the head sub-mesh (or storing sparse index/delta streams quantized to fp16) eliminates gigabytes of wasted zero vectors."
+   }
+  ]
+ },
+ "ragdolls": {
+  "question": "A running character loses all forward motion at knockout even though the pose matches. Which state is missing?",
+  "answers": [
+   "Linear and angular velocities sampled across the last two poses",
+   "A longer fade from the final pose to the skeleton’s rest pose",
+   "Higher friction on every capsule before physics takes control"
+  ],
+  "why": "Matching one pose gives position only. Two samples over a known interval estimate how each part was moving.",
+  "practice": [
+   {
+    "question": "In an active (powered) ragdoll, characters wobble violently back and forth around their target animated walk pose like jittering springs. What PD-motor tuning issue causes the oscillation?",
+    "answers": [
+     "Proportional stiffness (P) is high relative to damping (D) and dt, under-damping joints",
+     "Derivative damping (D) is too high, pushing joints past their target animated pose",
+     "Sampling a 30 FPS animation inside a 60 Hz physics loop creates stepped target resonance"
+    ],
+    "why": "High proportional spring gain injects energy faster than weak damping dissipates it—and explicit integration can even go unstable. Increasing damping toward critical damping (or using implicit/ArticulationBody drives) stops oscillation cleanly."
+   }
+  ]
+ },
+ "active-ragdolls": {
+  "question": "A robot tips over with every joint close to its target. What should you inspect first?",
+  "answers": [
+   "Foot support and where the next step lands",
+   "The torque limit on every finger",
+   "The number of keys in the idle animation"
+  ],
+  "why": "The entire pose can rotate as one piece. Joint angles alone tell you little about balance.",
+  "practice": [
+   {
+    "question": "An elbow is at its target angle but still swinging past a stationary target. Which term can slow it now?",
+    "answers": [
+     "Damping based on relative angular velocity",
+     "A spring proportional to the current angle error",
+     "A larger maximum torque with the same zero spring error"
+    ],
+    "why": "The angle error is zero at that instant. The speed error still gives the damper a reason to brake."
+   }
+  ]
+ },
+ "physical-hit-reactions": {
+  "question": "A shoulder hits a doorway during a sprint. Which setup keeps the next footfall on time?",
+  "answers": [
+   "Drive the pelvis and legs from the run and simulate the upper branch",
+   "Release the whole body and increase floor friction",
+   "Freeze the spine root in the doorway until the arm settles"
+  ],
+  "why": "The moving pelvis supplies the boundary for the simulated torso. The feet stay on the original animation clock.",
+  "practice": [
+   {
+    "question": "Two identical sideways impulses hit a free chest body. Which one adds the most spin?",
+    "answers": [
+     "The one whose line of action passes farther from the center of mass",
+     "The one applied exactly through the center of mass",
+     "They always add the same spin because their magnitudes match"
+    ],
+    "why": "The turning effect depends on the perpendicular distance from the center to the impulse line."
+   }
+  ]
+ },
+ "balance-and-recovery": {
+  "question": "A character has settled face up under a low beam. What must happen before standing?",
+  "answers": [
+   "Check that the standing capsule and rise path fit at the landing point",
+   "Wait another half second and always play the face-up clip",
+   "Move the mesh back to the last position before the fall"
+  ],
+  "why": "A quiet body can fit where a standing character cannot. Stay down or choose another recovery until there is room.",
+  "practice": [
+   {
+    "question": "The first frame of recovery jumps sideways by exactly the distance the movement root moved. What should you check?",
+    "answers": [
+     "Whether the saved pose was expressed relative to the new root",
+     "Whether the standing animation has enough frames",
+     "Whether the elbow motors reached critical damping"
+    ],
+    "why": "Reusing the old local transform under a moved root shifts the mesh twice. Rebase the snapshot so its world pose stays fixed."
+   }
+  ]
+ },
+ "chain-ik": {
+  "question": "A 120 cm chain cannot reach a handle 145 cm away after 100 passes. What should the solver report?",
+  "answers": [
+   "At least 25 cm residual with a fully extended fallback",
+   "Zero residual after relaxing the base without reporting it",
+   "A smaller tolerance followed by unbounded extra passes"
+  ],
+  "why": "The sum of link lengths bounds tip distance. More iterations cannot extend rigid links."
+ },
+ "dual-quaternion-skinning": {
+  "question": "Negating a joint quaternion moves the sleeve sideways after blending. Its rotation looks correct. What was missed?",
+  "answers": [
+   "Negate the dual translation half with the real half",
+   "Reverse all vertex weights for the moving joint",
+   "Invert the bind translation for every influenced vertex"
+  ],
+  "why": "Translation comes from a product involving both halves. Changing just one sign reverses its contribution."
+ },
+ "animation-compression": {
+  "question": "A wrist track meets its local angle tolerance but a long tool visibly jitters. Which error should drive the bit budget?",
+  "answers": [
+   "Maximum decoded tool-tip displacement in object space",
+   "Mean quaternion component error over all skeleton joints",
+   "Number of retained keys averaged across the entire clip"
+  ],
+  "why": "Forward kinematics turns local rotation error into position error at distant points. A global mean can hide one bad socket."
+ },
+ "inertialization": {
+  "question": "The first interrupted transition is smooth but the second pops midway through the fade. Where should its offset begin?",
+  "answers": [
+   "The currently displayed pose including the unfinished correction",
+   "The incoming raw pose with all previous corrections removed",
+   "The previous clip’s original first frame and stored velocity"
+  ],
+  "why": "The viewer sees the corrected pose. Starting the next transition elsewhere creates an immediate discontinuity."
+ },
+ "motion-matching": {
+  "question": "A search picks the right route but swaps support feet. Trajectory features use centimeters and feet use meters. What comes first?",
+  "answers": [
+   "Normalize feature groups and inspect their weighted costs on a bad turn",
+   "Increase trajectory weight until the path follows input more closely",
+   "Double the search rate while leaving all distance units unchanged"
+  ],
+  "why": "Squared distances magnify a 100-fold scale difference into a 10,000-fold bias. Inspect units before tuning artistic preferences.",
+  "practice": [
+   {
+    "question": "In your motion-matching controller, turning feels silky smooth in wide arcs, but rapid stick reversals feel sluggish and unresponsive for half a second. Which tuning lever directly shifts that trade-off?",
+    "answers": [
+     "Weight future trajectory higher than current pose and allow faster inertialization blends",
+     "Increase database search intervals from every frame to every 15 frames to reduce inertia",
+     "Drop velocity features from the pose descriptor so matches compare static bone positions"
+    ],
+    "why": "Motion matching balances visual continuity (matching current pose) against input responsiveness (matching desired future path). Weighting trajectory higher forces earlier cuts into turn clips when the stick snaps."
+   }
+  ]
+ },
+ "learned-motion-matching": {
+  "question": "A learned controller looks accurate for one frame but slides after several seconds. What test isolates accumulated prediction error?",
+  "answers": [
+   "Feed predicted states back into the stepper across long held-out rollouts",
+   "Decode each reference pose independently and average single-frame pose error",
+   "Evaluate only the opening transitions of each held-out motion-capture clip"
+  ],
+  "why": "Independent reference inputs hide feedback drift. A rollout exposes the states the controller actually visits."
+ }
+}

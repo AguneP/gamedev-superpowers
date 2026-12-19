@@ -1,0 +1,174 @@
+{
+ "anatomy-of-a-frame": {
+  "question": "Adding a spectator view doubles movement. Which operation belongs outside the per-view loop?",
+  "answers": [
+   "Apply the sampled input once to world state",
+   "Project the hero into each camera’s view",
+   "Draw each view into its own render target"
+  ],
+  "why": "Two projections need one shared world update. Mutating state while drawing charges for every camera."
+ },
+ "delta-time": {
+  "question": "The camera closes 10% of a gap per frame. At 120 fps it feels twice as stiff as at 60. What preserves the original feel?",
+  "answers": [
+   "Keep 0.9 raised to the power of 60 times elapsed seconds as the remaining fraction",
+   "Move 10% times elapsed seconds toward the goal regardless of the original rate",
+   "Repeat the same 10% blend twice per frame when the refresh rate doubles"
+  ],
+  "why": "After two original frames 81% remains. Exponentiating the retained fraction also works for half frames.",
+  "practice": [
+   {
+    "question": "A camera uses pos = lerp(pos, target, 0.1) every frame, so it feels sluggish at 30 FPS and twitchy at 144 FPS. Which blend factor is frame-rate independent?",
+    "answers": [
+     "1 - exp(-rate * dt), which decays exponentially across any step size",
+     "clamp(0.1 * dt * 60, 0, 1), which matches exponential damping exactly",
+     "0.1 / dt, which scales the blend weight down on longer frames"
+    ],
+    "why": "Repeated linear blending decays as (1 - k)^n, which changes with frame rate. Using 1 - exp(-rate * dt) ensures the remaining error after T seconds is always exp(-rate * T) regardless of FPS."
+   },
+   {
+    "question": "A background OS stall freezes the game for 400 ms, so the next frame receives dt = 0.4 s. Why should you clamp dt to around 0.1 s?",
+    "answers": [
+     "Capping dt stops one giant integration step from tunneling objects through walls",
+     "Clamping dt lets the engine catch up smoothly by spreading the 400 ms over three frames",
+     "High-resolution OS timers lose monotonic precision whenever a frame exceeds 100 ms"
+    ],
+    "why": "Feeding a 0.4 s step into movement or physics lets fast objects tunnel past thin colliders and destabilizes springs. Clamping dt slows the game briefly instead of breaking collision."
+   }
+  ]
+ },
+ "frame-budget": {
+  "question": "A capture shows 12 ms of CPU work overlapping 14 ms of GPU work, then an occasional GPU spike to 23 ms. Where do you start for 60 Hz?",
+  "answers": [
+   "Trace the GPU spike and its presentation deadline",
+   "Halve CPU time because the normal frame takes 26 ms",
+   "Increase buffering until average GPU time reaches 16 ms"
+  ],
+  "why": "Overlapping stages can sustain a frame every 14 ms. The occasional 23 ms stage can still miss a refresh.",
+  "practice": [
+   {
+    "question": "CPU command submission takes 3 ms per frame, while GPU execution takes 21 ms. Which optimization can actually raise frame rate toward 60 FPS?",
+    "answers": [
+     "Cutting GPU pass costs such as shadow resolution, overdraw, or heavy post-processing",
+     "Multithreading gameplay scripts on the CPU to drop CPU time from 3 ms to 1 ms",
+     "Increasing the input polling rate so commands reach the GPU queue earlier"
+    ],
+    "why": "The GPU is finishing last at 21 ms, well over the 16.67 ms budget. Shaving CPU time that already finishes in 3 ms leaves the GPU bottleneck untouched."
+   },
+   {
+    "question": "Under double-buffered VSync on a 60 Hz display (16.67 ms per refresh), a frame begins at t = 0 ms and finishes rendering at 24 ms. When does it appear on screen?",
+    "answers": [
+     "At 33.3 ms, because it missed the 16.67 ms VSync and waits for the second refresh",
+     "At 24 ms, because double buffering flips the front buffer immediately on completion",
+     "At 16.67 ms, because the GPU presents the partial frame before finishing post-processing"
+    ],
+    "why": "With VSync on, buffer swaps only happen on display refreshes. Missing the 16.67 ms deadline stalls presentation until the 33.33 ms refresh, halving effective refresh cadence."
+   }
+  ]
+ },
+ "fixed-timestep": {
+  "question": "Physics runs every 10 ms. The accumulator holds 6 ms and rendering takes another 27 ms. Which update keeps the clock accurate?",
+  "answers": [
+   "Run three 10 ms steps and carry 3 ms forward",
+   "Run two 10 ms steps and carry 7 ms forward",
+   "Run three 11 ms steps and clear the balance"
+  ],
+  "why": "All 33 ms count. Only whole fixed steps may change simulation state.",
+  "practice": [
+   {
+    "question": "Physics runs at a fixed 60 Hz, but on a 144 Hz monitor moving characters visibly stutter even with zero frame drops. What fixes the visual jitter?",
+    "answers": [
+     "Interpolate rendered poses between previous and current physics states via accumulator / fixedDt",
+     "Switch physics to variable dt whenever the monitor refresh rate is not a multiple of 60 Hz",
+     "Run an extra physics step whenever the leftover accumulator exceeds half of fixedDt"
+    ],
+    "why": "At 144 Hz, some render frames run 1 physics step and others run 0, creating uneven jumps. Interpolating between the last two fixed states using the leftover fraction alpha makes motion silky smooth."
+   },
+   {
+    "question": "A 60 Hz local game starts with no time saved. A 110 ms frame hits a cap of five steps. The game drops excess whole steps while preserving the interpolation fraction. What remains?",
+    "answers": [
+     "0.6 of a step, after discarding one whole step",
+     "Zero, because reaching the cap clears all saved time",
+     "1.6 steps, so the next frame starts with a full tick due"
+    ],
+    "why": "The frame adds 6.6 ticks. Five run and one is discarded. The remaining 0.6 is 10 ms."
+   }
+  ]
+ },
+ "physics-interpolation": {
+  "question": "A portal leaves a one-frame streak across the level. What should change on teleport?",
+  "answers": [
+   "Set both stored samples to the destination",
+   "Increase the fraction toward the next tick",
+   "Clear velocity but keep the old position sample"
+  ],
+  "why": "Interpolation assumes continuous travel. A portal breaks that assumption even at zero velocity."
+ },
+ "time-slicing": {
+  "question": "A 60 Hz game updates one of six patrol groups per frame. Guards sometimes ignore a shot for 80 ms. Which change keeps the budget?",
+  "answers": [
+   "Wake the struck guard immediately and leave routine scans staggered",
+   "Put all guards in the same group and reduce the polling frequency",
+   "Apply the patrol schedule to movement and collision queries too"
+  ],
+  "why": "Five missed turns cost about 83 ms. A targeted event avoids that delay without synchronizing the crowd.",
+  "practice": [
+   {
+    "question": "200 AI agents are split as evenly as possible across 6 fixed buckets, and each agent's planner takes 40 microseconds. What is the heaviest frame's planning cost?",
+    "answers": [
+     "1.36 ms, because the largest buckets hold 34 agents at 40 microseconds each",
+     "1.32 ms, because 200 divided by 6 floors to 33 agents per bucket",
+     "8.00 ms, because all 200 agents still trigger together every sixth frame"
+    ],
+    "why": "200 / 6 gives four buckets of 33 and two buckets of 34. Budgeting against the heaviest bucket (34 * 40 us = 1,360 us = 1.36 ms) prevents unexpected budget overruns."
+   }
+  ]
+ },
+ "frame-pacing": {
+  "question": "Three frames finish before the next refresh. Which policy shows the newest without switching mid-scan?",
+  "answers": [
+   "Replace the waiting image and flip at refresh",
+   "Append every completion to a FIFO queue",
+   "Switch buffers immediately on each completion"
+  ],
+  "why": "Mailbox keeps the latest completed image for the next refresh. Immediate switching can tear."
+ },
+ "input-latency": {
+  "question": "A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS. What most likely changed?",
+  "answers": [
+   "The submitted work contains more recent input",
+   "The display now scans every pixel simultaneously",
+   "The application now simulates more frames per second"
+  ],
+  "why": "Throughput can stay fixed while a shorter queue reduces the age of each displayed sample."
+ },
+ "simulation-determinism": {
+  "question": "A replay diverges only when jobs complete in reverse order. Both builds use fixed steps. Which fix tests the cause?",
+  "answers": [
+   "Sort simultaneous claims by stable identifiers before resolving them",
+   "Hash the entity array in its current storage order after rendering",
+   "Seed all jobs equally and increase the physics tick frequency"
+  ],
+  "why": "A fixed clock says when to resolve a contested event. A stable tie rule says who wins.",
+  "practice": [
+   {
+    "question": "Two replays always match each other, but the live match had a different winner. What evidence is missing?",
+    "answers": [
+     "The original match’s tick inputs, settings and state trace",
+     "A third replay at a higher display rate",
+     "A longer delay between the two replays"
+    ],
+    "why": "Both playbacks can repeat the same mistake. Compare against the live run to catch missing settings or events."
+   },
+   {
+    "question": "The same player wins the coin in both runs. Scores agree by player ID, but reversing storage order changes the checksum. What should you inspect?",
+    "answers": [
+     "The order in which the checksum reads the players",
+     "The frequency of the physics update",
+     "The winner’s movement speed"
+    ],
+    "why": "Two arrays can encode the same player scores in different orders. Compare fields in a stable ID order after resolving the claims."
+   }
+  ]
+ }
+}

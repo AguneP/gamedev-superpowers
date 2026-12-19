@@ -5,12 +5,12 @@ import Logo from './Logo.astro';
 
 const links = [
   { label: 'Learn', href: url('learn/'), match: [url('learn/'), url('lessons/')] },
-  { label: 'Build it', href: url('build/'), match: [url('build/')] },
-  { label: 'Demos', href: url('demos/'), match: [url('demos/')] },
-  { label: 'Symptoms', href: url('symptoms/'), match: [url('symptoms/')] },
+  { label: 'People', href: url('people/'), match: [url('people/')] },
+  { label: 'Sources', href: url('sources/'), match: [url('sources/'), url('books/')] },
   { label: 'Case studies', href: url('case-studies/'), match: [url('case-studies/')] },
-  { label: 'Daily', href: url('daily/'), match: [url('daily/')] },
-  { label: 'Roadmap', href: url('roadmap/'), match: [url('roadmap/')] },
+  { label: 'Symptoms', href: url('symptoms/'), match: [url('symptoms/')] },
+  { label: 'Demos', href: url('demos/'), match: [url('demos/')] },
+  { label: 'Build it', href: url('build/'), match: [url('build/')] },
 ];
 
 const pathname = Astro.url.pathname;

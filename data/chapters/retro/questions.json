@@ -1,0 +1,100 @@
+{
+ "pixel-aspect-ratio": {
+  "question": "An emulator team gets two kinds of bug reports for the same SNES game: 'characters look too wide' and 'circles look squashed'. What is the most sensible fix?",
+  "answers": [
+   "Offer both square-pixel and 8:7 display modes, since SNES art targeted either",
+   "Force 8:7 aspect globally because every CRT television stretched output that way",
+   "Force square 1:1 pixels globally because modern LCD panels use square subpixels"
+  ],
+  "why": "Consoles of that era output non-square pixels, but artists did not all compensate for it, so the correct look varies by game. Offering both is standard in emulators; forcing one breaks the other half of the library."
+ },
+ "crt-blending": {
+  "question": "Your retro remaster shows a dithered checkerboard 'shadow' under every character. Players on modern monitors say it looks like a chessboard, but old footage shows a soft shadow. Which explanation and fix are right?",
+  "answers": [
+   "Art relied on analog horizontal blur; add a CRT blur pass or swap dither for real alpha",
+   "The original console blended checkerboards via hardware alpha that the emulator omitted",
+   "Non-integer viewport scaling aliased the shadow pattern; lock integer nearest-neighbor scaling"
+  ],
+  "why": "Composite video and CRT phosphors blurred neighboring pixels, so the checkerboard read as a half-transparent shadow. Sharp displays show the pattern raw; either model the blur or replace the dither with real transparency."
+ },
+ "palette-tricks": {
+  "question": "You pack retro sprites as 8-bit palette index textures and look up colors from a 1D palette LUT in the fragment shader, yet sprite outlines turn into noisy rainbow speckles. What texture setting broke it?",
+  "answers": [
+   "Bilinear filtering or mipmaps blended adjacent indices (e.g. 2 and 10 -> 6) into wrong colors",
+   "The 1D palette LUT needs sRGB mipmapping enabled so color lookups interpolate cleanly on edges",
+   "Fragment shaders need a texture barrier before sampling the 1D palette from an index texture"
+  ],
+  "why": "Palette indices are discrete IDs, not continuous brightness values—averaging index 2 (blue) and index 10 (tan) produces index 6 (bright magenta). Index maps require point (nearest) sampling, zero mipmaps, and lossless uncompressed storage.",
+  "practice": [
+   {
+    "question": "You want 8 faction color variants and shimmering animated waterfalls across 400 pixel-art sprites without multiplying VRAM by 8x or drawing extra frames. How do indexed palettes achieve both?",
+    "answers": [
+     "Share one index sheet, swap a tiny 1D palette per faction, and cycle water palette slots",
+     "Bake 8 separate RGBA8 atlases and scroll vertical UVs across water strips every frame",
+     "Multiply the RGB sprite by a per-faction tint color so armor and water shift together"
+    ],
+    "why": "Palette indirection decouples shape from color: swapping a 256-byte LUT recolors specific material bands (like armor without tinting skin), and cycling 4-6 consecutive palette slots animates water or fire at near-zero memory cost."
+   }
+  ]
+ },
+ "ordered-dithering": {
+  "question": "Your 3D game uses a 4x4 screen-space Bayer threshold matrix to cross-fade LOD meshes without alpha sorting, yet fading trees crawl with distracting static whenever the camera pans slowly. Why?",
+  "answers": [
+   "Screen-locked Bayer patterns stay still while geometry moves; pair animated blue noise with TAA",
+   "A 4x4 Bayer matrix holds only 4 distinct opacity steps, causing visible snapping during cross-fades",
+   "Screen-space dithering disables early-Z depth writes, letting background branches bleed through"
+  ],
+  "why": "Static screen-locked ordered dithering creates a 'screen-door' shimmer when sub-pixel edges slide across fixed thresholds. Animating a blue-noise mask per frame and resolving it through TAA (or locking pattern UVs) eliminates the crawl.",
+  "practice": [
+   {
+    "question": "To eliminate 8-bit banding in a dark volumetric fog gradient, you add +/-0.5 LSB of white noise vs blue noise before quantization. Why does blue noise look noticeably cleaner at the same amplitude?",
+    "answers": [
+     "Blue noise suppresses low-frequency clumping so every small pixel neighborhood averages closer to the true tone",
+     "Blue noise requires half as many color bits per channel, allowing 4-bit framebuffers to match 8-bit quality",
+     "White noise cannot be generated deterministically in fragment shaders without stalling the GPU pipeline"
+    ],
+    "why": "White noise has equal energy at all frequencies, creating visible dark/bright clumps and holes. Blue noise packs its variance into high spatial frequencies that the human eye effortlessly integrates into a smooth gradient."
+   }
+  ]
+ },
+ "tile-reuse": {
+  "question": "A retro-styled 2D dungeon uses 240x160 resolution (600 8x8 tiles per screen), yet you must fit 12 unique biomes into a tight 4 KB tile pattern budget. What authoring discipline maximizes variety?",
+  "answers": [
+   "Exploit horizontal/vertical tile flips, palette swaps, and shared edge/corner tiles across multiple rooms",
+   "Save every room as a unique full-screen PNG and stream raw pixels from disk on every camera step",
+   "Shrink every gameplay sprite to 2x2 pixels so background tiles can claim the remaining sprite memory"
+  ],
+  "why": "Tilemaps compress worlds by factoring out repetition: mirroring asymmetrical pieces with hardware flip bits, re-tinting shared brickwork via palette slots, and clustering near-identical patches let tiny tile libraries paint vast worlds.",
+  "practice": [
+   {
+    "question": "When auto-compressing 32 pre-rendered views of a rotating island into an NES-sized 8x8 tile library, you merge tiles whose pixel error is below a small threshold. What visual trade-off controls quality?",
+    "answers": [
+     "Too strict overflows the tile budget; too loose merges distinct edges into blocky artifacts",
+     "Lowering the pixel error threshold makes the tilemap nametable grow quadratically with width",
+     "Merging similar 8x8 tiles increases runtime draw calls because shared tiles split batch order"
+    ],
+    "why": "Tile deduplication is essentially vector quantization: tuning the similarity threshold balances pattern-table capacity against crisp silhouette fidelity across all stored views."
+   }
+  ]
+ },
+ "prerendered-views": {
+  "question": "In a classic fixed-camera adventure, your live 3D character walks behind a pre-rendered marble column—yet renders completely in front of the column, destroying depth. What extra asset fixes occlusion?",
+  "answers": [
+   "A camera-matched depth map (or Z-sorted foreground mask) baked alongside the background for that view",
+   "A 4K supersampled diffuse background image so the renderer can infer pillar depth from edge sharpness",
+   "Sorting the live character mesh behind the entire background quad whenever its Z coordinate is negative"
+  ],
+  "why": "A flat painted RGB backdrop has no per-pixel depth for the GPU's Z-buffer to test against. Baking a matching depth buffer (or layered depth cutouts) from the offline render camera lets live 3D actors pass cleanly behind foreground props.",
+  "practice": [
+   {
+    "question": "After changing the runtime engine camera from 45 deg vertical FOV to 50 deg, the live 3D character's feet align near the center of a pre-rendered staircase but float off the steps near the screen edges. Why?",
+    "answers": [
+     "Runtime FOV, aspect ratio, and camera pose must match the offline render camera identically",
+     "Pre-rendered depth maps lose precision near viewport edges unless encoded in 32-bit floats",
+     "Fixed-camera characters require orthographic projection so feet stay locked to painted steps"
+    ],
+    "why": "Pre-rendered backgrounds freeze one exact projection matrix into pixels. Any mismatch in FOV, focal length, sensor fit, or camera transform warps the live 3D collision mesh relative to the painted geometry."
+   }
+  ]
+ }
+}

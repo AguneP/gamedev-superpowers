@@ -1,0 +1,351 @@
+{
+ "sense-think-act": {
+  "prompt": "Structure each agent's update as sense -> think -> act with separate data: a Percepts struct filled by sensing (visible targets with line of sight, heard noises, timestamps), a Beliefs/memory struct (last known position, time since seen), and a Decision (state + target). Run think at a fixed rate (default 5 Hz, staggered across agents), act every frame. Act must only read the Decision, never raw world truth. Debug view: per agent, what it senses now, what it believes, the current decision and why, drawn over the scene.",
+  "symptoms": [
+   "enemies see me through walls",
+   "the guard reacts instantly and feels unfair",
+   "the ai flickers between two actions",
+   "ai causes frame spikes when many enemies think",
+   "i cannot tell why the enemy did that"
+  ],
+  "engines": {
+   "unity": "Sense with Physics.OverlapSphere plus a dot-product cone and a Physics.Raycast for line of sight; think in a plain C# class or a state machine on a timer; act with NavMeshAgent.SetDestination and the Animator. Stagger think timers with a random start offset.",
+   "unreal": "AIPerceptionComponent (sense) updates the Blackboard (beliefs); a Behavior Tree or State Tree (think) sets tasks; AIController MoveTo and animation (act). The Gameplay Debugger (apostrophe key) shows all three layers live.",
+   "godot": "Sense with an Area3D plus a RayCast3D or PhysicsDirectSpaceState3D.intersect_ray; think in a script on a Timer; act with NavigationAgent3D and AnimationTree."
+  },
+  "vr": "In VR the player's head is the target: sense against the headset position, not the body capsule, and give AI a slower think rate or a short reaction delay, since being noticed instantly at arm's length feels unfair in first person.",
+  "avoid": "Do not build a full sense-think-act stack for objects with no decisions, such as a turret that always tracks or a door; a few lines of logic are enough. Do not simulate perception for agents the player can never see; use cheap abstract simulation off-screen.",
+  "verify": "Log per agent: time from the player becoming visible to the decision changing (should match the think period plus any designed delay). Count think calls per frame across all agents (should be flat, not spiky). Add an assert that act code never reads the player's true transform.",
+  "terms": [
+   "sense think act",
+   "perception",
+   "AI memory",
+   "think rate",
+   "blackboard",
+   "AI architecture",
+   "agent update loop"
+  ]
+ },
+ "steering-behaviors": {
+  "prompt": "Each step, compute the desired velocity for each behavior, subtract the current velocity, weight and add the results, and limit the total. Scale the desired speed down inside the arrival radius. Push away from neighbors closer than about two body widths. Limit the final speed, and turn the model toward its velocity slowly.",
+  "symptoms": [
+   "units overshoot and orbit their target",
+   "groups clump into one point",
+   "movement looks robotic on paths"
+  ],
+  "engines": {
+   "unity": "NavMeshAgent handles path following and obstacle avoidance; add your own steering on top for flocking, or drive agents manually with agent.velocity.",
+   "unreal": "UCrowdFollowingComponent (Detour Crowd) or RVO Avoidance on CharacterMovementComponent; Mass AI for large crowds.",
+   "godot": "NavigationAgent3D with avoidance_enabled (RVO); use velocity_computed for the safe velocity."
+  },
+  "vr": "Enemies that steer into the player's personal space feel threatening in VR. Add a comfort radius (≈0.5–1 m) to separation from the player.",
+  "avoid": "Do not use steering alone for movement in mazes, corridors or tile maps with walls: it only sees what is nearby and gets stuck in dead ends. Use a path (A* or navmesh) and add steering only for local avoidance. If the engine's own agents (NavMeshAgent, Detour crowd, NavigationAgent avoidance) already look right, do not write your own. Hand-written steering fits flocks, fish, missiles and units on open ground. With only a few units and turn-based movement it adds nothing.",
+  "verify": "Assert no unit exceeds its speed limit and no velocity is NaN, including a test with two units on exactly the same spot. Arrival test: the unit reaches the goal radius, ends below 0.05 speed and flips direction fewer than three times near the target. With 100 units run 10 s and assert the smallest pairwise distance stays near one body width or more. Put a unit between a wall and its goal and assert it still moves. At 500 units check the neighbour search uses a grid and the step stays within budget. Draw the desired and steering vectors for a screenshot.",
+  "terms": [
+   "Reynolds steering",
+   "boids",
+   "flocking",
+   "seek and flee",
+   "obstacle avoidance",
+   "RVO",
+   "ORCA",
+   "crowd avoidance",
+   "local avoidance",
+   "separation alignment cohesion",
+   "Detour Crowd",
+   "NavMeshAgent avoidance"
+  ]
+ },
+ "pathfinding": {
+  "prompt": "Keep the tiles to visit in a priority queue ordered by cost so far plus estimate. Use Manhattan distance for four directions and octile distance for eight. Store where each tile was reached from, stop when the goal comes out of the queue, and walk back through those links. Limit the number of searches per frame.",
+  "symptoms": [
+   "paths are slow to compute",
+   "units take ugly zig-zag paths",
+   "search explores the whole map"
+  ],
+  "engines": {
+   "unity": "AI Navigation package (NavMeshSurface, NavMeshAgent, NavMesh.CalculatePath). Grid games: your own A* with a binary heap.",
+   "unreal": "Recast/Detour NavMesh (UNavigationSystemV1::FindPathToLocationSynchronously or async); Mass for crowds.",
+   "godot": "NavigationServer3D / NavigationAgent3D for meshes; AStarGrid2D for grids, with diagonal_mode and heuristics built in."
+  },
+  "vr": "Teleport locomotion can use the same NavMesh to validate targets, so players can't teleport into places the AI can't reach.",
+  "avoid": "Do not write A* when the engine has navigation (navmesh, AStarGrid2D, Detour): use that first. Do not search on open ground with no walls (walk straight), and do not run one search per unit when hundreds of units share a goal (use a flow field). Do not search every frame for unreachable goals or for every unit at once; cap searches per frame. Signs that you need your own: units on a tile map or waypoint graph with different goals and no engine navmesh.",
+  "verify": "On 100 random grids compare your path length to a plain Dijkstra and assert they are equal, never longer. For an unreachable goal assert it returns 'no path' quickly, within a node cap and about 1 ms. On a 256 by 256 worst-case map print nodes expanded and ms per search, and assert it fits the budget or is sliced across frames. With 200 units assert searches per frame stay under the cap. Check a path does not cut between two diagonal walls and that closing a door triggers a repath.",
+  "terms": [
+   "A-star",
+   "A star",
+   "Dijkstra",
+   "NavMesh",
+   "navigation mesh",
+   "Recast and Detour",
+   "JPS",
+   "jump point search",
+   "NavMeshAgent",
+   "NavigationServer3D",
+   "AStarGrid2D",
+   "AI Navigation"
+  ]
+ },
+ "hierarchical-state-machines": {
+  "prompt": "Implement an HFSM: each state has parent, onEnter, onExit, update, and a list of transitions (event or condition -> target). Each tick, check transitions from the active leaf up to the root; the first match wins. On a transition, exit from the active leaf up to the lowest common ancestor, then enter down to the target (and its initial child). Support shallow history: a parent remembers its last active child and re-enters it when targeted with history. Put global interrupts (stun, death) on the root. Debug view: the active path from root to leaf, the transition taken and its trigger, transition count.",
+  "symptoms": [
+   "my state machine has too many transitions",
+   "after being stunned the enemy forgets what it was doing",
+   "adding a state means editing every other state",
+   "the ai is stuck because a transition is missing from one state",
+   "state machine spaghetti"
+  ],
+  "engines": {
+   "unity": "Animator controllers support sub-state machines, but use them for animation, not AI. For AI logic write a small HFSM in C#, or use Unity's Behavior package (graph-based). Draw the active state path with Handles.Label in OnDrawGizmos.",
+   "unreal": "State Tree is Unreal's hierarchical state machine (states with child states, transitions, enter conditions and tasks) and is the recommended tool for this; the Gameplay Debugger shows the active state path.",
+   "godot": "No built-in HFSM for logic; write state nodes as children of state nodes in the scene tree and dispatch from the deepest active one. AnimationNodeStateMachine nests machines for animation."
+  },
+  "vr": "In VR, interrupts the player causes physically (grabbing, shoving, hitting with a held object) are frequent; put them on the root so every state handles them, and make the resume (history) obvious so the AI does not look reset.",
+  "avoid": "Do not reach for an HFSM when the AI has under about five states with few shared transitions; a flat machine is clearer. Do not use it when decisions are mostly about scoring many options (which target, which cover), where utility AI fits better.",
+  "verify": "Count transitions in the flat and hierarchical versions; the HFSM should need fewer as states grow. Write tests that fire each global interrupt from every leaf and check the machine returns to the same leaf afterward. Log the active path every tick and check onEnter and onExit calls pair up.",
+  "terms": [
+   "HFSM",
+   "hierarchical finite state machine",
+   "statecharts",
+   "nested states",
+   "sub-state machine",
+   "State Tree",
+   "history state"
+  ]
+ },
+ "behavior-trees": {
+  "prompt": "Use a behavior tree for authored, readable behavior (combat flow, bosses, scripted roles) with conditions as decorators that can abort lower-priority branches; use utility scoring where many needs compete (survival NPCs, squad tactics), with response curves per input, a bonus for the current action (~10–25 %) and a minimum time before re-deciding; log or visualize the active branch or the scores in a debug view.",
+  "symptoms": [
+   "NPC flips between two actions every frame",
+   "AI logic is a huge if/else nobody can change",
+   "cannot tell why the NPC chose an action",
+   "AI tick is expensive with many NPCs"
+  ],
+  "engines": {
+   "unity": "Unity Behavior package (graph-based behavior trees); utility AI is usually custom code or an asset.",
+   "unreal": "Behavior Trees + Blackboard with decorators and services; State Tree for newer projects; Utility AI via the experimental plugin or custom.",
+   "godot": "No built-in BT; LimboAI and Beehave are the common addons."
+  },
+  "vr": "In VR the player is close to NPCs and watches them for longer, so decision dithering and robotic switching are more visible; add commitment and blend animations between actions.",
+  "avoid": "Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.",
+  "verify": "Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz).",
+  "terms": [
+   "BT",
+   "utility AI",
+   "GOAP",
+   "HTN",
+   "goal oriented action planning",
+   "selector and sequence",
+   "AI decision making",
+   "blackboard",
+   "State Tree",
+   "LimboAI",
+   "Beehave",
+   "Unity Behavior"
+  ]
+ },
+ "utility-ai": {
+  "prompt": "Implement a utility reasoner: actions own a list of considerations; each consideration = input function (normalized 0..1) + response curve (linear, polynomial with exponent, logistic with slope and midpoint, all clamped 0..1). Action score = product of considerations with compensation for count: score' = s + (1 - s) * (1 - 1/n) * s (Dave Mark's makeup factor). Add a momentum bonus (default x1.1) to the running action. Re-evaluate at 4 Hz staggered. Pick the max; optional weighted random among the top 3 within 5% for variety. Debug view: every action's score and each consideration's value as bars, and the curve with the current input marked.",
+  "symptoms": [
+   "npc keeps switching between two actions",
+   "if else ai is unmanageable",
+   "ai picks a stupid action when several needs compete",
+   "adding a new behavior breaks the priority order",
+   "npc never does one of its actions"
+  ],
+  "engines": {
+   "unity": "No built-in utility system. Write considerations as ScriptableObjects with an AnimationCurve as the response curve, which designers can edit in the inspector. Show scores with a custom editor window or OnGUI bars.",
+   "unreal": "State Tree has utility-based selection of child states (utility considerations on states), and EQS scores positions and actors with tests, which is utility scoring for 'where' and 'what'. Behavior Trees have no utility selector built in.",
+   "godot": "No built-in system. Use Curve resources as response curves (editable in the inspector) and a script that scores actions on a Timer."
+  },
+  "vr": "Companions in VR are watched closely and up close; dithering between two actions reads as broken immediately, so use a larger momentum bonus and a minimum commitment time per action.",
+  "avoid": "Do not use utility AI for linear scripted behavior or when the designers need exact control of 'X always happens when Y'. Do not use it when there are only two or three options with obvious priority; a few ifs are clearer.",
+  "verify": "Log every action's score at each evaluation and plot it over a play session; count action switches per minute (target: low, no ping-pong). Write unit tests for each curve at 0, 0.5 and 1. Check every action wins in at least one test scenario, or remove it.",
+  "terms": [
+   "utility AI",
+   "utility theory",
+   "infinite axis utility system",
+   "IAUS",
+   "response curve",
+   "considerations",
+   "needs-based AI",
+   "scoring AI"
+  ]
+ },
+ "perception-and-stealth": {
+  "prompt": "Implement perception per guard on a 10 Hz staggered timer: (1) range check, (2) cone check with dot(forward, toTarget) >= cos(fov/2), (3) raycasts from eye to target head, chest and feet; visibility = fraction of rays clear. Awareness meter += dt * rate * visibility * distanceFactor * lightFactor * centerFactor; decays when unseen; thresholds: 0.3 suspicious (investigate), 1.0 alerted. Sounds: emit with position and loudness; a guard hears if navmesh path length to the source <= loudness (cap the path search distance). Store last known position. Debug view: cones, rays (green clear, red blocked), meter per guard, sound rings.",
+  "symptoms": [
+   "enemies see me through walls",
+   "guards spot me instantly",
+   "guards hear me through walls",
+   "the player is invisible when crouching behind low cover",
+   "stealth feels unfair or random",
+   "too many raycasts for ai vision"
+  ],
+  "engines": {
+   "unity": "Cone check with Vector3.Angle or a dot product; line of sight with Physics.Raycast or Physics.Linecast on a walls layer; batch many rays with RaycastCommand in a job. Hearing: NavMesh.CalculatePath and sum the corners for path length.",
+   "unreal": "AIPerceptionComponent with UAISenseConfig_Sight (PeripheralVisionAngleDegrees, SightRadius, LoseSightRadius) and UAISenseConfig_Hearing (ReportNoiseEvent). Implement IAISightTargetInterface::CanBeSeenFrom to test several bones. Hearing ignores walls by default; filter with a navigation path query for propagation.",
+   "godot": "Cone via dot product on the facing vector; line of sight with PhysicsDirectSpaceState3D.intersect_ray; hearing via NavigationServer3D.map_get_path and summing segment lengths."
+  },
+  "vr": "In VR the player leans and crouches with their real body: test line of sight against the headset and hands, not only a capsule, and let real crouching behind cover work, because players will try it.",
+  "avoid": "Do not build a full awareness model for enemies in arcade games where being seen is the point; a range check is clearer. Do not propagate sound along paths in wide open levels where walls are rare; straight-line distance is enough.",
+  "verify": "Count raycasts per second at peak guard count and keep under budget. Write test scenes: player behind full wall (never detected), behind half wall crouching (never), standing (detected within designed time), in the dark at range (slower, measure seconds). Check sound through a wall with a long path around is not heard.",
+  "terms": [
+   "view cone",
+   "line of sight",
+   "awareness meter",
+   "detection meter",
+   "AI perception",
+   "sound propagation",
+   "stealth AI",
+   "AIPerception"
+  ]
+ },
+ "flow-fields": {
+  "prompt": "Use a flow field when many units share a goal: build a cost grid, compute an integration field with a Dijkstra or BFS from the goal, derive a direction per cell (pointing to the lowest-cost neighbor, with corner-cutting rules), and let each unit sample the direction with bilinear blending, combined with separation steering. Cache fields per goal, split large maps into sectors with a high-level portal graph, and update only dirty sectors.",
+  "symptoms": [
+   "hundreds of units each running A* stall the frame",
+   "units in a big group bunch up and get stuck on each other",
+   "a crowd follows one line in single file",
+   "pathfinding cost grows with unit count instead of with goal count",
+   "units jitter at junctions between path segments"
+  ],
+  "engines": {
+   "unity": "No built-in flow fields (NavMesh/NavMeshAgent solve per agent): build the grid with the C# Job System + Burst into a NativeArray and sample it from agents or ECS systems.",
+   "unreal": "No built-in flow fields (Recast/Detour navmesh): compute a grid field yourself and drive agents with Mass Entity / Mass Crowd processors.",
+   "godot": "No built-in flow fields: compute a Dijkstra/BFS integration field over a grid (TileMapLayer data or a PackedFloat32Array) and steer agents by sampling it; AStarGrid2D only solves single paths."
+  },
+  "vr": "Flow fields fit VR well because they keep the AI cost per frame low and steady, which matters at 72–120 Hz on Quest and PSVR2. Treat the player's play-space position as a moving goal and rebuild fields time-sliced across frames rather than all at once.",
+  "avoid": "Don't use a flow field for a handful of units or when each unit has its own goal; A* or the engine's navmesh agents are simpler and cheaper. Under a few hundred agents sharing one goal, navmesh agents with avoidance are often fast enough, so measure first. A grid field also fits poorly in 3D flight or stacked multi-level spaces. Don't rebuild a large map's field every frame.",
+  "verify": "Benchmark 100, 1,000 and 5,000 units heading to one goal, with per-unit A* and with the field, and print milliseconds per frame for building the field and for steering. Field build time should depend on grid size, not unit count. Draw the arrows and cost values in a debug view and check every walkable cell points to a lower-cost neighbour and none cut across wall corners. Open and close a door and log how many cells are recomputed; only the affected sector should be. After 30 seconds, count units that are stuck on one cell or oscillating.",
+  "terms": [
+   "vector field pathfinding",
+   "Dijkstra map",
+   "integration field",
+   "RTS crowd pathfinding",
+   "Supreme Commander flowfield",
+   "crowd navigation",
+   "flowfield",
+   "many units pathfinding",
+   "cost field",
+   "swarm pathfinding",
+   "tower defense pathfinding",
+   "vector field"
+  ]
+ },
+ "ai-director": {
+  "prompt": "Implement a director: per player intensity in [0,1]; += damageTaken * k1, += 0.1 per nearby kill, += 0.5 on incapacitation; decays at rate r only when no damage for 2 s. State machine on the max intensity across players: BuildUp (spawn waves every N s until intensity >= peak, default 0.8), SustainPeak (3-5 s), PeakFade (no new spawns until intensity < 0.3 and active enemies == 0), Relax (30-45 s, scaled by skill). Spawn only in areas out of view and ahead along the flow (navmesh distance to goal). Log intensity, phase and spawns per minute. Debug view: intensity graph with phase bands, spawn markers.",
+  "symptoms": [
+   "the game is boring between waves",
+   "weak players get overwhelmed and quit",
+   "every run plays the same",
+   "difficulty spikes feel random",
+   "enemies spawn in front of the player"
+  ],
+  "engines": {
+   "unity": "Write the director as a singleton service with a coroutine or update loop; spawn with NavMesh.SamplePosition at points out of the camera frustum (GeometryUtility.TestPlanesAABB) and ahead along the path.",
+   "unreal": "A director fits a World Subsystem or GameMode component; use EQS to find spawn points out of sight and ahead of players, and Mass Spawner for hordes. Track intensity from damage events.",
+   "godot": "An autoload singleton running the phase machine; VisibleOnScreenNotifier3D or frustum checks to reject visible spawn points; NavigationServer3D path distance for 'ahead of the player'."
+  },
+  "vr": "In VR, intensity should include comfort: long peaks in VR are more tiring, so shorten peaks and lengthen relax phases, and never spawn threats directly behind the player's head without an audio cue.",
+  "avoid": "Do not use a director in games whose appeal is mastering fixed encounters (soulslikes, speedrun-focused games). Do not use it to hide unfair difficulty; it should shape pacing, not rubber-band skill.",
+  "verify": "Log per session: time in each phase, intensity curve, deaths, and time spent 'bored' (no enemies, low intensity) and 'overwhelmed' (intensity near 1). Compare strong and weak player sessions; both should show peaks and valleys. Check no spawn ever happens inside the view frustum.",
+  "terms": [
+   "AI director",
+   "Left 4 Dead director",
+   "dynamic pacing",
+   "dynamic difficulty adjustment",
+   "DDA",
+   "intensity",
+   "adaptive spawning",
+   "drama manager"
+  ]
+ },
+ "navmesh-generation": {
+  "prompt": "Use the engine's navmesh (Recast-based) rather than writing one. Configure: cell size = agent radius / 2 to / 3, cell height = cell size / 2, agent radius, height, max climb, max slope. Build per-tile (tile size 32-128 cells) so dynamic changes rebuild only affected tiles. Query: A* over polygons then funnel/string-pull through portals; path following steers toward the next corner and replans when off-mesh. Separate navmeshes or agent types per radius class. Debug view: polygons, the polygon corridor, portals and the string-pulled path with corner count.",
+  "symptoms": [
+   "agents walk in zigzags",
+   "large enemies get stuck in doorways",
+   "ai walks into walls or clips corners",
+   "navmesh does not go through a door",
+   "pathfinding is slow on a big map",
+   "rebuilding the navmesh causes a hitch"
+  ],
+  "engines": {
+   "unity": "AI Navigation package: NavMeshSurface (bake per surface, agent type with radius, height, step height and max slope), NavMeshObstacle with carving for dynamic changes, NavMeshLink for jumps. NavMesh.CalculatePath returns the string-pulled corners.",
+   "unreal": "RecastNavMesh actor settings (Cell Size, Agent Radius, Agent Max Slope) with Runtime Generation set to Dynamic for tile rebuilds; NavLinkProxy for jumps; supported agent types in Project Settings > Navigation System. Press P in the editor to see the mesh.",
+   "godot": "NavigationRegion3D bakes a NavigationMesh (cell_size, agent_radius, agent_max_slope); NavigationAgent3D follows paths; NavigationLink3D for jumps; NavigationServer3D can bake at runtime on a thread."
+  },
+  "vr": "In VR, AI companions that walk next to the player need smooth, natural paths; use string pulling plus path smoothing and keep the agent radius slightly larger so they do not brush past the player's body.",
+  "avoid": "Do not build a navmesh for a tile-based game where the grid is the world; A* on the grid is simpler. Do not use per-agent pathfinding for hundreds of agents to one goal; use a flow field.",
+  "verify": "Show the navmesh and check every doorway the player can pass has a polygon for each agent size. Log path query times (target: well under 1 ms) and count path corners. Write automated tests that path between pairs of points that must be connected. Measure tile rebuild time when a door opens.",
+  "terms": [
+   "navmesh",
+   "navigation mesh",
+   "Recast",
+   "Detour",
+   "funnel algorithm",
+   "string pulling",
+   "NavMeshSurface",
+   "RecastNavMesh",
+   "off-mesh link",
+   "agent radius"
+  ]
+ },
+ "goap-planning": {
+  "prompt": "Implement GOAP: world state = bitset or small fixed struct of booleans; Action { pre: mask/values, post: mask/values, cost, proceduralCheck() }. Plan with A* over states from current to any state satisfying goal (forward search) or regressive from goal; heuristic = number of unsatisfied goal facts. Cap expansions (default 200) and plan only on goal change, plan failure or relevant fact change. Execute actions one at a time; each action validates its preconditions before and during execution and triggers a replan on failure. Keep a 3-state executor (GoTo, Animate, UseObject) as in F.E.A.R. Debug view: facts, open/closed counts, the plan with costs.",
+  "symptoms": [
+   "my behavior tree has too many hand written sequences",
+   "adding a new action means rewiring the ai",
+   "the planner takes too long",
+   "the ai picks a strange plan",
+   "the ai keeps executing a plan that no longer works"
+  ],
+  "engines": {
+   "unity": "No built-in planner. Represent facts as a bitmask (ulong) for fast A*. Run planning on a timer or in a job; keep executors as simple MonoBehaviour states driving NavMeshAgent and Animator.",
+   "unreal": "No built-in GOAP; State Tree and Behavior Trees are the shipped tools. Write the planner in C++ and expose actions as UObjects with preconditions; use EQS for procedural checks such as 'cover nearby'.",
+   "godot": "No built-in planner. Write it in GDScript or C# with facts in a Dictionary or bitmask; Godot's NavigationAgent handles the GoTo executor."
+  },
+  "vr": "Planning cost is the same in VR, but frame budget is tighter (90+ Hz): always plan asynchronously or spread expansions across frames, never in a single frame.",
+  "avoid": "Do not use GOAP when behavior is a handful of fixed sequences, or when designers must guarantee exact behavior in set pieces. Do not use it with hundreds of facts; trim the state or switch to HTN.",
+  "verify": "Log plan time and expansions per plan; set a cap and count how often it is hit (target: rare). Write unit tests: given facts X, the plan equals Y. Count replans per agent per minute and look for thrashing. Fuzz: random fact sets must either plan or fail within the cap.",
+  "terms": [
+   "GOAP",
+   "goal-oriented action planning",
+   "STRIPS",
+   "HTN",
+   "hierarchical task network",
+   "action planner",
+   "F.E.A.R. AI",
+   "preconditions and effects"
+  ]
+ },
+ "rvo-crowd-avoidance": {
+  "prompt": "Use ORCA per the RVO2 library: for each neighbor within neighborDist (max N nearest, default 10) build a half-plane line {point = v_A + u/2, direction} from the truncated velocity obstacle with time horizon tau (cutoff circle, left leg, right leg cases; collision case uses 1/dt). Solve linearProgram2 (closest velocity to preferred within max speed satisfying all lines); on failure run linearProgram3 (minimize max violation). Preferred velocity comes from the path's next corner. Use a spatial grid for neighbor queries. Add a tiny deterministic perturbation to preferred velocity to break symmetry. Debug view: per agent velocity and preferred velocity, ORCA half-planes for a selected agent, overlap count.",
+  "symptoms": [
+   "units jam and push through each other",
+   "crowd agents jitter when passing",
+   "agents oscillate left and right when meeting head on",
+   "rts units overlap",
+   "crowd avoidance is slow with many agents"
+  ],
+  "engines": {
+   "unity": "NavMeshAgent's obstacle avoidance is an RVO-style velocity sampling (quality and priority settings), not ORCA. For large crowds with ORCA, port RVO2 to C# (open ports exist) and run it in a Burst job, with NavMesh.CalculatePath for routes.",
+   "unreal": "Detour Crowd (DetourCrowdAIController) uses sampled velocity obstacles with adaptive sampling; the separate RVO Avoidance option on CharacterMovementComponent is a simpler RVO. Mass AI uses its own avoidance for large crowds.",
+   "godot": "NavigationAgent2D/3D with avoidance_enabled uses RVO2 (Godot integrates the RVO2 library, including ORCA for 2D); set radius, neighbor_distance, max_neighbors and time_horizon, and use set_velocity / velocity_computed."
+  },
+  "vr": "Agents avoiding the VR player must treat the headset as a moving obstacle with a larger personal-space radius (about 0.6–1 m); people find it uncomfortable when characters brush past at the edge of their body.",
+  "avoid": "Do not use ORCA for a handful of agents where separation steering looks fine, or for pushing crowds where contact is expected. Do not use it as a pathfinder: it never routes around walls on its own.",
+  "verify": "Count overlapping pairs per second (target: 0 with all agents on ORCA). Measure time per agent per step and neighbors considered. Run the Circle test with 100+ agents and check all reach their goals within a time limit; log deadlocked agents.",
+  "terms": [
+   "RVO",
+   "ORCA",
+   "RVO2",
+   "velocity obstacle",
+   "reciprocal velocity obstacles",
+   "crowd simulation",
+   "local avoidance",
+   "Detour Crowd"
+  ]
+ }
+}

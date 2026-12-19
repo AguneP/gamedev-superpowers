@@ -1,0 +1,225 @@
+{
+ "anatomy-of-a-frame": {
+  "prompt": "Separate sampling, simulation and rendering. Timestamp each stage and pass a read-only snapshot to every view.",
+  "symptoms": [
+   "Adding a spectator view doubles movement",
+   "A second viewport spends jump twice"
+  ],
+  "engines": {
+   "unity": "Sample actions in Update.",
+   "unreal": "Capture actions before the pawn tick.",
+   "godot": "Read actions before moving in _physics_process."
+  },
+  "vr": "Render both eyes from one game snapshot.",
+  "avoid": "Skip a custom loop when the engine already owns presentation.",
+  "verify": "Draw two views from one update and assert one movement increment and identical poses.",
+  "terms": [
+   "input sampling",
+   "game loop",
+   "refresh interval"
+  ]
+ },
+ "delta-time": {
+  "prompt": "Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.",
+  "symptoms": [
+   "the game feels different on another computer or refresh rate",
+   "game runs faster on faster machines",
+   "smoothing/follow speed changes with frame rate",
+   "objects teleport after a hitch"
+  ],
+  "engines": {
+   "unity": "Time.deltaTime in Update (and it returns fixedDeltaTime inside FixedUpdate). Time.maximumDeltaTime clamps big frames. Time.unscaledDeltaTime ignores timeScale.",
+   "unreal": "DeltaSeconds in Tick. FMath::FInterpTo/VInterpTo take dt but are not exactly frame-rate independent at low frame rates; for exact smoothing use the exp form.",
+   "godot": "`delta` in _process / _physics_process. Use `lerp(a, b, 1.0 - exp(-k * delta))`."
+  },
+  "vr": "Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/120, Valve Index up to 144, PSVR2 90/120), and runtimes can drop to half rate with reprojection when frames are missed. Code that assumed 60 fps breaks in a VR port: tie every per-frame constant to delta time and test at the lowest and highest rate you ship.",
+  "avoid": "Do not multiply by dt for one-time changes (a jump impulse, a shot, a spawn), for mouse or touch movement (it already reports distance), or in a turn-based or tick-based game. Do not rely on a variable dt for physics, replays or anything that must give the same result every run: use a fixed timestep there. Smoothing written as lerp(a, b, 0.1) or lerp(a, b, k * dt) is still frame-rate dependent; use 1 - exp(-rate * dt). A game that is locked to one fixed update rate and has no frame-rate variation can skip it, but the habit costs nothing.",
+  "verify": "Write a test that runs the movement for 2 s of game time with fake dt values of 1/30, 1/60, 1/144 and 1/240 and assert the final positions agree within 1%. Do the same for smoothing, a fade and a timer, and assert the elapsed time is the same. Inject one 0.5 s frame and assert dt is capped near 0.1 and nothing tunnels through a wall. Cap the real game at 30 fps for a minute and check that speeds look unchanged.",
+  "terms": [
+   "dt",
+   "deltaTime",
+   "frame-rate independent",
+   "framerate independence",
+   "movement speed differs on fast monitors",
+   "time step",
+   "Time.deltaTime",
+   "frame independent movement",
+   "lerp smoothing",
+   "exponential smoothing",
+   "unscaledDeltaTime",
+   "FInterpTo"
+  ]
+ },
+ "frame-budget": {
+  "prompt": "Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.",
+  "symptoms": [
+   "frame rate drops but you don't know why",
+   "optimizing something didn't help",
+   "CPU and GPU both look busy"
+  ],
+  "engines": {
+   "unity": "Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times in builds.",
+   "unreal": "`stat unit` / `stat unitgraph` (Game, Draw, GPU, RHIT), `stat gpu`, Unreal Insights with -trace=default,counters. `DumpTicks` lists every ticking actor and component. Add your own scopes with SCOPE_CYCLE_COUNTER or SCOPED_NAMED_EVENT. Profile a packaged build, not the editor.",
+   "godot": "Debugger > Profiler and Visual Profiler; Performance.get_monitor() for in-game overlays."
+  },
+  "vr": "Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device.",
+  "avoid": "The budget is a planning tool, not a technique, so do not use it to justify shaving a system that is already under its share while the other side (CPU or GPU) is the one finishing last. Do not use a single 16.7 ms for every platform; set one per target, and give phones less than their peak for heat. An average under budget does not rule out hitches: periodic spikes need their own diagnosis (garbage collection, loading, shader compilation). Do not chase 120 fps in a turn-based or puzzle game where 30 or 60 is plenty.",
+  "verify": "On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms and check it sums to the budget; report which side is slower and re-measure the same scene after each change.",
+  "terms": [
+   "frame time",
+   "ms per frame",
+   "60 fps budget",
+   "16.6 ms",
+   "stat unit",
+   "stat unitgraph",
+   "FrameTimingManager",
+   "frame rate",
+   "FPS drops",
+   "frame pacing",
+   "frame time spikes",
+   "performance budget"
+  ]
+ },
+ "fixed-timestep": {
+  "prompt": "Accumulate elapsed time and advance simulation in fixed steps. Preserve button edges across zero-step frames and consume each once. Save previous and current poses, then interpolate only for rendering with the remaining fraction. Bound catch-up work. If local slowdown is acceptable, discard excess whole steps and retain the fraction. Preserve every numbered command in network or replay simulations.",
+  "symptoms": [
+   "pushing a physics body makes it vibrate or overlap a wall",
+   "physics behaves differently at different frame rates",
+   "jumps reach different heights",
+   "objects jitter relative to the camera"
+  ],
+  "engines": {
+   "unity": "Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.",
+   "unreal": "Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.",
+   "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+)."
+  },
+  "vr": "Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jittery. Either run physics at the display rate (e.g. fixedDeltaTime = 1/90 or 1/120) or interpolate, and test with fast swings.",
+  "avoid": "Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.",
+  "verify": "Feed identical tick commands at 30, 60 and 144 display frames per second. Compare the jump peak and final simulation state at equal tick counts. At 60 Hz with a five-step cap and local slowdown, start empty and inject 110 ms. Expect five steps, one discarded whole step and 0.6 steps left. Check smooth rendering during constant motion. Press on a zero-step frame and check the next tick consumes the press exactly once.",
+  "terms": [
+   "fixed update",
+   "FixedUpdate",
+   "physics step",
+   "physics tick",
+   "timestep",
+   "accumulator",
+   "fix your timestep",
+   "physics interpolation",
+   "jittery movement",
+   "Time.fixedDeltaTime",
+   "physics ticks per second",
+   "game loop"
+  ]
+ },
+ "physics-interpolation": {
+  "prompt": "Store previous and current poses per fixed tick. Render their blend using accumulator divided by step. Reset both on spawn and teleport.",
+  "symptoms": [
+   "A portal leaves a one-frame streak across the level",
+   "The camera judders at physics frequency even at 144 fps"
+  ],
+  "engines": {
+   "unity": "Enable Rigidbody interpolation and follow the resulting transform.",
+   "unreal": "Blend a visual child after the movement tick.",
+   "godot": "Reset history with reset_physics_interpolation after teleports."
+  },
+  "vr": "Keep tracked head poses out of delayed physics interpolation.",
+  "avoid": "Skip added interpolation on an already interpolated transform.",
+  "verify": "At 25% remainder assert the displayed point is 45 for samples 40 and 60, while the simulation stays at 60.",
+  "terms": [
+   "render interpolation",
+   "accumulator alpha",
+   "teleport reset"
+  ]
+ },
+ "time-slicing": {
+  "prompt": "Give each agent a fixed group number and process one group per frame. Keep movement, animation and collision running every frame for everyone. Size the groups so the largest one fits the budget, then check that the longest wait for a turn is still acceptable. Let urgent events, such as being shot, skip the queue.",
+  "symptoms": [
+   "spikes when many AI agents think on the same frame",
+   "pathfinding requests cause hitches",
+   "cost scales with agent count"
+  ],
+  "engines": {
+   "unity": "Bucket by `index % N == frame % N`; or async jobs (IJobParallelFor + Burst) for the heavy part. NavMeshAgent pathfinding is already spread by NavMesh.pathfindingIterationsPerFrame.",
+   "unreal": "PrimaryActorTick.TickInterval per tier, chosen by the Significance Manager (`stat significancemanager`, `ShowDebug SignificanceManager`). Animation Budget Allocator plugin caps skeletal animation cost with `a.Budget.BudgetMs`. AsyncLineTraceByChannel / AsyncSweepByChannel return results next frame. `DumpTicks` to find what is ticking.",
+   "godot": "Distribute work with `Engine.get_physics_frames() % N`; NavigationServer queries can run on threads."
+  },
+  "vr": "Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice everything that isn't tied to the player's hands or head; keep held-object physics every frame.",
+  "avoid": "Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. Do not slice when reaction time matters more than cost, such as a guard that must notice the player within 200 ms.",
+  "verify": "With 200 agents, log per-frame ms spent in the sliced system for 10 s. Before: a spike every Nth frame. After: the worst frame is no more than about 1.5x the mean. Assert the number of decisions per second is unchanged within 5%, and the longest wait between two turns of any agent is below your reaction limit. Trigger an urgent event (agent shot) and assert it reacts on the next frame. Check that start offsets are spread, with a histogram of the frame each agent next thinks.",
+  "terms": [
+   "amortize",
+   "amortized update",
+   "stagger updates",
+   "round robin updates",
+   "work spreading",
+   "update intervals",
+   "TickInterval",
+   "Significance Manager",
+   "Animation Budget Allocator",
+   "AI LOD",
+   "bucketed updates",
+   "spread over frames"
+  ]
+ },
+ "frame-pacing": {
+  "prompt": "Replay timestamped image completions against refresh events. Track queued, replaced and displayed IDs separately and query supported present modes.",
+  "symptoms": [
+   "Three frames finish before the next refresh",
+   "The camera tears during fast pans with VSync disabled"
+  ],
+  "engines": {
+   "unity": "Record presentation intervals alongside vSyncCount.",
+   "unreal": "Trace present waits alongside frame time in Insights.",
+   "godot": "Compare supported VSync modes on the target display."
+  },
+  "vr": "Leave headset presentation scheduling to the XR compositor.",
+  "avoid": "Avoid mailbox for sequences where every frame must be shown.",
+  "verify": "Submit three images before one refresh with room for all three. Assert FIFO selects the oldest and mailbox the latest.",
+  "terms": [
+   "VSync",
+   "FIFO",
+   "mailbox",
+   "swapchain"
+  ]
+ },
+ "input-latency": {
+  "prompt": "Attach a frame ID to input, simulation, submission and completion markers. Compare queue depths at fixed GPU cost and measure the same flash externally.",
+  "symptoms": [
+   "A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS",
+   "Aim lags behind the mouse when the GPU queue fills"
+  ],
+  "engines": {
+   "unity": "Associate input events with profiler frame IDs.",
+   "unreal": "Correlate input and render markers in Unreal Insights.",
+   "godot": "Log event receipt and frame submission separately."
+  },
+  "vr": "Measure controller response separately from head motion reprojection.",
+  "avoid": "Avoid using reciprocal FPS as click-to-photon latency.",
+  "verify": "Report median and 95th percentile over 100 trials with and without queue limiting. Record display position and refresh rate.",
+  "terms": [
+   "NVIDIA Reflex",
+   "click to photon",
+   "render queue"
+  ]
+ },
+ "simulation-determinism": {
+  "prompt": "State the supported builds and platforms. Record initial state and tick-indexed inputs. Resolve simultaneous claims in a defined order using persistent IDs. Compare post-tick gameplay state in canonical order against the original run. On mismatch, report the sampled tick and compare per-tick field traces to locate the first differing value.",
+  "symptoms": [
+   "A replay diverges only when jobs complete in reverse order",
+   "A replay awards a pickup to the wrong player on another CPU"
+  ],
+  "engines": {
+   "unity": "Sort gameplay events before applying them in FixedUpdate.",
+   "unreal": "Stabilize event order across tick tasks.",
+   "godot": "Use explicit IDs for ties in _physics_process."
+  },
+  "vr": "Record sampled controller input per tick for repeatable tests.",
+  "avoid": "Avoid promising cross-platform equality after testing only one build.",
+  "verify": "Compare the original run with playbacks at different display rates, worker counts and entity storage orders. Assert identical winners and per-tick state in stable ID order. Log the first differing field, including random stream positions.",
+  "terms": [
+   "state hash",
+   "replay divergence",
+   "stable ordering"
+  ]
+ }
+}

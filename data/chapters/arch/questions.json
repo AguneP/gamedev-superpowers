@@ -1,0 +1,189 @@
+{
+ "untangling-the-update-loop": {
+  "question": "Your follow camera makes the player sprite shake a few pixels while the background scrolls smoothly, and the shake gets worse when the frame rate is uneven. Smoothing is off. What is the likely cause?",
+  "answers": [
+   "The camera updates before the player, framing last frame's pose off by one tick of travel",
+   "Bilinear sprite filtering blurs sub-pixel camera offsets into visible horizontal jitter",
+   "Short high-FPS delta times round player translation into uneven whole-pixel increments"
+  ],
+  "why": "A one-frame order lag puts the player off center by speed × frame time, which changes every frame when frame times vary: a shake that grows with uneven frames. Update the camera after movement (LateUpdate, a post-physics tick group)."
+ },
+ "component-composition": {
+  "question": "Your deep class tree (Actor -> LivingActor -> FlyingLivingActor -> ExplodingBoss) forces you to copy-paste Health and Detonate logic into a static ExplodingBarrel prop that isn't a LivingActor. What eliminates the duplication?",
+  "answers": [
+   "Compose entities from small orthogonal components (Health, Explosive, Flight) so any actor mixes behaviors freely",
+   "Move ExplodingBarrel underneath FlyingLivingActor and disable its flight movement flag inside the constructor",
+   "Duplicate the entire inheritance hierarchy into a parallel PropTree with its own separate Health implementation"
+  ],
+  "why": "Rigid single-inheritance trees break whenever two unrelated branches share a trait (the diamond/gorilla-banana problem). Flat component composition lets designers assemble barrels, bosses, or flying barrels from the exact same tested parts.",
+  "practice": [
+   {
+    "question": "A single PlayerController script has grown to 3,200 lines owning input, physics, inventory, audio cues, and save serialization—and every PR causes merge conflicts or subtle regressions. How should you refactor it?",
+    "answers": [
+     "Split it into focused single-responsibility components communicating through narrow interfaces or events",
+     "Cut the 3,200 lines evenly into four partial class files while keeping all private fields shared across them",
+     "Move every method into one static global helper class so PlayerController.cs shrinks down to 200 lines"
+    ],
+    "why": "Merely splitting files with shared mutable state keeps all the coupling intact. Extracting cohesive components with explicit boundaries lets each feature be reasoned about, reused, and unit-tested in isolation."
+   }
+  ]
+ },
+ "data-driven-design": {
+  "question": "Every time a designer wants to tweak weapon damage, recoil, or enemy drop rates, an engineer has to edit hardcoded C++ constants and trigger a 10-minute compile. What architectural shift removes the bottleneck?",
+  "answers": [
+   "Move tunable parameters into validated data tables/assets loaded at startup and hot-reloaded live",
+   "Isolate weapon constants in a tiny standalone C++ DLL so designers trigger fast 10-second rebuilds",
+   "Expose weapon floats through runtime console cvars saved into an override config after each session"
+  ],
+  "why": "Separating behavior (code) from content/tuning (data) multiplies iteration speed: designers balance live in seconds while programmers keep logic clean and generic.",
+  "practice": [
+   {
+    "question": "A designer renames 'sword_iron' to 'blade_iron' in the item spreadsheet, silently breaking 12 quests and wiping the weapon out of live player save files that referenced the string name. What prevents rename breakage?",
+    "answers": [
+     "Reference assets by immutable GUIDs/numeric IDs and validate all cross-references in CI",
+     "Keep string keys immutable once shipped and restrict renames to localized display-name columns",
+     "Maintain a legacy alias lookup table in runtime code that remaps renamed item strings on load"
+    ],
+    "why": "Human-readable labels always change during production and localization. Decoupling stable immutable IDs from display names—and validating every cross-reference in CI—stops silent broken references before they ship."
+   }
+  ]
+ },
+ "event-bus": {
+  "question": "After restarting a level four times, firing OnEnemyKilled triggers NullReferenceExceptions, plays four overlapping SFX per kill, and leaks memory steadily across restarts. What classic event-bus bug occurred?",
+  "answers": [
+   "Destroyed scene objects stayed subscribed to the persistent bus, firing handlers on dead instances",
+   "Reloading a scene duplicates static delegate lists unless the bus clears its ring buffer per frame",
+   "Multiple subscribers on a shared C# event capture stale closures from the prior scene's heap"
+  ],
+  "why": "A global/persistent event bus holds strong references to every subscribed listener. Always pair Subscribe in OnEnable with Unsubscribe in OnDisable/OnDestroy (or use scoped subscription tokens / weak handles) so dead listeners vanish cleanly.",
+  "practice": [
+   {
+    "question": "Two enemies wearing 'Reflect Damage' armor hit each other: OnDamageTaken synchronously deals damage back, re-firing OnDamageTaken infinitely until the game crashes with a stack overflow. What prevents re-entrant loops?",
+    "answers": [
+     "Queue events into a deferred dispatch buffer with a depth or re-entry guard instead of inline calls",
+     "Throttle OnDamageTaken globally with a per-frame cooldown so only one reflect triggers per tick",
+     "Dispatch reflective damage asynchronously on a worker thread so each hit gets its own call stack"
+    ],
+    "why": "Synchronous event buses turn cyclic gameplay interactions into unbounded recursion and muddled mid-mutation state. Deferring newly emitted events to the next dispatch pass (or guarding re-entry/source tags) keeps control flow flat and deterministic."
+   }
+  ]
+ },
+ "command-pattern": {
+  "question": "Player input mutates velocity directly inside Update(), AI drives transforms inside its own script, and netcode parses raw packets separately—making replays and key rebinding a nightmare. How does the Command pattern unify them?",
+  "answers": [
+   "Encapsulate actions as serializable command objects from input, AI, or netcode run via one handler",
+   "Route AI and network actions through synthetic virtual-input frames feeding the controller script",
+   "Record compressed 3D transform keyframes at 60 Hz so replays decouple from input and AI scripts"
+  ],
+  "why": "Turning verbs into first-class data commands decouples who issued an action from how it executes. Rebinding swaps which key builds which command, AI and players obey identical rules, and a tiny command log replays entire matches.",
+  "practice": [
+   {
+    "question": "Your level editor implements Undo by storing inverse math operations, yet undoing a 'Flatten Terrain to Height 0' brush cannot restore the original mountains because flattening destroyed the prior heights. What must the command store?",
+    "answers": [
+     "Capture a compact snapshot of the affected pre-edit heightmap region inside the command payload",
+     "Log the inverse brush stroke parameters and re-run terrain erosion to approximate prior elevation",
+     "Maintain a full copy of the active terrain chunk on disk before starting any multi-vertex stroke"
+    ],
+    "why": "Algebraic inverses only work for bijective edits (like `translate +5` / `-5`). Non-invertible edits require storing a compact delta memento of the overwritten region before applying the change."
+   }
+  ]
+ },
+ "game-state-stack": {
+  "question": "After 'open inventory, pause, unpause', enemies attack the player behind the inventory screen. Your pause menu sets paused = false when closed. What design change removes this class of bug?",
+  "answers": [
+   "Derive update gating from a screen stack where top states decide, not shared booleans",
+   "Have the inventory write paused = true every frame while open so it overrides unpause",
+   "Use Time.timeScale for the inventory and a separate boolean flag for the pause menu"
+  ],
+  "why": "Two screens each writing one global flag will always disagree in some order. A stack gives one answer: gameplay runs only if no state above it blocks updates. Rewriting the flag every frame or splitting it hides the race."
+ },
+ "update-order-and-tick-groups": {
+  "question": "Your third-person game runs at a locked 120 FPS, yet the player's held sword visibly lags one frame behind their hand and jitters whenever turning rapidly. What execution-order bug causes single-frame lag?",
+  "answers": [
+   "The sword updates before character movement/animation finishes; move it to a post-animation tick group",
+   "120 FPS exceeds the 60 Hz skeletal skinning cache rate, leaving attachments one pose behind on odd frames",
+   "Parent-child transform matrices propagate lazily on the next frame unless WorldSpace sync is forced"
+  ],
+  "why": "If dependent object B reads object A's transform before A updates this frame, B renders one tick stale. Explicit tick groups (Input -> Gameplay -> Physics -> Animation -> Attachments/Camera) guarantee fresh transforms every frame.",
+  "practice": [
+   {
+    "question": "A physics crate moves inside FixedUpdate (50 Hz) while the follow camera pans smoothly inside Update (144 Hz), making the crate judder visibly against the silky-smooth world. What fixes the mismatch?",
+    "answers": [
+     "Interpolate the crate's visual render transform between its previous and current fixed-tick poses by the accumulator alpha",
+     "Move the follow camera out of Update into FixedUpdate so the entire 144 Hz monitor stutters uniformly at 50 Hz",
+     "Force the physics solver to step with raw variable dt inside Update so rigidbody forces change with monitor refresh rate"
+    ],
+    "why": "Discrete 50 Hz physics ticks do not align with 144 Hz display flips, causing 2-frame and 3-frame holds (beat judder). Interpolating visual transforms with `alpha = accumulator / fixedDt` preserves deterministic physics while keeping 144 Hz motion glassy smooth."
+   }
+  ]
+ },
+ "service-locator-and-dependency-injection": {
+  "question": "Unit tests for your loot-drop calculator fail immediately because it calls AudioManager.Instance.Play() and Telemetry.Instance.Log(), forcing you to boot the full game engine just to test 20 lines of math. What fixes testability?",
+  "answers": [
+   "Inject narrow IAudioService and ITelemetry interfaces into the consumer so tests supply lightweight fakes explicitly",
+   "Wrap every singleton call inside an empty try/catch block so missing managers silently swallow exceptions in tests",
+   "Load the full main-menu and gameplay scenes inside every automated unit test before instantiating the calculator"
+  ],
+  "why": "Hidden global singletons wire concrete engine systems into pure domain logic. Explicit dependency injection (constructor or method parameters) makes dependencies visible and trivial to mock in fast headless tests.",
+  "practice": [
+   {
+    "question": "Booting directly into Level 4 during QA throws a NullReferenceException on SaveSystem.Instance because the singleton normally initializes only when players pass through the MainMenu scene. What architecture eliminates boot-order fragility?",
+    "answers": [
+     "Use a deterministic composition root / bootstrapper that initializes core services before scenes load",
+     "Place a shared SaveSystem prefab in every scene and rely on DontDestroyOnLoad to deduplicate copies",
+     "Defer gameplay script Awake() logic into Start() with a short delay so menu singletons initialize first"
+    ],
+    "why": "Scene-dependent singletons break direct level iteration and hide initialization order bugs. A single deterministic composition root wires service lifetimes once, making every level independently bootable."
+   }
+  ]
+ },
+ "data-oriented-design": {
+  "question": "Profiling 40,000 patrolling units shows 68% of frame time stalled on cache misses: each 384-byte heap-allocated Unit object mixes hot (pos, vel) with cold dialogue/inventory fields. What layout cuts stall time dramatically?",
+  "answers": [
+   "Split hot movement fields into dense Structure-of-Arrays buffers so cache lines pack useful floats",
+   "Mark every Unit method inline and replace virtual calls with templates on the 384-byte heap layout",
+   "Pre-sort the 384-byte heap pointers by world cell each frame so nearby units visit RAM in order"
+  ],
+  "why": "Fetching 384 bytes over RAM (~80-100 ns) just to read 16 bytes of position/velocity wastes ~95% of memory bandwidth. Contiguous SoA buffers saturate L1 cache lines, engage hardware prefetchers, and unlock SIMD vectorization.",
+  "practice": [
+   {
+    "question": "A projectile loop iterates over a 50,000-element pool where 85% of slots are inactive, branching on if (p.alive) every iteration and triggering heavy branch mispredictions. How does DOD remove the branch?",
+    "answers": [
+     "Pack active projectiles in [0..activeCount) via swap-with-last removal and loop to activeCount",
+     "Keep a separate boolean alive-bitmask array and pre-scan 64 slots at a time before updating",
+     "Replace the branch with a virtual Update() call on an EmptyBullet stub stored in dead slots"
+    ],
+    "why": "Iterating dead slots wastes both cache bandwidth and branch-predictor accuracy. Dense active-prefix compaction makes the hot loop branchless and touches zero dead memory."
+   }
+  ]
+ },
+ "entity-component-system": {
+  "question": "Your archetype ECS stores 15 short combat statuses (burning, wet, stunned...) as tag components. Profiling a big fight shows frame spikes in 'move entity to archetype' and thousands of tiny chunks. What is going on, and what is the usual fix?",
+  "answers": [
+   "Toggling tags moves entities across archetype tables; store volatile statuses in a bitmask field",
+   "Zero-byte tag components serialize archetype locks, so moving status systems to more threads fixes it",
+   "Each tag adds a separate query pass; merging all status readers into one system removes the spikes"
+  ],
+  "why": "In an archetype ECS each unique component combination is its own table. Adding or removing a tag is a structural change that moves the entity's data to another table, and 15 independent tags allow thousands of combinations with a few entities each. Data that toggles often belongs in a field, not in the component set.",
+  "practice": [
+   {
+    "question": "A movement system reads only position and velocity (16 bytes) from 100,000 entities that are 192-byte heap objects. After moving to packed component arrays it runs about 8 times faster. Where does most of the gain come from?",
+    "answers": [
+     "Each 64-byte cache line packs only hot fields, slashing memory bandwidth and cache misses",
+     "Packed arrays let the CPU skip vector additions for entities whose velocity equals zero",
+     "Contiguous component buffers stay pinned inside L1 cache across the entire frame budget"
+    ],
+    "why": "The loop is limited by memory, not arithmetic. With 192-byte objects each entity costs three or more cache lines for 16 useful bytes; packed arrays deliver 4 entities per line and a linear pattern the prefetcher can follow."
+   }
+  ]
+ },
+ "memory-arenas-and-pools": {
+  "question": "After two hours of play, loading a level fails to allocate 40 MB though the heap reports 300 MB free. Most per-frame allocations are small temporary buffers freed at different times. What is the best fix?",
+  "answers": [
+   "Move short-lived allocations to a frame arena reset each frame, so they stop scattering holes across the general heap",
+   "Call the allocator's compaction function before each level load to defragment memory, as heaps do automatically",
+   "Raise the heap size by 40 MB, because the failure means the game simply needs more memory than it reserved"
+  ],
+  "why": "300 MB free but no 40 MB block means fragmentation: small blocks freed in mixed order leave holes. Giving temporaries their own arena that resets in bulk keeps them out of the general heap. C/C++ heaps cannot compact (pointers would move), and more memory only delays it."
+ }
+}

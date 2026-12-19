@@ -1,0 +1,306 @@
+[
+ {
+  "slug": "audio-attenuation",
+  "num": "51",
+  "name": "Audio attenuation",
+  "level": "intro",
+  "tagline": "quieter with distance, the right way",
+  "text": "Walk away from a campfire and it gets quieter, but not in a straight line. In open air every doubling of the distance costs about 6 dB, an ==inverse-distance== curve: the first few meters matter a lot, the last hundred hardly at all. Engines model it with a ==minimum distance==, inside which the sound stays at full volume, a ==rolloff== curve, and a maximum distance where the sound is culled.\n\nIn the demo the top lane uses a straight-line fade and the bottom one the inverse-distance curve; the gap between them is up to 18 dB in the middle distances, which is the difference between a sound that seems to be far away and one that seems quiet but close. Distance also removes high frequencies, so a low-pass filter that closes with distance (and behind walls) makes far sounds read as far. Spatialization then pans the sound, or applies an HRTF in VR, so the player can point at it.",
+  "sections": [
+   [
+    "When to use it",
+    "For every 3D sound. UI, music and the player's own voice-over stay 2D."
+   ],
+   [
+    "Implementation example",
+    "```\ngain = minDist / max(distance, minDist)            // inverse distance: −6 dB per doubling\nif distance > maxDist: stop(voice)\nlowpass.cutoff = lerp(20000, 3000, saturate(distance / maxDist))\nif raycast(listener, source, occluders): lowpass.cutoff = min(lowpass.cutoff, 1500); gain *= 0.5\n```"
+   ],
+   [
+    "Common mistakes",
+    "Linear rolloff for everything. One min/max distance for all sounds. Attaching the listener to the camera in third person, so sounds pan around the camera instead of the character. No voice limit, so 50 quiet sounds eat the mix. Occlusion done with a hard mute."
+   ]
+  ],
+  "related": [
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ]
+  ],
+  "brain": {
+   "fact": "Perceived loudness roughly doubles for every 10 dB increase. The inverse-square law's -6 dB per doubling of distance therefore sounds like a drop to about two-thirds loudness, not half, which is why games often use custom rolloff curves.",
+   "source": {
+    "kind": "paper",
+    "title": "The Measurement of Loudness",
+    "by": "S. S. Stevens",
+    "year": 1955,
+    "venue": "Journal of the Acoustical Society of America 27(5)",
+    "doi": "10.1121/1.1908048",
+    "why": "Loudness grows as a power of sound pressure: roughly doubling for every 10 dB."
+   }
+  }
+ },
+ {
+  "slug": "sound-variation",
+  "num": "271",
+  "name": "Sound variation and footstep systems",
+  "level": "intro",
+  "tagline": "The same sound twice in a row is the sound of a machine",
+  "text": "Walk a character down a corridor with one footstep sound and within a few seconds the ear hears a loop, not a person. The brain is very good at noticing an identical sound repeated; it is the audio version of a tiled texture. Games fight this with ==variation==: several recordings of the same event, a random pick that never plays the same one twice in a row, and small random changes in ==pitch== and volume on top.\n\nFootsteps add one more layer: the ==surface==. A ray down from the foot finds what the character stands on (grass, stone, wood, metal) and picks that set. In the demo the top robot plays one sound everywhere and the counter shows the same sound eight times in a row. The bottom one switches sets per surface and picks among six with a little pitch spread. Turn the sound on and listen to the difference.\n\nThe cost is content and memory: six to ten variations per surface per shoe type adds up, so teams record a few and multiply them with pitch, layering (a heel and a toe layer picked independently) and filtering. Too much pitch spread, though, and one character sounds like several.",
+  "sections": [
+   [
+    "When to use it",
+    "For any sound a player hears many times a minute: footsteps, weapon fire, hits, coins, UI clicks. Rare, iconic sounds (a boss roar, a level-up jingle) can stay identical on purpose so players learn them."
+   ],
+   [
+    "Implementation example",
+    "```\nclass RandomContainer:\n    def __init__(self, clips, avoid=1):\n        self.clips, self.recent, self.avoid = clips, [], avoid\n    def pick(self):\n        choices = [c for c in self.clips if c not in self.recent] or self.clips\n        clip = random.choice(choices)\n        self.recent = (self.recent + [clip])[-self.avoid:]\n        return clip\n\ndef on_foot_down(foot):                      # animation event\n    surf = physics_material_under(foot)       # grass, stone, wood...\n    play(sets[surf].pick(), pitch=2 ** (uniform(-1.5, 1.5) / 12),\n         gain_db=uniform(-1.5, 1.5), at=foot.position)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Pure random selection, which still repeats the same clip back to back about one time in N. Pitch spread so wide that a person sounds like several people. Triggering steps from a timer, so they drift off the animation. Detecting surface from the level's name instead of under the foot, so stepping onto a wooden bridge in a grass level sounds wrong."
+   ]
+  ],
+  "related": [
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ],
+   [
+    "audio-attenuation",
+    "Audio attenuation"
+   ],
+   [
+    "audio-ducking",
+    "Mixing and ducking"
+   ]
+  ]
+ },
+ {
+  "slug": "audio-ducking",
+  "num": "272",
+  "name": "Mixing, ducking and sidechain",
+  "level": "core",
+  "tagline": "When the character speaks, the music steps back",
+  "text": "A level can have great music, great dialogue and great explosions and still sound bad, because they all play at full level at once and the words disappear. ==Mixing== decides what the player should hear at each moment. The most common tool is ==ducking==: when an important sound plays, other groups are turned down by a set number of decibels and brought back afterwards.\n\nIn the demo the music plays while a character speaks two lines. In the top lane the voice sits only 3 dB above the music; in the bottom one the music bus drops 9 dB while the voice is active and eases back over 450 ms. Turn the sound on and switch lanes. Make the release very short and the music pumps between words; make it long and the music stays quiet after the line ends.\n\nThe automatic version is the ==sidechain==: the level of one bus (dialogue) drives a compressor or gain on another (music), so ducking follows how loud the voice actually is. Middleware (Wwise, FMOD) and engines (Unity's Audio Mixer, Unreal submixes, Godot buses) all provide buses, ducking and sidechains; the design work is deciding the priority order, usually dialogue over player feedback over music over ambience.",
+  "sections": [
+   [
+    "When to use it",
+    "In every game with dialogue over music or busy combat. Also duck ambience under important stingers, and duck everything slightly under a large explosion so its impact reads. Skip it for rhythm games, where the music is the gameplay."
+   ],
+   [
+    "Implementation example",
+    "```\n# per audio block: envelope follower on the dialogue bus drives the music gain\nlevel = rms(dialogue_block)\ntarget_db = -depth_db if level > threshold else 0.0\ntau = attack_s if target_db < duck_db else release_s\nduck_db += (target_db - duck_db) * (1 - exp(-block_s / tau))\nmusic_bus.gain = db_to_lin(duck_db)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Ducking with a release so short the music pumps between words. Ducking so deep that the music vanishes and returns with a jolt. Scripting ducks per dialogue line and forgetting barks, radio chatter and cutscenes. Mixing only on studio monitors, so the voice disappears on TV speakers."
+   ]
+  ],
+  "related": [
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ],
+   [
+    "adaptive-music",
+    "Adaptive music"
+   ],
+   [
+    "sound-variation",
+    "Sound variation and footstep systems"
+   ]
+  ]
+ },
+ {
+  "slug": "sound-occlusion",
+  "num": "62",
+  "name": "Sound occlusion and obstruction",
+  "level": "core",
+  "tagline": "walls should muffle, not just mute",
+  "text": "A sound behind a wall should not be heard as if nothing were there, but it should not simply get quieter either. A quiet generator sounds like a small generator; a muffled one sounds like a big generator behind concrete. ==Occlusion== is when the direct path and the reflections are both blocked (the sound is in another room): it gets quieter and loses its high frequencies. ==Obstruction== is when only the direct path is blocked (a pillar between you and the source) but the room's reflections still reach you: the dry sound is muffled while the reverb stays.\n\nGames check this with ==raycasts== from the listener to the source, often several rays to get partial values, and drive a volume and low-pass filter per voice, smoothed so the sound does not click when a ray flips. The demo compares one ray that switches on and off with four rays changed slowly. Bigger systems also propagate sound through portals such as doors, so a sound in the next room seems to come from the doorway, and some precompute wave acoustics for whole levels, as Gears of War 4 did with Project Triton.",
+  "sections": [
+   [
+    "When to use it",
+    "Any 3D game where sounds come from behind walls: shooters (footsteps through floors), stealth, horror and VR, where sound position is a big part of presence. Not needed for 2D or for sounds that are already non-diegetic."
+   ],
+   [
+    "Implementation example",
+    "```\nevery 0.1 s, for voice in audible3DVoices:\n    blocked = 0\n    for offset in [center, left, right, up]:\n        if raycast(listener.pos, voice.pos + offset, mask = soundBlockers): blocked += 1\n    target = blocked / 4\n    voice.occ = moveTowards(voice.occ, target, dt / 0.15)          // smooth, never pop\n    voice.volume = lerp(1, 0.3, voice.occ)\n    voice.lowpassHz = lerp(20000, 1000, voice.occ)\n    voice.reverbSend = obstructionOnly ? 1 : lerp(1, 0.4, voice.occ)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Only lowering the volume, which sounds like distance instead of a wall. Snapping occlusion on and off as the ray grazes a corner. One ray per voice, which flickers at edges. Raycasting every voice every frame. Treating occlusion and obstruction the same, so a pillar kills the room's reverb."
+   ]
+  ],
+  "related": [
+   [
+    "audio-attenuation",
+    "Audio attenuation"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ]
+  ]
+ },
+ {
+  "slug": "voice-limiting",
+  "num": "63",
+  "name": "Voice limiting and priority",
+  "level": "core",
+  "tagline": "fifty explosions, eight you can hear",
+  "text": "Hardware and middleware can only mix a limited number of sounds at once, and long before that limit the mix turns to mud. Forty enemies firing, shell casings clinking and debris falling can bury the one sound the player needs: the boss winding up. ==Voice management== decides which sounds actually play. Each sound gets a ==priority== and a per-event instance limit (no more than three of the same gunshot), and when the budget is full the quietest or least important voice is stolen or made ==virtual==: it keeps its position and time but uses no mixer channel, and comes back if it becomes important again.\n\nThe demo shows 28 sounds fighting for attention against a capped mix where the warning gets through. A newer idea is loudness-based mixing: DICE's HDR audio in Battlefield picks a loudness window so the loudest sounds of the moment set what is audible, and quieter ones drop out until the battle calms down.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game that can trigger many sounds at once: shooters, RTS, hordes, physics-heavy scenes, particle hits. Even small games need instance limits on footsteps, impacts and UI clicks."
+   ],
+   [
+    "Before raising the DSP buffer",
+    "When sound crackles or distorts during a big wave or explosion, inspect the gameplay callers and audio manager before touching DSP buffer settings. Raising the DSP buffer adds latency and only helps audio-thread underruns. If a single event kills dozens of enemies in one frame and each triggers a full-volume copy of the same clip, the summed copies clip past full scale and overrun the real voice cap. Fix that first with a per-clip instance cap, a short cooldown or a combined sound (optionally scaling volume or pitch), and leave the DSP buffer alone unless profiling shows underruns."
+   ],
+   [
+    "Implementation example",
+    "```\nonPlay(event, pos):\n    if count(event.instances) >= event.maxInstances: steal(event.instances.oldest or quietest)\n    v = Voice(event, pos, priority = event.priority * audibility(pos))\n    if realVoices.count < budget: start(v)\n    else:\n        weakest = realVoices.minBy(priorityTimesVolume)\n        if v.score > weakest.score: virtualise(weakest); start(v) else: makeVirtual(v)\nevery frame: promote virtual voices that became louder than the weakest real one\n```"
+   ],
+   [
+    "Common mistakes",
+    "No instance limits, so twenty overlapping footsteps phase and clip. Stopping voices instead of virtualising them, so loops restart from the beginning when you return. Stealing the player's own feedback sounds. Ranking by priority only and ignoring distance. Testing voice counts in a quiet scene."
+   ]
+  ],
+  "related": [
+   [
+    "audio-attenuation",
+    "Audio attenuation"
+   ],
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "sound-occlusion",
+    "Sound occlusion and obstruction"
+   ]
+  ]
+ },
+ {
+  "slug": "adaptive-music",
+  "num": "64",
+  "name": "Adaptive music",
+  "level": "core",
+  "tagline": "the score follows the fight",
+  "text": "Linear music cannot know when a fight starts or ends. ==Adaptive music== changes with the game state using two main tools. ==Vertical layering== (vertical remixing) plays several synced stems and fades layers in and out, for example adding drums and brass as combat intensity rises. ==Horizontal resequencing== switches between sections, but only at musical boundaries (the next bar or beat) and with transition segments or stingers, so the change sounds composed.\n\nIn the demo the top lane swaps songs the moment the alarm sounds and lands off the beat; the bottom one adds instruments and changes on the next bar. The game sends one or two parameters (intensity, danger, location) and the music system decides when and how to move, with ==hysteresis== so it does not flip between calm and combat every few seconds.",
+  "sections": [
+   [
+    "When to use it",
+    "Games where pacing changes a lot: combat versus exploration, stealth detection, boss phases, open worlds with regions. Linear cutscenes and short arcade loops often do better with plain tracks."
+   ],
+   [
+    "Implementation example",
+    "```\nintensity = smoothDamp(intensity, gameIntensity(), 2.0)       // seconds\nfor layer in stems: layer.volume = smoothstep(layer.enterAt, layer.enterAt + 0.15, intensity)\nwanted = enemiesAlerted ? COMBAT : (timeSinceCombat > 8 ? EXPLORE : state)\nif wanted != state and not pending:\n    pending = scheduleAt(music.nextBar(), transition(state, wanted))   // musical boundary, authored bridge\n```"
+   ],
+   [
+    "Common mistakes",
+    "Crossfading sections at arbitrary times, which breaks the beat. Driving music directly from a raw value that flickers, so combat music starts and stops every second. Stems that drift out of sync because they are started separately. Changing music for every small event until it feels random. No silence: constant music stops meaning anything."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "audio-attenuation",
+    "Audio attenuation"
+   ]
+  ]
+ },
+ {
+  "slug": "hrtf-spatial-audio",
+  "num": "273",
+  "name": "HRTF and spatial audio",
+  "level": "deep",
+  "tagline": "Two ears, one head: how a sound gets a direction",
+  "text": "Close your eyes and you can still point at a sound, even one behind you. Your brain uses three cues. The ear farther from the sound hears it a fraction of a millisecond later, the ==interaural time difference== (up to about 0.65 ms for an average head). The head shadows high frequencies, so the far ear hears it darker, the ==interaural level difference==. And the folds of the outer ear filter the sound differently for every direction, which is what tells front from back and up from down. Together these are a ==head-related transfer function== (HRTF), measured by placing microphones in the ears of a person or a dummy head and playing sounds from hundreds of directions.\n\nStereo panning gives only a level difference. In the demo the left panel shows that a sound in front and its mirror behind produce exactly the same pan, so the player cannot tell them apart. The right panel adds the delay and the spectral shape; with headphones, switch the panner and the sound moves around your head instead of just between your ears.\n\nHRTF rendering costs a convolution per source (cheap enough on modern CPUs for dozens of voices) and works properly only on headphones. Everyone's ears differ, so a generic HRTF fits some players better than others; games offer a few profiles and keep a plain stereo or surround mode for speakers.",
+  "sections": [
+   [
+    "When to use it",
+    "In VR, where it is expected, and in first-person or competitive games where locating sounds (footsteps above, a reload behind) is part of play. Not for speaker setups, where the room already supplies the cues and HRTF colors the sound."
+   ],
+   [
+    "Implementation example",
+    "```\n# Woodworth spherical-head ITD, azimuth theta in radians (0 = front)\nr, c = 0.0875, 343.0\nlat = asin(sin(theta))             # front/back give the same lateral angle\nitd = (r / c) * (lat + sin(lat))   # seconds, max ~0.66 ms at 90 deg\n\n# what a real spatializer does per source:\nleft  = convolve(mono, hrir_left[az][el])\nright = convolve(mono, hrir_right[az][el])\n```"
+   ],
+   [
+    "Common mistakes",
+    "Turning HRTF on for speakers. Running HRTF on every voice, including ambient beds and music. Expecting HRTF to work without head tracking or camera-relative listener orientation (in VR the listener must follow the head). Using HRTF but no distance cues (attenuation, air absorption, reverb), so sounds feel close-up and inside the head."
+   ]
+  ],
+  "related": [
+   [
+    "audio-attenuation",
+    "Audio attenuation"
+   ],
+   [
+    "sound-occlusion",
+    "Sound occlusion and obstruction"
+   ],
+   [
+    "vr-comfort",
+    "Comfort: vignette, snap turn, teleport"
+   ]
+  ]
+ },
+ {
+  "slug": "audio-latency",
+  "num": "274",
+  "name": "Audio latency and buffer size",
+  "level": "deep",
+  "tagline": "Small buffers answer fast and click; big ones are safe and late",
+  "text": "Tap a drum pad in a rhythm game and the sound must come back within a few milliseconds or it feels disconnected from your finger. Between the tap and your ear sit ==audio buffers==. The sound card does not take one sample at a time; every few milliseconds it asks the mixer for a block of samples, the ==buffer size==, and plays it while the next block is prepared. At 48 kHz a 256-frame buffer lasts 5.3 ms, and with a queue of three, a new sound waits up to 16 ms before you hear it.\n\nSmaller buffers mean less latency but less time for the mixer to finish each block. If the mixer is late even once, the card runs out of samples and plays silence or garbage: an ==underrun==, heard as a click. In the demo the top lane shows each callback's work against its deadline. Drop the buffer to 64 frames and the rare scheduling spikes start missing it; raise it to 2048 and the clicks vanish while the drum hit arrives 128 ms after the press.\n\nThe practical answer has two halves: keep the audio thread's worst case small and predictable (no allocation, locks or file access on it), then pick the smallest buffer the platform supports reliably. Android, for example, reports a native buffer size per device and its documentation lists common values from 96 to 512 frames.",
+  "sections": [
+   [
+    "When to use it",
+    "For any game where sound must answer input: rhythm and music games, fighting games, instruments, shooters, UI. Also when players report crackles on some devices, which usually means the buffer is too small for the worst case of the audio thread."
+   ],
+   [
+    "Implementation example",
+    "```\nperiod_ms  = frames / sample_rate * 1000      # 256 / 48000 -> 5.33 ms\nlatency_ms = buffers * period_ms              # 3 buffers   -> 16 ms\n\ndef audio_callback(out, frames):              # real-time thread\n    t0 = now()\n    mixer.render(out, frames)                 # no malloc, no locks, no I/O\n    worst = max(worst, now() - t0)\n    if worst > period_ms * (buffers - 1): underruns += 1\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lowering the buffer size to fix latency while the audio thread still allocates or waits on a lock, so it crackles. Hard-coding a buffer size instead of asking the device. Measuring average callback time instead of the worst case. Timing rhythm judgments against frame time instead of the audio clock and the device's output latency."
+   ]
+  ],
+  "related": [
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ],
+   [
+    "feedback-latency",
+    "Feedback latency"
+   ],
+   [
+    "multithreading",
+    "Multithreading"
+   ]
+  ]
+ }
+]

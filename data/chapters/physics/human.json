@@ -1,0 +1,477 @@
+[
+ {
+  "slug": "rigid-bodies",
+  "num": "300",
+  "name": "Rigid bodies and impulses",
+  "level": "intro",
+  "tagline": "Push a crate in the middle, then at the corner",
+  "text": "Kick a crate through its center and it slides. Kick near the corner and it spins too. A ==rigid body== keeps its shape while its center moves and the whole object turns. The same ==impulse== gives a heavy crate less speed. An off-center push also changes spin, depending on where the mass sits.",
+  "sections": [
+   [
+    "Implementation example",
+    "A 4 newton-second push gives a 2 kg crate 2 m/s. The same push gives a 4 kg crate 1 m/s. Move the contact point up the side without changing the push. You get the same center speed and a different turn."
+   ],
+   [
+    "Common mistakes",
+    "A one-time kick applied on every update becomes a continuous push. A rigid body also cannot show dents without an extra deformation system."
+   ]
+  ],
+  "related": [
+   [
+    "friction-restitution",
+    "Friction and restitution"
+   ]
+  ]
+ },
+ {
+  "slug": "friction-restitution",
+  "num": "301",
+  "name": "Friction and restitution",
+  "level": "intro",
+  "tagline": "Separate sliding from bouncing",
+  "text": "A rubber ball bounces high but slides like a hockey puck. A collision has two directions to tune. ==Restitution== sets how much closing speed returns along the surface normal. ==Friction== limits sliding along the surface. A larger impact can support a larger friction impulse, so the two controls interact.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drop from 1 m with restitution 0.5. The upward speed is half the incoming speed, so the rebound reaches about 0.25 m under constant gravity. A low-speed cutoff prevents a resting object bouncing forever."
+   ],
+   [
+    "Common mistakes",
+    "Clamping each friction correction independently can spend the friction budget several times. Clamp the total tangent impulse against the total normal impulse."
+   ]
+  ],
+  "related": [
+   [
+    "rigid-bodies",
+    "Rigid bodies and impulses"
+   ],
+   [
+    "integrators",
+    "Numerical integration"
+   ]
+  ]
+ },
+ {
+  "slug": "integrators",
+  "num": "130",
+  "name": "Numerical integration",
+  "level": "core",
+  "tagline": "Watch update order change the energy of a spring",
+  "text": "An undamped spring should keep swinging. Move it with the old velocity and ==explicit Euler== adds energy at every step. For a one-second cycle at 60 Hz the energy grows roughly 695 times in ten seconds. Updating velocity first gives ==semi-implicit Euler==. Its energy oscillates within bounds for this step size, but a stiff enough spring can still explode.",
+  "sections": [
+   [
+    "When to use it",
+    "Look at the integrator when something gains energy: a spring that swings higher each cycle, an orbit that spirals out, a pendulum that never settles, or a stiff joint that explodes when the step gets longer. Write your own step for rope, cloth, hair and orbit toys (semi-implicit Euler or Verlet), for projectiles with a closed form, and for deterministic simulations where you must control every operation. Do not replace the integrator inside a physics engine to fix jitter or tunneling. Those come from contacts and from the step size, and RK4 will not cure them."
+   ],
+   [
+    "Implementation example",
+    "```\n// semi-implicit Euler: the step most engines use\nfunction step(b, dt) {\n  b.v += (b.force / b.mass + gravity) * dt;   // velocity first\n  b.x += b.v * dt;                            // then move with the NEW velocity\n}\n// explicit Euler swaps those two lines and gains energy every step\n\n// velocity Verlet: one force call per step, second order\nx += v * dt + 0.5 * a * dt * dt;\naNew = force(x) / mass;\nv += 0.5 * (a + aNew) * dt;  a = aNew;\n\n// the test: total energy of an undamped spring\nE = 0.5 * m * v * v + 0.5 * k * x * x;\n// semi-implicit at 60 Hz: wobbles about 5%, ends within 1% after 10 whole swings\n// explicit Euler at 60 Hz: ends near 700x the start\n```"
+   ],
+   [
+    "Common mistakes",
+    "Updating the position before the velocity, which is explicit Euler and quietly adds energy. Using a variable delta time, so the same input gives different motion on different machines and a fixed spring can pass its stability limit on a slow frame. Reaching for RK4 because it is more accurate, then finding that it loses energy at long steps and costs four force evaluations per body. Judging the energy by one instant, when semi-implicit Euler's energy wobbles within every swing and has to be averaged over a swing. Adding damping to hide an explosion instead of lowering the stiffness or the step. Mixing a Verlet particle's position-only state with code that writes velocities, so the two disagree."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ],
+   [
+    "tunneling",
+    "Tunneling"
+   ]
+  ],
+  "family": {
+   "intro": "The methods below, oldest first. All of them read the same forces; they differ in what they do with them.",
+   "rows": [
+    {
+     "name": "Explicit (forward) Euler",
+     "when": "1768",
+     "idea": "Move with the old velocity, then update the velocity.",
+     "cost": "1 force evaluation per step",
+     "good": "Simplest possible code.",
+     "bad": "Adds energy every step; unstable for springs at any step size.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Physically Based Modeling: Differential Equation Basics",
+      "by": "Andrew Witkin and David Baraff",
+      "year": 1997,
+      "url": "https://www.cs.cmu.edu/~baraff/sigcourse/notesb.pdf"
+     }
+    },
+    {
+     "name": "Verlet / velocity Verlet",
+     "when": "1967",
+     "idea": "Derive velocity from the last two positions, or average the old and new acceleration.",
+     "cost": "1 force evaluation per step",
+     "good": "Second order, symplectic, and constraints become position projections.",
+     "bad": "Velocity is implied, so velocity-based friction and damping need care.",
+     "src": {
+      "kind": "paper",
+      "title": "Advanced Character Physics",
+      "by": "Thomas Jakobsen",
+      "year": 2001,
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+     }
+    },
+    {
+     "name": "Semi-implicit (symplectic) Euler",
+     "when": "1950s",
+     "idea": "Update velocity first, then move with the new velocity.",
+     "cost": "1 force evaluation per step",
+     "good": "Energy wobbles but does not grow; the default of game engines.",
+     "bad": "First order, so orbits and swings drift out of phase.",
+     "src": {
+      "kind": "talk",
+      "title": "Numerical Methods",
+      "by": "Erin Catto",
+      "year": 2015,
+      "url": "https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf"
+     }
+    },
+    {
+     "name": "Runge-Kutta 4 (RK4)",
+     "when": "1901",
+     "idea": "Sample the forces four times across the step and blend them.",
+     "cost": "4 force evaluations per step",
+     "good": "Very accurate at small steps on smooth motion.",
+     "bad": "Slowly loses energy, costs four times as much, and does not mix well with contacts.",
+     "src": {
+      "kind": "article",
+      "title": "Integration Basics",
+      "by": "Glenn Fiedler",
+      "year": 2004,
+      "url": "https://gafferongames.com/post/integration_basics/"
+     }
+    },
+    {
+     "name": "Implicit (backward) Euler",
+     "when": "1990s in graphics",
+     "idea": "Solve for the state at the end of the step, using forces evaluated there.",
+     "cost": "a linear solve per step",
+     "good": "Stable at any step, so it suits very stiff cloth.",
+     "bad": "Damps motion heavily and needs a solver, so it is rare in rigid body engines.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Physically Based Modeling: Implicit Methods for Differential Equations",
+      "by": "David Baraff",
+      "year": 1997,
+      "url": "https://www.cs.cmu.edu/~baraff/sigcourse/notese.pdf"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "physics-joints",
+  "num": "302",
+  "name": "Joints and limits",
+  "level": "core",
+  "tagline": "Choose what a connection still lets move",
+  "text": "A hanging sign should swing around its hook without sliding away. A ==hinge== keeps two attachment points together and allows rotation. Each ==anchor== lives in its body’s local coordinates, so it follows that body as it moves. Limits can stop the swing, but abrupt stops demand larger corrections.",
+  "sections": [
+   [
+    "Implementation example",
+    "Hang a 1 m rod from one end. Its free tip traces a circle of radius 1 m. A 30 degree limit on each side restricts the tip to an arc. Pull beyond the arc and compare the requested point with the reachable one."
+   ],
+   [
+    "Common mistakes",
+    "Copying the same local coordinates into two different bodies can start the joint already stretched. Convert the same world anchor into each local frame."
+   ]
+  ],
+  "related": [
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ]
+  ]
+ },
+ {
+  "slug": "constraint-solvers",
+  "num": "131",
+  "name": "Constraints and solvers",
+  "level": "core",
+  "tagline": "why ropes stretch, stacks jitter and small steps beat many iterations",
+  "text": "The last link of a heavy chain stretches even though each link knows its length. Fixing one gap can reopen the next. A ==constraint solver== revisits the links, passing corrections along the chain. More ==substeps== give gravity less time to pull them apart between corrections. They also repeat integration and may require fresh collision work.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the engine's joints and contacts for rigid bodies, ragdolls and vehicles. They already contain years of work on stacking, friction and sleeping. Write your own position-based solver for ropes, chains, cloth, hair, grapple lines and tentacles, where it is about fifty lines and the engine's joints stretch or cost too much, and for simulations that need determinism or a stylized feel. When something stretches or jitters, spend the budget in this order: more substeps, a lower mass ratio between connected bodies, more iterations, and only then softer or stiffer constraints."
+   ],
+   [
+    "Implementation example",
+    "```\n// XPBD rope, one frame: substeps, each with ONE pass\nh = dt / substeps\nrepeat substeps:\n  for p in particles:  p.prev = p.x;  p.v += g*h;  p.x += p.v*h\n  for c in constraints: c.lambda = 0\n  repeat iterations:                          // usually 1\n    for c in constraints:                     // distance a-b, rest length L\n      d = |b.x - a.x|;  C = d - L;  n = (b.x - a.x) / d\n      alpha = c.compliance / (h*h)            // 0 = rigid\n      dl = (-C - alpha*c.lambda) / (a.w + b.w + alpha)\n      a.x -= a.w*dl*n;  b.x += b.w*dl*n;  c.lambda += dl\n  for p in particles:  p.v = (p.x - p.prev) / h\n// w = inverse mass; pinned points have w = 0\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raising the iteration count to fix stretch when the real problem is a huge step or a mass ratio above about 10 to 1, so the cost grows and the rope still stretches. Clamping the impulse of each iteration instead of the accumulated impulse of the whole step, which makes resting contacts jitter. Skipping warm starting, so a stack has to re-solve its weight from zero every frame and slowly sinks. Tuning PBD stiffness at one frame rate and iteration count, then shipping at another, where the same rope feels twice as stiff or half as stiff. Solving constraints in a fixed order every frame, which pulls chains and stacks to one side, and forgetting that the order matters for convergence. Letting a player-driven body pull a light object through a stiff joint with no force limit."
+   ]
+  ],
+  "related": [
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "tunneling",
+    "Tunneling"
+   ],
+   [
+    "physics-hands",
+    "Physics hands"
+   ]
+  ],
+  "family": {
+   "intro": "Constraint solvers for games, oldest first. They are close relatives: all of them visit constraints one at a time and repeat.",
+   "rows": [
+    {
+     "name": "Relaxation on Verlet particles",
+     "when": "2001",
+     "idea": "Move positions so each constraint holds, repeat a few times; velocity is implied.",
+     "cost": "1 pass is often enough for cloth",
+     "good": "Tiny code and it does not blow up.",
+     "bad": "Stiffness depends on the iteration count, and rigid bodies need extra care.",
+     "src": {
+      "kind": "paper",
+      "title": "Advanced Character Physics",
+      "by": "Thomas Jakobsen",
+      "year": 2001,
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+     }
+    },
+    {
+     "name": "Sequential impulses (projected Gauss-Seidel)",
+     "when": "2005",
+     "idea": "Apply an impulse per constraint to fix velocities, repeat, keep accumulated impulses, warm start.",
+     "cost": "4 to 10 iterations per step",
+     "good": "Stable stacks and good friction; the standard in Box2D, Bullet and PhysX.",
+     "bad": "Needs many iterations for high mass ratios and long chains.",
+     "src": {
+      "kind": "talk",
+      "title": "Fast and Simple Physics using Sequential Impulses",
+      "by": "Erin Catto",
+      "year": 2006,
+      "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf"
+     }
+    },
+    {
+     "name": "Position based dynamics (PBD)",
+     "when": "2007",
+     "idea": "Predict positions, project every constraint onto them, derive velocity from the move.",
+     "cost": "a few iterations per step",
+     "good": "Unconditionally stable and easy to extend to cloth, soft bodies and fluids.",
+     "bad": "Stiffness changes with iteration count and time step.",
+     "src": {
+      "kind": "paper",
+      "title": "Position Based Dynamics",
+      "by": "Matthias Muller et al.",
+      "year": 2007,
+      "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf"
+     }
+    },
+    {
+     "name": "XPBD",
+     "when": "2016",
+     "idea": "PBD with a compliance and a running Lagrange multiplier per constraint.",
+     "cost": "same as PBD",
+     "good": "Stiffness in physical units that does not depend on step or iterations, and constraint forces.",
+     "bad": "Still converges slowly with large mass ratios unless substepped.",
+     "src": {
+      "kind": "paper",
+      "title": "XPBD",
+      "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+      "year": 2016,
+      "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf"
+     }
+    },
+    {
+     "name": "Small steps (substepping, TGS)",
+     "when": "2019",
+     "idea": "Replace n iterations with n substeps of one iteration each.",
+     "cost": "same constraint work, more integration work",
+     "good": "Less stretch, less damping and better stability at the same cost.",
+     "bad": "Collision detection usually runs once per frame, so fast bodies still need care.",
+     "src": {
+      "kind": "paper",
+      "title": "Small Steps in Physics Simulation",
+      "by": "Miles Macklin et al.",
+      "year": 2019,
+      "url": "https://mmacklin.com/smallsteps.pdf"
+     }
+    },
+    {
+     "name": "Soft step (Box2D v3)",
+     "when": "2024",
+     "idea": "Substeps with soft constraints, then a relax pass and a restitution pass.",
+     "cost": "4 substeps by default",
+     "good": "Stiff joints and stable stacks without Baumgarte jitter.",
+     "bad": "More stages to understand than plain PGS.",
+     "src": {
+      "kind": "article",
+      "title": "Solver2D",
+      "by": "Erin Catto",
+      "year": 2024,
+      "url": "https://box2d.org/posts/2024/02/solver2d/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "simulation-islands",
+  "num": "303",
+  "name": "Sleeping and simulation islands",
+  "level": "core",
+  "tagline": "Wake one connected group without disturbing the room",
+  "text": "A thousand resting props still consume the frame. A ==simulation island== groups moving bodies linked by contacts or joints. Once the whole group stays quiet long enough, ==sleeping== lets the solver skip it. A shove must wake connected neighbors. Tracking links and splitting groups when links disappear also costs time.",
+  "sections": [
+   [
+    "Implementation example",
+    "Three chains hang from one static ceiling. A push on one cannot move the ceiling and therefore cannot pull the other chains. Keep static anchors out of the connectivity walk. Add a movable link between two chains and they can now wake together."
+   ],
+   [
+    "Common mistakes",
+    "A zero speed at the top of a swing lasts an instant. Sleeping on that single sample leaves a pendulum suspended in midair."
+   ]
+  ],
+  "related": [
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "stacking-stability",
+    "Stable stacks and warm starting"
+   ]
+  ]
+ },
+ {
+  "slug": "stacking-stability",
+  "num": "304",
+  "name": "Stable stacks and warm starting",
+  "level": "deep",
+  "tagline": "Carry last tick’s support into the next solve",
+  "text": "A tower slowly sinks even though a single crate rests perfectly. The bottom contact must support every crate above it. With only a few solver passes, that load takes time to travel down. ==Warm starting== reapplies the last tick’s ==contact impulses== before solving again. Bad contact matches inject kicks when a crate rolls over.",
+  "sections": [
+   [
+    "Implementation example",
+    "Five 1 kg crates under 10 m/s² gravity need about 0.83 newton-seconds at the floor each 60 Hz tick. The top contact needs only 0.17. A cached estimate close to those values leaves little work for the next pass."
+   ],
+   [
+    "Common mistakes",
+    "A normal contact may push but cannot pull. Clamp its accumulated impulse to zero or above and apply only the change, including a negative correction to an excessive guess."
+   ]
+  ],
+  "related": [
+   [
+    "simulation-islands",
+    "Sleeping and simulation islands"
+   ],
+   [
+    "position-based-dynamics",
+    "Position-based dynamics and XPBD"
+   ]
+  ]
+ },
+ {
+  "slug": "position-based-dynamics",
+  "num": "305",
+  "name": "Position-based dynamics and XPBD",
+  "level": "deep",
+  "tagline": "Give a distance constraint a measurable softness",
+  "text": "A stretchy tether turns rigid when you raise the solver pass count. ==Position-based dynamics== predicts positions, repairs violated constraints and reconstructs velocity from the corrected motion. ==XPBD== adds compliance, the inverse of stiffness, and tracks how much each constraint has already done this step. It reduces sensitivity to tuning but does not eliminate integration error.",
+  "sections": [
+   [
+    "Implementation example",
+    "A compliance of 0.002 m/N gives 2 cm of static stretch under 10 N. Divide compliance by the squared substep duration in the solve. Halving that duration makes the scaled value four times larger."
+   ],
+   [
+    "Common mistakes",
+    "Resetting the multiplier on every pass makes repeated projections artificially stiff. Clear it once at the start of each substep in the basic algorithm."
+   ]
+  ],
+  "related": [
+   [
+    "stacking-stability",
+    "Stable stacks and warm starting"
+   ],
+   [
+    "cloth-simulation",
+    "Cloth as a constraint mesh"
+   ]
+  ]
+ },
+ {
+  "slug": "cloth-simulation",
+  "num": "306",
+  "name": "Cloth as a constraint mesh",
+  "level": "deep",
+  "tagline": "Let a banner fold without stretching the weave",
+  "text": "Turn the banner almost edge-on. The gold hem gets narrower on screen, yet its threads can keep their length. Now pull one corner sideways with the diagonal threads off. A square can become a diamond even when all four sides stay the same length.\n\nA ==shear constraint== braces a square along a diagonal. Two braced squares can still fold along their shared edge, like the covers of a book. ==Bend resistance== makes that fold harder. Each extra connection gives the solver another distance to check on every pass.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a mesh when folds across the width of a cape, flag or curtain affect its shape. A narrow cord may only need a chain."
+   ],
+   [
+    "Implementation example",
+    "A square with 20 cm sides has a 28.3 cm diagonal. Two straight 20 cm segments span 40 cm. Fold them through a right angle and the span shrinks to 28.3 cm even though both segments are still 20 cm."
+   ],
+   [
+    "Common mistakes",
+    "Measure lengths in the simulated mesh before projection. A diagonal inside one cell cannot control the angle between neighboring cells. Distance constraints alone still let the sheet pass through itself."
+   ]
+  ],
+  "related": [
+   [
+    "position-based-dynamics",
+    "Position-based dynamics and XPBD"
+   ],
+   [
+    "soft-bodies",
+    "Soft bodies and volume"
+   ]
+  ]
+ },
+ {
+  "slug": "soft-bodies",
+  "num": "307",
+  "name": "Soft bodies and volume",
+  "level": "deep",
+  "tagline": "Keep a squashed blob from losing its insides",
+  "text": "Squash a jelly creature and its sides should bulge. Edge springs alone can let it flatten away. A ==volume constraint== pushes back when a cell loses space. In two dimensions the equivalent quantity is ==signed area==. A finer mesh bends more locally but adds constraints and can turn inside out under sudden pulls.",
+  "sections": [
+   [
+    "Implementation example",
+    "A triangle with base 10 and height 8 has area 40. Squash its height to 5 and the base must reach 16 to keep the same area. Real soft bodies balance this pressure against stretch limits, so neither target may be exact."
+   ],
+   [
+    "Common mistakes",
+    "A single global area can conceal a locally inverted cell. Check each triangle’s winding or each tetrahedron’s signed volume as well."
+   ]
+  ],
+  "related": [
+   [
+    "cloth-simulation",
+    "Cloth as a constraint mesh"
+   ]
+  ]
+ }
+]

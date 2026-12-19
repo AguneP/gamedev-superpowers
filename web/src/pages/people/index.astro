@@ -1,0 +1,363 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DISCIPLINE_META, peopleProfiles } from '../../lib/people';
+import type { PersonDiscipline } from '../../lib/handbook';
+import { personPageUrl, url } from '../../lib/site';
+
+const disciplines = (Object.keys(DISCIPLINE_META) as PersonDiscipline[])
+  .map((id) => ({
+    id,
+    label: DISCIPLINE_META[id].label,
+    tone: DISCIPLINE_META[id].tone,
+    count: peopleProfiles.filter((person) => person.discipline === id).length,
+  }))
+  .filter((d) => d.count > 0);
+
+const totalWorks = peopleProfiles.reduce((sum, p) => sum + p.totalWorks, 0);
+const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => l.slug))).size;
+---
+
+<Base
+  title="People: game designers, engineers & researchers | GameDev Superpowers"
+  description={`Explore ${peopleProfiles.length} game designers, engine programmers, graphics researchers and animators—with their talks, books, papers, shipped case studies and linked lessons.`}
+>
+  <section class="container page" data-people-page>
+    <header class="people-head">
+      <p class="kicker">Research library</p>
+      <h1 class="page-title">People &amp; their work</h1>
+      <p class="lead">
+        Game designers, engineers, graphics researchers and animators whose talks, books, papers and shipped-game breakdowns anchor the library.
+        Pick a practitioner to trace their ideas back to the lessons they illuminate.
+      </p>
+      <ul class="hero-stats" aria-label="People overview">
+        <li><strong>{peopleProfiles.length}</strong><span>practitioners</span></li>
+        <li><strong>{totalWorks}</strong><span>cited works &amp; case studies</span></li>
+        <li><strong>{totalLessons}</strong><span>lessons connected</span></li>
+      </ul>
+    </header>
+
+    <nav class="segments" aria-label="Research sections">
+      <a href={url('sources/')}>Papers and talks</a>
+      <a href={url('books/')}>Books</a>
+      <a href={url('case-studies/')}>Case studies</a>
+      <a href={url('people/')} aria-current="page">People</a>
+    </nav>
+
+    <div class="controls">
+      <input
+        class="search-input"
+        type="search"
+        aria-label="Filter practitioners"
+        placeholder="Search by name, game, book, or topic…"
+        autocomplete="off"
+        data-people-search
+      />
+      <div class="pills" role="group" aria-label="Filter by discipline">
+        <button type="button" class="pill" data-discipline="all" aria-pressed="true">
+          All <small>{peopleProfiles.length}</small>
+        </button>
+        {
+          disciplines.map((disc) => (
+            <button type="button" class="pill" data-discipline={disc.id} data-stage={disc.tone} aria-pressed="false">
+              {disc.label} <small>{disc.count}</small>
+            </button>
+          ))
+        }
+      </div>
+      <p class="count" role="status" data-people-count>{peopleProfiles.length} of {peopleProfiles.length} practitioners</p>
+    </div>
+
+    <ul class="people-grid" data-people-grid>
+      {
+        peopleProfiles.map((person) => {
+          const search = [person.name, person.role, person.knownFor, person.disciplineLabel, person.bio]
+            .join(' ')
+            .toLowerCase();
+          return (
+            <li class="person-card" data-person-card data-discipline={person.discipline} data-stage={person.tone} data-search={search}>
+              <a href={personPageUrl(person.slug)}>
+                <span class="card-top">
+                  <span class="card-discipline">{person.disciplineLabel}</span>
+                  <span class="card-stats">
+                    {person.totalWorks} {person.totalWorks === 1 ? 'work' : 'works'} · {person.lessons.length}{' '}
+                    {person.lessons.length === 1 ? 'lesson' : 'lessons'}
+                  </span>
+                </span>
+                <strong class="card-name">{person.name}</strong>
+                <span class="card-role">{person.role}</span>
+                <p class="card-known">Known for: {person.knownFor}</p>
+                <p class="card-bio">{person.bio}</p>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="empty" data-people-empty hidden>No practitioners matched that filter. Try clearing your search or switching disciplines.</p>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-people-page]');
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>('[data-people-search]')!;
+    const pills = [...root.querySelectorAll<HTMLButtonElement>('[data-discipline].pill')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-person-card]')];
+    const count = root.querySelector<HTMLElement>('[data-people-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-people-empty]')!;
+
+    let activeDiscipline = 'all';
+
+    const update = () => {
+      const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const card of cards) {
+        const matchDisc = activeDiscipline === 'all' || card.dataset.discipline === activeDiscipline;
+        const matchTerms = terms.length === 0 || terms.every((t) => (card.dataset.search ?? '').includes(t));
+        const show = matchDisc && matchTerms;
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      count.textContent = `${visible} of ${cards.length} practitioners`;
+      empty.hidden = visible > 0;
+    };
+
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && input.value) {
+        event.preventDefault();
+        input.value = '';
+        update();
+      }
+    });
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeDiscipline = pill.dataset.discipline ?? 'all';
+        pills.forEach((btn) => btn.setAttribute('aria-pressed', String(btn === pill)));
+        update();
+      });
+    });
+  }
+</script>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--size-wide);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
+  }
+
+  .people-head {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--size-measure);
+  }
+
+  .kicker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .page-title {
+    font-size: var(--text-heading);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lead);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .hero-stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hero-stats strong {
+    font-family: var(--font-mono);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+  }
+
+  .hero-stats span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .segments {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .segments > a {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-control);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .segments > a:hover {
+    color: var(--color-text);
+  }
+
+  .segments > a[aria-current='page'] {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .controls {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: var(--size-measure);
+    min-height: var(--size-control);
+    padding: var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-small);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pill {
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--text-small);
+    cursor: pointer;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .pill:hover {
+    border-color: var(--color-control-line);
+    color: var(--color-text);
+  }
+
+  .pill[aria-pressed='true'] {
+    border-color: var(--stage-line, var(--color-accent-line));
+    background: var(--stage-soft, var(--color-accent-soft));
+    color: var(--stage, var(--color-accent));
+  }
+
+  .pill small {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    opacity: 0.8;
+  }
+
+  .count,
+  .empty {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-course)), 1fr));
+    gap: var(--space-4);
+  }
+
+  .person-card {
+    display: grid;
+    min-width: 0;
+  }
+
+  .person-card[hidden] {
+    display: none;
+  }
+
+  .person-card > a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .person-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .card-discipline {
+    color: var(--stage, var(--color-accent));
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  .card-stats {
+    color: var(--color-text-muted);
+  }
+
+  .card-name {
+    color: var(--color-text);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .card-role {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .card-known {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .card-bio {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+</style>

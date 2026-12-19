@@ -1,0 +1,204 @@
+{
+ "toys-and-goals": {
+  "prompt": "Prototype the core action as a toy first: no goals, no score. Playtest it for at least two minutes and keep it only if people keep poking it unprompted. Then add one goal, then one limit (attempts, time or resource), then one obstacle, playtesting after each. Record which addition made players care about failure. Keep the toy's controls unchanged while adding structure.",
+  "symptoms": [
+   "the prototype is fun to mess with but nobody plays it twice",
+   "the game feels like a chore despite good content",
+   "the team is building levels before the core action is fun"
+  ],
+  "engines": {
+   "unity": "Prototype the toy in an empty scene with one script; add goals as separate components you can disable.",
+   "unreal": "Build the toy in a test map with one actor; put goals and limits in the game mode so they can be swapped.",
+   "godot": "Prototype the toy as one scene; add goals and limits in a separate parent scene that instances it."
+  },
+  "vr": "Physical toys (throwing, stacking, swinging) are especially strong in VR; many successful VR games began as a physics toy.",
+  "avoid": "Do not use toy-first prototyping for games whose core is narrative or strategic planning, where the interesting part only exists with goals.",
+  "verify": "In playtests, log how long players play with the toy before stopping, then how long with each added stage. Note the stage at which players first react to a failure (sighs, retries).",
+  "terms": [
+   "toy",
+   "toys vs games",
+   "sandbox",
+   "goals",
+   "constraints",
+   "paidia",
+   "ludus",
+   "find the fun"
+  ]
+ },
+ "creative-constraints": {
+  "prompt": "Pick 2–3 hard constraints before opening the engine (for example: max 2 inputs, 4 colors, 1 core verb, 10-second loop, 1 screen), write them at the top of the project brief, refuse any feature that breaks a constraint during the prototype week, and test at least three distinct mechanics inside that same box before loosening a single limit.",
+  "symptoms": [
+   "Blank-page paralysis",
+   "Scope explodes before a prototype exists",
+   "Pitch doc keeps growing without playable code"
+  ],
+  "engines": {
+   "unity": "Start a throwaway scene using ProBuilder primitives and a single InputAction asset; avoid importing art packs during prototype week.",
+   "unreal": "Use a blank Blueprint level with Modeling Mode primitives and Enhanced Input restricted to 1–2 actions.",
+   "godot": "Create a minimal scene with CSGBox3D or ColorRect nodes and map only the constrained actions in InputMap."
+  },
+  "vr": "VR constraints are especially productive: restricting locomotion to a single room-scale space or one hand gesture avoids motion sickness and clarifies interaction.",
+  "avoid": "Don't impose tight constraints on a project that already has a defined scope, a working core loop or a team in production; there they just block features people need. They fit the start of a project or a jam. If a request clearly breaks the constraints in the brief, say so and ask which one wins instead of silently dropping either. Vague limits ('make it cozy') cannot be checked, so don't use them.",
+  "verify": "Write the constraints as a numbered list at the top of the brief, each one countable (for example at most 2 input actions, 4 palette colors, 1 screen). Add a check that counts them: the number of actions in the input map, and the number of unique colors in a screenshot. Prototype at least 3 different mechanics inside the box. In a playtest, ask 3 new players to describe the core verb in one sentence after 2 minutes of play; at least 2 should get it right.",
+  "terms": [
+   "game jam",
+   "limitations breed creativity",
+   "one button game",
+   "Ludum Dare",
+   "Global Game Jam",
+   "48 hour jam",
+   "design constraints",
+   "creative limits",
+   "constraint-based design",
+   "jam theme",
+   "blank page problem"
+  ]
+ },
+ "rapid-prototyping": {
+  "prompt": "Timebox every new mechanic prototype to 1–3 days using untextured primitives, zero menus, and hot-reloadable tuning values; define one falsifiable fun question beforehand; playtest with 2–3 people who did not build it; and either cut it or iterate on the core loop before commissioning a single final art asset.",
+  "symptoms": [
+   "Weeks of art spent on a dull core loop",
+   "Team refuses to cut an unfun feature",
+   "First playtest happens right before milestone"
+  ],
+  "engines": {
+   "unity": "Block out levels with ProBuilder and drive tuning numbers from ScriptableObjects so values edit live in Play Mode.",
+   "unreal": "Prototype rules rapidly in Blueprints with Modeling Mode grayboxes and Data Assets before moving hot loops to C++.",
+   "godot": "Block out rooms with CSG nodes and expose `@export` variables or Custom Resources for live tuning."
+  },
+  "vr": "Graybox directly inside the headset from day one — flat-screen scale, reach and sightlines rarely translate accurately to VR.",
+  "avoid": "Don't graybox a mechanic that is a known quantity (a standard jump, an inventory) or a question that only real content can answer, such as the emotional tone of a story or a 50-hour progression. It also doesn't suit a team already in late production. Never let the prototype grow into the shipped code; its job is to be thrown away.",
+  "verify": "Before you start, write one fun question and a kill criterion, for example 'at least 2 of 3 new players restart the level on their own'. Timebox it: the commit history should span 3 days or less and the project should hold no imported art. Playtest with 3 people who did not build it and log time to first success, number of retries and how long each session lasts before they stop. Decide cut or iterate from those numbers and not from your own feeling.",
+  "terms": [
+   "graybox",
+   "greybox",
+   "blockout",
+   "whitebox",
+   "paper prototype",
+   "prototype first",
+   "find the fun",
+   "core loop prototype",
+   "throwaway prototype",
+   "gray boxing",
+   "Modeling Mode",
+   "CSG blockout"
+  ]
+ },
+ "combinatorial-ideation": {
+  "prompt": "Build a 3-column remix matrix (Core Verb × Genre Space × Rule Twist), generate at least 20 raw pairings without filtering, score each for familiarity (can a player grasp it in 10 seconds?) and twist depth (does the twist change strategy every minute?), and pick the top two to graybox.",
+  "symptoms": [
+   "Game feels like a generic clone",
+   "Pitch has too many unrelated twists",
+   "Two genres feel stapled together instead of unified"
+  ],
+  "engines": {
+   "unity": "Keep core verbs modular as small MonoBehaviour or ScriptableObject strategies so you can swap twists in minutes.",
+   "unreal": "Compose prototype mechanics from small Actor Components so colliding two verbs takes wiring, not rewriting.",
+   "godot": "Pack each verb as a reusable child Node scene so you can recombine mechanics across prototype rooms."
+  },
+  "vr": "Strong VR remixes pair a classic physical verb (bowling, archery, climbing) with one surreal twist (time moves only when you move, gravity flips).",
+  "avoid": "Don't run a remix matrix when the core mechanic is already chosen, or when the request is for a specific game or a known clone. It is a tool for getting unstuck on a pitch, not for adding features to a design that works. Don't stack more than one twist on a familiar base, or players can no longer read the game.",
+  "verify": "Keep a table with at least 20 raw pairings, each scored 1-5 for familiarity (graspable in 10 seconds) and twist depth (changes decisions every minute). Graybox the top two only. Show a new player 30 seconds of play and ask them to state the rule; at least 4 of 5 should get it. Then count the distinct strategies 5 players use in 5 minutes; if the twist is real you should see at least 3.",
+  "terms": [
+   "game mashup",
+   "genre mashup",
+   "genre blending",
+   "remix ideas",
+   "brainstorming game ideas",
+   "idea generation",
+   "mechanic mashup",
+   "verb collision",
+   "game idea generator",
+   "genre fusion",
+   "SCAMPER"
+  ]
+ },
+ "emergent-play-systems": {
+  "prompt": "Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire, Electricity, Wind), write a compact interaction matrix where every pair has a visible, consistent rule, apply those rules uniformly to player tools, enemies and environment props alike, and build puzzles with a goal rather than a single hardcoded solution.",
+  "symptoms": [
+   "Puzzles have only one rigid solution",
+   "Players complain props feel decorative",
+   "Every interaction requires bespoke level scripting"
+  ],
+  "engines": {
+   "unity": "Tag materials with ScriptableObject descriptors and resolve stimuli through a small central interaction matrix or interface.",
+   "unreal": "Use Gameplay Tags (Material.Wood, Stimulus.Fire) with a Data Table or Gameplay Ability System to drive uniform reactions.",
+   "godot": "Attach a small MaterialRules Resource or group tags (`flammable`, `conductive`) that react to Area2D/Area3D stimulus events."
+  },
+  "vr": "Players in VR instinctively try touching, burning, throwing and stacking every object they see — consistent systemic physics pay off twice as much in headsets.",
+  "avoid": "Don't build a systemic interaction matrix for a linear, authored or short game, or for a one-off puzzle where a scripted solution is enough. With fewer than about 3 material tags or 10 interactive objects the rules never multiply into anything. Online games also pay a sync cost for chain reactions, and a solo developer should cap the first version at 4 tags and 8 rules.",
+  "verify": "Write a test that loops over every pair of tags (N tags give N x N pairs) and asserts each has a defined result, even if the result is 'nothing', and that none throws. Stress the chain reactions: ignite a field of 500 flammable objects and assert the reaction ends within a bounded number of ticks and frame time stays under 16.6 ms. In a playtest, ask players to predict the result before trying it (aim for 80% correct) and count how many different solutions they find for one puzzle (at least 3).",
+  "terms": [
+   "systemic design",
+   "emergence",
+   "emergent gameplay",
+   "immersive sim",
+   "chemistry engine",
+   "Breath of the Wild physics",
+   "elemental interactions",
+   "interaction matrix",
+   "multiplicative gameplay",
+   "sandbox systems",
+   "gameplay tags for materials"
+  ]
+ },
+ "divergence-and-incubation": {
+  "prompt": "Run ideation in three timed blocks: 20 minutes of pure divergence (target 15+ sketches or mechanics with zero criticism allowed), a mandatory incubation break away from the desk (a 15-minute walk or overnight sleep), and a 20-minute convergence pass that scores candidates against your constraints and picks two to prototype.",
+  "symptoms": [
+   "Brainstorms die on the first critique",
+   "Staring at the same stuck design doc for hours",
+   "Every prototype looks like a small tweak of the first idea"
+  ],
+  "engines": {
+   "unity": "Keep an `Experiments/` folder or separate prototype branch where rough scenes live without breaking the main vertical slice.",
+   "unreal": "Use lightweight scratch levels for divergent mechanic spikes before promoting winners into the main project plugin.",
+   "godot": "Spin up isolated scene files in a `sandbox/` directory so divergent ideas never tangle with production autoloads."
+  },
+  "vr": "Stepping out of the headset for short breaks prevents both visual fatigue and design tunnel vision.",
+  "avoid": "This is a process for creative blocks, not for implementation work. Don't run a long ideation session when the person asked for a specific feature or a bug fix; give 2-3 quick options and move on. An agent cannot incubate, so when a real break is needed hand the decision back to the human instead of faking it in one sitting.",
+  "verify": "Keep a log of the three blocks with timestamps: 20 minutes of divergence with at least 15 ideas and an empty score column, a break of at least 15 minutes (a gap in the log), then 20 minutes of convergence. The convergence table must score every idea against the written constraints and end with exactly two picks to prototype. If divergence produced fewer than 15 ideas or a pick was made before the break, redo that block.",
+  "terms": [
+   "brainstorming",
+   "divergent thinking",
+   "convergent thinking",
+   "incubation",
+   "creative block",
+   "take a walk",
+   "ideation phases",
+   "diverge then converge",
+   "creative process",
+   "defer judgment",
+   "scratch scene for experiments"
+  ]
+ },
+ "playtesting-and-kill-your-darlings": {
+  "prompt": "Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions.",
+  "symptoms": [
+   "Designer has to explain controls during tests",
+   "Testers get stuck in a room that seemed obvious",
+   "Beloved side feature slows down the whole game"
+  ],
+  "engines": {
+   "unity": "Log timestamped player positions and deaths to a CSV or JSON file during playtests so you can draw friction heatmaps in the Scene view.",
+   "unreal": "Use Gameplay Debugger, Visual Logger or lightweight telemetry actors to record where playtesters stall and die.",
+   "godot": "Write a tiny autoload that appends player position every 0.5 s during test sessions and plots stuck clusters on an overlay."
+  },
+  "vr": "Record the mirrored desktop feed plus microphone audio so you capture exactly where testers look and hesitate without tapping them on the shoulder.",
+  "avoid": "Don't playtest with teammates or anyone who has seen the build, and don't playtest a build that crashes or has no core loop yet; smoke-test it first. With only 1-2 testers use the session to find confusion, not to judge difficulty numbers. Telemetry heatmaps from fewer than about 5 sessions are noise, and a tester's suggested fix is not a diagnosis.",
+  "verify": "Run 5 fresh players and record time to first success and every confusion event (a hesitation over 5 seconds, or the same wrong input 3 or more times) with a timestamp. Flag any spot where 3 or more of the 5 hit the same problem. With telemetry, log deaths per checkpoint and flag any above 3x the median. After the fix, run 5 new players and compare the same numbers; cut a feature that still fails after two targeted revisions.",
+  "terms": [
+   "playtest",
+   "kill your darlings",
+   "think aloud",
+   "usability testing",
+   "user testing",
+   "designer blindness",
+   "friction heatmap",
+   "telemetry",
+   "silent observation",
+   "cut features",
+   "player observation",
+   "playtest notes"
+  ]
+ }
+}

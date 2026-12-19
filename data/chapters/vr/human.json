@@ -1,0 +1,423 @@
+[
+ {
+  "slug": "motion-to-photon",
+  "num": "280",
+  "name": "Motion-to-photon latency",
+  "level": "intro",
+  "tagline": "When you turn your head, the world must not turn with it",
+  "text": "In VR the screen is strapped to your face. Turn your head and the image has to change to match, or the whole world seems to slide along with you. ==Motion-to-photon latency== is the time from the head moving to the light of the matching image reaching your eye: sensor reading, game update, rendering, sending to the display and scanning out. The figure usually quoted as the goal is about 20 ms or less; much above that the world visibly ==swims== during turns, which is one of the quickest ways to make people feel sick.\n\nThe demo turns a head and shows what the headset displays. With 45 ms of latency and no help, the posts slide several degrees on every turn and snap back when the head stops. The bottom lane adds the trick every headset uses: the renderer ==predicts== where the head will be when the photons leave the display and draws for that pose. The slip almost disappears, except at the start and reversal of a turn, where no prediction can know what the head will do.\n\nPrediction is a correction, not a cure. Headsets combine it with late latching of the pose, reprojection just before scan-out and, above all, short and steady frame times, so there is less to predict.",
+  "sections": [
+   [
+    "When to use it",
+    "In every VR and head-mounted AR application, from the first prototype. It also explains why a smooth 60 fps flat game can make people sick when run in a headset at the same frame times."
+   ],
+   [
+    "Implementation example",
+    "```\n# per frame (OpenXR-style)\nframe_state = xrWaitFrame()\nxrBeginFrame()\nviews = xrLocateViews(space, frame_state.predictedDisplayTime)  # predicted pose\nrender(views)                          # use these poses, not last frame's\nxrEndFrame(layers, frame_state.predictedDisplayTime)\n\n# what prediction does, conceptually\nyaw_display = yaw_sampled + angular_velocity * (t_display - t_sampled)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading the head pose at the start of the game update and rendering with it a frame later. Moving the camera with smoothing or interpolation, which adds latency on purpose. Letting the GPU queue several frames. Copying the camera pose into gameplay code and using that stale copy for rendering."
+   ]
+  ],
+  "related": [
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ],
+   [
+    "vr-comfort",
+    "Comfort: vignette, snap turn, teleport"
+   ],
+   [
+    "vr-frame-budget",
+    "VR frame budgets"
+   ]
+  ]
+ },
+ {
+  "slug": "vr-comfort",
+  "num": "43",
+  "name": "Comfort: vignette, snap turn, teleport",
+  "level": "intro",
+  "tagline": "move the player without moving their stomach",
+  "text": "Moving the virtual camera while the body sits still is what makes many players sick: the eyes report motion and the inner ear does not. That conflict, ==vection== without the matching body sense, is the root of ==cybersickness==. The strongest trigger is motion in the edges of the view, and continuous turning is worse than moving forward.\n\nComfort options remove the conflict. A ==vignette== darkens the periphery while the player moves; ==snap turn== rotates in instant steps of 30 or 45 degrees instead of a smooth spin; ==teleport== replaces travel with a short fade or blink. The demo measures motion at the edge of the view: a smooth turn sweeps it at 36° per second, a snap turn with a vignette brings it down to a fraction. Acceleration matters as much as speed, so keep movement at constant speed and never take camera control away from the head.",
+  "sections": [
+   [
+    "When to use it",
+    "In every VR title with artificial locomotion. Store comfort settings per player, expose them in the first menu, and test with people who are prone to motion sickness, not only with the team."
+   ],
+   [
+    "Implementation example",
+    "```\n// vignette driven by how fast the view moves\nmoveSpeed = length(rig.velocity.xz)\nturnSpeed = abs(rig.angularVelocity.y)\ntarget = saturate(moveSpeed / walkSpeed * 0.6 + turnSpeed / 90deg * 0.8)\nvignette.strength = moveTowards(vignette.strength, target * settings.vignetteMax, dt * 4)\n// snap turn\nif stick.x crosses ±0.7 and not snapLatched: rig.rotateAroundHead(sign(stick.x) * 45deg); snapLatched = true\nif abs(stick.x) < 0.3: snapLatched = false\n```"
+   ],
+   [
+    "Common mistakes",
+    "Rotating the rig around its origin instead of the player's head, which also slides them sideways. Smoothly easing the snap turn, which turns it back into vection. A vignette that is always on or snaps on and off. Head bob, camera shake and cutscenes that move the camera. Turning comfort features off by default to make the trailer look smoother."
+   ]
+  ],
+  "related": [
+   [
+    "camera-deadzone",
+    "Camera deadzone"
+   ],
+   [
+    "screen-shake",
+    "Screen shake"
+   ],
+   [
+    "world-scale-ipd",
+    "World scale and IPD"
+   ]
+  ],
+  "brain": {
+   "fact": "The leading explanation of motion sickness is sensory conflict: the eyes report self-motion that the vestibular system does not feel, and the mismatch with the brain's expectation triggers nausea. Artificial locomotion and camera motion the player did not cause create that mismatch.",
+   "source": {
+    "kind": "paper",
+    "title": "Motion sickness: a synthesis and evaluation of the sensory conflict theory",
+    "by": "Charles M. Oman",
+    "year": 1990,
+    "venue": "Canadian Journal of Physiology and Pharmacology 68(2)",
+    "doi": "10.1139/y90-044",
+    "why": "Sickness arises from a mismatch between sensed motion and the brain's internal prediction of it."
+   },
+   "caveat": "Sensory conflict is widely accepted but debated; the postural instability theory (Riccio & Stoffregen 1991) attributes sickness to loss of balance control instead."
+  }
+ },
+ {
+  "slug": "world-scale-ipd",
+  "num": "46",
+  "name": "World scale and IPD",
+  "level": "intro",
+  "tagline": "how big the world looks to two eyes",
+  "text": "In VR the player judges size and distance with both eyes: the closer an object, the more the two eyes turn inward to look at it. The engine renders the two views from cameras that are one ==IPD== (interpupillary distance, about 63 mm on average) apart. If the virtual eyes are further apart than the player's real ones, the world looks small, like a ==dollhouse==; if they are closer together, the player feels tiny in a giant world.\n\nThe demo shows a door modeled at 4.1 m: with 126 mm between the virtual eyes it feels like 1 m tall, with 63 mm it feels its true size. That is why 1 unit must equal 1 meter in the art, and why the camera rig must not be scaled. The headset's IPD and the tracked floor height come from the runtime, so never hard-code them; ==world scale== is a design choice you make on the world, not on the player's eyes.",
+  "sections": [
+   [
+    "When to use it",
+    "Always in VR. Deliberate exceptions, like playing as a giant or a mouse, change the world scale (or the camera separation) on purpose and keep it constant."
+   ],
+   [
+    "Implementation example",
+    "```\n// let the runtime own eye separation and height\nxrOrigin.trackingOriginMode = Floor\nleftEye.pose  = xr.eyePose(Left)     // includes the user's IPD\nrightEye.pose = xr.eyePose(Right)\n// giant mode: scale the world, not the eyes\nworld.scale = 1 / playerScale\n```"
+   ],
+   [
+    "Common mistakes",
+    "Scaling the camera rig to fix 'the player is too short'. Importing art in centimetres or inches into a meters engine. Adding a fixed eye height on top of a floor-level origin, so seated or tall players see the world from the wrong height. Hard-coding 64 mm between the cameras."
+   ]
+  ],
+  "related": [
+   [
+    "single-pass-stereo",
+    "Single-pass stereo"
+   ],
+   [
+    "vr-comfort",
+    "Comfort: vignette, snap turn, teleport"
+   ],
+   [
+    "normals",
+    "Normals"
+   ]
+  ],
+  "brain": {
+   "fact": "Adult interpupillary distance averages about 63 mm, with most adults between roughly 50 and 75 mm. A headset or renderer that assumes one fixed IPD makes the world look too large or too small to many players.",
+   "source": {
+    "kind": "paper",
+    "title": "Variation and extrema of human interpupillary distance",
+    "by": "Neil A. Dodgson",
+    "year": 2004,
+    "venue": "Proc. SPIE 5291, Stereoscopic Displays and Virtual Reality Systems XI",
+    "doi": "10.1117/12.529999",
+    "why": "Collected anthropometric data on IPD: mean and extremes for adults and children."
+   }
+  }
+ },
+ {
+  "slug": "haptics",
+  "num": "45",
+  "name": "Haptics",
+  "level": "core",
+  "tagline": "vibration that says something",
+  "text": "==Haptics== are the vibration motors in the controllers, and in VR they stand in for touch: they tell the player that the sword hit the shield, the button clicked or the bowstring is under tension. A good haptic is short and specific: a 10 to 30 ms click for UI, an ==impulse== whose amplitude follows the impact speed for collisions, a continuous rumble scaled by the force for grinding or drawing a bow.\n\nOne long buzz for everything teaches the player nothing and drains attention; in the demo a menu click feels exactly like a big hit until each event gets its own shape. Newer controllers (PSVR2 Sense, Quest Touch Pro, DualSense) play detailed ==waveforms==, so design the effect, not only its length.",
+  "sections": [
+   [
+    "When to use it",
+    "For every physical contact the player causes, and for UI confirmation in VR where there is no real button. Keep it off for ambient events the player did not cause."
+   ],
+   [
+    "Implementation example",
+    "```\nonCollision(hand, contact):\n    speed = length(contact.relativeVelocity)\n    amp = clamp(remap(speed, 0.2, 3.0, 0.1, 1.0), 0, 1) * settings.hapticScale\n    haptics.play(hand, amp, durationMs = lerp(20, 60, amp), priority = amp)\nwhileGrinding(hand, force):  haptics.setContinuous(hand, clamp(force / maxForce, 0, 1))\n```"
+   ],
+   [
+    "Common mistakes",
+    "One long, maximum buzz for every event. Effects that ignore how hard the hit was. Several effects stacking on the same motor until it saturates. Vibrating both hands for a one-handed action. No setting to lower or disable haptics, which some players need."
+   ]
+  ],
+  "related": [
+   [
+    "hit-stop",
+    "Hit stop"
+   ],
+   [
+    "physics-hands",
+    "Physics hands"
+   ],
+   [
+    "screen-shake",
+    "Screen shake"
+   ]
+  ],
+  "brain": {
+   "fact": "Four tactile channels together cover vibration from about 0.4 Hz to over 500 Hz, and the Pacinian channel is the most sensitive, around 250 Hz. Actuators tuned near that frequency feel strongest for the least power.",
+   "source": {
+    "kind": "paper",
+    "title": "Four channels mediate the mechanical aspects of touch",
+    "by": "Stanley J. Bolanowski Jr., George A. Gescheider, Ronald T. Verrillo, Christin M. Checkosky",
+    "year": 1988,
+    "venue": "Journal of the Acoustical Society of America 84(5)",
+    "doi": "10.1121/1.397184",
+    "why": "Four tactile channels together cover vibration from ~0.4 Hz to over 500 Hz; the Pacinian channel is the most sensitive, near 250 Hz."
+   }
+  }
+ },
+ {
+  "slug": "physics-hands",
+  "num": "44",
+  "name": "Physics hands",
+  "level": "core",
+  "tagline": "hands that stop at the wall",
+  "text": "Your real hand can go anywhere, but the virtual one should not pass through a table or a locked door. Copy the controller's pose onto the hand mesh and it clips through walls, and players reach through bars to flip switches on the other side. ==Physics hands== are rigid bodies that chase the tracked controller with velocity or force every physics step, instead of being teleported onto it.\n\nWhen the path is clear they follow within a frame; when they hit a wall they stop at it and push objects instead of clipping through. The demo shows both hands reaching for the same wall: the copied hand goes through, the physics hand stops 5 cm behind your real hand. That gap is the price, so games show a faint ==ghost hand== at the controller and snap the physics hand back if the gap grows too large.",
+  "sections": [
+   [
+    "When to use it",
+    "Whenever hands touch the world: pushing doors, leaning on tables, swinging weapons that should stop on a shield. Not needed for UI pointers or games whose hands only grab and release."
+   ],
+   [
+    "Implementation example",
+    "```\n// every physics step\ndelta = controller.position - hand.position\nhand.velocity = clampLength(delta / fixedDt, maxSpeed)\nrot = controller.rotation * inverse(hand.rotation)\nhand.angularVelocity = toAngleAxis(rot).axis * toAngleAxis(rot).angle / fixedDt\nif length(delta) > 0.03: ghost.show(controller.pose) else: ghost.hide()\nif length(delta) > 0.30: hand.teleport(controller.pose)   // stuck or way behind\n```"
+   ],
+   [
+    "Common mistakes",
+    "Moving the hand with transform.position (it tunnels and pushes nothing). Driving the body in Update instead of the fixed step. Using huge forces with no cap, so the hand launches props across the room. Letting the held object collide with the hand holding it. Forgetting the player's body: a hand pressed into a wall can push the whole rig."
+   ]
+  ],
+  "related": [
+   [
+    "tunneling",
+    "Tunneling"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "haptics",
+    "Haptics"
+   ]
+  ]
+ },
+ {
+  "slug": "vr-ui",
+  "num": "281",
+  "name": "UI in VR",
+  "level": "core",
+  "tagline": "Size by angle, place at arm's length or beyond, never glue it to the face",
+  "text": "Flat-screen UI rules break in a headset. A menu pinned to the camera follows every head motion, which feels like a smudge on your glasses and can cause discomfort; text that was 14 px on a monitor becomes a blur; and a panel at the wrong distance is too far to touch and too near to point at comfortably. Good VR UI lives in the world.\n\nWhat matters for legibility is ==angular size==: how many degrees of your view the text covers, multiplied by the headset's ==pixels per degree==. The demo computes both. A 24 mm label at 1.2 m covers about 1.15°, which at 20 pixels per degree is 23 display pixels tall, comfortable; push the same label to 4 m and it falls to 7 pixels and turns to mush. Double the distance, double the size.\n\nPlacement follows the body. Meta's design guidance suggests placing content about a meter away and slightly below eye level, putting touch interfaces within direct reach (around 42–46 cm), and avoiding the middle band of roughly 0.5–0.8 m, which is awkward for both touch and pointers. ==World-locked== or ==body-locked== panels that follow lazily are comfortable; ==head-locked== UI is reserved for brief, small notices.",
+  "sections": [
+   [
+    "When to use it",
+    "For every menu, HUD element, label and tooltip in VR and MR. Re-check whenever you port to a headset with a different resolution or field of view, since pixels per degree change."
+   ],
+   [
+    "Implementation example",
+    "```\ndef world_size(distance_m, angle_deg):\n    return 2 * distance_m * tan(radians(angle_deg) / 2)\n\ntext_h  = world_size(1.0, 1.0)    # ~17 mm cap height at 1 m\nbutton  = world_size(1.0, 3.0)    # ~52 mm target at 1 m\npixels  = 1.0 * headset_ppd        # display pixels for a 1-degree glyph\n\n# lazy follow: move the panel only when it leaves a comfort cone\nif angle_between(head.forward, panel_dir) > 30:\n    panel.target = head.pos + flat(head.forward) * 1.0 + down * 0.15\npanel.pos = smooth_damp(panel.pos, panel.target, 0.3)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Head-locked menus and HUDs. Sizing text in world units without considering distance. Placing a panel at 0.6 m where players can neither touch it nor point at it comfortably. Thin fonts and small, light text. UI that intersects world geometry, which looks broken in stereo. Forgetting that pixels per degree differ between headsets."
+   ]
+  ],
+  "related": [
+   [
+    "world-scale-ipd",
+    "World scale and IPD"
+   ],
+   [
+    "vr-comfort",
+    "Comfort: vignette, snap turn, teleport"
+   ],
+   [
+    "foveated-rendering",
+    "Foveated rendering"
+   ]
+  ]
+ },
+ {
+  "slug": "single-pass-stereo",
+  "num": "47",
+  "name": "Single-pass stereo",
+  "level": "core",
+  "tagline": "both eyes in one draw",
+  "text": "A VR frame has two views, one per eye, and drawing the scene twice doubles every draw call and every state change on the CPU. A scene that costs 1,500 draw calls on a monitor costs 3,000 in a headset, at a higher frame rate. ==Single-pass stereo== draws both eyes at once: each draw is issued once with two instances (or through a ==multiview== extension), and the vertex shader picks the left or right eye matrix and render-target slice for each.\n\nIn the demo the per-eye version issues 404 calls and the single-pass version 202 for the same picture. The CPU cost of a frame becomes about the same as a flat game, which is why it is the default on Quest and PSVR2. Shaders and post effects must be written to support it, or they render into one eye only.",
+  "sections": [
+   [
+    "When to use it",
+    "In every VR title. Multi-pass is a fallback for old hardware or for debugging a shader that is broken in one eye."
+   ],
+   [
+    "Implementation example",
+    "```\n// one draw, two instances: instance 0 = left eye, 1 = right eye\nvertex(in v, instanceId):\n    eye = instanceId % 2\n    out.position = viewProj[eye] * model * v.position\n    out.layer    = eye                       // texture-array slice (or clip-space x offset for side-by-side)\ncpu: drawInstanced(mesh, instances = objectInstances * 2)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A custom shader without the stereo macros: it renders in one eye only or at the wrong depth in the other. Screen-space effects that sample the whole texture instead of their eye's slice. Comparing draw calls in the editor's flat view and assuming the headset matches."
+   ]
+  ],
+  "related": [
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "world-scale-ipd",
+    "World scale and IPD"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ]
+  ]
+ },
+ {
+  "slug": "foveated-rendering",
+  "num": "42",
+  "name": "Foveated rendering",
+  "level": "deep",
+  "tagline": "full detail only where you look",
+  "text": "The eye sees sharply only in a few degrees around the point it looks at, the ==fovea==, and the lenses blur the edges of a headset's view anyway. ==Foveated rendering== shades the center at full rate and the periphery at a lower one, so the GPU spends its time where it shows. In the demo, follow the pointer: full detail where you look costs about a third of the work of shading every pixel at full rate.\n\n==Fixed foveation== assumes you look straight ahead and is available on almost every standalone headset. ==Eye-tracked foveation== (PSVR2, Quest Pro, Apple Vision Pro, Varjo) moves the sharp region with the gaze and can lower the periphery much further. Done too aggressively, the edges shimmer and look blocky when you glance sideways, so it is tuned per game, and text and UI are kept out of the low-rate rings.",
+  "sections": [
+   [
+    "When to use it",
+    "On every standalone headset (fixed foveation is cheap and nearly free in quality) and on eye-tracked headsets for large GPU savings. Less useful when the bottleneck is the CPU or the vertex stage: foveation only reduces pixel shading."
+   ],
+   [
+    "Implementation example",
+    "```\n// per-tile shading rate, recomputed every frame from the gaze (or the lens center when fixed)\nfor tile in screenTiles:\n    angle = angleBetween(tile.centerDirection, gazeDirection)\n    tile.rate = angle < 8deg ? 1x1 : angle < 20deg ? 2x2 : 4x4\ngpu.setShadingRateImage(tiles)          // VRS / fragment density map / vendor foveation API\n```"
+   ],
+   [
+    "Common mistakes",
+    "Turning it to the highest level and never looking at the periphery in the headset. Putting thin high-contrast detail (text, wires) in the periphery, where it shimmers. Expecting gains in a CPU-bound or vertex-bound frame. Forgetting that post-processing passes at full resolution can erase the saving."
+   ]
+  ],
+  "related": [
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ],
+   [
+    "render-scale",
+    "Render scale and dynamic resolution"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ]
+  ],
+  "brain": {
+   "fact": "Visual acuity is highest at the fovea and the smallest resolvable detail grows roughly linearly with eccentricity, so at 20° from the gaze point it is several times coarser than at the center. Rendering the periphery at lower resolution spends fewer pixels where the eye cannot resolve them.",
+   "source": {
+    "kind": "paper",
+    "title": "Peripheral vision and pattern recognition: A review",
+    "by": "Hans Strasburger, Ingo Rentschler, Martin Jüttner",
+    "year": 2011,
+    "venue": "Journal of Vision 11(5)",
+    "doi": "10.1167/11.5.13",
+    "why": "How acuity, crowding and pattern recognition fall off with eccentricity."
+   }
+  }
+ },
+ {
+  "slug": "reprojection",
+  "num": "41",
+  "name": "Reprojection and missed frames",
+  "level": "deep",
+  "tagline": "an old frame, turned to where your head is now",
+  "text": "A VR headset has to show a new image on every refresh, 72 to 120 times a second. When the game misses that deadline, showing the previous image again makes the whole world jump with your head, and that ==judder== is one of the fastest ways to make people sick. ==Reprojection== takes the last finished image and warps it to the newest head pose just before scan-out.\n\nRotation-only warps (==timewarp==) fix head turns but leave moving objects and positional motion stuttering, and the edges of the warped image have nothing to show; the demo's warped view has an empty strip where the old image did not reach. Motion-vector warps (Meta's ASW and AppSW, SteamVR Motion Smoothing, PSVR2 reprojection) also extrapolate moving objects, at the cost of warping artifacts. Reprojection is a safety net, not a frame rate: a game that leans on it all the time looks wobbly.",
+  "sections": [
+   [
+    "When to use it",
+    "Always: every VR title runs on top of the compositor's reprojection. Design for it: keep CPU and GPU under budget, submit depth so positional warps work, and use the platform's deliberate half-rate mode (Application SpaceWarp, PSVR2 60→120 reprojection) when a scene cannot hit full rate."
+   ],
+   [
+    "Implementation example",
+    "```\npredictedPose = xr.predictPose(displayTime)       // pose for when the photons will light up\nrender(scene, predictedPose)                        // both eyes\nxr.submit(color, depth, motionVectors, predictedPose)\n// compositor, just before scan-out:\n//   latestPose = tracker.now()\n//   image = warp(lastSubmitted, from: submitted.pose, to: latestPose)   // rotation (+ depth/motion for positional)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Measuring average fps instead of missed frames per minute. Not submitting depth, which leaves positional reprojection off. Locking UI or the camera to the head without going through the compositor's layers, so it judders differently from the world. Animating at a variable rate that fights the warp."
+   ]
+  ],
+  "related": [
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ],
+   [
+    "foveated-rendering",
+    "Foveated rendering"
+   ]
+  ],
+  "brain": {
+   "fact": "Trained observers can discriminate head-tracking latency differences of about 15 ms or less, regardless of scene complexity. Missed frames and stale poses during head turns are therefore easy to notice, and reprojection exists to hide them.",
+   "source": {
+    "kind": "paper",
+    "title": "Perceptual sensitivity to head tracking latency in virtual environments with varying degrees of scene complexity",
+    "by": "Katerina Mania, Bernard D. Adelstein, Stephen R. Ellis, Michael I. Hill",
+    "year": 2004,
+    "venue": "APGV 2004",
+    "doi": "10.1145/1012551.1012559",
+    "why": "Trained observers discriminate head-tracking latency differences of about 15 ms or less, whatever the scene complexity."
+   }
+  }
+ },
+ {
+  "slug": "vr-frame-budget",
+  "num": "282",
+  "name": "VR frame budgets",
+  "level": "deep",
+  "tagline": "11.1 ms at 90 Hz, two eyes, no excuses",
+  "text": "A flat game that drops from 60 to 50 fps feels a bit rough. A VR game that misses its refresh feels wrong in the stomach, because the headset must show a new, correctly posed image every refresh: 13.9 ms at 72 Hz, 11.1 ms at 90 Hz, 8.3 ms at 120 Hz. And it must render two views, at a resolution above the panel's (to survive the lens distortion), often on a mobile chip.\n\nThe ==frame budget== is shared. The CPU spends it on game logic and on issuing draw calls, which double if each eye is drawn separately; the GPU spends it on pixels, which grow with the square of the ==render scale== and with MSAA. The runtime's compositor also needs a slice. The demo models a mobile-class headset: push resolution or MSAA up and the GPU bar crosses the vsync line, and the refresh strip turns half orange as the runtime starts showing warped copies of old frames.\n\nThe tools to get back under budget are well known from Valve's and Meta's talks: draw both eyes in one pass, lower resolution adaptively when the GPU nears its limit, use ==foveated rendering== to shade the lens edges at lower rates, prefer 4× MSAA over expensive post effects, and keep a margin, because a frame that only just fits will miss as soon as the scene gets busier.",
+  "sections": [
+   [
+    "When to use it",
+    "From the first VR prototype, on the weakest target headset. Re-check whenever you add a feature with per-pixel cost (shadows, transparency, post effects) or raise the refresh rate."
+   ],
+   [
+    "Implementation example",
+    "```\nbudget = 1000 / refresh_hz - 1.5           # ms, margin for compositor\n\ndef adapt(gpu_ms):\n    global scale\n    if gpu_ms > 0.85 * budget: scale = max(0.7, scale - 0.05)\n    elif gpu_ms < 0.70 * budget: scale = min(1.3, scale + 0.02)\n    set_render_scale(scale)                  # eye buffer = panel * lens factor * scale\n```"
+   ],
+   [
+    "Common mistakes",
+    "Measuring in the editor or on a PC monitor instead of on the headset. Drawing each eye in its own pass on a CPU-bound title. Using desktop post-processing (TAA, SSAO, bloom with many passes) on a mobile headset. Running exactly at the limit with no margin. Treating reprojection as acceptable steady state."
+   ]
+  ],
+  "related": [
+   [
+    "single-pass-stereo",
+    "Single-pass stereo"
+   ],
+   [
+    "foveated-rendering",
+    "Foveated rendering"
+   ],
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ]
+  ]
+ }
+]

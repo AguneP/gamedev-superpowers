@@ -1,0 +1,609 @@
+{
+ "input-actions": [
+  {
+   "title": "Actions",
+   "by": "Unity",
+   "why": "Trace action phases and enable or disable entire action maps.",
+   "kind": "doc",
+   "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/Actions.html",
+   "first": true
+  },
+  {
+   "title": "Enhanced Input in Unreal Engine",
+   "by": "Epic Games",
+   "why": "See how contexts, priorities, modifiers and triggers interact.",
+   "kind": "doc",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
+  },
+  {
+   "title": "InputMap",
+   "by": "Godot Engine",
+   "why": "Inspect bindings, action deadzones and runtime rebinding.",
+   "kind": "doc",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html"
+  }
+ ],
+ "state-machine": [
+  {
+   "kind": "paper",
+   "title": "Statecharts: A Visual Formalism for Complex Systems",
+   "by": "David Harel",
+   "year": 1987,
+   "venue": "Science of Computer Programming 8(3)",
+   "doi": "10.1016/0167-6423(87)90035-9",
+   "why": "Hierarchical and parallel states, the answer when a flat FSM explodes in transitions.",
+   "first": true
+  },
+  {
+   "book": "gpp",
+   "where": "State chapter",
+   "url": "https://gameprogrammingpatterns.com/state.html",
+   "why": "Walks from flag soup to an FSM, then to hierarchical and pushdown automata, with game examples."
+  },
+  {
+   "book": "pgaibe",
+   "where": "Ch. 2 State-Driven Agent Design",
+   "why": "Enter/Execute/Exit states, global states and messaging in C++."
+  },
+  {
+   "kind": "paper",
+   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+   "by": "Jeff Orkin",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "why": "Shows where a small FSM stops scaling and planning (GOAP) takes over; good for deciding what NOT to put in an FSM."
+  },
+  {
+   "kind": "code",
+   "title": "Half-Life SDK: schedule.cpp",
+   "by": "Valve",
+   "year": 1999,
+   "venue": "GitHub (ValveSoftware/halflife)",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+   "why": "Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one."
+  }
+ ],
+ "camera-system": [
+  {
+   "title": "Setting Cinemachine Brain properties",
+   "by": "Unity",
+   "why": "Compare camera selection, update timing, cuts and blends.",
+   "kind": "doc",
+   "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@2.10/manual/CinemachineBrainProperties.html",
+   "first": true
+  },
+  {
+   "title": "Cameras in Unreal Engine",
+   "by": "Epic Games",
+   "why": "Trace view targets and the camera manager’s final point of view.",
+   "kind": "doc",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine"
+  },
+  {
+   "title": "Camera2D",
+   "by": "Godot Engine",
+   "why": "Check position smoothing, limits, processing callbacks and reset behavior.",
+   "kind": "doc",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_camera2d.html"
+  }
+ ],
+ "particle-system": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Particle Systems — A Technique for Modeling a Class of Fuzzy Objects",
+   "by": "William T. Reeves",
+   "year": 1983,
+   "venue": "ACM Transactions on Graphics 2(2)",
+   "doi": "10.1145/357318.357320",
+   "why": "The original paper (Star Trek II Genesis effect): emitters, randomized initial attributes, lifetime, and the vocabulary every engine still uses."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)",
+   "by": "Iain Cantlay (NVIDIA)",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "why": "Rendering particles at reduced resolution to cut fill cost, and how to upsample without halos."
+  },
+  {
+   "book": "rtr4",
+   "where": "§13.8 Particle Systems",
+   "why": "Sorting, soft particles, lighting particles, GPU simulation."
+  },
+  {
+   "kind": "article",
+   "title": "Niagara Data Channels for Projectile Impacts",
+   "by": "Tom Looman",
+   "year": 2026,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-niagara-data-channels/",
+   "why": "Uses Niagara Data Channels so one or a few Niagara components render thousands of burst effects (impacts, decals) instead of one component per effect. Code from Project Orion."
+  }
+ ],
+ "object-pooling": [
+  {
+   "first": true,
+   "book": "gpp",
+   "where": "Object Pool chapter",
+   "url": "https://gameprogrammingpatterns.com/object-pool.html",
+   "why": "Free-list pools, fragmentation, what to do when the pool is empty, and when NOT to pool."
+  },
+  {
+   "kind": "docs",
+   "title": "ObjectPool<T>",
+   "by": "Unity Scripting API",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/ScriptReference/Pool.ObjectPool_1.html",
+   "why": "Built-in pool with create/get/release/destroy callbacks and a max size."
+  },
+  {
+   "book": "gea3",
+   "where": "Section 6.2 Memory Management (pool allocators)",
+   "why": "Engine-level pool allocators and why fixed-size blocks avoid fragmentation."
+  },
+  {
+   "kind": "article",
+   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
+   "by": "Tom Looman",
+   "year": 2026,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "why": "Working actor pool: monster corpses (`ARogueMonsterCorpse`) are pre-spawned during the load screen and parked, and game code asks the pool for one instead of spawning."
+  },
+  {
+   "kind": "article",
+   "title": "Taking back control of Garbage Collection in Unreal Engine",
+   "by": "Tom Looman",
+   "year": 2026,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/",
+   "why": "Explains why pooling matters in Unreal beyond spawn cost: every destroyed actor or temporary UObject is garbage the collector must later process, which shows up as a GC hitch."
+  }
+ ],
+ "seeded-noise": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Math for Game Programmers: Noise-Based RNG",
+   "by": "Squirrel Eiserloh",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://gdcvault.com/play/1024365/Math-for-Game-Programmers-Noise",
+   "why": "Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility)."
+  },
+  {
+   "kind": "paper",
+   "title": "Improving Noise",
+   "by": "Ken Perlin",
+   "year": 2002,
+   "venue": "SIGGRAPH 2002",
+   "doi": "10.1145/566654.566636",
+   "why": "The fixed version of Perlin noise (quintic fade, gradient set) that libraries implement today."
+  },
+  {
+   "kind": "paper",
+   "title": "An Image Synthesizer",
+   "by": "Ken Perlin",
+   "year": 1985,
+   "venue": "SIGGRAPH 1985",
+   "doi": "10.1145/325165.325247",
+   "why": "Original noise and the idea of summing octaves (fractal sums)."
+  },
+  {
+   "kind": "code",
+   "title": "simplexnoise1234.c",
+   "by": "Stefan Gustavson",
+   "url": "https://raw.githubusercontent.com/stegu/perlin-noise/master/src/simplexnoise1234.c",
+   "why": "Follow lattice selection and gradient contributions in the reference implementation."
+  },
+  {
+   "kind": "interactive",
+   "title": "Making maps with noise functions",
+   "by": "Amit Patel (Red Blob Games)",
+   "year": 2015,
+   "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+   "why": "Octaves, redistribution, elevation + moisture biomes, interactive."
+  },
+  {
+   "kind": "code",
+   "title": "DOOM source: m_random.c — rndtable",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "GitHub (id-Software/DOOM)",
+   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_random.c",
+   "why": "A fixed 256-entry random table indexed by a counter, so every machine and every demo playback gets the same 'random' numbers."
+  },
+  {
+   "book": "gpugems",
+   "where": "Ch. 5 Implementing Improved Perlin Noise",
+   "why": "Ken Perlin's own chapter on the improved noise function and how to evaluate it on the GPU."
+  },
+  {
+   "book": "gpugems3",
+   "where": "Ch. 1 Generating Complex Procedural Terrains Using the GPU",
+   "why": "Building terrain from layered noise octaves in a density function, with the tricks that keep it from looking like noise."
+  },
+  {
+   "book": "pcgbook",
+   "where": "Part I, Procedural Generation Foundations & Seeded Worlds",
+   "why": "Practitioner advice on pairing deterministic seeded noise with designer-authored constraints."
+  }
+ ],
+ "gameplay-ability-system": [
+  {
+   "kind": "docs",
+   "title": "Gameplay Ability System for Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine 5.9 documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine",
+   "why": "Official overview of GAS: abilities, attributes, gameplay effects, tags and the Ability System Component.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "GASDocumentation",
+   "by": "Dan Kestranek (tranek)",
+   "year": 2026,
+   "venue": "GitHub",
+   "url": "https://github.com/tranek/GASDocumentation",
+   "why": "The community's detailed reference for GAS, including prediction, effect stacking and common pitfalls, with a multiplayer sample."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Type Object",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns",
+   "url": "https://gameprogrammingpatterns.com/type-object.html",
+   "why": "The engine-neutral pattern under data-driven abilities: define kinds of things as data instead of as classes."
+  },
+  {
+   "kind": "article",
+   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
+   "by": "Tom Looman",
+   "year": 2026,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "why": "A simpler custom 'Action System' (actions, action effects, attributes, gameplay tags) in readable C++: a good middle ground when full GAS is too heavy."
+  },
+  {
+   "kind": "article",
+   "title": "Why you should be using GameplayTags in Unreal Engine",
+   "by": "Tom Looman",
+   "year": 2021,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-gameplaytags-data-driven-design/",
+   "why": "Hierarchical tags as the shared state language between abilities, items and AI: starting abilities by tag, tag events, and replacing casts."
+  }
+ ],
+ "animation-blending-ik": [
+  {
+   "kind": "paper",
+   "title": "FABRIK: A fast, iterative solver for the Inverse Kinematics problem",
+   "by": "Andreas Aristidou, Joan Lasenby",
+   "year": 2011,
+   "venue": "Graphical Models",
+   "doi": "10.1016/j.gmod.2011.05.003",
+   "why": "A simple, fast IK solver for chains, widely used for feet, hands and spines in games.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Motion Graphs",
+   "by": "Lucas Kovar, Michael Gleicher, Frédéric Pighin",
+   "year": 2002,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH 2002)",
+   "doi": "10.1145/566654.566605",
+   "why": "Blending and transitioning between captured clips; the groundwork for blend trees and motion matching."
+  },
+  {
+   "kind": "talk",
+   "title": "Motion Matching and The Road to Next-Gen Animation",
+   "by": "Simon Clavet (Ubisoft)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
+   "why": "Where blend trees run out and how searching a pose database replaces them."
+  },
+  {
+   "kind": "docs",
+   "title": "Blend Trees",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/Manual/class-BlendTree.html",
+   "why": "1D and 2D blend trees, threshold setup and foot-timing considerations."
+  },
+  {
+   "kind": "code",
+   "title": "Half-Life SDK: StudioModelRenderer.cpp",
+   "by": "Valve",
+   "year": 1999,
+   "venue": "GitHub (ValveSoftware/halflife)",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp",
+   "why": "Skeletal models: bones set up per frame, with StudioSlerpBones blending two animations by spherical interpolation of bone rotations."
+  },
+  {
+   "kind": "docs",
+   "title": "Faceposer",
+   "by": "Valve",
+   "year": 2026,
+   "venue": "Valve Developer Community",
+   "url": "https://developer.valvesoftware.com/wiki/Faceposer",
+   "why": "Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions."
+  },
+  {
+   "title": "FABRIK Animation Blueprint in Unreal Engine",
+   "by": "Epic Games",
+   "why": "Compare precision, chain roots and iteration caps.",
+   "kind": "doc",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
+  }
+ ],
+ "async-asset-loading": [
+  {
+   "kind": "article",
+   "title": "Asset Manager for Data Assets & Async Loading",
+   "by": "Tom Looman",
+   "year": 2020,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-asset-manager-async-loading/",
+   "why": "Practical guide to Primary Data Assets, soft references, async loading in C++ and Blueprint, Asset Bundles (load only the UI part of an item) and preloading. Updated 2026.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Resources.LoadAsync",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html",
+   "why": "Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest."
+  },
+  {
+   "kind": "docs",
+   "title": "Asynchronous Asset Loading in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine 5.9 documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine",
+   "why": "Soft object pointers, FStreamableManager and the async load API."
+  },
+  {
+   "kind": "docs",
+   "title": "Addressables package",
+   "by": "Unity",
+   "year": 2026,
+   "venue": "Unity Addressables 2.3 manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.addressables@2.3/manual/index.html",
+   "why": "Unity's address-based async loading with reference counting and remote content."
+  },
+  {
+   "kind": "docs",
+   "title": "Background loading",
+   "by": "Godot Engine",
+   "year": 2026,
+   "venue": "Godot Engine (stable) documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html",
+   "why": "ResourceLoader.load_threaded_request and polling for completion."
+  },
+  {
+   "kind": "talk",
+   "title": "Asset Dependency Chains: The Hidden Danger",
+   "by": "Mark Craig",
+   "year": 2022,
+   "venue": "Unreal Fest 2022",
+   "url": "https://www.youtube.com/watch?v=4-oRyDLfo7M",
+   "why": "How hard references chain together until loading one asset loads half the game, and how to find and break those chains."
+  }
+ ],
+ "chunk-streaming": [
+  {
+   "book": "gea3",
+   "where": "Ch. 7 Resources and the File System",
+   "why": "Background on files and resource management. Choose loading distances and frame budgets from the game's own measurements."
+  },
+  {
+   "kind": "docs",
+   "title": "Resources.LoadAsync",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html",
+   "why": "Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest."
+  },
+  {
+   "kind": "talk",
+   "title": "Streaming in Sunset Overdrive's Open World",
+   "by": "Elan Ruskin (Insomniac Games)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-s",
+   "why": "A real move from levels to an open world: streaming layout, memory budgets and what went wrong."
+  },
+  {
+   "kind": "talk",
+   "title": "Zen of Streaming: Building and Loading 'Ghost of Tsushima'",
+   "by": "Adrian Bentley (Sucker Punch Productions)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and",
+   "why": "How Ghost of Tsushima moved to fine-grained world streaming, with the trade-offs in memory, disk use and load time.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Half Tile Offset Streaming World Grids",
+   "by": "Alan Wolfe",
+   "year": 2017,
+   "url": "https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/",
+   "why": "A neat trick that reduces how many tiles you must keep loaded around the player."
+  },
+  {
+   "kind": "article",
+   "title": "Unreal Engine Game Optimization on a Budget",
+   "by": "Tom Looman",
+   "year": 2022,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+   "why": "The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering."
+  }
+ ],
+ "save-games": [
+  {
+   "kind": "article",
+   "title": "Unreal Engine C++ Save System",
+   "by": "Tom Looman",
+   "year": 2021,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-cpp-save-system/",
+   "why": "Full design and code for saving world and player state in Unreal: SaveGame-marked properties serialized to a byte array per actor, identifying actors by name, and loading before BeginPlay. Updated 2026.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Saving and Loading Your Game in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine 5.9 documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine",
+   "why": "The USaveGame object and the sync and async save/load functions."
+  },
+  {
+   "kind": "docs",
+   "title": "Saving games",
+   "by": "Godot Engine",
+   "year": 2026,
+   "venue": "Godot Engine (stable) documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+   "why": "Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary."
+  },
+  {
+   "kind": "docs",
+   "title": "JSON serialization",
+   "by": "Unity",
+   "year": 2026,
+   "venue": "Unity 6 Manual",
+   "url": "https://docs.unity3d.com/Manual/JSONSerialization.html",
+   "why": "JsonUtility for turning save-data classes into JSON and back, with its limits."
+  },
+  {
+   "title": "Evolution",
+   "by": "FlatBuffers",
+   "why": "Compare appending, deprecating and assigning stable field IDs.",
+   "kind": "doc",
+   "url": "https://flatbuffers.dev/evolution/"
+  }
+ ],
+ "save-migrations": [
+  {
+   "title": "Evolution",
+   "by": "FlatBuffers",
+   "why": "Compare appending, deprecating and assigning stable field IDs.",
+   "kind": "doc",
+   "url": "https://flatbuffers.dev/evolution/",
+   "first": true
+  },
+  {
+   "title": "Language Guide (proto 3)",
+   "by": "Protocol Buffers",
+   "why": "Review field number reuse and wire-compatible schema changes.",
+   "kind": "doc",
+   "url": "https://protobuf.dev/programming-guides/proto3/"
+  },
+  {
+   "kind": "docs",
+   "title": "Saving games",
+   "by": "Godot Engine",
+   "year": 2026,
+   "venue": "Godot Engine (stable) documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+   "why": "Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary."
+  }
+ ],
+ "script-vm": [
+  {
+   "title": "Lua 5.4.9 source code - lvm.c",
+   "by": "Lua",
+   "why": "Trace instruction fetch, dispatch and jumps in a production register machine.",
+   "kind": "source",
+   "url": "https://www.lua.org/source/5.4/lvm.c.html",
+   "first": true
+  },
+  {
+   "title": "Bytecode",
+   "by": "Robert Nystrom",
+   "why": "Build a compact instruction set for game behavior.",
+   "kind": "doc",
+   "url": "https://gameprogrammingpatterns.com/bytecode.html"
+  },
+  {
+   "title": "Lua 5.4 Reference Manual",
+   "by": "Lua",
+   "why": "Check coroutine yields and instruction-count hooks for host supervision.",
+   "kind": "doc",
+   "url": "https://www.lua.org/manual/5.4/manual.html"
+  },
+  {
+   "kind": "doc",
+   "title": "A Virtual Machine",
+   "by": "Robert Nystrom",
+   "url": "https://craftinginterpreters.com/a-virtual-machine.html",
+   "why": "Step through a dispatch loop and watch how the instruction pointer changes at each fetch."
+  }
+ ],
+ "fixed-point-math": [
+  {
+   "kind": "code",
+   "title": "DOOM source: m_fixed.c — 16.16 fixed point",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "GitHub (id-Software/DOOM)",
+   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/m_fixed.c",
+   "why": "FixedMul and FixedDiv: 16.16 maths with FRACBITS 16, multiply through a 64-bit intermediate, and an overflow guard in FixedDiv.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "DOOM source: tables.c — lookup tables",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "GitHub (id-Software/DOOM)",
+   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/tables.c",
+   "why": "Precomputed finesine, finetangent and tantoangle tables replace sin and atan calls at runtime."
+  },
+  {
+   "kind": "book",
+   "title": "Graphics Programming Black Book, Ch. 63: Floating-Point for Real-Time 3-D",
+   "by": "Michael Abrash",
+   "year": 1997,
+   "venue": "Coriolis (free Markdown edition on GitHub)",
+   "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-63.md",
+   "why": "Why 3D programmers used fixed point up through the 486, and why the Pentium's pipelined FPU made floating point the better choice for Quake."
+  },
+  {
+   "kind": "article",
+   "title": "Floating Point Determinism",
+   "by": "Glenn Fiedler",
+   "year": 2010,
+   "venue": "Gaffer On Games",
+   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "why": "Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point."
+  },
+  {
+   "kind": "docs",
+   "title": "CMSIS-DSP",
+   "by": "Arm",
+   "year": 2024,
+   "venue": "Arm CMSIS documentation",
+   "url": "https://arm-software.github.io/CMSIS-DSP/latest/",
+   "why": "A widely used embedded DSP library with q7, q15 and q31 fixed-point versions of filters and transforms, the format family used in audio on chips without a fast FPU."
+  },
+  {
+   "title": "Determinism",
+   "by": "Erin Catto",
+   "why": "See why parallel creation order and floating-point contraction affect repeatability.",
+   "kind": "doc",
+   "url": "https://box2d.org/posts/2024/08/determinism/"
+  }
+ ]
+}

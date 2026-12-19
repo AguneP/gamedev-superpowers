@@ -24,7 +24,8 @@ import {
   type Reference,
 } from '../../lib/handbook';
 import { deepDivePath, loadDeepDive, renderInline, renderMarkdown, splitIntoBullets, stripMarks } from '../../lib/markdown';
-import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
+import { peopleForSlugs } from '../../lib/people';
+import { casePageUrl, lessonPageUrl, personPageUrl, url } from '../../lib/site';
 import { existsSync, readFileSync } from 'node:fs';
 import '../../styles/demo.css';
 
@@ -82,6 +83,7 @@ const timeline = lessonSection(lesson, 'Timeline')
 
 const primarySource = lesson.refs.find((ref) => ref.first) ?? lesson.refs[0];
 const sources = [primarySource, ...lesson.refs.filter((ref) => ref !== primarySource)].filter(Boolean);
+const lessonPeople = peopleForSlugs(lesson.personSlugs);
 
 const { brain } = lesson;
 const plainTagline = stripMarks(lesson.tagline);
@@ -326,6 +328,17 @@ const schema = {
                 </li>
               ))}
             </ol>
+            {lessonPeople.length > 0 && (
+              <p class="sources-people">
+                <span>People cited here:</span>{' '}
+                {lessonPeople.map((person, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={personPageUrl(person.slug)}>{person.name}</a>
+                  </>
+                ))}
+              </p>
+            )}
           </section>
         )
       }
@@ -1016,6 +1029,17 @@ const schema = {
     color: var(--color-text-muted);
     font-size: var(--text-small);
     line-height: var(--leading-snug);
+  }
+
+  .sources-people {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .sources-people a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-control-line);
   }
 
   /* Primary Ending Handoff -> Dedicated Question Page */

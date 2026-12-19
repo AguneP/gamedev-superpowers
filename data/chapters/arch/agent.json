@@ -1,0 +1,340 @@
+{
+ "untangling-the-update-loop": {
+  "prompt": "Define explicit frame phases and run them in a fixed order: Input -> Gameplay (fixed step) -> Physics -> PostPhysics (cameras, attachments, IK targets) -> Render. Every updatable registers with one phase; within a phase, no update may depend on another's result from the same phase. Queue spawns and destroys during a phase and apply them between phases. Cameras update after everything they follow. Add a debug overlay that lists phases with per-phase time, and an assert that fires if an object is created and updated in the same frame.",
+  "symptoms": [
+   "the camera jitters when following the player",
+   "the character shakes on screen but the world is smooth",
+   "bug only happens sometimes depending on spawn order",
+   "bullets move twice on the frame they spawn",
+   "objects deleted during update crash the game"
+  ],
+  "engines": {
+   "unity": "Use Update for gameplay, FixedUpdate for physics, LateUpdate for cameras and anything that follows; Cinemachine's brain updates in LateUpdate by default. Avoid Script Execution Order numbers except for a few framework scripts. Destroy() is already deferred to the end of the frame; Instantiate is not.",
+   "unreal": "Put actors and components in the right tick group (TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics, TG_PostUpdateWork) and use AddTickPrerequisiteActor for real dependencies. Camera managers update after pawns. Destroy is deferred to the end of the frame.",
+   "godot": "_process and _physics_process are the two phases; set process_priority (lower runs first) for cameras or followers, or let Camera2D/3D smoothing handle following. queue_free defers deletion to the end of the frame."
+  },
+  "vr": "One frame of camera lag in VR is felt, not just seen: the head pose must be read as late as possible and anything attached to the hands must update after the latest tracking data, or held objects swim.",
+  "avoid": "Do not add your own phase system inside an engine that already has one; place code in the engine's phases. Do not split into many phases preemptively; add a phase when two things genuinely depend on each other.",
+  "verify": "Log the hero's screen-space offset from the camera target every frame for a minute with variable frame times (target: constant, 0 for a locked camera). Add an assert or log when objects are spawned and updated in the same frame. Print per-phase timings and check each phase runs exactly once per frame.",
+  "terms": [
+   "update loop",
+   "frame phases",
+   "update order",
+   "LateUpdate",
+   "tick groups",
+   "deferred destruction",
+   "game loop architecture"
+  ]
+ },
+ "component-composition": {
+  "prompt": "Model game objects as a container plus attached components. Each component has a single responsibility, exposes a narrow interface, and finds siblings once at init (cache the reference, never search every frame). Prefer a shallow inheritance depth (at most 2 levels below the engine base class). Shared behaviors that cut across types (damageable, interactable, grabbable) are components or interfaces, not base classes. Configuration comes from data assets so designers can make variants without new classes.",
+  "symptoms": [
+   "a new enemy type needs copy-pasted code from two existing classes",
+   "base classes full of flags like canFly, isPickup, isDestructible",
+   "changing a base class breaks unrelated objects",
+   "one script file is thousands of lines and every bug fix touches it",
+   "designers wait on programmers for every new object variant"
+  ],
+  "engines": {
+   "unity": "GameObject + MonoBehaviour components. Cache GetComponent results in Awake, use [RequireComponent] for hard dependencies, and prefab variants for designer-made combinations.",
+   "unreal": "Actor + UActorComponent/USceneComponent. Put reusable behavior (health, interaction, inventory) in components rather than deep AActor subclasses; GAS itself is delivered as a component.",
+   "godot": "Nodes are the components: add child nodes (Area3D, a Health node with a script) and save combinations as scenes. Talk upward with signals and downward with direct calls."
+  },
+  "vr": "Interactables are a good fit for composition on every headset: a Grabbable, a Usable trigger action and a Haptic feedback component can be mixed onto any prop. Keep the hand/controller abstraction (Quest/standalone, PC VR runtimes via OpenXR, PSVR2) in one input component so props never ask which platform they run on.",
+  "avoid": "Don't split a class into components when it has one owner and one behaviour, or for a few unique objects such as a boss or a menu: one readable script is better. If the real problem is a deep inheritance tree, flatten it to two levels; don't replace it with thirty tiny components. If you have many thousands of similar objects, per-object overhead is the issue and ECS or data-oriented code is the answer, not more composition. Engines like Unity, Unreal and Godot already are component systems, so don't build another on top.",
+  "verify": "Build one object that never existed in the old class tree (a damageable door, a flying pickup) using only prefabs or scenes and zero new classes; if it needs code, the split is not finished. Search the code for GetComponent, GetNode or FindComponent calls inside Update: the count should be 0 after caching at init. Check inheritance depth with grep or a small script: no more than 2 levels below the engine base class. Remove each component in turn in a test scene and confirm the others still run without null errors, or that a hard dependency is declared (for example RequireComponent).",
+  "terms": [
+   "composition over inheritance",
+   "favor composition",
+   "component-based design",
+   "component pattern",
+   "deep class hierarchy",
+   "has-a vs is-a",
+   "UActorComponent",
+   "MonoBehaviour components",
+   "prefab variants",
+   "RequireComponent",
+   "inheritance vs composition"
+  ]
+ },
+ "data-driven-design": {
+  "prompt": "Define each content type with a schema (fields, types, ranges, references) as an engine data asset or a typed record imported from a spreadsheet/JSON. Code reads only from these definitions; no tuning numbers in code. Runtime instances hold a reference to their definition plus their own mutable state; never write to shared definitions at runtime. Validate all data on import and in CI (ranges, missing references, duplicate IDs) and fail with the asset name and field. Support hot reload in development. Give every definition a stable ID used by saves and networking.",
+  "symptoms": [
+   "every balance change needs a programmer and a rebuild",
+   "the same numbers appear as magic constants in many scripts",
+   "a value tweaked in Play Mode is still changed after stopping (Unity)",
+   "saves break when an item is renamed",
+   "a broken data row is found only when a player reaches that content"
+  ],
+  "engines": {
+   "unity": "ScriptableObjects for definitions, Addressables for loading them; OnValidate and editor tests for validation. Treat ScriptableObjects as read-only at runtime; copy into instance state.",
+   "unreal": "UPrimaryDataAsset for definitions (works with the Asset Manager for async loading), Data Tables and Curve Tables from CSV/JSON for tabular numbers; IsDataValid for validation.",
+   "godot": "Custom Resource scripts with @export fields, saved as .tres; resource_local_to_scene or duplicate() when an instance must change its copy."
+  },
+  "vr": "VR builds often need per-platform tuning: lower particle counts or draw distance on Quest/standalone than on PC VR or PSVR2, and comfort defaults (snap turn angles, vignette strength). Keep these in data per platform profile so the same gameplay code ships everywhere and testers can tune in-headset with hot reload instead of rebuilding.",
+  "avoid": "Don't move values into data files when there are only a few of them, no designer will edit them, and they are tied to code (three enemies, one weapon). A custom schema, importer or spreadsheet pipeline for a jam-sized game costs more than constants in code. Keep rules and algorithms in code; only values and content belong in data. Don't grow the format into a scripting language: if a row needs conditions and loops, write code and reference it by name.",
+  "verify": "Write a validator that loads every definition and fails with the asset name and field for a missing reference, duplicate ID or out-of-range value; run it in CI and prove it by feeding it a deliberately broken file. Hash all definitions before and after a 5-minute play session in the editor to catch runtime writes to shared data. Rename a definition's display name, load an old save and confirm it still resolves through the stable ID. Add a new item by editing data only, with no code change, as the acceptance test.",
+  "terms": [
+   "ScriptableObject",
+   "ScriptableObjects",
+   "data assets",
+   "UPrimaryDataAsset",
+   "Data Tables",
+   "DataTable",
+   "custom Resources",
+   "config files",
+   "externalized data",
+   "designer-tunable values",
+   "JSON config",
+   "data-driven content"
+  ]
+ },
+ "event-bus": {
+  "prompt": "Provide typed events (one struct per event, no string names). Local, object-owned events use direct observers (delegates/signals); cross-system events go through a typed event bus. Every subscription is tied to an owner and removed automatically when the owner is destroyed. Support both immediate dispatch and a queued mode drained once per frame at a fixed point; gameplay-to-UI/audio/analytics events default to queued. Guard against re-entrancy and log a warning if an event is raised while it is already dispatching. Add a debug window listing subscribers per event type and the last N events raised.",
+  "symptoms": [
+   "null reference errors from callbacks on objects that were already destroyed",
+   "a sound or achievement fires twice, or not at all, depending on load order",
+   "nobody can say what happens when the player dies without stepping through a debugger",
+   "stack overflow from an event handler that triggers the same event",
+   "memory keeps growing across level loads"
+  ],
+  "engines": {
+   "unity": "C# events/Action for code, UnityEvent for Inspector wiring, ScriptableObject event channels for cross-scene messages. Unsubscribe in OnDisable/OnDestroy; avoid anonymous lambdas you cannot remove.",
+   "unreal": "DECLARE_DYNAMIC_MULTICAST_DELEGATE for Blueprint-visible events, native multicast delegates for C++. Gameplay Message Subsystem (Lyra) acts as a tag-based event bus. Use AddUObject/AddDynamic so bindings die with the object.",
+   "godot": "Signals on nodes for local events; an autoload EventBus node with signals for global ones. Connections to freed objects are removed automatically, but use CONNECT_ONE_SHOT or disconnect explicitly for temporary listeners; call_deferred for queued behavior."
+  },
+  "vr": "Haptics, audio and UI feedback often listen to gameplay events; if they run a frame late through a queue, the delay is usually fine for UI but should stay inside about one frame for touch feedback (hand hits, grabs) on Quest/standalone, PC VR and PSVR2 alike. Route platform-specific feedback (controller haptics, PSVR2 headset rumble) through one listener so gameplay code stays platform-neutral.",
+  "avoid": "Don't add a global bus for two objects that already know each other, for request and response, or for anything whose order matters: a direct call is clearer. With fewer than about five listeners, a plain C# event, delegate or Godot signal on the owner is easier to debug than a bus. Keep it out of tight loops (per bullet, per frame) because dispatch and allocation add up. Add a typed bus only when UI, audio, analytics and achievements all need the same gameplay events and you don't want gameplay to know about them.",
+  "verify": "Add a debug count per event type: times raised, listeners called, current subscriber count. Load and leave a scene 10 times and check the subscriber count returns to its starting value; if it grows, something never unsubscribes. Destroy a listener, raise the event, and confirm there is no exception. Log dispatch depth during a 5-minute play session and assert it never goes above 1 (no event raised while another dispatches). Check the profiler for allocation per raise; it should be 0 bytes for struct events.",
+  "terms": [
+   "observer pattern",
+   "pub/sub",
+   "publish subscribe",
+   "signals",
+   "delegates",
+   "UnityEvent",
+   "multicast delegate",
+   "message bus",
+   "event channel",
+   "ScriptableObject event channel",
+   "event aggregator",
+   "Gameplay Message Subsystem"
+  ]
+ },
+ "command-pattern": {
+  "prompt": "Route all gameplay-changing input through commands. A command is a small serializable struct with a type, target ID, parameters and the simulation tick it applies to. Input maps device actions to commands; AI and network produce the same commands. A command processor validates and executes them in tick order. For editor tools, each command implements Do and Undo (or stores a before-state) and is pushed on an undo stack; new commands clear the redo stack. Record the command stream plus initial state and RNG seed so a session can be replayed exactly.",
+  "symptoms": [
+   "replays slowly diverge from what happened",
+   "rebinding controls requires changing gameplay code",
+   "AI uses different code paths than the player and behaves inconsistently",
+   "undo leaves objects slightly off from where they started",
+   "network desyncs that cannot be reproduced locally"
+  ],
+  "engines": {
+   "unity": "Input System actions map to your own command structs; for editor tools use Undo.RecordObject. Netcode for Entities and Unity's input buffers use tick-stamped input commands (ICommandData).",
+   "unreal": "Enhanced Input actions feed gameplay; GAS abilities act like commands with activation and cancel. Editor undo uses FScopedTransaction plus Modify(). Replays use the DemoNetDriver (records network traffic rather than commands).",
+   "godot": "InputMap actions produce commands in _unhandled_input; UndoRedo (or EditorUndoRedoManager in plugins) for undo; store commands as Resources or Dictionaries for save and replay."
+  },
+  "vr": "VR input is continuous (6DoF hand poses every frame), so commands work best for discrete actions (grab, release, fire, teleport) while poses are streamed or sampled per tick. For replays and multiplayer on Quest/standalone, PC VR and PSVR2, record poses at a fixed tick rate alongside discrete commands, and keep one platform-neutral command set fed by each platform's input layer.",
+  "avoid": "Don't wrap every input in a command object for a simple action game where the controller reads input and moves a character, and nothing needs undo, replay or networking. Remapping alone can be done with the engine's input action system. Don't turn continuous analog input into one command per frame unless you need to record or send it; sample it into one input struct per tick instead. If state is small, saving and restoring a snapshot is simpler than writing an Undo method for each action.",
+  "verify": "Record the command stream, seed and starting state of a 60-second session, replay it in a fresh run, and compare a state hash every 60 ticks; the first mismatch tells you the tick where the replay drifts. For undo, apply 100 random commands, undo them all and assert the state equals the starting snapshot exactly, then redo all and assert it equals the final state. Serialize every command type to bytes and back and assert equality. Confirm the undo stack has a size cap and that a new command clears the redo stack.",
+  "terms": [
+   "undo redo",
+   "undo stack",
+   "command queue",
+   "input commands",
+   "rebindable controls",
+   "key rebinding",
+   "action queue",
+   "macro recording",
+   "ICommandData",
+   "Enhanced Input",
+   "Unity Input System",
+   "EditorUndoRedoManager"
+  ]
+ },
+ "game-state-stack": {
+  "prompt": "Implement a state stack: State { onEnter, onExit, onPause (covered), onResume (uncovered), update, draw, handleInput, blocksUpdate: bool, blocksDraw: bool }. push(state), pop(), replace(state). Each frame: deliver input only to the top; update states from the top down until one blocksUpdate; draw from the lowest visible state (the highest that blocksDraw) upward. Apply push/pop requests at the end of the frame, not mid-update. Gameplay time advances only when gameplay updates. Debug overlay: the stack top to bottom with flags.",
+  "symptoms": [
+   "enemies move while the menu is open",
+   "unpausing from a submenu resumes the game",
+   "escape closes two menus at once",
+   "pause state gets out of sync",
+   "returning from a dialog goes to the wrong screen"
+  ],
+  "engines": {
+   "unity": "Keep a StateStack MonoBehaviour that owns menu canvases; pause gameplay by not ticking your gameplay systems (or Time.timeScale = 0 only when the top state blocks updates, with UI on unscaled time). Additive scenes work for large screens such as levels and the main menu.",
+   "unreal": "CommonUI's activatable widget stacks (UCommonActivatableWidgetStack) implement push/pop for menus with input routing to the top widget; SetGamePaused when the top widget requests it. Game flow states can live in the GameMode or a subsystem.",
+   "godot": "A stack of Control scenes under a CanvasLayer, with get_tree().paused and process_mode (PROCESS_MODE_WHEN_PAUSED for menus) controlled only by the stack's top state."
+  },
+  "vr": "In VR a menu cannot cover the screen; it floats in the world. Decide per state whether the world keeps simulating (most VR menus should pause) and freeze or dim world interactions while a menu is on top, so the player does not grab things through the menu.",
+  "avoid": "Do not build a stack for a game with one screen and a pause toggle. Do not push gameplay-relevant world events (a cutscene that plays while enemies move) as screens; they are game logic, not UI states.",
+  "verify": "Script the nasty sequences in a test (open inventory, pause, unpause, open dialog, close, close) and assert gameplay time does not advance while any blocking state is on top. Log stack changes with frame numbers. Check input goes to exactly one state per frame.",
+  "terms": [
+   "state stack",
+   "pushdown automaton",
+   "screen stack",
+   "menu stack",
+   "game states",
+   "pause menu",
+   "scene management"
+  ]
+ },
+ "update-order-and-tick-groups": {
+  "prompt": "Define explicit update phases: Input, PreSimulation, FixedSimulation (physics, 0..n steps), Simulation, Animation/IK, PostAnimation (attachments, weapons on hands), Camera, UI, Render. Every system declares its phase and any dependency on other systems; the scheduler sorts by phase then dependency. Things that follow other things (cameras, held items, UI anchors) run after what they follow. Prefer a few manager-driven loops over thousands of per-object update callbacks. Add a debug overlay that prints the resolved order.",
+  "symptoms": [
+   "camera or held object jitters while moving even at high frame rate",
+   "a weapon visibly lags one frame behind the hand",
+   "behavior differs between editor and build, or between runs",
+   "physics objects stutter against a smoothly moving camera",
+   "the profiler shows many small Update calls taking a large share of the frame"
+  ],
+  "engines": {
+   "unity": "Movement in Update or FixedUpdate, cameras and attachments in LateUpdate; [DefaultExecutionOrder] for the few scripts that must run early; PlayerLoop API to insert custom phases; Entities uses system groups with [UpdateBefore]/[UpdateAfter].",
+   "unreal": "Set PrimaryActorTick.TickGroup per actor/component and AddTickPrerequisiteActor/Component for dependencies. Cameras update after pawns in the player camera manager; disable ticking on actors that do not need it.",
+   "godot": "Use _physics_process for movement and physics, _process for visuals; process_priority and process_physics_priority (lower runs first) to order nodes. Cameras that follow can use physics interpolation in Godot 4."
+  },
+  "vr": "In VR the headset and controller poses are updated late in the frame (late latching or a pre-render pose update) on Quest/standalone, PC VR and PSVR2. Anything attached to hands or head (held items, hand UI, laser pointers) must read the pose after that update, or it will visibly lag or swim against the hand. Keep physics-driven hands in the fixed step and rendering-only attachments after the final pose.",
+  "avoid": "Don't build a custom scheduler or add Script Execution Order entries across hundreds of scripts to cure one jitter bug. Most order bugs are one of three things: the camera updates before what it follows, physics results are read in the wrong phase, or frame-rate dependent motion is mixed into the fixed step. Fixing those is usually a few lines using the engine's own phases (Update/LateUpdate/FixedUpdate, Unreal tick groups and prerequisites, Godot process priority). Only move to manager-driven loops if per-object update calls show up in the profiler.",
+  "verify": "Log a frame number and timestamp from the player, held item and camera updates: in every frame the camera must run after the player and attachments. Measure the follow error, the distance between the position the camera used this frame and the target's final position this frame; it should be 0 (or under 1 mm). Record a held item's offset from the hand while strafing at full speed; it should stay constant. Repeat the test at 30 and 144 fps and check the camera-to-target offset varies by less than one pixel.",
+  "terms": [
+   "execution order",
+   "script execution order",
+   "LateUpdate",
+   "TickGroup",
+   "PrimaryActorTick",
+   "DefaultExecutionOrder",
+   "process_priority",
+   "camera lags one frame",
+   "one frame behind",
+   "PlayerLoop",
+   "UpdateBefore UpdateAfter",
+   "tick prerequisites"
+  ]
+ },
+ "service-locator-and-dependency-injection": {
+  "prompt": "Define each shared service as an interface (IAudio, ISaveStore, IAnalytics, IPlatform). Register concrete implementations at a single composition root at boot, chosen per platform and build type, with a null implementation as the fallback so a missing service logs once instead of crashing. Gameplay objects receive services through constructor or init injection; if the engine controls construction, resolve once in an init method and cache. No static Instance fields for gameplay services. Tests register fakes.",
+  "symptoms": [
+   "NullReferenceException on Instance because a scene loaded in a different order",
+   "a test or tool cannot run without starting the whole game",
+   "porting to a new platform means editing dozens of files that call platform APIs",
+   "state from the previous level leaks through a static manager",
+   "nobody knows which classes use the save system"
+  ],
+  "engines": {
+   "unity": "A bootstrap scene or RuntimeInitializeOnLoadMethod as the composition root; VContainer or Zenject for DI; ScriptableObject-held services as a lighter option. Watch IL2CPP code stripping with reflection-based containers.",
+   "unreal": "Use UGameInstanceSubsystem, UWorldSubsystem or ULocalPlayerSubsystem instead of static singletons; they are created and destroyed with their owner and fetched via GetSubsystem<T>(). Online services go through the Online Subsystem interfaces.",
+   "godot": "Autoloads act as a service locator; keep them thin and hand references to scenes in an init method or via exported properties. Use platform checks (OS.has_feature) at the autoload to pick implementations."
+  },
+  "vr": "VR games target several runtimes and stores (Quest/standalone, PC VR via SteamVR/OpenXR, PSVR2), each with its own entitlement, achievements, save and haptics APIs. Put each behind an interface registered at boot so gameplay code is identical across platforms, and give every service a null version so the game still runs in the editor without a headset.",
+  "avoid": "Don't add a DI container or locator to a small project with a handful of managers. A bootstrap scene or autoload that passes references to the scenes that need them is enough. Don't replace a singleton just for style: if it has one implementation, never gets swapped and causes no test or load-order trouble, leave it. Reflection-based containers cost startup time and can break under IL2CPP stripping or on AOT-only consoles. Inside one feature, use plain serialized references.",
+  "verify": "Write a test that boots the core scene with fake services (null audio, in-memory save, no platform SDK) and runs 300 ticks with no errors. Search gameplay code for static `.Instance` or global service access; the count should fall to 0 for the services you moved. Register the services in two different orders and assert the game behaves the same. Log the time the composition root takes (a few milliseconds is expected), and remove one service to check it logs once and falls back to the null version instead of crashing.",
+  "terms": [
+   "singleton",
+   "singletons",
+   "DI container",
+   "IoC",
+   "inversion of control",
+   "Zenject",
+   "VContainer",
+   "autoload",
+   "GameInstanceSubsystem",
+   "composition root",
+   "global manager",
+   "AudioManager.Instance"
+  ]
+ },
+ "data-oriented-design": {
+  "prompt": "When a system updates thousands of similar things per frame, store the fields it needs in contiguous arrays (or ECS components grouped by archetype), iterate linearly, keep hot and cold data apart, avoid per-element allocation and virtual dispatch, and use the engine's job system and burst/SIMD compilation for the loop. Profile cache misses and time per entity before and after; keep ordinary object code for one-off gameplay logic.",
+  "symptoms": [
+   "frame time grows linearly with entity count even when nothing happens",
+   "the profiler shows cache misses and pointer chasing in Update loops",
+   "thousands of MonoBehaviour/Actor ticks dominate the frame",
+   "hard to multithread because every object touches every other",
+   "adding a feature means deep inheritance changes"
+  ],
+  "engines": {
+   "unity": "Entities (IComponentData, ISystem, SystemAPI.Query, archetype chunks), Burst compiler, C# Job System with NativeArray/NativeList.",
+   "unreal": "Mass Entity framework (fragments, tags, UMassProcessor, archetypes); Mass Crowd/Mass AI for large agent counts.",
+   "godot": "No ECS: go straight to servers (RenderingServer, PhysicsServer3D), MultiMeshInstance3D and Packed*Array buffers to process data in flat arrays instead of per-node _process."
+  },
+  "vr": "VR has to render two views at 72–120 Hz (11 ms or less per frame), so moving simulation (crowds, debris, physics props) into tight data-oriented jobs often decides whether a scene holds frame rate on Quest. Keep per-hand and per-eye data in flat arrays too, because the same transforms run twice.",
+  "avoid": "Don't restructure code into arrays and jobs until a profile of a release build shows one loop over thousands of similar elements dominating the frame with cache misses or allocations. Code that runs once per frame, UI, menus and unique gameplay logic should stay readable object code. Below a few thousand items the cause is often an allocation or an O(n²) lookup, which a local fix removes. In engines built around nodes or MonoBehaviours, apply it only to the hot loop (MultiMesh, servers, Burst jobs).",
+  "verify": "Profile an optimised build (release, IL2CPP or equivalent), not the editor in debug. Record milliseconds for the system at 1k, 10k and 100k elements before and after; per-element time should fall and scale about linearly. Check that garbage allocated inside the loop is 0 bytes per frame, and look at cache-miss counters if your platform tool exposes them (for example VTune or perf). Run old and new versions for 600 ticks with the same seed and compare the results to make sure behaviour did not change.",
+  "terms": [
+   "DOD",
+   "SoA",
+   "AoS",
+   "structure of arrays",
+   "array of structs",
+   "cache locality",
+   "cache misses",
+   "cache friendly code",
+   "Burst compiler",
+   "C# Job System",
+   "data locality",
+   "hot cold splitting"
+  ]
+ },
+ "entity-component-system": {
+  "prompt": "Implement an archetype-style ECS: entities are 32-bit index + 32-bit generation IDs; each archetype owns a table with one tightly packed array per component type plus an entity array; a query caches the list of matching archetypes and iterates their arrays linearly. Structural changes (add/remove component, create/destroy) during iteration go into a command buffer that is played back at a sync point after the system finishes. Systems declare read/write access per component so a scheduler can run non-conflicting systems in parallel. Ship a debug view listing archetypes, entity counts and per-system time.",
+  "symptoms": [
+   "frame time grows linearly with unit count and the profiler shows cache misses in Update calls",
+   "thousands of near-identical objects each with their own script and Update",
+   "hitches when many entities change type at once (adding/removing components)",
+   "crashes or skipped entities when systems destroy things while iterating",
+   "stale handle bugs: a dead enemy's ID now controls a newly spawned one"
+  ],
+  "engines": {
+   "unity": "Unity Entities (DOTS) with Burst and the Job System; author in GameObjects and bake to entities via subscenes. Use IJobEntity or SystemAPI.Query; use EntityCommandBuffer for structural changes. Keep MonoBehaviours for one-off objects and UI.",
+   "unreal": "Mass Entity plugin (MassEntity, MassGameplay): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.",
+   "godot": "No built-in ECS. Use servers directly (PhysicsServer3D, RenderingServer with MultiMesh) for thousands of things, or a GDExtension wrapper around flecs or EnTT. For most Godot games, nodes plus pooling are enough."
+  },
+  "vr": "VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90-120 Hz on PSVR2), so ECS is useful for crowds, debris and projectiles, especially on standalone mobile CPUs. Keep the player rig, hands and grabbed objects in the regular object model: they are few and need tight per-frame ordering with tracking data.",
+  "avoid": "Don't convert to ECS to fix a slowdown until a profiler shows the cost is spread across many similar objects. With under a few thousand entities the usual cause is one expensive loop (an O(n²) search, a per-frame allocation) that a local fix removes. ECS also fights engines built around scene nodes (Godot nodes, Unity GameObjects with MonoBehaviours) unless you use the engine's own ECS. Offer it as a later step when entity counts reach tens of thousands, and keep the player, UI and bosses in the normal object model.",
+  "verify": "Before converting, capture the slow frame in the profiler (Unity Profiler, Unreal Insights, Godot profiler) and write down the top cost; after, run a stress test at 1k, 10k and 100k entities and print milliseconds per system per frame. Cost should grow about linearly and the per-entity time should be clearly lower than the old version. Run old and new for 600 ticks with the same seed and compare a hash of final positions to prove behaviour matches. Count structural changes per frame (should be near zero in steady state), and test stale handles: destroy an entity, spawn another into the same slot, and assert the old ID is rejected.",
+  "terms": [
+   "ECS",
+   "Unity DOTS",
+   "DOTS",
+   "Mass Entity",
+   "MassEntity",
+   "flecs",
+   "EnTT",
+   "Bevy ECS",
+   "archetypes",
+   "IComponentData",
+   "IJobEntity",
+   "entities and components"
+  ]
+ },
+ "memory-arenas-and-pools": {
+  "prompt": "Replace per-frame heap traffic with lifetime-based allocators. FrameArena: one big block (size from profiling peak x 1.5), alloc(size, align) bumps an offset, reset() at end of frame, assert on overflow; double-buffer it if data must live into the next frame (GPU upload). LevelArena: reset on level unload. Pool<T>: fixed capacity array + intrusive free list, O(1) alloc/free, generation counters in handles to catch use-after-free. Track per-allocator high-water marks and print them. In debug builds, fill reset arenas with a pattern (0xCD) to expose dangling pointers.",
+  "symptoms": [
+   "allocation fails even though memory is free",
+   "too many mallocs per frame",
+   "garbage collector spikes every few seconds",
+   "memory fragmentation after long play sessions",
+   "use after free crash on a reused object"
+  ],
+  "engines": {
+   "unity": "Use NativeArray with Allocator.Temp (frame) or TempJob (up to 4 frames) in jobs and Burst code; pool GameObjects with UnityEngine.Pool.ObjectPool<T>; avoid per-frame managed allocations (check GC Alloc in the Profiler).",
+   "unreal": "FMemStack (FMemMark) is a scoped stack arena; TInlineAllocator and TFixedAllocator keep small arrays off the heap; use object pools for actors (or Mass entities). Track allocations with Memory Insights (-trace=memory).",
+   "godot": "Engine memory is managed internally; in GDScript and C# reuse arrays and PackedArrays instead of creating them per frame, and pool nodes (hide and reuse) instead of instancing and freeing them often. In C++ modules, use your own arenas."
+  },
+  "vr": "VR frame budgets (11 ms at 90 Hz) leave no room for allocator stalls or garbage collector pauses; a 3 ms GC spike is a dropped frame the player feels. Treat zero per-frame heap allocations as a requirement in VR.",
+  "avoid": "Do not write custom allocators before a profiler shows allocation cost or fragmentation. Do not use an arena for data with unpredictable lifetimes; the rules will be broken. In managed engines, prefer the engine's pools and native containers to unsafe custom memory.",
+  "verify": "Count heap allocations per frame (Unity Profiler GC Alloc, Unreal Memory Insights, a malloc hook in C++); target 0 in steady gameplay. Record each arena's high-water mark over a long session and size it with margin. Run a long soak test and track the largest free block over time; it should not shrink.",
+  "terms": [
+   "memory arena",
+   "linear allocator",
+   "bump allocator",
+   "frame allocator",
+   "pool allocator",
+   "fragmentation",
+   "Allocator.Temp",
+   "FMemStack",
+   "region allocation"
+  ]
+ }
+}

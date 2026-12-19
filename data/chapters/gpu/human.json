@@ -1,0 +1,465 @@
+[
+ {
+  "slug": "gpu-architecture",
+  "num": "393",
+  "name": "How a GPU runs your code",
+  "level": "intro",
+  "tagline": "thousands of tiny threads, run in lockstep groups, hiding slow memory by switching",
+  "text": "A CPU core is a sprinter: it runs one thread very fast, with big caches and clever prediction so it rarely waits. A GPU is a crowd. It has thousands of simple lanes and keeps tens of thousands of threads in flight, and it is fast only if you give it that many.\n\nThreads are grouped into ==warps== (NVIDIA, 32 threads) or ==wavefronts== (AMD, 32 or 64). A warp shares one instruction stream: all 32 threads do the same instruction at once, each on its own pixel or vertex. When a warp asks memory for data, the answer takes hundreds of cycles. Instead of waiting, the scheduler switches to another warp that is ready, at no cost, and comes back later. That is the GPU's trick: it does not avoid waiting, it ==hides latency== by always having other work.\n\nHow much other work depends on ==occupancy==: how many warps fit on a core at once. They share a fixed register file, about 64,000 registers per NVIDIA streaming multiprocessor. A shader that uses 32 registers per thread lets many warps fit; one that uses 128 lets only a quarter as many, and then there is nobody to switch to while memory answers. This is why a shader can run slower after a change that made it do less math, and why branches that send threads of a warp different ways cost both paths.",
+  "sections": [
+   [
+    "When to use it",
+    "Use this model whenever you write shaders or compute kernels and want to know why one version is faster: heavy post-processing, particles, culling, simulation, anything that runs per pixel or per element. It also explains why GPUs are bad at small or branchy jobs that a CPU finishes faster."
+   ],
+   [
+    "Implementation example",
+    "```\n// Back-of-the-envelope occupancy (NVIDIA-style numbers)\n// register file per SM:    65,536 x 32-bit\n// max warps per SM:        48-64 depending on the chip\n// shader uses 64 registers/thread -> 64 * 32 = 2,048 registers per warp\nwarps = min(64, 65536 / 2048);          // = 32 warps resident\n// memory latency ~400 cycles, 20 math instructions between loads:\nneeded = ceil(400 / (20 + 1));           // ~20 warps to keep the math units busy\n// 32 >= 20: latency hidden. At 128 registers/thread only 16 warps fit: not hidden.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Launching too few threads (a few hundred) and expecting GPU speed. Workgroup sizes that are not multiples of 32 or 64, leaving lanes idle in every warp. Large per-thread arrays that spill to slow memory or eat registers. Data-dependent branches that split warps, so both sides run. Uncoalesced memory access, where neighbouring threads read far-apart addresses and each warp makes 32 trips instead of one."
+   ],
+   [
+    "Common myths",
+    "\"A GPU core is a slow CPU core.\" A GPU lane has no independent instruction stream; the real unit is the warp scheduler, which is closer to a very wide SIMD processor juggling dozens of threads. Comparing core counts between CPUs and GPUs compares different things."
+   ]
+  ],
+  "related": [
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "multithreading",
+    "Multithreading and job systems"
+   ]
+  ]
+ },
+ {
+  "slug": "compute-shaders",
+  "num": "142",
+  "name": "Compute shaders",
+  "level": "core",
+  "tagline": "run one small job on thousands of items at once, without drawing anything",
+  "text": "Updating 100,000 particles in a CPU loop takes milliseconds every frame, and the results must then be copied to the GPU to be drawn. The GPU, meanwhile, has thousands of arithmetic units waiting for something to do.\n\nA ==compute shader== is a function the GPU runs thousands of times at once, with no triangles or pixels involved. You say how many copies to start, and each gets an index that picks its slice of the data. The copies are called threads, but they run in lockstep bundles of 32 or 64 (a ==warp== or wave), so keep the lanes of a bundle on the same branch. Threads come in ==workgroups== of your chosen size, 64 being a safe default; a group runs on one core and can share a small fast scratchpad (shared memory) and wait at a barrier, but different groups cannot wait for each other. You dispatch groups, not threads: ceil(n / 64).\n\nTwo habits decide speed: lanes branching the same way, and neighboring threads reading neighboring memory so one fetch serves many (coalescing). The hidden cost is reading results back to the CPU, which stalls the GPU or arrives frames late, so keep data on the GPU and draw straight from the buffer. Games use compute for particles, culling, skinning, terrain, fluids and light lists.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the same small job runs over thousands of independent items and the result stays on the GPU: particles, instance culling, skinning, fluid grids, terrain and noise generation, light and cluster lists. Do not use it for a few hundred items, for data the CPU needs back this frame, or for long chains of dependent steps. The dispatch, the barrier and the readback can cost more than the CPU loop they replace. A fragment shader is simpler when the output is a texture and every pixel is independent. A job system with SIMD is simpler when the data already lives in CPU memory."
+   ],
+   [
+    "Implementation example",
+    "```\n// WGSL: sum an array. Shared memory + barrier + one atomic per group.\n@group(0) @binding(0) var<storage, read> input: array<u32>;\n@group(0) @binding(1) var<storage, read_write> total: atomic<u32>;\nvar<workgroup> tile: array<u32, 64>;\n\n@compute @workgroup_size(64)\nfn main(@builtin(global_invocation_id) gid: vec3u,\n        @builtin(local_invocation_index) li: u32) {\n  // pad the tail: the last group has threads past the end of the array\n  tile[li] = select(0u, input[gid.x], gid.x < arrayLength(&input));\n  workgroupBarrier();\n  for (var s = 32u; s > 0u; s = s >> 1u) {\n    if (li < s) { tile[li] += tile[li + s]; }\n    workgroupBarrier();            // outside the if: every thread must reach it\n  }\n  if (li == 0u) { atomicAdd(&total, tile[0]); }   // 1 atomic per group, not per thread\n}\n\n// CPU side: groups = ceil(n / 64), never n / 64\npass.dispatchWorkgroups(Math.ceil(n / 64));\n```"
+   ],
+   [
+    "Common mistakes",
+    "Rounding the dispatch down: n / 64 skips the last items, and ceil(n / 64) without an id < n guard writes past the end of the buffer. Putting a barrier inside an if that only some threads reach, which hangs the group or fails shader validation. Letting every thread atomically add to one address, so they queue up; reduce in shared memory first and add once per group. Reading the result on the CPU in the same frame (GetData, buffer_get_data, an awaited mapAsync); use async readback and accept a delay of 2 or 3 frames, or keep the data on the GPU. Assuming groups run in order or that a plain write from many threads to one address has a defined winner; the spec promises neither, and float sums change with order. Picking a group size that is not a multiple of the wave size: a 33-thread group on 32-wide hardware wastes almost half of its second wave."
+   ]
+  ],
+  "related": [
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "webgpu",
+    "WebGPU for games"
+   ]
+  ]
+ },
+ {
+  "slug": "webgpu",
+  "num": "144",
+  "name": "WebGPU for games",
+  "level": "core",
+  "tagline": "compute, storage buffers and explicit pipelines in the browser, with a fallback for everyone else",
+  "text": "WebGL gave the browser real 3D, but it is OpenGL ES from the 2000s: no compute shaders, no storage buffers, a global state machine, and CPU overhead on every call. Browser games that wanted modern techniques had to fake them.\n\n==WebGPU== is the browser's modern API, modeled on Vulkan, Metal and D3D12. You build ==pipelines== up front, all state in one immutable object; group resources into ==bind groups==; record commands into an encoder and submit them. It adds what WebGL2 never had: compute shaders, large writable storage buffers, indirect draws, render bundles that cut CPU cost, and timestamp queries for GPU timing. Shaders are written in WGSL, and errors arrive asynchronously, so you must listen for them.\n\nThe cost is reach. In late 2026 it ships in Chrome and Edge (since 113), Safari 26 on Apple platforms and Firefox on Windows and Apple Silicon Macs, with Linux and Android patchy; caniuse puts it near 88 percent of users. Most games therefore keep a WebGL2 fallback, which three.js and Babylon.js handle for you.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the game needs compute in the browser (particles, culling, simulation, skinning), thousands of draws, or big storage buffers, or when your engine exports to it. Skip it for 2D and light 3D games, and for anything that must run on every phone and every older iOS version: WebGL2 reaches more people and is enough. Keep a WebGL2 path unless you control the devices (a kiosk, an internal tool). In an engine or a library such as Three.js or Babylon.js, switch on its WebGPU option instead of writing raw WebGPU."
+   ],
+   [
+    "Implementation example",
+    "```js\nif (!navigator.gpu) return startWebGL2();            // older Safari, Firefox on Linux, many Android phones\nconst adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });\nif (!adapter) return startWebGL2();                  // the API exists but no usable GPU\nconsole.log(adapter.info.vendor, adapter.info.architecture, [...adapter.features],\n  adapter.limits.maxStorageBufferBindingSize, adapter.limits.maxComputeInvocationsPerWorkgroup);\nconst wants = adapter.features.has('timestamp-query') ? ['timestamp-query'] : [];\nconst device = await adapter.requestDevice({ requiredFeatures: wants });\ndevice.lost.then(i => console.error('device lost:', i.reason, i.message));\ndevice.addEventListener('uncapturederror', e => console.error(e.error.message));\nconst format = navigator.gpu.getPreferredCanvasFormat();\ncanvas.getContext('webgpu').configure({ device, format });\nconst module = device.createShaderModule({ code: wgsl });\nconst info = await module.getCompilationInfo();        // log warnings and errors with line numbers\nconst pipeline = await device.createComputePipelineAsync({\n  layout: 'auto', compute: { module, entryPoint: 'main' } });\n// per frame: encoder = device.createCommandEncoder(); pass = encoder.beginComputePass();\n//   pass.setPipeline(p); pass.setBindGroup(0, bg); pass.dispatchWorkgroups(g); pass.end();\n//   device.queue.submit([encoder.finish()]);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Requiring WebGPU with no fallback. navigator.gpu can be missing, or present with requestAdapter() returning null, and Safari before 26 has none. Testing on a phone through a plain http:// LAN address: WebGPU needs a secure context (https or localhost), and some engines then fall back silently. Creating shader modules or pipelines inside the frame loop, which causes hitches; build them at load with the async variants. Using many separate buffers for indirect draw arguments. In one Chrome test on Windows, 412 separate buffers cost about 3 ms of validation, and merging them into one buffer cut it to about 10 microseconds. Awaiting mapAsync every frame to read results, or rebuilding render bundles every frame. Bundles help only for draw lists that stay the same, and results are best read a couple of frames late. Trusting default limits and timestamps blindly: default limits are small (256 invocations per workgroup, 16 KB of workgroup memory), and Chrome rounds timestamps to 100 microseconds unless a developer flag is on."
+   ]
+  ],
+  "related": [
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "shader-compilation-hitches",
+    "Shader compilation hitches"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ]
+  ]
+ },
+ {
+  "slug": "gpu-particles",
+  "num": "396",
+  "name": "GPU particles",
+  "level": "core",
+  "tagline": "keep a million particles on the GPU and never bring them back",
+  "text": "A CPU particle system updates each particle in a loop, then uploads all the positions to the GPU to draw them. At a few thousand sparks that is fine. At a million it is not: the loop alone takes tens of milliseconds, and so does the upload, every frame.\n\n==GPU particles== keep the whole system on the GPU. Each particle's state, position, velocity, age, lives in GPU memory. Every frame a shader updates all of them in parallel, one thread per particle, and the draw call reads the same memory to place the sprites. Nothing travels back to the CPU except a few numbers: time, wind, the emitter's position. Lutz Latta's 2004 talk did it with ==ping-pong textures== in pixel shaders, the way the demo here does; modern engines use compute shaders and buffers, a ==dead list== of free slots for spawning and a scan or counter to compact the live ones.\n\nCollisions work differently too. The GPU does not know the level's physics shapes, so particles collide with what the GPU does know: the ==depth buffer==. A particle whose new position falls behind the depth at its screen pixel has hit a surface, and the normal comes from neighbouring depths. It is fast and needs no setup, but particles cannot hit anything off screen or hidden. Effects that must affect gameplay, like a grenade's shrapnel, stay on the CPU.",
+  "sections": [
+   [
+    "When to use it",
+    "Use GPU particles for large visual-only effects: sparks, rain, snow, dust, smoke, magic, swarms of debris, anything with thousands to millions of particles that do not feed back into gameplay. Keep CPU particles for small counts, effects that must trigger gameplay events, or platforms without compute shaders."
+   ],
+   [
+    "Implementation example",
+    "```\n// simulate: one thread per alive particle (HLSL)\n[numthreads(64, 1, 1)]\nvoid Simulate(uint id : SV_DispatchThreadID) {\n  if (id >= aliveCount) return;\n  uint i = aliveIn[id]; Particle p = particles[i];\n  p.vel += (gravity + curlNoise(p.pos)) * dt;\n  float3 next = p.pos + p.vel * dt;\n  float4 clip = mul(viewProj, float4(next, 1));\n  float2 uv = clip.xy / clip.w * float2(0.5, -0.5) + 0.5;\n  if (linearDepth(clip) > sceneDepth(uv)) {            // went behind a surface\n    float3 n = normalFromDepth(uv);\n    p.vel = reflect(p.vel, n) * 0.5; next = p.pos;\n  }\n  p.pos = next; p.age += dt;\n  if (p.age > p.life) { uint d; InterlockedAdd(deadCount, 1, d); deadList[d] = i; }\n  else { uint a; InterlockedAdd(args.instanceCount, 1, a); aliveOut[a] = i; }\n  particles[i] = p;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading particle counts back to the CPU to decide how many to draw, which stalls; use indirect draws. Allocating new buffers when the effect grows instead of a fixed pool. Sorting every particle system even when it is additive and order does not matter. Expecting depth collisions to work against geometry off screen or behind other objects. Huge overlapping alpha-blended quads, where overdraw costs far more than the simulation."
+   ],
+   [
+    "Why it matters today",
+    "Every major engine simulates large effects on the GPU: Unreal's Niagara GPU emitters, Unity's VFX Graph and Godot's GPUParticles3D. The same pattern (state in buffers, compute update, indirect draw) drives GPU crowds, foliage interaction and fluid sims."
+   ]
+  ],
+  "related": [
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-radix-sort",
+    "GPU radix sort"
+   ]
+  ]
+ },
+ {
+  "slug": "parallel-prefix-sum",
+  "num": "394",
+  "name": "Parallel prefix sum (scan)",
+  "level": "core",
+  "tagline": "turn counts into starting positions, for a million items at once",
+  "text": "A particle system has a million slots and a few hundred thousand of them died this frame. You want the live ones packed at the front so the next draw only touches those. On a CPU you would loop and keep a counter. On a GPU, a million threads each hold one particle and none of them knows how many live particles come before it.\n\nThe ==prefix sum==, or ==scan==, answers that. Given a list of numbers it returns, for each position, the sum of everything before it: [1, 0, 1, 1] becomes [0, 1, 1, 2]. Feed it 1 for every live particle and 0 for every dead one, and each live particle gets its new slot. That is ==stream compaction==, and scan is also the core of radix sort, building lists of lights per tile, and allocating memory on the GPU.\n\nIt sounds sequential, but it parallelises. Hillis and Steele's version adds the value 1, 2, 4, 8... places to the left in log2(n) steps, which is simple but does n log n additions. Blelloch's work-efficient version (1990) sums up a tree and pushes the partial sums back down: twice the steps but only about 2n additions. GPU Gems 3 (chapter 39) shows it in shared memory; modern single-pass versions, Merrill and Garland's decoupled look-back (2016), scan billions of items at nearly the speed of copying them.",
+  "sections": [
+   [
+    "When to use it",
+    "Use scan whenever many GPU threads must each find their place in an output: compacting live particles or visible instances, radix sort, building per-tile light lists, histogram offsets, and allocating variable-size outputs. If only a total is needed, a reduction is enough; if order does not matter, an atomic counter is simpler."
+   ],
+   [
+    "Implementation example",
+    "```\n// Blelloch exclusive scan of one tile in shared memory (n = 2 * threads)\nfor (uint d = 1; d < n; d <<= 1) {               // up-sweep: build partial sums\n  barrier();\n  uint i = (tid + 1) * 2 * d - 1;\n  if (i < n) s[i] += s[i - d];\n}\nif (tid == 0) { total = s[n - 1]; s[n - 1] = 0; }\nfor (uint d = n >> 1; d >= 1; d >>= 1) {        // down-sweep: push them back down\n  barrier();\n  uint i = (tid + 1) * 2 * d - 1;\n  if (i < n) { uint t = s[i - d]; s[i - d] = s[i]; s[i] += t; }\n}\nbarrier();\n```"
+   ],
+   [
+    "Common mistakes",
+    "Missing barriers between steps, so threads read sums that are half written. Confusing inclusive and exclusive scans, which shifts every output by one. Using one global atomic counter for compaction and expecting stable order. Shared-memory bank conflicts in the tree version that make it several times slower. Reading the total back to the CPU to size the next dispatch instead of writing it into an indirect argument buffer."
+   ],
+   [
+    "Why it matters today",
+    "Scan is one of the handful of GPU building blocks every engine needs: Unreal's Niagara, GPU-driven culling, Nanite's cluster queues and every GPU radix sort rely on it. Modern APIs added wave and subgroup prefix operations so a warp can scan 32 values in one instruction."
+   ]
+  ],
+  "related": [
+   [
+    "gpu-radix-sort",
+    "GPU radix sort"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "gpu-particles",
+    "GPU particles"
+   ],
+   [
+    "gpu-architecture",
+    "How a GPU runs your code"
+   ]
+  ]
+ },
+ {
+  "slug": "async-compute",
+  "num": "397",
+  "name": "Async compute",
+  "level": "core",
+  "tagline": "a second queue that fills the units a graphics pass leaves idle, if you pair the jobs well",
+  "text": "Watch a GPU profiler during a shadow-map pass and most of the chip is idle: drawing depth is limited by the geometry front end, so the math units wait with nothing to do. Meanwhile a math-heavy compute job, such as sorting lights into tiles, sits in line behind it.\n\nModern GPUs have more than one ==command queue==: a graphics queue, one or more ==compute queues== and copy queues, and D3D12, Vulkan and the consoles let you feed them separately. Work on the compute queue can run at the same time as graphics work, on the same cores, filling the gaps. That is ==async compute==. The queues are not independent: they share the cores, registers, caches and memory bus, and you join them with ==fences== where one needs the other's result.\n\nSo the gain depends on pairing. AMD and NVIDIA's joint GDC 2017 talk gives the rule with an example: a geometry-limited shadow pass beside ALU-heavy light culling is a good pair; a bandwidth-bound G-buffer beside bandwidth-bound SSAO is a poor one, because both fight over the same unit. Overlap also costs an ==async tax== in cache thrashing and scheduling, so a bad pair can make the frame slower. Typical wins are a few percent of the frame, and you keep a non-async path and profile both on every target.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it on D3D12, Vulkan or consoles when a frame has a compute job (light culling, particle simulation, BVH builds, SSAO, histograms) that could run beside a graphics pass bound by a different unit. Skip it on WebGL, on hardware or drivers that serialize queues, and whenever profiling shows no gain: a synchronous compute pass is simpler and easier to debug."
+   ],
+   [
+    "Implementation example",
+    "```\n// one frame, D3D12-style\ngfx.Execute(shadowPasses);                // geometry-bound\ncomp.Execute(lightCulling);               // ALU-bound, runs beside the shadows\ncomp.Signal(fence, ++value);\ngfx.Execute(gbuffer);\ngfx.Wait(fence, value);                   // lighting needs the light lists\ngfx.Execute(lighting);\ngfx.Execute(post);\n// measure: GPU frame time with the job on comp vs. inlined on gfx\n```"
+   ],
+   [
+    "Common mistakes",
+    "Pairing two passes that are bound by the same unit, such as a G-buffer and SSAO that both need bandwidth. Waiting on the fence too early, so the graphics queue stalls anyway. Forgetting queue ownership transfers, which shows up as flicker or corrupted data on one vendor only. Assuming a gain without measuring async off; the tax from cache contention can make the frame slower. Long async jobs that are still running when their result is needed."
+   ],
+   [
+    "Why it matters today",
+    "Console games have used async compute since the PS4 and Xbox One generation, and it is how modern renderers hide work such as ray-tracing acceleration structure builds, GPU culling and particle simulation. Upscalers and frame generation also schedule work on separate queues, so knowing how queues share a GPU explains many performance surprises."
+   ]
+  ],
+  "related": [
+   [
+    "gpu-architecture",
+    "How a GPU runs your code"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "memory-bandwidth",
+    "Memory bandwidth budgets"
+   ]
+  ]
+ },
+ {
+  "slug": "gpu-radix-sort",
+  "num": "395",
+  "name": "GPU radix sort",
+  "level": "deep",
+  "tagline": "sort millions of keys without comparing any two of them",
+  "text": "Transparent particles must be drawn back to front, so every frame you need a million depths sorted. Quicksort on a CPU takes tens of milliseconds and would also need the data copied back from the GPU. Comparison sorts parallelise badly anyway: every comparison depends on the last.\n\n==Radix sort== never compares two keys. It looks at a few bits of each key at a time, the ==digit==, and sorts by that digit only, keeping the previous order among equal digits. Least significant digit first: after the pass over the lowest 4 bits, then the next 4, and so on, the list is sorted, because each stable pass keeps the order set by the earlier ones. For 32-bit keys and 4-bit digits that is 8 passes, each pass a fixed amount of work per key, whatever the data.\n\nOn a GPU each pass is three steps. Every workgroup counts how many keys of each digit its block holds (a histogram). A ==prefix sum== over all those counts gives each block the exact slot where its first key of each digit goes. Then every key scatters to its slot. That is two trips through memory per pass, about 3n reads and writes. Onesweep (Adinets and Merrill, 2022) fuses the scan into the scatter with decoupled look-back, cutting it to about 2n and sorting around 29 billion 32-bit keys per second on an A100.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a GPU radix sort for large arrays that already live on the GPU: sorting particles by depth for blending, sorting draw keys or instances by material, building spatial hashes (sort by cell id), and BVH construction (sort by Morton code). For under a few thousand keys a bitonic sort in one workgroup is simpler."
+   ],
+   [
+    "Implementation example",
+    "```\n// one pass, digit = (key >> shift) & 0xF\n// 1) histogram: count[block][digit]\nfor each key in my tile: atomicAdd(localCount[digit(key)], 1);\nglobalCount[digit * numBlocks + block] = localCount[digit];\n// 2) exclusive scan over globalCount (digit-major, then block)\n// 3) scatter, stable within the block\nuint rank = localRankWithinTile(key);            // keys before me in my tile with my digit\nout[offset[digit(key) * numBlocks + block] + rank] = key;\n\n// float depth -> sortable uint\nuint f2u(float f) { uint u = floatBitsToUint(f); return (u & 0x80000000u) != 0u ? ~u : u | 0x80000000u; }\n```"
+   ],
+   [
+    "Common mistakes",
+    "A scatter that is not stable inside each block, which breaks the result of earlier passes. Sorting float bits directly, which puts negative numbers in the wrong order. Laying out the histogram block-major instead of digit-major before the scan. Sorting all 32 bits when the keys only use 16. Sorting the full particle struct instead of (key, index) pairs, which moves far more memory."
+   ],
+   [
+    "Why it matters today",
+    "GPU sorting is behind transparency sorting in particle systems (Niagara, VFX Graph), GPU-built ray-tracing acceleration structures, and Gaussian splatting renderers, which sort millions of splats by depth every frame."
+   ]
+  ],
+  "related": [
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-particles",
+    "GPU particles"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ]
+  ]
+ },
+ {
+  "slug": "gpu-driven-rendering",
+  "num": "143",
+  "name": "GPU-driven rendering",
+  "level": "deep",
+  "tagline": "let the gpu decide what to draw, so the cpu cost stops growing with the scene",
+  "text": "A scene with 100,000 objects can be cheap for the GPU and still miss 60 fps, because the CPU spends the whole frame deciding what to draw: culling, sorting and issuing one draw call per object. The CPU cost grows with the scene, whatever the GPU could handle.\n\nIn ==GPU-driven rendering== the CPU uploads the scene once and the GPU decides. A compute shader tests every object against the camera and writes the survivors into a buffer; an ==indirect draw== (DrawIndirect, ExecuteIndirect, multi-draw indirect) then reads its arguments from that buffer instead of from the CPU. Occlusion comes from a Hi-Z pyramid, and ==two-phase culling== draws what was visible last frame, builds the pyramid from it, then tests everything else and draws what was wrongly skipped. Cutting meshes into clusters of 64 to 128 triangles lets the GPU cull pieces of objects too; Nanite takes the idea to the end.\n\nUbisoft's Assassin's Creed Unity talk (SIGGRAPH 2015) reported one to two orders of magnitude fewer draw calls but a modest GPU saving, so the win is mostly CPU time. It costs a large rewrite: materials must be bindless or batched, and debugging moves into compute buffers. For a few thousand objects, instancing and CPU culling are enough.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the scene has tens of thousands of instances or very dense meshes, when CPU draw submission or CPU culling is the limit, and when the target has compute shaders and indirect draws (D3D12, Vulkan, Metal, current consoles, desktop WebGPU). Skip it for a few hundred to a few thousand objects, for frames that are GPU-bound on shading or overdraw, and for weak targets such as OpenGL ES 3.0, WebGL2 and old phones. There, use instancing, batching and CPU culling. Inside Unity or Unreal, switch on the engine's version (GPU Resident Drawer, Nanite) before writing your own."
+   ],
+   [
+    "Implementation example",
+    "```\n// pseudocode. Built once: inst[i] = { sphere, meshId }. Fixed slots: mesh m owns visible[m*cap .. m*cap+cap)\n// 0. reset: for each mesh m: drawArgs[m].instanceCount = 0; drawArgs[m].firstInstance = m * cap\n// 1. cull pass, one thread per instance, ceil(N / 64) groups\ncull(i):\n  if i >= N: return\n  s = inst[i].sphere\n  if !insideFrustum(s): return\n  if occluded(s, hizFromLastFrame): return            // phase 1\n  m = inst[i].meshId\n  slot = atomicAdd(drawArgs[m].instanceCount, 1)\n  visible[m * cap + slot] = i\n// 2. draw: the count never visits the CPU\nfor each mesh m: drawIndexedIndirect(drawArgs, m * stride)    // or one multi-draw\n// 3. phase 2: build Hi-Z from this depth, re-test instances skipped in phase 1, draw the newly visible\noccluded(s, hiz):\n  r = projectToScreenRect(s)\n  level = ceil(log2(max(r.width, r.height) / 2))      // rect now covers about 2x2 texels\n  return s.nearestDepth > max(hiz.fetch2x2(r, level)) // behind the farthest occluder in the block\n```"
+   ],
+   [
+    "Common mistakes",
+    "Culling with last frame's depth only, so a fast turn makes objects vanish for a frame; add the second phase or keep the test conservative. Bounds that ignore skinning, animation or vertex displacement, which makes the object disappear at the screen edge. Reading the visible count back to the CPU to size the draw, which brings the stall back; let the indirect call read the count buffer. Per-object state that cannot sit in a buffer: indirect draws share one pipeline state, so merge by shader and use bindless or array textures. DOOM Eternal keeps few uber shaders for this reason. Sorted transparency: atomic appends give an unstable order, so keep transparent objects on the CPU path. Running the cull pass in a scene where little is hidden, which is pure GPU overhead; Unity's own docs warn about this for GPU occlusion."
+   ]
+  ],
+  "related": [
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "occlusion-culling",
+    "Occlusion culling"
+   ],
+   [
+    "frustum-culling",
+    "Frustum culling"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "webgpu",
+    "WebGPU for games"
+   ]
+  ],
+  "family": {
+   "intro": "Steps from cheapest to most ambitious. Each one keeps the previous ones and moves more of the decisions onto the GPU.",
+   "rows": [
+    {
+     "name": "Indirect draw with GPU-written arguments",
+     "when": "2012-2015",
+     "idea": "Compute fills a buffer of draw arguments and one call (ExecuteIndirect, multi-draw indirect) draws them.",
+     "cost": "A compute pass, a buffer, and a pipeline state shared by the whole batch.",
+     "good": "The CPU no longer touches per-object draws.",
+     "bad": "Needs compute and indirect support, and one shader state per batch.",
+     "src": {
+      "kind": "docs",
+      "title": "Indirect drawing",
+      "by": "Microsoft",
+      "year": 2025,
+      "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/indirect-drawing"
+     }
+    },
+    {
+     "name": "Object and cluster culling",
+     "when": "2015",
+     "idea": "Test instance bounds, then 64-triangle clusters, and write only survivors.",
+     "cost": "Two small compute passes and cluster data per mesh.",
+     "good": "Removes 20 to 40% of triangles in Assassin's Creed Unity.",
+     "bad": "Meshes must be split into clusters offline.",
+     "src": {
+      "kind": "talk",
+      "title": "GPU-Driven Rendering Pipelines",
+      "by": "Ulrich Haar, Sebastian Aaltonen",
+      "year": 2015,
+      "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf"
+     }
+    },
+    {
+     "name": "Two-phase Hi-Z occlusion",
+     "when": "2015",
+     "idea": "Draw last frame's visible set, build a depth pyramid, then test the rest against it.",
+     "cost": "A pyramid build and a second cull pass, about 0.06 ms for the pyramid on Xbox One.",
+     "good": "No occluder authoring, and it works on moving geometry.",
+     "bad": "Sudden camera cuts make the first phase poor.",
+     "src": {
+      "kind": "talk",
+      "title": "GPU-Driven Rendering Pipelines",
+      "by": "Ulrich Haar, Sebastian Aaltonen",
+      "year": 2015,
+      "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf"
+     }
+    },
+    {
+     "name": "Triangle culling and merging",
+     "when": "2016",
+     "idea": "A compute prepass drops backfacing, off-screen, tiny and hidden triangles and writes one compacted index buffer per pipeline state.",
+     "cost": "One compute dispatch per geometry set, and bindless resources.",
+     "good": "About 70% of submitted triangles removed in DOOM Eternal, up to 5 ms saved.",
+     "bad": "Requires few shader variants.",
+     "src": {
+      "kind": "talk",
+      "title": "Rendering the Hellscape of Doom Eternal",
+      "by": "Jean Geffroy et al.",
+      "year": 2020,
+      "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf"
+     }
+    },
+    {
+     "name": "Meshlets with task and mesh shaders",
+     "when": "2018",
+     "idea": "Cluster culling moves into the pipeline: a task shader culls meshlets, a mesh shader emits their triangles.",
+     "cost": "Re-authored geometry (64 vertices, 126 primitives) and hardware that supports mesh shaders.",
+     "good": "Culling without an extra buffer round trip.",
+     "bad": "Not available on older GPUs and most phones.",
+     "src": {
+      "kind": "article",
+      "title": "Introduction to Turing Mesh Shaders",
+      "by": "Christoph Kubisch",
+      "year": 2018,
+      "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/"
+     }
+    },
+    {
+     "name": "Virtualized geometry (Nanite)",
+     "when": "2021",
+     "idea": "A hierarchy of clusters picks detail per cluster by screen size, with a software rasterizer for tiny triangles and a visibility buffer.",
+     "cost": "A heavy offline build, streaming, and a modern GPU.",
+     "good": "Cost follows screen pixels, not scene complexity.",
+     "bad": "Limits on materials and deformation; not a fit for every platform.",
+     "src": {
+      "kind": "talk",
+      "title": "A Deep Dive into Nanite Virtualized Geometry",
+      "by": "Brian Karis et al.",
+      "year": 2021,
+      "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf"
+     }
+    }
+   ]
+  }
+ }
+]

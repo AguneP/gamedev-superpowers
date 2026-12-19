@@ -1,0 +1,210 @@
+{
+ "in-game-console": {
+  "prompt": "Add a console: registry map name -> {cvar: value, type, min, max, flags} or {command: fn(args), help, flags}. Parse a line by splitting on whitespace (support quoted strings); look up the first token; cvars with no argument print the value, with one argument set it (validate type and range). Flags: CHEAT (only when sv_cheats/dev build), SAVED (write to config), READONLY. Autocomplete on prefix, history with up/down, 'help' lists commands. Run lines from a startup config and from command-line args (+map test +god 1). Strip or disable cheat commands in release builds and log every command into bug reports.",
+  "symptoms": [
+   "tuning a value needs a rebuild every time",
+   "testing a late level takes too long to reach",
+   "i need to reproduce a bug in a specific situation",
+   "testers cannot skip to the content they test",
+   "cheats work in the shipped multiplayer game"
+  ],
+  "engines": {
+   "unity": "No built-in runtime console; build a small one (a UI Toolkit text field plus a registry using attributes on static methods) or use an open-source one. Use Debug.isDebugBuild or scripting defines to strip cheats from release.",
+   "unreal": "Built in: the ~ console, IConsoleManager for cvars (TAutoConsoleVariable), Exec functions on UCheatManager for cheats (stripped from shipping builds), and -ExecCmds or DefaultEngine.ini [ConsoleVariables] for startup values.",
+   "godot": "No built-in in-game console; build one with a LineEdit and a Dictionary of Callables, or use the debugger's remote scene tree to edit properties live. Use OS.is_debug_build() to gate cheats."
+  },
+  "vr": "Typing is awkward in a headset: put the same registry behind a wrist or radial debug menu with the most-used commands and sliders for cvars, and allow commands to be sent from the PC over the network while the tester wears the headset.",
+  "avoid": "Do not expose a console to players in competitive multiplayer builds. Do not use cvars for values that designers tune in data assets with proper versioning; cvars are for runtime experiments and debugging, then commit the found value to data.",
+  "verify": "Check that release builds reject cheat commands (automated test that runs 'god 1' in a release build and expects an error). Measure time from idea to seeing the change in game before and after (target: seconds). Make sure the bug reporter attaches the console history.",
+  "terms": [
+   "developer console",
+   "cvar",
+   "console variable",
+   "cheat codes",
+   "debug commands",
+   "noclip",
+   "god mode",
+   "IConsoleManager",
+   "CheatManager"
+  ]
+ },
+ "debug-visualization": {
+  "prompt": "Add a debug layer. (1) A DebugDraw API: line, ray, box, sphere, arrow and text3D, each with color and optional duration; commands go in a per-frame list, are drawn after the scene (depth test optional) and are then cleared. (2) One flag per system (physics, AI, navigation, network) toggled by cvar or menu; when off, calls return immediately. (3) For each system, draw what it actually reads: hitboxes, velocity, ground-check ray, nav path, current target. (4) A ring buffer of the last 2 to 5 seconds of a few values (position, speed) drawn as a trail and a small plot. (5) An overlay with a console for cvars and a few sliders. Compile it all out of shipping builds.",
+  "symptoms": [
+   "i cannot tell why the attack did not hit",
+   "the enemy takes a strange route and nobody knows why",
+   "the jump feels wrong but i cannot see the arc",
+   "a ground check or raycast fails only sometimes",
+   "networked objects look right but hits do not register"
+  ],
+  "engines": {
+   "unity": "Debug.DrawLine and Debug.DrawRay take a color, a duration and a depth-test flag and appear in the Scene view, and in the Game view when gizmo drawing is on. OnDrawGizmos and OnDrawGizmosSelected draw per component, and Handles draw editor tools; all of these are editor-time tools. Window > Analysis > Physics Debugger shows colliders and contacts, and the Rendering Debugger (URP/HDRP) has views for overdraw, lighting and more. For drawing and UI inside a build, use a community package or Dear ImGui through a binding.",
+   "unreal": "DrawDebugLine, DrawDebugSphere, DrawDebugString and the other functions in DrawDebugHelpers.h take a persistent flag and a lifetime, and they are compiled out when ENABLE_DRAW_DEBUG is 0 (Shipping). The Gameplay Debugger (apostrophe key, EnableGDT cheat) overlays AI, Behavior Tree, EQS, perception and NavMesh data, and the Visual Logger (UE_VLOG, Windows > Developer Tools > Visual Logger) records visual data to scrub later. Console commands such as show collision and the stat commands cover the rest, and cvars let you toggle your own categories.",
+   "godot": "When you run from the editor, the Debug menu has Visible Collision Shapes, Visible Paths, Visible Navigation and Visible Avoidance. For your own drawing in 2D use _draw() with draw_line and draw_circle plus queue_redraw(); in 3D use an ImmediateMesh in a MeshInstance3D, a Label3D for text, or a community add-on such as DebugDraw3D. Performance.add_custom_monitor adds your own plots to the Monitors tab, and OS.is_debug_build() guards debug-only code. The Debug menu options exist only when launched from the editor."
+  },
+  "vr": "Screen-space overlays do not work in a headset. Draw debug shapes in world space with depth, and put numbers and graphs on world-locked or wrist-attached panels at a readable size, about one to two meters away. Keep the draws cheap, because extra lines in both eyes cost fill rate and can hide the frame-rate problem you are looking for; show the frame-time graph on the same panel.",
+  "avoid": "Do not build a tool before you have the question: one Debug.DrawLine or an on-screen number is enough for a single hidden value, and engines already ship collision, navigation and physics views, so turn those on first. Do not build an ImGui editor for data a text file could hold. Do not keep debug draws in shipping builds. Do not trust a view you have not checked against the game: if it is drawn from different data than the system reads, it lies.",
+  "verify": "Toggle each debug category in an automated test and compare two screenshots: the debug color (for example pure magenta) must appear only when the category is on, and the rest of the frame must be identical. Assert that the drawn hitbox bounds equal the bounds the physics query uses, as numbers and not by eye. Measure frame time with the category off and with the code compiled out; the difference must be within noise, under about 0.1 ms. Record a jump and log peak height and time to apex, then compare them with the design values.",
+  "terms": [
+   "debug draw",
+   "gizmos",
+   "Debug.DrawLine",
+   "DrawDebugLine",
+   "Gameplay Debugger",
+   "Visual Logger",
+   "in-game console",
+   "Dear ImGui",
+   "debug overlay",
+   "cheat console",
+   "OnDrawGizmos",
+   "Visible Collision Shapes"
+  ]
+ },
+ "hot-reload": {
+  "prompt": "Add live reload in this order. 1) Data: watch the tuning files, re-parse and validate on change, apply the new values to live objects, and keep the old values and log an error if the file is broken. 2) Shaders and textures: rebuild the resource on change and swap it at a frame boundary. 3) Code: split into a small host that owns memory and a game module with update(state, input, dt) and render(state); when the module file changes, unload, load, and keep calling with the same state pointer. Add a hotkey that records input for a few seconds and loops it, so a change can be tested on the same moment again. Show 'reloaded <file> in N ms' on screen.",
+  "symptoms": [
+   "i restart the game for every small tweak",
+   "each test needs a long build and a walk back to the same spot",
+   "tuning feels like guessing because every try takes a minute",
+   "entering play mode takes many seconds",
+   "a value changed in play mode is still changed (or lost) after stopping"
+  ],
+  "engines": {
+   "unity": "Unity reloads the scripting domain when scripts recompile and when entering Play mode. Project Settings > Editor > Enter Play Mode Settings can turn off domain reload and scene reload for much faster entry, but static fields and static event subscribers then keep their values between runs and must be reset by hand (for example in a method marked [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]). Preferences > General > Script Changes While Playing chooses what happens when you edit code during play. Keep tuning values in serialized fields or ScriptableObjects so they survive a reload; changed assets and shaders are hot reloaded by an Asset Database refresh. Edits to a ScriptableObject in Play mode stay after you stop.",
+   "unreal": "Live Coding (Ctrl+Alt+F11) is on by default, patches C++ in the editor, in Play In Editor and in a packaged desktop build, and is not available on consoles or mobile. Change default values in the header, because values set in the .cpp constructor do not update existing instances. Enable Reinstancing stays on so changes to class layout reach live objects, and the older Hot Reload remains only as a fallback. For data, reimport Data Tables or edit cvars from the console while playing, and use recompileshaders changed to refresh shaders; Blueprints recompile without leaving Play In Editor.",
+   "godot": "In a project started from the editor, the Debug menu has Synchronize Script Changes (edited scripts are reloaded in the running game) and Synchronize Scene Changes. A @tool script runs in the editor itself. ResourceLoader.load(path, \"\", ResourceLoader.CACHE_MODE_REPLACE) re-reads a changed resource file. For native code, a GDExtension can be marked reloadable in its .gdextension file (Godot 4.2 and later), so a rebuilt library loads without closing the editor. After a reload, check that state not stored in exported properties survived."
+  },
+  "vr": "Putting a headset on for each test is the slowest loop there is. Keep a desktop simulator for most work, and when you do test in the headset (for example over a PC link), reload data, shaders and scripts while it stays on. Keep comfort and interaction values such as vignette strength, snap-turn angle and grab distance in files or a world-space panel you can change while wearing it.",
+  "avoid": "Do not start with code hot reload: a data-file watcher and shader reload give most of the gain in a day, and engines that offer code reload (Unreal Live Coding, Unity and Godot script reload) should be used before you build your own. Skip native-code reload when a full rebuild and relaunch takes under about 10 seconds, or when the slow part is reaching the situation, where an input recording or a saved test scene helps more. Never leave file watching or reload hooks in release builds.",
+  "verify": "Edit one value in a tuning file while the game runs and assert the running object uses it within 1 second with no restart (log 'reloaded tuning.json in N ms' and read the field). Feed a broken file and assert the old values stay active and an error is logged. For code reload, keep a counter in the game state, reload the module three times and assert the counter keeps counting and the state pointer is unchanged. Time the loop from saving a file to seeing the change on screen and record it: a few seconds for code, under one second for data.",
+  "terms": [
+   "Live Coding",
+   "hot reloading",
+   "domain reload",
+   "Enter Play Mode Settings",
+   "iteration time",
+   "live tuning",
+   "@tool scripts",
+   "tweak values at runtime",
+   "shader hot reload",
+   "edit and continue",
+   "script reload"
+  ]
+ },
+ "asset-pipeline": {
+  "prompt": "Build a small asset pipeline: sources/ to build/. Each asset type has an importer with a version number. For every output compute key = hash(source bytes + import settings + importer version + hashes of its dependencies) and store the result in a cache folder under that key; if the key exists, skip the work. Keep a dependency graph so editing one texture rebuilds that texture and the atlas that packs it, not the whole world. Write outputs deterministically: sorted lists, no timestamps, fixed seeds. Add an --explain flag that prints why each asset rebuilt, and log wall time and rebuilt count at the end. Start with textures and one baked table, and add lightmap or navmesh bakes only when their cost shows up in the profiler.",
+  "symptoms": [
+   "every small art change triggers a long rebuild",
+   "build time keeps growing as assets are added",
+   "the same commit builds to different files on two machines",
+   "lightmap or navmesh bakes take hours so nobody rebakes",
+   "a texture looks right in the editor but is huge or wrong in the build"
+  ],
+  "engines": {
+   "unity": "Sources live in Assets/ and the Asset Database imports them into the Library/ folder, which is a cache you can delete. The Texture Importer sets compression per platform (BCn formats on desktop, ASTC on mobile) and the model importer has mesh compression and optimization options. Bakes: Progressive Lightmapper, Adaptive Probe Volumes (URP/HDRP), and NavMesh Surface from the AI Navigation package. Unity Accelerator shares imports across a team, and Unity 6 builds players incrementally from a build graph. Commit the .meta files; changing an import setting reimports every asset that uses it.",
+   "unreal": "Cooking converts content to a platform's formats (Package Project, Project Launcher or the cook commandlet); iterative cooks (-iterate) reuse packages that did not change. The Derived Data Cache stores shader, texture and mesh data keyed by content, is disposable, and is shared through Zen Storage Server or Cloud DDC; cooked builds do not use it. Primary Asset rules and labels split content into chunks and .pak files. Bakes are under Build: lighting (Lightmass or GPU Lightmass), navigation and reflection captures. A fresh machine has a cold DDC and a slow first open, so seed it from a shared cache.",
+   "godot": "Files under res:// are imported automatically: an .import file next to the source (commit it) and results in res://.godot/imported/, redone when the source's MD5 changes. The Import dock sets compression, and VRAM compression for desktop (S3TC/BPTC) and mobile (ETC2/ASTC) is enabled in Project Settings under Rendering > Textures. Bakes: LightmapGI, VoxelGI, occluder baking and NavigationRegion3D.bake_navigation_mesh(). Load imported assets with ResourceLoader, not FileAccess, or the exported game breaks; add a .gdignore file to folders that should not be imported."
+  },
+  "vr": "Standalone headsets need ASTC textures, smaller meshes and baked lighting, while PC VR can take BCn and more detail. Keep one set of sources and let the pipeline write per-platform outputs instead of keeping two art sets. Bake as much lighting as you can, because the 8 to 14 ms frame budget leaves little room for dynamic light.",
+  "avoid": "Do not build a custom pipeline for a small project whose engine already imports and caches assets: use the engine's importer, a texture-size budget and a .gitignore for generated files. Do not bake what is cheap at load or what changes during play, such as dynamic lights or generated levels. Do not add a shared content-addressed cache or distributed builds until a no-change rebuild is measurably slow, and check first whether the slow step is the one you were about to bake.",
+  "verify": "Run the build twice with no changes and assert that the second run rebuilds 0 assets and finishes in under about 5 seconds (log the rebuilt count and wall time). Touch one source texture and assert that only that texture and the atlases that include it rebuild. Build the same commit in two clean folders and compare the output hashes; they must be identical. Run --explain after a change and check that it names the changed input.",
+  "terms": [
+   "asset cooking",
+   "cook",
+   "asset import",
+   "texture compression",
+   "Derived Data Cache",
+   "DDC",
+   "Asset Database",
+   "AssetPostprocessor",
+   "block compression",
+   "BCn",
+   "ASTC",
+   "import settings"
+  ]
+ },
+ "telemetry-heatmaps": {
+  "prompt": "Add an event logger: event {name, time, session id, build, map, position (x,y,z), context dict}; batch to disk or HTTP every N seconds, never per event; schema-version events. Heatmap tool: filter by map, build, event name and context; bin positions into a grid (cell size ~1-2 m), splat with a Gaussian kernel (sigma 1-2 cells), normalize by max or by total sessions, offer linear and log color scales, overlay on the level's top-down render. Show counts per region on hover. Sample high-volume events (footsteps) and cap events per session.",
+  "symptoms": [
+   "i do not know where players die or quit",
+   "playtest feedback is vague",
+   "dot plots of events are unreadable",
+   "telemetry causes frame hitches",
+   "heatmaps from different builds cannot be compared"
+  ],
+  "engines": {
+   "unity": "Unity Analytics (UGS) records custom events with parameters; for positional heatmaps log x, y, z yourself and build the heatmap in a notebook or an editor window that draws a texture over a top-down capture. Flush on a background thread.",
+   "unreal": "The Analytics provider interface (FAnalytics, IAnalyticsProvider) sends events to a backend; Insights traces are for performance, not player telemetry. Build an editor utility widget to draw heatmaps over a top-down render of the level.",
+   "godot": "No built-in telemetry; batch events to a file or HTTPRequest, then render a heatmap with an Image you fill per cell and display over a top-down screenshot."
+  },
+  "vr": "VR telemetry should include comfort signals: head speed, snap-turn use, play session length and where players take the headset off; a heatmap of where people stop playing is often a comfort map.",
+  "avoid": "Do not build telemetry before you have playtesters; watch players first. Do not log continuous position streams for every player in a live game when a few events answer the question. Do not ship collection without a privacy policy and opt-outs where the law requires them.",
+  "verify": "Compare event counts in the tool with a known scripted session (target: exact). Measure the logger's per-frame cost and bandwidth per minute. Check that heatmaps normalized per session look the same when you double the number of sessions with the same behavior.",
+  "terms": [
+   "telemetry",
+   "game analytics",
+   "heatmap",
+   "gameplay metrics",
+   "death map",
+   "player tracking",
+   "event logging"
+  ]
+ },
+ "automated-playtest-bots": {
+  "prompt": "Build a test pyramid: unit tests for pure logic; gameplay tests that load a tiny map, set up a situation, advance a fixed number of ticks headless and assert outcomes; reachability bots that, for every level, search from start to goal using the game's real movement capabilities (jump height/distance from the character settings, not hard-coded) and report unreachable goals and stuck points. Run headless in CI on every commit for unit/gameplay tests and nightly for full-level bots; fail the build on new failures; attach seed, level and the bot's path to the report. Track flaky tests and quarantine them.",
+  "symptoms": [
+   "a change broke old levels and nobody noticed",
+   "testers keep finding the same regressions",
+   "we cannot replay every level after every change",
+   "tests fail randomly",
+   "generated levels are sometimes unwinnable"
+  ],
+  "engines": {
+   "unity": "Unity Test Framework (NUnit) for Edit Mode and Play Mode tests, run headless with -batchmode -runTests in CI; use NavMesh.CalculatePath or your own search for reachability bots; ML-Agents for learned exploration.",
+   "unreal": "Automation tests (IMPLEMENT_SIMPLE_AUTOMATION_TEST, Functional Test actors placed in test maps) run with the Session Frontend or -ExecCmds=\"Automation RunTests\"; Gauntlet orchestrates packaged-build tests on devices.",
+   "godot": "Use GUT or GdUnit4 for unit and scene tests and run Godot headless (--headless) in CI; write reachability bots with NavigationServer queries or grid search."
+  },
+  "vr": "Bots cannot judge VR comfort, but they can catch VR breakage: walk every level with a scripted head and hand rig at standing and seated heights, check every interactable is within reach, and flag places where the player's head clips geometry.",
+  "avoid": "Do not write bots for a short game with a few levels you replay yourself every day. Do not let a flaky test stay in the suite; fix or quarantine it. Do not treat a passing bot run as proof a level is fun or fair.",
+  "verify": "Track per build: tests run, new failures, flaky rate (target: under 1%), suite time. Break something on purpose (lower jump height) and check the bot run turns red and names the affected levels. Make sure every failure links to a seed or replay that reproduces it.",
+  "terms": [
+   "automated testing",
+   "playtest bots",
+   "gameplay tests",
+   "functional tests",
+   "continuous integration",
+   "test automation",
+   "Gauntlet",
+   "Unity Test Framework",
+   "smoke test"
+  ]
+ },
+ "replay-systems": {
+  "prompt": "Choose an input log for repeatable simulation or sampled state for visual playback. Version the format, build and content. For input logs, restore the initial world and random streams, record the command consumed by each player on every fixed tick, and ignore live controls during playback. Compare post-tick state with the original run, including velocity and timers. Report the first failed sample and use per-tick field traces to isolate divergence. Seek from a complete checkpoint and apply only subsequent commands. For visual tracks, preserve spawn, despawn and teleport boundaries.",
+  "symptoms": [
+   "i cannot reproduce a bug a tester saw",
+   "replay diverges after a few seconds",
+   "players want kill cams or ghosts",
+   "the replay plays a different match after an update",
+   "rewind mechanic uses too much memory"
+  ],
+  "engines": {
+   "unity": "Unity physics is not guaranteed deterministic across machines; record snapshots (transforms, Animator state) for kill cams, or keep gameplay in your own fixed-step deterministic code for input replays. Use a seeded System.Random and FixedUpdate.",
+   "unreal": "The DemoNetDriver replay system (DemoRec / DemoPlay, UGameInstance::StartRecordingReplay) records replicated state, so it works without determinism; Chaos physics needs explicit settings for deterministic resimulation.",
+   "godot": "Run gameplay in _physics_process with a fixed tick and a seeded RandomNumberGenerator, record inputs per tick, and replay them; for snapshots, record transforms into a ring buffer and interpolate with a Tween or manual lerp."
+  },
+  "vr": "Inspect timestamped head and hand poses in a desktop replay. Keep frame timing alongside the poses because replaying the path alone cannot reproduce headset latency.",
+  "avoid": "Avoid input replay when physics or gameplay decisions vary across supported targets. Skip full-world recording when a transform track can show the ghost.",
+  "verify": "Record 600 ticks at 60 Hz. Play at 30 and 144 display frames per second and compare all 600 post-tick states against the recording. Perturb a command at tick 137 and check the first changed field. Reject incompatible builds. For snapshots, seek across a keyframe and check spawns, despawns and teleports. Report bytes per second.",
+  "terms": [
+   "replay system",
+   "input recording",
+   "kill cam",
+   "ghost",
+   "deterministic replay",
+   "snapshot replay",
+   "rewind",
+   "desync detection"
+  ]
+ }
+}

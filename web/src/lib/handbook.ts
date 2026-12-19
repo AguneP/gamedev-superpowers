@@ -4,13 +4,97 @@ import { stripMarks } from './markdown';
 import { skillIcons } from './skill-icons';
 
 export interface Reference {
+  kind?: string;
   title: string;
   first?: boolean;
   by?: string;
   year?: number | string;
+  venue?: string;
   where?: string;
   why?: string;
   url: string;
+  doi?: string;
+  check?: string;
+  bookId?: string;
+}
+
+export type PersonDiscipline = 'design' | 'engineering' | 'rendering' | 'animation';
+
+export interface PersonRecord {
+  slug: string;
+  name: string;
+  discipline: PersonDiscipline;
+  role: string;
+  knownFor: string;
+  bio: string;
+  aliases?: string[];
+  bookKeys: string[];
+  sourceKeys: string[];
+  caseIndices: number[];
+  lessonSlugs: string[];
+  totalWorks: number;
+}
+
+export interface SourceLessonLink {
+  slug: string;
+  name: string;
+  chapterId: string;
+  terms?: string[];
+  first?: boolean;
+  where?: string;
+  why?: string;
+}
+
+export interface SourceRow {
+  id: string;
+  key: string;
+  kind?: string;
+  title: string;
+  url: string;
+  by?: string;
+  year?: string | number;
+  venue?: string;
+  why?: string;
+  where?: string;
+  doi?: string;
+  check?: string;
+  first?: boolean;
+  personSlugs: string[];
+  lessons: SourceLessonLink[];
+}
+
+export interface BookLessonLink {
+  slug: string;
+  name: string;
+  chapterId: string;
+  terms?: string[];
+  where?: string;
+}
+
+export interface BookRow {
+  key: string;
+  title: string;
+  url: string;
+  by?: string;
+  year?: string | number;
+  publisher?: string;
+  isbn?: string;
+  blurb?: string;
+  free?: boolean;
+  personSlugs: string[];
+  lessons: BookLessonLink[];
+}
+
+export interface LibraryBook {
+  id: string;
+  title: string;
+  by?: string;
+  year?: number | string;
+  publisher?: string;
+  isbn?: string;
+  url: string;
+  blurb?: string;
+  cited: string[];
 }
 
 export interface FamilyRow {
@@ -45,6 +129,7 @@ export interface Lesson {
   related?: [slug: string, name: string][];
   family?: { intro: string; rows: FamilyRow[] };
   brain?: { fact: string; caveat?: string; source: Reference };
+  personSlugs?: string[];
 }
 
 export interface CaseStudy {
@@ -60,6 +145,7 @@ export interface CaseStudy {
   takeaway: string;
   tradeoff?: string;
   concepts: string[];
+  personSlugs?: string[];
 }
 
 export interface LessonQuestion {
@@ -75,16 +161,21 @@ interface Handbook {
   chapters: Record<string, [title: string, summary: string]>;
   concepts: Lesson[];
   cases: CaseStudy[];
-  library: unknown[];
+  library: LibraryBook[];
+  sources: SourceRow[];
+  books: BookRow[];
+  people: PersonRecord[];
 }
 
-const source = readFileSync(resolve('public/handbook/data.js'), 'utf8');
-const data = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}') + 1)) as Handbook;
+const data = JSON.parse(readFileSync(resolve('src/generated/handbook.json'), 'utf8')) as Handbook;
 
 export const lessons = data.concepts;
 export const cases = data.cases;
 export const questions = data.questions;
 export const library = data.library;
+export const canonicalSources = data.sources;
+export const canonicalBooks = data.books;
+export const peopleRecords = data.people;
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]));
 

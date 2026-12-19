@@ -1,0 +1,111 @@
+{
+ "raycast-rendering": {
+  "question": "A straight wall bows at the edges even after doubling the ray count. What belongs in the height calculation?",
+  "answers": [
+   "The hit displacement projected onto the forward direction",
+   "The full distance traveled along each individual ray",
+   "The number of horizontal and vertical grid crossings"
+  ],
+  "why": "Against a front-facing wall only the forward component stays constant across the picture.",
+  "practice": [
+   {
+    "question": "An empty hallway runs slower than a cupboard with the same screen width. Which counter explains the change?",
+    "answers": [
+     "Grid crossings before the first solid cell on each ray",
+     "Texture width of the nearest wall behind the player",
+     "Number of walls in the entire map outside the view"
+    ],
+    "why": "The number of rays stays fixed but the work per ray grows with the sightline."
+   },
+   {
+    "question": "A north-facing wall shows the same strip of bricks across its width. Which value should select the texture column?",
+    "answers": [
+     "The fractional hit coordinate running along the wall",
+     "The fractional hit coordinate perpendicular to the wall",
+     "The integer row number of the wall in the grid"
+    ],
+    "why": "An axis-aligned wall has a constant coordinate along its normal. Movement along its face changes the other component."
+   }
+  ]
+ },
+ "build-portals": {
+  "question": "A room disappears through a wide doorway after you also see it through a narrow slit. Which change avoids the hole?",
+  "answers": [
+   "Track which parts of the window each visit covered",
+   "Keep only the first visited flag for the whole room",
+   "Always process the closest opening to that room first"
+  ],
+  "why": "A narrow first visit cannot rule out other openings. Process newly visible ranges as they arrive.",
+  "practice": [
+   {
+    "question": "Through two offset doors you see a room that should be blocked. What must travel to the second door?",
+    "answers": [
+     "The visible window remaining after the first door",
+     "The full original field of view of the camera",
+     "The distance from the eye to the nearest door"
+    ],
+    "why": "Each successive opening can only narrow the view on that path."
+   }
+  ]
+ },
+ "playstation-polygons": {
+  "question": "Rounding is off and corners move smoothly. The painted stripe still kinks where two triangles meet. What repairs it?",
+  "answers": [
+   "Interpolate UV over depth and reciprocal depth, then divide",
+   "Filter the nearest texture samples with a wider kernel",
+   "Reverse which of the two triangles enters the draw list"
+  ],
+  "why": "The bend comes from how texture coordinates vary across a receding surface. Filtering and draw order do not change those coordinates.",
+  "practice": [
+   {
+    "question": "Intersecting panels swap which one is on top during a pan. Each uses a single average depth. Why can finer buckets fail?",
+    "answers": [
+     "A panel can be nearer on one side and farther on the other",
+     "Both panels need more precision in their texture samples",
+     "The vertex positions need rounding before depth averaging"
+    ],
+    "why": "No single order can describe intersecting surfaces. Split them or test depth per pixel."
+   }
+  ]
+ },
+ "doom-renderer": {
+  "question": "A stair riser looks correct but the upper room goes black. Which clipping update should you inspect?",
+  "answers": [
+   "Raise the bottom clip without sealing the full column",
+   "Seal the column as soon as the lower wall is painted",
+   "Defer all steps until after the far room has been drawn"
+  ],
+  "why": "A step hides only the lower portion. Adding its whole horizontal interval to solidsegs rejects the distant wall above it.",
+  "practice": [
+   {
+    "question": "A floor texture bridges a gap between two visible patches. Which change fixes the span builder?",
+    "answers": [
+     "Close each run when the row leaves plane coverage",
+     "Stretch a single run from the first to last marked pixel",
+     "Sort runs by their average distance from the camera"
+    ],
+    "why": "One plane can have disjoint visible pieces. The gap belongs to a different surface."
+   }
+  ]
+ },
+ "quake-surface-cache": {
+  "question": "A lamp moves off a wall, leaving a bright square until the camera changes detail. Which cache check is missing?",
+  "answers": [
+   "Invalidate when the previous build included a light that left",
+   "Invalidate only when the new frame has an active light",
+   "Invalidate whenever the eye moves inside the same room"
+  ],
+  "why": "The old patch still contains dynamic illumination. The transition back to baked lighting also requires a rebuild.",
+  "practice": [
+   {
+    "question": "A PVS marks a room as potentially visible, but a closed door hides it. What should you do?",
+    "answers": [
+     "Keep it as a candidate and test current occlusion",
+     "Draw every marked surface over the closed door",
+     "Delete the room from the baked set for future frames"
+    ],
+    "why": "A conservative set can include false positives. Current visibility can change when the door opens."
+   }
+  ]
+ }
+}

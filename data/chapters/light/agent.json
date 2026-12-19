@@ -1,0 +1,515 @@
+{
+ "global-illumination": {
+  "prompt": "Bake static indirect lighting and interpolate visibility-aware probes for moving receivers. Add dynamic updates only for changing scenes. Compare direct-only, indirect-only and combined views. Measure wall leakage, update time and frames to settle after a light switch. Reset invalid history.",
+  "symptoms": [
+   "lighting looks flat and shadows are filled with one ambient color",
+   "characters look pasted on top of a nicely baked level",
+   "light leaks through walls into a dark room",
+   "turning a light off leaves a glow that fades over a second",
+   "lightmap bakes take hours and every change needs a rebake"
+  ],
+  "engines": {
+   "unity": "Bake with the Progressive Lightmapper; use Light Probe Groups or Adaptive Probe Volumes (URP/HDRP) for dynamic objects. HDRP adds ray-traced GI and screen-space GI on supported hardware.",
+   "unreal": "Lumen is the default dynamic GI (software RT via mesh distance fields, or hardware RT); Lightmass bakes static lighting when Lumen is off, e.g. for mobile and VR.",
+   "godot": "LightmapGI for static scenes (no GI from dynamic lights), VoxelGI for medium-sized dynamic scenes, SDFGI for large open worlds; VoxelGI and SDFGI are Forward+ only."
+  },
+  "vr": "On standalone headsets bake everything: lightmaps plus probes are the only GI that fits a mobile GPU at 72-90 Hz. On PC VR or PSVR2, dynamic GI must be rendered for both eyes at high resolution; prefer baked lighting and reserve dynamic GI for low-frequency probe updates spread over many frames.",
+  "avoid": "Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting changes at runtime, or on mobile, standalone VR and low-end PCs; bake lightmaps and probes instead. Don't bake for levels built at runtime or generated procedurally. Don't enable two GI systems at once, because their results add up.",
+  "verify": "Read the GI pass time in the GPU profiler and compare it with a budget you set (for example 3 ms on the target GPU). Capture screenshots with GI on and off from a fixed camera. Switch a light off and record how many frames pass until a nearby wall's brightness settles within 5%. Check for leaks by sampling the lighting just behind a thin wall (it should be near zero) and use the lightmap density debug view to confirm the texel density, about 10-20 per meter.",
+  "terms": [
+   "GI",
+   "indirect lighting",
+   "bounce lighting",
+   "light probes",
+   "Adaptive Probe Volumes",
+   "Lumen",
+   "SDFGI",
+   "VoxelGI",
+   "DDGI",
+   "voxel cone tracing",
+   "color bleeding",
+   "irradiance volumes"
+  ]
+ },
+ "area-lights": {
+  "prompt": "Implement sphere, tube and rectangular emitters. Hold total radiant flux fixed when changing size and normalize emitted radiance by area and angular distribution. For rectangles integrate the solid angle using linearly transformed cosines and clip to the horizon. Do not multiply the resulting integral by a second inverse-square factor. Compare against numerical quadrature at two distances and report visibility sampling separately.",
+  "symptoms": [
+   "highlights on glossy surfaces are tiny dots or missing",
+   "metal and plastic look fake under point lights",
+   "a window or tube light should reflect as a rectangle or a line",
+   "a bigger light changes the brightness of the whole room",
+   "emissive mesh glows but lights nothing around it"
+  ],
+  "engines": {
+   "unity": "HDRP: Light > Shape > Area with Rectangle (Size X and Y), Tube (Length, realtime only) or Disc (Radius, baked only); intensity in lumen, nits or EV100; IES Profile and Cookie on Rectangle; Display Emissive Mesh for Rectangle and Tube makes a mesh that matches the light. HDRP's real-time area lighting builds on LTC (the ltc_code repository credits Unity's linear-light work). URP has Area lights (Rectangle or Disc) as baked-only: Mode is set to Baked automatically and light cookies are not supported for them, so use point or spot lights with cookies for real-time and bake the rest. URP Light Cookie: 2D texture for Directional and Spot, cubemap for Point.",
+   "unreal": "Rect Light: Source Width and Height (default 64), Barn Door Angle (default 88, no effect) and Length, Source Texture, Attenuation Radius, always inverse-squared falloff. Point and Spot lights have Source Radius, Soft Source Radius and Source Length for specular shape and soft shadows; there is no separate tube light actor, so use Source Length on a point light. IES: Light Profiles > IES Texture on Point, Spot and Rect lights with Use IES Intensity and IES Intensity Scale; the page prefers IES over a light function because it costs little. Light Function Material (material domain Light Function) works on Directional, Point, Spot and Rect lights with Light Function Scale, Fade Distance and Disabled Brightness; it needs Movable or Stationary lights. Emissive: Use Emissive for Static Lighting for baked light, and under Lumen small emissive meshes are culled from the Lumen Scene, so only screen traces see them; the Lumen Technical Details page points to the Emissive Light Source setting in the Details panel as the fix.",
+   "godot": "AreaLight3D arrived in Godot 4.7 and is in 4.8: a rectangle with area_size (meters), area_range, area_attenuation (2.0 is inverse square), area_normalize_energy (true by default, so a larger area is dimmer), an optional area_texture that shows up in reflections, and PCSS soft shadows driven by light_size (0 turns them off). It is the most expensive light: in Forward+ one visible area light adds a cost to every rendered object, and in Compatibility it casts no shadows and cannot be textured. OmniLight3D and SpotLight3D have light_size for soft shadows and light_projector for cookies. Before 4.7, use emissive materials plus VoxelGI, SDFGI or LightmapGI."
+  },
+  "vr": "Rectangle lights cost a lot per pixel and you render twice, so on standalone headsets bake them into lightmaps. On PC VR keep to a few hero area lights, and prefer sphere or tube lights with the representative point. Specular highlights from bright lights alias and shimmer in a headset; wide area lights and roughness above 0.1 calm them down.",
+  "avoid": "Do not use real-time area lights where a baked light, an emissive mesh in a lightmap bake or a soft point light would look the same: mobile, standalone VR, stylized games and static interiors. Do not reach for LTC when you only need a nicer highlight: a sphere light with the representative point is a few instructions and covers lamps and bulbs. If the problem is soft shadows rather than highlight shape, change the shadow technique (PCSS, ray-traced or baked shadows), not the light shape.",
+  "verify": "Render a glossy sphere (roughness 0.1) and a mirror floor under a sphere light with radius 0.05 m, 0.5 m and 2 m at constant lumens: the highlight must grow in size while its peak gets dimmer, and the diffuse brightness of the room must stay within 5 percent. With nits as the unit the diffuse brightness must grow with the area. Compare a rectangle light against 4096 uniformly sampled points on the same rectangle for roughness 0.1, 0.3 and 0.7: the average per-pixel error should be a few percent for LTC. Check horizon behavior by sliding the light below the shading plane: the pixel value must fall smoothly to 0 with no flicker. In a debug view, draw the representative point for each pixel and confirm it stays on the light's surface.",
+  "terms": [
+   "area light",
+   "Rect Light",
+   "rectangle light",
+   "Rectangular Area Light",
+   "tube light",
+   "capsule light",
+   "disc light",
+   "sphere light",
+   "AreaLight3D",
+   "Source Radius",
+   "Source Length",
+   "representative point",
+   "LTC",
+   "linearly transformed cosines",
+   "polygonal lights",
+   "soft box",
+   "IES profile",
+   "IES light",
+   "photometric light",
+   "light cookie",
+   "gobo",
+   "light function",
+   "emissive mesh light",
+   "emissive lighting"
+  ]
+ },
+ "light-units": {
+  "prompt": "Record incident lux, camera EV100 and linear gray-card output before display mapping. For exposure = 1 / (1.2 × 2^EV100), a perpendicular 18% Lambertian card under 100,000 lux at EV100 14.6 should read about 0.19. Disable adaptation for the test. Verify that raising EV100 by one halves the reading.",
+  "symptoms": [
+   "the indoor scene is pitch black with the outdoor camera settings",
+   "the sun is far too bright or the room lamps are invisible",
+   "bloom covers everything or nothing after changing a light",
+   "lights imported from another tool have the wrong brightness",
+   "warm lights look white or the whole scene turns blue"
+  ],
+  "engines": {
+   "unity": "HDRP: Light > Emission > Intensity. Directional lights are in lux only; Point and Spot in lumen, candela, lux or EV100; Area in lumen, nits or EV100. Light Appearance > Filter and Temperature adds a Kelvin Temperature. Exposure override modes: Fixed, Automatic, Automatic Histogram, Curve Mapping and Use Physical Camera, all in EV100. 1 Unity unit is 1 meter. URP has no physical units: Intensity is unitless (defaults 0.5 for Directional, 1 for Point, Spot and Area), no physical camera and no auto exposure, but its lights also have Light Appearance > Filter and Temperature. In URP keep a written table of ratios and a fixed exposure.",
+   "unreal": "Project Settings > Rendering > Default Settings > Light Units sets the default (Candelas); each Point, Spot and Rect light has Intensity Units Unitless, Candelas, Lumens, EV or Nits (units other than Unitless need Inverse Squared Falloff; Rect always uses it). Directional Light Intensity is in lux; Sky Light Intensity Scale multiplies pixel values in cd/m2; emissive materials are cd/m2 with Use Emissive for Static Lighting for baking. Light Use Temperature and Temperature (K, 6500 = D65). Post Process Volume > Exposure: Metering Mode Auto Exposure Histogram (default), Basic or Manual; Manual uses Apply Physical Camera Exposure with Aperture, Shutter Speed and ISO; Min and Max EV100 apply once Extend default luminance range in Auto Exposure settings is on. Epic's formula is Exposure = 1 / 2^(EV100 + compensation) without Frostbite's 1.2 factor, so compare EV differences between engines, not absolute values.",
+   "godot": "Project Settings > Rendering > Lights And Shadows > Use Physical Light Units (enable Advanced, restart). Then Light3D gets light_intensity_lux (DirectionalLight3D) or light_intensity_lumens (OmniLight3D, SpotLight3D, AreaLight3D) and light_temperature in kelvin (6500 K is white); Environment gets background_intensity in nits (default 30000, roughly a midday sky). CameraAttributesPhysical: exposure_aperture 16, exposure_shutter_speed 100 (1/100 s), sensitivity in ISO, auto exposure min and max in EV100 (-8 and 10 by default; auto exposure needs Forward+). Physical camera units force depth of field. Without a CameraAttributes resource the editor viewport can look extremely bright. Godot treats the area outside a spot cone as a perfect absorber, so changing the cone angle does not change the brightness."
+  },
+  "vr": "Use the same exposure for both eyes and avoid auto exposure that pumps when the player looks at a window: in a headset, sudden full-view brightness changes are uncomfortable. Pre-expose lights on standalone headsets so everything can run in half precision, and remember that the display is much dimmer than the sun, so the exposure for outdoors must map the bright range into the display's limits without crushing interiors.",
+  "avoid": "Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Check color maps, normal maps and tone mapping, then use the image-based lighting lesson for reflections and indirect fill. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.",
+  "verify": "Print EV100, the exposure scale and the luminance at screen center every frame. Check the worked example: a 0.18-albedo card facing a 100,000 lux sun at f/16, 1/100 s, ISO 100 (EV100 14.64) must give a linear pixel of 0.19 plus or minus 0.02 before the tone curve; the same card under 500 lux gives about 0.001, so that scene needs EV100 near 8.5. Change aperture by one stop: the pixel value must double or halve. Convert an 800 lm point light to candela (63.7 cd) and measure illuminance on a facing wall: 63.7 lux at 1 m and 15.9 lux at 2 m. For color temperature, 6500 K must output (1, 1, 1) within 0.02 and 2700 K must have R > G > B with B/R below 0.25. Log the maximum scene luminance after pre-exposure; it must stay below 65504 in half-float buffers.",
+  "terms": [
+   "lux",
+   "lumen",
+   "lumens",
+   "candela",
+   "nits",
+   "cd/m2",
+   "EV100",
+   "exposure value",
+   "physical camera",
+   "photometric units",
+   "physical light units",
+   "Use Physical Light Units",
+   "Light Units",
+   "Intensity Units",
+   "color temperature",
+   "Kelvin",
+   "white balance",
+   "sunny 16",
+   "f-stop",
+   "ISO",
+   "exposure triangle"
+  ]
+ },
+ "lightmaps": {
+  "prompt": "Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, charts padded by at least 2 texels at the target resolution, texel density matched within 2x across the scene), pack into atlases, path-trace each texel with N bounces and denoise. At runtime sample the lightmap with UV2 for static objects and add realtime direct light only where needed. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.",
+  "symptoms": [
+   "dark lines or light leaks along mesh seams and corners",
+   "blocky or blurry shadows that vary from wall to wall",
+   "moving characters look too bright or too dark against the level",
+   "shadows remain where a moved object used to be",
+   "bake times of hours for a small edit"
+  ],
+  "engines": {
+   "unity": "Mark objects Contribute GI, enable Generate Lightmap UVs on import (or author UV2), set lights to Baked or Mixed and bake with the Progressive Lightmapper on CPU or GPU. Add Light Probes (or APV in URP/HDRP) for dynamic objects.",
+   "unreal": "Static and Stationary lights bake with Lightmass or GPU Lightmass; lightmap UVs go in a separate UV channel, generated on import by default. Set Lightmap Resolution per mesh and check the Lightmap Density view mode.",
+   "godot": "Add a LightmapGI node, set meshes to static bake mode with UV2 (generate it on import), and bake on the GPU. Lightmaps also store probes for dynamic objects."
+  },
+  "vr": "Baked lighting is the main reason standalone VR scenes look good: on Quest-class GPUs one lightmap fetch replaces realtime shadows and GI. Watch atlas memory and use compressed formats. Lightmap resolution is more visible in VR because players walk up to walls, so spend texels where they can get close. PC VR and PSVR2 have more headroom but the same trade-offs apply.",
+  "avoid": "Don't bake lightmaps for scenes with a time-of-day cycle, destructible or player-built levels, mostly moving geometry, or huge open worlds where memory and bake time explode; use realtime GI, probes or a few dynamic lights. In a small stylised game with simple lighting, unlit or vertex-lit materials may look the same with no UV2 work. If you only target desktop and console and the engine has realtime GI, try that before committing to a bake workflow. Never ship a bake without checked lightmap UVs.",
+  "verify": "Use the engine's checkers: Unity Scene view Global Illumination modes (UV Overlap, Texel Validity, UV Charts), Unreal's Lightmap Density view mode. Check texel density is within 2x across the scene, charts have at least 2 texels of padding, and no lightmap UVs overlap; fail the build otherwise. Log total atlas memory against your budget, and record bake time. Screenshot with lightmaps on and off to find seams, black patches and light leaks, and stand a dynamic character in baked shadow and in baked sun to check the probes match.",
+  "terms": [
+   "light baking",
+   "Lightmass",
+   "GPU Lightmass",
+   "Progressive Lightmapper",
+   "LightmapGI",
+   "lightmap UV",
+   "lightmap resolution",
+   "static lighting",
+   "Bakery",
+   "lightmapping",
+   "radiosity bake",
+   "Generate Lightmap UVs"
+  ]
+ },
+ "ambient-occlusion": {
+  "prompt": "Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise with a depth-aware spatial blur and temporal accumulation. Multiply AO only into indirect diffuse and specular occlusion, not direct lights.",
+  "symptoms": [
+   "objects look like they float above the ground",
+   "dark halos around characters against the sky or distant walls",
+   "corner darkening appears and disappears as the camera turns",
+   "AO gets much stronger when the camera moves close",
+   "sunlit surfaces look dirty"
+  ],
+  "engines": {
+   "unity": "URP: Screen Space Ambient Occlusion renderer feature. HDRP: Ambient Occlusion override (GTAO-based) with an optional ray-traced mode. Bake AO into lightmaps for static scenes.",
+   "unreal": "Screen-space AO in the post-process volume; Lumen provides its own short-range occlusion when enabled. Hardware ray-traced AO exists but is mostly replaced by Lumen.",
+   "godot": "SSAO and SSIL in the Environment resource (Forward+ only); LightmapGI can bake AO for static meshes."
+  },
+  "vr": "Screen-space AO can differ between the two eyes because each eye sees different depth edges, which shows up as shimmer; use a stable world-space radius, temporal filtering and keep it subtle. Standalone VR usually relies on AO baked into textures or lightmaps.",
+  "avoid": "Don't add screen-space AO to flat-shaded or heavily stylized scenes, or on top of baked AO, because corners get double dark. On mobile and standalone VR it is often too expensive; bake it. Don't turn on ray-traced AO when ray-traced GI or Lumen is already in the frame. If the picture looks flat, look at the lighting and the contrast before adding AO.",
+  "verify": "Switch to the AO-only debug view and check the values: white on open surfaces, dark only in creases. Compare a directly lit area with AO on and off; the pixel difference must stay under 1% because AO only darkens ambient light. Take screenshots at 1 m and 5 m from the same crease to confirm the radius is in world units, and measure the AO pass at 1080p on the target GPU (aim for 1 ms or less).",
+  "terms": [
+   "AO",
+   "SSAO",
+   "HBAO",
+   "HBAO+",
+   "GTAO",
+   "XeGTAO",
+   "SAO",
+   "screen-space ambient occlusion",
+   "ground truth AO",
+   "contact darkening",
+   "distance field ambient occlusion",
+   "RTAO"
+  ]
+ },
+ "reflections": {
+  "prompt": "Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.",
+  "symptoms": [
+   "reflections in puddles disappear when looking down",
+   "reflections cut off at the edge of the screen",
+   "indoor floors reflect the bright sky",
+   "a reflection slides across the floor as the player walks",
+   "a mirror shows nothing behind the player"
+  ],
+  "engines": {
+   "unity": "Reflection Probes (baked, realtime or custom) with Box Projection; HDRP adds SSR and ray-traced reflections in the Screen Space Reflection override.",
+   "unreal": "Lumen Reflections by default (screen traces, then distance-field or hardware RT, Hit Lighting for highest quality); Sphere/Box Reflection Captures and SSR when Lumen is off.",
+   "godot": "ReflectionProbe nodes with box projection and Once/Always update; SSR in the Environment (Forward+); VoxelGI and SDFGI also feed rough reflections."
+  },
+  "vr": "SSR is risky in VR: each eye sees different on-screen content, so reflections can differ between eyes and break stereo fusion. Prefer parallax-corrected probes and baked reflections; on standalone, a few low-resolution probes are the realistic budget. Planar or ray-traced mirrors cost a full extra view per eye.",
+  "avoid": "Don't turn on screen-space or ray-traced reflections everywhere. Matte surfaces (roughness above about 0.4) look the same with a probe, and mobile and VR usually can't afford more than probes. Use planar reflections only for a single flat mirror or water surface, since each one costs a second render. In a mostly matte level, well-placed box-projected probes are enough.",
+  "verify": "Set up a reflective floor with an object just off screen and compare SSR on and off: count pixels in the reflective area with luminance under 0.01, which should be 0 (no black holes where rays fail). Pitch the camera down and sweep objects across the screen edge to check the reflection fades instead of cutting. Measure each technique's GPU time separately, and compare a probe's average brightness with the room's lighting; they should be within about 2x.",
+  "terms": [
+   "reflection probes",
+   "reflection captures",
+   "SSR",
+   "screen space reflections",
+   "planar reflections",
+   "cubemap reflections",
+   "box projection",
+   "parallax-corrected cubemaps",
+   "Lumen Reflections",
+   "ray-traced reflections",
+   "mirror rendering",
+   "stochastic SSR"
+  ]
+ },
+ "image-based-lighting": {
+  "prompt": "Build IBL from an HDR equirectangular map. At load: convert to a float16 cubemap and clamp or remove the sun; project to 9 SH coefficients per channel and evaluate irradiance with the Ramamoorthi constants (0.429043, 0.511664, 0.743125, 0.886227, 0.247708); prefilter the cubemap with GGX importance sampling (1024 samples, N=V=R, cosine weighted) into about 6 mips, mip = roughness x (mips - 1); bake a 128x128 RG16F split-sum table over (NoV, roughness). Shade: diffuse = albedo / pi x irradianceSH(n) x ao; specular = prefiltered(R, roughness) x (F0 x lut.x + lut.y) x specularAO. Add debug views for the irradiance, each prefiltered mip, and a chrome and a white sphere.",
+  "symptoms": [
+   "indoor lighting looks flat and dull even with several lights",
+   "metal looks black or flat gray",
+   "interiors glow with outdoor sky light",
+   "bright sparkles in rough reflections when the sky has a sun",
+   "the character looks pasted on and does not match the environment",
+   "the sun makes everything too bright because it is counted twice"
+  ],
+  "engines": {
+   "unity": "Window > Rendering > Lighting > Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient or Color) with an Intensity Multiplier (0 to 8, default 1), and Environment Reflections Source (Skybox with a Resolution, or a Custom cubemap) with its own Intensity Multiplier. Reflection Probe component: Type Baked, Custom or Realtime, plus Resolution, HDR, Importance, Intensity and Box Projection. In URP, Probe Blending and Box Projection must also be enabled in the URP Asset (Lighting > Reflection Probes). Adaptive Probe Volumes store SH L1 or L2 (SH Bands in the URP Asset); L2 is the 9-coefficient version. HDRP: add a Visual Environment and an HDRI Sky override; its Intensity Mode is Exposure, Multiplier or Lux.",
+   "unreal": "Sky Light actor: Source Type is SLS Captured Scene or SLS Specified Cubemap (Cubemap, Source Cubemap Angle); Real Time Capture recaptures the sky every frame but needs a Sky Atmosphere, Volumetric Cloud or an IsSky-tagged mesh, or the light is black; Cubemap Resolution; Lower Hemisphere Is Solid Color (advanced). Intensity Scale multiplies pixel values in cd/m2. Occlusion Max Distance, Min Occlusion and Occlusion Tint belong to Distance Field Ambient Occlusion on movable Sky Lights; with Lumen GI on, Lumen computes the sky occlusion instead. Reflection Capture actors (Sphere with Influence Radius, Box with Box Transition Distance, Brightness): at most 341 per world (100 on mobile), resolution set by Reflection Capture Resolution in Project Settings (128 default), and they only contribute when Lumen is not providing indirect lighting. A Sky Light gives no local reflections because its cubemap is infinitely far away.",
+   "godot": "WorldEnvironment > Environment > Background mode Sky with a Sky resource; its sky_material is PanoramaSkyMaterial (use .hdr or .exr), ProceduralSkyMaterial or PhysicalSkyMaterial. Ambient Light source: Background, Disabled, Color or Sky (Sky Contribution 1.0 by default, plus Energy); Reflected Light source: Background, Disabled or Sky. Sky.radiance_size defaults to 256 (up to 2048) and process_mode is Automatic, Quality, Incremental or Real-Time (the fast real-time filter needs 256). In the Import dock, Process > HDR Clamp Exposure removes sparkles caused by an unclipped sun. ReflectionProbe node: update_mode Once (default) or Always, Box Projection, Interior, Ambient mode, Intensity; up to 4 probes blend at a point, Forward+ allows 64 by default, Mobile 8 per mesh, Compatibility 2."
+  },
+  "vr": "Prefiltered cubemaps do not depend on the viewer, so they cost the same in both eyes, but wrong parallax on a local probe is easy to see in stereo: use box projection and place probes close to the room they describe. Smooth surfaces shimmer if the prefiltered mips are too sharp, so cap the base resolution (128 per face is common) and keep roughness above a small floor. On standalone headsets bake probes and SH instead of recapturing every frame.",
+  "avoid": "Skip IBL in flat, toon, pixel-art and 2D games where a two-color hemisphere ambient does the job. Do not use one global sky probe inside rooms; use baked local probes or a GI system plus specular occlusion. If the engine already has a Sky Light, Environment or Reflection Probe system, set it up instead of writing a prefilter. For a day and night cycle prefer a procedural sky with a re-captured probe (spread over several frames) over a library of fixed HDRIs.",
+  "verify": "White furnace test: put a white Lambertian sphere (albedo 1) in a constant environment of radiance 1.0; the SH diffuse output must be 1.0 within 0.01, which checks the constants and the divide by pi. Repeat with a specular-only sphere (F0 = 1): it should stay within about 5 percent of 1.0 for roughness up to 0.3 and fall at high roughness unless you add multiple-scattering compensation, so log the curve. Compare irradianceSH against a brute-force cubemap convolution for 64 random normals: average error under 3 percent (the paper reports about 1 percent average, 9 percent worst case). Log the brightest environment texel before and after clamping; it must be finite and below 65504. Render a closed box lit only by the outdoor probe: with specular occlusion on, its interior should be below 1 percent of the exterior luminance.",
+  "terms": [
+   "SH lighting",
+   "spherical harmonics lighting",
+   "irradiance map",
+   "irradiance environment map",
+   "ambient probe",
+   "light probe",
+   "Sky Light",
+   "skylight",
+   "Reflection Probe",
+   "Reflection Capture",
+   "HDRI",
+   "HDRI Sky",
+   "environment map",
+   "cubemap lighting",
+   "split-sum approximation",
+   "prefiltered environment map",
+   "radiance map",
+   "BRDF LUT",
+   "DFG LUT",
+   "specular occlusion",
+   "Environment Lighting",
+   "ambient light (Godot)",
+   "skybox lighting"
+  ]
+ },
+ "lighting-models": {
+  "prompt": "Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 screen tiles x 24 exponential depth slices), run a compute pass each frame that tests every visible light's bounding sphere against each cluster and writes a compact light-index list, then in the pixel shader find the cluster from screen position and view depth and loop only over its lights. Give every light a finite range so culling works, keep a per-cluster cap (e.g. 64) and show a heatmap debug view of lights per cluster. On overflow, fall back to a conservative light list and count affected clusters. Compare against an uncapped reference.",
+  "symptoms": [
+   "frame time jumps when a few more point lights are added",
+   "lights pop on and off as objects move between them",
+   "objects only receive the 4-8 nearest lights",
+   "MSAA does not work with the deferred path",
+   "high GPU bandwidth even with simple materials"
+  ],
+  "engines": {
+   "unity": "URP: choose Forward, Forward+ or Deferred on the Universal Renderer asset; Forward+ removes the per-object light cap. HDRP is tiled/clustered with deferred or forward lit materials. Check light counts with the Rendering Debugger.",
+   "unreal": "Deferred by default with tiled/clustered light culling; the Forward Shading project setting exists mainly for VR and MSAA. Use the Light Complexity view mode to see overlap.",
+   "godot": "Forward+ is clustered forward; Mobile is a simpler forward renderer with per-object light limits; Compatibility targets old GPUs and WebGL. Lights per cluster are visible in the Cluster debug draw modes."
+  },
+  "vr": "VR usually favors forward (or clustered forward): MSAA is the cheapest clean anti-aliasing for stereo, and tile-based mobile GPUs on standalone headsets pay heavily for G-buffer bandwidth. Keep dynamic light counts low and ranges short; at 90 Hz the whole frame is 11.1 ms for two eyes.",
+  "avoid": "Don't change the rendering path (forward, deferred, clustered) unless a profile shows light count or G-buffer bandwidth as the cost; switching can break custom shaders, MSAA and transparency. With fewer than about 8 dynamic lights, or on mobile and standalone VR, plain forward is usually right. Don't write your own clustered renderer inside Unity, Unreal or Godot; use the engine's Forward+ or deferred path.",
+  "verify": "Measure frame time at 10, 50, 200 and 500 dynamic lights from the same camera position on the target GPU: clustered cost should grow slowly, plain forward roughly linearly. Turn on the engine's light-count debug view and check that the maximum lights per cluster stays under the cap (for example 64) and that no light has an unbounded range. Compare screenshots of the old and new path with the same lights; they should match except for the known differences.",
+  "terms": [
+   "forward rendering",
+   "deferred rendering",
+   "Forward+",
+   "clustered forward",
+   "tiled deferred",
+   "G-buffer",
+   "many lights",
+   "visibility buffer",
+   "light culling",
+   "MegaLights",
+   "tiled shading",
+   "light limit per object"
+  ]
+ },
+ "shadow-resolution": {
+  "prompt": "Fit stable light-space bounds to each split, snap the origin to a texel and blend across split boundaries. Compare caster draws with virtual page requests and invalidations on an equivalent camera route.",
+  "symptoms": [
+   "sun shadows swim when the camera pans",
+   "shadow page cache keeps invalidating"
+  ],
+  "engines": {
+   "unity": "Compare URP cascade splits and shadow distance.",
+   "unreal": "Use Virtual Shadow Map cache visualization and inspect moving casters.",
+   "godot": "Tune DirectionalLight3D split distances and blend splits."
+  },
+  "vr": "Fit shared cascades to both eye frusta to prevent unilateral cutoffs.",
+  "avoid": "Use one map for a small fixed arena if the smallest required shadow already resolves.",
+  "verify": "Measure near texel size, seam movement under a slow pan and caster work with wind on and off.",
+  "terms": [
+   "CSM",
+   "PSSM",
+   "virtual shadow maps",
+   "shadow clipmaps",
+   "texel snapping"
+  ]
+ },
+ "ray-tracing": {
+  "prompt": "Add hybrid ray-traced shadows: keep rasterised G-buffer, build one BLAS per static mesh at load (prefer fast trace), refit skinned meshes each frame with full rebuilds every N frames, rebuild the TLAS each frame, and in a compute pass use inline ray queries (RayQuery) from each pixel toward one jittered point on the light with ACCEPT_FIRST_HIT_AND_END_SEARCH. Trace at 1 ray per pixel, mark alpha-tested geometry non-opaque only where needed, then denoise. Log BLAS build time, TLAS build time and trace time separately.",
+  "symptoms": [
+   "GPU frame time spikes when many skinned characters appear",
+   "ray-traced shadows look noisy or speckled",
+   "frame time scales with how many rough reflective surfaces are on screen",
+   "foliage makes ray tracing much slower",
+   "acne or dark speckles on surfaces with RT shadows"
+  ],
+  "engines": {
+   "unity": "HDRP only: enable DXR in the HDRP asset and use ray-traced shadows, reflections, AO and GI overrides; the RayTracingAccelerationStructure API is available for custom passes. Since Unity 6.5 HDRP is in maintenance mode (no new features planned) and URP has no ray-traced overrides.",
+   "unreal": "Enable Support Hardware Ray Tracing; Lumen can use it for GI and reflections, plus ray-traced shadows and translucency. Use ProfileGPU and ray tracing debug views to find costly instances.",
+   "godot": "No built-in hardware ray tracing in the stable release at time of writing; SDFGI and VoxelGI give ray-traced-style effects through software tracing of distance fields and voxels."
+  },
+  "vr": "Not practical on standalone headsets (no RT hardware, strict thermal budgets). On PC VR and PSVR2-class hardware, two eyes at high resolution and 90-120 Hz leave very little for rays; if used at all, keep it to low-resolution, low-ray-count effects like soft shadows for a few lights, and keep the denoiser stable between eyes.",
+  "avoid": "Don't add ray tracing for consoles' base mode, mobile, standalone VR, or GPUs without RT hardware, or when baked lighting already looks right. In Godot there is no built-in hardware ray tracing, so use SDFGI or VoxelGI. In Unity it is HDRP only, and HDRP is in maintenance mode (no new features planned), so don't start a new project around it without telling the person.",
+  "verify": "Log BLAS build, TLAS build, trace and denoise times separately in the GPU profiler and compare the total with a budget you agree on first (for example 3 ms at 1080p, 60 fps). Render a flat plane with only the ray-traced shadow visible: no speckles (acne) should show. Capture RT on and off from a fixed camera. Compare refitting skinned meshes with full rebuilds, and report rays per pixel.",
+  "terms": [
+   "RTX",
+   "DXR",
+   "DirectX Raytracing",
+   "hardware ray tracing",
+   "BLAS",
+   "TLAS",
+   "acceleration structure",
+   "Vulkan ray tracing",
+   "RT cores",
+   "RayTracingAccelerationStructure",
+   "inline ray queries",
+   "two-level BVH"
+  ]
+ },
+ "soft-shadows": {
+  "prompt": "Search a bounded region in linear light distance, reject non-blockers, return lit when none remain and estimate penumbra width as sourceWidth × (receiver − blocker) / blocker. Convert to map texels using the projection. Filter comparisons.",
+  "symptoms": [
+   "shadows look equally blurry at every height",
+   "contact shadows are too soft"
+  ],
+  "engines": {
+   "unity": "Inspect HDRP area shadow filtering and PCSS settings where supported.",
+   "unreal": "Compare contact hardening under source radius changes and profile shadow filtering.",
+   "godot": "Use light size and shadow filter controls on a supported renderer."
+  },
+  "vr": "Keep sample patterns consistent between eyes and inspect moving grain.",
+  "avoid": "Use fixed PCF when contact width barely changes or the search dominates GPU cost.",
+  "verify": "Check zero gap, no blockers and a twofold change in source width at fixed depths.",
+  "terms": [
+   "PCF",
+   "PCSS",
+   "penumbra",
+   "blocker search"
+  ]
+ },
+ "light-probes": {
+  "prompt": "Project linear incident radiance onto real orthonormal SH with solid-angle weights. Apply Lambertian band factors π, 2π/3 and π/4 once, then divide by π for unit diffuse reflection. Interpolate matching coefficients in a common frame.",
+  "symptoms": [
+   "moving characters receive flat ambient light",
+   "probe lighting rotates with the camera"
+  ],
+  "engines": {
+   "unity": "Check LightProbes.GetInterpolatedProbe against a matte test sphere.",
+   "unreal": "Visualize volumetric lightmap samples near doorways.",
+   "godot": "Compare LightmapGIProbe placements along the character path."
+  },
+  "vr": "Share world-space coefficients and evaluate per-eye surface normals consistently.",
+  "avoid": "Keep a filtered environment map for sharp view-dependent reflections.",
+  "verify": "Project constant radiance and recover uniform output. Rotate a directional source by 90° and check the lobe follows it.",
+  "terms": [
+   "SH9",
+   "spherical harmonics",
+   "irradiance probes",
+   "PRT"
+  ]
+ },
+ "dynamic-gi": {
+  "prompt": "Track directional mean distance and second moment per probe. Weight interpolation by estimated visibility, normalize surviving weights and invalidate history on large changes. Record the probe update budget and lag.",
+  "symptoms": [
+   "indirect light leaks through a wall",
+   "bounce light changes too slowly"
+  ],
+  "engines": {
+   "unity": "Compare probe volume coverage with an HDRP real-time GI reference.",
+   "unreal": "Inspect Lumen Surface Cache coverage and isolate screen traces.",
+   "godot": "Inspect VoxelGI or SDFGI coverage before implementing a custom probe grid."
+  },
+  "vr": "Share the world cache and budget view-dependent traces for both eyes.",
+  "avoid": "Use baked lightmaps when geometry and lighting never change.",
+  "verify": "Close a door and plot leak intensity and frames to settle. Check probes inside geometry before raising ray count.",
+  "terms": [
+   "DDGI",
+   "RTXGI",
+   "Lumen",
+   "irradiance fields",
+   "probe hysteresis"
+  ]
+ },
+ "bvh-construction": {
+  "prompt": "Bin centroids per axis, accumulate counts and full primitive bounds from both ends, then minimize Ctrav + Cisect × (AL NL + AR NR) / Aparent. Compare against the leaf cost and reject empty partitions.",
+  "symptoms": [
+   "rays visit both children too often",
+   "BVH misses long thin triangles"
+  ],
+  "engines": {
+   "unity": "Benchmark a CPU or compute BVH separately from the opaque hardware builder.",
+   "unreal": "Separate mesh build and trace timings in ray tracing diagnostics.",
+   "godot": "Prototype a flat node array with AABB bounds in a compute buffer."
+  },
+  "vr": "Reuse geometry acceleration across both eye views.",
+  "avoid": "Prefer a fast rebuild if the object disappears before enough rays amortize the search.",
+  "verify": "Replay the same rays through both trees and brute force. Compare nearest hits, build time and total node and primitive tests.",
+  "terms": [
+   "SAH",
+   "binned BVH",
+   "bounding volume hierarchy",
+   "BVH refit"
+  ]
+ },
+ "path-tracing": {
+  "prompt": "Write a path tracer for the reference/photo mode: per pixel, trace a camera ray, at each hit do next-event estimation to one light chosen by power (with MIS against BRDF sampling), sample the next direction from the BRDF, apply Russian roulette after 3 bounces, accumulate progressively while the camera is still, and reset on any change. For real-time, use ReSTIR DI for direct lighting with temporal and spatial reuse at 1 spp, and feed the result plus albedo, normal, depth and motion vectors to a denoiser.",
+  "symptoms": [
+   "image is grainy and only clears up when the camera stops",
+   "bright single-pixel fireflies sparkle",
+   "small bright lights are lost in noise",
+   "frame time is fine but the denoised image is blurry or smeared",
+   "scenes with many lights are much noisier than scenes with one"
+  ],
+  "engines": {
+   "unity": "HDRP Path Tracing override: progressive, accumulates while the camera is still; intended for reference and cinematics, with the OptiX/OIDN denoisers available.",
+   "unreal": "The Path Tracer viewport/MRQ mode is an offline-quality reference that accumulates samples; real-time games instead use Lumen or RTXDI/ReSTIR via the NVIDIA plugins.",
+   "godot": "No built-in path tracer; bake references with LightmapGI or an external renderer, and compare screenshots."
+  },
+  "vr": "Real-time path tracing is out of reach for standalone VR and impractical for PC VR and PSVR2 at 90-120 Hz stereo. Use a path tracer offline to bake lightmaps and probes, or as a reference to check that baked VR lighting matches.",
+  "avoid": "Don't ship a path tracer as the main real-time mode, and don't write one in-house when the engine has one (Unreal Path Tracer, Unity HDRP Path Tracing, Blender Cycles); HDRP is in maintenance mode, so don't expect new features. Use it as a reference for tuning raster or baked lighting, and for photo modes. It is out of reach for VR and consoles' main mode.",
+  "verify": "Run a convergence test: render at 16, 64, 256 and 1024 samples and measure error against a 4096-sample reference; each 4x in samples should halve the error. Run a white-furnace test: a white diffuse sphere in a uniform white environment must render as 1.0 within 0.01. Assert that accumulation resets when the camera or a light moves, and count fireflies (pixels over 10x the median).",
+  "terms": [
+   "Monte Carlo path tracing",
+   "Monte Carlo rendering",
+   "unbiased rendering",
+   "RTXDI",
+   "ReSTIR",
+   "ReSTIR GI",
+   "RTX Remix",
+   "offline renderer",
+   "progressive rendering",
+   "reference renderer",
+   "ground truth rendering",
+   "Path Tracer viewport"
+  ]
+ },
+ "restir": {
+  "prompt": "Use candidate weight target / proposal. Store winner, weight sum and M. Re-evaluate the target at the destination before merging compatible reservoirs. Normalize by M times the selected target and test final visibility. Reject stale light IDs and invalid reprojections.",
+  "symptoms": [
+   "too many shadow rays for thousands of lights",
+   "reservoir reuse changes brightness"
+  ],
+  "engines": {
+   "unity": "Prototype reservoirs in compute buffers and reset on camera cuts.",
+   "unreal": "Validate a custom direct-light pass against the path tracer.",
+   "godot": "Use ping-pong storage buffers in RenderingDevice and compare with a small exhaustive loop."
+  },
+  "vr": "Keep screen history separate per eye and check binocular noise.",
+  "avoid": "Sum a short culled light list exactly when it costs less than reuse and validation.",
+  "verify": "Freeze a small light set. Compare long-run means with exhaustive shading and check brightness after changing the number of candidates.",
+  "terms": [
+   "ReSTIR DI",
+   "reservoir resampling",
+   "RTXDI",
+   "RIS"
+  ]
+ },
+ "denoising": {
+  "prompt": "Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history where depth or normal differ beyond thresholds, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping; clamp history to the neighborhood color box to limit ghosting; remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.",
+  "symptoms": [
+   "ghost trails behind moving characters in reflections or GI",
+   "a light switches off but the room fades to dark over a second",
+   "noisy halos appear around objects as they move (disocclusion)",
+   "blotchy, crawling patterns on flat walls",
+   "textures look smeared on surfaces with ray-traced lighting"
+  ],
+  "engines": {
+   "unity": "HDRP has built-in denoisers on each ray-traced effect (and temporal accumulation for path tracing); the NVIDIA DLSS package exposes Ray Reconstruction in recent HDRP versions on supported GPUs.",
+   "unreal": "Lumen and ray-traced effects have built-in denoisers; the NVIDIA DLSS plugin adds Ray Reconstruction, and the NRD/RTXDI branches and plugins expose NVIDIA's denoisers.",
+   "godot": "No ray-traced denoiser is needed for its built-in GI; SDFGI and VoxelGI use temporal and spatial filtering internally, and TAA/FSR2 handle general temporal noise."
+  },
+  "vr": "Temporal denoisers are dangerous in VR: head motion causes constant disocclusion, ghosting is very visible, and differences between the two eyes' denoised results break stereo. If you trace anything in VR, denoise both eyes consistently, keep history short and prefer signals that are already low-noise (baked or probe-based).",
+  "avoid": "Don't denoise images that already have plenty of samples (offline renders, baked lighting), and don't hand-write a denoiser when the engine or a vendor library (NRD, DLSS Ray Reconstruction, OIDN) is available; write your own only for simple signals such as shadows or AO. In VR, temporal denoising causes ghosting and eye differences, so prefer low-noise sources. Don't run TAA or an upscaler on the noisy image before the denoiser.",
+  "verify": "Render a 1-sample frame, the same frame denoised, and a 1024-sample reference. The denoised image's error against the reference (RMSE or SSIM) should be well below the noisy image's, for example under a quarter. Move a light at constant speed and count the frames until a pixel's brightness is within 10% of its target, to measure lag and trails. Check texture detail is unchanged (compare sharpness in a textured area before and after) and that the pass costs 1-3 ms.",
+  "terms": [
+   "denoiser",
+   "NRD",
+   "NVIDIA Real-Time Denoisers",
+   "SVGF",
+   "ReBLUR",
+   "OptiX denoiser",
+   "OIDN",
+   "Open Image Denoise",
+   "DLSS Ray Reconstruction",
+   "ray reconstruction",
+   "temporal accumulation",
+   "noisy ray tracing"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "gpu-architecture": {
+  "question": "Adding one more texture lookup and a few temporaries pushed a post-process shader from 48 to 96 registers per thread. Its math barely changed, but it got 40 percent slower. What is the likely reason?",
+  "answers": [
+   "Half as many warps fit on each core, so there are too few to switch to while texture reads are in flight",
+   "The shader now exceeds the warp size of 32, so each pixel is split across two warps and runs twice",
+   "More registers force the GPU to lower its clock speed, slowing every instruction of the shader"
+  ],
+  "why": "Registers per core are fixed. Doubling registers per thread halves resident warps, so while some warps wait hundreds of cycles on memory, there may be nothing left to run. Lower occupancy, worse latency hiding, slower shader."
+ },
+ "compute-shaders": {
+  "question": "A 64-thread reduction kernel dispatches ceil(1000 / 64) = 16 groups and calls workgroupBarrier(). What happens if you put if (gid.x >= 1000) return; above the barrier?",
+  "answers": [
+   "The last workgroup can hang or fail validation because 24 tail threads never reach the barrier",
+   "Only threads inside the same hardware warp synchronize, so tail returns safely skip the wait",
+   "The dispatcher silently drops the partial 16th workgroup and executes only the first 15 groups"
+  ],
+  "why": "Every thread in a workgroup must reach a workgroupBarrier() in uniform control flow. Pad tail threads with identity values (0 for sum) instead of returning before the barrier.",
+  "practice": [
+   {
+    "question": "Why does reducing in shared memory and calling one atomicAdd per 64-thread workgroup beat calling atomicAdd from every thread?",
+    "answers": [
+     "It cuts global atomic contention 64x by reducing in fast on-chip workgroup memory first",
+     "Hardware compute pipelines cap global atomicAdd throughput to one instruction per workgroup",
+     "Workgroup shared memory automatically orders writes from index 0 to N without barrier stalls"
+    ],
+    "why": "If every thread atomically updates one global counter, thousands of lanes serialize on a single cache line. Reducing locally in shared memory emits one global atomic per group."
+   }
+  ]
+ },
+ "webgpu": {
+  "question": "A player opens your WebGPU-only web game in Safari on an older iPhone stuck below iOS 26. What happens, and what architecture handles it?",
+  "answers": [
+   "navigator.gpu is undefined so the game fails to launch unless you feature-detect and fall back to WebGL2",
+   "Safari transparently translates WebGPU compute and render passes onto WebGL2 at reduced frame rate",
+   "Installing Chrome on that iPhone enables WebGPU automatically because Chrome ships its own GPU engine"
+  ],
+  "why": "WebGPU requires iOS 26+ on iOS (and all iOS browsers use WebKit). Feature-detecting navigator.gpu and shipping a WebGL2 fallback ensures older mobile devices still play cleanly.",
+  "practice": [
+   {
+    "question": "Porting a WebGL2 engine to WebGPU slashed per-frame draw overhead, yet the game still freezes for 80 ms whenever a new material enters view. What WebGPU API call eliminates those stalls?",
+    "answers": [
+     "Pre-compile GPURenderPipeline objects asynchronously during loading using createRenderPipelineAsync()",
+     "Rebuild GPUBindGroup objects inside requestAnimationFrame so shaders stay warm in driver cache",
+     "Pass powerPreference: 'high-performance' to requestAdapter() to skip WGSL pipeline validation"
+    ],
+    "why": "Calling synchronous createRenderPipeline() on first visible draw still stalls the main thread while compiling backend shaders. Pre-building pipelines with createRenderPipelineAsync() moves compilation off the render frame."
+   }
+  ]
+ },
+ "gpu-particles": {
+  "question": "A GPU particle system reads the alive count back each frame to issue the draw call with the right instance count. The effect looks right but the frame rate halves. What is the standard fix?",
+  "answers": [
+   "Write the count into an indirect argument buffer on the GPU and draw with DrawIndirect",
+   "Read the count back every fourth frame and draw the maximum particle count in between",
+   "Move the simulation back to the CPU so the count is known before the draw is recorded"
+  ],
+  "why": "Reading back forces the CPU to wait for the GPU to finish the simulation (or to use stale data from frames ago), serializing the pipeline. An indirect draw takes its instance count from GPU memory, so the CPU never needs to know it."
+ },
+ "parallel-prefix-sum": {
+  "question": "A compaction pass uses one atomicAdd per live particle to get output slots. It is correct, but particles flicker in draw order every frame and sorting by depth breaks. What does a scan-based compaction add?",
+  "answers": [
+   "Stable order: each live particle writes to the exact count of live items before it",
+   "Fewer duplicates: exclusive scan filters out particles written twice by atomics",
+   "Faster atomics: prefix sums pre-assign memory banks so thread writes don't collide"
+  ],
+  "why": "Atomic counters hand out slots in whatever order threads happen to arrive, which changes every frame. An exclusive scan over the alive flags gives each particle the count of live particles before it, so the compacted order matches the input order every frame."
+ },
+ "async-compute": {
+  "question": "You moved SSAO to an async compute queue so it overlaps the G-buffer pass, expecting to hide its 2.5 ms. The frame got 0.3 ms slower instead. What is the most likely cause?",
+  "answers": [
+   "Both passes are bandwidth-bound, so overlapping them saturates memory and adds contention",
+   "Async compute queues run at reduced shader clocks, making SSAO take longer to finish",
+   "Compute queues lack texture-cache access, forcing SSAO onto a slower buffer fetch path"
+  ],
+  "why": "Async compute only helps when the two jobs are limited by different units. Two bandwidth-bound passes share one saturated bus, so compute gets leftovers, finishes late, the consumer waits on the fence, and cache contention (the async tax) slows both. Pair SSAO with a geometry-bound pass, such as shadow maps, instead."
+ },
+ "gpu-radix-sort": {
+  "question": "A GPU radix sort of particle depths comes out almost sorted, but particles at equal low digits are scrambled after later passes. The histogram and scan check out. What is wrong?",
+  "answers": [
+   "The scatter is not stable: keys with the same digit lose the order earlier passes gave them",
+   "The digit is too small: 4-bit digits cannot represent depths with more than 16 distinct values",
+   "The histogram uses atomics, so counts are approximate and slots overlap between blocks"
+  ],
+  "why": "LSD radix sort works only because each pass keeps the previous order among keys with equal digits. If threads write equal-digit keys in arbitrary order (for example with a per-digit atomic counter), the work of earlier passes is undone."
+ },
+ "gpu-driven-rendering": {
+  "question": "You moved culling to a compute shader with indirect draws. The CPU frame time dropped from 9 ms to 2 ms, but GPU time barely changed. Is something wrong?",
+  "answers": [
+   "No: GPU-driven rendering mainly removes CPU work; the GPU still draws the same visible triangles",
+   "Yes: the compute pass must be reading results back to the CPU, which hides the GPU saving",
+   "Yes: indirect draws cannot use the depth buffer, so the GPU now draws everything twice"
+  ],
+  "why": "Ubisoft's SIGGRAPH 2015 talk reports one to two orders of magnitude fewer draw calls but only a modest GPU saving. The win is CPU time that no longer grows with object count. GPU savings come later, from finer culling such as clusters and Hi-Z occlusion.",
+  "practice": [
+   {
+    "question": "A scene with 25,000 props uses instancing, yet the CPU render thread still burns 7 ms culling bounds and recording draw calls. How does GPU-driven culling remove that CPU bottleneck?",
+    "answers": [
+     "A compute shader tests bounds against frustum/Hi-Z and appends survivors to an indirect buffer",
+     "The CPU merges all 25,000 props into one static vertex buffer so culling happens once at load",
+     "The vertex shader culls off-screen instances early while the CPU still submits 25,000 draws"
+    ],
+    "why": "Moving frustum + occlusion culling into a compute pass that fills DrawIndexedIndirect arguments lets the CPU issue a handful of indirect calls regardless of instance count."
+   }
+  ]
+ }
+}

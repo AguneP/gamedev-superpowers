@@ -1,0 +1,379 @@
+{
+ "authority-models": {
+  "prompt": "Write down an authority table: for each piece of state (position, health, inventory, score, doors, cosmetics) name the owner. Default to server authority for anything that affects other players, the score or the economy. Let clients send requests (inputs or intents), never results. Validate every request on the server (range, cooldown, ownership, rate). Use client-side prediction for the local player's movement and cosmetic-only client authority where cheating cannot matter.",
+  "symptoms": [
+   "items duplicated between players",
+   "cheaters teleport or grant items",
+   "two players both win the same pickup",
+   "game state differs per player"
+  ],
+  "engines": {
+   "unity": "Netcode for GameObjects is server-authoritative by default; use server RPCs for requests and NetworkVariables written only by the server. Client-owned NetworkTransform is a deliberate client-authority exception.",
+   "unreal": "The server is authoritative; clients call Server RPCs on owned actors, and the server validates with WithValidation and replicates the result.",
+   "godot": "Use set_multiplayer_authority to choose the owner per node; send requests with RPCs to the server (peer 1) and replicate results with MultiplayerSynchronizer."
+  },
+  "vr": "Hands and head move too fast to wait for a server; keep them client-authoritative (predicted) for presentation and let the server own interactions that change shared state.",
+  "avoid": "Do not pay for dedicated servers and full validation in a small co-op or local-network game among friends where cheating does not matter; host authority is enough there.",
+  "verify": "Write a hostile client test: send pickup requests from out of range, repeated requests, and requests for items another player owns, and assert the server rejects them and state is unchanged. Have two clients grab the same item within 5 ms under simulated latency and assert exactly one owner results on every machine.",
+  "terms": [
+   "authority",
+   "authoritative server",
+   "client authority",
+   "host authority",
+   "dedicated server",
+   "cheat prevention"
+  ]
+ },
+ "rpc-replication": {
+  "prompt": "Send an open request with a gate ID. Validate the sender and range on the server, set the open flag once and initialize each observer from that flag. Test joining before and after the change.",
+  "symptoms": [
+   "gate stays closed for late joiners",
+   "RPC arrived before the state",
+   "reconnecting loses a switch"
+  ],
+  "engines": {
+   "unity": "In Netcode for GameObjects use an [Rpc(SendTo.Server)] request and a server-written NetworkVariable<bool>. Apply its current value in OnNetworkSpawn.",
+   "unreal": "Route Server RPCs through an owned actor. Replicate the flag with RepNotify and share pose logic with initialization.",
+   "godot": "Check multiplayer.get_remote_sender_id() inside the request RPC. Synchronize the flag with MultiplayerSynchronizer."
+  },
+  "vr": "Keep local hand feedback immediate while waiting for confirmation. Let the shared gate follow the confirmed state.",
+  "avoid": "Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.",
+  "verify": "Join-late test: on the host open the gate, then connect a second client and assert it reads gate.open == true on the first frame after spawn (log the value). Send a request from a wrong sender or from out of range and assert the server ignores it and the flag is unchanged. Deliver the same request twice and assert the final state equals one delivery. Repeat with network emulation of 150 ms latency and 2% loss and assert all peers converge within about one second of the last change.",
+  "terms": [
+   "RPC",
+   "remote procedure call",
+   "NetworkVariable",
+   "RepNotify",
+   "replicated variables",
+   "late joiner",
+   "Netcode for GameObjects",
+   "MultiplayerSynchronizer",
+   "MultiplayerSpawner",
+   "replication",
+   "server RPC",
+   "state synchronization"
+  ]
+ },
+ "network-interpolation": {
+  "prompt": "Buffer snapshots by server timestamp. Subtract transit and a jitter allowance from estimated server time once. Blend the two positions around that target and use spherical interpolation for rotations. If the newer sample is missing, hold or extrapolate briefly. This demo caps prediction at 250 ms.",
+  "symptoms": [
+   "other players jitter or teleport",
+   "remote players move smoothly but are hard to hit",
+   "characters slide past corners and snap back",
+   "movement is choppy at 20 Hz send rate"
+  ],
+  "engines": {
+   "unity": "Netcode for GameObjects: NetworkTransform interpolation (and its buffer settings); Netcode for Entities: GhostAuthoring interpolated vs predicted ghosts.",
+   "unreal": "Character movement smooths simulated proxies (NetworkSmoothingMode = Exponential/Linear); Network Prediction plugin for custom pawns.",
+   "godot": "MultiplayerSynchronizer replicates state; interpolate in _process from buffered snapshots (no built-in buffer)."
+  },
+  "vr": "Remote players' heads and hands are interpolated the same way; send hand poses at a steady rate and smooth them, since jittery remote hands are very visible in VR.",
+  "avoid": "Do not interpolate the local player: it makes your own character lag behind input, so use prediction there. Snapshot interpolation does not fit deterministic lockstep or rollback games, where every peer simulates the same state. If updates arrive every frame on a LAN or in a small co-op game, the engine's own smoothing (NetworkTransform interpolation, character movement smoothing) is enough; do not write a buffer unless remote objects visibly stutter. Remote objects that snap at 10-30 Hz updates are the signal to interpolate. Shots that feel late are a lag-compensation problem, not an interpolation one.",
+  "verify": "Run with simulated 150 ms latency, 30 ms jitter and 2% loss at a 20 Hz send rate. Record a remote entity's position every rendered frame for 10 s and assert the largest frame-to-frame step is under 2x the median step (no snapping). Count frames with an empty buffer (extrapolating) and assert they are under 1%, and that extrapolation never exceeds the cap (250 ms). Assert the render delay equals your configured value within one frame. Teleport an entity and assert nothing is blended across the jump.",
+  "terms": [
+   "snapshot interpolation",
+   "entity interpolation",
+   "dead reckoning",
+   "extrapolation",
+   "jitter buffer",
+   "interpolation delay",
+   "rollback netcode",
+   "GGPO",
+   "netcode rollback",
+   "NetworkTransform",
+   "smoothing remote players",
+   "choppy remote players"
+  ]
+ },
+ "client-prediction": {
+  "prompt": "Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (about 200 ms).",
+  "symptoms": [
+   "your own character responds a ping-length after you press a key",
+   "you snap back or rubber-band when the server corrects you",
+   "you shot right at someone but the hit did not count",
+   "movement feels fine on LAN but terrible at 100 ms",
+   "client and server disagree on doors, lifts or physics objects"
+  ],
+  "engines": {
+   "unity": "Netcode for Entities: predicted ghosts (GhostAuthoringComponent > Predicted), PredictedSimulationSystemGroup, IInputComponentData with automatic rollback/resimulation; Netcode for GameObjects has no built-in prediction.",
+   "unreal": "CharacterMovementComponent client prediction via FSavedMove_Character and ServerMove/ClientAdjustPosition; Network Prediction plugin or the Mover plugin (UE 5.4+, still marked experimental) for custom pawns.",
+   "godot": "No built-in prediction: buffer numbered inputs, replay on server snapshot from MultiplayerSynchronizer/RPCs, or use a community addon such as netfox."
+  },
+  "vr": "The local head and hands are never predicted or corrected by the server; they always follow tracking. Predict only locomotion and held objects, and correct with gentle blending, because a server snap that moves the camera can cause motion sickness.",
+  "avoid": "Don't add prediction and reconciliation to turn-based, lockstep or local-only games, or when latency is so low (about 50 ms or less) that waiting for the server feels fine. If the engine already predicts (Unreal's CharacterMovementComponent, Netcode for Entities predicted ghosts), use it and write your own only for custom movement. Predict only the local player; other players are interpolated. If your movement runs through a physics engine that is not deterministic on a fixed step, prediction will correct constantly.",
+  "verify": "Run client and server with simulated latency of 50, 100 and 200 ms and about 2% packet loss, using the transport's network simulator or Unreal's `Net PktLag` and `Net PktLoss` console commands. Log the difference between predicted and server position at every acknowledgement: with identical code it should be near zero on open ground, and corrections per minute should be rare. Assert the same input sequence gives identical state on client and server. Check the smoothing: no single-frame position jump over about 5 cm at 60 fps, and press-to-motion delay of one frame at every ping.",
+  "terms": [
+   "prediction and reconciliation",
+   "server reconciliation",
+   "input prediction",
+   "rubber banding",
+   "CharacterMovementComponent prediction",
+   "Mover plugin",
+   "Network Prediction",
+   "netfox",
+   "resimulation",
+   "predicted ghosts",
+   "server correction",
+   "lag hiding"
+  ]
+ },
+ "tick-rate-bandwidth": {
+  "prompt": "Choose the simulation tick and the send rate from the genre: 60–128 Hz for competitive shooters with few players, 20–30 Hz for large-player-count and slower games. Compute bytes per client per second as rate × (packet headers + relevant entities × bytes per entity) and keep it under a per-client budget measured on the worst target connection. Reduce with interest management, per-entity priority and rate, quantization and delta compression before lowering the tick. Set the client interpolation delay to about two send intervals plus expected jitter.",
+  "symptoms": [
+   "enemies are behind where they appear",
+   "server bandwidth bill too high",
+   "players on mobile data lag",
+   "hit registration feels off"
+  ],
+  "engines": {
+   "unity": "Set NetworkManager tick rate (Netcode for GameObjects) and NetworkTransform thresholds; inspect bytes with the Network Profiler or Multiplayer Tools' Runtime Network Stats Monitor.",
+   "unreal": "Tune NetServerMaxTickRate, per-actor NetUpdateFrequency and MinNetUpdateFrequency, and check bandwidth with the Network Profiler and `stat net`.",
+   "godot": "Set Engine.physics_ticks_per_second for the simulation and the replication interval on MultiplayerSynchronizer; measure with the debugger's Network Profiler."
+  },
+  "vr": "Head and hand poses update at display rate locally but can be sent at 20–30 Hz with interpolation; bandwidth per avatar is three poses, so keep them quantized.",
+  "avoid": "Do not raise tick rate as a cure-all; above what the client can render or the network can carry, it only adds cost. Turn-based and slow games do not need more than a few updates a second.",
+  "verify": "Log bytes sent per client per second in a full match and compare with the computed budget; the 95th percentile must stay under it. Measure the visible lag of a strafing target (rendered versus server position) at each candidate rate and choose the lowest rate that meets the design target.",
+  "terms": [
+   "tick rate",
+   "send rate",
+   "update rate",
+   "bandwidth budget",
+   "snapshot rate",
+   "cl_updaterate",
+   "128 tick"
+  ]
+ },
+ "interest-management": {
+  "prompt": "Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.",
+  "symptoms": [
+   "bandwidth spikes in crowds",
+   "players pop in near a boundary",
+   "replication graph sends too much"
+  ],
+  "engines": {
+   "unity": "In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.",
+   "unreal": "Start with actor relevancy and NetCullDistanceSquared. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).",
+   "godot": "Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells."
+  },
+  "vr": "Group the head and hands of a remote avatar so they appear together. Keep tracking local.",
+  "avoid": "Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.",
+  "verify": "Log outbound bytes per client per second with N entities spread over the world (try 1,000), once with broadcasting and once filtered. In the crowded area assert each client stays under your budget, and the sent entity count equals the number inside the radius plus your gameplay rules. Walk an observer back and forth over the edge for 30 s and assert no more than about two spawn or despawn events per crossing (wider exit radius works). Assert a newly revealed entity arrives with its full baseline on the same tick. Repeat with 150 ms latency and 2% loss.",
+  "terms": [
+   "relevancy",
+   "area of interest",
+   "AOI",
+   "network culling",
+   "NetCullDistanceSquared",
+   "Replication Graph",
+   "Iris",
+   "NetworkShow",
+   "NetworkHide",
+   "visibility filter",
+   "bandwidth reduction",
+   "network LOD"
+  ]
+ },
+ "lag-compensation": {
+  "prompt": "Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND (e.g. 200 ms). Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.",
+  "symptoms": [
+   "players must aim ahead of moving targets by their ping",
+   "'I was already behind the wall' complaints in killcams",
+   "hit markers appear but no damage is dealt",
+   "high-ping players dominate or are useless, depending on the build",
+   "hitboxes in a debug view trail behind the character models"
+  ],
+  "engines": {
+   "unity": "Not in Netcode for GameObjects out of the box; you keep the hitbox history yourself. Netcode for Entities and third-party stacks (e.g. Photon Fusion) offer lag-compensated physics queries; check your package's docs for the history length.",
+   "unreal": "Character Movement gives client prediction but no built-in hit rewind. Keep a per-character ring buffer of bone or capsule transforms on the server, rewind in your weapon's server fire RPC, and use a dedicated collision channel for rewound hitboxes.",
+   "godot": "No built-in lag compensation in the high-level multiplayer API. Store transforms per physics tick on the server and do the rewound test with PhysicsDirectSpaceState3D queries against separate hitbox shapes."
+  },
+  "vr": "VR shooters need rewind for hands and weapons as well as bodies: the shot's origin and direction come from a tracked controller, so send the controller pose with the fire command rather than reconstructing it on the server. Keep MAX_REWIND modest, because VR players notice 'shot behind cover' more when they physically ducked. This applies to Quest, PC VR and PSVR2 players, including cross-play sessions with different latencies.",
+  "avoid": "Don't add server rewind for slow projectiles simulated on the server, long-windup melee, single-player or lockstep games, or when latency is so low (LAN, under 30 to 50 ms) that nobody complains about hit registration. If your netcode stack already provides it (Photon Fusion, Netcode for Entities), use that instead of writing your own history. Never trust a hit reported by the client. Cap the rewind, and reduce or drop compensation for very high pings.",
+  "verify": "Test with a moving target: a bot strafes at constant speed on the server, and a client with simulated 100 ms and 200 ms ping shoots at what it sees; aimed shots at the visible centre should register at about 95% or better. Log the rewind amount for every shot and assert it never exceeds MAX_REWIND (for example 200 ms). Draw rewound and current hitboxes in a debug overlay and compare with the client's rendered pose at the stamped time. Confirm a 500 ms client is clamped, and that positions are restored after every shot (compare before and after).",
+  "terms": [
+   "server rewind",
+   "hit registration",
+   "hitreg",
+   "favor the shooter",
+   "backwards reconciliation",
+   "shot behind cover",
+   "peeker's advantage",
+   "hitbox history",
+   "unlagged",
+   "Source engine lag compensation",
+   "rewind hitboxes",
+   "ping advantage"
+  ]
+ },
+ "nat-traversal": {
+  "prompt": "For peer-to-peer or player-hosted sessions, use the platform's NAT traversal service (Steam Networking Sockets / SDR, Epic Online Services P2P, console services, or WebRTC ICE with STUN and TURN) instead of writing your own. Gather candidates (local, server-reflexive via STUN, relay via TURN), punch with simultaneous sends, and fall back to the relay automatically within a few seconds. Log the connection type per session and track the relay rate.",
+  "symptoms": [
+   "some players can never join each other",
+   "connection works on LAN but not online",
+   "peer-to-peer connection drops in lobby",
+   "players get attacked after matches"
+  ],
+  "engines": {
+   "unity": "Use Unity Relay with Netcode for GameObjects (UnityTransport with relay server data), or Steamworks' Networking Sockets via a Steam transport; both handle traversal and relay fallback.",
+   "unreal": "Use the Online Subsystem of the platform (Steam sockets, EOS P2P) through NetDriver configuration; they provide NAT traversal and relays.",
+   "godot": "Use WebRTCMultiplayerPeer with STUN and TURN servers configured in the ICE servers list, or a platform SDK through GDExtension."
+  },
+  "vr": "Social VR rooms are often peer-to-peer for voice; relays add latency to voice, so prefer direct paths and measure voice round trip.",
+  "avoid": "Do not use peer-to-peer with traversal for competitive games with many players or valuable economies; a dedicated server avoids traversal and protects player addresses.",
+  "verify": "Log the connection type (direct, relayed, failed) for every session in a playtest across many home networks; failures must be zero once the relay exists. Test with routers configured as symmetric NAT on both sides and confirm the relay fallback connects within the timeout. Leave a lobby idle for 10 minutes and confirm it stays connected.",
+  "terms": [
+   "NAT",
+   "NAT traversal",
+   "hole punching",
+   "STUN",
+   "TURN",
+   "ICE",
+   "relay",
+   "symmetric NAT",
+   "Steam Datagram Relay"
+  ]
+ },
+ "snapshot-delta-compression": {
+  "prompt": "Quantize every replicated field to the precision the game needs (positions to millimeters over the world bounds, angles to 9–10 bits per component with smallest-three quaternions, velocities to bounded ranges). Encode each snapshot as a delta against the newest snapshot the client has acknowledged, with a per-entity changed bit and per-field changed bits for large entities. Keep a ring buffer of sent snapshots per client, send a full snapshot when no baseline is available, and bit-pack the result. Measure bytes per snapshot at 0%, 5% and 20% loss.",
+  "symptoms": [
+   "snapshots too large",
+   "bandwidth spikes under packet loss",
+   "client state corrupted after a lost packet",
+   "objects jitter by a millimeter"
+  ],
+  "engines": {
+   "unity": "Netcode for GameObjects' NetworkTransform offers half-precision and quantization options and sends only changed axes; Netcode for Entities uses delta compression against acknowledged snapshots with per-component quantization attributes.",
+   "unreal": "Replication already sends changed properties only; use quantized types (FVector_NetQuantize, NetQuantize10/100) and NetSerialize for compact custom structs, or the Iris replication system's serializers.",
+   "godot": "MultiplayerSynchronizer sends watched properties only when they change ('on change' mode); quantize values yourself before syncing them."
+  },
+  "vr": "Avatar head and hand poses compress well with smallest-three rotations and positions quantized relative to the player's origin.",
+  "avoid": "Do not build custom delta encoding when the engine's replication already sends only changed properties and fits the budget. For tiny games with a few entities, quantization alone is enough.",
+  "verify": "Log bytes per snapshot and baseline age per client over a match. Run with simulated loss of 0%, 5% and 20% and check the client's decoded state equals the server's quantized state every tick (hash both). Compare average size against raw floats; aim for at least a 5× reduction in typical scenes.",
+  "terms": [
+   "delta compression",
+   "delta encoding",
+   "quantization",
+   "smallest three",
+   "baseline",
+   "bit packing",
+   "snapshot compression"
+  ]
+ },
+ "deterministic-lockstep": {
+  "prompt": "Make the simulation deterministic and network it by inputs: fixed tick (e.g. 30 Hz) separate from rendering, one seeded PRNG owned by the simulation, no wall-clock or frame-time reads, stable iteration order (sorted ids, no hash-map order), and integer or fixed-point maths for anything that affects state. Each tick, gather local input, send it scheduled for tick + D (input delay 2-6 ticks, adapted to measured RTT), and step only when all players' inputs for that tick are present. Every N ticks hash the full game state and exchange hashes; on mismatch, stop and dump both states. Record the input log as the replay format.",
+  "symptoms": [
+   "players see different outcomes of the same battle",
+   "a replay plays back correctly at first, then units walk into walls",
+   "the whole game stutters when one player's connection hiccups",
+   "desyncs only between PC builds from different compilers or CPUs",
+   "input feels delayed by a fixed amount even on a LAN"
+  ],
+  "engines": {
+   "unity": "No built-in lockstep. Built-in physics (PhysX) and Animator are not guaranteed to match across machines, so run your own deterministic simulation (fixed-point or tightly controlled floats) in a fixed tick and use Unity GameObjects for presentation only.",
+   "unreal": "Unreal's networking is server-authoritative replication, not lockstep. For lockstep, keep gameplay state in your own deterministic module ticked at a fixed rate and do not let Chaos physics or CharacterMovement change that state.",
+   "godot": "No built-in lockstep. Step your simulation from _physics_process at a fixed tick with your own seeded RNG and integer or fixed-point maths; use nodes only to display the result."
+  },
+  "vr": "Lockstep's input delay is felt more in VR, but head and hand tracking should never wait for it: render and move the player's own head and hands locally every frame and only send gameplay commands through the lockstep. Tracked poses are noisy floats, so quantize them before they enter the deterministic state. This applies to Quest, PC VR and PSVR2 alike, and cross-play between them is exactly where float determinism breaks.",
+  "avoid": "Don't use lockstep for games with many players, join-in-progress, hidden information that clients must not see, or physics and animation you can't make deterministic (built-in PhysX, Chaos, Unity's Animator). With few players and moderate state, server-authoritative sync plus client prediction is much easier. Don't use floats in the simulation and hope for the best: use fixed-point or restrict to one build and one CPU type. Adding determinism to an existing game with a built-in physics engine is a rewrite, not a patch.",
+  "verify": "Run two instances with the same seed and inputs, checksum the full game state every tick (or every 10 ticks), and stop on the first mismatching tick with a state dump. Run it for 100,000 ticks, then across debug and release builds, different machines and different CPUs. Replay a recorded input log in a fresh process and compare the final hash with the live run. Fuzz it: random inputs with random frame stalls on one client must still give matching hashes. Search the simulation code for banned APIs: delta time, system time, unseeded random, hash-map iteration, float maths.",
+  "terms": [
+   "lockstep",
+   "input replay",
+   "replays",
+   "RTS netcode",
+   "deterministic simulation",
+   "desync",
+   "out of sync",
+   "determinism",
+   "input delay netcode",
+   "Age of Empires networking",
+   "Photon Quantum",
+   "peer-to-peer lockstep"
+  ]
+ },
+ "rollback-netcode": {
+  "prompt": "Make the gameplay simulation deterministic and separable from rendering, with save and load of the full state in under about 0.5 ms. Each frame: apply local input after a small fixed input delay (1–3 frames); predict missing remote input as the last confirmed input; save state; simulate. When a remote input for frame f arrives and differs from the prediction, load the state for f and re-simulate to the current frame. Cap the rollback window (for example 8 frames) and stall instead of exceeding it. Exchange state checksums for confirmed frames to detect desyncs.",
+  "symptoms": [
+   "online inputs feel delayed",
+   "opponent teleports during online matches",
+   "desync after rollback",
+   "effects play twice"
+  ],
+  "engines": {
+   "unity": "Keep the simulation in plain C# structs stepped by your own fixed tick and render from its state; use a library such as a GGPO port or Photon Quantum, which is built around rollback.",
+   "unreal": "Unreal's replication is not rollback-based; run the fight simulation in a deterministic module you step yourself (or use a rollback plugin) and drive actors from its state.",
+   "godot": "Run the deterministic simulation in your own fixed-step loop or use a rollback addon such as the community 'Godot Rollback Netcode' plugin; avoid physics engine state in the rolled-back part."
+  },
+  "vr": "Rollback suits VR fighting and sports games with few players, but hands and head can never be rolled back visually; predict and correct only the shared simulation.",
+  "avoid": "Do not use rollback for many-player games, large physics worlds or anything whose state is too big to save and re-simulate several times per frame; use client/server prediction instead.",
+  "verify": "Run two clients with simulated latency (0–200 ms) and loss, exchange a checksum of the state at every confirmed frame and assert they match for 10 minutes. Log rollback depth and time spent re-simulating per frame; the worst frame must stay inside the frame budget. Record and replay the input logs and check the replay reproduces the final state hash.",
+  "terms": [
+   "rollback netcode",
+   "GGPO",
+   "input delay",
+   "delay-based netcode",
+   "resimulation",
+   "prediction",
+   "fighting game netcode"
+  ]
+ },
+ "server-transfer": {
+  "prompt": "Stage a snapshot at B while A owns the player. Freeze at an agreed tick, apply the final delta and atomically change the owner and epoch. Reject stale writes and resume from the next input.",
+  "symptoms": [
+   "freeze at zone border",
+   "server handoff duplicates inventory",
+   "seamless travel stalls"
+  ],
+  "engines": {
+   "unity": "Preload additive scenes, then coordinate the owner record and reconnection in your session service.",
+   "unreal": "Seamless travel can preserve selected actors during map changes. A separate server process still needs a transfer protocol.",
+   "godot": "Stage the destination scene with threaded loading. Restore stable entity IDs before routing new peer input."
+  },
+  "vr": "Continue local head tracking during a stall. Avoid snapping the tracking origin to a delayed network pose.",
+  "avoid": "Do not build a multi-server handoff protocol for a game that runs in one server process, uses lobbies and matches, or changes areas behind a loading screen; a scene change that saves state through a session service is enough. Signals that you need it: one continuous world split across several server processes, and players crossing the border during play. Start with the loading screen version and add early preparation only when the measured pause at the border is unacceptable.",
+  "verify": "Simulate a crossing at 150 ms latency and 2% loss and measure the pause, from the last tick simulated on A to the first accepted input on B. Report it for a cold transfer and for one prepared early, and assert the prepared one stays under your limit (for example 500 ms). Send a stale write with the old epoch to A after the transfer and assert it is rejected and state is unchanged. Kill B mid-transfer and assert the player resumes with exactly one owner. Run 1,000 random transfers with random drops and assert no duplicated or lost entities and rewards.",
+  "terms": [
+   "seamless zone transfer",
+   "zone handoff",
+   "server meshing",
+   "sharding",
+   "cross-server travel",
+   "seamless travel",
+   "MMO zone borders",
+   "cell borders",
+   "authority handoff",
+   "world server handover",
+   "SpatialOS",
+   "zone load balancing"
+  ]
+ },
+ "host-migration": {
+  "prompt": "Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.",
+  "symptoms": [
+   "host quits and match ends",
+   "progress rolls back after disconnect",
+   "two hosts after reconnect"
+  ],
+  "engines": {
+   "unity": "Photon Fusion’s Unity sample uses HostMigrationToken and HostMigrationResume to restore network objects.",
+   "unreal": "Keep stable player IDs outside transient connections and rebuild replicated actors on the successor.",
+   "godot": "Recreate the multiplayer peer, remap peer IDs and reapply authority consistently on all peers."
+  },
+  "vr": "Preserve local tracking and show a reconnect status. Restore shared anchors before avatars resume.",
+  "avoid": "Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.",
+  "verify": "In a three-peer test, kill the host process abruptly (no clean disconnect) between checkpoints. Assert exactly one successor is elected within a limit (for example 5 s), no two peers believe they are host, and a hash of world state at the same tick is equal on all peers after replay. Assert each external purchase or reward is issued once, not again on replay. Run it 100 times with random kill ticks, under 150 ms latency and 2% loss.",
+  "terms": [
+   "host leaves",
+   "host disconnect",
+   "migrate host",
+   "peer-to-peer session recovery",
+   "HostMigrationToken",
+   "Photon Fusion",
+   "session recovery",
+   "player-hosted games",
+   "listen server host quits",
+   "host quit",
+   "new host"
+  ]
+ }
+}

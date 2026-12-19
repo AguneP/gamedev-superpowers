@@ -1,0 +1,247 @@
+{
+ "feedback-loops": {
+  "prompt": "List every rule where a player's state changes their future gains or losses, and mark each as positive (rich get richer) or negative (catch-up). Simulate or log the gap between first and last place over time; a gap that keeps growing means positive loops dominate. Tune loop strength so the game closes in a planned time window and the leader can still lose before the end. Make catch-up mechanics visible and limited so skill still decides most outcomes.",
+  "symptoms": [
+   "matches are decided in the first minutes",
+   "players quit once they fall behind",
+   "leaders complain the game punishes them",
+   "rubber banding feels unfair"
+  ],
+  "engines": {
+   "unity": "Log per-player resource or position every second to analytics and graph the spread between first and last.",
+   "unreal": "Record match state in a replay or with the Analytics plugin and compute the leader-to-last gap after the match.",
+   "godot": "Log per-player state from a singleton timer to CSV and graph the gap curves."
+  },
+  "vr": "Same as flat games; physical fatigue can act as a hidden negative loop in long VR matches.",
+  "avoid": "Do not add catch-up mechanics to games where players expect pure skill comparison (speedruns, ranked esports) without making them visible and limited.",
+  "verify": "Run many simulated matches with bots of equal and unequal skill. Plot the leader-to-last gap over time and how often the leader at the halfway point wins. Aim for a target such as 'the halfway leader wins 60-75% of matches' and tune loop strength toward it.",
+  "terms": [
+   "positive feedback loop",
+   "negative feedback loop",
+   "snowballing",
+   "rubber banding",
+   "catch-up mechanic",
+   "rich get richer",
+   "comeback mechanic"
+  ]
+ },
+ "progression-curves": {
+  "prompt": "Choose a target minutes-per-level curve first (e.g. 5 min at level 2 rising to 60 min at the cap). Model expected income per minute at each level from content (enemies per minute, XP per enemy, quest XP). Derive cost(level) = target_minutes(level) * income(level). Fit a simple formula (polynomial or piecewise) to those values, store it as a data curve, and plot time per level, cumulative time and power per level. Validate against playtest telemetry and adjust the target curve, not the raw costs.",
+  "symptoms": [
+   "players quit at a specific level where time per level suddenly jumps",
+   "early levels fly by so fast that unlocks overwhelm the player",
+   "max-level players outnumber everyone else within weeks",
+   "content at the player's level is too easy or too hard",
+   "players grind old content because it gives better XP per minute"
+  ],
+  "engines": {
+   "unity": "Store the curve as an AnimationCurve or a table in a ScriptableObject; write an editor window that plots time per level from income assumptions.",
+   "unreal": "Curve Float or Curve Table assets (importable from CSV); GAS attributes can scale by level using scalable floats tied to curve tables.",
+   "godot": "Curve resources or an exported Array in a Resource; a small @tool script can draw time per level in the editor."
+  },
+  "vr": "Physical effort makes play sessions shorter and more variable in VR, on Quest/standalone, PC VR and PSVR2, so measure progression in minutes of active play and aim for meaningful milestones within one 20-40 minute session rather than relying on long grinds.",
+  "avoid": "Don't pick a formula (especially an exponential) before you have decided how many minutes each level should take. Don't add a level system at all to a short or skill-based game; a 2-hour game rarely needs 50 levels, and unlocking abilities may work better. In roguelikes where power comes from gear or choices made inside a run, tune the run, not the level costs. Don't tune from a spreadsheet alone once playtest logs exist.",
+  "verify": "Print time per level (cost divided by income at that level) and cumulative hours for every level, and compare with the target curve; flag any level more than about 20% off. Compare the last level's time with the median of the previous five: a ratio above 3 is a cliff. Plot cost, time per level and power per level on one chart. Check against a bot run or playtest log that real minutes per level match the model within about 25%.",
+  "terms": [
+   "XP curve",
+   "leveling curve",
+   "experience curve",
+   "level-up curve",
+   "XP table",
+   "exponential XP",
+   "power curve",
+   "level scaling",
+   "grind length",
+   "time to level",
+   "CurveTable",
+   "AnimationCurve progression"
+  ]
+ },
+ "economy-sinks-and-faucets": {
+  "prompt": "Model the economy as a graph of resources with faucets, sinks, converters and stocks. For each faucet and sink, estimate the expected rate per player-hour at each stage of progression and log the real rates in telemetry (gold in, gold out, by source and sink). Target a small positive net that matches the cost curve of the next upgrade. Prefer sinks that players choose (upgrades, cosmetics, convenience) over punishing ones. Review the money supply per active player weekly in live games, and add sinks before raising faucets.",
+  "symptoms": [
+   "late-game players have millions of gold and nothing to spend it on",
+   "player market prices keep rising patch after patch",
+   "new players cannot afford anything in trading hubs",
+   "rewards stop motivating because the currency is worthless",
+   "players hoard consumables instead of using them"
+  ],
+  "engines": {
+   "unity": "Keep currencies, prices and drop rates in ScriptableObjects or remote config; log faucet/sink events through your analytics service with the source as a parameter.",
+   "unreal": "Store prices and rewards in Data Tables/Curve Tables; track currency as a GAS attribute or a save-game struct; send telemetry events through the Analytics plugin.",
+   "godot": "Economy numbers in Resources or JSON; an autoload Economy node that is the only place currency changes, so every faucet and sink can be logged in one spot."
+  },
+  "vr": "VR sessions are often shorter and more physical than flatscreen ones, on Quest/standalone, PC VR and PSVR2 alike, so tune faucets per session rather than per long grind, and avoid sinks that require lots of menu shopping in a headset; diegetic sinks (repairing a weapon at a bench, paying a hand-held toll) fit better.",
+  "avoid": "Don't build a full faucet and sink model with telemetry and live tuning for a short single-player game with one currency and fixed prices. A table of total earnable currency against total purchasable cost is enough. In a game with no trading, a growing stockpile usually means there is nothing to buy, so add things worth buying rather than punishing sinks like repair fees or taxes. Skip the inflation maths unless players trade with each other or the game runs for months.",
+  "verify": "Route every gain and loss of currency through one function and log source, amount and running balance. Simulate 1, 5 and 20 hours of play with a script or bot and plot the balance: the median should stay within one to three upgrade costs of the next purchase and should not climb forever. Add a conservation check: total earned minus total spent must equal the balance. In a multiplayer game, report money supply per active player per day and the share held by the top 1% of players.",
+  "terms": [
+   "game economy",
+   "virtual economy",
+   "inflation",
+   "currency sink",
+   "money sink",
+   "faucet and drain",
+   "resource sinks",
+   "gold inflation",
+   "economy balance",
+   "currency flow",
+   "hyperinflation in games"
+  ]
+ },
+ "resource-flow-diagrams": {
+  "prompt": "Model the economy as a graph of sources, pools, converters and drains with rates, and add every feedback edge where a pool's level changes a rate. Run it as a discrete-time simulation (fixed step, for example 1 s) for the target play length and plot each pool. Check the shape against design goals: no pool grows without bound unless intended, no stall where the player cannot progress. Tune rates and feedback strength in the model before changing the game, then compare with playtest telemetry.",
+  "symptoms": [
+   "the economy breaks after a few hours of play",
+   "players hoard a currency with nothing to spend it on",
+   "late-game resources grow without bound",
+   "progress stalls with no way to earn"
+  ],
+  "engines": {
+   "unity": "Write the economy model as plain C# with no engine dependencies so it can run in edit-mode tests and in the game.",
+   "unreal": "Keep economy rules in a plain C++ or data-driven module that a commandlet or automation test can step without a world.",
+   "godot": "Keep the economy model in a plain GDScript or C# class that a headless run (godot --headless) can simulate."
+  },
+  "vr": "Same as flat games.",
+  "avoid": "Do not trust the diagram's numbers for live tuning without telemetry; use it for shapes and trends. Do not model rare one-off rewards as steady flows.",
+  "verify": "Run the model for the full intended play length and plot every pool. Confirm no unintended exponential growth (fit the curve), no permanent stall, and that the time to each milestone matches the design. After playtests, overlay telemetry on the model curves.",
+  "terms": [
+   "Machinations",
+   "resource flow",
+   "economy diagram",
+   "source",
+   "pool",
+   "drain",
+   "converter",
+   "feedback connection",
+   "economy simulation",
+   "Joris Dormans"
+  ]
+ },
+ "loot-tables-and-pity": {
+  "prompt": "Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.",
+  "symptoms": [
+   "forum threads about 'cursed' accounts that never drop an item",
+   "a crit or stun lands three times in a row and the fight feels unfair",
+   "observed drop rates in telemetry differ from the design document",
+   "players farm the same boss for hours with no reward",
+   "a tweak to one table changes drops elsewhere"
+  ],
+  "engines": {
+   "unity": "Tables as ScriptableObjects; Unity.Mathematics.Random or System.Random seeded per source; store pity counters in the save data.",
+   "unreal": "Data Tables for entries, FRandomStream for seeded rolls, pity counters in the SaveGame or player state on the server for multiplayer.",
+   "godot": "Resources for tables, RandomNumberGenerator with an explicit seed per source; RandomNumberGenerator.rand_weighted for simple weighted picks."
+  },
+  "vr": "Physical rewards (opening a chest with your hands, a weapon that visibly drops) have more impact in VR on Quest/standalone, PC VR and PSVR2, so streaks of nothing feel worse; use pity on wanted drops. Keep roll results server- or host-authoritative in multiplayer, never on the client that grabs the chest.",
+  "avoid": "Don't add pity or PRD to drops where variance is the point (common trash loot, cosmetic rolls) or where players don't farm for the item. Don't use pity on real-money loot boxes to drive spending. Under about 100 entries a cumulative-weight scan is fast enough, so skip the alias method. In multiplayer, keep the rolls and pity counters on the server, not the client.",
+  "verify": "Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2% of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 45; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.",
+  "terms": [
+   "drop tables",
+   "drop rate",
+   "weighted random",
+   "pity timer",
+   "bad luck protection",
+   "gacha",
+   "random drops",
+   "loot drops",
+   "soft pity",
+   "weighted loot roll",
+   "FRandomStream",
+   "RNG streaks"
+  ]
+ },
+ "damage-formulas": {
+  "prompt": "Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K chosen so that 'typical mid-game armor' gives about 50% reduction. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.",
+  "symptoms": [
+   "some enemies take 0 damage from fast weapons",
+   "stacking defensive items makes a character immortal",
+   "players say armor is useless past a point (they are reading the percentage, not effective HP)",
+   "tooltips show different numbers from what is dealt",
+   "one stat dominates every build"
+  ],
+  "engines": {
+   "unity": "One static DamageCalculator used by every source; numbers from ScriptableObjects; unit tests that check expected outputs for a table of inputs.",
+   "unreal": "UGameplayEffectExecutionCalculation in GAS for damage (captures attacker and target attributes), with a Damage meta-attribute applied in PostGameplayEffectExecute.",
+   "godot": "A DamageInfo Resource or Dictionary passed through a single autoload or static function; Health nodes apply the result and emit signals."
+  },
+  "vr": "Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) produce hit strengths from swing speed and hit location, so damage inputs vary much more than button-press damage. Clamp and curve velocity-based damage, keep a minimum, and be careful with flat subtraction, which can make light but valid swings do nothing.",
+  "avoid": "Don't use the armor / (armor + K) curve in a game with a few large, readable numbers (board-game tactics, small-stat RPGs) where players do the maths in their heads; flat subtraction reads better there. Don't add penetration, several multiplier stages and a long operation order when there is one damage type and one armor stat. Don't choose K before you know typical mid-game armor. If you already use GAS or another damage framework, plug the formula into its existing calculation rather than adding a second calculator.",
+  "verify": "Unit test a table of inputs: armor equal to K gives exactly 50% reduction, armor 0 gives full damage, and huge armor still gives at least the minimum clamp. Assert effective HP equals HP × (1 + armor / K) at several armor values. Sweep raw damage 1 to 10,000 against armor 0 to 10 × K and check damage taken rises with raw damage and falls with armor. Stack two 50% reductions and expect 75%. Call the tooltip function and the real damage path on 100 random inputs and assert the results match.",
+  "terms": [
+   "armor formula",
+   "damage reduction",
+   "armor penetration",
+   "diminishing returns armor",
+   "damage mitigation",
+   "defense stat",
+   "flat vs percent reduction",
+   "damage calculation",
+   "UGameplayEffectExecutionCalculation",
+   "effective health",
+   "armor scaling"
+  ]
+ },
+ "stat-modifiers": {
+  "prompt": "Represent each stat as base value plus a list of modifiers {source, op (Add, AddPercent, Multiply, Override), value, stackGroup, priority}. Compute final = clamp(((base + sum(Add)) * (1 + sum(AddPercent)) * product(Multiply)), min, max); Override wins if present (highest priority). Stack rules per stackGroup: Stack, Refresh, HighestOnly. Mark stats dirty when modifiers change and recompute lazily. Removing a modifier removes it by source handle. Tooltips call the same function.",
+  "symptoms": [
+   "move speed slowly drifts after many buffs are applied and removed",
+   "tooltips disagree with actual numbers",
+   "one build hits damage numbers far beyond anything else because multipliers chain",
+   "the same buff from several sources stacks when it should not",
+   "removing an item leaves part of its bonus behind"
+  ],
+  "engines": {
+   "unity": "No built-in stat system; write a Stat class with a modifier list and dirty flag, base values from ScriptableObjects. Keep it plain C# so it can be unit tested.",
+   "unreal": "GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; use Modifier Magnitude Calculations or Execution Calculations when you need a custom order.",
+   "godot": "A Stat Resource holding base and an Array of modifier Resources, emitting a changed signal after recompute; base values exported in data Resources."
+  },
+  "vr": "In VR some 'stats' are physical, such as weapon weight, grip strength or swing speed limits in physics-hand games on Quest/standalone, PC VR and PSVR2. Run them through the same modifier pipeline so a strength buff changes both damage and how heavy a weapon feels, and clamp physics-affecting stats tightly to avoid unstable joints.",
+  "avoid": "Don't build a modifier stack with sources, stack groups and priorities when the game has a handful of fixed stats and one or two buffs; a base value and a multiplier will do. If the project already uses GAS or another attribute system, extend it instead of writing a parallel one. Don't add dirty flags and lazy recompute until the profiler shows recompute cost; for tens of stats, recompute when a modifier changes.",
+  "verify": "Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.",
+  "terms": [
+   "buffs and debuffs",
+   "stat stacking",
+   "modifier stack",
+   "additive vs multiplicative",
+   "attributes",
+   "FGameplayAttributeData",
+   "stat calculation",
+   "percent increase",
+   "increased vs more",
+   "RPG stats",
+   "buff stacking",
+   "dirty flag stats"
+  ]
+ },
+ "balancing-with-simulation": {
+  "prompt": "Keep all tuning numbers in a single source of truth (data assets exported to or imported from a spreadsheet). In the sheet compute DPS, time-to-kill against reference enemies, effective HP and value per cost, and flag rows more than 10-15% off the cost curve. Build a headless simulation of the core rules (no rendering) that can run 10,000 matches with simple bot policies in seconds. Report win rates per option, game length distributions and resource flows. Run it in CI on every balance change and fail if any option's win rate leaves a set band.",
+  "symptoms": [
+   "each balance patch introduces a new dominant option",
+   "nobody can say why an item costs what it costs",
+   "playtests spend hours finding math problems a sheet would catch in seconds",
+   "the spreadsheet and the game disagree on a weapon's damage",
+   "win rates for one class swing wildly between patches"
+  ],
+  "engines": {
+   "unity": "Import/export ScriptableObject data to CSV or Google Sheets with an editor script; run the simulation as plain C# in an Edit Mode test or batch-mode build.",
+   "unreal": "Data Tables and Curve Tables round-trip with CSV; run headless sims with a commandlet or automation tests; Gauntlet for larger automated runs.",
+   "godot": "Resources exported to CSV/JSON; run simulations headless with godot --headless --script for CI."
+  },
+  "vr": "Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking limits and how hard it is to aim while moving differ from flatscreen, and also between Quest/standalone, PC VR and PSVR2 controllers. Use the model for the math, then check time-to-kill and accuracy assumptions with in-headset telemetry on each target platform.",
+  "avoid": "Don't build a simulator for a game with a handful of options, one linear path, or a design that depends on feel (platformers, fixed-level puzzles); a spreadsheet of DPS and time-to-kill plus playtests is enough. Don't simulate while the rules are still changing, because the sim gets rewritten with them. If your bots play far worse than people, the win rates mislead, so test the bots on a case with known balance first.",
+  "verify": "Run 10,000 headless matches with a fixed seed and print win rate per option with a confidence interval; set a band such as 45% to 55% and fail the run outside it. Prove the sim can see imbalance: add a deliberately overpowered option (+50% damage) and confirm its win rate stands out. Check determinism by running the same seed twice and comparing results. Compare average game length and resource flow with playtest or telemetry, aiming within about 15%, and record how long 10,000 matches take.",
+  "terms": [
+   "game balance",
+   "Monte Carlo",
+   "DPS",
+   "damage per second",
+   "TTK",
+   "time to kill",
+   "cost curve",
+   "spreadsheet balancing",
+   "headless simulation",
+   "playtest bots",
+   "balance spreadsheet",
+   "power per cost"
+  ]
+ }
+}

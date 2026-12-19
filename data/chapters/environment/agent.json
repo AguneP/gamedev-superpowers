@@ -1,0 +1,339 @@
+{
+ "foliage-wind": {
+  "prompt": "Write one vertex function with three additive layers and read the weights from the mesh: vertex color R = height weight (0 at the root, 1 at the top), G = per-leaf phase, B = leaf weight; UV1 or a baked texture = branch pivot. Trunk: offset = windDir * strength * h^2 * 0.5 m. Branch: rotate about the pivot by sin(time*1.1 + phase) * 0.25 rad * strength, then re-normalize the vertex to its original distance from the root. Leaf: add normal * sin(time*4 + leafPhase) * 0.03 m * leafWeight. Phase = hash of the instance origin. Strength = global wind * a gust texture at worldXZ*0.02 - windDir*time*0.05. Use the same code in shadow and motion-vector passes. Debug view: layer weights as RGB.",
+  "symptoms": [
+   "trees look stiff and dead",
+   "all the trees sway in sync",
+   "branches stretch or leaves detach when the wind is strong",
+   "the shadows of the trees do not move with the leaves",
+   "foliage smears or ghosts with temporal anti-aliasing"
+  ],
+  "engines": {
+   "unity": "Imported SpeedTree assets (.st, .st9) and Terrain trees bend with a Wind Zone component (Directional mode for global wind, Main for strength, Turbulence for random variation); Spherical mode is for local effects. URP ships SpeedTree shaders, and Shader Graph has SpeedTree 8 sub graphs. For your own foliage build the sway in Shader Graph's Vertex Position and set wind from one script with a Global-scope property (Shader.SetGlobalVector, SetGlobalTexture). Give the material motion vectors via Additional Motion Vectors; Time-Based only works if the animation uses parameters that do not change between frames, so a gust parameter that changes every frame needs the Custom option.",
+   "unreal": "In the material, drive World Position Offset. Pivot Painter 2.0 (a 3ds Max script, export textures with no mipmaps, sRGB off, Nearest) feeds the PivotPainter2FoliageShader material function, which exposes four Wind Settings, one per hierarchy depth; share one master material instance so only the needed levels run. Set Max WPO Displacement or the foliage is culled wrongly. A Material Parameter Collection is the usual place for global wind direction and strength. For Nanite foliage, the Nanite Foliage project setting, Nanite Skinning and the experimental Dynamic Wind plugin replace WPO; Epic marks Nanite Foliage as still maturing, so check the 5.x notes for your version.",
+   "godot": "No built-in foliage wind. Write a spatial shader: in vertex() read the painted weights from COLOR, UV2 or a texture and move VERTEX; use NODE_POSITION_WORLD (or INSTANCE_CUSTOM for MultiMesh) for the per-instance phase. Declare wind as global uniforms (Project Settings > Shader Globals) and change them with RenderingServer.global_shader_parameter_set so every material updates at once. The shadow pass runs the same vertex() function, so shadows follow the motion. Set GeometryInstance3D.custom_aabb larger than the mesh so swaying leaves are not culled early."
+  },
+  "vr": "Both eyes must see the same wind, so use one shared clock and global parameters, never per-eye time. High-frequency leaf flutter shimmers and aliases more in a headset: fade the leaf layer out earlier (try 20 to 30 m) and keep the motion slow and low in amplitude.",
+  "avoid": "Do not build a three-layer wind system for a game whose trees are few, far away or low-poly: one sine lean about the root with a per-instance phase is enough and nobody will miss the rest. Do not use vertex wind where the wind has to touch gameplay, ropes or physics; keep a CPU wind field and sample it. For hero trees, use SpeedTree or Pivot Painter data instead of hand-painting weights. If you are on Nanite meshes in Unreal, WPO wind has a real culling cost, so look at Nanite skinning first.",
+  "verify": "Print the distance of every vertex from the root before and after bending for wind strengths from 0 to the maximum: the ratio must stay within 1 percent of 1.0, and the trunk base must not move at all. Place 100 instances in one wind and log the top-vertex offsets: their standard deviation must be well above zero, or the trees are in sync. Turn on the motion-vector buffer and the shadow map: leaves must show non-zero vectors and the shadow must move with them, with no ghost trail behind the leaves under temporal anti-aliasing. Fly the camera to the screen edge with the wind at maximum and confirm no tree pops out of view.",
+  "terms": [
+   "vertex wind",
+   "WPO wind",
+   "World Position Offset wind",
+   "Pivot Painter",
+   "Pivot Painter 2",
+   "SpeedTree wind",
+   "main bending",
+   "detail bending",
+   "vegetation animation",
+   "tree sway",
+   "leaf flutter",
+   "Wind Zone"
+  ]
+ },
+ "weather-effects": {
+  "prompt": "Add a WeatherState (rainIntensity 0-1, wetness 0-1, snowCover 0-1, windDir), updated per frame and published as global shader parameters. Wetness rises about 0.1 per second in rain and falls about 0.02 per second after. Rain: one GPU particle emitter in a 30 x 20 x 30 m box that follows the camera, streak quads 0.02 x 0.5 m, 8 m/s, count 3000 * rainIntensity. Roof test: a 256 x 256 top-down depth map of 20 x 20 m near the camera; kill a particle if the map surface is above it. Splashes: each frame sample N random cells of that map and spawn a splash sprite. Shading: diffuse *= lerp(1, 0.3, wet); gloss = min(gloss * lerp(1, 2.5, wet), 1). Debug view: depth map, wetness curve, live particle count.",
+  "symptoms": [
+   "rain falls through the roof or inside buildings",
+   "rain looks like flat gray lines",
+   "the world does not look wet when it rains",
+   "puddles have no ripples or the ripples look fake",
+   "rain particles are too expensive"
+  ],
+  "engines": {
+   "unity": "VFX Graph for rain and snow: a Spawn context in a box that follows the camera, GPU particles with the Collide with Depth Buffer block against a top-down camera for splashes and roof tests (the camera must be enabled). Shader Graph ships a Production Ready weather sample with Rain, Rain Floor, Rain Props, Rain Rocks, Wet and Snow sub graphs; its drips and drops are world-space projected, so use them on static objects only. Publish _Wetness and _Rain with Shader.SetGlobalFloat from one WeatherState script. HDRP and URP both work; the lens-droplet sub graphs target a post-process.",
+   "unreal": "Niagara for particles: a GPU emitter attached to the camera, with the Collision module on Depth Buffer (cheap, screen-only) or the experimental GPU ray traces (DirectX 12, hardware RT, falls back to global distance fields). A SceneCapture2D looking down (scene depth) gives the roof mask for materials. Publish wetness, rain and snow through a Material Parameter Collection and sample it in the master material, where wetness lowers base color and raises smoothness. For regional weather, use a manager Blueprint with presets and a forecast, as in the Far Cry 6 write-up.",
+   "godot": "GPUParticles3D in a box that follows the camera, with GPUParticlesCollisionHeightField3D (Resolution 256 to 4096, update mode when moved or always) as the floor and roof collider. Set ParticleProcessMaterial.collision_mode to Hide On Contact and add a sub-emitter at collision (SUB_EMITTER_AT_COLLISION) for the splash. The heightfield cannot represent overhangs, so interiors need a separate mask, for example volumes that stop the emitter. Set GPUParticles3D.visibility_aabb to cover the box, and drive wetness with global shader parameters (RenderingServer.global_shader_parameter_set) that every material reads."
+  },
+  "vr": "Lens droplets and screen-space rain are wrong in a headset: there is no lens. Keep rain as world particles near the player, skip camera-droplet post effects, and prefer fewer, larger streaks. Rain at the edge of vision is easily noticed in peripheral flicker, so keep the particle box small and fade it out smoothly.",
+  "avoid": "Do not build a dynamic weather system for a game that has one fixed weather: bake the wet look into the materials and use a single looping particle effect. Do not run a physics ray for every drop, and do not make every asset wet-aware by hand. If the camera is far from the ground, a scrolling rain texture on a camera-attached cylinder is cheaper and nearly as good. Keep the water simulation out of the first version: ripples from a tiled texture are enough.",
+  "verify": "Stand under a roof and print the live rain particle count, the splash count and the lens-droplet spawn count: all three must be 0 while the same values outside are non-zero. Log wetness through a 60-second storm followed by 120 s of clear: it should rise smoothly to near 1.0 and fall back below 0.1 without a step, with puddles draining after the surface dries. Compare GPU time with rain at intensity 0 and at 1 on your lowest target and keep the difference under your budget (start at 1 ms). Capture the top-down depth map to confirm it follows the camera and covers the area around the player.",
+  "terms": [
+   "rain system",
+   "rain particles",
+   "wetness",
+   "wet surfaces",
+   "puddles",
+   "rain ripples",
+   "lens droplets",
+   "camera rain",
+   "snow accumulation",
+   "weather manager",
+   "dynamic weather",
+   "lightning"
+  ]
+ },
+ "grass-rendering": {
+  "prompt": "Build blades as instanced ribbons. One blade mesh with 7 vertices, vertex color = (t along blade, side -1/+1). Per blade: position, yaw, height 0.4-0.9 m, width 0.02-0.04 m, bend, hash. Vertex shader evaluates a cubic Bezier from root to tip and offsets by side * width. A compute shader runs per tile: candidate position from a hash of the cell, frustum test, keep if hash01 < densityAtDistance(d) (1.0 up to 10 m falling to 0.1 at 60 m, stable per blade), width *= min(1/density, 4), then append. Trample: a 64 m top-down render texture (512 px, RG16F) centred on the player, snapped to texels, decaying by half every 3 s; the blade bends by trample.xy * t^2. Debug view: blade count, color by LOD, the trample texture.",
+  "symptoms": [
+   "my grass looks flat and fake from the ground",
+   "grass costs too many milliseconds",
+   "grass disappears or turns see-through in the distance",
+   "i want the player to leave a trail in the grass",
+   "grass blades vanish when seen edge-on"
+  ],
+  "engines": {
+   "unity": "Terrain detail painting is the built-in path: Add Detail Mesh with Use GPU Instancing is the recommended mode and works in every render pipeline; Grass mesh and Grass Texture modes get Wind Settings for Grass (Speed, Size, Bending) from Terrain Settings, plus Detail Distance and Detail Density Scale. For per-blade grass use a compute shader and Graphics.RenderPrimitivesIndirect (or the older Graphics.DrawProceduralIndirect that Rademan's repo uses) with an append buffer; the GPU Resident Drawer in URP (Forward+ required) instances ordinary GameObjects but is not a blade generator. Trample: an orthographic camera or a renderer feature writes the push texture.",
+   "unreal": "Landscape Grass Type assets with Grass Varieties, fed by the Landscape Grass Output node in the landscape material, generate hierarchical instances per landscape component. Use the PerInstanceFadeAmount material node together with the variety's start and end cull distances, and the Grass Density setting for scalability. Interaction: a SceneCapture top-down or a Niagara system writing into a render target, sampled by the grass material's World Position Offset (the Kodeco tutorial shows the vector field). For millions of blades with custom culling, a Niagara GPU system or the PCG framework with Runtime Generation is the modern route.",
+   "godot": "No built-in grass. Use one MultiMeshInstance3D per tile (positions from the CPU, or computed in the vertex shader from INSTANCE_ID) so tiles are culled and LOD-switched as a unit; set visible_instance_count for density and GeometryInstance3D visibility_range_begin, visibility_range_end and visibility_range_fade_mode for distance fade. Wind and trample come from global uniforms and a texture from a top-down SubViewport. Blade-level GPU culling needs a RenderingDevice compute pass, and MultiMesh does not take an indirect count, so expect per-tile culling only."
+  },
+  "vr": "Per-blade geometry is drawn for both eyes, so halve your near density budget and fade in the full-detail ring over a shorter radius. Grass shimmer and edge-on thinning are more visible in a headset, so lean on cheap anti-aliasing (alpha-to-coverage or MSAA-friendly solid blades) and avoid high-contrast specular.",
+  "avoid": "Do not draw per-blade grass in a top-down, isometric or far-camera game: ground texture plus instanced clumps looks identical and costs a fraction. On weak mobile GPUs or an integrated GPU, cap yourself to terrain details or cross-quad cards. If grass never moves or the player never walks through it, skip trample and interaction entirely. And do not tie gameplay to blade visibility; keep a coverage map for stealth.",
+  "verify": "Print blades after culling, vertices drawn and draw calls per frame: the draw count should stay in the single digits and blades should fall as the camera rises or looks at the sky. Capture the GPU time for the grass passes at the target resolution and set a budget (start with 1.5 to 3 ms for the whole field on your lowest target); halve the density and the time should drop roughly in proportion, or overdraw is the real cost. Stand still and screenshot twice: the pixel difference with wind off must be zero (no random flicker). Walk a circle in the field, then check the trample texture: the trail should fade over the chosen half-life and not swim when you move.",
+  "terms": [
+   "GPU grass",
+   "instanced grass",
+   "procedural grass",
+   "grass blades",
+   "grass shader",
+   "interactive grass",
+   "grass trample",
+   "foliage renderer",
+   "Landscape Grass",
+   "Terrain details"
+  ]
+ },
+ "flow-maps": {
+  "prompt": "Write a flow shader. Flow map: R and G hold the direction (decode × 2 - 1), A holds low-frequency noise; import it linear (not sRGB) and uncompressed. t = time × speed + noise. For phase p in {0, 0.5}: progress = frac(t + p), cycle = floor(t + p), uv_p = uv × tiling - flow × strength × progress + p + jump × cycle, weight_p = 1 - |1 - 2 × progress|. Blend the two samples by weight (the weights sum to 1). For normal maps, unpack, blend, renormalize, and scale the bump by flow speed. For debris or color, shift progress by -0.5. Keep the largest distortion near a third of a tile. Debug views: flow arrows, weights A and B, noise, strength 0.",
+  "symptoms": [
+   "river water scrolls in one direction and ignores rocks and bends",
+   "scrolling texture looks like a sliding sheet, not flowing water",
+   "flowing texture visibly resets or pulses every few seconds",
+   "texture gets stretched and smeared when i distort it with a flow map",
+   "lava or mud needs to flow around obstacles"
+  ],
+  "engines": {
+   "unity": "HDRP: the Water System has current maps for rivers and seas (Simulation > Current Map; R and G are the direction, B the influence, linear import, neutral value (1, 0.5, 1)); they differ from flow maps in that the current cannot stop and has constant speed. The Cloud Layer override has a Flowmap distortion mode for 2D clouds. For everything else (lava, mud, custom water) build the shader in Shader Graph with a Sample Texture 2D, Fraction, Absolute and Lerp, or write HLSL; import the flow map with sRGB off.",
+   "unreal": "Water Body River actors have no waves: the velocity on each spline point is written to a flow map that drives the surface, and Visualize Water Velocity shows it. For lava, mud or custom materials I found no general flow-map node in the docs, so build it in the Material Editor with TexCoord, Frac, Floor, Abs, Lerp and a linear (sRGB off) texture, or a material function of your own; use a Panner only for the uniform-current case.",
+   "godot": "No flow-map node. Write a spatial shader: uniform sampler2D flow_map (without source_color, so it stays linear), the ripple texture with hint_normal and repeat_enable, TIME for the clock, and the two-phase blend from this lesson. Set the flow map's import to no compression or VRAM compressed with care, since block artifacts show in the distortion."
+  },
+  "vr": "Flow-map distortion works in the pixel shader and is the same for both eyes, so it is stereo-safe and cheap. Watch parallax: flat flowing normals on a flat surface read as a painted texture up close, so add height or small waves where the player can lean over the water.",
+  "avoid": "Do not use a flow map for open sea (use real wave geometry), for a uniform current (scroll the UV), for water the player disturbs (a baked map cannot react: use a render-to-texture ripple or a wake simulation on top), or when the surface is seen from so far away that scrolling normals look identical. A single scrolled normal map is the smaller thing to try first; reach for flow when the direction changes across the surface and the player notices it.",
+  "verify": "Set the flow strength to 0 and the surface must show a static, non-popping texture. Log wA + wB for 1,000 random times and check they stay within 0.001 of 1. Capture frames just before and after a reset, with noise off: the mean absolute difference should be under 2 percent of the full range. With the noise off, all pixels reset together, so a plot of the mean brightness over time should show a peak at 1 / cycle; with noise on, that peak should drop. Draw the flow vectors as arrows over the surface and check they follow the banks and go around obstacles.",
+  "terms": [
+   "flowmap",
+   "flow map",
+   "advected textures",
+   "texture distortion",
+   "UV distortion",
+   "river shader",
+   "lava shader",
+   "current map",
+   "Water Body River velocity"
+  ]
+ },
+ "water-shading": {
+  "prompt": "Write a water fragment shader that reads scene color and scene depth. thickness = (linear scene depth at the refracted UV - linear surface depth) / view-ray z. Refracted UV = screen UV + normal.xy × 0.05 / surface depth; if the scene depth there is smaller than the surface depth, fall back to the plain UV. T = exp(-absorb × thickness) with absorb = (0.4, 0.08, 0.03) per meter; below = sceneColor × T + deepColor × (1 - T). Fresnel F = 0.02 + 0.98 × (1 - N·V)^5; color = lerp(below, reflection, F). Foam = saturate(1 - thickness / 0.4) × noise. Caustics: a scrolling texture multiplied by sun and by exp(-0.15 × depth below the surface). Debug views: thickness, T, F, refraction offset, foreground mask.",
+  "symptoms": [
+   "water looks like a flat blue transparent plane",
+   "no color change with water depth",
+   "objects in front of the water get distorted by the refraction",
+   "shoreline has a hard edge with no foam",
+   "i want caustics on the pool floor"
+  ],
+  "engines": {
+   "unity": "HDRP: the Water System already does depth absorption, refraction, scattering, foam and caustics. Appearance > Refraction (Absorption Distance, Maximum Distance), Scattering colors, Caustics (Simulation Band, Virtual Plane Distance, Caustics Resolution), Foam, and Underwater (Volume Bounds, or Volume Depth for an ocean). It treats water as a refractive transparent object in the Default queue, so it does not show correctly behind another refractive transparent, and Transparent Depth Prepass on a transparent object makes the water behind it disappear. URP: in Shader Graph set Surface Type Transparent, enable Depth Texture and Opaque Texture in the URP asset, and use Scene Depth (Eye mode gives meters) and Scene Color. If the URP depth texture is off, Scene Depth returns 0.5.",
+   "unreal": "Use the Single Layer Water shading model: Blend Mode Opaque or Masked, Shading Model SingleLayerWater, and the Single Layer Water Material node inputs Scattering Coefficients, Absorption Coefficients, PhaseG and Color Scale Behind Water. It runs in its own pass after the base pass and deferred lighting, reads the lit scene color and depth below the surface for refraction, and adds SSR and reflection captures. An optional downsample of scene color and depth makes refraction cheaper and a little blurry. On mobile and low-end desktop it falls back to a plain translucent material with no volume integration or SSR. The Water plugin's content folder includes a caustics example.",
+   "godot": "Spatial shader with uniform sampler2D hint_screen_texture and hint_depth_texture (Godot 4). The depth is not linear: rebuild the position with INV_PROJECTION_MATRIX as in the docs and take the difference to the surface. Transparent materials do not write depth and are sorted by the mesh instance's position, so a big water plane sorts badly against other transparent objects; adjust sorting_offset or sorting_use_aabb_center on the mesh instance. Foam and caustics are plain shader code. Check the docs for the depth range of the Compatibility renderer before reusing a Forward+ shader."
+  },
+  "vr": "Planar reflections and a full-resolution scene color copy are costly per eye, so many VR titles use a depth-faded alpha and a reflection probe or sky color instead. Screen-space refraction offsets break stereo comfort when they disagree between eyes at the screen edge, so fade the offset out toward the border. Keep foam and caustic patterns in world space so both eyes agree.",
+  "avoid": "Do not read the scene color and depth for deep ocean seen from far away, for opaque murky water, or for stylized water that is meant to be flat: a depth-fade alpha or a color gradient gives the shoreline for the price of one texture fetch. Skip refraction first when you must cut cost, since it needs a color copy of the whole frame; keep the depth tint, which is nearly free. Use the engine's own water (HDRP Water, Unreal Single Layer Water) rather than rebuilding it, unless you need a look it cannot do.",
+  "verify": "Add a debug view of thickness in meters. Submerge a 1 m cube so its top is 0.5 m below the surface: the top face should print 0.5 ± 0.05 when looking straight down. Place a pole in front of the water, turn the depth fix off and on, and count the pole-colored pixels outside its silhouette in a screenshot: with the fix on that count should be 0. Print Fresnel at 0° (0.02 ± 0.005) and at 85° (above 0.5). With absorb = (0.4, 0.08, 0.03), the red channel of the transmitted color at 5 m should be under 15 percent of its surface value and blue above 85 percent.",
+  "terms": [
+   "Single Layer Water",
+   "SingleLayerWater shading model",
+   "refraction",
+   "depth fade",
+   "Scene Depth node",
+   "Scene Color node",
+   "opaque texture",
+   "grab pass",
+   "shore foam",
+   "water caustics",
+   "underwater post process",
+   "Fresnel water"
+  ]
+ },
+ "vegetation-impostors": {
+  "prompt": "Bake each tree species into an octahedral impostor atlas: render the mesh orthographically from N x N directions (N = 8-16) laid out on a hemi-octahedron (or full octahedron if seen from below), each cell storing albedo with alpha and a normal (plus optional depth). At runtime draw far instances as one camera-facing quad (instanced); in the vertex shader map the view direction to the octahedral grid, find the 3 or 4 nearest cells and pass them and their weights; in the fragment shader sample those cells, blend by weight, alpha test (or alpha-to-coverage), and light with the baked normals. Switch from mesh to impostor at a screen-size threshold (for example under 5 percent of screen height) with a dithered crossfade of 0.3-0.5 s or a distance band. Report triangles and texture memory saved.",
+  "symptoms": [
+   "distant trees look like flat cardboard cutouts",
+   "far trees swim or rotate as the camera moves",
+   "forests cost too many triangles",
+   "visible popping ring where trees switch LOD",
+   "far trees do not match the lighting of near trees"
+  ],
+  "engines": {
+   "unity": "SpeedTree assets come with a billboard LOD; for other meshes add a BillboardRenderer as the last LOD in a LOD Group or use an impostor baker asset. Set LOD Group Fade Mode to Cross Fade with dithering to hide the switch.",
+   "unreal": "Enable the Impostor Baker plugin, bake an octahedral impostor for each tree, and use it as the last LOD or in a Hierarchical Instanced Static Mesh foliage type. Nanite foliage reduces the need for near and mid LODs, but far impostors still save overdraw.",
+   "godot": "Bake views offline (for example with a SubViewport rendering the tree from each direction into an atlas) and draw far trees with a MultiMeshInstance3D using a custom spatial shader. Use visibility_range_begin/end with fade on the mesh and impostor nodes."
+  },
+  "vr": "Impostors look flat in stereo up close, because both eyes see the same picture; keep the switch distance beyond roughly 30-50 m in VR. Parallax impostors (with baked depth) hold up closer.",
+  "avoid": "Do not use impostors for objects near the camera or ones that deform (wind-swept branches up close, destructible props). For a few unique distant landmarks a low-poly LOD mesh is simpler. If memory is tighter than triangle budget, prefer low-poly LODs.",
+  "verify": "Orbit a lone impostor tree 360 degrees and from above: it must keep showing the matching side with no visible jumps between cells. Compare a screenshot of mesh and impostor at the switch distance: silhouette, color and lighting should match. Log triangles and draw calls for the forest with impostors on and off, and the atlas memory per species. Fly through and confirm there is no ring of popping where the switch happens.",
+  "terms": [
+   "impostor",
+   "octahedral impostor",
+   "billboard",
+   "billboard LOD",
+   "Impostor Baker",
+   "tree LOD",
+   "imposter"
+  ]
+ },
+ "atmospheric-scattering": {
+  "prompt": "Write a sky shader with single scattering. Use Earth values: ground radius 6360 km, atmosphere top 6460 km, Rayleigh scattering (5.802, 13.558, 33.1) per Mm, Mie scattering 3.996 per Mm and extinction 4.44 per Mm, scale heights 8 km and 1.2 km, Mie g = 0.8. For each view ray intersect the atmosphere sphere, march 16 samples, and from each sample march 8 toward the sun for optical depth. Use the Rayleigh phase 3/(16 pi) (1 + cos^2) and a Cornette-Shanks or Henyey-Greenstein phase for Mie. Output HDR sun-lit radiance, then tone map. Add a debug slider for sun elevation and a print of the zenith and horizon colors. Next step: bake the light march into a 256x64 transmittance texture.",
+  "symptoms": [
+   "the sky looks flat or painted and does not change with the time of day",
+   "sunsets look wrong or never turn red",
+   "distant mountains do not fade into haze",
+   "the sky is the wrong color near the horizon",
+   "i want a planet seen from space with a glowing atmosphere"
+  ],
+  "engines": {
+   "unity": "HDRP: set Visual Environment > Sky Type to Physically Based Sky, then tune the Physically Based Sky volume override (Air Density R/G/B, Air Tint, Air Maximum Altitude, Aerosol Density, Aerosol Anisotropy, Ozone Density Dimmer and the ozone layer height and width). URP in Unity 6 has no physically based sky; use the Skybox/Procedural material (Atmosphere Thickness, Sun Size, Sky Tint, Exposure) in Lighting > Environment, or a custom skybox shader. Rotate the main Directional Light to move the sun.",
+   "unreal": "Add a SkyAtmosphere actor and check Atmosphere Sun Light on the Directional Light (Atmosphere Sun Light Index 0 is the sun, 1 the moon). Tune Ground Radius and Atmosphere Height (in km), Rayleigh and Mie Exponential Distribution, Mie Anisotropy (0.8 is Earth-like), Multi Scattering Factor, Ground Albedo and Aerial Perspective View Distance Scale. Add a Sky Light with Real Time Capture so ambient light follows the sky. For Exponential Height Fog to blend with the sky, enable Support Sky Atmosphere Affecting Height Fog in project settings. Cvars: r.SkyAtmosphere.FastSkyLUT and r.SkyAtmosphere.SampleCountMax.",
+   "godot": "Set the WorldEnvironment's Environment background to Sky, give it a Sky resource, and use PhysicalSkyMaterial (rayleigh_coefficient, rayleigh_color, mie_coefficient, mie_eccentricity, turbidity, sun_disk_scale, energy_multiplier) for an Earth-like sky, or ProceduralSkyMaterial (sky_top_color, sky_horizon_color, sun_angle_max, sun_curve) for a simple art-directable gradient. Both follow the DirectionalLight3D direction for the sun. Environment fog_aerial_perspective blends fog toward the sky color for distant haze. Godot has no multiple-scattering or planet-scale atmosphere built in; write a sky shader for that."
+  },
+  "vr": "Compute the lookup textures once per frame from the head position and sample them from both eyes; the sky is far away, so there is little stereo difference. On standalone headsets a baked sky cubemap or a gradient keyed to sun height is usually the right choice. Avoid banding in the sky by dithering, because VR lenses magnify smooth gradients.",
+  "avoid": "Do not build a physical atmosphere for a game with a fixed time of day, a stylized palette, or a ceiling the player never looks past; paint or bake a sky and match the light color to it. Do not run a nested per-pixel march at full resolution every frame; precompute transmittance and a sky-view texture. If you only need a sunset mood, key a few colors to sun elevation first and see whether that is already enough.",
+  "verify": "Render the sky at sun elevations of 90, 30, 10, 0 and -6 degrees and log the zenith and horizon colors: at noon the zenith should have blue greater than green greater than red; near 0 degrees the horizon toward the sun should be orange or red and the zenith darker. For Earth coefficients, the sun-to-ground transmittance at the zenith without ozone should be near (0.95, 0.89, 0.76). Render a gray ramp from zenith to horizon and look for banding. Time the sky and any lookup-texture updates with a GPU timer; on a desktop GPU the sky should cost well under 0.5 ms.",
+  "terms": [
+   "Rayleigh scattering",
+   "Mie scattering",
+   "Physically Based Sky",
+   "SkyAtmosphere",
+   "procedural sky",
+   "sky shader",
+   "sunset colors",
+   "Bruneton",
+   "Hillaire",
+   "aerial perspective",
+   "PhysicalSkyMaterial",
+   "blue sky simulation"
+  ]
+ },
+ "volumetric-fog": {
+  "prompt": "Build a froxel volumetric fog. Create two RGBA16F 3D textures of 160x90x64 (scatter RGB, extinction A), with exponential depth slices out to 64 m. Per frame in compute: (1) per froxel, jitter the sample position with a Halton sequence, compute world position, density = 0.02 to 0.05 per meter times a height falloff, albedo 0.9; (2) add the sun with its shadow cascades times a Henyey-Greenstein phase (g = 0.2); (3) blend with the reprojected history (about 90 percent history); (4) integrate front to back with S = (Ls - Ls * exp(-sigma * dz)) / sigma and a running transmittance; (5) in the composite, color = color * T + S. Debug views: one slice, density only, history on and off.",
+  "symptoms": [
+   "i want visible light shafts through a window or trees",
+   "fog does not react to my lights or shadows",
+   "volumetric fog shows visible slices or flickers",
+   "volumetric fog costs too many milliseconds",
+   "god rays disappear when the sun leaves the screen"
+  ],
+  "engines": {
+   "unity": "HDRP: add a Fog override to a Volume and enable Volumetric Fog; set Albedo, Volumetric Fog Distance, Anisotropy, Denoising Mode (None, Reprojection, Gaussian or Both) and Slice Distribution Uniformity (0 is exponential). Fog Control Mode Balance exposes a Volumetric Fog Budget and a Resolution Depth Ratio; Manual exposes Screen Resolution Percentage and Volume Slice Count. Add Local Volumetric Fog objects for banks of mist, and use each light's volumetric settings. URP in Unity 6 has no official volumetric fog; community packages exist, so check their license and Unity version before relying on one.",
+   "unreal": "Exponential Height Fog > Volumetric Fog: enable it, set View Distance, Scattering Distribution (anisotropy), Albedo, Emissive and Extinction Scale. Lights have Volumetric Scattering Intensity and Cast Volumetric Shadow (point and spot lights with shadows cost about three times more). Cvars (5.4 source defaults): r.VolumetricFog.GridPixelSize 16, r.VolumetricFog.GridSizeZ 64 (128 at the highest scalability), r.VolumetricFog.HistoryWeight 0.9. Local Fog Volume actors add mist banks. For a cheaper sun shaft use the Directional Light's Light Shaft Occlusion and Light Shaft Bloom.",
+   "godot": "Forward+ only. Environment > Volumetric Fog: volumetric_fog_enabled, density (0.05), albedo, emission, anisotropy (0.2), length (64), detail_spread (2.0), gi_inject, ambient_inject, sky_affect, and temporal_reprojection_enabled with amount 0.9. Add FogVolume nodes (Ellipsoid, Cone, Cylinder, Box or World) with a FogMaterial for local fog, even negative density to carve holes. Light3D light_volumetric_fog_energy controls how much each light feeds the fog. Project Settings rendering/environment/volumetric_fog/volume_size and volume_depth (64 each) set the froxel resolution."
+  },
+  "vr": "A froxel grid is computed per eye or for a wide shared frustum, so the cost doubles or the grid gets coarser. Use larger tiles and fewer slices on mobile VR or bake the shafts. Temporal reprojection artifacts (ghosting, shimmer) are more visible and more uncomfortable in a headset; keep history blending conservative and test with fast head turns.",
+  "avoid": "Do not use froxel fog for plain distance haze; exponential height fog costs almost nothing. Do not enable shadows for many point lights inside the volume. For one fixed shaft through a window, a soft additive cone or card is cheaper and easier to control. If the sun is always on screen, a screen-space radial blur may be all you need. On weak hardware, plan to bake or fake the fog.",
+  "verify": "Test the extinction first: with a uniform density of 0.05 per meter and no lights, a white surface 10 meters away should show a transmittance of exp(-0.5), about 0.607, so its pixel value should be within 2 percent of 0.607 times the unfogged value. Raise the density to 10 per meter and confirm no pixel exceeds the light radiance times albedo (energy conservation). Freeze the camera and measure frame-to-frame brightness noise with jitter on: it should be under about 1 percent after the temporal blend. Time the passes with a GPU timer at 1080p and compare 8 and 16 pixel tiles; plan for about 1 to 3 ms at 8 pixels on a desktop GPU.",
+  "terms": [
+   "god rays",
+   "crepuscular rays",
+   "volumetric lighting",
+   "froxel",
+   "froxels",
+   "light scattering",
+   "height fog",
+   "Exponential Height Fog",
+   "FogVolume",
+   "volumetric light",
+   "godrays",
+   "sunbeams"
+  ]
+ },
+ "ocean-waves": {
+  "prompt": "Build two oceans behind one interface, height(x, z, t) and normal(x, z, t). Gerstner: 8 waves, wavelengths from 60 m down to 4 m (ratio about 0.7), amplitude = wavelength / 50, directions within ±35° of the wind, ω = √(g·k), steepness Q spread so that the sum of Q·k·A stays under 1. FFT: three cascades of 256² with patch sizes 400 m, 80 m and 16 m, a Phillips or JONSWAP spectrum with a fixed seed, per frame h(k,t) = h0·e^{iωt} + conj(h0(-k))·e^{-iωt}, inverse FFT for height, slope and displacement, displacement scaled by choppiness λ, foam accumulated where the Jacobian is under 0.2 and decayed over time. Debug views: height texture, 3×3 tiled height, Jacobian, one color per cascade.",
+  "symptoms": [
+   "water looks flat or like a scrolling texture",
+   "waves look like smooth sine hills with no sharp crests",
+   "ocean tiling pattern is visible from far away",
+   "boat floats beside the visible wave crest",
+   "i want a stormy ocean with foam on the crests"
+  ],
+  "engines": {
+   "unity": "HDRP: enable Water in the HDRP asset's Quality settings and in the Frame Settings (camera, realtime and baked reflection), add a Water Rendering override to a Volume, then GameObject > Water Surface > Ocean, Sea or Lake. It simulates three bands (two swells and ripples), driven by Distant Wind Speed (swell) and Local Wind Speed (ripples), with Chaos (0 follows the wind completely, 1 ignores it) and a Patch size per band. The docs do not name the algorithm; patches per band behave like FFT cascades. Cost knobs are Simulation Resolution (Quality > HDRP), Triangle Size, tessellation and each band's Fade Range. For buoyancy call WaterSurface.ProjectPointOnWaterSurface; accurate results need CPU Simulation in the HDRP asset, which repeats the GPU simulation on the CPU. Limits: no baked lighting on water, MSAA is incompatible, TAA and DLSS ghost because there are no motion vectors, and no breaking waves on shorelines. URP in Unity 6 has no built-in water that I found; write Gerstner in Shader Graph or use a third-party package such as Crest.",
+   "unreal": "Enable the Water plugin (Edit > Plugins) and place a Water Body Ocean, Lake or River (spline-based, designed to work with a Landscape). Waves come from a Water Waves Asset; the built-in model is Gerstner, with Num Waves, Seed, Randomness, min and max wavelength and amplitude with falloffs, Dominant Wind Angle and Angular Spread, and Small and Large Wave Steepness. The docs advise macro waves on the mesh and micro detail from normal maps in the material, since mesh tessellation is limited. Other models, FFT included, can be added as a wave generator in Blueprint or C++. r.Water.WaterMesh.ShowWireframe 1 shows the water mesh LODs. Sea of Thieves implemented its own FFT ocean inside Unreal Engine.",
+   "godot": "Godot 4 has no ocean node. Gerstner: a spatial shader that offsets VERTEX in vertex() and writes NORMAL from the analytic sum, on a subdivided PlaneMesh (or a clipmap), with wave parameters as uniforms; evaluate the same function in GDScript or C# for boats. FFT: compute shaders through RenderingDevice, so Forward+ or Mobile only (the Compatibility renderer has no compute); 2Retr0's GodotOceanWaves (Godot 4.3) is a worked example with cascades, Jacobian foam and spray."
+  },
+  "vr": "Ocean normals and foam are seen at eye level from every angle, so keep high-frequency detail in the normal map and fade it with distance to avoid shimmer on the horizon. Run the simulation once per frame and share the textures between both eyes. If the player stands on a deck that rides the waves, damp the vertical and roll motion of the camera, or the heave becomes a comfort problem.",
+  "avoid": "Do not build an FFT ocean for a pond, a lake seen from the shore, a river (use flow maps) or any camera that sees only a few waves: four Gerstner waves plus a scrolling normal map look the same there and cost almost nothing. Prefer Gerstner over FFT when you need exact CPU heights for floating objects in networked physics, a stylized look, or mobile hardware. Use FFT when the sea state is a feature: storms, wind-driven changes from calm to rough, a horizon full of swell. If the engine already ships water (HDRP Water, the Unreal Water plugin), take it and replace it only for a missing feature.",
+  "verify": "For Gerstner, print the sum of Q·k·A (it must be under 1) and the minimum Jacobian over a 1 km patch. Then take 100 random world points, find the surface height there with your CPU buoyancy code, and compare it with the rendered vertex height at that point: the error should be under 1 cm. For FFT, unit-test your transform against a direct DFT on a random 16×16 spectrum (max error under 1e-4) and check that the imaginary part of the height field is under 1e-5. Tile the height texture 3×3 and confirm there is no seam; add the cascades if you can see a repeat in a 100 m flyover.",
+  "terms": [
+   "Water plugin",
+   "Water Body Ocean",
+   "Water Waves Asset",
+   "HDRP Water System",
+   "FFT ocean",
+   "Tessendorf waves",
+   "Gerstner waves",
+   "trochoidal waves",
+   "Phillips spectrum",
+   "JONSWAP",
+   "wave cascades",
+   "NVIDIA WaveWorks",
+   "ocean shader"
+  ]
+ },
+ "volumetric-clouds": {
+  "prompt": "Build a cloud pass between 1,500 m and 4,000 m. Textures: 128³ base noise (Perlin-Worley in R, Worley octaves in GBA), 32³ Worley detail, 512² weather map (R coverage, G rain, B type). Per sample: density = base × height gradient(type, h) × coverage, minus detail erosion. Step 3 m + 60 m × distance / 16,384, twice as long until the first hit, stop at transmittance 0.02. Light with 6 samples toward the sun: dual Beer exp(-d) and 0.7·exp(-0.25 d), two Henyey-Greenstein lobes (g 0.6, and 0.89 weighted 0.5), powder 1 - exp(-2d). Trace at half resolution, 1 pixel per 4×4 block per frame in Bayer order, reproject, clamp history to the 3×3 neighborhood. Debug views: coverage, density, steps per pixel, light only, history off.",
+  "symptoms": [
+   "clouds look like flat cards or a painted skybox",
+   "clouds look like smoke or cotton wool, dark in the middle",
+   "no silver lining around the sun on the clouds",
+   "cloud raymarch costs too many milliseconds",
+   "clouds shimmer or leave ghost trails when the camera turns"
+  ],
+  "engines": {
+   "unity": "HDRP only: add a Volumetric Clouds override to a Volume (and make sure the feature is on in the HDRP asset and camera frame settings). Cloud Control: Simple (presets Sparse, Cloudy, Overcast, Storm Clouds or Custom, with density, erosion and ambient occlusion curves over height), Advanced (cumulus, alto stratus, cumulonimbus and rain maps) or Manual (your own cloud map and lookup table; red is coverage, green is rain). Set Bottom Altitude and Altitude Range, then trade quality for cost with Num Primary Steps (linear cost), Num Light Steps (steeper), Temporal Accumulation Factor and Ghosting Reduction. Powder Effect Intensity and Multi Scattering are the two lighting terms of this lesson. The clouds behave like transparent objects in the Before Refraction queue, are off in planar and realtime reflection probes by default, and MSAA gives darker edges. The separate Cloud Layer override is a 2D texture scrolled by wind or a flowmap, good for distant clouds. I found no built-in volumetric clouds for URP in Unity 6; use a Renderer Feature or a third-party package and check its Unity version.",
+   "unreal": "Place a Volumetric Cloud actor with Sky Atmosphere and a Sky Light set to Real Time Capture. The look comes from a cloud material (Material Domain Volume) with a Volumetric Advanced Material Output node: multiple-scattering octaves (the docs advise one for games; raise Contribution and lower Occlusion for the same look), eccentricity, and Ray March Volume Shadow. Shadows are ray-marched (sharp, short range) or Beer Shadow Maps (cascaded, cheaper, recommended by the docs on console-class hardware); turn on Cast Cloud Shadows on the sun. r.VolumetricRenderTarget.Mode 0 traces at quarter resolution, reconstructs at half and upsamples to full, the same idea as Horizon; Mode 1 traces at half; Mode 2 is sharp and fast but clouds do not intersect opaque meshes. Cost knobs: r.VolumetricCloud.ViewRaySampleMaxCount, SampleMinCount, DistanceToSampleMaxCount, and the component's Trace Sample Count Scale.",
+   "godot": "Godot 4 has no volumetric clouds. Route 1: a sky shader (shader_type sky) that marches the slab per pixel; add render_mode use_half_res_pass or use_quarter_res_pass and run the cloud code in AT_HALF_RES_PASS or AT_QUARTER_RES_PASS, which is the docs' own clouds example, and skip it in AT_CUBEMAP_PASS or the radiance cubemap pays for it too. Route 2: a CompositorEffect (4.3 and later, Forward+) with a compute pass and your own history texture. Density source: NoiseTexture3D filled by FastNoiseLite (make it seamless; a Cellular noise gives the Worley part), or a baked 3D texture. FogVolume nodes cover low mist, not sky clouds."
+  },
+  "vr": "A raymarched cloud depends on the view, so each eye needs its own trace or a shared one, and the temporal reprojection that makes it affordable is also the most visible artifact in a headset: ghosting and shimmer on head turns. Clouds are far away, so stereo disparity is tiny; a half-resolution trace per eye with fewer steps, or one shared view, is usually enough. Many VR titles keep a 2D sky layer instead.",
+  "avoid": "Do not raymarch clouds when the player stays on the ground at one time of day, on mobile or standalone VR, or when the style is flat or painted. A dome texture or a cloud layer with a flow map costs one texture fetch, and cloud meshes (Sea of Thieves shipped art-directed storms without raymarching) give real silhouettes and parallax for a few draws. Add volumetric clouds when clouds follow weather and time of day, the camera flies or climbs through them, or they must cast shadows. Even then, start with one octave of multiple scattering and a half-resolution trace.",
+  "verify": "Print the GPU time of the cloud pass at your target resolution: aim for 2 ms or less (Horizon about 2 ms, Frostbite 1.60 ms at 1080p on Xbox One). Hold the camera still for 16 frames, which is one full 4×4 cycle, and compare with a one-frame full-resolution trace: the mean absolute difference should be under about 2 percent. Then spin the camera at about 90 degrees per second and check that ghost trails fade within 16 frames. Show a heat map of steps per pixel and confirm that empty sky exits early (a handful of steps) while cloud centers stop on the transmittance cutoff.",
+  "terms": [
+   "Volumetric Clouds (HDRP volume override)",
+   "Volumetric Cloud component (Unreal)",
+   "Volumetric Advanced Material Output",
+   "cloudscapes",
+   "Nubis",
+   "Perlin-Worley noise",
+   "raymarched clouds",
+   "cloud map",
+   "beer-powder",
+   "sky clouds"
+  ]
+ },
+ "terrain-clipmaps": {
+  "prompt": "Render heightmap terrain with geometry clipmaps: L levels (6-10) of an n x n vertex grid (n = 2^k - 1, e.g. 255), spacing doubling per level. Center each level on the camera, snapped to twice its own spacing so its outline lies on the next coarser level's vertices; draw the finest level whole and each coarser level as a ring that skips the area covered by the level inside (build from a few reusable blocks: m x m footprints, fix-up strips and the L-shaped interior trim, drawn instanced). Sample height in the vertex shader from a per-level toroidal heightmap texture updated incrementally as the level moves. Blend heights and normals toward the coarse level over a transition width of n/10 at each ring's outer edge: alpha = clamp((max(|dx|,|dz|) - (n/2 - w - 1)) / w, 0, 1). Frustum cull the blocks. Expose a debug view that tints each level.",
+  "symptoms": [
+   "thin cracks appear between terrain LOD levels",
+   "terrain pops when the camera moves",
+   "terrain triangle count explodes with view distance",
+   "distant mountains are too low-poly or too dense",
+   "terrain LOD rings visible as bands"
+  ],
+  "engines": {
+   "unity": "Unity Terrain uses a quadtree LOD, not clipmaps: Pixel Error sets how coarse distant patches may get, Draw Instanced renders patches with GPU instancing. For true clipmaps write a custom renderer with Graphics.RenderMeshInstanced and a height RenderTexture.",
+   "unreal": "Landscape uses components with LOD per section and morphing between LODs (LOD Distribution, LOD 0 Screen Size). For very large worlds use World Partition streaming; Landscape Nanite builds a Nanite mesh of the landscape for far detail.",
+   "godot": "No built-in terrain in Godot 4.4; the Terrain3D plugin implements geometry clipmaps with a shader-based height map, and HTerrain uses a chunked quadtree."
+  },
+  "vr": "Clipmap terrain suits VR well because its vertex cost is fixed; render both eyes with single-pass instancing. Keep the transition region wide enough that morphing is invisible in stereo, where popping is more noticeable.",
+  "avoid": "Do not use clipmaps for small levels, for terrain with caves or overhangs, or where terrain is built from authored meshes. They also assume the camera is near the ground; for space-to-ground planets use a quadtree on a cube sphere.",
+  "verify": "Tint each level a different color and fly across the terrain: rings must move in steps of two of their own cells. Turn the transition blend off and on: with it on, no cracks or pops should show at seams (check with a wireframe or by rendering on a bright background). Log vertex count per frame: it must stay constant as you fly. Time the height texture update; it should touch only the newly exposed strips, not the whole texture.",
+  "terms": [
+   "geometry clipmaps",
+   "terrain LOD",
+   "clipmap",
+   "CDLOD",
+   "nested grids",
+   "T-junction",
+   "Terrain3D",
+   "terrain rendering"
+  ]
+ }
+}

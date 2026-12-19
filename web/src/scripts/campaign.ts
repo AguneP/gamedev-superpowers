@@ -3,7 +3,7 @@
 //   1. "areas"     — clean 6-area world selection (zero wall of lessons)
 //   2. "trail"     — focused area view with winding curved game map + sticky demo briefing
 //   3. "directory" — fast searchable index of all lessons
-import { esc } from './handbook-ui';
+import { esc } from './html';
 import { mountLessonDemo } from './lesson-demo';
 import {
   last,
@@ -61,16 +61,28 @@ export interface LearnStage {
   chapterIds: string[];
 }
 
+export interface LearnPath {
+  id: string;
+  name: string;
+  audience: string;
+  tone: string;
+  description: string;
+  lessons: string[];
+}
+
 export interface LearnPayload {
   stages: LearnStage[];
   chapters: Record<string, LearnChapter>;
   chapterOrder: string[];
   lessons: Record<string, LearnLesson>;
   lessonOrder: string[];
+  paths?: LearnPath[];
   lessonBaseUrl: string;
 }
 
-type HubView = 'areas' | 'trail' | 'directory';
+type HubView = 'areas' | 'trail' | 'paths' | 'directory';
+
+const CUSTOM_PATH_KEY = 'gfg.customPath';
 
 const CHECK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
 const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12.5 8 5 12.5z"/></svg>';
@@ -87,10 +99,21 @@ function levelBadge(level: string) {
   return `<span class="level" data-level="${esc(level)}"><span class="level-steps" aria-hidden="true"><i></i><i></i><i></i></span>${label}</span>`;
 }
 
-export function mountCampaign(root: HTMLElement) {
-  const raw = document.getElementById('campaign-data')?.textContent;
-  if (!raw) return;
-  const data = JSON.parse(raw) as LearnPayload;
+export async function mountCampaign(root: HTMLElement) {
+  // Mount parallax world art on Area cards immediately before awaiting the catalog payload.
+  root.querySelectorAll<HTMLCanvasElement>('[data-area-card] [data-world-canvas]').forEach(mountStageBanner);
+
+  const inline = document.getElementById('campaign-data')?.textContent;
+  let data: LearnPayload;
+  if (inline) {
+    data = JSON.parse(inline) as LearnPayload;
+  } else if (root.dataset.learnUrl) {
+    const res = await fetch(root.dataset.learnUrl);
+    if (!res.ok) throw new Error(`Failed to load ${root.dataset.learnUrl}: ${res.status}`);
+    data = (await res.json()) as LearnPayload;
+  } else {
+    return;
+  }
 
   // Forward legacy #/study/<slug> links cleanly to the real lesson / check page.
   const redirectLegacyStudy = () => {
@@ -105,13 +128,26 @@ export function mountCampaign(root: HTMLElement) {
   };
   if (redirectLegacyStudy()) return;
 
-  // Mount parallax world art on Area cards once.
-  root.querySelectorAll<HTMLCanvasElement>('[data-area-card] [data-world-canvas]').forEach(mountStageBanner);
-
   const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-hub-mode]')];
   const areasView = root.querySelector<HTMLElement>('[data-view-areas]')!;
   const trailView = root.querySelector<HTMLElement>('[data-view-trail]')!;
+  const pathsView = root.querySelector<HTMLElement>('[data-view-paths]')!;
   const dirView = root.querySelector<HTMLElement>('[data-view-directory]')!;
+
+  // Paths & Custom Path Builder controls
+  const readyPathsHost = root.querySelector<HTMLElement>('[data-ready-paths]')!;
+  const builderNameInput = root.querySelector<HTMLInputElement>('[data-builder-name]')!;
+  const builderChapterSelect = root.querySelector<HTMLSelectElement>('[data-builder-chapter]')!;
+  const builderAddChapterBtn = root.querySelector<HTMLButtonElement>('[data-builder-add-chapter]')!;
+  const builderSearchInput = root.querySelector<HTMLInputElement>('[data-builder-search]')!;
+  const builderResultsList = root.querySelector<HTMLUListElement>('[data-builder-results]')!;
+  const builderPlanTitle = root.querySelector<HTMLElement>('[data-builder-plan-title]')!;
+  const builderSummary = root.querySelector<HTMLElement>('[data-builder-summary]')!;
+  const builderEmpty = root.querySelector<HTMLElement>('[data-builder-empty]')!;
+  const builderList = root.querySelector<HTMLOListElement>('[data-builder-list]')!;
+  const builderShareBtn = root.querySelector<HTMLButtonElement>('[data-builder-share]')!;
+  const builderClearBtn = root.querySelector<HTMLButtonElement>('[data-builder-clear]')!;
+  const builderStatus = root.querySelector<HTMLElement>('[data-builder-status]')!;
 
   const hudRank = root.querySelector<HTMLElement>('[data-hud-rank]')!;
   const hudXp = root.querySelector<HTMLElement>('[data-hud-xp]')!;
@@ -173,6 +209,36 @@ export function mountCampaign(root: HTMLElement) {
   let dirLevel = 'all';
   let dirStatus = 'all';
 
+  interface CustomPathState {
+    name: string;
+    lessons: string[];
+  }
+
+  function loadCustomPath(): CustomPathState {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CUSTOM_PATH_KEY) || 'null') as Partial<CustomPathState> | null;
+      if (parsed && Array.isArray(parsed.lessons)) {
+        return {
+          name: typeof parsed.name === 'string' ? parsed.name : '',
+          lessons: parsed.lessons.filter((slug) => Boolean(data.lessons[slug])),
+        };
+      }
+    } catch {
+      // Ignore storage errors.
+    }
+    return { name: '', lessons: [] };
+  }
+
+  let customPath: CustomPathState = loadCustomPath();
+
+  function saveCustomPath() {
+    try {
+      localStorage.setItem(CUSTOM_PATH_KEY, JSON.stringify(customPath));
+    } catch {
+      // Ignore storage quota errors.
+    }
+  }
+
   function pickDefaultLesson(slugs: string[]) {
     const snap = snapshot();
     return slugs.find((s) => snap.review.has(s)) ?? slugs.find((s) => !snap.passed.has(s)) ?? slugs[0];
@@ -182,6 +248,10 @@ export function mountCampaign(root: HTMLElement) {
     const base = location.pathname;
     if (currentView === 'areas') {
       history.replaceState(null, '', base);
+    } else if (currentView === 'paths') {
+      const q = new URLSearchParams();
+      q.set('view', 'paths');
+      history.replaceState(null, '', `${base}?${q.toString()}`);
     } else if (currentView === 'directory') {
       const q = new URLSearchParams();
       q.set('view', 'all');
@@ -199,6 +269,21 @@ export function mountCampaign(root: HTMLElement) {
     const parts = rawHash.split('/');
     const token = parts[0] === 'learn' ? parts[1] : parts[0];
 
+    const sharedPath = params.get('path');
+    if (sharedPath) {
+      const slugs = sharedPath
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s, i, arr) => Boolean(data.lessons[s]) && arr.indexOf(s) === i);
+      if (slugs.length > 0) {
+        customPath = { name: params.get('name')?.trim() || 'Shared path', lessons: slugs };
+        saveCustomPath();
+        return 'paths';
+      }
+    }
+    if (params.get('view') === 'paths') {
+      return 'paths';
+    }
     if (token === 'review') {
       reviewing = true;
       return 'trail';
@@ -262,7 +347,10 @@ export function mountCampaign(root: HTMLElement) {
 
     modeBtns.forEach((btn) => {
       const m = btn.dataset.hubMode!;
-      const active = (m === 'areas' && currentView !== 'directory') || (m === 'directory' && currentView === 'directory');
+      const active =
+        (m === 'areas' && (currentView === 'areas' || currentView === 'trail')) ||
+        (m === 'paths' && currentView === 'paths') ||
+        (m === 'directory' && currentView === 'directory');
       btn.setAttribute('aria-pressed', String(active));
     });
   }
@@ -606,13 +694,113 @@ export function mountCampaign(root: HTMLElement) {
     });
   }
 
+  function renderBuilderSearch() {
+    const terms = builderSearchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const chosen = new Set(customPath.lessons);
+    const matches = data.lessonOrder
+      .map((slug) => data.lessons[slug])
+      .filter((les) => !chosen.has(les.slug) && (terms.length === 0 || terms.every((t) => les.searchText.includes(t))))
+      .slice(0, 12);
+
+    if (!matches.length) {
+      builderResultsList.innerHTML = '<li class="builder-results-empty">No matching lessons left to add.</li>';
+      return;
+    }
+
+    builderResultsList.innerHTML = matches
+      .map((les) => {
+        const ch = data.chapters[les.chapterId];
+        return `<li class="builder-result-row">
+          <div>
+            <strong>${esc(les.name)}</strong>
+            <span>${esc(ch?.title ?? '')} · ${les.minutes} min</span>
+          </div>
+          <button type="button" class="builder-add-btn" data-add-lesson="${esc(les.slug)}">+ Add</button>
+        </li>`;
+      })
+      .join('');
+  }
+
+  function renderBuilderPlan() {
+    const snap = snapshot();
+    if (builderNameInput.value !== customPath.name) {
+      builderNameInput.value = customPath.name;
+    }
+    builderPlanTitle.textContent = customPath.name.trim() || 'Your custom path';
+    const totalMins = customPath.lessons.reduce((sum, slug) => sum + (data.lessons[slug]?.minutes ?? 0), 0);
+    const masteredCount = customPath.lessons.filter((slug) => snap.passed.has(slug)).length;
+    builderSummary.textContent = customPath.lessons.length
+      ? `${masteredCount}/${customPath.lessons.length} mastered · ~${totalMins} min`
+      : '0 lessons';
+    builderEmpty.hidden = customPath.lessons.length > 0;
+    builderShareBtn.disabled = customPath.lessons.length === 0;
+    builderClearBtn.disabled = customPath.lessons.length === 0 && !customPath.name;
+
+    builderList.innerHTML = customPath.lessons
+      .map((slug, idx) => {
+        const les = data.lessons[slug];
+        const ch = data.chapters[les.chapterId];
+        const done = snap.passed.has(slug);
+        return `<li class="builder-step" data-done="${done}">
+          <span class="builder-step-num">${idx + 1}</span>
+          <a class="builder-step-link" href="${data.lessonBaseUrl}${esc(slug)}/">
+            <strong>${esc(les.name)}</strong>
+            <span>${esc(ch?.title ?? '')} · ${les.minutes} min${done ? ' · Mastered' : ''}</span>
+          </a>
+          <span class="builder-step-controls">
+            <button type="button" class="builder-icon-btn" data-move-up="${idx}" aria-label="Move up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="builder-icon-btn" data-move-down="${idx}" aria-label="Move down" ${idx === customPath.lessons.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="builder-icon-btn" data-remove-idx="${idx}" aria-label="Remove lesson">×</button>
+          </span>
+        </li>`;
+      })
+      .join('');
+  }
+
+  function renderPathsView() {
+    const snap = snapshot();
+    const readyPaths = data.paths ?? [];
+
+    readyPathsHost.innerHTML = readyPaths
+      .map((path) => {
+        const total = path.lessons.length;
+        const done = path.lessons.filter((slug) => snap.passed.has(slug)).length;
+        const totalMins = path.lessons.reduce((sum, slug) => sum + (data.lessons[slug]?.minutes ?? 0), 0);
+        const nextSlug = path.lessons.find((slug) => !snap.passed.has(slug)) ?? path.lessons[0];
+        const preview = path.lessons
+          .slice(0, 4)
+          .map((slug) => `<a href="${data.lessonBaseUrl}${esc(slug)}/">${esc(data.lessons[slug]?.name ?? slug)}</a>`)
+          .join(' → ');
+        return `<article class="ready-path-card" data-ready-path="${esc(path.id)}" data-stage="${esc(path.tone)}">
+          <div class="ready-path-top">
+            <span class="ready-path-audience">${esc(path.audience)}</span>
+            <span class="ready-path-stats">${done}/${total} done · ~${totalMins} min</span>
+          </div>
+          <h3>${esc(path.name)}</h3>
+          <p class="ready-path-desc">${esc(path.description)}</p>
+          <progress class="meter ready-path-meter" max="${total || 1}" value="${done}">${done} of ${total}</progress>
+          <p class="ready-path-preview">${preview}${total > 4 ? ` <span class="ready-path-more">+${total - 4} more</span>` : ''}</p>
+          <div class="ready-path-actions">
+            <a class="cta-primary" href="${data.lessonBaseUrl}${esc(nextSlug)}/">${done > 0 && done < total ? 'Continue path →' : 'Start path →'}</a>
+            <button type="button" class="builder-btn" data-customize-path="${esc(path.id)}">Customize</button>
+          </div>
+        </article>`;
+      })
+      .join('');
+
+    renderBuilderPlan();
+    renderBuilderSearch();
+  }
+
   function renderAll() {
     areasView.hidden = currentView !== 'areas';
     trailView.hidden = currentView !== 'trail';
+    pathsView.hidden = currentView !== 'paths';
     dirView.hidden = currentView !== 'directory';
     renderHud();
     if (currentView === 'areas') renderAreasView();
     else if (currentView === 'trail') renderTrailView();
+    else if (currentView === 'paths') renderPathsView();
     else renderDirectory();
   }
 
@@ -620,10 +808,106 @@ export function mountCampaign(root: HTMLElement) {
     btn.addEventListener('click', () => {
       const m = btn.dataset.hubMode!;
       reviewing = false;
-      currentView = m === 'directory' ? 'directory' : 'areas';
+      currentView = m === 'directory' ? 'directory' : m === 'paths' ? 'paths' : 'areas';
       syncUrl();
       renderAll();
     });
+  });
+
+  // Ready paths & Custom Path Builder events
+  readyPathsHost.addEventListener('click', (event) => {
+    const btn = (event.target as Element).closest<HTMLButtonElement>('[data-customize-path]');
+    if (!btn) return;
+    const found = (data.paths ?? []).find((p) => p.id === btn.dataset.customizePath);
+    if (!found) return;
+    customPath = { name: `${found.name} (Custom)`, lessons: [...found.lessons] };
+    saveCustomPath();
+    renderBuilderPlan();
+    renderBuilderSearch();
+    builderStatus.textContent = `Loaded "${found.name}" into builder`;
+    root.querySelector<HTMLElement>('[data-path-builder]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  builderNameInput.addEventListener('input', () => {
+    customPath.name = builderNameInput.value;
+    saveCustomPath();
+    builderPlanTitle.textContent = customPath.name.trim() || 'Your custom path';
+  });
+
+  builderSearchInput.addEventListener('input', renderBuilderSearch);
+
+  builderAddChapterBtn.addEventListener('click', () => {
+    const chId = builderChapterSelect.value;
+    if (!chId || !data.chapters[chId]) return;
+    const existing = new Set(customPath.lessons);
+    let added = 0;
+    for (const slug of data.chapters[chId].lessons) {
+      if (!existing.has(slug)) {
+        customPath.lessons.push(slug);
+        existing.add(slug);
+        added++;
+      }
+    }
+    builderChapterSelect.value = '';
+    saveCustomPath();
+    renderBuilderPlan();
+    renderBuilderSearch();
+    builderStatus.textContent = added > 0 ? `Added ${added} lessons from ${data.chapters[chId].title}` : 'All lessons from that chapter are already in your path';
+  });
+
+  builderResultsList.addEventListener('click', (event) => {
+    const btn = (event.target as Element).closest<HTMLButtonElement>('[data-add-lesson]');
+    if (!btn) return;
+    const slug = btn.dataset.addLesson!;
+    if (!data.lessons[slug] || customPath.lessons.includes(slug)) return;
+    customPath.lessons.push(slug);
+    saveCustomPath();
+    renderBuilderPlan();
+    renderBuilderSearch();
+    builderStatus.textContent = '';
+  });
+
+  builderList.addEventListener('click', (event) => {
+    const btn = (event.target as Element).closest<HTMLButtonElement>('button');
+    if (!btn) return;
+    if (btn.dataset.moveUp !== undefined) {
+      const i = Number(btn.dataset.moveUp);
+      if (i > 0) [customPath.lessons[i - 1], customPath.lessons[i]] = [customPath.lessons[i], customPath.lessons[i - 1]];
+    } else if (btn.dataset.moveDown !== undefined) {
+      const i = Number(btn.dataset.moveDown);
+      if (i < customPath.lessons.length - 1) [customPath.lessons[i + 1], customPath.lessons[i]] = [customPath.lessons[i], customPath.lessons[i + 1]];
+    } else if (btn.dataset.removeIdx !== undefined) {
+      customPath.lessons.splice(Number(btn.dataset.removeIdx), 1);
+    } else {
+      return;
+    }
+    saveCustomPath();
+    renderBuilderPlan();
+    renderBuilderSearch();
+  });
+
+  builderShareBtn.addEventListener('click', async () => {
+    if (!customPath.lessons.length) return;
+    const shareUrl = new URL(location.href);
+    shareUrl.hash = '';
+    shareUrl.search = '';
+    shareUrl.searchParams.set('path', customPath.lessons.join(','));
+    if (customPath.name.trim()) shareUrl.searchParams.set('name', customPath.name.trim());
+    try {
+      await navigator.clipboard.writeText(shareUrl.toString());
+      builderStatus.textContent = 'Share link copied';
+    } catch {
+      history.replaceState(null, '', `${shareUrl.pathname}${shareUrl.search}`);
+      builderStatus.textContent = 'Updated page URL — copy from your address bar';
+    }
+  });
+
+  builderClearBtn.addEventListener('click', () => {
+    customPath = { name: '', lessons: [] };
+    saveCustomPath();
+    renderBuilderPlan();
+    renderBuilderSearch();
+    builderStatus.textContent = 'Cleared';
   });
 
   areaCards.forEach((card) => {
