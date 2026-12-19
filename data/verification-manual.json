@@ -47,5 +47,17 @@
   "how": "manual",
   "blocked": true,
   "note": "Graphics Interface lists the paper in the 1986 proceedings on pages 247–253. Automated requests returned 403."
+ },
+ "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated fetch returned no HTTP status. Confirmed the article and title on Arm Community via search (The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering)."
+ },
+ "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/vulkan-multipass-at-gdc-2017": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated fetch returned no HTTP status. Confirmed the article and title on Arm Community via search (Vulkan Multipass at GDC 2017)."
  }
 }

@@ -23,7 +23,7 @@ Do not add your own accumulator loop in an engine that already has one (FixedUpd
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Add each frame's duration to an accumulator. While it holds at least one step, such as 1/60 s, save the previous state, simulate one step and subtract it. Draw a blend of the previous and current state using the leftover fraction. Limit the steps per frame to about five and drop the rest.
+Accumulate elapsed time and advance simulation in fixed steps. Preserve button edges across zero-step frames and consume each once. Save previous and current poses, then interpolate only for rendering with the remaining fraction. Bound catch-up work. If local slowdown is acceptable, discard excess whole steps and retain the fraction. Preserve every numbered command in network or replay simulations.
 
 - **Unity:** Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.
 - **Unreal:** Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.
@@ -35,7 +35,7 @@ Having no limit on the steps. A slow frame asks for more steps, which make the n
 
 ## Check that it worked
 
-Run the same scripted input for 5 s with simulated frame rates of 30, 60 and 144 fps and assert the jump peak height and the final position match within 1% (identical on the same machine). Force a 500 ms frame and assert steps per frame never exceed the cap of 5 and that the game recovers within a second (no spiral of death). Sample the rendered position at 144 Hz and assert consecutive frames never repeat a position. Press a button on a frame that runs zero steps and assert it is handled in the next step.
+Feed identical tick commands at 30, 60 and 144 display frames per second. Compare the jump peak and final simulation state at equal tick counts. At 60 Hz with a five-step cap and local slowdown, start empty and inject 110 ms. Expect five steps, one discarded whole step and 0.6 steps left. Check smooth rendering during constant motion. Press on a zero-step frame and check the next tick consumes the press exactly once.
 
 ## In VR
 

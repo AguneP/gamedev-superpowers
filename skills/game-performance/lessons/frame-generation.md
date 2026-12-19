@@ -46,8 +46,8 @@ Desktop frame generation is not used in VR; VR runtimes have their own reproject
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Reflex SDK](https://developer.nvidia.com/performance-rendering-tools/reflex) (NVIDIA, 2025). The latency side: removing the render queue so the CPU starts each frame just in time, and measuring input-to-photon latency.
 - [AMD FidelityFX Super Resolution 3 (FSR 3)](https://gpuopen.com/fidelityfx-super-resolution-3/) (AMD GPUOpen, 2023). The open-source frame interpolation: inputs it needs, UI handling, frame pacing and its integration guidance.
 - [Introducing NVIDIA DLSS 3](https://www.nvidia.com/en-us/geforce/news/dlss3-ai-powered-neural-graphics-innovations/) (NVIDIA, 2022). How DLSS Frame Generation combines motion vectors with the optical flow accelerator, and why Reflex is part of the package.
+- [Reflex SDK](https://developer.nvidia.com/performance-rendering-tools/reflex) (NVIDIA, 2025). The latency side: removing the render queue so the CPU starts each frame just in time, and measuring input-to-photon latency.
 - [FidelityFX SDK](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) (AMD GPUOpen, 2025). The source of FSR 3 frame interpolation and optical flow, so you can read exactly how the in-between frame is built.
 - [NVIDIA DLSS](https://developer.nvidia.com/rtx/dlss) (NVIDIA, 2025). The developer entry point for DLSS Super Resolution and Frame Generation through Streamline, with integration guides.

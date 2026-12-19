@@ -687,7 +687,7 @@
   "name": "Fixed timestep",
   "tagline": "Physics that ticks at a steady rate",
   "text": "A jump clears the wall until a slow frame changes the arc. Even when speed uses seconds, gravity applied in one large step gives a different path from two small ones. A ==fixed timestep== spends time from an ==accumulator== in equal pieces. A 40 ms frame buys two 16.67 ms steps and leaves about 6.67 ms. Catching up costs CPU time and can itself delay the next frame.",
-  "prompt": "Add each frame's duration to an accumulator. While it holds at least one step, such as 1/60 s, save the previous state, simulate one step and subtract it. Draw a blend of the previous and current state using the leftover fraction. Limit the steps per frame to about five and drop the rest.",
+  "prompt": "Accumulate elapsed time and advance simulation in fixed steps. Preserve button edges across zero-step frames and consume each once. Save previous and current poses, then interpolate only for rendering with the remaining fraction. Bound catch-up work. If local slowdown is acceptable, discard excess whole steps and retain the fraction. Preserve every numbered command in network or replay simulations.",
   "sections": [
    [
     "When to use it",
@@ -695,7 +695,7 @@
    ],
    [
     "Implementation example",
-    "```\nsaved += frameTime\nsteps = 0\nwhile saved >= STEP and steps < 5:\n    before = now\n    now = simulate(now, STEP)\n    saved -= STEP\n    steps += 1\nsaved = min(saved, STEP)  // too slow to catch up: drop the rest\ndraw(blend(before, now, saved / STEP))\n```"
+    "```\nsaved += frameTime\nsteps = 0\nwhile saved >= STEP and steps < 5:\n    before = now\n    now = simulate(now, STEP)\n    saved -= STEP\n    steps += 1\nsaved = saved % STEP  // local slowdown policy: keep the fraction\ndraw(blend(before, now, saved / STEP))\n```"
    ],
    [
     "Common mistakes",
@@ -706,6 +706,10 @@
    [
     "delta-time",
     "Delta time"
+   ],
+   [
+    "simulation-determinism",
+    "Deterministic simulation"
    ],
    [
     "tunneling",

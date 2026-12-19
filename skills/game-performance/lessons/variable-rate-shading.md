@@ -46,10 +46,10 @@ VRS is a main tool for foveated rendering: full rate in the center or where the 
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Moving Gears to Tier 2 Variable Rate Shading](https://devblogs.microsoft.com/directx/gears-vrs-tier2/) (Microsoft and The Coalition, 2020). A shipped game's experience: how The Coalition built the rate image, what they excluded and what it saved.
 - [Variable Rate Shading (DirectX-Specs)](https://microsoft.github.io/DirectX-Specs/d3d/VariableRateShading.html) (Microsoft, 2019). The specification: Tier 1 per-draw rates, Tier 2 per-primitive and screen-space rate images, tile sizes, combiners and which rates are optional.
 - [Turing Variable Rate Shading in VRWorks](https://developer.nvidia.com/blog/turing-variable-rate-shading-vrworks/) (NVIDIA, 2018). The hardware that introduced it, with content-adaptive, motion-adaptive and foveated rate selection.
 - [AMD FidelityFX Variable Shading](https://gpuopen.com/fidelityfx-variable-shading/) (AMD GPUOpen, 2020). Open-source rate-image generation from last frame's luminance and motion vectors, ready to drop in.
+- [Moving Gears to Tier 2 Variable Rate Shading](https://devblogs.microsoft.com/directx/gears-vrs-tier2/) (Microsoft and The Coalition, 2020). A shipped game's experience: how The Coalition built the rate image, what they excluded and what it saved.
 - [Advanced API Performance: Variable Rate Shading](https://developer.nvidia.com/blog/advanced-api-performance-variable-rate-shading/) (NVIDIA, 2022). Short performance rules: when VRS pays off, what it does not save, and how to combine it with other techniques.
 - [Variable rate shading](https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html) (Godot Engine, 2025). Godot's texture-based VRS mode, how to author a rate texture and its XR foveation use.
 

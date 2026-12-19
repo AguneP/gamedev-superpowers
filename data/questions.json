@@ -556,13 +556,13 @@
     "why": "At 144 Hz, some render frames run 1 physics step and others run 0, creating uneven jumps. Interpolating between the last two fixed states using the leftover fraction alpha makes motion silky smooth."
    },
    {
-    "question": "A 20 ms fixed physics loop starts with 7 ms left in the accumulator, and this frame adds 38 ms. How many steps run and what remains?",
+    "question": "A 60 Hz local game starts with no time saved. A 110 ms frame hits a cap of five steps. The game drops excess whole steps while preserving the interpolation fraction. What remains?",
     "answers": [
-     "Two steps run and 5 ms remains in the accumulator for render interpolation",
-     "Two steps run and the remaining 5 ms is discarded to keep ticks aligned",
-     "Three steps run and the accumulator borrows 15 ms from the next frame"
+     "0.6 of a step, after discarding one whole step",
+     "Zero, because reaching the cap clears all saved time",
+     "1.6 steps, so the next frame starts with a full tick due"
     ],
-    "why": "7 ms + 38 ms = 45 ms. Running two 20 ms steps consumes 40 ms, leaving 5 ms (alpha = 0.25) to carry into the next frame and interpolate rendering."
+    "why": "The frame adds 6.6 ticks. Five run and one is discarded. The remaining 0.6 is 10 ms."
    }
   ]
  },
@@ -3901,7 +3901,27 @@
    "Hash the entity array in its current storage order after rendering",
    "Seed all jobs equally and increase the physics tick frequency"
   ],
-  "why": "A fixed clock says when to resolve a contested event. A stable tie rule says who wins."
+  "why": "A fixed clock says when to resolve a contested event. A stable tie rule says who wins.",
+  "practice": [
+   {
+    "question": "Two replays always match each other, but the live match had a different winner. What evidence is missing?",
+    "answers": [
+     "The original match’s tick inputs, settings and state trace",
+     "A third replay at a higher display rate",
+     "A longer delay between the two replays"
+    ],
+    "why": "Both playbacks can repeat the same mistake. Compare against the live run to catch missing settings or events."
+   },
+   {
+    "question": "The same player wins the coin in both runs. Scores agree by player ID, but reversing storage order changes the checksum. What should you inspect?",
+    "answers": [
+     "The order in which the checksum reads the players",
+     "The frequency of the physics update",
+     "The winner’s movement speed"
+    ],
+    "why": "Two arrays can encode the same player scores in different orders. Compare fields in a stable ID order after resolving the claims."
+   }
+  ]
  },
  "separating-axis": {
   "question": "A small crate stays embedded after moving it by the length of the interval intersection. Why?",
@@ -4009,7 +4029,27 @@
    "Gravity, which should be applied once per solver pass",
    "The pinned edge, which must have infinite compliance"
   ],
-  "why": "A rhombus can preserve four edges while changing both diagonals. Bracing targets the missing freedom."
+  "why": "A rhombus can preserve four edges while changing both diagonals. Bracing targets the missing freedom.",
+  "practice": [
+   {
+    "question": "Two neighboring squares keep their edge and diagonal lengths but fold like a book. Which change resists the fold?",
+    "answers": [
+     "Add a distance spanning both squares or constrain the angle at their shared edge",
+     "Add more solver passes for the same distances inside each square",
+     "Pin one more point on the shared hinge line"
+    ],
+    "why": "The two squares can rotate around their common edge while satisfying every internal distance. A constraint that spans the hinge can detect that rotation."
+   },
+   {
+    "question": "A 20 cm edge looks half as long when you turn the camera. The solver reports zero stretch. Which measurement tests the solver?",
+    "answers": [
+     "Measure the distance between the 3D endpoints before projection",
+     "Divide its new screen width by the original width in pixels",
+     "Measure its projected length after disabling diagonal braces"
+    ],
+    "why": "Turning the camera changes the projection. Only the world-space distance can tell you whether that thread stretched."
+   }
+  ]
  },
  "soft-bodies": {
   "question": "A blob’s total area is correct but a few triangles flip under the pointer. What catches the failure?",
@@ -4554,13 +4594,33 @@
   "why": "Hiding the console does not stop a modified client. Cheats must be flagged, compiled out or disabled in release, and checked by the server in multiplayer. Removing QA tools entirely costs testers far more time than it saves."
  },
  "replay-systems": {
-  "question": "Your input-recording replay matches for 20 seconds, then the AI makes a different choice and everything diverges. Inputs and seed are stored. What should you look for first?",
+  "question": "A 60 Hz replay checks ammunition once per second. Tick 120 matches. At tick 180 the replay has one extra round. How do you locate the missing shot?",
   "answers": [
-   "Non-determinism in the AI—a shared PRNG, frame-time logic, or unordered map iteration",
-   "Replay compression truncated the final input ticks once the buffer crossed 20 seconds",
-   "IEEE-754 float rounding drifts after ~20 seconds even on the same build and hardware"
+   "Compare the recorded and replayed weapon fields after each tick from 121 through 180",
+   "Start with tick 180 because that is the first tick with a failed check",
+   "Compare the final positions of the two players at tick 180"
   ],
-  "why": "Divergence at one decision points at that system reading something the replay does not reproduce: a random draw from another stream, real time, or hash map order. A hash check every N ticks finds the first divergent tick. Float math on the same build and machine is repeatable."
+  "why": "A failed sample tells you when the difference was observed. A field trace can show the first change in that interval, even if both characters followed the same path.",
+  "practice": [
+   {
+    "question": "A checkpoint contains the world immediately after tick 120. Which commands restore the state after tick 137?",
+    "answers": [
+     "Apply commands 121 through 137 in order",
+     "Apply commands 120 through 137 in order",
+     "Apply commands 121 through 136 and interpolate the rest"
+    ],
+    "why": "Command 120 has already changed the saved state. Exactly 17 more commands should run, including 137."
+   },
+   {
+    "question": "A ten-second recording at 60 ticks per second contains 600 commands. After the display switches to a 400-position trail, the replay reports drift from the very first tick. What should you check first?",
+    "answers": [
+     "Whether the first position left in the trail actually belongs to tick 201",
+     "Whether the physics tick rate should rise to match the monitor",
+     "Whether the last 200 commands need a second copy in the input log"
+    ],
+    "why": "A 400-slot trail cannot hold 600 post-tick samples at once. Compare the same tick on both sides and keep a full reference trace or stream the samples in order."
+   }
+  ]
  },
  "telemetry-heatmaps": {
   "question": "Your death heatmap shows one bright red blob at the boss arena and nothing anywhere else, though testers complain about a trap corridor. What change makes the corridor visible?",

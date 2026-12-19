@@ -39,7 +39,7 @@ Flat tilemaps can be used as floors or wall panels in VR; there is no sprite lim
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [NES / Famicom Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, Model, memory and graphics). Covers the Famicom launch, work RAM, background tiles and limits on sprites.
 - [NesPpu.cpp](https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp) (Mesen 2 contributors, ProcessSpriteEvaluation). Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.
+- [NES / Famicom Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, Model, memory and graphics). Covers the Famicom launch, work RAM, background tiles and limits on sprites.
 - [Sprite Rendering on the NES](https://www.emulationonline.com/systems/nes/sprite-rendering/) (Emulation Online, OAM layout and test ROM). Follows the sprite attributes from CPU memory into the PPU.
 - [Nintendo Entertainment System Documentation](https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt) (NES documentation contributors, PPU, Name Tables and Attribute Tables). Check the background layout against the sprite storage.

@@ -43,8 +43,8 @@ Check the silhouette from several head positions.
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Shading](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html) (Blender Foundation, Shade Smooth and Shade Flat). See how normals affect shading while geometry stays fixed.
 - [Continuous Shading of Curved Surfaces](https://doi.org/10.1109/T-C.1971.223313) (Henri Gouraud, 1971). Interpolating vertex shading across polygons so a faceted mesh looks smooth.
+- [Shading](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html) (Blender Foundation, Shade Smooth and Shade Flat). See how normals affect shading while geometry stays fixed.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 5, Shading Basics (Gouraud & Phong Normal Interpolation)). Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, Chapter 7, Shading & Surface Normals). Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries.
 - [Illumination for computer generated pictures](https://doi.org/10.1145/360825.360839) (Bui Tuong Phong, 1975). Interpolating normals, not colors, across each polygon.

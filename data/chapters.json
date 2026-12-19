@@ -308,15 +308,15 @@
    },
    "tools": {
     "title": "Tools & pipeline",
-    "description": "The tools that make iteration fast and bugs visible: consoles and cheats, debug drawing, hot reload, asset pipelines, replays, telemetry heatmaps and bots that test every build.",
+    "description": "Start with a console and debug drawing. Explore hot reload, asset pipelines, heatmaps and playtest bots, then use a replay to track down a missing shot.",
     "lessons": [
      "in-game-console",
      "debug-visualization",
      "hot-reload",
      "asset-pipeline",
-     "replay-systems",
      "telemetry-heatmaps",
-     "automated-playtest-bots"
+     "automated-playtest-bots",
+     "replay-systems"
     ]
    }
   }

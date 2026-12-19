@@ -1,125 +1,93 @@
-## Why `position += velocity * dt` breaks your game
+## Why one big step changes a jump
 
-The first game loop almost everyone writes looks like this:
+Your character launches at 10 m/s. Gravity takes away 20 m/s of upward speed every second. On paper the jump peaks at 2.5 m after half a second. Your game updates velocity first, then moves using the new velocity. That choice is called ==semi-implicit Euler==.
 
-```cpp
-// NAIVE: variable timestep — physics depends on frame rate
-while (running) {
-    double dt = clock.elapsedSeconds();
-    updatePhysics(dt);
-    render();
-}
-```
+At 60 Hz you lose about 0.333 m/s before each move. At 30 Hz you lose twice as much before the first move. A ledge at 2.38 m catches one jump and stops the other.
 
-It looks frame-rate independent because velocity is multiplied by `dt`. It is **not**.
-
-Take a simple jump with initial upward velocity `v₀ = 10 m/s` and gravity `g = -20 m/s²`. Using standard semi-implicit Euler (`v += g * dt; y += v * dt`), the discrete apex height is not the continuous `v₀² / (2|g|) = 2.500 m`—it shifts by `-0.5 * v₀ * dt`:
-
-| Frame rate | `dt` | Discrete apex height | Error vs 60 Hz |
+| Simulation rate | Step duration | Highest sampled position | Difference from 60 Hz |
 | --- | --- | --- | --- |
-| 144 Hz | 6.94 ms | 2.465 m | **+4.8 cm higher** |
-| 60 Hz | 16.67 ms | 2.417 m | baseline |
-| 30 Hz | 33.33 ms | 2.333 m | **-8.4 cm lower** |
-| 15 Hz hitch | 66.67 ms | 2.167 m | **-25.0 cm lower** |
+| 144 Hz | 6.94 ms | 2.465 m | +4.9 cm |
+| 60 Hz | 16.67 ms | 2.417 m | 0 cm |
+| 30 Hz | 33.33 ms | 2.333 m | −8.3 cm |
+| 15 Hz | 66.67 ms | 2.178 m | −23.9 cm |
 
-A ledge your QA tester clears at 144 Hz becomes **impossible** on a 30 fps handheld—or worse, a 200 ms shader-compile hitch steps a bullet 4 meters in one update and tunnels straight through a wall.
+You can check the table with `y(n) = 10nh − 10h²n(n + 1)`, where h is the step in seconds and n counts completed steps. This sums the velocities after each gravity update. At 15 Hz, half a second falls between steps 7 and 8. Evaluate the integer steps and you’ll find the highest sample at step 7.
 
----
+## Carry the time you have left
 
-## The accumulator loop (decoupling simulation from rendering)
+Give physics a fixed step and let the display run independently. A 40 ms frame with an empty accumulator buys two 60 Hz ticks. The remaining 6.67 ms counts toward the next tick. On a fast display a frame might buy zero ticks.
 
-The fix, famously crystallized by Glenn Fiedler's *Fix Your Timestep!*, separates two clocks:
+The same rule applies to a button tap. A press that arrives on a zero-tick frame has to survive until a tick consumes it. If one frame runs three ticks, a single press should launch just one jump.
 
-- **Simulation** advances only in identical slices of `FIXED_DT` (e.g. `1/60 s` or `1/120 s`).
-- **Rendering** runs as fast as the display refreshes (60, 120, 144, 240 Hz), interpolating between the previous and current physics states using the leftover fraction in the accumulator.
+## Run the same jump on three displays
 
-```text
-Real frames (144 Hz, ~6.94 ms each):
-|---F0---|---F1---|---F2---|---F3---|---F4---|
-[  6.94  ][ 13.88 ][ 20.82 -> step! ][ 11.10 ]
-                              ^
-              accumulator >= 16.67 ms: run 1 physics step,
-              keep 4.15 ms remainder -> alpha = 4.15 / 16.67 = 0.25
+Run this Python 3 example. Each display supplies one second of frame times. We count time in integer nanoseconds multiplied by the physics rate, so one tick always costs exactly one billion units. This avoids rounding a 60 Hz tick down to 16 ms.
+
+```python
+SECOND = 1_000_000_000
+HZ = 60
+H = 1 / HZ
+
+class Jump:
+    def __init__(self):
+        self.credit = self.ticks = self.dropped = 0
+        self.y = self.previous = self.speed = self.peak = 0.0
+        self.pending = False
+
+    def frame(self, elapsed_ns, pressed=False):
+        self.pending |= pressed
+        self.credit += elapsed_ns * HZ
+        steps = 0
+        while self.credit >= SECOND and steps < 5:
+            self.previous = self.y
+            if self.pending:
+                self.speed = 10.0
+                self.pending = False
+            self.speed -= 20 * H
+            self.y += self.speed * H
+            self.peak = max(self.peak, self.y)
+            self.credit -= SECOND
+            self.ticks += 1
+            steps += 1
+
+        # Local slow-motion policy. Keep the fraction for interpolation.
+        skipped, self.credit = divmod(self.credit, SECOND)
+        self.dropped += skipped
+        alpha = self.credit / SECOND
+        return self.previous + alpha * (self.y - self.previous)
+
+for fps in (30, 60, 144):
+    game = Jump()
+    last = 0
+    for frame in range(1, fps + 1):
+        now = frame * SECOND // fps
+        picture = game.frame(now - last, pressed=(frame == 1))
+        last = now
+    assert game.ticks == 60 and game.dropped == 0
+    assert abs(game.peak - 145 / 60) < 1e-9
+    print(fps, game.ticks, round(game.peak, 3))
+
+hitch = Jump()
+hitch.frame(110_000_000)
+assert (hitch.ticks, hitch.dropped, hitch.credit) == (5, 1, 600_000_000)
 ```
 
-Here is the complete, production-ready loop in C++:
+All three runs print 60 ticks and a peak of 2.417 m. At 144 Hz the first picture arrives before the first tick. Move the line that clears `pending` outside the loop so it runs at the end of every frame. Only the 144 Hz test loses the jump.
 
-```cpp
-constexpr double FIXED_DT       = 1.0 / 60.0;
-constexpr double MAX_FRAME_TIME = 0.25; // cap prevents spiral of death
-constexpr int    MAX_STEPS      = 5;
+## What the player sees between ticks
 
-State prevState = initialState();
-State currState = prevState;
-double accumulator = 0.0;
-double lastTime = nowSeconds();
+At 144 pictures per second, 60 poses have to cover the whole second. Showing the newest pose directly holds some poses for two pictures and others for three. The returned `picture` blends the two latest poses using the fraction left over.
 
-while (running) {
-    // 1. Read OS events every render frame and LATCH button edges.
-    //    Never clear "justPressed" on a frame that ran 0 physics steps!
-    InputSnapshot frameInput = pollAndLatchInput();
+At a fraction of 0.4, you see a pose 40% of the way from the previous tick to the latest one. That is 0.6 ticks behind the latest **completed** tick, or one full tick behind **elapsed time** when no time has been discarded. Use the blended pose for drawing. Feeding it into the next collision step would make physics depend on display timing again.
 
-    double now = nowSeconds();
-    double frameTime = std::min(now - lastTime, MAX_FRAME_TIME);
-    lastTime = now;
+## When the step budget runs out
 
-    accumulator += frameTime;
+A tick that takes 18 ms to compute cannot keep pace with a 16.67 ms clock. Catch-up work delays the next picture and creates more work. This feedback loop is the ==spiral of death==.
 
-    // 2. Spend real time in exact FIXED_DT chunks.
-    int steps = 0;
-    while (accumulator >= FIXED_DT && steps < MAX_STEPS) {
-        prevState = currState;
-        stepSimulation(currState, frameInput, FIXED_DT);
-        frameInput.consumeEdges(); // pressed/released fire on ONE tick only
-        accumulator -= FIXED_DT;
-        ++steps;
-    }
+The example limits each frame to five steps. A 110 ms hitch supplies 6.6 ticks. The example runs five, drops one whole tick of elapsed time and carries 0.6 forward. This slows the local game. In a network match, dropping a numbered command could change the winner. Keep the command sequence intact and use the game’s catch-up or resynchronization policy.
 
-    // If we hit MAX_STEPS (e.g. debugger pause or heavy hitch), drop excess time
-    // instead of letting the backlog grow forever.
-    if (steps == MAX_STEPS) {
-        accumulator = 0.0;
-    }
+## What else can change the outcome?
 
-    // 3. Blend previous and current state so 144 Hz displays stay silky smooth.
-    double alpha = accumulator / FIXED_DT; // strictly in [0, 1)
-    State renderState = lerpState(prevState, currState, alpha);
-    render(renderState);
-}
-```
+The test gives every run the same command on the same tick. A single pending bit merges multiple presses before a tick. Queue timestamped events if their number or order matters. When an engine already owns the fixed update, use that callback and its timing rules.
 
----
-
-## Three subtle bugs that ruin naive implementations
-
-### 1. The spiral of death
-Suppose one physics step takes 18 ms on a slow CPU while `FIXED_DT = 16.67 ms`. Frame 1 falls behind, so Frame 2 runs 2 steps (36 ms), which makes Frame 3 ask for 3 steps (54 ms), locking the application permanently. **Always clamp `frameTime` AND cap `MAX_STEPS`.**
-
-### 2. Missing interpolation on high-refresh monitors
-Without `lerpState(prevState, currState, alpha)`, a 60 Hz physics simulation rendered on a 144 Hz monitor produces a `2-2-3` frame cadence—two identical frames, then a jump, then three identical frames. Players perceive this as micro-stutter even though the FPS counter reads a flat 144.
-
-> [!NOTE] Interpolation costs exactly one tick of visual latency
-> Because you blend from `prevState` toward `currState`, the rendered image trails the newest simulation tick by `0` to `1 * FIXED_DT` (up to 16.7 ms at 60 Hz, or 8.3 ms at 120 Hz). For VR or competitive FPS, run physics at 90–120 Hz so the maximum lag stays under 8–11 ms.
-
-### 3. Dropped button taps on zero-step frames
-At 144 Hz with 60 Hz physics, **58% of render frames execute zero physics steps**. If you read `isKeyJustPressed()` directly inside `stepSimulation()`, or clear edge flags at the end of `render()`, quick taps vanish randomly. Latch `pressed` edges in the render/event loop and clear them *only* after a physics step consumes them.
-
----
-
-## What a fixed timestep does NOT guarantee
-
-A fixed `dt` makes one machine reproduce the same trajectory at 30, 60, and 144 Hz. It does **not** automatically make two different CPUs agree bit-for-bit for lockstep multiplayer:
-
-- Different compilers/CPUs fuse multiply-add (`FMA`) differently (`a * b + c` rounded once vs twice).
-- `sin`, `cos`, `pow`, and `exp` in `libm` vary by 1–2 ULPs across glibc, MSVC, and Apple libSystem.
-- Unordered hash-map iteration changes collision resolution order.
-
-Cross-machine determinism requires fixed-point math (or strict IEEE-754 software math + deterministic iteration order) *on top of* a fixed timestep.
-
----
-
-## When to use it — and when not to
-
-- **Use it for:** Rigid-body physics, character controllers, combat/fighting frames, deterministic replays, and networked simulation (client prediction & rollback).
-- **Skip it for:** UI animations, camera spring-damping tied to mouse look (which should sample raw frame deltas for zero input lag), purely cosmetic particles, and turn-based games.
-- **Don't double-wrap an engine loop:** Unity (`FixedUpdate`), Godot (`_physics_process`), and Unreal (Async Physics Tick) already run an accumulator. Use their fixed tick and turn on built-in transform interpolation instead of nesting a second accumulator inside `Update()`.
+Two machines can still disagree on the order of simultaneous contacts or on arithmetic rounding. Box2D’s determinism tests exercise different compilers and CPU architectures. If you promise replay compatibility, test the same recording on every target you support.

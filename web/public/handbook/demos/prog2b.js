@@ -1394,62 +1394,96 @@
     },
   });
 
-  // ---------- Replays: record inputs, play them back ----------
-  // A ball is steered by inputs through bumpers. Recording stores one input per tick. Playback feeds the same inputs again.
-  function replaySim(det, seed) { return { det, x: 40, y: 150, vx: 0, vy: 0, rng: det ? U.rng(seed) : Math.random, trail: [], tick: 0 }; }
+  // Record once, then compare two playbacks with the same post-tick samples.
+  const REPLAY_HZ = 60;
   const BUMPERS = [[150, 110], [230, 190], [300, 90], [360, 170], [200, 60], [110, 210]];
-  function replayStep(s, input, dt) {
+  function replayBall(seed, ticks) {
+    return { x: 40, y: 150, vx: 0, vy: 0, rng: U.rng(seed), tick: 0, error: 0, first: 0,
+      trace: new Float64Array(4 * ticks) };
+  }
+  function recording(p, seed = 10) {
+    const ticks = REPLAY_HZ * p.len;
+    return { seed, rec: replayBall(seed, ticks), inputs: new Int8Array(ticks),
+      play: [replayBall(seed + Number(p.changeSeed), ticks), replayBall(seed, ticks)],
+      jitter: U.rng(3), budget: 0, hold: 0, wobble: p.wobble, changeSeed: p.changeSeed };
+  }
+  function replayStep(s, input, dt, reference) {
     s.vx += input * 260 * dt; s.vy += 140 * dt;
     s.x += s.vx * dt; s.y += s.vy * dt;
-    if (s.y > 250) { s.y = 250; s.vy = -Math.abs(s.vy) * 0.92; s.vx += (s.rng() - 0.5) * 30; }
+    if (s.y > 250) { s.y = 250; s.vy = -Math.abs(s.vy) * 0.92; s.vx += (s.rng() - 0.5) * 110; }
     if (s.y < 40) { s.y = 40; s.vy = Math.abs(s.vy); }
     if (s.x < 16 || s.x > 400) { s.x = U.clamp(s.x, 16, 400); s.vx = -s.vx * 0.9; }
-    for (const [bx, by] of BUMPERS) { const dx = s.x - bx, dy = s.y - by, d = Math.hypot(dx, dy); if (d < 22) { const nx = dx / d, ny = dy / d, vn = s.vx * nx + s.vy * ny; if (vn < 0) { s.vx -= 2 * vn * nx; s.vy -= 2 * vn * ny; } s.x = bx + nx * 22; s.y = by + ny * 22; } }
-    s.tick++; s.trail.push([s.x, s.y]); if (s.trail.length > 400) s.trail.shift();
+    for (const [bx, by] of BUMPERS) {
+      const dx = s.x - bx, dy = s.y - by, d = Math.hypot(dx, dy);
+      if (d >= 22) continue;
+      const nx = d ? dx / d : 1, ny = d ? dy / d : 0, vn = s.vx * nx + s.vy * ny;
+      if (vn < 0) { s.vx -= 2 * vn * nx; s.vy -= 2 * vn * ny; }
+      s.x = bx + nx * 22; s.y = by + ny * 22;
+    }
+    const k = 4 * s.tick++;
+    s.trace[k] = s.x; s.trace[k + 1] = s.y; s.trace[k + 2] = s.vx; s.trace[k + 3] = s.vy;
+    if (reference) {
+      s.error = Math.max(s.error, Math.hypot(s.x - reference[k], s.y - reference[k + 1]));
+      for (let i = k; !s.first && i < k + 4; i++) {
+        if (s.trace[i] !== reference[i]) s.first = s.tick;
+      }
+    }
   }
   define('replay-systems', {
-    h: 320, tip: 'Click to record a new run',
-    hint: 'Each lane records 6 seconds of a run (one steering input per tick), then plays the same inputs back from the same start. Top: the simulation steps with the real frame time and uses an unseeded random bounce. Bottom: fixed 60 Hz ticks and a random generator seeded at the start of the recording. The ghost is the recorded run, the solid ball is the playback.',
-    params: [range('len', 'Recording length', 2, 10, 6, 1, ' s'), range('wobble', 'Frame time spread', 0, 8, 4, 1, ' ms')],
-    init: () => ({ phase: 'rec', t: 0, seed: 1, rec: [null, null], play: [null, null], inputs: [[], []], dts: [[], []], i: 0, err: [0, 0], rnd: U.rng(3), steer: 0 }),
-    update(S, dt, P, I) {
-      if (I.mouse.clicked || (!S.rec[0])) { S.seed++; S.phase = 'rec'; S.t = 0; S.rec = [replaySim(false, S.seed), replaySim(true, S.seed)]; S.inputs = [[], []]; S.dts = [[], []]; S.err = [0, 0]; }
-      S.t += dt;
-      if (S.phase === 'rec') {
-        S.steer = Math.sin(S.t * 1.7 + S.seed) + 0.6 * Math.sin(S.t * 4.1);
-        const input = S.steer > 0.3 ? 1 : S.steer < -0.3 ? -1 : 0;
-        const frame = 1 / 60 + ((S.rnd() * 2 - 1) * P.wobble) / 1000;
-        S.inputs[0].push(input); S.dts[0].push(frame); replayStep(S.rec[0], input, frame);
-        S.inputs[1].push(input); replayStep(S.rec[1], input, 1 / 60);
-        if (S.t >= P.len) { S.phase = 'play'; S.t = 0; S.i = 0; S.play = [replaySim(false, S.seed), replaySim(true, S.seed)]; }
-      } else if (S.phase === 'play') {
-        const k = S.i++;
-        if (k < S.inputs[1].length) {
-          // the naive playback runs at whatever the frame time is now, not what it was when recording
-          replayStep(S.play[0], S.inputs[0][k], 1 / 60 + ((S.rnd() * 2 - 1) * P.wobble) / 1000);
-          replayStep(S.play[1], S.inputs[1][k], 1 / 60);
-          [0, 1].forEach((j) => { const a = S.rec[j].trail[Math.min(k, S.rec[j].trail.length - 1)] || [0, 0], b = [S.play[j].x, S.play[j].y]; S.err[j] = Math.max(S.err[j], Math.hypot(a[0] - b[0], a[1] - b[1])); });
-        } else if (S.t > P.len + 1.5) { S.phase = 'done'; S.t = 0; }
-      } else if (S.t > 1.5) { S.rec = [null, null]; }
+    h: 280, fidelity: 'live-sim', tip: 'Click to record a new run',
+    hint: 'Both panels replay one steering command per tick. The ring follows the recording. On the left, set step variation to zero and leave the seed unchanged for a match. Then change only the seed. A velocity mismatch can precede visible drift.',
+    params: [range('len', 'Recording length', 2, 10, 4, 1, ' s'), range('wobble', 'Step variation', 0, 8, 4, 1, ' ms'), toggle('changeSeed', 'Change bounce seed', false)],
+    init: recording,
+    update(s, dt, p, i) {
+      if (i.mouse.clicked || s.inputs.length !== p.len * REPLAY_HZ || s.wobble !== p.wobble || s.changeSeed !== p.changeSeed) {
+        Object.assign(s, recording(p, s.seed + Number(!!i.mouse.clicked)));
+      }
+      s.budget += dt * REPLAY_HZ;
+      while (s.budget >= 1 - 1e-9) {
+        s.budget--;
+        if (s.rec.tick < s.inputs.length) {
+          const t = (s.rec.tick + 1) / REPLAY_HZ;
+          const steer = Math.sin(t * 1.7 + s.seed) + 0.6 * Math.sin(t * 4.1);
+          const input = steer > 0.3 ? 1 : steer < -0.3 ? -1 : 0;
+          s.inputs[s.rec.tick] = input;
+          replayStep(s.rec, input, 1 / REPLAY_HZ);
+        } else if (s.play[0].tick < s.inputs.length) {
+          const input = s.inputs[s.play[0].tick];
+          const variation = (s.jitter() * 2 - 1) * p.wobble / 1000;
+          replayStep(s.play[0], input, 1 / REPLAY_HZ + variation, s.rec.trace);
+          replayStep(s.play[1], input, 1 / REPLAY_HZ, s.rec.trace);
+        } else if (++s.hold >= 2 * REPLAY_HZ) {
+          Object.assign(s, recording(p, s.seed + 1), { budget: s.budget });
+        }
+      }
     },
-    draw(ctx, S, P, W, H) {
+    draw(ctx, s, p, W, H) {
       U.clear(ctx, H);
-      U.pair(ctx, H, [0, 1].map((j) => ({
-        label: j ? 'fixed ticks + seeded random' : 'frame time + unseeded random', good: !!j,
-        verdict: S.phase === 'rec' ? `recording… ${S.inputs[j].length} inputs` : `playback drifted ${S.err[j].toFixed(1)} px`, verdictGood: S.phase === 'rec' ? null : S.err[j] < 0.01,
-        caption: j ? 'same inputs, same steps, same random numbers: the playback is the recording, bit for bit' : 'the same inputs on different frame times and different random bounces give a different run',
-      })), (c, w, y0, y1, j) => {
-        const sc = (w - 20) / 420, ox = 10, oy = y0 - 20 * sc;
-        c.fillStyle = C.bg2; c.fillRect(ox, y0 + 4, 420 * sc, y1 - y0 - 8);
-        BUMPERS.forEach(([bx, by]) => U.circle(c, ox + bx * sc, oy + by * sc, 12 * sc + 2, C.line, C.mute));
-        const rec = S.rec[j]; if (!rec) return;
-        c.globalAlpha = 0.45; U.curve(c, rec.trail.map(([x, y]) => [ox + x * sc, oy + y * sc]), C.mute, 2); c.globalAlpha = 1;
-        if (S.phase === 'rec') { U.circle(c, ox + rec.x * sc, oy + rec.y * sc, 6, C.accent, C.ink); return; }
-        const pl = S.play[j]; if (!pl) return;
-        U.curve(c, pl.trail.map(([x, y]) => [ox + x * sc, oy + y * sc]), j ? C.good : C.bad, 2);
-        const k = Math.min(S.i, rec.trail.length) - 1, g = rec.trail[Math.max(0, k)];
-        if (g) U.circle(c, ox + g[0] * sc, oy + g[1] * sc, 6, null, C.mute);
-        U.circle(c, ox + pl.x * sc, oy + pl.y * sc, 6, j ? C.good : C.bad, C.ink);
+      const playing = s.play[0].tick > 0;
+      U.pair(ctx, H, s.play.map((ball, j) => ({
+        label: j ? 'Fixed step · original seed' : 'Test replay · ±' + p.wobble + ' ms · ' + (p.changeSeed ? 'new' : 'original') + ' seed',
+        verdict: !playing ? 'Recording ' + s.rec.tick + ' / ' + s.inputs.length + ' ticks'
+          : ball.first ? 'First difference at tick ' + ball.first + ' · max drift ' + ball.error.toFixed(1) + ' px'
+          : ball.tick + ' ticks match · 0 px drift',
+        verdictGood: playing ? !ball.first : null,
+      })), (c, w, top, base, j) => {
+        const scale = (w - 20) / 420, ox = 10, oy = (top + base) / 2 - 145 * scale;
+        c.fillStyle = C.bg2; c.fillRect(ox, oy + 28 * scale, 420 * scale, 234 * scale);
+        for (const [x, y] of BUMPERS) U.circle(c, ox + x * scale, oy + y * scale, 12 * scale + 2, C.line, C.mute);
+        function trail(ball, color) {
+          c.beginPath(); c.moveTo(ox + 40 * scale, oy + 150 * scale);
+          for (let k = 0; k < 4 * ball.tick; k += 4) c.lineTo(ox + ball.trace[k] * scale, oy + ball.trace[k + 1] * scale);
+          c.lineWidth = 2; c.strokeStyle = color; c.stroke();
+        }
+        trail(s.rec, C.mute);
+        const ball = playing ? s.play[j] : s.rec;
+        const color = !playing ? C.accent : ball.first ? C.bad : C.good;
+        if (playing) {
+          trail(ball, color);
+          const k = 4 * (ball.tick - 1);
+          U.circle(c, ox + s.rec.trace[k] * scale, oy + s.rec.trace[k + 1] * scale, 9, null, C.ink);
+        }
+        U.circle(c, ox + ball.x * scale, oy + ball.y * scale, 6, color, C.ink);
       });
     },
   });

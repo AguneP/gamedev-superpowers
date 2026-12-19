@@ -972,22 +972,30 @@
   ],
   "refs": [
    {
+    "kind": "article",
+    "title": "Determinism in League of Legends: Fixing Divergences",
+    "by": "Rick Hoskinson",
+    "year": 2018,
+    "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+    "why": "Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging.",
+    "first": true
+   },
+   {
     "kind": "talk",
     "title": "The Implementation of Rewind in Braid",
     "by": "Jonathan Blow",
     "year": 2010,
     "venue": "GDC 2010",
     "url": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
-    "why": "Recording and compressing the full state every frame to rewind time indefinitely, and the memory budget that made it work.",
-    "first": true
+    "why": "Study the memory budget for 30 to 60 minutes of accurate rewind on consoles. Check how much history fits before choosing a recording format."
    },
    {
     "kind": "article",
     "title": "Determinism in League of Legends: Introduction",
-    "by": "Riot Games",
+    "by": "Rick Hoskinson",
     "year": 2017,
     "url": "https://technology.riotgames.com/news/determinism-league-legends-introduction",
-    "why": "Making a large existing game deterministic so server recordings replay exactly: sources of divergence and how they were found."
+    "why": "Follow a tournament recovery from saved match settings and inputs to a replacement server that players can rejoin."
    },
    {
     "kind": "article",
@@ -1020,9 +1028,9 @@
    "unreal": "The DemoNetDriver replay system (DemoRec / DemoPlay, UGameInstance::StartRecordingReplay) records replicated state, so it works without determinism; Chaos physics needs explicit settings for deterministic resimulation.",
    "godot": "Run gameplay in _physics_process with a fixed tick and a seeded RandomNumberGenerator, record inputs per tick, and replay them; for snapshots, record transforms into a ring buffer and interpolate with a Tween or manual lerp."
   },
-  "vr": "Replays are valuable for VR comfort testing: record head and hand poses with timestamps and play them back on a desktop camera to see exactly what the tester saw when they felt sick.",
-  "avoid": "Do not chase full determinism in a physics-heavy game just to get kill cams; snapshots are cheaper. Do not build an input replay without a desync check; silent divergence wastes more time than no replay.",
-  "verify": "Record a 10-minute session and play it back three times on two machines, comparing state hashes every second (target: identical for input replay). Measure bytes per second of recording. Change the build version and check old replays are rejected with a clear message."
+  "vr": "Inspect timestamped head and hand poses in a desktop replay. Keep frame timing alongside the poses because replaying the path alone cannot reproduce headset latency.",
+  "avoid": "Avoid input replay when physics or gameplay decisions vary across supported targets. Skip full-world recording when a transform track can show the ghost.",
+  "verify": "Record 600 ticks at 60 Hz. Play at 30 and 144 display frames per second and compare all 600 post-tick states against the recording. Perturb a command at tick 137 and check the first changed field. Reject incompatible builds. For snapshots, seek across a keyframe and check spawns, despawns and teleports. Report bytes per second."
  },
  "telemetry-heatmaps": {
   "symptoms": [

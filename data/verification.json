@@ -10602,5 +10602,856 @@
   "final": "https://factorio.com/blog/post/fff-340",
   "blocked": false,
   "page_title": "Friday Facts #340 - Deep desyncs | Factorio"
+ },
+ "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+  "blocked": false,
+  "page_title": "Determinism in League of Legends: Fixing Divergences | Riot Games"
+ },
+ "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem",
+  "blocked": false,
+  "page_title": "GDC Vault - Classic Game Postmortem - DOOM"
+ },
+ "https://valvedev.info/archives/abrash/chap68.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvedev.info/archives/abrash/chap68.html",
+  "blocked": false,
+  "page_title": "Quake's Lighting Model: Surface Caching"
+ },
+ "https://www.masswerk.at/spacewar/SpacewarOrigin.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
+  "blocked": false,
+  "page_title": "The Origin of Spacewar by J. M. Graetz"
+ },
+ "https://www.masswerk.at/spacewar/decus1962/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.masswerk.at/spacewar/decus1962/",
+  "blocked": false,
+  "page_title": "Spacewar! Real-Time Capability of the PDP-1, by J.M. Graetz (Decus Proceedings 1962)"
+ },
+ "https://www.masswerk.at/spacewar/inside/insidespacewar-pt6-gravity.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.masswerk.at/spacewar/inside/insidespacewar-pt6-gravity.html",
+  "blocked": false,
+  "page_title": "Inside Spacewar! &mdash; Part 6: Fatal Attraction &ndash; Gravity"
+ },
+ "https://www.falstad.com/pong/vbc.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.falstad.com/pong/vbc.html",
+  "blocked": false,
+  "page_title": "Pong: Vertical Ball Control"
+ },
+ "https://www.falstad.com/pong/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.falstad.com/pong/index.html",
+  "blocked": false,
+  "page_title": "Pong"
+ },
+ "https://computerhistory.org/blog/50-years-of-fun-with-pong/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://computerhistory.org/blog/50-years-of-fun-with-pong/",
+  "blocked": false,
+  "page_title": "50 Years of Fun With Pong - CHM"
+ },
+ "https://www.computerhistory.org/revolution/computer-games/16/190/782": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computerhistory.org/revolution/computer-games/16/190/782",
+  "blocked": false,
+  "page_title": "Odyssey video game system - CHM Revolution"
+ },
+ "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/",
+  "blocked": false,
+  "page_title": "PS5: The Ultimate FAQ &#8211; PlayStation.Blog"
+ },
+ "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html",
+  "blocked": false,
+  "page_title": "Marko Mäkelä’s old computers: Atari Video Computer System 2600"
+ },
+ "https://www.copetti.org/writings/consoles/super-nintendo/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/super-nintendo/",
+  "blocked": false,
+  "page_title": "Super Nintendo / Famicom Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/nintendo-64/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/nintendo-64/",
+  "blocked": false,
+  "page_title": "Nintendo 64 Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-2/",
+  "blocked": false,
+  "page_title": "PlayStation 2 Architecture | A Practical Analysis"
+ },
+ "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.emulationonline.com/systems/nes/sprite-rendering/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.emulationonline.com/systems/nes/sprite-rendering/",
+  "blocked": false,
+  "page_title": "Sprite Rendering on the NES - Emulation Online"
+ },
+ "https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://alekmaul.github.io/pvsneslib/api/graphics_2_backgrounds_2_mode7_perspective_2_mode7_perspective_8c-example.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://alekmaul.github.io/pvsneslib/api/graphics_2_backgrounds_2_mode7_perspective_2_mode7_perspective_8c-example.html",
+  "blocked": false,
+  "page_title": "PVSnesLib: graphics/Backgrounds/Mode7Perspective/Mode7Perspective.c"
+ },
+ "https://k0b3n4irb.github.io/opensnes/mode7_2perspective__rotate_2main_8c.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://k0b3n4irb.github.io/opensnes/mode7_2perspective__rotate_2main_8c.html",
+  "blocked": false,
+  "page_title": "examples/mode7/perspective_rotate/main.c File Reference"
+ },
+ "https://www.atariage.com/2600/programming/2600_101/docs/stella.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.atariage.com/2600/programming/2600_101/docs/stella.html",
+  "blocked": false,
+  "page_title": "Stella Programmer's Guide (Unofficial HTML version)"
+ },
+ "https://www.randomterrain.com/atari-2600-memories-tutorial-andrew-davie-03.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.randomterrain.com/atari-2600-memories-tutorial-andrew-davie-03.html",
+  "blocked": false,
+  "page_title": "Atari 2600 Programming for Newbies - Sessions 3 and 6: The TIA and the 6502"
+ },
+ "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DRAW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DRAW.C",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://store.steampowered.com/app/2270/Wolfenstein_3D/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://store.steampowered.com/app/2270/Wolfenstein_3D/",
+  "blocked": false,
+  "page_title": "Save 70% on Wolfenstein 3D on Steam"
+ },
+ "https://advsys.net/ken/buildsrc/default.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advsys.net/ken/buildsrc/default.htm",
+  "blocked": false,
+  "page_title": "Ken Silverman's Build Engine Source Code Page"
+ },
+ "https://raw.githubusercontent.com/icculus/buildengine/main/engine.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/icculus/buildengine/main/engine.c",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://fabiensanglard.net/duke3d/build_engine_internals.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/duke3d/build_engine_internals.php",
+  "blocked": false,
+  "page_title": "Duke Nukem 3D: Build Engine Internals"
+ },
+ "https://fabiensanglard.net/duke3d/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/duke3d/",
+  "blocked": false,
+  "page_title": "Duke Nukem 3D Code Review"
+ },
+ "https://psx-spx.consoledev.net/graphicsprocessingunitgpu/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://psx-spx.consoledev.net/graphicsprocessingunitgpu/",
+  "blocked": false,
+  "page_title": "Graphics Processing Unit (GPU) - PlayStation Specifications - psx-spx"
+ },
+ "https://psx-spx.consoledev.net/geometrytransformationenginegte/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://psx-spx.consoledev.net/geometrytransformationenginegte/",
+  "blocked": false,
+  "page_title": "Geometry Transformation Engine (GTE) - PlayStation Specifications - psx-spx"
+ },
+ "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_bsp.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_bsp.c",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_segs.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_segs.c",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_plane.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_plane.c",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://valvedev.info/archives/abrash/chap64.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvedev.info/archives/abrash/chap64.html",
+  "blocked": false,
+  "page_title": "Inside Quake: Visible-Surface Determination"
+ },
+ "https://store.steampowered.com/app/2310/QUAKE?l=english": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://store.steampowered.com/app/2310/QUAKE?l=english",
+  "blocked": false,
+  "page_title": "Save 60% on Quake on Steam"
+ },
+ "10.1109/T-C.1971.223313": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Continuous Shading of Curved Surfaces",
+  "found_year": 1971,
+  "score": 1.0
+ },
+ "https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/integration-with-post-processing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/add-post-processing",
+  "blocked": false,
+  "page_title": "Add post-processing in URP • Post-processing and full-screen effects in URP • 6000.0 • Unity Editor"
+ },
+ "https://www.ipol.im/pub/art/2017/192/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ipol.im/pub/art/2017/192/",
+  "blocked": false,
+  "page_title": "IPOL Journal · Realistic Film Grain Rendering"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-chromatic-aberration.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/chromatic-aberration",
+  "blocked": false,
+  "page_title": "Chromatic Aberration Volume Override reference for URP • Post-processing Volume Overrides reference for URP • 6000.0 • U"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Film-Grain.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/film-grain",
+  "blocked": false,
+  "page_title": "Film Grain Volume Override reference for URP • Post-processing Volume Overrides reference for URP • 6000.0 • Unity Edito"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-vignette.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/vignette",
+  "blocked": false,
+  "page_title": "Vignette Volume Override reference for URP • Post-processing Volume Overrides reference for URP • 6000.0 • Unity Editor"
+ },
+ "https://gameaccessibilityguidelines.com/full-list/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/full-list/",
+  "blocked": false,
+  "page_title": "Full list &#8211; Game Accessibility Guidelines"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field",
+  "blocked": false,
+  "page_title": "Chapter 28. Practical Post-Process Depth of Field | NVIDIA Developer"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques",
+  "blocked": false,
+  "page_title": "Chapter 23. Depth of Field: A Survey of Techniques | NVIDIA Developer"
+ },
+ "https://therealmjp.github.io/posts/bokeh/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://therealmjp.github.io/posts/bokeh/",
+  "blocked": false,
+  "page_title": "How To Fake Bokeh (And Make It Look Pretty Good)"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/depth-of-field-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/depth-of-field-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Depth of Field in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-depth-of-field.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/depth-of-field-urp/volume-override-reference",
+  "blocked": false,
+  "page_title": "Depth of Field Volume Override reference for URP • Depth of Field in URP • 6000.0 • Unity Editor"
+ },
+ "https://casual-effects.com/research/McGuire2012Blur/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://casual-effects.com/research/McGuire2012Blur/index.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-27-motion-blur-post-processing-effect": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-27-motion-blur-post-processing-effect",
+  "blocked": false,
+  "page_title": "Chapter 27. Motion Blur as a Post-Processing Effect | NVIDIA Developer"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-blur-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-blur-in-unreal-engine",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Motion-Blur.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/motion-blur",
+  "blocked": false,
+  "page_title": "Motion Blur Volume Override reference for URP • Post-processing Volume Overrides reference for URP • 6000.0 • Unity Edit"
+ },
+ "https://gpuopen.com/fidelityfx-sssr/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/fidelityfx-sssr/",
+  "blocked": false,
+  "page_title": "AMD FidelityFX™ Stochastic Screen Space Reflections (SSSR) - AMD GPUOpen"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/screen-space-reflections-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/screen-space-reflections-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Screen Space Reflections in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-Reflection.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-Reflection.html",
+  "blocked": false,
+  "page_title": "Use the screen space reflection (SSR) override | High Definition Render Pipeline | 17.0.4"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-21-true-impostors": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-21-true-impostors",
+  "blocked": false,
+  "page_title": "Chapter 21. True Impostors | NVIDIA Developer"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html",
+  "blocked": false,
+  "page_title": "Visibility ranges (HLOD) &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://hhoppe.com/proj/geomclipmap/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hhoppe.com/proj/geomclipmap/",
+  "blocked": false,
+  "page_title": "Geometry clipmaps: Terrain rendering using nested regular grids"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
+  "blocked": false,
+  "page_title": "Chapter 2. Terrain Rendering Using GPU-Based Geometry Clipmaps | NVIDIA Developer"
+ },
+ "https://github.com/fstrugar/CDLOD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/fstrugar/CDLOD",
+  "blocked": false,
+  "page_title": "GitHub - fstrugar/CDLOD · GitHub"
+ },
+ "https://github.com/TokisanGames/Terrain3D": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/TokisanGames/Terrain3D",
+  "blocked": false,
+  "page_title": "GitHub - TokisanGames/Terrain3D: A high performance, editable terrain system for Godot 4. · GitHub"
+ },
+ "https://docs.unity3d.com/Manual/terrain-OtherSettings.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/creating-environments/script-terrain/terrain-other-settings",
+  "blocked": false,
+  "page_title": "Terrain Settings reference • Terrain • 6000.7 • Unity Editor"
+ },
+ "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/",
+  "blocked": false,
+  "page_title": "A trip through the Graphics Pipeline 2011: Index | The ryg blog"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Stat Commands in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Manual/frame-timing-manager.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/profile-rendering/frame-timing-manager/manager",
+  "blocked": false,
+  "page_title": "Frame timing manager introduction • Collect frame timing data • 6000.7 • Unity Editor"
+ },
+ "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated fetch returned no HTTP status. Confirmed the article and title on Arm Community via search (The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering)."
+ },
+ "https://gpuopen.com/dcc-overview/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/dcc-overview/",
+  "blocked": false,
+  "page_title": "Getting the Most Out of Delta Color Compression - AMD GPUOpen"
+ },
+ "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/vulkan-multipass-at-gdc-2017": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated fetch returned no HTTP status. Confirmed the article and title on Arm Community via search (Vulkan Multipass at GDC 2017)."
+ },
+ "https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With",
+  "blocked": false,
+  "page_title": "GDC Vault - Optimizing the Graphics Pipeline With Compute"
+ },
+ "https://github.com/zeux/niagara": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/zeux/niagara",
+  "blocked": false,
+  "page_title": "GitHub - zeux/niagara: A Vulkan renderer written from scratch on stream · GitHub"
+ },
+ "https://gpuopen.com/fidelityfx-super-resolution-3/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/fidelityfx-super-resolution-3/",
+  "blocked": false,
+  "page_title": "AMD FidelityFX™ Super Resolution 3 (FSR 3) - AMD GPUOpen"
+ },
+ "https://www.nvidia.com/en-us/geforce/news/dlss3-ai-powered-neural-graphics-innovations/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nvidia.com/en-us/geforce/news/dlss3-ai-powered-neural-graphics-innovations/",
+  "blocked": false,
+  "page_title": "Introducing NVIDIA DLSS 3 | GeForce News | NVIDIA"
+ },
+ "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+  "blocked": false,
+  "page_title": "GitHub - GPUOpen-LibrariesAndSDKs/FidelityFX-SDK: The main repository for the FidelityFX SDK. · GitHub"
+ },
+ "https://developer.nvidia.com/rtx/dlss": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/rtx/dlss",
+  "blocked": false,
+  "page_title": "NVIDIA DLSS | NVIDIA Developer"
+ },
+ "https://microsoft.github.io/DirectX-Specs/d3d/VariableRateShading.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://microsoft.github.io/DirectX-Specs/d3d/VariableRateShading.html",
+  "blocked": false,
+  "page_title": "Variable Rate Shading | DirectX-Specs"
+ },
+ "https://developer.nvidia.com/blog/turing-variable-rate-shading-vrworks/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/turing-variable-rate-shading-vrworks/",
+  "blocked": false,
+  "page_title": "Turing Variable Rate Shading in VRWorks | NVIDIA Technical Blog"
+ },
+ "https://gpuopen.com/fidelityfx-variable-shading/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/fidelityfx-variable-shading/",
+  "blocked": false,
+  "page_title": "AMD FidelityFX™ Variable Shading - AMD GPUOpen"
+ },
+ "https://developer.nvidia.com/blog/advanced-api-performance-variable-rate-shading/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/advanced-api-performance-variable-rate-shading/",
+  "blocked": false,
+  "page_title": "Advanced API Performance: Variable Rate Shading | NVIDIA Technical Blog"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html",
+  "blocked": false,
+  "page_title": "Variable rate shading &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://microsoft.github.io/DirectX-Specs/d3d/MeshShader.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://microsoft.github.io/DirectX-Specs/d3d/MeshShader.html",
+  "blocked": false,
+  "page_title": "Mesh Shader | DirectX-Specs"
+ },
+ "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-index/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-index/",
+  "blocked": false,
+  "page_title": "Mesh shaders on AMD RDNA™ graphics cards - AMD GPUOpen"
+ },
+ "https://www.khronos.org/blog/mesh-shading-for-vulkan": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.khronos.org/blog/mesh-shading-for-vulkan",
+  "blocked": false,
+  "page_title": "Mesh Shading for Vulkan"
+ },
+ "https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/",
+  "blocked": false,
+  "page_title": "Advanced API Performance: Mesh Shaders | NVIDIA Technical Blog"
+ },
+ "https://jms55.github.io/posts/2024-06-09-virtual-geometry-bevy-0-14/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jms55.github.io/posts/2024-06-09-virtual-geometry-bevy-0-14/",
+  "blocked": false,
+  "page_title": "Virtual Geometry in Bevy 0.14"
+ },
+ "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
+  "blocked": false,
+  "page_title": "CUDA Programming Guide &#8212; CUDA Programming Guide"
+ },
+ "https://gpuopen.com/learn/occupancy-explained/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/occupancy-explained/",
+  "blocked": false,
+  "page_title": "Occupancy explained - AMD GPUOpen"
+ },
+ "https://www.amd.com/system/files/documents/rdna-whitepaper.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.amd.com/en/search/documentation/hub.html#sortCriteria=%40amd_release_date%20descending",
+  "blocked": false,
+  "page_title": "Documentation for AMD Processors, Accelerators, and Graphics"
+ },
+ "https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/",
+  "blocked": false,
+  "page_title": "Using CUDA Warp&#x2d;Level Primitives | NVIDIA Technical Blog"
+ },
+ "https://www.gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems"
+ },
+ "https://github.com/GPUOpen-LibrariesAndSDKs/GPUParticles11": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/GPUOpen-LibrariesAndSDKs/GPUParticles11",
+  "blocked": false,
+  "page_title": "GitHub - GPUOpen-LibrariesAndSDKs/GPUParticles11: AMD GPU particles sample based on DirectX 11 · GitHub"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/index.html",
+  "blocked": false,
+  "page_title": "Visual Effect Graph | Visual Effect Graph | 17.0.4"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine",
+  "blocked": false,
+  "page_title": "Overview of Niagara Effects for Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html",
+  "blocked": false,
+  "page_title": "GPUParticles3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+  "blocked": false,
+  "page_title": "Chapter 39. Parallel Prefix Sum (Scan) with CUDA | NVIDIA Developer"
+ },
+ "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back",
+  "blocked": false,
+  "page_title": "Single-pass Parallel Prefix Scan with Decoupled Look-back | Research"
+ },
+ "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html",
+  "blocked": false,
+  "page_title": "Prefix sum on portable compute shaders | Raph Levien’s blog"
+ },
+ "https://gpuopen.com/download/GDC2017-Asynchronous-Compute-Deep-Dive.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/GDC2017-Asynchronous-Compute-Deep-Dive.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gpuopen.com/learn/concurrent-execution-asynchronous-queues/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/concurrent-execution-asynchronous-queues/",
+  "blocked": false,
+  "page_title": "Leveraging Asynchronous Queues for Concurrent Execution - AMD GPUOpen"
+ },
+ "https://developer.nvidia.com/blog/advanced-api-performance-async-compute-and-overlap": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/advanced-api-performance-async-compute-and-overlap",
+  "blocked": false,
+  "page_title": "Advanced API Performance: Async Compute and Overlap | NVIDIA Technical Blog"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization",
+  "blocked": false,
+  "page_title": "Multi-engine synchronization - Win32 apps | Microsoft Learn"
+ },
+ "https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html",
+  "blocked": false,
+  "page_title": "Using async compute to saturate GPU :: Vulkan Documentation Project"
+ },
+ "https://arxiv.org/abs/2206.01784": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/2206.01784",
+  "blocked": false,
+  "page_title": "[2206.01784] Onesweep: A Faster Least Significant Digit Radix Sort for GPUs"
+ },
+ "https://gpuopen.com/fidelityfx-parallel-sort/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/fidelityfx-parallel-sort/",
+  "blocked": false,
+  "page_title": "AMD FidelityFX™ Parallel Sort - AMD GPUOpen"
+ },
+ "https://github.com/b0nes164/GPUSorting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/b0nes164/GPUSorting",
+  "blocked": false,
+  "page_title": "GitHub - b0nes164/GPUSorting: State of the art sorting and segmented sorting, including OneSweep. Implemented in CUDA, D"
  }
 }

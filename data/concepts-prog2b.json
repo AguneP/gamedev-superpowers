@@ -800,25 +800,29 @@
  {
   "slug": "replay-systems",
   "name": "Replay systems",
-  "tagline": "record inputs or snapshots so any run can be played back exactly",
-  "level": "core",
-  "text": "A tester says 'the boss got stuck in the wall, once, an hour into the session'. Without a recording you have a sentence. With a replay you press play and watch it happen again, then pause and inspect. Players want replays too: kill cams, ghosts in racing games, match theaters.\n\nThere are two ways to record. ==Input recording== stores only what the players pressed each tick plus the starting state and random seed. Playback feeds the same inputs into the same simulation and gets the same result, for a few bytes per tick. It only works if the simulation is ==deterministic==: a fixed timestep, seeded random numbers, no dependence on frame time, iteration order of hash maps, or floating-point differences between machines. ==Snapshot recording== stores the state of relevant objects (positions, animations, health) every few ticks and interpolates between them on playback. It costs more memory but survives non-determinism and lets you scrub backward. Braid's rewind stored compressed state every frame; Overwatch's kill cam replays recent snapshots of the networked state.\n\nMost shipped systems mix both: input logs for bug reproduction and lockstep games, snapshots for scrubbing and for spectators.",
-  "prompt": "Choose: input replay (requires determinism) or snapshot replay. Input replay: record {tick, input bitfield/axes} for every player each fixed tick, plus initial state hash, RNG seed and build version; playback uses the same fixed dt and seeded RNG, ignores live input. Add a desync detector: store a hash of key state every N ticks and compare on playback; stop and report the first mismatching tick. Snapshot replay: record transforms and anim state every 2-4 ticks into a ring buffer, delta-compress, interpolate on playback; scrubbing seeks to nearest keyframe. Attach the replay file to every bug report.",
+  "tagline": "Find the first tick where a recording and its replay disagree",
+  "level": "deep",
+  "text": "The ball lands exactly on its ghost, then shoots off in the wrong direction. The bounce changed its velocity a tick before you could see a gap. A recording of the path can show where the ball went. To explain the bounce you need the decisions that sent it there.",
+  "prompt": "Choose an input log for repeatable simulation or sampled state for visual playback. Version the format, build and content. For input logs, restore the initial world and random streams, record the command consumed by each player on every fixed tick, and ignore live controls during playback. Compare post-tick state with the original run, including velocity and timers. Report the first failed sample and use per-tick field traces to isolate divergence. Seek from a complete checkpoint and apply only subsequent commands. For visual tracks, preserve spawn, despawn and teleport boundaries.",
   "sections": [
    [
     "When to use it",
-    "Use input recording for deterministic games (fighting games, RTS, puzzle games, lockstep multiplayer) and for reproducing bugs in any game you can make deterministic. Use snapshots for kill cams, sports highlights, rewind mechanics, spectators and games that are not deterministic (most physics-heavy 3D games). Ghosts in racing games can be either: a ghost is just a recorded transform track."
+    "Use input playback to reproduce decisions on supported builds. Use snapshots for spectators, kill cams or ghosts when a visible path is enough. Add restorable checkpoints for fast seeks or resuming play."
    ],
    [
     "Implementation example",
-    "```\n// recording, once per fixed tick\nrec.header = { version, seed, startStateHash }\nrec.ticks.append(packInputs(players))\nif tick % 60 == 0: rec.hashes[tick] = hash(gameState)\n\n// playback\nreset(world, rec.header.seed)\nfor tick, inputs in enumerate(rec.ticks):\n    simulate(world, inputs, FIXED_DT)\n    if tick in rec.hashes and hash(world) != rec.hashes[tick]:\n        report('desync at tick', tick); break\n```"
+    "A checkpoint after tick 120 already includes command 120. To inspect tick 137, load it and apply commands 121 through 137."
    ],
    [
     "Common mistakes",
-    "Stepping the simulation with variable frame time during recording or playback, so the same inputs give a different run. Any unseeded or shared random generator, including inside libraries and particle code that affects gameplay. Iterating unordered containers whose order varies run to run. Not storing the build version, so a replay from last week's build silently plays a different game. No desync detection, so you only notice divergence when the replay looks wrong minutes later."
+    "Counting display frames loses commands when a frame runs several ticks. A state hash cannot restore a world. Sparse checks can miss brief errors. Comparing two playbacks alone can miss a mistake common to both."
    ]
   ],
   "related": [
+   [
+    "simulation-determinism",
+    "Deterministic simulation"
+   ],
    [
     "deterministic-lockstep",
     "Deterministic lockstep"

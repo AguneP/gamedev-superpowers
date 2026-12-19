@@ -2,7 +2,7 @@
 
 Also called: replay system, input recording, kill cam, ghost, deterministic replay, snapshot replay, rewind, desync detection.
 
-Record inputs or snapshots so any run can be played back exactly. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/replay-systems/
+Find the first tick where a recording and its replay disagree. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/replay-systems/
 
 ## Symptoms
 
@@ -14,17 +14,17 @@ Record inputs or snapshots so any run can be played back exactly. Background for
 
 ## Use it when
 
-Use input recording for deterministic games (fighting games, RTS, puzzle games, lockstep multiplayer) and for reproducing bugs in any game you can make deterministic. Use snapshots for kill cams, sports highlights, rewind mechanics, spectators and games that are not deterministic (most physics-heavy 3D games). Ghosts in racing games can be either: a ghost is just a recorded transform track.
+Use input playback to reproduce decisions on supported builds. Use snapshots for spectators, kill cams or ghosts when a visible path is enough. Add restorable checkpoints for fast seeks or resuming play.
 
 ## Do not use it when
 
-Do not chase full determinism in a physics-heavy game just to get kill cams; snapshots are cheaper. Do not build an input replay without a desync check; silent divergence wastes more time than no replay.
+Avoid input replay when physics or gameplay decisions vary across supported targets. Skip full-world recording when a transform track can show the ghost.
 
 ## Build
 
 The complete design. Build the parts this game needs at its current scale and skip the rest.
 
-Choose: input replay (requires determinism) or snapshot replay. Input replay: record {tick, input bitfield/axes} for every player each fixed tick, plus initial state hash, RNG seed and build version; playback uses the same fixed dt and seeded RNG, ignores live input. Add a desync detector: store a hash of key state every N ticks and compare on playback; stop and report the first mismatching tick. Snapshot replay: record transforms and anim state every 2-4 ticks into a ring buffer, delta-compress, interpolate on playback; scrubbing seeks to nearest keyframe. Attach the replay file to every bug report.
+Choose an input log for repeatable simulation or sampled state for visual playback. Version the format, build and content. For input logs, restore the initial world and random streams, record the command consumed by each player on every fixed tick, and ignore live controls during playback. Compare post-tick state with the original run, including velocity and timers. Report the first failed sample and use per-tick field traces to isolate divergence. Seek from a complete checkpoint and apply only subsequent commands. For visual tracks, preserve spawn, despawn and teleport boundaries.
 
 - **Unity:** Unity physics is not guaranteed deterministic across machines; record snapshots (transforms, Animator state) for kill cams, or keep gameplay in your own fixed-step deterministic code for input replays. Use a seeded System.Random and FixedUpdate.
 - **Unreal:** The DemoNetDriver replay system (DemoRec / DemoPlay, UGameInstance::StartRecordingReplay) records replicated state, so it works without determinism; Chaos physics needs explicit settings for deterministic resimulation.
@@ -32,22 +32,28 @@ Choose: input replay (requires determinism) or snapshot replay. Input replay: re
 
 ## Traps
 
-Stepping the simulation with variable frame time during recording or playback, so the same inputs give a different run. Any unseeded or shared random generator, including inside libraries and particle code that affects gameplay. Iterating unordered containers whose order varies run to run. Not storing the build version, so a replay from last week's build silently plays a different game. No desync detection, so you only notice divergence when the replay looks wrong minutes later.
+Counting display frames loses commands when a frame runs several ticks. A state hash cannot restore a world. Sparse checks can miss brief errors. Comparing two playbacks alone can miss a mistake common to both.
 
 ## Check that it worked
 
-Record a 10-minute session and play it back three times on two machines, comparing state hashes every second (target: identical for input replay). Measure bytes per second of recording. Change the build version and check old replays are rejected with a clear message.
+Record 600 ticks at 60 Hz. Play at 30 and 144 display frames per second and compare all 600 post-tick states against the recording. Perturb a command at tick 137 and check the first changed field. Reject incompatible builds. For snapshots, seek across a keyframe and check spawns, despawns and teleports. Report bytes per second.
 
 ## In VR
 
-Replays are valuable for VR comfort testing: record head and hand poses with timestamps and play them back on a desktop camera to see exactly what the tester saw when they felt sick.
+Inspect timestamped head and hand poses in a desktop replay. Keep frame timing alongside the poses because replaying the path alone cannot reproduce headset latency.
 
 ## Sources
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [The Implementation of Rewind in Braid](https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in) (Jonathan Blow, 2010). Recording and compressing the full state every frame to rewind time indefinitely, and the memory budget that made it work.
-- [Determinism in League of Legends: Introduction](https://technology.riotgames.com/news/determinism-league-legends-introduction) (Riot Games, 2017). Making a large existing game deterministic so server recordings replay exactly: sources of divergence and how they were found.
+- [Determinism in League of Legends: Fixing Divergences](https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences) (Rick Hoskinson, 2018). Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging.
+- [The Implementation of Rewind in Braid](https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in) (Jonathan Blow, 2010). Study the memory budget for 30 to 60 minutes of accurate rewind on consoles. Check how much history fits before choosing a recording format.
+- [Determinism in League of Legends: Introduction](https://technology.riotgames.com/news/determinism-league-legends-introduction) (Rick Hoskinson, 2017). Follow a tournament recovery from saved match settings and inputs to a replacement server that players can rejoin.
 - [Developing Your Own Replay System](https://www.gamedeveloper.com/programming/developing-your-own-replay-system) (Cyrille Wagner, 2004). A practical overview of input versus state recording, file formats and pitfalls.
 - [Replay System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine) (Epic Games, 2024). Unreal's built-in replays record the network stream (a snapshot approach) and play it back through the replication system.
 - ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible.
+
+Shipped games:
+
+- **League of Legends**: Riot built Chronobreak so tournament officials could replay server inputs up to a chosen moment and reconnect players there. To test playback, engineers compared named game fields frame by frame against the live match. [Determinism in League of Legends: Fixing Divergences](https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences)
+- **Braid**: Braid needed enough history to rewind 30 to 60 minutes of play within a 40 MB console budget. At the hour target that leaves about 11 kB per second on average. [The Implementation of Rewind in Braid](https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in)

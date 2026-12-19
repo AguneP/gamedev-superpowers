@@ -192,6 +192,14 @@
     "venue": "GitHub (id-Software/DOOM)",
     "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/g_game.c",
     "why": "Demos store only each tic's player input (ticcmd); playback feeds those inputs back into the same deterministic game loop."
+   },
+   {
+    "kind": "article",
+    "title": "Determinism in League of Legends: Fixing Divergences",
+    "by": "Rick Hoskinson",
+    "year": 2018,
+    "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+    "why": "Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging."
    }
   ],
   "engines": {
@@ -201,7 +209,7 @@
   },
   "vr": "Record sampled controller input per tick for repeatable tests.",
   "avoid": "Avoid promising cross-platform equality after testing only one build.",
-  "verify": "Replay twice with reversed entity storage and different display rates. Assert identical ownership and per-tick hashes."
+  "verify": "Compare the original run with playbacks at different display rates, worker counts and entity storage orders. Assert identical winners and per-tick state in stable ID order. Log the first differing field, including random stream positions."
  },
  "separating-axis": {
   "symptoms": [
@@ -709,7 +717,7 @@
     "by": "Matthias Muller",
     "year": 2022,
     "url": "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf",
-    "why": "The notes and live demo (14-cloth.html): cloth barely stretches, so use zero-compliance XPBD edge constraints, leave bending as the one parameter, and build it in about 150 lines."
+    "why": "Compare a distance across a fold with an angle between triangles. The distance changes very little near flat."
    },
    {
     "title": "Position Based Dynamics",
@@ -728,7 +736,7 @@
     "venue": "SCA 2019",
     "doi": "10.1145/3309486.3340247",
     "url": "https://mmacklin.com/smallsteps.pdf",
-    "why": "Shows that n substeps with one iteration each beat one step with n iterations at the same cost, with cloth and rigid body figures you can compare at a glance."
+    "why": "Compare cloth stretch and frame cost when the same number of XPBD iterations is split across smaller steps."
    }
   ],
   "engines": {
@@ -738,7 +746,7 @@
   },
   "vr": "Limit cloth near hands to reduce collision work.",
   "avoid": "Use a bone chain for a narrow ribbon that needs no across-width behavior.",
-  "verify": "Pull the same corner with shear disabled and enabled. Compare diagonal distortion and verify every pinned point stays fixed."
+  "verify": "Replay the same pull with and without diagonals. Measure relative errors in 3D, separately for edges and diagonals. Check that the pins stay fixed. With the same forcing and pass count, compare the bend across neighboring cells with bending resistance on and off."
  },
  "soft-bodies": {
   "symptoms": [

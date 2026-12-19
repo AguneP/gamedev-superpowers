@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "mission": "Make every chapter a course a learner can climb from intro to deep: experience first, then the idea, then the cost, with a live demo, real sources and agent instructions kept apart from the human lesson.",
   "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/smoke.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
@@ -1689,19 +1689,20 @@
         },
         {
           "slug": "cloth-simulation",
-          "status": "open",
+          "status": "done",
           "kind": "demo",
           "title": "Cloth that folds",
-          "summary": "The cloth demo is a 2D sheet; it sways but cannot fold.",
+          "summary": "Drag a gathered 3D sheet, change the view angle and compare shear and bend resistance with live edge and diagonal errors.",
           "chapter": "physics"
         },
         {
-          "slug": "tools-deep-lesson",
-          "status": "open",
-          "kind": "lesson",
-          "title": "A deep lesson for Tools & pipeline",
-          "summary": "The chapter has no deep lesson yet (crash reporting is the candidate above).",
-          "chapter": "tools"
+          "slug": "replay-systems",
+          "status": "done",
+          "kind": "deep-dive",
+          "title": "Debugging an input replay",
+          "summary": "Record a ten-second run, find a missing shot in a per-tick trace and calculate the cost of seeking from checkpoints.",
+          "chapter": "tools",
+          "level": "deep"
         },
         {
           "slug": "daily-difficulty",

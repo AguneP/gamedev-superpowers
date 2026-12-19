@@ -126,23 +126,39 @@
   "num": "294",
   "level": "deep",
   "name": "Deterministic simulation",
-  "tagline": "Catch the first tick where two replays disagree",
-  "text": "A replay misses a pickup long before the spectacular crash at the finish. ==Determinism== means identical initial state and tick inputs produce identical future state under your promised conditions. A ==state hash== per tick narrows the search. Stable iteration order, controlled arithmetic and reproducible random streams cost engineering time.",
-  "prompt": "Record tick-indexed inputs and canonical state hashes. Sort contested events by stable IDs and dump differing fields on the first mismatch.",
+  "tagline": "Give the same runner the coin, whichever job finishes first",
+  "text": "Two runners reach a coin together. Both finish the race at the same time in two recordings, yet a different runner earns the point. In the demo, the second run visits the runners in reverse order. Try giving the lower actor ID priority. Which rule survives the reorder?\n\nA ==deterministic simulation== gives the same result from the same starting state and tick inputs under the conditions you support. A fixed clock answers when to award the coin. A ==tie-breaker== answers who gets it. An ID works only if the same runner gets that ID on both runs.\n\nA ==state hash== condenses many fields into one number you can compare across runs. Keep the fields in a stable order. If a check fails, the scores, timers and random stream positions tell you where to look. Recording all those values every tick costs space and time.",
+  "prompt": "State the supported builds and platforms. Record initial state and tick-indexed inputs. Resolve simultaneous claims in a defined order using persistent IDs. Compare post-tick gameplay state in canonical order against the original run. On mismatch, report the sampled tick and compare per-tick field traces to locate the first differing value.",
   "sections": [
    [
+    "When to use it",
+    "Use a repeatability test for input replays, synchronized simulations and bugs that depend on job completion order."
+   ],
+   [
     "Implementation example",
-    "Two runners reach one coin on tick 40. If the first visited runner wins, reversing the entity list changes the score. Resolve ties by a stable ID and hash scores in ID order. Otherwise even a correct result can hash differently."
+    "At tick 108, actors 7 and 12 both claim coin 3. Collect both claims before granting it. Choose the smaller actor ID in this game. Reverse the storage order and run again. Actor 7 should still have the coin, and the total score should increase by exactly one."
    ],
    [
     "Common mistakes",
-    "A hash collision can hide a difference. Compare actual fields at the first suspect tick, including random generator state."
+    "Sorting scores after awarding the wrong player only makes the report easier to read. Resolve the tie before changing state. Avoid using memory addresses or worker completion order as identifiers. A matching hash can hide a collision or a missing field."
    ]
   ],
   "related": [
    [
-    "input-latency",
-    "From click to photon"
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "simulation-islands",
+    "Sleeping and simulation islands"
    ]
   ]
  },
@@ -486,17 +502,21 @@
   "num": "306",
   "level": "deep",
   "name": "Cloth as a constraint mesh",
-  "tagline": "Stop a square weave collapsing into diamonds",
-  "text": "Pull a flag by one corner. All four sides of a square can keep their lengths while it folds into a diamond. A ==shear constraint== along a diagonal resists that change. ==Bending== rules resist folding across adjacent triangles. Each extra rule costs a visit per pass, and self-collision can cost more than the fabric solve.",
-  "prompt": "Build a pinned particle grid with structural and optional diagonal distances. Solve projections at fixed substeps. Track maximum relative edge and diagonal error.",
+  "tagline": "Let a banner fold without stretching the weave",
+  "text": "Turn the banner almost edge-on. The gold hem gets narrower on screen, yet its threads can keep their length. Now pull one corner sideways with the diagonal threads off. A square can become a diamond even when all four sides stay the same length.\n\nA ==shear constraint== braces a square along a diagonal. Two braced squares can still fold along their shared edge, like the covers of a book. ==Bend resistance== makes that fold harder. Each extra connection gives the solver another distance to check on every pass.",
+  "prompt": "Simulate a pinned 3D particle grid at fixed substeps. Project horizontal and vertical rest lengths, add switchable diagonal braces, and control bending separately with two-edge spans or dihedral angles. Keep inverse mass zero at pins. Render depth and face orientation, allow dragging and camera rotation, and report maximum relative edge and diagonal errors in world space. Document any omitted collision handling.",
   "sections": [
    [
+    "When to use it",
+    "Use a mesh when folds across the width of a cape, flag or curtain affect its shape. A narrow cord may only need a chain."
+   ],
+   [
     "Implementation example",
-    "A square with 20 cm edges has a diagonal of about 28.3 cm. Compare edge-only cloth with a diagonally braced weave. Both can sag under gravity, but the braced version resists sideways collapse."
+    "A square with 20 cm sides has a 28.3 cm diagonal. Two straight 20 cm segments span 40 cm. Fold them through a right angle and the span shrinks to 28.3 cm even though both segments are still 20 cm."
    ],
    [
     "Common mistakes",
-    "Diagonal distances constrain in-plane shear. They do not set the fold angle across a shared edge. Test bending separately in 3D."
+    "Measure lengths in the simulated mesh before projection. A diagonal inside one cell cannot control the angle between neighboring cells. Distance constraints alone still let the sheet pass through itself."
    ]
   ],
   "related": [

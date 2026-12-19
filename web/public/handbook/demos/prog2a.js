@@ -586,9 +586,9 @@
       fixed(s,dt,60,h=>s.stacks.forEach((bs,i)=>stackStep(bs,h,p.passes,i)));
     },p=>({t:0,stacks:list(2,()=>list(p.count,j=>({y:j*24,v:0,lambda:0,gap:0})))}),{h:344}));
 
-  // PBD, XPBD, cloth and jelly share prediction and a distance constraint.
+  // PBD, XPBD and jelly share prediction and a distance constraint.
   const particle=(x,y,w=1)=>({x:[x,y],v:[0,0],w});
-  const link=(a,b,shear=false)=>({a,b,rest:len(sub(a.x,b.x)),shear});
+  const link=(a,b)=>({a,b,rest:len(sub(a.x,b.x))});
   function project(edge,alpha,relax=1) {
     const {a,b,rest}=edge, d=sub(a.x,b.x), l=len(d);
     if(l<1e-8 || !a.w&&!b.w)return;
@@ -615,7 +615,7 @@
     }
     for(const edge of edges)edge.lambda=0;
     for(let k=0;k<opt.passes;k++) {
-      for(const edge of edges) if(!edge.shear||opt.shear)project(edge,opt.compliance/(h*h),opt.relax);
+      for(const edge of edges) project(edge,opt.compliance/(h*h),opt.relax);
       if(opt.volume)for(const cell of cells)preserve(cell);
       if(opt.grab)opt.grab.x=mix(opt.grab.x,opt.goal,.48);
       for(const p of points)if(p.w) p.x=[clamp(p.x[0],12,628),clamp(p.x[1],38,opt.floor)];
@@ -651,11 +651,11 @@
       return {points:[a,b],edges:[link(a,b)]};
     })}),{h:350}));
 
-  function mesh(type) {
-    const cloth=type==='cloth', nx=cloth?17:9, ny=cloth?9:7;
+  function jellyMesh() {
+    const nx=9, ny=7;
     const points=list(nx*ny,i=>{
       const x=i%nx,y=floor(i/nx);
-      return cloth ? particle(121+x*22,55+y*22,y===0&&x%8===0?0:1) : particle(208+x*28,54+y*26);
+      return particle(208+x*28,54+y*26);
     });
     const cells=[],edges=[];
     points.forEach((a,i)=>{
@@ -663,73 +663,57 @@
       if(i%nx<nx-1)edges.push(link(a,b));
       if(d)edges.push(link(a,d));
       if(d&&i%nx<nx-1){
-        edges.push(link(a,e,true));
+        edges.push(link(a,e));
         for(const tri of [[a,b,e],[a,e,d]])cells.push({tri,rest:area(tri)});
       }
     });
     return {points,cells,edges,t:0,nx};
   }
-  function meshLab(cloth) {
-    return lab(cloth?'Pull any thread in the weave':'Grab a corner and squeeze the jelly against the floor',
-      cloth?'Three pins support a planar weave. The gold stitches mark the constrained top edge. Compare diagonal distortion under the same wind.'
-        :'The press squeezes a 2D mesh. Area stands in for volume. Teal cells are near rest, violet cells shrink, gold cells stretch and red cells invert. Disable area preservation to see the difference.',
-      [toggle('brace',cloth?'Diagonal threads':'Preserve area'),range('passes','Constraint passes',1,9,4)],
+  define('soft-bodies',lab('Grab a corner and squeeze the jelly against the floor',
+      'The press squeezes a 2D mesh. Area stands in for volume. Teal cells are near rest, violet cells shrink, gold cells stretch and red cells invert. Disable area preservation to see the difference.',
+      [toggle('brace','Preserve area'),range('passes','Constraint passes',1,9,4)],
       (c,s,p,h)=>{
-        const diagonals=s.edges.filter(e=>e.shear);
-        const worst=max(...diagonals.map(e=>abs(len(sub(e.a.x,e.b.x))/e.rest-1)));
         const ratio=s.cells.reduce((n,e)=>n+area(e.tri),0)/s.cells.reduce((n,e)=>n+e.rest,0);
-        panel(c,h,cloth?'Pinned cloth  ·  2D':'Soft body  ·  signed triangles',
-          cloth?round(worst*100)+'% worst diagonal error':round(ratio*100)+'% area  ·  '+s.cells.filter(e=>area(e.tri)<0).length+' inverted',()=>{
-            outdoors(c,640,281,0,cloth?'dusk':'lab');
-            if(cloth)line(c,[60,55],[580,55],C.ink,5);
-            else {
-              for(const x of [185,430]){
-                shape(c,x,28,25,s.press-40,C.line);
-                shape(c,x+5,28,6,s.press-40,C.mute);
-              }
-              shape(c,149,s.press-17,342,17,C.accent);
-              for(let x=156;x<480;x+=22)line(c,[x,s.press-3],[x+8,s.press-14],C.bg,6);
-              c.setLineDash([4,4]); c.strokeStyle=C.ink; c.strokeRect(208,125,224,156); c.setLineDash([]);
-              U.text(c,'Rest area',18,66,C.ink,13);
-              U.text(c,round(ratio*100)+'%',18,95,C.info,24);
-              ['Shrunk','At rest','Stretched','Inverted'].forEach((label,k)=>{
-                circle(c,24,140+k*27,5,[C.violet,C.teal,C.yellow,C.bad][k]);
-                U.text(c,label,38,145+k*27,C.ink,13);
-              });
-              U.tag(c,563,62,p.brace?'Area locked':'Free area',p.brace?C.good:C.accent);
+        panel(c,h,'Soft body  ·  signed triangles',
+          round(ratio*100)+'% area  ·  '+s.cells.filter(e=>area(e.tri)<0).length+' inverted',()=>{
+            outdoors(c,640,281,0,'lab');
+            for(const x of [185,430]){
+              shape(c,x,28,25,s.press-40,C.line);
+              shape(c,x+5,28,6,s.press-40,C.mute);
             }
-            s.cells.forEach(({tri,rest},i)=>{
-              const row=floor(i/(s.nx-1)/2),col=floor(i/2)%(s.nx-1);
+            shape(c,149,s.press-17,342,17,C.accent);
+            for(let x=156;x<480;x+=22)line(c,[x,s.press-3],[x+8,s.press-14],C.bg,6);
+            c.setLineDash([4,4]); c.strokeStyle=C.ink; c.strokeRect(208,125,224,156); c.setLineDash([]);
+            U.text(c,'Rest area',18,66,C.ink,13);
+            U.text(c,round(ratio*100)+'%',18,95,C.info,24);
+            ['Shrunk','At rest','Stretched','Inverted'].forEach((label,k)=>{
+              circle(c,24,140+k*27,5,[C.violet,C.teal,C.yellow,C.bad][k]);
+              U.text(c,label,38,145+k*27,C.ink,13);
+            });
+            U.tag(c,563,62,p.brace?'Area locked':'Free area',p.brace?C.good:C.accent);
+
+            s.cells.forEach(({tri,rest})=>{
               const strain=area(tri)/rest-1;
-              const color=strain < -1?C.bad:cloth? (row+col)%2?C.info:C.teal :
-                U.mix(C.teal,strain<0?C.violet:C.yellow,min(1,abs(strain)*4));
+              const color=strain < -1?C.bad:U.mix(C.teal,strain<0?C.violet:C.yellow,min(1,abs(strain)*4));
               poly(c,tri.map(v=>v.x),color,color+'dc');
             });
-            s.edges.forEach(e=>{
-              if(!cloth||!e.shear||p.brace)line(c,e.a.x,e.b.x,C.bg+'55',1);
-            });
-            if(!cloth)s.points.forEach((b,i)=>{
+            s.edges.forEach(e=>line(c,e.a.x,e.b.x,C.bg+'55',1));
+            s.points.forEach((b,i)=>{
               if(i<s.nx||i>=s.points.length-s.nx||i%s.nx===0||i%s.nx===s.nx-1)circle(c,...b.x,3,C.ink,C.bg);
             });
-            for(const b of s.points)if(!b.w)planet(c,...b.x,8,C.accent);
             if(s.grab)target(c,...s.grab.x);
           });
       },(s,dt,p,m)=>{
         grab(s,m);
         fixed(s,dt,90,h=>{
           s.press=68+94*(.5-.5*cos(s.t*2));
-          solve(s,h,{passes:p.passes,drag:3,force:[cloth?760*sin(s.t*2):0,680],compliance:cloth?.00001:.002,
-            shear:cloth?p.brace:true,volume:!cloth&&p.brace,grab:s.grab,goal:s.goal,floor:281});
-          if(!cloth)for(const b of s.points)if(b.x[0]>149&&b.x[0]<491&&b.x[1]<s.press){
+          solve(s,h,{passes:p.passes,drag:3,force:[0,680],compliance:.002,
+            volume:p.brace,grab:s.grab,goal:s.goal,floor:281});
+          for(const b of s.points)if(b.x[0]>149&&b.x[0]<491&&b.x[1]<s.press){
             b.x[1]=s.press; b.v[1]=max(0,b.v[1]);
           }
         });
-      },()=>mesh(cloth?'cloth':'jelly'));
-  }
-  define('cloth-simulation',meshLab(true));
-  define('soft-bodies',meshLab(false));
-
-
+      },jellyMesh));
 
   // Local shoulder and elbow tracks, with keys every 400 ms.
   const waves = [

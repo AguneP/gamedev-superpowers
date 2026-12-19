@@ -39,10 +39,10 @@ Share view-independent lighting across eyes while preserving each eye’s visibi
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Chapters 64 and 68). The collected explanations of visibility and caching from a member of the renderer team.
 - [d_surf.c](https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c) (id Software, D_CacheSurface). Inspect the mip slot, texture, light adjustments and dynamic-light flags that determine a hit.
 - [Quake’s Lighting Model: Surface Caching](https://valvedev.info/archives/abrash/chap68.html) (Michael Abrash, Building and reusing surfaces). Explains light samples, texture-space shading and the cost of rebuilding.
 - [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, Potentially visible set). Explains preprocessing, bit vectors and rejecting entire regions before drawing.
+- [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Chapters 64 and 68). The collected explanations of visibility and caching from a member of the renderer team.
 - [Quake](https://store.steampowered.com/app/2310/QUAKE?l=english) (id Software, Release date). Dates the original game to 1996.
 
 Shipped games:

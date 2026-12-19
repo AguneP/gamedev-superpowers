@@ -1071,5 +1071,37 @@
   "takeaway": "A value that is cached but not saved can break determinism. Each unit group stored its top speed and recalculated it on load, so a game loaded while a unit was walking on slow ground no longer matched the others.",
   "problem": "Players using mods reported rare desyncs that looked like bugs in the mods. One was so fragile that the team had to narrow it down to the exact tick.",
   "tradeoff": "The cached speed had been safe until a later version let the ground and scripts change a unit’s speed. Now the unit has to tell its group to recalculate: one more link to keep right whenever speed can change."
+ },
+ {
+  "game": "League of Legends",
+  "studio": "Riot Games",
+  "venue": "Riot Games Tech Blog",
+  "concepts": [
+   "replay-systems",
+   "simulation-determinism",
+   "automated-playtest-bots"
+  ],
+  "takeaway": "Riot built Chronobreak so tournament officials could replay server inputs up to a chosen moment and reconnect players there. To test playback, engineers compared named game fields frame by frame against the live match.",
+  "title": "Determinism in League of Legends: Fixing Divergences",
+  "by": "Rick Hoskinson",
+  "year": 2018,
+  "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+  "problem": "Two replays can agree with each other while both differ from the match the players saw. A single checksum can flag the mismatch but leaves the engineer searching for its cause.",
+  "tradeoff": "Detailed logs cost CPU time and disk space. Riot recorded changes and could narrow the capture to a range of frames or increase detail for a particular investigation."
+ },
+ {
+  "game": "Braid",
+  "studio": "Number None",
+  "title": "The Implementation of Rewind in Braid",
+  "by": "Jonathan Blow",
+  "venue": "GDC 2010",
+  "year": 2010,
+  "url": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
+  "concepts": [
+   "replay-systems"
+  ],
+  "takeaway": "Braid needed enough history to rewind 30 to 60 minutes of play within a 40 MB console budget. At the hour target that leaves about 11 kB per second on average.",
+  "problem": "Players could reverse time at will. A rewind that restored the scenery but changed a puzzle object could change the solution.",
+  "tradeoff": "A fixed memory budget ties the length of the rewind to the average size of the recording. Test a busy minute as well as a quiet one to see how quickly each consumes the budget."
  }
 ]

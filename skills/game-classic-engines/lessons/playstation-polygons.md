@@ -40,6 +40,6 @@ Keep tracked geometry stable. Confine deliberate snapping to a flat display insi
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [PlayStation Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/playstation/) (Rodrigo Copetti, Model, memory and graphics). Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion.
 - [Graphics Processing Unit (GPU)](https://psx-spx.consoledev.net/graphicsprocessingunitgpu/) (PSX-SPX, GPU Depth Ordering and GPU (MISC)). Details the absent depth buffer, ordering table and linear interpolation.
 - [Geometry Transformation Engine (GTE)](https://psx-spx.consoledev.net/geometrytransformationenginegte/) (PSX-SPX, Screen coordinate FIFOs and AVSZ3). Shows where integer screen coordinates and an average depth for the ordering table come from.
+- [PlayStation Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/playstation/) (Rodrigo Copetti, Model, memory and graphics). Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion.

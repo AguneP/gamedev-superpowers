@@ -50,3 +50,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Augmenting automated game testing with deep reinforcement learning](https://doi.org/10.1109/CoG47356.2020.9231552) (Joakim Bergdahl, Camilo Gordillo, Konrad Tollmar, Linus Gisslén, 2020). EA SEED's agents that explore levels to find unreachable areas, exploits and stuck spots that scripted bots miss.
 - [Automation Test Framework in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine) (Epic Games, 2024). Unreal's unit, feature and functional tests, run from the editor or headless on a build machine.
 - [Unity Test Framework](https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html) (Unity Technologies, 2024). Edit Mode and Play Mode tests with NUnit, run from the command line in CI.
+
+Shipped games:
+
+- **League of Legends**: Riot built Chronobreak so tournament officials could replay server inputs up to a chosen moment and reconnect players there. To test playback, engineers compared named game fields frame by frame against the live match. [Determinism in League of Legends: Fixing Divergences](https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences)

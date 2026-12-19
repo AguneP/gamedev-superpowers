@@ -39,9 +39,9 @@ Column raycasting cannot look up or down correctly, so it breaks in a headset. V
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, The software chapter, on the renderer). How id Software made raycasting fast on a 386 with fixed-point math.
 - [WL_DR_A.ASM](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM) (id Software, AsmRefresh, vertentry and horizentry). Follow alternating grid intercepts and tile lookups in the original assembly.
 - [WL_DRAW.C](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DRAW.C) (id Software, CalcHeight and HitVertWall). Find the forward projection and the offset into the texture.
+- [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, The software chapter, on the renderer). How id Software made raycasting fast on a 386 with fixed-point math.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software renderer). Places the 1993 move to sectors and wall segments in context.
 - [Raycasting](https://lodev.org/cgtutor/raycasting.html) (Lode Vandevenne, DDA and perpendicular wall distance). Derives the camera-plane form used in the demo.
 - [Wolfenstein 3D](https://store.steampowered.com/app/2270/Wolfenstein_3D/) (id Software, About This Game). Dates the original PC game to 1992.

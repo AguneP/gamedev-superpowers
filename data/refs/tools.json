@@ -171,7 +171,7 @@
     "by": "Jonathan Blow",
     "year": 2010,
     "venue": "GDC 2010",
-    "url": "https://gdcvault.com/play/1012210/Fallout-New-Vegas-Building-a",
+    "url": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
     "why": "A related problem: restoring the exact game state at any earlier time. It shows what it takes for state to be small, separate and reproducible, which is also what makes reload and replay safe."
    }
   ],
