@@ -1,0 +1,309 @@
+{
+ "texture-filtering": {
+  "prompt": "Choose the filter per texture. For pixel art use nearest, no mipmaps, no compression, and scale by whole numbers. For painted or photographed textures use linear with mipmaps. When pixel art must scale by a fraction, draw it at the whole number below with nearest, then stretch the result with linear.",
+  "symptoms": [
+   "pixel art looks blurry",
+   "textures look blocky up close",
+   "floors smear at grazing angles"
+  ],
+  "engines": {
+   "unity": "Texture import: Filter Mode Point / Bilinear / Trilinear, Aniso Level; for pixel art also Compression None and mips off.",
+   "unreal": "Texture Group '2D Pixels (unfiltered)' or Filter = Nearest; anisotropy via r.MaxAnisotropy and the sampler.",
+   "godot": "CanvasItem.texture_filter = NEAREST (project default under rendering/textures/canvas_textures); 3D: BaseMaterial3D.texture_filter."
+  },
+  "vr": "Floors and walls are seen at grazing angles all the time in VR; use anisotropic filtering (8x–16x) on them. Nearest filtering shimmers badly with head motion.",
+  "avoid": "Do not change filter settings on textures that already look right. Check them where they are wrong: pixel art often arrives with the default linear filter and goes blurry, so set point (nearest) with no mipmaps and no compression. Do not use nearest for painted or photographic 3D textures; distant shimmer there is a mipmap and anisotropic filtering job, not a filter-mode job. Do not blame the filter for pixel art that shimmers while moving; snap the position to the art grid. For a fractional scale, draw at the whole number below with nearest, then stretch.",
+  "verify": "Print the filter mode, mipmap and compression setting of each pixel-art texture and assert point, off, none. Screenshot the sprite at 5x and at 5.5x and assert at 5x each source pixel is a block of equal size and the set of colors in the screenshot is a subset of the source palette (no blended colors). Move the sprite in 0.1 px steps for 2 s and assert no new colors appear.",
+  "terms": [
+   "texture_filter",
+   "point sampling",
+   "blurry pixel art",
+   "bilinear filtering",
+   "trilinear filtering",
+   "anisotropic filtering",
+   "AF",
+   "nearest vs linear",
+   "sampler state",
+   "pixelated textures",
+   "Filter Mode Point",
+   "nearest neighbor"
+  ]
+ },
+ "texture-atlas": {
+  "prompt": "Pack sprites that appear together within the target texture limit. Save each rectangle and original size. Extrude edge texels into separate gutters and verify isolation at every sampled mip. Batch compatible draws without changing transparent order. Count overflows and extra pages.",
+  "symptoms": [
+   "hundreds of draw calls for sprites or UI",
+   "batches break between sprites",
+   "edges bleed neighboring sprites"
+  ],
+  "engines": {
+   "unity": "Sprite Atlas asset (V2); check batches in the Frame Debugger. Texture2DArray for 3D tiling textures.",
+   "unreal": "Paper2D Sprite Sheets / atlas groups; for 3D, Texture2DArray or virtual textures.",
+   "godot": "AtlasTexture, or import a sprite sheet and use Sprite2D region; TileSet atlases for tiles."
+  },
+  "vr": "Atlases are fine; prefer texture arrays for tiling 3D materials because atlas padding still bleeds at the low mips that distant VR surfaces use.",
+  "avoid": "Do not build an atlas until the capture shows texture switches or batches are the cost; with a few dozen sprites, or where the engine already batches by texture (Godot 2D, Unity SRP Batcher), it adds a build step for nothing. Do not pack the whole game into one atlas: group by when things are on screen (one per biome or screen), or one icon keeps everything in memory. Do not atlas 3D tiling textures, which cannot repeat inside an atlas; use a texture array. Remember that a different shader or blend mode between two sprites still breaks the batch.",
+  "verify": "Count batches at one fixed scene before and after (Unity Frame Debugger events or Stats > Batches, Godot Monitors > Draw Calls) and assert the drop you expect, for example three texture files becoming one batch. Take screenshots at 1x, 0.5x and a fractional scale and check there is no line from a neighbouring sprite on any edge. Print the atlas size (assert 2048 or 4096 at most) and the share of used pixels. Leave the screen and assert texture memory returns to the earlier level. Check each saved rectangle against the original sprite size.",
+  "terms": [
+   "sprite atlas",
+   "texture packing",
+   "texture packer",
+   "AtlasTexture",
+   "batching sprites",
+   "atlas bleeding",
+   "Texture2DArray",
+   "texture arrays",
+   "texture switching",
+   "packed textures",
+   "TexturePacker"
+  ]
+ },
+ "mipmaps": {
+  "prompt": "Generate mipmaps for every texture on a 3D surface. Blend between levels with trilinear filtering. Turn on anisotropic filtering, 4x or 8x, for floors, roads and walls seen at an angle. Average color textures in linear light, and renormalize the normal maps at each level.",
+  "symptoms": [
+   "distant textures sparkle or shimmer",
+   "moire patterns on fences or tiles",
+   "UI looks blurry (mips on by mistake)"
+  ],
+  "engines": {
+   "unity": "Import: Generate Mip Maps, Mip Maps Preserve Coverage for alpha-tested, Aniso Level; Mipmap Streaming to save memory.",
+   "unreal": "Mip Gen Settings per texture; Texture Streaming pool (r.Streaming.PoolSize); 'Required Texture Resolution' view mode.",
+   "godot": "Import > Mipmaps > Generate; Texture filter *_MIPMAPS_ANISOTROPIC on the material."
+  },
+  "vr": "Aliasing and shimmer are far more noticeable in a headset because the head never stops moving. Always mip world textures, preserve alpha coverage for foliage, and use a slight negative mip bias only if you also have MSAA/TAA.",
+  "avoid": "Do not turn on mipmaps for UI, pixel art, lookup or data textures, or a 2D game with a fixed camera where textures are always seen at 1:1: they cost about a third more memory for nothing. If a road looks blurry at a low angle, turn on anisotropic filtering first rather than removing mipmaps or using a negative bias. Shimmer on geometry edges or specular highlights is aliasing, not a mipmap problem. For cutout leaves and fences, preserve coverage or they thin out with distance.",
+  "verify": "Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, count opaque pixels at 1 m and at 100 m and assert coverage is within about 10%.",
+  "terms": [
+   "mip maps",
+   "mip mapping",
+   "mip levels",
+   "mip bias",
+   "texture streaming",
+   "shimmering textures",
+   "sparkling distant textures",
+   "texture aliasing",
+   "Mipmap Streaming",
+   "mip chain",
+   "texture memory",
+   "mipmapping"
+  ]
+ },
+ "gamma-linear": {
+  "prompt": "Use the engine's linear color space; mark albedo, emissive and UI color textures as sRGB and every data texture (normal, roughness, metallic, AO, masks, flow) as linear; light, blend and filter in linear; output through tonemapping and the sRGB transfer once at the end; and pick colors in the color picker's sRGB but feed them to shaders as linear.",
+  "symptoms": [
+   "colors look washed out or too dark",
+   "lighting looks harsh with dark midtones and blown highlights",
+   "overlapping lights make a bright ring",
+   "normal maps look wrong (imported as sRGB)",
+   "colors look different from the mockup"
+  ],
+  "engines": {
+   "unity": "Player Settings → Color Space = Linear; texture import 'sRGB (Color Texture)' on for color, off for data.",
+   "unreal": "Linear by default; texture sRGB checkbox (off for masks, normal maps use the Normalmap compression).",
+   "godot": "Linear lighting by default in 3D; import flags for sRGB vs normal/roughness maps."
+  },
+  "vr": "Same rules; on Quest make sure the eye buffers use an sRGB format so the compositor does not apply the curve twice.",
+  "avoid": "Do not switch a 2D-only or unlit project to a linear workflow just because 3D projects do it: a game that never lights anything and only draws sprites can stay in gamma space. Some old targets cannot do linear (very old mobile OpenGL ES or WebGL 1); there, stay in gamma and compensate. Do not change the color space mid-project without retuning, because every color changes. If the image looks too dark or too bright, check texture sRGB flags and double conversions before touching lights.",
+  "verify": "Blend test: draw a 50% white over black with a linear pipeline and assert the output pixel is about 188 in sRGB (128 would mean gamma-space blending). Round trip test: draw a mid-gray unlit texture and assert the output pixel equals the source within 1; a different value means a double conversion. Script a list of all textures and assert that those named normal, ORM, mask, roughness or metallic have sRGB off and all color textures have it on. Compare two overlapping lights in a screenshot: the overlap should be brighter but not blown out.",
+  "terms": [
+   "sRGB",
+   "linear color space",
+   "gamma correction",
+   "linear workflow",
+   "gamma 2.2",
+   "color space",
+   "washed out lighting",
+   "dark midtones",
+   "sRGB texture",
+   "gamma space",
+   "blending too dark"
+  ]
+ },
+ "pbr-maps": {
+  "prompt": "Make a base color map with no shadows or highlights, a roughness map, a metalness map with hardly any values between 0 and 1, and a normal map. Mark the base color as sRGB and the rest as linear data. Store the grayscale maps together, one per color channel. Always give the scene something to reflect, from an environment map or a probe.",
+  "symptoms": [
+   "metal looks like plastic",
+   "materials look different under each light",
+   "baked shadows in textures"
+  ],
+  "engines": {
+   "unity": "URP/HDRP Lit use SMOOTHNESS (1 − roughness), usually in the metallic map's alpha (URP) or the Mask Map's alpha (HDRP: R metallic, G AO, B detail mask, A smoothness).",
+   "unreal": "Roughness directly; pack ORM (R AO, G roughness, B metallic) with sRGB off.",
+   "godot": "StandardMaterial3D with ORM texture (R occlusion, G roughness, B metallic)."
+  },
+  "vr": "Specular aliasing (sparkling highlights on bumpy shiny surfaces) is very visible in VR. Use geometric specular anti-aliasing (HDRP and URP have options) or raise roughness slightly at distance.",
+  "avoid": "Do not build a full set of maps for flat, cartoon, pixel or unlit styles, or for small and distant props where one roughness value and a base color are enough. On mobile and web, pack grayscale maps into channels to save memory. Do not paint partial metalness except at transitions. If a metal looks black, the scene has nothing to reflect (add a probe or environment map); changing the maps will not fix it.",
+  "verify": "Assert import flags: base color sRGB on, roughness, metalness and AO sRGB off. Check the metalness histogram: over 95% of pixels at 0.05 or below, or 0.95 or above. Check base color has no pixel below about 30 or above about 240 in sRGB. Render the material on a sphere under three lights (noon, indoor, night probe) and take screenshots; none should look broken. Invert the roughness map once and confirm shiny and dull swap, to prove which convention the engine uses.",
+  "terms": [
+   "PBR",
+   "physically based rendering",
+   "metallic roughness",
+   "metallic smoothness",
+   "ORM texture",
+   "roughness map",
+   "metallic map",
+   "albedo",
+   "base color map",
+   "mask map",
+   "specular glossiness",
+   "metalness workflow"
+  ]
+ },
+ "normal-map": {
+  "prompt": "Match the tangent basis used for baking. Decode normal channels as linear data and reconstruct missing Z if needed. Apply the tangent handedness when building the bitangent. Normalize after transforming. Test a mirrored seam under a rotating light before changing the green-channel convention.",
+  "symptoms": [
+   "bumps look inverted",
+   "seams visible on mirrored UVs",
+   "lighting looks wrong after baking"
+  ],
+  "engines": {
+   "unity": "Texture Type = Normal map (sets linear and the right packing). Unity expects OpenGL-style (Y+, green up).",
+   "unreal": "Compression = Normalmap. Unreal expects DirectX-style (Y−); tick 'Flip Green Channel' for Y+ maps.",
+   "godot": "Imports as normal map automatically when used in normal_texture; expects OpenGL-style (Y+)."
+  },
+  "vr": "Normal maps look flat up close in stereo because the parallax is missing. Use real geometry or parallax occlusion for big depth on things the player can approach; keep normal maps for fine detail.",
+  "avoid": "Do not use a normal map for detail that shows in the silhouette against the sky, or for surfaces the player sees very close at a low angle; use real geometry there. Skip it on flat, unlit or pixel-art styles, on 2D sprites without dynamic lights, and on tiny or distant props where the detail is below a pixel. If the lighting looks wrong after adding one, check the import (linear, normal map type) and the green channel direction before repainting the map.",
+  "verify": "Print the import settings and assert texture type Normal map, sRGB off. Render with a flat normal map (128, 128, 255) and compare to no map; the images should match. Move a light in a circle, take four screenshots, and check that bumps are lit on the side facing the lamp; dents where bumps should be mean the green channel is flipped. Check the seams of the model with the real UVs for hard edges. Compare texture memory against your budget.",
+  "terms": [
+   "normal mapping",
+   "bump mapping",
+   "tangent space",
+   "DirectX vs OpenGL normal",
+   "green channel flip",
+   "Flip Green Channel",
+   "bump map",
+   "fake surface detail",
+   "tangent space normal",
+   "normal map compression",
+   "lighting detail on flat surfaces"
+  ]
+ },
+ "height-maps": {
+  "prompt": "Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.",
+  "symptoms": [
+   "terrain looks like stair steps or terraces up close",
+   "lighting on terrain is flat or faceted along the triangle grid",
+   "bricks and cobbles look painted on at grazing angles",
+   "parallax surfaces swim or flatten when seen edge-on",
+   "terrain uses too much memory or too many triangles in the distance"
+  ],
+  "engines": {
+   "unity": "Terrain component + TerrainData (heightmapResolution, SetHeights/GetHeights, Import Raw); URP/HDRP Lit Height Map (parallax; HDRP Pixel/Vertex Displacement).",
+   "unreal": "Landscape (import 16-bit PNG/RAW heightmap, Landscape LOD); material BumpOffset and ParallaxOcclusionMapping nodes; Nanite tessellation displacement in UE 5.3+.",
+   "godot": "HeightMapShape3D for terrain collision; StandardMaterial3D Height (heightmap_enabled, heightmap_deep_parallax); terrain meshes via a vertex shader or an addon such as Terrain3D."
+  },
+  "vr": "Parallax and POM look flat in stereo up close because both eyes see the same fake offset, so use real displaced geometry for anything within arm's reach. Keep POM for distant or grazing surfaces only, since per-pixel ray marching at VR resolutions costs a lot.",
+  "avoid": "Don't use parallax or POM on surfaces seen head-on or from far away, or when shader cost is tight (mobile, VR): a normal map looks the same and costs far less. Don't use a height-field terrain for caves, overhangs or tunnels; model those as separate meshes or use voxels. Never use an 8-bit height map for terrain. For a small, hand-built level an authored mesh may be simpler than a height field, and tessellation or displacement should wait until you know the engine version's support is stable on your target platforms.",
+  "verify": "Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders.",
+  "terms": [
+   "heightmap",
+   "terrain heightmap",
+   "displacement mapping",
+   "parallax occlusion mapping",
+   "POM",
+   "parallax mapping",
+   "tessellation",
+   "Landscape",
+   "Terrain3D",
+   "relief mapping",
+   "height field",
+   "BumpOffset"
+  ]
+ },
+ "texture-compression": {
+  "prompt": "Inspect target GPU support. Compare an opaque BC1 encode against the uncompressed source, evaluate BC5 for paired normal channels and sweep supported ASTC footprints. Report padded bytes for every mip.",
+  "symptoms": [
+   "four by four color blocks in gradients",
+   "normal map looks worse after compression"
+  ],
+  "engines": {
+   "unity": "Set platform overrides in Texture Import Settings and inspect the build format.",
+   "unreal": "Check cooked texture format and resident size on target hardware.",
+   "godot": "Test VRAM Compressed imports on each export target."
+  },
+  "vr": "Check high-contrast icons and normal highlights in both eyes at headset resolution.",
+  "avoid": "Keep small precision lookup tables uncompressed when block errors change the algorithm.",
+  "verify": "Count ceil(width/blockWidth) × ceil(height/blockHeight) blocks per level and inspect worst-error crops.",
+  "terms": [
+   "BC1",
+   "BC5",
+   "BC7",
+   "DXT1",
+   "ASTC",
+   "block compression"
+  ]
+ },
+ "texture-streaming": {
+  "prompt": "Pin a coarse tail. Rank finer mip requests by projected footprint and priority. Cap uploads per frame, cancel stale work and preload known camera cuts. Log wanted versus resident mip and pool occupancy.",
+  "symptoms": [
+   "blurry signs after a camera cut",
+   "high resolution mips repeatedly evicted"
+  ],
+  "engines": {
+   "unity": "Inspect requestedMipmapLevel and loadedMipmapLevel on streaming textures.",
+   "unreal": "Compare wanted and resident mips in stat streaming.",
+   "godot": "Prototype explicit low and high texture resources with threaded loading and a bounded cache."
+  },
+  "vr": "Rank by the larger footprint across both eyes.",
+  "avoid": "Keep critical UI resident and avoid streaming tiny assets whose metadata costs dominate.",
+  "verify": "Replay a camera cut cold and warm. Record frames to sharpness, peak bytes and repeated uploads.",
+  "terms": [
+   "mip streaming",
+   "residency budget",
+   "texture pool",
+   "texture pop-in"
+  ]
+ },
+ "signed-distance-fields": {
+  "prompt": "Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = range * (screen size of one atlas texel), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.",
+  "symptoms": [
+   "text looks blurry or blocky when the camera gets close",
+   "rounded corners on letters and icons that should be sharp",
+   "outlines that are cut off or uneven",
+   "shimmering text edges on world-space UI as it moves",
+   "neighboring glyphs leak into each other as faint lines"
+  ],
+  "engines": {
+   "unity": "TextMesh Pro (and UI Toolkit text) use SDF font atlases; set atlas size and padding on the font asset and tune outline and softness in the material. For custom shapes write an SDF in Shader Graph or HLSL.",
+   "unreal": "Enable Generate Mesh Distance Fields for distance field shadows and AO, and use the DistanceToNearestSurface material node for effects. Material functions can draw 2D SDF shapes for UI.",
+   "godot": "Fonts can be imported with Multichannel Signed Distance Field enabled for crisp scalable text. SDFGI builds a scene distance field for GI, and custom SDF shapes are easy in a canvas or spatial shader."
+  },
+  "vr": "VR text is viewed at changing distances and angles, with the headset's lenses magnifying it, so bitmap fonts blur or shimmer quickly. SDF or MSDF text keeps edges sharp with one small atlas, which also saves memory on standalone headsets like Quest. Use fwidth-based edges to limit shimmer, and keep text in world space large enough to read on every headset, including PC VR and PSVR2.",
+  "avoid": "Don't use SDFs for photographic or highly detailed images, for features thinner than one texel of the field, or when fixed-size HUD text at a single resolution works as a plain bitmap font. Don't generate your own when TextMesh Pro, Godot's MSDF font import or UI Toolkit already do it. A single-channel SDF rounds sharp corners, so use MSDF for square icons and angular type. Skip mesh distance fields if you don't need the soft shadows or AO they feed: they cost memory and build time.",
+  "verify": "Render the same glyph or icon at 8 px, 32 px and 512 px on screen, rotated, and in perspective, and compare each with a vector reference render: edges should stay crisp and, for MSDF, corners sharp. Draw all glyphs with the widest outline and glow you use and check the effect does not clip (the distance range is large enough) and neighbours do not bleed (padding is enough). Check the shader uses fwidth or screen pixel range rather than a fixed smoothstep width. Compare atlas memory against a bitmap alternative, and confirm the atlas is not block-compressed in a way that adds error at the 0.5 edge.",
+  "terms": [
+   "SDF",
+   "distance field",
+   "SDF fonts",
+   "TextMesh Pro SDF",
+   "MSDF",
+   "multichannel signed distance field",
+   "Valve SDF text",
+   "distance field text",
+   "mesh distance fields",
+   "Generate Mesh Distance Fields",
+   "distance field shadows"
+  ]
+ },
+ "virtual-texturing": {
+  "prompt": "Build a tiled mip pyramid with filter borders and a pinned root. Deduplicate feedback, prioritize visible parents, upload within budget and publish mappings only after their data is ready. Invalidate old mappings before reusing slots.",
+  "symptoms": [
+   "terrain pages flash old data",
+   "virtual texture cache thrashes after a teleport"
+  ],
+  "engines": {
+   "unity": "Compare Streaming Virtual Texturing with ordinary mip streaming in a supported HDRP project.",
+   "unreal": "Inspect tile borders and page requests with the virtual texture stats.",
+   "godot": "Prototype an indirection texture and physical atlas in a spatial shader."
+  },
+  "vr": "Combine requests from both eyes before choosing evictions.",
+  "avoid": "Use whole mips when most of each texture is visible together.",
+  "verify": "Teleport across the map. Verify zero invalid reads, bounded cache size and fallback coverage during every miss.",
+  "terms": [
+   "sparse virtual textures",
+   "MegaTexture",
+   "page table",
+   "tile residency"
+  ]
+ }
+}

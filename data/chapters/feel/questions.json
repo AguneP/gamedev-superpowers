@@ -1,0 +1,207 @@
+{
+ "what-is-game-feel": {
+  "question": "Playtesters say a platformer 'feels floaty'. The team adds landing dust, a camera shake and a louder jump sound, but the complaint stays. The jump takes 0.75 s to reach its peak and the run takes 0.5 s to reach full speed. What should they change first?",
+  "answers": [
+   "Shorten time to apex and run acceleration; polish only amplifies core controls",
+   "Layer stronger landing shake, freeze frames, and bass impact cues onto touchdown",
+   "Raise the physics tick and frame rate to 120 Hz so jump response feels crisper"
+  ],
+  "why": "Floaty is a control-layer problem: slow acceleration and a long rise. Polish sells contact but cannot fix how the body responds to the stick. A higher frame rate does not change times measured in seconds."
+ },
+ "juice-and-feedback-layers": {
+  "question": "After adding screen shake, white flashes and big particles to every bullet in a twin-stick shooter, playtesters say it feels great for a minute, then start losing to bullets they 'never saw'. What is the best fix?",
+  "answers": [
+   "Scale feedback by priority—subtle per shot, loud on kills/hits—keeping threats legible",
+   "Strip out shake and flash layers completely so visual clarity overrides combat impact",
+   "Slow down enemy projectiles while keeping the same flashes so players spot them earlier"
+  ],
+  "why": "Juice is information as well as decoration. When every shot shouts, the important events stop standing out. Reserve the loud layers for rare, meaningful moments and protect the readability of threats."
+ },
+ "coyote-time": {
+  "question": "Playtesters say ledge jumps feel forgiving on a 60 Hz console but abruptly eat late jumps on a 120 Hz PC monitor. The code initializes coyoteFrames = 6 on ground contact and decrements it each Update(). What broke?",
+  "answers": [
+   "Frame counting halves the grace duration at 120 Hz; track seconds with delta time",
+   "Higher refresh rates shift input polling to the next frame boundary, eating late taps",
+   "Gravity integrates twice as often at 120 Hz, pulling the player out of ledge range sooner"
+  ],
+  "why": "Six frames lasts 100 ms at 60 Hz but only 50 ms at 120 Hz—and 25 ms at 240 Hz. Always store grace timers in seconds (e.g., 0.10 s) and decrement by delta time so feel stays identical across frame rates.",
+  "practice": [
+   {
+    "question": "A player jumps normally off a flat floor and immediately taps jump again 50 ms later, triggering an unintended midair double-jump inside the 100 ms coyote window. What guard is missing?",
+    "answers": [
+     "Zero out the coyote timer the moment any jump executes so one ground contact grants one jump",
+     "Shorten the coyote window to 16 ms so a human finger cannot press the button twice in time",
+     "Start the coyote timer only when vertical velocity becomes negative after passing the jump apex"
+    ],
+    "why": "Coyote time should forgive stepping off a ledge without jumping, never refund an already-spent jump. Consuming the timer on jump takeoff prevents double-triggering while keeping full grace for walk-offs."
+   }
+  ]
+ },
+ "screen-shake": {
+  "question": "Your camera applies random (-amp, +amp) offsets directly to camera.position each frame during boss slams. After three fights, the camera sits noticeably off-center from the arena. What caused the drift?",
+  "answers": [
+   "Mutating the base camera transform accumulates random-walk drift instead of offsetting a clean pose",
+   "Uniform random floats bias slightly positive in IEEE-754 unless reseeded between boss encounters",
+   "Applying camera shake before spring damping causes the follow target to chase the offset position"
+  ],
+  "why": "Random numbers do not cancel to exact zero over finite frames, so modifying the persistent transform creates a random walk. Compute a clean base camera pose each frame and apply shake purely as a transient post-offset.",
+  "practice": [
+   {
+    "question": "Using fresh white-noise offsets every frame makes a 400 ms explosion look frantically buzzy at 144 FPS and sluggishly choppy at 30 FPS. How do you make shake coherent across refresh rates?",
+    "answers": [
+     "Sample continuous Perlin noise along elapsed time and scale amplitude by decaying trauma squared",
+     "Multiply the random offset range by delta time so shorter frames receive smaller maximum jolts",
+     "Update the random shake offset only once every ten frames regardless of monitor refresh rate"
+    ],
+    "why": "White noise changes direction every single tick, tying its frequency to frame rate. Continuous noise sampled by time keeps oscillation frequency constant across FPS, while squaring trauma (trauma^2) makes big hits pop without tiny hits turning noisy."
+   }
+  ]
+ },
+ "acceleration-and-friction": {
+  "question": "A platformer's top speed and takeoff feel crisp, yet reversing direction mid-sprint feels sluggish and icy. What movement parameter fixes turnarounds without killing natural coasting?",
+  "answers": [
+   "Use a higher turnaround deceleration when input opposes velocity than passive friction",
+   "Raise ground acceleration while lowering top speed so velocity reverses in fewer frames",
+   "Reset horizontal velocity to zero on the exact frame directional input crosses the deadzone"
+  ],
+  "why": "Passive friction controls how far you coast after releasing the stick, whereas turnaround deceleration governs how fast you fight existing momentum. Splitting the two lets stops feel grounded while reversals snap cleanly.",
+  "practice": [
+   {
+    "question": "A character damps horizontal speed with vel.x *= 0.85 every frame. At 144 FPS they stop almost instantly, while at 30 FPS they slide off ledges. What makes friction frame-rate independent?",
+    "answers": [
+     "Use move_toward(vel.x, 0, friction * dt) or vel.x *= exp(-drag * dt)",
+     "Scale the decay factor by delta time directly as vel.x *= (0.85 * dt)",
+     "Run the vel.x *= 0.85 damping inside a 30 Hz timer while keeping movement in Update()"
+    ],
+    "why": "Multiplying by a fixed per-frame factor applies exponential decay per tick rather than per second, scaling braking with FPS. Linear deceleration scaled by dt or exponential decay via exp(-drag * dt) stays consistent across refresh rates."
+   }
+  ]
+ },
+ "easing": {
+  "question": "A HUD banner slides onto screen over 300 ms using linear interpolation (t), and testers say it feels stiff and slams to a halt. Which easing curve fixes both takeoff responsiveness and arrival?",
+  "answers": [
+   "Cubic ease-out (1 - (1 - t)^3), which starts fast on input and decelerates gently to rest",
+   "Cubic ease-in (t^3), which creeps off the edge slowly and hits peak speed at arrival",
+   "Step easing, which holds the banner off-screen until t reaches 1.0 and snaps it in"
+  ],
+  "why": "UI responses should acknowledge input immediately with high initial velocity, then settle softly so the eye tracks arrival without a harsh stop. Ease-in delays perceived reaction and slams into the final frame.",
+  "practice": [
+   {
+    "question": "An inventory drawer animates open with a back-out overshoot curve, briefly exposing a 12 px void behind its anchored edge and shifting its close button under the cursor. What is the safer alternative?",
+    "answers": [
+     "Use an ease-out curve or critically damped spring that settles without overshooting",
+     "Keep the back-out overshoot curve but anchor the drawer 12 px past the viewport edge",
+     "Shorten the back-out tween to 120 ms so the overshoot settles before the player clicks"
+    ],
+    "why": "Overshoot curves add lively bounce to floating cards or popups, but edge-anchored panels expose seams and move interactive targets past the pointer. Critically damped springs or monotonic ease-out settle smoothly without overshooting."
+   }
+  ]
+ },
+ "input-buffering": {
+  "question": "A 250 ms jump buffer makes landings feel responsive, but players complain that pressing jump during hit-stun launches them off a cliff a quarter-second later once control returns. What fixes it?",
+  "answers": [
+   "Trim the buffer to ~80-120 ms and flush queued inputs on hit-stun or interrupts",
+   "Replace timestamped buffering with a boolean flag that stays armed until landing",
+   "Suspend jump buffering whenever downward velocity exceeds half of terminal speed"
+  ],
+  "why": "Overlong buffers execute stale player intentions after the situation has changed. Keeping the window around 80-120 ms and clearing buffered actions when stunned or knocked back preserves crisp landings without ghost jumps.",
+  "practice": [
+   {
+    "question": "In a melee combo, pressing attack 60 ms before the current swing's recovery ends drops the follow-up unless the player hits the exact opening frame. How should the combat controller handle that press?",
+    "answers": [
+     "Record the press with a short expiry timer and consume it on the first frame the cancel window opens",
+     "Extend the previous attack's active hitbox frames until the player releases the attack button",
+     "Execute the second swing immediately on the button frame by aborting the first swing mid-impact"
+    ],
+    "why": "Buffering lets players queue the next move slightly ahead of recovery without breaking animation commitment or hit frames. Consuming the buffered entry on window open makes combos reliable without turning combat twitchy."
+   }
+  ]
+ },
+ "invincibility-frames": {
+  "question": "Touching a static lava tile that deals 10 HP per physics overlap kills a 100 HP player in 0.17 s at 60 Hz, feeling like an instant one-shot. What stops a single mistake from draining the whole bar?",
+  "answers": [
+   "Trigger a timed post-hit invulnerability window (~0.8 s) on damage with a blink cue",
+   "Switch lava tiles to a global 1-second damage-over-time tick shared across all hazards",
+   "Scale hazard damage by fixedDt so touching lava drains a steady 10 HP per second instead"
+  ],
+  "why": "Without post-hit i-frames, continuous overlap checks re-apply damage on every physics tick. A bounded grace window gives the player time to read the hit and escape, while blinking communicates exactly when vulnerability returns.",
+  "practice": [
+   {
+    "question": "After adding 1.0 s of invincibility frames by disabling the player's physics collider on hit, players can phase straight through locked boss doors and fall through floors. What should i-frames disable instead?",
+    "answers": [
+     "Disable only damage intake or the hurtbox layer while keeping world collision active",
+     "Ignore all dynamic body collisions while leaving static terrain triggers enabled during i-frames",
+     "Switch the character controller to kinematic mode and run a manual floor raycast during i-frames"
+    ],
+    "why": "Separating environment collision from combat hurtboxes ensures temporary damage immunity never breaks level containment or lets players clip out of bounds."
+   }
+  ]
+ },
+ "camera-deadzone": {
+  "question": "A 2D platformer camera lerps straight toward the player's X coordinate every frame, causing constant micro-panning when players nudge back and forth to line up a jump. What removes the jitter without adding chase lag?",
+  "answers": [
+   "Anchor the camera inside a central deadzone and pan only when the player pushes its edge",
+   "Lower the horizontal lerp factor heavily so brief positional nudges barely shift the frame",
+   "Snap the camera target to discrete 1-meter world grid cells instead of the raw player X"
+  ],
+  "why": "Heavy smoothing blurs small nudges only by making real travel lag behind the player. A deadzone absorbs micro-adjustments completely at zero latency cost and responds immediately once the player commits to moving.",
+  "practice": [
+   {
+    "question": "When a fast runner reverses direction in a side-scroller, the camera leaves them hugging the forward screen edge with barely 20% of the view ahead, causing blind hits. What solves this?",
+    "answers": [
+     "Blend a forward look-ahead offset toward the facing side once movement passes a turn threshold",
+     "Widen the horizontal deadzone to 80% of the screen so the camera shifts only on long sprints",
+     "Flip the camera's lead offset immediately to the opposite edge whenever facing direction changes"
+    ],
+    "why": "Look-ahead trades unneeded rear visibility for reaction space ahead of the player. Triggering the shift smoothly after a small turn threshold avoids jarring snaps when tapping left and right in place."
+   }
+  ]
+ },
+ "camera-look-ahead": {
+  "question": "A runner-platformer camera leads by velocity: target = player.x + vx * 0.4. Players complain the screen 'sloshes' when they tap left and right to line up a jump. What change fixes this while keeping the lead at full run?",
+  "answers": [
+   "Flip the lead side only after committed travel past a distance or time threshold",
+   "Raise horizontal camera damping to 2 seconds so small taps barely shift the frame",
+   "Remove look-ahead smoothing and center the camera directly on the player's torso"
+  ],
+  "why": "Velocity-led cameras react to every correction. A commitment threshold (forward focus) keeps the lead stable during small adjustments and still gives room when the player runs. Heavy smoothing makes the lead arrive too late; locking loses the room ahead."
+ },
+ "attack-phases-and-cancel-windows": {
+  "question": "In an action game, players say heavy attacks 'eat' their dodge: they press dodge during the swing's recovery and nothing happens. The attack has a cancel window into dodge that opens 0.25 s in. What is the most likely bug?",
+  "answers": [
+   "Dodge presses are read only on the input frame instead of buffering until cancel opens",
+   "The cancel window opens too early and should shift later to curb rapid dodge cancels",
+   "Active hitbox frames are too short, causing the swing to drop out before dodge starts"
+  ],
+  "why": "Players press dodge a little early, during the part of recovery that cannot be cancelled. Without a buffer the press is lost before the window opens. Buffer it briefly and execute it on the first cancellable frame."
+ },
+ "jump-arcs-from-height-and-time": {
+  "question": "A designer asks for 'the same height, but snappier'. The programmer raises gravity by 30%, and now the jump no longer reaches a ledge built 4 tiles up. What should the code do instead?",
+  "answers": [
+   "Fix height and shorten time to apex, deriving g = 2h/t² and v0 = 2h/t",
+   "Raise launch velocity by the same 30% as gravity so both stay proportional",
+   "Keep the 30% higher gravity and adjust the ledge height down to 3 tiles"
+  ],
+  "why": "Height is v²/2g, so raising gravity alone lowers the jump, and raising both by 30% still changes it. Solving from height and time keeps the height exactly fixed while the jump gets faster."
+ },
+ "hit-stop": {
+  "question": "Implementing a 70 ms sword hit-stop via global Time.timeScale = 0 makes impacts feel heavy, but parry inputs pressed during the freeze vanish and camera shake freezes mid-jolt. What should pause instead?",
+  "answers": [
+   "Pause only the colliding actors' animation and motion while keeping input, shake, and VFX unscaled",
+   "Shorten the global Time.timeScale = 0 pause to 16 ms so parry presses rarely fall inside the freeze",
+   "Set Time.timeScale to 0.05 instead of 0 so Update() still runs and camera shake advances slowly"
+  ],
+  "why": "Hit-stop is a combat presentation beat, not an OS hang. Pausing only the colliding actors' simulation while sampling input and driving camera micro-shake on unscaled time keeps controls responsive and impacts alive.",
+  "practice": [
+   {
+    "question": "A shotgun fires 8 pellets in one frame and each pellet adds 45 ms to a shared hit-stop timer, locking the game for 360 ms on point-blank shots. How should simultaneous hits combine freeze duration?",
+    "answers": [
+     "Take max(currentFreeze, hitFreeze) with a hard cap instead of summing per pellet",
+     "Divide the 45 ms freeze by total pellet count so a full blast still totals 45 ms",
+     "Apply hit-stop only on the first pellet and block new freezes with a 1-second cooldown"
+    ],
+    "why": "Additive stacking turns multi-hit attacks and AoE blasts into nauseating half-second stalls. Taking the maximum freeze duration (with a hard upper cap) scales weight to the heaviest hit without bogging down tempo."
+   }
+  ]
+ }
+}

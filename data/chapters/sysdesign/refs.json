@@ -1,0 +1,407 @@
+{
+ "feedback-loops": [
+  {
+   "kind": "paper",
+   "title": "Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)",
+   "by": "Joris Dormans",
+   "year": 2012,
+   "venue": "University of Amsterdam",
+   "url": "https://eprints.illc.uva.nl/id/document/11998",
+   "first": true,
+   "why": "Dormans' thesis formalizes feedback in game economies, with Machinations diagrams for positive and negative loops and their effects on play."
+  },
+  {
+   "kind": "article",
+   "title": "Systemic Feedback in Competitive Games",
+   "by": "Fabian Fischer",
+   "year": 2016,
+   "url": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games",
+   "why": "Systemic feedback in competitive games: how positive and negative loops change match length, comebacks and the value of skill."
+  },
+  {
+   "book": "rulesofplay",
+   "where": "Ch. 18 Games as Cybernetic Systems",
+   "why": "Positive and negative feedback loops in games, including LeBlanc's examples."
+  },
+  {
+   "kind": "docs",
+   "title": "Machinations documentation",
+   "by": "Machinations",
+   "year": 2024,
+   "url": "https://docs.machinations.io/",
+   "why": "Tool documentation for modelling feedback loops in a running diagram."
+  }
+ ],
+ "progression-curves": [
+  {
+   "kind": "article",
+   "title": "Level 7: Advancement, Progression and Pacing",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/",
+   "why": "Progression as challenge versus skill plus power, and how to pace power growth in PvE and PvP.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "Game Balance",
+   "by": "Ian Schreiber, Brenda Romero",
+   "year": 2021,
+   "venue": "CRC Press",
+   "doi": "10.1201/9781315156422",
+   "why": "Book-length treatment, including progression in PvE games and cost and power curves."
+  },
+  {
+   "kind": "article",
+   "title": "Level 2: Numeric Relationships",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+   "why": "Linear, exponential and triangular relationships between game values."
+  },
+  {
+   "kind": "article",
+   "title": "Level 3: Transitive Mechanics and Cost Curves",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+   "why": "Deriving a cost curve so that cost and benefit grow together."
+  },
+  {
+   "kind": "article",
+   "title": "Experience",
+   "by": "Bulbapedia contributors",
+   "year": 2024,
+   "venue": "Bulbapedia",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+   "why": "A documented real example of several published XP-curve families (fast, medium, slow, erratic) in one long-running series."
+  },
+  {
+   "book": "gamebalance",
+   "where": "Chapter 8, Progression Curves & Power Scaling",
+   "why": "Compares linear, polynomial and exponential cost-vs-income formulas with worked tables."
+  }
+ ],
+ "economy-sinks-and-faucets": [
+  {
+   "kind": "article",
+   "title": "Value chains: A method for creating and balancing faucet-and-drain game economies",
+   "by": "Daniel Cook",
+   "year": 2021,
+   "venue": "Lost Garden",
+   "url": "https://lostgarden.com/2021/12/12/value-chains/",
+   "why": "A practical method to map resources from source to drain and tie each to a player need.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Virtual Worlds: A First-Hand Account of Market and Society on the Cyberian Frontier",
+   "by": "Edward Castronova",
+   "year": 2001,
+   "venue": "CESifo Working Paper / SSRN",
+   "doi": "10.2139/ssrn.294828",
+   "why": "Early economic study of EverQuest showing virtual economies follow real economic behavior. Crossref lists 2002 for the SSRN record."
+  },
+  {
+   "kind": "book",
+   "title": "Virtual Economies: Design and Analysis",
+   "by": "Vili Lehdonvirta, Edward Castronova",
+   "year": 2014,
+   "venue": "MIT Press",
+   "doi": "10.7551/mitpress/9525.001.0001",
+   "why": "Textbook on designing virtual economies: money supply, sinks, inflation and market design."
+  },
+  {
+   "kind": "paper",
+   "title": "Simulating Mechanics to Study Emergence in Games",
+   "by": "Joris Dormans",
+   "year": 2011,
+   "venue": "AIIDE 2011 workshop (AI in the Game Design Process)",
+   "doi": "10.1609/aiide.v7i3.12477",
+   "why": "Machinations diagrams: sources, drains, pools and converters, simulated before the game is built."
+  },
+  {
+   "kind": "book",
+   "title": "Game Balance",
+   "by": "Ian Schreiber, Brenda Romero",
+   "year": 2021,
+   "venue": "CRC Press",
+   "doi": "10.1201/9781315156422",
+   "why": "Chapters on economic systems, resource flows and cost curves in a full balance textbook."
+  },
+  {
+   "kind": "docs",
+   "title": "Machinations documentation",
+   "by": "Machinations",
+   "year": 2024,
+   "venue": "docs.machinations.io",
+   "url": "https://docs.machinations.io/",
+   "why": "Tool for modeling and simulating faucet, pool and drain economies visually."
+  },
+  {
+   "book": "gamebalance",
+   "where": "Chapter 16, Economies, Faucets & Sinks",
+   "why": "Detailed models of currency inflation, proportional sinks and late-game gold absorption."
+  }
+ ],
+ "resource-flow-diagrams": [
+  {
+   "kind": "paper",
+   "title": "Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)",
+   "by": "Joris Dormans",
+   "year": 2012,
+   "venue": "University of Amsterdam",
+   "url": "https://eprints.illc.uva.nl/id/document/11998",
+   "first": true,
+   "why": "Dormans' thesis defines the Machinations notation (pools, sources, drains, converters, gates, feedback) and analyzes real game economies with it."
+  },
+  {
+   "kind": "docs",
+   "title": "Machinations documentation",
+   "by": "Machinations",
+   "year": 2024,
+   "url": "https://docs.machinations.io/",
+   "why": "Documentation of the current Machinations tool, with the node types and how to run diagrams."
+  },
+  {
+   "kind": "article",
+   "title": "Value chains: A method for creating and balancing faucet-and-drain game economies",
+   "by": "Daniel Cook",
+   "year": 2021,
+   "url": "https://lostgarden.com/2021/12/12/value-chains/",
+   "why": "Value chains: a practical method for mapping and balancing faucet-and-drain economies step by step."
+  },
+  {
+   "book": "gamebalance",
+   "where": "Chapters on economic systems and simulation",
+   "why": "How to model and tune resource economies with spreadsheets and simulations."
+  }
+ ],
+ "loot-tables-and-pity": [
+  {
+   "kind": "article",
+   "title": "Level 4: Probability and Randomness",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/28/level-4-probability-and-randomness/",
+   "why": "The basics of dice, independent events and expected value for game balance.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Level 5: Probability and Randomness Gone Horribly Wrong",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/08/04/level-5-probability-and-randomness-gone-horribly-wrong/",
+   "why": "How players misread probability, and design responses to perceived unfairness."
+  },
+  {
+   "kind": "paper",
+   "title": "A linear algorithm for generating random numbers with a given distribution",
+   "by": "Michael D. Vose",
+   "year": 1991,
+   "venue": "IEEE Transactions on Software Engineering",
+   "doi": "10.1109/32.92917",
+   "why": "The standard O(n) setup, O(1) sampling alias method for weighted tables."
+  },
+  {
+   "kind": "article",
+   "title": "Darts, Dice, and Coins: Sampling from a Discrete Distribution",
+   "by": "Keith Schwarz",
+   "year": 2011,
+   "venue": "keithschwarz.com",
+   "url": "https://www.keithschwarz.com/darts-dice-coins/",
+   "why": "Clear walkthrough of weighted-sampling methods up to a numerically stable Vose alias method."
+  },
+  {
+   "kind": "code",
+   "title": "Calculate Pseudo Random for Dota 2",
+   "by": "SiAce",
+   "year": 2019,
+   "venue": "GitHub Gist",
+   "url": "https://gist.github.com/SiAce/0a5ffadc0b58023ece037de16eb91c99",
+   "why": "Code that solves the PRD constant C for a given nominal probability."
+  },
+  {
+   "kind": "paper",
+   "title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
+   "by": "David Zendle, Paul Cairns",
+   "year": 2018,
+   "venue": "PLOS ONE",
+   "doi": "10.1371/journal.pone.0206767",
+   "why": "Survey evidence linking loot box spending to problem gambling, the ethical limit on paid random rewards."
+  }
+ ],
+ "damage-formulas": [
+  {
+   "kind": "book",
+   "title": "Game Balance",
+   "by": "Ian Schreiber, Brenda Romero",
+   "year": 2021,
+   "venue": "CRC Press",
+   "doi": "10.1201/9781315156422",
+   "why": "The balance textbook covering combat math, numeric relationships and how to compare costs and benefits.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Level 2: Numeric Relationships",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+   "why": "Comparing items by the HP they save, plus linear vs diminishing-returns relationships."
+  },
+  {
+   "kind": "article",
+   "title": "Level 3: Transitive Mechanics and Cost Curves",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+   "why": "Putting a defense stat on the same cost curve as offense."
+  },
+  {
+   "kind": "article",
+   "title": "Diablo 3 Damage Reduction Explained",
+   "by": "Northwar",
+   "year": 2020,
+   "venue": "Maxroll.gg",
+   "url": "https://maxroll.gg/d3/resources/damage-reduction-explained",
+   "why": "A worked shipped example: multiplicative stacking of reduction sources and toughness as effective HP."
+  },
+  {
+   "kind": "code",
+   "title": "GASDocumentation: Gameplay Effect Execution Calculation",
+   "by": "Dan Kestranek (tranek)",
+   "year": 2019,
+   "venue": "GitHub",
+   "url": "https://github.com/tranek/GASDocumentation",
+   "why": "How damage is computed in Unreal's GAS with an execution calculation that reads attacker and target attributes."
+  }
+ ],
+ "stat-modifiers": [
+  {
+   "kind": "code",
+   "title": "GASDocumentation: Modifiers and modifier aggregation",
+   "by": "Dan Kestranek (tranek)",
+   "year": 2019,
+   "venue": "GitHub",
+   "url": "https://github.com/tranek/GASDocumentation",
+   "why": "Documents Unreal GAS's aggregation, ((BaseValue + Additive) * Multiplicitive) / Division, plus Override, and that Multiply modifiers are summed before applying.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Gameplay Attributes and Attribute Sets for the Gameplay Ability System in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine",
+   "why": "Base value versus current value and how active effects change the current value."
+  },
+  {
+   "kind": "docs",
+   "title": "Gameplay Effects for the Gameplay Ability System in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine",
+   "why": "Modifier operations, durations and stacking policies in a production system."
+  },
+  {
+   "kind": "book",
+   "title": "Game Balance",
+   "by": "Ian Schreiber, Brenda Romero",
+   "year": 2021,
+   "venue": "CRC Press",
+   "doi": "10.1201/9781315156422",
+   "why": "Covers how additive and multiplicative bonuses interact and how to keep stat growth in check."
+  },
+  {
+   "kind": "article",
+   "title": "Level 2: Numeric Relationships",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/",
+   "why": "Linear vs exponential relationships, the root of additive vs multiplicative stacking."
+  },
+  {
+   "kind": "book",
+   "title": "Type Object",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/type-object.html",
+   "why": "Sharing base stats through type data while instances hold their own modifiers."
+  }
+ ],
+ "balancing-with-simulation": [
+  {
+   "kind": "book",
+   "title": "Game Balance",
+   "by": "Ian Schreiber, Brenda Romero",
+   "year": 2021,
+   "venue": "CRC Press",
+   "doi": "10.1201/9781315156422",
+   "why": "The standard textbook on game balance, with chapters on spreadsheets, cost curves, simulation and analytics.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Level 8: Metrics and Statistics",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/",
+   "why": "Using data from play and statistics to check balance."
+  },
+  {
+   "kind": "article",
+   "title": "Level 3: Transitive Mechanics and Cost Curves",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "venue": "Game Balance Concepts (online course)",
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+   "why": "How to build and use a cost curve in a spreadsheet."
+  },
+  {
+   "kind": "paper",
+   "title": "Evaluating Competitive Game Balance with Restricted Play",
+   "by": "Alexander Jaffe, Alex Miller, Erik Andersen, Yun-En Liu, Anna Karlin, Zoran Popovic",
+   "year": 2012,
+   "venue": "AIIDE 2012",
+   "doi": "10.1609/aiide.v8i1.12513",
+   "why": "Measuring balance by how well automated agents do when restricted to one strategy."
+  },
+  {
+   "kind": "paper",
+   "title": "Demonstrating the Feasibility of Automatic Game Balancing",
+   "by": "Vanessa Volz, Günter Rudolph, Boris Naujoks",
+   "year": 2016,
+   "venue": "GECCO 2016",
+   "doi": "10.1145/2908812.2908913",
+   "why": "Evolutionary search plus simulated play to tune card decks toward balance goals."
+  },
+  {
+   "kind": "paper",
+   "title": "Simulating Mechanics to Study Emergence in Games",
+   "by": "Joris Dormans",
+   "year": 2011,
+   "venue": "AIIDE 2011 workshop (AI in the Game Design Process)",
+   "doi": "10.1609/aiide.v7i3.12477",
+   "why": "Machinations used to simulate and balance a game design before it was built."
+  },
+  {
+   "book": "gamebalance",
+   "where": "Chapters 12–14, Probability, Spreadsheets & Monte Carlo Simulation",
+   "why": "Shows how to combine spreadsheet models and automated match simulations with human playtesting."
+  }
+ ]
+}

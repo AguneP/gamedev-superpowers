@@ -1,0 +1,480 @@
+{
+ "sense-think-act": [
+  {
+   "kind": "article",
+   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+   "by": "Damian Isla",
+   "year": 2005,
+   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "A robust layered control system for a mobile robot",
+   "by": "Rodney A. Brooks",
+   "year": 1986,
+   "venue": "IEEE Journal on Robotics and Automation",
+   "doi": "10.1109/JRA.1986.1087032",
+   "why": "The robotics paper behind layered sense-act control, where simple layers react to the world directly; the root of many game AI architectures."
+  },
+  {
+   "kind": "docs",
+   "title": "AI Perception in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+   "why": "Unreal's sense layer: sight, hearing and damage senses that report stimuli to an AI controller, separate from the behavior tree that decides."
+  },
+  {
+   "kind": "talk",
+   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+   "by": "Jeff Orkin",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game."
+  }
+ ],
+ "steering-behaviors": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Steering Behaviors For Autonomous Characters",
+   "by": "Craig W. Reynolds",
+   "year": 1999,
+   "venue": "Game Developers Conference 1999",
+   "url": "https://www.red3d.com/cwr/steer/gdc99/",
+   "why": "The source: seek, flee, arrive, pursuit, evasion, wander, obstacle avoidance, path following, separation, cohesion, alignment, all from steering = desired - velocity."
+  },
+  {
+   "kind": "paper",
+   "title": "Flocks, Herds, and Schools: A Distributed Behavioral Model",
+   "by": "Craig W. Reynolds",
+   "year": 1987,
+   "venue": "SIGGRAPH 1987",
+   "doi": "10.1145/37401.37406",
+   "why": "Boids: emergent group motion from three local rules."
+  },
+  {
+   "book": "pgaibe",
+   "where": "Ch. 3 How to Create Autonomous Moving Game Agents",
+   "why": "Full C++ implementation of the Reynolds behaviors and how to combine them (weighted sum vs prioritised)."
+  },
+  {
+   "kind": "paper",
+   "title": "Reciprocal Velocity Obstacles for Real-Time Multi-Agent Navigation",
+   "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
+   "year": 2008,
+   "venue": "IEEE ICRA 2008",
+   "doi": "10.1109/ROBOT.2008.4543489",
+   "why": "RVO, the avoidance model behind engine crowd systems, for when separation alone causes jitter."
+  },
+  {
+   "book": "gaipro1",
+   "where": "Ch. 21 Techniques for Formation Movement Using Steering Circles",
+   "why": "Steering groups in formation with turning limits."
+  },
+  {
+   "book": "nature2",
+   "where": "Chapter 5 · Autonomous agents",
+   "why": "Compare desired velocity with current velocity to compute steering."
+  }
+ ],
+ "pathfinding": [
+  {
+   "first": true,
+   "kind": "interactive",
+   "title": "Introduction to the A* Algorithm",
+   "by": "Amit Patel (Red Blob Games)",
+   "year": 2014,
+   "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+   "why": "Interactive build-up from BFS to Dijkstra to A*, with code. The best first read."
+  },
+  {
+   "kind": "paper",
+   "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+   "by": "Peter E. Hart, Nils J. Nilsson, Bertram Raphael",
+   "year": 1968,
+   "venue": "IEEE Transactions on Systems Science and Cybernetics 4(2)",
+   "doi": "10.1109/TSSC.1968.300136",
+   "why": "The original A* paper and the admissibility proof behind 'never overestimate'."
+  },
+  {
+   "kind": "article",
+   "title": "Heuristics (Amit's A* Pages)",
+   "by": "Amit Patel",
+   "year": 2024,
+   "url": "http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html",
+   "why": "Manhattan vs octile vs Euclidean, tie-breaking, and the speed vs optimality dial."
+  },
+  {
+   "kind": "paper",
+   "title": "Online Graph Pruning for Pathfinding on Grid Maps (Jump Point Search)",
+   "by": "Daniel Harabor, Alban Grastien",
+   "year": 2011,
+   "venue": "AAAI 2011",
+   "url": "https://ojs.aaai.org/index.php/AAAI/article/view/7994",
+   "why": "An order of magnitude faster than A* on uniform-cost grids, with no preprocessing."
+  },
+  {
+   "book": "gaipro1",
+   "where": "Ch. 17 Pathfinding Architecture Optimizations",
+   "why": "Practical speedups for A* in shipped games."
+  }
+ ],
+ "hierarchical-state-machines": [
+  {
+   "kind": "paper",
+   "title": "Statecharts: a visual formalism for complex systems",
+   "by": "David Harel",
+   "year": 1987,
+   "venue": "Science of Computer Programming",
+   "doi": "10.1016/0167-6423(87)90035-9",
+   "why": "The paper that added depth (nested states), history and orthogonal regions to state machines. Every HFSM descends from it.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "State",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/state.html",
+   "why": "A game-focused walk from flags to a state machine, then hierarchical and pushdown machines, with the heroine's jump and duck states."
+  },
+  {
+   "kind": "article",
+   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+   "by": "Damian Isla",
+   "year": 2005,
+   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
+  },
+  {
+   "kind": "talk",
+   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+   "by": "Jeff Orkin",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game."
+  }
+ ],
+ "behavior-trees": [
+  {
+   "kind": "book-chapter",
+   "title": "The Behavior Tree Starter Kit",
+   "by": "Alex J. Champandard, Philip Dunstan",
+   "year": 2013,
+   "venue": "Game AI Pro, chapter 6",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
+   "why": "A practical implementation guide: node types, memory layout and event-driven ticking.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+   "by": "Damian Isla (Bungie)",
+   "year": 2005,
+   "venue": "Game Developer (Gamasutra)",
+   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "why": "The talk that popularised behavior trees in games: prioritised behaviors, impulses and stimulus."
+  },
+  {
+   "kind": "talk",
+   "title": "Improving AI Decision Modeling Through Utility Theory",
+   "by": "Dave Mark, Kevin Dill",
+   "year": 2010,
+   "venue": "GDC 2010 AI Summit",
+   "url": "https://gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+   "why": "Response curves, scoring and normalization for utility-based AI."
+  },
+  {
+   "kind": "book",
+   "title": "Behavior Trees in Robotics and AI: An Introduction",
+   "by": "Michele Colledanchise, Petter Ögren",
+   "year": 2018,
+   "venue": "CRC Press (arXiv preprint)",
+   "url": "https://arxiv.org/abs/1709.00084",
+   "why": "Formal treatment of behavior trees, their relation to state machines and how to design them."
+  },
+  {
+   "book": "aifg3",
+   "where": "Ch. 5 Decision Making (behavior trees, utility)",
+   "why": "Textbook coverage of decision trees, state machines, behavior trees and goal-oriented approaches."
+  },
+  {
+   "kind": "video",
+   "title": "Unreal Engine AI Tutorial: Create AI with Behavior Trees",
+   "by": "Tom Looman",
+   "year": 2018,
+   "venue": "YouTube (@tom.looman)",
+   "url": "https://www.youtube.com/watch?v=tq-ULFuNyig",
+   "why": "Practical introduction to Unreal's Behavior Tree, Blackboard, tasks and services. Skip to 3:37 for the behavior tree part."
+  },
+  {
+   "kind": "article",
+   "title": "Journey into Utility AI with Unreal Engine (Part 1)",
+   "by": "Tom Looman",
+   "year": 2018,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-utility-ai-part1/",
+   "why": "Why he moved from Unreal's Behavior Tree to utility scoring for some decisions, with an implementation outline. Good for the 'when a BT is the wrong tool' question."
+  },
+  {
+   "kind": "code",
+   "title": "Half-Life SDK: schedule.cpp",
+   "by": "Valve",
+   "year": 1999,
+   "venue": "GitHub (ValveSoftware/halflife)",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+   "why": "Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one."
+  },
+  {
+   "book": "gaipro1",
+   "where": "Ch. 10 Building Utility Decisions into Your Existing Behavior Tree",
+   "why": "Adding utility scoring to a behavior tree instead of replacing it."
+  }
+ ],
+ "utility-ai": [
+  {
+   "kind": "talk",
+   "title": "Improving AI Decision Modeling Through Utility Theory",
+   "by": "Dave Mark, Kevin Dill",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+   "why": "The GDC talk that popularized utility AI in games: response curves, normalizing inputs and combining considerations.",
+   "first": true
+  },
+  {
+   "kind": "book-chapter",
+   "title": "An Introduction to Utility Theory",
+   "by": "David 'Rez' Graham",
+   "year": 2013,
+   "venue": "Game AI Pro, ch. 9",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf",
+   "why": "A free chapter that builds a utility system from scratch, with curve types and the problem of oscillation."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Modular Tactical Influence Maps",
+   "by": "Dave Mark",
+   "year": 2015,
+   "venue": "Game AI Pro 2, ch. 30",
+   "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf",
+   "why": "Influence maps as inputs to utility scores: where threats and allies are, combined into positions worth moving to."
+  }
+ ],
+ "perception-and-stealth": [
+  {
+   "kind": "book-chapter",
+   "title": "Modeling Perception and Awareness in Tom Clancy's Splinter Cell Blacklist",
+   "by": "Martin Walsh",
+   "year": 2015,
+   "venue": "Game AI Pro 2, ch. 28",
+   "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf",
+   "why": "The shipped system: vision shapes beyond a cone, partial visibility from several body points, awareness that builds over time, and sound propagation through the level.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "AI Perception in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+   "why": "Sight with peripheral angle and lose-sight radius, hearing from noise events, and how stimuli age in memory."
+  },
+  {
+   "kind": "article",
+   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+   "by": "Damian Isla",
+   "year": 2005,
+   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
+  }
+ ],
+ "flow-fields": [
+  {
+   "kind": "book",
+   "title": "Crowd Pathfinding and Steering Using Flow Field Tiles",
+   "by": "Elijah Emerson",
+   "year": 2013,
+   "venue": "Game AI Pro (free chapter PDF)",
+   "where": "Chapter 23",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf",
+   "why": "The Supreme Commander 2 system: cost, integration and flow field tiles plus a portal graph, so thousands of units share one path solve.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Continuum crowds",
+   "by": "Adrien Treuille, Seth Cooper, Zoran Popović",
+   "year": 2006,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH 2006)",
+   "doi": "10.1145/1141911.1142008",
+   "why": "The research that treats a crowd as a field: a dynamic potential field steers every agent toward its goal and around each other."
+  },
+  {
+   "kind": "article",
+   "title": "Flow Field Pathfinding for Tower Defense",
+   "by": "Amit Patel",
+   "year": 2014,
+   "venue": "Red Blob Games",
+   "url": "https://www.redblobgames.com/pathfinding/tower-defense/",
+   "why": "An interactive explanation of one breadth-first search from the goal turning into a direction for every tile."
+  },
+  {
+   "kind": "article",
+   "title": "Basic Flow Fields",
+   "by": "How to RTS",
+   "year": 2014,
+   "venue": "How to RTS",
+   "url": "https://howtorts.github.io/2014/01/04/basic-flow-fields.html",
+   "why": "A step-by-step Dijkstra grid, flow vectors and steering that combines with flocking, with runnable code."
+  },
+  {
+   "kind": "article",
+   "title": "Flow Field Pathfinding",
+   "by": "Leif Erkenbrach",
+   "year": 2013,
+   "venue": "Leif Node",
+   "url": "https://leifnode.com/2013/12/flow-field-pathfinding/",
+   "why": "Implements Emerson's cost, integration and flow pipeline and shows the integration field step by step."
+  }
+ ],
+ "ai-director": [
+  {
+   "kind": "talk",
+   "title": "The AI Systems of Left 4 Dead",
+   "by": "Michael Booth",
+   "year": 2009,
+   "venue": "AIIDE 2009 keynote",
+   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+   "why": "The director's intensity tracking, the build-up, peak, fade and relax cycle, and procedural population ahead of the survivors.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Replayable Cooperative Game Design: Left 4 Dead",
+   "by": "Michael Booth",
+   "year": 2009,
+   "venue": "GDC 2009",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf",
+   "why": "The design side: structured unpredictability, adaptive dramatic pacing and why the director serves cooperation."
+  },
+  {
+   "kind": "paper",
+   "title": "The case for dynamic difficulty adjustment in games",
+   "by": "Robin Hunicke",
+   "year": 2005,
+   "venue": "ACE 2005",
+   "doi": "10.1145/1178477.1178573",
+   "why": "Hamlet, an early system that adjusted supply and demand of items from player state, and the design risks of adjusting behind the player's back."
+  }
+ ],
+ "navmesh-generation": [
+  {
+   "kind": "source",
+   "title": "Recast & Detour",
+   "by": "Mikko Mononen and contributors",
+   "year": 2009,
+   "url": "https://github.com/recastnavigation/recastnavigation",
+   "why": "The open-source navmesh builder and path query library used directly or as the base in Unity, Unreal and Godot. The build steps in the README map to every engine's settings.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Simple Stupid Funnel Algorithm",
+   "by": "Mikko Mononen",
+   "year": 2010,
+   "url": "http://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html",
+   "why": "The short string-pulling algorithm used by Detour, with pictures of the funnel tightening and code."
+  },
+  {
+   "kind": "article",
+   "title": "Fixing Pathfinding Once and For All",
+   "by": "Paul Tozour",
+   "year": 2008,
+   "url": "http://www.ai-blog.net/archives/000152.html",
+   "why": "Why waypoint graphs fail and navmeshes do not, illustrated with shipped-game bugs."
+  }
+ ],
+ "goap-planning": [
+  {
+   "kind": "talk",
+   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+   "by": "Jeff Orkin",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "STRIPS: A new approach to the application of theorem proving to problem solving",
+   "by": "Richard E. Fikes, Nils J. Nilsson",
+   "year": 1971,
+   "venue": "Artificial Intelligence",
+   "doi": "10.1016/0004-3702(71)90010-5",
+   "why": "The planner GOAP descends from: states as facts, operators with preconditions, add and delete lists."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Exploring HTN Planners through Example",
+   "by": "Troy Humphreys",
+   "year": 2013,
+   "venue": "Game AI Pro, ch. 12",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf",
+   "why": "The hierarchical alternative: compound tasks broken down by methods, with a full troll example and how replanning works."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Goal Planning for Automated Agents",
+   "by": "Michael Dawe",
+   "year": 2007,
+   "venue": "DigiPen",
+   "url": "https://www.digipen.edu/sites/default/files/public/docs/theses/michael-dawe-digipen-master-of-science-in-computer-science-thesis-goal-planning-for-automated-agents.pdf",
+   "why": "A master's thesis comparing goal planning approaches for game agents, with implementation details and performance."
+  }
+ ],
+ "rvo-crowd-avoidance": [
+  {
+   "kind": "paper",
+   "title": "Reciprocal n-Body Collision Avoidance",
+   "by": "Jur van den Berg, Stephen J. Guy, Ming Lin, Dinesh Manocha",
+   "year": 2011,
+   "venue": "Robotics Research (ISRR 2009)",
+   "doi": "10.1007/978-3-642-19457-3_1",
+   "why": "The ORCA paper: half-planes from truncated velocity obstacles, the linear program, and the collision-free guarantee.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Reciprocal Velocity Obstacles for real-time multi-agent navigation",
+   "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
+   "year": 2008,
+   "venue": "ICRA 2008",
+   "doi": "10.1109/ROBOT.2008.4543489",
+   "why": "The reciprocal idea: each agent takes half the avoidance, which removes the oscillation of plain velocity obstacles."
+  },
+  {
+   "kind": "paper",
+   "title": "Motion Planning in Dynamic Environments Using Velocity Obstacles",
+   "by": "Paolo Fiorini, Zvi Shiller",
+   "year": 1998,
+   "venue": "International Journal of Robotics Research",
+   "doi": "10.1177/027836499801700706",
+   "why": "The original velocity obstacle for robots moving among moving obstacles."
+  },
+  {
+   "kind": "source",
+   "title": "RVO2 Library",
+   "by": "Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha",
+   "url": "https://github.com/snape/RVO2",
+   "why": "The reference C++ implementation with the Circle, Blocks and Roadmap examples; the code is short and readable."
+  }
+ ]
+}

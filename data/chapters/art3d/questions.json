@@ -1,0 +1,118 @@
+{
+ "flat-smooth-shading": {
+  "question": "A smooth-shaded pebble has a soft highlight but its outline still has obvious straight sides. What changes that outline?",
+  "answers": [
+   "Add geometry along the contour",
+   "Lower the material roughness",
+   "Paint a smoother normal map"
+  ],
+  "why": "Only moving or adding geometry changes the projected edges here. Roughness and normals change lighting within the existing contour.",
+  "practice": [
+   {
+    "question": "What stays identical when you switch only from flat to smooth normals on the same mesh?",
+    "answers": [
+     "The projected silhouette",
+     "The direction of every shading normal",
+     "The shape of every highlight"
+    ],
+    "why": "The vertex positions and triangles stay in place. Only the lighting calculation changes."
+   }
+  ]
+ },
+ "beveled-edges": {
+  "question": "A sci-fi crate's 2 mm edge bevel catches crisp specular light in the modeling viewport, yet vanishes into jagged aliasing at normal gameplay distance where it projects to 0.2 pixels wide. What fixes it?",
+  "answers": [
+   "Widen the bevel (or bake a wider rounded normal) so highlights span ~1.5-2 screen pixels",
+   "Subdivide the 2 mm bevel from 1 to 6 segments while keeping its 2 mm width unchanged",
+   "Upgrade the crate's diffuse and roughness maps from 1K to 4K to hold crisp edge contrast"
+  ],
+  "why": "A feature narrower than a pixel undersamples and shimmers away regardless of how many segments pack inside it. Author bevel width for the target camera distance so specular catch-lights survive rasterization.",
+  "practice": [
+   {
+    "question": "A hero weapon's 1-segment chamfer is wide enough to read in first-person view, but its specular edge looks like a hard flat band instead of a rounded metal lip. What smooths the highlight cheaply?",
+    "answers": [
+     "Use face-weighted vertex normals across the single chamfer—or add a second bevel segment on close-ups",
+     "Lower material roughness to 0.0 so the flat chamfer reflects the skybox uniformly across its face",
+     "Disable mipmapping on the normal map so the shader samples sharp texels across the hard corner"
+    ],
+    "why": "Face-weighted normals bend vertex shading smoothly across a single chamfer strip without extra triangles, reserving multi-segment bevels for large curved hero silhouettes right in front of the camera."
+   }
+  ]
+ },
+ "uv-mapping": {
+  "question": "On a single modular brick building sharing one 2K tileable texture, the doorway bricks look crisp while the second-floor cornice looks blurry and stretched. What UV mistake caused this?",
+  "answers": [
+   "Uneven texel density across UV islands gave the cornice far fewer texture pixels per world meter",
+   "The second-floor vertices were missing tangent vectors, forcing the GPU to drop to mip level 4",
+   "UV coordinates above 1.0 cannot tile cleanly unless the mesh is split into separate material slots"
+  ],
+  "why": "Consistent texel density (pixels per meter) keeps detail uniform across props and walls. Checking meshes with a numbered checkerboard pattern immediately exposes stretched or under-scaled UV shells.",
+  "practice": [
+   {
+    "question": "A textured character looks seamless up close, yet dark black lines appear along its UV seam cuts once it walks 15 meters away. Why do seams only bleed at distance?",
+    "answers": [
+     "Lower mipmaps blend island borders with black gutters; pad island edge colors 8-16 px",
+     "Perspective depth compression exposes sub-pixel cracks along UV seam edges past 10 m",
+     "Vertex UV interpolation quantizes across seam splits once the mesh steps past LOD 0"
+    ],
+    "why": "Each mip level halves resolution and filters neighboring texels together. Without generous edge dilation (bleeding island border colors into the gutter) and margin spacing, black background pixels contaminate seam edges in lower mips."
+   }
+  ]
+ },
+ "modular-kits": {
+  "question": "Wall pivots sit on a strict 2.00 m grid, but each mesh spans only 1.96 m from its left pivot, leaving 4 cm light-leaking cracks at every joint. How do you seal every seam without breaking grid snapping?",
+  "answers": [
+   "Extend each modular wall mesh by 4 cm to hit 2.00 m cleanly while keeping pivots on the 2 m grid",
+   "Shift every placed wall 4 cm to the right in the level editor until adjacent panels touch",
+   "Change grid snapping to 1.96 m globally across the project so every prop aligns to the short wall"
+  ],
+  "why": "Modular kits work only when mesh dimensions match their pivot grid exactly. Fixing the shared source mesh to span the full 2.00 m seals every instance across all levels while keeping clean integer snapping.",
+  "practice": [
+   {
+    "question": "Each modular wall mesh is authored 2.03 m wide from its left pivot while snapping stays at 2.00 m. What visual bug appears wherever two walls meet in a corridor?",
+    "answers": [
+     "A 3 cm overlapping strip at every joint that triggers coplanar Z-fighting flicker and dark lightmap seams",
+     "A 3 cm open gap that widens cumulatively by another 3 cm at each subsequent wall panel down the hall",
+     "Zero visible artifacts because rasterizers automatically trim overlapping static meshes during import"
+    ],
+    "why": "Overlapping coplanar surfaces fight for the same depth buffer values (Z-fighting) and corrupt baked ambient occlusion/lightmaps. Author exact metric bounds—or intentionally recess trim/pillar caps—so structural faces never overlap."
+   }
+  ]
+ },
+ "texel-density": {
+  "question": "Every prop in your kit uses a 1024² texture. Players notice the small lantern is crisp but the 6 m gate beside it is blurry, and texture memory is over budget. What fixes both?",
+  "answers": [
+   "Pick one px/m target and size each prop's texture and UVs to match its surface area",
+   "Upgrade every kit texture to 2048² so large pieces like the 6 m gate stay sharp",
+   "Enable 16× anisotropic filtering on the gate material to recover crisp wall detail"
+  ],
+  "why": "Same-size textures give tiny props wasted density and large ones too little. A shared texel density target moves memory to where surface area is; doubling everything costs four times the memory, and anisotropic filtering helps at grazing angles, not low density."
+ },
+ "trim-sheets": {
+  "question": "Your trim-sheet city looks fine up close, but at a distance colored fringes from the pipe strip appear on the brick walls. Every strip is packed edge to edge in the texture. What causes it?",
+  "answers": [
+   "Lower mip levels average neighboring strips; pad strips or clamp UVs inside each band",
+   "The pipe strip's tangent-space normal map bleeds across into the adjacent brick strip",
+   "Aggressive BC7 block compression swaps color endpoints between neighboring trim strips"
+  ],
+  "why": "Each mip halves the resolution, so pixels from adjacent strips merge once a strip is only a few texels tall. Padding (or authored dilation) keeps distant mips clean; tangent space and compression do not move colors between strips."
+ },
+ "topology-for-deformation": {
+  "question": "A character's elbow pinches to half its thickness at 120° bend. The modeler placed one edge loop exactly at the joint, and weights go 50/50 on that loop. What is the most effective topology fix?",
+  "answers": [
+   "Add two or three loops spread across the joint and grade the weights across them",
+   "Move the single loop slightly toward the forearm so it is off the pivot",
+   "Increase the subdivision level of the whole arm so it has more vertices everywhere"
+  ],
+  "why": "One loop must absorb the whole fold, so it collapses. Several loops share the bend, and graded weights let each one rotate a little; moving one loop or subdividing evenly does not distribute the bend."
+ },
+ "normal-map-baking": {
+  "question": "A baked crate shows a thin dark line along every edge where the low-poly faces meet at 90°, even though the high poly has smooth bevels there. The low poly uses hard edges at those corners and one continuous UV island. What is the fix?",
+  "answers": [
+   "Split UVs along every hard edge (or soften edges) so the bake captures the sharp turn",
+   "Expand the baking cage distance so projection rays clear the high-poly corner bevels",
+   "Increase bake resolution from 1K to 4K so the corner artifact shrinks below one pixel"
+  ],
+  "why": "A hard edge means two different vertex normals at the same UV spot; without a UV split the map has to interpolate across it and shows a seam. Splitting UVs at hard edges (or using soft edges with a matched tangent basis) is the standard rule; cage distance and resolution do not remove it."
+ }
+}

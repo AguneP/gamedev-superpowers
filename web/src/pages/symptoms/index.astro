@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { chapterOf, lessons, stageTone, symptomFamilies } from '../../lib/handbook';
 import { lessonPageUrl, symptomPageUrl, url } from '../../lib/site';
 
+const INITIAL_SYMPTOMS = 36;
+
 const every = lessons
   .flatMap((lesson) => {
     const chapter = chapterOf(lesson);
@@ -12,10 +14,11 @@ const every = lessons
       lesson,
       chapterTitle: chapter?.title ?? lesson.category,
       tone,
-      search: `${symptom} ${lesson.name} ${chapter?.title ?? lesson.category}`.toLowerCase(),
     }));
   })
   .sort((a, b) => a.symptom.localeCompare(b.symptom));
+
+const initialEvery = every.slice(0, INITIAL_SYMPTOMS);
 
 const families = symptomFamilies.map((family) => {
   const lessonCount = family.areas.reduce((sum, area) => sum + area.rows.length, 0);
@@ -28,7 +31,7 @@ const families = symptomFamilies.map((family) => {
     family.name,
     plainCheck,
     ...family.areas.map((a) => a.title),
-    ...family.areas.flatMap((a) => a.rows.flatMap((r) => [r.lesson.name, ...r.symptoms])),
+    ...family.areas.flatMap((a) => a.rows.map((r) => r.lesson.name)),
   ]
     .join(' ')
     .toLowerCase();
@@ -143,10 +146,10 @@ const suggestions = [
         <p class="count" data-every-count>{every.length} symptoms</p>
       </div>
 
-      <ul class="every-grid">
+      <ul class="every-grid" data-every-grid>
         {
-          every.map(({ symptom, lesson, chapterTitle, tone, search }) => (
-            <li class="symptom-row" data-symptom-item data-stage={tone} data-search={search}>
+          initialEvery.map(({ symptom, lesson, chapterTitle, tone }) => (
+            <li class="symptom-row" data-symptom-item data-stage={tone}>
               <a href={lessonPageUrl(lesson.slug)}>
                 <span class="symptom-text">{symptom.charAt(0).toUpperCase() + symptom.slice(1)}</span>
                 <span class="symptom-foot">
@@ -159,6 +162,21 @@ const suggestions = [
           ))
         }
       </ul>
+
+      {
+        every.length > initialEvery.length && (
+          <div class="every-more-bar">
+            <button type="button" class="every-more-btn" data-every-more data-total={String(every.length)}>
+              Show more symptoms ({every.length - initialEvery.length} remaining)
+            </button>
+          </div>
+        )
+      }
+      <noscript>
+        <p class="every-noscript">
+          Showing the first {initialEvery.length} of {every.length} symptoms. Enable JavaScript to search or expand the full index, or open any problem family above.
+        </p>
+      </noscript>
     </section>
   </section>
 </Base>
@@ -179,13 +197,76 @@ const suggestions = [
   const familiesSection = root.querySelector<HTMLElement>('[data-families-section]')!;
   const familiesCount = root.querySelector<HTMLElement>('[data-families-count]')!;
 
-  const symptomItems = [...root.querySelectorAll<HTMLElement>('[data-symptom-item]')];
   const everySection = root.querySelector<HTMLElement>('[data-every-section]')!;
+  const everyGrid = root.querySelector<HTMLUListElement>('[data-every-grid]')!;
   const everyCount = root.querySelector<HTMLElement>('[data-every-count]')!;
+  const everyMoreBtn = root.querySelector<HTMLButtonElement>('[data-every-more]');
+  const initialTotal = Number(everyMoreBtn?.dataset.total ?? everyGrid.children.length);
+  const initialMarkup = everyGrid.innerHTML;
 
+  const PAGE_STEP = 60;
   const lessonBase = root.dataset.lessonBase!;
   let entriesPromise: Promise<SymptomEntry[]> | undefined;
+  let sortedPromise: Promise<SymptomEntry[]> | undefined;
   const loadEntries = () => (entriesPromise ??= fetch(root.dataset.symptomsUrl!).then((r) => r.json()));
+  const loadSorted = () =>
+    (sortedPromise ??= loadEntries().then((list) => [...list].sort((a, b) => a.symptom.localeCompare(b.symptom))));
+
+  let activeEvery: SymptomEntry[] | undefined;
+  let shownEvery = everyGrid.children.length;
+
+  function buildSymptomRow(entry: SymptomEntry): HTMLLIElement {
+    const li = document.createElement('li');
+    li.className = 'symptom-row';
+    li.setAttribute('data-symptom-item', '');
+    if (entry.stage) li.dataset.stage = entry.stage;
+
+    const a = document.createElement('a');
+    a.href = `${lessonBase}${entry.slug}/`;
+
+    const text = document.createElement('span');
+    text.className = 'symptom-text';
+    text.textContent = entry.symptom.charAt(0).toUpperCase() + entry.symptom.slice(1);
+
+    const foot = document.createElement('span');
+    foot.className = 'symptom-foot';
+
+    const dot = document.createElement('i');
+    dot.className = 'stage-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    const lesson = document.createElement('span');
+    lesson.className = 'symptom-lesson';
+    lesson.textContent = entry.lesson;
+
+    const chapter = document.createElement('span');
+    chapter.className = 'symptom-chapter';
+    chapter.textContent = entry.chapter;
+
+    foot.append(dot, lesson, chapter);
+    a.append(text, foot);
+    li.append(a);
+    return li;
+  }
+
+  function updateMoreButton(total: number) {
+    if (!everyMoreBtn) return;
+    const remaining = total - shownEvery;
+    everyMoreBtn.hidden = remaining <= 0;
+    if (remaining > 0) {
+      everyMoreBtn.textContent = `Show more symptoms (${remaining} remaining)`;
+    }
+  }
+
+  function appendEveryBatch() {
+    if (!activeEvery) return;
+    const batch = activeEvery.slice(shownEvery, shownEvery + PAGE_STEP);
+    const frag = document.createDocumentFragment();
+    for (const entry of batch) frag.append(buildSymptomRow(entry));
+    everyGrid.append(frag);
+    shownEvery += batch.length;
+    updateMoreButton(activeEvery.length);
+  }
 
   function buildRankedItem(entry: SymptomEntry): HTMLLIElement {
     const li = document.createElement('li');
@@ -253,16 +334,6 @@ const suggestions = [
     familiesSection.hidden = query.length > 0 && visibleFamilies === 0;
     familiesCount.textContent = query ? `${visibleFamilies} of ${familyItems.length} families` : `${familyItems.length} families`;
 
-    // Filter A-Z list
-    let visibleSymptoms = 0;
-    for (const item of symptomItems) {
-      const show = terms.length === 0 || terms.every((t) => (item.dataset.search ?? '').includes(t));
-      item.hidden = !show;
-      if (show) visibleSymptoms++;
-    }
-    everySection.hidden = query.length > 0 && visibleSymptoms === 0;
-    everyCount.textContent = query ? `${visibleSymptoms} of ${symptomItems.length} symptoms` : `${symptomItems.length} symptoms`;
-
     syncUrl(query);
 
     if (!query) {
@@ -270,18 +341,43 @@ const suggestions = [
       rankedList.replaceChildren();
       rankedStatus.textContent = '';
       rankedEmpty.hidden = true;
+      everySection.hidden = false;
+      activeEvery = undefined;
+      everyGrid.innerHTML = initialMarkup;
+      shownEvery = everyGrid.children.length;
+      everyCount.textContent = `${initialTotal} symptoms`;
+      updateMoreButton(initialTotal);
       return;
     }
 
     rankedPanel.hidden = false;
-    const entries = await loadEntries();
+    const [entries, sorted] = await Promise.all([loadEntries(), loadSorted()]);
     if (input.value.trim() !== query) return;
     const matches = rankSymptoms(entries, query, 8);
     rankedList.replaceChildren(...matches.map(buildRankedItem));
     rankedEmpty.hidden = matches.length > 0;
     rankedStatus.textContent =
       matches.length > 0 ? `${matches.length} top ${matches.length === 1 ? 'lesson' : 'lessons'} matched` : 'No direct matches';
+
+    // Filter A-Z list from the already-loaded symptoms.json
+    const matchedEvery = sorted.filter((entry) => {
+      const hay = `${entry.symptom} ${entry.lesson} ${entry.chapter}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    activeEvery = matchedEvery;
+    shownEvery = 0;
+    everyGrid.replaceChildren();
+    everySection.hidden = matchedEvery.length === 0;
+    everyCount.textContent = `${matchedEvery.length} of ${sorted.length} symptoms`;
+    appendEveryBatch();
   }
+
+  everyMoreBtn?.addEventListener('click', async () => {
+    if (!activeEvery) {
+      activeEvery = await loadSorted();
+    }
+    appendEveryBatch();
+  });
 
   input.addEventListener('input', runSearch);
   input.addEventListener('keydown', (event) => {
@@ -692,12 +788,12 @@ const suggestions = [
     gap: var(--space-3);
   }
 
-  .symptom-row {
+  .every-grid :global(.symptom-row) {
     display: grid;
     min-width: 0;
   }
 
-  .symptom-row > a {
+  .every-grid :global(.symptom-row > a) {
     display: grid;
     grid-template-rows: 1fr auto;
     gap: var(--space-2);
@@ -709,18 +805,18 @@ const suggestions = [
     transition: border-color var(--duration-fast), background-color var(--duration-fast);
   }
 
-  .symptom-row > a:hover {
+  .every-grid :global(.symptom-row > a:hover) {
     border-color: var(--stage-line, var(--color-control-line));
     background: var(--color-surface-raised);
   }
 
-  .symptom-text {
+  .every-grid :global(.symptom-text) {
     color: var(--color-text);
     font-size: var(--text-small);
     line-height: var(--leading-snug);
   }
 
-  .symptom-foot {
+  .every-grid :global(.symptom-foot) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -728,7 +824,7 @@ const suggestions = [
     font-size: var(--text-tiny);
   }
 
-  .stage-dot {
+  .every-grid :global(.stage-dot) {
     display: inline-block;
     flex: none;
     width: var(--size-stage-dot);
@@ -737,15 +833,43 @@ const suggestions = [
     background: var(--stage, var(--color-accent));
   }
 
-  .symptom-lesson {
+  .every-grid :global(.symptom-lesson) {
     color: var(--stage, var(--color-accent));
     font-weight: var(--weight-medium);
   }
 
-  .symptom-chapter {
+  .every-grid :global(.symptom-chapter) {
     margin-left: auto;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
+  }
+
+  .every-more-bar {
+    margin-top: var(--space-5);
+  }
+
+  .every-more-btn {
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .every-more-btn:hover {
+    border-color: var(--color-control-line);
+    background: var(--color-surface-raised);
+  }
+
+  .every-noscript {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
   }
 
   @media (max-width: 38rem) {

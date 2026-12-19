@@ -1,0 +1,217 @@
+{
+ "shape-language": [
+  {
+   "kind": "talk",
+   "title": "Art Direction Bootcamp: Building Worlds Through Shape Language",
+   "by": "Patrick Faulwetter",
+   "year": "GDC 2019",
+   "why": "How a consistent set of shapes builds a believable culture across costumes, architecture and props.",
+   "url": "https://www.gdcvault.com/play/1025897",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Shape Language (educator resource)",
+   "by": "The Walt Disney Family Museum",
+   "year": "2020",
+   "why": "Circle, square and triangle personalities as taught from the animation tradition.",
+   "url": "https://waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf"
+  },
+  {
+   "kind": "article",
+   "title": "Clarity in League",
+   "by": "Riot Games",
+   "year": "dev blog",
+   "why": "Silhouette and ability clarity as the first test of a champion design.",
+   "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+  },
+  {
+   "book": "illusion",
+   "where": "Character design and appeal",
+   "why": "The animation studio practice that shape language comes from."
+  }
+ ],
+ "silhouette-readability": [
+  {
+   "kind": "docs",
+   "title": "Dota 2 Workshop — Character Art Guide",
+   "by": "Valve",
+   "year": "",
+   "venue": "Steam Support",
+   "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+   "where": "Silhouette",
+   "why": "See how large shapes distinguish characters at game scale.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Illustrative rendering in Team Fortress 2",
+   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+   "year": 2007,
+   "venue": "NPAR / SIGGRAPH 2007",
+   "doi": "10.1145/1281500.1281666",
+   "where": "Section 2, Art direction & silhouette readability",
+   "why": "How Valve designed every class silhouette to read instantly across the map before color or detail."
+  },
+  {
+   "book": "illusion",
+   "where": "Chapter 3, Staging",
+   "why": "Disney's classic rule of staging actions in clear silhouette so the eye reads intent in a fraction of a second."
+  },
+  {
+   "book": "animatorskit",
+   "where": "Poses & Silhouettes",
+   "why": "Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action."
+  },
+  {
+   "kind": "article",
+   "title": "Clarity in League",
+   "by": "Riot Games",
+   "year": "dev blog",
+   "why": "Silhouettes as the first test of champion readability in a fast game.",
+   "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+  }
+ ],
+ "squash-and-stretch": [
+  {
+   "first": true,
+   "book": "illusion",
+   "where": "Principle 1: Squash and Stretch",
+   "why": "Where the principle comes from: volume is preserved while the shape deforms with speed and impact."
+  },
+  {
+   "kind": "paper",
+   "title": "Principles of Traditional Animation Applied to 3D Computer Animation",
+   "by": "John Lasseter",
+   "year": 1987,
+   "venue": "SIGGRAPH 1987",
+   "doi": "10.1145/37402.37407",
+   "why": "Shows how the 12 principles carry over to computer animation, with Luxo Jr. examples."
+  },
+  {
+   "kind": "talk",
+   "title": "Juice It or Lose It",
+   "by": "Martin Jonasson, Petri Purho",
+   "year": 2012,
+   "venue": "GDC Europe / Nordic Game",
+   "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg",
+   "why": "Squash and stretch applied procedurally to game objects with tweens."
+  },
+  {
+   "kind": "book",
+   "title": "The Animator's Survival Kit",
+   "by": "Richard Williams",
+   "year": 2001,
+   "venue": "Faber & Faber, ISBN 9780571202287",
+   "url": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+   "why": "Practical timing and spacing for bounces and impacts."
+  }
+ ],
+ "value-grouping": [
+  {
+   "kind": "docs",
+   "title": "Dota 2 Workshop — Character Art Guide",
+   "by": "Valve",
+   "year": "",
+   "venue": "Steam Support",
+   "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+   "where": "Value and contrast",
+   "why": "Compare large value groups and areas of emphasis.",
+   "first": true
+  },
+  {
+   "book": "colorandlight",
+   "where": "Chapter 2, Light and Form & Value Grouping",
+   "why": "James Gurney's classic demonstration that clear light/dark value masses carry readability before color."
+  },
+  {
+   "kind": "paper",
+   "title": "Illustrative rendering in Team Fortress 2",
+   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+   "year": 2007,
+   "venue": "NPAR / SIGGRAPH 2007",
+   "doi": "10.1145/1281500.1281666",
+   "where": "Section 2, Value & luminance hierarchy",
+   "why": "Shows how keeping backgrounds in muted mid-values makes characters and objectives pop immediately."
+  },
+  {
+   "kind": "paper",
+   "title": "Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception",
+   "by": "Margaret Livingstone, David Hubel",
+   "year": 1988,
+   "venue": "Science 240(4853)",
+   "doi": "10.1126/science.3283936",
+   "where": "Magnocellular vs parvocellular pathways",
+   "why": "Explains why human vision reads depth, motion and figure-ground primarily from luminance contrast rather than hue."
+  }
+ ],
+ "timing-and-spacing": [
+  {
+   "kind": "paper",
+   "title": "Principles of Traditional Animation Applied to 3D Computer Animation",
+   "by": "John Lasseter",
+   "year": "1987",
+   "why": "The twelve principles, including timing and slow in and slow out, restated for computer animation.",
+   "doi": "10.1145/37402.37407",
+   "first": true
+  },
+  {
+   "book": "illusion",
+   "where": "The twelve principles of animation",
+   "why": "The original account of timing, spacing and slow in and slow out."
+  },
+  {
+   "book": "animatorskit",
+   "where": "Timing and spacing chapters",
+   "why": "Charts showing how spacing, not frame count, sets the feel of a move."
+  },
+  {
+   "kind": "talk",
+   "title": "Juice It or Lose It",
+   "by": "Martin Jonasson, Petri Purho",
+   "year": "2012",
+   "why": "Easing and tweening applied to a simple game, before and after.",
+   "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg"
+  },
+  {
+   "kind": "docs",
+   "title": "Tween",
+   "by": "Godot Engine",
+   "year": "stable",
+   "why": "Easing and transition curves for code-driven animation.",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+  }
+ ],
+ "color-value-hierarchy": [
+  {
+   "kind": "paper",
+   "title": "Illustrative rendering in Team Fortress 2",
+   "by": "Mitchell, Francke, Eng",
+   "year": "2007",
+   "why": "Value, saturation and rim light used to pull characters out of muted environments.",
+   "doi": "10.1145/1281500.1281666",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Visual Effects Bootcamp: Artistic Principles of VFX",
+   "by": "Hadidjah Chamberlain, Jason Keyser",
+   "year": "GDC",
+   "why": "Contrast, readability and hierarchy in game VFX, with League of Legends and Hearthstone examples.",
+   "url": "https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles"
+  },
+  {
+   "kind": "article",
+   "title": "Clarity in League",
+   "by": "Riot Games",
+   "year": "dev blog",
+   "why": "Why gameplay information must win over decoration on screen.",
+   "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+  },
+  {
+   "book": "colorandlight",
+   "where": "Value, saturation and color relationships",
+   "why": "A painter's account of why value carries form and saturation carries attention."
+  }
+ ]
+}

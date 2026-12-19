@@ -1,0 +1,727 @@
+{
+ "post-stack": [
+  {
+   "kind": "talk",
+   "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+   "by": "Jorge Jimenez (Activision)",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+   "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
+   "first": true,
+   "why": "A complete shipped post pipeline from one AAA game: bloom, depth of field, motion blur and their order, with timings on console."
+  },
+  {
+   "kind": "article",
+   "title": "Filmic Tonemapping Operators",
+   "by": "John Hable",
+   "year": 2010,
+   "url": "http://filmicworlds.com/blog/filmic-tonemapping-operators/",
+   "why": "Side-by-side images of the same HDR frame with no tone mapping, Reinhard and the Uncharted 2 filmic curve: the clearest demonstration of why the raw frame looks wrong."
+  },
+  {
+   "kind": "docs",
+   "title": "Add post-processing in URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/integration-with-post-processing.html",
+   "why": "How URP runs its Volume overrides as one stack on the camera, and which effects run in the single uber pass."
+  },
+  {
+   "kind": "docs",
+   "title": "Environment and post-processing",
+   "by": "Godot Engine",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+   "why": "Godot's fixed post order in the Environment resource: glow (bloom) before tonemap, then adjustments and the color correction LUT."
+  },
+  {
+   "kind": "article",
+   "title": "DOOM (2016) - Graphics Study",
+   "by": "Adrian Courrèges",
+   "year": 2016,
+   "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+   "why": "A frame of a shipped game taken apart pass by pass, ending with TAA, motion blur, bloom, tone mapping and the UI, so you can see what each pass adds."
+  },
+  {
+   "book": "rtr4",
+   "where": "Ch. 12 Image-Space Effects",
+   "why": "The textbook overview of image-space passes and why they run in this order."
+  }
+ ],
+ "hdr-bloom": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+   "by": "Jorge Jimenez (Activision)",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+   "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
+   "why": "The mip-chain bloom used by most engines today: progressive downsample with a firefly-safe weighting, tent upsample, low blend strength and no threshold. The page links the slides (a large PPTX)."
+  },
+  {
+   "kind": "article",
+   "title": "Physically Based Bloom",
+   "by": "LearnOpenGL guest article",
+   "year": 2022,
+   "url": "https://learnopengl.com/Guest-Articles/2022/Phys.-Based-Bloom",
+   "why": "Code and the exact filter weights for the Jimenez method: the 13-tap downsample (0.125, 0.0625, 0.03125 groups), Karis average on the first mip, and the 3x3 tent upsample."
+  },
+  {
+   "kind": "article",
+   "title": "Bloom",
+   "by": "Joey de Vries",
+   "year": 2016,
+   "url": "https://learnopengl.com/Advanced-Lighting/Bloom",
+   "why": "The classic version: extract bright pixels with a threshold, blur with a two-pass Gaussian, add back in HDR. Easier to read, more expensive for a wide glow."
+  },
+  {
+   "kind": "article",
+   "title": "HDR",
+   "by": "Joey de Vries",
+   "year": 2016,
+   "url": "https://learnopengl.com/Advanced-Lighting/HDR",
+   "why": "Why a floating-point framebuffer (RGBA16F) is needed, what clipping does to bright scenes, and the first tone mapping operators and exposure."
+  },
+  {
+   "kind": "talk",
+   "title": "Frame Buffer Postprocessing Effects in DOUBLE-S.T.E.A.L (Wreckless)",
+   "by": "Masaki Kawase (Bunkasha Games)",
+   "year": 2003,
+   "venue": "GDC 2003",
+   "url": "https://www.gdcvault.com/play/1022664/Frame-Buffer-Postprocessing-Effects-in",
+   "why": "The origin of the cheap repeated small blur, glare and star filters used in console-era bloom. The vault page is the listing; transcripts of the slides circulate."
+  },
+  {
+   "kind": "article",
+   "title": "An investigation of fast real-time GPU-based image blur algorithms",
+   "by": "Filip Strugar (Intel)",
+   "year": 2014,
+   "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/an-investigation-of-fast-real-time-gpu-based-image-blur-algorithms.html",
+   "why": "Measures Kawase blur against Gaussian: a five-pass Kawase approximates a 35x35 Gaussian at a fraction of the cost, and explains how the offsets are chosen."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Real-Time Glow, GPU Gems chapter 21",
+   "by": "Greg James, John O'Rorke",
+   "year": 2004,
+   "url": "https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow",
+   "why": "A shipped-game glow (Tron 2.0): render glowing objects to a small texture, blur it separably at a fraction of the resolution, and add it back."
+  },
+  {
+   "kind": "docs",
+   "title": "Bloom in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/bloom-in-unreal-engine",
+   "why": "The Standard and Convolution methods, Intensity, Threshold (-1 lets every pixel contribute), per-level size and tint, and the dirt mask."
+  },
+  {
+   "kind": "docs",
+   "title": "Bloom in URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom",
+   "why": "Threshold, Intensity, Scatter, Tint, Clamp, Downscale, Max Iterations and lens dirt in Unity 6 URP."
+  },
+  {
+   "book": "rtr4",
+   "where": "Ch. 12 Image-Space Effects (bloom and lens flares)",
+   "why": "Where bloom sits among the other post effects and why it works on HDR values."
+  }
+ ],
+ "tone-mapping": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Filmic Tonemapping Operators",
+   "by": "John Hable",
+   "year": 2010,
+   "url": "http://filmicworlds.com/blog/filmic-tonemapping-operators/",
+   "why": "The clearest introduction, with the Uncharted 2 curve and its constants (A=0.15 to F=0.30, white point 11.2, exposure bias 2) and a Reinhard comparison in shader code."
+  },
+  {
+   "kind": "article",
+   "title": "ACES Filmic Tone Mapping Curve",
+   "by": "Krzysztof Narkowicz",
+   "year": 2016,
+   "url": "https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/",
+   "why": "The five-constant ACES fit used in many engines, its error, and the warning that a luminance-only fit over-saturates brights. Pre-exposure so that 1.0 lands near 0.8."
+  },
+  {
+   "kind": "talk",
+   "title": "Uncharted 2: HDR Lighting",
+   "by": "John Hable (Naughty Dog)",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://gdcvault.com/play/1012351/Uncharted-2-HDR",
+   "why": "The shipped-game context for the filmic curve: linear lighting, why clipping and Reinhard disappoint, and how the curve ties to the look of the game."
+  },
+  {
+   "kind": "code",
+   "title": "Khronos PBR Neutral Tone Mapper",
+   "by": "Khronos Group",
+   "year": 2024,
+   "url": "https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral",
+   "why": "A short specification and GLSL sample: a small offset, then compression only above 0.76 with a little desaturation, so base colors survive. Built for product and e-commerce rendering."
+  },
+  {
+   "kind": "code",
+   "title": "AgX",
+   "by": "Troy Sobotka",
+   "year": 2023,
+   "url": "https://github.com/sobotka/AgX",
+   "why": "The OpenColorIO configuration and LUTs for AgX, the display transform that replaced Filmic as Blender's default in 4.0 and was added to Godot in 4.4. Designed to keep hue stable as colors go to white."
+  },
+  {
+   "kind": "article",
+   "title": "Automatic Exposure",
+   "by": "Krzysztof Narkowicz",
+   "year": 2016,
+   "url": "https://knarkowicz.wordpress.com/2016/01/09/automatic-exposure/",
+   "why": "Key-value exposure, a histogram that skips the darkest and brightest pixels, and exposure compensation, with the numbers he used."
+  },
+  {
+   "kind": "article",
+   "title": "Automatic Exposure Using a Luminance Histogram",
+   "by": "Bruno Opsenica",
+   "year": 2019,
+   "url": "https://bruop.github.io/exposure/",
+   "why": "A full compute-shader implementation: a 256-bin log2 histogram, the EV100 formulas, and time-smoothed adaptation."
+  },
+  {
+   "kind": "docs",
+   "title": "Color Grading and the Filmic Tonemapper",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine",
+   "why": "Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because bright blues drift to purple with ACES-style curves."
+  },
+  {
+   "kind": "docs",
+   "title": "Tonemapping in URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/tonemapping",
+   "why": "The three modes in Unity 6 URP: None, Neutral and ACES, plus the HDR output options."
+  },
+  {
+   "kind": "docs",
+   "title": "Environment and post-processing",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+   "why": "Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live."
+  }
+ ],
+ "color-grading": [
+  {
+   "first": true,
+   "kind": "book-chapter",
+   "title": "Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)",
+   "by": "Jeremy Selan",
+   "year": 2005,
+   "url": "https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color",
+   "why": "Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values."
+  },
+  {
+   "kind": "talk",
+   "title": "High Dynamic Range Color Grading and Display in Frostbite",
+   "by": "Alex Fry (DICE)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite",
+   "why": "How a shipped engine moved grading to HDR: a 33x33x33 LUT with a perceptual (PQ) input encoding in a 10-bit format, instead of an 8-bit LUT applied after tone mapping."
+  },
+  {
+   "kind": "article",
+   "title": "Cinematic Color: From Your Monitor to the Big Screen",
+   "by": "Jeremy Selan",
+   "year": 2012,
+   "url": "https://cinematiccolor.org/",
+   "why": "The film-industry explanation of scene-referred color, log encodings and LUTs that the game techniques descend from. Read it for the vocabulary colorists use."
+  },
+  {
+   "kind": "docs",
+   "title": "ACEScct: A Quasi-Logarithmic Encoding of ACES Data for use within Color Grading Systems",
+   "by": "Academy Color Encoding System",
+   "year": 2016,
+   "url": "https://docs.acescentral.com/encodings/acescct/",
+   "why": "The log encoding that colorists grade in because it makes lift, gamma and gain behave like they do on film. Includes the exact transfer function constants."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Look-up Tables for Color Grading",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-lookup-tables-for-color-grading-in-unreal-engine",
+   "why": "A 16x16x16 neutral LUT unwrapped to 256x16, the Color Grading LUT property on a Post Process Volume, and the warning that LUT corrections do not carry over to HDR displays."
+  },
+  {
+   "kind": "docs",
+   "title": "Color Grading and the Filmic Tonemapper",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine",
+   "why": "The slider-based alternative: Global, Shadows, Midtones and Highlights grading in scene-referred linear space, before the tone mapper."
+  },
+  {
+   "kind": "docs",
+   "title": "Color Lookup override reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/color-lookup",
+   "why": "The Lookup Texture and Contribution properties in Unity 6 URP."
+  },
+  {
+   "kind": "docs",
+   "title": "Create an LUT in Adobe Photoshop (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/LUT-Authoring-Photoshop.html",
+   "why": "A concrete authoring workflow: export a log-encoded neutral image, grade it in Photoshop, export a 32-point CUBE file, and use it in the External tonemapping mode."
+  },
+  {
+   "kind": "docs",
+   "title": "Environment and post-processing",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+   "why": "Godot's Adjustments (brightness, contrast, saturation) and Color Correction with a 1D or 3D LUT applied after tonemapping, and how to import a 3D LUT texture."
+  }
+ ],
+ "lens-effects": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Realistic Film Grain Rendering",
+   "by": "Alasdair Newson, Julie Delon, Bruno Galerne",
+   "year": 2017,
+   "venue": "Image Processing On Line (IPOL)",
+   "url": "https://www.ipol.im/pub/art/2017/192/",
+   "why": "How real film grain arises from silver halide crystals and a physically based model for it, with an online demo; the reference for what game grain approximates."
+  },
+  {
+   "kind": "docs",
+   "title": "Chromatic Aberration Volume Override reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-chromatic-aberration.html",
+   "why": "Intensity only, with a note that the effect is strongest at the edges: a typical engine implementation."
+  },
+  {
+   "kind": "docs",
+   "title": "Film Grain Volume Override reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Film-Grain.html",
+   "why": "Grain types (thin, medium, large and custom textures), intensity and the Response setting that keeps grain out of highlights."
+  },
+  {
+   "kind": "docs",
+   "title": "Vignette Volume Override reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-vignette.html",
+   "why": "Intensity, smoothness, center and the rounded option, which shows the usual controls for a vignette."
+  },
+  {
+   "kind": "article",
+   "title": "Game Accessibility Guidelines",
+   "by": "Ellis, Ford-Williams, Hamilton and others",
+   "year": 2012,
+   "url": "https://gameaccessibilityguidelines.com/full-list/",
+   "why": "The checklist studios use for player options; visual effects that some players cannot tolerate should be adjustable or removable."
+  }
+ ],
+ "toon-shading": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D",
+   "by": "Junya Christopher Motomura (Arc System Works)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=yhGjCzxJV3E",
+   "why": "How a 3D game was made to look hand-drawn: artist control over lighting and shadow shapes, no reliance on normal maps, outlines and limited animation. The GDC Vault listing is gdcvault.com/play/1022031."
+  },
+  {
+   "kind": "article",
+   "title": "Guilty Gear Xrd: the 3D that looks like 2D (GDC 2015 coverage)",
+   "by": "Game Watch Japan",
+   "year": 2015,
+   "url": "https://game.watch.impress.co.jp/docs/news/20150307_691725.html",
+   "why": "Japanese report on the talk: no normal-map shading, keyframe-only animation, and separate, hand-tuned lighting so faces stay clean. A readable check on what the talk claims."
+  },
+  {
+   "kind": "paper",
+   "title": "A non-photorealistic lighting model for automatic technical illustration",
+   "by": "Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen",
+   "year": 1998,
+   "venue": "SIGGRAPH 1998",
+   "doi": "10.1145/280814.280950",
+   "why": "Shading with a warm-to-cool tone shift instead of dark and light, plus edge lines. The idea behind tinted, not-black shadow colors."
+  },
+  {
+   "kind": "paper",
+   "title": "Stylized rendering techniques for scalable real-time 3D animation",
+   "by": "Adam Lake, Carl Marshall, Mark Harris, Marc Blackstein",
+   "year": 2000,
+   "venue": "NPAR 2000",
+   "doi": "10.1145/340916.340918",
+   "why": "Early real-time cel shading with a 1D lighting ramp and pencil-sketch variants, with notes on how to make them run on hardware."
+  },
+  {
+   "kind": "article",
+   "title": "Toon Shader",
+   "by": "Roystan",
+   "year": 2018,
+   "url": "https://roystan.net/articles/toon-shader/",
+   "why": "A step-by-step Unity (Built-in pipeline) toon shader: two-band light, specular, rim, and receiving shadows. Easy to port to Shader Graph or another engine."
+  },
+  {
+   "kind": "code",
+   "title": "Unity Toon Shader (UTS)",
+   "by": "Unity Technologies Japan",
+   "year": 2024,
+   "url": "https://github.com/Unity-Technologies/com.unity.toonshader",
+   "why": "A maintained Unity package for anime-style shading on Built-in, URP and HDRP, useful to compare with your own and as a working reference for hard shadows and rim."
+  },
+  {
+   "kind": "docs",
+   "title": "Spatial shader reference",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html",
+   "why": "render_mode diffuse_toon and specular_toon, and the light() function whose LIGHT, ATTENUATION, DIFFUSE_LIGHT and SPECULAR_LIGHT you override to write your own ramp."
+  },
+  {
+   "kind": "docs",
+   "title": "Get Main Light Direction node",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.5/manual/Main-Light-Direction-Node.html",
+   "why": "The Shader Graph node that returns the world-space direction of the main light, the input for N dot L in a custom toon graph."
+  },
+  {
+   "book": "rtr4",
+   "where": "Ch. 15 Non-Photorealistic Rendering",
+   "why": "A survey of toon shading, outlines and stylization with the math behind each."
+  }
+ ],
+ "outline-rendering": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Guilty Gear Toon Line Control Techniques [ENG ver.]",
+   "by": "Arc System Works",
+   "year": 2025,
+   "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng",
+   "why": "The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk."
+  },
+  {
+   "kind": "article",
+   "title": "The Quest for Very Wide Outlines (An Exploration of GPU Silhouette Rendering)",
+   "by": "Ben Golus",
+   "year": 2020,
+   "url": "https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9",
+   "why": "Compares inverted hull, mask searching and blur approaches and arrives at jump flood for wide, even outlines in Unity. Medium blocks some fetchers, so open it in a browser."
+  },
+  {
+   "kind": "code",
+   "title": "JumpFloodOutline shader (gist)",
+   "by": "Ben Golus",
+   "year": 2020,
+   "url": "https://gist.github.com/bgolus/a18c1a3fc9af2d73cc19169a809eb195",
+   "why": "The shader and stencil passes behind the article: a seed pass, the log2(width) flood passes and the final distance-based line."
+  },
+  {
+   "kind": "paper",
+   "title": "Jump flooding in GPU with applications to Voronoi diagram and distance transform",
+   "by": "Guodong Rong, Tiow-Seng Tan",
+   "year": 2006,
+   "venue": "I3D 2006",
+   "doi": "10.1145/1111411.1111431",
+   "why": "The original jump flooding algorithm: propagate nearest-seed positions with steps of N/2, N/4 ... 1, so the cost depends on the log of the width."
+  },
+  {
+   "kind": "paper",
+   "title": "Comprehensible rendering of 3-D shapes",
+   "by": "Takafumi Saito, Tokiichiro Takahashi",
+   "year": 1990,
+   "venue": "SIGGRAPH 1990",
+   "doi": "10.1145/97879.97901",
+   "why": "The origin of rendering depth and normals into buffers (G-buffers) and detecting edges from them, the basis of every screen-space outline."
+  },
+  {
+   "kind": "paper",
+   "title": "Image precision silhouette edges",
+   "by": "Ramesh Raskar, Michael Cohen",
+   "year": 1999,
+   "venue": "I3D 1999",
+   "doi": "10.1145/300523.300539",
+   "why": "Silhouette lines by drawing back faces offset toward the viewer, the idea behind the inverted-hull outline, with the cases where it fails."
+  },
+  {
+   "kind": "article",
+   "title": "Outline Shader",
+   "by": "Roystan",
+   "year": 2018,
+   "url": "https://roystan.net/articles/outline-shader/",
+   "why": "A Unity post-process outline built on a Roberts cross over depth and over normals, with a threshold that adapts to the view angle to avoid grazing-angle artifacts. Built-in pipeline era but the math carries over."
+  },
+  {
+   "kind": "docs",
+   "title": "Full Screen Pass Renderer Feature reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass",
+   "why": "Pass Material, Injection Point and the Requirements options (Depth, Normal, Color) that give a full-screen shader the buffers an edge filter needs."
+  },
+  {
+   "kind": "docs",
+   "title": "Post Process Materials in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-materials-in-unreal-engine",
+   "why": "SceneTexture inputs, Blendable Location, and CustomDepth and CustomDepth Stencil, the building blocks for stencil and edge-detection outlines."
+  },
+  {
+   "kind": "docs",
+   "title": "BaseMaterial3D",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html",
+   "why": "Grow and Grow Amount for the inverted-hull outline, and the 4.5 stencil properties (stencil_mode Outline, stencil_outline_thickness, stencil_color) with their limits."
+  }
+ ],
+ "depth-of-field": [
+  {
+   "kind": "talk",
+   "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+   "by": "Jorge Jimenez (Activision)",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+   "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
+   "first": true,
+   "why": "Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, half-resolution gather with a fixed tap pattern, and why it beats sprite-based bokeh on console."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Practical Post-Process Depth of Field, GPU Gems 3 chapter 28",
+   "by": "Earl Hammon Jr. (Infinity Ward)",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field",
+   "why": "The Call of Duty 4 technique: CoC from depth, downsampled blur, and the trick of blurring the near-field CoC so foreground blur spreads over sharp pixels behind it."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Depth of Field: A Survey of Techniques, GPU Gems chapter 23",
+   "by": "Joe Demers (NVIDIA)",
+   "year": 2004,
+   "url": "https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques",
+   "why": "The thin-lens circle of confusion formula and a survey of ray-traced, accumulation, layered and post-process methods with their artifacts."
+  },
+  {
+   "kind": "article",
+   "title": "How To Fake Bokeh (And Make It Look Pretty Good)",
+   "by": "Matt Pettineo",
+   "year": 2011,
+   "url": "https://therealmjp.github.io/posts/bokeh/",
+   "why": "Sprite-scattered bokeh with code: how bright pixels become aperture-shaped discs and what it costs."
+  },
+  {
+   "kind": "docs",
+   "title": "Depth of Field in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/depth-of-field-in-unreal-engine",
+   "why": "Cinematic DOF with physical camera values (aperture, focal length, focus distance) and its foreground and background layers."
+  },
+  {
+   "kind": "docs",
+   "title": "Depth of Field Volume Override reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-depth-of-field.html",
+   "why": "Gaussian and Bokeh modes, and how URP's Bokeh mode takes focal length and aperture."
+  }
+ ],
+ "motion-blur": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "A Reconstruction Filter for Plausible Motion Blur",
+   "by": "Morgan McGuire, Padraic Hennessy, Michael Bukowski, Brian Osman",
+   "year": 2012,
+   "venue": "I3D 2012",
+   "url": "https://casual-effects.com/research/McGuire2012Blur/index.html",
+   "why": "The TileMax and NeighborMax passes and the cone, cylinder and depth weights that let blur spread past an object's silhouette. Paper, code and video."
+  },
+  {
+   "kind": "talk",
+   "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+   "by": "Jorge Jimenez (Activision)",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+   "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
+   "why": "The Call of Duty refinement of McGuire's filter: better tile dilation, mirrored sampling and how to keep it under a millisecond on console."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Motion Blur as a Post-Processing Effect, GPU Gems 3 chapter 27",
+   "by": "Gilberto Rosado (Rainbow Studios)",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-27-motion-blur-post-processing-effect",
+   "why": "Camera-only motion blur reconstructed from the depth buffer and the previous view-projection matrix: the simplest version, and where it breaks."
+  },
+  {
+   "kind": "docs",
+   "title": "Motion Blur in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-blur-in-unreal-engine",
+   "why": "Amount (shutter fraction), Max and Per Object Scale, and the velocity pass that skinned meshes must write."
+  },
+  {
+   "kind": "docs",
+   "title": "Motion Blur Volume Override reference for URP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Motion-Blur.html",
+   "why": "Camera-only and camera-and-objects modes, quality, intensity and clamp in URP."
+  }
+ ],
+ "screen-space-reflections": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Efficient GPU Screen-Space Ray Tracing",
+   "by": "Morgan McGuire, Michael Mara",
+   "year": 2014,
+   "venue": "Journal of Computer Graphics Techniques (JCGT)",
+   "url": "https://jcgt.org/published/0003/04/04/",
+   "why": "Perspective-correct DDA marching in screen space so every step moves one pixel, with complete shader code and the thickness test."
+  },
+  {
+   "kind": "talk",
+   "title": "Stochastic Screen-Space Reflections",
+   "by": "Tomasz Stachowiak (Frostbite, EA)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx",
+   "why": "Glossy SSR for Mirror's Edge Catalyst: importance-sampled rays, hit reuse between neighbors, Hi-Z tracing and temporal resolve."
+  },
+  {
+   "kind": "talk",
+   "title": "Reflections and Volumetrics of Killzone Shadow Fall",
+   "by": "Michal Valient (Guerrilla Games)",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx",
+   "why": "A shipped PS4 reflection system that layers SSR over local cube maps, with the fallback rules between them."
+  },
+  {
+   "kind": "code",
+   "title": "FidelityFX Stochastic Screen Space Reflections (SSSR)",
+   "by": "AMD GPUOpen",
+   "year": 2020,
+   "url": "https://gpuopen.com/fidelityfx-sssr/",
+   "why": "Open-source, production-quality Hi-Z SSR with denoising, ready to drop into an engine."
+  },
+  {
+   "kind": "docs",
+   "title": "Screen Space Reflections in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/screen-space-reflections-in-unreal-engine",
+   "why": "Quality and Max Roughness settings and how SSR combines with Lumen and reflection captures."
+  },
+  {
+   "kind": "docs",
+   "title": "Use the screen space reflection (SSR) override",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-Reflection.html",
+   "why": "HDRP's PBR Accumulation and Approximation algorithms, object thickness, edge fade and the fallback hierarchy."
+  }
+ ],
+ "raymarching-sdf": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Distance functions",
+   "by": "Inigo Quilez",
+   "year": 2011,
+   "url": "https://iquilezles.org/articles/distfunctions/",
+   "why": "The standard list of SDF formulas for spheres, boxes, tori and more, plus union, subtraction, intersection, repetition and twisting. Copy the primitives from here."
+  },
+  {
+   "kind": "paper",
+   "title": "Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces",
+   "by": "John C. Hart",
+   "year": 1996,
+   "venue": "The Visual Computer 12(10)",
+   "doi": "10.1007/s003710050084",
+   "why": "The original method: step by the distance value so you never overshoot a surface, and why that needs a Lipschitz-bounded field."
+  },
+  {
+   "kind": "article",
+   "title": "Smooth minimum",
+   "by": "Inigo Quilez",
+   "year": 2013,
+   "url": "https://iquilezles.org/articles/smin/",
+   "why": "Eight ways to blend two distances (exponential, root, polynomial, circular). Shows what each does to the blend shape and why the polynomial one is the usual pick."
+  },
+  {
+   "kind": "article",
+   "title": "Soft shadows in raymarched SDFs",
+   "by": "Inigo Quilez",
+   "year": 2010,
+   "url": "https://iquilezles.org/articles/rmshadows/",
+   "why": "Soft shadows from the closest approach of a shadow ray, and an improved version that uses the previous step to remove banding at corners."
+  },
+  {
+   "kind": "article",
+   "title": "Normals for an SDF",
+   "by": "Inigo Quilez",
+   "year": 2015,
+   "url": "https://iquilezles.org/articles/normalsSDF/",
+   "why": "The gradient as a normal: six-sample central difference versus the four-sample tetrahedron trick, and a loop that stops compilers from inlining the scene four times."
+  },
+  {
+   "kind": "article",
+   "title": "Raymarching distance fields",
+   "by": "Inigo Quilez",
+   "year": 2008,
+   "url": "https://iquilezles.org/articles/raymarchingdf/",
+   "why": "A short history of the technique with links to real-time examples and the Shadertoy scenes that popularized it."
+  },
+  {
+   "kind": "talk",
+   "title": "Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4",
+   "by": "Alex Evans (Media Molecule)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2015/AlexEvans_SIGGRAPH-2015-sml.pdf",
+   "why": "Why a shipped game kept an SDF edit list as the model and dropped direct raymarching for point splatting. Honest about what did not work."
+  },
+  {
+   "kind": "talk",
+   "title": "GPU-Based Clay Simulation and Ray-Tracing Tech in Claybook",
+   "by": "Sebastian Aaltonen (Second Order)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://gdcvault.com/play/1025030/Advanced-Graphics-Techniques-Tutorial-GPU",
+   "why": "A shipped game whose whole world is a 3D SDF that is simulated, edited and ray traced at 60 fps on consoles. The vault page is the abstract; the full talk is behind a login."
+  },
+  {
+   "kind": "video",
+   "title": "Coding Adventure: Ray Marching",
+   "by": "Sebastian Lague",
+   "year": 2019,
+   "url": "https://www.youtube.com/watch?v=Cp5WWtMoeKg",
+   "why": "A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading."
+  }
+ ]
+}

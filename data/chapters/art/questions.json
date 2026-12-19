@@ -1,0 +1,89 @@
+{
+ "shape-language": {
+  "question": "Playtesters keep running from a healer NPC and walking up to a slow ambush enemy. The healer has a spiked crown and pointed shoulder pads; the enemy is a rounded mushroom. Color and animation are already distinct. What is the first fix?",
+  "answers": [
+   "Swap the dominant silhouettes: round the healer and give the ambusher sharp points",
+   "Add a bright green cross above the healer and a red threat chevron over the enemy",
+   "Scale the ambusher much larger than the healer so relative height signals danger"
+  ],
+  "why": "Players read the outline before color or icons. A pointed silhouette says danger and a round one says safe, so the designs are sending the opposite message; icons and size are patches over a misleading shape."
+ },
+ "silhouette-readability": {
+  "question": "A wave reads in a close-up but looks like standing still at 32 px. The hand overlaps the head. What should you try first?",
+  "answers": [
+   "Move the hand clear of the head",
+   "Add more folds to the sleeve",
+   "Use a higher resolution face texture"
+  ],
+  "why": "Separating the hand changes the outline. Sleeve folds and facial detail disappear at that size.",
+  "practice": [
+   {
+    "question": "A gesture reads in the side view but disappears in the game camera. Which test best isolates the cause?",
+    "answers": [
+     "Inspect the solid pose through the gameplay camera",
+     "Inspect a larger front-view render",
+     "Compare the color palettes under studio lighting"
+    ],
+    "why": "Projection changes which shapes overlap. A solid gameplay view reveals whether the hand merges with the torso."
+   }
+  ]
+ },
+ "squash-and-stretch": {
+  "question": "A jumping slime stretches to scaleY = 1.6 on takeoff while leaving scaleX = scaleZ = 1.0, making it suddenly look bloated and 60% larger in midair. How do you keep mass believable?",
+  "answers": [
+   "Conserve volume by compressing perpendicular axes (scaleX = scaleZ = 1 / sqrt(scaleY))",
+   "Limit vertical stretch to 15% so the apparent mass gain stays subtle during quick jumps",
+   "Apply the 1.6 Y-stretch only at the apex frame rather than holding it across takeoff"
+  ],
+  "why": "Real elastic objects conserve volume as they deform: stretching vertically must narrow the cross-section (1 / scaleY in 2D, 1 / sqrt(scaleY) in 3D). Ignoring volume makes characters read as inflating balloons instead of weighty bodies.",
+  "practice": [
+   {
+    "question": "You apply landing squash (scaleY = 0.65, scaleX = 1.24) directly to the character's root transform that holds the capsule collider, causing them to snag on doorframes and bounce off floors. What is the clean setup?",
+    "answers": [
+     "Scale only a foot-pivoted visual child mesh while leaving the physics collider rigid",
+     "Recenter the capsule collider's bottom offset each frame to match the squashed root scale",
+     "Shrink the capsule radius by the inverse of scaleY during the landing tween to avoid snags"
+    ],
+    "why": "Squash-and-stretch is visual exaggeration, never a gameplay hitbox mutation. Isolating scale on a foot-pivoted visual child keeps feet planted on the ground and prevents physics tunneling or wall-snagging."
+   }
+  ]
+ },
+ "value-grouping": {
+  "question": "The exit is hard to find among bright decorative windows. It must still read in grayscale. Which change helps most?",
+  "answers": [
+   "Dim the windows and frame the exit in shadow",
+   "Shift all the windows to another hue of equal brightness",
+   "Sharpen the stone texture on every building"
+  ],
+  "why": "Dimming competitors and keeping the opening bright against a dark frame makes its contrast distinctive even without hue.",
+  "practice": [
+   {
+    "question": "Two landmarks differ in hue but merge in grayscale. What separates them in a value study?",
+    "answers": [
+     "Change their relative lightness",
+     "Rotate both hues at the same lightness",
+     "Increase detail at the same average value"
+    ],
+    "why": "A value study removes hue. A larger light–dark difference separates the major shapes."
+   }
+  ]
+ },
+ "timing-and-spacing": {
+  "question": "A sword swing has 12 frames and looks floaty. An animator proposes 24 frames. The positions are evenly spaced from wind-up to follow-through. What actually fixes the floatiness without making the attack slower?",
+  "answers": [
+   "Keep 12 frames but cluster them near start/end poses so the blade whips through mid-swing",
+   "Double the clip to 24 frames so finer in-between drawings give the slash heavier weight",
+   "Play the same 12 evenly spaced frames at 30 fps instead of 24 fps to tighten swing speed"
+  ],
+  "why": "Floatiness comes from even spacing (constant speed), not from the frame count. Redistributing the same frames toward the poses creates acceleration and weight; more frames or a faster playback rate keep the constant speed."
+ },
+ "color-value-hierarchy": {
+  "question": "A jungle level uses saturated greens, pinks and yellows everywhere. The player's red-orange robot is easy to spot in the editor, but in grayscale it vanishes, and color-blind testers lose it constantly. What change helps most?",
+  "answers": [
+   "Mute and narrow background value and saturation, giving the robot the strongest contrast",
+   "Shift the robot's hue to bright blue so it sits opposite the jungle greens on the wheel",
+   "Add an HDR bloom pass so the robot's bright panels stand out clearly over the foliage"
+  ],
+  "why": "Attention follows value contrast first and saturation second; hue comes last and fails for color-blind players. A muted, narrow-value background leaves the extremes for the robot, while bloom brightens everything bright, including the foliage."
+ }
+}

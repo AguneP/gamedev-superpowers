@@ -1,0 +1,282 @@
+[
+ {
+  "slug": "flat-smooth-shading",
+  "num": "117",
+  "name": "Flat and smooth shading",
+  "level": "intro",
+  "tagline": "Change how light crosses a mesh without changing its outline.",
+  "text": "Look at a low-poly ball in a game and it may look perfectly round inside but still have straight edges around the outside. That is the difference between shading and shape. Lighting depends on the ==normal==, the direction a surface faces. ==Flat shading== gives each triangle one normal, so every face gets one brightness and the facets show. ==Smooth shading== stores a normal at each vertex, averaged from the faces around it, and the GPU interpolates it across each triangle, so the brightness changes gradually and the facets disappear.\n\nIn the demo both balls have the same 80 triangles. The right one looks round in its shading, but its outline is still made of ten straight sides: smoothing changes the light, never the ==silhouette==. That tells you where to spend triangles: along the outline the player sees, not across flat interiors. It also explains hard edges on mechanical models: a 90° corner should keep split normals, or the shading smears across it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for rounded props or deliberate facets on stylized models."
+   ],
+   [
+    "Implementation example",
+    "Start with a coarse sphere. Switch to smooth shading and trace its outer edge. Raise the geometry resolution until that outline also reads as round."
+   ],
+   [
+    "Common mistakes",
+    "Trying to fix an angular silhouette with smooth shading or a normal map."
+   ]
+  ],
+  "related": [
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "beveled-edges",
+    "Beveled edges"
+   ]
+  ]
+ },
+ {
+  "slug": "beveled-edges",
+  "num": "116",
+  "name": "Beveled edges",
+  "level": "intro",
+  "tagline": "Give a hard corner a strip of surface that can catch light.",
+  "text": "Real objects have no perfectly sharp corners. Even a machined steel block has a tiny rounded edge, and that edge catches a line of light that tells your eye where one face ends and the next begins. A 3D corner with no width cannot catch anything: the shading jumps straight from one face's brightness to the other's, and the model looks like cardboard.\n\nA ==bevel== cuts across the corner and adds faces with in-between directions. Its ==width== decides how big the highlight is; its ==segments== decide how round the profile is. In the demo the light moves across two crates: the sharp one shows no rim at all, the beveled one draws a bright line along every edge. Games also fake bevels in the ==normal map== (Sunset Overdrive's trim sheets did this for whole buildings), which costs no triangles but only works when the bevel is wide enough to cover a few pixels at gameplay distance.",
+  "sections": [
+   [
+    "When to use it",
+    "Use on close-up props and hard-surface edges that need to catch highlights."
+   ],
+   [
+    "Implementation example",
+    "Start with one chamfer on a crate. Compare it with a three-segment bevel at the same width under a moving light."
+   ],
+   [
+    "Common mistakes",
+    "Adding segments when the bevel is too narrow to cover a pixel."
+   ]
+  ],
+  "related": [
+   [
+    "flat-smooth-shading",
+    "Flat and smooth shading"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ]
+  ]
+ },
+ {
+  "slug": "uv-mapping",
+  "num": "30",
+  "name": "UV mapping",
+  "level": "core",
+  "tagline": "Which part of the picture goes where",
+  "text": "Cut a cardboard box along its edges and you can lay it flat. ==UV mapping== does that to a 3D model: it unfolds the surface onto a flat picture. Every corner of the mesh stores two numbers, U across and V up, that point to a spot on the image, and the GPU fills in the rest between corners. Drag the corners in the demo and watch the crate's picture slide and stretch.\n\nThe cuts are called ==seams==, and every seam is a place where the texture can show a line, so artists hide them where players do not look. Each flat piece, an ==island==, should keep the same number of texture pixels per meter as the rest of the model, or one part looks sharp and the next blurry; the texel density lesson covers that budget.",
+  "sections": [
+   [
+    "When to use it",
+    "Every textured model needs UVs. Unwrap characters and unique props with care. For walls and terrain, project the texture from world position instead, so it tiles across pieces and there is nothing to unwrap. Let islands overlap on purpose when two sides can share the same pixels, such as a pair of boots."
+   ],
+   [
+    "Implementation example",
+    "```\nvertex = { position: (1, 0, 2), uv: (0.25, 0.75) }\n\n// the GPU mixes the corner values across each triangle\nuv    = a.uv * w0 + b.uv * w1 + c.uv * w2\ncolor = sample(texture, uv)\n\n// tile by world size, no unwrapping needed\nuv = worldPosition.xz / METERS_PER_TILE\n```"
+   ],
+   [
+    "Common mistakes",
+    "Finding the texture upside down in another program; programs disagree on whether V counts up or down, so flip it. Giving the back of a crate as much space as its front. Mirroring a side that has text on it. Overlapping islands in the lightmap set, which prints one wall's shadow on another. Checking the result with the final texture; a checkerboard shows stretching at once."
+   ]
+  ],
+  "related": [
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ]
+  ]
+ },
+ {
+  "slug": "modular-kits",
+  "num": "115",
+  "name": "Modular environment kits",
+  "level": "core",
+  "tagline": "Build a reusable wall kit that snaps together without seams.",
+  "text": "Building every room of a game by hand would take forever, so environment artists build a ==modular kit==: a set of walls, floors, doorways and corners that snap together like construction pieces. Skyrim's dungeons were built this way from a few kits reused across hundreds of spaces. The kit only works if every piece fits every other one.\n\nA ==grid== places the ==pivots==; it does not make the meshes meet. If walls snap every 2 m but each mesh is 1.96 m wide, every joint leaves a 4 cm crack that leaks light. The demo shows exactly that: matching left-edge pivots, one grid step apart, and the gap or overlap you get from the mesh width. The rules are dull and essential: one grid unit for the project, consistent pivot corners, widths in whole multiples of the unit, and a test of a straight run and a corner in the engine, not just in the modeling tool.",
+  "sections": [
+   [
+    "When to use it",
+    "Use repeatable walls, floor pieces and trims to build many rooms from a small kit."
+   ],
+   [
+    "Implementation example",
+    "Place four 2 m panels at 0, 2, 4 and 6 m. Shortening each to 1.95 m leaves a 5 cm opening at every internal joint."
+   ],
+   [
+    "Common mistakes",
+    "Snapping the origins while ignoring export scale or decorative trim that extends beyond the joint."
+   ]
+  ],
+  "related": [
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "z-fighting",
+    "Z-fighting"
+   ]
+  ]
+ },
+ {
+  "slug": "texel-density",
+  "num": "267",
+  "name": "Texel density",
+  "level": "core",
+  "tagline": "The same number of texture pixels per meter on every surface",
+  "text": "Walk past a crate that looks razor sharp, then a wall next to it that looks smeared, and the scene feels cheap even if both textures are well painted. They simply have different ==texel density==: how many texture pixels land on each meter of surface. A 512-pixel texture on a half-meter crate gives 1024 px/m; the same texture on a 4 m wall gives 128.\n\nTeams pick one target and size every UV layout to it. Crytek's documentation, for example, aims most assets at around 512 texels per meter. The demo shows four props first with the same texture size each, then each scaled to one target: the sharpness evens out, and memory goes where the surface area is.\n\nThe number is a budget, not a law. Higher density costs memory and streaming bandwidth (a 2048² texture with mips is about 21 MB uncompressed), so projects use one density for what the player sees up close and a lower one for distant or large surfaces, and they check it with a ==checker texture== whose squares should look the same size everywhere.",
+  "sections": [
+   [
+    "When to use it",
+    "On every 3D project with more than a handful of textured assets, from the first prop. It matters most where props sit next to each other (interiors, kitbashed environments) and on memory-tight platforms."
+   ],
+   [
+    "Implementation example",
+    "```\ndef texel_density(mesh, tex_size):\n    world_area = sum(tri.world_area for tri in mesh.tris)\n    uv_area    = sum(tri.uv_area for tri in mesh.tris)     # 0..1 space\n    return tex_size * sqrt(uv_area / world_area)          # px per meter\n\ndef texture_size_for(mesh, target):\n    need = target * sqrt(mesh.world_area / mesh.uv_area)\n    return 2 ** ceil(log2(need))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Giving every prop the same texture size regardless of how big it is. Scaling a mesh in the level after UVs were made, which silently changes its density. Spending density on surfaces the player never sees up close (rooftops, undersides). Measuring density but ignoring mip levels, which decide what is actually sampled at gameplay distance."
+   ]
+  ],
+  "related": [
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "trim-sheets",
+    "Trim sheets"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ]
+  ]
+ },
+ {
+  "slug": "trim-sheets",
+  "num": "268",
+  "name": "Trim sheets",
+  "level": "core",
+  "tagline": "One texture of tileable strips textures a whole building",
+  "text": "Texturing every window frame, pipe and ledge with its own unique map eats memory and artist time. A ==trim sheet== is one texture made of horizontal strips, each tileable from left to right: a brick band, a cornice, a metal edge, a pipe. Modelers lay a piece's UVs onto the strip it should look like, at any length, so dozens of pieces share one material.\n\nIn the demo a whole facade of 36 pieces is textured from seven strips. Point at a strip and every piece that uses it lights up. The same detail as unique textures would need several times the memory and many materials. Insomniac described building Sunset Overdrive's open city this way, with a standard trim layout and normal maps that fake beveled edges on every strip.\n\nThe costs are planning and repetition. The strips must be designed before modeling starts, every piece must keep the same ==texel density== as the sheet, and a building made only from trims can look samey, so teams add decals, vertex color and a few unique assets on top.",
+  "sections": [
+   [
+    "When to use it",
+    "For architecture, vehicles, sci-fi panels and any kit made of long, repeated profiles. It pairs naturally with modular kits and with a fixed texel density, and it suits large worlds built by small teams."
+   ],
+   [
+    "Implementation example",
+    "```\nTRIMS = {'brick': (0, 48), 'cornice': (48, 16), 'pipe': (64, 8), 'base': (72, 56)}  # y, height in px\nSHEET = 256                                   # sheet height in px\n\ndef uv_for(piece, strip, texel_density):\n    y, h = TRIMS[strip]\n    v0, v1 = y / SHEET, (y + h) / SHEET\n    u_len = piece.length_m * texel_density / SHEET   # tiles past 1.0\n    return (0, v0), (u_len, v1)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Strips that do not tile, leaving a seam every repeat. Mixing pieces at different densities so the same brick is two sizes on one wall. Packing strips with no padding, so mips bleed one strip into the next. Using trims for everything until the city looks copy-pasted."
+   ]
+  ],
+  "related": [
+   [
+    "modular-kits",
+    "Modular environment kits"
+   ],
+   [
+    "texel-density",
+    "Texel density"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ]
+  ]
+ },
+ {
+  "slug": "topology-for-deformation",
+  "num": "269",
+  "name": "Topology for deformation",
+  "level": "core",
+  "tagline": "Put the edge loops where the mesh bends",
+  "text": "A character mesh can look perfect in its rest pose and fall apart the moment the arm bends: the elbow pinches, the inside of the joint collapses like a crushed straw. Engines move each vertex as a weighted blend of the bones near it (==linear blend skinning==), and that blend can only bend the surface where there are vertices to bend. ==Topology== decides where those are.\n\nThe demo bends the same arm two ways. With one ring of edges at the elbow, that ring takes the whole fold and the joint loses half its thickness. With several ==edge loops== spread across the joint, each ring turns a little and the arm keeps its volume. Modelers put three or so loops at elbows and knees, run loops around the shoulder in the direction it stretches, and keep long faces where nothing bends to save triangles.\n\nTopology cannot fix everything. Linear blend skinning still shrinks joints that twist (the candy-wrapper effect at the wrist) and bends that go past about 90 degrees, so games add helper bones, corrective blend shapes or dual-quaternion skinning on top.",
+  "sections": [
+   [
+    "When to use it",
+    "For every skinned mesh: characters, creatures, cloth parts, hoses and anything that bends with bones. Check it before UVs and texturing, because fixing topology later breaks both."
+   ],
+   [
+    "Implementation example",
+    "```\n# range-of-motion check: thinnest ring of the joint vs. rest pose\nfor pose in rom_poses:                    # elbow 0..140 deg etc.\n    skin(mesh, pose)                       # linear blend skinning\n    for ring in joint_rings:\n        ratio = ring.min_diameter() / ring.rest_diameter\n        assert ratio > 0.6, (pose, ring)     # pinch threshold\n```"
+   ],
+   [
+    "Common mistakes",
+    "One loop exactly on the joint, which folds in half. Dense, even loops over the whole limb, which cost triangles and still pinch if weights jump. Weights that switch from one bone to the next across a single edge. Fixing a twist collapse with more loops when it needs a twist bone."
+   ]
+  ],
+  "related": [
+   [
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "beveled-edges",
+    "Beveled edges"
+   ],
+   [
+    "normal-map-baking",
+    "Baking normal maps"
+   ]
+  ]
+ },
+ {
+  "slug": "normal-map-baking",
+  "num": "270",
+  "name": "Baking normal maps",
+  "level": "deep",
+  "tagline": "Keep the detail of a million-triangle sculpt on a model that ships with a few thousand",
+  "text": "A sculpt with rivets, grooves and scratches can have millions of triangles; the game can afford a few thousand. ==Normal map baking== moves the surface detail into a texture. For every texel of the low-poly mesh, the baker fires a ray from a ==cage== (a slightly inflated copy of the low poly) back toward the mesh, finds where it hits the high poly, and stores that surface's direction. At runtime the lighting uses the stored direction, so the flat face shades as if it had the rivets.\n\nThe demo does this in 2D. A three-segment low poly sits under a detailed profile; the dashed line is the cage. Pull the cage inside the rivets and rays start beneath them and miss. Turn off averaged normals and the rays fan apart at the corners, leaving texels that see nothing. With a good cage the baked strip matches the high poly's shading closely.\n\nThe classic failures are well known: rays that miss or hit the wrong surface, seams where UV islands split, and ==tangent space== mismatches, where the baker and the engine compute tangents differently and the lighting shows faint creases. MikkTSpace became the common standard so both sides agree.",
+  "sections": [
+   [
+    "When to use it",
+    "For any asset that needs surface detail beyond its polygon budget: hard-surface props with bevels and bolts, characters with wrinkles and fabric, rocks and terrain features. Not for silhouette detail, which a normal map cannot change."
+   ],
+   [
+    "Implementation example",
+    "```\nfor texel in low.uv_texels():\n    p, n = low.position_and_smooth_normal(texel)\n    origin = cage.position(texel)            # p + n * cage_distance\n    hit = raycast(high, origin, -n, max_dist=2 * cage_distance)\n    if not hit: mark_error(texel); continue\n    t, b = mikktspace_tangent_frame(low, texel)\n    nt = to_tangent_space(hit.normal, t, b, n)\n    write(texel, nt * 0.5 + 0.5)           # flip green for DirectX engines\n```"
+   ],
+   [
+    "Common mistakes",
+    "A cage that cuts into the high poly, giving holes and smears. Hard edges on the low poly without a UV split, which bakes a visible gradient seam. Baking in one tangent space and rendering in another. Flipped green channel, which inverts every bump. Expecting a normal map to fix a blocky silhouette."
+   ]
+  ],
+  "related": [
+   [
+    "pbr-maps",
+    "PBR texture maps"
+   ],
+   [
+    "beveled-edges",
+    "Beveled edges"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ]
+  ]
+ }
+]

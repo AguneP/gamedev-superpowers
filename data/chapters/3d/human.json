@@ -1,0 +1,761 @@
+[
+ {
+  "slug": "triangle-to-pixel",
+  "num": "350",
+  "name": "From triangle to pixel",
+  "level": "intro",
+  "tagline": "Scrub through the steps that decide which surface you see",
+  "text": "A sail slides behind a rock. How does the game know which bits of cloth to hide? The game sends three corners, or ==vertices==, at a time. A vertex shader puts them in ==clip space==, where the renderer can trim the sail to the view. After projection, ==rasterization== finds the screen samples inside the triangle. A depth test keeps the nearer surface. Even hidden cloth can cost work before it loses that test.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag from left to right. Watch the corners connect, the part beyond the frame get cut away and the remaining shape fill with squares. At the last stop, move the rock in depth. Only the overlap should change."
+   ],
+   [
+    "Common mistakes",
+    "A triangle with one corner outside can still fill half the screen. Dropping the whole triangle makes large holes at the edge of the view."
+   ]
+  ],
+  "related": [
+   [
+    "camera-projection",
+    "Cameras and projection"
+   ],
+   [
+    "coordinate-spaces",
+    "Coordinate spaces"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "rasterization",
+    "Rasterization and barycentric coordinates"
+   ]
+  ]
+ },
+ {
+  "slug": "camera-projection",
+  "num": "351",
+  "name": "Cameras and projection",
+  "level": "intro",
+  "tagline": "Keep tiles the same size or make the road narrow into the distance",
+  "text": "Two identical sentries stand at opposite ends of a bridge. In ==perspective== the far one looks smaller. An ==orthographic camera== keeps both the same size, handy when you count tiles. A wider ==field of view== fits more into a perspective shot, but distant targets occupy fewer pixels and the edges can look stretched.",
+  "sections": [
+   [
+    "Implementation example",
+    "Orbit the bridge. Set a narrow lens, then widen it without moving the camera. The two sentries shrink together in the perspective view. The map view keeps its own scale."
+   ],
+   [
+    "Common mistakes",
+    "Walking closer changes the relative size of the two sentries. Zooming from a fixed spot changes their framing together. A matching foreground size can hide a very different background."
+   ]
+  ],
+  "related": [
+   [
+    "coordinate-spaces",
+    "Coordinate spaces"
+   ],
+   [
+    "billboarding",
+    "Billboarding"
+   ],
+   [
+    "z-fighting",
+    "Z-fighting"
+   ]
+  ]
+ },
+ {
+  "slug": "coordinate-spaces",
+  "num": "352",
+  "name": "Coordinate spaces",
+  "level": "intro",
+  "tagline": "Follow one point from a moving hand to a screen marker",
+  "text": "A spark sits by the robot’s hand until it turns. Then the spark hangs in midair. A point in ==local space== is measured from the robot along axes that turn with it. Convert it into ==world space== to place the spark on the bridge, then into ==view space== to see where the camera finds it. Keeping both a parent and a manual copy of its motion can move the spark twice.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag to turn the robot. Compare a fixed world offset with a point carried by the hand. Now orbit the camera. Both markers move on screen, even though their world positions stay put."
+   ],
+   [
+    "Common mistakes",
+    "A rigged hand can move relative to the body. Use the animated bone or socket transform. For a point on deforming cloth, several bones may contribute through skinning."
+   ]
+  ],
+  "related": [
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
+   ],
+   [
+    "camera-projection",
+    "Cameras and projection"
+   ],
+   [
+    "normals",
+    "Normals"
+   ]
+  ]
+ },
+ {
+  "slug": "normals",
+  "num": "04",
+  "name": "Normals",
+  "level": "intro",
+  "tagline": "The direction a surface points",
+  "text": "Your robot can climb the hillside, then suddenly treats a gentle patch like a wall. Each triangle has a ==normal==, an arrow of length 1 sticking straight out of its face. If the arrow points mostly up, the robot has ground underfoot. Flip it and even a flat floor fails that test.\n\nYou can read the slope straight from the arrow. Its upward part is 1 on flat ground, about 0.71 on a 45 degree slope and 0 on a wall, so a walkable check is one comparison with no angles. Light uses the same arrow: a face is brightest when its normal points at the lamp and gets nothing when it points away.\n\nIn the demo, the top hill has its arrows pointing inside. It goes dark on the side near the lamp, and the game sees a ceiling where the floor should be. On the bottom hill, the limit of 0.8 allows slopes up to about 37 degrees. Lower it to 0.71 and more of the hill turns green. Then switch to smooth normals. Averaging the arrows at shared corners makes the hill look rounder in the light, but the triangles stay where they were, and a real game's collision mesh still decides where you can stand.",
+  "sections": [
+   [
+    "When to use it",
+    "You need normals for lighting, slope checks, bounces, wall slides, and for placing footprints, bullet holes or grass flush with the ground. Average the normals at shared corners for a smooth shape, and keep one normal per face for a hard-edged one."
+   ],
+   [
+    "Implementation example",
+    "```\ncanStand = dot(hit.normal, UP) >= cos(radians(45))\n\ninto = dot(velocity, hit.normal)\nif into < 0:\n    slide  = velocity - hit.normal * into\n    bounce = velocity - hit.normal * into * 2\n```"
+   ],
+   [
+    "Common mistakes",
+    "Scaling a mesh unevenly and rotating its normals like ordinary points, which tilts them; use the inverse transpose of the matrix and normalize again. Comparing a normal in local space with a direction in world space. Forgetting to normalize after averaging or interpolating. Mirroring a mesh with a negative scale and leaving its faces inside out."
+   ]
+  ],
+  "related": [
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "flat-smooth-shading",
+    "Flat and smooth shading"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
+   ]
+  ]
+ },
+ {
+  "slug": "billboarding",
+  "num": "03",
+  "name": "Billboarding",
+  "level": "intro",
+  "tagline": "A flat picture that always turns to face you",
+  "text": "Circle a teammate and the name over their head turns into a thin line. A ==billboard== turns its flat card toward your camera each frame. A tree can turn around its trunk alone so it stays planted. Look straight down, though, and that upright tree nearly disappears.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for names, health bars, damage numbers, smoke, sparks and distant trees. Use a real mesh when the player can walk right around the object or look straight down on it, because the turning becomes obvious."
+   ],
+   [
+    "Implementation example",
+    "```\n// call after the camera update\nfunction faceScreen(quad):\n    quad.worldRotation = camera.worldRotation\n\nfunction faceUpright(sprite):\n    d = camera.position - sprite.position\n    sprite.yaw = atan2(d.x, d.z)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Updating billboards before the camera, which leaves every label one frame behind. Writing a world rotation into the local rotation of a child, so the label inherits the character's turn a second time. Letting a label keep shrinking with distance until nobody can read it. Copying head roll in VR, where tilting your head makes every name tag tilt too."
+   ]
+  ],
+  "related": [
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "single-pass-stereo",
+    "Single-pass stereo"
+   ]
+  ]
+ },
+ {
+  "slug": "fragment-shader",
+  "num": "02",
+  "name": "Fragment shader",
+  "level": "intro",
+  "tagline": "A small program that colors one pixel at a time",
+  "text": "The warning stripes on a force field slide past while its four corners stay still. A ==fragment shader== gets a position on the surface and works out a color there. All the stripes can share one clock, passed in as a ==uniform==. Cover the whole screen with transparent fields and you may pay for several colors at the same spot.",
+  "sections": [
+   [
+    "When to use it",
+    "Use one when the look can be calculated per pixel: scrolling water, dissolves, outlines, heat haze, damage flashes, gradients. Move the calculation to the vertex shader when the result changes slowly across the surface, because there are usually far fewer vertices than pixels."
+   ],
+   [
+    "Implementation example",
+    "```\nuniform float time, stripes\nuniform vec3 dark, light\n\nvec4 main(vec2 uv):\n    float wave = sin((uv.y * stripes - time) * 6.2832)\n    float mask = smoothstep(-0.1, 0.1, wave)  // soft edge\n    return vec4(mix(dark, light, mask), 1.0)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging cost by the number of lines. A short shader that covers the screen and reads eight textures costs more than a long one on a small prop. Letting time grow for hours, until the number is so large that the animation stutters; wrap it at a whole cycle. Branching on a texture value and expecting both sides to be free. Leaving out a fallback material for devices where the shader fails to compile."
+   ]
+  ],
+  "related": [
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "signed-distance-fields",
+    "Signed distance fields"
+   ]
+  ]
+ },
+ {
+  "slug": "shadow-maps",
+  "num": "52",
+  "name": "Shadow maps",
+  "level": "intro",
+  "tagline": "a depth picture from the light",
+  "text": "Look at the sunlit dirt under the crate. Those dark stripes are the floor casting a shadow on itself. The sun keeps its own picture of the nearest surface, a ==shadow map==. One square in that picture covers several points on a slope. A little leeway in the comparison, called ==bias==, clears the stripes. Too much opens a bright gap under the crate.",
+  "sections": [
+   [
+    "When to use it",
+    "For every real-time light that casts shadows. Bake static shadows into lightmaps where possible, and limit the number of shadow-casting lights, since each one renders the scene again."
+   ],
+   [
+    "Implementation example",
+    "```\n// shadow pass: render depth from the light\nlightDepth = renderDepth(scene, lightViewProj)\n// lighting pass\np = lightViewProj * (worldPos + normal * normalOffset)\nbias = constantBias + slopeBias * tan(acos(dot(normal, lightDir)))\nshadow = pcf(lightDepth, p.xy, p.z - bias)\n```"
+   ],
+   [
+    "Common mistakes",
+    "One huge shadow map stretched over the whole level. Fixing acne with a large constant bias only. Cascades that crawl and shimmer because they are not snapped to texels. Every light casting shadows by default."
+   ]
+  ],
+  "related": [
+   [
+    "z-fighting",
+    "Z-fighting"
+   ],
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "soft-shadows",
+    "Contact-hardening shadows"
+   ],
+   [
+    "shadow-resolution",
+    "Cascades and virtual shadow maps"
+   ]
+  ],
+  "family": {
+   "intro": "Most variants start from Williams' depth map and fight its two problems, aliasing and hard edges; capsule, distance-field, contact and cloud shadows add cheaper occlusion where a depth map is too coarse or too costly.",
+   "rows": [
+    {
+     "name": "Basic shadow map",
+     "when": "1978",
+     "idea": "Render depth from the light, then compare each pixel's distance to the light against it.",
+     "cost": "one extra depth pass per light",
+     "good": "simple, works with any geometry",
+     "bad": "jagged edges, acne and peter-panning without bias tuning",
+     "src": {
+      "ref": "Casting Curved Shadows on Curved Surfaces"
+     }
+    },
+    {
+     "name": "PCF",
+     "when": "1987",
+     "idea": "Do the depth comparison at several nearby texels and average the results, not the depths.",
+     "cost": "low per extra tap",
+     "good": "soft-looking, anti-aliased edges",
+     "bad": "uniform softness: contact points are as blurry as far edges",
+     "src": {
+      "kind": "paper",
+      "title": "Rendering antialiased shadows with depth maps",
+      "by": "William T. Reeves, David H. Salesin, Robert L. Cook",
+      "year": 1987,
+      "venue": "SIGGRAPH '87",
+      "doi": "10.1145/37402.37435"
+     }
+    },
+    {
+     "name": "Cascaded shadow maps",
+     "when": "2006 →",
+     "idea": "Split the view frustum by distance and give each slice its own shadow map, so texel density follows the camera.",
+     "cost": "one depth pass per cascade",
+     "good": "sharp shadows near the camera over large outdoor views",
+     "bad": "visible seams between cascades; shimmering unless snapped to texels",
+     "src": {
+      "ref": "Cascaded Shadow Maps"
+     }
+    },
+    {
+     "name": "Variance shadow maps",
+     "when": "2006",
+     "idea": "Store depth and depth², and use Chebyshev's inequality to estimate how much of a filtered region is lit, so the map itself can be blurred and mip-mapped.",
+     "cost": "low to filter",
+     "good": "cheap wide blurs, hardware filtering",
+     "bad": "light bleeding where shadows overlap",
+     "src": {
+      "kind": "paper",
+      "title": "Variance shadow maps",
+      "by": "William Donnelly, Andrew Lauritzen",
+      "year": 2006,
+      "venue": "I3D 2006",
+      "doi": "10.1145/1111411.1111440"
+     }
+    },
+    {
+     "name": "PCSS (contact-hardening)",
+     "when": "2005, NVIDIA",
+     "idea": "Search the shadow map for blockers to estimate the penumbra width, then run PCF with that width.",
+     "cost": "medium",
+     "good": "hard at contact, soft far away, like real area lights",
+     "bad": "the blocker search is costly and noisy at large sizes",
+     "src": {
+      "kind": "paper",
+      "title": "Percentage-closer soft shadows",
+      "by": "Randima Fernando",
+      "year": 2005,
+      "venue": "SIGGRAPH 2005 Sketches",
+      "doi": "10.1145/1187112.1187153"
+     }
+    },
+    {
+     "name": "Capsule shadows",
+     "when": "2010s →, Unreal Engine 4",
+     "idea": "Stand in for a character with a few capsules taken from its physics asset, and shade soft occlusion from those capsules per pixel. No shadow map is rendered.",
+     "cost": "low; grows with the number of capsules and the pixels they cover",
+     "good": "very soft shadows that ground characters in indirectly lit areas, where shadow maps give nothing",
+     "bad": "only spheres and capsules, so no crisp shape; Unreal skips it for lights that use Virtual Shadow Maps",
+     "src": {
+      "kind": "docs",
+      "title": "Capsule Shadows Overview in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "venue": "Unreal Engine documentation",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/capsule-shadows-overview-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Distance-field shadows",
+     "when": "2015, Unreal Engine 4",
+     "idea": "March from each pixel toward the light through per-mesh signed distance fields. The closest distance the ray passes to an occluder also gives a cone estimate, so area-light penumbras cost nothing extra.",
+     "cost": "medium; grows with the number of fields along each ray",
+     "good": "soft area shadows far from the camera, with no cascades and no shadow-map resolution to tune",
+     "bad": "only meshes with a distance field; small details are lost at the field's resolution; fields take memory",
+     "src": {
+      "kind": "talk",
+      "title": "Dynamic Occlusion with Signed Distance Fields",
+      "by": "Daniel Wright (Epic Games)",
+      "year": 2015,
+      "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+      "url": "https://advances.realtimerendering.com/s2015/DynamicOcclusionWithSignedDistanceFields.pdf"
+     }
+    },
+    {
+     "name": "Cloud shadows",
+     "when": "2010s →",
+     "idea": "Darken the sun with the shadow of the clouds. Either project a scrolling cloud-density texture along the light direction, or sample a shadow map made from the cloud layer itself (Unreal's volumetric clouds use a ray-marched shadow or a cascaded Beer shadow map).",
+     "cost": "very low for a scrolling texture; low to medium for a cloud shadow map",
+     "good": "large moving shadows that make the sky and weather readable from the ground",
+     "bad": "a projected texture does not match the sky unless you drive both from the same data; sun only, and ignores scene geometry",
+     "src": {
+      "kind": "docs",
+      "title": "Volumetric Cloud Component in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "venue": "Unreal Engine documentation",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Contact shadows",
+     "when": "2019, Days Gone (sunlight)",
+     "idea": "For each pixel, march a short ray toward the light through the depth buffer. If the ray passes behind something visible, the pixel is shadowed. Add it on top of shadow maps.",
+     "cost": "low to medium; one short ray march per pixel and light",
+     "good": "fine detail and tight contact points that no shadow-map resolution can hold",
+     "bad": "only sees what is on screen, so hidden or off-screen casters leave no shadow; thin objects leak; short range",
+     "src": {
+      "kind": "article",
+      "title": "Inside Bend: Screen Space Shadows",
+      "by": "Graham Aldridge (Bend Studio)",
+      "year": 2023,
+      "venue": "Bend Studio blog, with the SIGGRAPH 2023 presentation and code",
+      "url": "https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/"
+     }
+    },
+    {
+     "name": "Virtual shadow maps",
+     "when": "2021, Unreal Engine 5",
+     "idea": "One huge virtual shadow map (16k × 16k per light) split into pages that are only rendered where the screen needs them, and cached between frames.",
+     "cost": "medium, scales with what changes",
+     "good": "consistent high resolution, pairs with dense Nanite geometry",
+     "bad": "invalidations from moving lights or geometry are expensive",
+     "src": {
+      "kind": "docs",
+      "title": "Virtual Shadow Maps",
+      "by": "Epic Games",
+      "year": 2024,
+      "venue": "Unreal Engine documentation",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Ray-traced shadows",
+     "when": "2018 →",
+     "idea": "Cast a ray from each pixel toward the light (several, for area lights) and denoise.",
+     "cost": "high",
+     "good": "exact contact hardening, no bias or resolution problems",
+     "bad": "needs RT hardware and a denoiser",
+     "src": {
+      "kind": "book",
+      "title": "Ray Tracing Gems",
+      "by": "Eric Haines, Tomas Akenine-Möller (eds.)",
+      "year": 2019,
+      "venue": "Apress",
+      "doi": "10.1007/978-1-4842-4427-2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "quaternions",
+  "num": "99",
+  "name": "Quaternions",
+  "level": "core",
+  "tagline": "Rotation without the strange detours",
+  "text": "A spaceship turns from 350° to 10° by spinning through the cockpit view. Blending the numbers missed the short way around. A unit ==quaternion== stores the whole orientation. Choose the nearer of its two equivalent signs, then use ==slerp== to sweep the short arc at a steady rate. A deliberate barrel roll needs extra keys because the endpoints alone forget the spin.",
+  "sections": [
+   [
+    "When to use it",
+    "Use them for anything that turns freely: ships, cameras, bones, thrown objects, network updates. Plain angles are fine when there is only one, such as a top-down character or a door, and for a first-person camera that keeps yaw and pitch as two numbers."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction turnTo(from, to, t):\n    if dot(from, to) < 0: to = -to  // same pose, shorter way\n    return normalize(slerp(from, to, t))\n\nship.rotation = turnTo(ship.rotation, lookAt(target), 1 - exp(-6 * dt))\nship.rotation = normalize(ship.rotation * axisAngle(UP, yawSpeed * dt))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading one of the four numbers as if it were an angle. Multiplying in the wrong order, so the ship turns around the world's axis and not its own. Converting to angles, adding a few degrees and converting back every frame. Storing a turn of more than half a circle, when a quaternion only knows the final pose. Keep the speed or the number of turns separately."
+   ]
+  ],
+  "related": [
+   [
+    "billboarding",
+    "Billboarding"
+   ],
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "normals",
+    "Normals"
+   ]
+  ]
+ },
+ {
+  "slug": "anti-aliasing",
+  "num": "53",
+  "name": "Anti-aliasing",
+  "level": "core",
+  "tagline": "smooth edges without blurring everything",
+  "text": "A fence wire blinks as you pan. A pixel center can miss the whole wire on one frame and land on it the next. ==MSAA== tests several positions for coverage, sharing much of the shading work. It costs extra storage and still misses sparkle inside a triangle. ==Temporal anti-aliasing== borrows samples from earlier frames, which can leave a trail if you follow the wrong surface.",
+  "sections": [
+   [
+    "When to use it",
+    "Always pick one AA method deliberately. MSAA for forward and VR renderers, temporal methods for deferred renderers with many small details, post-process AA when budgets are tiny."
+   ],
+   [
+    "Implementation example",
+    "```\n// MSAA: N coverage samples, 1 shade per pixel per triangle\ncolorTarget = createTarget(samples = 4); render(scene); resolve(colorTarget)\n// TAA: jitter + history\ncamera.projection = jitter(projection, halton(frameIndex))\ncurrent = render(scene)\nhistory = reproject(history, motionVectors)\noutput = lerp(clampToNeighbourhood(history, current), current, 0.1)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging AA on still screenshots. TAA without motion vectors on animated objects, which ghost. Sharpening hard enough to bring the crawl back. Post-process AA on text and UI. Expecting MSAA to fix shimmering specular or alpha-tested foliage (use alpha to coverage)."
+   ]
+  ],
+  "related": [
+   [
+    "upscaling",
+    "Upscaling: spatial and temporal"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ]
+  ],
+  "brain": {
+   "fact": "People can detect misalignments of a few arcseconds (hyperacuity), much finer than the spacing of foveal cones. The stair steps on an aliased edge are therefore visible even when individual pixels are too small to see.",
+   "source": {
+    "kind": "paper",
+    "title": "Spatial configurations for visual hyperacuity",
+    "by": "Gerald Westheimer, Suzanne P. McKee",
+    "year": 1977,
+    "venue": "Vision Research 17(8)",
+    "doi": "10.1016/0042-6989(77)90069-4",
+    "why": "Vernier-type misalignments of a few arcseconds are detectable, far finer than the spacing of foveal cones."
+   }
+  },
+  "family": {
+   "intro": "Anti-aliasing methods differ in where they find the missing detail: more samples, smarter edge filters, or previous frames.",
+   "rows": [
+    {
+     "name": "SSAA (supersampling)",
+     "when": "always available",
+     "idea": "Render at a higher resolution and average down.",
+     "cost": "very high (4× pixels for 2×2)",
+     "good": "fixes every kind of aliasing, the reference",
+     "bad": "rarely affordable",
+     "src": {
+      "ref": "A Survey of Temporal Antialiasing Techniques"
+     }
+    },
+    {
+     "name": "MSAA",
+     "when": "1990s hardware →",
+     "idea": "Several coverage samples per pixel at triangle edges, shaded once per pixel.",
+     "cost": "medium on forward renderers, high with deferred",
+     "good": "clean, stable geometry edges; cheap on tile-based mobile GPUs (the VR default)",
+     "bad": "does nothing for shader or texture aliasing; awkward with deferred G-buffers",
+     "src": {
+      "kind": "paper",
+      "title": "RealityEngine graphics",
+      "by": "Kurt Akeley",
+      "year": 1993,
+      "venue": "SIGGRAPH '93",
+      "doi": "10.1145/166117.166131"
+     }
+    },
+    {
+     "name": "FXAA",
+     "when": "2009, NVIDIA",
+     "idea": "One post-process pass that finds high-contrast edges in the final image and blurs along them.",
+     "cost": "very low",
+     "good": "drop-in, works on any renderer",
+     "bad": "softens textures and text; edges still crawl in motion",
+     "src": {
+      "ref": "FXAA"
+     }
+    },
+    {
+     "name": "SMAA",
+     "when": "2012",
+     "idea": "Morphological edge detection that recognizes edge shapes (L, Z, U patterns) and blends with precomputed areas; optional temporal and MSAA modes.",
+     "cost": "low",
+     "good": "sharper than FXAA, keeps text crisp",
+     "bad": "single-frame modes still shimmer on sub-pixel detail",
+     "src": {
+      "ref": "SMAA: Enhanced Subpixel Morphological Antialiasing"
+     }
+    },
+    {
+     "name": "TAA",
+     "when": "2014 →",
+     "idea": "Jitter the camera by a sub-pixel offset every frame and blend with the reprojected history, clamping history to the current neighborhood.",
+     "cost": "low",
+     "good": "handles shader and specular aliasing; the base for upscalers",
+     "bad": "blur, ghosting on moving and disoccluded pixels, needs motion vectors",
+     "src": {
+      "ref": "High Quality Temporal Supersampling"
+     }
+    },
+    {
+     "name": "ML upscalers (DLSS, FSR, XeSS)",
+     "when": "2020 →",
+     "idea": "Temporal accumulation at a lower internal resolution, with a trained network (DLSS, XeSS) or hand-tuned heuristics (FSR 2/3) deciding what history to keep.",
+     "cost": "low, and saves cost through lower internal resolution",
+     "good": "anti-aliasing and upscaling in one pass",
+     "bad": "vendor and hardware support differ; artifacts on particles and fast motion",
+     "src": {
+      "ref": "Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rasterization",
+  "num": "353",
+  "name": "Rasterization and barycentric coordinates",
+  "level": "deep",
+  "tagline": "Give a shared edge one owner and interpolate through perspective",
+  "text": "Two triangles make a sail, yet a bright diagonal appears when you blend them. A sample on the seam got shaded twice. An oriented ==edge function== measures which side of a line the sample occupies. A ==top-left rule== settles exact ties. Divide the three opposite-edge values by the triangle area to get ==barycentric coordinates==. Those weights interpolate screen values directly, but surface attributes need a correction for depth.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the gold corner. Each corner contributes a color. White squares on the diagonal mark double coverage. Turn off shared ties, then vary the depth ratio. The edge stays put while the mix of colors changes."
+   ],
+   [
+    "Common mistakes",
+    "Quantizing the shared vertices differently can open a crack even with correct tie handling. Reject zero-area triangles. Post-divide depth already varies linearly on screen, so correcting it like a UV bends the depth plane."
+   ]
+  ],
+  "related": [
+   [
+    "triangle-to-pixel",
+    "From triangle to pixel"
+   ],
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ]
+  ]
+ },
+ {
+  "slug": "z-fighting",
+  "num": "01",
+  "name": "Z-fighting",
+  "level": "deep",
+  "tagline": "Flicker where two surfaces share the same depth",
+  "text": "A road stripe breaks into moving dashes in the distance. The ==depth buffer== rounds paint and asphalt to the same number. With 24-bit fixed depth and a 0.1 m near plane, one step near 500 m spans about 15 cm. Move the near plane ten times closer and the step grows to roughly 1.5 m. With zero-to-one clip depth, ==reversed-Z== puts the far end near zero where floats have finer spacing. It costs a projection and comparison change across every depth reader, and identical faces still tie.",
+  "sections": [
+   [
+    "When to use it",
+    "Check for it whenever two surfaces nearly touch: decals, posters, road paint, water meeting a floor, overlapping modular pieces. If the flicker only shows far from the camera, look at the near plane first. If it shows up close, the surfaces really are in the same place."
+   ],
+   [
+    "Implementation example",
+    "```\n// smallest gap a 24-bit depth buffer can separate\nfunction depthGap(distance, near):\n    return distance * distance / (near * 2^24)\n\ncamera.near = 0.1  // try 0.3 in an outdoor game\ndecal.depthBias = -1  // pull toward the camera\nassert(depthGap(viewDistance, camera.near) < smallestGapInLevel)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lowering the near plane to stop the camera clipping into a wall. That trades one bug near the camera for flicker everywhere else, so move the camera instead. Raising the decal bias until the flicker stops, then finding the decal drawn through a thin wall or floating at a low angle. Testing only up close, when the problem grows with the square of the distance."
+   ]
+  ],
+  "related": [
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "triangle-to-pixel",
+    "From triangle to pixel"
+   ]
+  ]
+ },
+ {
+  "slug": "visibility-buffer",
+  "num": "354",
+  "name": "The visibility buffer",
+  "level": "deep",
+  "tagline": "Store the winning triangle and fetch its material later",
+  "text": "A wall hides most of a painted sail. Why write a normal, color and roughness for every tentative winner? A ==visibility buffer== records the visible instance and primitive at each sample. A second pass fetches its vertices and reconstructs the attributes. Burns and Hunt describe a four-byte encoding. That saves traffic only if the extra indirection, interpolation and scattered vertex reads cost less.\n\nThe numbers explain the appeal. At 3840×2160 there are about 8.3 million pixels; a G-buffer with five 32-bit targets writes roughly 166 MB a frame, and every overdrawn fragment pays its full material cost before losing the depth test. A 32-bit visibility buffer is about 33 MB, and materials run once per visible pixel. Unreal's ==Nanite== takes this further with a 64-bit buffer that packs depth above the IDs, so a single atomic max resolves visibility for tiny triangles.\n\nThe second pass has no quads of neighbouring pixels to compare, so it must compute ==analytic derivatives== from the triangle's barycentric gradients to pick mip levels, and it should group pixels by material so one tile does not run every shader. Scenes with few, large triangles and cheap materials often gain nothing.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the front sail across the back one. The left panel stores only winners. The right pass reads those IDs and rebuilds a pattern from the three vertices. Compare the storage totals at the same sample count."
+   ],
+   [
+    "Common mistakes",
+    "Two adjacent pixels can belong to unrelated triangles. Differencing their reconstructed UVs creates huge gradients and blurry seams. Alpha cutouts also need coverage information before an ID can win."
+   ]
+  ],
+  "related": [
+   [
+    "rasterization",
+    "Rasterization and barycentric coordinates"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
+   ]
+  ]
+ },
+ {
+  "slug": "bsp-trees",
+  "num": "99",
+  "name": "BSP trees",
+  "level": "deep",
+  "tagline": "split the level by its own walls once, and every view gets a free draw order",
+  "text": "Two crossing walls trade places as you turn. Sorting by wall center can never put both halves in the right order. A ==binary space partition== cuts straddling walls at a dividing line, then repeats on each side. Visit the camera side first and covered columns can stop early. A poor choice of cuts leaves many extra pieces, and moving walls can invalidate the order.",
+  "sections": [
+   [
+    "When to use it",
+    "Static, mostly planar indoor levels where you need exact visibility order or cheap point-in-region queries: software renderers, retro or tiny-memory targets, CSG level editors, and as the step before computing a PVS. Not for open worlds, dynamic geometry or dense meshes; use a BVH, octree or grid there."
+   ],
+   [
+    "Implementation example",
+    "```\nbuild(segs):\n    if convex(segs): return Leaf(segs)\n    p = chooseSplitter(segs)            // minimize splits and imbalance\n    front, back = [], []\n    for s in segs:\n        side = classify(s, p)\n        if side == FRONT: front.add(s)\n        elif side == BACK: back.add(s)\n        else: f, b = split(s, p); front.add(f); back.add(b)\n    return Node(p, build(front), build(back))\n\nrender(node, cam):                     // front to back\n    if node.isLeaf: drawSegs(node, clipAgainst(coveredColumns)); return\n    near, far = node.side(cam) == FRONT ? (node.front, node.back) : (node.back, node.front)\n    render(near, cam)\n    if allColumnsCovered(): return\n    if boxVisible(far.bbox, cam, coveredColumns): render(far, cam)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Choosing splitters only for balance, which explodes the polygon count through splits. Trying to put moving objects into the tree instead of a separate structure. Building the tree on the fly at load time for big levels and stalling. Using float epsilons inconsistently in classify, so slivers end up on both sides or neither, giving cracks and leaks. Assuming a BSP removes overdraw for free on a GPU, where an early depth pre-pass or occlusion culling is the real fix."
+   ]
+  ],
+  "related": [
+   [
+    "potentially-visible-sets",
+    "Potentially visible sets (PVS)"
+   ],
+   [
+    "portal-rendering",
+    "Portal rendering"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ],
+   [
+    "occlusion-culling",
+    "Occlusion culling"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "frustum-culling",
+    "Frustum culling"
+   ]
+  ]
+ }
+]

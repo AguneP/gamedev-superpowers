@@ -1,0 +1,1016 @@
+{
+ "keyframe-animation": [
+  {
+   "title": "Introduction to the animation features",
+   "by": "Godot Engine",
+   "why": "Author a track and compare key timing with playback.",
+   "kind": "doc",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "glTF 2.0 Specification: Skins",
+   "by": "Khronos Group",
+   "year": 2021,
+   "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+   "why": "The cleanest written definition of joints, inverse bind matrices and JOINTS_0 / WEIGHTS_0 vertex attributes, with at most 4 influences per set. Read the Skins section before writing an importer."
+  },
+  {
+   "kind": "docs",
+   "title": "Using AnimationTree: Root motion",
+   "by": "Godot Engine",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+   "why": "Pick a root bone track, then read position, rotation and scale deltas from the AnimationTree each frame."
+  }
+ ],
+ "skeletal-skinning": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Skinning with dual quaternions",
+   "by": "Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan",
+   "year": 2007,
+   "venue": "I3D 2007",
+   "doi": "10.1145/1230100.1230107",
+   "url": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
+   "why": "The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix."
+  },
+  {
+   "kind": "paper",
+   "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
+   "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis",
+   "year": 2014,
+   "url": "https://skinning.org/",
+   "why": "Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-time skeletal skinning with optimized centers of rotation",
+   "by": "Binh Huy Le, Jessica K. Hodgins",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016",
+   "doi": "10.1145/2897824.2925959",
+   "why": "A fix for the candy wrapper that keeps the weights and the shader nearly unchanged, with a precomputed center of rotation for each vertex. Useful when dual quaternion bulging bothers you."
+  },
+  {
+   "kind": "article",
+   "title": "Understanding Slerp, Then Not Using It",
+   "by": "Jonathan Blow",
+   "year": 2004,
+   "url": "http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/",
+   "why": "Why animation systems blend rotations with a normalized lerp (nlerp) instead of slerp: nearly the same path, much cheaper, and what an animation blend actually needs."
+  },
+  {
+   "kind": "docs",
+   "title": "glTF 2.0 Specification: Skins",
+   "by": "Khronos Group",
+   "year": 2021,
+   "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+   "why": "The cleanest written definition of joints, inverse bind matrices and JOINTS_0 / WEIGHTS_0 vertex attributes, with at most 4 influences per set. Read the Skins section before writing an importer."
+  },
+  {
+   "kind": "article",
+   "title": "Animation Compression: Table of Contents",
+   "by": "Nicholas Frechette",
+   "year": 2016,
+   "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc",
+   "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone."
+  },
+  {
+   "kind": "code",
+   "title": "Animation Compression Library (ACL)",
+   "by": "Nicholas Frechette",
+   "year": 2017,
+   "url": "https://github.com/nfrechette/acl",
+   "why": "Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size."
+  },
+  {
+   "kind": "docs",
+   "title": "Skeletal Mesh Rendering Paths in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine",
+   "why": "How a real engine skins: GPU vertex shader, compute Skin Cache, Deformer Graph, bone limits per section, default versus unlimited bone influences."
+  },
+  {
+   "book": "gpugems",
+   "where": "Ch. 4 Animation in the \"Dawn\" Demo",
+   "why": "A complete early GPU skinning walkthrough, including how bone matrices reach the vertex shader and how it combines with blend shapes."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 12 Animation Systems",
+   "why": "Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer."
+  }
+ ],
+ "root-motion": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Code vs Data Driven Displacement",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement",
+   "why": "The best explanation of the trade-off: a code-driven simulation object against the data-driven character, and the options (sync, adjust, clamp, foot lock) with working code and a web demo."
+  },
+  {
+   "kind": "paper",
+   "title": "Motion warping",
+   "by": "Andrew Witkin, Zoran Popovic",
+   "year": 1995,
+   "venue": "SIGGRAPH 1995",
+   "doi": "10.1145/218380.218422",
+   "why": "The original idea: edit a clip with a small set of warped constraints so it still looks like itself but hits new targets. Every engine's motion warping descends from it."
+  },
+  {
+   "kind": "paper",
+   "title": "Footskate cleanup for motion capture editing",
+   "by": "Lucas Kovar, John Schreiner, Michael Gleicher",
+   "year": 2002,
+   "venue": "Symposium on Computer Animation 2002",
+   "doi": "10.1145/545261.545277",
+   "why": "Why feet slide when clips are edited or driven by code, and a method to detect contacts and pin the feet again."
+  },
+  {
+   "kind": "docs",
+   "title": "Root Motion in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine",
+   "why": "Enable Root Motion, Root Lock options and the Root Motion Mode choices, and a warning that the graph update moves to the game thread."
+  },
+  {
+   "kind": "docs",
+   "title": "Motion Warping in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-warping-in-unreal-engine",
+   "why": "The Motion Warping component, warp windows in montages (Skew Warp, Scale) and a worked punch example that warps to a target point."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Networked Movement in the Character Movement Component",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine",
+   "why": "How montage root motion and Root Motion Sources travel through saved moves and corrections, and the warning that you must make sure the montages play on every machine."
+  },
+  {
+   "kind": "docs",
+   "title": "How Root Motion works",
+   "by": "Unity",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/RootMotion.html",
+   "why": "Body transform versus root transform, and what Bake Into Pose and Based Upon change in the clip settings."
+  },
+  {
+   "kind": "docs",
+   "title": "Using AnimationTree: Root motion",
+   "by": "Godot Engine",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+   "why": "Pick a root bone track, then read position, rotation and scale deltas from the AnimationTree each frame."
+  },
+  {
+   "kind": "docs",
+   "title": "Pose Warping in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine",
+   "why": "Orientation Warping and Stride Warping change the pose to match the capsule, the middle path between in-place and fully data-driven movement."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 12 Animation Systems",
+   "why": "How engines extract and apply the root transform and where the animation update sits relative to physics."
+  }
+ ],
+ "retargeting": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "IK Rig Animation Retargeting in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine",
+   "why": "The most complete practical guide: an IK Rig per skeleton with retarget chains and a pelvis, an IK Retargeter asset, and editing the Retarget Pose with Auto Align to cancel T-pose versus A-pose differences."
+  },
+  {
+   "kind": "docs",
+   "title": "Retargeting Operation Stack",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/retargeting-operation-stack-in-unreal-engine",
+   "why": "The newer, more explicit structure: ops for Pelvis Motion, FK Chains (rotation and translation modes), Run IK Rig, Pin Bones, Stretch Chains, Pole Vector Alignment and Root Motion, showing each step a retargeter needs."
+  },
+  {
+   "kind": "docs",
+   "title": "Retarget humanoid animation (Unity manual)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting",
+   "why": "Unity's Humanoid workflow: set Animation Type to Humanoid, create the avatar from the model in a T-stance, then play the same Animator Controller on another humanoid."
+  },
+  {
+   "kind": "docs",
+   "title": "Configuring the Avatar (Unity manual)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/current/manual/assets-and-media/asset-types/models/importing/configuringthe-avatar",
+   "why": "The mapping rules: at least 15 bones, Automap, Enforce T-Pose, the 'Character not in T-Pose' warning, Copy From Other Avatar, and Muscles and Settings."
+  },
+  {
+   "kind": "docs",
+   "title": "Retargeting 3D Skeletons (Godot manual)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html",
+   "why": "Godot's import-time workflow: a BoneMap with SkeletonProfileHumanoid, Remove Tracks options, and the Rest Fixer (Normalize Position Tracks, Overwrite Axis, Fix Silhouette)."
+  },
+  {
+   "kind": "docs",
+   "title": "RetargetModifier3D (Godot class reference)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_retargetmodifier3d.html",
+   "why": "Runtime retargeting as a SkeletonModifier3D: a profile, an enable mask for position, rotation and scale, use_global_pose and copy_bone_skin_scale."
+  },
+  {
+   "kind": "paper",
+   "title": "Retargetting Motion to New Characters",
+   "by": "Michael Gleicher",
+   "year": 1998,
+   "venue": "SIGGRAPH 98",
+   "doi": "10.1145/280814.280820",
+   "url": "https://graphics.cs.wisc.edu/Papers/1998/Gle98/",
+   "why": "The foundational paper: adapt a motion to a figure with the same structure but different segment lengths by keeping features such as foot plants as constraints and solving a spacetime problem that keeps the frequency content of the original."
+  },
+  {
+   "kind": "paper",
+   "title": "Footskate Cleanup for Motion Capture Editing",
+   "by": "Lucas Kovar, John Schreiner, Michael Gleicher",
+   "year": 2002,
+   "venue": "SCA 2002",
+   "url": "https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/",
+   "why": "Fixes skating after editing or retargeting: it satisfies footplant constraints exactly with smooth changes, needs no nonlinear optimisation, and lets leg length change slightly. The algorithm behind many game foot-lock fixes."
+  },
+  {
+   "kind": "docs",
+   "title": "Animation Rigging: constraint components",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/ConstraintComponents.html",
+   "why": "The IK constraints you layer on a retargeted pose in Unity: Two Bone IK, Chain IK, Multi-Aim, Override Transform and Damped Transform."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 12 Animation Systems",
+   "why": "Covers skeletons, local and global poses, blending and retargeting inside a full animation pipeline, so you can see where retargeting sits in an engine."
+  }
+ ],
+ "procedural-animation": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Animation Bootcamp: An Indie Approach to Procedural Animation",
+   "by": "David Rosen (Wolfire Games)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach",
+   "why": "How a small studio gets fluid, interactive animation from a handful of keyframes and simple procedural rules, with examples from Overgrowth, Receiver and Black Shades. Free on GDC Vault."
+  },
+  {
+   "kind": "talk",
+   "title": "The Rain World Animation Process",
+   "by": "Joar Jakobsson, James Therrien",
+   "year": 2017,
+   "venue": "GDC Animation Bootcamp",
+   "url": "https://www.youtube.com/watch?v=sVntwsrjNe4",
+   "why": "A whole bestiary animated by code: creatures built from points and segments, with legs that reach for terrain. A good look at what procedural animation costs the animator and what it buys."
+  },
+  {
+   "kind": "talk",
+   "title": "Fitting the World: A Biomechanical Approach to Foot IK",
+   "by": "Clifford Roche, Carlos Torres-Cros (Ubisoft)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical",
+   "why": "Why reactive foot IK looks sluggish or snappy on Assassin's Creed terrain, and how a predictive, biomechanically modelled solution keeps more of the original animation. Free on GDC Vault."
+  },
+  {
+   "kind": "talk",
+   "title": "IK Rig: Procedural Pose Animation",
+   "by": "Alexander Bereznyak (Ubisoft)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1022984/IK-Rig-Procedural-Pose",
+   "why": "A runtime IK system that reshapes base animations for uneven terrain, props, other characters and character state. Shows where procedural pose editing goes when it is a whole system."
+  },
+  {
+   "kind": "article",
+   "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://www.theorangeduck.com/page/spring-roll-call",
+   "why": "Dampers and springs derived step by step, with exact (timestep-safe) code, half-life parameters and uses in animation and camera work. Copy the critically damped spring from here."
+  },
+  {
+   "kind": "video",
+   "title": "Giving Personality to Procedural Animations using Math",
+   "by": "t3ssel8r",
+   "year": 2022,
+   "url": "https://www.youtube.com/watch?v=KPoeNZZ6H4s",
+   "why": "A visual walk through a second-order system for secondary motion: frequency, damping and response, and how those three numbers turn a stiff follow into a character with personality."
+  },
+  {
+   "kind": "docs",
+   "title": "Control Rig Full-Body IK in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine",
+   "why": "Setting up the position-based Full Body IK node: root, bone settings with limits and preferred angles, and effectors for head, hands and feet."
+  },
+  {
+   "kind": "docs",
+   "title": "Animation Rigging",
+   "by": "Unity",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html",
+   "why": "Constraints that add procedural motion on top of clips: Two Bone IK, Chain IK, Multi-Aim, Damped Transform and more, built on C# Animation Jobs."
+  },
+  {
+   "kind": "article",
+   "title": "Inverse Kinematics Returns to Godot 4.6",
+   "by": "Silc Renew",
+   "year": 2025,
+   "url": "https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/",
+   "why": "The new IKModifier3D family (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D) explained by its author, including what 'deterministic' means for IK."
+  }
+ ],
+ "secondary-motion": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://theorangeduck.com/page/spring-roll-call",
+   "why": "Exact, frame-rate-independent solutions for dampers and springs (the half-life form 1 - 2^(-dt/halflife), critically damped and under-damped springs), with code and plots. The cleanest base for any lag-and-settle effect."
+  },
+  {
+   "kind": "paper",
+   "title": "Advanced Character Physics",
+   "by": "Thomas Jakobsen (IO Interactive)",
+   "year": 2001,
+   "venue": "GDC 2001",
+   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf",
+   "why": "Verlet integration, constraint relaxation and the Hitman cloth: stick constraints between particles, one iteration per frame, and a square-root-free approximation. About fifty lines gets a working cape."
+  },
+  {
+   "kind": "docs",
+   "title": "VRMC_springBone-1.0",
+   "by": "VRM Consortium",
+   "year": 2023,
+   "url": "https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md",
+   "why": "A standard spring-bone model with named parameters (stiffness, gravityPower, gravityDir, dragForce, hitRadius), sphere and capsule colliders, a centre node, and a reference Verlet update you can copy."
+  },
+  {
+   "kind": "paper",
+   "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+   "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+   "year": 2016,
+   "venue": "MIG 2016",
+   "doi": "10.1145/2994258.2994272",
+   "url": "http://mmacklin.com/xpbd.pdf",
+   "why": "Fixes the long-standing problem that PBD stiffness depends on the time step and iteration count, by adding a compliance term. Read the abstract and introduction to see why cloth tuned at 60 Hz stops feeling right at 120."
+  },
+  {
+   "kind": "article",
+   "title": "Ten Minute Physics 14: The secret of cloth simulation (notes and demo)",
+   "by": "Matthias Muller",
+   "year": 2022,
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf",
+   "why": "The notes and live demo (14-cloth.html): cloth barely stretches, so use zero-compliance XPBD edge constraints, leave bending as the one parameter, and build it in about 150 lines."
+  },
+  {
+   "kind": "talk",
+   "title": "Strand-based Hair Rendering in Frostbite",
+   "by": "Sebastian Tafuri (EA Frostbite)",
+   "year": 2019,
+   "venue": "SIGGRAPH 2019, Advances in Real-Time Rendering",
+   "url": "https://www.advances.realtimerendering.com/s2019/hair_presentation_final.pdf",
+   "why": "Cards versus strands in a shipping engine: points and constraints on a grid, measured costs (10,000 strands, 240,000 points, 4.7 ms physics on PS4), and the plan to simulate only a fraction of the strands."
+  },
+  {
+   "kind": "docs",
+   "title": "AMD TressFX",
+   "by": "AMD GPUOpen",
+   "year": 2017,
+   "url": "https://gpuopen.com/tressfx/",
+   "why": "AMD's open-source GPU hair library (MIT): bone skinning for strand roots, signed-distance-field collision, shock propagation and local shape constraints, with an Unreal Engine patch."
+  },
+  {
+   "kind": "docs",
+   "title": "Panel Cloth Editor overview (Chaos Cloth)",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/panel-cloth-editor-overview",
+   "why": "Epic's current cloth authoring path: a Dataflow graph, XPBD cloth constraints and level-set collision, from UE 5.3 on."
+  },
+  {
+   "kind": "docs",
+   "title": "SpringBoneSimulator3D (Godot class reference)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html",
+   "why": "Godot's built-in spring bones: chains from a root to an end bone, per-joint stiffness, drag and gravity, collision children, external force for wind, and the warning about scaled skeletons."
+  },
+  {
+   "book": "illusion",
+   "where": "The principles of follow-through and overlapping action",
+   "why": "Where the idea comes from: parts of a body stop at different times, and loose parts drag, overshoot and settle. Read it to know what the simulation should look like before tuning numbers."
+  }
+ ],
+ "facial-animation": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Practice and Theory of Blendshape Facial Models",
+   "by": "J.P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng",
+   "year": 2014,
+   "venue": "Eurographics 2014 State of the Art Reports",
+   "url": "https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf",
+   "why": "The survey of the whole technique: delta blendshapes, FACS-based targets, combination (corrective) shapes, local control, and why hundreds of targets are mostly combinations. Gollum's face had 675 targets. This is an author-hosted adapted copy; the published record is DOI 10.2312/egst.20141042."
+  },
+  {
+   "kind": "docs",
+   "title": "ARFaceAnchor.BlendShapeLocation",
+   "by": "Apple",
+   "year": 2026,
+   "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation",
+   "why": "The reference list of the 52 ARKit coefficients (eyes 14, mouth and jaw 27, brows, cheeks and nose 10, tongue 1), each 0.0 neutral to 1.0 maximum, with left and right relative to the face. The de facto standard set for capture and lip sync."
+  },
+  {
+   "kind": "article",
+   "title": "Facial Action Coding System",
+   "by": "Paul Ekman Group",
+   "year": 2002,
+   "url": "https://www.paulekman.com/facial-action-coding-system/",
+   "why": "What FACS is: an anatomical system that breaks visible facial movement into action units. Animators and computer scientists use it as the vocabulary for shapes and capture. The manual itself is first published 1978 and revised 2002."
+  },
+  {
+   "kind": "paper",
+   "title": "Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation",
+   "by": "J.P. Lewis, Matt Cordner, Nickson Fong",
+   "year": 2000,
+   "venue": "SIGGRAPH 2000",
+   "doi": "10.1145/344779.344862",
+   "why": "The origin of corrective shapes driven by pose: extra sculpted shapes that switch on near a given pose or weight combination, used for joints and for faces."
+  },
+  {
+   "kind": "paper",
+   "title": "JALI: An Animator-Centric Viseme Model for Expressive Lip Synchronization",
+   "by": "Pif Edwards, Chris Landreth, Eugene Fiume, Karan Singh",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016",
+   "doi": "10.1145/2897824.2925984",
+   "url": "https://www.dgp.toronto.edu/~elf/JALISIG16.pdf",
+   "why": "Lip sync from an audio track and a transcript by modelling jaw and lip as two separate controls on a FACS-based rig, so the same phoneme can look different when whispered or shouted. The paper behind most modern procedural lip sync."
+  },
+  {
+   "kind": "article",
+   "title": "Cyberpunk 2077: a new look at JALI tech for facial animation",
+   "by": "Arti Sergeev (80.lv)",
+   "year": 2020,
+   "url": "https://80.lv/articles/cyberpunk-2077-a-new-look-at-jali-tech-for-facial-animation",
+   "why": "A shipped-game account of audio-driven facial animation: it quotes the Cyberpunk 2077 team on using JALI to animate dialogue. The SIGGRAPH 2020 talk 'JALI-Driven Expressive Facial Animation and Multilingual Speech in Cyberpunk 2077' (DOI 10.1145/3388767.3407339) has the detail."
+  },
+  {
+   "kind": "code",
+   "title": "Rhubarb Lip Sync",
+   "by": "Daniel S. Wolf",
+   "year": 2015,
+   "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+   "why": "Command-line lip sync for 2D and simple 3D: a WAV or Ogg file in, a timed list of 6 to 9 mouth shapes (A to H, X) out as TSV, XML or JSON. English by default; a phonetic recogniser works for other languages."
+  },
+  {
+   "kind": "paper",
+   "title": "Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters",
+   "by": "Javier von der Pahlen, Jorge Jimenez, Etienne Danvoye, Paul Debevec, Graham Fyffe, Oleg Alexander",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014 course notes",
+   "url": "https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf",
+   "why": "How a scanned blendshape face was compressed for a game: the blendshape animation fitted to about 70 bones and a 3,000-point mesh, with stress-driven maps for wrinkles on top. A model for trading shapes for bones."
+  },
+  {
+   "kind": "docs",
+   "title": "MetaHuman Animator",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/metahuman/metahuman-animator-in-unreal-engine",
+   "why": "Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth. Results arrive as animation curves on an Animation Sequence or Level Sequence."
+  }
+ ],
+ "ragdolls": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Advanced Character Physics",
+   "by": "Thomas Jakobsen (IO Interactive)",
+   "year": 2001,
+   "venue": "GDC 2001",
+   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf",
+   "why": "The Hitman paper behind game ragdolls: bodies as Verlet particles tied by distance constraints, solved by relaxation, giving 'unique death animations' that react to the level. Section 6 extends it to articulated bodies with angle limits."
+  },
+  {
+   "kind": "code",
+   "title": "Jolt Physics: Ragdoll.h",
+   "by": "Jorrit Rouwe",
+   "year": 2026,
+   "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h",
+   "why": "A shipping ragdoll API in one header: SetPose and GetPose, DriveToPoseUsingKinematics, DriveToPoseUsingMotors (previous and current pose give the target velocity too), DisableParentChildCollisions, CalculateConstraintPriorities and Stabilize."
+  },
+  {
+   "kind": "docs",
+   "title": "Jolt Physics documentation: constraint motors",
+   "by": "Jorrit Rouwe",
+   "year": 2026,
+   "url": "https://jrouwe.github.io/JoltPhysics/",
+   "why": "Defines the motor force as stiffness x position error + damping x velocity error, offers a frequency and damping-ratio form, and warns that a frequency above half the simulation rate is unstable. The numbers to start a powered ragdoll from."
+  },
+  {
+   "kind": "paper",
+   "title": "Stable Proportional-Derivative Controllers",
+   "by": "Jie Tan, Karen Liu, Greg Turk",
+   "year": 2011,
+   "venue": "IEEE Computer Graphics and Applications",
+   "doi": "10.1109/MCG.2011.30",
+   "url": "https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf",
+   "why": "Why high-gain PD joints explode at large steps, and a reformulation that uses the next step's position and velocity so gains can be arbitrarily high. Read it when your motors need to be stiff."
+  },
+  {
+   "kind": "paper",
+   "title": "SIMBICON: Simple Biped Locomotion Control",
+   "by": "KangKang Yin, Kevin Loken, Michiel van de Panne",
+   "year": 2007,
+   "venue": "SIGGRAPH 2007",
+   "doi": "10.1145/1276377.1276509",
+   "url": "https://www.cs.ubc.ca/~van/papers/Simbicon.htm",
+   "why": "A small state machine of target poses, each joint tracking its target with a PD controller, plus balance feedback on the swing hip. The clearest account of how a pose-following body stays on its feet; gains kp = 300 and kd = 30 are given."
+  },
+  {
+   "kind": "docs",
+   "title": "Creating and applying a Physical Animation Profile",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine",
+   "why": "Epic's own recipe for a powered ragdoll: assign bodies to a profile, start from 1000, 100, 1000, 100, 0, 0, then apply it below a bone together with Set All Bodies Below Simulate Physics."
+  },
+  {
+   "kind": "docs",
+   "title": "Configurable Joint (Unity manual)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/joints-section/create-configurable-joint/class-configurable-joint",
+   "why": "The joint to build a Unity powered ragdoll from: Target Rotation, Rotation Drive Mode, Position Spring, Position Damper, Maximum Force and Projection Mode, with the note that Target Rotation is relative to the attached body."
+  },
+  {
+   "kind": "docs",
+   "title": "Ragdoll System (Godot manual)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html",
+   "why": "Create Physical Skeleton, PhysicalBone3D joints and partial ragdolls with PhysicalBoneSimulator3D, including the default pin joint that 'crumples' until you set cone and hinge limits."
+  },
+  {
+   "kind": "code",
+   "title": "Hairibar.Ragdoll: powered ragdolls for Unity",
+   "by": "Aitor Iribar",
+   "year": 2021,
+   "url": "https://github.com/hairibar/Hairibar.Ragdoll",
+   "why": "A readable open-source powered ragdoll: an animated Target and a physical Ragdoll, forces each step to follow, alpha from physics to animation, and a README listing the real problems (shock stability, collision vibration, snapping on switch) and the fixes."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 12 Animation Systems and Ch. 13 Collision and Rigid Body Dynamics",
+   "why": "Places ragdolls between the animation pipeline and the physics engine: how a pose becomes bodies and joints, and how the result is blended back."
+  },
+  {
+   "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
+   "by": "Jorrit Rouwe",
+   "why": "Examine the job structure of a shipped multithreaded physics engine.",
+   "kind": "talk",
+   "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
+   "year": 2022
+  },
+  {
+   "kind": "talk",
+   "title": "Diablo 3 Ragdolls",
+   "by": "Erin Catto",
+   "year": 2012,
+   "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
+   "why": "Slides 35–40 show how Blizzard handled mismatched joint limits, sampled linear and angular velocities from animation and dealt with limbs caught in terrain."
+  },
+  {
+   "kind": "article",
+   "title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria",
+   "by": "Brandon Boyer",
+   "year": 2007,
+   "url": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria",
+   "why": "NaturalMotion confirmed that Rockstar used Euphoria for interactive character animation in GTA IV. The announcement describes motor control and muscle simulation."
+  },
+  {
+   "kind": "docs",
+   "title": "Animation Pose Snapshot",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine",
+   "why": "Follow the Blueprint example from a simulated fall through a saved pose into a get-up montage. Check which bones the current level of detail captures."
+  }
+ ],
+ "active-ragdolls": [
+  {
+   "kind": "code",
+   "title": "Jolt Physics: Ragdoll.h",
+   "by": "Jorrit Rouwe",
+   "year": 2026,
+   "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h",
+   "why": "A shipping ragdoll API in one header: SetPose and GetPose, DriveToPoseUsingKinematics, DriveToPoseUsingMotors (previous and current pose give the target velocity too), DisableParentChildCollisions, CalculateConstraintPriorities and Stabilize.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Jolt Physics documentation: constraint motors",
+   "by": "Jorrit Rouwe",
+   "year": 2026,
+   "url": "https://jrouwe.github.io/JoltPhysics/",
+   "why": "Defines the motor force as stiffness x position error + damping x velocity error, offers a frequency and damping-ratio form, and warns that a frequency above half the simulation rate is unstable. The numbers to start a powered ragdoll from."
+  },
+  {
+   "kind": "paper",
+   "title": "Stable Proportional-Derivative Controllers",
+   "by": "Jie Tan, Karen Liu, Greg Turk",
+   "year": 2011,
+   "venue": "IEEE Computer Graphics and Applications",
+   "doi": "10.1109/MCG.2011.30",
+   "url": "https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf",
+   "why": "Why high-gain PD joints explode at large steps, and a reformulation that uses the next step's position and velocity so gains can be arbitrarily high. Read it when your motors need to be stiff."
+  },
+  {
+   "kind": "talk",
+   "title": "Physics Driven Ragdolls and Animation at EA: From Sports to Star Wars",
+   "by": "Jalpesh Sachania",
+   "year": 2018,
+   "url": "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation",
+   "why": "Frostbite’s production tradeoffs for following animation, responding to collisions and sending feedback to the animation system."
+  },
+  {
+   "kind": "article",
+   "title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria",
+   "by": "Brandon Boyer",
+   "year": 2007,
+   "url": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria",
+   "why": "NaturalMotion confirmed that Rockstar used Euphoria for interactive character animation in GTA IV. The announcement describes motor control and muscle simulation."
+  },
+  {
+   "kind": "docs",
+   "title": "Creating and applying a Physical Animation Profile",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine",
+   "why": "Epic's own recipe for a powered ragdoll: assign bodies to a profile, start from 1000, 100, 1000, 100, 0, 0, then apply it below a bone together with Set All Bodies Below Simulate Physics."
+  },
+  {
+   "kind": "docs",
+   "title": "Configurable Joint (Unity manual)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/joints-section/create-configurable-joint/class-configurable-joint",
+   "why": "The joint to build a Unity powered ragdoll from: Target Rotation, Rotation Drive Mode, Position Spring, Position Damper, Maximum Force and Projection Mode, with the note that Target Rotation is relative to the attached body."
+  },
+  {
+   "kind": "code",
+   "title": "Hairibar.Ragdoll: powered ragdolls for Unity",
+   "by": "Aitor Iribar",
+   "year": 2021,
+   "url": "https://github.com/hairibar/Hairibar.Ragdoll",
+   "why": "A readable open-source powered ragdoll: an animated Target and a physical Ragdoll, forces each step to follow, alpha from physics to animation, and a README listing the real problems (shock stability, collision vibration, snapping on switch) and the fixes."
+  }
+ ],
+ "physical-hit-reactions": [
+  {
+   "kind": "docs",
+   "title": "Ragdoll System (Godot manual)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html",
+   "why": "Create Physical Skeleton, PhysicalBone3D joints and partial ragdolls with PhysicalBoneSimulator3D, including the default pin joint that 'crumples' until you set cone and hinge limits.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Rigidbody.AddForceAtPosition",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/addforceatposition",
+   "why": "Applying a force away from the center also creates torque. A point far outside the body can generate excessive spin."
+  },
+  {
+   "kind": "docs",
+   "title": "Creating and applying a Physical Animation Profile",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine",
+   "why": "Epic's own recipe for a powered ragdoll: assign bodies to a profile, start from 1000, 100, 1000, 100, 0, 0, then apply it below a bone together with Set All Bodies Below Simulate Physics."
+  },
+  {
+   "kind": "talk",
+   "title": "Physics Driven Ragdolls and Animation at EA: From Sports to Star Wars",
+   "by": "Jalpesh Sachania",
+   "year": 2018,
+   "url": "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation",
+   "why": "Frostbite’s production tradeoffs for following animation, responding to collisions and sending feedback to the animation system."
+  },
+  {
+   "kind": "article",
+   "title": "How ‘Grand Theft Auto VI’ pushes the boundaries of video game physics",
+   "by": "Niamh Ordner",
+   "year": 2026,
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/11/21/how-grand-theft-auto-vi-pushes-the-boundaries-of-video-game-physics",
+   "why": "Squirrel Eiserloh describes how a passenger reacts to a car impact. He is an outside observer. Use his example to study overlapping movements, without inferring which middleware Rockstar used."
+  }
+ ],
+ "balance-and-recovery": [
+  {
+   "kind": "docs",
+   "title": "Animation Pose Snapshot",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine",
+   "why": "Follow the Blueprint example from a simulated fall through a saved pose into a get-up montage. Check which bones the current level of detail captures.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "SIMBICON: Simple Biped Locomotion Control",
+   "by": "KangKang Yin, Kevin Loken, Michiel van de Panne",
+   "year": 2007,
+   "venue": "SIGGRAPH 2007",
+   "doi": "10.1145/1276377.1276509",
+   "url": "https://www.cs.ubc.ca/~van/papers/Simbicon.htm",
+   "why": "A small state machine of target poses, each joint tracking its target with a PD controller, plus balance feedback on the swing hip. The clearest account of how a pose-following body stays on its feet; gains kp = 300 and kd = 30 are given."
+  },
+  {
+   "kind": "docs",
+   "title": "Physics.CheckCapsule",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/checkcapsule",
+   "why": "Test the proposed standing capsule for overlaps and filter out the character’s own colliders."
+  },
+  {
+   "kind": "talk",
+   "title": "Diablo 3 Ragdolls",
+   "by": "Erin Catto",
+   "year": 2012,
+   "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
+   "why": "Slides 35–40 show how Blizzard handled mismatched joint limits, sampled linear and angular velocities from animation and dealt with limbs caught in terrain."
+  }
+ ],
+ "chain-ik": [
+  {
+   "kind": "paper",
+   "title": "FABRIK: A fast, iterative solver for the Inverse Kinematics problem",
+   "by": "Andreas Aristidou, Joan Lasenby",
+   "year": 2011,
+   "venue": "Graphical Models",
+   "doi": "10.1016/j.gmod.2011.05.003",
+   "why": "A simple, fast IK solver for chains, widely used for feet, hands and spines in games.",
+   "first": true
+  },
+  {
+   "title": "CCDIKSolver",
+   "by": "Three.js",
+   "why": "Check link ordering, iteration limits and per-link rotation restrictions.",
+   "kind": "doc",
+   "url": "https://threejs.org/docs/pages/CCDIKSolver.html"
+  },
+  {
+   "title": "FABRIK Animation Blueprint in Unreal Engine",
+   "by": "Epic Games",
+   "why": "Compare precision, chain roots and iteration caps.",
+   "kind": "doc",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
+  },
+  {
+   "kind": "doc",
+   "title": "SkeletonModification2DFABRIK",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_skeletonmodification2dfabrik.html",
+   "why": "Inspect the chain, per-joint configuration, target and stopping controls in a planar engine solver."
+  }
+ ],
+ "dual-quaternion-skinning": [
+  {
+   "kind": "paper",
+   "title": "Skinning with dual quaternions",
+   "by": "Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan",
+   "year": 2007,
+   "venue": "I3D 2007",
+   "doi": "10.1145/1230100.1230107",
+   "url": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
+   "why": "The paper behind dual quaternion skinning. The page has the free PDF and a video that shows the candy-wrapper collapse of linear blend skinning next to the fix.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
+   "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis",
+   "year": 2014,
+   "url": "https://skinning.org/",
+   "why": "Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-time skeletal skinning with optimized centers of rotation",
+   "by": "Binh Huy Le, Jessica K. Hodgins",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016",
+   "doi": "10.1145/2897824.2925959",
+   "why": "A fix for the candy wrapper that keeps the weights and the shader nearly unchanged, with a precomputed center of rotation for each vertex. Useful when dual quaternion bulging bothers you."
+  }
+ ],
+ "animation-compression": [
+  {
+   "kind": "code",
+   "title": "Animation Compression Library (ACL)",
+   "by": "Nicholas Frechette",
+   "year": 2017,
+   "url": "https://github.com/nfrechette/acl",
+   "why": "Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size.",
+   "first": true
+  },
+  {
+   "title": "Error metrics",
+   "by": "Animation Compression Library",
+   "why": "See how object-space error accounts for the lever arm of a rotating joint.",
+   "kind": "doc",
+   "url": "https://nfrechette.github.io/acl/develop/error_metrics/"
+  },
+  {
+   "kind": "article",
+   "title": "Animation Compression: Table of Contents",
+   "by": "Nicholas Frechette",
+   "year": 2016,
+   "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc",
+   "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone."
+  }
+ ],
+ "inertialization": [
+  {
+   "kind": "talk",
+   "title": "Inertialization: High-Performance Animation Transitions in 'Gears of War'",
+   "by": "David Bollo (Microsoft)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation",
+   "why": "The blending method motion matching depends on: a decaying offset from the old pose instead of evaluating two animations, with the maths for vectors and quaternions. Free on GDC Vault.",
+   "first": true
+  },
+  {
+   "title": "Animation Blueprint Blend Nodes in Unreal Engine",
+   "by": "Epic Games",
+   "why": "Check inertialization placement, duration and the handling of outgoing notifications.",
+   "kind": "doc",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine"
+  },
+  {
+   "kind": "article",
+   "title": "Dead Blending",
+   "by": "Daniel Holden",
+   "year": 2023,
+   "url": "https://www.theorangeduck.com/page/dead-blending",
+   "why": "A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails."
+  }
+ ],
+ "motion-matching": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Motion Matching and The Road to Next-Gen Animation",
+   "by": "Simon Clavet (Ubisoft Montreal)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
+   "why": "The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault."
+  },
+  {
+   "kind": "talk",
+   "title": "Animation Bootcamp: Motion Matching: The Future of Games Animation...Today",
+   "by": "Kristjan Zadziuk (Ubisoft Toronto)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.gdcvault.com/play/1023478/Animation-Bootcamp-Motion-Matching-The",
+   "why": "The animator's side: how a team plans a capture so the database covers a character's moves, and what changes in the animator's job. His team is credited with the dance-card idea."
+  },
+  {
+   "kind": "paper",
+   "title": "Learned motion matching",
+   "by": "Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa",
+   "year": 2020,
+   "venue": "SIGGRAPH 2020",
+   "doi": "10.1145/3386569.3392440",
+   "url": "https://theorangeduck.com/page/learned-motion-matching",
+   "why": "Breaks motion matching into its steps (projector, stepper, decompressor) and replaces each with a small neural network, so memory stays flat as data grows. A clear step-by-step description of the plain algorithm too."
+  },
+  {
+   "kind": "code",
+   "title": "Motion-Matching (Learned Motion Matching example)",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://github.com/orangeduck/Motion-Matching",
+   "why": "A small C++ and raylib implementation you can read in an afternoon: the 27-value feature vector, feature weights, bounding-box search acceleration, 0.1 s search timer and inertialization are all in controller.cpp and database.h."
+  },
+  {
+   "kind": "article",
+   "title": "Code vs Data Driven Displacement",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement",
+   "why": "Shows how a motion-matched character and its simulation capsule stay together, and why the trajectory you feed the search must come from a simulation with the same acceleration as the data."
+  },
+  {
+   "kind": "talk",
+   "title": "Inertialization: High-Performance Animation Transitions in 'Gears of War'",
+   "by": "David Bollo (Microsoft)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation",
+   "why": "The blending method motion matching depends on: a decaying offset from the old pose instead of evaluating two animations, with the maths for vectors and quaternions. Free on GDC Vault."
+  },
+  {
+   "kind": "article",
+   "title": "Dead Blending",
+   "by": "Daniel Holden",
+   "year": 2023,
+   "url": "https://www.theorangeduck.com/page/dead-blending",
+   "why": "A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails."
+  },
+  {
+   "kind": "paper",
+   "title": "Motion graphs",
+   "by": "Lucas Kovar, Michael Gleicher, Frederic Pighin",
+   "year": 2002,
+   "venue": "SIGGRAPH 2002",
+   "doi": "10.1145/566654.566605",
+   "why": "The offline ancestor: build a graph of allowed transitions between mocap clips and walk it. Read it to see what motion matching replaced with a runtime search."
+  },
+  {
+   "kind": "docs",
+   "title": "Motion Matching in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine",
+   "why": "A full reference for the Pose Search plugin: schema channels, database search modes, blend and search-throttle settings, and the advice to use as few channels and samples as possible."
+  }
+ ],
+ "learned-motion-matching": [
+  {
+   "title": "Learned Motion Matching",
+   "by": "Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa",
+   "why": "Follow the training objectives for projection, stepping and decompression.",
+   "kind": "paper",
+   "url": "https://theorangeduck.com/media/uploads/other_stuff/Learned_Motion_Matching.pdf",
+   "year": 2020,
+   "first": true,
+   "venue": "SIGGRAPH 2020"
+  },
+  {
+   "kind": "code",
+   "title": "Motion-Matching (Learned Motion Matching example)",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://github.com/orangeduck/Motion-Matching",
+   "why": "A small C++ and raylib implementation you can read in an afternoon: the 27-value feature vector, feature weights, bounding-box search acceleration, 0.1 s search timer and inertialization are all in controller.cpp and database.h."
+  },
+  {
+   "kind": "talk",
+   "title": "Motion Matching and The Road to Next-Gen Animation",
+   "by": "Simon Clavet (Ubisoft Montreal)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
+   "why": "The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault."
+  },
+  {
+   "kind": "article",
+   "title": "Far Cry 6 – How AI Helped Animate Yara’s Hero",
+   "by": "Ubisoft interviewing Olivier Pomarez and Raphael Saint-Pierre",
+   "year": 2022,
+   "url": "https://www.ubisoft.com/en-us/game/far-cry/far-cry-6/news-updates/27176jslYNMPt7vBfCaRQ1/far-cry-6-how-ai-helped-animate-yaras-hero",
+   "why": "Compare the cost of the motion database in Far Cry 6 with the learned alternative Ubisoft was researching. The developers explicitly separate the prototype from the shipped game."
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "first-video-games": {
+  "question": "The same serve lands short at 15 Hz. Turning off the trail changes nothing. What should you compare first?",
+  "answers": [
+   "Replay the launch with smaller physics steps and log the first bounce",
+   "Keep the steps and draw more points between recorded positions",
+   "Increase the glow lifetime and measure the length of the streak"
+  ],
+  "why": "A finer integration changes the simulated positions. A longer trail only changes how long you can see the old ones.",
+  "practice": [
+   {
+    "question": "How can you make a low-gravity exhibit feel different while keeping the visitor’s controls familiar?",
+    "answers": [
+     "Keep the launch controls and reduce downward acceleration",
+     "Keep the flight model and slow the whole exhibit clock",
+     "Keep the trajectory and lengthen the trace on the screen"
+    ],
+    "why": "Reduced acceleration changes the path for a given launch. Slowing everything preserves the shape and also delays the controls."
+   },
+   {
+    "question": "The throw looks jerky, yet the logged positions match a smooth run at every physics tick. What can improve presentation?",
+    "answers": [
+     "Interpolate between adjacent simulation states for display",
+     "Add gravity on display frames between simulation updates",
+     "Change the launch speed in proportion to display refresh"
+    ],
+    "why": "Interpolation smooths the image without modifying the recorded flight."
+   }
+  ]
+ },
+ "spacewar-gravity": {
+  "question": "Adding a star makes the display flicker. Every frame also interprets the same ship outline. Which change keeps the new steering behavior?",
+  "answers": [
+   "Compile the outline once and reuse its drawing commands",
+   "Compute the star’s pull once at launch and keep it constant",
+   "Redraw the ship only when the player presses a control"
+  ],
+  "why": "The outline is stable. Gravity depends on the current position, and the ship moves even when the player releases the controls.",
+  "practice": [
+   {
+    "question": "Your probe circles the star but a shot fired alongside it travels straight. What isolates the cause?",
+    "answers": [
+     "Log which bodies receive the attraction update",
+     "Compare the persistence of the two glowing trails",
+     "Count the vertices used to draw each body"
+    ],
+    "why": "The force selection changes motion. The two display choices change how the path looks."
+   }
+  ]
+ },
+ "arcade-hardware": {
+  "question": "Players return every shot but cannot direct it. The code always reverses horizontal speed. Which change gives them aim?",
+  "answers": [
+   "Use the signed hit height to select the outgoing direction",
+   "Use the incoming horizontal speed to select the bounce angle",
+   "Use the total rally length to scale the speed after contact"
+  ],
+  "why": "Only the hit height lets a player aim by choosing where to meet the ball.",
+  "practice": [
+   {
+    "question": "The top and bottom ends of the paddle send the ball upward. Which input would cause that?",
+    "answers": [
+     "Taking the absolute value of the offset before binning",
+     "Clamping the signed offset to the height of the paddle",
+     "Reducing both speed components by the same fraction"
+    ],
+    "why": "Taking the magnitude discards which half made contact."
+   },
+   {
+    "question": "A ball jitters against a paddle for several frames after a hit. Which fix preserves the aim zones?",
+    "answers": [
+     "Resolve the overlap and accept only an approaching ball",
+     "Increase the number of zones near the paddle center",
+     "Recompute the outgoing direction on every overlapping frame"
+    ],
+    "why": "An outgoing ball can still overlap. Treating each overlap as another hit can trap it."
+   }
+  ]
+ },
+ "hardware-generations": {
+  "question": "A texture budget fits exactly. Artists double both dimensions of every image at the same format. What fits now?",
+  "answers": [
+   "One quarter of the original number of images",
+   "One half of the original number of images",
+   "The original count with twice the upload time"
+  ],
+  "why": "The number of rows and the pixels per row both double. Each image consumes four times the memory.",
+  "practice": [
+   {
+    "question": "Each room fits in memory by itself, yet the device crashes between rooms. Where should you capture memory?",
+    "answers": [
+     "While incoming resources overlap the outgoing room",
+     "After the new room has finished releasing the old one",
+     "Before any gameplay assets have started loading"
+    ],
+    "why": "A steady-state capture can miss the overlap that causes the peak."
+   },
+   {
+    "question": "Two signs share the same art. What actually saves texture memory?",
+    "answers": [
+     "Point both materials at one resident image",
+     "Create separate images with identical dimensions",
+     "Pack both copies into the same download archive"
+    ],
+    "why": "Storage compression and allocation are separate. Referencing one allocation avoids a duplicate at runtime."
+   }
+  ]
+ },
+ "tiles-and-sprites": {
+  "question": "Nine bullets share a row and the last bullet vanishes. You have unused sprite entries. What restores it without flicker?",
+  "answers": [
+   "Stagger the bullets so at most eight cross any scanline",
+   "Move the hidden bullet into an unused later sprite slot",
+   "Give the last bullet a different background palette"
+  ],
+  "why": "Selection counts vertical overlap. A later slot still loses on a crowded row.",
+  "practice": [
+   {
+    "question": "Every cloud changes when you repaint a pattern. How do you change one cloud only?",
+    "answers": [
+     "Duplicate its pattern and change the target cell’s index",
+     "Repaint the shared pattern after scrolling the camera",
+     "Update the sprite priority of the target background cell"
+    ],
+    "why": "All cells that point to one pattern reuse its pixels. A private copy breaks that link."
+   },
+   {
+    "question": "A row of aligned enemies flickers after you rotate sprite order. How do you tell whether rotation works?",
+    "answers": [
+     "Check that the missing entries change between frames",
+     "Check that all entries now draw on every crowded row",
+     "Check that the background uses fewer tile references"
+    ],
+    "why": "Rotation shares the loss over time. It cannot raise the per-line limit."
+   }
+  ]
+ },
+ "mode-7": {
+  "question": "The track rotates, but the road looks just as wide in the distance as it does under the car. How do you add depth?",
+  "answers": [
+   "Sample more map units per pixel near the horizon",
+   "Use the same larger sampling step on every row",
+   "Rotate the complete background a few degrees farther"
+  ],
+  "why": "A single affine transform preserves parallel lines. Row-dependent sampling lets the apparent width shrink with distance.",
+  "practice": [
+   {
+    "question": "Only the distant checks sparkle when you drive. Which change targets that artifact?",
+    "answers": [
+     "Choose a coarser filtered image for distant rows",
+     "Increase the contrast of neighboring source texels",
+     "Keep the near-row sampling rate for all rows"
+    ],
+    "why": "Distant pixels represent a large area. Averaging that footprint limits aliasing."
+   }
+  ]
+ },
+ "racing-the-beam": {
+  "question": "A display loop needs 77 cycles even on its shortest path. Which schedule can show a stable rocket on the VCS?",
+  "answers": [
+   "Plan a two-line update and hold the row between writes",
+   "Use a one-line update and borrow time from the next frame",
+   "Use a one-line update and ask WSYNC for a longer blank"
+  ],
+  "why": "A line has 76 CPU cycles. A deliberate pair gives 152. Synchronization waits for the next line and cannot stretch the current one.",
+  "practice": [
+   {
+    "question": "A background color write at the end of CPU cycle 24 sometimes leaves a sliver of the previous color. Why?",
+    "answers": [
+     "The write completes after the 68 blank color clocks",
+     "The write is too early for a line with 160 visible clocks",
+     "The write is ignored until the next vertical blank"
+    ],
+    "why": "Cycle 24 ends at color clock 72. The visible interval has already started."
+   },
+   {
+    "question": "A kernel fits on most rows but glitches on the row where a condition changes. What do you measure?",
+    "answers": [
+     "Cycle totals on each branch up to the affected write",
+     "Average cycles across all rows of the completed frame",
+     "Number of distinct colors across both branch outcomes"
+    ],
+    "why": "A single longer path can miss the local deadline even when average time looks safe."
+   }
+  ]
+ }
+}

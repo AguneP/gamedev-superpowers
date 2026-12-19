@@ -1,0 +1,127 @@
+{
+ "hitbox-hurtbox": {
+  "question": "A slash hits the first of two overlapping enemies and then goes harmless. Both should take one hit. What should reset at the next attack?",
+  "answers": [
+   "A set of victim IDs owned by this particular swing",
+   "A single damage flag shared across all targets",
+   "A cooldown on every hurtbox of the attacking actor"
+  ],
+  "why": "The identity of the swing and victim defines one hit. A single flag spends the swing on the first target.",
+  "practice": [
+   {
+    "question": "Why do fighting and action games separate a character's movement pushbox from its hurtbox and attack hitbox?",
+    "answers": [
+     "Attack arcs can overlap limbs cleanly without snagging walls or pushing bodies early",
+     "Physics engines cannot run trigger overlaps on the same collider used for world sweep",
+     "Hurtboxes can disable during startup frames while pushboxes also turn off mid-attack"
+    ],
+    "why": "A compact pushbox handles consistent ground and body separation, while hurtboxes and hitboxes can be tuned generously for fair combat readability without breaking movement."
+   }
+  ]
+ },
+ "raycasting": {
+  "question": "A switch behind a closed door activates when aimed at. The ray only tests switches. What changes?",
+  "answers": [
+   "Include solid blockers and inspect the closest valid hit",
+   "Collect all switch hits and activate the nearest switch",
+   "Move the ray origin forward by the thickness of a door"
+  ],
+  "why": "A filtered door cannot occlude anything. Test blockers and interactables in the same distance ordering.",
+  "practice": [
+   {
+    "question": "A character's ground check fires a single thin ray downward from their center, causing them to enter falling animation while their feet still visibly stand on a ledge. What fixes it?",
+    "answers": [
+     "Cast a sphere or capsule matching the character's foot radius instead of a zero-width ray",
+     "Double the downward ray's max distance so it reaches ledges farther below the character",
+     "Run the single center ray twice per frame to average out ledge misses"
+    ],
+    "why": "A zero-width center ray drops past a ledge edge as soon as the character's midpoint steps off. A sphere or capsule cast matches the physical width of the character's stance."
+   }
+  ]
+ },
+ "tunneling": {
+  "question": "A round projectile now casts a center ray but still clips the corner of cover. What preserves its silhouette?",
+  "answers": [
+   "Sweep a sphere of the projectile radius to its next center",
+   "Extend the center ray by one radius along its travel direction",
+   "Test the projectile sphere only at the two ends of its path"
+  ],
+  "why": "Extra length cannot catch a lateral graze. Sweeping the radius covers the full moving shape.",
+  "practice": [
+   {
+    "question": "Why should you enable Continuous Collision Detection (CCD) selectively on fast projectiles rather than turning it on for every crate in a 500-box pile?",
+    "answers": [
+     "Swept TOI tests cost far more per body and aren't needed when speed * dt < half thickness",
+     "CCD disables resting-contact sleep and friction damping, causing crate stacks to jitter apart",
+     "Swept solvers drop multi-contact manifolds, making stacked rigidbodies interpenetrate at rest"
+    ],
+    "why": "Check speed * fixedDt against half the object's thickness first. Slow or resting rigidbodies cannot tunnel, so reserving swept CCD for fast movers keeps frame times low."
+   }
+  ]
+ },
+ "spatial-partitioning": {
+  "question": "A sensor reaches 10 m. After shrinking cells from 10 m to 2 m it misses nearby pickups. What should the query cover?",
+  "answers": [
+   "All cells touched by the sensor bounds, followed by a distance test",
+   "Only the eight neighboring cells, followed by a longer distance test",
+   "Every fifth cell along each axis, followed by a bounds test"
+  ],
+  "why": "A 10 m radius can extend five small cells from the center. Candidates skipped by the grid never reach the fine test.",
+  "practice": [
+   {
+    "question": "Entity count grows from 50 to 500 in a flat arena. Roughly how much does naive all-pairs collision checking grow compared with a well-sized spatial grid?",
+    "answers": [
+     "Naive pairs jump ~100x (1,225 to 124,750), while a grid scales near linearly with local density",
+     "Naive pairs grow 10x linearly with count, matching a uniform grid until several thousand bodies",
+     "A uniform grid guarantees O(1) collision time per body regardless of how tightly entities clump"
+    ],
+    "why": "All-pairs checks grow as N*(N-1)/2 (O(N^2)), so 10x more objects means ~100x more tests. A grid keeps checks proportional to local neighbors—though dense clumping in one cell still degrades."
+   }
+  ]
+ },
+ "sweep-and-prune": {
+  "question": "A hallway produces almost every possible candidate when swept across its width. What should change first?",
+  "answers": [
+   "Sweep along its length and retain the width check",
+   "Discard the width check after generating candidates",
+   "Shrink proxy bounds until their projections separate"
+  ],
+  "why": "Longitudinal projections overlap less. Changing the sweep order can reduce work without changing the answer."
+ },
+ "separating-axis": {
+  "question": "A small crate stays embedded after moving it by the length of the interval intersection. Why?",
+  "answers": [
+   "Containment requires the shorter of two full exit distances",
+   "Every overlapping axis must contribute its penetration sum",
+   "The shortest polygon edge always determines penetration"
+  ],
+  "why": "The inner shadow may have to cross empty space inside the outer interval before its trailing edge leaves."
+ },
+ "kinematic-controller": {
+  "question": "A character speeds up parallel to walls after a late collision. Which quantity should be projected?",
+  "answers": [
+   "Only the displacement remaining after the hit",
+   "The entire displacement originally requested",
+   "The contact normal scaled by the original speed"
+  ],
+  "why": "The first part of the step already contributed tangential travel. Projecting the full vector counts it twice."
+ },
+ "conservative-advancement": {
+  "question": "A rotating blade has a stationary center. A translational speed bound reports no possible hit. What is missing?",
+  "answers": [
+   "An angular speed times radius bound for moving tips",
+   "Extra precision in the starting center coordinates",
+   "A shorter distance tolerance at the stationary pivot"
+  ],
+  "why": "The tip can travel even when the center is fixed. A bound must cover every point of both moving shapes."
+ },
+ "gjk-epa": {
+  "question": "GJK finds contact across the open notch of a U-shaped collider. Why does increasing iterations fail?",
+  "answers": [
+   "Extreme points describe the convex hull and bridge the notch",
+   "The support direction needs to be normalized twice per query",
+   "EPA must expand the simplex before the first GJK iteration"
+  ],
+  "why": "A support mapping cannot see interior concavities. Decompose the U into convex pieces or use a different query."
+ }
+}

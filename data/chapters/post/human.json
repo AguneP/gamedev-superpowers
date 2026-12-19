@@ -1,0 +1,828 @@
+[
+ {
+  "slug": "post-stack",
+  "num": "380",
+  "name": "The post-processing stack",
+  "level": "intro",
+  "tagline": "the image after the image: what happens to a frame between the renderer and your screen",
+  "text": "Take a screenshot of a modern game straight out of the renderer, before anything else touches it, and it looks wrong: lamps are flat white blobs, the sky clips, colors are dull and the edges of the frame look like a spreadsheet. The picture you know is made afterwards, by a ==post-processing stack==: a short chain of full-screen passes that each read the finished frame and write a new one.\n\nThe renderer writes ==HDR== values, so a lamp can be 30 times brighter than white paper. The stack then works in a fixed order. Bloom spreads the brightest light into a glow while the values are still HDR. Exposure and a ==tone mapper== squeeze everything into the 0 to 1 range a screen can show. A color grade gives the game its mood. Lens touches such as a vignette and film grain come last, then the UI is drawn on top, untouched.\n\nOrder matters because each pass can only use what the one before it left. Bloom after tone mapping has no bright values left to find, and grain before the grade gets tinted with everything else. Each layer is a pass over every pixel, so the stack costs a fixed slice of every frame, usually 1 to 3 ms at 1080p on a console, and more at 4K.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a stack in any 3D game that renders lighting in HDR: tone mapping alone is mandatory there, and bloom, grading and lens effects are the cheapest way to set a mood. Keep it small on mobile and standalone VR, where every full-screen pass costs bandwidth: tone map and grade in one pass, and drop the rest. A flat 2D game with hand-picked colors may need nothing but a final color grade."
+   ],
+   [
+    "Implementation example",
+    "```\n// one frame of a typical stack (Unity URP, Unreal and Godot all use this order)\nscene   = renderScene();               // RGBA16F, linear, values far above 1\nscene   = taa(scene, history, motion);  // anti-alias in HDR, before anything blurs\nscene   = depthOfField(scene, depth);\nscene   = motionBlur(scene, motion);\nbloom   = bloomMips(scene);             // 5-6 half-size mips, tent upsample\ncolor   = mix(scene, bloom, 0.05);\ncolor  *= exp2(exposureEV);\ncolor   = acesFit(color);               // now 0..1\ncolor   = lut3D(color);                 // 32^3 grade\ncolor   = vignette(grain(color));\nscreen  = toSRGB(color);\ndrawUI(screen);                         // after the stack, never through it\n```"
+   ],
+   [
+    "Common mistakes",
+    "Running bloom or exposure after the tone mapper, where bright values are already gone. Drawing the UI first, so it gets bloomed, graded and grained. One pass per effect with a new full-resolution target each time, when several (exposure, tone map, grade, vignette, grain) fit in a single uber pass. Leaving every effect at full strength because each one looked good alone."
+   ],
+   [
+    "Why it matters today",
+    "Almost every 3D game ships this stack, and it is where art direction meets rendering: the same lighting can look like a sunny cartoon or a gritty war film depending on the last 2 ms of the frame. Upscalers such as DLSS and FSR also slot into it, between the anti-aliasing and the post effects."
+   ]
+  ],
+  "related": [
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "color-grading",
+    "Color grading with LUTs"
+   ],
+   [
+    "lens-effects",
+    "Lens effects: chromatic aberration, vignette and grain"
+   ]
+  ]
+ },
+ {
+  "slug": "hdr-bloom",
+  "num": "146",
+  "name": "HDR rendering and bloom",
+  "level": "intro",
+  "tagline": "keep light brighter than white, then let it glow",
+  "text": "Point a camera at a street lamp at night and the lamp glows: light spills past its edges into the dark. Render that lamp into an ordinary 8-bit image and it is just a white disc, exactly as bright as a sheet of white paper, because the image cannot store anything brighter than 1.0.\n\n==HDR rendering== fixes the storage. Lighting goes into a floating-point buffer, usually 16-bit half floats, so a pixel can hold 1.0 for paper, 20 for a lamp and 5,000 for the sun, and a tone mapper squeezes it into screen range at the very end. ==Bloom== then fakes the glow a lens or an eye adds. It only works on HDR values, because only there is the lamp different from the paper. The modern recipe, from Jorge Jimenez's Call of Duty: Advanced Warfare talk (2014), needs no brightness threshold: shrink the HDR image through five or six half-size ==mip levels==, blur each a little on the way back up, add them together and mix about 4 percent of the result over the scene.\n\nThe cost is small because each mip has a quarter of the pixels of the one before, so the whole chain costs little more than one full-resolution pass, and the wide, soft tail of the glow comes almost free. The catch is flicker. One very hot pixel, a specular glint, can become a blinking blob, so the first downsample weights each pixel by 1 / (1 + brightness). Older games used a threshold and a big Gaussian or Kawase blur, which is easier to steer but costs more for the same width.",
+  "sections": [
+   [
+    "When to use it",
+    "Use HDR rendering in any 3D game with real lighting, emissive materials, sun or sky: it is the base for tone mapping, exposure and physically based lights. Use bloom when bright sources should feel bright: sun and sky, fire, neon, magic, lasers, specular glints on wet surfaces, and the transition into white-out flashes. Skip bloom when the art style is flat, crisp or pixel-perfect, when a bright area is the result of clipped values rather than real light, or on a very weak GPU where a full-screen mip chain costs more than the effect is worth. In a 2D game you can fake the same look with additive glow sprites. If only a few objects should glow, give them emissive values above 1 and keep the global intensity low."
+   ],
+   [
+    "Implementation example",
+    "```\n// 1. scene (HDR) -> mips[0..5], each half the previous size\n// 13 taps, offsets in source texels: a..i on a 5x5 grid (+-2), j k l m at (+-1, +-1)\nvec3 down13(sampler2D s, vec2 uv, vec2 px) {\n  vec3 e = tex(s, uv),\n       a = tex(s, uv + px * vec2(-2, 2)), b = tex(s, uv + px * vec2(0, 2)), c = tex(s, uv + px * vec2(2, 2)),\n       d = tex(s, uv + px * vec2(-2, 0)),                                   f = tex(s, uv + px * vec2(2, 0)),\n       g = tex(s, uv + px * vec2(-2,-2)), h = tex(s, uv + px * vec2(0,-2)), i = tex(s, uv + px * vec2(2,-2)),\n       j = tex(s, uv + px * vec2(-1, 1)), k = tex(s, uv + px * vec2(1, 1)),\n       l = tex(s, uv + px * vec2(-1,-1)), m = tex(s, uv + px * vec2(1,-1));\n  return e*0.125 + (a+c+g+i)*0.03125 + (b+d+f+h)*0.0625 + (j+k+l+m)*0.125;\n}\n// first level only: weight each of the 5 boxes by 1 / (1 + luma) so a hot pixel cannot dominate\n// 2. mips[5] -> up: tent 3x3 at radius r, add into next mip\nvec3 up(sampler2D lowMip, vec2 uv, vec2 px) {\n  vec3 s = tex(lowMip, uv) * 4.0;                        // weights 1 2 1 / 2 4 2 / 1 2 1\n  s += (tex(lowMip, uv + vec2(-px.x, 0)) + tex(lowMip, uv + vec2(px.x, 0))\n      + tex(lowMip, uv + vec2(0, -px.y)) + tex(lowMip, uv + vec2(0, px.y))) * 2.0;\n  s += tex(lowMip, uv + px * vec2(-1, -1)) + tex(lowMip, uv + px * vec2(1, -1))\n     + tex(lowMip, uv + px * vec2(-1, 1)) + tex(lowMip, uv + px * vec2(1, 1));\n  return s / 16.0;\n}\n// 3. before tone mapping:\ncolor = mix(scene, bloom, 0.05);   // energy-conserving, not scene + bloom\n```"
+   ],
+   [
+    "Common mistakes",
+    "Applying bloom after tone mapping, when values are already clamped, so only white pixels glow and the effect looks like gray fog. Adding bloom on top (scene + bloom) instead of mixing, so turning it up brightens the whole image and washes out contrast. A hard threshold with no soft knee, so glow pops on and off as objects cross it. Too few mips or full-resolution passes, so the glow is tiny or costs milliseconds. No firefly protection, so one specular pixel flickers into a screen-wide flash. Bloom after UI composition, so the UI glows too."
+   ]
+  ],
+  "related": [
+   [
+    "tone-mapping",
+    "Tone mapping"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "single-pass-stereo",
+    "Single-pass stereo"
+   ],
+   [
+    "color-grading",
+    "Color grading with LUTs"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to blur the bright parts of the image, from cheapest to most flexible.",
+   "rows": [
+    {
+     "name": "Kawase blur",
+     "when": "2003",
+     "idea": "Repeat a four-tap blur with growing offsets, using the GPU's bilinear filter to average more pixels per tap.",
+     "cost": "A handful of cheap passes at reduced resolution.",
+     "good": "Fast, no large kernels, easy on old hardware.",
+     "bad": "Passes and offsets are tuned by eye; glow shape is less controllable.",
+     "src": {
+      "kind": "talk",
+      "title": "Frame Buffer Postprocessing Effects in DOUBLE-S.T.E.A.L (Wreckless)",
+      "by": "Masaki Kawase",
+      "year": 2003,
+      "url": "https://www.gdcvault.com/play/1022664/Frame-Buffer-Postprocessing-Effects-in"
+     }
+    },
+    {
+     "name": "Threshold plus separable Gaussian",
+     "when": "2004",
+     "idea": "Extract the bright pixels, blur them horizontally then vertically at reduced resolution, and add them back.",
+     "cost": "Two passes per blur at 1/4 resolution plus a bright pass.",
+     "good": "Simple, art-directable through the threshold, runs anywhere.",
+     "bad": "A wide glow needs a large kernel or many iterations; the threshold can pop.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Real-Time Glow",
+      "by": "James, O'Rorke",
+      "year": 2004,
+      "url": "https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow"
+     }
+    },
+    {
+     "name": "Downsample and upsample mip chain",
+     "when": "2014",
+     "idea": "Filter down through half-size mips and add the tent-filtered levels back up, with no threshold and a low blend strength.",
+     "cost": "About 12 small passes, cheap because the mips shrink fast.",
+     "good": "Wide, smooth, energy-conserving glow with no pop; used by most engines today.",
+     "bad": "Less control over the glow shape; needs firefly protection.",
+     "src": {
+      "kind": "talk",
+      "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+      "by": "Jorge Jimenez",
+      "year": 2014,
+      "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tone-mapping",
+  "num": "147",
+  "name": "Tone mapping and exposure",
+  "level": "core",
+  "tagline": "squeeze a huge range of light into what a screen can show",
+  "text": "Walk out of a dark cave into daylight in a game and two things can go wrong. If the image just clips, the sky becomes a flat white sheet and a bright orange fire turns yellow, then white. If it squashes everything evenly, the whole picture goes gray and flat. Lighting produces values from 0 to thousands, a screen shows 0 to 1, and the curve between them decides the look of every frame.\n\nThat curve is the ==tone mapper==, and it runs after ==exposure==. Exposure is one multiplier that picks which brightness becomes middle gray (0.18 in linear light); auto exposure measures the frame, ideally with a histogram that ignores the darkest and brightest few percent, and eases toward the target over a second or two, like an eye adapting. The curve then rolls bright values toward white instead of cutting them off. Reinhard, x / (1 + x), never clips but grays the picture. Filmic curves such as John Hable's from Uncharted 2 add a toe for rich darks, a straight middle and a soft shoulder. The ACES fit became the industry default for its punchy contrast.\n\nPer-channel curves like ACES have a cost you can see: very bright saturated colors shift hue, blues drift to purple and warm lights skew yellow. Newer curves fix that by compressing brightness first: ==AgX== (Blender 4.0, Godot 4.4) and Khronos PBR Neutral, which leaves ordinary colors almost untouched. The shader itself is a few instructions; the real cost is that every artist judges every asset through it, so pick one early and do not change it late.",
+  "sections": [
+   [
+    "When to use it",
+    "Every game that renders in HDR needs a tone mapper, even if it is only the engine default. Pick the curve for the look you want: a filmic or ACES-style curve for contrast and a cinematic feel, a neutral curve (Khronos PBR Neutral, or AgX) when colors must stay true to the art, such as stylized games, product viewers and character customization. Add auto exposure when the scene range is large, such as day and night, interiors and exteriors, or a dark cave next to sunlight, and keep a fixed exposure when the brightness of the image is part of readability, such as competitive games and flat stylized looks. Do not use tone mapping to repair wrong light intensities; first make the lights physically sensible, then set exposure, then choose the curve."
+   ],
+   [
+    "Implementation example",
+    "```\n// all inputs are linear HDR, already multiplied by exposure\nvec3 reinhard(vec3 x) { return x / (1.0 + x); }\nvec3 hableCurve(vec3 x) {\n  const float A = .15, B = .50, C = .10, D = .20, E = .02, F = .30;\n  return ((x * (A * x + C * B) + D * E) / (x * (A * x + B) + D * F)) - E / F;\n}\nvec3 hable(vec3 x) { return hableCurve(2.0 * x) / hableCurve(vec3(11.2)); }\nvec3 aces(vec3 x) {                       // Narkowicz fit, luminance-only\n  const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;\n  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);\n}\n// auto exposure (once per frame, on the GPU or from a small readback)\nfloat target = 0.18 / clamp(avgLuminance, minLum, maxLum);\nadapted += (target - adapted) * (1.0 - exp(-dt * 1.5));\nvec3 color = hdr * adapted;               // exposure\ncolor = aces(color);                      // curve\nout = linearToSrgb(color);                // encode last\n```"
+   ],
+   [
+    "Common mistakes",
+    "Tone mapping and then gamma-encoding twice, or tone mapping a buffer that is already sRGB. Averaging the whole frame including the sky and one bright light, so exposure collapses when the sun enters the view; use a histogram or a center-weighted average and clamp the range. Adapting at one speed in both directions without thought; many games adapt faster to brighter scenes than to darker ones. Authoring a color grading LUT with one tone mapper and then switching to another. Expecting a curve to rescue lights that are 10 times too bright; fix the units. Letting bright saturated blues and reds shift in hue and calling it the art style."
+   ]
+  ],
+  "related": [
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "color-grading",
+    "Color grading with LUTs"
+   ],
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ]
+  ],
+  "family": {
+   "intro": "Common curves, oldest first, then the exposure stages that feed them.",
+   "rows": [
+    {
+     "name": "Reinhard",
+     "when": "2002",
+     "idea": "x / (1 + x) on each channel or on luminance; never clips.",
+     "cost": "One divide.",
+     "good": "Trivial, smooth highlight roll-off.",
+     "bad": "Flat contrast and grayed color, and the white point never quite reaches 1.",
+     "src": {
+      "kind": "article",
+      "title": "HDR",
+      "by": "Joey de Vries",
+      "year": 2016,
+      "url": "https://learnopengl.com/Advanced-Lighting/HDR"
+     }
+    },
+    {
+     "name": "Hable filmic (Uncharted 2)",
+     "when": "2010",
+     "idea": "A rational curve with a toe, a linear middle and a shoulder, normalized by a white point.",
+     "cost": "A few multiplies per channel.",
+     "good": "Deeper darks and a pleasing highlight shoulder; shipped in a AAA game.",
+     "bad": "Six constants to tune by eye; per-channel hue shifts.",
+     "src": {
+      "kind": "article",
+      "title": "Filmic Tonemapping Operators",
+      "by": "John Hable",
+      "year": 2010,
+      "url": "http://filmicworlds.com/blog/filmic-tonemapping-operators/"
+     }
+    },
+    {
+     "name": "ACES fit",
+     "when": "2016",
+     "idea": "A five-constant curve fitted to the ACES reference rendering and output transform.",
+     "cost": "A few multiplies per channel.",
+     "good": "Contrasty, cinematic, and available everywhere.",
+     "bad": "Hue shifts on bright saturated colors; luminance-only fits oversaturate.",
+     "src": {
+      "kind": "article",
+      "title": "ACES Filmic Tone Mapping Curve",
+      "by": "Krzysztof Narkowicz",
+      "year": 2016,
+      "url": "https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/"
+     }
+    },
+    {
+     "name": "AgX",
+     "when": "2023",
+     "idea": "A display transform that works in a wide gamut with a sigmoid and keeps hue closer as colors approach white.",
+     "cost": "A matrix, a curve and a matrix; or a small LUT.",
+     "good": "Neutral, hue-stable highlights; Blender and Godot default or option.",
+     "bad": "Lower saturation and contrast than ACES unless you add a look.",
+     "src": {
+      "kind": "code",
+      "title": "AgX",
+      "by": "Troy Sobotka",
+      "year": 2023,
+      "url": "https://github.com/sobotka/AgX"
+     }
+    },
+    {
+     "name": "Khronos PBR Neutral",
+     "when": "2024",
+     "idea": "Subtract a small offset, then compress only values above a start point and desaturate a little.",
+     "cost": "A few operations.",
+     "good": "Keeps base colors almost exactly, so product and stylized colors survive.",
+     "bad": "Less cinematic; the highlight compression is simple.",
+     "src": {
+      "kind": "code",
+      "title": "Khronos PBR Neutral Tone Mapper",
+      "by": "Khronos Group",
+      "year": 2024,
+      "url": "https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral"
+     }
+    },
+    {
+     "name": "Eye adaptation (histogram auto exposure)",
+     "when": "2010s →",
+     "idea": "Build a log-luminance histogram of the frame in a compute pass (64 bins in Unreal), ignore the darkest and brightest slices, average the rest, and move the exposure toward that target over time.",
+     "cost": "low; one compute pass and a tiny buffer",
+     "good": "robust to small bright lights and dark corners that fool a plain average; clamps and speeds are easy to expose to artists",
+     "bad": "averages the whole frame, so small important areas can be too dark or too bright; slow adaptation reads as lag",
+     "src": {
+      "ref": "Automatic Exposure Using a Luminance Histogram"
+     }
+    },
+    {
+     "name": "Local exposure",
+     "when": "2016 →",
+     "idea": "Let exposure vary across the image instead of using one value: lift dark regions and hold back bright ones, guided by a blurred luminance map. Unreal's Local Exposure adds artist controls for highlights and shadows on top of the global exposure.",
+     "cost": "low to medium; a blurred luminance map and one full-screen pass",
+     "good": "a dark room and a bright window both stay readable in the same frame, without a flat curve",
+     "bad": "halos around strong edges and a flat, HDR-photo look if pushed; one more setting to keep consistent with the art direction",
+     "src": {
+      "kind": "article",
+      "title": "Localized tonemapping – is global exposure and global tonemapping operator enough for video games?",
+      "by": "Bart Wronski",
+      "year": 2016,
+      "venue": "bartwronski.com",
+      "url": "https://bartwronski.com/2016/08/29/localized-tonemapping/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "color-grading",
+  "num": "148",
+  "name": "Color grading with LUTs",
+  "level": "core",
+  "tagline": "set the mood of the whole image with one small 3D texture",
+  "text": "Your level looks fine, but the director wants the swamp to feel sick and the night town to feel cold. A colorist would tint the shadows teal, warm the highlights, lift the blacks and drain the saturation. Doing that with a stack of sliders in a shader is slow to run and hard to hand to an artist.\n\nA ==3D lookup table (LUT)== does the whole grade in one texture read. It is a small cube that stores, for each input color, the output color you want. The shader uses the pixel's red, green and blue as a 3D coordinate, and the GPU's linear filtering blends between the stored points. Cubes are tiny: 16 points per side in Unreal, 32 in Unity, 33 in Frostbite; a 32-point cube stored as a 2D strip is 1024 by 32 pixels. The artist workflow is the selling point: take a screenshot, paste a neutral (identity) LUT next to it in a photo editor, grade both with the same adjustment layers and export the changed LUT.\n\nWhere the grade runs matters. After tone mapping it works on display colors, which is simple but breaks on HDR displays. Before tone mapping it works on scene light and needs a ==log shaper== so the 0 to 1 cube can hold bright values, as Jeremy Selan's OpenColorIO work describes. The LUT costs one fetch per pixel, but it must be imported uncompressed with sRGB off, or every pixel in the game gets the compression error.",
+  "sections": [
+   [
+    "When to use it",
+    "Use LUT grading for the final look of a game or a level: a hostile red area, a cold laboratory, a warm memory, a damage or underwater state. It keeps the look in one small texture that a colorist or art lead can author in a photo editor, and costs a single texture read per pixel, which is fine on mobile and VR. Use several LUTs when areas differ, by blending between them over a trigger volume or over time. Do not use a LUT to fix wrong exposure or a poor tone mapper; set those first. For one simple change such as a global saturation or contrast tweak, the engine's adjustment sliders are easier and cheaper to maintain. Never grade so hard that gameplay colors (team colors, pickups, hazards) are no longer distinguishable."
+   ],
+   [
+    "Implementation example",
+    "```\n// 2D strip of size*size by size, e.g. 1024x32 for size = 32\nvec3 applyLut(sampler2D lut, vec3 c, float size) {\n  c = clamp(c, 0.0, 1.0);\n  vec2 texel = vec2(1.0 / (size * size), 1.0 / size);\n  float slice = c.b * (size - 1.0);\n  float s0 = floor(slice);\n  float s1 = min(s0 + 1.0, size - 1.0);\n  vec2 rg  = (c.rg * (size - 1.0) + 0.5) * texel;     // texel centers\n  vec3 a = texture(lut, rg + vec2(s0 * size * texel.x, 0.0)).rgb;\n  vec3 b = texture(lut, rg + vec2(s1 * size * texel.x, 0.0)).rgb;\n  return mix(a, b, slice - s0);\n}\n// post chain: hdr -> exposure -> bloom -> tone map -> LUT -> sRGB encode\ncolor = mix(color, applyLut(lutTex, color, 32.0), lutIntensity);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Importing the LUT as sRGB or with compression, so the neutral LUT no longer returns the input; test with the neutral LUT first. Sampling at texel corners instead of centers, which shifts colors by half a texel. Relying on bilinear filtering of the 2D strip across slice borders instead of blending the two blue slices by hand. Authoring the LUT on a screenshot taken with another tone mapper or exposure than the game uses, then changing the tone mapper. Using a small 8-bit LUT on HDR values, which bands in the darks. Applying the grade twice, once in the engine and once in a UI composite."
+   ]
+  ],
+  "related": [
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ]
+  ],
+  "family": {
+   "intro": "Where in the chain the grade is applied changes what it can do.",
+   "rows": [
+    {
+     "name": "Slider grading before the tone mapper",
+     "when": "2012",
+     "idea": "Lift, gamma, gain, contrast and saturation applied to scene-referred linear color.",
+     "cost": "A few multiplies per pixel.",
+     "good": "Works on HDR values, easy to animate and to tune in the editor.",
+     "bad": "Hard to match a look from a photo editor.",
+     "src": {
+      "kind": "article",
+      "title": "Cinematic Color",
+      "by": "Jeremy Selan",
+      "year": 2012,
+      "url": "https://cinematiccolor.org/"
+     }
+    },
+    {
+     "name": "8-bit 3D LUT after tone mapping",
+     "when": "2005",
+     "idea": "Grade the final display image with a small 3D cube authored in a photo editor.",
+     "cost": "One 3D texture read.",
+     "good": "Simple, artist-friendly, cheap everywhere.",
+     "bad": "Display-referred only; bands in darks; may not apply on HDR displays.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Using Lookup Tables to Accelerate Color Transformations",
+      "by": "Jeremy Selan",
+      "year": 2005,
+      "url": "https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color"
+     }
+    },
+    {
+     "name": "HDR LUT with a perceptual or log encoding",
+     "when": "2017",
+     "idea": "Encode scene colors with a log or PQ curve, look up a 33-point cube in 10-bit precision, then tone map for the display.",
+     "cost": "One 3D texture read plus an encode.",
+     "good": "Works across SDR and HDR displays and keeps precision in the darks.",
+     "bad": "More pipeline complexity; LUTs must be authored in the matching space.",
+     "src": {
+      "kind": "talk",
+      "title": "High Dynamic Range Color Grading and Display in Frostbite",
+      "by": "Alex Fry",
+      "year": 2017,
+      "url": "https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "lens-effects",
+  "num": "383",
+  "name": "Lens effects: chromatic aberration, vignette and grain",
+  "level": "core",
+  "tagline": "camera flaws that sell a mood when you can barely see them",
+  "text": "Open the settings menu of almost any recent game and you will find three switches players love to turn off: chromatic aberration, vignette and film grain. They are imitations of flaws in real cameras, and they split players because the line between mood and damage is thin.\n\n==Chromatic aberration== is a lens failing to focus red, green and blue at the same spot, so high-contrast edges near the corners get colored fringes. A shader samples the red channel slightly inward and blue slightly outward, by an amount that grows with the distance from the center. A ==vignette== darkens the edges of the frame, as a real lens does, and pulls the eye to the middle. ==Film grain== adds fresh noise every frame, strongest in the midtones, which also hides banding in dark gradients and smooths out low-resolution textures.\n\nAll three are cheap, a few texture reads in the final pass. The cost is taste. A fringe over 3 or 4 pixels reads as a broken screen, a heavy vignette looks like a tunnel, and grain that is too coarse reads as compression noise. Keep them subtle enough that you notice them only when they are gone, and always give players a switch.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a light vignette almost anywhere to frame the shot. Use grain for a filmic or gritty look, and in dark games to break up banding in gradients. Use chromatic aberration sparingly, as a flash when the player is hit or in a stylised camera look, more than as a constant layer."
+   ],
+   [
+    "Implementation example",
+    "```\nvec2  d = uv - 0.5;\nfloat r2 = dot(d * vec2(aspect, 1.0), d * vec2(aspect, 1.0)) / cornerR2;  // 0 center, 1 corner\nvec2  ca = d * caPixels * r2 / res.x;\nvec3  c = vec3(tex(uv - ca).r, tex(uv).g, tex(uv + ca).b);    // already tone mapped\nc *= pow(1.0 / (1.0 + vig * r2), 2.0);                        // vignette\nfloat L = dot(c, vec3(0.2126, 0.7152, 0.0722));\nfloat n = hash(floor(gl_FragCoord.xy) + frame * 17.0) - 0.5; // new every frame\nc += n * grain * 4.0 * L * (1.0 - L);                       // strongest in midtones\n```"
+   ],
+   [
+    "Common mistakes",
+    "Applying grain or aberration to the UI, so text shimmers and gets fringes. Static grain that does not change per frame, which looks like dirt on the screen. Aberration that is constant across the screen instead of growing toward the corners. Defaults loud enough to see in every screenshot. No player option to turn each one off."
+   ],
+   [
+    "Common myths",
+    "\"Film grain makes the image noisier, so it lowers quality.\" Fine grain at a few percent can make an image look more detailed and hides 8-bit banding in dark gradients; the problem is only coarse, loud grain."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "color-grading",
+    "Color grading with LUTs"
+   ],
+   [
+    "screen-shake",
+    "Screen shake"
+   ]
+  ]
+ },
+ {
+  "slug": "toon-shading",
+  "num": "149",
+  "name": "Toon and cel shading",
+  "level": "core",
+  "tagline": "turn smooth light into a few flat, drawn-looking tones",
+  "text": "A 3D character lit like a real object looks like a plastic toy next to a hand-drawn background. Anime and comics do not shade with smooth gradients; they use two or three flat tones with crisp edges, and a light that makes sense for the drawing rather than for physics.\n\n==Toon shading== (cel shading) starts from the number every lit shader already computes, N·L, which is 1 where the surface faces the light and 0 where it turns away. Instead of using it as brightness, you test it against a threshold (lit or shadow) or use it to look up a tiny ==ramp texture== an artist painted with a few colors. Then you add what a drawing has: a shadow tone that is tinted, not just darker, a hard specular blob from thresholding N·H, and a rim light at grazing angles. Smoothstep the threshold over one pixel (fwidth) so the shadow edge does not crawl.\n\nThe shader is ten lines; the cost is art direction. Low-poly meshes have bumpy normals, so a raw threshold gives ragged shadow shapes on faces. Arc System Works' Guilty Gear Xrd (Motomura, GDC 2015) solved it by hand: lighting set per character, normals edited so face shadows land where an animator would draw them, and per-vertex shadow bias painted by artists. Plan for that tooling, not just the shader.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for stylized 2D-look 3D games: anime, comic and cartoon styles, cel-shaded characters, and any game that wants strong readability and flat color. It is also cheap, because it replaces PBR lighting with a few comparisons, which helps on mobile and VR. It works best when characters and props are modeled with clean silhouettes and when you can invest in the art control: hand-adjusted normals, per-material ramps and shadow thresholds. Do not use it as a quick filter on a realistic PBR scene; the bands will fight with texture detail, global illumination and bloom, and the result looks cheap. If you only want a softer, painted look, a low-contrast ramp with a gentle edge is easier to get right than hard bands."
+   ],
+   [
+    "Implementation example",
+    "```\n// fragment, world space. L toward the light, V toward the eye, N normalized.\nfloat ndl   = dot(N, L) * 0.5 + 0.5;               // 0..1, half-Lambert\nfloat w     = max(fwidth(ndl), 0.001);               // anti-aliased edge width\nfloat lit   = smoothstep(0.5 - w, 0.5 + w, ndl + vertexShadowBias);\nvec3  shade = mix(albedo * shadowTint, albedo * lightColor, lit);\n\n// or use an artist ramp instead of a threshold\n// vec3 shade = albedo * texture(ramp, vec2(ndl, 0.5)).rgb;  // clamp, linear, no mips\n\nfloat spec  = smoothstep(0.98 - w, 0.98 + w, dot(N, normalize(L + V)));\nfloat rim   = smoothstep(0.65, 0.70, 1.0 - dot(N, V)) * lit;\nvec3  color = shade + specColor * spec + rimColor * rim;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using black or a darker copy as the shadow color, which looks dirty; tint toward blue or purple and keep the saturation. A fixed smoothstep width, so the edge is jagged up close and blurry far away; use fwidth. Ramp textures with mipmaps or Repeat wrapping, so the ends bleed into each other. Shading from raw low-poly normals and getting noisy shadow shapes on faces; edit or transfer smooth normals, or paint a shadow bias. Ignoring cast shadows, which stay soft and gray inside a flat-tone scene. Letting tone mapping or bloom change the flat colors you chose."
+   ]
+  ],
+  "related": [
+   [
+    "outline-rendering",
+    "Outlines"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "flat-smooth-shading",
+    "Flat and smooth shading"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to turn a lighting value into a stylized tone, simplest first.",
+   "rows": [
+    {
+     "name": "Warm-cool shading",
+     "when": "1998",
+     "idea": "Replace dark-to-light with a shift from a cool tone to a warm tone, with edge lines on top.",
+     "cost": "A dot product and a mix.",
+     "good": "Shows shape without losing color in shadow; good for technical drawings.",
+     "bad": "Not a flat cel look by itself.",
+     "src": {
+      "kind": "paper",
+      "title": "A non-photorealistic lighting model for automatic technical illustration",
+      "by": "Gooch et al.",
+      "year": 1998,
+      "url": "https://doi.org/10.1145/280814.280950"
+     }
+    },
+    {
+     "name": "Ramp texture cel shading",
+     "when": "2000",
+     "idea": "Use N dot L as the coordinate into a small 1D texture of two or three painted tones.",
+     "cost": "One texture read.",
+     "good": "Artists change the look by repainting a texture; easy to author per material.",
+     "bad": "Needs clamped, mip-free sampling; bands follow raw normals.",
+     "src": {
+      "kind": "paper",
+      "title": "Stylized rendering techniques for scalable real-time 3D animation",
+      "by": "Lake et al.",
+      "year": 2000,
+      "url": "https://doi.org/10.1145/340916.340918"
+     }
+    },
+    {
+     "name": "Artist-controlled toon lighting",
+     "when": "2014",
+     "idea": "Take control of lighting, shadow thresholds and shadow shapes from artists with hand-edited inputs rather than relying on physical normals.",
+     "cost": "Cheap to run, costly in art time.",
+     "good": "Matches hand-drawn frames closely, even with an animated 3D face.",
+     "bad": "Every character needs tuned data; no automatic result.",
+     "src": {
+      "kind": "talk",
+      "title": "GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D",
+      "by": "Motomura",
+      "year": 2015,
+      "url": "https://www.youtube.com/watch?v=yhGjCzxJV3E"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "outline-rendering",
+  "num": "150",
+  "name": "Outlines",
+  "level": "core",
+  "tagline": "draw a line around the shape, four ways, each with a catch",
+  "text": "Flat-shaded characters melt into a busy background, and comic art solves that with ink lines. Games have four common ways to draw those lines, and each one breaks in its own way, so the first job is knowing which failure you can live with.\n\nThe ==inverted hull== draws the mesh a second time, pushed out along its normals with front faces culled, so a thin shell of back faces peeks out around the silhouette. It is cheap and per-object, but hard edges tear open (corner vertices have separate normals) unless you bake smoothed normals, and it draws no inner lines. ==Screen-space edge detection== renders depth and normals and runs a small Sobel or Roberts filter: a jump in depth is a silhouette, a jump in normal is a crease. It catches every edge in one pass but draws false lines on surfaces seen at grazing angles. Stencil or ID outlines draw chosen objects into a mask and trace its border, which suits selection highlights. For very wide lines, the ==jump flood algorithm== spreads nearest-edge positions in about log2(width) passes.\n\nCosts differ: the hull doubles vertex work for outlined meshes, the screen-space pass costs a fixed slice of the frame at full resolution, and jump flooding costs a few passes whatever the width. Guilty Gear Xrd uses the hull with width painted into vertex colors, plus inner lines drawn into textures, because only artists can decide where a line belongs.",
+  "sections": [
+   [
+    "When to use it",
+    "Use an inverted hull for characters and props in a toon or comic style when you control the mesh: it is one extra draw call per object and gives a clean silhouette. Use screen-space edge detection when you want lines for every object, creases and intersections without touching the meshes, such as a stylized world or a sketch look. Use a stencil or custom-depth mask for selection, hover and enemy highlights. Use jump flood when the line must be wide (more than about 4 pixels) and even. Do not outline a realistic PBR scene with a full-screen edge filter: it outlines every texture detail and lighting change. If you need a few outlines, mask them. For pixel-art 3D, do the edge detection at the low internal resolution so lines are exactly one pixel wide."
+   ],
+   [
+    "Implementation example",
+    "```\n// Inverted hull, vertex shader of pass 2 (Cull Front, flat line color)\nvec3 n  = outlineNormal;                         // smoothed normal from a UV or vertex color\nfloat w = outlineWidth * (vertexColor.a * 2.0);  // alpha 0.5 = default width, 0 = no line\nfloat d = length(viewPos);                       // distance to the camera\nvec3 p  = position + n * w * d * tan(fov * 0.5); // keeps the pixel width steady\n\n// Screen-space edges: Roberts cross on linear depth and on normals\nfloat dEdge = sqrt(sq(d11 - d00) + sq(d10 - d01));\nvec3  a = n11 - n00, b = n10 - n01;\nfloat nEdge = sqrt(dot(a, a) + dot(b, b));\nfloat bias  = mix(0.002, 0.05, 1.0 - dot(N, V));  // looser at grazing angles\nfloat edge  = max(step(bias, dEdge), step(0.4, nEdge));\ncolor = mix(color, lineColor, edge);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Taking hull normals from the shading normals, so a cube with hard edges tears apart; bake smoothed normals to a UV or vertex color. A hull width in world units, so lines vanish in the distance and grow up close; scale by distance and field of view. A fixed depth threshold on every surface, which draws lines across floors seen at a grazing angle; raise it with the view angle. Edge detection on a normal buffer with normal maps baked in, giving noisy lines. A wide Sobel kernel for thick lines, which is expensive and uneven. Thin one-pixel lines that crawl without MSAA or temporal anti-aliasing."
+   ]
+  ],
+  "related": [
+   [
+    "toon-shading",
+    "Toon and cel shading"
+   ],
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "pixel-scaling",
+    "Integer pixel scaling"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ]
+  ],
+  "family": {
+   "intro": "Four ways to draw an outline, from cheapest to most flexible.",
+   "rows": [
+    {
+     "name": "Inverted hull",
+     "when": "1999",
+     "idea": "Draw back faces of a slightly enlarged copy in the line color.",
+     "cost": "One extra draw per object.",
+     "good": "Cheap, clean silhouette, stereo friendly, artist-controllable width.",
+     "bad": "Gaps at hard edges, no inner lines, width varies with distance.",
+     "src": {
+      "kind": "paper",
+      "title": "Image precision silhouette edges",
+      "by": "Raskar, Cohen",
+      "year": 1999,
+      "url": "https://doi.org/10.1145/300523.300539"
+     }
+    },
+    {
+     "name": "Edge detection on depth and normals",
+     "when": "1990",
+     "idea": "Render depth and normals, then mark pixels where neighbors differ a lot.",
+     "cost": "One full-screen pass with 4 to 9 texture reads per buffer.",
+     "good": "Every edge and crease, no mesh work, works for the whole world.",
+     "bad": "Grazing-angle false lines, noisy with normal maps, width in pixels only.",
+     "src": {
+      "kind": "paper",
+      "title": "Comprehensible rendering of 3-D shapes",
+      "by": "Saito, Takahashi",
+      "year": 1990,
+      "url": "https://doi.org/10.1145/97879.97901"
+     }
+    },
+    {
+     "name": "Jump flood outlines",
+     "when": "2020",
+     "idea": "Flood the nearest edge position across the screen in about log2(width) passes and draw a line by distance.",
+     "cost": "5 to 10 full-screen passes at any width.",
+     "good": "Even, very wide lines and glows at constant cost.",
+     "bad": "Needs an object mask; more passes and memory than a hull.",
+     "src": {
+      "kind": "article",
+      "title": "The Quest for Very Wide Outlines",
+      "by": "Ben Golus",
+      "year": 2020,
+      "url": "https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9"
+     }
+    },
+    {
+     "name": "Hull with painted controls",
+     "when": "2014",
+     "idea": "Inverted hull whose width and depth push come from vertex colors, with inner lines from UVs and textures.",
+     "cost": "Hull cost plus authoring time.",
+     "good": "Hand-drawn quality lines with per-vertex control.",
+     "bad": "Every character needs painted data.",
+     "src": {
+      "kind": "talk",
+      "title": "Guilty Gear Toon Line Control Techniques [ENG ver.]",
+      "by": "Arc System Works",
+      "year": 2025,
+      "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "depth-of-field",
+  "num": "381",
+  "name": "Depth of field and bokeh",
+  "level": "core",
+  "tagline": "blur by distance from the focus plane, without letting the background bleed over the foreground",
+  "text": "A cutscene cuts to a close-up of a character's face, and the background stays razor sharp. It reads as a video game, because every real camera lens focuses at one distance and blurs the rest. That blur is ==depth of field==, and bright points in it become soft discs called ==bokeh==.\n\nThe amount of blur comes from the thin-lens formula. For every pixel, its depth and the focus distance give a ==circle of confusion==: how wide a disc that point would smear into on the sensor. A wide aperture (a small f-number like f/1.4) and a long lens make the circle bigger; f/16 keeps almost everything sharp. Games compute this circle per pixel from the depth buffer, then blur each pixel by its own circle.\n\nThe naive version fails at edges. A sharp character in front of a blurry wall picks up a halo, because the wall's blur reaches over the character, and a blurry object in front ends in a hard cut-out edge, because the sharp pixels behind it refuse to take its blur. Jimenez's Call of Duty: Advanced Warfare talk (2014) fixed this with ==scatter-as-gather==: each tap asks whether its own circle is big enough to reach this pixel, and background taps cannot spill over a sharper foreground. The cost is the number of taps per pixel, so engines run it at half resolution and only where the circle is larger than a pixel.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it in cutscenes, photo modes, dialogue close-ups, aiming down sights and menus over the game world, to lead the eye to the subject. Use it lightly or not at all in moment-to-moment gameplay, where the player must read the whole screen, and never in VR."
+   ],
+   [
+    "Implementation example",
+    "```\n// signed CoC radius in pixels: negative in front of focus, positive behind\nfloat cocPx(float z, float zf, float f, float N, float pxPerMeter) {\n  float A = f / N;                                   // aperture diameter\n  return 0.5 * A * f * (z - zf) / (z * (zf - f)) * pxPerMeter;\n}\n// gather: only taps whose own circle reaches us count\nfor (int i = 0; i < TAPS; i++) {\n  float r = sqrt((i + 0.5) / TAPS) * MAX_R, a = i * 2.39996;   // golden angle disc\n  vec2  p = uv + vec2(cos(a), sin(a)) * r / res;\n  float c = abs(texture(cocTex, p).a);\n  if (linearDepth(p) > zCenter) c = min(c, abs(cocCenter));   // background cannot cover us\n  float w = smoothstep(r - 0.5, r + 0.5, c);\n  sum += texture(colorTex, p).rgb * w; wsum += w;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blurring each pixel by its own CoC only, which leaves halos around sharp foreground and cut-out edges on blurry foreground. Computing CoC from non-linear depth. Running it after tone mapping, so bokeh highlights stay dull grey discs instead of bright circles. Snapping focus instantly when the probe crosses an edge, so the image pumps. A max radius so large that the half-resolution pass shows its texels."
+   ],
+   [
+    "Why it matters today",
+    "Cinematic games lean on it for every cutscene, and photo modes expose f-stop and focal length directly to players. Unreal's Cinematic DOF and HDRP's physical camera both take real lens values, so the same numbers a cinematographer uses carry over."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "motion-blur",
+    "Motion blur"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ]
+  ]
+ },
+ {
+  "slug": "motion-blur",
+  "num": "382",
+  "name": "Motion blur",
+  "level": "deep",
+  "tagline": "smear each pixel along its motion, past the object's own edge",
+  "text": "Turn the camera fast at 30 fps and the world strobes: sharp copies of each tree jump across the screen with gaps between them. A film camera never shows that, because its shutter stays open for part of the frame and anything moving smears into a streak. That streak is ==motion blur==, and at low frame rates it is what makes motion read as smooth.\n\nGames rebuild it from a ==velocity buffer==: next to the color, every pixel stores how many pixels it moved since the last frame, computed from this frame's and last frame's camera and object transforms. The ==shutter angle== sets how much of that motion becomes blur: 180 degrees, the film standard, blurs over half the frame.\n\nThe obvious version, blur each pixel along its own velocity, smears a spinning fan only inside its own outline. The background around it is still, so the blur stops at the silhouette like a sticker. McGuire and colleagues' reconstruction filter (I3D 2012) fixed it: find the largest velocity in each tile of, say, 16 by 16 pixels and its neighbours, gather along that, and let depth decide whether a moving foreground covers the background or the other way around. Jimenez refined it for Call of Duty (2014). The cost is two small tile passes plus 10 to 30 taps per moving pixel, and it is skipped where nothing moves.",
+  "sections": [
+   [
+    "When to use it",
+    "Use camera and object motion blur in games running at 30 fps or below and in racing games, where speed must read on screen. Use per-object blur for fast spinning things (wheels, rotors, sword swings). Lower it or turn it off at 120 fps and above, where the display already shows smooth motion, and in competitive shooters."
+   ],
+   [
+    "Implementation example",
+    "```\n// reconstruction (McGuire et al. 2012), per pixel X\nvec2 vN = neighborMax(X);                 // largest motion near this pixel\nif (length(vN) < 0.5) return color(X);\nfloat w = 1.0 / max(length(v(X)), 1.0); vec3 sum = color(X) * w;\nfor (int i = 0; i < N; i++) {\n  float t = mix(-1.0, 1.0, (i + jitter + 1.0) / (N + 1.0));\n  vec2 Y = X + vN * t * 0.5; float d = length(Y - X);\n  float f = softDepthCompare(z(X), z(Y)), b = softDepthCompare(z(Y), z(X));\n  float a = f * cone(d, len(v(Y))) + b * cone(d, len(v(X)))\n          + cylinder(d, len(v(Y))) * cylinder(d, len(v(X))) * 2.0;\n  sum += a * color(Y); w += a;\n}\nreturn sum / w;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blurring along each pixel's own velocity only, so moving objects never smear over the background. Computing velocity from the camera only, so animated characters stay sharp. Forgetting previous-frame skinning, so the whole character blurs from the root motion alone. Blurring the first-person weapon and HUD. No cap on length, so a camera cut produces a full-screen smear for one frame: reset previous matrices on cuts."
+   ],
+   [
+    "Common myths",
+    "\"Motion blur hides a low frame rate.\" It hides strobing, not input latency: a 30 fps game with blur still responds in 33 ms steps. It makes motion read more smoothly, which is a different thing."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ],
+   [
+    "depth-of-field",
+    "Depth of field and bokeh"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ]
+ },
+ {
+  "slug": "screen-space-reflections",
+  "num": "384",
+  "name": "Screen-space reflections",
+  "level": "deep",
+  "tagline": "reflect what is already on screen by marching rays through the depth buffer",
+  "text": "Walk across a wet street at night and the neon signs should shimmer in the puddles. A cube map captured once cannot do it, because it does not know where the signs are or that a car just drove past. ==Screen-space reflections== use something that does know: the frame you just rendered.\n\nFor each reflective pixel, the shader reflects the view ray off the surface normal and walks along it through the ==depth buffer==, step by step. When the ray passes just behind a stored depth, it has hit something, and the color at that pixel is the reflection. McGuire and Mara (JCGT 2014) showed how to step in screen space so each step moves exactly one pixel, and Frostbite's stochastic SSR (SIGGRAPH 2015) added rough surfaces by tracing jittered rays and reusing hits between neighbours.\n\nThe weakness is in the name. A ray that leaves the screen, or reaches something hidden behind a pillar or facing away from the camera, finds nothing, and the shader has to fall back to a ==reflection probe==. Look down at a floor and reflections of anything above the top of the screen vanish. Games fade SSR out near the screen edges so the switch is gradual. The cost is one ray march per reflective pixel, usually at half resolution with 32 to 64 steps.",
+  "sections": [
+   [
+    "When to use it",
+    "Use SSR for wet streets, polished floors, calm water and glossy cars, where reflections of nearby dynamic objects sell the scene. Pair it with reflection probes or ray-traced reflections for what is off screen. Skip it on mostly rough materials, in top-down games where the reflected rays leave the screen almost at once, and on low-end hardware."
+   ],
+   [
+    "Implementation example",
+    "```\nvec3 P = viewPos(uv), R = reflect(normalize(P), N);\nfloat t = 0.05;\nfor (int i = 0; i < STEPS; i++) {\n  vec3 X = P + R * t;\n  vec2 q = project(X);                         // to screen uv\n  if (any(lessThan(q, vec2(0))) || any(greaterThan(q, vec2(1)))) break;\n  float sceneZ = linearDepth(q);\n  if (X.z > sceneZ && X.z - sceneZ < THICKNESS) { hitUV = q; hit = true; break; }\n  t += stride * (1.0 + t * 0.06);              // longer steps far away\n}\nvec2  e = min(hitUV, 1.0 - hitUV);\nfloat fade = hit ? smoothstep(0.0, 0.12, min(e.x, e.y)) : 0.0;\nvec3  refl = mix(probe(R), color(hitUV), fade);  // never black on a miss\n```"
+   ],
+   [
+    "Common mistakes",
+    "Returning black when the ray misses, so reflections have holes; always fall back to a probe. No edge fade, so reflections snap off at the screen border. Thickness too large, so rays hit thin objects they passed behind and reflections stretch into streaks. Marching at full resolution with 128 steps on every pixel, including rough ones that need no sharp reflection. Using it as the only reflection source in a scene that the camera views from above."
+   ],
+   [
+    "Why it matters today",
+    "SSR is still the default reflection in most engines and on consoles without much ray-tracing budget. Hardware ray tracing replaces it for high-end PCs, but many games use SSR first and trace rays only for the pixels it missed."
+   ]
+  ],
+  "related": [
+   [
+    "post-stack",
+    "The post-processing stack"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "water-shading",
+    "Water shading: depth, refraction, foam and caustics"
+   ],
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ]
+  ]
+ },
+ {
+  "slug": "raymarching-sdf",
+  "num": "145",
+  "name": "Raymarching signed distance fields",
+  "level": "deep",
+  "tagline": "draw shapes from a distance formula instead of triangles",
+  "text": "Some shapes are miserable to build from triangles: blobs that melt into each other, infinite repeating columns, clay you can sculpt in real time. ==Raymarching== draws shapes that have no triangles at all. You describe the scene as a function: give it any point and it returns how far that point is from the nearest surface, negative inside. That function is a ==signed distance field (SDF)==.\n\nTo draw a pixel, start at the camera and walk along the ray. At each step ask the function for the distance and move forward by exactly that much. Nothing can be closer than the answer, so you can never step through a surface. Stop when the distance is almost zero (a hit) or the ray has gone too far. John Hart named this ==sphere tracing== in 1996. Shapes are short formulas: a sphere is length(p) − r. Union is min, intersection is max, and a smooth minimum blends two shapes like wet clay. The same field gives the normal (four extra samples), soft shadows (march toward the light and remember the closest miss) and ambient occlusion almost for free.\n\nThe cost is the catch. Every step evaluates the whole scene function, and rays that skim along a surface take dozens of tiny steps, so a full-screen SDF scene easily costs several milliseconds and grows with scene complexity. Games use it where it pays: Media Molecule's Dreams and Claybook made SDFs the model itself, and many engines use them for clouds, distance-field shadows and UI shapes.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for shapes that are awkward as triangles: blobby or melting forms that blend together, repeated infinite patterns, procedural sculptures, fractals, metaballs, volumetric-looking clouds, and quick prototypes where a few lines replace a modeling pipeline. It also suits editing, because adding or subtracting a shape is one line. Do not raymarch what rasterizes fine. Ordinary props, characters and levels are cheaper and better tooled as meshes, and a raymarched scene gets slower with every primitive you add. If you only need the soft shadow or AO from a distance field, bake mesh distance fields and let the engine trace them instead of writing your own loop. For a few raymarched objects inside a normal scene, draw them in a small screen rectangle and write depth so they sort with the meshes."
+   ],
+   [
+    "Implementation example",
+    "```\nfloat map(vec3 p) {\n  float s = length(p - vec3(0, 1, 0)) - 1.0;                       // sphere\n  float b = length(max(abs(p - vec3(1.2, 0.6, 0)) - 0.6, 0.0)) - 0.05; // box\n  return min(smin(s, b, 0.3), p.y);  // smooth union, plus ground plane\n}\nvec3 normal(vec3 p) {               // tetrahedron, 4 samples\n  vec2 k = vec2(1, -1); float h = 0.0005;\n  return normalize(k.xyy * map(p + k.xyy * h) + k.yyx * map(p + k.yyx * h)\n                 + k.yxy * map(p + k.yxy * h) + k.xxx * map(p + k.xxx * h));\n}\nfloat softShadow(vec3 ro, vec3 rd) {\n  float res = 1.0, t = 0.02;\n  for (int i = 0; i < 32 && t < 20.0; i++) {\n    float h = map(ro + rd * t);\n    res = min(res, 8.0 * h / t);    // k = 8 wide penumbra, 32 hard\n    t += clamp(h, 0.02, 0.5);\n  }\n  return clamp(res, 0.0, 1.0);\n}\nfloat march(vec3 ro, vec3 rd) {\n  float t = 0.0;\n  for (int i = 0; i < 96 && t < 60.0; i++) {\n    float d = map(ro + rd * t);\n    if (d < 0.001 * t) return t;    // hit, epsilon grows with distance\n    t += d;\n  }\n  return -1.0;                      // miss\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using a fixed hit epsilon, so far surfaces look bumpy or near ones leak; scale it with distance. Stepping with a field that overestimates the distance (stretched, twisted or repeated shapes), which makes rays skip through thin parts; multiply the step by 0.5-0.9 or fix the field. Writing the normal as six map() calls and letting the compiler inline the scene function every time, which can crash shader compilers; use the four-sample form or a loop. Not writing depth, so a raymarched object cannot be hidden by meshes. Marching at full resolution on a weak GPU instead of half resolution plus upscaling. Reading only the average step count: grazing rays at silhouettes cost the most and set the frame time."
+   ]
+  ],
+  "related": [
+   [
+    "signed-distance-fields",
+    "Signed distance fields"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "render-scale",
+    "Render scale and dynamic resolution"
+   ]
+  ]
+ }
+]

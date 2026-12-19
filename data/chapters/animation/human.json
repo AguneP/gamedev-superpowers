@@ -1,0 +1,1401 @@
+[
+ {
+  "slug": "keyframe-animation",
+  "num": "308",
+  "name": "From keyframes to poses",
+  "level": "intro",
+  "tagline": "Scrub a reach and mix in a second gesture",
+  "text": "A robot waves with just a few drawings of its joints. Each saved pose at a particular time is a ==keyframe==. Between keys, ==interpolation== fills in the motion. Mixing a second pose at the same moment lets the robot wave higher. Too few keys can make the hand cut straight through a prop.",
+  "sections": [
+   [
+    "Implementation example",
+    "At 0 ms the shoulder points down. At 400 ms it has lifted 80 degrees. A straight blend reaches 40 degrees halfway through. A second clip might reach only 20 degrees there. Mixing both equally gives 30 degrees."
+   ],
+   [
+    "Common mistakes",
+    "A held key is useful for a switch but makes an arm jump. A smooth curve can overshoot, so check the entire path between keys."
+   ]
+  ],
+  "related": [
+   [
+    "skeletal-skinning",
+    "Skeletal animation and skinning"
+   ]
+  ]
+ },
+ {
+  "slug": "skeletal-skinning",
+  "num": "158",
+  "name": "Skeletal animation and skinning",
+  "level": "core",
+  "tagline": "How weighted joints turn a pose into a mesh",
+  "text": "Your character fits the rig until the first animation frame doubles the shoulder offset. Each vertex starts in the mesh’s rest space. The ==inverse bind matrix== brings it into a joint’s original local space before the animated joint moves it. ==Linear blend skinning== averages those transformed positions by weight. It is cheap, but opposite twists pull the sleeve toward its center.",
+  "sections": [
+   [
+    "When to use it",
+    "Use skeletal skinning for anything that must bend: characters, creatures, tentacles, a flag or rope as a bone chain. Default to linear blend skinning with 4 influences, because every engine, DCC tool and file format assumes it. Reach for dual quaternion skinning only where the candy wrapper shows (forearms, shoulders, twisting hips) and you control the shader. On engines that only ship linear blend, add twist bones and corrective shapes instead. Do not skin what stays rigid: armor plates, weapons and props parent to one bone and cost almost nothing. For hundreds of distant characters, do not skin each one at full rate: use animation LOD, bake the clips into a vertex animation texture, or switch to impostors."
+   ],
+   [
+    "Implementation example",
+    "```\n// load time\nfor j in joints: inverseBind[j] = inverse(modelBind[j])\n\n// per frame, per character (parents come before children)\nfor j in joints:\n    local[j] = sampleTRS(clip, j, t)       // lerp T and S; nlerp R after the sign fix\n    model[j] = parent[j] < 0 ? local[j] : model[parent[j]] * local[j]\n    skin[j]  = model[j] * inverseBind[j]   // upload this array\n\n// vertex shader, linear blend skinning, 4 influences\nM  = w.x*skin[i.x] + w.y*skin[i.y] + w.z*skin[i.z] + w.w*skin[i.w]\np' = M * vec4(p, 1)        // normals: 3x3 of M (inverse transpose if bones are scaled)\n\n// dual quaternion variant: blend unit dual quaternions, then normalize\nacc = 0\nfor k in 0..3:\n    s = dot(dq[i[0]].real, dq[i[k]].real) < 0 ? -1 : 1   // same hemisphere as bone 0\n    acc += s * w[k] * dq[i[k]]\nacc = acc / length(acc.real)\np' = rotate(acc.real, p) + translationOf(acc)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blending in the wrong space: blend local rotations (or whole poses), never model-space matrices, and never Euler angles. Skipping the inverse bind matrix or taking it from a different pose than the mesh was modeled in, which makes the mesh explode or collapse around the origin. Letting an importer cap influences at 4 or 8 without renormalizing, so weights no longer sum to one and vertices shrink toward the origin. Interpolating quaternions without the dot-product sign check, so an arm spins the long way round. Using non-uniform bone scale with linear blend (it shears) or with dual quaternions (they carry no scale at all). Culling with bind-pose bounds, so a skinned mesh disappears at the screen edge while its animation reaches outside the box."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
+   ],
+   [
+    "root-motion",
+    "Root motion and motion warping"
+   ],
+   [
+    "retargeting",
+    "Retargeting"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ]
+  ],
+  "family": {
+   "intro": "How a vertex follows the skeleton, from the cheapest and oldest to the newest. Almost every shipped game uses the second row, with the later rows as add-ons or replacements for the joints that need them.",
+   "rows": [
+    {
+     "name": "Rigid skinning",
+     "when": "1990s",
+     "idea": "Every vertex follows exactly one bone, like a puppet made of stiff parts.",
+     "cost": "Cheapest: one matrix per vertex, no weights to store.",
+     "good": "Fast, trivial, fine for robots, armor and low-poly or stylized figures.",
+     "bad": "Cracks and kinks at every joint; skin never stretches.",
+     "src": {
+      "kind": "paper",
+      "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
+      "by": "Jacobson, Deng, Kavan, Lewis",
+      "year": 2014,
+      "url": "https://skinning.org/"
+     }
+    },
+    {
+     "name": "Linear blend skinning",
+     "when": "late 1980s",
+     "idea": "Move each vertex by the weighted average of its bones' matrices (4 weights is the norm).",
+     "cost": "Cheap: 4 matrix-vector products per vertex, 12 floats per bone.",
+     "good": "Simple, supported everywhere, easy to author and compress.",
+     "bad": "Candy-wrapper collapse on twists and lost volume on strong bends.",
+     "src": {
+      "kind": "paper",
+      "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
+      "by": "Jacobson, Deng, Kavan, Lewis",
+      "year": 2014,
+      "url": "https://skinning.org/"
+     }
+    },
+    {
+     "name": "Pose space deformation",
+     "when": "2000",
+     "idea": "Keep linear blend skinning and add sculpted corrective shapes that fade in as joints reach certain poses.",
+     "cost": "Medium: extra blend-shape work per frame and authoring time per joint.",
+     "good": "Artist-controlled muscle bulges and fixed elbows, shoulders and wrists.",
+     "bad": "Needs authoring per pose; every extra joint adds a shape set.",
+     "src": {
+      "kind": "paper",
+      "title": "Pose space deformation",
+      "by": "J. P. Lewis, Matt Cordner, Nickson Fong",
+      "year": 2000,
+      "venue": "SIGGRAPH 2000",
+      "doi": "10.1145/344779.344862"
+     }
+    },
+    {
+     "name": "Dual quaternion skinning",
+     "when": "2007",
+     "idea": "Blend each bone as a unit dual quaternion (a rotation and a translation together), then normalize.",
+     "cost": "Similar to linear blend: 8 floats per bone instead of 12, a few more instructions per vertex.",
+     "good": "No candy wrapper, volume kept on twists, easy to drop into a vertex shader.",
+     "bad": "Bulges near strongly bent joints and cannot carry bone scale or shear.",
+     "src": {
+      "kind": "paper",
+      "title": "Skinning with dual quaternions",
+      "by": "Kavan, Collins, Zara, O'Sullivan",
+      "year": 2007,
+      "venue": "I3D 2007",
+      "doi": "10.1145/1230100.1230107"
+     }
+    },
+    {
+     "name": "Optimized centers of rotation",
+     "when": "2016",
+     "idea": "Precompute a center of rotation for each vertex from its weights and blend rotations around it.",
+     "cost": "One extra float3 per vertex and a slightly heavier shader.",
+     "good": "Removes candy wrapper and most bulging while keeping scale and the usual weights.",
+     "bad": "Precompute step, custom shader, little engine support out of the box.",
+     "src": {
+      "kind": "paper",
+      "title": "Real-time skeletal skinning with optimized centers of rotation",
+      "by": "Le, Hodgins",
+      "year": 2016,
+      "venue": "SIGGRAPH 2016",
+      "doi": "10.1145/2897824.2925959"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "root-motion",
+  "num": "159",
+  "name": "Root motion and motion warping",
+  "level": "core",
+  "tagline": "Choose who moves the character through the world",
+  "text": "A planted boot slides because code advances 96 cm during a step the animator drew as 80 cm. ==Root motion== takes travel from the clip and lets the movement system resolve it against walls. ==Motion warping== can adjust the last part of a vault to meet a ledge. Large adjustments stretch the stride and bring the slide back.",
+  "sections": [
+   [
+    "When to use it",
+    "Use root motion for actions where the exact travel matters: melee attacks with a lunge, rolls, vaults, mantles, climbs, finishers, hit reactions and any move with a contact point you must hit. Add motion warping when the target moves or the distance varies. Keep player locomotion code-driven (an accelerating capsule plus stride warping, blend spaces or motion matching) so input feels instant: a start-up step that takes 12 frames at 30 fps adds 0.4 seconds before the character really moves, and the player feels it. For the feel side, tune the capsule with the acceleration-and-friction lesson and let the animation catch up. Do not use root motion for jump arcs or knockback that physics should own, or for 2D sprites with no skeleton. If the only problem is foot sliding in a walk cycle, match the animation playback rate to the capsule speed before changing who owns the movement."
+   ],
+   [
+    "Keeping a planted foot still",
+    "For in-place locomotion, read the export notes or measure the source clips before guessing a speed. For each gait, divide distance per loop by loop duration (frames / fps). Choose walk or run near its natural speed and set playback to actual horizontal distance travelled per second divided by that speed. Switch back at a slightly lower threshold to avoid chatter. Reset the rate outside locomotion. A faster walk cannot cover every sprint.\n\nMatch contact phase across a switch. Mark left and right foot strikes in both clips and start the incoming clip the same fraction of the way between matching strikes. Starting every blend at frame zero can put both feet in the air. If feet still float only on slopes, raycast under each foot, lower the pelvis to keep the lower contact in reach and blend a two-bone IK target onto each hit during stance. When citing Daniel Holden's Code vs Data Driven Displacement, credit the code-driven capsule vs. data-driven character trade-off (and sync/clamp/foot-lock options), and treat playback-rate scaling as a project choice for in-place clips."
+   ],
+   [
+    "Implementation example",
+    "```\n// every frame, after the pose is sampled\nrootNow   = sample(clip, t).root                      // in clip space\ndelta     = inverse(rootPrev) * rootNow               // movement since last frame\nif looped: delta = (rootEnd - rootPrev) then (rootNow - rootStart)   // loop wrap\nrootPrev  = rootNow\npose.root = identity                                  // mesh stays on the capsule\n\nif anim.owns_movement:\n    mover.move(rotation * delta.pos / dt, collide=true)   // collision, slopes, steps\n    character.yaw += delta.yaw\nelse:                                                 // code-driven\n    mover.move(desiredVelocity, collide=true)\n    anim.playbackRate = speed / clipSpeed             // keep the stride honest\n\n// motion warping window [t0, t1] to a target\nk   = remainingDistance(target) / max(clipDistanceLeft(t, t1), eps)\nk   = clamp(k, 0.5, 1.5)                              // outside: pick another clip\ndelta.pos *= k\ndelta.yaw += wrapAngle(yawToTarget - yawNow) * (dt / (t1 - t))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Moving the character by the root delta directly instead of through the character mover, so it walks through walls and ignores slopes. Forgetting the loop wrap, so the character snaps back once per cycle. Leaving root travel on the root bone and also applying it to the capsule, so the mesh runs ahead of its collider or moves twice as far. Warping the whole clip instead of the travel window, which stretches the anticipation and the strike, and not clamping the warp scale, so a far target produces a lunge that skates. Blending root-motion clips without blending their deltas with the same weights and a shared normalized time. Playing root motion in a networked game on the client alone: the server never sees the same movement and keeps correcting the owner."
+   ]
+  ],
+  "related": [
+   [
+    "acceleration-and-friction",
+    "Acceleration and friction"
+   ],
+   [
+    "motion-matching",
+    "Motion matching"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation and foot placement"
+   ],
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ]
+  ],
+  "family": {
+   "intro": "Who decides how far the character moves, and how the two sides are made to agree. Rows run from fully code-driven to fully data-driven, with the correction methods between them.",
+   "rows": [
+    {
+     "name": "In-place clip, code speed",
+     "when": "1990s",
+     "idea": "The root stays still and code moves the capsule; the playback rate is matched to the speed.",
+     "cost": "Cheapest: no extraction, no root bone data.",
+     "good": "Instant response and full control of speed, turning and acceleration.",
+     "bad": "Feet slide whenever code speed and clip stride disagree.",
+     "src": {
+      "kind": "article",
+      "title": "Code vs Data Driven Displacement",
+      "by": "Daniel Holden",
+      "year": 2021,
+      "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement"
+     }
+    },
+    {
+     "name": "Root motion",
+     "when": "1990s",
+     "idea": "The clip's root travel is extracted each frame and drives the capsule through the mover.",
+     "cost": "Cheap per frame, but in Unreal moves the graph update to the game thread.",
+     "good": "Feet plant, exact lunges, vaults and rolls, no tuning of speed constants.",
+     "bad": "The capsule obeys the clip, so start-ups and stops cost input latency; harder to network.",
+     "src": {
+      "kind": "docs",
+      "title": "Root Motion in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Motion warping",
+     "when": "1995",
+     "idea": "Scale or skew the root delta inside a marked window so the clip ends exactly on a target.",
+     "cost": "Cheap: a scale and a rotation per frame.",
+     "good": "One mantle or attack clip fits many distances and targets.",
+     "bad": "Looks wrong beyond roughly 0.5 to 1.5 times the authored distance.",
+     "src": {
+      "kind": "paper",
+      "title": "Motion warping",
+      "by": "Witkin, Popovic",
+      "year": 1995,
+      "venue": "SIGGRAPH 1995",
+      "doi": "10.1145/218380.218422"
+     }
+    },
+    {
+     "name": "Stride and orientation warping",
+     "when": "2020s",
+     "idea": "Keep the capsule code-driven and change the pose: stretch the stride and twist the legs to the capsule's speed and direction.",
+     "cost": "Cheap: IK on legs and a spine twist per frame.",
+     "good": "Fills gaps in animation coverage and kills most foot sliding without touching input feel.",
+     "bad": "Visible stretching if pushed too far; the clips need root motion data to read the speed from.",
+     "src": {
+      "kind": "docs",
+      "title": "Pose Warping in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Damped adjustment",
+     "when": "2021",
+     "idea": "Let capsule and character move on their own and pull the character toward the capsule with a half-life damper, limited by the character's velocity.",
+     "cost": "Cheap: one damper for position and one for rotation.",
+     "good": "Keeps responsiveness and avoids snapping; tunable per axis.",
+     "bad": "Some foot sliding remains, and the two half-lives need tuning.",
+     "src": {
+      "kind": "article",
+      "title": "Code vs Data Driven Displacement",
+      "by": "Daniel Holden",
+      "year": 2021,
+      "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "retargeting",
+  "num": "165",
+  "name": "Animation retargeting",
+  "level": "core",
+  "tagline": "one clip, many bodies, feet still on the ground",
+  "text": "A giant takes a child’s stride and skates across the floor. ==Retargeting== maps equivalent bones through their rest poses and adapts travel to the new proportions. Scaling root travel by leg length is a useful first guess. Different limb ratios can still miss a handhold, so important contacts need a second pose correction.",
+  "sections": [
+   [
+    "When to use it",
+    "Use retargeting when you buy or capture animation for one rig and need it on several characters of different size: Mixamo or mocap clips onto your own cast, shared locomotion across NPCs, user-made avatars. Do not retarget when one animation set can serve everyone. Give all characters one skeleton and vary the mesh or the bone lengths, which many games do to avoid every retargeting artifact. Do not retarget between bodies so different that a human clip makes no sense (a spider, a horse from a biped), or for contact-heavy actions that must be precise (climbing, prop interactions): re-key those on the target. Bake retargeted clips offline for shipping builds, and keep runtime retargeting for avatars you cannot know in advance."
+   ],
+   [
+    "Implementation example",
+    "```\n// both rigs are first posed in the SAME reference pose (T or A); store global rest rotations\nfunction retargetFrame(srcPose, out):\n  for bone in targetBonesRootFirst:                       // parents before children\n    s = map[bone]                                         // matching source bone, or none\n    if s is none: out.global[bone] = out.global[parent] * tgtRest.local[bone]; continue\n    dWorld = srcPose.global[s] * inverse(srcRest.global[s])   // rotation away from rest, in world axes\n    out.global[bone] = dWorld * tgtRest.global[bone]\n    out.local[bone]  = inverse(out.global[parent]) * out.global[bone]\n  scale = tgtHipHeight / srcHipHeight\n  out.pelvis.position = srcPose.pelvis.position * scale   // only the pelvis copies position\n  for limb in [footL, footR, handL, handR]:\n    goal = srcPose.global[limb.end].position * scale      // same scale as the pelvis, so planted stays planted\n    solveTwoBoneIK(out, limb, goal, weight = srcContactWeight(limb))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Retargeting between a T-pose rig and an A-pose rig without aligning the rest poses: arms hang at 45 degrees off and hands pass through the body. Fix the retarget pose (Unreal's Auto Align) or export both in the same pose. Copying position tracks for every bone, which stretches limbs when proportions differ. Copy only the pelvis or root translation, scaled, and rotations for the rest; Godot's Remove Tracks option Unimportant Positions keeps just Root and Hips. Scaling the pelvis by overall character height instead of hip or leg length, so the stride and the ground height are wrong; Godot's Normalize Position Tracks uses the Hips height for this reason. Hiding foot skate by slowing the clip down instead of using IK or stride warping. Mixing root motion into the pelvis retarget, so the character slides over the ground; keep root motion extraction separate. Leaving extra bones (fingers, twist bones, face, cloth) unmapped without noticing, so they snap to rest."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "root-motion",
+    "Root motion"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
+   ],
+   [
+    "facial-animation",
+    "Blend shapes and facial animation"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to reuse an animation on another body, from the oldest research to what engines ship.",
+   "rows": [
+    {
+     "name": "Spacetime constraints",
+     "when": "1998",
+     "idea": "Solve for a new motion over the whole clip that keeps features such as foot plants as constraints and the shape of the original signal.",
+     "cost": "an offline optimisation per clip",
+     "good": "Preserves what matters in the motion for a figure with different segment lengths.",
+     "bad": "Offline and slow; for the same structure with different proportions.",
+     "src": {
+      "kind": "paper",
+      "title": "Retargetting Motion to New Characters",
+      "by": "Michael Gleicher",
+      "year": 1998,
+      "doi": "10.1145/280814.280820",
+      "url": "https://graphics.cs.wisc.edu/Papers/1998/Gle98/"
+     }
+    },
+    {
+     "name": "Footskate cleanup",
+     "when": "2002",
+     "idea": "After retargeting or editing, adjust the pose with IK so planted feet are exactly still, with only smooth changes.",
+     "cost": "a pass of IK per frame",
+     "good": "Removes foot skate cheaply and works in real time.",
+     "bad": "Fixes contacts only; does not fix wrong poses.",
+     "src": {
+      "kind": "paper",
+      "title": "Footskate Cleanup for Motion Capture Editing",
+      "by": "Lucas Kovar, John Schreiner, Michael Gleicher",
+      "year": 2002,
+      "url": "https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/"
+     }
+    },
+    {
+     "name": "Humanoid avatar mapping (Unity)",
+     "when": "Unity 4",
+     "idea": "Map your bones to a fixed humanoid set once; any humanoid clip plays on any humanoid avatar, relative to the body transform.",
+     "cost": "one avatar setup per character",
+     "good": "Almost no setup for humanoids; shared clips across the cast.",
+     "bad": "Humanoids only, a T-stance model, and little control over how proportions are handled.",
+     "src": {
+      "kind": "docs",
+      "title": "Retarget humanoid animation (Unity manual)",
+      "by": "Unity Technologies",
+      "year": 2026,
+      "url": "https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting"
+     }
+    },
+    {
+     "name": "IK Rig chain retargeting (Unreal)",
+     "when": "UE 5.0",
+     "idea": "Describe each skeleton as chains and a pelvis, edit a retarget pose, and set per-chain rotation, translation and IK modes.",
+     "cost": "an IK Rig per skeleton and one retargeter asset per pair",
+     "good": "Works on any skeleton, not only humanoids, with IK goals for feet and hands.",
+     "bad": "More settings to tune per chain.",
+     "src": {
+      "kind": "docs",
+      "title": "IK Rig Animation Retargeting in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine"
+     }
+    },
+    {
+     "name": "BoneMap and profile (Godot)",
+     "when": "Godot 4",
+     "idea": "Map bones to a humanoid profile at import, fix rest poses and normalise position tracks, or retarget at runtime with a modifier.",
+     "cost": "a BoneMap per skeleton",
+     "good": "Free, built into the import pipeline; also works at runtime.",
+     "bad": "Humanoid profile; extra bones and unusual rigs need manual work.",
+     "src": {
+      "kind": "docs",
+      "title": "Retargeting 3D Skeletons (Godot manual)",
+      "by": "Godot Engine contributors",
+      "year": 2026,
+      "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "procedural-animation",
+  "num": "161",
+  "name": "Procedural animation and foot placement",
+  "level": "core",
+  "tagline": "Adapt a stride to uneven ground",
+  "text": "A polished walk sinks into the stairs. A ground probe finds the step and ==inverse kinematics== bends the leg to put the boot there. If one leg cannot reach, lowering the pelvis can give it room. Probes cost time and targeting every detected surface during the swing makes feet stick to passing obstacles.",
+  "sections": [
+   [
+    "When to use it",
+    "Use procedural animation where the world, the player or a physics event decides the pose: legs on rough terrain, creatures with unusual bodies, hands that grab a ledge or a weapon grip, heads and guns that aim, and tails, ears and cloth bones that follow through. Add foot IK to any character that walks on stairs, slopes or props. Keep keyframes for acting: attacks, emotes and cutscenes need timing and appeal that code does not give you. Skip foot IK on flat ground, in top-down or side views where feet are tiny, and on characters far from the camera. Fully procedural locomotion is hard to make attractive, so it fits stylized or strange bodies; for ordinary humans, start from clips and let code correct them. If foot planting on a slope is the only issue, a slope or stride warp may be enough."
+   ],
+   [
+    "Implementation example",
+    "```\n// procedural stepping (once per frame, after the body has moved)\nfor foot in feet:\n    home = hipPos + rotate(bodyYaw, foot.offset) + velocity * 0.15\n    if !foot.stepping and dist(foot.plant, home) > stepDistance and other(foot).planted:\n        foot.from = foot.plant;  foot.to = snapToGround(home);  foot.t = 0;  foot.stepping = true\n    if foot.stepping:\n        foot.t += dt / stepTime\n        foot.pos = lerp(foot.from, foot.to, easeInOut(foot.t)) + up * sin(pi * foot.t) * stepHeight\n        if foot.t >= 1:  foot.plant = foot.to;  foot.stepping = false\n    else:\n        foot.pos = foot.plant\n\n// foot IK over a keyframed pose (after the animation, before skinning)\nfor foot in [L, R]:\n    hit = raycast(anim.foot.pos + up * 0.5, down, 1.0)\n    target[foot] = hit ? hit.point + hit.normal * ankleHeight : anim.foot.pos\n    offset[foot] = target[foot].y - anim.foot.pos.y\npelvisOffset = damp(pelvisOffset, min(offset.L, offset.R, 0), halflife = 0.1, dt)\nweight = contactCurve(clip, t) * grounded        // fade IK out when the foot is in the air\n\n// spring in half-life form: x follows goal without overshoot\n(x, v) = springDamp(x, v, goal, halflife = 0.15, dt)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raycasting from the animated foot position, which can already be under the ground, instead of from above the ankle. Following every raycast hit while the foot is planted, so feet jitter on noisy collision; lock the target while planted, ray against simple ground collision, and damp the pelvis. Stepping both legs at once or ignoring speed, so the character hovers or trips; require the opposite foot to be planted and shorten the step time as speed rises. Applying IK at full weight for the whole clip, so a foot in the air gets pulled to the ground; drive the weight with the clip's contact data. Writing springs with stiffness and damping constants that blow up at a large time step, instead of the closed-form half-life form with a clamped dt. Running the procedural pass in the wrong place in the frame, before the animation evaluates or after the camera reads the pose, so it is overwritten or arrives one frame late."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "motion-matching",
+    "Motion matching"
+   ],
+   [
+    "root-motion",
+    "Root motion and motion warping"
+   ],
+   [
+    "secondary-motion",
+    "Secondary motion"
+   ],
+   [
+    "ragdolls",
+    "Ragdolls"
+   ],
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to put feet on the ground, from the smallest fix to a full solver. The cheapest rows correct clips; the last rows replace them.",
+   "rows": [
+    {
+     "name": "Raycast + two-bone foot IK",
+     "when": "2000s",
+     "idea": "Ray down from each foot, set an IK target on the hit, solve the leg, and offset the pelvis.",
+     "cost": "Cheap: one ray and one two-bone solve per foot per frame.",
+     "good": "Simple, supported everywhere, fixes floating and sinking on stairs and slopes.",
+     "bad": "Reactive: knees can pop, and it fights the clip when weights are wrong.",
+     "src": {
+      "kind": "docs",
+      "title": "Inverse Kinematics (Unity Humanoid)",
+      "by": "Unity",
+      "year": 2026,
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/InverseKinematics.html"
+     }
+    },
+    {
+     "name": "Procedural stepping",
+     "when": "2010s",
+     "idea": "Hold foot targets in the world and step to a new one when the body moves too far from it.",
+     "cost": "Cheap: no clips, a few targets and curves per leg.",
+     "good": "Works for any number of legs and any terrain; very responsive.",
+     "bad": "Hard to make appealing; the animator has little control.",
+     "src": {
+      "kind": "talk",
+      "title": "Animation Bootcamp: An Indie Approach to Procedural Animation",
+      "by": "David Rosen",
+      "year": 2014,
+      "venue": "GDC 2014",
+      "url": "https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach"
+     }
+    },
+    {
+     "name": "Slope and stride warping",
+     "when": "2020s",
+     "idea": "Warp the animated pose, stretching the stride to the capsule speed and tilting the feet to the floor normal.",
+     "cost": "Cheap: IK on the legs and a pelvis shift.",
+     "good": "Keeps the animator's pose and fills gaps in animation coverage.",
+     "bad": "Limited range; Unreal's Slope Warping is documented as still in development.",
+     "src": {
+      "kind": "docs",
+      "title": "Pose Warping in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Predictive foot IK",
+     "when": "2016",
+     "idea": "Predict where the foot will land from the animation and the terrain ahead, and shape the leg motion with a biomechanical model.",
+     "cost": "Medium: look-ahead queries and a custom solver.",
+     "good": "Less snapping and sluggishness; keeps more of the clip's detail.",
+     "bad": "Needs tuning per rig and more engineering than reactive IK.",
+     "src": {
+      "kind": "talk",
+      "title": "Fitting the World: A Biomechanical Approach to Foot IK",
+      "by": "Roche, Torres-Cros",
+      "year": 2016,
+      "venue": "GDC 2016",
+      "url": "https://gdcvault.com/play/1023009/Fitting-the-World-A-Biomechanical"
+     }
+    },
+    {
+     "name": "Full-body IK",
+     "when": "2020s",
+     "idea": "Solve pelvis, spine, arms and legs together from effectors for the head, hands and feet.",
+     "cost": "Highest: an iterative solve over the whole body.",
+     "good": "Natural whole-body response to targets, from a few effectors.",
+     "bad": "Costly per character and harder to tune than limb IK.",
+     "src": {
+      "kind": "docs",
+      "title": "Control Rig Full-Body IK in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "secondary-motion",
+  "num": "163",
+  "name": "Secondary motion: spring bones, cloth and hair",
+  "level": "core",
+  "tagline": "hair, tails and capes that lag, swing and settle",
+  "text": "Your hero stops and the ponytail freezes in midair. ==Secondary motion== lets each strand lag behind its moving root. A ==half-life== of 0.1 s halves the remaining gap every tenth of a second for a stationary target. It gives predictable follow without overshoot. A bouncing tail needs velocity, constraints and more work.",
+  "sections": [
+   [
+    "When to use it",
+    "Use spring bones for things that hang off bones and should swing: ponytails, tails, ears, scarves, skirts, cape bones, antennas. Use a cloth simulation for large surfaces that the player sees up close and that move unpredictably: capes, long coats, flags. Use strand hair only for hero close-ups on high-end hardware; for everything else cards plus three to five spring bones read as hair. Do not simulate when the motion is always the same: a flag in a cutscene, a cape in a fixed idle loop or far background cloth can be baked into the clip or into vertex animation, which costs nothing at runtime and cannot explode. Do not simulate when a sine wave in the vertex shader already sells the wind."
+   ],
+   [
+    "Implementation example",
+    "```\n// one spring-bone joint, fixed step dt, root to tip (the VRM spring-bone model)\ninertia  = (tail - prevTail) * (1 - drag)\npull     = parentWorldRot * restLocalRot * boneAxis * stiffness * dt\nexternal = (gravityDir * gravityPower + wind) * dt\nnext     = tail + inertia + pull + external\nnext     = head + normalize(next - head) * boneLength          // keep the length\nfor c in colliders:                                              // spheres, capsules\n    d = distance(next, c) - c.radius - jointRadius\n    if d < 0:  next -= c.normal * d;  next = head + normalize(next - head) * boneLength\nprevTail = tail;  tail = next\nbone.rotation = fromTo(boneAxis, tail - head)\n\n// frame-rate independent single value: half-life in seconds, not a blend per frame\nx = lerp(x, goal, 1 - pow(2, -dt / halflife))      // not lerp(x, goal, 0.1)\n\n// fixed step\nacc += realDt;  while acc >= 1/60: step(1/60); acc -= 1/60\n```"
+   ],
+   [
+    "Common mistakes",
+    "Writing the lag as lerp(x, goal, 0.1) every frame: the response is three times slower in seconds at 30 fps than at 90 fps. Use an exact form with a half-life instead. Letting the chain follow the head's world motion, so a teleport or a camera cut whips the hair across the screen. Reset after teleports and evaluate the chain in a centre space that cancels locomotion, as the VRM spec's centre node does. Skipping collision, so capes and hair cut through the shoulders; four to six capsules on the body are enough. Trusting a PBD stiffness slider: the same cloth feels different at another iteration count or frame rate. Use substeps or XPBD compliance, and see the constraint solvers lesson. Letting cloth stretch. Real cloth stretches maybe 0 to 5 percent, so use rigid edge constraints and tune only the bending. Simulating every strand at full rate at any distance. In early Frostbite tests, simulating a tenth of the strands and interpolating the rest gave about a 5x speed-up, so give far hair a few guide strands or turn it off."
+   ]
+  ],
+  "related": [
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "squash-and-stretch",
+    "Squash and stretch"
+   ],
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to make things lag and swing, from the cheapest to the most expensive.",
+   "rows": [
+    {
+     "name": "Damped spring on a value",
+     "when": "classic",
+     "idea": "Pull a value or bone toward its goal with a spring and a damper, in closed form so the step size does not matter.",
+     "cost": "a few multiplies per value",
+     "good": "Cheapest follow-through; exact at any dt; easy to tune with a half-life.",
+     "bad": "One value at a time; no collision and no chain behaviour.",
+     "src": {
+      "kind": "article",
+      "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
+      "by": "Daniel Holden",
+      "year": 2021,
+      "url": "https://theorangeduck.com/page/spring-roll-call"
+     }
+    },
+    {
+     "name": "Verlet spring-bone chain",
+     "when": "2001",
+     "idea": "Each tip moves by Verlet integration with drag, a pull to the rest pose and gravity, then is clamped to the bone length and pushed out of colliders.",
+     "cost": "microseconds per chain",
+     "good": "Hair, tails and skirts that swing, overshoot and collide with the body.",
+     "bad": "Chains only; stiffness depends on the step unless it is fixed.",
+     "src": {
+      "kind": "docs",
+      "title": "VRMC_springBone-1.0",
+      "by": "VRM Consortium",
+      "year": 2023,
+      "url": "https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md"
+     }
+    },
+    {
+     "name": "PBD cloth",
+     "when": "2006",
+     "idea": "Move particles directly and project distance and bending constraints, a few passes per step; velocity comes from the position change.",
+     "cost": "particles x constraints x iterations",
+     "good": "Stable and simple; collisions are projections.",
+     "bad": "Stiffness depends on iteration count and step.",
+     "src": {
+      "kind": "paper",
+      "title": "Position based dynamics",
+      "by": "Matthias Muller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+      "year": 2007,
+      "doi": "10.1016/j.jvcir.2007.01.005",
+      "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf"
+     }
+    },
+    {
+     "name": "XPBD cloth",
+     "when": "2016",
+     "idea": "PBD with a compliance term (alpha / dt squared) so stiffness is a physical number.",
+     "cost": "like PBD plus one multiplier per constraint",
+     "good": "Same cloth at any step or iteration count; constraint forces available.",
+     "bad": "Still needs substeps for big mass ratios and fast collisions.",
+     "src": {
+      "kind": "paper",
+      "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+      "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+      "year": 2016,
+      "doi": "10.1145/2994258.2994272",
+      "url": "http://mmacklin.com/xpbd.pdf"
+     }
+    },
+    {
+     "name": "Hair cards with bones",
+     "when": "common practice",
+     "idea": "Clumps of fibres as 2D strips, with a few spring bones or a baked clip for movement.",
+     "cost": "a few hundred triangles; a few bones",
+     "good": "Cheap and art-directable on every platform.",
+     "bad": "Looks flat up close; cards need hand work.",
+     "src": {
+      "kind": "talk",
+      "title": "Strand-based Hair Rendering in Frostbite",
+      "by": "Sebastian Tafuri",
+      "year": 2019,
+      "url": "https://www.advances.realtimerendering.com/s2019/hair_presentation_final.pdf"
+     }
+    },
+    {
+     "name": "Strand hair simulation",
+     "when": "2017 to 2019",
+     "idea": "Simulate each strand as points with constraints (and a grid for friction and volume), and render strands as thin geometry.",
+     "cost": "milliseconds: 4.7 ms physics and 4.5 ms render for 10,000 long strands on PS4",
+     "good": "Movie-like hair with real collisions and wind.",
+     "bad": "Costly; needs LODs, guide hairs and high-end hardware.",
+     "src": {
+      "kind": "docs",
+      "title": "AMD TressFX",
+      "by": "AMD GPUOpen",
+      "year": 2017,
+      "url": "https://gpuopen.com/tressfx/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "facial-animation",
+  "num": "164",
+  "name": "Blend shapes and facial animation",
+  "level": "core",
+  "tagline": "faces from weights: blend shapes, face bones and lip sync",
+  "text": "A smile works. An open jaw works. Combine them and the lips cross. A ==blend shape== stores a change from a neutral mesh. Adding two changes can move the same vertex twice. A ==corrective shape== adds a third change only where both controls are active. Each new combination costs authoring time and memory.",
+  "sections": [
+   [
+    "When to use it",
+    "Use blend shapes for the detail of the face (lips, brows, cheeks, eyelids) and whenever the same weights should come from capture, lip sync and sliders. Use face bones when memory or skinning budgets are tight (mobile, crowds, VR avatars) or the head must scale, stretch or be stylised. Compress shapes into bones for the lowest tier. Use a hybrid of bones, blend shapes and wrinkle maps for hero characters. Do not build a 52-shape face for a character who is small on screen or drawn in 2D: swap 6 to 9 mouth sprites (Rhubarb outputs exactly that) and add a blink. Do not rely on audio-driven lip sync alone for hero cutscenes; use it as a base layer under hand or capture passes."
+   ],
+   [
+    "Implementation example",
+    "```\n// delta blend shapes: face = neutral + sum(weight * delta)\nfor each vertex v: pos[v] = neutral[v] + sum over ACTIVE shapes i of w[i] * delta[i][v]\n// corrective: appears only when both shapes are on\nw[cornerPlusOpen] = w[mouthSmileLeft] * w[jawOpen]\n// viseme -> face weights, smoothed\ntarget = visemeTrack.sample(t)                       // e.g. { oh: 0.8, sil: 0.2 }\nfor shape in mapping: w[shape] = damp(w[shape], mapped(target, shape), halflife = 0.04)\n// eyes\nif t > nextSaccade:  eyeGoal = lookTarget + randomOffset(<= 5 deg);  nextSaccade = t + random(0.5, 2.0)\neyes.rot  = moveToward(eyes.rot, eyeGoal, 600 deg/s)  // fast jump\nhead.rot  = follow(eyes.rot, delay = 0.05 .. 0.1 s)\nif t > nextBlink:    playBlink(0.15);  nextBlink = t + random(3, 5)\n// memory: shapes * affectedVertices * 3 floats * 4 bytes\n// 52 * 20000 * 12 = about 12.5 MB, positions only; normals add as much again\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting weights run unclamped or driving opposite shapes together (jawOpen with mouthClose), which folds the mouth. Clamp, and add correctives. Mixing up left and right: ARKit's names are relative to the face, not to the viewer, and the camera image is mirrored, so test with a one-eye wink. Feeding raw audio visemes straight to the mouth with no smoothing, so it flickers; smooth the weights and let the shape start slightly before the sound. Keeping every shape at every level of detail: far heads should drop shapes or switch to bones, and the GPU cost scales with the shapes that are active, so skip weights at zero. Giving the eyes no saccades or blinks, which makes a dead stare. Letting lip sync and capture write all 52 channels, so the sync wipes out the brows; split upper face and lower face between sources."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "retargeting",
+    "Animation retargeting"
+   ],
+   [
+    "easing",
+    "Easing"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to deform a face, from the long-standing basics to the full hybrids of today.",
+   "rows": [
+    {
+     "name": "Face bones (joints)",
+     "when": "classic",
+     "idea": "Joints around the mouth, brows and eyelids move groups of vertices by skinning.",
+     "cost": "a few dozen to a few hundred joints",
+     "good": "Tiny memory, fast, and works with any animation system and with scaling.",
+     "bad": "Hard to get fine, sculpted shapes; needs careful skin weights.",
+     "src": {
+      "kind": "paper",
+      "title": "Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters",
+      "by": "von der Pahlen, Jimenez, Danvoye, Debevec, Fyffe, Alexander",
+      "year": 2014,
+      "url": "https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf"
+     }
+    },
+    {
+     "name": "Delta blend shapes",
+     "when": "classic",
+     "idea": "Store the offset of the changed vertices for each pose and add the weighted sum to the neutral mesh.",
+     "cost": "memory grows with shapes x vertices; GPU time with active shapes",
+     "good": "Exactly the sculpted shape; weights are easy to capture, mix and retarget.",
+     "bad": "Linear: combinations look wrong without correctives.",
+     "src": {
+      "kind": "paper",
+      "title": "Practice and Theory of Blendshape Facial Models",
+      "by": "Lewis, Anjyo, Rhee, Zhang, Pighin, Deng",
+      "year": 2014,
+      "url": "https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf"
+     }
+    },
+    {
+     "name": "Corrective and combination shapes",
+     "when": "2000",
+     "idea": "Extra shapes that switch on near a pose or when several weights are high together.",
+     "cost": "dozens to hundreds of extra shapes",
+     "good": "Fixes the overlaps of linear blending.",
+     "bad": "Authoring effort grows fast with combinations.",
+     "src": {
+      "kind": "paper",
+      "title": "Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation",
+      "by": "J.P. Lewis, Matt Cordner, Nickson Fong",
+      "year": 2000,
+      "doi": "10.1145/344779.344862"
+     }
+    },
+    {
+     "name": "Blend shapes compressed to bones",
+     "when": "2013",
+     "idea": "Fit the scanned blendshape animation to a small bone rig, and keep the fine detail in blended wrinkle maps.",
+     "cost": "about 70 bones and a 3,000-point mesh for Digital Ira",
+     "good": "Fits a game budget and keeps the scanned look.",
+     "bad": "An offline solve; loses what the bones cannot express.",
+     "src": {
+      "kind": "paper",
+      "title": "Digital Ira and Beyond: Creating Photoreal Real-Time Digital Characters",
+      "by": "von der Pahlen, Jimenez, Danvoye, Debevec, Fyffe, Alexander",
+      "year": 2014,
+      "url": "https://vgl.ict.usc.edu/Publications/2014/Digital%20Ira%20and%20Beyond%20Creating%20Photoreal%20Real-Time%20Digital%20Characters.pdf"
+     }
+    },
+    {
+     "name": "Audio-driven visemes (JALI)",
+     "when": "2016",
+     "idea": "Generate jaw and lip animation from the audio and a transcript on a FACS-based rig.",
+     "cost": "an offline or real-time solve per line",
+     "good": "Lip sync for every language and every line with little animator work.",
+     "bad": "Reads as generic without a pass for eyes, brows and head.",
+     "src": {
+      "kind": "paper",
+      "title": "JALI: An Animator-Centric Viseme Model for Expressive Lip Synchronization",
+      "by": "Edwards, Landreth, Fiume, Singh",
+      "year": 2016,
+      "doi": "10.1145/2897824.2925984",
+      "url": "https://www.dgp.toronto.edu/~elf/JALISIG16.pdf"
+     }
+    },
+    {
+     "name": "FACS-style capture set (ARKit 52)",
+     "when": "2017",
+     "idea": "A fixed set of 52 named coefficients that a phone camera reports each frame.",
+     "cost": "a phone with a depth camera; one weight per shape",
+     "good": "One standard that capture, lip sync and many avatar formats share.",
+     "bad": "52 shapes are coarse for hero faces; left and right are relative to the face.",
+     "src": {
+      "kind": "docs",
+      "title": "ARFaceAnchor.BlendShapeLocation",
+      "by": "Apple",
+      "year": 2026,
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation"
+     }
+    },
+    {
+     "name": "Hybrid joints, shapes and maps (MetaHuman)",
+     "when": "2021",
+     "idea": "A rig description that evaluates correctives, joint transforms, blend shape weights and animated map weights from a few controls.",
+     "cost": "a runtime rig evaluation per face",
+     "good": "Hero quality with solved capture from a phone or a head camera.",
+     "bad": "Heavy; tied to Epic's tools and licence.",
+     "src": {
+      "kind": "docs",
+      "title": "MetaHuman DNA Calibration: DNA",
+      "by": "Epic Games",
+      "year": 2025,
+      "url": "https://github.com/EpicGames/MetaHuman-DNA-Calibration/blob/main/docs/dna.md"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ragdolls",
+  "num": "162",
+  "name": "Ragdolls and physical animation",
+  "level": "core",
+  "tagline": "bodies that fall, push back and get up again",
+  "text": "Pause a jump at its highest point. Your runner has stopped rising, but the hips are still traveling forward and the arms may still be turning. A ==ragdoll== starts with the same pose. Give each body its ==linear and angular velocity== too, or the runner drops as if you cut a wire. Every extra body adds another contact or joint for the solver to handle.",
+  "sections": [
+   [
+    "Why it matters today",
+    "In Diablo III a death animation could already be spinning when physics took over. Try following one hand instead of the hips. At 60 Hz a hand that moved 5 cm in one frame starts at 3 m/s. Giving every bone the pelvis velocity would erase that swing. Switch the demo to Joint limits next. A knee can bend backward even when the two anchors meet perfectly."
+   ],
+   [
+    "When to use it",
+    "Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. For cosmetic debris, send the trigger and initial motion and let clients simulate locally. When a body can block a door or take damage, give the server authority over the collision state."
+   ],
+   [
+    "Implementation example",
+    "```\n// powered ragdoll, one joint, every physics step\ntarget = animatedPose.localRotation[bone]\nerr    = rotationVector(target * inverse(joint.localRotation))    // axis * angle\ntorque = kp * err - kd * joint.angularVelocity                    // spring + damper\ntorque = clampLength(torque, maxTorque[bone]) * strength          // 0 = limp, 1 = animated\napplyTorque(child, +torque);  applyTorque(parent, -torque)\n// critical damping for a joint with effective inertia I:  kd = 2 * sqrt(kp * I)\n\n// animated -> ragdoll without a pop: copy pose AND velocity\n// Sample body centers and rotations in world space, including root motion.\nfor body in rig:\n    prev, now = body.worldPosesFromAnimation(t - dt, t)\n    body.setPose(now)\n    body.velocity = (now.center - prev.center) / dt\n    dq = normalize(now.rotation * inverse(prev.rotation))\n    if dq.w < 0: dq = -dq     // shortest arc, q and -q are the same pose\n    body.angularVelocity = rotationVector(dq) / dt\n\n// ragdoll -> get up\nif grounded and quietFor(0.5) and canStandHere():\n    clip     = dot(chestForward, up) > 0 ? getUpFaceUp : getUpFaceDown\n    snapshot = captureRagdollPose();  root = pelvisProjectedOnGround()\n    blend(snapshot -> clip.frame0, 0.3 s)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Making connected bodies too different in mass. A light hand on a heavy forearm, or a torso 20 times heavier than a thigh, makes joints stretch and jitter, and more solver iterations only hide it. Leaving the ragdoll bodies free to collide with the character's own movement capsule or with their parent bone, so the body ejects itself or shakes at every joint. Setting joint axes by eye: a joint frame turned 90 degrees gives a knee that bends sideways, so draw the swing and twist limits as a debug view. Driving the motors with a very high gain at a long step, which makes the PD loop itself unstable (keep the motor frequency below half the physics rate, as Jolt's docs state). Switching to ragdoll without copying velocities, so a running character freezes in the air. Choosing the get-up clip from the root direction instead of the chest, or cutting to it in one frame, so the character stands up facing the wrong way or pops."
+   ]
+  ],
+  "related": [
+   [
+    "active-ragdolls",
+    "Active ragdolls"
+   ],
+   [
+    "physical-hit-reactions",
+    "Physical hit reactions"
+   ],
+   [
+    "balance-and-recovery",
+    "Balance and recovery"
+   ],
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "physics-hands",
+    "Physics hands"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "secondary-motion",
+    "Secondary motion: spring bones, cloth and hair"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to put physics into a character, from the cheapest to the most ambitious.",
+   "rows": [
+    {
+     "name": "Passive ragdoll",
+     "when": "2001",
+     "idea": "Stop the animation and give every bone to the physics engine; joints have angle limits. Hitman built it from Verlet particles and distance constraints.",
+     "cost": "one body and one joint per bone",
+     "good": "Falls and tumbles on any surface with no authored clip.",
+     "bad": "No control: it goes limp and cannot stand up or hold a pose.",
+     "src": {
+      "kind": "paper",
+      "title": "Advanced Character Physics",
+      "by": "Thomas Jakobsen",
+      "year": 2001,
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+     }
+    },
+    {
+     "name": "Partial ragdoll and blend",
+     "when": "common practice",
+     "idea": "Simulate only some bones, or fade the physics in and out, so a hit shoves the upper body and the legs keep animating.",
+     "cost": "a passive ragdoll plus a blend weight",
+     "good": "Cheap hit reactions with real contact and a way back to animation.",
+     "bad": "The seam between animated and simulated bones needs tuning.",
+     "src": {
+      "kind": "docs",
+      "title": "Ragdoll System (Godot manual)",
+      "by": "Godot Engine contributors",
+      "year": 2026,
+      "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html"
+     }
+    },
+    {
+     "name": "Powered ragdoll (joint motors)",
+     "when": "common practice",
+     "idea": "Each joint has a motor with a spring and a damper that drives the bone toward the animated pose.",
+     "cost": "one motor per joint, a few more solver iterations",
+     "good": "Body follows the animation and yields to the world; strength is one slider.",
+     "bad": "Too stiff and it explodes; too soft and it sags. No balance of its own.",
+     "src": {
+      "kind": "docs",
+      "title": "Jolt Physics documentation: constraint motors",
+      "by": "Jorrit Rouwe",
+      "year": 2026,
+      "url": "https://jrouwe.github.io/JoltPhysics/"
+     }
+    },
+    {
+     "name": "Behaviour synthesis (Euphoria)",
+     "when": "2006",
+     "idea": "Simulate the body with muscles and a motor 'nervous system' and synthesise reactions on the fly instead of playing clips.",
+     "cost": "proprietary middleware and a controller per behaviour",
+     "good": "Unique stumbles, grabs and falls every time.",
+     "bad": "Hard to art-direct and tune, and closed source.",
+     "src": {
+      "kind": "article",
+      "title": "Euphoria (software)",
+      "by": "Wikipedia",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Euphoria_(software)"
+     }
+    },
+    {
+     "name": "Stable PD tracking",
+     "when": "2011",
+     "idea": "Compute the PD torque from the next step's state so gains can be very high without exploding.",
+     "cost": "a small linear solve per character",
+     "good": "Stiff, accurate pose tracking at normal game time steps.",
+     "bad": "Needs an articulated-body or reduced-coordinate solver to get the full benefit.",
+     "src": {
+      "kind": "paper",
+      "title": "Stable Proportional-Derivative Controllers",
+      "by": "Jie Tan, Karen Liu, Greg Turk",
+      "year": 2011,
+      "url": "https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf"
+     }
+    },
+    {
+     "name": "Learned controllers (DeepMimic)",
+     "when": "2018",
+     "idea": "Train a policy with reinforcement learning to imitate motion clips under physics, with balance and recovery learned.",
+     "cost": "hours of training and a small network at runtime",
+     "good": "Robust, balanced motion that recovers from pushes and follows a task.",
+     "bad": "Heavy tooling and little hand control after training.",
+     "src": {
+      "kind": "paper",
+      "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+      "by": "Xue Bin Peng, Pieter Abbeel, Sergey Levine, Michiel van de Panne",
+      "year": 2018,
+      "url": "https://xbpeng.github.io/projects/DeepMimic/index.html"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "active-ragdolls",
+  "num": "399",
+  "name": "Active ragdolls",
+  "level": "core",
+  "tagline": "why a bent arm yields to a shove and springs back",
+  "text": "Shove a runner as they reach for a ledge. A limp arm falls away. A recorded reach clips through the obstacle. An ==active ragdoll== lets the arm yield while a motor keeps trying to reach the pose. A spring turns the elbow toward its target and ==damping== slows the return. Too much torque can drag the rest of the body along.",
+  "sections": [
+   [
+    "Why it matters today",
+    "NaturalMotion confirmed that Grand Theft Auto IV used Euphoria to generate reactions during play. Try a smaller experiment here. Set motor strength to zero, then raise it and turn off hip support. Watch the angle error as the robot falls. The limbs can follow the ghost closely while the whole character loses its footing. The hip helper in this demo supplies support directly."
+   ],
+   [
+    "When to use it",
+    "Use motors for characters that must keep reaching, carrying or bracing while colliding with the scene. For a permanent knockout, let the joints go limp."
+   ],
+   [
+    "Implementation example",
+    "```\n// One hinge. Angles in radians, speeds in radians per second.\nangle = wrap(child.angle - parent.angle - restAngle)\nspeed = child.omega - parent.omega\nerror = wrap(targetAngle - angle)\ndrive = kp * error + kd * (targetSpeed - speed)\ntorque = strength * clamp(drive, -limit, limit)\nchild.addTorque(torque)\nparent.addTorque(-torque)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A joint can hit its target while the whole body tips over. Check floor contacts and support before raising drive strength. Mixing a world-space target with a parent-relative angle makes the elbow twist when the character turns. A motor that reads its own output as the target loses the original pose."
+   ]
+  ],
+  "related": [
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "physical-hit-reactions",
+    "Physical hit reactions"
+   ],
+   [
+    "balance-and-recovery",
+    "Balance and recovery"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ]
+  ]
+ },
+ {
+  "slug": "physical-hit-reactions",
+  "num": "400",
+  "name": "Physical hit reactions",
+  "level": "core",
+  "tagline": "let a shoulder take a hit while the feet keep moving",
+  "text": "A runner brushes a door frame. You want the shoulder to swing back while the next foot lands on time. A ==partial ragdoll== gives physics just the upper body. The moving hips still carry the torso forward. The price is a seam at the waist, where a sudden change in the walk can tug the simulated spine.",
+  "sections": [
+   [
+    "Why it matters today",
+    "In an independent analysis of Grand Theft Auto VI, game programmer Squirrel Eiserloh describes passengers shifting during a collision. Pick the seat as your reference point. How far do the shoulders move while the hips stay put? Try the same comparison with the walking robot. The visible movement gives you a design target. It cannot identify Rockstar’s animation software."
+   ],
+   [
+    "When to use it",
+    "Use a partial reaction when aiming, walking or sitting must survive a contact. Use a full fall when the impact should break that action."
+   ],
+   [
+    "Implementation example",
+    "```\nonHit(event):\n    branch = selectBranch(event.bone, currentAction)\n    if not branch.simulating:\n        branch.startFromAnimatedMotion()\n    body = branch.bodyFor(event.bone)\n    body.applyImpulseAtPoint(event.impulse, event.worldPoint)\n    branch.fadeTo(1, 0.04)       // start at the current weight\n    branch.restartHold(0.12)\n\nafterHold(branch):\n    branch.fadeTo(0, 0.25)\n    // Cancel this callback if a new hit interrupts the fade.\n    branch.whenFadeEnds(stopSimulation)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A force applied every render frame makes a hit stronger at higher frame rates. Consume the event once. A contact far outside the collider creates an exaggerated twist. Pinning the parent in world space leaves the shoulders behind when the character walks."
+   ]
+  ],
+  "related": [
+   [
+    "active-ragdolls",
+    "Active ragdolls"
+   ],
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "balance-and-recovery",
+    "Balance and recovery"
+   ],
+   [
+    "root-motion",
+    "Root motion and motion warping"
+   ]
+  ]
+ },
+ {
+  "slug": "balance-and-recovery",
+  "num": "401",
+  "name": "Balance and recovery",
+  "level": "core",
+  "tagline": "catch a stumble or stand up from the pose where you landed",
+  "text": "Give someone a small push and they can take a step. A bigger push sends them to the floor. While a foot supports the body, ==balance feedback== can change where the other foot lands. Once the body falls, you need a different decision. Wait for support and room to stand, then use a ==pose snapshot== to start the get-up exactly where the fall ended.",
+  "sections": [
+   [
+    "Why it matters today",
+    "In SIMBICON, the swing leg adjusts to the body’s position and velocity relative to the supporting foot. Try leaning forward slowly, then taking a quick push from the same pose. The faster motion calls for a different step. The demo starts where a step has already failed. Pause when the bar fills and advance one frame to compare the two recoveries."
+   ],
+   [
+    "When to use it",
+    "Use recovery when the player survives a knockdown. For a small push, test whether a step within reach can catch the body before committing to a fall."
+   ],
+   [
+    "Implementation example",
+    "```\n// While walking, correct the swing target along the travel axis.\noffset = dot(com - stanceFoot, forward)\nspeed = dot(comVelocity - groundVelocity, forward)\nadjust = clamp(kPos * offset + kVel * speed, -reach, reach)\nswingFoot.goal = plannedLanding + forward * adjust\n\n// After a fall, update on the physics clock.\nquiet = grounded and maxPointSpeedRelativeToGround < 0.3\nstillTime = quiet ? stillTime + dt : 0\nif stillTime >= 0.5 and canStandHere():\n    clip = chooseSide(chestForward, groundNormal, lastSide)\n    saved = captureWorldPose()\n    root = alignToLanding(saved, clip, ground)\n    blendFrom(rebase(saved, root), clip, 0.3)\n```"
+   ],
+   [
+    "Common mistakes",
+    "At the top of a jump the body can be momentarily slow. Require support as well as low speed. The movement capsule may still face the old direction. Choose the clip from the chest and keep the previous choice near a side landing. Moving the root without rebasing the mesh applies the correction twice."
+   ]
+  ],
+  "related": [
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "active-ragdolls",
+    "Active ragdolls"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "inertialization",
+    "Inertialization"
+   ]
+  ]
+ },
+ {
+  "slug": "chain-ik",
+  "num": "309",
+  "name": "Reaching with FABRIK and CCD",
+  "level": "deep",
+  "tagline": "Pull a chain toward a target one pass at a time",
+  "text": "A mechanical arm needs to grab a moving handle. ==FABRIK== places its tip at the target, walks back preserving link lengths, then anchors the base and walks forward. ==Cyclic coordinate descent== turns one joint at a time to aim the tip. More passes reduce error but cannot extend a chain beyond its total length.",
+  "sections": [
+   [
+    "Implementation example",
+    "Three 40 cm links reach at most 120 cm from the base. A handle 145 cm away leaves at least 25 cm of error. Stretching the whole chain toward it is a useful fallback. Joint limits may reduce reach further."
+   ],
+   [
+    "Common mistakes",
+    "Stopping only on distance can hang on an unreachable goal. Cap passes and watch for stalled improvement near a straight configuration."
+   ]
+  ],
+  "related": [
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "dual-quaternion-skinning",
+    "Dual quaternion skinning"
+   ]
+  ]
+ },
+ {
+  "slug": "dual-quaternion-skinning",
+  "num": "310",
+  "name": "Dual quaternion skinning",
+  "level": "deep",
+  "tagline": "Keep a twisting sleeve from pinching shut",
+  "text": "Twist a wrist 180 degrees. Halfway up a sleeve the two transformed vertices point in opposite directions and their average lands on the bone. A ==dual quaternion== blends rotation and translation into a rigid transform per vertex. ==Sign correction== keeps equivalent rotations from cancelling. This preserves a round twist but can bulge at bent joints.",
+  "sections": [
+   [
+    "Implementation example",
+    "A rotation and its negated quaternion encode the same orientation. Choose a reference influence. If the real parts have negative dot product, negate both halves of that influence before blending. Normalize the blended pair before transforming the vertex."
+   ],
+   [
+    "Common mistakes",
+    "Ordinary dual quaternions encode rigid motion. Nonuniform scale needs another path. A near-zero real norm also needs a safe fallback."
+   ]
+  ],
+  "related": [
+   [
+    "chain-ik",
+    "Reaching with FABRIK and CCD"
+   ],
+   [
+    "animation-compression",
+    "Animation compression"
+   ]
+  ]
+ },
+ {
+  "slug": "animation-compression",
+  "num": "311",
+  "name": "Animation compression",
+  "level": "deep",
+  "tagline": "Measure lost precision at the end of the sword",
+  "text": "A compact attack clip looks fine at the shoulder but its blade jitters. ==Quantization== rounds a track to a fixed number of representable levels. A small angle error travels down the hierarchy. An ==object-space error== test measures displaced points after composing the bones. Finding the cheapest acceptable bit rate takes offline work.",
+  "sections": [
+   [
+    "Implementation example",
+    "A one-degree error at a pivot moves a point 1 m away by about 17 mm. At 10 cm it moves only 1.7 mm. Try reducing the angle bits with the blade extended. Compare decoded motion with the original across the whole swing."
+   ],
+   [
+    "Common mistakes",
+    "A byte count for packed samples excludes headers, track ranges and alignment. A codec also spends CPU time seeking and decoding."
+   ]
+  ],
+  "related": [
+   [
+    "dual-quaternion-skinning",
+    "Dual quaternion skinning"
+   ],
+   [
+    "inertialization",
+    "Inertialization"
+   ]
+  ]
+ },
+ {
+  "slug": "inertialization",
+  "num": "312",
+  "name": "Inertialization",
+  "level": "deep",
+  "tagline": "Interrupt a gesture without snapping the wrist",
+  "text": "Your character changes direction halfway through a swing. A hard cut snaps the arm. ==Inertialization== starts the new clip immediately and adds a fading ==pose offset== that begins with the old position and velocity difference. This saves evaluating the old graph, but its future footsteps and events stop too.",
+  "sections": [
+   [
+    "Implementation example",
+    "At a cut the old wrist is at 70 degrees moving at 30 degrees per second. The new one is at 20 moving at 10. Start the correction at 50 degrees with derivative 20 degrees per second. End both at zero. A cubic Hermite curve is enough to test these boundary conditions."
+   ],
+   [
+    "Common mistakes",
+    "Reinterrupting from the raw clip loses the still-visible correction. Capture the current displayed pose and velocity. Large incoming speeds can also produce overshoot."
+   ]
+  ],
+  "related": [
+   [
+    "animation-compression",
+    "Animation compression"
+   ],
+   [
+    "motion-matching",
+    "Motion matching"
+   ]
+  ]
+ },
+ {
+  "slug": "motion-matching",
+  "num": "160",
+  "name": "Motion matching",
+  "level": "deep",
+  "tagline": "ask the mocap database which frame looks like now and where you want to go",
+  "text": "Your runner enters a sharp turn on the wrong foot. ==Motion matching== searches recorded frames for both the current pose and the path you want next. Two strides with the same speed can have opposite feet planted. More recorded turns improve coverage, but every extra frame needs storage and may add search work.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for third-person locomotion with many starts, stops, turns and strafes, where a state machine would need hundreds of hand-made transitions, and when you have (or can capture) 5 to 10 minutes of structured mocap to start with. The more varied the data, the better it looks, and adding clips means adding data, not logic. Do not use it for a small move set, 2D or stylized characters, tight frame-data combat where each attack must run an exact timeline, or any game that cannot afford the memory of a raw pose database. Use a blend space plus stride warping for plain locomotion, a state machine for actions, and Learned Motion Matching only when the database outgrows memory. Motion matching also picks no gameplay events for you, so keep attacks, hitboxes and notifies in authored clips."
+   ],
+   [
+    "Implementation example",
+    "```\n// build (offline)\nfor frame f in database:\n    F[f] = [ footPos(L,R), footVel(L,R), hipVel,          // in the root's frame\n             trajPos(+0.33, +0.67, +1.0 s), trajDir(...) ]\nmean, std = stats(F);  F = (F - mean) / std * weights     // per feature group\n\n// run (every 0.1 s, not every frame)\nq = [ currentFootPos, currentFootVel, currentHipVel,\n      predictedTrajPos(springSmooth(stick)), predictedTrajDir ]\nq = (q - mean) / std * weights\nbest = argmin over f of |F[f] - q|^2        // brute force; skip boxes whose lower bound > best\nif abs(best - playingFrame) > 0.2 * fps:    // do not re-pick the frame we are in\n    inertializeTransition(poseNow, velocityNow, poseAt(best))\n    playingFrame = best\n\n// every frame\nplayingFrame += 1\npose = inertializeUpdate(poseAt(playingFrame), halflife = 0.1, dt)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Matching the pose only and not the future trajectory, so the character picks a frame that looks right but heads somewhere else; the trajectory is what gives control. Not normalizing the feature groups, so meters swamp velocities and the weights mean nothing. Searching every frame with no preference for the frame already playing, which makes it flip between near-equal frames. Cross-fading long enough to hide the jump, which causes foot sliding; inertialization or a very short blend keeps the feet honest. Feeding raw stick input as the trajectory, which asks for turns and stops the data never contains; predict it with a spring tuned to the same speed and acceleration as the mocap. A database full of idle and straight walking, so the first sharp turn finds nothing close and pops: plan the capture so that it covers starts, stops, turns, strafes and backward steps."
+   ]
+  ],
+  "related": [
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "root-motion",
+    "Root motion and motion warping"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation and foot placement"
+   ],
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "acceleration-and-friction",
+    "Acceleration and friction"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to choose the next pose from captured motion, from the offline graph to the learned versions. Each row keeps the idea of reusing mocap and changes where the decision is made.",
+   "rows": [
+    {
+     "name": "Motion graphs",
+     "when": "2002",
+     "idea": "Build a graph of allowed transitions between mocap clips offline, then walk it to follow a path.",
+     "cost": "Offline graph building; cheap at runtime.",
+     "good": "Realistic motion from real data with few authored transitions.",
+     "bad": "Transitions fixed in advance; slow to react to sudden input.",
+     "src": {
+      "kind": "paper",
+      "title": "Motion graphs",
+      "by": "Kovar, Gleicher, Pighin",
+      "year": 2002,
+      "venue": "SIGGRAPH 2002",
+      "doi": "10.1145/566654.566605"
+     }
+    },
+    {
+     "name": "Motion fields",
+     "when": "2010",
+     "idea": "Treat the database as a field of reachable poses with a precomputed value function, so the character can react to any control in real time.",
+     "cost": "Heavy precomputation and memory.",
+     "good": "Reactive control straight from raw capture, an early step toward matching.",
+     "bad": "Complex to build and tune.",
+     "src": {
+      "kind": "paper",
+      "title": "Motion fields for interactive character locomotion",
+      "by": "Yongjoon Lee, Kevin Wampler, Gilbert Bernstein, Jovan Popovic, Zoran Popovic",
+      "year": 2010,
+      "venue": "SIGGRAPH Asia 2010",
+      "doi": "10.1145/1882261.1866160"
+     }
+    },
+    {
+     "name": "Motion matching",
+     "when": "2016",
+     "idea": "Search the database every few frames for the frame whose pose and future path best fit the query, then blend there.",
+     "cost": "A nearest-neighbor search per character every 0.1 s; memory grows with the database.",
+     "good": "No transition logic, very responsive, quality grows with data.",
+     "bad": "Needs lots of well-covered data; hard to art-direct a single frame.",
+     "src": {
+      "kind": "talk",
+      "title": "Motion Matching and The Road to Next-Gen Animation",
+      "by": "Simon Clavet",
+      "year": 2016,
+      "venue": "GDC 2016",
+      "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road"
+     }
+    },
+    {
+     "name": "Phase-functioned neural network",
+     "when": "2017",
+     "idea": "A neural network whose weights change with the gait phase predicts the next pose from the controls.",
+     "cost": "Small runtime and memory, long training.",
+     "good": "Compact and smooth on rough terrain.",
+     "bad": "A black box that is hard to edit, and new data means new training.",
+     "src": {
+      "kind": "paper",
+      "title": "Phase-functioned neural networks for character control",
+      "by": "Daniel Holden, Taku Komura, Jun Saito",
+      "year": 2017,
+      "venue": "SIGGRAPH 2017",
+      "doi": "10.1145/3072959.3073663"
+     }
+    },
+    {
+     "name": "Learned motion matching",
+     "when": "2020",
+     "idea": "Keep the matching behavior but replace the database search and storage with three small networks.",
+     "cost": "Network training offline; flat runtime memory.",
+     "good": "Scales to huge databases with the flexibility of motion matching.",
+     "bad": "A training pipeline, and a little less exact than the database.",
+     "src": {
+      "kind": "paper",
+      "title": "Learned motion matching",
+      "by": "Holden, Kanoun, Perepichka, Popa",
+      "year": 2020,
+      "venue": "SIGGRAPH 2020",
+      "doi": "10.1145/3386569.3392440"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "learned-motion-matching",
+  "num": "313",
+  "name": "Learned motion matching",
+  "level": "deep",
+  "tagline": "Replace a growing search table with fitted functions",
+  "text": "A motion database grows with every captured stride. In ==learned motion matching== a projector predicts a suitable motion state, a stepper advances it and a ==decompressor== reconstructs the pose. Fixed-size networks can replace the runtime table. Training takes time, and an unusual request may produce an inaccurate pose with no recorded frame to inspect.",
+  "sections": [
+   [
+    "Implementation example",
+    "The demo fits small networks to synthetic strides. The query includes speed and gait phase. Compare predicted feet with a nearest recorded sample, especially beyond the training speeds. This isolates the cost of approximation without requiring a motion capture library."
+   ],
+   [
+    "Common mistakes",
+    "A low average one-step error can hide drift over a long rollout. Test repeated steps, abrupt reversals and requests outside training coverage."
+   ]
+  ],
+  "related": [
+   [
+    "motion-matching",
+    "Motion matching"
+   ]
+  ]
+ }
+]

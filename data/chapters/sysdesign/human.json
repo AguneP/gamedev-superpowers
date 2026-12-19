@@ -1,0 +1,359 @@
+[
+ {
+  "slug": "feedback-loops",
+  "num": "239",
+  "name": "Positive and negative feedback loops",
+  "level": "intro",
+  "tagline": "Why some games snowball and others stay close",
+  "text": "In Monopoly the player who owns the most property earns the most rent, buys more property and wins long before the game officially ends. That is a ==positive feedback loop==: success makes the next success easier, and the leader runs away. In a kart racer the player in last place gets the best items. That is a ==negative feedback loop==: it pushes players back toward each other. Marc LeBlanc introduced this way of thinking to game designers in his 1999 GDC talk.\n\nThe demo is a race of four. Every second each racer gets a boost, and the rule that sizes the boost is the loop. With positive feedback the early leader pulls away and the gap graph fans out. With negative feedback the lines bunch together and the finish stays open. Tap Space to pedal yourself and feel how each rule treats you.\n\nNeither loop is good or bad. Positive loops end games and reward the player who did well; too strong and the game is decided early. Negative loops keep games close; too strong and skill stops mattering, and leaders feel punished.",
+  "sections": [
+   [
+    "When to use it",
+    "Use positive loops to end a game or match (an advantage that compounds toward a finish) and to reward investment. Use negative loops to keep multiplayer races and party games close, and to help a struggling single player. Check both whenever matches feel decided too early or players feel their lead was taken unfairly."
+   ],
+   [
+    "Implementation example",
+    "```\n// boost per second, by rank (0 = leader)\npositive: boost = [2.2, 1.2, 0.6, 0.2][rank]\nnegative: boost = clamp(distanceBehindLeader / 8, 0, 3)\n\nlog(time, leaderDistance - lastDistance)   // gap over time\n```"
+   ],
+   [
+    "Common mistakes",
+    "A positive loop that decides the match in the first few minutes while the game lasts thirty more. A hidden rubber band that players discover and resent. Catch-up so strong that the leader's skill does not matter. Missing that several small loops add up to one strong one."
+   ]
+  ],
+  "related": [
+   [
+    "resource-flow-diagrams",
+    "Resource flow diagrams"
+   ],
+   [
+    "economy-sinks-and-faucets",
+    "Economy sinks and faucets"
+   ],
+   [
+    "dynamic-difficulty-adjustment",
+    "Dynamic difficulty adjustment"
+   ],
+   [
+    "mda-framework",
+    "MDA framework"
+   ]
+  ]
+ },
+ {
+  "slug": "progression-curves",
+  "num": "94",
+  "name": "Progression curves",
+  "level": "core",
+  "tagline": "how much XP each level costs shapes how long the game feels",
+  "text": "Level 5 takes ten minutes, level 40 takes a whole evening, and players feel that change long before they look at a number. A ==progression curve== sets how much experience each level costs and how much power it gives, and what players actually feel is ==time per level==: cost divided by income at that level.\n\nLinear costs feel flat if income stays flat. Polynomial costs (XP = a × level²) grow steadily and pair well with growing income. Exponential costs (XP = a × b^level) grow so fast that the last levels outweigh everything before them, which works as a soft cap but feels brutal if income does not keep up. In the demo three lanes climb the same 50 levels with different curves; the header shows total hours.\n\nThe cost is that curves are designed backward. Choose the time per level you want, estimate income, and derive the costs, then check the result against playtest data.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with levels, tiers, ranks or upgrade costs: RPGs, roguelites with meta-progression, battle passes, skill trees, crafting tiers. Also for difficulty ramps that must keep pace with player power."
+   ],
+   [
+    "Implementation example",
+    "```\ntarget_min(L) = 5 + 55 * ((L-2)/(CAP-2))^1.5      // designer-chosen\nincome(L)     = xpPerKill(L) * killsPerMin + questXpPerMin(L)\ncost(L)       = target_min(L) * income(L)\n\n// compare shapes (own arithmetic)\n// poly 100*L^2:  L10 = 10,000   L20 = 40,000   L50 = 250,000\n// exp 100*1.15^L: L10 = 405     L20 = 1,637    L50 = 108,366\n\nfor L in 2..CAP: plot(L, cost(L)/income(L), cumulative)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Picking a formula because it looks nice instead of starting from time per level. Exponential costs with linear income, making the last few levels take longer than the rest of the game. Rewards that shrink relative to cost, so late levels feel empty. Power growth that outpaces enemy scaling, trivializing content (or the reverse, making leveling pointless). Not accounting for catch-up content and boosts, which flatten the curve for some players. Tuning only from spreadsheets without telemetry on real play speed."
+   ]
+  ],
+  "related": [
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty"
+   ],
+   [
+    "reward-schedules",
+    "Reward schedules"
+   ],
+   [
+    "economy-sinks-and-faucets",
+    "Economy sinks and faucets"
+   ],
+   [
+    "stat-modifiers",
+    "Stat systems and modifiers"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ]
+  ]
+ },
+ {
+  "slug": "economy-sinks-and-faucets",
+  "num": "93",
+  "name": "Economy sinks and faucets",
+  "level": "core",
+  "tagline": "money flows in, money must flow out, or prices explode",
+  "text": "Six months after launch, a sword that cost 50 gold sells for 5,000 between players, and new players cannot afford anything. Too much money came in and not enough left. A game economy is a set of flows: ==faucets== create resources (drops, quest rewards, daily gold), ==sinks== destroy them (repairs, consumables, fees, taxes).\n\nIf faucets outpace sinks, players pile up currency, prices rise (==inflation==) and rewards stop feeling rewarding. If sinks win, players feel squeezed and grind. In the demo the top lane's repairs always cost the same while income grows, and gold piles up; the bottom lane scales costs with income. Castronova's study of EverQuest showed that such virtual economies behave like real ones.\n\nThe cost is upkeep. Map every source and sink, estimate flows per player-hour, and keep watching telemetry, because players find new faucets the design never expected.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with currencies, crafting materials, trading, shops or upgrade costs: RPGs, MMOs, survival, base builders, live-service and free-to-play games. Even a single-player game benefits from a source/sink map to avoid late-game currency that has nothing to buy."
+   ],
+   [
+    "Implementation example",
+    "```\nfaucets = { questReward: 120/h, drops: 300/h, sellLoot: 200/h }   // per player-hour, mid-game\nsinks   = { repairs: 150/h, consumables: 180/h, upgradeCost: 250/h }\n\nnet = sum(faucets) - sum(sinks)        // 620 - 580 = +40/h (own arithmetic)\n\n// simulate a cohort\nfor hour in 1..100:\n    for p in players:\n        p.gold += sample(faucets, p.stage) - sample(sinks, p.stage, p.gold)\n    log(median(p.gold), totalSupply / activePlayers)\n\nif totalSupply/activePlayers grows faster than target: add or raise a chosen sink\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding new faucets (events, rewards) without matching sinks. Sinks that only bite new players, while rich veterans are untouched. Fixed sinks that become trivial as income scales (a 100-gold repair when players earn 10,000 per hour). Trading that lets bots convert time into currency and flood the market. Balancing with averages only, ignoring the top 1% who hold most of the money. Removing currency abruptly, which players experience as theft."
+   ]
+  ],
+  "related": [
+   [
+    "progression-curves",
+    "Progression curves"
+   ],
+   [
+    "loot-tables-and-pity",
+    "Loot tables and pity"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ],
+   [
+    "reward-schedules",
+    "Reward schedules"
+   ],
+   [
+    "risk-reward",
+    "Risk and reward"
+   ]
+  ]
+ },
+ {
+  "slug": "resource-flow-diagrams",
+  "num": "240",
+  "name": "Resource flow diagrams (Machinations)",
+  "level": "core",
+  "tagline": "Draw the economy, then run the drawing",
+  "text": "A game economy lives in a spreadsheet until someone asks \"what happens after two hours?\", and the spreadsheet cannot say, because the answer depends on loops. Joris Dormans' ==Machinations== diagrams draw an economy as a small machine: ==sources== create resources, ==pools== hold them, ==converters== turn one into another, ==drains== destroy them, and ==feedback connections== let the amount in one pool change a flow somewhere else. Because the diagram follows rules, it can be run.\n\nThe demo is a tiny economy: a mine produces gold, a forge turns 5 gold into a sword, repairs drain gold for every sword you own, and the dashed line is the feedback: each sword makes the mine 20% faster. The graph on the right runs it live. Turn on reinvestment and the economy explodes; raise repairs and it stalls. Click the mine to dig by hand and see your input change the curve.\n\nThe cost is that a diagram is only as good as its assumptions about players. It shows the shape of an economy (growth, stall, oscillation) long before playtests, but it cannot tell you whether players enjoy the choices it contains.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when an economy has several resources that feed each other (crafting, base building, idle games, strategy), when balance problems appear only after hours of play, or before adding a new currency. A spreadsheet is enough for a single linear cost curve."
+   ],
+   [
+    "Implementation example",
+    "```\nstep(dt = 1 s):\n    mineRate = base * (1 + 0.2 * swords)     // feedback edge\n    gold    += mineRate * dt                  // source -> pool\n    gold    -= upkeep * swords * dt           // drain\n    if gold >= 5: gold -= 5; swords += 1      // converter\n    record(t, gold, swords)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Modeling flows as constant rates and missing the feedback edges that make them grow. Running the model for minutes when players play for weeks. Treating the simulated player as perfectly efficient. Never comparing the model with real telemetry after launch."
+   ]
+  ],
+  "related": [
+   [
+    "economy-sinks-and-faucets",
+    "Economy sinks and faucets"
+   ],
+   [
+    "feedback-loops",
+    "Feedback loops"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with simulation"
+   ],
+   [
+    "progression-curves",
+    "Progression curves"
+   ]
+  ]
+ },
+ {
+  "slug": "loot-tables-and-pity",
+  "num": "95",
+  "name": "Loot tables and pity systems",
+  "level": "core",
+  "tagline": "weighted random drops, with guards against brutal bad luck",
+  "text": "A 25% drop chance sounds generous until you are the player who misses ten times in a row. A ==loot table== lists possible drops with weights; roll a number and pick the entry whose range contains it. Tables can nest (roll rarity first, then an item) and can include \"nothing\".\n\nPure randomness has long streaks. At 25%, missing ten times in a row happens to about one player in eighteen (0.75¹⁰ ≈ 5.6%). ==Pity systems== cut that tail: hard pity guarantees the item after N failures, soft pity raises the chance with each miss. The ==pseudo-random distribution== used in Warcraft III and Dota 2 starts low and adds a constant after every miss, so the average stays the same but streaks become rare. In the demo, compare how many players wait ten tries or more.\n\nThe cost is complexity players cannot see, and the fact that people judge randomness badly: they expect short runs to look like the average, so true randomness often feels rigged.",
+  "sections": [
+   [
+    "When to use it",
+    "Drops, chests, crits and procs, gacha banners, card packs, random rewards. Use PRD or pity for effects players notice streaks in (crits, stuns, rare drops they farm for). Use true randomness when variance itself is the fun and outcomes are small."
+   ],
+   [
+    "Implementation example",
+    "```\ndef roll(table, rng):\n    r = rng.float() * table.totalWeight\n    for e in table.entries:\n        if r < e.weight: return e.isTable ? roll(e.table, rng) : e.item\n        r -= e.weight\n\n// PRD: chance rises by C each miss, resets on hit\ndef prdProc(state, C):\n    state.n += 1\n    if rng.float() < min(1, C * state.n): state.n = 0; return true\n    return false\n// nominal 25% -> C ~ 0.0847, guaranteed by attempt 12 (own arithmetic)\n// nominal 5%  -> C ~ 0.0038\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using a nominal rate as the PRD constant, which lowers the real rate (C must be solved for, not copied). Pity counters not saved, so they reset on relog. Weights that do not add up the way designers think after adding entries. Hidden or misleading published odds, which in some regions breaks rules on loot box disclosure. Shared global RNG streams so one system's rolls change another's (bad for testing and determinism). Using pity on loot boxes bought with real money to drive spending; that links to problem-gambling concerns."
+   ]
+  ],
+  "related": [
+   [
+    "reward-schedules",
+    "Reward schedules"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "economy-sinks-and-faucets",
+    "Economy sinks and faucets"
+   ],
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ]
+  ],
+  "brain": {
+   "fact": "People expect even short sequences of random events to look like the long-run probability, a bias Tversky and Kahneman called the 'law of small numbers'. As a result, real streaks feel like evidence that something is broken or 'due'.",
+   "source": {
+    "kind": "paper",
+    "title": "Belief in the law of small numbers",
+    "by": "Amos Tversky, Daniel Kahneman",
+    "year": 1971,
+    "venue": "Psychological Bulletin 76(2)",
+    "doi": "10.1037/h0031322",
+    "why": "Classic study of how people, including trained researchers, overestimate how representative small samples are."
+   },
+   "caveat": "The study used research psychologists judging sampling problems, not players looking at loot; it explains why streaks feel unfair, but gives no numbers for any particular drop rate."
+  }
+ },
+ {
+  "slug": "damage-formulas",
+  "num": "96",
+  "name": "Damage formulas and armor",
+  "level": "core",
+  "tagline": "subtract, divide or curve: armor math decides who survives",
+  "text": "Raise armor from 10 to 20 and a boss goes from killing you in four hits to barely scratching you, or nothing changes at all, depending on one line of math. The ==damage formula== turns attack and defense into health lost.\n\n==Flat subtraction== (damage − armor) is easy to read, but small hits drop to zero. ==Percentage reduction== treats all hits the same, but if it grows linearly with armor it reaches 100% and makes things immortal. The common answer is a curve, reduction = armor / (armor + K): each point gives less percentage than the last, yet ==effective HP== (HP × (1 + armor / K)) grows linearly, so every point keeps the same value. In the demo armor rises and falls on its own while three lanes apply the three formulas to a small and a big hit; watch which one breaks first.\n\nThe cost is readability. Curves are fair but hard to read in a tooltip, so show effective HP or damage taken, not just the armor number.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with health and defensive stats: RPGs, action games, MOBAs, shooters with armor. Flat subtraction suits games with few, large, readable numbers (board-game-like tactics). Curved reduction suits games with wide stat ranges and many sources of armor."
+   ],
+   [
+    "Implementation example",
+    "```\ndef damageTaken(raw, armor, pen, defMults, flat):\n    a = max(0, armor - pen)\n    d = raw * K / (K + a)              // curved reduction\n    for m in defMults: d *= (1 - m)     // multiplicative stacking\n    d -= flat\n    return max(d, raw * MIN_FRACTION)\n\neffectiveHP = hp * (K + a) / K          // = hp / (1 - a/(a+K))\n\n// K = 100: armor 100 -> 50% DR, 200 -> 66.7%, 300 -> 75% (own arithmetic)\n// subtraction: 10 dmg vs 8 armor -> 2 ; 100 dmg vs 8 armor -> 92\n```"
+   ],
+   [
+    "Common mistakes",
+    "Linear percentage reduction that can reach 100%. Flat subtraction with a wide range of hit sizes, making fast weapons useless against armor. Additive stacking of reductions, so combined items make players immune. Undocumented operation order that differs between systems, so tooltips lie. Showing percentage reduction alone, which makes players think armor has steeply diminishing returns when its value in effective HP is constant. No minimum damage clamp."
+   ]
+  ],
+  "related": [
+   [
+    "stat-modifiers",
+    "Stat systems and modifiers"
+   ],
+   [
+    "hitbox-hurtbox",
+    "Hitbox and hurtbox"
+   ],
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ],
+   [
+    "gameplay-ability-system",
+    "Gameplay ability system"
+   ]
+  ]
+ },
+ {
+  "slug": "stat-modifiers",
+  "num": "97",
+  "name": "Stat systems and modifiers",
+  "level": "deep",
+  "tagline": "base, then adds, then multipliers: the order is the design",
+  "text": "A ring gives +10 damage, a buff gives +50%, and a talent gives \"double damage\". Apply them in a different order and the same character deals 15 more damage or 15 less. Most games compute a stat from a ==base value== plus a list of ==modifiers==, in a fixed order: base, plus flat additions, times the summed percentage increases, times each separate multiplier, then clamp.\n\nWhether percentages add together (\"increased\" in Path of Exile, summed modifiers in Unreal's Gameplay Ability System) or multiply (\"more\") decides how strong stacking gets. In the demo forty bonuses come and go. The top lane edits and rounds the stored number each time and ends up far from the base of 5.00; the bottom one keeps the list and recomputes, and lands back on 5.00 exactly.\n\nThe cost is bookkeeping: every modifier needs a source, a stacking rule (stack, refresh or keep the strongest) and a way to be removed. ==Recompute from the list==; never edit the current value in place.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with buffs, gear, talents or auras that change numbers: RPGs, ARPGs, survival, roguelites, MOBAs, shooters with perks. Skip for games with a handful of fixed stats."
+   ],
+   [
+    "Implementation example",
+    "```\ndef evaluate(stat):\n    if not stat.dirty: return stat.cached\n    add = sum(m.v for m in stat.mods if m.op == ADD)\n    pct = sum(m.v for m in stat.mods if m.op == ADD_PERCENT)\n    mul = product(m.v for m in stat.mods if m.op == MULTIPLY)\n    v = (stat.base + add) * (1 + pct) * mul\n    if any override: v = highestPriority(overrides).v\n    stat.cached = clamp(v, stat.min, stat.max); stat.dirty = false\n    return stat.cached\n\n// base 20, +10 flat, +50% : (20+10)*1.5 = 45 ; (20*1.5)+10 = 40 (own arithmetic)\n// two +50% increases: additive (1+1.0)=x2.0 ; multiplicative 1.5*1.5=x2.25\n```"
+   ],
+   [
+    "Common mistakes",
+    "Editing the current value directly ('speed *= 1.2' on buff start, '/= 1.2' on end), which drifts with rounding and breaks when buffs overlap. Different code paths for tooltips and real calculations. Undocumented order between systems. Letting multiplicative bonuses stack without limit, creating exponential power. No stacking rules, so the same aura from five allies stacks five times. Not recomputing dependent stats when a base stat changes."
+   ]
+  ],
+  "related": [
+   [
+    "gameplay-ability-system",
+    "Gameplay ability system"
+   ],
+   [
+    "damage-formulas",
+    "Damage formulas and armor"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "progression-curves",
+    "Progression curves"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ]
+  ]
+ },
+ {
+  "slug": "balancing-with-simulation",
+  "num": "98",
+  "name": "Balancing with spreadsheets and simulation",
+  "level": "deep",
+  "tagline": "test thousands of fights in a spreadsheet before one playtest",
+  "text": "Twenty playtest matches say one character wins 67% of the time. Is it overpowered, or did the best player pick it? Twenty matches cannot tell you; ten thousand simulated ones can. ==Balancing with simulation== means writing a small model of the rules, running thousands of games with simple bot strategies, and looking at win rates, game length and resource flow.\n\nSimple models come first: a spreadsheet of every weapon's damage per second and ==cost curve== shows outliers at once. In the demo both lanes tune eight characters toward a 45-55% win rate, one from 20 real matches per change and one from 10,000 simulated ones. Research tools follow the same idea: ==restricted play== measures how much a strategy wins when limited to one option, and evolutionary search can tune parameters automatically.\n\nThe cost is that bots are not people. Models find math problems so playtests can focus on feel, learning and fun.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with many tunable options: weapons, units, cards, classes, items, economies. Most valuable for competitive and strategy games and live games with frequent balance patches. Small linear games can get away with a spreadsheet alone."
+   ],
+   [
+    "Implementation example",
+    "```\n// spreadsheet columns (per weapon)\nDPS = damage * shotsPerSec\nTTK = targetEHP / DPS\nvalue = DPS / cost ; deviation = value / curve(cost) - 1   // flag if |deviation| > 0.15\n\n// headless simulation\nresults = {}\nfor match in 1..10000:\n    a, b = randomPick(options), randomPick(options)\n    winner = simulate(a, b, botPolicy, seed=match)\n    results[a].games += 1; results[b].games += 1; results[winner].wins += 1\nfor o in options: report(o, results[o].wins / results[o].games)\nassert all(0.45 <= winrate <= 0.55)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Spreadsheet numbers drifting from the game data because they are copied by hand. Simulations whose bots play so badly that win rates say nothing about real players. Balancing everything to exactly equal, which removes interesting choices. Trusting averages and missing combos or edge cases that break the game. Using only the model and skipping playtests, so the math is right but the game feels bad. Ignoring telemetry once the game is live."
+   ]
+  ],
+  "related": [
+   [
+    "economy-sinks-and-faucets",
+    "Economy sinks and faucets"
+   ],
+   [
+    "damage-formulas",
+    "Damage formulas and armor"
+   ],
+   [
+    "progression-curves",
+    "Progression curves"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ]
+  ]
+ }
+]

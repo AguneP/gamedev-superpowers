@@ -1,13 +1,24 @@
 # GameDev Superpowers
 
-312 game development techniques, each with a playable demo, an implementation spec, when not to use it, how to check it worked, notes for Unity, Unreal and Godot, and the talk, paper or source code it came from.
+An open learning and research library for the craft of making games — built for both human judgment and coding agents.
+
+AI is making implementation cheap, fast. Without real repertory — knowing what techniques exist, why shipped games made their trade-offs, and what great feel actually looks like — developers drift into cognitive offloading and settle for generic defaults. GameDev Superpowers pairs **playable first-principles lessons, shipped case studies, curated practitioners, and primary sources** for humans with **compact diagnostic skills and verification recipes** that steer coding agents in the right direction even from vague prompts.
 
 ![A coding agent turns "the jump feels unfair" into the coyote time lesson, then a tour of the demos](media/showcase.gif)
 
-Use it two ways:
+## What you can use today
 
-- **Learn it yourself** on the [website](https://gamedevsuperpowers.com/): a course in 30 chapters, [11 projects to build from scratch](https://gamedevsuperpowers.com/build/) (from a game loop to 3D on hardware that should not run it), a symptom finder, 81 case studies from shipped games and [GameDev Daily](https://gamedevsuperpowers.com/daily/), five game tech questions a day.
-- **Give it to your coding agent** as a plugin with 30 skills, a translator that turns "it feels bad" into a likely cause, build guides, measurement recipes (`game-verify`) and dedicated per-engine verification skills (`game-verify-godot`, `game-verify-unity`, `game-verify-unreal`, `game-verify-web`). The agent opens the lesson that matches the task. There are no hooks and no required steps.
+- **Build repertory & research.** The [website](https://gamedevsuperpowers.com/) covers 312 game development techniques across 30 chapters, with live demos, [11 projects to build from scratch](https://gamedevsuperpowers.com/build/), a symptom finder, 81 case studies from shipped games, [GameDev Daily](https://gamedevsuperpowers.com/daily/), and a cross-linked research hub of [sources](https://gamedevsuperpowers.com/sources/), [books](https://gamedevsuperpowers.com/books/) and [practitioner profiles](https://gamedevsuperpowers.com/people/).
+- **Steer coding agents.** The plugin ships 30 skills, a translator that maps vague symptoms ("the jump feels unfair", "bullets pass through walls") to concrete causes, engine notes, build guides, and verification skills (`game-verify` plus Godot, Unity, Unreal and Web).
+
+## Where we're going
+
+- **Foundation-first curriculum.** Build from the ground up: deeper game history and play lineage → base game logic (rules, state, agency, affordances) → game design & systems → game feel → narrative, world & diegesis → art & audio → engineering & deep tech.
+- **Ready-made & custom learning paths.** Follow a curated role/goal path on [/learn/](https://gamedevsuperpowers.com/learn/) or assemble and share your own custom path across any of the 312 lessons.
+- **Practitioners & multi-format research.** Expand [People & their work](https://gamedevsuperpowers.com/people/) across game designers, engineers, artists, and audio practitioners — connecting talks, interviews, papers, books, videos, and shipped games directly to lessons.
+- **Distinct human & agent surfaces.** Human pages optimize for intuition, taste, playable experiments, and primary sources; agent specs stay dense, token-lean, and checkable.
+
+See the live [roadmap](https://gamedevsuperpowers.com/roadmap/) for what is shipped and what we are building next.
 
 ## Install the plugin
 
@@ -50,10 +61,10 @@ The translator is a map, not a process. It works in any language and leaves plai
 
 | Path | Contents |
 | --- | --- |
-| `data/` | Lessons, references, case studies, questions and skill descriptions. Everything else is generated from here. |
+| `data/` | Lesson content, references, case studies, questions and skill descriptions |
 | `skills/` | Generated agent skills |
-| `web/src/` | Homepage (Astro) |
-| `web/public/handbook/` | Demo scripts, lesson data and the roadmap and sources views the site loads |
+| `web/src/` | Astro pages, layouts and browser scripts |
+| `web/public/handbook/` | Demo scripts, shared styles and generated handbook data |
 | `evals/` | Test requests that compare an agent with and without the plugin |
 | `tools/` | Build scripts, link checker, browser tests and `demo_shot.py`, which renders a demo to a PNG so you or an agent can look at it |
 | `media/showcase/` | The animation above, made with HyperFrames |

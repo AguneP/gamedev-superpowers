@@ -56,29 +56,25 @@ def check_url(url):
 def main():
     lib = json.loads((ROOT / "data/library.json").read_text(encoding="utf-8"))
     jobs = {}
-    for f in sorted((ROOT / "data/refs").glob("*.json")):
-        for slug, c in json.loads(f.read_text(encoding="utf-8")).items():
-            for r in c["refs"]:
+    for ch_dir in sorted((ROOT / "data/chapters").iterdir()):
+        if not ch_dir.is_dir():
+            continue
+        for slug, refs in json.loads((ch_dir / "refs.json").read_text(encoding="utf-8")).items():
+            for r in refs:
                 if "book" in r:
                     r = {**lib[r["book"]], **{k: v for k, v in r.items() if k == "url"}}
                 key = r.get("doi") or r.get("url")
                 if key and key not in jobs:
                     jobs[key] = r
-    bp = ROOT / "data/brain.json"
-    notes = list(json.loads(bp.read_text(encoding="utf-8")).values()) if bp.exists() else []
-    for cp_path in sorted((ROOT / "data").glob("concepts-*.json")):
-        notes += [c["brain"] for c in json.loads(cp_path.read_text(encoding="utf-8")) if c.get("brain")]
-    for b in notes:
-        src = b["source"]; jobs.setdefault(src.get("doi") or src["url"], src)
-    fp = ROOT / "data/families.json"
-    if fp.exists():
-        for slug, f in json.loads(fp.read_text(encoding="utf-8")).items():
-            if slug.startswith("_"):
-                continue
-            for row in f["rows"]:
-                src = row.get("src")
-                if src and "ref" not in src:
-                    jobs.setdefault(src.get("doi") or src["url"], src)
+        for c in json.loads((ch_dir / "human.json").read_text(encoding="utf-8")):
+            if c.get("brain"):
+                src = c["brain"]["source"]
+                jobs.setdefault(src.get("doi") or src["url"], src)
+            if c.get("family"):
+                for row in c["family"]["rows"]:
+                    src = row.get("src")
+                    if src and "ref" not in src:
+                        jobs.setdefault(src.get("doi") or src["url"], src)
     cp = ROOT / "data/cases.json"
     for k in (json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else []):
         jobs.setdefault(k.get("doi") or k["url"], k)
