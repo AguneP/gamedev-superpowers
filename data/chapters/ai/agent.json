@@ -347,5 +347,32 @@
    "local avoidance",
    "Detour Crowd"
   ]
+ },
+ "influence-maps": {
+  "prompt": "Keep one float grid per faction and per kind of map: a threat map, and a proximity map if units need to know where others can get to soon. Precompute a stamp for each radius from influence = 1 - (distance / range)^n, using n = 1 for where a unit can reach and n = 4 for threat, which stays high across most of the range and drops near its edge. Each refresh, clear the maps and add each unit's stamp, scaled by its strength, into the cells within its range; visit only the square of cells that can be in range. Answer a query in a small working map around the asking agent, as large as the biggest template it uses: add, multiply or subtract maps with weights, invert with 1 - value after clamping or normalising to the 0 to 1 range, then multiply by an interest template, 1 - distance / reach, so the nearest good cell wins. Return the highest cell as a world position, or no result when every score is 0. Use path distance rather than straight-line distance wherever walls matter, refresh at an interval matched to unit speed (for example once per second) and not every frame, and add a debug overlay that draws each map.",
+  "symptoms": [
+   "enemies run across the map to reach a safe spot",
+   "enemies stand in the open when cover is a few steps away",
+   "enemies stack on the same spot",
+   "enemies flee from danger on the other side of a wall",
+   "agents flip between two positions every refresh"
+  ],
+  "engines": {
+   "unity": "Unity ships no influence-map component, so keep the grid in a float array you own and update it on a timer or in a job, not every frame. Turn the winning cell into a reachable destination with NavMesh.SamplePosition before calling NavMeshAgent.SetDestination, so a cell on blocked ground does not give the agent an unreachable target.",
+   "unreal": "The Environment Query System generates candidate points or actors and scores them with tests when a Behavior Tree asks, and does not keep a grid between queries. Use it for a single question about cover, distance or line of sight. For a map that many agents share, keep the grid in your own subsystem and read it from a custom EQS test, so the winning item is still an ordinary query result.",
+   "godot": "Godot has no influence-map node. Keep the grid in a PackedFloat32Array or a texture. AStarGrid2D returns one path at a time through get_id_path and supports per-cell weight scales, so build a path-distance field with your own search when you need it for every cell."
+  },
+  "vr": "Influence maps steer non-player characters, not the player: never move the player from a map result. A short-range proximity map around the head pose can keep enemies and allies from standing inside the player's body.",
+  "avoid": "Do not build a map to answer one question about one enemy: a distance check is cheaper and easier to debug. It does not replace line-of-sight or cover queries, which need ray casts, and it is not worth it for danger that never changes, which you can bake into the level. Do not let it make decisions: it only supplies information to a utility, behavior-tree or planner layer. In a level with walls, straight-line distance gives wrong answers, so budget for path distance or choose another technique.",
+  "verify": "Stamp one unit of strength 2 with range 6 and n = 4 on an empty grid: assert each cell equals 2 x (1 - (d / 6)^4), with d measured to the cell centre, that cells at distance 6 or more are exactly 0, and that two overlapping stamps equal the sum of the separate stamps. For the safe-spot recipe, place enemies so a clear cell exists within reach and assert the returned cell has threat below 0.05 and matches an independent brute-force search over every cell within reach, then move the enemies and assert the choice changes. Assert the query returns no cell, rather than the agent's own, when every reachable cell is at full threat. With walls, compare straight-line and path-distance maps and assert threat does not reach the far side of a solid wall. Time stamping at the largest unit count and radius and keep it under the refresh interval, and log how often the chosen cell changes between refreshes: it should be rare.",
+  "terms": [
+   "influence map",
+   "threat map",
+   "tactical map",
+   "danger map",
+   "proximity map",
+   "spatial reasoning",
+   "tactical analysis"
+  ]
  }
 }

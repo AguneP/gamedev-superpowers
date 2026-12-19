@@ -285,6 +285,7 @@
      "behavior-trees",
      "utility-ai",
      "perception-and-stealth",
+     "influence-maps",
      "flow-fields",
      "ai-director",
      "navmesh-generation",

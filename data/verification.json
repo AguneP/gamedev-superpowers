@@ -11634,5 +11634,21 @@
   "status": 429,
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine",
   "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Environment Query System in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
+  "blocked": false,
+  "page_title": "AStarGrid2D &mdash; Godot Engine (stable) documentation in English"
  }
 }

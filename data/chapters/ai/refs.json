@@ -476,5 +476,35 @@
    "url": "https://github.com/snape/RVO2",
    "why": "The reference C++ implementation with the Circle, Blocks and Roadmap examples; the code is short and readable."
   }
+ ],
+ "influence-maps": [
+  {
+   "kind": "book-chapter",
+   "title": "Modular Tactical Influence Maps",
+   "by": "Dave Mark",
+   "year": 2015,
+   "venue": "Game AI Pro 2, ch. 30",
+   "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf",
+   "why": "The technique with its formulas: linear and polynomial falloff, precomputed templates, combining maps by adding, multiplying and inverting, and the interest template that picks the nearest good cell.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Environment Query System in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-in-unreal-engine",
+   "why": "What Unreal gives you instead of a persistent map: generators produce candidate points, tests score them, and a Behavior Tree asks the question."
+  },
+  {
+   "kind": "docs",
+   "title": "AStarGrid2D",
+   "by": "Godot Engine contributors",
+   "year": "Godot 4",
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
+   "why": "Grid pathfinding with per-cell weight scales, useful for path distance in place of straight-line distance when walls matter."
+  }
  ]
 }
