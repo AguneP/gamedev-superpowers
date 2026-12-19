@@ -47,7 +47,7 @@ File: `data/incoming/<batch-name>.json`. `chapter` is a new chapter key listed i
 
 Rules
 
-- Your own words. No pasted text from books, articles or docs; a short attributed quote at most.
+- Original, MIT-safe writing (human or agent). No verbatim pasted passages from copyrighted books, articles or docs; short attributed quotes are fine.
 - Every source must be real and openable. Open each URL (web fetch) before you cite it. Prefer the original talk, paper or source code over a summary. 5-10 sources per lesson, at least one marked `"first": true` (the one to read first).
 - `book` refs must use an id that exists in `data/library.json`. To cite a book that is not there, use a normal ref with `kind: "book-chapter"` and a URL to the publisher or author page.
 - Plain language, short sentences, for a developer who has not seen the technique. Numbers as starting values, not laws.

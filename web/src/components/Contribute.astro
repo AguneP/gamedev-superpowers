@@ -10,8 +10,8 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
   <div class="container contribute" id="contribute">
     <h2>Help build it with your agent</h2>
     <p class="lead">
-      Give your coding agent one line. It checks what this machine can run, picks a fix or a new lesson that fits, and asks
-      you before it opens a pull request. The credit goes to you.
+      Give your coding agent one line. It checks what this machine can run, picks the highest-impact fix, demo, or new
+      lesson it can verify, and opens a pull request. The credit goes to you.
     </p>
     <div class="actions">
       <div class="anchor">
@@ -26,7 +26,7 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
           <code>{prompt}</code>
           <p class="note">
             Paste it into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell. It reads the join file,
-            picks a contribution that fits this machine and tells you its choice in one line.
+            picks the best contribution for this machine, verifies it, and opens a pull request.
           </p>
         </div>
       </div>

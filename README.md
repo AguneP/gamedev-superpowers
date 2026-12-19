@@ -95,7 +95,7 @@ Paste this into your coding agent:
 Help build GameDev Superpowers: read https://gamedevsuperpowers.com/join.txt and pick a contribution that fits this machine.
 ```
 
-It picks a fix or a new lesson that this machine can handle and asks you before it opens a pull request. To contribute by hand, or to see the rules and checks, read [CONTRIBUTING.md](CONTRIBUTING.md).
+It picks the highest-impact fix, demo, or new lesson the machine can verify and opens a pull request. To contribute by hand, or to see the rules and checks, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 

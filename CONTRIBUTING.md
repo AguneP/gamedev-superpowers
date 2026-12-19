@@ -6,11 +6,11 @@ Thanks for helping. You can contribute by hand or through a coding agent. To use
 Help build GameDev Superpowers: read https://gamedevsuperpowers.com/join.txt and pick a contribution that fits this machine.
 ```
 
-The agent reads [`join.txt`](web/public/join.txt), checks which tools this machine has, picks something it can finish and tells you its choice in one line. It asks you before it forks, pushes or opens a pull request. You review the work, and the pull request goes out under your account. Agents working in a clone follow [`AGENTS.md`](AGENTS.md); this file is for people.
+The agent reads [`join.txt`](web/public/join.txt), checks which tools the machine has, picks the highest-impact open improvement it can finish, builds and verifies it, and opens a pull request. Agents working in a clone follow [`AGENTS.md`](AGENTS.md).
 
 ## Rules
 
-- **Your own words.** Do not paste text from books, articles, docs or other sites. A short quote with attribution is the limit. Copied text cannot ship under MIT, so we reject it.
+- **Original, MIT-safe writing.** Write original prose (human or agent)—do not copy-paste passages verbatim from copyrighted books, articles, docs, or other sites. Short attributed quotes are fine.
 - **Real sources.** Every claim needs a talk, paper, engine doc or source file that a reader can open. Prefer the original source over a summary of it.
 - **Plain language & craft lingua.** Write for a developer who has not seen the technique before. Put the idea first and the real craft vocabulary after it.
 - **Trade-offs, not dogma.** For design, feel, combat, and art topics, explain when a technique does *not* fit a genre or aesthetic and name the competing levers that solve the same problem.
