@@ -5,8 +5,8 @@ import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 
 const links = [
-  { label: 'Course', href: url('lessons/') },
-  { label: 'Study path', href: url('learn/') },
+  { label: 'Learn', href: url('learn/') },
+  { label: 'All lessons', href: url('learn/?view=all') },
   { label: 'Build it', href: url('build/') },
   { label: 'Roadmap', href: url('roadmap/') },
   { label: 'Demos', href: url('demos/') },
@@ -22,10 +22,7 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
 ---
 
 <footer>
-  <div class="camp">
-    <canvas class="scene" data-camp aria-hidden="true"></canvas>
-    <Contribute />
-  </div>
+  <Contribute />
   {
     signup && (
       <div class="container signup">
@@ -41,12 +38,6 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
   </div>
 </footer>
 
-<script>
-  import { mountCamp } from '../scripts/scenes/camp';
-
-  document.querySelectorAll<HTMLCanvasElement>('[data-camp]').forEach(mountCamp);
-</script>
-
 <style>
   footer {
     margin-top: var(--space-section);
@@ -61,19 +52,6 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
     :global(main > :last-child) {
       margin-bottom: 0;
     }
-  }
-
-  .camp {
-    position: relative;
-    isolation: isolate;
-    min-height: var(--camp-height);
-    background: var(--scene-camp);
-    color: var(--color-text);
-    color-scheme: dark;
-  }
-
-  .camp canvas {
-    z-index: var(--layer-behind);
   }
 
   .signup {

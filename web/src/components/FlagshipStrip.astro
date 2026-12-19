@@ -1,76 +1,100 @@
 ---
-import { chapterTitle, deepDiveSlugs, getLesson } from '../lib/handbook';
-import { lessonPageUrl, repositoryUrl, url } from '../lib/site';
+import { chapterOf, deepDiveSlugs, getLesson, stageTone } from '../lib/handbook';
+import { lessonPageUrl, url } from '../lib/site';
 
-const flagshipOrder = [
-  { slug: 'bsp-trees', note: 'Plane half-spaces, solidsegs occlusion, and why GPUs moved to BVHs' },
-  { slug: 'fixed-timestep', note: 'Apex divergence math, Fiedler accumulator, interpolation & latched input' },
-  { slug: 'compute-shaders', note: 'SIMT warps, coalescing, bank-conflict-free WGSL reduction & barriers' },
-  { slug: 'integrators', note: 'Exact (1 + ω²h²) energy blowup proof vs symplectic Euler & Verlet' },
-  { slug: 'lighting-models', note: 'Forward vs Deferred bandwidth math, Forward+ & Clustered froxels' },
-  { slug: 'entity-component-system', note: '64-byte L1 cache lines, AoS vs SoA byte layouts, when to skip ECS' },
-  { slug: 'ray-tracing', note: 'Branchless slab test, Möller–Trumbore, binned SAH & iterative BVH walk' },
-  { slug: 'mipmaps', note: 'Nyquist aliasing, ddx/ddy LOD math, 4/3 memory & anisotropic footprints' },
-  { slug: 'client-prediction', note: '100 ms RTT input lag, command ring buffers & server reconciliation' },
-  { slug: 'coyote-time', note: 'Human motor latency vs 16.67 ms frames, unified jump state machine' },
-  { slug: 'constraint-solvers', note: 'Sequential impulses vs XPBD compliance, mass ratios & substepping proof' },
-  { slug: 'gpu-driven-rendering', note: 'Indirect draw buffers, Hi-Z pyramids, two-phase culling & meshlets' },
-  { slug: 'path-tracing', note: 'Monte Carlo rendering equation, NEE, MIS balance heuristic & fireflies' },
-  { slug: 'shadow-maps', note: 'Shadow acne vs peter-panning, normal-offset bias, PCF & CSM texel snapping' },
-  { slug: 'lag-compensation', note: 'Hitbox history rings, tick interpolation & max-rewind fairness trade-offs' },
-  { slug: 'tunneling', note: 'Discrete failure condition, swept AABB Minkowski difference & TOI' },
-  { slug: 'spatial-partitioning', note: 'Spatial hash grid vs quadtree/octree vs sweep-and-prune break-even math' },
-  { slug: 'pbr-maps', note: 'Cook-Torrance GGX microfacets, energy conservation & metallic/roughness' },
-  { slug: 'shader-compilation-hitches', note: 'PSO permutation explosion, pipeline caches & ubershader fallbacks' },
-  { slug: 'multithreading', note: 'Work-stealing deques, 64-byte false sharing & frame dependency DAGs' },
-  { slug: 'quaternions', note: 'Gimbal lock Jacobian proof, sandwich product, double-cover & SLERP vs NLERP' },
-  { slug: 'z-fighting', note: 'IEEE-754 float32 mantissa curve, Reverse-Z proof & infinite far plane' },
-  { slug: 'anti-aliasing', note: 'MSAA coverage vs bandwidth, FXAA edge search & TAA YCoCg variance clip' },
-  { slug: 'deterministic-lockstep', note: 'Input delay vs GGPO rollback, float determinism pitfalls & state hashes' },
-  { slug: 'pathfinding', note: 'Zero-alloc A* heaps, JPS, navmesh funnel string-pulling & flow fields' },
-  { slug: 'animation-blending-ik', note: 'LBS candy-wrapper vs dual-quaternions, inertialization & two-bone IK' },
-  { slug: 'sound-occlusion', note: 'First-order low-pass IIR math, portal diffraction & hardware voice budgets' },
-  { slug: 'chunk-streaming', note: 'Async I/O ring buffers, floating-origin rebasing & seamless LOD handoffs' },
+const spotlightOrder = [
+  { slug: 'coyote-time', hook: 'Why a 100 ms grace window makes platformers feel fair instead of stingy' },
+  { slug: 'fixed-timestep', hook: 'Why variable delta time breaks jump heights—and how Fiedler’s accumulator fixes it' },
+  { slug: 'bsp-trees', hook: 'How DOOM rendered 3D rooms front-to-back on a 486 without a depth buffer' },
+  { slug: 'lighting-models', hook: 'Forward vs. Deferred vs. Clustered tiled lighting measured in GPU bandwidth' },
+  { slug: 'entity-component-system', hook: '64-byte L1 cache lines, SoA memory layouts, and when NOT to use ECS' },
+  { slug: 'client-prediction', hook: 'Hiding 100 ms network lag with command ring buffers and server reconciliation' },
+  { slug: 'ray-tracing', hook: 'Slab tests, Möller–Trumbore intersections, and iterative BVH traversal' },
+  { slug: 'constraint-solvers', hook: 'Sequential impulses vs. XPBD compliance and why tall crate stacks jitter' },
+  { slug: 'compute-shaders', hook: 'SIMT warps, coalesced reads, and bank-conflict-free parallel reductions' },
 ];
 
-const featured = flagshipOrder
+const featured = spotlightOrder
   .filter(({ slug }) => deepDiveSlugs.has(slug))
-  .map(({ slug, note }) => {
+  .map(({ slug, hook }) => {
     const lesson = getLesson(slug);
-    return { slug, name: lesson.name, chapter: chapterTitle(lesson.category_id), note };
+    const chapter = chapterOf(lesson)!;
+    return {
+      slug,
+      name: lesson.name,
+      chapter: chapter.title,
+      tone: stageTone(chapter.stage),
+      hook,
+    };
   });
 ---
 
 <section class="container section" id="deep-dives" aria-labelledby="deep-dives-title">
-  <div class="section-head">
-    <h2 id="deep-dives-title">Start with the {featured.length} first-principles deep dives</h2>
-    <p class="lead">
-      Complete derivations, real compilable code, hardware numbers, and honest interactive workbenches—written for human engineers first.
-      Want to help upgrade the rest of the catalog? Pick an open item in <a href={`${repositoryUrl}/blob/main/data/roadmap.json`}>roadmap.json</a>.
-    </p>
+  <div class="spot-head">
+    <div class="section-head">
+      <p class="kicker">Popular breakdowns</p>
+      <h2 id="deep-dives-title">See how real games pull it off</h2>
+      <p class="lead">
+        Pick a technique you have always wondered about. Every breakdown pairs an interactive simulation with real code, hardware costs, and shipped examples.
+      </p>
+    </div>
+    <a class="spot-all" href={url('learn/?view=all&level=deep-dive')}>All {deepDiveSlugs.size} deep dives →</a>
   </div>
 
   <ul class="deep-grid">
-    {featured.map(({ slug, name, chapter, note }) => (
-      <li>
+    {featured.map(({ slug, name, chapter, tone, hook }) => (
+      <li data-stage={tone}>
         <a href={lessonPageUrl(slug)}>
-          <span class="chapter-tag">{chapter}</span>
+          <span class="card-top">
+            <span class="chapter-tag">{chapter}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </span>
           <strong>{name}</strong>
-          <p>{note}</p>
+          <p>{hook}</p>
         </a>
       </li>
     ))}
   </ul>
-
-  <p class="more">
-    Every other lesson also includes working code examples, engine notes, and primary sources. <a href={url('lessons/')}>Browse all lessons</a>
-  </p>
 </section>
 
 <style>
+  .spot-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .spot-head .section-head {
+    margin-bottom: 0;
+  }
+
+  .spot-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .spot-all:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+
   .deep-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--size-column-min), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-4);
   }
 
@@ -79,36 +103,65 @@ const featured = flagshipOrder
     gap: var(--space-2);
     align-content: start;
     height: 100%;
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-5);
     border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
     text-decoration: none;
-    transition: border-color var(--duration-fast), transform var(--duration-slow) var(--ease-out);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-slow) var(--ease-out);
   }
 
   .deep-grid a:hover {
-    border-color: var(--color-accent);
-    transform: translateY(var(--cartridge-lift));
+    border-color: var(--stage, var(--color-accent));
+    background: var(--color-surface-raised);
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
   }
 
   .chapter-tag {
-    color: var(--color-accent);
+    color: var(--stage, var(--color-accent));
     font-family: var(--font-mono);
     font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+  }
+
+  .card-arrow {
+    color: var(--color-text-muted);
+    transition: transform var(--duration-fast), color var(--duration-fast);
+  }
+
+  .deep-grid a:hover .card-arrow {
+    color: var(--stage, var(--color-accent));
+    transform: translateX(var(--space-1));
   }
 
   strong {
     font-size: var(--text-title);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
   }
 
   p {
     color: var(--color-text-muted);
     font-size: var(--text-small);
+    line-height: var(--leading-snug);
   }
 
-  .more {
-    margin-top: var(--space-5);
+  @media (max-width: 60rem) {
+    .deep-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .deep-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

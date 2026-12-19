@@ -8,7 +8,7 @@ import Tabs from './Tabs.astro';
 const targets = [
   {
     name: 'Claude Code',
-    note: 'Run this inside a session.',
+    note: 'Run inside a Claude Code session.',
     commands: [`/plugin install gamedev-superpowers --marketplace ${repository}`],
   },
   {
@@ -18,7 +18,7 @@ const targets = [
   },
   {
     name: 'Other agents',
-    note: 'The skills CLI copies them into Cursor, Gemini CLI, Copilot and other agents that read SKILL.md files.',
+    note: 'Installs SKILL.md packs into Cursor, Gemini CLI, Copilot, and other compatible agents.',
     commands: [`npx skills add ${repository}`],
   },
 ];
@@ -27,10 +27,16 @@ const targets = [
 <section class="container section" id="install">
   <div class="layout">
     <div class="copy">
-      <h2>Optional: give the same lessons to your coding agent</h2>
+      <p class="kicker">Optional plugin</p>
+      <h2>Give your coding agent the same engineering instincts</h2>
       <p class="lead">
-        Prefer to pair with Claude Code, Codex, Cursor, or Gemini CLI? The open-source plugin packages all {totals.chapters} areas and the symptom translator as skills—so your agent checks the same engineering trade-offs, costs, and verification steps you read here.
+        Install all {totals.chapters} skill packs and the symptom router so Claude Code, Codex, or Cursor checks real trade-offs, engine pitfalls, and verification steps automatically.
       </p>
+      <ul class="agent-perks">
+        <li>Matches vague bug reports to the exact game-dev technique</li>
+        <li>Includes Unity, Unreal, and Godot notes plus failure traps</li>
+        <li>Keeps implementation specs concise—loaded only when relevant</li>
+      </ul>
       <div class="commands">
         <Tabs id="install" label="Choose your agent" tabs={targets.map(({ name }) => name)} />
         <div class="panels">
@@ -50,24 +56,47 @@ const targets = [
 <style>
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: var(--space-7);
-    align-items: center;
+    align-items: start;
   }
 
   .copy,
   .panel {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .agent-perks {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .agent-perks li {
+    position: relative;
+    padding-left: var(--space-4);
+  }
+
+  .agent-perks li::before {
+    content: '';
+    position: absolute;
+    top: var(--space-2);
+    left: 0;
+    width: var(--size-caption-dot);
+    height: var(--size-caption-dot);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
   }
 
   .commands {
     min-width: 0;
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
   }
 
   .panel {
-    gap: var(--space-3);
     align-content: start;
     padding-top: var(--space-4);
   }
@@ -77,7 +106,7 @@ const targets = [
     font-size: var(--text-small);
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 62rem) {
     .layout {
       grid-template-columns: minmax(0, 1fr);
     }

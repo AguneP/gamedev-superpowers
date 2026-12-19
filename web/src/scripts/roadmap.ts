@@ -1,13 +1,14 @@
-// Filters on the roadmap page: status (all/open/done), chapter and kind. The choice is kept in
-// the URL query (?status=open&chapter=physics), so a filtered view can be shared.
+// Filters on the roadmap page: status (all/open/done), chapter, kind, plus expand/collapse all tracks.
+// Active filters auto-expand matching tracks and keep state in URL query parameters.
 
 export function mountPlanFilters(root: HTMLElement) {
   const form = root.querySelector<HTMLFormElement>('[data-plan-filters]');
   if (!form) return;
   const items = [...root.querySelectorAll<HTMLElement>('[data-plan-item]')];
-  const tracks = [...root.querySelectorAll<HTMLElement>('[data-plan-track]')];
+  const tracks = [...root.querySelectorAll<HTMLDetailsElement>('[data-plan-track]')];
   const count = root.querySelector<HTMLElement>('[data-plan-count]')!;
   const empty = root.querySelector<HTMLElement>('[data-plan-empty]')!;
+  const toggleBtn = root.querySelector<HTMLButtonElement>('[data-toggle-tracks]');
 
   const params = new URLSearchParams(location.search);
   for (const name of ['status', 'chapter', 'kind']) {
@@ -18,12 +19,21 @@ export function mountPlanFilters(root: HTMLElement) {
     else if (field instanceof HTMLSelectElement && [...field.options].some((option) => option.value === value)) field.value = value;
   }
 
+  const syncToggleLabel = () => {
+    if (!toggleBtn) return;
+    const visibleTracks = tracks.filter((t) => !t.hidden);
+    const allOpen = visibleTracks.length > 0 && visibleTracks.every((t) => t.open);
+    toggleBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  };
+
   const apply = () => {
     const data = new FormData(form);
     const status = String(data.get('status') ?? 'all');
     const chapter = String(data.get('chapter') ?? '');
     const kind = String(data.get('kind') ?? '');
+    const isFiltered = status !== 'all' || Boolean(chapter) || Boolean(kind);
     let visible = 0;
+
     for (const item of items) {
       const show =
         (status === 'all' || item.dataset.status === status) &&
@@ -32,9 +42,16 @@ export function mountPlanFilters(root: HTMLElement) {
       item.hidden = !show;
       if (show) visible++;
     }
-    for (const track of tracks) track.hidden = !track.querySelector('[data-plan-item]:not([hidden])');
+
+    for (const track of tracks) {
+      const hasMatch = Boolean(track.querySelector('[data-plan-item]:not([hidden])'));
+      track.hidden = !hasMatch;
+      if (isFiltered && hasMatch) track.open = true;
+    }
+
     count.textContent = `${visible} of ${items.length} items`;
     empty.hidden = visible > 0;
+    syncToggleLabel();
 
     const query = new URLSearchParams();
     if (status !== 'all') query.set('status', status);
@@ -44,6 +61,14 @@ export function mountPlanFilters(root: HTMLElement) {
     history.replaceState(null, '', `${location.pathname}${search ? `?${search}` : ''}${location.hash}`);
   };
 
+  toggleBtn?.addEventListener('click', () => {
+    const visibleTracks = tracks.filter((t) => !t.hidden);
+    const allOpen = visibleTracks.every((t) => t.open);
+    visibleTracks.forEach((t) => (t.open = !allOpen));
+    syncToggleLabel();
+  });
+
+  tracks.forEach((t) => t.addEventListener('toggle', syncToggleLabel));
   form.addEventListener('change', apply);
   form.addEventListener('submit', (event) => event.preventDefault());
   apply();

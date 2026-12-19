@@ -13,10 +13,16 @@ const examples: Record<string, string> = {
   'game-feel': 'hit-stop',
 };
 
-const cartridges = skills.map(({ name, stage, lessons }) => ({
+const cleanLabel = (name: string) =>
+  name
+    .replace(/^game(play)?-/, '')
+    .replace('art-foundations', 'art basics')
+    .replace(/-/g, ' ');
+
+const packs = skills.map(({ name, stage, lessons }) => ({
   name,
   stage,
-  label: name.replace(/^game(play)?-/, '').replace('foundations', 'basics'),
+  label: cleanLabel(name),
   active: name === firstShown || undefined,
   count: lessons.length,
   lesson: lessons.find(({ slug }) => slug === examples[name]) ?? lessons[0],
@@ -25,27 +31,38 @@ const cartridges = skills.map(({ name, stage, lessons }) => ({
 
 <div class="rack" data-rack>
   <div class="screen">
-    <p class="title">Your game has a problem. Your agent picks a skill.</p>
+    <div class="screen-top">
+      <span class="kicker">Symptom router</span>
+      <span class="screen-count">{packs.length} skill packs</span>
+    </div>
     <div class="panels">
-      {cartridges.map(({ name, lesson, active }) => (
-        <div class="example" data-example={name} data-active={active} data-shown={active}>
+      {packs.map(({ name, lesson, count, stage, active }) => (
+        <div class="example" data-example={name} data-stage={stageTone(stage)} data-active={active} data-shown={active}>
           <p class="symptom"><Stream text={lesson.symptoms[0]} /></p>
-          <p class="path">Read <code>{name}/{lesson.slug}.md</code></p>
+          <div class="route-bar">
+            <span class="route-tag">Loads</span>
+            <code>{name}/{lesson.slug}.md</code>
+            <small>{count} lessons</small>
+          </div>
         </div>
       ))}
     </div>
   </div>
-  <ul>
-    {cartridges.map(({ name, stage, count, label, active }) => (
-      <li>
-        <button type="button" data-skill={name} data-active={active} data-stage={stageTone(stage)}>
-          <span class="label"><PixelIcon rows={skillIcons[name]} /></span>
-          <span class="name">{label}</span>
-          <span class="visually-hidden">{count} lessons</span>
-        </button>
-      </li>
-    ))}
-  </ul>
+
+  <div class="pack-wrap">
+    <p class="pack-hint">Hover or click any skill pack to see what symptom triggers it:</p>
+    <ul class="pack-list">
+      {packs.map(({ name, stage, count, label, active }) => (
+        <li>
+          <button type="button" class="pack-chip" data-skill={name} data-active={active} data-stage={stageTone(stage)}>
+            <span class="pack-icon" aria-hidden="true"><PixelIcon rows={skillIcons[name]} /></span>
+            <span class="pack-name">{label}</span>
+            <span class="visually-hidden"> ({count} lessons)</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
 </div>
 
 <script>
@@ -57,28 +74,39 @@ const cartridges = skills.map(({ name, stage, lessons }) => ({
 <style>
   .rack {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
     padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
+    border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
   }
 
   .screen {
+    display: grid;
+    gap: var(--space-3);
     padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-control);
     background: var(--color-bg);
   }
 
-  .title {
-    margin-bottom: var(--space-3);
+  .screen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .screen-count {
     color: var(--color-text-muted);
-    font-size: var(--text-small);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
   }
 
   .symptom {
     min-height: calc(2 * 1lh);
     font-size: var(--text-feature);
+    font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
@@ -88,77 +116,92 @@ const cartridges = skills.map(({ name, stage, lessons }) => ({
     text-transform: uppercase;
   }
 
-  .path {
-    margin-top: var(--space-3);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .path code {
-    color: var(--color-accent);
-  }
-
-  [data-live] .example[data-active] .path {
-    animation: rise var(--duration-slow) var(--ease-out) both;
-    animation-delay: var(--duration-scene);
-  }
-
-  ul {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--space-4) var(--space-3);
-  }
-
-  button {
+  .route-bar {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    width: 100%;
-    height: var(--cartridge-height);
-    padding: var(--space-2) 0 var(--space-3);
-    border: 0;
-    clip-path: var(--cartridge-shape);
-    background: var(--color-line);
-    transition: transform var(--duration-slow) var(--ease-spring), background-color var(--duration-fast);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+    font-size: var(--text-tiny);
   }
 
-  .label {
-    display: grid;
-    flex: 1;
-    place-items: center;
-    margin-inline: var(--space-2);
-    background: color-mix(in oklab, var(--stage) 72%, var(--color-surface));
-    color: var(--color-on-stage);
-    transition: background-color var(--duration-fast);
+  .route-tag {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-accent-line));
+    border-radius: var(--radius-mark);
+    background: var(--stage-soft, var(--color-accent-soft));
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
   }
 
-  .name {
-    overflow: hidden;
+  .route-bar code {
+    color: var(--color-text);
+    font-size: var(--text-tiny);
+  }
+
+  .route-bar small {
+    margin-left: auto;
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-tiny);
-    line-height: var(--leading-tight);
-    text-align: center;
-    text-overflow: ellipsis;
+  }
+
+  .pack-wrap {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pack-hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  .pack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pack-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control-small);
+    padding: 0 var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
     white-space: nowrap;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
   }
 
-  button[data-active] {
-    background: var(--color-action);
-    color: var(--color-on-action);
-    transform: translateY(var(--cartridge-lift));
+  .pack-chip:hover {
+    border-color: var(--stage-line);
+    color: var(--color-text);
   }
 
-  button[data-active] .label {
-    background: var(--stage);
+  .pack-chip[data-active] {
+    border-color: var(--stage);
+    background: var(--stage-soft);
+    color: var(--color-text);
+    font-weight: var(--weight-strong);
   }
 
-  @media (max-width: 40rem) {
-    .rack {
-      padding: var(--space-4);
-    }
+  .pack-icon {
+    display: grid;
+    place-items: center;
+    color: var(--stage);
+  }
 
-    ul {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  .pack-icon :global(svg) {
+    width: var(--size-icon);
+    height: var(--size-icon);
   }
 </style>

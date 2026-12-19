@@ -1,195 +1,346 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getBuild } from '../../lib/builds';
 import {
   STAGE_THEMES,
   chapterIconPath,
-  chapterIds,
-  chapterSummary,
-  chapterTitle,
+  courseChapters,
+  courseOrder,
   findDemoScripts,
   isDeepDive,
   lessonLevel,
-  lessonSection,
   lessonWords,
   lessons,
   questions,
   readingMinutes,
+  stageTone,
   stages,
   totals,
 } from '../../lib/handbook';
-import { renderInline, splitIntoBullets } from '../../lib/markdown';
-import { url } from '../../lib/site';
-import '../../styles/demo.css';
-import '../../styles/handbook-views.css';
+import { renderInline, stripMarks } from '../../lib/markdown';
+import { buildPageUrl, lessonPageUrl, url } from '../../lib/site';
+import '../../styles/campaign.css';
 
-const demoScripts = Object.fromEntries(
-  lessons.flatMap((lesson) => {
-    const scripts = findDemoScripts(lesson.slug);
-    return scripts ? [[lesson.slug, scripts]] : [];
+const CHAPTER_CAPSTONES: Record<string, string> = {
+  history: 'game-loop-arcade',
+  'landmark-engines': 'wolfenstein-raycaster',
+  feel: 'platformer-that-feels-great',
+  time: 'game-loop-arcade',
+  physics: '2d-physics-engine',
+  procgen: 'procedural-world',
+  '3d': 'software-rasterizer',
+  light: 'ray-tracer',
+  post: 'sdf-raymarcher',
+  perf: '3d-where-it-shouldnt-run',
+  gpu: 'gpu-particles-webgpu',
+  net: 'networked-multiplayer',
+};
+
+const AREA_DESCRIPTIONS: Record<number, string> = {
+  1: 'Trace arcade beams, hardware sprites, Wolfenstein raycasters, DOOM BSP trees, and Quake lightmaps.',
+  2: 'Craft crisp controls, telegraphing, coyote time, hit-stop, creative prototypes, and balanced game economies.',
+  3: 'Master silhouettes, pixel ramps, retro CRT tricks, 3D topology, spatial audio, and adaptive soundtracks.',
+  4: 'Build rock-solid loops, collision queries, physics solvers, animation systems, AI, ECS, and procgen.',
+  5: 'Follow triangles to pixels, PBR materials, ray tracing, post-processing, outdoor worlds, and GPU compute.',
+  6: 'Engineer authoritative servers, client prediction, rollback netcode, and comfortable 90 Hz VR.',
+};
+
+const stageData = stages.map((stage, index) => {
+  const number = index + 1;
+  const chapterList = courseChapters.filter((chapter) => chapter.stage === number);
+  return {
+    index,
+    tone: stageTone(number),
+    name: stage.name,
+    theme: STAGE_THEMES[index % STAGE_THEMES.length],
+    description: AREA_DESCRIPTIONS[number] ?? '',
+    chapters: chapterList,
+    chapterIds: chapterList.map((chapter) => chapter.id),
+    lessonTotal: chapterList.reduce((sum, chapter) => sum + chapter.lessons.length, 0),
+  };
+});
+
+const chaptersMap = Object.fromEntries(
+  courseChapters.map((chapter) => {
+    const buildSlug = CHAPTER_CAPSTONES[chapter.id];
+    const build = buildSlug ? getBuild(buildSlug) : undefined;
+    return [
+      chapter.id,
+      {
+        id: chapter.id,
+        number: chapter.number,
+        title: chapter.title,
+        summary: chapter.summary,
+        stageIndex: chapter.stage - 1,
+        stageTone: stageTone(chapter.stage),
+        stageName: chapter.stageName,
+        stageTheme: STAGE_THEMES[(chapter.stage - 1) % STAGE_THEMES.length],
+        iconPath: chapterIconPath(chapter.id),
+        lessons: chapter.lessons.map((lesson) => lesson.slug),
+        ...(build
+          ? {
+              capstone: {
+                slug: build.slug,
+                name: build.name,
+                tagline: build.tagline,
+                level: build.level,
+                time: build.time,
+                steps: build.steps.length,
+                url: buildPageUrl(build.slug),
+              },
+            }
+          : {}),
+      },
+    ];
   }),
 );
 
-// Slim payload built at compile time (no 2 MB handbook/data.js fetch).
-const roadmapData = {
-  stages: stages.map((stage, index) => ({
-    name: stage.name,
-    theme: STAGE_THEMES[index % STAGE_THEMES.length],
-    ids: stage.chapters.map((c) => c.id),
-  })),
-  chapters: Object.fromEntries(chapterIds.map((id) => [id, [chapterTitle(id), chapterSummary(id), chapterIconPath(id)]])),
-  questions,
-  concepts: lessons.map((lesson) => {
-    const rawCode = lessonSection(lesson, 'Implementation example');
-    const code = rawCode ? rawCode.replace(/^```[\w+-]*\n?|\n?```$/g, '').trim() : '';
-    const whyToday = lessonSection(lesson, 'Why it matters today');
-    const whenToUse = lessonSection(lesson, 'When to use it');
-    const mistakesRaw = lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths');
-    const mistakesTitle = lessonSection(lesson, 'Common mistakes') ? 'Common mistakes' : 'Common myths';
-    const mistakes = mistakesRaw ? splitIntoBullets(mistakesRaw).slice(0, 4).map((item) => renderInline(item)) : [];
-    return {
-      slug: lesson.slug,
-      name: lesson.name,
-      level: lessonLevel(lesson) ?? '',
-      minutes: readingMinutes(lessonWords(lesson)),
-      tagline: lesson.tagline,
-      taglineHtml: renderInline(lesson.tagline),
-      category_id: lesson.category_id,
-      text: lesson.text,
-      textHtml: renderInline(lesson.text),
-      whyTodayHtml: whyToday ? renderInline(whyToday) : '',
-      whenToUseHtml: whenToUse ? renderInline(whenToUse) : '',
-      mistakesTitle,
-      mistakes,
-      code,
-      deepDive: isDeepDive(lesson.slug),
-    };
+const lessonsMap = Object.fromEntries(
+  lessons.map((lesson) => {
+    const ch = chaptersMap[lesson.category_id];
+    const q = questions[lesson.slug];
+    const checksCount = q ? 1 + (q.practice?.length ?? 0) : 0;
+    return [
+      lesson.slug,
+      {
+        slug: lesson.slug,
+        name: lesson.name,
+        chapterId: lesson.category_id,
+        level: lessonLevel(lesson) ?? '',
+        minutes: readingMinutes(lessonWords(lesson)),
+        taglineHtml: renderInline(lesson.tagline),
+        searchText: [
+          lesson.name,
+          stripMarks(lesson.tagline),
+          ch?.title ?? '',
+          ch?.stageName ?? '',
+          lessonLevel(lesson) ?? '',
+          isDeepDive(lesson.slug) ? 'deep dive' : '',
+          ...(lesson.terms ?? []),
+        ]
+          .join(' ')
+          .toLowerCase(),
+        deepDive: isDeepDive(lesson.slug),
+        checksCount,
+        ...(findDemoScripts(lesson.slug) ? { demoScripts: findDemoScripts(lesson.slug) } : {}),
+      },
+    ];
   }),
+);
+
+const learnPayload = {
+  stages: stageData.map(({ chapters: _ch, lessonTotal: _lt, ...rest }) => rest),
+  chapters: chaptersMap,
+  chapterOrder: courseChapters.map((chapter) => chapter.id),
+  lessons: lessonsMap,
+  lessonOrder: courseOrder.map((lesson) => lesson.slug),
+  lessonBaseUrl: url('lessons/'),
 };
+
+const firstLesson = courseOrder[0];
 ---
 
 <Base
-  title="Study path: learn game development step by step | GameDev Superpowers"
-  description={`Learn game development one technique at a time: read a lesson, play with its demo, then check your understanding — at your own pace or timed. ${totals.lessons} lessons in ${totals.chapters} chapters, with progress saved on your device.`}
+  title="Learn game development: areas, trails & all lessons | GameDev Superpowers"
+  description={`Choose an area of game development to explore ${totals.lessons} interactive lessons across ${courseChapters.length} chapters. Play live simulations, answer scenario checks to earn XP, and build real capstone projects.`}
 >
-  <div class="container hb study-page" data-roadmap>
-    <div class="study-skeleton" aria-hidden="true">
-      <div class="sk-hero">
-        <div class="sk-stack">
-          <span class="skeleton skeleton-kicker"></span>
-          <span class="skeleton skeleton-heading"></span>
-          <span class="skeleton skeleton-line"></span>
-          <span class="skeleton skeleton-line-short"></span>
-        </div>
-        <div class="skeleton-card">
-          <span class="skeleton skeleton-line-short"></span>
-          <span class="skeleton skeleton-line"></span>
-          <span class="skeleton skeleton-line-short"></span>
+  <div class="container learn-hub" data-campaign>
+    <!-- Compact Unified Topbar -->
+    <header class="learn-bar">
+      <div class="learn-bar-left">
+        <div class="mode-switch" role="group" aria-label="Learning view">
+          <button type="button" data-hub-mode="areas" aria-pressed="true">Areas <small>{stageData.length}</small></button>
+          <button type="button" data-hub-mode="directory" aria-pressed="false">All lessons <small>{totals.lessons}</small></button>
         </div>
       </div>
-      <div class="sk-stages">
-        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-        <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+
+      <div class="hud-strip" aria-label="Your progress">
+        <span class="hud-pill" data-tone="accent"><strong data-hud-rank>Lv. 1 Prototype</strong> · <span data-hud-xp>0 XP</span></span>
+        <span class="hud-pill" data-hud-daily-pill>Daily <strong data-hud-daily>0/3</strong></span>
+        <span class="hud-pill">Streak <strong data-hud-streak>0d</strong></span>
+        <button type="button" class="hud-review-btn" data-hud-review-btn><span data-hud-review>0 review</span></button>
+        <button type="button" class="hud-reset" data-hud-reset hidden>Reset</button>
       </div>
-      <div class="sk-body">
-        <div class="sk-rail">
-          <span class="skeleton skeleton-line"></span>
-          <span class="skeleton skeleton-line-short"></span>
-          <span class="skeleton skeleton-line"></span>
-          <span class="skeleton skeleton-line-short"></span>
+    </header>
+
+    <!-- VIEW 1: AREA SELECT (Zero lesson wall — pick an area first!) -->
+    <section class="areas-view" data-view-areas aria-labelledby="areas-title">
+      <div class="areas-head">
+        <div class="areas-head-copy">
+          <p class="kicker">Choose an area</p>
+          <h1 id="areas-title" class="page-title">Where do you want to level up?</h1>
+          <p class="lead">
+            Pick one of six areas below to open its guided quest trail—or switch to <strong>All lessons</strong> anytime to search all {totals.lessons} topics.
+          </p>
         </div>
-        <div class="sk-stack">
-          <div class="skeleton-card">
-            <span class="skeleton sk-banner"></span>
-            <span class="skeleton skeleton-heading"></span>
-            <span class="skeleton skeleton-line"></span>
+      </div>
+
+      <div class="resume-strip" data-resume-strip hidden>
+        <div class="resume-strip-copy">
+          <span class="kicker" data-resume-label>Continue where you left off</span>
+          <strong data-resume-name>{firstLesson.name}</strong>
+          <span data-resume-meta></span>
+        </div>
+        <a class="cta-primary" href={lessonPageUrl(firstLesson.slug)} data-resume-link>
+          <span>Continue lesson</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="area-grid" role="list">
+        {
+          stageData.map((stage) => (
+            <button
+              type="button"
+              class="area-card"
+              data-area-card={String(stage.index)}
+              data-stage={stage.tone}
+            >
+              <span class="area-art" aria-hidden="true">
+                <canvas class="scene" data-world-canvas data-world-theme={stage.theme} data-world-seed={String(stage.index + 2)} data-world-hero="right"></canvas>
+                <span class="area-scrim"></span>
+                <span class="area-art-meta">
+                  <span class="area-num">AREA 0{stage.index + 1}</span>
+                  <span class="area-badge" data-area-badge>{stage.chapters.length} chapters</span>
+                </span>
+              </span>
+              <span class="area-body">
+                <strong class="area-title">{stage.name}</strong>
+                <span class="area-desc">{stage.description}</span>
+                <span class="area-chapters">
+                  {stage.chapters.slice(0, 4).map((ch) => (
+                    <span class="area-ch-tag">{ch.title}</span>
+                  ))}
+                  {stage.chapters.length > 4 && <span class="area-ch-tag">+{stage.chapters.length - 4} more</span>}
+                </span>
+                <span class="area-foot">
+                  <span class="area-foot-row">
+                    <span data-area-stat>0/{stage.lessonTotal} done · 0 mastered</span>
+                    <span class="area-enter">Enter →</span>
+                  </span>
+                  <progress class="meter stage-meter" data-area-meter max={stage.lessonTotal} value="0"></progress>
+                </span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- VIEW 2: FOCUSED AREA TRAIL (Shown only AFTER selecting an area!) -->
+    <section class="trail-view" data-view-trail data-stage="1" hidden aria-label="Area trail">
+      <div class="trail-nav-head">
+        <button type="button" class="back-areas" data-back-areas>← All areas</button>
+        <span class="area-crumb" data-area-crumb>Area 01 · Start here</span>
+      </div>
+
+      <nav class="chapter-tabs" data-chapter-tabs aria-label="Chapters in this area"></nav>
+
+      <div class="map-arena">
+        <div class="map-board">
+          <header class="board-banner">
+            <div data-board-scene></div>
+            <div class="board-scrim" aria-hidden="true"></div>
+            <div class="board-banner-inner">
+              <div class="board-banner-top">
+                <span class="board-banner-kicker" data-board-kicker>Area 01</span>
+                <span class="board-banner-stat" data-board-stat>0 / 7 mastered</span>
+              </div>
+              <div class="board-banner-copy">
+                <h2 data-board-title>Origins</h2>
+                <p data-board-desc></p>
+              </div>
+            </div>
+          </header>
+
+          <div class="winding-stage">
+            <svg class="trail-wire" data-trail-wire aria-hidden="true"></svg>
+            <ol class="quest-list" data-quest-list></ol>
+
+            <div class="empty-box" data-empty-review hidden>
+              <strong>Review queue cleared.</strong>
+              <p>Every missed question has been answered. Pick any area to keep going.</p>
+              <button type="button" class="cta-primary" data-empty-back>Back to areas →</button>
+            </div>
+
+            <div data-boss-host></div>
           </div>
-          <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-          <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
-          <div class="skeleton-card"><span class="skeleton skeleton-line-short"></span><span class="skeleton skeleton-line"></span></div>
+
+          <footer class="board-foot" data-board-foot></footer>
         </div>
+
+        <aside class="briefing" aria-label="Selected lesson briefing">
+          <div class="briefing-media" data-briefing-media>
+            <div data-briefing-canvas-host></div>
+          </div>
+          <div class="briefing-body">
+            <div class="briefing-top-row">
+              <span class="briefing-kicker" data-briefing-kicker></span>
+              <span class="briefing-chip" data-briefing-xp-chip data-state="ready">+25 XP</span>
+            </div>
+            <h3 class="briefing-title" data-briefing-title></h3>
+            <p class="briefing-desc" data-briefing-desc></p>
+            <div class="briefing-tags" data-briefing-tags></div>
+            <div class="briefing-actions">
+              <a class="cta-primary" href={lessonPageUrl(firstLesson.slug)} data-briefing-open>
+                <span>Open lesson</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="cta-secondary" href={`${lessonPageUrl(firstLesson.slug)}check/`} data-briefing-check>Test out →</a>
+            </div>
+          </div>
+        </aside>
       </div>
-    </div>
-    <noscript>
-      <div class="noscript-note">
-        <p class="kicker">Study path</p>
-        <h1 class="page-title">Read, play, check your understanding</h1>
-        <p>The study path needs JavaScript to track your progress and run timed reading sessions. You can still read every lesson in <a href={url('lessons/')}>the course</a>.</p>
+    </section>
+
+    <!-- VIEW 3: ALL LESSONS SEARCHABLE DIRECTORY -->
+    <section class="directory-view" data-view-directory hidden aria-label="All lessons directory">
+      <div class="dir-stage-row" role="group" aria-label="Filter by area">
+        <button type="button" class="dir-stage-btn" data-dir-stage="all" aria-pressed="true">All areas</button>
+        {
+          stageData.map((stage) => (
+            <button type="button" class="dir-stage-btn" data-dir-stage={String(stage.index + 1)} data-stage={stage.tone} aria-pressed="false">
+              <span class="dir-stage-num">0{stage.index + 1}</span>
+              <span>{stage.name}</span>
+            </button>
+          ))
+        }
       </div>
-    </noscript>
+
+      <div class="dir-toolbar">
+        <div class="dir-search">
+          <label class="visually-hidden" for="dir-filter">Search all lessons</label>
+          <input id="dir-filter" type="search" placeholder="Search topic, technique, or term…" autocomplete="off" data-dir-search />
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter by level">
+          <button type="button" data-dir-level="all" aria-pressed="true">All</button>
+          <button type="button" data-dir-level="intro" aria-pressed="false">Intro</button>
+          <button type="button" data-dir-level="core" aria-pressed="false">Core</button>
+          <button type="button" data-dir-level="deep" aria-pressed="false">Deep</button>
+          <button type="button" data-dir-level="deep-dive" aria-pressed="false">Deep dives</button>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter by progress">
+          <button type="button" data-dir-status="all" aria-pressed="true">All</button>
+          <button type="button" data-dir-status="todo" aria-pressed="false">To do</button>
+          <button type="button" data-dir-status="mastered" aria-pressed="false">Mastered</button>
+          <button type="button" data-dir-status="review" aria-pressed="false">Review</button>
+        </div>
+
+        <p class="dir-count" role="status" data-dir-count>{totals.lessons} lessons</p>
+      </div>
+
+      <div class="dir-groups" data-dir-groups></div>
+    </section>
   </div>
-  <script type="application/json" id="demo-scripts" set:html={JSON.stringify(demoScripts)} />
-  <script type="application/json" id="roadmap-data" set:html={JSON.stringify(roadmapData)} />
+
+  <script type="application/json" id="campaign-data" set:html={JSON.stringify(learnPayload)} />
 </Base>
 
 <script>
-  import { mountRoadmap } from '../../scripts/study-path';
+  import { mountCampaign } from '../../scripts/campaign';
 
-  document.querySelectorAll<HTMLElement>('[data-roadmap]').forEach((root) => mountRoadmap(root).catch(console.error));
+  document.querySelectorAll<HTMLElement>('[data-campaign]').forEach(mountCampaign);
 </script>
-
-<style>
-  .study-page {
-    max-width: var(--size-wide);
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-8);
-  }
-
-  .noscript-note {
-    display: grid;
-    gap: var(--space-3);
-    max-width: var(--size-measure);
-  }
-
-  .study-skeleton,
-  .sk-stack {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .sk-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: var(--space-7);
-  }
-
-  .sk-stages {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-
-  .sk-body {
-    display: grid;
-    grid-template-columns: var(--size-rail-wide) minmax(0, 1fr);
-    gap: var(--space-7);
-  }
-
-  .sk-rail {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-  }
-
-  .sk-banner {
-    height: var(--size-trail-banner);
-  }
-
-  @media (max-width: 64rem) {
-    .sk-hero,
-    .sk-body {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .sk-rail {
-      display: none;
-    }
-
-    .sk-stages {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-</style>

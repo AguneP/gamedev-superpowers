@@ -1,6 +1,6 @@
 ---
-// The project roadmap: what is planned and what is done, read from data/roadmap.json.
-// The learner's guided path lives on /learn/.
+// The project roadmap: what is planned and what is shipped, read from data/roadmap.json.
+// Compact collapsible tracks keep the page scannable instead of dumping 165 cards open at once.
 import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
 import { courseChapters } from '../../lib/handbook';
@@ -10,6 +10,7 @@ import { lessonPageUrl, repositoryUrl, url } from '../../lib/site';
 
 const open = roadmapItems.filter(({ status }) => status !== 'done').length;
 const done = roadmapItems.length - open;
+const pct = roadmapItems.length ? Math.round((done / roadmapItems.length) * 100) : 0;
 const chapterIds = new Set(roadmapItems.map(({ chapter }) => chapter).filter(Boolean));
 const chapters = [
   ...courseChapters.filter(({ id }) => chapterIds.has(id)).map(({ id, title }) => ({ id, title })),
@@ -32,45 +33,48 @@ const updated = roadmap.updated
     if (/^#\/(learn|study)/.test(location.hash)) location.replace('/learn/' + location.hash);
   </script>
   <div class="container plan" data-plan>
-    <header class="page-head">
-      <p class="kicker">Roadmap</p>
-      <h1>What is next for the course</h1>
-      {roadmap.mission && <p class="lead" set:html={renderInline(roadmap.mission)} />}
-      <p class="muted small">
-        {updated && <>Updated {updated}. </>}Looking for a guided way through the lessons? Take <a href={url('learn/')}>the study path</a>.
-      </p>
-    </header>
+    <header class="plan-head">
+      <div class="plan-intro">
+        <p class="kicker">Roadmap{updated && ` · Updated ${updated}`}</p>
+        <h1 class="page-title">What is next for the course</h1>
+        {roadmap.mission && <p class="lead" set:html={renderInline(roadmap.mission)} />}
+      </div>
 
-    <section class="overview" aria-label="Overview">
-      <dl class="stats">
-        <div>
-          <dt>Open</dt>
-          <dd>{open}</dd>
+      <aside class="plan-summary" aria-label="Roadmap progress">
+        <div class="summary-top">
+          <span class="kicker">Overall completion</span>
+          <strong class="summary-pct">{pct}%</strong>
         </div>
-        <div>
-          <dt>Done</dt>
-          <dd>{done}</dd>
-        </div>
-        <div>
-          <dt>Tracks</dt>
-          <dd>{roadmap.tracks.length}</dd>
-        </div>
-      </dl>
-      <progress class="meter" max={roadmapItems.length || 1} value={done}>{done} of {roadmapItems.length} done</progress>
-    </section>
+        <progress class="meter summary-meter" max={roadmapItems.length || 1} value={done}>{done} of {roadmapItems.length} done</progress>
+        <dl class="summary-kpis">
+          <div>
+            <dt>Open</dt>
+            <dd>{open}</dd>
+          </div>
+          <div>
+            <dt>Shipped</dt>
+            <dd class="kpi-done">{done}</dd>
+          </div>
+          <div>
+            <dt>Tracks</dt>
+            <dd>{roadmap.tracks.length}</dd>
+          </div>
+        </dl>
+      </aside>
+    </header>
 
     <form class="filters" aria-label="Filter the roadmap" data-plan-filters>
       <fieldset class="segmented">
         <legend class="visually-hidden">Status</legend>
         <label><input type="radio" name="status" value="all" checked />All <small>{roadmapItems.length}</small></label>
         <label><input type="radio" name="status" value="open" />Open <small>{open}</small></label>
-        <label><input type="radio" name="status" value="done" />Done <small>{done}</small></label>
+        <label><input type="radio" name="status" value="done" />Shipped <small>{done}</small></label>
       </fieldset>
       {
         chapters.length > 0 && (
           <label class="select">
-            <span>Chapter</span>
-            <select name="chapter">
+            <span class="visually-hidden">Chapter</span>
+            <select name="chapter" aria-label="Filter by chapter">
               <option value="">All chapters</option>
               {chapters.map(({ id, title }) => (
                 <option value={id}>{title}</option>
@@ -82,8 +86,8 @@ const updated = roadmap.updated
       {
         kinds.length > 1 && (
           <label class="select">
-            <span>Kind</span>
-            <select name="kind">
+            <span class="visually-hidden">Kind</span>
+            <select name="kind" aria-label="Filter by kind">
               <option value="">All kinds</option>
               {kinds.map((kind) => (
                 <option value={kind}>{kindLabel(kind)}</option>
@@ -92,87 +96,87 @@ const updated = roadmap.updated
           </label>
         )
       }
-      <p class="muted small" role="status" data-plan-count>{roadmapItems.length} items</p>
+      <p class="muted small filter-count" role="status" data-plan-count>{roadmapItems.length} items</p>
+      <button type="button" class="toggle-tracks" data-toggle-tracks>Expand all</button>
     </form>
 
-    {
-      roadmap.tracks.map((track) => {
-        const trackDone = track.items.filter(({ status }) => status === 'done').length;
-        const sorted = [...track.items].sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done'));
-        return (
-          <section class="track" id={track.id} data-plan-track aria-labelledby={`${track.id}-title`}>
-            <header class="track-head">
-              <div>
-                <h2 id={`${track.id}-title`}>{track.title}</h2>
-                {track.description && <p class="muted" set:html={renderInline(track.description)} />}
-              </div>
-              <div class="track-progress">
-                <p class="progress-count" data-complete={trackDone === track.items.length ? '' : undefined}>
-                  {trackDone} of {track.items.length} done
-                </p>
-                <progress class="meter" max={track.items.length || 1} value={trackDone}>
-                  {trackDone} of {track.items.length}
-                </progress>
-              </div>
-            </header>
-            <ul class="items">
-              {sorted.map((item) => (
-                <li class="item" data-plan-item data-status={item.status === 'done' ? 'done' : 'open'} data-chapter={item.chapter} data-kind={item.kind}>
-                  <span class="status" data-status={item.status}>
-                    {statusLabel(item.status)}
-                  </span>
-                  <div class="item-body">
-                    <h3>{item.lessonSlug ? <a href={lessonPageUrl(item.lessonSlug)}>{item.title}</a> : item.title}</h3>
-                    {item.summary && <p set:html={renderInline(item.summary)} />}
-                    <p class="item-meta">
-                      {item.kind && <span class="tag">{kindLabel(item.kind)}</span>}
-                      {item.chapterTitle && <span>{item.chapterTitle}</span>}
-                      <LevelBadge level={item.level} />
-                    </p>
-                    {item.sources.length > 0 && (
-                      <ul class="item-sources" aria-label="Sources">
-                        {item.sources.map((source) => (
-                          <li>
-                            <a href={source.url}>{source.title}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+    <div class="tracks-list">
+      {
+        roadmap.tracks.map((track, trackIndex) => {
+          const trackDone = track.items.filter(({ status }) => status === 'done').length;
+          const trackOpen = track.items.length - trackDone;
+          const complete = trackDone === track.items.length && track.items.length > 0;
+          const sorted = [...track.items].sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done'));
+          return (
+            <details class="track" id={track.id} data-plan-track data-complete={complete ? 'true' : undefined} open={trackIndex < 2}>
+              <summary class="track-summary">
+                <div class="track-summary-main">
+                  <span class="track-chevron" aria-hidden="true">▸</span>
+                  <div class="track-summary-copy">
+                    <div class="track-title-row">
+                      <h2>{track.title}</h2>
+                      <span class="track-pill" data-complete={complete ? 'true' : undefined}>
+                        {complete ? 'Shipped' : `${trackOpen} open`}
+                      </span>
+                    </div>
+                    {track.description && <p class="track-desc" set:html={renderInline(track.description)} />}
                   </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })
-    }
+                </div>
+                <div class="track-progress">
+                  <span class="progress-count" data-complete={complete ? '' : undefined}>
+                    {trackDone}/{track.items.length} done
+                  </span>
+                  <progress class="meter" max={track.items.length || 1} value={trackDone}>
+                    {trackDone} of {track.items.length}
+                  </progress>
+                </div>
+              </summary>
+
+              <ul class="items">
+                {sorted.map((item) => (
+                  <li class="item" data-plan-item data-status={item.status === 'done' ? 'done' : 'open'} data-chapter={item.chapter} data-kind={item.kind}>
+                    <div class="item-top">
+                      <span class="status" data-status={item.status}>{statusLabel(item.status)}</span>
+                      <div class="item-chips">
+                        {item.kind && <span class="tag">{kindLabel(item.kind)}</span>}
+                        <LevelBadge level={item.level} />
+                      </div>
+                    </div>
+                    <h3>{item.lessonSlug ? <a href={lessonPageUrl(item.lessonSlug)}>{item.title}</a> : item.title}</h3>
+                    {item.summary && <p class="item-summary" set:html={renderInline(item.summary)} />}
+                    <div class="item-foot">
+                      {item.chapterTitle && <span class="item-ch">{item.chapterTitle}</span>}
+                      {item.sources.length > 0 && (
+                        <span class="item-sources">
+                          {item.sources.map((source) => (
+                            <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>
+                          ))}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })
+      }
+    </div>
 
     <p class="empty" data-plan-empty hidden>Nothing matches these filters.</p>
 
     <section class="contribute" aria-labelledby="contribute-title">
-      <h2 id="contribute-title">Take an open item</h2>
-      {roadmap.howToContribute && <p set:html={renderInline(roadmap.howToContribute)} />}
-      {
-        roadmap.standards.length > 0 && (
-          <div class="standards">
-            {roadmap.standards.map(({ name, rules }) => (
-              <details>
-                <summary>{name}</summary>
-                <ul>
-                  {rules.map((rule) => (
-                    <li set:html={renderInline(rule)} />
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-        )
-      }
-      <p class="links">
-        <a href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>Contributing guide</a>
+      <div class="contribute-copy">
+        <p class="kicker">Open source</p>
+        <h2 id="contribute-title">Help build an open item</h2>
+        {roadmap.howToContribute && <p set:html={renderInline(roadmap.howToContribute)} />}
+      </div>
+      <div class="contribute-actions">
+        <a class="cta-link" href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>Contributing guide →</a>
         <a href={`${repositoryUrl}/blob/main/data/roadmap.json`}>roadmap.json</a>
-        <a href={`${repositoryUrl}/pulls`}>Open pull requests</a>
-      </p>
+        <a href={`${repositoryUrl}/pulls`}>Open PRs</a>
+        <a href={url('learn/')}>Back to Learn</a>
+      </div>
     </section>
   </div>
 </Base>
@@ -187,36 +191,81 @@ const updated = roadmap.updated
   .plan {
     display: grid;
     gap: var(--space-6);
-    padding-top: var(--space-7);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
   }
 
   .small {
     font-size: var(--text-small);
   }
 
-  .overview {
+  .plan-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: var(--space-6);
+  }
+
+  .plan-intro {
     display: grid;
     gap: var(--space-3);
-    max-width: var(--size-measure);
   }
 
-  .stats {
+  .plan-summary {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .summary-top {
     display: flex;
-    gap: var(--space-7);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
   }
 
-  .stats dt {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .stats dd {
+  .summary-pct {
+    color: var(--color-positive);
+    font-family: var(--font-mono);
     font-size: var(--text-heading);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-heading);
+    font-weight: var(--weight-strong);
     font-variant-numeric: tabular-nums;
   }
 
+  .summary-meter {
+    height: var(--size-track-tall);
+  }
+
+  .summary-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .summary-kpis dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    text-transform: uppercase;
+  }
+
+  .summary-kpis dd {
+    font-family: var(--font-mono);
+    font-size: var(--text-feature);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-done {
+    color: var(--color-positive);
+  }
+
+  /* Sticky filter toolbar */
   .filters {
     position: sticky;
     top: var(--header-height);
@@ -224,8 +273,9 @@ const updated = roadmap.updated
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-2) var(--space-3);
     padding-block: var(--space-3);
+    border-top: var(--size-hairline) solid var(--color-line);
     border-bottom: var(--size-hairline) solid var(--color-line);
     background: var(--color-top-bg);
     backdrop-filter: blur(var(--size-blur));
@@ -233,24 +283,22 @@ const updated = roadmap.updated
 
   .segmented {
     display: inline-flex;
-    padding: 0;
+    padding: var(--space-half);
     border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
+    background: var(--color-surface);
   }
 
   .segmented label {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: var(--size-control);
-    padding-inline: var(--space-4);
+    min-height: var(--size-control-small);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-control-inner);
     color: var(--color-text-muted);
     font-size: var(--text-small);
     cursor: pointer;
-  }
-
-  .segmented label + label {
-    border-left: var(--size-hairline) solid var(--color-line-strong);
   }
 
   .segmented input {
@@ -262,26 +310,14 @@ const updated = roadmap.updated
   .segmented label:has(:checked) {
     background: var(--color-surface-raised);
     color: var(--color-text);
-    font-weight: var(--weight-medium);
-  }
-
-  .segmented label:has(:focus-visible) {
-    outline: var(--size-focus) solid var(--color-focus);
-    outline-offset: calc(-1 * var(--size-focus));
+    font-weight: var(--weight-strong);
   }
 
   .segmented small {
     color: var(--color-text-muted);
+    font-family: var(--font-mono);
     font-size: var(--text-tiny);
     font-variant-numeric: tabular-nums;
-  }
-
-  .select {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
   }
 
   .select select {
@@ -291,54 +327,152 @@ const updated = roadmap.updated
     border-radius: var(--radius-control);
     background: var(--color-surface);
     color: var(--color-text);
-    font: inherit;
+    font-size: var(--text-small);
+  }
+
+  .filter-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toggle-tracks {
+    min-height: var(--size-control-small);
+    padding: 0 var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .toggle-tracks:hover {
+    border-color: var(--color-control-line);
+    color: var(--color-text);
+  }
+
+  /* Collapsible Track Cards */
+  .tracks-list {
+    display: grid;
+    gap: var(--space-3);
   }
 
   .track {
-    display: grid;
-    gap: var(--space-4);
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
     scroll-margin-top: calc(var(--header-height) + var(--space-8));
   }
 
-  .track-head {
+  .track[open] {
+    border-color: var(--color-line-strong);
+  }
+
+  .track[data-complete='true'] {
+    border-color: var(--color-positive-line);
+  }
+
+  .track-summary {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(var(--size-progress-mini), var(--size-progress-wide));
+    grid-template-columns: minmax(0, 1fr) minmax(var(--size-progress-mini), var(--size-hud-meter));
+    align-items: center;
     gap: var(--space-3) var(--space-6);
-    padding-top: var(--space-5);
-    border-top: var(--size-hairline) solid var(--color-line);
+    padding: var(--space-4) var(--space-5);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--duration-fast);
   }
 
-  .track-head h2 {
-    font-size: var(--text-h2);
+  .track-summary::-webkit-details-marker {
+    display: none;
   }
 
-  .track-head p {
-    max-width: var(--size-measure);
-    margin-top: var(--space-2);
+  .track-summary:hover {
+    background: var(--color-surface-raised);
+  }
+
+  .track-summary-main {
+    display: flex;
+    align-items: start;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .track-chevron {
+    flex: none;
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: transform var(--duration-fast);
+  }
+
+  .track[open] .track-chevron {
+    color: var(--color-accent);
+    transform: rotate(90deg);
+  }
+
+  .track-summary-copy {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .track-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .track-title-row h2 {
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .track-pill {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-full);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+  }
+
+  .track-pill[data-complete='true'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+  }
+
+  .track-desc {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
   }
 
   .track-progress {
     display: grid;
-    gap: var(--space-2);
-    align-content: start;
-    padding-top: var(--space-2);
-  }
-
-  @media (max-width: 45rem) {
-    .track-head {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    gap: var(--space-1);
   }
 
   .items {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
     gap: var(--space-3);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border-top: var(--size-hairline) solid var(--color-line);
+    background: var(--color-bg);
   }
 
   .item {
     display: grid;
-    grid-template-rows: auto 1fr;
+    align-content: start;
     gap: var(--space-2);
     padding: var(--space-4);
     border: var(--size-hairline) solid var(--color-line);
@@ -350,8 +484,21 @@ const updated = roadmap.updated
     border-color: var(--color-positive-line);
   }
 
+  .item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .item-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
   .status {
-    width: fit-content;
     color: var(--color-accent);
     font-family: var(--font-pixel);
     font-size: var(--text-tiny);
@@ -363,14 +510,9 @@ const updated = roadmap.updated
     color: var(--color-positive);
   }
 
-  .item-body {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-  }
-
   .item h3 {
-    font-size: var(--text-title);
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
     line-height: var(--leading-tight);
   }
 
@@ -382,24 +524,39 @@ const updated = roadmap.updated
     text-decoration: underline;
   }
 
-  .item-body > p {
+  .item-summary {
     color: var(--color-text-muted);
     font-size: var(--text-small);
+    line-height: var(--leading-snug);
   }
 
-  .item-meta {
+  .item-foot {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-3);
+    padding-top: var(--space-1);
     color: var(--color-text-muted);
-    font-size: var(--text-small);
+    font-size: var(--text-tiny);
+  }
+
+  .item-ch {
+    font-family: var(--font-mono);
   }
 
   .item-sources {
-    display: grid;
-    gap: var(--space-1);
-    font-size: var(--text-small);
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .item-sources a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .item-sources a:hover {
+    text-decoration: underline;
   }
 
   .empty {
@@ -407,43 +564,56 @@ const updated = roadmap.updated
   }
 
   .contribute {
-    display: grid;
-    gap: var(--space-3);
-    max-width: var(--size-measure);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
     padding: var(--space-5);
-    border: var(--size-hairline) dashed var(--color-agent-line);
-    border-radius: var(--radius-control);
-    background: var(--color-agent-bg);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
   }
 
-  .contribute h2 {
+  .contribute-copy {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--size-measure);
+  }
+
+  .contribute-copy h2 {
     font-size: var(--text-h3);
   }
 
-  .standards {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .standards summary {
-    font-weight: var(--weight-medium);
-    cursor: pointer;
-  }
-
-  .standards ul {
-    display: grid;
-    gap: var(--space-1);
-    margin-top: var(--space-2);
-    padding-left: var(--space-5);
+  .contribute-copy p {
     color: var(--color-text-muted);
     font-size: var(--text-small);
-    list-style: disc;
   }
 
-  .links {
+  .contribute-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
     font-size: var(--text-small);
+  }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-control);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  @media (max-width: 56rem) {
+    .plan-head,
+    .track-summary {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

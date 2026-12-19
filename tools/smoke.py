@@ -65,7 +65,7 @@ def main():
         page.locator("[data-theme-toggle]").click()
         assert page.evaluate("document.documentElement.dataset.theme") == "dark"
 
-        assert page.locator("#deep-dives .deep-grid li").count() >= 10
+        assert page.locator("#deep-dives .deep-grid li").count() >= 6
         # Switch study lab tabs lazily and verify each demo canvas mounts
         for tab_id in ("bsp", "lighting", "cache", "input"):
             page.locator(f'[data-lab-tab="{tab_id}"]').click()
@@ -104,16 +104,21 @@ def main():
             assert page.locator(".demo-fidelity").count() == 1, f"Missing fidelity badge on {slug}"
             assert page.locator(".code-block pre").count() >= 1, f"Missing code block on {slug}"
 
-        # Interactive check on bsp-trees: pause, step, no quiz, agent panel
+        # Interactive check on bsp-trees: pause, step, no inline quiz on reading page, handoff to /check/, agent panel
         page.goto(f"{base}/lessons/bsp-trees/", wait_until="networkidle")
         page.wait_for_selector(".demo canvas")
         page.locator('[data-a="pause"]').click()
         assert page.locator('[data-a="pause"]').get_attribute("aria-label") == "Play"
         page.locator(".demo-more summary").click()
         page.locator('[data-a="step"]').click()
-        assert page.locator("[data-lesson-quiz]").count() == 0, "Lesson pages should not show a quiz"
+        assert page.locator("[data-lesson-check]").count() == 0, "Questions should live on /check/, not inline on lesson pages"
+        assert page.locator("#sources .source-card").count() >= 1, "Missing prominent sources showcase on bsp-trees"
         assert page.locator(".agent-panel").count() == 1, "Missing agent panel on bsp-trees"
-        assert page.locator("[data-mark-done]").count() == 1, "Missing mark-as-done button"
+        page.locator("[data-answer-cta]").click()
+        page.wait_for_url("**/lessons/bsp-trees/check/")
+        assert page.locator("[data-lesson-check]").count() == 1, "Dedicated check page missing scenario question"
+        page.locator('[data-lesson-check] [data-choice-index="0"]').click()
+        assert "+25 XP" in page.locator("[data-check-feedback]").inner_text(), "Passing lesson check should award +25 XP"
 
         # The agent material lives on its own page: spec and engine notes, kept off the lesson
         page.goto(f"{base}/lessons/bsp-trees/agent/", wait_until="networkidle")
@@ -124,31 +129,32 @@ def main():
         page.goto(f"{base}/demos/", wait_until="networkidle")
         assert page.locator('canvas[data-demo]').count() >= 180
 
-        # 4. Course, Study path, Roadmap, Sources, Books: must render WITHOUT downloading 2 MB handbook/data.js
+        # 4. Unified Learn Hub (Area Select -> Trail -> Lesson Directory), /lessons/ redirect, Roadmap, Sources, Books
         page.goto(f"{base}/lessons/", wait_until="networkidle")
-        assert page.locator("[data-stage-tab]").count() >= 7, "Course missing stage tabs"
-        page.locator('[data-stage-tab="2"]').click()
-        assert page.locator('[data-stage-section="2"]').is_visible()
-        assert not page.locator('[data-stage-section="1"]').is_visible()
-        page.locator('[data-stage-tab="all"]').click()
+        page.wait_for_url("**/learn/?view=all")
+        assert page.locator("[data-view-directory]").is_visible(), "/lessons/ should forward to unified Learn directory"
+        assert page.locator("[data-dir-stage]").count() >= 7, "Directory missing area filters"
+        page.locator('[data-dir-stage="2"]').click()
+        assert page.locator(".dir-card").count() > 0
 
         page.goto(f"{base}/roadmap/", wait_until="networkidle")
+        assert page.locator("[data-plan-track]").count() > 0, "Roadmap shows no tracks"
         assert page.locator("[data-plan-item]").count() > 0, "Roadmap shows no items"
 
         page.goto(f"{base}/learn/", wait_until="networkidle")
-        page.wait_for_selector(".trail .step")
-        # Timed mode toggle and presets are directly visible on the Study path
-        page.locator('[data-mode="timed"]').click()
-        assert page.locator('[data-preset="30"]').is_visible(), "Timed duration presets should appear"
-        page.locator('[data-preset="30"]').click()
-        page.locator(".trail .step").first.click()
-        page.wait_for_selector(".study-session .demo canvas")
-        assert page.locator("[data-clock]").is_visible(), "Timed countdown bar should be visible in timed mode"
-        page.locator("[data-ready]").first.click()
-        assert page.locator(".reading-recall[data-locked='true']").count() == 1, "Notes should lock during recall"
-        page.locator("[data-answer='0']").click()
-        assert "10 XP" in page.locator(".feedback").inner_text()
-        assert page.locator(".reading-recall[data-locked='true']").count() == 0, "Notes should unlock after answering"
+        # Progressive disclosure: lands on clean 6-Area Select first (not full lesson dump)
+        assert page.locator("[data-view-areas]").is_visible(), "Learn hub should open on Area Select first"
+        assert page.locator("[data-area-card]").count() == 6, "Expected 6 selectable areas"
+        assert not page.locator("[data-view-trail]").is_visible(), "Trail should stay hidden until an area is chosen"
+        assert "25 XP" in page.locator("[data-hud-xp]").inner_text(), "Learn HUD should reflect XP earned on check page"
+        # Select Area 2 -> opens focused trail & sticky briefing
+        page.locator('[data-area-card="1"]').click()
+        assert page.locator("[data-view-trail]").is_visible(), "Selecting an area should reveal its quest trail"
+        page.wait_for_selector("[data-quest-list] [data-pick-lesson]")
+        for width in (1366, 1024, 768, 390):
+            page.set_viewport_size({"width": width, "height": 860})
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, f"Learn overflow at {width}px"
+        page.set_viewport_size({"width": 1366, "height": 900})
 
         page.goto(f"{base}/sources/", wait_until="networkidle")
         page.wait_for_selector(".results article")

@@ -1,7 +1,8 @@
 ---
-// A lesson page. Everything inside .lesson-body is written for a person learning the
-// technique (data/WRITING.md). The agent material (spec, when not to use it, symptoms,
-// how to verify) lives on /lessons/<slug>/agent/, linked from one panel at the very end.
+// Reworked human lesson page: focused interactive reading experience, prominent Sources
+// showcase, playful per-step reading points in the sidebar, compact Related & Agent bars,
+// and a clean handoff to the dedicated /lessons/<slug>/check/ recall question (which
+// automatically marks the lesson complete and awards mastery XP).
 import AgentPanel from '../../components/AgentPanel.astro';
 import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
@@ -12,16 +13,18 @@ import {
   courseNeighbours,
   findDemoScripts,
   firstSentences,
-  isDeepDive,
   lessonLevel,
   lessonSection,
   lessonWords,
   lessons,
+  questions,
   readingMinutes,
   relatedLessons,
+  stageTone,
+  type Reference,
 } from '../../lib/handbook';
 import { deepDivePath, loadDeepDive, renderInline, renderMarkdown, splitIntoBullets, stripMarks } from '../../lib/markdown';
-import { casePageUrl, chapterUrl, lessonPageUrl, url } from '../../lib/site';
+import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
 import { existsSync, readFileSync } from 'node:fs';
 import '../../styles/demo.css';
 
@@ -29,18 +32,32 @@ export function getStaticPaths() {
   return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
 }
 
+function sourceKind(ref: Reference): string {
+  const hay = `${ref.title} ${ref.where ?? ''} ${ref.url}`.toLowerCase();
+  if (hay.includes('gdc') || hay.includes('youtube') || hay.includes('talk') || hay.includes('conference')) return 'Talk';
+  if (hay.includes('github.com') || hay.includes('.c') || hay.includes('.cpp') || hay.includes('.asm') || hay.includes('source code')) return 'Source code';
+  if (hay.includes('siggraph') || hay.includes('arxiv') || hay.includes('ieee') || hay.includes('acm') || hay.includes('paper') || hay.includes('.pdf')) return 'Paper';
+  if (hay.includes('book') || hay.includes('press') || hay.includes('edition') || hay.includes('gems')) return 'Book';
+  if (hay.includes('docs.') || hay.includes('manual') || hay.includes('reference') || hay.includes('unreal') || hay.includes('unity') || hay.includes('godot')) return 'Docs';
+  return ref.first ? 'Primary' : 'Guide';
+}
+
 const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
 const deepDive = loadDeepDive(lesson.slug);
 const deepSource = deepDive && existsSync(deepDivePath(lesson.slug)) ? readFileSync(deepDivePath(lesson.slug), 'utf8') : '';
 const chapter = chapterOf(lesson)!;
+const tone = stageTone(chapter.stage);
 const position = chapter.lessons.indexOf(lesson);
 const { previous, next } = courseNeighbours(lesson);
 const nextInChapter = chapter.lessons[position + 1];
+const nextChapter = next ? chapterOf(next) : undefined;
 const studies = casesFor(lesson.slug);
 const related = relatedLessons(lesson);
 const demo = findDemoScripts(lesson.slug);
+const question = questions[lesson.slug];
 const level = lessonLevel(lesson);
 const minutes = readingMinutes(lessonWords(lesson, deepSource));
+const chapterSlugs = chapter.lessons.map(({ slug }) => slug).join(' ');
 
 const implementationRaw = lessonSection(lesson, 'Implementation example');
 const implementationHtml = implementationRaw ? renderMarkdown(implementationRaw).html : '';
@@ -71,23 +88,27 @@ const plainTagline = stripMarks(lesson.tagline);
 const tagline = lesson.tagline.charAt(0).toUpperCase() + lesson.tagline.slice(1) + (lesson.tagline.endsWith('.') ? '' : '.');
 const description = stripMarks(firstSentences(lesson.text, 2));
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const campaignChapterUrl = `${url('learn/')}#${chapter.id}`;
+const checkUrl = `${lessonPageUrl(lesson.slug)}check/`;
 
-
-// "On this page": the headings a reader can jump to.
+// Steps for the playful sidebar progress tracker (each step grants +5 reading points)
 const outline = [
+  demo && { id: 'simulation', text: 'Interactive simulation', pts: 5 },
   ...(deepDive
-    ? deepDive.headings.filter((heading) => heading.level === 2).map((heading) => ({ id: heading.id, text: stripMarks(heading.text) }))
+    ? deepDive.headings.filter((heading) => heading.level === 2).map((heading) => ({ id: heading.id, text: stripMarks(heading.text), pts: 5 }))
     : [
-        whyToday && { id: 'why-it-matters', text: 'Why it matters today' },
-        implementationHtml && { id: 'implementation', text: 'Implementation' },
-        whenToUse && { id: 'when-to-use-it', text: 'When to use it' },
-        mistakes.length > 0 && { id: 'mistakes', text: mistakesTitle },
-        ...extraSections.map(({ id, title }) => ({ id, text: title })),
+        whyToday && { id: 'why-it-matters', text: 'Why it matters today', pts: 5 },
+        whenToUse && { id: 'when-to-use-it', text: 'When to use it', pts: 5 },
+        implementationHtml && { id: 'implementation', text: 'Implementation', pts: 5 },
+        mistakes.length > 0 && { id: 'mistakes', text: mistakesTitle, pts: 5 },
+        ...extraSections.map(({ id, title }) => ({ id, text: title, pts: 5 })),
       ]),
-  lesson.family && { id: 'variants', text: 'Trade-offs across variants' },
-  studies.length > 0 && { id: 'shipped-games', text: 'Shipped games' },
-  sources.length > 0 && { id: 'sources', text: 'Sources' },
-].filter((item): item is { id: string; text: string } => Boolean(item));
+  lesson.family && { id: 'variants', text: 'Trade-offs across variants', pts: 5 },
+  studies.length > 0 && { id: 'shipped-games', text: 'Shipped games', pts: 5 },
+  sources.length > 0 && { id: 'sources', text: `Sources (${sources.length})`, pts: 5 },
+].filter((item): item is { id: string; text: string; pts: number } => Boolean(item));
+
+const totalReadPts = outline.reduce((sum, item) => sum + item.pts, 0);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -102,102 +123,95 @@ const schema = {
   isAccessibleForFree: true,
   timeRequired: `PT${minutes}M`,
   about: chapter.title,
-  isPartOf: { '@type': 'Course', name: 'GameDev Superpowers', url: new URL('/lessons/', Astro.site).href },
+  isPartOf: { '@type': 'Course', name: 'GameDev Superpowers', url: new URL('/learn/', Astro.site).href },
   citation: lesson.refs.map((ref) => ({ '@type': 'CreativeWork', name: ref.title, url: ref.url })),
 };
 ---
 
 <Base title={`${lesson.name}: ${plainTagline} | GameDev Superpowers`} description={description} type="article" schema={schema} reading>
-  <div class="container lesson-layout" data-lesson={lesson.slug}>
+  <progress class="read-meter" data-stage={tone} data-read-fill max="1000" value="0" aria-hidden="true"></progress>
+
+  <div class="container lesson-layout" data-lesson={lesson.slug} data-chapter-id={chapter.id} data-stage={tone}>
     <article class="lesson" aria-labelledby="lesson-title">
       <header class="lesson-head">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href={url('lessons/')}>Course</a>
-          <span aria-hidden="true">/</span>
-          <a href={chapterUrl(chapter.id)}>{chapter.title}</a>
-        </nav>
+        <div class="lesson-top-bar">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a class="crumb-root" href={url('learn/')}>Learn</a>
+            <span aria-hidden="true">/</span>
+            <a href={campaignChapterUrl}>{chapter.title}</a>
+            <span class="crumb-pos">· {position + 1}/{chapter.lessons.length}</span>
+          </nav>
+          <span class="lesson-status-pill" data-lesson-status>+25 XP on check</span>
+        </div>
+
         <h1 id="lesson-title">{lesson.name}</h1>
         <p class="lesson-tagline" set:html={renderInline(tagline)} />
-        <p class="lesson-meta">
-          <span>Lesson {position + 1} of {chapter.lessons.length}</span>
+
+        <div class="lesson-meta">
           <LevelBadge level={level} />
           {deepDive && <span class="tag tag-deep">Deep dive</span>}
-          <span>{minutes} min read</span>
-          <span class="lesson-done-flag" data-done-flag hidden>Done</span>
-        </p>
-        {lesson.terms?.length ? <p class="also">Also called {lesson.terms.join(', ')}</p> : null}
+          <span class="meta-item">{minutes} min read</span>
+          {sources.length > 0 && <a class="meta-anchor" href="#sources">{sources.length} sources ↓</a>}
+          {question && <a class="meta-check-link" href={checkUrl}>Answer question →</a>}
+        </div>
       </header>
 
-      {demo && <div class="demo" data-slug={lesson.slug} data-scripts={demo} />}
+      {
+        demo && (
+          <section id="simulation" class="sim-stage" data-step-section="simulation" aria-label="Interactive simulation">
+            <div class="demo" data-slug={lesson.slug} data-scripts={demo} />
+          </section>
+        )
+      }
 
       <div class="lesson-body prose">
         <p class="overview" set:html={renderInline(lesson.text)} />
-
-        {
-          primarySource && (
-            <p class="read-first">
-              <span class="kicker">Start from the source</span>
-              <a href={primarySource.url}>{primarySource.title}</a>
-              {[primarySource.by, primarySource.year].filter(Boolean).length > 0 && (
-                <span class="muted"> ({[primarySource.by, primarySource.year].filter(Boolean).join(', ')})</span>
-              )}
-            </p>
-          )
-        }
-
-        {
-          outline.length > 3 && (
-            <nav class="toc toc-inline" aria-label="On this page">
-              <p class="kicker">On this page</p>
-              <ol>
-                {outline.map((item) => (
-                  <li>
-                    <a href={`#${item.id}`}>{item.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )
-        }
 
         {
           deepDive ? (
             <Fragment set:html={deepDive.html} />
           ) : (
             <>
-              {whyToday && (
-                <>
-                  <h2 id="why-it-matters">Why it matters today</h2>
-                  <p set:html={renderInline(whyToday)} />
-                </>
+              {(whyToday || whenToUse) && (
+                <div class="insight-pair" data-two={whyToday && whenToUse ? 'true' : undefined}>
+                  {whyToday && (
+                    <section id="why-it-matters" class="insight-card" data-step-section="why-it-matters">
+                      <h2>Why it matters today</h2>
+                      <p set:html={renderInline(whyToday)} />
+                    </section>
+                  )}
+                  {whenToUse && (
+                    <section id="when-to-use-it" class="insight-card" data-step-section="when-to-use-it">
+                      <h2>When to use it</h2>
+                      <p set:html={renderInline(whenToUse)} />
+                    </section>
+                  )}
+                </div>
               )}
+
               {implementationHtml && (
-                <>
-                  <h2 id="implementation">Implementation</h2>
+                <section id="implementation" class="lesson-block" data-step-section="implementation">
+                  <h2>Implementation</h2>
                   <Fragment set:html={implementationHtml} />
-                </>
+                </section>
               )}
-              {whenToUse && (
-                <>
-                  <h2 id="when-to-use-it">When to use it</h2>
-                  <p set:html={renderInline(whenToUse)} />
-                </>
-              )}
+
               {mistakes.length > 0 && (
-                <>
-                  <h2 id="mistakes">{mistakesTitle}</h2>
-                  <ul class="mistakes">
+                <section id="mistakes" class="lesson-block" data-step-section="mistakes">
+                  <h2>{mistakesTitle}</h2>
+                  <ul class="mistakes-grid">
                     {mistakes.map((item) => (
                       <li set:html={renderInline(item)} />
                     ))}
                   </ul>
-                </>
+                </section>
               )}
+
               {extraSections.map((section) => (
-                <>
-                  <h2 id={section.id}>{section.title}</h2>
+                <section id={section.id} class="lesson-block" data-step-section={section.id}>
+                  <h2>{section.title}</h2>
                   <Fragment set:html={section.html} />
-                </>
+                </section>
               ))}
             </>
           )
@@ -205,8 +219,8 @@ const schema = {
 
         {
           lesson.family && (
-            <>
-              <h2 id="variants">Trade-offs across variants</h2>
+            <section id="variants" class="lesson-block" data-step-section="variants">
+              <h2>Trade-offs across variants</h2>
               <p set:html={renderInline(lesson.family.intro)} />
               <div class="table-wrap">
                 <table>
@@ -232,7 +246,7 @@ const schema = {
                   </tbody>
                 </table>
               </div>
-            </>
+            </section>
           )
         }
 
@@ -253,8 +267,8 @@ const schema = {
 
         {
           timeline.length > 0 && (
-            <>
-              <h2 id="timeline">Timeline</h2>
+            <section id="timeline" class="lesson-block">
+              <h2>Timeline</h2>
               <ol class="timeline">
                 {timeline.map(({ year, text }) => (
                   <li>
@@ -263,14 +277,14 @@ const schema = {
                   </li>
                 ))}
               </ol>
-            </>
+            </section>
           )
         }
 
         {
           studies.length > 0 && (
-            <>
-              <h2 id="shipped-games">Shipped games</h2>
+            <section id="shipped-games" class="lesson-block" data-step-section="shipped-games">
+              <h2>Shipped games</h2>
               <ul class="studies">
                 {studies.map((study) => (
                   <li>
@@ -280,21 +294,35 @@ const schema = {
                   </li>
                 ))}
               </ul>
-            </>
+            </section>
           )
         }
       </div>
 
       {
         sources.length > 0 && (
-          <section class="sources" aria-labelledby="sources">
-            <h2 id="sources">Sources</h2>
-            <ol>
-              {sources.map((ref) => (
-                <li>
-                  <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}</a>
-                  <span class="muted"> {[ref.by, ref.year, ref.where].filter(Boolean).join(', ')}</span>
-                  {ref.why && <p set:html={renderInline(ref.why)} />}
+          <section id="sources" class="sources-showcase" data-step-section="sources" aria-labelledby="sources-heading">
+            <header class="sources-head">
+              <div>
+                <p class="kicker">Primary references</p>
+                <h2 id="sources-heading">Papers, talks, books &amp; source code</h2>
+              </div>
+              <span class="sources-count">{sources.length} {sources.length === 1 ? 'source' : 'sources'}</span>
+            </header>
+            <ol class="sources-grid">
+              {sources.map((ref, idx) => (
+                <li class="source-card" data-primary={idx === 0 ? 'true' : undefined}>
+                  <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                    <span class="source-card-top">
+                      <span class="source-kind">{sourceKind(ref)}</span>
+                      <span class="source-ext" aria-hidden="true">↗</span>
+                    </span>
+                    <strong class="source-title">{ref.title}</strong>
+                    {[ref.by, ref.year, ref.where].filter(Boolean).length > 0 && (
+                      <span class="source-byline">{[ref.by, ref.year, ref.where].filter(Boolean).join(' · ')}</span>
+                    )}
+                    {ref.why && <p class="source-why" set:html={renderInline(ref.why)} />}
+                  </a>
                 </li>
               ))}
             </ol>
@@ -302,51 +330,53 @@ const schema = {
         )
       }
 
-      <section class="finish" aria-label="Finish this lesson">
-        <div class="finish-done">
-          <button type="button" class="done-button" data-mark-done={lesson.slug} aria-pressed="false">
-            <span class="done-box" aria-hidden="true"></span>
-            <span data-done-label>Mark this lesson as done</span>
-          </button>
-          <p class="progress-count" data-progress-count={chapter.lessons.map(({ slug }) => slug).join(' ')}>
-            {chapter.lessons.length} lessons in {chapter.title}
-          </p>
-          <progress class="meter" data-progress-of={chapter.lessons.map(({ slug }) => slug).join(' ')} max={chapter.lessons.length} value="0"
-            >{chapter.title} progress</progress
-          >
-          <a class="study-check-link" href={`${url('learn/')}#/study/${lesson.slug}`}>
-            Practice this lesson in the Study path (timed &amp; quiz) →
-          </a>
-        </div>
+      <!-- Primary Completion Handoff: Answer Question on dedicated recall page -->
+      <section class="finish-handoff" aria-label="Finish this lesson">
         {
-          next && (
-            <a class="up-next" href={lessonPageUrl(next.slug)} rel="next">
-              <span class="kicker">{nextInChapter ? 'Up next' : `Next chapter: ${chapterOf(next)?.title}`}</span>
-              <strong>{next.name}</strong>
-              <span class="muted" set:html={renderInline(next.tagline)} />
-              <span class="up-next-arrow" aria-hidden="true">→</span>
+          question ? (
+            <a class="answer-cta" href={checkUrl} data-answer-cta>
+              <div class="answer-cta-copy">
+                <span class="kicker" data-answer-kicker>Finish lesson · auto-marks complete</span>
+                <strong>Answer the check question</strong>
+                <span class="muted">Test recall on a real scenario without peeking to earn +25 XP and advance.</span>
+              </div>
+              <span class="answer-cta-btn">
+                <span>Answer question</span>
+                <span aria-hidden="true">→</span>
+              </span>
             </a>
-          )
-        }
-        {
-          previous && (
-            <a class="previous" href={lessonPageUrl(previous.slug)} rel="prev">
-              ← {previous.name}
+          ) : next ? (
+            <a class="answer-cta" href={lessonPageUrl(next.slug)} rel="next">
+              <div class="answer-cta-copy">
+                <span class="kicker">{nextInChapter ? 'Up next' : `Next chapter: ${nextChapter?.title}`}</span>
+                <strong>{next.name}</strong>
+                <span class="muted" set:html={renderInline(next.tagline)} />
+              </div>
+              <span class="answer-cta-btn">
+                <span>Continue</span>
+                <span aria-hidden="true">→</span>
+              </span>
             </a>
-          )
+          ) : null
         }
+
+        <nav class="finish-nav" aria-label="Lesson navigation">
+          {previous ? <a href={lessonPageUrl(previous.slug)} rel="prev">← {previous.name}</a> : <a href={campaignChapterUrl}>← {chapter.title} trail</a>}
+          {previous && <a href={campaignChapterUrl}>{chapter.title} trail</a>}
+          {next && <a href={lessonPageUrl(next.slug)} rel="next">Skip to {next.name} →</a>}
+        </nav>
       </section>
 
       {
         related.length > 0 && (
-          <section class="related" aria-labelledby="related">
-            <h2 id="related">Related lessons</h2>
+          <section class="related-strip" aria-labelledby="related">
+            <h2 id="related">Related</h2>
             <ul>
               {related.map((item) => (
                 <li>
-                  <a href={lessonPageUrl(item.slug)}>
-                    <strong>{item.name}</strong>
-                    <span set:html={renderInline(item.tagline)} />
+                  <a href={lessonPageUrl(item.slug)} title={stripMarks(item.tagline)}>
+                    <span>{item.name}</span>
+                    <span aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}
@@ -355,36 +385,30 @@ const schema = {
         )
       }
 
+      {lesson.terms?.length ? <p class="terms-foot">Also called: {lesson.terms.join(', ')}</p> : null}
+
       <AgentPanel lesson={lesson} />
     </article>
 
-    <aside class="rail" aria-label="Chapter">
+    <aside class="rail" aria-label="Lesson progress and chapter">
       <div class="rail-inner">
-        <p class="kicker">Chapter {chapter.number}</p>
-        <a class="rail-chapter" href={chapterUrl(chapter.id)}>{chapter.title}</a>
-        <progress class="meter" data-progress-of={chapter.lessons.map(({ slug }) => slug).join(' ')} max={chapter.lessons.length} value="0"
-          >{chapter.title} progress</progress
-        >
-        <ol class="rail-lessons">
-          {chapter.lessons.map((item, index) => (
-            <li data-lesson-slug={item.slug} data-current={item === lesson ? '' : undefined}>
-              <a href={lessonPageUrl(item.slug)} aria-current={item === lesson ? 'page' : undefined}>
-                <span class="rail-dot" aria-hidden="true">{index + 1}</span>
-                <span>{item.name}</span>
-                {isDeepDive(item.slug) && <span class="visually-hidden">(deep dive)</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div class="rail-points" data-rail-points>
+          <div class="rail-points-row">
+            <span class="kicker">Reading points</span>
+            <strong class="rail-pts-val" data-read-pts>0 / {totalReadPts} pts</strong>
+          </div>
+          <progress class="meter rail-meter" data-read-pts-bar max={totalReadPts || 1} value="0" aria-label="Section reading points"></progress>
+        </div>
+
         {
-          outline.length > 3 && (
-            <nav class="toc toc-rail" aria-label="On this page (sidebar)">
-              <p class="kicker">On this page</p>
+          outline.length > 0 && (
+            <nav class="toc toc-rail" aria-label="On this page">
               <ol>
                 {outline.map((item) => (
                   <li>
-                    <a href={`#${item.id}`} data-toc-link={item.id}>
-                      {item.text}
+                    <a href={`#${item.id}`} data-toc-link={item.id} data-step-pts={String(item.pts)}>
+                      <span class="toc-label">{item.text}</span>
+                      <span class="toc-pts" data-toc-pts>+{item.pts}</span>
                     </a>
                   </li>
                 ))}
@@ -392,6 +416,36 @@ const schema = {
             </nav>
           )
         }
+
+        {
+          question && (
+            <a class="rail-check-cta" href={checkUrl} data-rail-check-cta>
+              <span>Answer question</span>
+              <small>+25 XP</small>
+            </a>
+          )
+        }
+
+        <div class="rail-chapter-box">
+          <div class="rail-chapter-head">
+            <p class="kicker">Chapter {chapter.number}</p>
+            <span class="rail-hud-xp" data-xp-total>0 XP</span>
+          </div>
+          <a class="rail-chapter" href={campaignChapterUrl}>{chapter.title}</a>
+          <progress class="meter rail-meter" data-progress-of={chapterSlugs} max={chapter.lessons.length} value="0">
+            {chapter.title} progress
+          </progress>
+          <ol class="rail-lessons">
+            {chapter.lessons.map((item, index) => (
+              <li data-lesson-slug={item.slug} data-current={item === lesson ? '' : undefined}>
+                <a href={lessonPageUrl(item.slug)} aria-current={item === lesson ? 'page' : undefined}>
+                  <span class="rail-dot" aria-hidden="true">{index + 1}</span>
+                  <span>{item.name}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </aside>
   </div>
@@ -399,29 +453,68 @@ const schema = {
 
 <script>
   import { mountDemo } from '../../scripts/demo-player';
-  import { isDone, onProgress, paintProgress, setDone, setLast } from '../../scripts/progress';
+  import {
+    lessonStatus,
+    onProgress,
+    paintProgress,
+    setLast,
+    setLastChapter,
+  } from '../../scripts/progress';
 
   const COPY_FEEDBACK_MS = 1800;
   const root = document.querySelector<HTMLElement>('[data-lesson]')!;
   const slug = root.dataset.lesson!;
+  const chapterId = root.dataset.chapterId!;
 
   document.querySelectorAll<HTMLElement>('.demo[data-slug]').forEach((host) => mountDemo(host).catch(console.error));
 
-  // Progress: remember this lesson, paint chapter progress, and the done toggle.
   setLast(slug);
-  const doneButton = document.querySelector<HTMLButtonElement>('[data-mark-done]');
-  const doneLabel = doneButton?.querySelector<HTMLElement>('[data-done-label]');
-  const doneFlag = document.querySelector<HTMLElement>('[data-done-flag]');
-  const syncDone = () => {
+  setLastChapter(chapterId);
+
+  const statusPill = document.querySelector<HTMLElement>('[data-lesson-status]');
+  const answerKicker = document.querySelector<HTMLElement>('[data-answer-kicker]');
+  const railCheckCta = document.querySelector<HTMLElement>('[data-rail-check-cta]');
+
+  const syncStatus = () => {
     paintProgress();
-    const done = isDone(slug);
-    doneButton?.setAttribute('aria-pressed', String(done));
-    if (doneLabel) doneLabel.textContent = done ? 'Done. Mark as not done' : 'Mark this lesson as done';
-    if (doneFlag) doneFlag.hidden = !done;
+    const status = lessonStatus(slug);
+    if (statusPill) {
+      statusPill.dataset.state = status;
+      statusPill.textContent =
+        status === 'mastered'
+          ? 'Mastered · +25 XP'
+          : status === 'review'
+            ? 'Review due'
+            : '+25 XP on check';
+    }
+    if (answerKicker) {
+      answerKicker.textContent =
+        status === 'mastered'
+          ? 'Mastered · Try another scenario'
+          : status === 'review'
+            ? 'Spaced review · Clear from queue'
+            : 'Finish lesson · auto-marks complete';
+    }
+    if (railCheckCta) {
+      railCheckCta.dataset.mastered = String(status === 'mastered');
+    }
   };
-  doneButton?.addEventListener('click', () => setDone(slug, !isDone(slug)));
-  onProgress(syncDone);
-  syncDone();
+  onProgress(syncStatus);
+  syncStatus();
+
+  // Top scroll progress hairline
+  const readFill = document.querySelector<HTMLProgressElement>('[data-read-fill]');
+  const articleEl = document.querySelector<HTMLElement>('.lesson');
+  if (readFill && articleEl) {
+    const updateScroll = () => {
+      const rect = articleEl.getBoundingClientRect();
+      const total = Math.max(1, articleEl.offsetHeight - window.innerHeight * 0.75);
+      const passed = Math.min(Math.max(0, -rect.top), total);
+      readFill.value = Math.round((passed / total) * 1000);
+    };
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+  }
 
   // Copy buttons on code blocks
   document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((button) => {
@@ -437,27 +530,75 @@ const schema = {
     });
   });
 
-  // Highlight the section being read in the sidebar outline
-  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')].map((link) => [link.dataset.tocLink!, link]));
-  if (links.size && 'IntersectionObserver' in window) {
+  // Playful sidebar section step points (+5 pts earned as you explore each step)
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const linkMap = new Map(tocLinks.map((link) => [link.dataset.tocLink!, link]));
+  const readPtsEl = document.querySelector<HTMLElement>('[data-read-pts]');
+  const readPtsBar = document.querySelector<HTMLProgressElement>('[data-read-pts-bar]');
+  const earnedSteps = new Set<string>();
+  const totalPts = tocLinks.reduce((sum, link) => sum + Number(link.dataset.stepPts || 5), 0);
+
+  const paintStepPts = () => {
+    let earned = 0;
+    for (const link of tocLinks) {
+      const id = link.dataset.tocLink!;
+      const done = earnedSteps.has(id);
+      link.toggleAttribute('data-earned', done);
+      if (done) earned += Number(link.dataset.stepPts || 5);
+    }
+    if (readPtsEl) readPtsEl.textContent = `${earned} / ${totalPts} pts`;
+    if (readPtsBar) readPtsBar.value = earned;
+  };
+
+  if (linkMap.size && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          links.forEach((link) => link.removeAttribute('aria-current'));
-          links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+          const id = entry.target.id;
+          earnedSteps.add(id);
+          linkMap.forEach((link) => link.removeAttribute('aria-current'));
+          linkMap.get(id)?.setAttribute('aria-current', 'location');
+          paintStepPts();
         }
       },
-      { rootMargin: '0px 0px -70% 0px' },
+      { rootMargin: '0px 0px -55% 0px' },
     );
-    links.forEach((_link, id) => {
-      const heading = document.getElementById(id);
-      if (heading) observer.observe(heading);
+    linkMap.forEach((_link, id) => {
+      const target = document.getElementById(id);
+      if (target) observer.observe(target);
     });
   }
 </script>
 
 <style>
+  .read-meter {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    left: 0;
+    z-index: var(--layer-popover);
+    width: 100%;
+    height: var(--size-indicator);
+    border: 0;
+    border-radius: var(--radius-none);
+    background: transparent;
+    pointer-events: none;
+    appearance: none;
+  }
+
+  .read-meter::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .read-meter::-webkit-progress-value {
+    background: var(--stage, var(--color-accent));
+  }
+
+  .read-meter::-moz-progress-bar {
+    background: var(--stage, var(--color-accent));
+  }
+
   .lesson-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -468,9 +609,9 @@ const schema = {
   .lesson {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-7);
+    gap: var(--space-6);
     min-width: 0;
-    max-width: var(--size-lesson);
+    max-width: var(--size-lesson-wide);
   }
 
   .lesson > * {
@@ -483,28 +624,33 @@ const schema = {
 
   @media (min-width: 75rem) {
     .lesson-layout {
-      grid-template-columns: minmax(0, var(--size-lesson)) var(--size-rail);
+      grid-template-columns: minmax(0, var(--size-lesson-wide)) var(--size-rail-wide);
       justify-content: space-between;
     }
 
     .rail {
       display: block;
     }
-
-    .toc-inline {
-      display: none;
-    }
   }
 
-  /* Head */
+  /* Clean Editorial Header */
   .lesson-head {
     display: grid;
     gap: var(--space-3);
   }
 
+  .lesson-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
   .crumbs {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
     color: var(--color-text-muted);
     font-size: var(--text-small);
@@ -518,6 +664,41 @@ const schema = {
   .crumbs a:hover {
     color: var(--color-text);
     text-decoration: underline;
+  }
+
+  .crumb-root {
+    color: var(--stage, var(--color-accent));
+    font-weight: var(--weight-medium);
+  }
+
+  .crumb-pos {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .lesson-status-pill {
+    padding: var(--space-half) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .lesson-status-pill[data-state='mastered'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+  }
+
+  .lesson-status-pill[data-state='review'] {
+    border-color: var(--color-negative-line);
+    background: var(--color-negative-soft);
+    color: var(--color-negative);
   }
 
   h1 {
@@ -540,77 +721,124 @@ const schema = {
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-1);
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .lesson-done-flag {
-    color: var(--color-positive);
-    font-weight: var(--weight-medium);
+  .meta-item {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
   }
 
-  .also {
+  .meta-anchor {
     color: var(--color-text-muted);
-    font-size: var(--text-small);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    text-decoration: none;
   }
 
-  /* Body */
+  .meta-anchor:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .meta-check-link {
+    margin-left: auto;
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  .meta-check-link:hover {
+    text-decoration: underline;
+  }
+
+  .sim-stage {
+    scroll-margin-top: calc(var(--header-height) + var(--space-5));
+  }
+
+  /* Body & Structured Sections */
   .overview {
     font-size: var(--text-lead-prose);
-    white-space: pre-line; /* lesson text separates paragraphs with blank lines */
+    white-space: pre-line;
     line-height: var(--leading-snug);
   }
 
-  .read-first {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-2);
-    font-family: var(--font-sans);
-    font-size: var(--text-small);
-  }
-
-  .toc {
-    font-family: var(--font-sans);
-    font-size: var(--text-small);
-  }
-
-  .toc ol {
+  .insight-pair {
     display: grid;
-    gap: var(--space-1);
-    margin-top: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 44rem) {
+    .insight-pair[data-two='true'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .insight-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    scroll-margin-top: calc(var(--header-height) + var(--space-5));
+  }
+
+  .prose .insight-card h2 {
+    margin-top: 0;
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .prose .insight-card p {
+    margin-top: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .lesson-block {
+    scroll-margin-top: calc(var(--header-height) + var(--space-5));
+  }
+
+  .prose .mistakes-grid {
+    display: grid;
+    gap: var(--space-3);
     padding: 0;
     list-style: none;
   }
 
-  .toc a {
-    display: block;
-    padding-block: var(--space-1);
-    color: var(--color-text-muted);
-    text-decoration: none;
-  }
-
-  .toc a:hover,
-  .toc a[aria-current] {
-    color: var(--color-text);
-  }
-
-  .toc-inline {
-    padding: var(--space-4);
-    border-left: var(--size-accent-bar) solid var(--color-line-strong);
+  .prose .mistakes-grid li {
+    position: relative;
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
     background: var(--color-surface);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
   }
 
-  .toc-inline ol {
-    list-style: decimal inside;
-  }
-
-  .toc-inline li {
-    color: var(--color-text-muted);
-  }
-
-  .toc-inline a {
-    display: inline;
+  .prose .mistakes-grid li::before {
+    content: '';
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-3);
+    width: var(--size-caption-dot);
+    height: var(--size-caption-dot);
+    border-radius: var(--radius-full);
+    background: var(--color-negative);
   }
 
   .source-line {
@@ -632,8 +860,8 @@ const schema = {
   }
 
   .timeline b {
-    color: var(--color-accent);
-    font-family: var(--font-sans);
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
     font-size: var(--text-small);
     font-weight: var(--weight-strong);
     font-variant-numeric: tabular-nums;
@@ -641,246 +869,417 @@ const schema = {
   }
 
   .studies {
-    gap: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-source-card-min)), 1fr));
+    gap: var(--space-3);
     padding: 0;
     list-style: none;
   }
 
   .studies li {
     display: grid;
+    align-content: start;
     gap: var(--space-1);
-    padding-left: var(--space-4);
-    border-left: var(--size-accent-bar) solid var(--color-line-strong);
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
   }
 
   .studies a {
     font-family: var(--font-sans);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-strong);
   }
 
-  /* Quick check */
-  /* Sources */
-  .sources {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .sources h2,
-  .related h2 {
-    font-size: var(--text-h3);
-    letter-spacing: var(--tracking-normal);
-  }
-
-  .sources ol {
-    display: grid;
-    gap: var(--space-4);
-    padding-left: var(--space-5);
-    list-style: decimal;
-    font-size: var(--text-small);
-  }
-
-  .sources li::marker {
+  .studies p {
     color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
   }
 
-  .sources a {
-    font-weight: var(--weight-medium);
+  /* FIRST-CLASS PROMINENT SOURCES SHOWCASE */
+  .sources-showcase {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    scroll-margin-top: calc(var(--header-height) + var(--space-6));
+    transition: border-color var(--duration-slow), box-shadow var(--duration-slow);
   }
 
-  .sources p {
-    max-width: var(--size-measure);
+  .sources-showcase:target {
+    border-color: var(--stage, var(--color-accent));
+    box-shadow: var(--shadow-active-node);
+  }
+
+  .sources-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .sources-head h2 {
     margin-top: var(--space-1);
-    color: var(--color-text-muted);
-  }
-
-  /* Finish: done toggle and the next lesson */
-  .finish {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    padding-top: var(--space-6);
-    border-top: var(--size-hairline) solid var(--color-line);
-  }
-
-  @media (min-width: 45rem) {
-    .finish {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-      align-items: stretch;
-    }
-
-    .previous {
-      grid-column: 1 / -1;
-    }
-  }
-
-  .finish-done {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-  }
-
-  .study-check-link {
-    width: fit-content;
-    color: var(--color-accent);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-
-  .study-check-link:hover {
-    text-decoration: underline;
-  }
-
-  .done-button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: var(--size-control-large);
-    padding-inline: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    font-weight: var(--weight-medium);
-    text-align: left;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast);
-  }
-
-  .done-button:hover {
-    border-color: var(--color-positive);
-  }
-
-  .done-box {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: var(--size-check);
-    height: var(--size-check);
-    border: var(--size-focus) solid var(--color-control-line);
-    border-radius: var(--radius-mark);
-  }
-
-  .done-button[aria-pressed='true'] {
-    border-color: var(--color-positive-line);
-    background: var(--color-positive-soft);
-    color: var(--color-positive);
-  }
-
-  .done-button[aria-pressed='true'] .done-box {
-    border-color: var(--color-positive);
-    background: var(--color-positive);
-  }
-
-  .done-button[aria-pressed='true'] .done-box::after {
-    content: '';
-    width: 30%;
-    height: 55%;
-    margin-top: -15%;
-    border: solid var(--color-on-action);
-    border-width: 0 var(--size-focus) var(--size-focus) 0;
-    transform: rotate(45deg);
-  }
-
-  .up-next {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: var(--space-1);
-    padding: var(--space-4) var(--space-7) var(--space-4) var(--space-5);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    text-decoration: none;
-    transition: background-color var(--duration-fast), border-color var(--duration-fast);
-  }
-
-  .up-next:hover {
-    border-color: var(--color-accent-line);
-    background: var(--color-accent-soft);
-  }
-
-  .up-next strong {
     font-size: var(--text-feature);
-    font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
   }
 
-  .up-next .muted {
-    font-size: var(--text-small);
+  .sources-count {
+    padding: var(--space-half) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
   }
 
-  .up-next-arrow {
-    position: absolute;
-    top: 50%;
-    right: var(--space-5);
-    color: var(--color-accent);
-    font-size: var(--text-feature);
-    transform: translateY(-50%);
-    transition: transform var(--duration-fast) var(--ease-out);
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-source-card-min)), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
   }
 
-  .up-next:hover .up-next-arrow {
-    transform: translate(var(--space-1), -50%);
+  .source-card a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast);
   }
 
-  .previous {
-    width: fit-content;
+  .source-card[data-primary='true'] a {
+    border-color: var(--stage-line, var(--color-accent-line));
+  }
+
+  .source-card a:hover {
+    border-color: var(--stage, var(--color-accent));
+    background: var(--color-surface-raised);
+    transform: translateY(calc(-1 * var(--size-hairline)));
+  }
+
+  .source-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .source-kind {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border-radius: var(--radius-mark);
+    background: var(--stage-soft, var(--color-surface));
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
+  }
+
+  .source-ext {
     color: var(--color-text-muted);
     font-size: var(--text-small);
-    text-decoration: none;
   }
 
-  .previous:hover {
+  .source-card a:hover .source-ext {
+    color: var(--stage, var(--color-accent));
+  }
+
+  .source-title {
     color: var(--color-text);
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
   }
 
-  /* Related */
-  .related {
+  .source-byline {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .source-why {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  /* Primary Ending Handoff -> Dedicated Question Page */
+  .finish-handoff {
     display: grid;
     gap: var(--space-4);
   }
 
-  .related ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-menu)), 1fr));
-    gap: var(--space-3);
+  .answer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), transform var(--duration-fast);
   }
 
-  .related a {
+  .answer-cta:hover {
+    border-color: var(--stage, var(--color-accent));
+    transform: translateY(calc(-1 * var(--size-hairline)));
+  }
+
+  .answer-cta-copy {
     display: grid;
     gap: var(--space-1);
-    height: 100%;
-    padding: var(--space-3) var(--space-4);
-    border: var(--size-hairline) solid var(--color-line);
+  }
+
+  .answer-cta-copy strong {
+    color: var(--color-text);
+    font-size: var(--text-feature);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .answer-cta-copy .muted {
+    font-size: var(--text-small);
+  }
+
+  .answer-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    padding: 0 var(--space-5);
     border-radius: var(--radius-control);
-    background: var(--color-surface);
-    text-decoration: none;
-    transition: border-color var(--duration-fast);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
   }
 
-  .related a:hover {
-    border-color: var(--color-control-line);
-  }
-
-  .related strong {
-    font-weight: var(--weight-medium);
-  }
-
-  .related span {
+  .finish-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  /* Rail: chapter map and outline on wide screens */
+  .finish-nav a {
+    text-decoration: none;
+  }
+
+  .finish-nav a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  /* Compact Related Lessons Strip */
+  .related-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .related-strip h2 {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .related-strip ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .related-strip a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .related-strip a:hover {
+    border-color: var(--stage, var(--color-accent));
+    background: var(--color-surface-raised);
+  }
+
+  .terms-foot {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  /* Playful Step-Points Sidebar Rail */
   .rail-inner {
     position: sticky;
     top: calc(var(--header-height) + var(--space-5));
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-4);
     max-height: calc(100vh - var(--header-height) - var(--space-6));
     overflow-y: auto;
     padding-bottom: var(--space-5);
     font-size: var(--text-small);
     overscroll-behavior: contain;
+  }
+
+  .rail-points {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  .rail-points-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .rail-pts-val {
+    color: var(--color-positive);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toc-rail ol {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .toc-rail a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+    border-left: var(--size-indicator) solid transparent;
+    border-radius: var(--radius-mark);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+    transition: color var(--duration-fast), border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .toc-rail a:hover {
+    color: var(--color-text);
+  }
+
+  .toc-rail a[aria-current] {
+    border-left-color: var(--stage, var(--color-accent));
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .toc-pts {
+    flex: none;
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-mark);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toc-rail a[data-earned] .toc-pts {
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+    font-weight: var(--weight-strong);
+  }
+
+  .rail-check-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-accent-line));
+    border-radius: var(--radius-control);
+    background: var(--stage-soft, var(--color-accent-soft));
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .rail-check-cta:hover {
+    border-color: var(--stage, var(--color-accent));
+  }
+
+  .rail-check-cta small {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .rail-check-cta[data-mastered='true'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+  }
+
+  .rail-check-cta[data-mastered='true'] small {
+    color: var(--color-positive);
+  }
+
+  .rail-chapter-box {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .rail-chapter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .rail-hud-xp {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
   }
 
   .rail-chapter {
@@ -891,12 +1290,21 @@ const schema = {
   }
 
   .rail-chapter:hover {
-    color: var(--color-accent);
+    color: var(--stage, var(--color-accent));
+  }
+
+  .rail-meter::-webkit-progress-value {
+    background: var(--stage, var(--color-positive));
+  }
+
+  .rail-meter::-moz-progress-bar {
+    background: var(--stage, var(--color-positive));
   }
 
   .rail-lessons {
     display: grid;
     gap: var(--space-1);
+    margin-top: var(--space-1);
   }
 
   .rail-lessons a {
@@ -917,7 +1325,7 @@ const schema = {
   }
 
   .rail-lessons a[aria-current='page'] {
-    background: var(--color-accent-soft);
+    background: var(--stage-soft, var(--color-accent-soft));
     color: var(--color-text);
     font-weight: var(--weight-medium);
   }
@@ -929,33 +1337,25 @@ const schema = {
     height: var(--size-check);
     border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-full);
+    font-family: var(--font-mono);
     font-size: var(--text-tiny);
     font-variant-numeric: tabular-nums;
   }
 
   [data-current] .rail-dot {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+    border-color: var(--stage, var(--color-accent));
+    color: var(--stage, var(--color-accent));
   }
 
-  [data-done] .rail-dot {
+  [data-mastered] .rail-dot {
     border-color: var(--color-positive);
     background: var(--color-positive);
     color: var(--color-on-action);
   }
 
-  .toc-rail {
-    padding-top: var(--space-4);
-    border-top: var(--size-hairline) solid var(--color-line);
-  }
-
-  .toc-rail a {
-    padding-left: var(--space-3);
-    border-left: var(--size-indicator) solid transparent;
-    line-height: var(--leading-snug);
-  }
-
-  .toc-rail a[aria-current] {
-    border-left-color: var(--color-accent);
+  [data-review] .rail-dot {
+    border-color: var(--color-negative);
+    background: var(--color-negative-soft);
+    color: var(--color-negative);
   }
 </style>

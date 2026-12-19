@@ -1,0 +1,731 @@
+---
+// Integrated post-lesson engineering check: always sits right after the lesson body.
+// Uses real scenario questions from data/questions.json, awards unified XP/mastery/streak,
+// supports practice variants, keyboard shortcuts (A-C / 1-3 / Enter), and flows straight
+// into the next lesson or back to the Campaign Map.
+import type { LessonQuestion } from '../lib/handbook';
+import { url } from '../lib/site';
+
+interface Props {
+  slug: string;
+  lessonName: string;
+  chapterId: string;
+  chapterTitle: string;
+  stageTone: string;
+  question?: LessonQuestion;
+  nextName?: string;
+  nextUrl?: string;
+  nextLabel?: string;
+}
+
+const { slug, lessonName, chapterId, chapterTitle, stageTone, question, nextName, nextUrl, nextLabel } = Astro.props;
+const variants = question ? [question, ...(question.practice ?? [])] : [];
+const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
+---
+
+{
+  variants.length > 0 && (
+    <section
+      id="check"
+      class="lesson-check"
+      data-lesson-check={slug}
+      data-stage={stageTone}
+      data-next-url={nextUrl ?? ''}
+      data-next-name={nextName ?? ''}
+      data-next-label={nextLabel ?? 'Up next'}
+      data-campaign-url={campaignChapterUrl}
+      aria-labelledby="check-heading"
+    >
+      <header class="check-top">
+        <div class="check-top-left">
+          <span class="check-kicker" data-check-kicker>Check your understanding</span>
+          <span class="check-reward" data-check-reward>+25 XP</span>
+          {variants.length > 1 && <span class="check-variant" data-check-variant>Scenario 1 of {variants.length}</span>}
+        </div>
+        <button type="button" class="check-sound" data-check-sound aria-pressed="false">
+          Sound off
+        </button>
+      </header>
+
+      <div class="check-body">
+        <h2 id="check-heading" class="check-question" data-check-question tabindex="-1">
+          {variants[0].question}
+        </h2>
+        <p class="check-hint" data-check-hint>
+          Pick one answer for <strong>{lessonName}</strong> · Press <kbd>A</kbd>–<kbd>C</kbd> or <kbd>1</kbd>–<kbd>3</kbd>
+        </p>
+
+        <div class="check-choices" data-check-choices role="group" aria-label={`Answer choices for ${lessonName}`}>
+          {variants[0].answers.map((answer, index) => (
+            <button type="button" class="check-choice" data-choice-index={String(index)}>
+              <kbd class="choice-key" aria-hidden="true">{['A', 'B', 'C'][index] ?? String(index + 1)}</kbd>
+              <span class="choice-text">{answer}</span>
+              <span class="choice-marker" data-choice-marker />
+            </button>
+          ))}
+        </div>
+
+        <div class="check-feedback" data-check-feedback role="status" tabindex="-1" hidden>
+          <div class="feedback-head">
+            <span class="feedback-icon" data-feedback-icon aria-hidden="true" />
+            <strong class="feedback-verdict" data-feedback-verdict />
+            <span class="feedback-xp" data-feedback-xp hidden />
+          </div>
+          <p class="feedback-why" data-feedback-why />
+          <div class="feedback-telemetry" data-feedback-telemetry hidden>
+            <span><strong data-fb-rank /> · <span data-fb-xp /></span>
+            <span>Daily quest: <strong data-fb-daily /></span>
+            <span>Streak: <strong data-fb-streak /></span>
+          </div>
+          <div class="feedback-actions">
+            {nextUrl ? (
+              <a class="check-btn check-btn-primary" href={nextUrl} data-check-next>
+                <span>{nextLabel ? `${nextLabel}: ` : 'Next: '}{nextName}</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <a class="check-btn check-btn-primary" href={campaignChapterUrl} data-check-next>
+                <span>Finish in Campaign Map</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+            {variants.length > 1 && (
+              <button type="button" class="check-btn" data-check-another>
+                Try harder scenario (+10 XP)
+              </button>
+            )}
+            <a class="check-link" href={campaignChapterUrl}>Back to {chapterTitle} trail</a>
+          </div>
+        </div>
+      </div>
+
+      <script type="application/json" data-check-bank set:html={JSON.stringify(variants)} />
+    </section>
+  )
+}
+
+<script>
+  import {
+    getVariantIndex,
+    isMastered,
+    isReviewDue,
+    isSoundEnabled,
+    onProgress,
+    playChime,
+    recordCheckResult,
+    setSoundEnabled,
+    setVariantIndex,
+    snapshot,
+  } from '../scripts/progress';
+
+  interface Variant {
+    question: string;
+    answers: string[];
+    why: string;
+  }
+
+  const LETTERS = ['A', 'B', 'C'];
+  const CHECK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
+  const CROSS_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"/></svg>';
+
+  function shuffle(items: number[]) {
+    const out = [...items];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-lesson-check]').forEach((root) => {
+    const slug = root.dataset.lessonCheck!;
+    const bank = JSON.parse(root.querySelector('[data-check-bank]')!.textContent!) as Variant[];
+    if (!bank.length) return;
+
+    const kickerEl = root.querySelector<HTMLElement>('[data-check-kicker]')!;
+    const rewardEl = root.querySelector<HTMLElement>('[data-check-reward]')!;
+    const variantEl = root.querySelector<HTMLElement>('[data-check-variant]');
+    const soundBtn = root.querySelector<HTMLButtonElement>('[data-check-sound]')!;
+    const questionEl = root.querySelector<HTMLElement>('[data-check-question]')!;
+    const hintEl = root.querySelector<HTMLElement>('[data-check-hint]')!;
+    const choicesHost = root.querySelector<HTMLElement>('[data-check-choices]')!;
+    const feedbackEl = root.querySelector<HTMLElement>('[data-check-feedback]')!;
+    const iconEl = root.querySelector<HTMLElement>('[data-feedback-icon]')!;
+    const verdictEl = root.querySelector<HTMLElement>('[data-feedback-verdict]')!;
+    const xpEl = root.querySelector<HTMLElement>('[data-feedback-xp]')!;
+    const whyEl = root.querySelector<HTMLElement>('[data-feedback-why]')!;
+    const telemetryEl = root.querySelector<HTMLElement>('[data-feedback-telemetry]')!;
+    const fbRankEl = root.querySelector<HTMLElement>('[data-fb-rank]')!;
+    const fbXpEl = root.querySelector<HTMLElement>('[data-fb-xp]')!;
+    const fbDailyEl = root.querySelector<HTMLElement>('[data-fb-daily]')!;
+    const fbStreakEl = root.querySelector<HTMLElement>('[data-fb-streak]')!;
+    const anotherBtn = root.querySelector<HTMLButtonElement>('[data-check-another]');
+    const nextLink = root.querySelector<HTMLAnchorElement>('[data-check-next]');
+
+    let activeIndex = getVariantIndex(slug) % bank.length;
+    let locked = false;
+
+    const syncHeader = () => {
+      const mastered = isMastered(slug);
+      const review = isReviewDue(slug);
+      kickerEl.textContent = review
+        ? 'Spaced review · Clear from queue'
+        : mastered
+          ? 'Mastered · Practice recall'
+          : 'Check your understanding';
+      rewardEl.textContent = review ? 'Review due' : mastered ? 'Mastered' : '+25 XP';
+      rewardEl.dataset.state = review ? 'review' : mastered ? 'mastered' : 'ready';
+      if (variantEl) variantEl.textContent = `Scenario ${activeIndex + 1} of ${bank.length}`;
+      const on = isSoundEnabled();
+      soundBtn.textContent = on ? 'Sound on' : 'Sound off';
+      soundBtn.setAttribute('aria-pressed', String(on));
+    };
+
+    const renderVariant = (index: number, focusHeading = false) => {
+      activeIndex = ((index % bank.length) + bank.length) % bank.length;
+      locked = false;
+      const item = bank[activeIndex];
+      questionEl.textContent = item.question;
+      hintEl.hidden = false;
+      feedbackEl.hidden = true;
+      feedbackEl.removeAttribute('data-outcome');
+      root.removeAttribute('data-answered');
+
+      const order = shuffle(item.answers.map((_, i) => i));
+      choicesHost.innerHTML = '';
+      order.forEach((answerId, pos) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'check-choice';
+        button.dataset.choiceIndex = String(answerId);
+        const keycap = document.createElement('kbd');
+        keycap.className = 'choice-key';
+        keycap.setAttribute('aria-hidden', 'true');
+        keycap.textContent = LETTERS[pos] ?? String(pos + 1);
+        const text = document.createElement('span');
+        text.className = 'choice-text';
+        text.textContent = item.answers[answerId];
+        const marker = document.createElement('span');
+        marker.className = 'choice-marker';
+        button.append(keycap, text, marker);
+        button.addEventListener('click', () => choose(button, answerId, item));
+        choicesHost.append(button);
+      });
+
+      syncHeader();
+      if (focusHeading) questionEl.focus({ preventScroll: true });
+    };
+
+    const choose = (picked: HTMLButtonElement, answerId: number, item: Variant) => {
+      if (locked) return;
+      locked = true;
+      const correct = answerId === 0;
+      const isPractice = activeIndex > 0;
+
+      choicesHost.querySelectorAll<HTMLButtonElement>('.check-choice').forEach((btn) => {
+        btn.disabled = true;
+        const isRight = btn.dataset.choiceIndex === '0';
+        const marker = btn.querySelector<HTMLElement>('.choice-marker')!;
+        if (isRight) {
+          btn.dataset.result = 'right';
+          marker.textContent = btn === picked ? 'Your answer' : 'Correct';
+        } else if (btn === picked) {
+          btn.dataset.result = 'miss';
+          marker.textContent = 'Your answer';
+        }
+      });
+
+      const result = recordCheckResult(slug, correct, isPractice);
+      if (correct) {
+        setVariantIndex(slug, (activeIndex + 1) % bank.length);
+        playChime(result.leveledUp ? 'levelup' : 'pass');
+      } else {
+        playChime('miss');
+      }
+
+      const snap = snapshot();
+      root.dataset.answered = correct ? 'right' : 'miss';
+      hintEl.hidden = true;
+      feedbackEl.hidden = false;
+      feedbackEl.dataset.outcome = correct ? 'right' : 'miss';
+      iconEl.innerHTML = correct ? CHECK_SVG : CROSS_SVG;
+
+      if (correct) {
+        verdictEl.textContent = result.leveledUp
+          ? `Rank up: ${snap.rank.title}`
+          : result.newlyMastered
+            ? 'Mastered'
+            : isPractice
+              ? 'Practice scenario cleared'
+              : 'Correct';
+        if (result.xpEarned > 0) {
+          xpEl.textContent = `+${result.xpEarned} XP`;
+          xpEl.hidden = false;
+        } else {
+          xpEl.hidden = true;
+        }
+      } else {
+        verdictEl.textContent = 'Not quite · Added to review queue';
+        xpEl.hidden = true;
+      }
+
+      whyEl.textContent = item.why;
+
+      fbRankEl.textContent = `Lv. ${snap.rank.level} ${snap.rank.title}`;
+      fbXpEl.textContent = `${snap.xp.toLocaleString()} XP`;
+      fbDailyEl.textContent = `${Math.min(snap.streak.todayCount, snap.streak.goal)}/${snap.streak.goal}`;
+      fbStreakEl.textContent = snap.streak.days === 1 ? '1 day' : `${snap.streak.days} days`;
+      telemetryEl.hidden = !correct;
+
+      if (anotherBtn) {
+        if (correct) {
+          const nextVariant = (activeIndex + 1) % bank.length;
+          anotherBtn.textContent = nextVariant > 0 ? 'Try harder scenario (+10 XP)' : 'Try another scenario';
+        } else {
+          anotherBtn.textContent = 'Retry with another scenario';
+        }
+      }
+
+      syncHeader();
+      feedbackEl.focus({ preventScroll: true });
+    };
+
+    soundBtn.addEventListener('click', () => {
+      const next = !isSoundEnabled();
+      setSoundEnabled(next);
+      syncHeader();
+      if (next) playChime('pass');
+    });
+
+    anotherBtn?.addEventListener('click', () => {
+      renderVariant(activeIndex + 1, true);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (/INPUT|SELECT|TEXTAREA|CANVAS/.test(document.activeElement?.tagName ?? '')) return;
+      // Only handle keyboard shortcuts when the check card is scrolled near the viewport.
+      const rect = root.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+      if (!locked) {
+        const keyMap: Record<string, number> = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 };
+        const idx = keyMap[event.key.toLowerCase()];
+        if (idx !== undefined) {
+          const btn = choicesHost.querySelectorAll<HTMLButtonElement>('.check-choice')[idx];
+          if (btn && !btn.disabled) {
+            event.preventDefault();
+            btn.click();
+          }
+        }
+      } else if (event.key === 'Enter' && root.dataset.answered === 'right' && nextLink) {
+        const active = document.activeElement;
+        if (active && active !== document.body && active !== feedbackEl && !root.contains(active)) return;
+        if (active?.tagName === 'BUTTON') return;
+        event.preventDefault();
+        nextLink.click();
+      }
+    });
+
+    onProgress(syncHeader);
+    renderVariant(activeIndex);
+  });
+</script>
+
+<style>
+  .lesson-check {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
+    scroll-margin-top: calc(var(--header-height) + var(--space-6));
+  }
+
+  .lesson-check[data-answered='right'] {
+    border-color: var(--color-positive-line);
+  }
+
+  .check-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+  }
+
+  .check-top-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .check-kicker {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-pixel);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .check-reward {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-hint-line);
+    border-radius: var(--radius-full);
+    background: var(--color-hint-soft);
+    color: var(--color-hint);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .check-reward[data-state='mastered'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+  }
+
+  .check-reward[data-state='review'] {
+    border-color: var(--color-negative-line);
+    background: var(--color-negative-soft);
+    color: var(--color-negative);
+  }
+
+  .check-variant {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .check-sound {
+    min-height: var(--size-control-small);
+    padding: 0 var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .check-sound:hover,
+  .check-sound[aria-pressed='true'] {
+    border-color: var(--stage-line, var(--color-accent-line));
+    color: var(--color-text);
+  }
+
+  .check-body {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .check-question {
+    max-width: var(--size-measure);
+    font-family: var(--font-sans);
+    font-size: var(--text-feature);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  .check-question:focus,
+  .check-feedback:focus {
+    outline: none;
+  }
+
+  .check-hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .check-hint strong {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .check-choices {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .check-choices :global(.check-choice) {
+    display: grid;
+    grid-template-columns: var(--size-choice-key) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+    text-align: left;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .check-choices :global(.check-choice:hover:enabled) {
+    border-color: var(--stage, var(--color-accent));
+    background: var(--color-surface-raised);
+    transform: translateY(calc(-1 * var(--size-hairline)));
+  }
+
+  .check-choices :global(.check-choice:disabled) {
+    cursor: default;
+  }
+
+  .check-choices :global(.check-choice:disabled:not([data-result])) {
+    opacity: 0.5;
+  }
+
+  .check-choices :global(.check-choice[data-result='right']) {
+    border-color: var(--color-positive);
+    background: var(--color-positive-soft);
+  }
+
+  .check-choices :global(.check-choice[data-result='miss']) {
+    border-color: var(--color-negative);
+    background: var(--color-negative-soft);
+  }
+
+  .check-choices :global(.choice-key) {
+    display: grid;
+    place-items: center;
+    width: var(--size-choice-key);
+    height: var(--size-choice-key);
+    padding: 0;
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-mark);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+  }
+
+  .check-choices :global(.check-choice:hover:enabled .choice-key) {
+    border-color: var(--stage, var(--color-accent));
+    color: var(--stage, var(--color-accent));
+  }
+
+  .check-choices :global(.check-choice[data-result='right'] .choice-key) {
+    border-color: var(--color-positive);
+    background: var(--color-positive);
+    color: var(--color-on-action);
+  }
+
+  .check-choices :global(.check-choice[data-result='miss'] .choice-key) {
+    border-color: var(--color-negative);
+    background: var(--color-negative);
+    color: var(--color-on-action);
+  }
+
+  .check-choices :global(.choice-marker) {
+    align-self: center;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .check-choices :global(.choice-marker:empty) {
+    display: none;
+  }
+
+  .check-choices :global(.check-choice[data-result='right'] .choice-marker) {
+    color: var(--color-positive);
+  }
+
+  .check-choices :global(.check-choice[data-result='miss'] .choice-marker) {
+    color: var(--color-negative);
+  }
+
+  .check-feedback {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    animation: rise var(--duration-slow) var(--ease-out) both;
+  }
+
+  .check-feedback[data-outcome='right'] {
+    border-color: var(--color-positive-line);
+    background: var(--color-positive-soft);
+  }
+
+  .check-feedback[data-outcome='miss'] {
+    border-color: var(--color-negative-line);
+    background: var(--color-negative-soft);
+  }
+
+  .feedback-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .feedback-icon {
+    display: grid;
+    place-items: center;
+    width: var(--size-check);
+    height: var(--size-check);
+    border-radius: var(--radius-full);
+    color: var(--color-on-action);
+  }
+
+  .check-feedback[data-outcome='right'] .feedback-icon {
+    background: var(--color-positive);
+  }
+
+  .check-feedback[data-outcome='miss'] .feedback-icon {
+    background: var(--color-negative);
+  }
+
+  .feedback-icon :global(svg) {
+    width: var(--size-icon);
+    height: var(--size-icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .feedback-verdict {
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+  }
+
+  .check-feedback[data-outcome='right'] .feedback-verdict {
+    color: var(--color-positive);
+  }
+
+  .check-feedback[data-outcome='miss'] .feedback-verdict {
+    color: var(--color-negative);
+  }
+
+  .feedback-xp {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-full);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+  }
+
+  .feedback-why {
+    max-width: var(--size-measure);
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .feedback-telemetry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+    border-top: var(--size-hairline) solid var(--color-line);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .feedback-telemetry strong {
+    color: var(--color-text);
+    font-weight: var(--weight-strong);
+  }
+
+  .feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .check-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast);
+  }
+
+  .check-btn:hover {
+    border-color: var(--color-control-line);
+    background: var(--color-surface-raised);
+  }
+
+  .check-btn-primary {
+    border-color: transparent;
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: var(--weight-strong);
+  }
+
+  .check-btn-primary:hover {
+    border-color: transparent;
+    background: var(--color-action-hover);
+    transform: translateY(calc(-1 * var(--size-hairline)));
+  }
+
+  .btn-arrow {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .check-btn-primary:hover .btn-arrow {
+    transform: translateX(var(--space-1));
+  }
+
+  .check-link {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .check-link:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 35rem) {
+    .lesson-check {
+      padding: var(--space-5);
+    }
+
+    .check-choices :global(.check-choice) {
+      grid-template-columns: var(--size-choice-key) minmax(0, 1fr);
+    }
+
+    .check-choices :global(.choice-marker) {
+      grid-column: 2;
+    }
+  }
+</style>

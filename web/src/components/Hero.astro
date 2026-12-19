@@ -7,14 +7,18 @@ import Playground from './Playground.astro';
 
 <section class="hero" data-hero>
   <div class="container copy">
-    <h1>How games actually work,<br />from first principles.</h1>
+    <p class="hero-pill">
+      <i class="hero-pill-dot" aria-hidden="true"></i>
+      <span>{totals.lessons} interactive lessons · {totals.chapters} chapters · Free &amp; open source</span>
+    </p>
+    <h1>How games actually work,<br />built to play and prove.</h1>
     <p class="lead">
-      {totals.lessons} game engineering lessons with live simulations, real code, hardware trade-offs, and primary sources.
-      Read them yourself, or <a href="#install">give them to your coding agent</a>.
+      Tweak live simulations, inspect real engine code and primary GDC talks, and verify what stuck with production bug scenarios.
     </p>
     <div class="actions">
-      <Button href={url('lessons/')}>Browse all {totals.lessons} lessons</Button>
+      <Button href={url('learn/')}>Start learning →</Button>
       <Button href={url('build/')} variant="secondary">Build from scratch</Button>
+      <a class="hero-daily-link" href={url('daily/')}>Play today’s Daily →</a>
     </div>
   </div>
   <div class="container floor" data-floor>
@@ -27,9 +31,26 @@ import Playground from './Playground.astro';
     position: relative;
     isolation: isolate;
     margin-top: calc(-1 * var(--header-height));
-    padding-top: calc(var(--header-height) + var(--space-hero));
+    padding-top: calc(var(--header-height) + var(--space-6));
     padding-bottom: var(--space-8);
+    background: var(--color-bg);
     color: var(--color-text);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--hero-grid-bg);
+    background-size: var(--hero-grid-size) var(--hero-grid-size);
+    mask-image: var(--hero-grid-mask);
+    pointer-events: none;
+  }
+
+  .copy,
+  .floor {
+    position: relative;
+    z-index: var(--layer-content);
   }
 
   .copy {
@@ -51,26 +72,66 @@ import Playground from './Playground.astro';
     animation-delay: calc(2 * var(--duration-stagger));
   }
 
+  .copy > :nth-child(4) {
+    animation-delay: calc(3 * var(--duration-stagger));
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .hero-pill-dot {
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+
   h1 {
+    max-width: 18ch;
     font-size: var(--text-display);
+    font-weight: var(--weight-strong);
     line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
   }
 
   .lead {
-    color: var(--color-text);
+    max-width: 54ch;
+    color: var(--color-text-muted);
     text-wrap: balance;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
     justify-content: center;
-    margin-top: var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .hero-daily-link {
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .hero-daily-link:hover {
+    text-decoration: underline;
   }
 
   .floor {
-    padding-top: var(--space-8);
+    padding-top: var(--space-6);
   }
 </style>

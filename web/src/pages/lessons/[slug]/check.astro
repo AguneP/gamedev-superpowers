@@ -1,0 +1,199 @@
+---
+// Dedicated distraction-free post-lesson check page (/lessons/<slug>/check/).
+// Keeps questions off the lesson reading page so learners test real recall,
+// and automatically marks the lesson done & mastered when answered correctly.
+import LessonCheck from '../../../components/LessonCheck.astro';
+import Base from '../../../layouts/Base.astro';
+import { chapterOf, courseNeighbours, lessons, questions, stageTone } from '../../../lib/handbook';
+import { lessonPageUrl, url } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
+}
+
+const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
+const chapter = chapterOf(lesson)!;
+const tone = stageTone(chapter.stage);
+const position = chapter.lessons.indexOf(lesson);
+const { next } = courseNeighbours(lesson);
+const nextInChapter = chapter.lessons[position + 1];
+const nextChapter = next ? chapterOf(next) : undefined;
+const question = questions[lesson.slug];
+const chapterSlugs = chapter.lessons.map(({ slug }) => slug).join(' ');
+const campaignChapterUrl = `${url('learn/')}#${chapter.id}`;
+---
+
+<Base
+  title={`Check: ${lesson.name} | GameDev Superpowers`}
+  description={`Test your understanding of ${lesson.name} with a real game engineering scenario. Passing automatically marks the lesson mastered and awards XP.`}
+  noindex
+>
+  <div class="container check-page" data-stage={tone} data-check-page={lesson.slug}>
+    <header class="check-page-head">
+      <div class="check-page-nav">
+        <a class="back-lesson" href={lessonPageUrl(lesson.slug)}>← Re-read lesson</a>
+        <span class="check-page-pos">
+          {chapter.title} · Lesson {position + 1} of {chapter.lessons.length}
+        </span>
+      </div>
+      <div class="check-page-title-row">
+        <div>
+          <p class="kicker">Recall check · auto-marks lesson complete</p>
+          <h1>{lesson.name}</h1>
+        </div>
+        <div class="check-page-hud">
+          <span class="hud-rank"><strong data-rank-level>Lv. 1</strong> <span data-rank-title>Prototype</span></span>
+          <span class="hud-xp" data-xp-total>0 XP</span>
+        </div>
+      </div>
+      <progress class="meter check-chapter-meter" data-progress-of={chapterSlugs} max={chapter.lessons.length} value="0">
+        {chapter.title} progress
+      </progress>
+    </header>
+
+    <LessonCheck
+      slug={lesson.slug}
+      lessonName={lesson.name}
+      chapterId={chapter.id}
+      chapterTitle={chapter.title}
+      stageTone={tone}
+      question={question}
+      nextName={next?.name}
+      nextUrl={next ? lessonPageUrl(next.slug) : undefined}
+      nextLabel={next ? (nextInChapter ? 'Next lesson' : `Next chapter (${nextChapter?.title})`) : undefined}
+    />
+
+    <footer class="check-page-foot">
+      <a href={lessonPageUrl(lesson.slug)}>← Back to {lesson.name}</a>
+      <a href={campaignChapterUrl}>View {chapter.title} trail</a>
+      {next && <a href={lessonPageUrl(next.slug)}>Skip to {next.name} →</a>}
+    </footer>
+  </div>
+</Base>
+
+<script>
+  import { onProgress, paintProgress } from '../../../scripts/progress';
+
+  onProgress(() => paintProgress());
+  paintProgress();
+</script>
+
+<style>
+  .check-page {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--size-check-page);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
+  }
+
+  .check-page-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .check-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .back-lesson {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control-small);
+    padding: 0 var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .back-lesson:hover {
+    border-color: var(--stage, var(--color-accent));
+    background: var(--color-surface-raised);
+  }
+
+  .check-page-pos {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .check-page-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .check-page-title-row h1 {
+    margin-top: var(--space-1);
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .check-page-hud {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .hud-rank {
+    color: var(--color-text-muted);
+  }
+
+  .hud-rank strong {
+    color: var(--color-text);
+  }
+
+  .hud-xp {
+    color: var(--color-accent);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .check-chapter-meter::-webkit-progress-value {
+    background: var(--stage, var(--color-positive));
+  }
+
+  .check-chapter-meter::-moz-progress-bar {
+    background: var(--stage, var(--color-positive));
+  }
+
+  .check-page-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .check-page-foot a {
+    text-decoration: none;
+  }
+
+  .check-page-foot a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+</style>

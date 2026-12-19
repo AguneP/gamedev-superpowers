@@ -285,8 +285,8 @@ progress.meter::-moz-progress-bar {
 }
 
 .lesson-card[data-done] .lesson-card-check {
-  border-color: var(--color-positive);
-  background: var(--color-positive);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
 }
 
 .lesson-card[data-done] .lesson-card-check::after {
@@ -294,17 +294,39 @@ progress.meter::-moz-progress-bar {
   width: 35%;
   height: 60%;
   margin-top: -15%;
-  border: solid var(--color-on-action);
+  border: solid var(--color-accent);
   border-width: 0 var(--size-focus) var(--size-focus) 0;
   transform: rotate(45deg);
+}
+
+.lesson-card[data-mastered] .lesson-card-check {
+  border-color: var(--color-positive);
+  background: var(--color-positive);
+}
+
+.lesson-card[data-mastered] .lesson-card-check::after {
+  border-color: var(--color-on-action);
+}
+
+.lesson-card[data-review] .lesson-card-check {
+  border-color: var(--color-negative);
+  background: var(--color-negative-soft);
+}
+
+.lesson-card[data-review] > a {
+  border-color: var(--color-negative-line);
 }
 
 .lesson-card:not([data-done]) .lesson-card-done {
   display: none;
 }
 
-.lesson-card[data-done] > a {
+.lesson-card[data-mastered] > a {
   border-color: var(--color-positive-line);
+}
+
+.lesson-card[data-done]:not([data-mastered]) > a {
+  border-color: var(--color-accent-line);
 }
 
 .lesson-card[data-current] > a {

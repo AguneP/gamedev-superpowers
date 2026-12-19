@@ -1,7 +1,6 @@
 ---
-import { getCase, getLesson, totals } from '../lib/handbook';
-import { lessonUrl, url } from '../lib/site';
-import Button from './Button.astro';
+import { caseSlug, getCase, getLesson, totals } from '../lib/handbook';
+import { casePageUrl, lessonUrl, url } from '../lib/site';
 
 const studies = [
   'Breaking Conventions with The Legend of Zelda: Breath of the Wild',
@@ -14,70 +13,200 @@ const studies = [
 ---
 
 <section class="container section">
-  <div class="section-head">
-    <h2>Learn from games that shipped</h2>
-    <p class="lead">
-      {totals.cases} case studies built on developer talks, papers, interviews and released source code. Each one links to the
-      lessons it uses.
-    </p>
+  <div class="cases-head">
+    <div class="section-head">
+      <p class="kicker">Shipped engineering</p>
+      <h2>Learn from games that shipped</h2>
+      <p class="lead">
+        {totals.cases} engineering breakdowns grounded in GDC talks, postmortems, and released source code—each wired directly to the lessons behind it.
+      </p>
+    </div>
+    <a class="cases-all" href={url('case-studies/')}>All {totals.cases} case studies →</a>
   </div>
 
   <ul class="studies">
     {studies.map((study) => (
-      <li class="reveal">
-        <h3>{study.game}</h3>
-        <p>{study.takeaway}</p>
-        <p class="source"><a href={study.url} target="_blank" rel="noopener noreferrer">{study.title}</a>, {study.by}, {study.year}</p>
-        <ul>
-          {study.concepts.map((slug) => <li><a href={lessonUrl(slug)}>{getLesson(slug).name}</a></li>)}
+      <li class="study-card">
+        <div class="study-top">
+          <h3><a href={casePageUrl(caseSlug(study))}>{study.game}</a></h3>
+          {study.year && <span class="study-year">{study.year}</span>}
+        </div>
+        <p class="study-takeaway">{study.takeaway}</p>
+        <a class="study-source" href={study.url} target="_blank" rel="noopener noreferrer">
+          <span>{study.title}</span>
+          <small>{study.by} ↗</small>
+        </a>
+        <ul class="study-pills" aria-label="Lessons used">
+          {study.concepts.slice(0, 4).map((slug) => (
+            <li><a href={lessonUrl(slug)}>{getLesson(slug).name}</a></li>
+          ))}
         </ul>
       </li>
     ))}
   </ul>
-  <Button href={url('case-studies/')} variant="secondary">Read all {totals.cases} case studies</Button>
 </section>
 
 <style>
-  .studies {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-column-min)), 1fr));
-    gap: var(--space-6);
+  .cases-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
     margin-bottom: var(--space-6);
   }
 
-  .studies > li {
+  .cases-head .section-head {
+    margin-bottom: 0;
+  }
+
+  .cases-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .cases-all:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+
+  .studies {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .study-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    padding-top: var(--space-4);
-    border-top: var(--size-hairline) solid var(--color-line-strong);
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    transition: border-color var(--duration-fast), transform var(--duration-slow) var(--ease-out);
+  }
+
+  .study-card:hover {
+    border-color: var(--color-line-strong);
+    transform: translateY(calc(-1 * var(--space-half)));
+  }
+
+  .study-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
   }
 
   h3 {
-    font-size: var(--text-feature);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-heading);
   }
 
-  .source,
-  li ul {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  li ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin-top: auto;
-  }
-
-  li ul a {
-    color: var(--color-accent);
+  h3 a {
     text-decoration: none;
   }
 
-  li ul a:hover {
-    text-decoration: underline;
+  h3 a:hover {
+    color: var(--color-accent);
+  }
+
+  .study-year {
+    flex: none;
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-mark);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .study-takeaway {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
+  }
+
+  .study-source {
+    display: grid;
+    gap: var(--space-half);
+    padding: var(--space-2) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    font-size: var(--text-tiny);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+
+  .study-source:hover {
+    border-color: var(--color-accent-line);
+  }
+
+  .study-source span {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .study-source small {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .study-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .study-pills a {
+    display: inline-block;
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .study-pills a:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  @media (max-width: 64rem) {
+    .studies {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .studies {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

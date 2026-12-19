@@ -40,5 +40,12 @@ export function mountSession(root: HTMLElement, onChange: () => void) {
 
   switches.forEach((input) => input?.addEventListener('change', finish));
   replay.addEventListener('click', play);
-  play();
+
+  // Start immediately populated so the Study Lab feels interactive on first paint;
+  // clicking "Step through" replays the beat-by-beat reveal on demand.
+  switches.forEach((input) => {
+    if (input) input.checked = true;
+  });
+  onChange();
+  finish();
 }

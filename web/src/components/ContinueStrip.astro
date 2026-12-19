@@ -11,15 +11,35 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
 
 <section class="container continue" data-continue hidden aria-labelledby="continue-title">
   <div class="continue-card">
-    <div class="continue-text">
-      <p class="kicker" id="continue-title" data-continue-label>Continue where you left off</p>
-      <a class="continue-name" href={url('lessons/')} data-continue-link><strong data-continue-name></strong></a>
-      <p class="muted" data-continue-tagline></p>
+    <div class="continue-main">
+      <div class="continue-meta">
+        <span class="continue-dot" aria-hidden="true"></span>
+        <p class="kicker" id="continue-title" data-continue-label>Continue where you left off</p>
+        <span class="continue-rank">
+          <strong data-rank-level>Lv. 1</strong>
+          <span aria-hidden="true">·</span>
+          <span data-xp-total>0 XP</span>
+        </span>
+      </div>
+      <a class="continue-name" href={url('learn/')} data-continue-link>
+        <strong data-continue-name></strong>
+      </a>
+      <p class="continue-tagline" data-continue-tagline></p>
     </div>
-    <div class="continue-progress">
-      <p class="progress-count" data-progress-count={allSlugs}></p>
-      <progress class="meter" data-progress-of={allSlugs} max={courseOrder.length} value="0">Course progress</progress>
-      <a href={url('lessons/')}>See the whole course</a>
+
+    <div class="continue-side">
+      <div class="continue-meter-wrap">
+        <div class="continue-meter-row">
+          <span class="continue-meter-label">Progress</span>
+          <span class="progress-count" data-progress-count={allSlugs}></span>
+        </div>
+        <progress class="meter" data-progress-of={allSlugs} max={courseOrder.length} value="0">Course progress</progress>
+      </div>
+
+      <div class="continue-actions">
+        <a class="continue-btn-primary" href={url('learn/')} data-continue-cta>Resume →</a>
+        <a class="continue-btn-ghost" href={url('learn/')}>All areas</a>
+      </div>
     </div>
   </div>
   <script type="application/json" data-continue-order set:html={JSON.stringify(order)} />
@@ -50,7 +70,14 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
       box.querySelector('[data-continue-label]')!.textContent = label;
       box.querySelector('[data-continue-name]')!.textContent = target ? target[1] : 'You finished every lesson.';
       box.querySelector('[data-continue-tagline]')!.textContent = target ? target[2] : '';
-      if (target) box.querySelector<HTMLAnchorElement>('[data-continue-link]')!.href = target[3];
+      if (target) {
+        box.querySelector<HTMLAnchorElement>('[data-continue-link]')!.href = target[3];
+        const cta = box.querySelector<HTMLAnchorElement>('[data-continue-cta]');
+        if (cta) {
+          cta.href = target[3];
+          cta.textContent = 'Resume →';
+        }
+      }
       paintProgress(box);
       box.hidden = false;
     };
@@ -61,44 +88,153 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
 
 <style>
   .continue {
-    padding-top: var(--space-6);
+    padding-top: var(--space-4);
   }
 
   .continue-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-accent-line);
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+    border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-panel);
-    background: var(--color-accent-soft);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
   }
 
-  .continue-text {
+  .continue-main {
     display: grid;
     gap: var(--space-1);
+    align-content: center;
+  }
+
+  .continue-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-1);
+  }
+
+  .continue-dot {
+    width: var(--size-stage-dot);
+    height: var(--size-stage-dot);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+
+  .continue-rank {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .continue-rank strong {
+    color: var(--color-accent);
+    font-weight: var(--weight-strong);
   }
 
   .continue-name {
     color: var(--color-text);
-    font-size: var(--text-title);
+    font-size: var(--text-feature);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
     text-decoration: none;
   }
 
-  .continue-name:hover strong {
-    text-decoration: underline;
+  .continue-name:hover {
+    color: var(--color-accent);
   }
 
-  .continue-progress {
-    display: grid;
-    gap: var(--space-2);
-    align-content: center;
+  .continue-tagline {
+    color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  @media (min-width: 48rem) {
+  .continue-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .continue-meter-wrap {
+    display: grid;
+    flex: 1 1 var(--size-hud-meter);
+    gap: var(--space-2);
+    min-width: var(--size-hud-meter);
+  }
+
+  .continue-meter-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .continue-meter-label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  .continue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .continue-btn-primary,
+  .continue-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-control);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast), opacity var(--duration-fast);
+  }
+
+  .continue-btn-primary {
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+
+  .continue-btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .continue-btn-ghost {
+    border: var(--size-hairline) solid var(--color-line-strong);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  .continue-btn-ghost:hover {
+    border-color: var(--color-control-line);
+    color: var(--color-text);
+  }
+
+  @media (min-width: 56rem) {
     .continue-card {
-      grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-rail));
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       align-items: center;
     }
   }

@@ -492,7 +492,6 @@ export async function mountDaily(root: HTMLElement) {
     leftCol.append(hero);
 
     const recap = element('ul', 'daily-recap');
-    const learnBase = root.dataset.learnUrl || '/learn/';
     rounds.forEach((round, i) => {
       const result = results[i];
       const grade = gradeOf(result);
@@ -508,8 +507,8 @@ export async function mountDaily(root: HTMLElement) {
       inspect.onclick = () => reviewRound(i);
       linksWrap.append(inspect, lessonLink(root, round));
       if (grade < 2) {
-        const study = element('a', 'daily-study-pill', 'Practice in Study path →');
-        study.href = `${learnBase}#/study/${round.lesson}`;
+        const study = element('a', 'daily-study-pill', 'Try recall check →');
+        study.href = `${root.dataset.lessonUrl}${round.lesson}/check/`;
         linksWrap.append(study);
       }
       row.append(
