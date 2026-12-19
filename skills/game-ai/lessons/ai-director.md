@@ -49,3 +49,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [The AI Systems of Left 4 Dead](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf) (Michael Booth, 2009). The director's intensity tracking, the build-up, peak, fade and relax cycle, and procedural population ahead of the survivors.
 - [Replayable Cooperative Game Design: Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf) (Michael Booth, 2009). The design side: structured unpredictability, adaptive dramatic pacing and why the director serves cooperation.
 - [The case for dynamic difficulty adjustment in games](https://doi.org/10.1145/1178477.1178573) (Robin Hunicke, 2005). Hamlet, an early system that adjusted supply and demand of items from player state, and the design risks of adjusting behind the player's back.
+
+Shipped games:
+
+- **Left 4 Dead**: The director keeps one stress value per survivor and watches the highest. Threats build until it peaks, hold for 3 to 5 seconds, then stop until the team has calmed down. The estimate is crude, and the pacing still works. [The AI Systems of Left 4 Dead](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)

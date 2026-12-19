@@ -55,3 +55,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4](https://advances.realtimerendering.com/s2015/AlexEvans_SIGGRAPH-2015-sml.pdf) (Alex Evans (Media Molecule), 2015). Why a shipped game kept an SDF edit list as the model and dropped direct raymarching for point splatting. Honest about what did not work.
 - [GPU-Based Clay Simulation and Ray-Tracing Tech in Claybook](https://gdcvault.com/play/1025030/Advanced-Graphics-Techniques-Tutorial-GPU) (Sebastian Aaltonen (Second Order), 2018). A shipped game whose whole world is a 3D SDF that is simulated, edited and ray traced at 60 fps on consoles. The vault page is the abstract; the full talk is behind a login.
 - [Coding Adventure: Ray Marching](https://www.youtube.com/watch?v=Cp5WWtMoeKg) (Sebastian Lague, 2019). A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading.
+
+Shipped games:
+
+- **Dreams**: Sculptures stayed lists of up to 100,000 simple distance-field shapes, but after three years the team threw away every renderer it had prototyped. The fields were turned into clouds of points instead, and one test scene drew 28 million of them in 4.4 ms. [Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4](https://advances.realtimerendering.com/s2015/AlexEvans_SIGGRAPH-2015-sml.pdf)

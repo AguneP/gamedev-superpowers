@@ -52,3 +52,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [How To Fake Bokeh (And Make It Look Pretty Good)](https://therealmjp.github.io/posts/bokeh/) (Matt Pettineo, 2011). Sprite-scattered bokeh with code: how bright pixels become aperture-shaped discs and what it costs.
 - [Depth of Field in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/depth-of-field-in-unreal-engine) (Epic Games, 2025). Cinematic DOF with physical camera values (aperture, focal length, focus distance) and its foreground and background layers.
 - [Depth of Field Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-depth-of-field.html) (Unity Technologies, 2025). Gaussian and Bokeh modes, and how URP's Bokeh mode takes focal length and aperture.
+
+Shipped games:
+
+- **Call of Duty: Advanced Warfare**: Each effect got its own small slice of the frame. On Xbox One, bloom cost 0.35 ms, motion blur 0.52 ms while running, and depth of field 1.27 ms in a portrait shot. Bloom used a 13-tap downsample and a 9-tap upsample, one mip level at a time, so it stopped pulsing. [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare)

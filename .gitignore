@@ -11,3 +11,7 @@ evals/results/
 # gitignore has a [Bb]uild/ rule.
 !web/src/pages/build/
 !skills/game-builds/builds/
+
+# Built by tools/build.py on every publish. Committed copies made any two lesson pull requests conflict.
+web/public/handbook/data.js
+web/public/gamedev-superpowers.md

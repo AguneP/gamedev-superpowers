@@ -52,3 +52,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) (Arseny Kapoulkine, 2025). meshopt_buildMeshlets and meshopt_computeMeshletBounds: the standard open-source meshlet builder and cone computation.
 - [Mesh Shading for Vulkan](https://www.khronos.org/blog/mesh-shading-for-vulkan) (Khronos Group, 2022). The cross-vendor VK_EXT_mesh_shader extension and how it differs from the NVIDIA-only version.
 - [Advanced API Performance: Mesh Shaders](https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/) (NVIDIA, 2021). Short do and don't list for mesh shader performance: meshlet sizes, output counts and when the classic pipeline is faster.
+
+Shipped games:
+
+- **Alan Wake 2**: Meshes are split into small groups of triangles called meshlets, and the GPU skips each group that is hidden. Anything in the scene can hide anything else, with precision down to a single pixel. [How Northlight Makes Alan Wake 2 Shine](https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine)

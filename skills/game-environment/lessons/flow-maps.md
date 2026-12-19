@@ -63,3 +63,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Cloud Layer Volume Override reference (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/cloud-layer-volume-override-reference.html) (Unity Technologies, 2025). Distortion modes None, Horizontal and Flowmap: a texture that moves a 2D cloud layer, the same technique applied to the sky.
 - [Water Body Actors in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-body-actors-in-unreal-engine) (Epic Games, 2025). Rivers have no waves; velocity values on the spline are written to a flow map that drives the surface, and you can query depth and flow from gameplay. Visualize Water Velocity shows the arrows.
 - [Godot shading language](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) (Godot Engine contributors, 2025). Uniform hints you need for a flow shader: a sampler2D without source_color stays linear data, hint_normal for the ripple texture, repeat_enable and filter modes, and TIME.
+
+Shipped games:
+
+- **Left 4 Dead 2 and Portal 2**: Water that flowed toward the correct path helped players find their way: in Left 4 Dead 2 playtests they took 17% fewer wrong turns. It cost 2 extra texture reads and 21 shader instructions over scrolling two normal maps. [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf)
