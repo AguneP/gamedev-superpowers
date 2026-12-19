@@ -1684,7 +1684,7 @@
           "status": "open",
           "kind": "lesson",
           "title": "Longer intro texts in Rendering I",
-          "summary": "Several intro and core lessons in 3d/textures/materials/light are one short paragraph.",
+          "summary": "Several intro and core lessons in 3d/textures/materials/light are one short paragraph. Use surface-finish as the model. Done so far: camera-projection.",
           "chapter": "3d"
         },
         {
