@@ -41,7 +41,7 @@
   "name": "Cameras and projection",
   "level": "intro",
   "tagline": "Keep tiles the same size or make the road narrow into the distance",
-  "text": "Two identical sentries stand at opposite ends of a bridge. In ==perspective== the far one looks smaller. An ==orthographic camera== keeps both the same size, handy when you count tiles. A wider ==field of view== fits more into a perspective shot, but distant targets occupy fewer pixels and the edges can look stretched.",
+  "text": "Two equal robots stand on a bridge, one near you and one far away. Drag the demo and watch them swap places as the bridge turns. In the left view the far robot is always the smaller one. In the right view, a map camera, they stay exactly the same height wherever they are.\n\nThe left view uses ==perspective==: the farther something is, the fewer pixels it covers. Double the distance and its height halves. The right view uses an ==orthographic camera==, which sends every ray in the same direction, so size does not depend on distance at all. That is why a tactics map can count tiles, and also why it gives no sense of depth.\n\nNow widen the ==field of view==, the slice of the world the camera sees from top to bottom. More fits in the shot, but everything shrinks, distant targets get only a few pixels, and shapes near the edges look stretched. The map's height control does the same job for the orthographic camera, but it only zooms: the two robots stay equal at every setting.",
   "sections": [
    [
     "Implementation example",
