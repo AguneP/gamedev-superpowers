@@ -1,0 +1,80 @@
+{
+ "sprite-sheet-animation": {
+  "question": "Sprites sliced from a tightly packed 2D atlas show thin flickering 1 px lines of the neighboring animation frame along their borders whenever the camera moves sub-pixel distances. What stops the bleed?",
+  "answers": [
+   "Add 1-2 px extruded edge padding around each sprite cell in the atlas and snap or inset sample UVs",
+   "Switch the atlas texture from RGBA8 to 16-bit floating point so border texels round more smoothly",
+   "Double the animation playback FPS so flickering neighbor seams flash too briefly to notice"
+  ],
+  "why": "At fractional screen coordinates or mip levels, texture filtering and float rounding sample just across a cell border into the next frame. Extruding edge pixels (or adding transparent padding) ensures neighboring frames never leak in.",
+  "practice": [
+   {
+    "question": "An 8-frame run cycle advances with frameIndex = (frameIndex + 1) % 8 every 4 Update() calls. It looks right on a 60 Hz dev machine, then plays at chipmunk double speed on 120 Hz monitors. What fixes it?",
+    "answers": [
+     "Accumulate dt in a timer and advance frames when timer >= 1 / clipFps, subtracting frameDuration",
+     "Cap the game loop at 60 FPS via VSync so frame-counted animations run at authored speed everywhere",
+     "Scale the 4-frame counter dynamically by round(monitorHz / 60) whenever the display mode changes"
+    ],
+    "why": "Counting render frames ties animation speed directly to monitor refresh rate. Stepping by elapsed time with remainder carryover (`timer -= frameDuration`) locks playback to the authored FPS cleanly across any frame rate."
+   }
+  ]
+ },
+ "parallax-layers": {
+  "question": "A side-scroller's far mountains move at factor 0.3 and look great, but the trees the player walks in front of also scroll at 0.8 instead of 1.0, and enemies standing by them seem to slide. What is wrong?",
+  "answers": [
+   "Gameplay layers must scroll at factor 1.0; reserve parallax for decorative depth layers",
+   "Parallax factors across visible layers must sum to 1.0, so the tree layer needs 0.7",
+   "Parallax drift comes from orthographic projection; switch the 2D camera to perspective"
+  ],
+  "why": "Factor 1.0 means 'moves with the world'. Enemies live in world space, so any layer they visually stand on must scroll at 1.0 or the two drift apart. Factors are independent per layer, and an orthographic camera is the usual choice for 2D parallax.",
+  "practice": [
+   {
+    "question": "The camera travels right. Both hills and trees scroll at 1×. What change makes the hills feel farther away?",
+    "answers": [
+     "Reduce only the hill factor to 0.2×",
+     "Change both layers to 0.2×",
+     "Increase the hill factor to 1.5×"
+    ],
+    "why": "Distant scenery should shift less than the foreground. Equal factors preserve the flat relative motion."
+   }
+  ]
+ },
+ "pixel-scaling": {
+  "question": "A 320×180 pixel-art game runs fullscreen on a 1366×768 laptop, stretched to fill the screen. Players say thin lines change thickness and checkered floors crawl when the camera pans. What is the cause and the usual fix?",
+  "answers": [
+   "4.27× scale gives uneven 4- and 5-px columns; scale by 4× nearest-neighbor with a border",
+   "Nearest sampling amplifies aspect mismatch; switch to bilinear filtering so columns blend",
+   "Fractional camera speed causes pixel crawl; round camera movement to whole pixels per second"
+  ],
+  "why": "At a non-integer scale some art columns must cover one more screen pixel than others, and as the camera moves the extra pixel shifts. Integer scaling makes every art pixel identical; bilinear blurs the art, and camera speed does not change the uneven widths.",
+  "practice": [
+   {
+    "question": "At 2.5× scale, how many output columns cover two adjacent source columns together?",
+    "answers": [
+     "5",
+     "4",
+     "6"
+    ],
+    "why": "Two times 2.5 is five. Since each output column is indivisible, one source column gets two and the other gets three."
+   }
+  ]
+ },
+ "palette-ramps": {
+  "question": "Your 5-step green ramp was made by mixing the base color with black and white. Shadows on grass and trees look gray and dead, and the art lead wants more life without adding colors. What do you change?",
+  "answers": [
+   "Hue-shift along the ramp—shadows toward blue, highlights toward yellow—at the same values",
+   "Push saturation close to maximum across all five green swatches so shadows stay vibrant",
+   "Insert two intermediate green steps between midtone and shadow to smooth the dark transition"
+  ],
+  "why": "Mixing with black and white keeps the hue fixed and drains chroma in the shadows. Turning the hue across the ramp keeps shadows colorful at the same values; maximum saturation everywhere looks garish and more steps add colors without fixing the gray shadows."
+ },
+ "subpixel-animation": {
+  "question": "A floating island in a 320×180 pixel-art game bobs 2 px up and down over 2 seconds and visibly jerks between positions. Bilinear filtering is off on purpose. How do artists usually make that bob smooth without blurring?",
+  "answers": [
+   "Animate in-between edge colors so the outline appears to move by fractions of a pixel",
+   "Render the island at fractional positions with bilinear filtering only on that sprite",
+   "Raise the bob distance to 8 px so each step is a smaller fraction of the motion"
+  ],
+  "why": "Sub-pixel animation shifts an edge by blending its colors, so motion is smooth while the outline stays on the pixel grid. Bilinear filtering blurs the whole sprite, and a larger bob changes the design instead of smoothing it."
+ }
+}

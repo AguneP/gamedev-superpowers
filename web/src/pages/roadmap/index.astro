@@ -22,6 +22,16 @@ const kinds = [...new Set(roadmapItems.map(({ kind }) => kind).filter(Boolean))]
 const updated = roadmap.updated
   ? new Date(`${roadmap.updated}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
   : '';
+
+const curriculumSpine = [
+  { step: '01', title: 'History & play', note: 'Tabletop roots, arcade grammar, landmark breakthroughs', trackId: 'next-history-play', tone: '1' },
+  { step: '02', title: 'Base game logic', note: 'Rules, state, agency, affordances, uncertainty', trackId: 'next-game-logic', tone: '2' },
+  { step: '03', title: 'Design & systems', note: 'Loops, balance, economies, level structure', trackId: 'next-design', tone: '2' },
+  { step: '04', title: 'Game feel', note: 'Timing, responsiveness, cameras, combat juice', trackId: 'next-design', tone: '2' },
+  { step: '05', title: 'Narrative & diegesis', note: 'Diegetic UI/audio, environmental storytelling, arcs', trackId: 'next-narrative', tone: '3' },
+  { step: '06', title: 'Art & audio', note: 'Composition, visual lingua, 2D/3D craft, adaptive sound', trackId: 'next-art-direction', tone: '3' },
+  { step: '07', title: 'Engineering & tech', note: 'Physics, AI, 3D rendering, shaders, GPU, netcode', trackId: 'next-programming', tone: '5' },
+];
 ---
 
 <Base
@@ -36,8 +46,12 @@ const updated = roadmap.updated
     <header class="plan-head">
       <div class="plan-intro">
         <p class="kicker">Roadmap{updated && ` · Updated ${updated}`}</p>
-        <h1 class="page-title">What is next for the course</h1>
+        <h1 class="page-title">What is next for the library</h1>
         {roadmap.mission && <p class="lead" set:html={renderInline(roadmap.mission)} />}
+        <div class="plan-cta-row">
+          <a class="plan-cta-link" href={url('learn/?view=paths')}>Explore ready paths or build your own →</a>
+          <a class="plan-cta-secondary" href={url('people/')}>Browse practitioners</a>
+        </div>
       </div>
 
       <aside class="plan-summary" aria-label="Roadmap progress">
@@ -62,6 +76,26 @@ const updated = roadmap.updated
         </dl>
       </aside>
     </header>
+
+    <section class="spine" aria-labelledby="spine-title">
+      <div class="spine-head">
+        <p class="kicker">Curriculum order</p>
+        <h2 id="spine-title">Built from the base up</h2>
+      </div>
+      <ol class="spine-grid">
+        {
+          curriculumSpine.map((phase) => (
+            <li data-stage={phase.tone}>
+              <a href={`#${phase.trackId}`}>
+                <span class="spine-num">{phase.step}</span>
+                <strong>{phase.title}</strong>
+                <span>{phase.note}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
     <form class="filters" aria-label="Filter the roadmap" data-plan-filters>
       <fieldset class="segmented">
@@ -108,7 +142,7 @@ const updated = roadmap.updated
           const complete = trackDone === track.items.length && track.items.length > 0;
           const sorted = [...track.items].sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done'));
           return (
-            <details class="track" id={track.id} data-plan-track data-complete={complete ? 'true' : undefined} open={trackIndex < 2}>
+            <details class="track" id={track.id} data-plan-track data-complete={complete ? 'true' : undefined} open={trackIndex < 3}>
               <summary class="track-summary">
                 <div class="track-summary-main">
                   <span class="track-chevron" aria-hidden="true">▸</span>
@@ -209,6 +243,101 @@ const updated = roadmap.updated
   .plan-intro {
     display: grid;
     gap: var(--space-3);
+  }
+
+  .plan-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding-top: var(--space-2);
+  }
+
+  .plan-cta-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-4);
+    border: var(--size-hairline) solid var(--color-accent-line);
+    border-radius: var(--radius-control);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .plan-cta-link:hover {
+    border-color: var(--color-accent);
+  }
+
+  .plan-cta-secondary {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .plan-cta-secondary:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .spine {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .spine-head {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .spine-head h2 {
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+  }
+
+  .spine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-min)), 1fr));
+    gap: var(--space-3);
+  }
+
+  .spine-grid li > a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .spine-grid li > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+  }
+
+  .spine-num {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-strong);
+  }
+
+  .spine-grid strong {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+  }
+
+  .spine-grid span:last-child {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    line-height: var(--leading-snug);
   }
 
   .plan-summary {

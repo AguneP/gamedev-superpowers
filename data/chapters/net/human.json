@@ -1,0 +1,563 @@
+[
+ {
+  "slug": "authority-models",
+  "num": "275",
+  "name": "Authority models",
+  "level": "intro",
+  "tagline": "Who decides what is true when two players disagree?",
+  "text": "Two players reach the same coin at almost the same instant, each on their own screen. Who gets it? Every online game has to answer that, and the answer is its ==authority model==: which machine's word is final for each piece of the game.\n\nWith ==client authority== each player's machine decides for itself and tells the others. It feels instant, but in the demo both clients count the coin, and turn on the cheat to see a client claim it from across the map with nobody checking. With a ==server authority== model the clients only ask; one machine (a dedicated server or the host) decides and everyone follows. There is one coin and one owner, and the server can check distance and cooldowns. The price is that every decision takes a round trip, and the first request to arrive wins, so in the demo the player with the lower ping can win even after touching second unless the server rewinds time to compensate.\n\nMost games mix the two: the server owns anything that matters to the score and to cheating (hits, inventory, money), while clients own what only they see or what must feel instant (their own camera, cosmetic effects), and they predict their own movement while the server checks it.",
+  "sections": [
+   [
+    "When to use it",
+    "Decide it before writing any networked gameplay. Competitive games, games with trading or money, and anything with more than a few strangers need server authority. Small co-op games among friends can accept client or host authority to save server cost."
+   ],
+   [
+    "Implementation example",
+    "```\n# client: ask, don't tell\nsend(Request(kind='pickup', item=coin.id, seq=next_seq()))\n\n# server: validate, decide once, broadcast the result\ndef on_request(player, req):\n    coin = world[req.item]\n    if coin.owner is not None: return reject(player, req)\n    if distance(player.pos, coin.pos) > PICKUP_RANGE: return reject(player, req)\n    coin.owner = player.id\n    broadcast(StateChange(coin.id, owner=player.id))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Trusting values from clients (damage dealt, new position, item granted). Splitting authority for one object between machines so both write it. Making the server authoritative but not predicting locally, so the game feels laggy. Forgetting that on a player-hosted server the host has client-like powers over others."
+   ]
+  ],
+  "related": [
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "rpc-replication",
+    "RPCs & replicated state"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ]
+  ]
+ },
+ {
+  "slug": "rpc-replication",
+  "num": "107",
+  "name": "RPCs & replicated state",
+  "level": "intro",
+  "tagline": "What should a late joiner see?",
+  "text": "Every networked game sends two kinds of things: events and facts. An ==RPC== (remote procedure call) is an event: 'play this sound', 'open this gate now'. ==Replicated state== is a fact: 'the gate is open'. The difference only shows when someone arrives late.\n\nIn the demo a gate opens with a single message to everyone connected. Move the join time past the moment it opened: the newcomer never received the message and sees a closed gate, even though delivery was reliable. With the open flag kept as replicated state, every new or reconnecting player starts from the truth.\n\nThe rule of thumb: anything that is still true later (doors, scores, ownership, health) is state; anything that only matters at that moment (a muzzle flash, a hit sound, a chat bubble) can be an event. Requests from clients are RPCs too, and the server must validate them before it changes any state.",
+  "sections": [
+   [
+    "When to use it",
+    "Use requests for intent, state for persistent consequences and transient events for sounds. A new observer needs the current gate pose, even if it missed every animation."
+   ],
+   [
+    "Implementation example",
+    "```\nonRequest(sender, gate):\n  if canReach(sender, gate) and allowed(sender, gate):\n    gate.open = true\nonInitialState(state): setPose(state.open)\nonChange(state): animateTo(state.open)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A toggle can undo itself on retry. Set an explicit value. Avoid depending on a property arriving before an RPC in the same tick."
+   ]
+  ],
+  "related": [
+   [
+    "interest-management",
+    "Interest management"
+   ],
+   [
+    "client-prediction",
+    "Client prediction"
+   ]
+  ]
+ },
+ {
+  "slug": "network-interpolation",
+  "num": "48",
+  "name": "Interpolation and extrapolation (netcode)",
+  "level": "core",
+  "tagline": "show the past smoothly, guess the present carefully",
+  "text": "Snapshots from the server arrive 20 to 60 times a second, never exactly on time, and some never arrive. Draw remote players at the newest position you received and they move in jerks and jump whenever a packet is late. ==Snapshot interpolation== draws them a little in the past instead: the client buffers snapshots and plays them back smoothly, blending between the two that surround a time slightly behind the newest one.\n\nThe ==interpolation delay== is the price. In the demo the bottom lane plays 150 ms behind live motion: 50 ms of transit and 100 ms of buffer. That buffer has to cover at least two snapshot intervals plus the network's ==jitter==, or the playback runs out of data and must ==extrapolate== (guess forward) or stop. Valve's Source games use 100 ms by default; competitive games shave it down with higher send rates. Because remote players are shown in the past, the server needs lag compensation to judge shots against what the shooter saw.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for remote motion when updates are sparse or uneven. Treat teleports as discontinuities and clear stale samples."
+   ],
+   [
+    "Implementation example",
+    "Example with synchronized server timestamps.\n\n```\ntarget = estimatedServerTime() - transit - extraBuffer\na, b = snapshots.around(target)\nif a and b and b.time > a.time:\n    t = (target - a.time) / (b.time - a.time)\n    position = lerp(a.position, b.position, t)\nelif a:\n    position = a.position + a.velocity * min(target - a.time, 0.25)\nelif b:\n    position = b.position\n```"
+   ],
+   [
+    "Common mistakes",
+    "Setting the remote transform directly from each packet. An interpolation delay shorter than the send interval plus jitter, so the buffer keeps running dry. Extrapolating forever. Interpolating the local player (it then lags behind the input). Using local receive time instead of server time stamps."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ],
+   [
+    "easing",
+    "Easing"
+   ]
+  ],
+  "family": {
+   "intro": "Multiplayer synchronization architectures trade input responsiveness, bandwidth, cheat resistance and simulation determinism.",
+   "rows": [
+    {
+     "name": "Deterministic lockstep",
+     "when": "1990s → (RTS)",
+     "idea": "Send only player inputs; every peer runs an identical fixed-point simulation at the same tick.",
+     "cost": "tiny bandwidth, input delay = RTT",
+     "good": "scales to thousands of RTS units with kilobytes per second",
+     "bad": "one slow peer stalls everyone; floating-point desync bugs are ruthless"
+    },
+    {
+     "name": "Rollback netcode (GGPO)",
+     "when": "2006 → (fighting games)",
+     "idea": "Predict remote inputs locally with zero delay; if a real input disagrees, rewind state and fast-forward.",
+     "cost": "extra CPU resimulation",
+     "good": "crisp local feel in frame-tight 1v1 fighting and action games",
+     "bad": "requires fast, deterministic snapshot save/restore; heavy for large player counts"
+    },
+    {
+     "name": "Server-authoritative snapshots + interpolation",
+     "when": "1999 → (Quake III, Source)",
+     "idea": "Server simulates truth and broadcasts world snapshots; clients render remote entities ~100 ms in the past.",
+     "cost": "moderate bandwidth, smooth remote motion",
+     "good": "cheat-resistant, immune to packet jitter for remote actors",
+     "bad": "local player feels sluggish unless paired with client-side prediction"
+    },
+    {
+     "name": "Client-side prediction + lag compensation",
+     "when": "2000 → (Counter-Strike, Overwatch)",
+     "idea": "Predict own movement immediately, reconcile against server snapshots, and rewind server hitboxes on shots.",
+     "cost": "server history buffers + shared move code",
+     "good": "responsive FPS/action controls even at 80–120 ms ping",
+     "bad": "high-ping shooters can hit targets who already ducked behind cover locally"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "client-prediction",
+  "num": "59",
+  "name": "Client-side prediction and reconciliation",
+  "level": "core",
+  "tagline": "move now, let the server correct you later",
+  "text": "In an online game the server owns the truth, but a round trip to it takes 50 to 200 ms. If the player waited for the server before moving, every input would feel late. ==Client-side prediction== runs the player's own movement locally the instant the input is pressed and sends the input to the server with a sequence number.\n\nWhen the server's authoritative state comes back, it describes the past, so the client rewinds to it, replays every input the server has not seen yet, and only then shows the result. That is ==reconciliation==. The demo shows the three options: waiting for the server feels 185 ms late, predicting without reconciliation snaps back whenever the server disagrees, and predicting with rewind and replay stays responsive and correct. If the prediction was right the correction is invisible; if not, the error is smoothed away over a few frames instead of snapping. ==Lag compensation== is the server-side partner: when checking a shot, the server rewinds other players to where the shooter saw them.",
+  "sections": [
+   [
+    "When to use it",
+    "Any online game where a player controls a character through a server with noticeable latency: shooters, action games, physics-light platformers. Not needed for turn-based games, or for local multiplayer and lockstep RTS, where everyone waits for the same inputs anyway."
+   ],
+   [
+    "Implementation example",
+    "```\n// client, every fixed tick\ninput = sample(); input.seq = nextSeq++\nstate = simulate(state, input, tickDt)        // same function the server runs\npending.push(input); send(input)\n// client, when a server snapshot arrives\nonServerState(s):\n    state = s.state\n    pending.removeWhere(i => i.seq <= s.lastProcessedSeq)\n    for i in pending: state = simulate(state, i, tickDt)   // replay what the server has not seen\n    renderOffset += oldRenderedPos - state.pos             // then decay renderOffset to zero over ~100 ms\n```"
+   ],
+   [
+    "Common mistakes",
+    "Predicting with different code or a different tick rate than the server, so every update is a correction. Snapping to the corrected position instead of smoothing it. Predicting other players, which makes them teleport. Running the simulation on variable frame time. No cap on lag-compensation rewind, so high-ping players hit people who are already behind cover."
+   ]
+  ],
+  "related": [
+   [
+    "network-interpolation",
+    "Interpolation and extrapolation (netcode)"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ]
+  ]
+ },
+ {
+  "slug": "tick-rate-bandwidth",
+  "num": "276",
+  "name": "Tick rate and bandwidth budgets",
+  "level": "core",
+  "tagline": "Every extra snapshot per second costs bytes for every player",
+  "text": "Players argue about ==tick rate== because they can feel it: on a 20 Hz server the enemy you shoot is drawn from older snapshots than on a 128 Hz one. The tick rate is how many times per second the server simulates and, usually, how often it sends a ==snapshot== of the world to each client. Clients then show remote players slightly in the past, blending between the last two snapshots, so a slower rate means seeing enemies further behind where they are. Valve's Source games run 66 ticks for Counter-Strike: Source and Team Fortress 2 and show remote players about 100 ms in the past by default; Overwatch raised its rate to 63 Hz in 2016, and VALORANT runs 128-tick servers.\n\nThe bill is bandwidth and CPU. Each snapshot carries every relevant player, so per-client traffic grows with tick rate times player count, and the server pays it once per client. The demo does the arithmetic: 16 players at 30 Hz is a modest stream, while 100 players at 128 Hz blows past any reasonable ==bandwidth budget==. That is why large games lower the rate for distant players, send only what changed and choose 20–30 Hz on purpose.",
+  "sections": [
+   [
+    "When to use it",
+    "When planning server costs and player counts, when players complain about 'bad hit registration' or 'enemies behind where they are', and before porting to platforms with stricter bandwidth limits."
+   ],
+   [
+    "Implementation example",
+    "```\nUDP_IP_HEADERS = 28\ndef per_client_kbps(rate_hz, relevant, bytes_each, game_header=12):\n    return rate_hz * (UDP_IP_HEADERS + game_header + relevant * bytes_each) * 8 / 1000\n\nper_client_kbps(30, 16, 20)    # ~86 kbit/s\nper_client_kbps(128, 99, 20)   # ~2 Mbit/s: needs interest management and deltas\ninterp_delay = 2 / rate_hz      # two snapshots of safety\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raising tick rate to fix 'netcode' when the real problem is interpolation delay, loss or lag compensation. Forgetting packet headers, which dominate at high rates with few players. Sending all entities at the full rate regardless of distance. Measuring bandwidth on a LAN instead of mobile and congested home connections."
+   ]
+  ],
+  "related": [
+   [
+    "network-interpolation",
+    "Interpolation and extrapolation (netcode)"
+   ],
+   [
+    "snapshot-delta-compression",
+    "Snapshot compression and delta encoding"
+   ],
+   [
+    "interest-management",
+    "Interest management"
+   ]
+  ]
+ },
+ {
+  "slug": "interest-management",
+  "num": "108",
+  "name": "Interest management",
+  "level": "core",
+  "tagline": "Which entities need an update?",
+  "text": "A 100-player match where every client receives every other player 20 times a second sends traffic that grows with the square of the player count. Most of it is wasted: a player at the far side of the map does not need to know where you are. ==Interest management== computes, for each connection, the set of entities it should receive, its ==area of interest==, and sends only those.\n\nThe demo tracks one observer: the bright robots inside the ring are sent, the rest are not, and the header compares the bytes per second with broadcasting everything. The query is usually a spatial grid plus rules (teammates always, enemies in sight, loud events in a larger radius). When an entity enters the set the client gets a full baseline; while it stays, only changes; when it leaves, the client destroys its copy.\n\nIt also fights cheating, because a wallhack cannot reveal a player the server never sent. The cost is CPU on the server (a query per client per update) and the edge cases at the boundary, where entities pop in late if the radius is too tight.",
+  "sections": [
+   [
+    "When to use it",
+    "Use when world size grows faster than what one player can interact with. Keep party status and global objectives on separate channels."
+   ],
+   [
+    "Implementation example",
+    "```\nnear = queryCells(observer, exitRadius)\nnext = {e in near where distance(e) <=\n        (e in current ? exitRadius : enterRadius)}\nsendBaseline(next - current)\nretire(current - next)\ncurrent = next\n```"
+   ],
+   [
+    "Common mistakes",
+    "A single threshold can repeatedly spawn and remove entities. Use a wider exit radius. The demo isolates one threshold and assumes 40 payload bytes per entity per tick, excluding headers and initial baselines."
+   ]
+  ],
+  "related": [
+   [
+    "server-transfer",
+    "Server transfer"
+   ],
+   [
+    "network-interpolation",
+    "Network interpolation"
+   ]
+  ]
+ },
+ {
+  "slug": "lag-compensation",
+  "num": "104",
+  "name": "Lag compensation (server rewind)",
+  "level": "core",
+  "tagline": "check the shot against what the shooter actually saw",
+  "text": "In a server-authoritative shooter, each client sees other players slightly in the past: their positions arrive with network latency and are then interpolated (Source's default is about 100 ms behind). If the server tested shots against current positions, players would have to lead targets by their ping. ==Lag compensation== fixes this: the server keeps a short ==hitbox history== of every player, and when a shot command arrives it ==rewinds== the targets to where the shooter saw them (current time minus latency minus interpolation delay), runs the hit test, then restores them.\n\nBernier described this for Half-Life in 2001, Source exposes it as CLagCompensationManager with one second of history by default, and Overwatch and VALORANT discuss tuning it. In the demo, the server that checks current positions misses every perfect shot; the one that rewinds 220 ms hits all of them. The trade-off is that the victim can be hit after reaching cover on their own screen, because the shooter's view was older. Games cap how far back they will rewind and often reduce or drop compensation for very high pings.",
+  "sections": [
+   [
+    "When to use it",
+    "Any client-server game with fast hitscan or short-flight weapons where players aim at moving opponents. Less useful for slow projectiles simulated on the server, melee with long windups, or lockstep games where everyone already sees the same state."
+   ],
+   [
+    "Implementation example",
+    "```\n// every server tick\nfor p in players: p.history.push(tick, p.hitboxes)\n\non FireCommand(shooter, cmd):\n    t = cmd.renderTime                          // tick + interp fraction the client saw\n    t = max(t, now - MAX_REWIND)\n    for p in players where p != shooter:\n        p.saved = p.hitboxes\n        p.hitboxes = p.history.sampleAt(t)    // interpolate between stored ticks\n    hit = raycast(cmd.origin, cmd.dir)\n    for p in players where p != shooter: p.hitboxes = p.saved\n    if hit: applyDamage(hit)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using the client's claimed hit result instead of a server test (trivial to cheat). Rewinding by ping only and forgetting the client's interpolation delay, so shots land consistently behind. Unlimited rewind, so a player on a 500 ms connection can kill you half a second after you reached cover. Rewinding the world geometry or doors inconsistently with players. Storing history at a different rate or pose than the client renders, so hitboxes do not match the animation the shooter saw."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "network-interpolation",
+    "Network interpolation"
+   ],
+   [
+    "client-prediction",
+    "Client prediction"
+   ],
+   [
+    "hitbox-hurtbox",
+    "Hitboxes and hurtboxes"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "feedback-latency",
+    "Feedback latency"
+   ]
+  ]
+ },
+ {
+  "slug": "nat-traversal",
+  "num": "279",
+  "name": "NAT traversal and relays",
+  "level": "core",
+  "tagline": "Two players behind home routers, and no address to dial",
+  "text": "Peer-to-peer play sounds simple until you notice neither player has a public address. Home routers do ==network address translation== (NAT): many devices share one public IP, and the router only lets a packet in if a device inside sent something to that address first. Two players behind NATs cannot just connect.\n\n==Hole punching== works around it. Both players ask a public server (a ==STUN== server) what address and port the internet sees for them. The server swaps those addresses, and both players send to each other at the same moment. Each router sees an outgoing packet to the other player first, so it opens the door for the replies. The demo steps through it. Set one router to symmetric: it picks a new port for every destination, so the address the server saw is wrong for the peer, and when the other router is strict as well, no packet gets in.\n\nThat is why every serious peer-to-peer system has a ==relay== fallback (TURN, Steam Datagram Relay, console relay services): traffic goes through a server both players can reach. It always works, but adds a hop of latency and costs the operator bandwidth. ICE, the method behind WebRTC, tries the direct paths first and the relay last.",
+  "sections": [
+   [
+    "When to use it",
+    "Whenever players host or connect directly: peer-to-peer fighting games, co-op with a player host, voice chat, and LAN-like play over the internet. Dedicated-server games do not need it, because the server has a public address."
+   ],
+   [
+    "Implementation example",
+    "```\n# simplified ICE flow\ncands_a = [local(a), stun_reflexive(a), turn_relay(a)]\ncands_b = [local(b), stun_reflexive(b), turn_relay(b)]\nexchange_via_signaling(cands_a, cands_b)\nfor pair in sorted_pairs(cands_a, cands_b):   # direct first, relay last\n    send_probe(pair); send_probe(pair.reverse())   # both sides at once\n    if wait_for_reply(pair, timeout=0.5): return use(pair)\nreturn use(relay_pair)                           # always succeeds\n```"
+   ],
+   [
+    "Common mistakes",
+    "Shipping without a relay, so a share of players can never connect to each other. Punching from only one side. Letting NAT mappings expire during a quiet lobby (send keep-alives every few seconds). Exposing players' IP addresses to opponents when a relay would hide them, which invites attacks on their connection."
+   ]
+  ],
+  "related": [
+   [
+    "host-migration",
+    "Host migration"
+   ],
+   [
+    "authority-models",
+    "Authority models"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ]
+  ]
+ },
+ {
+  "slug": "snapshot-delta-compression",
+  "num": "277",
+  "name": "Snapshot compression and delta encoding",
+  "level": "deep",
+  "tagline": "Send only what changed since the last snapshot the client confirmed",
+  "text": "A naive snapshot writes every object's position and rotation as 32-bit floats: 28 bytes per object, about 1.8 KB for 64 crates, 30 times a second. Most of those bytes repeat what the client already has. Snapshot compression removes them in two steps.\n\nFirst ==quantization==: a position in a 64 m world needs only enough steps for 1 mm accuracy, 16 bits per axis instead of 32, and a rotation stored as the ==smallest three== components of a quaternion fits in about 29 bits. Second ==delta encoding==: compare the new snapshot with one the client has already acknowledged, the ==baseline==, and send a one-bit 'unchanged' flag for every object that did not change. In the demo, with 20% of the crates moving, a snapshot drops to around a tenth of the raw size.\n\nThe subtle part is the baseline. It must be a snapshot the client confirmed, because a delta against a snapshot that was lost cannot be decoded. Under packet loss, acknowledgements arrive late, the baseline gets older and more objects count as changed; raise the loss slider and watch the green line rise. Glenn Fiedler's articles walk through this with real numbers, and Quake 3 shipped the same idea.",
+  "sections": [
+   [
+    "When to use it",
+    "Whenever snapshots carry many entities whose state often repeats: physics props at rest, players standing still, doors, pickups. Use it once quantization alone no longer fits the bandwidth budget."
+   ],
+   [
+    "Implementation example",
+    "```\ndef encode(snapshot, baseline, w):          # w = bit writer\n    w.bits(baseline.seq if baseline else NO_BASE, 16)\n    for i, ent in enumerate(snapshot.entities):\n        q = quantize(ent)                    # ints: x, y, z (16 bits), quat (29 bits)\n        changed = baseline is None or q != baseline.q[i]\n        w.bit(changed)\n        if changed: w.write_fields(q)\n\n# on ack(seq): newest_acked[client] = max(newest_acked[client], seq)\n# next snapshot uses sent[client][newest_acked] as baseline\n```"
+   ],
+   [
+    "Common mistakes",
+    "Delta-encoding against the previous sent snapshot instead of an acknowledged one, which breaks the first time a packet is lost. Quantizing differently on the server's simulation and the encoding, so the client's predicted state drifts. Running out of history when acks are delayed. Compressing before deciding relevance, so the bytes go to objects the client does not need."
+   ]
+  ],
+  "related": [
+   [
+    "tick-rate-bandwidth",
+    "Tick rate and bandwidth budgets"
+   ],
+   [
+    "interest-management",
+    "Interest management"
+   ],
+   [
+    "network-interpolation",
+    "Interpolation and extrapolation (netcode)"
+   ]
+  ]
+ },
+ {
+  "slug": "deterministic-lockstep",
+  "num": "103",
+  "name": "Deterministic lockstep and input replays",
+  "level": "deep",
+  "tagline": "send only the buttons, and every machine computes the same game",
+  "text": "In ==deterministic lockstep==, every machine runs the same simulation from the same start state and feeds it the same inputs in the same order, so they all compute the same result. Only inputs travel over the network, which makes bandwidth tiny and independent of the number of units, and a replay is just the input log. DOOM (1993) ran its game at a fixed 35 tics per second, swapped one small ticcmd per player per tic, used a fixed random-number table, and replayed demos by feeding recorded ticcmds back in. Age of Empires used the same idea to sync hundreds of units over 28.8k modems, scheduling each command for two communication turns in the future to hide latency.\n\nThe price: the simulation must be bit-exact on every machine (fixed timestep, seeded RNG, stable iteration order, careful or no floating point), the game waits for the slowest player, and any difference grows into a ==desync==. The demo runs a crowd on two machines: with floats in a different order they drift apart within ticks; with whole numbers in the same order they stay identical. Games detect desyncs by exchanging a ==checksum== of game state; rollback netcode such as GGPO keeps the deterministic simulation but predicts remote inputs and re-simulates when the real ones arrive.",
+  "sections": [
+   [
+    "When to use it",
+    "RTS and other games with many units and few players, fighting games (with rollback), physics puzzles and anything needing compact replays or spectating. Not a good fit for games with many players and join-in-progress, untrusted clients that must not see hidden state, or engines whose physics you cannot make deterministic."
+   ],
+   [
+    "Implementation example",
+    "```\ntick = 0\nloop:\n    sendInput(localInput(), forTick = tick + INPUT_DELAY)\n    while not haveAllInputs(tick):\n        pumpNetwork()                         // stall here if a peer is late\n    for p in playersSortedById:\n        applyInput(p, inputs[tick][p])\n    simulate(FIXED_DT)                         // fixed step, seeded rng, no floats in state\n    replay.append(inputs[tick])\n    if tick % 30 == 0:\n        h = hash(gameState)\n        sendHash(tick, h)\n        if peerHash(tick) != h: desync(tick)\n    tick += 1\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading delta time, system time or an unseeded random function inside the simulation. Iterating a hash map or set whose order differs between machines. Letting UI, audio or particles call the gameplay RNG and shift its sequence. Trusting floats to match across compilers, CPU instruction sets or optimization flags. Running physics or animation that feeds back into gameplay outside the locked step. Checking for desyncs too rarely to find where they began."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-point-math",
+    "Fixed-point math"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "client-prediction",
+    "Client prediction"
+   ],
+   [
+    "network-interpolation",
+    "Network interpolation"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ]
+  ]
+ },
+ {
+  "slug": "rollback-netcode",
+  "num": "278",
+  "name": "Rollback netcode",
+  "level": "deep",
+  "tagline": "Guess the other player's input, and rewrite history when you were wrong",
+  "text": "In a fighting game a single frame decides a block or a hit, and the opponent's input is 5 or 10 frames away across the internet. ==Delay-based netcode== waits for it: both players' buttons are delayed by the network latency so both machines always simulate with complete input. It is always correct, but every punch feels heavy, and the delay changes with the connection.\n\n==Rollback netcode== runs your input immediately and ==predicts== the opponent's, usually by assuming they keep doing what they did last. Most of the time that guess is right, because players hold directions for many frames. When the real input arrives and differs, the game ==rolls back==: it restores the saved state from that frame and re-simulates every frame up to the present with the corrected input, all inside one frame. The demo runs real rollback on a tiny deterministic fighting game: raise the latency and the delay-based lane gets heavier, while the rollback lane stays responsive and the strip shows the frames it re-simulated. The header checks that the rollback state at confirmed frames matches a simulation that knew every input.\n\nThe costs are strict: the simulation must be ==deterministic== and cheap to save and restore, and re-simulating 7 or 8 frames must fit in one frame's time. NetherRealm described re-simulating up to 8 frames within 16 ms for Mortal Kombat and Injustice 2. Large rollbacks also show as visible pops, so games add a frame or two of input delay to keep rollbacks short.",
+  "sections": [
+   [
+    "When to use it",
+    "Two to a few players with tight timing and a small, deterministic state: fighting games, platform fighters, sports and racing games with few cars. It suits peer-to-peer play. It is impractical when the state is huge (large physics worlds, many AI agents) or the simulation is too expensive to run several times per frame."
+   ],
+   [
+    "Implementation example",
+    "```\ndef advance(frame):\n    for f, real in received_remote_inputs():\n        if predicted[f] != real and f < frame:\n            rollback_to = min(rollback_to, f)\n        confirmed[f] = real\n    if rollback_to < frame:\n        state = saved[rollback_to]\n        for f in range(rollback_to, frame):\n            saved[f] = state\n            state = step(state, local[f - DELAY], remote_or_guess(f))\n    saved[frame] = state\n    state = step(state, local[frame - DELAY], remote_or_guess(frame))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Non-deterministic simulation (floating point differences, unordered iteration, wall-clock reads), which desyncs after a rollback. Triggering sounds and particles during re-simulation, so they play twice. Saving state by deep-copying object graphs that are too slow to save every frame. Zero input delay on bad connections, so every few frames a large rollback visibly teleports the opponent."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ]
+  ]
+ },
+ {
+  "slug": "server-transfer",
+  "num": "109",
+  "name": "Server transfer",
+  "level": "deep",
+  "tagline": "Cross a zone without losing authority",
+  "text": "Large worlds are often split across several servers, each owning a region. When a player walks from one region into the next, ownership of that player has to move from server A to server B without a pause, without losing the last few inputs, and without both servers believing they own the player. That is a ==server transfer== (or handoff).\n\nA cold transfer waits until the player crosses the line, then copies their state, and the player freezes while B loads it. A ==staged transfer== starts earlier: as the player approaches the border, A sends a snapshot to B while A keeps simulating, so at the crossing only a small final delta remains. The demo compares the two; the pause is the preparation time left at the crossing.\n\nThe hard part is correctness. Ownership must change atomically at an agreed tick, with an ==epoch== number that increases on every transfer, so late writes from the old owner (a delayed save, a queued trade) are rejected instead of overwriting newer state. Without it you get duplicated items and rolled-back progress.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for planned movement between zones. Loading scenery, subscribing to neighbors and transferring write authority are separate operations."
+   ],
+   [
+    "Implementation example",
+    "```\nstage(B, snapshot(A))\nfreeze(A, tick)\nawait ready(B, deltaThrough(tick))\nif compareAndSwap(owner, (A,n), (B,n+1)):\n  routeInputs(B, after=tick)\nelse: reconcileWithOwnerRecord()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Two active writers can duplicate rewards. Enforce the epoch at the write destination. On timeout read the owner record before resuming either side. The example protocol is illustrative and independent of Bungie’s implementation."
+   ]
+  ],
+  "related": [
+   [
+    "host-migration",
+    "Host migration"
+   ],
+   [
+    "interest-management",
+    "Interest management"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ]
+  ]
+ },
+ {
+  "slug": "host-migration",
+  "num": "110",
+  "name": "Host migration",
+  "level": "deep",
+  "tagline": "Recover a session after the host leaves",
+  "text": "In player-hosted games one player's machine is the server. When that player quits or their connection drops, everyone else would be thrown out, unless the session can pick a new host and continue: ==host migration==.\n\nThe new host needs the game state, and that is the hard part. If it only has the last ==checkpoint== the host broadcast, everything since then is lost and players see the world jump back. The demo compares the last confirmed tick with the last saved one. Peers that also keep the confirmed inputs since the checkpoint can replay them, if the simulation is deterministic, and recover the exact state.\n\nThe rest is coordination. Exactly one successor must be chosen (a session service or a fixed rule such as best connection), the old host must lose its authority even if it comes back, and every client must reconnect to the new host within a few seconds. Destiny's mission architecture and Photon's reconnect samples show both halves.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for player-hosted sessions that must survive a departure. Decide which state can roll back and which transactions need separate durable storage."
+   ],
+   [
+    "Implementation example",
+    "```\nlease = acquireNextLease(session)\nrestore(checkpoint)\nfor tick in contiguousLogAfter(checkpoint.tick):\n  simulate(tick.inputs)\npublish(lease, state)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A snapshot held only by the departing host cannot help. Replicate checkpoints before failure. A replay also needs random seeds, timers and a contiguous history. Never reissue external purchases during replay."
+   ]
+  ],
+  "related": [
+   [
+    "server-transfer",
+    "Server transfer"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ]
+  ]
+ },
+ {
+  "slug": "state-sync-priority",
+  "num": "",
+  "name": "State sync with a priority accumulator",
+  "level": "core",
+  "tagline": "Send what matters most without starving everything else",
+  "text": "Nine hundred physics crates, a 30 Hz server tick and 96 kbit/s for one player. After packet headers there is room for about thirty 12-byte updates per tick, so most crates must wait. Sorting by current priority and sending the top thirty looks fair, but it is not: as long as thirty crates in view or being pushed fill the packet, the rest are never chosen. A client that has not heard about a crate for ten seconds keeps extrapolating its last position and velocity, and its copy drifts metres from the server's.\n\nGlenn Fiedler's ==state synchronization== demo ran into the same wall with 901 cubes, 64 updates per packet and a 256 kbit/s budget. His answer is a ==priority accumulator==: every tick, add each object's current priority to that object's own running bank, rank by the bank instead of today's value, send the largest banks that fit, and reset a bank to zero only when its update actually went into the packet. An object that keeps missing adds up credit until it outranks a busier one; a busy object spends its bank when it wins a slot. Over the long run, every object receives updates in proportion to its priority, which turns ==starvation== into a bounded wait.\n\nThe price is one float per object per connection and a sort each tick, plus deciding what priority means: the player, something being touched, distance to the view, or time since it was last heard from. Fiedler's own weights are 1,000,000 for the player cube, 100 for crates being interacted with and 1 for crates at rest. The demo below uses the same rule with 10 for robots inside your view circle and 1 outside: 36 bytes of headers and 12 bytes per update at 30 Hz, with 72 robots sharing a 96 kbit/s link.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it inside state synchronization when a client has more moving objects than fit in its packet at the tick rate you want, especially when importance changes with view, distance or interaction. Run interest management first so the bank only covers objects this client is subscribed to. Do not use it for deterministic lockstep or rollback, which exchange inputs instead of state; if every relevant object already fits in every packet, plain updates, on-change updates or delta-compressed snapshots are simpler."
+   ],
+   [
+    "Implementation example",
+    "```\nTICK_HZ = 30\nHEADER = 36        # UDP/IPv4 (28 bytes) + sequence and count (8 bytes)\nRECORD = 12        # id (2) + x, y, vx, vy (4 x 2) + flags (2)\n\nbank = [0.0] * len(objects)\n\ndef send_packet(budget_kbps, view, interacting):\n    room = budget_kbps * 1000 // 8 // TICK_HZ - HEADER\n    packet = [hero_record()]           # the player is always included\n    room -= RECORD\n    for i, obj in enumerate(objects):\n        obj.weight = 10.0 if view(obj) or interacting(obj) else 1.0\n        bank[i] += obj.weight          # bank every object, sent or not\n    for i in sorted(range(len(objects)), key=lambda i: (-bank[i], i)):\n        if room < RECORD:\n            break                      # skip-and-continue if records vary in size\n        packet.append(record(i, objects[i]))\n        room -= RECORD\n        bank[i] = 0.0                  # only objects actually sent reset\n    return packet\n```"
+   ],
+   [
+    "Common mistakes",
+    "Sorting by current priority instead of the running bank, so the same busy objects win every tick and the rest starve. Resetting the bank of objects that did not fit in the packet; their saved credit is exactly what earns them a turn later. Dropping an object to idle priority the moment it stops or changes state, before an update carrying that new state is acknowledged, which leaves its client extrapolating the old motion. Banking objects before interest management has filtered the client's relevant set. Treating the weights as send rates; only their ratio matters, so 10 against 1 gives roughly ten times the update share, not ten updates per second. Stopping at the first variable-size update that does not fit instead of skipping it and trying the next."
+   ]
+  ],
+  "related": [
+   [
+    "tick-rate-bandwidth",
+    "Tick rate and bandwidth budgets"
+   ],
+   [
+    "interest-management",
+    "Interest management"
+   ],
+   [
+    "snapshot-delta-compression",
+    "Snapshot compression and delta encoding"
+   ],
+   [
+    "rollback-netcode",
+    "Rollback netcode"
+   ]
+  ]
+ }
+]

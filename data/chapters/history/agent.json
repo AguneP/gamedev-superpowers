@@ -1,0 +1,189 @@
+{
+ "first-video-games": {
+  "prompt": "Integrate the same launch with semi-implicit Euler at 1 ms, 60 Hz and 15 Hz. Apply gravity and optional speed-dependent drag. Detect the first ground crossing, damp rebounds and compare landing positions against the 1 ms run. Keep display persistence independent of physics.",
+  "symptoms": [
+   "Ball lands short at low update rates",
+   "Changing the render rate changes a throw"
+  ],
+  "engines": {
+   "unity": "Rigidbody2D applies gravity (Gravity Scale) and Linear Damping in FixedUpdate at Time.fixedDeltaTime.",
+   "unreal": "Projectile Movement Component: Projectile Gravity Scale, Bounciness and Friction.",
+   "godot": "RigidBody2D: gravity_scale and linear_damp. Custom trajectories go in _physics_process(delta)."
+  },
+  "vr": "Thrown objects in VR use the same integration. Keep the physics step fixed so arcs match at 72, 90 and 120 Hz.",
+  "avoid": "Don't write your own ball integrator in a project that already uses the engine's rigidbody physics, unless the arc must be exactly the same on every run or machine (artillery, golf, replays). For a teaching demo or a retro look it is fine; for ordinary props let the engine do it. Never apply drag as velocity *= 0.99 per frame, because it depends on frame rate.",
+  "verify": "Replay one launch at fixed physics frequency across several display rates. Compare the first landing against a much finer integration of the same launch. Record the drift separately from display smoothness.",
+  "terms": [
+   "Tennis for Two",
+   "Spacewar!",
+   "OXO",
+   "oscilloscope game",
+   "William Higinbotham",
+   "Steve Russell",
+   "Brookhaven",
+   "history of video games",
+   "early computer games",
+   "Bertie the Brain",
+   "Nimrod",
+   "1950s games"
+  ]
+ },
+ "spacewar-gravity": {
+  "prompt": "Launch a probe and a nearby reference shot with identical velocities. Integrate central attraction at fixed intervals for the probe. Toggle the same pull for the shot. Record both paths, count force evaluations and terminate an attracted trajectory before the distance reaches zero.",
+  "symptoms": [
+   "Too many projectiles consume the simulation budget",
+   "Some projectiles ignore a gravity field"
+  ],
+  "engines": {
+   "unity": "Apply a central force in FixedUpdate only to bodies with an explicit field mask.",
+   "unreal": "Separate projectile movement from the per-body attraction update and count affected actors.",
+   "godot": "Apply custom acceleration to eligible bodies in _physics_process and disable competing gravity."
+  },
+  "vr": "Keep the spectator camera independent of the probe’s acceleration.",
+  "avoid": "Avoid selective forces when the player relies on identical paths to predict a hit. Make exceptions visible.",
+  "verify": "At a fixed elapsed time before contact, enabling the second force should double the evaluation count. The unaccelerated shot should keep its launch height. Verify finite velocity at the capture radius.",
+  "terms": [
+   "Spacewar!",
+   "PDP-1",
+   "gravity well",
+   "Dan Edwards",
+   "selective gravity"
+  ]
+ },
+ "arcade-hardware": {
+  "prompt": "Compare a mirror return with a constant-speed model that bins normalized contact height. Clamp the bin, map it to a signed angle, handle one bin as horizontal and reflect only on approach. Show the predicted return and record signed angles.",
+  "symptoms": [
+   "Rallies repeat the same bounce",
+   "Player can't aim the ball"
+  ],
+  "engines": {
+   "unity": "In OnCollisionEnter2D, take (contact.point.y − paddle.position.y) / halfHeight and set Rigidbody2D.linearVelocity from the mapped angle.",
+   "unreal": "In OnComponentHit, compare Hit.ImpactPoint with the paddle's location and set the projectile velocity.",
+   "godot": "KinematicCollision2D.get_position() relative to the paddle gives the offset; rotate the velocity by the mapped angle."
+  },
+  "vr": "Contact-point steering also applies to VR paddles and bats. Use the controller's velocity as well as the hit point.",
+  "avoid": "Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.",
+  "verify": "Sweep the hit point from top to bottom with one incoming vector. Check monotone vertical speed, bounded angles and a single response per hit. The plain paddle must preserve vertical speed and the model must preserve total speed.",
+  "terms": [
+   "Pong",
+   "Atari Pong",
+   "Computer Space",
+   "Space Invaders",
+   "Breakout",
+   "discrete logic",
+   "TTL logic",
+   "hardwired games",
+   "Galaxian",
+   "Magnavox Odyssey",
+   "paddle bounce angle",
+   "1970s arcade"
+  ]
+ },
+ "hardware-generations": {
+  "prompt": "Plot published main or work memory on a base-two logarithmic scale in launch order. Treat KB, MB and GB as binary capacities for this estimate. Divide by side squared times bytes per pixel, round down and label the result as an upper bound.",
+  "symptoms": [
+   "A texture pack fits on disk but exceeds the device memory budget"
+  ],
+  "engines": {
+   "unity": "The Memory Profiler package captures snapshots on target hardware.",
+   "unreal": "memreport -full and Memory Insights in Unreal Insights.",
+   "godot": "Debugger > Monitors (memory) and the Video RAM tab."
+  },
+  "vr": "Standalone headsets share mobile-class memory between both eyes' render targets, so budgets are tight.",
+  "avoid": "Don't use the old-hardware numbers as a budget for a modern project, and don't compare clock speeds across generations. Real limits come from profiling the target device. Don't spend time on memory savings until a snapshot shows memory is the problem.",
+  "verify": "For the capacity model, verify that 64 × 64 × 4 bytes fits 128 times into 2 MiB. For the real budget, capture the peak during a level transition on the target device, including old and new resources alive together.",
+  "terms": [
+   "console history",
+   "memory growth",
+   "console generations",
+   "Moore's law games",
+   "Atari to PS5",
+   "RAM history",
+   "NES memory",
+   "PlayStation 5 specs",
+   "retro hardware specs",
+   "memory budget history",
+   "8-bit 16-bit era",
+   "console memory"
+  ]
+ },
+ "tiles-and-sprites": {
+  "prompt": "Store the background as tile indices. For each scanline select the first eight in-range OAM entries by vertical extent before testing opaque pixels. Rotate order optionally. Count sprites losing at least one row. Compare pattern plus index bytes against a two-bit bitmap.",
+  "symptoms": [
+   "Sprites flicker when many share a row",
+   "Sprites vanish on crowded lines"
+  ],
+  "engines": {
+   "unity": "Tilemap with a Tile Palette; TilemapRenderer in Chunk mode batches tiles.",
+   "unreal": "Paper 2D Tile Set and Tile Map assets.",
+   "godot": "TileMapLayer with a TileSet (Godot 4.3+)."
+  },
+  "vr": "Flat tilemaps can be used as floors or wall panels in VR; there is no sprite limit to emulate.",
+  "avoid": "Don't use a tilemap for free-form, rotated or per-pixel destructible worlds; use sprites, meshes or a pixel simulation. Don't copy the 8-sprites-per-line limit or the flicker unless the person asks for retro authenticity, and then make it a toggle. If the engine has a tilemap component, use it instead of a hand-written array and draw loop.",
+  "verify": "Assert the map holds width x height indices, and that changing one index redraws only that cell. For the sprite limit, put 12 sprites on one scanline: no frame may show more than 8 of them, and over 60 frames with rotating priority each sprite should appear in about two thirds of frames (8/12). Check draw calls for a 100 x 100 tile map in the frame debugger or stats overlay; with chunked rendering it should be a handful.",
+  "terms": [
+   "NES",
+   "PPU",
+   "tilemap",
+   "hardware sprites",
+   "sprite limit",
+   "background tiles",
+   "nametable",
+   "CHR ROM",
+   "sprite flicker",
+   "8x8 tiles",
+   "Famicom",
+   "TileMapLayer"
+  ]
+ },
+ "mode-7": {
+  "prompt": "Sample a flat road with a row origin and a constant UV step per row. Rotate the steps with heading. Compare constant scale against scale proportional to camera height divided by distance below the horizon. Clamp the horizon and wrap the source coordinates.",
+  "symptoms": [
+   "A rotated track still looks like a flat map",
+   "Road shimmers at the horizon"
+  ],
+  "engines": {
+   "unity": "Use a full-screen material and sample the road from screen UV and row depth.",
+   "unreal": "Build the row scale from ScreenPosition and use it to sample a tiled road texture.",
+   "godot": "Use SCREEN_UV in a canvas_item shader and enable repeating on the road sampler."
+  },
+  "vr": "Use a world-space mesh for a road in stereo so the horizon follows each eye.",
+  "avoid": "Use geometry when hills, banking or stacked roads need true parallax.",
+  "verify": "Freeze heading and compare two equal road markings. Their screen separation should fall toward the horizon. Disable row scaling and verify parallel edges stay parallel.",
+  "terms": [
+   "SNES Mode 7",
+   "HDMA",
+   "affine background",
+   "F-Zero"
+  ]
+ },
+ "racing-the-beam": {
+  "prompt": "Model each NTSC scanline as 228 color clocks, with 68 blank and 160 visible. Advance three clocks per CPU cycle. Round an explicitly scheduled kernel up to whole lines and hold its previous row between updates. Show the beam only during visible clocks.",
+  "symptoms": [
+   "A register change splits a scanline",
+   "An extra branch makes a row of pixels slip"
+  ],
+  "engines": {
+   "unity": "QualitySettings.vSyncCount = 1 waits for vertical blank before presenting a frame.",
+   "unreal": "r.VSync 1, or enable VSync in Game User Settings, to present during vertical blank.",
+   "godot": "Project Settings > Display > Window > V-Sync Mode (Enabled, Adaptive or Mailbox)."
+  },
+  "vr": "Headset compositors time frames to the panel's scan-out. Late frames are reprojected instead of shown torn.",
+  "avoid": "Use a scanline shader for a visual effect. Count cycles when targeting the VCS or emulating its timing. Display synchronization alone cannot reproduce writes inside a line.",
+  "verify": "Compare planned loops of 76 and 77 cycles. Check each register write against its pixel deadline, including taken branches. A two-line plan has 152 cycles in total. Confirm actual timing in an emulator trace.",
+  "terms": [
+   "Atari 2600",
+   "Atari VCS",
+   "TIA",
+   "scanline rendering",
+   "CRT beam",
+   "vertical blank",
+   "VBLANK",
+   "no frame buffer",
+   "128 bytes of RAM",
+   "Atari 2600 programming",
+   "NTSC scanlines",
+   "WSYNC"
+  ]
+ }
+}

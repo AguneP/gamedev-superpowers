@@ -1,0 +1,134 @@
+{
+ "rigid-bodies": {
+  "question": "A puck spins when struck above center. Moving the hit below center leaves the push unchanged. What should happen?",
+  "answers": [
+   "Translation stays the same and spin reverses",
+   "Translation reverses and spin stays the same",
+   "Both translation and spin fall to zero"
+  ],
+  "why": "The impulse sets center momentum. Its signed lever arm determines the angular change."
+ },
+ "friction-restitution": {
+  "question": "A block with restitution 0.5 rebounds a quarter of its drop height. What explains it?",
+  "answers": [
+   "The speed ratio is one half and height scales with speed squared",
+   "The solver incorrectly applied the material coefficient twice",
+   "Friction necessarily consumed half the vertical rebound energy"
+  ],
+  "why": "With constant gravity and no other losses, half the upward speed buys a quarter of the height."
+ },
+ "integrators": {
+  "question": "A spring gains energy at 60 Hz with no external force or damping. Position uses the old velocity. Which experiment isolates the update order?",
+  "answers": [
+   "Advance velocity first at the same step and plot energy over several periods",
+   "Add drag until the spring returns to its original amplitude after one period",
+   "Change the spring constant and double the step while plotting peak speed"
+  ],
+  "why": "Swapping the two updates changes only the integrator. Damping can hide energy growth and a different step changes stability.",
+  "practice": [
+   {
+    "question": "A stiff suspension spring with angular frequency w = 150 rad/s explodes under semi-implicit Euler at dt = 1/60 s even though the method is symplectic. Why?",
+    "answers": [
+     "Its dimensionless step w * dt = 2.5 exceeds semi-implicit Euler's stability limit of 2",
+     "Symplectic integrators are unconditionally unstable for springs without explicit air drag",
+     "Semi-implicit Euler requires double-precision floats whenever stiffness exceeds 100"
+    ],
+    "why": "Symplectic Euler is only stable when w * dt < 2. At w = 150 rad/s and dt = 1/60 s, w * dt = 2.5, causing oscillations to blow up; substepping or implicit damping fixes it."
+   }
+  ]
+ },
+ "physics-joints": {
+  "question": "A door jumps when physics starts despite zero gravity. The two bodies have different origins. What should match initially?",
+  "answers": [
+   "The world positions obtained from the two local anchors",
+   "The numerical values of both local anchor vectors",
+   "The centers of mass of the door and the static frame"
+  ],
+  "why": "A hinge joins a point in space. Different local frames usually give that point different coordinates."
+ },
+ "constraint-solvers": {
+  "question": "A rope stretches at 30 Hz with eight passes. How can you compare substeps without buying more distance projections?",
+  "answers": [
+   "Compare eight passes once against two passes in each of four shorter steps",
+   "Compare eight passes once against eight passes in each of four shorter steps",
+   "Compare eight passes once against one pass after quadrupling the load"
+  ],
+  "why": "Both schedules in the first test visit each link eight times. Measure peak stretch and wall time because integration work changes too.",
+  "practice": [
+   {
+    "question": "A stack of 5 kg wooden crates jitters and sinks when a 500 kg anvil lands on top. Besides adding substeps, what helps an iterative Gauss-Seidel solver stabilize the stack?",
+    "answers": [
+     "Warm-start from last frame's cached impulses and keep mass ratios under ~10:1",
+     "Zero cached contact impulses each frame so stale forces cannot bounce the crates",
+     "Raise gravity on the lighter crates so their downward force balances the anvil"
+    ],
+    "why": "A 100:1 mass ratio makes iterative solvers converge painfully slowly. Warm-starting carries converged support forces across frames, and capping effective mass ratios keeps stacks rock solid."
+   }
+  ]
+ },
+ "simulation-islands": {
+  "question": "Every pile wakes when one crate lands anywhere on a static floor. Which graph bug fits?",
+  "answers": [
+   "The traversal crosses the floor to unrelated dynamic bodies",
+   "The sleep timer requires several consecutive quiet frames",
+   "The traversal follows joints between moving crates in one pile"
+  ],
+  "why": "A static floor supplies contact constraints but cannot transmit motion between distant islands."
+ },
+ "stacking-stability": {
+  "question": "A cached floor impulse launches a stack after the top crate is removed. Which solver rule allows the guess to shrink?",
+  "answers": [
+   "Clamp the accumulated impulse and apply its signed change",
+   "Clamp every incremental impulse to be nonnegative",
+   "Reapply the full cached impulse on every solver pass"
+  ],
+  "why": "A negative increment can undo an excessive warm start while the total contact force remains repulsive."
+ },
+ "position-based-dynamics": {
+  "question": "An isolated XPBD spring still stiffens on every extra pass. The multiplier starts at zero inside the pass loop. Where should it reset?",
+  "answers": [
+   "Once per substep before the projection passes",
+   "Once per edge visit after applying the correction",
+   "Only when the spring returns to its rest length"
+  ],
+  "why": "The multiplier records corrections already made during this substep. Losing it makes the next pass forget the compliant balance."
+ },
+ "cloth-simulation": {
+  "question": "A flag collapses sideways although every horizontal and vertical thread is the right length. What is underconstrained?",
+  "answers": [
+   "Cell shear, which can change the diagonal lengths",
+   "Gravity, which should be applied once per solver pass",
+   "The pinned edge, which must have infinite compliance"
+  ],
+  "why": "A rhombus can preserve four edges while changing both diagonals. Bracing targets the missing freedom.",
+  "practice": [
+   {
+    "question": "Two neighboring squares keep their edge and diagonal lengths but fold like a book. Which change resists the fold?",
+    "answers": [
+     "Add a distance spanning both squares or constrain the angle at their shared edge",
+     "Add more solver passes for the same distances inside each square",
+     "Pin one more point on the shared hinge line"
+    ],
+    "why": "The two squares can rotate around their common edge while satisfying every internal distance. A constraint that spans the hinge can detect that rotation."
+   },
+   {
+    "question": "A 20 cm edge looks half as long when you turn the camera. The solver reports zero stretch. Which measurement tests the solver?",
+    "answers": [
+     "Measure the distance between the 3D endpoints before projection",
+     "Divide its new screen width by the original width in pixels",
+     "Measure its projected length after disabling diagonal braces"
+    ],
+    "why": "Turning the camera changes the projection. Only the world-space distance can tell you whether that thread stretched."
+   }
+  ]
+ },
+ "soft-bodies": {
+  "question": "A blob’s total area is correct but a few triangles flip under the pointer. What catches the failure?",
+  "answers": [
+   "Track signed area per cell and reduce the pull per substep",
+   "Increase global pressure until total area overshoots slightly",
+   "Sum unsigned triangle areas once after the final frame"
+  ],
+  "why": "A global sum can hide one local fold. Winding changes sign at inversion, making it a useful per-cell diagnostic."
+ }
+}

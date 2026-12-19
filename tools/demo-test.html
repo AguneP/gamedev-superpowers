@@ -11,13 +11,17 @@
 <script src="../web/public/handbook/demos/lighting-scenes.js"></script>
 <script src="../web/public/handbook/demos/arch.js"></script><script src="../web/public/handbook/demos/classic.js"></script>
 <script src="../web/public/handbook/demos/multiplayer.js"></script>
-<script src="../web/public/handbook/demos/art.js"></script><script src="../web/public/handbook/demos/history.js"></script><script src="../web/public/handbook/demos/creativity.js"></script><script src="../web/public/handbook/demos/post.js"></script><script src="../web/public/handbook/demos/gpucompute.js"></script><script src="../web/public/handbook/demos/procgen.js"></script><script src="../web/public/handbook/demos/physics.js"></script><script src="../web/public/handbook/demos/retro.js"></script><script src="../web/public/handbook/demos/tools.js"></script><script src="../web/public/handbook/demos/animation.js"></script><script src="../web/public/handbook/demos/lighting2.js"></script><script src="../web/public/handbook/demos/materials.js"></script><script src="../web/public/handbook/demos/environment.js"></script><script src="../web/public/handbook/demos/worldgen.js"></script><script src="../web/public/handbook/demos/animation2.js"></script><script src="../web/public/handbook/demos/materials2.js"></script><script src="../web/public/handbook/demos/worldgen2.js"></script><script src="../web/public/handbook/demos/artnet2.js"></script>
+<script src="../web/public/handbook/demos/netpriority.js"></script>
+<script src="../web/public/handbook/demos/htn.js"></script>
+<script src="../web/public/handbook/demos/influence.js"></script>
+<script src="../web/public/handbook/demos/art.js"></script><script src="../web/public/handbook/demos/history.js"></script><script src="../web/public/handbook/demos/creativity.js"></script><script src="../web/public/handbook/demos/post.js"></script>
+<script src="../web/public/handbook/demos/sharpen.js"></script><script src="../web/public/handbook/demos/gpucompute.js"></script><script src="../web/public/handbook/demos/procgen.js"></script><script src="../web/public/handbook/demos/physics.js"></script><script src="../web/public/handbook/demos/retro.js"></script><script src="../web/public/handbook/demos/tools.js"></script><script src="../web/public/handbook/demos/animation.js"></script><script src="../web/public/handbook/demos/lighting2.js"></script>
+<script src="../web/public/handbook/demos/clustered-shading.js"></script><script src="../web/public/handbook/demos/materials.js"></script><script src="../web/public/handbook/demos/environment.js"></script><script src="../web/public/handbook/demos/worldgen.js"></script><script src="../web/public/handbook/demos/animation2.js"></script><script src="../web/public/handbook/demos/materials2.js"></script><script src="../web/public/handbook/demos/worldgen2.js"></script><script src="../web/public/handbook/demos/artnet2.js"></script>
 <script src="../web/public/handbook/demos/render2b.js"></script>
 <script src="../web/public/handbook/demos/render2a.js"></script>
 <script src="../web/public/handbook/demos/cloth.js"></script>
 <script src="../web/public/handbook/demos/prog2a.js"></script>
 <script src="../web/public/handbook/demos/prog2b.js"></script>
-<script src="../web/public/handbook/demos/clustered-shading.js"></script>
 <script>
 const [hashList, filmArg] = location.hash.slice(1).split('@'); const only = (hashList || '').split(',').filter(Boolean);
 const film = filmArg ? filmArg.split(',').map(Number) : null; // e.g. #coyote-time@0.6,1.2,1.8 = snapshots at those seconds
@@ -122,6 +126,18 @@ for (const [slug, def] of Object.entries(defs)) {
         for (let i = 0; i < 150; i++) def.update(loose, 1 / 60, controls, I);
         if (!(strain(S3[links]) < strain(loose[links]))) throw new Error(`Cloth control has no effect: ${toggle}`);
       }
+    }
+    if (slug === 'state-sync-priority') {
+      // Same robots, same link: banking priority must leave fewer stale clients than always taking the top priority.
+      const [naive, banked] = S3.stats || [];
+      if (!naive || !banked || !(banked.stale < naive.stale && banked.maxAge < naive.maxAge)) {
+        throw new Error('Priority accumulator should keep more robots fresh than top-priority-only');
+      }
+      // A budget that fits every robot should leave the naive scheduler fresh too: the extra slots must be real.
+      const rich = { ...P, budget: 256 }, run = def.init(rich);
+      for (let k = 0; k < 150; k++) def.update(run, 1 / 60, rich, I);
+      def.draw(ctx, run, rich, 640, H, I);
+      if (run.stats && run.stats[0].stale !== 0) throw new Error('256 kbit/s should fit all robots');
     }
     if (stories[slug]) {
       const [happens, problem] = stories[slug], S4 = def.init(P); let seen = false;

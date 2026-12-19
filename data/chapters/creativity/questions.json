@@ -1,0 +1,131 @@
+{
+ "toys-and-goals": {
+  "question": "A team's grappling-hook prototype is a hit at the office: everyone swings around for minutes. After adding 20 timed levels, playtesters finish two and stop. What is the most likely issue?",
+  "answers": [
+   "Strict timers fight the toy, stripping away the freeform swinging that made it fun",
+   "Internal office playtests misread the mechanic because teammates aren't fresh players",
+   "Twenty short levels feel too sparse to sustain long-term mastery past the opening stages"
+  ],
+  "why": "The toy was fun as free exploration. A strict time limit turns every swing into a test and removes the play that worked. Add goals that reward the swinging players already enjoy, such as reaching places or style, and tune the limit after."
+ },
+ "creative-constraints": {
+  "question": "A solo prototype stalls for three weeks because every brainstorm snowballs into an open-world RPG with crafting, stealth, and factions. What constraint restarts real iteration fastest?",
+  "answers": [
+   "Lock two concrete boundaries—such as one button and a single 60-second arena—and build playable code",
+   "Spend another month expanding the design wiki until every future continent and faction has full lore",
+   "Remove all scope limits so the prototype can evolve naturally toward whichever genre feels biggest"
+  ],
+  "why": "Tight, concrete constraints eliminate blank-page paralysis and force interesting mechanic interactions immediately. You can always widen scope once a tiny core loop proves fun.",
+  "practice": [
+   {
+    "question": "A game jam team imposes seven stacked rules (1-bit art, 3-second timer, no movement, single-key input, audio-only HUD) and gets completely stuck. Why did constraints backfire here?",
+    "answers": [
+     "Over-constraining shrinks design space too far, blocking iteration before a fun hook emerges",
+     "Rigid constraints work best for solo polish phases and slow down multi-person game jam teams",
+     "Mixing art and input constraints splits team focus across unrelated technical risks at once"
+    ],
+    "why": "Constraints follow an inverted-U curve: a few sharp limits spark inventiveness, while piling on conflicting restrictions suffocates the solution space. Pick 2-3 load-bearing limits and leave room to experiment inside them."
+   }
+  ]
+ },
+ "rapid-prototyping": {
+  "question": "A team spends four weeks modeling, rigging, and lighting a hero character before the combat loop is even playable, then refuses to cut an unfun melee system during milestone review. What went wrong?",
+  "answers": [
+   "Polishing art before proving mechanics built sunk-cost attachment against cutting bad design",
+   "Visual polish masked hitbox alignment bugs that only show up on untextured graybox primitives",
+   "Spending four weeks on rigging delayed combat tuning until players expected final-quality feel"
+  ],
+  "why": "Ugly graybox prototypes are deliberately disposable: when a mechanic costs two hours of cubes instead of four weeks of art, the team evaluates it honestly and pivots without emotional resistance.",
+  "practice": [
+   {
+    "question": "Before starting a 48-hour gameplay prototype for a grappling-hook movement mechanic, what should you write down so the experiment yields a real decision?",
+    "answers": [
+     "One falsifiable fun hypothesis and a clear kill-or-pivot threshold to check after playtesting",
+     "The complete 12-chapter narrative outline, boss roster, and achievement list for the shipped game",
+     "A full optimization budget targeting 4K 120 FPS before the grappling physics have been tested once"
+    ],
+    "why": "A prototype is an experiment, not the first brick of production code. Stating the core riskiest question up front keeps the 48-hour build focused on proving or disproving that single bet."
+   }
+  ]
+ },
+ "combinatorial-ideation": {
+  "question": "A studio pitches a 'rhythm-roguelike-city-builder-dating-sim with 4D time travel' and playtesters leave completely bewildered after five minutes. Why does a single strong twist beat stacking four?",
+  "answers": [
+   "Anchoring in one familiar genre lets players reuse mental models for one rule-changing twist",
+   "Combining more than two genres dilutes marketing tags and makes store page positioning unclear",
+   "Mixing real-time rhythm loops with turn-based management conflicts inside a single update tick"
+  ],
+  "why": "Cognitive bandwidth for learning rules is finite. Borrowing an established genre's grammar gives players instant competence, freeing them to delight in one high-leverage twist that reshapes every decision.",
+  "practice": [
+   {
+    "question": "A rhythm-dungeon-crawler plays standard turn-based combat in one room and a separate guitar-hero minigame at locked chests, and testers say it feels disjointed. What makes a hybrid cohesive?",
+    "answers": [
+     "Both verb sets modify each other's decisions every second, such as moving and attacking directly on the beat",
+     "Each genre gets its own separate full-screen UI theme and distinct control layout to show variety",
+     "The two genres alternate cleanly by chapter so players never have to think about both at the same time"
+    ],
+    "why": "True genre synthesis happens when the rules of system A constrain and enrich system B continuously (like Crypt of the NecroDancer). Isolating them into alternating minigames leaves two half-baked games stapled together."
+   }
+  ]
+ },
+ "emergent-play-systems": {
+  "question": "Playtesters try setting wooden enemy shields on fire with a torch, and nothing happens—even though torches burn wooden crates in the previous room. Why does this break a systemic game faster than a bug?",
+  "answers": [
+   "Breaking consistent material rules signals the world is fake and discourages experimentation",
+   "Exempting enemy gear from fire physics forces players to carry extra utility tools for shields",
+   "Wooden shields use skeletal meshes whose hitboxes rarely align cleanly with torch fire volumes"
+  ],
+  "why": "Emergent play depends on player trust in universal rules (wood burns, metal conducts, wind pushes). Silently exempting props or bosses from those rules destroys mental models and pushes players back to guessing designer scripts.",
+  "practice": [
+   {
+    "question": "When scaling an emergent chemistry system from 4 elements to 20 elements, the interaction matrix explodes from 16 pairs to 400 and becomes unreadable. What architecture keeps emergence rich and learnable?",
+    "answers": [
+     "Keep a small set of orthogonal core states (heat, electricity, wind, water) that combine across many objects",
+     "Hide all elemental reactions from the HUD so players have to consult external wikis to discover recipes",
+     "Replace universal element interactions with 400 hand-scripted triggers tied to specific dungeon rooms"
+    ],
+    "why": "Quadratic growth in special-case rules overwhelms both engineers and players. A tight, intuitive matrix of 4-6 systemic properties interacting with dozens of everyday objects creates far more memorable surprises than bloated tables."
+   }
+  ]
+ },
+ "divergence-and-incubation": {
+  "question": "During a 30-minute mechanic brainstorm, the lead critiques idea #1 for ten minutes until everyone goes quiet and polishes that single concept. Why separate divergence from convergence?",
+  "answers": [
+   "Early critique anchors the group on the first passable idea before unexpected concepts emerge",
+   "Debating idea #1 uses up meeting energy before quieter teammates get a chance to pitch concepts",
+   "Critiquing mechanics without a playable graybox always favors familiar genre tropes over risk"
+  ],
+  "why": "Early ideas are almost always the most obvious clichés shared across the room. Protecting a timed judgment-free divergence block lets teams push past the first safe idea into unexpected territory before filtering ruthlessly.",
+  "practice": [
+   {
+    "question": "You have stared at a broken puzzle layout for four hours straight, tweaking the same two doors in circles with zero breakthroughs. What does creativity research recommend doing next?",
+    "answers": [
+     "Step away for a walk or low-demand task so incubation can break fixation on the wrong frame",
+     "Keep iterating on the same two doors for another hour while logging every failed variant",
+     "Discard the current puzzle mechanic entirely and replace it with a proven traversal segment"
+    ],
+    "why": "Fixation traps working memory inside one flawed assumption. Studies (including Oppezzo & Schwartz on walking) show that brief low-load incubation reliably increases divergent connections and helps you spot fresh reframings."
+   }
+  ]
+ },
+ "playtesting-and-kill-your-darlings": {
+  "question": "During a blind playtest, a newcomer walks right past your hidden-in-plain-sight exit doorway three times. You feel the urge to hint 'look left!' What should you do instead?",
+  "answers": [
+   "Stay silent, log where eyes and paths go, then strengthen lighting and signifiers later",
+   "Point out the doorway right away so the tester finishes the demo and rates later rooms",
+   "Implement the tester's suggested corridor layout change immediately during the session"
+  ],
+  "why": "You won't be sitting beside players after launch. Explaining away confusion destroys the exact diagnostic data you came to gather, and players are great at revealing symptoms while rarely diagnosing the cleanest systemic fix.",
+  "practice": [
+   {
+    "question": "A beloved grappling-minigame took you three weeks to polish, yet four consecutive playtests show players dread it because it halts combat pacing. Why is it so hard for the creator to judge fairly?",
+    "answers": [
+     "Sunk-cost bias and curse of knowledge hide friction that stands out immediately to fresh eyes",
+     "New playtesters miss subtle timing cues until they have spent an hour learning the grapple verb",
+     "Four individual sessions are too small a sample to outweigh internal team consensus on pacing"
+    ],
+    "why": "Creators cannot un-know their own controls or un-feel the hours spent building a darling feature. When repeated unbiased tests confirm a feature drags down the whole experience, cutting or relocating it elevates the entire game."
+   }
+  ]
+ }
+}

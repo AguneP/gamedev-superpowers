@@ -123,5 +123,39 @@
     const t = new T.CanvasTexture(cv); if (srgb) t.colorSpace = T.SRGBColorSpace; if (nearest) { t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; }
     if (!mips) { t.generateMipmaps = false; if (!nearest) t.minFilter = T.LinearFilter; } return t;
   }
-  window.Demo.GL = { T, get, isSoftwareRenderer, render, renderViews, renderVia, target, read, toScreen, canvasTex, ok: () => !!get() };
+  // Drag-to-orbit. Call orbitInput(S, I, rect) from update() and orbitCam(cam, S, target) before rendering.
+  // The camera's starting position is the home view, so a demo looks the same until someone drags;
+  // a double-click returns to it. rect = [x, y, w, h] in canvas px where a drag may start (default: all).
+  function orbitInput(S, I, rect, { yaw = Infinity } = {}) {
+    const o = (S.orbit ||= { yaw: 0, pitch: 0, drag: null, moved: 0, tapAt: -1e9 });
+    const m = I && I.mouse;
+    if (!m) return o;
+    const inside = !rect || (m.x >= rect[0] && m.x < rect[0] + rect[2] && m.y >= rect[1] && m.y < rect[1] + rect[3]);
+    if (m.clicked && inside) {
+      // a second press soon after a tap (a press that never moved) is a double-click
+      if (performance.now() - o.tapAt < 350) { o.yaw = 0; o.pitch = 0; o.drag = null; o.tapAt = -1e9; return o; }
+      o.drag = [m.x, m.y]; o.moved = 0;
+    } else if (o.drag && m.down) {
+      const dx = m.x - o.drag[0], dy = m.y - o.drag[1];
+      o.moved += Math.abs(dx) + Math.abs(dy);
+      o.yaw -= dx * 0.008;
+      o.yaw = yaw === Infinity ? ((o.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI : U.clamp(o.yaw, -yaw, yaw);
+      o.pitch += dy * 0.008;
+      o.drag = [m.x, m.y];
+    } else if (!m.down) {
+      if (o.drag && o.moved < 4) o.tapAt = performance.now();
+      o.drag = null;
+    }
+    return o;
+  }
+  function orbitCam(cam, S, target = [0, 0, 0], { minElev = -0.2, maxElev = 1.4 } = {}) {
+    const o = S.orbit || { yaw: 0, pitch: 0 };
+    const home = (cam.userData.orbitHome ||= cam.position.clone());
+    const dx = home.x - target[0], dy = home.y - target[1], dz = home.z - target[2], r = Math.hypot(dx, dy, dz);
+    const e0 = Math.asin(dy / r), e = U.clamp(e0 + o.pitch, minElev, maxElev), th = Math.atan2(dx, dz) + o.yaw;
+    o.pitch = e - e0; // keep the stored angle inside the limits so a drag back responds at once
+    cam.position.set(target[0] + r * Math.cos(e) * Math.sin(th), target[1] + r * Math.sin(e), target[2] + r * Math.cos(e) * Math.cos(th));
+    cam.lookAt(target[0], target[1], target[2]);
+  }
+  window.Demo.GL = { T, get, isSoftwareRenderer, render, renderViews, renderVia, target, read, toScreen, canvasTex, orbitInput, orbitCam, ok: () => !!get() };
 })();

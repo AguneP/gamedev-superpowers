@@ -27,22 +27,24 @@ Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superp
 
 ## Where things live
 
-Everything is generated from `data/`. Do not edit `skills/`, `web/public/handbook/data.js` or `web/public/gamedev-superpowers.md` by hand. The agent skills use only the agent-facing fields of a lesson; [`AGENTS.md`](AGENTS.md) lists which fields those are.
+Everything is generated from `data/`. Do not edit `skills/`, `web/src/generated/handbook.json` or `web/public/gamedev-superpowers.md` by hand. The agent skills use only the agent-facing fields of a lesson; [`AGENTS.md`](AGENTS.md) lists which fields those are.
 
 | File | What it holds |
 | --- | --- |
-| `data/concepts*.json` | The lesson: `slug`, `name`, `tagline`, `text`, `prompt` (the implementation spec), `sections` and `related` |
-| `data/chapters.json` | The chapter each lesson belongs to, in course order |
-| `data/refs/*.json` | Per lesson: `symptoms`, `refs` (sources), `engines` (Unity, Unreal and Godot notes), `vr`, `avoid` (when not to use it) and `verify` (how to measure that it worked) |
-| `data/questions.json` | One quiz question per lesson, with three answers and a `why` |
+| `data/chapters.json` | The chapter order, descriptions, and lesson membership |
+| `data/chapters/<chapter>/human.json` | Human-facing lesson content: `slug`, `name`, `level`, `tagline`, `text`, `sections`, `related`, optional `brain` and `family` |
+| `data/chapters/<chapter>/agent.json` | Agent-facing spec per lesson: `prompt`, `symptoms`, `engines` (Unity, Unreal, Godot), `vr`, `avoid`, `verify`, `terms` |
+| `data/chapters/<chapter>/refs.json` | Primary sources cited by each lesson in the chapter |
+| `data/chapters/<chapter>/questions.json` | Mastery & practice scenario questions per lesson (three answers and a `why`) |
+| `data/lessons/<slug>.md` | First-principles deep-dive human essays |
+| `data/people.json` | Curated practitioner profiles linked across lessons, sources, books, and case studies |
 | `data/translator.json` | The phrases, goals and examples that `gamedev-translator` uses to pick a lesson |
 | `data/symptoms.json` | The symptom pages of `gamedev-translator`. `match` and `skip` are patterns that pick lesson symptoms, and `check` says what to look at first |
 | `data/cases.json` | Case studies from shipped games, linked to lessons |
-| `data/library.json` | Books that lessons cite |
-| `data/terms.json` | Other names for each lesson (acronyms, engine and product names), shown in the skills and used by search |
+| `data/library.json` | Curated books that lessons cite |
 | `data/builds.json` | The from-scratch projects on `/build/` and in the `game-builds` skill: steps, each with a check, lessons and sources |
 | `data/verify/` | `game-verify` measurement recipes (`*.md`) and the per-engine verification skills under `data/verify/engines/<engine>/` |
-| `data/incoming/` | Staging area for a new chapter. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <chapter>` |
+| `data/incoming/` | Staging area for a new chapter or lesson batch. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <batch>` |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
 
 A new lesson needs an entry in each of the first four files and a demo with the same slug. If you add a new demo script, register it in `tools/demo-test.html`. Lesson pages find a demo's script on their own. If the script reuses another demo script, other than the shared 3D (`GL`, `Diorama`) and post-effect (`FX`) helpers, name it in a header line such as `// needs: light`. After `npm run build`, `python tools/lesson_previews.py` opens every lesson page and checks that its demo draws.
@@ -80,7 +82,7 @@ If you change `data/translator.json`, `data/symptoms.json`, `data/skills.json` o
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet
 ```
 
-Run `build.py` first: it creates two files the website needs (`data.js` and `gamedev-superpowers.md`), which git ignores. Commit `skills/` and `README.md` together with your change. CI fails if they do not match `data/`.
+Run `build.py` first: it creates two files the website needs (`web/src/generated/handbook.json` and `gamedev-superpowers.md`), which git ignores. Commit `skills/` and `README.md` together with your change. CI fails if they do not match `data/`.
 
 ## Credit
 

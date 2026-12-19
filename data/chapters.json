@@ -285,10 +285,12 @@
      "behavior-trees",
      "utility-ai",
      "perception-and-stealth",
+     "influence-maps",
      "flow-fields",
      "ai-director",
      "navmesh-generation",
      "goap-planning",
+     "htn-planning",
      "rvo-crowd-avoidance"
     ]
    },
@@ -412,6 +414,7 @@
      "hdr-bloom",
      "tone-mapping",
      "color-grading",
+     "contrast-adaptive-sharpening",
      "lens-effects",
      "toon-shading",
      "outline-rendering",
@@ -495,6 +498,7 @@
      "client-prediction",
      "tick-rate-bandwidth",
      "interest-management",
+     "state-sync-priority",
      "lag-compensation",
      "nat-traversal",
      "snapshot-delta-compression",

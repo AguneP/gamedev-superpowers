@@ -1,0 +1,215 @@
+{
+ "flat-smooth-shading": {
+  "prompt": "Compare flat and interpolated normals on identical geometry. Inspect the contour against a plain background before increasing mesh density.",
+  "symptoms": [
+   "Round mesh looks faceted",
+   "Smooth shading still has angular outline"
+  ],
+  "engines": {
+   "unity": "Compare imported normals with recalculated normals in Model Import Settings.",
+   "unreal": "Inspect normal import settings and vertex normals in the Static Mesh Editor.",
+   "godot": "Compare imported flat and smooth normals on MeshInstance3D copies."
+  },
+  "vr": "Check the silhouette from several head positions.",
+  "avoid": "Don't use smooth shading or a normal map to fix an angular silhouette: the outline stays faceted, so add geometry or accept the style. Don't smooth a hard-surface mesh across its whole surface, which gives dark smudges at sharp corners; use an angle threshold (about 30° to 60°), smoothing groups or split normals. For a deliberate low-poly look, keep flat shading and don't smooth it to \"clean it up\".",
+  "verify": "Render the same mesh with flat and smooth normals under one light, with a wireframe toggle, and confirm the silhouette is identical in both; if the outline is the problem, it needs geometry. Compare vertex counts after import, because splitting normals duplicates vertices, and check the increase against your budget. Rotate a light 360° around the mesh, capture eight frames and look for dark creases where faces meet at less than about 60°. Compare the import settings (import normals against calculated normals) side by side.",
+  "terms": [
+   "smooth normals",
+   "Gouraud shading",
+   "Phong shading",
+   "faceted look",
+   "low poly look",
+   "shade smooth",
+   "hard edges",
+   "vertex normals",
+   "smoothing groups",
+   "split normals",
+   "recalculate normals",
+   "faceted vs smooth"
+  ]
+ },
+ "beveled-edges": {
+  "prompt": "Compare a sharp copy and a beveled copy under a moving light. Choose the smallest width that reads at the target distance, then add segments only where the profile looks faceted.",
+  "symptoms": [
+   "Hard edges look razor sharp",
+   "Prop corners never catch highlights"
+  ],
+  "engines": {
+   "unity": "Import the beveled mesh and inspect highlights with a rotating light.",
+   "unreal": "Inspect the static mesh silhouette and compare each LOD under side lighting.",
+   "godot": "Compare imported meshes under a DirectionalLight3D with a low-roughness material."
+  },
+  "vr": "Inspect close handheld props at their intended physical size.",
+  "avoid": "Don't bevel meshes that are seen small or far away, in flat-shaded low-poly styles, or on mobile where extra segments cost triangles. A normal map baked from a high-poly mesh, or custom normals (smooth by angle, weighted normals), can give the same highlight without geometry. Don't add segments when the bevel is narrower than a pixel at gameplay distance, and skip hidden faces and interior edges.",
+  "verify": "Put a sharp copy and a beveled copy side by side under a moving light and capture frames at gameplay distance. Compute the bevel width in pixels (width × focal length in pixels / distance) and check it is at least 1 to 2 px. Log triangle counts before and after and compare the increase with your budget. Check each LOD: the highlight should fade out in far LODs without a visible pop. Rotate the light 360° and look for pinched or dark patches at the corners.",
+  "terms": [
+   "bevel",
+   "chamfer",
+   "edge highlights",
+   "weighted normals",
+   "hard surface bevel",
+   "beveled corners",
+   "rounded edges",
+   "bevel modifier",
+   "edge catching light",
+   "bevel width and segments",
+   "CG sharp edges look"
+  ]
+ },
+ "uv-mapping": {
+  "prompt": "Cut seams where people will not look: under arms, along hard edges, on the underside. Keep the same number of texture pixels per meter across the model, so one part is not sharp and another blurry. Leave at least 4 pixels between islands in a 1024 texture. Use a second, non-overlapping set for lightmaps.",
+  "symptoms": [
+   "texture is stretched or blurry on some faces",
+   "visible seams",
+   "lightmap artifacts or bleeding"
+  ],
+  "engines": {
+   "unity": "Mesh.uv (channel 0); Model import 'Generate Lightmap UVs' for uv2. Check with the UV Charts scene view mode.",
+   "unreal": "UV channel 0 for textures, separate channel for lightmaps; Static Mesh Editor > Generate Lightmap UVs.",
+   "godot": "Mesh import 'Lightmap UV' (uses xatlas) for UV2; UV in shaders via UV / UV2."
+  },
+  "vr": "Players inspect props at 20 cm in VR. Give hand-held items much higher texel density than world geometry, and hide seams away from the grip area.",
+  "avoid": "Do not hand-unwrap walls, floors, terrain or modular pieces: project the texture from world position or tile it. Do not spend careful unwrapping on small, distant or flat-colored props, where a single palette texture or vertex colors do the job. Do not mirror islands that carry text or asymmetric marks. Lightmaps need their own second, non-overlapping UV set; do not reuse the texture UVs if islands overlap.",
+  "verify": "Apply a checkerboard texture and screenshot the model from several angles: squares should look the same size everywhere with no stretching. Compute texel density (pixels per meter) per island and assert it is within about 20% of the target. Assert UVs lie inside 0 to 1 unless the mesh is meant to tile, that gaps between islands are at least 4 px at 1024, and that the lightmap set has zero overlap. Put a lettered marker texture on the mesh and check it is not upside down or mirrored.",
+  "terms": [
+   "UVs",
+   "UV unwrap",
+   "unwrapping",
+   "UV coordinates",
+   "UV channels",
+   "texture coordinates",
+   "UV seams",
+   "texel density",
+   "UV islands",
+   "texture stretching",
+   "UV layout",
+   "xatlas"
+  ]
+ },
+ "modular-kits": {
+  "prompt": "Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.",
+  "symptoms": [
+   "Seams between wall pieces",
+   "Modular tiles overlap"
+  ],
+  "engines": {
+   "unity": "Use grid snapping and inspect imported mesh bounds in world units.",
+   "unreal": "Use translation snapping and check the imported pivot against the kit grid.",
+   "godot": "Enable 3D transform snapping and align MeshInstance3D origins to a shared corner."
+  },
+  "vr": "Walk up to joints and inspect gaps at eye level.",
+  "avoid": "Don't build a modular kit for a one-off scene, a small game with a few unique rooms, or organic, irregular spaces: unique meshes are faster there. Kits suit walls, floors, corridors and trims, not hero props. If the pieces don't share a pivot corner and scale yet, fix that before making more of them. Start with five to ten pieces and a test room, then grow the kit.",
+  "verify": "Write a script that loads every kit mesh and prints its bounds in world units, flagging any size that is not a whole multiple of the grid unit (tolerance 0.001) or any pivot that is not at the agreed corner. Build a test room with a straight run of 20 pieces and every corner type, and assert the gap between neighbouring bounds is 0 ± 0.001. Put a bright unlit colour behind the walls and take a screenshot to expose gaps and light leaks. Import a 1 m reference piece and confirm it measures 1 m after export scale.",
+  "terms": [
+   "modular level kit",
+   "snap grid",
+   "kitbashing",
+   "grid snapping",
+   "pivot placement",
+   "modular walls",
+   "modular assets",
+   "seams between meshes",
+   "gaps between walls",
+   "wall pieces",
+   "modular architecture kit",
+   "ProBuilder"
+  ]
+ },
+ "texel-density": {
+  "prompt": "Choose a target texel density per asset class (for example 512 px/m for props near the player, 256 px/m for large or distant surfaces) based on camera distance and screen resolution. Scale UV islands to the target and choose each texture's size as the power of two that the UV area needs at that density. Validate with a checker material in the game camera and with a script that reports px/m per mesh and flags outliers beyond ±25%.",
+  "symptoms": [
+   "one prop sharp, the next one blurry",
+   "texture memory over budget",
+   "checker squares differ in size"
+  ],
+  "engines": {
+   "unity": "Use the Mipmaps or Texel density scene debug views where the render pipeline provides them, or assign a checker material to all renderers in a debug scene; check sizes in the Memory Profiler.",
+   "unreal": "Use the Required Texture Resolution and Texture Streaming Accuracy view modes to spot surfaces whose textures are larger or smaller than the screen needs.",
+   "godot": "Assign a checker StandardMaterial3D with UV1 triplanar off to all meshes in a debug override and compare square sizes from the game camera."
+  },
+  "vr": "Headsets show surfaces close up at high pixel density per degree, so near-field objects (hands, tools, cockpit) need higher density than the rest; save it on distant surfaces.",
+  "avoid": "Do not force one density on stylized art with painted textures meant to look soft, or on hero assets the camera frames in close-ups; give those a documented exception instead.",
+  "verify": "Run a script over every mesh in a level that computes px/m from UV area and world area and lists those outside ±25% of the target. In the game camera, assign a checker material and screenshot common viewpoints: squares on neighboring props should match in size within a factor of about 1.5.",
+  "terms": [
+   "texel density",
+   "pixels per meter",
+   "px/m",
+   "texture budget",
+   "checker texture"
+  ]
+ },
+ "trim-sheets": {
+  "prompt": "Design the trim sheet first: fixed strip heights in a power-of-two layout, each strip tileable horizontally, with matching albedo, normal and roughness. Model pieces so their UVs run along one strip with U unbounded (tile) and V inside the strip, at the project texel density. Keep one or two shared materials per kit. Add variation with vertex color, decals and a small set of unique hero textures.",
+  "symptoms": [
+   "too many materials and textures",
+   "texture memory over budget",
+   "seams every time a strip repeats",
+   "mip bleeding between strips"
+  ],
+  "engines": {
+   "unity": "Share one material per trim sheet so the SRP Batcher can batch all pieces; set texture Wrap Mode U to Repeat and keep padding between strips for mips.",
+   "unreal": "Use one master material with the trim textures and material instances for tint; set Address X to Wrap and check mip bleeding with the Mip Level view.",
+   "godot": "Share one StandardMaterial3D, enable texture repeat, and leave padding rows between strips so lower mips do not mix them."
+  },
+  "vr": "Trim-sheet geometry close to the player reveals missing bevels; use the sheet's beveled normals and keep strip density high for surfaces within arm's reach.",
+  "avoid": "Do not use trims for organic, unique hero assets (characters, sculpted rocks) whose surface does not repeat. Avoid them when a project has very few, very close-up assets that deserve unique texturing.",
+  "verify": "Count materials and texture memory for a representative building before and after; the trim version should use one or two materials. Fly the camera along long pieces and check for seams at every tile. View mip levels 3–5 and confirm strips do not bleed into neighbors.",
+  "terms": [
+   "trim sheet",
+   "trim texture",
+   "tileable strips",
+   "atlas",
+   "Sunset Overdrive"
+  ]
+ },
+ "topology-for-deformation": {
+  "prompt": "Model joints with at least three edge loops across each hinge (elbow, knee, finger joints) and loops that follow the stretch direction at ball joints (shoulder, hip). Keep vertex density low where nothing bends. Paint smooth weight gradients across the loops. Test in a range-of-motion animation at the extremes (elbow 140°, knee 150°, shoulder raised and twisted) and fix collapses with helper or twist bones, corrective shapes or dual-quaternion skinning, not by adding random loops.",
+  "symptoms": [
+   "elbow pinches when bent",
+   "knee collapses",
+   "wrist twists like a candy wrapper",
+   "shoulder loses volume"
+  ],
+  "engines": {
+   "unity": "Import with Skin Weights set to 4 bones (or Unlimited if the platform allows) and test the range of motion in the Animation preview; add twist bones in the rig, not in the engine.",
+   "unreal": "Check deformation with a range-of-motion animation in the Skeletal Mesh editor; add corrective shapes driven by Pose Driver or use the engine's twist corrective nodes.",
+   "godot": "Preview bends with an AnimationPlayer on the Skeleton3D; Godot uses linear blend skinning, so add twist bones or blend shapes for extreme joints."
+  },
+  "vr": "Players look closely at their own hands and forearms in VR; spend loops on wrists and fingers, and test the poses hand tracking produces, which go beyond typical animation ranges.",
+  "avoid": "Do not spend loops on rigid parts (armor plates, robot limbs with separate meshes per bone), which should be rigidly bound instead of skinned.",
+  "verify": "Run a range-of-motion clip and, at each extreme pose, measure the thinnest cross-section of each joint against its rest size; flag any below 60%. Review the same poses in the target engine, because DCC preview skinning can differ from the runtime's bone limit.",
+  "terms": [
+   "edge loops",
+   "topology",
+   "deformation",
+   "linear blend skinning",
+   "candy-wrapper artifact",
+   "range of motion"
+  ]
+ },
+ "normal-map-baking": {
+  "prompt": "Bake from high to low poly with a cage (or explicit ray distance) that fully encloses the high poly with minimal margin. Use averaged (smoothed) normals for ray directions, and split UVs wherever the low poly has a hard edge. Bake in the same tangent space the engine uses (MikkTSpace for Unity, Unreal, Godot and Blender), export with the engine's normal-map green channel convention (OpenGL Y+ or DirectX Y−), add padding of at least 8 px at 2K, and check the result under a moving light.",
+  "symptoms": [
+   "baked normal map has seams",
+   "bumps look inverted",
+   "black spots or smears in the bake",
+   "faint creases on smooth surfaces"
+  ],
+  "engines": {
+   "unity": "Import the map as Normal map; Unity uses MikkTSpace and the OpenGL (Y+) convention. Import mesh normals and tangents from the file or let Unity compute MikkTSpace tangents.",
+   "unreal": "Unreal expects DirectX (Y−) normal maps by default (flip green when importing OpenGL maps) and computes MikkTSpace tangents unless the mesh supplies them.",
+   "godot": "Godot expects OpenGL (Y+) normal maps and uses MikkTSpace tangents; enable Normal Map in the import settings so it is compressed as one."
+  },
+  "vr": "Close-up inspection in VR exposes bake errors and missing parallax; combine normal maps with real geometry for anything the player can hold or touch.",
+  "avoid": "Do not bake detail that changes the silhouette or that animates (open mouths, moving parts). Skip baking for very small or distant assets, where a plain material reads the same at a fraction of the work.",
+  "verify": "Render the low poly with the baked map next to the high poly under the same rotating light and compare; differences should be limited to the silhouette. Check every hard edge for a UV split. Load the map in the engine and confirm bumps point outward (no inverted green). Inspect at mip 0 for black or magenta miss texels.",
+  "terms": [
+   "normal map baking",
+   "high poly to low poly",
+   "cage",
+   "tangent space",
+   "MikkTSpace",
+   "OpenGL vs DirectX normal map"
+  ]
+ }
+}

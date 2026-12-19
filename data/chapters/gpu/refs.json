@@ -1,0 +1,467 @@
+{
+ "gpu-architecture": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "CUDA C++ Programming Guide",
+   "by": "NVIDIA",
+   "year": 2025,
+   "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
+   "why": "The SIMT execution model from the source: warps, scheduling, divergence, the memory hierarchy and occupancy limits per architecture."
+  },
+  {
+   "kind": "article",
+   "title": "Occupancy explained",
+   "by": "AMD GPUOpen",
+   "year": 2023,
+   "url": "https://gpuopen.com/learn/occupancy-explained/",
+   "why": "How registers, LDS and wave limits set occupancy on RDNA, why it hides latency, and when higher occupancy does not help."
+  },
+  {
+   "kind": "paper",
+   "title": "RDNA Architecture (white paper)",
+   "by": "AMD",
+   "year": 2019,
+   "url": "https://www.amd.com/system/files/documents/rdna-whitepaper.pdf",
+   "why": "AMD's compute unit in detail: wave32 and wave64, SIMD units, schedulers and caches."
+  },
+  {
+   "kind": "article",
+   "title": "A trip through the Graphics Pipeline 2011",
+   "by": "Fabian Giesen",
+   "year": 2011,
+   "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/",
+   "why": "Shader cores, warps and latency hiding explained from a programmer's point of view, inside a walk through the whole pipeline."
+  },
+  {
+   "kind": "article",
+   "title": "Using CUDA Warp-Level Primitives",
+   "by": "NVIDIA",
+   "year": 2018,
+   "url": "https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/",
+   "why": "Shows threads of a warp cooperating directly (shuffles, ballots), which makes the warp as a unit concrete."
+  }
+ ],
+ "compute-shaders": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "A trip through the Graphics Pipeline 2011, part 13: Compute Shaders",
+   "by": "Fabian Giesen",
+   "year": 2011,
+   "url": "https://fgiesen.wordpress.com/2011/10/09/a-trip-through-the-graphics-pipeline-2011-part-13/",
+   "why": "The clearest plain-language account of threads as SIMD lanes, warps, thread groups, shared memory and barriers, and why a barrier is cheap inside one group. Written for D3D11 but still true."
+  },
+  {
+   "kind": "article",
+   "title": "Using Shared Memory in CUDA C/C++",
+   "by": "Mark Harris (NVIDIA)",
+   "year": 2013,
+   "url": "https://developer.nvidia.com/blog/using-shared-memory-cuda-cc/",
+   "why": "What shared memory is, how banks work and why two threads hitting the same bank take turns, and why a barrier inside divergent code is a bug. CUDA words, same ideas as every API."
+  },
+  {
+   "book": "gpugems3",
+   "where": "Ch. 39 Parallel Prefix Sum (Scan) with CUDA",
+   "why": "The scan (running sum) is the tool behind stream compaction, sorting and building lists on the GPU. Shows the naive O(n log n) version, the work-efficient one with 2(n-1) adds, and bank conflicts. Hardware numbers are from 2007."
+  },
+  {
+   "kind": "docs",
+   "title": "Compute Shader Overview",
+   "by": "Microsoft",
+   "year": 2025,
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-compute-shader",
+   "why": "Official D3D11 limits: up to 1,024 threads per group, Z at most 64, at most 65,535 groups per dispatch dimension, and atomics. Unity compute shaders follow this model."
+  },
+  {
+   "kind": "docs",
+   "title": "WebGPU Shading Language (WGSL)",
+   "by": "W3C GPU for the Web Working Group",
+   "year": 2026,
+   "url": "https://www.w3.org/TR/WGSL/",
+   "why": "The compute rules in a web shader language: the workgroup_size attribute, var<workgroup> memory, workgroupBarrier and the atomic built-ins. Short enough to read in an afternoon."
+  },
+  {
+   "kind": "article",
+   "title": "WebGPU Compute Shader Basics",
+   "by": "Gregg Tavares and contributors (WebGPU Fundamentals)",
+   "year": 2022,
+   "url": "https://webgpufundamentals.org/webgpu/lessons/webgpu-compute-shaders.html",
+   "why": "A hands-on first kernel. Explains workgroup size (the general advice is 64), why plain writes from many threads race, and the copy-to-a-mappable-buffer dance needed to read a result."
+  },
+  {
+   "kind": "article",
+   "title": "RDNA Performance Guide",
+   "by": "AMD GPUOpen",
+   "year": 2023,
+   "url": "https://gpuopen.com/learn/rdna-performance-guide/",
+   "why": "Vendor advice for compute: waves are 32 or 64 lanes wide, use a workgroup size that is a multiple of 64, shared memory has 32 banks, and shape thread groups so a wave reads a contiguous block of memory."
+  },
+  {
+   "kind": "article",
+   "title": "Optimizing GPU occupancy and resource usage with large thread groups",
+   "by": "Sebastian Aaltonen",
+   "year": 2017,
+   "url": "https://gpuopen.com/learn/optimizing-gpu-occupancy-resource-usage-large-thread-groups/",
+   "why": "Why a bigger group is not always faster: registers and shared memory are shared by all resident groups, so a hungry 1,024-thread kernel can limit a core to a single resident group. Numbers are from GCN hardware."
+  },
+  {
+   "kind": "docs",
+   "title": "AsyncGPUReadback",
+   "by": "Unity",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rendering.AsyncGPUReadback.html",
+   "why": "The engine-side answer to the readback stall: copy GPU data back without stopping either side, at the price of a few frames of latency. Same trade in every API."
+  },
+  {
+   "kind": "docs",
+   "title": "Using compute shaders (Godot 4)",
+   "by": "Godot Engine",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/compute_shaders.html",
+   "why": "A complete small example with GLSL, local_size, a storage buffer, a dispatch and a readback. Also warns about mobile driver bugs and long dispatches that trigger a Windows driver reset."
+  }
+ ],
+ "webgpu": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "WebGPU Fundamentals",
+   "by": "Gregg Tavares and contributors",
+   "year": 2022,
+   "url": "https://webgpufundamentals.org/",
+   "why": "The best step-by-step tutorial: triangle, uniforms, textures, compute, then techniques. It includes lessons on timing with timestamps, compatibility mode, and optional features and limits. Read the basics and compute lessons first."
+  },
+  {
+   "kind": "docs",
+   "title": "WebGPU (W3C Candidate Recommendation Draft)",
+   "by": "W3C GPU for the Web Working Group",
+   "year": 2026,
+   "url": "https://www.w3.org/TR/webgpu/",
+   "why": "The authority on limits (default maxComputeInvocationsPerWorkgroup 256, workgroup storage 16,384 bytes, 65,535 workgroups per dimension), features such as timestamp-query, and the error model. Use it to look up what you may rely on."
+  },
+  {
+   "kind": "article",
+   "title": "WebGPU Best Practices",
+   "by": "Brandon Jones (Toji)",
+   "year": 2023,
+   "url": "https://toji.dev/webgpu-best-practices/",
+   "why": "Practical advice from a Chrome WebGPU engineer: buffer uploads, bind groups, render bundles, indirect draws, device loss. The indirect draws article has the measured cost of many small argument buffers."
+  },
+  {
+   "kind": "docs",
+   "title": "From WebGL to WebGPU",
+   "by": "François Beaufort (Google Chrome)",
+   "year": 2023,
+   "url": "https://developer.chrome.com/docs/web-platform/webgpu/from-webgl-to-webgpu",
+   "why": "A short list of what changes for a WebGL developer: immutable pipelines, command encoders, asynchronous errors, WGSL, clip-space depth 0 to 1, manual mipmaps, and storage buffers of at least 128 MB against 64 KB uniform buffers."
+  },
+  {
+   "kind": "docs",
+   "title": "WebGPU Implementation Status",
+   "by": "GPU for the Web Community Group",
+   "year": 2026,
+   "url": "https://github.com/gpuweb/gpuweb/wiki/Implementation-Status",
+   "why": "The per-browser, per-OS table the working group keeps current: Chrome 113 on desktop, Android 12+ from 121, Linux Intel from 144; Firefox 141 on Windows and macOS from 145/147; Safari 26. Check it before promising a platform."
+  },
+  {
+   "kind": "docs",
+   "title": "Can I use: WebGPU",
+   "by": "caniuse",
+   "year": 2026,
+   "url": "https://caniuse.com/webgpu",
+   "why": "Usage share (about 88% in November 2026, including partial support) and version history. Its Firefox and Android rows disagree with the working group's table, so treat it as a rough guide and test."
+  },
+  {
+   "kind": "docs",
+   "title": "Three.js Shading Language (TSL)",
+   "by": "Three.js contributors",
+   "year": 2026,
+   "url": "https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language",
+   "why": "Three.js's JavaScript shader language, compiled to WGSL or GLSL, so one material works on WebGPURenderer and its automatic WebGL2 fallback. Also covers compute nodes."
+  },
+  {
+   "kind": "docs",
+   "title": "WebGPU support in Babylon.js",
+   "by": "Babylon.js",
+   "year": 2024,
+   "url": "https://doc.babylonjs.com/setup/support/webGPU",
+   "why": "WebGPUEngine has shipped since Babylon 5.0 (May 2022), runs side by side with WebGL, and has compute shaders; core shaders were rewritten in WGSL in 2024. The status page lists the remaining gaps."
+  },
+  {
+   "kind": "article",
+   "title": "WebGPU out of experimental in Unity 6.6",
+   "by": "Unity Web Graphics team",
+   "year": 2026,
+   "url": "https://discussions.unity.com/t/webgpu-out-of-experimental-in-unity-6-6/1734694",
+   "why": "Unity's own statement (August 2026): as of 6000.6 WebGPU is fully supported, still opt-in, falls back to WebGL2 if WebGL2 stays in the Graphics APIs list, and needs a secure context. Names the new device filtering."
+  },
+  {
+   "kind": "docs",
+   "title": "Unreal Engine 5.9 Release Notes: Web Platform (Experimental)",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes",
+   "why": "Epic's wording for its first web target: experimental, WebAssembly plus WebGPU, code-based projects only, no Nanite, virtual shadow maps or hardware ray tracing, and a Chromium 133 / iOS 27 floor."
+  }
+ ],
+ "gpu-particles": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems",
+   "by": "Gareth Thomas (AMD)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX",
+   "why": "The compute-shader design used since: particle pool, dead list, depth-buffer collisions, sorting and tiled rendering."
+  },
+  {
+   "kind": "code",
+   "title": "GPUParticles11",
+   "by": "AMD GPUOpen",
+   "year": 2016,
+   "url": "https://github.com/GPUOpen-LibrariesAndSDKs/GPUParticles11",
+   "why": "The full source of that talk's system: emit, simulate, depth collision, bitonic sort and the tiled renderer."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "High-Speed, Off-Screen Particles, GPU Gems 3 chapter 23",
+   "by": "Iain Cantlay (NVIDIA)",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "why": "The other half of the cost: rendering large particle effects to a low-resolution target to cut fill rate and overdraw."
+  },
+  {
+   "kind": "docs",
+   "title": "Visual Effect Graph",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/index.html",
+   "why": "Unity's GPU particle system: compute-based simulation, depth-buffer collision blocks, GPU events and sorting."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Niagara Effects for Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine",
+   "why": "Niagara's CPU and GPU simulation targets, and what each one can and cannot do."
+  },
+  {
+   "kind": "docs",
+   "title": "GPUParticles3D",
+   "by": "Godot Engine",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html",
+   "why": "Godot's GPU particle node: amount, lifetime, draw order, collision with GPUParticlesCollision shapes and heightfields."
+  }
+ ],
+ "parallel-prefix-sum": [
+  {
+   "first": true,
+   "kind": "book-chapter",
+   "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
+   "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+   "why": "Naive and work-efficient scan in shared memory with code, bank-conflict avoidance, arrays of arbitrary size, and stream compaction and radix sort built on it."
+  },
+  {
+   "kind": "paper",
+   "title": "Prefix Sums and Their Applications",
+   "by": "Guy E. Blelloch",
+   "year": 1990,
+   "venue": "Carnegie Mellon University technical report CMU-CS-90-190",
+   "url": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf",
+   "why": "The work-efficient up-sweep and down-sweep scan and a catalogue of algorithms built from it."
+  },
+  {
+   "kind": "paper",
+   "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back",
+   "by": "Duane Merrill, Michael Garland (NVIDIA)",
+   "year": 2016,
+   "venue": "NVIDIA Technical Report NVR-2016-002",
+   "url": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back",
+   "why": "Scan in one pass over memory: each tile looks back at its predecessors' published sums, reaching nearly memcpy speed."
+  },
+  {
+   "kind": "article",
+   "title": "Prefix sum on portable compute shaders",
+   "by": "Raph Levien",
+   "year": 2021,
+   "url": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html",
+   "why": "What it takes to run decoupled look-back on Vulkan, Metal and WebGPU, and where forward-progress guarantees break it."
+  }
+ ],
+ "async-compute": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Deep Dive: Asynchronous Compute",
+   "by": "Stephan Hodes (AMD) and Alex Dunn (NVIDIA)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://gpuopen.com/download/GDC2017-Asynchronous-Compute-Deep-Dive.pdf",
+   "why": "The joint AMD and NVIDIA talk: queue types, the async tax, good pairings (geometry-limited shadow rendering beside ALU-heavy light culling) and poor ones (bandwidth-limited G-buffer beside bandwidth-limited SSAO), resource contention and fence models. Always profile async on and off."
+  },
+  {
+   "kind": "article",
+   "title": "Leveraging Asynchronous Queues for Concurrent Execution",
+   "by": "Stephan Hodes (AMD)",
+   "year": 2016,
+   "venue": "AMD GPUOpen",
+   "url": "https://gpuopen.com/learn/concurrent-execution-asynchronous-queues/",
+   "why": "How GCN schedules wavefronts from several queues on the same compute units, what the graphics queue can do that compute queues cannot, and a measured case where moving an upload to a copy queue saved almost 10 percent of the frame."
+  },
+  {
+   "kind": "article",
+   "title": "Advanced API Performance: Async Compute and Overlap",
+   "by": "Vladimir Bondarev and Sriharsha Niverty (NVIDIA)",
+   "year": 2021,
+   "venue": "NVIDIA Technical Blog",
+   "url": "https://developer.nvidia.com/blog/advanced-api-performance-async-compute-and-overlap",
+   "why": "NVIDIA's do and don't list: pick pairs by unit throughput, not only by occupancy; throughputs cannot stack past 100 percent; do not use queue priorities to order work; fences between the async and sync queues."
+  },
+  {
+   "kind": "docs",
+   "title": "Multi-engine synchronization",
+   "by": "Microsoft",
+   "year": 2025,
+   "venue": "Direct3D 12 programming guide",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization",
+   "why": "The D3D12 model of 3D, compute and copy engines, one queue per engine, and fences as the only way to order work between them, with a worked copy, compute and draw example."
+  },
+  {
+   "kind": "code",
+   "title": "Using async compute to saturate GPU",
+   "by": "Khronos Vulkan Samples",
+   "year": null,
+   "venue": "Vulkan Samples (GitHub)",
+   "url": "https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html",
+   "why": "A runnable Vulkan sample that moves a compute post pass to a second queue beside fragment work, with queue family ownership transfers, and reports a modest measured win (21.8 ms against 22.9 ms)."
+  }
+ ],
+ "gpu-radix-sort": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs",
+   "by": "Andy Adinets, Duane Merrill (NVIDIA)",
+   "year": 2022,
+   "venue": "arXiv 2206.01784",
+   "url": "https://arxiv.org/abs/2206.01784",
+   "why": "The current state of the art: single-pass digit binning with decoupled look-back, about 2n instead of 3n memory operations per pass, 29.4 GKey/s on an A100."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
+   "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+   "why": "Radix sort built from scan step by step, the classic GPU formulation."
+  },
+  {
+   "kind": "code",
+   "title": "AMD FidelityFX Parallel Sort",
+   "by": "AMD GPUOpen",
+   "year": 2020,
+   "url": "https://gpuopen.com/fidelityfx-parallel-sort/",
+   "why": "A production radix sort in HLSL compute (4 bits per pass, count, scan, scatter) with indirect dispatch for GPU-sized inputs, used for particle sorting."
+  },
+  {
+   "kind": "code",
+   "title": "GPUSorting",
+   "by": "Thomas Smith",
+   "year": 2024,
+   "url": "https://github.com/b0nes164/GPUSorting",
+   "why": "Open-source Onesweep and other sorts in HLSL, CUDA and WGSL, with benchmarks across GPUs."
+  }
+ ],
+ "gpu-driven-rendering": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "GPU-Driven Rendering Pipelines",
+   "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "why": "The talk that named the approach: 64-triangle clusters, object then cluster culling in compute, two-phase Hi-Z occlusion. Read the results slides for honest numbers: 20 to 40% of triangles culled, 1 to 2 orders of magnitude fewer draw calls, and a 250,000-object stress test at 2.3 ms GPU and 0.2 ms CPU on Xbox One."
+  },
+  {
+   "kind": "talk",
+   "title": "A Deep Dive into Nanite Virtualized Geometry",
+   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
+   "year": 2021,
+   "venue": "SIGGRAPH 2021, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "why": "What GPU-driven becomes at the far end: clusters of 128 triangles in a hierarchy of detail levels, two-pass HZB occlusion, a visibility buffer, and a software rasterizer for tiny triangles because hardware setup handles about 4 triangles per clock."
+  },
+  {
+   "kind": "talk",
+   "title": "Rendering the Hellscape of Doom Eternal",
+   "by": "Jean Geffroy, Axel Gneiting, Yixin Wang (id Software)",
+   "year": 2020,
+   "venue": "SIGGRAPH 2020, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf",
+   "why": "A shipped, modest version: a compute prepass culls triangles (backface, frustum, tiny, occlusion), then merges survivors into one indirect index buffer per pipeline state. About 70% of submitted triangles are removed and dense scenes save up to 5 ms. It works because the game keeps few shader variants and is fully bindless."
+  },
+  {
+   "kind": "docs",
+   "title": "Indirect drawing",
+   "by": "Microsoft",
+   "year": 2025,
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/indirect-drawing",
+   "why": "ExecuteIndirect in D3D12: command signatures, what the GPU may change per command (draw arguments, vertex and index buffers, root constants), and the alignment rules that cause silent bugs."
+  },
+  {
+   "kind": "article",
+   "title": "GPU Driven Rendering (legacy chapter)",
+   "by": "Victor Blanco (vkguide.dev)",
+   "year": 2020,
+   "url": "https://vkguide.dev/docs/gpudriven/gpu_driven_engines/",
+   "why": "A step-by-step Vulkan build of indirect draws, atomicAdd in a compute culling shader, and a depth pyramid from the previous frame. The author marks it legacy, but the structure is the one to copy."
+  },
+  {
+   "kind": "article",
+   "title": "Hierarchical-Z map based occlusion culling",
+   "by": "Daniel Rakos (RasterGrid)",
+   "year": 2010,
+   "url": "https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/",
+   "why": "The original recipe: build the depth mip chain with max reduction, pick the mip so the object's screen rectangle covers about 2x2 texels, compare the nearest depth. Took about 0.2 ms to build on a 2010 GPU. A migrated post, so double-check small details."
+  },
+  {
+   "kind": "article",
+   "title": "Introduction to Turing Mesh Shaders",
+   "by": "Christoph Kubisch (NVIDIA)",
+   "year": 2018,
+   "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+   "why": "Meshlets in hardware: up to 64 vertices and 126 primitives each, and a task shader that culls whole meshlets before the mesh shader runs. Explains why those numbers fit the index packing."
+  },
+  {
+   "kind": "code",
+   "title": "meshoptimizer",
+   "by": "Arseny Kapoulkine",
+   "year": 2026,
+   "url": "https://github.com/zeux/meshoptimizer",
+   "why": "Open-source builder of meshlets with bounding cones for backface cluster culling, and the recommended sizes. Build clusters offline with it instead of writing your own."
+  },
+  {
+   "kind": "docs",
+   "title": "Reducing rendering work on the CPU: GPU Resident Drawer (URP)",
+   "by": "Unity",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Manual/urp/gpu-resident-drawer.html",
+   "why": "What Unity 6 does for you: Mesh Renderers go through BatchRendererGroup as instanced batches, with optional GPU occlusion culling. Lists the requirements and the platforms that are left out."
+  },
+  {
+   "kind": "docs",
+   "title": "Nanite Virtualized Geometry",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+   "why": "What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw."
+  }
+ ]
+}

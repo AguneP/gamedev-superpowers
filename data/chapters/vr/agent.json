@@ -1,0 +1,292 @@
+{
+ "motion-to-photon": {
+  "prompt": "Read the predicted display-time head pose from the runtime (OpenXR xrLocateViews with the frame's predictedDisplayTime) as late as possible in the frame, and never cache poses across frames. Keep the render pipeline to one frame in flight. Submit depth (and motion vectors where supported) so the compositor can reproject. Measure motion-to-photon latency with the platform's performance tools and keep the app's share within the frame budget.",
+  "symptoms": [
+   "world swims when turning the head",
+   "VR feels laggy",
+   "nausea during head turns",
+   "world wobbles at turn starts"
+  ],
+  "engines": {
+   "unity": "Let the XR Plugin drive the camera with a Tracked Pose Driver set to Update and Before Render; avoid scripts that move the camera afterward. Check latency with the OVR Metrics Tool or the platform's overlay.",
+   "unreal": "Leave late update enabled on the motion controller and camera components and keep frames in flight at one; use the stat commands and platform tools to check timing.",
+   "godot": "Use XRCamera3D driven by the OpenXR interface and avoid tweening it; keep the renderer at the headset's refresh with V-Sync handled by the XR runtime."
+  },
+  "vr": "This lesson is VR-specific; it is the first number to check when a VR build feels wrong.",
+  "avoid": "Do not add camera smoothing, lag or interpolation to the head pose in VR, even for cinematic moments; move the world or fade instead.",
+  "verify": "Check the runtime's reported motion-to-photon or app latency in its performance overlay during fast head turns; keep it stable. Film a high-speed video of the headset lens and a physical marker while turning (the method Carmack describes) to measure end-to-end latency. Confirm no script modifies the camera after the tracked pose is applied.",
+  "terms": [
+   "motion-to-photon latency",
+   "head tracking latency",
+   "pose prediction",
+   "late latching",
+   "predicted display time",
+   "swimming"
+  ]
+ },
+ "vr-comfort": {
+  "prompt": "Ship comfort options on by default and let players turn them off: snap turn (30° or 45° steps, no animation) with smooth turn as an option, a movement vignette that fades in with speed, teleport as a locomotion choice with a fade under 0.2 s, constant-speed movement with instant starts and stops, no camera bob, and never rotate, shake or move the camera without player input.",
+  "symptoms": [
+   "players feel sick after a few minutes of moving",
+   "turning with the stick makes people nauseous",
+   "playtesters close their eyes during cutscenes"
+  ],
+  "engines": {
+   "unity": "XR Interaction Toolkit: Snap Turn Provider, Continuous Turn Provider, Teleportation Provider and the Tunneling Vignette controller.",
+   "unreal": "VR Template: teleport and snap turn in the pawn Blueprint; add a post-process or stereo-layer vignette driven by velocity.",
+   "godot": "Godot XR Tools: movement_turn (snap/smooth), function_teleport and a vignette scene."
+  },
+  "vr": "Meta's VRC requirements and PlayStation's TRCs both expect comfort options. Comfort ratings on the Meta store depend on locomotion choices; PSVR2 titles show comfort information on the store page.",
+  "avoid": "Do not add vignette and snap-turn machinery to a game with no artificial locomotion and no camera movement, such as a seated game with fixed viewpoint or room-scale-only walking; there is nothing to soften. If you have smooth movement, smooth turning, vehicles or camera animation, add options and leave them on by default. Never ease the snap turn, never keep the vignette always on, and never move the camera without input (no head bob, no moving cutscenes). Do not make teleport the only choice if the game needs continuous movement.",
+  "verify": "Unit test: one snap turn changes yaw by exactly the step (30 or 45 degrees) in a single frame, and the head's world position moves less than 1 cm (the rig rotates around the head). Assert vignette strength is 0 at rest, rises with speed with no frame-to-frame jump above a small limit, and returns to 0 within about 0.5 s after stopping. Assert the teleport fade is 0.2 s or less, movement speed is constant, and the rig only rotates or moves on player input. Playtest 15 minutes with people prone to motion sickness and record a 0-10 discomfort score every 5 minutes.",
+  "terms": [
+   "motion sickness",
+   "VR sickness",
+   "simulator sickness",
+   "cybersickness",
+   "snap turning",
+   "teleport locomotion",
+   "teleportation",
+   "tunneling vignette",
+   "comfort vignette",
+   "locomotion",
+   "smooth locomotion",
+   "vection"
+  ]
+ },
+ "world-scale-ipd": {
+  "prompt": "Author the world at 1 unit = 1 meter, never scale the XR rig or camera to make the player bigger or smaller (scale the world deliberately instead, and only as a design choice), use the runtime's eye poses for the IPD, use the floor-level tracking origin so the player's real height is used, and check doors (2 m), tables (0.75 m) and steps in the headset with a known reference object.",
+  "symptoms": [
+   "the world looks like a dollhouse",
+   "player feels like a giant or a child",
+   "objects look the wrong distance away",
+   "seated and tall players see the floor at the wrong height"
+  ],
+  "engines": {
+   "unity": "Model at 1 unit = 1 m. XR Origin with Tracking Origin Mode = Floor; never scale the XR Origin's camera; eye poses (and IPD) come from the XR provider.",
+   "unreal": "World to Meters (default 100, i.e. 1 uu = 1 cm) in World Settings; changing it scales the player's perceived size. Use Floor tracking origin (SetTrackingOrigin).",
+   "godot": "1 unit = 1 m; XROrigin3D.world_scale exists for deliberate scaling; use the floor reference space."
+  },
+  "vr": "Quest and PSVR2 have physical IPD adjustment and report the eye poses through the runtime; PC headsets vary. Test with a 2 m door and a 0.75 m table next to a real one.",
+  "avoid": "Never scale the XR rig or camera to make the player taller or shorter, hard-code an IPD of 64 mm, or add a fixed eye height on top of a floor-level origin. For a giant or a mouse, change the world scale deliberately and keep it constant. If testers say the world looks like a dollhouse or that they feel tiny, the cause is camera separation or art scale, so fix those instead of compensating with the rig.",
+  "verify": "Print at startup: rig scale (assert 1, 1, 1), world scale (Unreal World to Meters 100), tracking origin (floor), and the IPD read from the runtime in mm (assert it is between 50 and 75 and not a constant). Assert camera height equals the tracked head height within 2 cm for a standing and a seated session. Measure imported asset bounds: a door should be about 2 m and a table about 0.75 m within 5%. In the headset, stand next to a known 1.8 m reference object.",
+  "terms": [
+   "IPD",
+   "interpupillary distance",
+   "VR scale",
+   "giant feeling",
+   "miniature world effect",
+   "World to Meters",
+   "VR world scale",
+   "stereo separation",
+   "tracking origin",
+   "floor level origin",
+   "XR Origin",
+   "world_scale"
+  ]
+ },
+ "haptics": {
+  "prompt": "Route all haptics through one service: UI clicks are a single 15 ms pulse at 0.3 amplitude, impacts scale amplitude with impact speed (clamped 0.1–1.0) and last 20–60 ms, continuous contacts update amplitude every frame from force or velocity, only one effect per hand plays at a time with priority by strength, and every effect has an intensity setting (including off) in the options.",
+  "symptoms": [
+   "haptics feel like a cheap buzz",
+   "players cannot tell a light tap from a heavy hit",
+   "controller vibrates constantly and players turn it off"
+  ],
+  "engines": {
+   "unity": "XR: InputDevice.SendHapticImpulse / XRBaseController.SendHapticImpulse; Meta Haptics SDK for designed clips; PS5 controller haptics through the platform SDK.",
+   "unreal": "Haptic Feedback Effect assets (curve, buffer, sound wave) played with PlayHapticEffect on the player controller; Force Feedback for gamepads.",
+   "godot": "XRController3D.trigger_haptic_pulse(action, frequency, amplitude, duration, delay)."
+  },
+  "vr": "Quest Touch Plus/Pro and PSVR2 Sense controllers play detailed waveforms (and PSVR2 adds headset haptics and adaptive triggers); OpenXR's basic vibration is amplitude + frequency + duration. Always offer an intensity slider including off.",
+  "avoid": "Do not play haptics for ambient events the player did not cause, do not vibrate both hands for a one-handed action, and do not stack effects on one motor. Skip a custom waveform pipeline in a small project: a pulse with amplitude and a 20 to 60 ms length covers most needs. Hand tracking and some headsets have no motors, so check support and skip quietly. Always give an intensity setting, including off.",
+  "verify": "Unit test the haptic service with a fake device: a UI click sends one 15 ms pulse at 0.3 amplitude; impacts at speeds from 0.1 to 10 m/s give amplitude that rises with speed and stays within 0.1 to 1.0; only one effect per hand plays and the stronger wins; a one-handed action sends nothing to the other hand; intensity set to 0 sends zero calls. Log amplitude and duration over 5 minutes of play and assert no maximum-amplitude buzz lasts longer than about 100 ms. Then check feel on the device, since the editor does not vibrate.",
+  "terms": [
+   "vibration",
+   "rumble",
+   "force feedback",
+   "controller vibration",
+   "haptic feedback",
+   "Meta Haptics SDK",
+   "DualSense haptics",
+   "adaptive triggers",
+   "SendHapticImpulse",
+   "PlayHapticEffect",
+   "trigger_haptic_pulse",
+   "tactile feedback"
+  ]
+ },
+ "physics-hands": {
+  "prompt": "Drive each hand as a rigid body toward the controller pose with velocity tracking in FixedUpdate (linear velocity = delta / dt, capped; angular velocity from the rotation delta), enable continuous collision detection, keep the rendered hand on the physics body, show a ghost at the tracked pose when the gap exceeds ~3 cm, and teleport the body to the controller if the gap exceeds ~30 cm or it gets stuck.",
+  "symptoms": [
+   "hands go through walls and tables",
+   "held weapons pass through shields and enemies",
+   "pushing a door with the hand does nothing",
+   "hand jitters or explodes when pressed into geometry"
+  ],
+  "engines": {
+   "unity": "Rigidbody per hand driven in FixedUpdate (velocity tracking) or a ConfigurableJoint to a kinematic target; CollisionDetectionMode.ContinuousDynamic; ignore collisions between a hand and what it holds.",
+   "unreal": "Physics Handle or a physics-constraint to the motion controller; set physics linear/angular velocity each substep; enable CCD on the hand bodies.",
+   "godot": "RigidBody3D per hand with linear_velocity set in _physics_process, or Godot XR Tools' physics hand; enable continuous_cd."
+  },
+  "vr": "Applies equally to Quest, PSVR2 and PC VR. Tracking runs faster than physics on most headsets, so interpolate the rendered hand and keep the physics step at 72–120 Hz to match the display.",
+  "avoid": "Do not use physics hands for UI pointers or games where hands only grab and release; kinematic hands are enough and cannot launch props. Do not drive the hand with transform.position, and do not fix jitter or tunnelling by raising the force: use velocity tracking in the fixed step with a cap and continuous collision detection. Budget for it on mobile VR with many rigid bodies. If nothing in the world can be pushed or blocked, skip it.",
+  "verify": "Push the hand into a wall and assert penetration stays under 1 cm and the ghost hand shows when the gap exceeds 3 cm. Swing toward a thin wall at 10 m/s, 1,000 times, and assert zero tunnelling. Hit a 1 kg prop and assert the speed it gets is under your cap. Move the controller 40 cm away and assert the hand snaps back within one frame. Log the hand-to-controller gap each physics step; the median in free motion should be under 1 cm. Check the held object does not collide with the holding hand.",
+  "terms": [
+   "physical hands",
+   "hand physics",
+   "hands clip through walls",
+   "hand collision",
+   "ConfigurableJoint hands",
+   "Boneworks",
+   "physics-based hand interaction",
+   "VR grabbing",
+   "grab interaction",
+   "Physics Handle",
+   "hand presence"
+  ]
+ },
+ "vr-ui": {
+  "prompt": "Place UI in world space or body space, not locked to the head (except small transient indicators). Size text and targets by visual angle: compute size = 2 × distance × tan(angle/2) and keep body text at about 1° or more and interactive targets around 3°; check the resulting pixel height against the headset's pixels per degree. Put direct-touch UI within about 0.45 m and ray-cast UI at 1 m or more, slightly below eye level and within about ±30° of forward. Use bold weights and high contrast; avoid thin fonts and stereo depth effects on text.",
+  "symptoms": [
+   "VR text is blurry or hard to read",
+   "menu follows the head uncomfortably",
+   "players struggle to press UI buttons",
+   "eyestrain in menus"
+  ],
+  "engines": {
+   "unity": "Use a world-space Canvas (XR Interaction Toolkit's UI setup) scaled so 1 unit is 1 m, with TextMeshPro SDF text; use a lazy-follow component for body-locked panels.",
+   "unreal": "Use a Widget Component in world space with a Widget Interaction Component on the controller; set draw size and scale from the angular size formula.",
+   "godot": "Render the UI in a SubViewport shown on a MeshInstance3D quad in world space and route controller ray hits to it as input events."
+  },
+  "vr": "This lesson is VR-specific; the same rules apply to mixed reality, where UI also has to stay readable against the real room.",
+  "avoid": "Do not port a flat-screen HUD as a head-locked overlay. Do not place large UI at the edges of the field of view, where lenses blur it and the player must turn their head.",
+  "verify": "For every text style compute its angular size at the intended distance and its pixel height on each target headset; log any below the minimum. In the headset, have testers read UI at arm's length without leaning in. Check panels stay within ±30° of forward and below eye level in seated and standing play.",
+  "terms": [
+   "VR UI",
+   "world-space UI",
+   "angular size",
+   "pixels per degree",
+   "PPD",
+   "head-locked",
+   "body-locked",
+   "diegetic UI"
+  ]
+ },
+ "single-pass-stereo": {
+  "prompt": "Use single-pass instanced (multiview) stereo, make every custom shader stereo-aware (use the engine's stereo macros for eye index and matrices), render post-processing into texture arrays per eye, and check every custom effect in both eyes in the headset or with the stereo preview.",
+  "symptoms": [
+   "CPU render thread doubles in VR",
+   "a custom shader only shows in one eye",
+   "post effect is offset or missing in the right eye",
+   "draw calls twice as high as the flat build"
+  ],
+  "engines": {
+   "unity": "XR Plug-in Management → Stereo Rendering Mode = Single Pass Instanced (Multiview on Android). Custom shaders need UNITY_VERTEX_INPUT_INSTANCE_ID / UNITY_VERTEX_OUTPUT_STEREO and the setup macros; use TEXTURE2D_X for screen textures.",
+   "unreal": "Project Settings → Rendering → VR: Instanced Stereo (PC/console) and Mobile Multi-View (Quest). Custom HLSL uses ResolvedView / the stereo view index.",
+   "godot": "Multiview is used automatically with OpenXR (Vulkan); custom shaders use VIEW_INDEX and the per-view matrices."
+  },
+  "vr": "Quest: Multiview is the default and required for performance. PSVR2: single-pass/instanced stereo through the PS5 XR provider. PC VR: single pass instanced in Unity, Instanced Stereo in Unreal.",
+  "avoid": "Do not leave multi-pass on as the answer to one-eye shader bugs: switch to it only to confirm the bug is a missing stereo macro, then fix the shader. Do not enable single-pass on hardware or APIs that do not support it. It only cuts CPU and draw cost, so check the CPU render time before switching modes to chase a GPU problem. Do not judge draw calls in the flat editor view; measure in the headset.",
+  "verify": "Print the active stereo rendering mode at startup (assert Single Pass Instanced or Multiview) and log draw calls and CPU render-thread ms per frame in the headset, then compare with multi-pass on the same scene; expect roughly half the draw calls. Capture both eyes for every custom shader and post effect and assert each eye shows the effect. Put a marker that only the right eye should show in a screen-space effect and check it appears in the right eye and not the left.",
+  "terms": [
+   "single pass instanced",
+   "multiview",
+   "instanced stereo",
+   "OVR_multiview",
+   "mobile multiview",
+   "stereo instancing",
+   "multi-pass stereo",
+   "stereo rendering mode",
+   "double draw calls VR",
+   "SPI",
+   "UNITY_VERTEX_OUTPUT_STEREO",
+   "render both eyes"
+  ]
+ },
+ "foveated-rendering": {
+  "prompt": "Enable foveated rendering through the platform's API (variable rate shading, fragment density maps or the vendor's foveation levels), start at the medium level, use eye-tracked foveation where the headset has it, keep text and HUD out of the low-rate rings, and verify by capturing the shading-rate image and by glancing at the edges in the headset for shimmer.",
+  "symptoms": [
+   "GPU-bound in VR even though the scene is simple",
+   "blocky or shimmering pixels at the edge of the headset view",
+   "standalone headset too hot or dropping frames on fill-rate heavy scenes"
+  ],
+  "engines": {
+   "unity": "URP: XRDisplaySubsystem.foveatedRenderingLevel (0–1) and foveatedRenderingFlags = GazeAllowed for eye tracking; Meta and PS5 XR providers map it to their hardware path.",
+   "unreal": "Variable Rate Shading (r.VRS.Enable) with the XR fixed/eye-tracked foveation image generator (xr.VRS.FoveationLevel, xr.VRS.GazeTrackedFoveation); MetaXR plugin exposes Quest foveation levels.",
+   "godot": "OpenXR: Foveation Level and Dynamic Foveation in the XR settings (Vulkan mobile renderer, fragment density map)."
+  },
+  "vr": "Quest: fixed foveation everywhere, eye-tracked on Quest Pro. PSVR2: eye-tracked foveation is the main GPU saving and is expected for most titles. PC VR: VRS-based foveation on NVIDIA and AMD; eye-tracked on Varjo and Pimax with eye tracking.",
+  "avoid": "Do not expect a gain when the frame is CPU-bound or vertex-bound: foveation only reduces pixel shading. Quick test: lower the render resolution; if GPU time does not fall clearly, foveation will not help either. Do not set it to the highest level without checking the edges inside the headset, and keep text and HUD out of the low-rate rings. Full-resolution post-processing can erase the saving. Use eye-tracked foveation only where the headset has eye tracking and the player allows it; otherwise use fixed.",
+  "verify": "On a fixed path in the headset, log GPU ms with foveation off, low, medium and high, and CPU ms too. Assert GPU time falls at each step and CPU time is unchanged, and pick the lowest level that meets the budget. Capture the shading-rate image to see the rings. Take a headset video while glancing sideways and check for shimmer or blockiness, and read text placed in the periphery.",
+  "terms": [
+   "FFR",
+   "fixed foveated rendering",
+   "eye-tracked foveation",
+   "ETFR",
+   "dynamic foveation",
+   "VRS",
+   "variable rate shading",
+   "foveation",
+   "fragment density map",
+   "gaze-tracked rendering",
+   "Tier 2 VRS"
+  ]
+ },
+ "reprojection": {
+  "prompt": "Treat reprojection as a safety net, not a frame rate: budget every frame to finish under the display refresh (11.1 ms at 90 Hz, 8.3 ms at 120 Hz) with ~1 ms spare, submit the predicted head pose and depth (and motion vectors where the platform supports it) with every frame, and track missed and reprojected frames in your performance capture. If the game cannot hold the rate, drop to a half-rate mode the platform reprojects deliberately (e.g. 60→120 Hz) rather than missing frames at random.",
+  "symptoms": [
+   "the world judders when I turn my head",
+   "moving objects stutter in the headset but the PC fps counter looks fine",
+   "black or smeared edges at the side of the view during fast turns",
+   "wobbly, warping edges around hands and moving objects"
+  ],
+  "engines": {
+   "unity": "XR Plug-in Management + OpenXR/Oculus/PS5 XR provider handles pose prediction and submission. Enable depth submission; on Quest use Application SpaceWarp (URP, motion-vector pass) for deliberate half rate. Profile with the OVR Metrics Tool or the PSVR2 performance HUD, not the editor fps.",
+   "unreal": "OpenXR plugin submits depth (xr.OpenXRAllowDepthLayer / XR depth submission) and predicts poses. Quest: enable Application SpaceWarp in the MetaXR plugin. Use `stat unit` / `stat gpu` and the headset's frame-timing tools for missed frames.",
+   "godot": "OpenXR handles prediction and submission; enable 'Submit Depth Buffer' in the OpenXR settings. Use the runtime's tools (OVR Metrics, SteamVR frame timing) to see reprojected frames."
+  },
+  "vr": "Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→120 Hz reprojection is a supported mode; native 90/120 must hold the rate. SteamVR: Motion Smoothing kicks in automatically when frames are missed; the Frame Timing graph shows reprojected frames.",
+  "avoid": "Do not use reprojection, SpaceWarp or motion smoothing as the fix for a scene that is too slow; it is a safety net, and the half-rate modes add warping artifacts. Turn a half-rate mode on only after optimizing and still missing full rate. Do not write your own timewarp on top of OpenXR; the compositor does it. Reprojection hides missed frames, so the frame counter can look fine while the player sees judder: check the runtime's missed-frame counters, not an fps readout. Submit real depth with correct near and far planes, or the warp artifacts get worse.",
+  "verify": "On the headset, record CPU and GPU ms per frame for 60 s over a representative path. Assert p99 stays below the refresh budget minus about 1 ms (about 10 ms at 90 Hz, 7.3 ms at 120 Hz). Read the runtime's missed or reprojected frame counter (OVR Metrics Tool, SteamVR frame timing, PSVR2 performance HUD) and assert it is zero in steady play and stays at a handful per minute at worst. Confirm in the runtime log that depth submission is on. If you use a half-rate mode, record video of a fast-moving object and look for warping.",
+  "terms": [
+   "timewarp",
+   "asynchronous timewarp",
+   "ATW",
+   "asynchronous spacewarp",
+   "ASW",
+   "Application SpaceWarp",
+   "AppSW",
+   "motion smoothing",
+   "SteamVR motion smoothing",
+   "judder",
+   "missed frames VR",
+   "late latching"
+  ]
+ },
+ "vr-frame-budget": {
+  "prompt": "Budget every VR frame at 1000 / refresh ms minus 1–2 ms of margin for the compositor and spikes, separately for CPU and GPU. Use single-pass (multiview) stereo, fixed or eye-tracked foveation, and 4× MSAA instead of TAA and heavy post-processing on mobile. Add adaptive resolution that lowers render scale when GPU time exceeds about 85% of budget and raises it below about 70%. Profile on the headset with the platform tools (OVR Metrics Tool, SteamVR frame timing) and track stale or reprojected frames per minute.",
+  "symptoms": [
+   "VR frame rate drops",
+   "judder in VR",
+   "stale or reprojected frames",
+   "headset overheats or throttles"
+  ],
+  "engines": {
+   "unity": "Enable Single Pass Instanced or Multiview in XR Plug-in Management, set MSAA 4× on the URP asset, use XRSettings.renderViewportScale or Dynamic Resolution, and profile with OVR Metrics Tool and the Unity Profiler on device.",
+   "unreal": "Enable Mobile Multi-View and Instanced Stereo, use the Mobile HDR off path on standalone, set vr.PixelDensity and use dynamic resolution; profile with RenderDoc for Quest and stat GPU.",
+   "godot": "Use the Mobile or Compatibility renderer for standalone headsets, enable foveation in the OpenXR settings, and lower Viewport scaling_3d_scale when GPU time is too high."
+  },
+  "vr": "This lesson is VR-specific; missed frames are a comfort problem, not only a visual one.",
+  "avoid": "Do not chase higher refresh rates (120 Hz) if the content cannot hold them; a stable 72 or 90 Hz is better than a 120 Hz that reprojects.",
+  "verify": "Run a scripted worst-case path on the target headset for 10 minutes and log CPU time, GPU time, stale frames and render scale per second; stale frames should be zero outside loading. Confirm GPU time stays under about 85% of budget at the chosen settings, and that adaptive resolution recovers within a second after a spike.",
+  "terms": [
+   "VR frame budget",
+   "render scale",
+   "adaptive resolution",
+   "stale frames",
+   "GPU bound",
+   "OVR Metrics Tool",
+   "multiview"
+  ]
+ }
+}

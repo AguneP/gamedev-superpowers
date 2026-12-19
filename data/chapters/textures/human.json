@@ -1,0 +1,543 @@
+[
+ {
+  "slug": "texture-filtering",
+  "num": "31",
+  "name": "Texture filtering",
+  "level": "intro",
+  "tagline": "How a picture looks when it changes size",
+  "text": "Your tiny bird looks crisp at five times its size. At five and a half, one eye wobbles as you scroll. ==Nearest filtering== picks one source square, or ==texel==, so some squares get an extra screen pixel. ==Bilinear filtering== blends four neighbors to smooth the jump. You pay for that smoother movement with softer edges.",
+  "sections": [
+   [
+    "When to use it",
+    "Check it on every import, because most engines default to linear and turn pixel art into a blur. Use nearest also for textures that store data, such as IDs or lookup tables, where a mix of two values means nothing."
+   ],
+   [
+    "Implementation example",
+    "```\nhero.filter = NEAREST\nhero.mipmaps = false\nwall.filter = LINEAR\nwall.mipmaps = true\n\n// pixel art at any window size\nwhole = floor(min(window.w / GAME_W, window.h / GAME_H))\ndraw(game, target, scale: whole, filter: NEAREST)\ndraw(target, window, filter: LINEAR)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Mixing pixel art of different scales on one screen. Moving the sprite by fractions of a pixel and blaming the filter for the shimmer; round the position to the art's own grid. Expecting linear filtering to calm a distant floor, when that is the job of mipmaps. Compressing pixel art as if it were a photo, which adds colored dirt around edges."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "pixel-scaling",
+    "Integer pixel scaling"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ]
+  ]
+ },
+ {
+  "slug": "texture-atlas",
+  "num": "29",
+  "name": "Texture atlas",
+  "level": "intro",
+  "tagline": "Pack many small pictures into one",
+  "text": "Open the inventory and the renderer switches pictures for every potion and sword. A ==texture atlas== packs those icons onto one sheet so compatible draws can share it. Zoom out and a potion may pick up a yellow rim from the next coin. Repeating edge colors into a strip of ==padding== protects the border, at the cost of space on the sheet.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for interface icons, 2D sprites, fonts, tiles and small props. Group by when things are on screen, for example one atlas per biome, not one for the whole game. A texture array is better for tiling ground textures, which cannot repeat inside an atlas."
+   ],
+   [
+    "Implementation example",
+    "```\n// build step\nfor s in sprites.sortedBy(height, descending):\n    s.rect = packer.place(s.width + 2 * PAD, s.height + 2 * PAD)\n    atlas.copy(s.pixels, s.rect, repeatEdges: PAD)\n\n// when drawing\nuv = (s.rect.min + PAD + corner * s.size) / atlas.size\nbatch.add(position, uv)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Leaving no padding, so a thin line of the neighbor shows along the edge when the sprite scales. Placing sprites from different screens in one atlas, which keeps it all in memory for a single icon. Expecting one draw call when a different shader or a piece of text sits between the sprites in draw order. Editing the packed image by hand, so the next build erases the change."
+   ]
+  ],
+  "related": [
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ]
+  ]
+ },
+ {
+  "slug": "mipmaps",
+  "num": "32",
+  "name": "Mipmaps",
+  "level": "intro",
+  "tagline": "Smaller copies for distant surfaces",
+  "text": "A checkerboard road turns into flashing dots near the horizon. Each screen pixel covers many squares, but one sample may land on black or white. ==Mipmaps== store smaller, prefiltered copies so distant checks settle into gray. A full chain for a square texture costs about a third more memory. On a road seen at a slant, ==anisotropic filtering== takes extra samples along the long footprint to keep lane lines sharp.",
+  "sections": [
+   [
+    "When to use it",
+    "Use them for nearly everything in a 3D scene. Turn them off for interface art, pixel art and lookup tables. Besides looking better, they are faster, because the GPU reads small textures that fit its cache."
+   ],
+   [
+    "Implementation example",
+    "```\nlevel = 0\nwhile image.size > 1:\n    texture.setLevel(level, image)\n    image = halve(image)  // average each 2 x 2 block\n    level += 1\ntexture.setLevel(level, image)  // 1 x 1\n\n// what the GPU does for each pixel\nlevel = log2(texture pixels covered by one screen pixel)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blaming mipmaps for a blurry road; turn on anisotropic filtering first. Forcing sharper levels with a negative bias, which brings the sparkle back. Using them on leaves and fences without care: the cutout gets thinner at each level and trees go bald in the distance. Packing an atlas with tight gaps, so neighbors mix at small sizes."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
+   ]
+  ],
+  "brain": {
+   "fact": "The visual system analyzes images through channels tuned to bands of spatial frequency, and contrast sensitivity is highest at middle frequencies. Detail too fine for the screen aliases into lower-frequency moiré and shimmer, which lands where the eye is most sensitive. Mipmaps remove that detail before it can alias.",
+   "source": {
+    "kind": "paper",
+    "title": "Application of Fourier analysis to the visibility of gratings",
+    "by": "F. W. Campbell, J. G. Robson",
+    "year": 1968,
+    "venue": "Journal of Physiology 197(3)",
+    "doi": "10.1113/jphysiol.1968.sp008574",
+    "why": "Contrast sensitivity across spatial frequency, and independent channels tuned to spatial-frequency bands."
+   }
+  }
+ },
+ {
+  "slug": "gamma-linear",
+  "num": "54",
+  "name": "Gamma and linear color",
+  "level": "core",
+  "tagline": "do the light math on light, not on pixel values",
+  "text": "Two overlapping lamps leave a dirty band across a white wall. The lamps are fine, but the math added the wrong numbers. Image files store brightness on a curved scale called ==sRGB==, which spends more of its values on dark tones, where your eyes notice small steps. The numbers on that scale are not amounts of light.\n\nThe gap is large. Halfway between black and white in the file, 0.5, is only about 21% of white's light. Half of white's light is stored as about 0.74, or 188 out of 255. So decode each color to ==linear light==, add and blend there, and encode once at the end for the display.\n\nCompare the two blends in the demo. Mixed as stored numbers, the middle between red and green turns to mud. Mixed as light, it stays bright. Then move the lamps together and watch where they meet.\n\nThe catch is bookkeeping. Only colors are stored on the curve. A roughness of 0.5 is a plain measurement, and if the importer treats it as a color it becomes 0.21, so the surface looks far shinier than the artist made it. Mark color textures as sRGB and leave normal, roughness and mask textures alone.",
+  "sections": [
+   [
+    "When to use it",
+    "Always for 3D rendering. Gamma-space workflows only survive on very old hardware or in purely 2D games that never light anything."
+   ],
+   [
+    "Implementation example",
+    "```\nalbedo = srgbToLinear(texture(albedoMap, uv))     // done by the sampler if the texture is flagged sRGB\nnormal = texture(normalMap, uv)                   // data: never converted\nlit = albedo * (light1 + light2)                  // add light in linear\nout = linearToSrgb(tonemap(lit))                  // once, at the end\n```"
+   ],
+   [
+    "Common mistakes",
+    "Normal maps or masks imported as sRGB. Converting twice (texture flagged sRGB and a manual pow(2.2) in the shader). Blending UI in linear and then tweaking colors by eye to compensate. Comparing colors between a gamma-space mockup and a linear engine."
+   ]
+  ],
+  "related": [
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ]
+  ],
+  "brain": {
+   "fact": "Perceived brightness follows a power law of luminance with an exponent around 0.33-0.5, so we are far more sensitive to differences between dark tones than bright ones. Gamma encoding spends more of the 8-bit codes on dark values for that reason, while lighting maths must be done in linear space.",
+   "source": {
+    "kind": "paper",
+    "title": "On the psychophysical law",
+    "by": "S. S. Stevens",
+    "year": 1957,
+    "venue": "Psychological Review 64(3)",
+    "doi": "10.1037/h0046162",
+    "why": "Perceived magnitude follows a power law of intensity, with exponent ~0.33 for brightness and ~0.6 (re: energy) for loudness."
+   }
+  }
+ },
+ {
+  "slug": "pbr-maps",
+  "num": "35",
+  "name": "PBR maps",
+  "level": "core",
+  "tagline": "Describe the material, and let light do the rest",
+  "text": "Scratches on a painted helmet should flash when you turn it. If you paint the flash into the color, it follows the helmet forever. Store pigment in ==base color==, highlight spread in ==roughness== and exposed metal in ==metalness==. Each extra map costs a read, so artists often pack independent controls into different channels of one data texture.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when materials must look right under changing light, and when several artists need to agree on what a value means. Flat, cartoon or pixel styles can skip it. Even then, separating color from shading is a useful habit."
+   ],
+   [
+    "Implementation example",
+    "```\nbase  = sample(baseColorMap, uv)  // sRGB to linear\npacked = sample(packedMap, uv)  // occlusion, roughness, metal\nrough = packed.g\nmetal = packed.b\n\ndiffuse  = base * (1 - metal)\n// metal tints its reflection\nspecular = lerp(0.04, base, metal)\ncolor = direct(diffuse, specular, rough) + environment(specular, rough) * packed.r\n```"
+   ],
+   [
+    "Common mistakes",
+    "Painting rust at half metal; rust is not metal, so it is 0 next to bare steel at 1. Using very dark base colors, when even coal reflects about 4%. Judging metal in a scene with nothing around it, where it looks black. Feeding a smoothness map into a roughness slot, which swaps shiny and dull. Giving a surface one roughness value everywhere, so it looks like plastic."
+   ]
+  ],
+  "related": [
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ]
+  ]
+ },
+ {
+  "slug": "normal-map",
+  "num": "34",
+  "name": "Normal map",
+  "level": "core",
+  "tagline": "Painted light that makes a flat wall look rough",
+  "text": "A brick wall looks carved until you see the perfectly straight edge. A ==normal map== tilts the direction used for lighting at each texel. Its directions usually live in ==tangent space==, a frame that follows the texture across the mesh. Matching that frame to the baker costs vertex data and care at seams. No amount of tilt changes the outline.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for brick, fabric, skin, scratches and panel lines, and to put the detail of a sculpt with millions of triangles on a game model with a few thousand. Use real geometry when the shape shows against the sky, or when the player gets very close at a low angle."
+   ],
+   [
+    "Implementation example",
+    "```\nn = sample(normalMap, uv).xyz * 2 - 1\nn.xy *= STRENGTH\nn = normalize(tangent * n.x + bitangent * n.y + normal * n.z)\n\nbrightness = max(0, dot(n, toLamp))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Loading it as a color texture, which bends every arrow and leaves strange, soft light. Seeing dents where there should be bumps and repainting the map; flip the green channel. Adding so much strength that the surface looks like wet plastic. Baking with one tangent method and rendering with another, which shows seams. Rotating the UVs of a finished map, when the arrows do not turn with it."
+   ]
+  ],
+  "related": [
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ]
+  ]
+ },
+ {
+  "slug": "height-maps",
+  "num": "58",
+  "name": "Height maps",
+  "level": "core",
+  "tagline": "one gray image, a whole landscape",
+  "text": "A smooth hill comes back from export as stairs. A ==height map== gives each grid point an elevation. Across 800 m, 256 levels put steps about 3.14 m apart. Sixteen bits reduce that to about 12 mm, at twice the raw storage per sample. Even perfect height precision leaves only one elevation per point, so caves still need separate geometry.",
+  "sections": [
+   [
+    "When to use it",
+    "Terrain and large outdoor ground; displacement on rocks, walls and floors seen up close or at grazing angles; any time an artist wants to paint shape instead of modeling it. Skip POM on surfaces seen head-on or from far away, where a normal map looks the same for a fraction of the cost."
+   ],
+   [
+    "Implementation example",
+    "```\n// terrain: one vertex per height-map texel, LOD by stepping over texels\nfor z in 0..N step lodStep: for x in 0..N step lodStep:\n    h = heightMap16[x, z] / 65535 * maxHeight\n    vertex(x * cellSize, h, z * cellSize)\nnormal(x, z) = normalize(vec3(h(x-1,z) - h(x+1,z), 2 * cellSize, h(x,z-1) - h(x,z+1)))\n// surface detail: parallax occlusion mapping in the fragment shader\nsteps = mix(32, 8, abs(dot(N, V)))           // more steps at grazing angles\nuvStep = (V.xy / V.z) * depthScale / steps\nwhile layerDepth < sampleHeight(uv): uv -= uvStep; layerDepth += 1 / steps\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using an 8-bit height map for terrain, which gives visible stair steps. Taking normals from the triangle mesh instead of the height field, so lighting shows the grid. Cracks between LOD levels. A fixed POM sample count, which either costs too much head-on or swims at grazing angles. Forgetting that POM does not change the silhouette or the collision."
+   ]
+  ],
+  "related": [
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ]
+  ],
+  "family": {
+   "intro": "A height map can fake depth in the pixel shader, displace real geometry, or drive a whole terrain. Each step up costs more but holds up at more angles.",
+   "rows": [
+    {
+     "name": "Normal map from height",
+     "when": "1978 → (bump mapping)",
+     "idea": "Turn height differences into normals and only change the lighting; the surface stays flat.",
+     "cost": "lowest",
+     "good": "cheap, works everywhere",
+     "bad": "no parallax: silhouettes and grazing angles give it away",
+     "src": {
+      "kind": "paper",
+      "title": "Simulation of wrinkled surfaces",
+      "by": "James F. Blinn",
+      "year": 1978,
+      "venue": "SIGGRAPH '78",
+      "doi": "10.1145/965139.507101"
+     }
+    },
+    {
+     "name": "Parallax mapping",
+     "when": "2001",
+     "idea": "Shift the texture lookup once along the view direction by the height at that pixel.",
+     "cost": "low",
+     "good": "one extra texture read, convincing at steep viewing angles",
+     "bad": "swims and smears at grazing angles; no self-occlusion",
+     "src": {
+      "ref": "Parallax Mapping"
+     }
+    },
+    {
+     "name": "Parallax occlusion mapping (POM)",
+     "when": "2006, ATI",
+     "idea": "Ray-march through layers of the height field until the ray dips under the surface; bumps hide each other, and a second march gives soft self-shadows.",
+     "cost": "medium (scales with steps)",
+     "good": "self-occlusion and shadows from a flat quad",
+     "bad": "flat silhouettes; stair-stepping with too few steps; costly at high step counts",
+     "src": {
+      "ref": "Dynamic parallax occlusion mapping with approximate soft shadows"
+     }
+    },
+    {
+     "name": "Relief mapping",
+     "when": "2005",
+     "idea": "Linear search to find the first step under the surface, then a binary search to refine the hit.",
+     "cost": "medium",
+     "good": "sharper intersections than plain layer stepping",
+     "bad": "linear search can still skip thin features",
+     "src": {
+      "ref": "Real-time relief mapping on arbitrary polygonal surfaces"
+     }
+    },
+    {
+     "name": "Cone step mapping",
+     "when": "2007",
+     "idea": "Precompute, per texel, the widest empty cone above it; the ray can jump that far safely in one step.",
+     "cost": "low–medium per pixel, plus an offline bake",
+     "good": "far fewer steps for the same quality",
+     "bad": "needs a preprocessing pass and an extra texture channel",
+     "src": {
+      "ref": "Relaxed Cone Stepping for Relief Mapping"
+     }
+    },
+    {
+     "name": "Tessellation / displacement",
+     "when": "2009 → (Direct3D 11)",
+     "idea": "Subdivide the mesh on the GPU and move the new vertices by the height: real geometry with real silhouettes.",
+     "cost": "high triangle counts",
+     "good": "correct silhouettes, shadows and collisions can match",
+     "bad": "small triangles are inefficient on GPUs; needs careful LOD",
+     "src": {
+      "kind": "docs",
+      "title": "Tessellation Stages",
+      "by": "Microsoft",
+      "year": 2020,
+      "venue": "Direct3D 11 documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-tessellation"
+     }
+    },
+    {
+     "name": "Terrain height fields",
+     "when": "2004 → (geometry clipmaps)",
+     "idea": "A grid mesh displaced by a 16-bit height map, with rings of detail around the camera streamed and refined as it moves.",
+     "cost": "scales with view distance",
+     "good": "huge worlds from compact data; cheap collision against the same grid",
+     "bad": "no caves or overhangs without extra meshes; 8-bit maps terrace",
+     "src": {
+      "kind": "paper",
+      "title": "Geometry clipmaps: terrain rendering using nested regular grids",
+      "by": "Frank Losasso, Hugues Hoppe",
+      "year": 2004,
+      "venue": "ACM Transactions on Graphics 23(3), SIGGRAPH 2004",
+      "doi": "10.1145/1015706.1015799"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "texture-compression",
+  "num": "355",
+  "name": "Texture block compression",
+  "level": "core",
+  "tagline": "Find the four-by-four squares hiding in a damaged gradient",
+  "text": "A tiny gold star turns brown where it touches a blue banner. With opaque ==BC1==, sixteen texels share two RGB565 endpoints and two interpolated colors. Each texel gets a two-bit choice. That makes eight bytes per 4×4 block, down from 64 bytes of RGBA8. More flexible ==BCn== formats can spend more bits. ==ASTC== keeps 16 bytes per block and lets you choose how many texels share them.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the artwork across block boundaries and raise the zoom until the 4×4 blocks are visible. The encoder picks the farthest color pair in each block and snaps every texel to the nearest of four colors on the line between them. The hue ramp along the bottom fails first, because green, cyan and blue in one block do not lie on one line through RGB. Turn on the error view to see the loss multiplied by eight, and read the PSNR under the right panel. A production encoder searches harder for endpoints, but it cannot add a fifth color."
+   ],
+   [
+    "Why it matters today",
+    "At 6×6, an ASTC block averages about 3.56 bits per texel. At 8×8 that drops to 2. Now more edges compete for the same 128 bits. Check the smallest letters and the ends of normal-map grooves for lost detail. Even the 1×1 mip still takes one full block."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ]
+  ]
+ },
+ {
+  "slug": "texture-streaming",
+  "num": "356",
+  "name": "Texture streaming",
+  "level": "core",
+  "tagline": "Get the sharp copy to the camera before the player notices",
+  "text": "A shop sign stays blurry for a second after a fast turn. The small ==mip levels== were ready, but the sharp copy was still traveling to the GPU. A streamer estimates how many texels the view needs and fits them into a ==residency budget==. Loading early hides delay at the cost of keeping some textures you may never see.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag between signs faster than uploads finish. Compare demand-only requests with an early request for the next sign. Lower the pool limit until keeping a neighbor sharp evicts the previous one."
+   ],
+   [
+    "Common mistakes",
+    "One 2048² BC1 top level needs 2 MiB. Two such requests cannot fit in 3 MiB even if reads are instantaneous. Repeatedly loading and evicting the same mip points to pressure, while idle room and a long queue point to latency."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "virtual-texturing",
+    "Virtual texturing"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
+   ]
+  ]
+ },
+ {
+  "slug": "signed-distance-fields",
+  "num": "106",
+  "name": "Signed distance fields",
+  "level": "deep",
+  "tagline": "store how far each pixel is from the edge, and the edge stays sharp at any size",
+  "text": "Zoom in on a star icon and the tips dissolve. A ==signed distance field== stores how far each texel lies inside or outside the outline. The shader finds the zero crossing and softens it over roughly one screen pixel using derivatives. A single value rounds tight corners. A ==multi-channel field== can preserve them by storing different edges separately, at extra texture and generation cost.",
+  "sections": [
+   [
+    "When to use it",
+    "Text, icons and decals that must stay sharp under zoom, rotation or perspective (world-space UI, VR menus, scalable HUDs); cheap outlines and glows; procedural shapes in shaders; ray-marched effects; and soft shadows or AO from baked mesh distance fields. Not ideal for detailed photos or very thin features smaller than a texel of the field."
+   ],
+   [
+    "Implementation example",
+    "```\n// offline: for each texel, signed distance to the shape outline, scaled to 0..1\nsdf[x,y] = clamp(0.5 + signedDistance(x, y) / (2 * RANGE), 0, 1)\n\n// fragment shader (single channel)\nd = sample(sdfTex, uv).a\nw = fwidth(d)                          // about one screen pixel in field units\nalpha   = smoothstep(0.5 - w, 0.5 + w, d)\noutline = smoothstep(0.5 - OUTLINE - w, 0.5 - OUTLINE + w, d)\ncolor   = mix(outlineColor, fillColor, alpha) * max(alpha, outline)\n\n// msdf: d = median(s.r, s.g, s.b)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Generating the field with too small a distance range, so outlines and shadows clip or the edge aliases when minified. Too little atlas padding, so neighboring glyphs bleed into each other. Using a fixed smoothstep width instead of fwidth, giving blurry text when small and jaggy text when large. Expecting a single-channel SDF to keep sharp corners. Compressing SDF textures with block formats that add error right at the 0.5 edge."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ]
+  ]
+ },
+ {
+  "slug": "virtual-texturing",
+  "num": "357",
+  "name": "Virtual texturing",
+  "level": "deep",
+  "tagline": "Bring in just the tiles under the camera",
+  "text": "A cliff fills the horizon, but your player can read one tiny patch of graffiti. Whole-mip streaming brings in detail for the entire cliff. A ==virtual texture== divides each level into pages. A ==page table== points into a smaller physical cache, and feedback tells the streamer which tiles are missing. The extra lookup, page borders and delayed requests are the price of a smaller working set.\n\nid Software shipped this idea in id Tech 5 for Rage: every surface of a level drew from one huge unique texture, streamed in small ==pages== with a few border texels so filtering never reads a neighbour's data. A low-resolution ==feedback pass== writes which page and mip each pixel wants; the CPU reads it back, loads the missing pages into the physical cache, and updates the page table.\n\nThe cost shows when the camera turns quickly: requests arrive a frame or more late, so the shader falls back to a coarser mip and detail pops in. Every texture read also becomes two dependent reads, and anisotropic filtering needs wider borders. Engines today use it for terrain and large unique surfaces rather than for every material.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the viewport across the map. Colored frames show which fine pages are ready. Shrink the cache and revisit the same spot. A missing page should show a coarser parent until the upload finishes."
+   ],
+   [
+    "Why it matters today",
+    "Barrett’s sparse texture demonstration separates logical addresses from physical storage. The id Tech 5 MegaTexture work shows why feedback order matters. If a camera cut requests thousands of children first, entire regions can stay blurry while one corner gets sharp."
+   ]
+  ],
+  "related": [
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ]
+  ]
+ }
+]

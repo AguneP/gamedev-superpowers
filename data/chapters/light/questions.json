@@ -1,0 +1,296 @@
+{
+ "global-illumination": {
+  "question": "A sealed closet glows pink whenever the hall lamp moves. Direct shadows look correct. Which experiment targets the leak?",
+  "answers": [
+   "Reject indirect samples separated from the closet by a wall",
+   "Increase the resolution of the lamp’s direct shadow map",
+   "Raise the exposure until the closet and hall both look bright"
+  ],
+  "why": "A lighting sample can belong to the next room even if its position is close. Inspect probe contributions with direct lighting disabled.",
+  "practice": [
+   {
+    "question": "A dark windowless bunker sits next to a bright sunlit courtyard separated by a thin 20 cm wall, and bright blue sky light leaks across the interior bunker floor. Why do coarse 2 m light-probe grids cause this?",
+    "answers": [
+     "Trilinear sampling blends indoor and outdoor probes across the wall without visibility checks",
+     "Second-order spherical harmonics ring negatively next to dark surfaces, adding bright lobes",
+     "Thin 20 cm walls are skipped by coarse probe-bake ray marches unless marked double-sided"
+    ],
+    "why": "When a probe grid cell spans a wall, interpolating all 8 corners pulls bright exterior probe energy inside. Tighter probe placement, probe offsets, or visibility/Chebyshev weights stop light leaks."
+   }
+  ]
+ },
+ "area-lights": {
+  "question": "A strip light makes a long reflection but the shadow stays razor sharp as the strip widens. What should you inspect?",
+  "answers": [
+   "Whether visibility still tests only the light center",
+   "Whether the floor samples enough reflection mip levels",
+   "Whether the camera compensates for the larger emitter"
+  ],
+  "why": "The reflection can integrate an entire shape while a single shadow ray still returns only blocked or visible.",
+  "practice": [
+   {
+    "question": "When approximating a sphere area light of radius r at distance d by widening roughness to a' = saturate(a + r / (2 * d)), why must you also multiply specular by (a / a')^2?",
+    "answers": [
+     "Widening the specular lobe without normalizing energy makes highlights look unnaturally bright and glowing",
+     "Dividing by a'^2 cancels out inverse-square distance attenuation so the highlight stays constant size",
+     "Raising the ratio to the second power converts perceptual roughness back into sRGB gamma space"
+    ],
+    "why": "A broader GGX lobe covers more solid angle. Scaling peak intensity by (a / a')^2 preserves total reflected energy as the highlight spreads across the surface."
+   }
+  ]
+ },
+ "light-units": {
+  "question": "Two artists compare an identical gray card under different lamps. Both screenshots show the same gray. What makes this a useful brightness test?",
+  "answers": [
+   "Lock exposure and compare linear values before display mapping",
+   "Speed up auto-exposure adaptation before capturing each card",
+   "Compare the brightest clipped highlights after tone mapping"
+  ],
+  "why": "Automatic exposure can cancel the difference you want to measure. A fixed camera and unsaturated linear values preserve ratios.",
+  "practice": [
+   {
+    "question": "A player walks from a 100,000-lux noon courtyard into a 100-lux indoor hallway using physical light units and a fixed outdoor camera exposure (EV100 ~14.6). What happens to the indoor view?",
+    "answers": [
+     "The hallway looks nearly pitch black (~10 stops underexposed) until auto-exposure lowers EV100",
+     "The hallway renders at normal brightness because tone mapping stretches 100 lux to middle gray",
+     "The indoor lamps overflow 16-bit half-float buffers because 100 lux exceeds 65,504"
+    ],
+    "why": "100,000 lux vs 100 lux is a 1,000x ratio—about log2(1000) ≈ 10 EV stops. With real physical units, you need camera exposure or eye adaptation (and pre-exposure so 100,000 lux stays safely below float16's 65,504 max)."
+   }
+  ]
+ },
+ "lightmaps": {
+  "question": "A distant wall glows only when the camera chooses smaller baked-light textures. Which change addresses the cause?",
+  "answers": [
+   "Pad and dilate chart borders for the sampled mip range",
+   "Increase indirect bounce count without repacking charts",
+   "Increase the direct shadow bias on the moving player"
+  ],
+  "why": "A coarse filter footprint can cross a chart boundary. More samples in the bake cannot undo that later mix.",
+  "practice": [
+   {
+    "question": "A brick wall baked with a single scalar RGB lightmap looks completely flat in shadowed areas even though it has a detailed normal map. What lightmap upgrade restores normal-mapped shading in bounce light?",
+    "answers": [
+     "Store directional or SH lightmaps so bounce light reacts to the surface normal map",
+     "Double the scalar lightmap texel density from 10 to 20 texels per meter on brick walls",
+     "Bake ambient micro-occlusion from the normal map directly into the diffuse albedo texture"
+    ],
+    "why": "A flat RGB irradiance value assumes all incoming indirect light hits the flat geometric normal uniformly. Directional or SH lightmaps preserve incoming light direction so per-pixel normals catch subtle gradients."
+   }
+  ]
+ },
+ "ambient-occlusion": {
+  "question": "A dark halo follows a foreground railing across a distant bright wall. Disabling screen-space AO removes it. What should you test?",
+  "answers": [
+   "Reject samples beyond the intended view-space radius",
+   "Increase the tap radius in pixels across all depths",
+   "Multiply the direct sun by the same occlusion term"
+  ],
+  "why": "Close neighbors on screen can be meters apart in the scene. Check reconstructed separation and depth-aware filtering.",
+  "practice": [
+   {
+    "question": "Why should ambient occlusion attenuate indirect and ambient lighting only, rather than multiplying the final lit pixel including direct sunlight?",
+    "answers": [
+     "Direct sunlight visibility comes from shadows; multiplying it by AO muddies sunlit crevices",
+     "Applying AO to direct light clips bright specular lobes in half-float HDR buffers",
+     "Direct shadow-map PCF passes already include contact AO, so multiplying again double-darkens"
+    ],
+    "why": "AO approximates how much omnidirectional sky/bounce light nearby geometry blocks. A beam of direct sunlight shining straight into a corner is not blocked by surrounding walls, so applying AO to it looks unnaturally dark."
+   }
+  ]
+ },
+ "reflections": {
+  "question": "A puddle loses a building when the camera crops its roof. More ray steps have no effect. What covers the missing region?",
+  "answers": [
+   "Blend failed screen traces into a local capture or mirror view",
+   "Increase the allowed screen depth thickness until a ray hits",
+   "Sharpen the reflected color before tracing farther on screen"
+  ],
+  "why": "A longer search cannot recover off-screen color. Use another source and fade near the screen edge.",
+  "practice": [
+   {
+    "question": "Walking across an indoor tiled lobby using a standard infinite-distance cubemap reflection probe makes the reflected walls slide at the wrong perspective. What fixes indoor reflection parallax?",
+    "answers": [
+     "Box-project the reflection ray against the room's local bounding box before sampling the cubemap",
+     "Increase the cubemap resolution from 256 to 1024 per face so walls align with floor tiles",
+     "Switch the lobby floor from roughness 0.1 to 0.5 so parallax errors blur out completely"
+    ],
+    "why": "An infinite cubemap assumes reflected scenery is infinitely far away. Intersecting the reflection ray with the room's AABB gives a corrected lookup direction from the probe center, locking reflections to walls."
+   }
+  ]
+ },
+ "image-based-lighting": {
+  "question": "A rough sphere reflects a sharp skyline even though direct highlights broaden correctly. Which path needs inspection?",
+  "answers": [
+   "Select the prefiltered environment level from material roughness",
+   "Increase the sun radius in the direct-light shading loop",
+   "Select environment detail from camera distance alone"
+  ],
+  "why": "A rough lobe gathers many incoming directions. A sharp lookup ignores that spread even when the material fills the screen.",
+  "practice": [
+   {
+    "question": "In the Split-Sum Approximation for real-time specular IBL, what two precomputed lookup assets let a PBR shader evaluate rough reflections in two texture fetches?",
+    "answers": [
+     "A roughness-prefiltered cubemap mip chain and a 2D BRDF LUT indexed by (NdotV, roughness)",
+     "A 9-coefficient spherical harmonic irradiance map and a 3D voxel specular reflection grid",
+     "A hierarchical screen-space depth pyramid and a 1D Fresnel LUT indexed by metallic value"
+    ],
+    "why": "Karis's split-sum factors the specular integral into environment radiance (stored per roughness in cubemap mips) and a material-independent 2D BRDF scale/bias LUT, giving fast, accurate PBR reflections."
+   }
+  ]
+ },
+ "lighting-models": {
+  "question": "A tile covers a nearby railing and an alley 80 m behind it. Both get a long list of unrelated lights. What reduces that waste?",
+  "answers": [
+   "Subdivide tiles by view depth and bound lights in 3D clusters",
+   "Sort each screen tile's light list by brightness and cap at eight",
+   "Move the same 2D tile light loop into a deferred G-buffer pass"
+  ],
+  "why": "Screen overlap alone cannot separate lights along the same sightline. Depth clusters distinguish those two surfaces.",
+  "practice": [
+   {
+    "question": "Why do tiled and clustered point-light shaders multiply inverse-square falloff by a smooth window that hits exact zero at the light radius?",
+    "answers": [
+     "Otherwise clipped lights pop abruptly at culling boundaries where 1/d^2 is still nonzero",
+     "Pure inverse-square falloff overflows half-float light buffers near tile corners",
+     "Windowing lets the culling pass skip storing per-light radius bounds in cluster lists"
+    ],
+    "why": "1/d^2 never reaches zero. Without a smooth falloff window that reaches 0 at the culling sphere radius, hard circular or tile-shaped seams appear."
+   }
+  ]
+ },
+ "shadow-resolution": {
+  "question": "An outdoor view has crisp shadows while still, but edges swim during tiny camera translations. The cascade extent is fixed. What next?",
+  "answers": [
+   "Snap the light-space origin to the cascade texel pitch",
+   "Increase the constant receiver bias at every split",
+   "Reduce the distance between near and far camera planes"
+  ],
+  "why": "A continuously moving sampling grid changes which points represent a stationary edge. Quantized translation keeps the grid stable."
+ },
+ "ray-tracing": {
+  "question": "A mirror shows yesterday’s pose on a waving arm. Static objects and the character root move correctly. Which update is missing?",
+  "answers": [
+   "Refresh the skinned mesh acceleration data after deformation",
+   "Increase the reflection ray length after each camera move",
+   "Update only the instance transform for the character root"
+  ],
+  "why": "A rigid transform moves the entire mesh. Its internal triangles and bounds must follow the deformed vertices as well.",
+  "practice": [
+   {
+    "question": "Why does a Surface Area Heuristic (SAH) BVH builder outperform equal-count midpoint splitting on scenes with huge floors and tiny dense props?",
+    "answers": [
+     "Ray hit probability scales with box surface area, so SAH avoids giant overlapping bounds",
+     "SAH guarantees balanced leaf sizes so every GPU warp traverses the same triangle count",
+     "Midpoint splitting fails to separate coplanar floor triangles that straddle the origin"
+    ],
+    "why": "Minimizing expected traversal cost weights triangle counts by child surface area relative to the parent box, keeping tiny dense clusters tight instead of stretching bounds across the room."
+   }
+  ]
+ },
+ "soft-shadows": {
+  "question": "A seat shadow softens properly but the touching legs remain equally blurry. Which measurement should drive the filter?",
+  "answers": [
+   "Local receiver-to-blocker separation in linear light distance",
+   "Camera-to-receiver distance at the center of the chair",
+   "Average raw shadow depth including unblocked samples"
+  ],
+  "why": "Different chair parts sit at different heights above the same floor. A local blocker search lets the penumbra collapse at contact."
+ },
+ "light-probes": {
+  "question": "A diffuse probe looks correct outdoors but the lighting rotates when only the camera turns. Where is the mismatch?",
+  "answers": [
+   "View-space normals evaluated against world-space coefficients",
+   "Too few directional bands to reproduce a mirror image",
+   "Too few spatial probes along an otherwise empty road"
+  ],
+  "why": "A diffuse world-space response should not move with the camera. Transform the normal or rotate the coefficient basis consistently."
+ },
+ "dynamic-gi": {
+  "question": "An opaque partition leaks light even after thousands of stationary frames. Neighbor probes on opposite sides have equal blend weights. What helps?",
+  "answers": [
+   "Include directional distance statistics in the probe weights",
+   "Increase temporal history so the same weights converge longer",
+   "Reduce the brightness of all direct lamps on both sides"
+  ],
+  "why": "An incorrect spatial blend converges to an incorrect value. Distance moments help reject probes behind an intervening wall."
+ },
+ "bvh-construction": {
+  "question": "A binned tree sometimes misses long triangles crossing a split even though centroid assignment is correct. What should the boxes enclose?",
+  "answers": [
+   "The full bounds of every primitive assigned to the child",
+   "The range of centroid positions assigned to that child",
+   "Only the portion of each triangle inside its centroid bin"
+  ],
+  "why": "A centroid routes the whole primitive to one child. A ray can hit its tip well outside the centroid range."
+ },
+ "path-tracing": {
+  "question": "A small ceiling panel is twice as bright after you add explicit light sampling. Rays that randomly hit it still add full emission. What fixes the bias?",
+  "answers": [
+   "Weight the overlapping strategies by their sampling densities",
+   "Average twice as many frames with the same contribution rules",
+   "Clamp all bright paths to the mean wall brightness"
+  ],
+  "why": "Both estimators count the same direct path. Multiple importance sampling divides that contribution between strategies.",
+  "practice": [
+   {
+    "question": "Monte Carlo path-tracing standard error falls as 1 / sqrt(N). If a render at 16 samples per pixel is still twice as noisy as you want, how many samples per pixel are required to halve the noise?",
+    "answers": [
+     "64 samples per pixel, because halving 1 / sqrt(N) requires 4x as many samples",
+     "32 samples per pixel, because doubling the sample count cuts random noise in half",
+     "256 samples per pixel, because variance grows quadratically with ray bounce count"
+    ],
+    "why": "Because Monte Carlo error shrinks with the square root of sample count, cutting noise by 2x costs 2^2 = 4x the samples (16 * 4 = 64 spp)—which is why real-time path tracers rely heavily on importance sampling and denoisers."
+   }
+  ]
+ },
+ "restir": {
+  "question": "A stationary scene brightens when candidate count doubles. The final shadow ray is unchanged. Which normalization should you inspect?",
+  "answers": [
+   "Divide the weight sum by represented count and selected target",
+   "Divide the winner’s contribution by the number of visible lamps",
+   "Divide the accumulated weight only by the selected target"
+  ],
+  "why": "The reservoir summarizes a sample average. Without the represented count, expected weight grows along with the stream."
+ },
+ "denoising": {
+  "question": "A wall becomes visible behind a moving character. Motion vectors on the wall are correct but a silhouette lingers. What should change?",
+  "answers": [
+   "Reject history whose previous depth belonged to the moving actor",
+   "Extend history length wherever the background wall has zero motion",
+   "Blur motion vectors across the actor silhouette before reprojection"
+  ],
+  "why": "A stationary wall can have valid motion and no visible history. Compare against the expected previous depth before trusting the sample.",
+  "practice": [
+   {
+    "question": "You flip a room's light switch off, yet with your temporal GI denoiser active the walls take over a full second to slowly fade to dark. What causes this lighting lag?",
+    "answers": [
+     "Retaining 95% history (alpha = 0.05) without clamping or resetting slows luminance response",
+     "The a-trous spatial kernel is too narrow to propagate sudden dark samples across walls",
+     "Zero motion vectors on static walls tell the denoiser to pause tracing new bounce rays"
+    ],
+    "why": "With alpha = 0.05, history decays exponentially and takes dozens of frames to flush out sudden lighting changes. Variance-guided neighborhood clamping or reactive history reset lets lighting respond briskly."
+   }
+  ]
+ },
+ "clustered-shading": {
+  "question": "After switching a clustered shader to a right-handed camera (near = 0.1, far = 1000, 24 slices), every fragment collapses into slice 0. Which bug caused it?",
+  "answers": [
+   "Passing negative view-space Z into log(), producing NaN that clamps to slice 0",
+   "Using logarithmic slices instead of linear slices on a wide FOV projection",
+   "Forgetting to rebuild cluster AABBs when local lights move each frame"
+  ],
+  "why": "In right-handed view space, visible objects have negative Z. Taking log(viewZ) without negating it yields NaN, which commonly clamps or casts to slice 0.",
+  "practice": [
+   {
+    "question": "With near = 0.1 m, far = 1000 m, and 24 linear depth slices, why does a foreground hallway (1 m to 30 m) lose depth culling?",
+    "answers": [
+     "Slice 0 spans 0.1 m to 41.7 m, so the entire hallway sits in one slice",
+     "Linear slices overflow uint32 global index offsets beyond 16 meters",
+     "Axis-aligned bounding boxes shrink below zero depth past slice 8"
+    ],
+    "why": "Linear spacing divides 999.9 m evenly into 41.66 m slices, lumping the foreground into slice 0 while distant empty space eats most slices. Exponential slicing keeps the depth ratio constant."
+   }
+  ]
+ }
+}

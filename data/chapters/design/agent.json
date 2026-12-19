@@ -1,0 +1,360 @@
+{
+ "core-loop-and-verbs": {
+  "prompt": "Write the core loop as a cycle of player verb, challenge, feedback and reward, and measure how often it completes (seconds per loop) in playtests. List every verb and, for each pair of verbs, whether they combine into a new move or route. Cut or merge verbs that do not combine with at least one other. Make every loop step produce visible feedback within 100 ms.",
+  "symptoms": [
+   "playtesters ask what they are supposed to be doing",
+   "the game feels repetitive after ten minutes",
+   "new abilities feel tacked on",
+   "rewards do not change how the player plays"
+  ],
+  "engines": {
+   "unity": "Instrument loop steps with analytics events (verb used, challenge met, reward granted) and timestamps to measure seconds per loop.",
+   "unreal": "Log loop steps with gameplay tags and the Analytics plugin or Insights trace events, so loop timing can be graphed per playtest.",
+   "godot": "Emit signals for each loop step and log them with timestamps to a CSV for playtest analysis."
+  },
+  "vr": "In VR the verbs are often physical (grab, throw, duck). Keep loops short and comfortable: avoid verbs that require long arm-raised poses or fast turning.",
+  "avoid": "Do not add a verb because another game has it; add one when it combines with existing verbs or opens a new kind of challenge.",
+  "verify": "In playtests, log the time between loop completions and the share of time spent in the core loop versus menus and travel. For each verb, count how many level challenges need it and how many combine it with another verb.",
+  "terms": [
+   "core loop",
+   "gameplay loop",
+   "verbs",
+   "player verbs",
+   "skill atom",
+   "compulsion loop",
+   "loops and arcs",
+   "core mechanic"
+  ]
+ },
+ "mda-framework": {
+  "prompt": "For each design goal, write the target aesthetic (the feeling), the dynamic that would produce it (a measurable behavior over time, such as distance to the threat or resource level), and the mechanics that drive that dynamic. Instrument the dynamic and graph it per playtest session. Change one mechanic at a time and compare the dynamic graphs before judging the aesthetic.",
+  "symptoms": [
+   "design notes say 'make it more fun' with no concrete change",
+   "a rule change made the game feel worse in an unexpected way",
+   "the team argues about feelings without data"
+  ],
+  "engines": {
+   "unity": "Log dynamics (distances, resource counts, time between events) with a small telemetry script and graph them per session.",
+   "unreal": "Record dynamics with Unreal Insights custom trace channels or the Analytics plugin.",
+   "godot": "Log dynamics from a singleton every second to CSV and graph them after a playtest."
+  },
+  "vr": "Physical effort and comfort are part of the aesthetics in VR: the same mechanics feel very different when the player must stand and move.",
+  "avoid": "Do not use MDA as a checklist to justify a design after the fact; use it to decide what to measure before playtesting.",
+  "verify": "For each goal, show a graph of the target dynamic from at least three playtests before and after the mechanic change, and the players' own words about how it felt.",
+  "terms": [
+   "MDA",
+   "mechanics dynamics aesthetics",
+   "Hunicke LeBlanc Zubek",
+   "eight kinds of fun",
+   "aesthetics of play",
+   "DDE framework"
+  ]
+ },
+ "teaching-through-level-design": {
+  "prompt": "Build each mechanic's first appearance as introduce (no fail state, ~30 s), develop (2-3 uses with mild risk), twist (combine with one earlier mechanic or change the context), conclude (a short test with a checkpoint just before); bring it back in later levels at increasing gaps, keep any text prompt to a single verb + button shown only after the player hesitates for ~5 s, and track first-attempt success per step in playtests.",
+  "symptoms": [
+   "players forget a mechanic two levels later",
+   "tutorial completion is high but later deaths cluster on that mechanic",
+   "players skip tutorial text",
+   "playtesters solve a puzzle by accident and cannot repeat it",
+   "the first real use of a mechanic causes a wall of deaths"
+  ],
+  "engines": {
+   "unity": "Tag each segment with a mechanic ID and step; log attempts and successes with Analytics custom events; ProBuilder for fast graybox iteration.",
+   "unreal": "Data Layers or level instances per segment for quick reordering; log step outcomes via the Analytics plugin; graybox with Modeling Tools.",
+   "godot": "One scene per segment instanced into a level; an autoload logs per-step attempts; CSG nodes for grayboxing."
+  },
+  "vr": "Players must learn the body movements themselves (reaching, throwing, climbing) as well as the rules, so the introduce step needs more time and real physical safety, and diegetic demonstrations work better than floating text.",
+  "avoid": "Don't build the four-step teaching sequence for mechanics players already know (jump, shoot, open a door) or in sandbox and narrative games without a skill to master. In a very short game one room can introduce and test the mechanic. Check telemetry first to confirm players fail on this mechanic; if they fail elsewhere, more teaching won't help, and text pop-ups are not a fix.",
+  "verify": "Tag every segment with a mechanic ID and a step (introduce, develop, twist, conclude) and log first-attempt success per step. Starting targets, to adjust per game: introduce 90% or more, develop 75%, twist 50%, conclude 60%. Log every time a player hesitates over 5 seconds. Run 5 players who have never seen the game and change the level (not the text) wherever 3 or more fail the same step.",
+  "terms": [
+   "tutorial design",
+   "onboarding",
+   "introduce develop twist conclude",
+   "kishotenketsu",
+   "level design teaching",
+   "Mario 3D Land",
+   "safe introduction",
+   "learn by doing",
+   "no-text tutorial",
+   "environmental teaching",
+   "mechanic introduction",
+   "tutorial level"
+  ]
+ },
+ "telegraphing": {
+  "prompt": "Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.",
+  "symptoms": [
+   "players say they got hit by nothing",
+   "deaths cluster on one enemy type",
+   "players mash dodge constantly instead of reacting",
+   "hard mode feels unfair rather than hard",
+   "players cannot tell which enemy is about to attack"
+  ],
+  "engines": {
+   "unity": "Put anticipation/active/recovery phases in Animation Events or Timeline signal tracks; drive hitbox enable from the same events so retiming the clip keeps them in sync.",
+   "unreal": "Anim Notify States for the anticipation and active windows; Gameplay Cues for the flash and sound; Gameplay Ability System tags to limit simultaneous attackers.",
+   "godot": "AnimationPlayer method-call and property tracks toggle the hitbox and tell effects on exact frames; an attack-token autoload limits concurrent attackers."
+  },
+  "vr": "Attacks can come from any direction and the player's body is the hitbox, so add spatial audio tells and peripheral cues for attacks outside the view, and give longer wind-ups because physical dodges are slower than a button.",
+  "avoid": "Don't lengthen wind-ups for attacks that are meant to be unavoidable or are only chip damage, or in games where raw reflex is the skill, such as bullet hells; show projectile positions clearly instead. In a fighting game the frame data is the design, so don't add 400 ms to fast moves. Before changing timings, check that the complaint is not really a hitbox out of sync with the animation or an attacker that is off screen.",
+  "verify": "Write a test that loops over all attack data and fails if the time from the first tell frame to the first damage frame is under the minimum (400 ms by default, 250 ms for fast jabs on hard) or if the hitbox turns on before the anticipation ends. Log that gap in milliseconds per attack in a real run, at 30, 60 and 144 fps. In playtests, count how many players are hit by each attack on their third encounter; flag any attack that still hits more than 70%.",
+  "terms": [
+   "wind-up",
+   "attack telegraph",
+   "anticipation",
+   "enemy tells",
+   "boss tells",
+   "fair attacks",
+   "reaction time",
+   "ground marker",
+   "AOE indicator",
+   "attack warning",
+   "Anim Notify State",
+   "attack tokens"
+  ]
+ },
+ "feedback-latency": {
+  "prompt": "Budget input-to-photon latency below ~50 ms for action games and ~100 ms for everything else (≤20 ms motion-to-photon in VR), poll input as late as possible in the frame, cap the render queue to one frame in flight, start a local audio/visual response on the same frame as the input even when the authoritative result comes later, and measure the full chain with a 240 fps camera or a hardware latency tester at every milestone.",
+  "symptoms": [
+   "controls feel floaty or heavy",
+   "players press buttons twice",
+   "rhythm inputs feel off on TVs",
+   "online shooting feels unresponsive",
+   "the game feels worse at the same frame rate after an engine update"
+  ],
+  "engines": {
+   "unity": "Measure with the Input System's input timestamps plus a camera; reduce queue with QualitySettings.maxQueuedFrames (it only takes effect on Direct3D 11, Direct3D 12 and Vulkan; other graphics APIs ignore it); enable low-latency modes (NVIDIA Reflex plugin) where available.",
+   "unreal": "Use stat unit/Insights for frame stages, r.OneFrameThreadLag and the Reflex/Anti-Lag plugins to cut queueing; trigger Gameplay Cues locally for instant feedback.",
+   "godot": "For testing, set display/window/vsync/vsync_mode to Disabled or Mailbox. The renderer's frame queue is rendering/rendering_device/vsync/frame_queue_size (default 2) and the swapchain depth is swapchain_image_count (default 3); lowering them trades throughput for latency on the RenderingDevice renderers. Play feedback in _input rather than waiting for physics."
+  },
+  "vr": "Head motion must update within ~20 ms or the world swims and makes people sick; hand feedback (haptics on contact) also needs to be immediate, so trigger it locally on collision rather than after game logic resolves.",
+  "avoid": "Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.",
+  "verify": "Measure end to end: record the screen and the controller with a 240 fps camera, or log the input event timestamp and the frame where the response first draws. Report the median and 95th percentile over 100 presses, before and after each change, on the same hardware and display. Targets: under 50 ms for action games, under 100 ms for the rest, 20 ms or less motion-to-photon in VR. Log frame time next to it to be sure the change did not just lower the frame rate.",
+  "terms": [
+   "input lag",
+   "input latency",
+   "response time",
+   "NVIDIA Reflex",
+   "Anti-Lag",
+   "frame queue",
+   "maxQueuedFrames",
+   "vsync lag",
+   "controller lag",
+   "click to photon",
+   "end-to-end latency",
+   "OneFrameThreadLag"
+  ]
+ },
+ "flow-and-difficulty": {
+  "prompt": "Shape each level as a sawtooth curve (ramp for 60-120 s, peak, ~20 s recovery), keep a rolling skill estimate from the last 5-10 encounters (deaths, damage taken per minute, retries), let DDA move only a few hidden knobs (health-pickup rate, enemy accuracy, spawn delay) by at most ±15% from the designed value at checkpoints rather than mid-fight, log every adjustment, and always ship explicit difficulty modes alongside it.",
+  "symptoms": [
+   "new players quit in the first level",
+   "experienced players are bored for hours",
+   "difficulty spikes at one boss",
+   "players notice the game going easy on them",
+   "players die on purpose to get an easier fight"
+  ],
+  "engines": {
+   "unity": "Keep curves in AnimationCurve fields on a ScriptableObject; log encounters with Unity Gameplay Services Analytics custom events to see where players die.",
+   "unreal": "Store difficulty curves as Curve Float/CurveTable assets and knobs as GameplayAbility attributes; log with the Analytics plugin or Insights trace events.",
+   "godot": "Curve resources for the designed ramp, an autoload DifficultyDirector holding the skill estimate, and a CSV/JSON log written to user:// for playtests."
+  },
+  "vr": "Physical effort and fatigue join the difficulty curve: arm stamina, standing time and motion comfort limit how long a peak can last, so recovery stretches need to be longer and actually restful.",
+  "avoid": "Don't add dynamic difficulty to a game with leaderboards, speedruns, ranked or competitive play, or when you have no telemetry to tune it with; a hidden adjustment there is a fairness bug. For a game with a handful of hand-built levels, a tuned sawtooth curve plus explicit difficulty modes and generous checkpoints is usually enough. Never adjust in the middle of a fight.",
+  "verify": "Log every adjustment (time, knob, old value, new value) and assert that no knob ever leaves the designed value by more than 15%. Simulate bots at skill 0.3, 0.6 and 0.9 over 100 runs: deaths per encounter should move toward the target (for example 1-3 per boss) and the gap between weak and strong bots should shrink with DDA on. In playtests log deaths per checkpoint and flag any above 3x the median, and plot challenge over time to confirm a recovery stretch of about 20 s after each peak.",
+  "terms": [
+   "flow state",
+   "difficulty curve",
+   "DDA",
+   "dynamic difficulty adjustment",
+   "difficulty spike",
+   "Csikszentmihalyi",
+   "sawtooth difficulty",
+   "difficulty ramp",
+   "too hard",
+   "pacing",
+   "AI director",
+   "flow channel"
+  ]
+ },
+ "risk-reward": {
+  "prompt": "Make the risky option's expected value at least ~1.5-2× the safe option's to overcome loss aversion, show the stake and the payoff explicitly before commitment, let players bank partial progress (checkpoints, cash-out), compute near misses from real outcomes only (never inflate their frequency), and log how often each option is chosen to check both are viable.",
+  "symptoms": [
+   "players always pick the safe option",
+   "the optional challenge room is never entered",
+   "one strategy dominates every run",
+   "players quit after one big loss",
+   "players feel cheated by near misses"
+  ],
+  "engines": {
+   "unity": "Expose reward and risk values on ScriptableObjects so designers can tune them; log choices and outcomes with Analytics custom events.",
+   "unreal": "Reward tables in DataTables or CurveTables; log choices with the Analytics plugin and review in Insights or an external dashboard.",
+   "godot": "Exported Resource fields for stakes and payoffs; log choices and outcomes to a CSV in user:// for balance review."
+  },
+  "vr": "Physical risk feels stronger in VR (heights, enemies at arm's length), so perceived danger is higher than the numbers suggest; keep real comfort risks (sudden falls, forced motion) out of the gamble.",
+  "avoid": "Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 70% of the time, it pays too much; don't raise it further just because the design says 2x.",
+  "verify": "Simulate both options for 10,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 15%, raise its payoff; if over 85%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1%, and that near-miss events are counted from real outcomes only.",
+  "terms": [
+   "push your luck",
+   "loss aversion",
+   "prospect theory",
+   "gamble",
+   "high risk high reward",
+   "risk vs reward",
+   "stakes",
+   "risky choices",
+   "greed mechanic",
+   "double or nothing",
+   "risk reward tradeoff"
+  ]
+ },
+ "reward-schedules": {
+  "prompt": "Give each drop table a base chance p and a pity rule: after each miss add p·0.5 to the chance (capped at 1) and guarantee the drop after ceil(2.5/p) misses, reset on a hit; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.",
+  "symptoms": [
+   "players stop after getting the rare item and never return",
+   "forum threads about 200-kill dry streaks",
+   "players save-scum chests",
+   "engagement spikes only right before a guaranteed reward",
+   "complaints that drops feel rigged"
+  ],
+  "engines": {
+   "unity": "Drop tables as ScriptableObjects; System.Random or Unity.Mathematics.Random seeded per player and table; persist pity counters with your save system.",
+   "unreal": "Loot tables in DataTables (row = item, weight); FRandomStream seeded per table; pity counters on the PlayerState or SaveGame object.",
+   "godot": "Drop tables as Resources with exported weights; RandomNumberGenerator with a stored seed/state per table; counters saved in ConfigFile or a save Resource."
+  },
+  "vr": "Rewards in VR are physical: picking up and inspecting a drop takes seconds and arm movement, so fewer, more tangible rewards with strong haptic and audio confirmation work better than showers of small pickups.",
+  "avoid": "Don't use random drops for items the player must have to finish the game; use a fixed or visible progress counter. Skip pity timers on cosmetic or throwaway drops, and in a very short game players will see everything anyway. Do not add randomized rewards sold for real money without asking: they are regulated in several countries and need published odds. In an online game roll on the server, not the client.",
+  "verify": "Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate must match the design, and the longest miss streak must never exceed the guarantee, ceil(2.5/p). For p = 0.05 pure random leaves about 7.7% of players with nothing after 50 tries (0.95^50); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI.",
+  "terms": [
+   "variable ratio schedule",
+   "fixed ratio schedule",
+   "operant conditioning",
+   "Skinner box",
+   "intermittent reinforcement",
+   "daily rewards",
+   "login rewards",
+   "compulsion loop",
+   "variable rewards",
+   "reward timing",
+   "reinforcement schedule"
+  ]
+ },
+ "player-motivation-sdt": {
+  "prompt": "Audit each core activity against three needs and fix gaps. Autonomy: offer meaningful choices (route, build, goal) that change outcomes, and avoid forcing one path. Competence: show clear, immediate feedback on how well the player did and how they improved (personal bests, landing marks, skill graphs). Relatedness: add ways to share, help or recognize other players or characters. Measure with a short validated questionnaire such as the PENS items after playtests, alongside retention.",
+  "symptoms": [
+   "players stop after the rewards run out",
+   "players say they play because they have to, not because they want to",
+   "a feature is used only when required",
+   "retention drops after the tutorial"
+  ],
+  "engines": {
+   "unity": "Log choices taken (route, loadout) and improvement metrics (best times, accuracy over sessions) with Unity Analytics or your own telemetry.",
+   "unreal": "Track choices and skill metrics through the Analytics plugin; show personal bests in the HUD with CommonUI.",
+   "godot": "Save personal bests and choice history in a user:// save file and display improvement between sessions."
+  },
+  "vr": "VR adds strong relatedness through presence (seeing other players' bodies and gestures) and strong competence through physical skill; avoid making players feel clumsy by hiding feedback about what went wrong.",
+  "avoid": "Do not use SDT language to justify manipulative retention design such as streak punishments; those pressure players instead of serving their needs.",
+  "verify": "Run the PENS questionnaire or a short need-satisfaction survey after playtests, before and after a change. Compare the share of players who return for a second session. Check that each choice offered changes at least one outcome.",
+  "terms": [
+   "self-determination theory",
+   "SDT",
+   "intrinsic motivation",
+   "autonomy",
+   "competence",
+   "relatedness",
+   "PENS",
+   "player motivation",
+   "player experience of need satisfaction"
+  ]
+ },
+ "dynamic-difficulty-adjustment": {
+  "prompt": "Choose a performance signal (deaths per minute, damage taken, time to clear) and a target band. Each interval, move one or a few difficulty parameters toward the target with a small step and clamp them to designer limits. Prefer invisible levers (spawn rate, drop rates, enemy accuracy) over visible ones (enemy health bars). Add hysteresis so the game does not oscillate, log every adjustment, and allow players to opt out or choose a fixed mode.",
+  "symptoms": [
+   "playtesters are split between 'too easy' and 'too hard'",
+   "players quit at the same difficulty spike",
+   "skilled players are bored in the first hours"
+  ],
+  "engines": {
+   "unity": "Keep difficulty parameters on a ScriptableObject or a service that spawners and AI read each spawn; log adjustments with analytics events.",
+   "unreal": "Store difficulty parameters in a subsystem and read them from spawners and AI blackboards; expose limits in a Data Asset.",
+   "godot": "Use an autoload singleton for the difficulty parameters, updated on a Timer, and read it from spawners and enemy scripts."
+  },
+  "vr": "In VR, adjust physical demand as well as skill demand: slower projectiles and fewer enemies from behind reduce fatigue and neck strain.",
+  "avoid": "Do not use DDA in competitive multiplayer or where players compare scores. Do not hide it in a game sold on fixed, hard challenge.",
+  "verify": "Simulate bots of low, medium and high skill and check each converges to the target band within a minute without oscillating. Log adjustments per session and confirm parameters stay within designer limits. Survey whether players noticed the adjustment.",
+  "terms": [
+   "dynamic difficulty adjustment",
+   "DDA",
+   "adaptive difficulty",
+   "rubber banding",
+   "difficulty scaling",
+   "Hamlet",
+   "AI director"
+  ]
+ },
+ "hicks-law-choice": {
+  "prompt": "Keep time-pressured choices (combat wheels, quick menus) to 4-8 options in stable positions, order other menus by frequency of use with the default focused, group long lists into chunks of 3-5 under clear headings, and move rarely used settings behind an 'Advanced' level; introduce new abilities one at a time and measure time-to-first-action in playtests.",
+  "symptoms": [
+   "new players stall on the main menu",
+   "players never discover advanced options",
+   "the ability wheel is ignored in combat",
+   "playtesters ask what to do after a long tutorial",
+   "dialogue timers expire before players read the choices"
+  ],
+  "engines": {
+   "unity": "UI Toolkit with foldouts/tabs for progressive disclosure; record menu-open-to-select times with Analytics custom events to find slow screens.",
+   "unreal": "CommonUI activatable widgets and tab lists for layered menus; telemetry via the Analytics plugin on menu selections.",
+   "godot": "TabContainer/FoldableContainer for disclosure, focus_neighbor settings to give a stable default focus; log selection times to a CSV during playtests."
+  },
+  "vr": "Reading text in a headset is slower and menus float in space, so keep choices fewer and larger, place them in a fixed comfortable arc, and prefer physical selection (reaching, grabbing) over long lists.",
+  "avoid": "Don't cut options from menus aimed at expert players of strategy, crafting or RPG games; hide them behind search, filters or tabs instead of removing them. Don't redesign a menu that has fewer than about 7 items, or one with no time pressure such as a shop. The law covers choosing among known options, so a long unfamiliar list needs search more than fewer items.",
+  "verify": "Count the items on every screen and assert time-pressured menus have 8 or fewer and long lists are grouped in chunks of 3-5. Log time from menu open to selection and misclicks for at least 5 players, before and after the change; the median time should drop. Count new abilities unlocked in the first 10 minutes, which should stay at 2-3, and check that the default focus is the most common action.",
+  "terms": [
+   "Hick-Hyman law",
+   "choice overload",
+   "decision time",
+   "menu design",
+   "progressive disclosure",
+   "too many options",
+   "paradox of choice",
+   "cognitive load",
+   "menu depth",
+   "reduce choices",
+   "working memory",
+   "Miller's law"
+  ]
+ },
+ "fitts-law": {
+  "prompt": "Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.",
+  "symptoms": [
+   "players overshoot menu items with the stick",
+   "misclicks on small UI buttons",
+   "controller players cannot hit distant enemies",
+   "aim assist feels like the game is playing itself",
+   "mouse players complain about aim assist"
+  ],
+  "engines": {
+   "unity": "UI Toolkit/uGUI: enlarge hit areas with padding or a transparent Image raycast target; for aim assist, adjust the Input System processor or Cinemachine input gain near targets.",
+   "unreal": "UMG buttons with padding and minimum desired size; aim assist by scaling look input in the PlayerController's input processing when a target is inside a cone.",
+   "godot": "Control nodes with custom_minimum_size and larger focus/click rects; scale look input in _unhandled_input based on angle to the nearest target."
+  },
+  "vr": "Pointing with a hand ray amplifies hand jitter with distance, so targets must be measured in visual angle, not pixels; keep UI within arm's reach and use direct touch for small items.",
+  "avoid": "Don't tune for Fitts's law where there is no pointer: pure keyboard or gamepad focus navigation depends on neighbor order, not distance. Don't add aim assist to mouse play or to competitive and cross-play modes without asking, because it changes fairness. Turn-based games with big buttons usually need nothing. Enlarging an enemy's hit area changes difficulty, so check that it still looks fair.",
+  "verify": "Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch) or 2 degrees of visual angle (TV and VR); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: expect a modest gain (about 10-25% more hits, not near 100%) and no change for mouse.",
+  "terms": [
+   "Fitts law",
+   "Fitt's law",
+   "target size",
+   "aim assist",
+   "aim snapping",
+   "hit area",
+   "touch target size",
+   "button size",
+   "bullet magnetism",
+   "sticky aim",
+   "UI hit target",
+   "infinite screen edges"
+  ]
+ }
+}

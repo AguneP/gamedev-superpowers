@@ -1,0 +1,396 @@
+---
+import Base from '../../layouts/Base.astro';
+import { caseSlug, chapterOf, lessonWords, readingMinutes } from '../../lib/handbook';
+import { getPerson, peopleProfiles } from '../../lib/people';
+import { bookMetaParts, formatKind, sourceMetaParts } from '../../lib/resources';
+import { renderInline } from '../../lib/markdown';
+import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return peopleProfiles.map((person) => ({ params: { slug: person.slug } }));
+}
+
+const person = getPerson(Astro.params.slug!);
+---
+
+<Base
+  title={`${person.name} — talks, books & lessons | GameDev Superpowers`}
+  description={`${person.name} (${person.role}): ${person.knownFor}. ${person.totalWorks} cited works and case studies connected to ${person.lessons.length} game development lessons.`}
+>
+  <article class="container profile" data-stage={person.tone}>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('people/')}>People</a>
+      <span aria-hidden="true">/</span>
+      <span>{person.name}</span>
+    </nav>
+
+    <header class="profile-head">
+      <p class="kicker">{person.disciplineLabel}</p>
+      <h1 class="page-title">{person.name}</h1>
+      <p class="role">{person.role} · Known for <strong>{person.knownFor}</strong></p>
+      <p class="bio">{person.bio}</p>
+      <ul class="stats" aria-label="Profile totals">
+        <li><strong>{person.totalWorks}</strong><span>cited works</span></li>
+        <li><strong>{person.lessons.length}</strong><span>lessons connected</span></li>
+        {person.cases.length > 0 && <li><strong>{person.cases.length}</strong><span>shipped case studies</span></li>}
+      </ul>
+    </header>
+
+    {
+      person.cases.length > 0 && (
+        <section class="block" aria-labelledby="cases-heading">
+          <h2 id="cases-heading">Shipped game case studies</h2>
+          <ul class="work-list">
+            {person.cases.map((study) => (
+              <li class="work-card">
+                <div class="work-meta">
+                  <span class="badge">{study.game}</span>
+                  <span>{[study.venue, study.year].filter(Boolean).join(' · ')}</span>
+                </div>
+                <h3>
+                  <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
+                </h3>
+                <p class="work-desc">{study.takeaway}</p>
+                <p class="work-links">
+                  <a href={study.url} target="_blank" rel="noopener noreferrer">Original talk / write-up ↗</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      person.books.length > 0 && (
+        <section class="block" aria-labelledby="books-heading">
+          <h2 id="books-heading">Books</h2>
+          <ul class="work-list">
+            {person.books.map((book) => (
+              <li class="work-card">
+                <div class="work-meta">
+                  <span class="badge">Book</span>
+                  <span>{bookMetaParts(book).join(' · ')}</span>
+                </div>
+                <h3>
+                  <a href={book.url} target="_blank" rel="noopener noreferrer">{book.title} ↗</a>
+                </h3>
+                {book.blurb && <p class="work-desc">{book.blurb}</p>}
+                {book.lessons.length > 0 && (
+                  <p class="work-links">
+                    Lessons:{' '}
+                    {book.lessons.map((lesson, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                        {lesson.where && ` (${lesson.where})`}
+                      </>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      person.sources.length > 0 && (
+        <section class="block" aria-labelledby="sources-heading">
+          <h2 id="sources-heading">Talks, videos, papers &amp; articles</h2>
+          <ul class="work-list">
+            {person.sources.map((source) => (
+              <li class="work-card">
+                <div class="work-meta">
+                  {source.kind && <span class="badge">{formatKind(source.kind)}</span>}
+                  <span>{sourceMetaParts(source).join(' · ')}</span>
+                </div>
+                <h3>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>
+                </h3>
+                {source.why && (
+                  <p class="work-desc">
+                    {source.why}
+                    {source.where && <span class="where"> See {source.where}.</span>}
+                  </p>
+                )}
+                {source.lessons.length > 0 && (
+                  <p class="work-links">
+                    Lessons:{' '}
+                    {source.lessons.map((lesson, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
+                      </>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="block" aria-labelledby="lessons-heading">
+      <h2 id="lessons-heading">Lessons connected to {person.name}</h2>
+      <ul class="lesson-grid">
+        {
+          person.lessons.map((lesson) => {
+            const chapter = chapterOf(lesson);
+            const mins = readingMinutes(lessonWords(lesson));
+            return (
+              <li class="lesson-card">
+                <a href={lessonPageUrl(lesson.slug)}>
+                  <span class="lesson-meta">
+                    <span>{chapter?.title ?? lesson.category}</span>
+                    <span>{mins} min</span>
+                  </span>
+                  <strong>{lesson.name}</strong>
+                  <span class="lesson-tag" set:html={renderInline(lesson.tagline)} />
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <p class="back-link">
+      <a href={url('people/')}>← Browse all practitioners</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .profile {
+    display: grid;
+    gap: var(--space-7);
+    max-width: var(--size-lesson);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .profile-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .kicker {
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .page-title {
+    font-size: var(--text-heading);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .role {
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+  }
+
+  .role strong {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .bio {
+    color: var(--color-text);
+    font-size: var(--text-lead);
+    line-height: var(--leading-body);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .stats strong {
+    font-family: var(--font-mono);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+  }
+
+  .stats span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .block {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .block h2 {
+    font-size: var(--text-feature);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .work-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .work-card {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  .badge {
+    padding: var(--space-half) var(--space-2);
+    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border-radius: var(--radius-full);
+    background: var(--stage-soft, var(--color-surface-raised));
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  .work-card h3 {
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+  }
+
+  .work-card h3 a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-control-line);
+  }
+
+  .work-card h3 a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .work-desc {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .where {
+    color: var(--color-text-muted);
+  }
+
+  .work-links {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .work-links a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-control-line);
+  }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-course)), 1fr));
+    gap: var(--space-3);
+  }
+
+  .lesson-card > a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .lesson-card > a:hover {
+    border-color: var(--stage-line, var(--color-control-line));
+    background: var(--color-surface-raised);
+  }
+
+  .lesson-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .lesson-card strong {
+    color: var(--color-text);
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .lesson-tag {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .back-link {
+    font-size: var(--text-small);
+  }
+
+  .back-link a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+</style>

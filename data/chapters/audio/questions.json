@@ -1,0 +1,118 @@
+{
+ "audio-attenuation": {
+  "question": "A loud factory alarm uses pure inverse-distance attenuation (1 / d) with no max cutoff, so it stays faintly audible 800 m away and hogs an active voice across the whole map. What curve shape fixes this?",
+  "answers": [
+   "Use logarithmic or inverse-square rolloff with a minDistance plateau and a smooth fade to zero at maxDistance",
+   "Switch to zero attenuation across the entire level and mute emitters manually whenever the player leaves a room",
+   "Drop gain abruptly from 100% to 0% at 25 meters using a step function so distant voices cut cleanly"
+  ],
+  "why": "Pure 1/d never reaches zero, wasting voices on inaudible emitters, while hard cutoffs pop noticeably. Combining a minDistance unity plateau, physically plausible rolloff, and a smooth tail to zero at maxDistance sounds natural and lets the mixer cull distant sounds.",
+  "practice": [
+   {
+    "question": "A racing game enables Doppler pitch shifting on engine emitters; whenever a car teleports back to the track after going out of bounds, the engine emits an ear-splitting robotic screech. What caused it?",
+    "answers": [
+     "The huge single-frame position jump looks like supersonic velocity to the Doppler pitch calculation",
+     "Teleporting a rigidbody resets its audio sample rate from 48 kHz to 8 kHz for one mixing block",
+     "Doppler math divides by zero whenever an audio source crosses the world origin along the Z axis"
+    ],
+    "why": "Audio engines estimate emitter velocity from per-frame displacement (deltaPos / dt). A warp creates a massive fake velocity spike; zero out emitter velocity on teleports and clamp maximum Doppler pitch shift."
+   }
+  ]
+ },
+ "sound-variation": {
+  "question": "Your 6 footstep clips play from `clips[random(6)]` with no other changes. QA reports that walking still sounds like the same step repeating, especially on long straight corridors. What is the most effective fix?",
+  "answers": [
+   "Block back-to-back repeats and add subtle random pitch and gain jitter per step",
+   "Record 20 additional footstep samples so pure uniform random selection repeats less",
+   "Layer two randomly chosen footstep clips simultaneously on every foot contact"
+  ],
+  "why": "Pure random selection repeats the last clip one time in six, and identical repeats are what the ear catches. Avoiding the last clip removes them, and pitch and volume spread multiplies the variety; more clips only lowers the repeat rate, and stacking two clips smears the transient."
+ },
+ "audio-ducking": {
+  "question": "Dialogue is ducking the music, but testers say the music 'breathes' in and out between every sentence. Duck depth is 10 dB, attack 30 ms, release 60 ms. What change fixes it?",
+  "answers": [
+   "Lengthen release to ~300–800 ms so brief gaps between words don't let music swell back",
+   "Reduce duck depth from 10 dB to 3 dB so volume pumping stays subtle between lines",
+   "Slow the attack time past 60 ms so the music dips gradually into each spoken phrase"
+  ],
+  "why": "With a 60 ms release the music recovers in every gap between words and drops again when speech resumes, which is pumping. A release of roughly 300–800 ms holds the duck across pauses; a shallower duck hides the voice again and a slow attack lets the first syllable get buried."
+ },
+ "sound-occlusion": {
+  "question": "A roaring generator sits 4 meters away behind a thick concrete wall. Lowering only its volume makes it sound like a tiny quiet toy in the same room rather than blocked by masonry. What filter completes the illusion?",
+  "answers": [
+   "Add a low-pass filter (~800-1500 Hz cutoff) alongside moderate volume attenuation",
+   "Apply a high-pass filter to trim low rumble while narrowing stereo pan toward mono",
+   "Route the generator through a long hall reverb send while keeping its dry treble intact"
+  ],
+  "why": "Real walls absorb and reflect short high-frequency wavelengths far more strongly than long low-frequency waves. Muffling treble with a low-pass filter paired with modest gain reduction immediately reads as physical obstruction.",
+  "practice": [
+   {
+    "question": "A single center-to-center raycast drives enemy gunfire occlusion; whenever the player strafes past a thin pillar, shots snap harshly between crisp and muffled on one frame. How do you smooth it?",
+    "answers": [
+     "Trace multiple offset rays or acoustic portals and ramp the low-pass cutoff smoothly over ~100-200 ms",
+     "Run the single occlusion raycast only once every two seconds so rapid strafing ignores pillars",
+     "Disable low-pass filtering on any obstacle thinner than three meters regardless of wall material"
+    ],
+    "why": "Binary single-ray occlusion toggles filter cutoffs instantaneously, creating audible popping and unrealistic shadows behind thin poles. Multi-ray fractional occlusion plus short temporal smoothing mimics diffraction around edges."
+   }
+  ]
+ },
+ "voice-limiting": {
+  "question": "During a chaotic 40-enemy firefight, dozens of shell-casing clinks fill the 32-voice hardware mixer and silence the boss's unblockable attack telegraph. How should the audio engine arbitrate voices?",
+  "answers": [
+   "Use category concurrency caps, priority tiers, and audible-score stealing that virtualizes low cues",
+   "Use FIFO oldest-voice stealing globally so recent combat events always replace stale background loops",
+   "Expand the software voice pool to 256 active channels and rely on distance culling for shell casings"
+  ],
+  "why": "Mixing hundreds of real voices burns CPU and turns into mud, while naive FIFO stealing lets spammy foley silence vital gameplay cues. Priority buckets, category limits, and virtualizing quiet distant emitters protect critical audio.",
+  "practice": [
+   {
+    "question": "A shotgun blasts 12 pellets into a steel wall on the exact same frame, triggering 12 identical metal-ricochet clips simultaneously and causing harsh digital clipping and metallic phasing. What prevents this?",
+    "answers": [
+     "Gate repeat triggers with a ~30-60 ms cooldown and collapse bursts into one scaled, pitch-varied impact",
+     "Pan six ricochet clips hard left and six hard right so both speaker channels share the peak amplitude",
+     "Normalize each ricochet WAV down to -30 dB offline so twelve stacked copies still stay quiet"
+    ],
+    "why": "Playing identical waveforms within a few milliseconds causes constructive phase interference (comb filtering) and +21 dB peak spikes. Cooldown windows or burst-aggregation with subtle pitch jitter sound punchier and stay clean."
+   }
+  ]
+ },
+ "adaptive-music": {
+  "question": "When an enemy spots the player, your audio script stops the stealth track and starts the combat WAV on that exact frame, creating a jarring rhythmic stumble. How do you transition musically?",
+  "answers": [
+   "Quantize horizontal switches to the next beat or bar, or crossfade phase-locked vertical stems",
+   "Crossfade the stealth and combat tracks over 50 ms on the exact frame the guard enters alert state",
+   "Duck the stealth track to silence over one beat and trigger the combat track from bar 1 after a swell"
+  ],
+  "why": "Human ears notice even a 20 ms rhythmic phase break immediately. Scheduling transitions on bar/beat grid markers (horizontal re-sequencing) or fading synced BPM-locked stems (vertical layering) keeps the groove unbroken.",
+  "practice": [
+   {
+    "question": "Streaming 8 stereo uncompressed vertical music stems simultaneously eats 6x your disk I/O budget on handheld hardware even when only 2 layers are audible. How do engines trim the cost?",
+    "answers": [
+     "Use compressed codecs (Opus/Vorbis) and track silent stems virtually until faded in",
+     "Downsample ambient music stems to 22 kHz mono so all eight streams fit in one I/O buffer",
+     "Unload muted stems completely and start them from bar 1 whenever combat intensity rises"
+    ],
+    "why": "Decoding and streaming silent layers wastes I/O and CPU. Tracking silent stems' playback position virtually (or seeking into compressed banks on the next bar boundary) preserves bar-accurate sync at a fraction of the bandwidth."
+   }
+  ]
+ },
+ "hrtf-spatial-audio": {
+  "question": "In your first-person shooter, players on headphones cannot tell whether footsteps are in front of or behind them, though left and right work fine. The mix uses equal-power stereo panning. Why, and what helps?",
+  "answers": [
+   "Panning sets only L/R level, identical front and back; HRTF adds outer-ear spectral cues",
+   "The distance rolloff curve is too flat; inverse-square attenuation separates front from back",
+   "Footsteps are mono WAVs; authoring stereo clips preserves front-to-back directional cues"
+  ],
+  "why": "A source at 30° in front and one at 150° behind give the same pan value, so level alone cannot separate them. An HRTF also applies the direction-dependent filtering of the ear; attenuation affects distance, and stereo source files are not positioned in 3D at all."
+ },
+ "audio-latency": {
+  "question": "A rhythm game on Android crackles on mid-range phones after you hard-coded a 64-frame buffer to cut latency. Profiling shows the audio callback averages 20% of the period, but sometimes waits on a mutex shared with the game thread. What is the right fix?",
+  "answers": [
+   "Make the callback lock-free (queue messages) and use the device's native buffer size",
+   "Keep 64-frame buffers and boost audio-thread priority so it preempts the game mutex",
+   "Switch globally to 2048-frame buffers so mid-range phones always have scheduling headroom"
+  ],
+  "why": "Crackles come from the worst case, not the average: a callback blocked on a mutex misses its deadline. Making the callback real-time safe and using the native buffer size fixes the cause; priority does not help a thread waiting on a lock held by another, and 2048 frames adds about 40 ms per buffer of latency."
+ }
+}

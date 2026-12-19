@@ -1,0 +1,450 @@
+{
+ "texture-filtering": [
+  {
+   "first": true,
+   "kind": "report",
+   "title": "Fundamentals of Texture Mapping and Image Warping",
+   "by": "Paul S. Heckbert",
+   "year": 1989,
+   "venue": "MS thesis, UC Berkeley",
+   "url": "https://www.cs.cmu.edu/~ph/texfund/texfund.pdf",
+   "why": "Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate."
+  },
+  {
+   "kind": "paper",
+   "title": "Survey of Texture Mapping",
+   "by": "Paul S. Heckbert",
+   "year": 1986,
+   "venue": "IEEE Computer Graphics and Applications 6(11)",
+   "doi": "10.1109/MCG.1986.276672",
+   "why": "Short overview of the mapping and filtering choices."
+  },
+  {
+   "book": "pbrt4",
+   "where": "Texture sampling and antialiasing (Ch. 10 Textures and Materials)",
+   "why": "Rigorous treatment of filter footprints and ray differentials."
+  },
+  {
+   "kind": "paper",
+   "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
+   "by": "Chris Green",
+   "year": 2007,
+   "venue": "SIGGRAPH 2007 Courses",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
+   "doi": "10.1145/1281500.1281665",
+   "why": "Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows."
+  }
+ ],
+ "texture-atlas": [
+  {
+   "first": true,
+   "kind": "whitepaper",
+   "title": "Improve Batching Using Texture Atlases",
+   "by": "NVIDIA",
+   "year": 2004,
+   "url": "https://download.nvidia.com/developer/NVTextureSuite/Atlas_Tools/Texture_Atlas_Whitepaper.pdf",
+   "why": "Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them."
+  },
+  {
+   "by": "Epic Games",
+   "title": "Streaming Virtual Texturing",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+   "why": "Inspect feedback latency, tile borders and the page table.",
+   "kind": "docs"
+  },
+  {
+   "kind": "report",
+   "title": "A Thousand Ways to Pack the Bin — A Practical Approach to Two-Dimensional Rectangle Bin Packing",
+   "by": "Jukka Jylänki",
+   "year": 2010,
+   "url": "https://github.com/juj/RectangleBinPack/blob/master/RectangleBinPack.pdf",
+   "why": "Benchmarks of packing heuristics (MaxRects, Skyline, Guillotine); the algorithms behind TexturePacker-style tools."
+  }
+ ],
+ "mipmaps": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Pyramidal Parametrics",
+   "by": "Lance Williams",
+   "year": 1983,
+   "venue": "SIGGRAPH 1983",
+   "doi": "10.1145/964967.801126",
+   "why": "The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels."
+  },
+  {
+   "by": "Unity",
+   "title": "The Mipmap Streaming system",
+   "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+   "why": "Set priorities, a memory budget and cameras for preloading.",
+   "kind": "docs"
+  },
+  {
+   "kind": "article",
+   "title": "Computing Alpha Mipmaps",
+   "by": "Ignacio Castaño",
+   "year": 2010,
+   "url": "http://the-witness.net/news/2010/09/computing-alpha-mipmaps/",
+   "why": "Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip."
+  },
+  {
+   "book": "rtgems",
+   "where": "Ch. 20 Texture Level of Detail Strategies for Real-Time Ray Tracing",
+   "why": "Ray cones and ray differentials pick a mip level when there are no screen-space derivatives."
+  },
+  {
+   "book": "rtgems2",
+   "where": "Ch. 7 Texture Coordinate Gradients Estimation for Ray Cones; Ch. 10 Refraction Ray Cones for Texture Level of Detail",
+   "why": "Getting texture gradients, and so a mip level, for rays that do not come from the camera."
+  },
+  {
+   "book": "gpugems2",
+   "where": "Ch. 28 Mipmap-Level Measurement",
+   "why": "A way to measure which mip levels are actually sampled, so you can size textures to what is seen."
+  }
+ ],
+ "gamma-linear": [
+  {
+   "kind": "article",
+   "title": "Linear-Space Lighting (i.e. Gamma)",
+   "by": "John Hable",
+   "year": 2010,
+   "venue": "Filmic Worlds",
+   "url": "http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/",
+   "why": "The clearest explanation of why lighting must happen in linear space, with side-by-side images.",
+   "first": true
+  },
+  {
+   "kind": "book-chapter",
+   "title": "The Importance of Being Linear",
+   "by": "Larry Gritz, Eugene d'Eon",
+   "year": 2007,
+   "venue": "GPU Gems 3, chapter 24",
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear",
+   "why": "Where gamma errors creep into a renderer (textures, lighting, mipmaps, blending) and how to fix each."
+  },
+  {
+   "kind": "docs",
+   "title": "Linear or gamma workflow",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/Manual/LinearLighting.html",
+   "why": "Color space setting, sRGB texture flags and what changes when switching."
+  },
+  {
+   "kind": "talk",
+   "title": "HDR in Valve's Source Engine (slides)",
+   "by": "Gary McTaggart",
+   "year": 2006,
+   "venue": "SIGGRAPH 2006 Course",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_HDRInValvesSourceEngine_Slides.pdf",
+   "why": "How HDR shipped in Lost Coast on 2004-era GPUs: tone mapping, auto-exposure from a luminance histogram, and the compromises taken."
+  },
+  {
+   "book": "fged2",
+   "where": "§5.2 Color Science; §5.3 Gamma Correction",
+   "why": "What sRGB encoding is and where to convert so lighting math stays linear."
+  }
+ ],
+ "pbr-maps": [
+  {
+   "first": true,
+   "kind": "course-notes",
+   "title": "Real Shading in Unreal Engine 4",
+   "by": "Brian Karis (Epic Games)",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013 Physically Based Shading course",
+   "url": "https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf",
+   "why": "The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation."
+  },
+  {
+   "kind": "paper",
+   "title": "Background: Physics and Math of Shading",
+   "by": "Naty Hoffman",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+   "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
+  },
+  {
+   "kind": "course-notes",
+   "title": "Physically-Based Shading at Disney",
+   "by": "Brent Burley",
+   "year": 2012,
+   "venue": "SIGGRAPH 2012 course",
+   "url": "https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf",
+   "why": "Where the artist-friendly base color/metallic/roughness parameterisation comes from."
+  },
+  {
+   "kind": "course-notes",
+   "title": "Moving Frostbite to Physically Based Rendering 3.0",
+   "by": "Sébastien Lagarde, Charles de Rousiers",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014 course",
+   "url": "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf",
+   "why": "The production side: valid albedo ranges, units for lights, and validation tools for artists."
+  },
+  {
+   "kind": "paper",
+   "title": "A Reflectance Model for Computer Graphics",
+   "by": "Robert L. Cook, Kenneth E. Torrance",
+   "year": 1982,
+   "venue": "ACM Transactions on Graphics 1(1)",
+   "doi": "10.1145/357290.357293",
+   "why": "The microfacet specular model underneath every modern PBR shader."
+  }
+ ],
+ "normal-map": [
+  {
+   "kind": "code",
+   "title": "MikkTSpace",
+   "by": "Morten S. Mikkelsen",
+   "url": "https://github.com/mmikk/MikkTSpace",
+   "why": "Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Simulation of Wrinkled Surfaces",
+   "by": "James F. Blinn",
+   "year": 1978,
+   "venue": "SIGGRAPH 1978",
+   "doi": "10.1145/965139.507101",
+   "why": "Bump mapping: perturbing the normal to fake detail without geometry."
+  },
+  {
+   "kind": "paper",
+   "title": "Appearance-Preserving Simplification",
+   "by": "Jonathan Cohen, Marc Olano, Dinesh Manocha",
+   "year": 1998,
+   "venue": "SIGGRAPH 1998",
+   "doi": "10.1145/280814.280832",
+   "why": "Baking a high-poly model's normals into a map for a low-poly mesh, the workflow every game uses."
+  },
+  {
+   "kind": "paper",
+   "title": "Shading in Valve's Source Engine",
+   "by": "Jason L. Mitchell, Gary McTaggart, Chris Green",
+   "year": 2006,
+   "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf",
+   "doi": "10.1145/1185657.1185832",
+   "why": "Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction."
+  },
+  {
+   "kind": "talk",
+   "title": "Half-Life 2 / Valve Source Shading",
+   "by": "Gary McTaggart",
+   "year": 2004,
+   "venue": "GDC 2004",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf",
+   "why": "The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction."
+  },
+  {
+   "book": "fged2",
+   "where": "§7.5 Tangent Space; §7.6 Bump Mapping",
+   "why": "Building the tangent frame and using it to apply normal maps."
+  }
+ ],
+ "height-maps": [
+  {
+   "kind": "talk",
+   "title": "Terrain Rendering in 'Far Cry 5'",
+   "by": "Jeremy Moore (Ubisoft)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://gdcvault.com/play/1025480/Terrain-Rendering-in-Far-Cry",
+   "why": "A shipped GPU pipeline for height-field terrain: quadtree LOD, culling, stitching, and procedural cliffs and displacement.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Dynamic parallax occlusion mapping with approximate soft shadows",
+   "by": "Natalya Tatarchuk",
+   "year": 2006,
+   "venue": "I3D 2006",
+   "doi": "10.1145/1111411.1111423",
+   "why": "The standard POM technique: ray-march the height field per pixel, add self-shadowing, and pick the sample count from the view angle."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-time relief mapping on arbitrary polygonal surfaces",
+   "by": "Fábio Policarpo, Manuel M. Oliveira, João L. D. Comba",
+   "year": 2005,
+   "venue": "I3D 2005",
+   "doi": "10.1145/1053427.1053453",
+   "why": "Linear-then-binary search through a height map: the base that most relief and POM shaders still use."
+  },
+  {
+   "kind": "book",
+   "title": "Relaxed Cone Stepping for Relief Mapping",
+   "by": "Fábio Policarpo, Manuel M. Oliveira",
+   "year": 2007,
+   "venue": "GPU Gems 3",
+   "where": "Chapter 18",
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-18-relaxed-cone-stepping-relief-mapping",
+   "why": "Precomputes cone maps so the height-field ray march takes far fewer steps without missing thin features."
+  },
+  {
+   "kind": "slides",
+   "title": "Terrain in Battlefield 3: A modern, complete and scalable system",
+   "by": "Mattias Widmark (DICE)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf",
+   "why": "Height-map hierarchies, streaming, in-game editing and procedural virtual texturing for big Frostbite terrains."
+  },
+  {
+   "kind": "article",
+   "title": "Parallax Mapping",
+   "by": "Joey de Vries",
+   "year": 2015,
+   "venue": "LearnOpenGL",
+   "url": "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping",
+   "why": "Builds up from simple parallax to steep parallax and parallax occlusion mapping with working shader code and the artifacts of each."
+  }
+ ],
+ "texture-compression": [
+  {
+   "by": "Microsoft",
+   "title": "Block Compression",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression",
+   "why": "Choose a block layout for color, alpha or two independent signals.",
+   "kind": "docs",
+   "first": true
+  },
+  {
+   "by": "Arm",
+   "title": "ASTC Format Overview",
+   "url": "https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md",
+   "why": "Compare footprints, weights and partitions in one 128-bit block.",
+   "kind": "docs"
+  },
+  {
+   "by": "Microsoft",
+   "title": "Block compression",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression",
+   "why": "Work through endpoints and selectors in a BC1 block.",
+   "kind": "docs"
+  }
+ ],
+ "texture-streaming": [
+  {
+   "by": "Epic Games",
+   "title": "Texture Streaming Overview",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-overview-for-unreal-engine",
+   "why": "Follow the update cycle from wanted resolution to scheduled transfers.",
+   "kind": "docs",
+   "first": true
+  },
+  {
+   "by": "Unity",
+   "title": "The Mipmap Streaming system",
+   "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+   "why": "Set priorities, a memory budget and cameras for preloading.",
+   "kind": "docs"
+  },
+  {
+   "by": "Epic Games",
+   "title": "Streaming Virtual Texturing",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+   "why": "Inspect feedback latency, tile borders and the page table.",
+   "kind": "docs"
+  }
+ ],
+ "signed-distance-fields": [
+  {
+   "kind": "paper",
+   "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
+   "by": "Chris Green",
+   "year": 2007,
+   "venue": "SIGGRAPH 2007 Courses",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
+   "doi": "10.1145/1281500.1281665",
+   "why": "Store a distance field in a low-res texture's alpha and alpha-test it at 0.5: sharp text and decals from a 64x64 or 128x128 texture, plus soft edges, outlines, glows and drop shadows from the same data.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces",
+   "by": "John C. Hart",
+   "year": 1996,
+   "venue": "The Visual Computer 12(10)",
+   "url": "https://doi.org/10.1007/s003710050084",
+   "doi": "10.1007/s003710050084",
+   "why": "Ray marching by distance: step along a ray by the distance-field value, which can never overshoot a surface. The basis of SDF ray marching in shaders."
+  },
+  {
+   "kind": "paper",
+   "title": "Adaptively sampled distance fields",
+   "by": "Sarah F. Frisken, Ronald N. Perry, Alyn P. Rockwood, Thouis R. Jones",
+   "year": 2000,
+   "venue": "SIGGRAPH 2000",
+   "url": "https://doi.org/10.1145/344779.344899",
+   "doi": "10.1145/344779.344899",
+   "why": "Distance fields sampled more densely only where detail needs it, so sharp features do not cost a uniformly fine grid."
+  },
+  {
+   "kind": "thesis",
+   "title": "Shape Decomposition for Multi-channel Distance Fields",
+   "by": "Viktor Chlumský",
+   "year": 2015,
+   "venue": "Master's thesis, Czech Technical University in Prague",
+   "url": "https://github.com/Chlumsky/msdfgen/files/3050967/thesis.pdf",
+   "why": "The multi-channel SDF method behind msdfgen: three distance channels and a median keep sharp corners that single-channel SDFs round off."
+  },
+  {
+   "kind": "article",
+   "title": "Distance functions",
+   "by": "Inigo Quilez",
+   "year": 2011,
+   "venue": "iquilezles.org",
+   "url": "https://iquilezles.org/articles/distfunctions/",
+   "why": "The standard reference list of SDFs for 3D primitives plus union, subtraction, smooth blending and repetition operators used for ray-marched scenes."
+  },
+  {
+   "kind": "docs",
+   "title": "About SDF fonts",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity UI package manual (TextMesh Pro)",
+   "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsSDF.html",
+   "why": "How TextMesh Pro font assets store contour distance as grayscale gradients so text stays crisp when scaled and supports outlines and shadows."
+  },
+  {
+   "kind": "docs",
+   "title": "Mesh Distance Fields in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine",
+   "why": "Baked per-mesh distance fields used for dynamic soft shadows and ambient occlusion by tracing against distance instead of triangles."
+  }
+ ],
+ "virtual-texturing": [
+  {
+   "by": "Sean Barrett",
+   "title": "Sparse Virtual Textures",
+   "url": "https://silverspaceship.com/src/svt/",
+   "why": "Follow a sparse lookup through an indirection texture and a physical cache.",
+   "kind": "talk",
+   "year": 2008,
+   "first": true
+  },
+  {
+   "by": "J.M.P. van Waveren",
+   "title": "id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization",
+   "url": "https://notkyon.moe/vt/05-JP_id_Tech_5_Challenges.pdf",
+   "why": "Study the page feedback and streaming pipeline for a world with unique texture detail.",
+   "kind": "talk"
+  },
+  {
+   "by": "Epic Games",
+   "title": "Streaming Virtual Texturing",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
+   "why": "Inspect feedback latency, tile borders and the page table.",
+   "kind": "docs"
+  }
+ ]
+}

@@ -1,0 +1,417 @@
+{
+ "audio-attenuation": [
+  {
+   "kind": "docs",
+   "title": "Steam Audio Unity integration",
+   "by": "Valve",
+   "year": 2024,
+   "venue": "Steam Audio documentation",
+   "url": "https://valvesoftware.github.io/steam-audio/doc/unity/index.html",
+   "why": "Physically based distance attenuation, air absorption and occlusion in a cross-engine spatialiser.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Sound Attenuation",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine",
+   "why": "Attenuation shapes, falloff functions, low-pass by distance and occlusion settings."
+  },
+  {
+   "kind": "docs",
+   "title": "Audio Source (3D Sound Settings)",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/Manual/class-AudioSource.html",
+   "why": "Logarithmic vs linear rolloff, min/max distance and spread."
+  },
+  {
+   "kind": "paper",
+   "title": "The CIPIC HRTF Database",
+   "by": "V. Ralph Algazi, Richard O. Duda, Dennis M. Thompson, Carlos Avendano",
+   "year": 2001,
+   "venue": "IEEE WASPAA 2001",
+   "doi": "10.1109/ASPAA.2001.969552",
+   "why": "The measured head-related transfer functions behind many spatialisers, and why HRTFs vary per listener."
+  }
+ ],
+ "sound-variation": [
+  {
+   "kind": "article",
+   "title": "Footsteps: Informal Game Sound Study",
+   "by": "Damian Kastbauer",
+   "year": "Game Developer",
+   "why": "Survey of how shipped games vary footsteps by surface, speed and character.",
+   "url": "https://www.gamedeveloper.com/audio/footsteps-informal-game-sound-study",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "AudioStreamRandomizer",
+   "by": "Godot Engine",
+   "year": "stable",
+   "why": "Random-without-repeat playback with pitch and volume randomization.",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html"
+  },
+  {
+   "kind": "docs",
+   "title": "Instruments (multi instruments and playlists)",
+   "by": "FMOD",
+   "year": "Studio 2.03",
+   "why": "Multi instruments that shuffle variations, and randomized pitch and volume modulators.",
+   "url": "https://www.fmod.com/docs/2.03/studio/instruments.html"
+  },
+  {
+   "kind": "docs",
+   "title": "MetaSounds",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "why": "Procedural playback graphs with random selection and modulation.",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine"
+  },
+  {
+   "kind": "talk",
+   "title": "Procedural Audio for Video Games: Are we there yet?",
+   "by": "Nicolas Fournel",
+   "year": "GDC 2010",
+   "why": "Why repetition is a problem and how synthesis and variation address it.",
+   "url": "https://gdcvault.com/play/1012704/Procedural-Audio-for-Video-Games"
+  },
+  {
+   "book": "gameaudio",
+   "where": "Sound design and variation",
+   "why": "Practice for multiplying a few recordings into many."
+  }
+ ],
+ "audio-ducking": [
+  {
+   "kind": "docs",
+   "title": "Mixing",
+   "by": "FMOD",
+   "year": "Studio 2.03",
+   "why": "Buses, VCAs, snapshots and sidechain modulators for ducking.",
+   "url": "https://www.fmod.com/docs/2.03/studio/mixing.html",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Wwise HDR: Overview and Best Practices for Game Mixing",
+   "by": "Audiokinetic",
+   "year": "blog",
+   "why": "Loudness windows and priority-driven mixing beyond simple ducking.",
+   "url": "https://www.audiokinetic.com/en/blog/wwise-hdr-overview-and-best-practices-for-game-mixing"
+  },
+  {
+   "kind": "docs",
+   "title": "Using RTPCs to fine-tune the audio mix (sidechaining)",
+   "by": "Audiokinetic",
+   "year": "Wwise tutorial",
+   "why": "Driving one bus from the measured level of another with a meter effect.",
+   "url": "https://www.audiokinetic.com/download/documents/Wwise_SideChaining_Tutorial.pdf"
+  },
+  {
+   "kind": "docs",
+   "title": "Audio Mixer",
+   "by": "Unity",
+   "year": "manual",
+   "why": "Groups, snapshots and the Duck Volume effect.",
+   "url": "https://docs.unity3d.com/Manual/AudioMixer.html"
+  },
+  {
+   "kind": "docs",
+   "title": "AudioEffectCompressor",
+   "by": "Godot Engine",
+   "year": "stable",
+   "why": "Compressor with a sidechain input from another bus.",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_audioeffectcompressor.html"
+  },
+  {
+   "book": "gameaudio",
+   "where": "Mixing",
+   "why": "Bus structure and priority in game mixes."
+  }
+ ],
+ "sound-occlusion": [
+  {
+   "kind": "docs",
+   "title": "Wwise Spatial Audio: Acoustics (Rooms and Portals, diffraction, obstruction and occlusion)",
+   "by": "Audiokinetic",
+   "year": 2024,
+   "venue": "Wwise SDK documentation",
+   "url": "https://www.audiokinetic.com/en/library/edge/?source=SDK&id=spatial_audio.html",
+   "why": "The standard middleware model: rooms and portals for propagation, diffraction around edges, and how obstruction and occlusion map to volume and low-pass.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Audio",
+   "by": "Valve",
+   "year": 2024,
+   "venue": "Steam Audio documentation",
+   "url": "https://valvesoftware.github.io/steam-audio/",
+   "why": "Free, open-source raycast occlusion, transmission through materials, reflections and pathing, with Unity, Unreal, FMOD and Wwise plugins."
+  },
+  {
+   "kind": "talk",
+   "title": "'Gears of War 4', Project Triton: Pre-Computed Environmental Wave Acoustics",
+   "by": "Nikunj Raghuvanshi, John Tennant (Microsoft Research, Microsoft)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024008/",
+   "why": "Shipped baked wave acoustics: sound bends around corners and through doorways instead of cutting off on a raycast hit."
+  },
+  {
+   "kind": "paper",
+   "title": "Parametric wave field coding for precomputed sound propagation",
+   "by": "Nikunj Raghuvanshi, John Snyder",
+   "year": 2014,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH 2014)",
+   "doi": "10.1145/2601097.2601184",
+   "why": "The research behind Triton: shows how to compress a baked wave simulation into a few parameters per position (occlusion, reverb, decay) that a game can use."
+  },
+  {
+   "kind": "talk",
+   "title": "Sound Propagation in Hitman",
+   "by": "Stepan Boev (IO Interactive)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman",
+   "why": "A shipped portal-based propagation system that routes sounds through openings across large sandbox levels."
+  },
+  {
+   "kind": "talk",
+   "title": "Aural Immersion: Audio Technology in The Last of Us",
+   "by": "Jonathan Lanier (Naughty Dog)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in",
+   "why": "How obstruction and occlusion were handled while keeping important dialogue audible, plus a mix that changes with game state."
+  },
+  {
+   "book": "gameaudio",
+   "where": "Chapters on Geometry Occlusion & Obstruction",
+   "why": "Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines."
+  }
+ ],
+ "voice-limiting": [
+  {
+   "kind": "docs",
+   "title": "Core API Managing Resources: Virtual Voice System",
+   "by": "Firelight Technologies",
+   "year": 2024,
+   "venue": "FMOD Engine User Manual 2.03",
+   "url": "https://www.fmod.com/docs/2.03/api/managing-resources-in-the-core-api.html#virtual-voice-system",
+   "why": "Real vs virtual channels, audibility calculation, priority, vol0 virtualization and what happens when channels get stolen.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Managing priority",
+   "by": "Audiokinetic",
+   "year": 2024,
+   "venue": "Wwise Help",
+   "url": "https://www.audiokinetic.com/en/library/edge/?source=Help&id=managing_priority",
+   "why": "Playback limits, priority with distance offset, and virtual voice behaviors (continue, resume, play from elapsed time)."
+  },
+  {
+   "kind": "docs",
+   "title": "Sound Concurrency Reference Guide",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-concurrency-reference-guide",
+   "why": "Per-group voice caps and resolution rules (stop oldest, quietest, lowest priority, prevent new) plus volume scaling as a group fills."
+  },
+  {
+   "kind": "slides",
+   "title": "How High Dynamic Range Audio Makes Battlefield: Bad Company Go BOOM",
+   "by": "DICE (Frostbite)",
+   "year": 2009,
+   "venue": "GDC 2009",
+   "url": "https://www.slideshare.net/slideshow/how-high-dynamic-range-audio-makes-battlefield-bad-company-go-boom-1292018/1292018",
+   "why": "HDR audio: a moving loudness window decides which sounds are heard and culls the quiet ones, so mixing and voice culling happen in one system."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding HDR",
+   "by": "Audiokinetic",
+   "year": 2024,
+   "venue": "Wwise Help",
+   "url": "https://www.audiokinetic.com/en/library/edge/?source=Help&id=understanding_hdr",
+   "why": "How middleware implements the HDR idea: loud sounds push the window up and quiet ones drop below it and can go virtual."
+  },
+  {
+   "kind": "talk",
+   "title": "How Distance Has Shaped the Sound of Our Games",
+   "by": "Matthew Florianz (Frontier Developments)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://gdcvault.com/play/1027544/How-Distance-Has-Shaped-the",
+   "why": "Managing huge numbers of emitters in management games like Planet Zoo, where thousands of things could make sound at once."
+  },
+  {
+   "book": "gameaudio",
+   "where": "Virtual Voices & Priority Stealing",
+   "why": "How real audio engines rank, virtualise and steal voices cleanly under heavy combat."
+  }
+ ],
+ "adaptive-music": [
+  {
+   "kind": "article",
+   "title": "Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)",
+   "by": "Winifred Phillips",
+   "year": 2021,
+   "venue": "Game Developer (from her GDC 2021 talk)",
+   "url": "https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-",
+   "why": "Concrete shipped examples of segment-based scores and how to transition between them; the series also covers vertical layering and hybrids.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "A Composer's Guide to Game Music",
+   "by": "Winifred Phillips",
+   "year": 2014,
+   "venue": "MIT Press",
+   "url": "https://www.penguinrandomhouse.com/books/656968/a-composers-guide-to-game-music-by-winifred-phillips",
+   "why": "The standard book on interactive scoring: vertical layering, horizontal resequencing, stingers and how composers deliver them."
+  },
+  {
+   "kind": "book",
+   "title": "Game Sound",
+   "by": "Karen Collins",
+   "year": 2008,
+   "venue": "MIT Press · An Introduction to the History, Theory, and Practice of Video Game Music and Sound Design",
+   "doi": "10.7551/mitpress/7909.001.0001",
+   "why": "The academic base for adaptive vs interactive audio and the vocabulary used for dynamic music."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding interactive music",
+   "by": "Audiokinetic",
+   "year": 2024,
+   "venue": "Wwise Help",
+   "url": "https://www.audiokinetic.com/en/library/edge/?source=Help&id=understanding_interactive_music",
+   "why": "Music segments, playlists and switches, transitions synced to the next beat, bar, cue or exit point, and stingers."
+  },
+  {
+   "kind": "docs",
+   "title": "Authoring Events (transitions and quantization)",
+   "by": "Firelight Technologies",
+   "year": 2024,
+   "venue": "FMOD Studio User Manual 2.03",
+   "url": "https://www.fmod.com/docs/2.03/studio/authoring-events.html",
+   "why": "Transition markers and regions, quantization to beat/bar, transition timelines and parameter-driven layers in FMOD Studio."
+  },
+  {
+   "kind": "talk",
+   "title": "An In-Depth Look at the Sound Design Choices and Technical Solutions in Hitman: Absolution",
+   "by": "Mikkel Christiansen, Frans Galschiot Quaade (IO Interactive)",
+   "year": 2013,
+   "venue": "GDC 2013",
+   "url": "https://gdcvault.com/play/1017967/An-In-Depth-Look-at",
+   "why": "A shipped game where the music system reads AI and gameplay state to drive its transitions."
+  },
+  {
+   "book": "gameaudio",
+   "where": "Interactive Music & Transition Matrices",
+   "why": "Vertical layering, horizontal beat-synced transitions and stinger design in engine code."
+  }
+ ],
+ "hrtf-spatial-audio": [
+  {
+   "kind": "paper",
+   "title": "The CIPIC HRTF Database",
+   "by": "Algazi, Duda, Thompson, Avendano",
+   "year": "2001",
+   "why": "Measured HRTFs of 45 subjects, showing how much ears differ.",
+   "doi": "10.1109/ASPAA.2001.969552",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "HRTF Measurements of a KEMAR Dummy-Head Microphone",
+   "by": "Gardner, Martin (MIT Media Lab)",
+   "year": "1994",
+   "why": "A widely used public HRTF set measured on a dummy head.",
+   "url": "https://sound.media.mit.edu/resources/KEMAR.html"
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Audio",
+   "by": "Valve",
+   "year": "SDK",
+   "why": "HRTF binaural rendering, occlusion and propagation for games.",
+   "url": "https://valvesoftware.github.io/steam-audio/"
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch: The Elusive Goal: Play by Sound",
+   "by": "Blizzard Entertainment",
+   "year": "GDC 2016",
+   "why": "Mixing and spatial cues designed so players can locate threats by ear.",
+   "url": "https://www.gdcvault.com/play/1023010/"
+  },
+  {
+   "kind": "docs",
+   "title": "PannerNode.panningModel",
+   "by": "MDN",
+   "year": "Web Audio",
+   "why": "The browser's HRTF and equal-power panners used in this lesson's demo.",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/PannerNode/panningModel"
+  }
+ ],
+ "audio-latency": [
+  {
+   "kind": "docs",
+   "title": "Contributors to audio latency",
+   "by": "Android Open Source Project",
+   "year": "docs",
+   "why": "Buffer count, buffer size and scheduling as sources of latency, and why buffers grow to hide underruns.",
+   "url": "https://source.android.com/docs/core/audio/latency/contrib",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Audio latency",
+   "by": "Android Developers",
+   "year": "NDK guide",
+   "why": "Using the device-reported buffer size and sample rate; common sizes from 96 to 512 frames.",
+   "url": "https://developer.android.com/ndk/guides/audio/audio-latency"
+  },
+  {
+   "kind": "code",
+   "title": "Oboe",
+   "by": "Google",
+   "year": "GitHub",
+   "why": "A C++ library for low-latency audio on Android, built on AAudio.",
+   "url": "https://github.com/google/oboe"
+  },
+  {
+   "kind": "docs",
+   "title": "preferredIOBufferDuration",
+   "by": "Apple",
+   "year": "AVFAudio",
+   "why": "Requesting a buffer duration on iOS.",
+   "url": "https://developer.apple.com/documentation/avfaudio/avaudiosession/preferredioBufferDuration"
+  },
+  {
+   "kind": "docs",
+   "title": "AudioContext.outputLatency",
+   "by": "MDN",
+   "year": "Web Audio",
+   "why": "Reading the output latency in the browser, as this lesson's demo does.",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency"
+  },
+  {
+   "kind": "article",
+   "title": "Real-time audio programming 101: time waits for nothing",
+   "by": "Ross Bencina",
+   "year": 2011,
+   "why": "The rules for a real-time-safe audio callback: no locks, allocation or I/O, and why.",
+   "url": "http://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing"
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "triangle-to-pixel": {
+  "question": "A sail disappears as soon as one corner leaves the window. What should happen at the edge?",
+  "answers": [
+   "Cut the triangle at the boundary and keep the inside portion",
+   "Keep only triangles with all three corners inside the window",
+   "Clamp the missing corner to the closest screen edge"
+  ],
+  "why": "The edge can cross the frame twice. Clipping creates both intersections and preserves the visible shape."
+ },
+ "camera-projection": {
+  "question": "A tactics map needs identical tile sizes on the near and far banks. What makes that exact?",
+  "answers": [
+   "Use orthographic projection and choose a fixed span",
+   "Use a narrower field of view and move farther back",
+   "Use a wider field of view and crop the near bank"
+  ],
+  "why": "A distant perspective camera only approximates parallel rays. Orthographic scale is independent of depth."
+ },
+ "coordinate-spaces": {
+  "question": "A hand spark follows translation but stays east of the player through every turn. What was probably skipped?",
+  "answers": [
+   "Rotating the local offset through the hand basis",
+   "Subtracting the camera position from the world anchor",
+   "Scaling the final screen position by the viewport size"
+  ],
+  "why": "Adding a fixed world offset ignores the hand axes. Transforming a point applies orientation and translation together."
+ },
+ "normals": {
+  "question": "A lit ramp looks smooth, but your character stops on one triangle. Which check isolates the fault?",
+  "answers": [
+   "Draw the hit normal and compare it with world up",
+   "Draw the shaded normals and increase the lamp height",
+   "Draw the view direction and increase camera pitch"
+  ],
+  "why": "Movement sees the collision shape. A reversed or steep contact normal can fail the slope test even when interpolated lighting hides the seam.",
+  "practice": [
+   {
+    "question": "A character controller should treat slopes up to 45 degrees as walkable using the ground hit normal N and world up U = (0, 1, 0). Which test accepts walkable ground?",
+    "answers": [
+     "dot(N, U) >= 0.707, because cos(45 degrees) is approximately 0.707",
+     "dot(N, U) <= 0.707, because steeper slopes produce smaller dot products",
+     "length(cross(N, U)) >= 0.707, because flat floors maximize the cross product"
+    ],
+    "why": "For unit vectors, dot(N, U) equals cos(theta). A flat floor gives 1.0, a 45-degree slope gives ~0.707, and a vertical wall gives 0.0, so walkable ground satisfies dot(N, U) >= cos(maxSlope)."
+   }
+  ]
+ },
+ "billboarding": {
+  "question": "Trees lie down when the player looks down from a tower. What keeps the trunks vertical while still hiding their flat sides?",
+  "answers": [
+   "Turn around world up toward the camera’s horizontal direction",
+   "Copy the full camera orientation after the camera moves",
+   "Aim the card normal at the camera position in three dimensions"
+  ],
+  "why": "A yaw-only turn preserves the trunk. At the overhead singularity keep the last heading or switch to a top view.",
+  "practice": [
+   {
+    "question": "Floating health bars wobble and lag slightly sideways whenever the player whips the camera rapidly. What update-order bug causes this?",
+    "answers": [
+     "Billboards are oriented before the camera finishes moving for the current frame",
+     "Health bars use cylindrical billboarding instead of full spherical billboarding",
+     "The quad vertices are wound clockwise instead of counter-clockwise in local space"
+    ],
+    "why": "If billboards copy the camera's transform before the camera controller runs, they display last frame's facing angle. Orient billboards in late update after camera movement is final."
+   }
+  ]
+ },
+ "fragment-shader": {
+  "question": "A ripple animates on one shield. Ten overlapping shields slow the game even with the same triangle count as ten separated ones. Why?",
+  "answers": [
+   "Blending shades several fragments at each covered pixel",
+   "Uniform updates multiply with the number of covered pixels",
+   "Overlapping shields force more mesh vertices to be created"
+  ],
+  "why": "A translucent layer can contribute even where another layer already drew. Test by shrinking the overlap while keeping the same draws.",
+  "practice": [
+   {
+    "question": "A procedural dissolve shader uses step(cutoff, noise) and produces shimmering jagged fringes on distant props. What fragment-shader change softens the edge to one screen pixel?",
+    "answers": [
+     "Use smoothstep(cutoff - w, cutoff + w, noise) where w = fwidth(noise)",
+     "Move step(cutoff, noise) into the vertex shader so rasterization interpolates it",
+     "Clamp noise to multiples of 0.1 so neighboring pixels land on the same cutoff band"
+    ],
+    "why": "fwidth(noise) approximates how fast the noise changes across one screen pixel. Using it as the smoothstep half-width anti-aliases the procedural boundary cleanly at every viewing distance."
+   }
+  ]
+ },
+ "shadow-maps": {
+  "question": "A crate now casts a shadow a finger’s width from its base. The gap appeared when you fixed stripes on a ramp. What should you try?",
+  "answers": [
+   "Reduce constant bias and tune the slope offset on the ramp",
+   "Increase constant bias and widen the blur on flat ground",
+   "Lower the map resolution and keep the same world offset"
+  ],
+  "why": "Too much bias lets light reach points just behind the blocker. Check contact and self-shadowing at the same time.",
+  "practice": [
+   {
+    "question": "In a Cascaded Shadow Map (CSM) setup for sunlight, shadow edges crawl and shimmer whenever the camera slides slowly across a static floor. What stops the swimming?",
+    "answers": [
+     "Snap each cascade's light-space projection origin to whole shadow-texel increments",
+     "Widen the PCF filter kernel from 3x3 to 9x9 so sub-texel edge crawl blurs away",
+     "Freeze cascade matrices until camera translation exceeds half a shadow texel in world space"
+    ],
+    "why": "When the cascade frustum shifts by fractional shadow texels every frame, geometry samples different texel centers and edges shimmer. Snapping the cascade matrix to world-space texel steps locks edges steady."
+   }
+  ]
+ },
+ "quaternions": {
+  "question": "A full roll exported as just two orientation keys plays motionless with shortest-path interpolation. Which edit preserves the spin?",
+  "answers": [
+   "Insert intermediate keys with turns smaller than 180°",
+   "Normalize both endpoints before the shortest-path blend",
+   "Negate the final quaternion before the shortest-path blend"
+  ],
+  "why": "A full turn ends at the starting orientation. The sign choice gets undone by shortest-path blending, while intermediate keys preserve the intended route.",
+  "practice": [
+   {
+    "question": "A spaceship updates its orientation every frame via q = q * deltaQ for an hour, and the mesh gradually starts skewing and scaling weirdly. What maintenance step was missed?",
+    "answers": [
+     "Periodically renormalize q so floating-point rounding drift cannot push |q| away from 1",
+     "Reverse multiplication order to deltaQ * q so rounding errors cancel across frames",
+     "Convert q back to a 3x3 matrix each tick so orthogonal columns stay unit length"
+    ],
+    "why": "Thousands of incremental quaternion multiplications accumulate tiny floating-point length errors. A non-unit quaternion builds a scaled rotation matrix; renormalizing keeps it a pure rotation."
+   }
+  ]
+ },
+ "anti-aliasing": {
+  "question": "Four coverage samples calm the roofline, but a glossy normal map still sparkles inside the roof. Where should you look next?",
+  "answers": [
+   "Filter normal variation into roughness as detail shrinks",
+   "Increase coverage samples along the mesh silhouette",
+   "Subdivide the roof while retaining the same shading rate"
+  ],
+  "why": "Coverage can stay full while the highlight changes between samples. Filter the signal inside the triangle.",
+  "practice": [
+   {
+    "question": "A project enables TAA, FXAA, and a temporal upscaler all at the same time to get the cleanest image possible. What usually happens instead?",
+    "answers": [
+     "Image sharpness degrades into soft mud while paying redundant post-processing frame time",
+     "Each pass fixes a distinct artifact with zero overlap, yielding crisper thin wires",
+     "The GPU merges all three passes into a single hardware resolve automatically"
+    ],
+    "why": "Stacking spatial and temporal AA passes compounds blur and wastes GPU budget. Pick one primary strategy (typically 4x MSAA in forward VR, or TAA/temporal upscaler + subtle sharpening in deferred)."
+   }
+  ]
+ },
+ "rasterization": {
+  "question": "A transparent quad shows a bright diagonal only when the edge passes through pixel centers. Which test isolates the cause?",
+  "answers": [
+   "Count coverage per sample and apply a half-open tie rule",
+   "Normalize interpolated colors after both triangles blend",
+   "Offset one triangle slightly toward the camera before blending"
+  ],
+  "why": "Accepting zero on both sides counts the same sample twice. Opposite directed edges must disagree on ties."
+ },
+ "z-fighting": {
+  "question": "Reversing depth on a 24-bit UNORM target barely changes distant flicker. Which change gives reversal its precision advantage?",
+  "answers": [
+   "Use float depth with near at one and a greater test",
+   "Keep fixed depth and move the near plane closer",
+   "Keep fixed depth and exchange the clear values again"
+  ],
+  "why": "Fixed-point codes are evenly spaced in stored depth. Floating-point codes cluster near zero, which reversal assigns to long distances.",
+  "practice": [
+   {
+    "question": "Why does Reversed-Z (mapping near = 1 and far = 0 into a 32-bit float depth buffer) nearly eliminate distant z-fighting across giant open worlds?",
+    "answers": [
+     "Float density clusters near 0, canceling perspective's 1/z bunching near the near plane",
+     "Reversing the depth comparison unlocks extra mantissa precision across the entire [0, 1] range",
+     "Mapping far to 0 skips depth writes for distant geometry past the 500-meter cascade cutoff"
+    ],
+    "why": "IEEE-754 floats pack exponentially more distinct values close to 0 than close to 1. Placing the far plane at 0 pairs float precision with perspective's 1/z compression for near-uniform accuracy."
+   }
+  ]
+ },
+ "visibility-buffer": {
+  "question": "Only triangle borders go blurry after moving texture lookups to a visibility resolve. What should replace cross-pixel UV differences?",
+  "answers": [
+   "Compute gradients from the winning primitive’s projected vertices",
+   "Average the primitive IDs before reconstructing the neighboring UVs",
+   "Increase the number of bits reserved for the instance identifier"
+  ],
+  "why": "Screen neighbors can refer to unrelated surfaces. Evaluate one primitive’s interpolation at all gradient locations."
+ },
+ "bsp-trees": {
+  "question": "Two long walls cross in plan view. Sorting their centers fixes one side of the crossing and breaks the other. What should the offline builder do?",
+  "answers": [
+   "Split a straddler and place each piece in its own subtree",
+   "Sort intact walls by distance to their nearest endpoint",
+   "Store the intact straddler on the side containing its center"
+  ],
+  "why": "Near and far swap at the intersection. A single order for whole walls cannot express that change.",
+  "practice": [
+   {
+    "question": "When compiling a 2D BSP offline, why do builders score splitters with something like splits*8 + |front - back| instead of minimizing |front - back| alone?",
+    "answers": [
+     "Pure balance picks splitters that slice many walls, bloating geometry and traversal cost",
+     "Unbalanced trees cannot guarantee a valid front-to-back traversal order across convex rooms",
+     "Splitting wall segments shifts coplanar polygon normals and introduces hairline lighting seams"
+    ],
+    "why": "A few extra tree levels cost tiny dot products, while every split permanently creates extra segments and nodes. Heavily penalizing splits keeps geometry count low."
+   }
+  ]
+ }
+}

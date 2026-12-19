@@ -1,0 +1,785 @@
+[
+ {
+  "slug": "designed-randomness",
+  "num": "320",
+  "name": "Designed randomness",
+  "level": "intro",
+  "tagline": "a seed picks between pieces you designed, not between raw tiles",
+  "text": "Roll a die for every column of a platformer and the first level looks fine. The third has a pit two screens wide and a coin stuck inside a wall. Players do not forgive that: one unfair level and they stop trusting the generator. Pure randomness gives you variety, but nothing in it promises that the result is playable or fun.\n\nThe fix is to move the dice up a level. Instead of rolling for every tile, you roll between ==hand-made chunks==: a short stair, a gap you know is jumpable, a ledge with a coin on it. Each chunk was tested once by a designer, so any sequence of chunks is playable. A ==shuffle bag== (put every chunk in a bag, draw without replacement, refill when empty) stops the same piece coming up five times in a row, and a few rules (no two hard chunks back to back, always a rest after a gap) shape the pacing. Spelunky, Dead Cells and Hades all work this way: the randomness picks and arranges, the designer authors the pieces.\n\nEverything starts from a ==seed==: one number that drives a pseudo-random generator, so the same seed always builds the same level. That is what lets you reproduce a bug a player reports, share a daily challenge, and save a 300-room world as one integer. The cost is authoring: a chunk library needs dozens of pieces before players stop recognizing them, and every new mechanic means new chunks.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it whenever a generator must make something players will judge as fair: platformer and roguelike levels, encounter lists, loot tables, quest chains. Use pure per-element randomness only where any value is acceptable, such as grass tufts, cloud shapes or the color of a pebble. Use a fixed seed whenever you need to reproduce a result: bug reports, daily challenges, replays, multiplayer worlds that must match on every machine."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction buildLevel(worldSeed, index):\n    rng = Rng(hash(worldSeed, index))         // one generator per level\n    bag = []; level = [START]; lastHard = false\n    while width(level) < TARGET:\n        if bag.empty(): bag = shuffle(CHUNKS, rng)\n        c = bag.pop()\n        if c.hard and lastHard: bag.insert(0, c); continue  // pacing rule\n        level.append(c); lastHard = c.hard\n    level.append(GOAL)\n    if not reachable(level, JUMP_ARC): return buildLevel(worldSeed, index + 1000)\n    return level\n```"
+   ],
+   [
+    "Common mistakes",
+    "Calling the global random function, so anything else that draws a number (a particle, a sound) changes the level and the seed no longer reproduces it. Rolling per tile and then patching the result with special cases until the generator is a pile of fixes; move the randomness up to chunks instead. Using a plain random pick instead of a shuffle bag, so players see the same chunk three times in a row. Never checking playability, so one seed in a thousand ships with an impossible jump. Too few chunks: with 20 pieces players learn them all in an hour."
+   ],
+   [
+    "Why it matters today",
+    "Roguelikes and roguelites are one of the most common indie genres, and players compare seeds online. A generator that is reproducible and provably playable is the difference between 'every run feels fresh' and 'this game cheated me'."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "room-templates",
+    "Room templates"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ],
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ]
+  ]
+ },
+ {
+  "slug": "l-systems",
+  "num": "136",
+  "name": "L-systems",
+  "level": "intro",
+  "tagline": "grow branching shapes by rewriting a string",
+  "text": "Draw a tree by hand and it takes an hour. Draw fifty different trees and you will start copying your own branches. Plants are repetitive in a very particular way: a branch looks like a small copy of the whole tree. That self-similarity is something a few lines of rules can describe.\n\nAn ==L-system== grows a shape by rewriting text. Start with a short string (the axiom, say `F`) and a rule such as `F → F[+F]F[-F]F`. Replace every letter at once, then do it again. After four rounds the string holds 625 F's. A ==turtle== then reads it left to right: F moves forward and draws, + and - turn, `[` saves where the turtle is and `]` jumps back. The brackets are what make branches. Aristid Lindenmayer invented the rewriting in 1968 to model how algae cells divide, and Przemyslaw Prusinkiewicz added the turtle and turned it into *The Algorithmic Beauty of Plants* (1990).\n\nThe cost is growth: this rule multiplies the segment count by 5 each round, so keep to 4 to 7 rounds. Pure L-systems also look rigid. Pick between several rules at random (a ==stochastic L-system==), jitter angles by 5 to 15 degrees and thin the branches toward the tips. When branches must avoid each other or reach for light, use space colonization, which grows toward scattered target points instead.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for trees, bushes, ferns, roots, coral, lightning, river networks and fractal ornaments: anything built from branching copies of itself. Do not use it when art direction matters plant by plant, because rules are hard to steer toward a particular silhouette. For hero trees use a tool such as SpeedTree or hand-made models, and keep L-systems for fillers and variety. If branches must fill a given volume, wrap around obstacles or reach for a light, use space colonization instead of fighting the rewriting rules. For mass vegetation, scatter finished meshes, since growing every plant at load time costs too much."
+   ],
+   [
+    "Implementation example",
+    "```\nrules = { 'F': 'F[+F]F[-F]F' }\nfunction expand(s, n):\n    repeat n times:\n        out = []\n        for ch in s: out.append(rules.get(ch, ch))   // all at once\n        s = join(out)\n    return s\n\nfunction draw(s, angle, len):\n    pos, dir, stack = (0, 0), UP, []\n    for ch in s:\n        if ch == 'F': p2 = pos + dir * len; line(pos, p2); pos = p2\n        elif ch == '+': dir = rotate(dir, +angle)\n        elif ch == '-': dir = rotate(dir, -angle)\n        elif ch == '[': stack.push((pos, dir))\n        elif ch == ']': (pos, dir) = stack.pop()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Rewriting letters one at a time in the same string, so a letter that was just written is rewritten again in the same round; build a new string. Skipping the stack or letting brackets get out of balance, so a branch never returns to the trunk or the pop crashes; assert that the brackets balance. Letting iterations run away: 5 to the power of 8 is 390,625 segments from a single F, so cap the length and build one mesh once. Using one fixed angle and length everywhere, which looks like a fractal and not a plant; add seeded jitter, taper and leaves at the tips. Drawing every segment as its own object or draw call, instead of merging them into one line batch or mesh. Using Euler angles for the 3D turtle, which drift as turns pile up; keep a heading frame or a quaternion."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "billboarding",
+    "Billboarding"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to grow plants by rules, from simplest to most realistic.",
+   "rows": [
+    {
+     "name": "Plain L-system",
+     "when": "1968",
+     "idea": "Rewrite a string with fixed rules, then draw it with a turtle.",
+     "cost": "Cheap, but the string grows exponentially",
+     "good": "Tiny to write; self-similar shapes come out for free",
+     "bad": "Looks rigid; hard to steer toward a given shape",
+     "src": {
+      "kind": "paper",
+      "title": "Mathematical models for cellular interactions in development I",
+      "by": "Aristid Lindenmayer",
+      "year": 1968,
+      "url": "https://doi.org/10.1016/0022-5193(68)90079-9"
+     }
+    },
+    {
+     "name": "Stochastic and parametric L-systems",
+     "when": "1990",
+     "idea": "Choose between rules at random, and give letters numbers such as length, width and age.",
+     "cost": "Slightly more bookkeeping",
+     "good": "Each plant differs; taper and growth stages become easy",
+     "bad": "More knobs to tune",
+     "src": {
+      "kind": "book-chapter",
+      "title": "The Algorithmic Beauty of Plants",
+      "by": "Przemyslaw Prusinkiewicz, Aristid Lindenmayer",
+      "year": 1990,
+      "url": "https://link.springer.com/book/10.1007/978-1-4613-8476-2"
+     }
+    },
+    {
+     "name": "Space colonization",
+     "when": "2007",
+     "idea": "Scatter attractor points where the foliage should be; branches grow toward the nearest ones and the points they reach are removed.",
+     "cost": "Nearest-point search each step",
+     "good": "Fills a target shape and avoids obstacles",
+     "bad": "No built-in self-similarity; needs a spatial grid for speed",
+     "src": {
+      "kind": "paper",
+      "title": "Modeling Trees with a Space Colonization Algorithm",
+      "by": "Adam Runions et al.",
+      "year": 2007,
+      "url": "https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb"
+     }
+    },
+    {
+     "name": "Self-organizing tree models",
+     "when": "2009",
+     "idea": "Buds compete for light and space; strong branches grow and weak ones die.",
+     "cost": "Heaviest of the four",
+     "good": "Most natural shapes, with pruning and bending controls",
+     "bad": "Many parameters and a complex implementation",
+     "src": {
+      "kind": "paper",
+      "title": "Self-organizing tree models for image synthesis",
+      "by": "Wojciech Palubicki et al.",
+      "year": 2009,
+      "url": "https://doi.org/10.1145/1531326.1531364"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gradient-noise-fbm",
+  "num": "321",
+  "name": "Gradient noise and fBm",
+  "level": "core",
+  "tagline": "smooth random hills, then many octaves of them stacked into terrain",
+  "text": "Fill a height map with random numbers and you get static: every pixel jumps from its neighbor. Blur it and you get mush. Terrain, clouds and marble need something in between: values that change smoothly, look random, and can be sampled at any point without storing a table.\n\nKen Perlin's answer in 1985 was ==gradient noise==. Put a random direction (a gradient) at every corner of an integer grid. For a point inside a square, take the dot product of each corner's gradient with the offset to the point, then blend the four values with a smooth fade curve. The result is 0 on every grid corner and swells into soft hills between them. Perlin's 2002 paper 'Improving Noise' swapped the fade curve for 6t⁵ − 15t⁴ + 10t³ so the second derivative is continuous (no creases in lighting) and used a fixed set of gradients. The older ==value noise== puts random heights on corners instead; it is cheaper but shows a blocky grid.\n\nOne layer of noise gives rolling hills of one size. Real land has mountains, hills and pebbles at once, so you add layers: each ==octave== doubles the frequency (the lacunarity, usually 2) and halves the amplitude (the gain, usually 0.5). The sum is fractal Brownian motion, ==fBm==. Each octave costs one more noise call per sample, so 8 octaves on a 1024 × 1024 map is 8 million calls; past the octave whose features are smaller than a pixel you pay for nothing.",
+  "sections": [
+   [
+    "When to use it",
+    "Use fBm of gradient noise for height maps, clouds, fog density, wood and marble, camera shake, wind and any parameter that should wander smoothly. Use simplex or OpenSimplex noise in 3D and 4D, where its cost grows more slowly with dimensions and it has fewer grid artifacts. Use value noise only for cheap effects where the grid does not show. For terrain with sharp ridges, fold the noise (1 − |n|) into ridged multifractal; for valleys and rivers, follow with erosion."
+   ],
+   [
+    "Implementation example",
+    "```\nfade(t) = t*t*t*(t*(t*6 - 15) + 10)\nfunction noise(x, y):\n    X = floor(x) & 255; Y = floor(y) & 255; fx = x - floor(x); fy = y - floor(y)\n    g = (h, dx, dy) -> GRAD[h & 7] . (dx, dy)\n    a = g(p[p[X] + Y], fx, fy);     b = g(p[p[X+1] + Y], fx-1, fy)\n    c = g(p[p[X] + Y+1], fx, fy-1); d = g(p[p[X+1] + Y+1], fx-1, fy-1)\n    return lerp(lerp(a, b, fade(fx)), lerp(c, d, fade(fx)), fade(fy))\n\nfunction fbm(x, y, octaves, lac = 2, gain = 0.5):\n    sum = 0; amp = 1; freq = 1; norm = 0\n    for k in 0..octaves-1:\n        sum += amp * noise(x*freq + k*31.7, y*freq + k*17.3)\n        norm += amp; amp *= gain; freq *= lac\n    return sum / norm\n```"
+   ],
+   [
+    "Common mistakes",
+    "Expecting noise to fill [−1, 1]: 2D Perlin noise rarely passes ±0.7, so thresholds tuned on 'half the range' miss; measure the real range and remap. Sampling at integer coordinates, where gradient noise is always 0. Forgetting to divide fBm by the sum of amplitudes, so adding octaves raises the contrast. Using a lacunarity of exactly 2 with no offset, so octave grids line up and show axis-aligned seams. Adding octaves smaller than a pixel, which cost time and add only aliasing. Using the old 3t² − 2t³ fade, which leaves creases in normals computed from the height."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "voronoi-and-worley",
+    "Voronoi and Worley noise"
+   ],
+   [
+    "hydraulic-erosion",
+    "Hydraulic erosion"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ]
+  ]
+ },
+ {
+  "slug": "poisson-disk-sampling",
+  "num": "322",
+  "name": "Poisson disk sampling",
+  "level": "core",
+  "tagline": "scatter points that are random but never too close to each other",
+  "text": "Place 200 trees at random positions and look closely: some stand in clumps of three, trunks overlapping, while large patches stay bare. Independent random positions clump because nothing stops two rolls from landing near each other. Players read the clumps as a bug, and the overlaps clip.\n\n==Poisson disk sampling== keeps the randomness but adds one rule: no two points closer than a distance r. Robert Bridson's 2007 algorithm does it in linear time. Start with one point and put it on an ==active list==. Pick an active point, try up to k candidates (k = 30) at random spots between r and 2r away, and keep the first candidate that is at least r from every existing point. If all k fail, remove the point from the active list. Repeat until the list is empty. A ==background grid== with cells of size r/√2 holds at most one point per cell, so each distance check only looks at nearby cells instead of every point.\n\nThe result looks natural, like trees competing for light or cells in an eye, which is why Robert Cook used it for antialiasing in 1986. It costs more than plain random (about k distance tests per point), and you do not choose the exact count: r and the area decide how many points fit.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it to scatter trees, rocks, grass clumps, pickups, enemy spawn points and stars, and for sample patterns in rendering (shadow filtering, AO kernels). Use a variable radius driven by a density texture for forests that thin out at their edges. Use a jittered grid instead when you need a fixed count and speed matters more than a perfect spacing; use plain random for things that should clump, like fallen leaves."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction poisson(w, h, r, k, rng):\n    cell = r / sqrt(2); grid = Grid(ceil(w/cell), ceil(h/cell), EMPTY)\n    first = (rng()*w, rng()*h); pts = [first]; active = [first]; grid.put(first)\n    while active:\n        i = floor(rng() * len(active)); p = active[i]; placed = false\n        repeat k times:\n            a = rng() * TAU; d = r * (1 + rng())          // between r and 2r\n            q = p + (cos(a), sin(a)) * d\n            if inside(q) and grid.noneWithin(q, r):      // 5x5 cells\n                pts.append(q); active.append(q); grid.put(q); placed = true; break\n        if not placed: active.swapRemove(i)\n    return pts\n```"
+   ],
+   [
+    "Common mistakes",
+    "Checking every existing point for every candidate, which turns a linear algorithm into a quadratic one; use the grid. Making grid cells larger than r/√2, so two points can share a cell and the one-slot grid silently drops one. Sampling candidates uniformly in the square around the point instead of the annulus between r and 2r. Expecting an exact count: if you need exactly 200 trees, pick r from the area (about 0.7 × area / count, then adjust) or trim. Restarting with an unseeded RNG so the forest changes every load."
+   ]
+  ],
+  "related": [
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ],
+   [
+    "voronoi-and-worley",
+    "Voronoi and Worley noise"
+   ],
+   [
+    "gradient-noise-fbm",
+    "Gradient noise and fBm"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ]
+ },
+ {
+  "slug": "voronoi-and-worley",
+  "num": "323",
+  "name": "Voronoi diagrams and Worley noise",
+  "level": "core",
+  "tagline": "split space by the nearest point, for regions, cracks and cells",
+  "text": "Countries on a strategy map, cracks in dry mud, scales on a lizard, the cells of a stone wall: all look like space split into regions around scattered centers. Drawing them by hand is slow, and noise does not make clean borders.\n\nA ==Voronoi diagram== gives each point of space to its nearest ==site==. Scatter some sites, and every pixel takes the color of the closest one. Borders appear exactly where two sites are equally far away, and each region is convex. Steven Worley turned the same distances into a texture in 1996: ==Worley noise== returns F1 (the distance to the nearest site) and F2 (to the second nearest). F1 looks like bubbles, F2 − F1 is near zero only on the borders, which gives cracks, cobblestones and cell walls.\n\nChecking every site for every pixel costs N tests per pixel. Worley's trick is one site per grid square, jittered inside it; the nearest site to any pixel must then be in the pixel's square or one of its 8 neighbors, so a 2D lookup costs 9 distance tests no matter how many sites exist. The price is that sites can never be closer together than the grid allows, so the pattern is evenly spaced, which is usually what you want.",
+  "sections": [
+   [
+    "When to use it",
+    "Use Voronoi regions for map provinces, biome layouts, shattered glass and destruction fracture patterns, and spheres of influence. Use Worley F1 for bubbles, foam and cloud billows, and F2 − F1 for cracks, cobblestones, leather and cell walls. For exact geometric borders (to build meshes or graphs) compute the real diagram with Fortune's algorithm or a Delaunay triangulation instead of per-pixel lookups."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction worley(x, y, seed):\n    cx = floor(x); cy = floor(y); f1 = INF; f2 = INF; id = none\n    for j in -1..1: for i in -1..1:\n        c = (cx + i, cy + j)\n        s = c + JITTER * hash2(c, seed)   // site inside cell c\n        d = distance((x, y), s)\n        if d < f1: f2 = f1; f1 = d; id = c\n        elif d < f2: f2 = d\n    return f1, f2, id     // borders: f2 - f1 near 0\n```"
+   ],
+   [
+    "Common mistakes",
+    "Brute-forcing every site per pixel in a shader, which is fine for 10 sites and a slideshow at 1,000. Searching only the pixel's own cell, so regions get cut along grid lines. Searching only 3×3 when jitter can exceed one cell, so the nearest site is missed; keep jitter ≤ 1. Taking F2 − F1 without a tiny threshold or smoothing, so borders alias into stair steps. Expecting it to tile without wrapping the cell hash by the period."
+   ]
+  ],
+  "related": [
+   [
+    "gradient-noise-fbm",
+    "Gradient noise and fBm"
+   ],
+   [
+    "poisson-disk-sampling",
+    "Poisson disk sampling"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ]
+  ]
+ },
+ {
+  "slug": "procedural-scattering",
+  "num": "181",
+  "name": "Procedural scattering and biomes",
+  "level": "core",
+  "tagline": "place trees, rocks and grass by rules and masks so the world fills itself",
+  "text": "An open world has millions of trees, rocks and grass clumps, and nobody places them by hand. But scatter them with plain random numbers and you get clumps, bald patches, a tree in the middle of the road and a rock floating on a cliff. Worse, walk away and come back and the forest has moved, because the numbers were drawn in a different order.\n\nThe fix is to write rules, not positions. First a ==density mask== from 0 to 1 at every spot, multiplied together from slope, height, distance to a road and a painted map. Then turn density into points with ==blue noise== (Poisson-disk points that keep a minimum spacing), giving each point a fixed rank and keeping it only where rank < density, so raising the density adds trees without moving the old ones. Big layers go first (trees, then bushes, rocks, grass) and each smaller layer avoids what is already there. Guerrilla's Horizon Zero Dawn runs this on the GPU around the player: more than 500 asset types, over 100,000 objects, about 250 microseconds of GPU time.\n\nThe property that matters most is ==stability==: the same spot must give the same result in any visit order. Seed from the world cell, never from a running random stream, or streaming, multiplayer and saved quest props all break.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the world is too big to place by hand: forests, rock fields, debris, undergrowth, city litter. It is art-directable through masks and fits streaming, because each tile is generated from the seed alone. Do not use it for anything the player must find or rely on: quest items, cover, landmarks and arena layouts should be hand-placed or pinned, with the scatter avoiding them through a mask. For a small level, hand placement is faster and better. Do not use plain random scatter even for a quick pass: it clumps and overlaps, and a jittered grid or a blue-noise table costs almost nothing extra."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction scatterTile(tile, layers, worldSeed):\n    for layer in layers:                              // biggest first\n        for p in blueNoisePoints(layer.radius, tile.bounds.expand(layer.radius)):\n            // p.id and p.rank are fixed by the pattern and the world position\n            d = layer.density(p.pos)                  // slope * height * biome * (1-road) * noise\n            if d <= p.rank: continue                  // raising d only ADDS points\n            if exclusion.hit(p.pos, layer.radius): continue\n            exclusion.insert(p.pos, layer.radius)\n            rng = Random(hash(worldSeed, layer.id, p.id))\n            if tile.bounds.contains(p.pos):\n                emit(layer.pick(rng, biome(p.pos)), p.pos,\n                     yaw = rng.range(0, 360), scale = rng.range(0.8, 1.2))\n\nfunction biome(pos):\n    t = 1 - height01(pos) - 0.3 * latitude01(pos)    // temperature\n    m = moisture01(pos)                              // low-frequency noise\n    return table[bin(t)][bin(m)]                     // Whittaker-style lookup\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using uniform random points, which clump and leave holes; use Poisson-disk, jittered grid or a blue-noise table. Drawing from a running random stream, so the forest depends on the order the player streamed tiles in; seed from the world cell, the layer and the point id. Generating each tile on its own without a margin, so seams show double density or gaps; use world-anchored points and run the margin region too. Cutting biomes with hard thresholds, so the forest ends on a straight line; use smooth ranges and blend zones. Letting trees land on roads and rocks sit inside trees because no layer excluded another. Changing the layer order or adding a layer in a patch, which re-rolls every instance; version the generator and give each layer its own seed."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "grass-rendering",
+    "Grass rendering and interaction"
+   ],
+   [
+    "splines",
+    "Splines: Bezier, Catmull-Rom and arc length"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to turn a density map into points, from the cheapest to the most structured.",
+   "rows": [
+    {
+     "name": "Dart throwing",
+     "when": "1986",
+     "idea": "Pick random points and reject any that fall within r of an existing one.",
+     "cost": "Slow as the domain fills, because most darts miss.",
+     "good": "Simple, and gives true Poisson-disk statistics.",
+     "bad": "Gets very slow near saturation and is awkward to make tile-safe.",
+     "src": {
+      "ref": "Fast Poisson Disk Sampling in Arbitrary Dimensions"
+     }
+    },
+    {
+     "name": "Grid and active list (Bridson)",
+     "when": "2007",
+     "idea": "Keep a grid of cells of size r over the dimension; grow from an active list by trying k = 30 points in the annulus r to 2r.",
+     "cost": "O(n) time and memory.",
+     "good": "Fast, simple, works in any dimension.",
+     "bad": "Inherently sequential and order-dependent, so tile borders need care.",
+     "src": {
+      "ref": "Fast Poisson Disk Sampling in Arbitrary Dimensions"
+     }
+    },
+    {
+     "name": "Threshold-ranked blue noise",
+     "when": "2017",
+     "idea": "Pre-generate a tileable pattern in which each point has a threshold; keep the point where density exceeds it, scaled to the object's footprint.",
+     "cost": "A texture lookup and a compare per point; runs fully parallel on the GPU.",
+     "good": "Density changes only add points; deterministic and stable at tile borders.",
+     "bad": "Needs a good pattern per footprint and layered tests to avoid collisions between sizes.",
+     "src": {
+      "ref": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'"
+     }
+    },
+    {
+     "name": "Rule graph (PCG)",
+     "when": "2023",
+     "idea": "A node graph of samplers, attribute filters, pruning and spawners, partitioned into a grid and generated at runtime.",
+     "cost": "Depends on the graph and the partition sizes.",
+     "good": "Artists can edit rules and see results live; hierarchical grids for different object sizes.",
+     "bad": "A large framework to learn, parts still experimental.",
+     "src": {
+      "ref": "Using PCG Generation Modes in Unreal Engine"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "splines",
+  "num": "182",
+  "name": "Splines: Bezier, Catmull-Rom and arc length",
+  "level": "core",
+  "tagline": "smooth curves through points, walked at constant speed",
+  "text": "A designer lays out a rail track with ten points. Draw straight lines between them and the cart jerks at every corner. Fit a curve through them and two new problems appear: the cart speeds up and slows down for no reason, and the camera riding it suddenly flips upside down.\n\nA ==spline== is a smooth path made of short cubic pieces. A Bezier piece has two endpoints and two handles you can drag; a Hermite piece gives endpoint velocities instead (handle = point + velocity / 3, so they are the same curve). ==Catmull-Rom== needs only the points: each tangent comes from the neighbors and the curve passes through every point, which suits camera paths and rails. Use the centripetal version (knot spacing = distance to the power 0.5); Yuksel and colleagues showed it is the only one that cannot form cusps or loops inside a piece.\n\nThen fix the two traps. The parameter t is not distance, so stepping t at a constant rate rushes through spread-out sections; build a table of ==arc length== per segment and invert it to move at real meters per second. And the textbook Frenet frame flips at every inflection, so carry a rotation-minimizing frame along the curve and add roll on top. The cost is a few kilobytes of tables per spline, rebuilt only when a point moves.",
+  "sections": [
+   [
+    "When to use it",
+    "Use splines for anything that follows a smooth path: roads, rails, rivers, cables and pipes, camera dollies, patrol routes, fences and props placed along a line, and designer-editable paths in general. Do not use them for a physics trajectory (integrate it), for a route a pathfinder gives you (smooth the polyline afterwards if you must), or for a path that must stay inside a corridor: Catmull-Rom can overshoot, so use Bezier with explicit, clamped handles there. Lane edges are not splines of the centre line either: an offset of a Bezier is not a Bezier, and an inner offset self-intersects when the curve's radius is smaller than the offset, so sample and polyline the edges."
+   ],
+   [
+    "Implementation example",
+    "```\n// centripetal Catmull-Rom through P0..P3  ->  Bezier handles for the piece P1 -> P2\nt1 = |P1-P0|^0.5;  t2 = t1 + |P2-P1|^0.5;  t3 = t2 + |P3-P2|^0.5      // t0 = 0\nm1 = (t2-t1) * ((P1-P0)/t1 - (P2-P0)/t2 + (P2-P1)/(t2-t1))\nm2 = (t2-t1) * ((P2-P1)/(t2-t1) - (P3-P1)/(t3-t1) + (P3-P2)/(t3-t2))\nh0 = P1 + m1/3;   h1 = P2 - m2/3\n\n// arc-length table and inverse\ntable[0] = 0\nfor i in 1..N: table[i] = table[i-1] + |eval(i/N) - eval((i-1)/N)|\nfunction tAtDistance(s):                      // binary search, then lerp inside the cell\n    i = upperBound(table, s); f = (s - table[i-1]) / (table[i] - table[i-1])\n    return (i - 1 + f) / N\n\n// rotation-minimizing frame, double reflection: x = position, t = tangent, r = normal\nv1 = x1 - x0;  rL = r0 - (2/(v1.v1)) * (v1.r0) * v1;  tL = t0 - (2/(v1.v1)) * (v1.t0) * v1\nv2 = t1 - tL;  r1 = rL - (2/(v2.v2)) * (v2.rL) * v2;  s1 = cross(t1, r1)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Stepping t at a constant rate, so the speed changes with the spacing of the control points; walk by distance through an arc-length table. Using uniform Catmull-Rom on unevenly spaced points, which overshoots and makes loops and cusps; use the centripetal parameterization. Orienting a road, camera or train with the Frenet frame, which flips at inflections and is undefined on straights; use a rotation-minimizing frame and a separate roll. Joining Bezier segments with only C0 continuity, so velocity jumps at the joint; make handles collinear (G1) and, for cameras and rails, also match speed (C1) and curvature (G2) to avoid lateral jerks. Spacing extrusion rings by t instead of by distance, which stretches UVs and triangles; space by distance and add rings where curvature is high. Rebuilding the arc-length table every frame instead of when a point changes."
+   ]
+  ],
+  "related": [
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering and biomes"
+   ],
+   [
+    "foliage-wind",
+    "Foliage wind animation"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ]
+  ],
+  "family": {
+   "intro": "Kinds of curve piece, from the simplest to the smoothest.",
+   "rows": [
+    {
+     "name": "Linear (polyline)",
+     "when": "classic",
+     "idea": "Straight segments between knots.",
+     "cost": "Lowest.",
+     "good": "Exact, trivial arc length, no overshoot.",
+     "bad": "Corners: velocity jumps at every knot (only C0).",
+     "src": {
+      "ref": "The Continuity of Splines"
+     }
+    },
+    {
+     "name": "Cubic Bezier",
+     "when": "1960s",
+     "idea": "Two endpoints and two handles; the curve starts toward one handle and arrives from the other.",
+     "cost": "A few multiplies per sample; arc length needs a table or numeric integration.",
+     "good": "Visible, direct control; joins are G1 when handles are collinear; no overshoot beyond the hull.",
+     "bad": "Does not pass through its handles; C2 across a spline loses local control.",
+     "src": {
+      "ref": "A Primer on Bézier Curves"
+     }
+    },
+    {
+     "name": "Hermite",
+     "when": "classic",
+     "idea": "Endpoints plus tangent (velocity) vectors; the same curves as Bezier with a different description.",
+     "cost": "Same as Bezier.",
+     "good": "Natural for animation curves where you set speed directly.",
+     "bad": "Tangent magnitudes are easy to get wrong.",
+     "src": {
+      "ref": "The Continuity of Splines"
+     }
+    },
+    {
+     "name": "Catmull-Rom (uniform or cardinal)",
+     "when": "1974",
+     "idea": "Passes through every point; tangents come from neighboring points.",
+     "cost": "Same as Bezier after conversion.",
+     "good": "Only points to author; good for camera and rail paths.",
+     "bad": "With unevenly spaced points it overshoots and can make loops and cusps.",
+     "src": {
+      "ref": "On the Parameterization of Catmull-Rom Curves"
+     }
+    },
+    {
+     "name": "Centripetal Catmull-Rom",
+     "when": "2009",
+     "idea": "Catmull-Rom with knot spacing equal to the square root of the distance between points.",
+     "cost": "A square root per segment.",
+     "good": "No cusps or self-intersections inside a segment, little overshoot.",
+     "bad": "Still C1 only, and can still bulge where points are very uneven.",
+     "src": {
+      "ref": "On the Parameterization of Catmull-Rom Curves"
+     }
+    },
+    {
+     "name": "Uniform cubic B-spline",
+     "when": "classic",
+     "idea": "Smooth basis functions that give C2 continuity; the curve does not pass through its control points.",
+     "cost": "Similar to Bezier.",
+     "good": "Smoother than Bezier and Catmull-Rom; strong local control.",
+     "bad": "Control points are not on the curve, which is harder for designers.",
+     "src": {
+      "ref": "The Continuity of Splines"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dungeon-generation",
+  "num": "137",
+  "name": "Dungeon and level generation",
+  "level": "core",
+  "tagline": "carve rooms and tunnels, then prove the player can finish",
+  "text": "A cave generator makes a beautiful map, and one seed in seven puts the exit stairs inside a sealed pocket of rock. The player walks around for ten minutes and quits. Every dungeon generator has this risk, because the way you carve space knows nothing about whether the level can be finished.\n\nThere are four common carvers. ==BSP== splits the map in half again and again, puts a room in each leaf and joins siblings with corridors: tidy rectangles. ==Cellular automata== start with about 45% random walls, then make a cell a wall if five or more of the nine cells around it (itself included) are walls; four passes give organic caves. A drunkard walk sends a digger wandering and gives winding tunnels. A graph-first method designs the route before the rooms: start, key, lock, exit. Joris Dormans' cyclic generator in Unexplored builds loops, so there are two ways to a goal and a reason to come back.\n\nThe check is part of the algorithm. ==Flood-fill== from the start, confirm the exit and every required item are reachable, then dig a connecting tunnel or throw the map away and try the next seed. That costs one pass over a 60 by 40 grid, well under a millisecond, and it turns \"usually works\" into \"always works\".",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when hand-made levels would cost too much or when replayability is the promise: roguelikes, arena maps, loot runs. Pick the method by the shape you want: BSP for rooms and corridors, cellular automata for caves, a drunkard walk for rough tunnels, and a graph or grammar first when the level needs a story with keys, locks and shortcuts. Do not use pure random carving when the game depends on pacing or puzzles, because random shapes carry no intent and have no difficulty curve. With only five or six levels, build them by hand. To get a hand-made feel on random layouts, stitch authored room templates along a guaranteed path, as Spelunky does."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction generate(seed):\n    rng = Random(seed)\n    for attempt in 1..20:\n        grid = carve(rng)                  // BSP, caves or drunkard walk\n        start = a random floor cell\n        dist = bfs(grid, start)            // -1 means unreachable\n        if count(dist >= 0) < 0.35 * count(grid floor): continue\n        wallOff(grid, cells where dist < 0)   // remove islands\n        exit = cell with max dist\n        if dist[exit] < 30: continue\n        return grid, start, exit\n    return handMadeFallbackLevel()\n\nfunction bfs(grid, start):\n    dist = array filled with -1; dist[start] = 0; q = [start]\n    while q:\n        c = q.popFront()\n        for n in 4 neighbors of c:\n            if floor(n) and dist[n] < 0: dist[n] = dist[c] + 1; q.push(n)\n    return dist\n```"
+   ],
+   [
+    "Common mistakes",
+    "Checking connectivity once and then adding doors, locks or props that change the walls; check again after every step that changes walls. Flood-filling with eight neighbors when the player cannot squeeze through a diagonal gap; use the same moves as the player. Running cellular automata once at a high wall density and shipping the islands; keep the largest region and tune the density near 45%. Placing a key behind the door it opens; simulate a playthrough that collects keys in order. Retrying forever when a seed is hard, which hangs the frame; cap the attempts, generate off the main thread and fall back to a hand-made level. Sharing one global random stream, so the same seed gives a different level once other code calls random; give each level its own generator."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ],
+   [
+    "pathfinding",
+    "A* pathfinding"
+   ],
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to lay out a level, from the oldest carvers to graph-first design.",
+   "rows": [
+    {
+     "name": "BSP rooms",
+     "when": "classic",
+     "idea": "Split the map in halves again and again, put a room in each leaf, join sibling rooms with corridors.",
+     "cost": "Cheap, linear in the number of rooms",
+     "good": "Tidy rooms; connected by construction when every pair of siblings is joined",
+     "bad": "Looks like a grid; no loops unless you add them",
+     "src": {
+      "kind": "docs",
+      "title": "Basic BSP Dungeon generation",
+      "by": "RogueBasin",
+      "url": "https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation"
+     }
+    },
+    {
+     "name": "Cellular automata caves",
+     "when": "classic",
+     "idea": "Fill with about 45% random walls, then smooth with a neighbor-count rule.",
+     "cost": "Cheap; a few passes over the grid",
+     "good": "Organic cave shapes in a few lines",
+     "bad": "Can leave disconnected islands",
+     "src": {
+      "kind": "docs",
+      "title": "Cellular Automata Method for Generating Random Cave-Like Levels",
+      "by": "RogueBasin",
+      "url": "https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels"
+     }
+    },
+    {
+     "name": "Drunkard walk",
+     "when": "classic",
+     "idea": "A digger takes random steps and clears each cell it visits until enough floor exists.",
+     "cost": "Cheap, but needs many steps",
+     "good": "Winding tunnels; always one connected region",
+     "bad": "Uneven density; can wander into a corner",
+     "src": {
+      "kind": "docs",
+      "title": "Random Walk Cave Generation",
+      "by": "RogueBasin",
+      "url": "https://www.roguebasin.com/index.php?title=Random_Walk_Cave_Generation"
+     }
+    },
+    {
+     "name": "Guaranteed path plus room templates",
+     "when": "2008",
+     "idea": "Walk a path through a grid of rooms from top to bottom first, then fill the rest with authored room templates.",
+     "cost": "Needs a library of hand-made rooms",
+     "good": "Always finishable and still hand-made in feel",
+     "bad": "A fixed room grid limits the shapes",
+     "src": {
+      "kind": "article",
+      "title": "Spelunky Generator Lessons",
+      "by": "Darius Kazemi",
+      "year": 2013,
+      "url": "https://tinysubversions.com/spelunkyGen/"
+     }
+    },
+    {
+     "name": "Cyclic graph grammar",
+     "when": "2017",
+     "idea": "Build a mission graph out of loops with rewrite rules, then turn each node into a room.",
+     "cost": "Needs a rule set and a tool to author it",
+     "good": "Keys, locks and shortcuts by design; levels have pacing",
+     "bad": "Real design work up front",
+     "src": {
+      "kind": "article",
+      "title": "Dungeon Generation in Unexplored",
+      "by": "Boris the Brave",
+      "year": 2021,
+      "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "room-templates",
+  "num": "324",
+  "name": "Room templates (Spelunky-style)",
+  "level": "core",
+  "tagline": "walk a guaranteed path first, then fill each room from hand-made templates",
+  "text": "Cave generators made of noise look natural, but they lie: half the time the exit is sealed off behind solid rock, and a platformer player cannot dig through. A level that cannot be finished is worse than a boring one.\n\nDerek Yu's Spelunky (2008, remade 2012) splits the problem in two. First, a ==critical path== is walked on a 4 × 4 grid of rooms: start in a random room on the top row, move left or right at random, and sometimes drop down a row, until the walk falls out of the bottom row. Each room gets a type from how the path passes through it: 1 has exits left and right, 2 also opens down, 3 opens up, 0 is a side room off the path. Second, each room is filled from a ==room template==: a 10 × 8 tile layout a designer drew by hand for that type, with some tiles marked 'solid half of the time' and a few spots that become random obstacle chunks.\n\nBecause every template of a type keeps its required exits open, the path is ==guaranteed by construction==: no flood fill, no rerolls. The randomness still makes each run fresh, because templates mix and their random tiles vary. The cost is that the shape of the level is limited to what the grid and the templates allow; players learn the 4 × 4 rhythm after a few dozen runs.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for platformers and side-view roguelikes where traversal must be guaranteed and rooms need designed moments (a trap, an altar, a shop). The idea generalizes: generate the structure that guarantees playability first (a path, a graph of locks and keys), then fill it with authored pieces. For top-down dungeons with free room shapes, use BSP or graph-based dungeon generation; for tile-level coherence, use wave function collapse."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction walkPath(rng):\n    types = 4x4 of 0; x = rng.int(4); y = 0; types[y][x] = 1; path = [(x,y)]\n    dir = rng.pick(-1, 1)\n    loop:\n        if rng() < 0.8 and 0 <= x + dir < 4: x += dir; types[y][x] = max(types[y][x], 1)\n        else:\n            if y == 3: break                      // exit room\n            types[y][x] = 2; y += 1; types[y][x] = 3; dir = rng.pick(-1, 1)\n        path.append((x, y))\n    return types, path\n\nfor each room: tpl = rng.pick(TEMPLATES[types[ry][rx]]); stamp(tpl, rng)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting a template block an exit its type promises, which breaks the guarantee for every level that picks it; test all templates automatically. Rolling random 'maybe solid' tiles on the exit tiles themselves. A type-2 room under a type-3 room needs both a floor hole and a ceiling hole: handle the room that is entered from above and left downward (Spelunky reuses type 2 there). Too few templates per type, so rooms repeat within one level. Forgetting the side rooms (type 0), which is where optional loot and secrets make the level more than a corridor."
+   ],
+   [
+    "Why it matters today",
+    "The 'structure first, authored pieces second' split is how most modern roguelites keep random levels fair: Dead Cells, Enter the Gungeon and The Binding of Isaac all generate a graph or path and then fill it with designed rooms."
+   ]
+  ],
+  "related": [
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ],
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ],
+   [
+    "tiles-and-sprites",
+    "Tiles and sprites"
+   ]
+  ]
+ },
+ {
+  "slug": "wave-function-collapse",
+  "num": "135",
+  "name": "Wave function collapse",
+  "level": "core",
+  "tagline": "fill a grid cell by cell so every neighbor fits",
+  "text": "You have thirty tiles: grass, coast, road, river, and rules for which edges may touch. Pick tiles at random and the map is full of roads running into water and coasts that end in mid-air. You need every seam to match, and you need it without hand-writing a generator for each tile set.\n\n==Wave function collapse== (WFC) treats the map as a puzzle. Every cell starts able to be any tile. Pick the cell with the fewest options left (the lowest ==entropy==), choose one of its tiles at random by weight, then cross out every neighbor tile that no longer fits. Those crossings ripple outward (==propagation==) and shrink other cells' options. Repeat until every cell has one tile. Maxim Gumin published it in 2016, building on Paul Merrell's model synthesis; Oskar Stålberg used it for the islands of Bad North. The simple tiled model takes explicit adjacency rules, and the overlapping model learns them from a small example image.\n\nThe cost: WFC only guarantees that neighbors fit. A cell can end with zero options (a contradiction), so you restart with another seed or backtrack, and on a 20 by 20 grid with 10 to 30 tiles expect a few percent of runs to fail. It also knows nothing global, such as whether a road connects the gate to the castle; pre-place those cells or check afterwards.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when you have a kit of tiles or modules and want many layouts that look hand-assembled: towns, building facades, rooms, tracks, island dioramas, texture fill. It works best when the rules are local, meaning what may touch what. Do not use it when the level needs global structure such as a guaranteed route, a boss in the farthest room or a difficulty curve, because WFC only checks neighbors. Build that skeleton first with a graph, a BSP split or a path walk, fix those tiles in place, and let WFC dress the rest. If you only need borders that line up with the tiles already placed, a bitmask autotile lookup is enough."
+   ],
+   [
+    "Implementation example",
+    "```\ncells[x][y] = ALL_TILES              // bitmask of tiles still possible\nfunction solve(seed):\n    rng = Random(seed)\n    loop:\n        c = undecided cell with fewest options (ties: rng)\n        if none: return cells        // every cell has exactly one tile\n        cells[c] = { rng.weightedPick(cells[c], weight) }\n        if not propagate(c): return FAIL   // a contradiction\nfunction propagate(start):\n    queue = [start]\n    while queue:\n        a = queue.pop()\n        for each direction d, b = neighbor(a, d):\n            allowed = union of compatible[t][d] for t in cells[a]\n            narrowed = cells[b] & allowed\n            if narrowed == 0: return false\n            if narrowed != cells[b]:\n                cells[b] = narrowed; queue.push(b)\n    return true\nfor seed in seeds: if solve(seed) != FAIL: break\n```"
+   ],
+   [
+    "Common mistakes",
+    "Writing each adjacency rule in one direction only, so a tile may sit left of another but the other cannot sit right of it; add both directions and test that the table is symmetric. Treating a contradiction as a bug, when it is normal for rule sets with long-range needs; cap the restarts and measure how often it happens. Giving every tile the same weight, which turns the output into noise because tile frequency is what makes it look designed. Scanning the whole grid for the lowest entropy at every step, which gets slow on big maps; keep a priority queue or work in chunks. Using the engine's global random function for ties, so the same seed gives a different map. Shipping a tile that has no legal partner on one side, which makes every run fail; check each tile before generating."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon and level generation"
+   ],
+   [
+    "modular-kits",
+    "Modular environment kits"
+   ],
+   [
+    "tiles-and-sprites",
+    "Tiles and sprites (1980s)"
+   ]
+  ],
+  "family": {
+   "intro": "Constraint solvers for tile worlds, from the research ancestor to the versions made for games.",
+   "rows": [
+    {
+     "name": "Model synthesis",
+     "when": "2007",
+     "idea": "Fills a 3D model from an example, one block at a time, using adjacency rules learned from the example.",
+     "cost": "Fast on small blocks",
+     "good": "Scales to large models because each block is solved on its own",
+     "bad": "Fixed fill order; contradictions are handled by re-solving a block",
+     "src": {
+      "kind": "paper",
+      "title": "Example-based model synthesis",
+      "by": "Paul Merrell",
+      "year": 2007,
+      "url": "https://doi.org/10.1145/1230100.1230119"
+     }
+    },
+    {
+     "name": "Simple tiled WFC",
+     "when": "2016",
+     "idea": "You list the tiles and which ones may touch. Always pick the cell with the lowest entropy, collapse it, propagate.",
+     "cost": "Cheap per step",
+     "good": "Full control from the tileset; the model most games use",
+     "bad": "Local rules only; you must write the adjacency data",
+     "src": {
+      "kind": "code",
+      "title": "WaveFunctionCollapse",
+      "by": "Maxim Gumin",
+      "year": 2016,
+      "url": "https://github.com/mxgmn/WaveFunctionCollapse"
+     }
+    },
+    {
+     "name": "Overlapping WFC",
+     "when": "2016",
+     "idea": "Cuts an example image into N by N patterns, and lets two patterns touch if they agree where they overlap.",
+     "cost": "Heavier: many more patterns",
+     "good": "No rules to write; works from one picture",
+     "bad": "Hard to steer; can copy the example too closely",
+     "src": {
+      "kind": "code",
+      "title": "WaveFunctionCollapse",
+      "by": "Maxim Gumin",
+      "year": 2016,
+      "url": "https://github.com/mxgmn/WaveFunctionCollapse"
+     }
+    },
+    {
+     "name": "WFC with global constraints",
+     "when": "2020",
+     "idea": "Adds fixed tiles and a path constraint that forces chosen tiles to form one connected region.",
+     "cost": "Extra checks after each step",
+     "good": "Gives the guaranteed route plain WFC cannot",
+     "bad": "More failures, more restarts",
+     "src": {
+      "kind": "article",
+      "title": "Wave Function Collapse tips and tricks",
+      "by": "Boris the Brave",
+      "year": 2020,
+      "url": "https://www.boristhebrave.com/2020/02/08/wave-function-collapse-tips-and-tricks/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "hydraulic-erosion",
+  "num": "325",
+  "name": "Hydraulic erosion",
+  "level": "deep",
+  "tagline": "let simulated rain carve valleys and drop silt into fans",
+  "text": "Terrain from fractal noise has a tell: every slope looks the same, hills are lumpy everywhere, and nothing drains. Real mountains have sharp ridges, valleys that branch downhill and flat fans of sediment where streams slow. Water made them, and you can make them the same way.\n\n==Particle-based hydraulic erosion== simulates raindrops one at a time. A drop starts at a random spot, reads the slope (the gradient of the height map) under it, and rolls downhill, with some ==inertia== so it does not zigzag. As it speeds up on steep ground its ==carrying capacity== grows, so it picks up soil; as it slows on flat ground, or meets an uphill step, it drops what it carries. After 50,000 to 200,000 drops on a 256 × 256 map, the paths that drops share deepen into valleys, and the soil they carried piles up below. Hans Theobald Beyer's 2015 thesis describes this method, and Sebastian Lague's open implementation made it widely used.\n\nIt is expensive: each drop takes up to 30 steps with bilinear reads and a brush of writes, so 200,000 drops is around 6 million steps, seconds on a CPU. Run it offline or at load time, or move to a grid-based GPU method such as Mei, Decaudin and Hu's 2007 shallow-water simulation.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it to post-process noise terrain for open worlds, strategy maps and flight games where valleys, ridges and drainage read at a distance. Use thermal erosion (material slides when slope exceeds a talus angle) alongside it for scree and softer cliffs. Use grid-based shallow-water erosion on the GPU when you need rivers and lakes or interactive editing. Skip it for small or stylized maps where the cost buys nothing visible."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each drop:\n    pos = random(); dir = (0,0); speed = 1; water = 1; sed = 0\n    repeat 30:\n        (h, grad) = sample(pos)                  // bilinear\n        dir = normalize(dir*inertia - grad*(1 - inertia)); old = pos; pos += dir\n        if outside(pos): break\n        dh = sample(pos).h - h\n        cap = max(-dh * speed * water * CAP, MIN_CAP)\n        if sed > cap or dh > 0:\n            amt = dh > 0 ? min(dh, sed) : (sed - cap) * DEPOSIT\n            sed -= amt; addBilinear(old, amt)\n        else:\n            amt = min((cap - sed) * ERODE, -dh)\n            sed += takeWithBrush(old, amt, radius = 3)\n        speed = sqrt(max(0, speed*speed - dh*GRAVITY)); water *= 1 - EVAP\n```"
+   ],
+   [
+    "Common mistakes",
+    "Eroding more than the height difference in one step, which digs pits that drops then get stuck in, growing into spikes; clamp to −dh. Eroding at a single cell instead of a brush, which cuts one-pixel trenches. Zero inertia, so drops zigzag down the gradient and valleys look noisy. Running it at runtime every load on the main thread; bake it. Eroding a map whose edges are below sea level without handling drops that leave the map, so sediment vanishes and the coast keeps sinking."
+   ]
+  ],
+  "related": [
+   [
+    "gradient-noise-fbm",
+    "Gradient noise and fBm"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ]
+  ]
+ }
+]

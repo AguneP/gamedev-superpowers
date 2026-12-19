@@ -1,0 +1,140 @@
+{
+ "feedback-loops": {
+  "question": "In a 4-player strategy game, the player who controls the most cities after 10 minutes wins 95% of 40-minute matches. Players quit early once behind. Which change targets the cause?",
+  "answers": [
+   "Weaken compounding city income and add bounded catch-up like cheaper costs for trailers",
+   "Shorten standard matches to 10 minutes since the winner is already clear by that point",
+   "Grant periodic random resource windfalls every minute so late-game outcomes stay open"
+  ],
+  "why": "A 95% early-leader win rate means a strong positive loop decides the match. Weakening it and adding a bounded negative loop keeps the outcome open while still rewarding early success. Randomness hides the problem and devalues skill."
+ },
+ "progression-curves": {
+  "question": "An RPG sets level XP cost to 100 * 1.5^level while quest XP grows linearly at +80 per level. Playtests feel crisp through level 8, then retention collapses around level 18. What happened?",
+  "answers": [
+   "Exponential XP cost outpaced linear income, creating an abrupt multi-hour grind wall",
+   "Linear quest rewards cap player power too early, slowing combat clear speed past level 15",
+   "Multiplicative XP curves distort party scaling whenever players repeat lower-level quests"
+  ],
+  "why": "Time-to-level equals required XP divided by XP-per-minute. Pairing an exponential cost curve with a linear earning curve guarantees an eventual vertical cliff in play time per level; match the growth families or author target minutes-per-level directly.",
+  "practice": [
+   {
+    "question": "Players blaze from level 1 to level 8 in 15 minutes, unlocking four gear slots, crafting, and two talent trees at once, then quit feeling overwhelmed. How should early pacing change?",
+    "answers": [
+     "Pace early levels slower and stagger system unlocks behind mastery beats instead of bursts",
+     "Keep the 15-minute level pace but auto-equip optimal gear and talents until level 10",
+     "Gate crafting and talent trees behind total hours played rather than character level"
+    ],
+    "why": "A progression curve is also a pacing tool for cognitive load. Rapid early levels feel exciting at first, but dumping multiple complex systems simultaneously overwhelms newcomers; space unlocks to match comprehension."
+   }
+  ]
+ },
+ "economy-sinks-and-faucets": {
+  "question": "Six months after an MMO launches, veteran wallets overflow with gold and auction prices have jumped 30x, pricing out new players—even though fixed repair and vendor fees exist. Why did inflation win?",
+  "answers": [
+   "Faucets scale with player power while fixed sinks stay flat; add proportional scaling sinks",
+   "Auction house trades multiply effective money velocity, injecting new gold on every resale",
+   "Flat vendor repair fees penalize new players harder, pushing veterans to hoard gold in auctions"
+  ],
+  "why": "Player-to-player trades merely redistribute currency; only sinks destroy it. When monster/quest faucets inflate with higher-tier content while sinks remain flat, net money supply explodes. Percentage auction taxes, scaling crafting costs, and desirable vanity sinks restore balance.",
+  "practice": [
+   {
+    "question": "To curb gold inflation, a team adds a harsh 40% gear-repair penalty on death. Net gold drops, yet dungeon queues dry up because players hoard good gear in town. What makes a healthier sink?",
+    "answers": [
+     "Pair mild baseline friction with voluntary aspirational sinks like cosmetics or rerolls",
+     "Apply a weekly 5% wealth tax on banked gold so idle veteran currency drains automatically",
+     "Move the 40% repair fee from deaths onto fast-travel and crafting stations used in town"
+    ],
+    "why": "Punitive sinks discourage players from engaging with the core game loop. The most sustainable sinks destroy currency through exciting, opt-in goals—housing, crafting chases, respecs, and prestige items—that players gladly spend toward."
+   }
+  ]
+ },
+ "resource-flow-diagrams": {
+  "question": "A crafting game's model has a constant mine rate, and gold looked fine in the spreadsheet. In playtests, players have millions of gold after three hours. The mine can be upgraded with gold. What did the model miss?",
+  "answers": [
+   "The feedback loop from upgrades back to mine rate, turning linear output exponential",
+   "A steeper gold sink on crafting benches, since only added drains can cap exponential curves",
+   "Multi-player market trading, since single-player crafting economies rarely inflate on their own"
+  ],
+  "why": "Upgrading the mine with its own output is a positive feedback loop. A constant-rate model can only produce linear growth. Model the feedback edge and the exponential curve appears before playtests."
+ },
+ "loot-tables-and-pity": {
+  "question": "A 25% crit chance uses pure independent rolls; testers rage when an enemy crits three times straight (1.5% odds) or their own proc misses ten times in a row. How do you tame streaks while keeping 25% average?",
+  "answers": [
+   "Use a pseudo-random distribution (PRD) that starts below 25% and steps up on each miss, resetting on crit",
+   "Replace random rolls with a strict counter that triggers a critical hit on every fourth attack automatically",
+   "Cap critical damage at 110% of base damage so consecutive critical streaks barely register on health bars"
+  ],
+  "why": "Independent Bernoulli trials naturally produce streaky clusters that feel rigged to human intuition. PRD (as in Warcraft III / Dota 2) compresses variance—making long droughts and lucky chains rarer—while calibrating its base step C so the long-run average remains 25%.",
+  "practice": [
+   {
+    "question": "You add a new epic sword with weight 15 to a flat loot table whose existing items summed to weight 100, unintentionally nerfing the drop rates of common potions and gold. How do nested tables avoid this?",
+    "answers": [
+     "Roll rarity tier first from a fixed table, then roll among items inside that tier's sub-table",
+     "Re-normalize all existing weights downward proportionally every time a new epic item ships",
+     "Give every rarity tier identical item counts so flat weights stay balanced as content grows"
+    ],
+    "why": "In a flat weighted list, adding any entry dilutes every other entry's probability. Hierarchical tables decouple tier drop rates (e.g. 5% epic) from how many items live inside each tier, keeping economy pacing stable as content grows."
+   }
+  ]
+ },
+ "damage-formulas": {
+  "question": "An RPG uses flat armor subtraction: damage = max(1, attack - armor). Against 20 armor, fast daggers (18 dmg) drop by 94% to 1 dmg while slow hammers (120 dmg) lose only 17%. What formula treats both weapon speeds fairly?",
+  "answers": [
+   "Multiplicative mitigation like damage * K / (K + armor) cuts every hit by the same share",
+   "Flat armor subtraction scaled by attack speed so fast weapons ignore part of target armor",
+   "Raising the minimum damage floor from 1 to 10 so fast daggers retain viable baseline DPS"
+  ],
+  "why": "Flat subtraction punishes rapid low-damage hits far harder than slow heavy strikes, breaking weapon balance whenever armor scales up. Hyperbolic division (K / (K + armor)) applies identical fractional reduction regardless of hit size and never reaches 100% immunity.",
+  "practice": [
+   {
+    "question": "Under damage * 100 / (100 + armor), players claim stacking armor past 100 suffers 'diminishing returns' because tooltip mitigation rises from 50% at 100 armor to 67% at 200. What actually happens to effective HP?",
+    "answers": [
+     "Effective HP scales linearly as HP * (1 + armor / 100), adding a full base bar per +100 armor",
+     "Effective HP grows logarithmically past 100 armor because each point adds less percentage mitigation",
+     "Effective HP plateaus near 200 armor once fractional reduction slows below 0.2% per armor point"
+    ],
+    "why": "Going from 50% reduction (2x EHP) to 67% reduction (3x EHP) adds the exact same +100% base HP of survivability. Reading raw percentage reduction misleads players; effective HP = HP / (1 - mitigation) reveals linear returns without immortality."
+   }
+  ]
+ },
+ "stat-modifiers": {
+  "question": "A character's move speed starts at 6.0 m/s, receives dozens of +25% and -20% buffs applied and removed over a match, and ends up stuck at 5.78 m/s with zero active buffs. What caused the permanent drift?",
+  "answers": [
+   "Mutating live floats on apply/remove accumulates rounding error; recompute from base + active list",
+   "IEEE-754 binary floats cannot represent 1.25 exactly, introducing drift on every percentage cast",
+   "Storing buffs as additive deltas instead of fixed-point ratios breaks inverse division on expiry"
+  ],
+  "why": "Applying stat *= 1.2 and later undoing it with stat /= 1.2 (or interleaved with flat additions) silently drifts and corrupts state. Keep baseValue immutable, track active modifier objects, and recalculate the dirty final value cleanly.",
+  "practice": [
+   {
+    "question": "Equipping a +10 damage ring before a +50% damage aura yields (20 + 10) * 1.5 = 45, whereas equipping the aura first yields 20 * 1.5 + 10 = 40. How do you eliminate equip-order exploits?",
+    "answers": [
+     "Evaluate modifiers in fixed canonical buckets—e.g. (Base + FlatAdd) * (1 + SumPctAdd) * ProdPctMult",
+     "Sort active modifiers alphabetically by internal asset name before multiplying them sequentially",
+     "Disallow flat damage bonuses on any character who currently has a percentage aura active"
+    ],
+    "why": "Because addition and multiplication do not commute, applying modifiers in arrival order makes stats depend on click sequence. Grouping modifiers into explicit, ordered evaluation stages makes final numbers deterministic and readable."
+   }
+  ]
+ },
+ "balancing-with-simulation": {
+  "question": "A 50,000-match Monte Carlo simulation reports a clean 50.1% average win rate for every hero, yet hours after launch players find a broken burst build that wins 78% of games. Why did the summary miss it?",
+  "answers": [
+   "Global averages mask synergy tails; inspect per-archetype win rates and 95th/99th percentiles",
+   "50,000 matches is too sparse to separate hero win rates across multi-item build combinations",
+   "Monte Carlo sims smooth out cooldown timing unless burst combos are weighted by pick popularity"
+  ],
+  "why": "A global mean averages weak builds against broken ones and hides degenerate outliers. Tracking percentile distributions, matchup matrices, and time-to-kill tails surfaces extreme builds before live players exploit them.",
+  "practice": [
+   {
+    "question": "A designer balances 40 weapons in a standalone spreadsheet, ships the patch, and finds live weapon DPS diverges by 22% from the sheet. What workflow prevents spreadsheet-vs-engine drift?",
+    "answers": [
+     "Run headless batch sims on the real game rules and data instead of mirroring combat math in Excel",
+     "Auto-generate C++ weapon constants from the spreadsheet so designers and engineers share one sheet",
+     "Add average reload-cancel and armor fudge factors to the spreadsheet until live DPS matches within 5%"
+    ],
+    "why": "Spreadsheets inevitably diverge from real code as reload timings, status ticks, and hitbox rules evolve. Headless simulations driven directly by the game's actual data tables and combat resolver keep balance models truthful."
+   }
+  ]
+ }
+}

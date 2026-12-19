@@ -1,0 +1,1525 @@
+[
+ {
+  "slug": "global-illumination",
+  "num": "80",
+  "name": "Global illumination",
+  "level": "intro",
+  "tagline": "light that bounces before it reaches the eye",
+  "text": "Move a lamp near a red wall. Even the pale floor in shadow picks up a warm tint. Light struck the paint first and bounced into the room. This indirect light is part of ==global illumination==. Games can remember it at a few points called ==probes==. Blend across a wall by mistake and the dark room next door lights up too.",
+  "sections": [
+   [
+    "When to use it",
+    "Bake a room when its walls and lights stay put. Sample nearby probes for moving characters. A door that opens onto bright sunlight may justify updating the indirect light as you play."
+   ],
+   [
+    "Why it matters today",
+    "A baked room can look right until a moving character walks into it. The wall has a lightmap, but the character needs a sample where it stands. Slide the lamp toward the red wall and follow the tinted bounce. A probe beyond a closed partition can be physically close and still be a poor sample."
+   ],
+   [
+    "Implementation example",
+    "In the top view, every spot gets the same gray fill. The other two views store a color at each dot. Each dot gathers light from wall patches it can see. The middle view blends the four surrounding dots. The bottom view drops any dot hidden behind a wall, then divides by the remaining weight. If none are visible, only the lamp contributes."
+   ],
+   [
+    "Common mistakes",
+    "Light leaking through thin walls because probes on the other side are sampled without a visibility test. Lightmap seams from too little UV padding. Dynamic objects that look pasted-on because no probes were placed. Turning on dynamic GI everywhere when nothing in the level moves. Expecting instant response: probe and surface caches converge over several frames, so a light switched off leaves a fading glow."
+   ],
+   [
+    "Audit local lights before adding fill",
+    "Fix exposure, check color texture decoding and inspect normal maps. In three.js, test a prefiltered room capture as scene.environment with direct lights disabled. Keep the PMREM render target alive until replacement and dispose of it then. Count shadowed point lights, six cube views per update and actual shadow casters. Remove unnecessary casters only after checking for leaks. Report texture bytes, draw calls and frame time from the same camera."
+   ]
+  ],
+  "related": [
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "dynamic-gi",
+    "Dynamic bounce light with DDGI and Lumen"
+   ],
+   [
+    "light-probes",
+    "Light probes and spherical harmonics"
+   ]
+  ],
+  "brain": {
+   "fact": "People are surprisingly bad at spotting lighting that is inconsistent across a scene. In tests with natural-looking scenes and altered photographs, an object lit from the wrong direction was very hard to find when that was the only cue, which suggests the visual system does not check that local lighting estimates agree globally.",
+   "source": {
+    "kind": "paper",
+    "title": "Perceiving Illumination Inconsistencies in Scenes",
+    "by": "Yuri Ostrovsky, Patrick Cavanagh, Pawan Sinha",
+    "year": 2005,
+    "venue": "Perception 34(11)",
+    "doi": "10.1068/p5418",
+    "why": "Shows observers are largely insensitive to illumination inconsistencies once regular grid layouts are removed."
+   },
+   "caveat": "This is about lighting direction on objects, not about color bleeding or overall brightness; missing GI often reads as flat, dark corners, which people do notice."
+  },
+  "family": {
+   "intro": "GI methods range from fully baked to fully traced; most games mix a baked base with a cheaper dynamic layer.",
+   "rows": [
+    {
+     "name": "Lightmaps (radiosity / baked)",
+     "when": "1984 →",
+     "idea": "Solve light bouncing offline and store the result in textures on static surfaces.",
+     "cost": "free at run time, long bakes",
+     "good": "high quality, cheap to display, the VR and mobile default",
+     "bad": "static lights and geometry; memory for the maps",
+     "src": {
+      "kind": "paper",
+      "title": "Modeling the interaction of light between diffuse surfaces",
+      "by": "Cindy M. Goral, Kenneth E. Torrance, Donald P. Greenberg, Bennett Battaile",
+      "year": 1984,
+      "venue": "SIGGRAPH '84",
+      "doi": "10.1145/964965.808601"
+     }
+    },
+    {
+     "name": "Irradiance volumes / light probes",
+     "when": "1998 →",
+     "idea": "Store incoming light at points in space so moving objects can pick up baked bounce light.",
+     "cost": "low",
+     "good": "dynamic objects match the baked world",
+     "bad": "leaks through thin walls, coarse",
+     "src": {
+      "ref": "The irradiance volume"
+     }
+    },
+    {
+     "name": "Spherical-harmonic probes",
+     "when": "2001",
+     "idea": "Compress each probe's lighting into 9 spherical-harmonic coefficients that are cheap to evaluate per pixel.",
+     "cost": "very low",
+     "good": "smooth, tiny storage",
+     "bad": "only low-frequency light; no sharp bounces",
+     "src": {
+      "ref": "An efficient representation for irradiance environment maps"
+     }
+    },
+    {
+     "name": "Screen-space GI (SSGI)",
+     "when": "2009 →",
+     "idea": "Treat the lit screen as the whole scene. Gather bounced light from nearby on-screen pixels or short depth-buffer rays, and add it to the lighting you already have.",
+     "cost": "medium; usually run at half resolution and denoised",
+     "good": "fully dynamic with no bake, colored bounce from anything visible, any geometry",
+     "bad": "only sees the screen, so the lighting changes when the camera turns or a bright surface leaves the frame; noisy",
+     "src": {
+      "kind": "paper",
+      "title": "Approximating dynamic global illumination in image space",
+      "by": "Tobias Ritschel, Thorsten Grosch, Hans-Peter Seidel",
+      "year": 2009,
+      "venue": "I3D 2009",
+      "doi": "10.1145/1507149.1507161"
+     }
+    },
+    {
+     "name": "Voxel cone tracing",
+     "when": "2011",
+     "idea": "Voxelize the scene into a mip-mapped 3D texture and trace a few wide cones through it per pixel.",
+     "cost": "high memory and voxelization cost",
+     "good": "fully dynamic diffuse and glossy bounce",
+     "bad": "light leaks, voxel resolution limits",
+     "src": {
+      "ref": "Interactive Indirect Illumination Using Voxel Cone Tracing"
+     }
+    },
+    {
+     "name": "DDGI (ray-traced probes)",
+     "when": "2019, NVIDIA",
+     "idea": "A probe grid updated every frame with a few rays per probe, storing distance too so probes behind walls are ignored.",
+     "cost": "medium",
+     "good": "dynamic, leak-resistant, scalable",
+     "bad": "still low-frequency; needs probe placement care",
+     "src": {
+      "ref": "Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields"
+     }
+    },
+    {
+     "name": "Surfel GI",
+     "when": "2021, EA SEED / Frostbite",
+     "idea": "Spawn small discs (surfels) on surfaces as they come into view. Each one keeps accumulating light from a few rays per frame, and pixels gather from nearby surfels.",
+     "cost": "medium to high; hardware ray tracing with a set ray budget",
+     "good": "no pre-computation, no special UVs; handles skinned characters and large scenes",
+     "bad": "indirect diffuse only in the shipped version; needs hardware ray tracing; lighting lags behind fast changes",
+     "src": {
+      "kind": "talk",
+      "title": "Global Illumination Based on Surfels",
+      "by": "Henrik Halén, Andreas Brinck, Kyle Hayward, Xiangshun Bei (EA SEED, Frostbite)",
+      "year": 2021,
+      "venue": "SIGGRAPH 2021, Advances in Real-Time Rendering",
+      "url": "https://www.advances.realtimerendering.com/s2021/SIGGRAPH%20Advances%202021%20-%20Surfel%20GI.pdf"
+     }
+    },
+    {
+     "name": "Lumen",
+     "when": "2022, Unreal Engine 5",
+     "idea": "A hybrid: screen traces first, then signed distance fields or hardware rays, with a surface cache and radiance caching.",
+     "cost": "high, scalable",
+     "good": "dynamic GI and reflections without baking",
+     "bad": "noise and lag after fast lighting changes; heavy on low-end hardware",
+     "src": {
+      "ref": "Lumen: Real-time Global Illumination in Unreal Engine 5"
+     }
+    },
+    {
+     "name": "Radiance cache (world-space probes)",
+     "when": "2022 (GI-1.0, Brixelizer GI)",
+     "idea": "Two caches. Probes on visible surfaces give screen-sized detail, and a world-space cache (a spatial hash of cells) stores incoming light for the rays they shoot. Lumen and AMD's GI-1.0 both build on screen-space radiance caching.",
+     "cost": "medium; 3.5-4.2 ms at 1080p on a Radeon RX 6900 XT in the GI-1.0 paper",
+     "good": "responsive and leak-resistant, and the rays are shared across pixels and frames",
+     "bad": "two caches, hashing and denoising to build and tune; needs a way to trace the scene, and lagging cache updates after lighting changes",
+     "src": {
+      "kind": "paper",
+      "title": "GI-1.0: A Fast and Scalable Two-level Radiance Caching Scheme for Real-time Global Illumination",
+      "by": "Guillaume Boissé, Sylvain Meunier, Heloise de Dinechin, Pieterjan Bartels, Alexander Veselov, Kenta Eto, Takahiro Harada (AMD)",
+      "year": 2023,
+      "venue": "arXiv:2310.19855",
+      "url": "https://arxiv.org/abs/2310.19855"
+     }
+    },
+    {
+     "name": "Path-traced GI",
+     "when": "2023 → (e.g. Cyberpunk 2077 RT Overdrive)",
+     "idea": "Trace full light paths per pixel with resampling (ReSTIR) and heavy denoising.",
+     "cost": "very high",
+     "good": "closest to ground truth, unified lighting",
+     "bad": "top-end GPUs only; relies on upscaling and frame generation",
+     "src": {
+      "ref": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "area-lights",
+  "num": "156",
+  "name": "Area lights and light shapes",
+  "level": "intro",
+  "tagline": "real lights have size, so highlights and shadows should too",
+  "text": "A pinprick on a polished floor turns into a long streak when you replace a bulb with a tube. An ==area light== has a shape the floor can reflect. Different parts can also hide behind a blocker, softening the shadow edge. Computing which parts are visible takes more work than testing a single point.",
+  "sections": [
+   [
+    "When to use it",
+    "Use sphere and tube lights for bulbs, lamps, neon and fluorescent tubes: they are cheap enough for dozens in view. Use rectangle lights (LTC) for windows, TVs, softboxes and signs, where the shape of the highlight is part of the look; budget them as hero lights, not hundreds. Use IES profiles for real fixtures, such as a downlight or a street lamp, where the angular pattern matters, and cookies, gobos or light functions for patterns such as window blinds, foliage shadows or a flickering fire. Do not use real-time area lights on mobile or standalone VR: bake them into lightmaps, or fake them with a spot light plus a cookie and a soft source radius. Do not expect real-time area light shadows to be exact: LTC and the representative point give no shadows at all, and engines approximate them as a point light or with a shadow map; use baked light for soft large shadows. For a flat or toon look the shape of a highlight is art-directed anyway, so a point light and a painted highlight are enough."
+   ],
+   [
+    "Why it matters today",
+    "Stretch a lit panel to twice its area. If the brightness per square meter stays fixed, the panel emits twice as much light. If the fixture has a fixed output in lumens, each square meter now emits half as much. Choose which quantity to hold steady before judging the new reflection."
+   ],
+   [
+    "Implementation example",
+    "```\n// Sphere light, representative point (Karis 2013). L = lightCenter - P, r = reflect(-V, N)\nvec3 centerToRay = dot(L, r) * r - L;\nvec3 closest     = L + centerToRay * clamp(radius / length(centerToRay), 0.0, 1.0);\nfloat a  = roughness * roughness;\nfloat a2 = clamp(a + radius / (2.0 * length(L)), 0.0, 1.0);   // widened lobe\nfloat energy = (a / a2) * (a / a2);                            // sphere; tube uses a / a2\nvec3 Ls = normalize(closest);\nspecular = ggx(N, V, Ls, a) * energy * radiance * max(dot(N, Ls), 0.0);\ndiffuse  = lambert * radiance * max(dot(N, normalize(L)), 0.0);  // sphere above horizon = point light\n\n// Rectangle light, LTC (Heitz et al. 2016), reference shader from selfshadow/ltc_code\nvec2 uv = vec2(roughness, sqrt(1.0 - NoV)) * LUT_SCALE + LUT_BIAS;   // LUT_SIZE = 64\nvec4 t1 = texture(ltc_1, uv), t2 = texture(ltc_2, uv);\nmat3 Minv = mat3(vec3(t1.x, 0, t1.y), vec3(0, 1, 0), vec3(t1.z, 0, t1.w));\nvec3 spec = LTC_Evaluate(N, V, P, Minv, corners);   // transform, clip to horizon, edge integrals\nspec *= F0 * t2.x + (1.0 - F0) * t2.y;               // magnitude and Fresnel from the second table\nvec3 diff = LTC_Evaluate(N, V, P, mat3(1.0), corners); // identity matrix = clamped cosine\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lowering roughness to fake a bigger highlight on a point light, which couples the material to one lighting setup and breaks in the next scene; give the light a size instead. Skipping the energy normalization in the representative point method, so a bigger sphere or tube is much brighter than a small one with the same lumens. Forgetting to clip a rectangle to the horizon, which makes pixels near the light go dark or flicker; also forgetting that an area light behind the surface or one-sided lights facing away must contribute nothing. Treating an emissive mesh as a light and wondering why nothing around it is lit: without GI, a screen-space effect or a lightmap bake it only changes its own pixels. Applying an IES profile to a large mesh or area light; the profile was measured for a point source and the pattern will be wrong. Expecting real-time area lights to cast exact shadows, and putting dozens of rectangle lights in a Forward+ scene: in Godot, one visible area light adds a cost to every object on screen."
+   ]
+  ],
+  "related": [
+   [
+    "image-based-lighting",
+    "Image-based lighting"
+   ],
+   [
+    "light-units",
+    "Physical light units, color temperature and exposure"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ]
+  ],
+  "family": {
+   "intro": "From a dot to a shape: how real-time engines handle lights that have size, from cheapest to most accurate.",
+   "rows": [
+    {
+     "name": "Point and spot (punctual)",
+     "when": "classic",
+     "idea": "A single position; intensity from the inverse-square law plus cone angles for spots.",
+     "cost": "very low",
+     "good": "cheap, stable, the base of every renderer",
+     "bad": "highlight the size of a pixel and hard shadow edges; materials look like plastic",
+     "src": {
+      "ref": "Moving Frostbite to Physically Based Rendering 3.0"
+     }
+    },
+    {
+     "name": "Representative point (sphere and tube)",
+     "when": "2013",
+     "idea": "Move the light to the point of the shape nearest the reflection ray and divide out the added energy.",
+     "cost": "low",
+     "good": "keeps the BRDF unchanged, bulbs and tubes with real highlight shapes, cheap enough for many lights",
+     "bad": "only simple shapes; highlights are approximate; no shadows",
+     "src": {
+      "ref": "Real Shading in Unreal Engine 4"
+     }
+    },
+    {
+     "name": "Linearly Transformed Cosines (polygons)",
+     "when": "2016",
+     "idea": "Fit the BRDF with a transformed cosine from a lookup table, transform the polygon by the inverse and integrate analytically.",
+     "cost": "medium (about 0.9 ms on a PS4 at 1080p for diffuse plus specular)",
+     "good": "noise-free, accurate for rectangles and polygons, also handles textured lights",
+     "bad": "no shadows; needs lookup tables and horizon clipping; GGX only",
+     "src": {
+      "ref": "Real-Time Polygonal-Light Shading with Linearly Transformed Cosines"
+     }
+    },
+    {
+     "name": "LTC lines and disks",
+     "when": "2017",
+     "idea": "Extend the same fit to line segments and disks, with a closed form for the line.",
+     "cost": "low to medium",
+     "good": "proper tube and disk lights without sampling",
+     "bad": "still no shadows",
+     "src": {
+      "ref": "Real-Time Line- and Disk-Light Shading"
+     }
+    },
+    {
+     "name": "Baked area light or emissive mesh in GI",
+     "when": "offline",
+     "idea": "Let the lightmapper or GI system treat bright surfaces as light sources and store the result.",
+     "cost": "free at runtime",
+     "good": "exact soft shadows and bounce light, any shape",
+     "bad": "static: cannot move or change brightness at runtime without a dynamic GI system",
+     "src": {
+      "ref": "3D lights and shadows"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "light-units",
+  "num": "157",
+  "name": "Physical light units, color temperature and exposure",
+  "level": "core",
+  "tagline": "give every light a real unit and the camera a real exposure",
+  "text": "Walk from a sunny courtyard into an office and the desk looks black. The camera may still be set for daylight. ==Lux== measures light arriving at a surface. ==Exposure== sets how much of that light reaches the image. A shift from 100,000 to 500 lux spans almost eight stops. Automatic adaptation takes time and can hide a bad light setting.",
+  "sections": [
+   [
+    "When to use it",
+    "Use physical units for realistic or mixed indoor and outdoor games, day and night, and any project that shares lighting rigs between levels or imports lights from Blender or from real references. Fixed exposure plus real units makes a rig reusable: a 500 lux room looks the same in every level. Do not convert a finished stylized game or a single-condition mobile game just for correctness: a handful of tuned intensities with a fixed exposure is simpler, and Godot's own docs warn that physical units do not by themselves make a project look better. Do not use physical units to rescue flat lighting. Use them when the problem is that lights do not agree with each other, bloom fires on the wrong things, or exposure collapses when the sun comes into view. If you keep arbitrary units, still write down the ratios (sun, sky, indoor lamp) and fix the exposure."
+   ],
+   [
+    "Why it matters today",
+    "An office at 500 lux and a courtyard at 100,000 lux differ by a factor of 200. Seven doublings give 128 and eight give 256. That puts the difference at about 7.64 stops. Lock the exposure while you compare the gray card, then watch how automatic exposure can make both rooms look equally bright."
+   ],
+   [
+    "Implementation example",
+    "```\nfloat ev100(float N, float t, float S) { return log2(N * N / t * 100.0 / S); }\nfloat exposureScale(float ev) { return 1.0 / (1.2 * exp2(ev)); }      // Lmax = 1.2 * 2^EV100\n\nvec3  kelvin(float T) {   // Krystek 1985, about 1000-15000 K, divided by 6500 K so that is white\n  float u = (0.860117757 + 1.54118254e-4*T + 1.28641212e-7*T*T) / (1.0 + 8.42420235e-4*T + 7.08145163e-7*T*T);\n  float v = (0.317398726 + 4.22806245e-5*T + 4.20481691e-8*T*T) / (1.0 - 2.89741816e-5*T + 1.61456053e-7*T*T);\n  float d = 2.0*u - 8.0*v + 4.0;  vec2 xy = vec2(3.0*u, 2.0*v) / d;\n  vec3 XYZ = vec3(xy.x / xy.y, 1.0, (1.0 - xy.x - xy.y) / xy.y);\n  return max(XYZ_TO_LINEAR_SRGB * XYZ, 0.0);   // then / kelvinRaw(6500.0)\n}\n\nfloat pointCandela(float lumens) { return lumens / (4.0 * PI); }       // 800 lm -> 63.7 cd\nfloat lux(float cd, float dist, float NoL) { return cd / (dist * dist) * NoL; }   // 63.7 lx at 1 m\nvec3  Lo(vec3 albedo, vec3 E) { return albedo / PI * E; }               // nits, Lambertian\ncolor = Lo(albedo, E) * exposureScale(ev);      // then bloom, tone mapping\n\n// 0.18 card in sun: 0.18 / PI * 100000 = 5730 nits; f/16, 1/100 s, ISO 100 -> EV100 14.64 -> x3.26e-5 = 0.19\n// 0.5 wall at 500 lx: 80 nits -> 0.0026 on the same camera (black); needs EV100 near 8.5 for about 0.18\n// 200 nit in-game screen: 0.0065 at EV100 14.6 (invisible), 0.46 at EV100 8.5 (bright)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Mixing physical-unit lights with arbitrary-unit ones in one scene, so one of them is invisible or blown out; convert the whole rig or none of it. Leaving the camera at the outdoor exposure indoors: with f/16, 1/100 s and ISO 100 a 500 lux office reads as black; set EV100 per area or enable auto exposure with sane limits. Setting bloom thresholds in raw luminance: bloom must run on exposed values, or after pre-exposure, otherwise a 1.0 threshold means nothing at 100,000 nits and everything at 0.5 nit. Overflowing half floats: the sun's disc is about a billion nits and half floats stop at 65504, so pre-expose the lights or clamp the sun. Treating Kelvin as an sRGB color. It is a chromaticity: convert to linear RGB, normalize so 6500 K is white, and multiply with the light color; do not also warm the camera white balance by the same amount. Spot light units differ by convention: with a reflector model the same lumens squeezed into a narrower cone are brighter, while with an absorber model (Godot, and one of Filament's two options) the cone size does not change brightness. Check which one your engine uses before moving a rig between engines."
+   ]
+  ],
+  "related": [
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "image-based-lighting",
+    "Image-based lighting"
+   ],
+   [
+    "area-lights",
+    "Area lights and light shapes"
+   ],
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ]
+  ]
+ },
+ {
+  "slug": "lightmaps",
+  "num": "102",
+  "name": "Lightmaps (baked lighting)",
+  "level": "core",
+  "tagline": "pay for bounce light once at build time, read it back as a texture forever",
+  "text": "A sunlit ceiling casts a thin bright stripe along the basement wall. The two surfaces sit side by side in a ==lightmap==, a texture of baked lighting. Small copies blend across the seam. Give each surface a unique chart and extend edge colors into a gap. Those margins use space and the bake stays frozen when a wall moves.",
+  "sections": [
+   [
+    "When to use it",
+    "Static or mostly static scenes where lighting quality matters and runtime GI is too expensive: mobile, standalone VR, stylised and architectural scenes, and most games before realtime GI. Avoid for time-of-day cycles, destructible or user-built levels, and huge open worlds where lightmap memory and bake time explode."
+   ],
+   [
+    "Implementation example",
+    "```\n// offline\nfor mesh in staticMeshes:\n    uv2 = unwrapNonOverlapping(mesh, padding = 2 texels)\natlas = pack(allCharts, texelsPerMeter)\nfor texel in atlas:\n    p, n = surfacePointAndNormal(texel)\n    texel.color = pathTrace(p, n, bounces = 3, samples = 512)\natlas = dilate(denoise(atlas))          // push color into padding to stop bleeding\n\n// runtime fragment shader\nbaked = sample(lightmap, uv2)\ncolor = albedo * (baked + realtimeDirect(dynamicLights))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reusing the texture UVs (with mirrored or overlapping charts) as lightmap UVs, so two faces share one texel. Too little padding, so dark texels bleed across seams once mipmapped or filtered. Uneven texel density, giving sharp shadows on one wall and blurry blobs on the next. Baking a scene, then moving a prop, and shipping stale shadows. Forgetting light probes, so dynamic characters look pasted onto a lit level. Lightmap atlases that blow the memory budget on mobile."
+   ]
+  ],
+  "related": [
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "normal-map",
+    "Normal maps"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ]
+  ]
+ },
+ {
+  "slug": "ambient-occlusion",
+  "num": "81",
+  "name": "Ambient occlusion",
+  "level": "core",
+  "tagline": "darkening the corners light cannot reach",
+  "text": "A crate seems to float even though it touches the floor. The corner under it sees less of the room, so less indirect light reaches it. ==Ambient occlusion== estimates how much of that surrounding light is blocked. A screen-depth estimate is cheap enough to update as the crate moves, but misses what leaves the picture and can darken the same corner twice.",
+  "sections": [
+   [
+    "When to use it",
+    "Almost every 3D game with ambient or probe lighting benefits. Bake AO into textures or lightmaps for static detail. Use SSAO/GTAO for dynamic objects and contact. Use ray-traced AO only when you already have ray tracing in the frame and the screen-space artifacts are visible."
+   ],
+   [
+    "Implementation example",
+    "```\n// GTAO, per pixel (simplified)\nao = 0\nfor s in 0..SLICES:\n    dir = rotate(sliceDir(s), noise(pixel, frame))\n    h1 = maxHorizon(+dir, radius); h2 = maxHorizon(-dir, radius)   // angles from depth buffer\n    n  = angle of normal projected into slice\n    h1 = n + max(h1 - n, -PI/2); h2 = n + min(h2 - n, PI/2)\n    ao += 0.25 * (-cos(2*h1 - n) + cos(n) + 2*h1*sin(n)) + 0.25 * (-cos(2*h2 - n) + cos(n) + 2*h2*sin(n))\nao /= SLICES\nao = multiBounce(ao, albedo)\nindirect *= ao\n```"
+   ],
+   [
+    "Common mistakes",
+    "Applying AO to direct lighting so sunlit areas get dirty smudges. A radius in pixels rather than world units, so AO grows when the camera gets close. Dark halos around characters against distant backgrounds from no depth falloff. Ignoring that SSAO vanishes when the occluder leaves the screen edge. Stacking baked AO, SSAO and RTAO on the same surface and getting double-dark corners."
+   ]
+  ],
+  "related": [
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "denoising",
+    "Denoising"
+   ],
+   [
+    "normals",
+    "Normals"
+   ],
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ]
+  ],
+  "brain": {
+   "fact": "Under diffuse lighting, like an overcast sky, people judge depth partly with a 'dark means deep' rule: in experiments, depth judgments on rendered surfaces correlated with brightness judgments of the same images. Darkening creases and cavities, which is what AO does, feeds this cue directly.",
+   "source": {
+    "kind": "paper",
+    "title": "Depth Discrimination from Shading under Diffuse Lighting",
+    "by": "Michael S. Langer, Heinrich H. Bulthoff",
+    "year": 2000,
+    "venue": "Perception 29(6)",
+    "doi": "10.1068/p3060",
+    "why": "First psychophysics on shape-from-shading under uniform diffuse light; supports a dark-means-deep model."
+   },
+   "caveat": "Observers did better than dark-means-deep alone predicts, so they also use other cues; the study used rendered terrain, not game scenes."
+  },
+  "family": {
+   "intro": "AO methods from baked to ray-traced, plus the AO-derived terms (bent normals, specular occlusion, micro-shadowing) that stop occluded areas from glowing.",
+   "rows": [
+    {
+     "name": "Baked AO",
+     "when": "1998 →",
+     "idea": "Computed offline by tracing rays, stored in lightmaps or in a texture channel of each asset.",
+     "cost": "free at run time",
+     "good": "exact, noise-free",
+     "bad": "static only: moving objects neither receive nor cast it",
+     "src": {
+      "ref": "An ambient light illumination model"
+     }
+    },
+    {
+     "name": "Bent normals",
+     "when": "2002 →",
+     "idea": "Store the average unoccluded direction next to the occlusion value, and use it instead of the surface normal when looking up diffuse sky or probe light.",
+     "cost": "low; one extra vector from the bake or AO pass",
+     "good": "ambient light takes the color of the open sky, not of the occluded side, and leaks less",
+     "bad": "only for ambient light, never direct light; needs the extra data stored or output; mixing with normal maps needs care",
+     "src": {
+      "ref": "Practical Real-Time Strategies for Accurate Indirect Occlusion"
+     }
+    },
+    {
+     "name": "SSAO",
+     "when": "2007, Crytek",
+     "idea": "For each pixel, test a handful of random points in a sphere around it against the depth buffer; the fraction behind the depth is the occlusion.",
+     "cost": "low",
+     "good": "any scene, no precomputation",
+     "bad": "gray self-occlusion on flat walls, dark halos around objects, only sees what is on screen",
+     "src": {
+      "ref": "Finding next gen: CryEngine 2"
+     }
+    },
+    {
+     "name": "HBAO / HBAO+",
+     "when": "2008, NVIDIA",
+     "idea": "March the depth buffer in several directions to find the horizon angle in each; the sky above the horizons is open.",
+     "cost": "medium",
+     "good": "far fewer artifacts than sphere sampling, crisper contact shadows",
+     "bad": "still screen-space; HBAO+ trades some quality for speed with interleaved sampling",
+     "src": {
+      "ref": "Image-space horizon-based ambient occlusion"
+     }
+    },
+    {
+     "name": "SAO (scalable AO)",
+     "when": "2012, NVIDIA",
+     "idea": "Alchemy-style obscurance that reads a mip-mapped depth buffer, so wide radii cost the same as small ones.",
+     "cost": "low–medium",
+     "good": "large radius at a fixed cost",
+     "bad": "an obscurance approximation, not a physically weighted integral",
+     "src": {
+      "kind": "paper",
+      "title": "Scalable Ambient Obscurance",
+      "by": "Morgan McGuire, Michael Mara, David Luebke",
+      "year": 2012,
+      "venue": "High-Performance Graphics 2012",
+      "url": "https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance"
+     }
+    },
+    {
+     "name": "Specular occlusion",
+     "when": "2014, Frostbite",
+     "idea": "Turn the AO value into a specular occlusion that also depends on roughness and view angle, then multiply reflection-probe light by it. Plain AO is too wide for a glossy lobe.",
+     "cost": "a few operations in the lighting shader; no extra pass",
+     "good": "stops reflection probes from glowing inside crevices, using AO you already have",
+     "bad": "an empirical fit, not physical; on very smooth surfaces SSR or ray-traced reflections are a better answer",
+     "src": {
+      "kind": "talk",
+      "title": "Moving Frostbite to Physically Based Rendering 3.0",
+      "by": "Sébastien Lagarde, Charles de Rousiers",
+      "year": 2014,
+      "venue": "SIGGRAPH 2014, Physically Based Shading in Theory and Practice",
+      "url": "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf"
+     }
+    },
+    {
+     "name": "GTAO",
+     "when": "2016, Activision",
+     "idea": "Horizon-based, but the inner integral is solved analytically and cosine-weighted, so it matches a ray-traced reference; spread over frames with temporal and spatial filtering. Adds a multi-bounce fit and specular occlusion.",
+     "cost": "medium",
+     "good": "close to ground truth, stable, the current default in many engines",
+     "bad": "screen-space: off-screen and hidden occluders are still missing",
+     "src": {
+      "ref": "Practical Real-Time Strategies for Accurate Indirect Occlusion"
+     }
+    },
+    {
+     "name": "Micro-shadowing",
+     "when": "2016, Naughty Dog",
+     "idea": "Treat the baked AO value as a cone angle. When the light arrives lower than the edge of that cone, fade the direct light out softly, mostly near the light terminator.",
+     "cost": "a few operations in the material or lighting shader",
+     "good": "fills small cracks that the low-poly mesh and normal map cannot shadow, so direct light looks less flat",
+     "bad": "approximate: AO plus a normal is not enough data, as the authors say; it needs consistent AO maps",
+     "src": {
+      "kind": "talk",
+      "title": "The Technical Art of Uncharted 4",
+      "by": "Waylon Brinck, Andrew Maximov (Naughty Dog)",
+      "year": 2016,
+      "venue": "SIGGRAPH 2016, Advances in Real-Time Rendering (other talks)",
+      "url": "https://www.advances.realtimerendering.com/other/2016/naughty_dog/NaughtyDog_TechArt_Final.pdf"
+     }
+    },
+    {
+     "name": "XeGTAO",
+     "when": "2021, Intel",
+     "idea": "An open-source, documented GTAO implementation with bent normals and a denoiser, ready to drop into an engine.",
+     "cost": "medium",
+     "good": "readable reference code with tuning notes",
+     "bad": "same screen-space limits as GTAO",
+     "src": {
+      "kind": "code",
+      "title": "XeGTAO",
+      "by": "Intel Game Technology",
+      "year": 2021,
+      "venue": "GitHub",
+      "url": "https://github.com/GameTechDev/XeGTAO"
+     }
+    },
+    {
+     "name": "Distance-field AO",
+     "when": "2014, Unreal Engine 4",
+     "idea": "Cone-trace precomputed signed distance fields of meshes instead of the depth buffer, so occluders behind the camera still count.",
+     "cost": "medium",
+     "good": "sees off-screen geometry, soft large-scale occlusion",
+     "bad": "only static, rigid meshes; small details are lost at distance-field resolution",
+     "src": {
+      "kind": "docs",
+      "title": "Distance Field Ambient Occlusion",
+      "by": "Epic Games",
+      "year": 2024,
+      "venue": "Unreal Engine documentation",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Ray-traced AO",
+     "when": "2018 →",
+     "idea": "Short rays against the scene's BVH, one or a few per pixel, then a denoiser.",
+     "cost": "high",
+     "good": "correct for off-screen and hidden geometry, moving objects included",
+     "bad": "needs RT hardware and a denoiser; noise and ghosting if under-sampled",
+     "src": {
+      "ref": "Ray Tracing Gems"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "reflections",
+  "num": "82",
+  "name": "Reflections",
+  "level": "core",
+  "tagline": "probes, screen space or rays: pick where it breaks",
+  "text": "Tilt the camera up and the reflected robot loses its feet. A ==screen-space reflection== follows the reflected direction through the depth image. It has no record of a foot outside the frame or behind another surface. Fade uncertain hits into a ==reflection probe== or render another view for a flat mirror. The probe can be stale and another view costs another draw of the scene.",
+  "sections": [
+   [
+    "When to use it",
+    "Probes always, as the fallback. SSR for wet floors, water and polished surfaces seen at grazing angles in third- or first-person games. Ray-traced reflections for mirrors, glass and off-screen content on RT-capable PC and console hardware."
+   ],
+   [
+    "Implementation example",
+    "```\n// SSR with probe fallback\nr = reflect(viewDir, normal)\nhit, uv, conf = marchDepthBuffer(posVS, r, MAX_STEPS, THICKNESS)\nconf *= edgeFade(uv) * (1 - saturate(dot(r, -viewDir) * 4))   // fade rays toward camera\nprobe = sampleCube(boxProject(posWS, r, probeBox), mipFromRoughness(roughness))\nspec = lerp(probe, hit ? sceneColor(uv) : probe, conf)\n```"
+   ],
+   [
+    "Common mistakes",
+    "SSR with no fallback, leaving black holes where rays fail. A hard cut-off at the screen edge instead of a fade. One global sky cube map used indoors, making interiors glow. Probes captured with the wrong exposure or before lighting is final. Tracing ray-traced reflections on every rough surface where a probe would look the same."
+   ]
+  ],
+  "related": [
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "denoising",
+    "Denoising"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ]
+  ],
+  "brain": {
+   "fact": "People judge gloss and lightness of a surface reliably without context as long as the reflected illumination has realistic statistics, such as bright light sources and edges. Matching got worse when the environment did not look like real-world light, even if the surface was unchanged.",
+   "source": {
+    "kind": "paper",
+    "title": "Real-world illumination and the perception of surface reflectance properties",
+    "by": "Roland W. Fleming, Ron O. Dror, Edward H. Adelson",
+    "year": 2003,
+    "venue": "Journal of Vision 3(5)",
+    "doi": "10.1167/3.5.3",
+    "why": "Surface reflectance matching under real versus artificial illumination maps."
+   },
+   "caveat": "It shows plausible environment statistics matter more than recognizable objects in the reflection; it does not measure tolerance to SSR artifacts in motion."
+  },
+  "family": {
+   "intro": "Reflection methods trade correctness for cost; shipped games layer several and fall back from one to the next.",
+   "rows": [
+    {
+     "name": "Environment / cube maps",
+     "when": "1976",
+     "idea": "Look up a pre-rendered image of the surroundings by the reflected direction.",
+     "cost": "very low",
+     "good": "cheap, stable, works on rough surfaces with prefiltered mips",
+     "bad": "assumes the environment is infinitely far: reflections slide and do not line up",
+     "src": {
+      "ref": "Texture and reflection in computer generated images"
+     }
+    },
+    {
+     "name": "Parallax-corrected probes",
+     "when": "2012",
+     "idea": "Intersect the reflected ray with a proxy box around the probe before the lookup, so the reflection lines up with the room.",
+     "cost": "low",
+     "good": "convincing interiors from baked probes",
+     "bad": "only correct for box-like rooms; static content",
+     "src": {
+      "ref": "Image-based Lighting approaches and parallax-corrected cubemap"
+     }
+    },
+    {
+     "name": "Planar reflections",
+     "when": "1990s →",
+     "idea": "Render the scene a second time from a camera mirrored in the plane.",
+     "cost": "high (a second scene render)",
+     "good": "exact for one flat surface such as water or a mirror",
+     "bad": "one plane per extra render; doubles draw calls",
+     "src": null
+    },
+    {
+     "name": "Screen-space reflections",
+     "when": "2011 →",
+     "idea": "March the reflected ray through the depth buffer and reuse the color where it hits.",
+     "cost": "medium",
+     "good": "dynamic, contact-correct reflections of what is on screen",
+     "bad": "anything off screen or hidden is missing; needs a probe fallback",
+     "src": {
+      "ref": "Efficient GPU Screen-Space Ray Tracing"
+     }
+    },
+    {
+     "name": "Hi-Z screen-space reflections",
+     "when": "2014",
+     "idea": "Build a max-depth mip chain of the depth buffer. The ray takes large steps through empty space and drops to finer mips only near a surface. The chapter also cone-traces the color pyramid for glossy blur.",
+     "cost": "medium; the mip build plus fewer samples per ray than a linear march",
+     "good": "long rays stay affordable, and rough surfaces get blurrier reflections with distance",
+     "bad": "same screen-space gaps as plain SSR; the fast tracer and the cone tracer want different step patterns",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Hi-Z Screen-Space Cone-Traced Reflections",
+      "by": "Yasin Uludag",
+      "year": 2014,
+      "venue": "GPU Pro 5",
+      "doi": "10.1201/b16721-13"
+     }
+    },
+    {
+     "name": "Stochastic SSR",
+     "when": "2015, Frostbite",
+     "idea": "Importance-sample rough reflections with a few rays per pixel, reuse neighbors' rays and filter over time.",
+     "cost": "medium",
+     "good": "glossy reflections that match the material roughness",
+     "bad": "screen-space limits remain; temporal noise",
+     "src": {
+      "ref": "Stochastic Screen-Space Reflections"
+     }
+    },
+    {
+     "name": "Ray-traced reflections",
+     "when": "2018 →",
+     "idea": "Trace reflection rays against the BVH, shade the hits, and denoise; often hybrid with SSR first.",
+     "cost": "high",
+     "good": "off-screen and hidden objects reflect correctly",
+     "bad": "shading the hit points is expensive; needs simplified materials and a denoiser",
+     "src": {
+      "ref": "Hybrid Rendering for Real-Time Ray Tracing"
+     }
+    },
+    {
+     "name": "Hybrid SSR with ray-traced fallback",
+     "when": "2018 →",
+     "idea": "Trace the screen first, which is cheap and exact for what is visible. Rays that miss or leave the screen continue in the world (hardware rays or distance fields), and probes catch what is left. Lumen works this way.",
+     "cost": "high but adaptive; expensive rays only where screen traces fail",
+     "good": "off-screen and hidden surfaces appear, and on-screen detail stays sharp",
+     "bad": "visible seams where the tracers disagree; needs ray-tracing hardware or distance fields, plus denoising and tuning",
+     "src": {
+      "kind": "docs",
+      "title": "Lumen Technical Details in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "venue": "Unreal Engine documentation",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "image-based-lighting",
+  "num": "155",
+  "name": "Image-based lighting",
+  "level": "core",
+  "tagline": "light a scene from a picture of the world around it",
+  "text": "A chrome ball on the beach should show blue sky above and warm sand below. ==Image-based lighting== uses a panoramic capture as a source of incoming light. Prefilter it into broader reflections for rough surfaces and a softer diffuse result. One capture saves work but cannot move the nearby pier correctly as the ball rolls past.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for any physically based 3D game: it is the cheapest way to make metals, glass and glossy paint look like they belong in the scene, and it lights characters and props from the sky. Use a distant probe (one sky cubemap plus SH) outdoors and baked local reflection probes indoors, because a sky probe is infinitely far away and shows the sky inside a closet. Do not build the full pipeline for a flat-shaded, toon or pixel-art look or for a 2D game: a two-color hemisphere ambient (sky color on top, ground color below) is enough. If the engine already ships Sky Light, Environment or Reflection Probes, configure those; write your own prefilter only for a custom renderer, a web viewer or a target the engine does not cover. Do not use IBL as the only light for a big interior: add global illumination (lightmaps, probe volumes or Lumen) and specular occlusion."
+   ],
+   [
+    "Why it matters today",
+    "Turn off the direct lights and keep exposure fixed. A chrome sphere in an empty black environment goes dark. Place a capture of the room around it and the windows reappear in the metal. A second capture behind a doorway costs memory, but keeps the bright window from following you into a closet."
+   ],
+   [
+    "Implementation example",
+    "```\n// L[0..8] = RGB SH coefficients in the order L00, L1-1, L10, L11, L2-2, L2-1, L20, L21, L22,\n// projected from the HDRI with the sun removed. Result is irradiance E (divide by PI for Lambert).\nvec3 irradianceSH(vec3 n) {   // Ramamoorthi & Hanrahan 2001, eq. 13\n  const float c1 = 0.429043, c2 = 0.511664, c3 = 0.743125, c4 = 0.886227, c5 = 0.247708;\n  return c1 * L[8] * (n.x*n.x - n.y*n.y) + c3 * L[6] * n.z*n.z + c4 * L[0] - c5 * L[6]\n       + 2.0 * c1 * (L[4]*n.x*n.y + L[7]*n.x*n.z + L[5]*n.y*n.z)\n       + 2.0 * c2 * (L[3]*n.x + L[1]*n.y + L[2]*n.z);\n}\nvec3 shadeIBL(vec3 n, vec3 v, vec3 albedo, vec3 f0, float rough, float ao) {\n  vec3  r   = reflect(-v, n);\n  float NoV = clamp(dot(n, v), 1e-4, 1.0);\n  vec3 diffuse = albedo / PI * max(irradianceSH(n), 0.0) * ao;       // albedo is black for metals\n  vec3 pre     = textureLod(prefiltered, r, rough * (MIPS - 1.0)).rgb; // GGX-convolved sky\n  vec2 dfg     = texture(dfgLut, vec2(NoV, rough)).rg;               // split-sum scale, bias\n  float sAO    = clamp(pow(NoV + ao, exp2(-16.0 * rough - 1.0)) - 1.0 + ao, 0.0, 1.0); // Lagarde\n  float hor    = min(1.0 + dot(r, n), 1.0); hor *= hor;               // matters with normal maps\n  return diffuse + pre * (f0 * dfg.x + dfg.y) * sAO * hor;\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using an 8-bit sky image: the sun is stored as 1.0, the same as a white wall, so there are no real highlights and the lighting is flat; use .hdr or .exr floats. Leaving the sun in the HDRI and also adding a directional light: the sun lights the scene twice (on a clear morning Filament's measured table gives about 100,000 lux from the sun and 20,000 from the sky, so diffuse comes out roughly 1.8 times too bright) and the copy inside the cubemap casts no shadow. Paint nearby sky over the sun disc, or clamp it, and let the directional light carry it. Converting an unclipped HDRI to half floats: values above 65504 become infinity and the infinities spread through every mip; clamp first. One global sky probe used indoors, so rooms glow with sky light; replace it with local probes or GI and apply specular occlusion, and apply occlusion only to indirect light. A prefilter with too few samples or no source-mip sampling shows bright dots, and cubemap seams show on rough surfaces; enable seamless filtering and sample a blurred source mip. SH ringing: a bright sun in the data makes the reconstruction go negative on the far side, so clamp irradiance at zero, remove the sun from the data or window the coefficients."
+   ],
+   [
+    "Audit local lights before adding fill",
+    "Fix exposure, check color texture decoding and inspect normal maps. In three.js, test a prefiltered room capture as scene.environment with direct lights disabled. Keep the PMREM render target alive until replacement and dispose of it then. Count shadowed point lights, six cube views per update and actual shadow casters. Remove unnecessary casters only after checking for leaks. Report texture bytes, draw calls and frame time from the same camera."
+   ]
+  ],
+  "related": [
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "light-units",
+    "Physical light units, color temperature and exposure"
+   ]
+  ],
+  "family": {
+   "intro": "Environment lighting grew from a flat ambient color to prefiltered probes and probe volumes. Pick the cheapest row that still matches your art and your levels.",
+   "rows": [
+    {
+     "name": "Ambient color or hemisphere gradient",
+     "when": "classic",
+     "idea": "One sky color for normals pointing up and one ground color for normals pointing down, blended by n.y.",
+     "cost": "almost free",
+     "good": "stable, fast, art-directable; fine for stylized and mobile games",
+     "bad": "no directional detail and no reflections; everything looks evenly lit",
+     "src": {
+      "ref": "Lighting window reference"
+     }
+    },
+    {
+     "name": "Irradiance cubemap",
+     "when": "before 2001",
+     "idea": "Convolve the environment with a cosine lobe once, store it as a tiny cubemap (32x32 per face in LearnOpenGL's example) and look it up by the normal.",
+     "cost": "very low (one fetch)",
+     "good": "exact diffuse lighting for the baked environment",
+     "bad": "extra texture and bake step; one cubemap per probe",
+     "src": {
+      "kind": "article",
+      "title": "Diffuse irradiance",
+      "by": "Joey de Vries",
+      "year": 2017,
+      "url": "https://learnopengl.com/PBR/IBL/Diffuse-irradiance"
+     }
+    },
+    {
+     "name": "Spherical harmonics (order 2)",
+     "when": "2001",
+     "idea": "Project the environment onto 9 coefficients per channel and evaluate a quadratic polynomial of the normal.",
+     "cost": "very low (27 floats, no texture)",
+     "good": "about 1 percent average error for diffuse, easy to blend and to store per object or per probe",
+     "bad": "diffuse only; can ring and go negative next to a very bright source",
+     "src": {
+      "ref": "An Efficient Representation for Irradiance Environment Maps"
+     }
+    },
+    {
+     "name": "Prefiltered specular cubemap with split-sum table",
+     "when": "2013",
+     "idea": "Store the environment blurred for each roughness in the mips and look up scale and bias for F0 in a 2D table.",
+     "cost": "low (two fetches)",
+     "good": "believable glossy and rough reflections of the whole sky from one cubemap",
+     "bad": "assumes n = v = r, so reflections lose their long stretch at grazing angles; only correct at the capture point",
+     "src": {
+      "ref": "Real Shading in Unreal Engine 4"
+     }
+    },
+    {
+     "name": "Local parallax-corrected probes",
+     "when": "2012",
+     "idea": "Capture a cubemap inside a room and intersect the reflection ray with a proxy box before the lookup; blend neighbors by influence volumes.",
+     "cost": "low to medium",
+     "good": "reflections and ambient light that match the room instead of the sky",
+     "bad": "box-shaped rooms only; static unless recaptured; placement work",
+     "src": {
+      "ref": "Image-based Lighting approaches and parallax-corrected cubemap"
+     }
+    },
+    {
+     "name": "Dynamic sky capture",
+     "when": "2014",
+     "idea": "Render a physical sky into a cubemap on demand, convert to luminance and prefilter it, spreading the work over frames.",
+     "cost": "medium",
+     "good": "image-based light that follows time of day and weather",
+     "bad": "the sun must be handled separately; update lag and prefilter cost",
+     "src": {
+      "ref": "Moving Frostbite to Physically Based Rendering 3.0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "lighting-models",
+  "num": "79",
+  "name": "Forward, deferred and clustered shading",
+  "level": "core",
+  "tagline": "how many lights can touch one pixel before the frame dies",
+  "text": "One lantern lights the doorway, yet your shader checks every streetlight in town. ==Tiled shading== lists lights by screen region. Split each tile into depth ranges and you get ==clustered shading==, so the alley behind the door can have its own list. Building and storing lists costs time, and a full list needs a plan for overflow.",
+  "sections": [
+   [
+    "When to use it",
+    "Forward for small scenes, VR and mobile, where MSAA and bandwidth matter more than light count. Deferred when you need many lights and screen-space effects that read the G-buffer (SSAO, SSR, decals) on desktop or console. Clustered/tiled forward when you want many lights and transparency or MSAA together; it is the default in Unity URP Forward+ and Godot Forward+."
+   ],
+   [
+    "Implementation example",
+    "```\n// compute: build light lists\nfor cluster in clusters:\n    cluster.lights = [l for l in visibleLights if sphereIntersectsAABB(l.pos, l.range, cluster.aabb)][:MAX_PER_CLUSTER]\n\n// pixel shader\nc = clusterIndex(screenPos.xy / TILE_SIZE, sliceFromDepth(viewZ))\ncolor = ambient\nfor i in clusters[c].lights:\n    color += brdf(surface, lights[i]) * attenuation(lights[i], worldPos)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lights with infinite range, which land in every cluster and defeat culling. Linear depth slices, which waste clusters far away and starve the near range. Using deferred on a bandwidth-limited GPU (mobile, standalone VR) and losing more to G-buffer traffic than you save. Forgetting that transparent objects in a deferred renderer need their own forward lighting path. Measuring with few lights and then shipping a level with 200."
+   ]
+  ],
+  "related": [
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "restir",
+    "ReSTIR for many lights"
+   ]
+  ],
+  "family": {
+   "intro": "Shading architectures decide when geometry, materials and lights meet — trading transparency and MSAA support against scaling to hundreds of dynamic lights.",
+   "rows": [
+    {
+     "name": "Classic Forward",
+     "when": "1990s →",
+     "idea": "Shade each mesh triangle directly against active lights as it rasterises.",
+     "cost": "O(pixels × lights) + overdraw",
+     "good": "trivial transparency, full MSAA, arbitrary per-material BRDFs",
+     "bad": "light count per draw is tightly capped; occluded pixels waste shading"
+    },
+    {
+     "name": "Deferred Shading",
+     "when": "2004 →",
+     "idea": "First write albedo, normal, roughness and depth to a G-buffer; then shade screen pixels once per light volume.",
+     "cost": "high bandwidth, O(lit pixels)",
+     "good": "decouples geometry from light count; scales cleanly to many lights",
+     "bad": "transparent surfaces need a separate forward pass; heavy G-buffer bandwidth; poor MSAA"
+    },
+    {
+     "name": "Forward+ (Tiled Forward)",
+     "when": "2012, AMD",
+     "idea": "Z-prepass, compute-cull lights into 2D screen tiles, then run a forward pass looping only over each tile's list.",
+     "cost": "low overdraw, scales to ~1000 lights",
+     "good": "keeps MSAA, custom materials and transparency while handling many lights",
+     "bad": "depth discontinuities inside a tile inflate its light list"
+    },
+    {
+     "name": "Clustered Shading",
+     "when": "2012 → (DOOM 2016)",
+     "idea": "Extend screen tiles into 3D frustum clusters sliced exponentially by depth, binning lights, decals and probes.",
+     "cost": "fast & predictable",
+     "good": "tight light lists even across silhouettes; works for opaque and transparent surfaces",
+     "bad": "cluster assignment compute pass and 3D index table management",
+     "src": {
+      "kind": "paper",
+      "title": "Tiled and clustered forward shading",
+      "by": "Ola Olsson, Markus Billeter, Ulf Assarsson",
+      "year": 2012,
+      "venue": "SIGGRAPH 2012",
+      "doi": "10.1145/2343045.2343095"
+     }
+    },
+    {
+     "name": "Visibility Buffer",
+     "when": "2013 → (UE5 Nanite)",
+     "idea": "Rasterise only triangle ID + instance ID into a tiny buffer, then reconstruct attributes and shade in compute.",
+     "cost": "minimal raster bandwidth",
+     "good": "eliminates quad overshading on micro-triangles and shrinks G-buffer memory dramatically",
+     "bad": "requires bindless mesh/material buffers and manual derivative math"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "shadow-resolution",
+  "num": "361",
+  "name": "Cascades and virtual shadow maps",
+  "level": "core",
+  "tagline": "Spend shadow texels where the player can see them",
+  "text": "Sunlight cuts a staircase across the doorstep, and the thin shadow of a fence rail breaks into dashes. The shadow map is not too small; it is spread too thin. A 2048-wide map stretched over 512 m gives each texel 25 cm, while a pixel near the camera covers a few millimetres of ground. The ground right in front of the player needs the most texels and gets the same share as the hills on the horizon.\n\n==Cascaded shadow maps== cut the view into depth slices and fit a separate map to each one. Cover just the first 32 m with the same 2048 texels and each spans about 1.6 cm. Where to cut is the ==split scheme==: uniform splits waste the near map, purely logarithmic splits leave the far ones huge, so engines blend the two. When the camera moves, each map must also slide in whole texels (==texel snapping==), or the shadow edges crawl every frame.\n\nThe cost is draws and memory. Every cascade renders its casters again, so a tree in two slices is drawn twice, and the slices need blending at their borders so the switch in sharpness does not show as a line on the ground.",
+  "sections": [
+   [
+    "Implementation example",
+    "The camera walks down a fenced path. The left view uses one 1024-texel map out to 100 m, about 15 cm per texel at 5 m, so the rail shadows near the bottom become staircases and post shadows drop out. The right view splits the same distance into cascades with the practical split scheme. Drag sideways to swing the sun, move the log/uniform slider to see the splits move, turn on cascade colors to see each map's slice, and switch off snapping to watch the near shadow edges crawl as the camera moves."
+   ],
+   [
+    "Why it matters today",
+    "==Virtual shadow maps== subdivide a large logical map into pages. Directional clipmaps cover different scales. Rendering requested pages and reusing cached ones helps a static street, but wind moving every tree can invalidate many pages every frame."
+   ]
+  ],
+  "related": [
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "virtual-texturing",
+    "Virtual texturing"
+   ],
+   [
+    "soft-shadows",
+    "Contact-hardening shadows"
+   ]
+  ]
+ },
+ {
+  "slug": "ray-tracing",
+  "num": "83",
+  "name": "Real-time ray tracing",
+  "level": "core",
+  "tagline": "rays are cheap to cast, expensive to shade",
+  "text": "A mirror should show the guard behind you. Send a ==ray== from the mirror into the scene and ask what it hits first. A hierarchy of nested boxes, a ==BVH==, lets one miss skip many triangles. The boxes cost memory and moving a skinned guard can force updates before any ray runs.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for effects screen-space methods get wrong: soft shadows from area lights, off-screen reflections, dynamic GI. Skip it on hardware without RT cores, on standalone VR and mobile, and when baked lighting already looks right."
+   ],
+   [
+    "Implementation example",
+    "```\n// inline ray query shadow (HLSL-style pseudocode)\nRayQuery<RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH> q;\nRayDesc ray = { worldPos + normal * 0.01, 0.0, dirToLightSample, distToLight };\nq.TraceRayInline(sceneTLAS, RAY_FLAG_NONE, 0xFF, ray);\nwhile (q.Proceed()) { if (alphaTestFails(q)) continue; q.CommitNonOpaqueTriangleHit(); }\nshadow = (q.CommittedStatus() == COMMITTED_NOTHING) ? 1.0 : 0.0;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Rebuilding every BLAS every frame instead of refitting or reusing. Marking all geometry non-opaque so every hit runs an any-hit shader. Tracing full-resolution reflections with full material shading on rough surfaces. No ray offset, causing self-intersection acne. Measuring trace time but ignoring BVH builds and the denoiser, which can cost as much."
+   ]
+  ],
+  "related": [
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ],
+   [
+    "path-tracing",
+    "Path tracing"
+   ],
+   [
+    "denoising",
+    "Denoising"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "bvh-construction",
+    "Building a BVH with surface area costs"
+   ]
+  ]
+ },
+ {
+  "slug": "soft-shadows",
+  "num": "362",
+  "name": "Contact-hardening shadows",
+  "level": "deep",
+  "tagline": "Find the blocker before choosing a blur radius",
+  "text": "A chair touches the floor with sharp shadows at its feet and a soft shadow under the seat. ==Percentage-closer filtering== (PCF) averages nearby lit-or-shadowed answers. A fixed radius gives both parts the same softness. ==PCSS== first searches for blockers, estimates their mean depth and widens the filter as the gap grows. That search costs extra shadow reads.\n\nPCSS uses similar triangles. If the light has width w, the blocker sits at depth d_b and the receiver at d_r, the ==penumbra== is about w·(d_r − d_b)/d_b wide. Near contact d_r ≈ d_b and the edge is sharp; under the seat the gap grows and so does the blur.\n\nThe price is texture reads. A fixed 3×3 or 4×4 PCF kernel costs 9–16 shadow-map taps per pixel. PCSS adds a ==blocker search== of 16–32 taps and then filters with a kernel that can reach 32–64 taps for wide penumbrae, so engines cap the radius, use Poisson disks with per-pixel rotation and let temporal anti-aliasing hide the remaining noise. Ray-traced shadows get the same contact hardening from the light's real shape but need a denoiser.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the blocker up from near the receiver. Compare the fixed kernel with the radius computed from the depth map. Double the emitter width while holding the gap steady."
+   ],
+   [
+    "Common mistakes",
+    "Averaging raw depth first creates an imaginary blocker. A single average blocker distance also fails when a near pole overlaps a distant roof. Check thin blockers and bias at the largest radius."
+   ]
+  ],
+  "related": [
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "shadow-resolution",
+    "Cascades and virtual shadow maps"
+   ],
+   [
+    "area-lights",
+    "Area lights and light shapes"
+   ]
+  ]
+ },
+ {
+  "slug": "light-probes",
+  "num": "363",
+  "name": "Light probes and spherical harmonics",
+  "level": "deep",
+  "tagline": "Rotate a surface under a compressed sky",
+  "text": "A moving hero stands between a blue skylight and a warm floor. One ambient color cannot light the helmet blue on top and orange underneath. A ==light probe== records light by direction. Diffuse surfaces smooth out much of that variation, so three bands of ==spherical harmonics== can approximate the result with nine coefficients per color. Sharp mirror images need another representation.\n\nNine coefficients for each of red, green and blue makes 27 numbers per probe, small enough to place thousands through a level and blend between the nearest eight at runtime. Ramamoorthi and Hanrahan showed why it works: the cosine lobe of a diffuse surface acts as a strong low-pass filter, so almost all of the energy of ==irradiance== sits in the first three bands.\n\nIt breaks in two places. A single bright, small light needs higher bands than you kept, and the truncated series rings, painting a dark negative lobe on the far side; ==windowing== the coefficients trades sharpness for no ringing. And a grid of probes knows nothing about walls, so a probe outside a dark room can light the inside of it. That leak is what the visibility data in DDGI is for.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the bright patch around the sphere. Compare a constant average with the reconstructed directional response. Drop the last band and inspect the change along the boundary between light and dark."
+   ],
+   [
+    "Why it matters today",
+    "Ramamoorthi and Hanrahan exploit the smoothing of diffuse irradiance. Sloan, Kautz and Snyder’s ==precomputed radiance transfer== also bakes how static geometry blocks or redirects light. Moving a baked occluder invalidates that transfer even if the incident lighting stays low frequency."
+   ]
+  ],
+  "related": [
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "image-based-lighting",
+    "Image-based lighting"
+   ],
+   [
+    "dynamic-gi",
+    "Dynamic bounce light with DDGI and Lumen"
+   ]
+  ]
+ },
+ {
+  "slug": "dynamic-gi",
+  "num": "364",
+  "name": "Dynamic bounce light with DDGI and Lumen",
+  "level": "deep",
+  "tagline": "Track what a probe can see as a room changes",
+  "text": "Close a door and the wall stays bright for several frames. ==Dynamic diffuse global illumination== (DDGI) updates probes with traced rays and keeps some previous lighting to hide noise. RTXGI stores directional irradiance and distance statistics. High ==hysteresis== smooths sampling noise but preserves yesterday’s light after a change.\n\nEach DDGI probe traces a few hundred rays per frame, shades the hits using last frame's probes for the extra bounces, and blends the result into a small ==octahedral map== of irradiance. It also stores the mean and squared mean of hit distances; a Chebyshev test on those moments stops a probe behind a wall from lighting the room it cannot see.\n\nUnreal's ==Lumen== attacks the same problem differently: it traces screen-space rays first, then signed distance fields or hardware ray tracing against a simplified surface cache, and gathers the result per pixel instead of only per probe. Both depend on temporal accumulation. Lower the hysteresis and light responds in a frame or two but flickers; raise it and doors take half a second to darken.",
+  "sections": [
+   [
+    "Implementation example",
+    "Move the lamp across the partition. The upper estimate blends nearby probes by distance alone. The lower estimate also uses blocker distance moments. Increase history weight and watch how long the old pool of light survives."
+   ],
+   [
+    "Why it matters today",
+    "==Lumen== takes a different route. Screen traces can use visible detail, scene traces cover misses and a surface cache supplies lighting at hits. In the SIGGRAPH 2022 presentation Wright and colleagues show how screen probes gather that light. Check cache coverage when an off-screen wall stops contributing, and probe visibility when light crosses an opaque wall."
+   ]
+  ],
+  "related": [
+   [
+    "light-probes",
+    "Light probes and spherical harmonics"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "ray-tracing",
+    "Real-time ray tracing"
+   ]
+  ]
+ },
+ {
+  "slug": "bvh-construction",
+  "num": "365",
+  "name": "Building a BVH with surface area costs",
+  "level": "deep",
+  "tagline": "Trade build time for fewer ray tests",
+  "text": "A ray misses the crowd, yet it enters a child box and tests half the scene. Splitting at the median kept the counts even, but one box spans the empty courtyard. The ==surface area heuristic== (SAH) estimates traversal cost from child surface areas and primitive counts. Wald’s ==binned SAH== tests a handful of boundaries instead of sorting every possible split.\n\nThe SAH prices a split as C = C_trav + (A_L/A)·N_L·C_isect + (A_R/A)·N_R·C_isect, where A_L/A is the chance a random ray that hits the parent also hits the left child. A big empty box is expensive even with few triangles in it. Binning sorts primitive centroids into 16 or 32 buckets per axis and evaluates only the bucket boundaries, which keeps a build close to linear time.\n\nAnimated scenes change the trade. ==Refitting== only grows the existing boxes and costs almost nothing, but quality decays as characters move. Karras's ==LBVH== sorts triangles along a Morton curve and builds the whole tree in parallel on the GPU in milliseconds, with worse boxes than SAH. Ray tracing APIs expose this choice as fast-build versus fast-trace flags.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the ray through the gap. Compare equal counts with a split chosen from bins. Look at both child boxes and the actual primitive test count. A lower estimated cost can still lose on one particular ray."
+   ],
+   [
+    "Common mistakes",
+    "Centroids choose bins, but surface areas must bound whole primitives. Coincident centroids need a leaf or a forced fallback for a hard leaf cap. For deforming geometry, compare refit cost plus tracing time with periodic rebuilds."
+   ]
+  ],
+  "related": [
+   [
+    "ray-tracing",
+    "Real-time ray tracing"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "path-tracing",
+    "Path tracing"
+   ]
+  ]
+ },
+ {
+  "slug": "path-tracing",
+  "num": "84",
+  "name": "Path tracing",
+  "level": "deep",
+  "tagline": "random paths, averaged until the noise goes away",
+  "text": "One frame of the room looks like a sandstorm. Each pixel followed only a few possible routes from the camera to a light. A ==path tracer== divides each contribution by its sampling probability and averages the results. Under independent sampling with finite variance, halving the standard error takes about four times as many paths. ==Importance sampling== spends more of those paths on likely sources of light.",
+  "sections": [
+   [
+    "When to use it",
+    "As a ground-truth reference to tune raster lighting against, for photo modes, and for high-end PC 'full RT' modes with a strong denoiser. Not for consoles' main mode or VR unless the scene is tiny."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each pixel:\n    ray = cameraRay(pixel, jitter)\n    throughput = 1; L = 0\n    for bounce in 0..MAX_BOUNCES:\n        hit = trace(ray); if !hit: L += throughput * sky(ray.dir); break\n        light, pdfL = sampleLight(hit)                     // next-event estimation\n        if visible(hit, light): L += throughput * brdf(hit, light.dir) * light.radiance * misWeight(pdfL, pdfBrdf) / pdfL\n        dir, pdf = sampleBRDF(hit)\n        throughput *= brdf(hit, dir) * cos(hit.n, dir) / pdf\n        if bounce > 2: p = min(max(throughput), 0.95); if rand() > p: break; throughput /= p\n        ray = Ray(hit.pos, dir)\n    accum[pixel] += L; count[pixel]++\n```"
+   ],
+   [
+    "Common mistakes",
+    "Uniform hemisphere sampling, which wastes most rays on dark directions. Picking lights uniformly in scenes with one sun and 500 dim lamps. Fireflies from rare high-energy paths that the denoiser smears into blobs. Forgetting to reset accumulation when the camera or lights change. Comparing a 1 spp path tracer to raster without a denoiser and concluding it cannot work."
+   ]
+  ],
+  "related": [
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ],
+   [
+    "denoising",
+    "Denoising"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "upscaling",
+    "Upscaling"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "restir",
+    "ReSTIR for many lights"
+   ]
+  ]
+ },
+ {
+  "slug": "restir",
+  "num": "366",
+  "name": "ReSTIR for many lights",
+  "level": "deep",
+  "tagline": "Reuse promising light samples without counting them twice",
+  "text": "A neon alley has hundreds of lamps, but a random shadow ray usually finds one too dim to matter. A ==reservoir== keeps one candidate, the sum of weights and the number represented. A new weight w replaces the winner with probability w divided by the updated sum. ==ReSTIR== reuses candidates across time and nearby pixels. It saves visibility rays but adds history, validation and correlated noise.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the brightest lamp across the floor. Compare one uniformly sampled light with weighted selection and temporal reuse. Both panels spend one visibility test per pixel. Increase the candidate count and watch the noise near the brightest patch."
+   ],
+   [
+    "Common mistakes",
+    "A retained winner represents many draws. Counting it once while keeping its full weight brightens the frame. Reusing an old shadow decision can also leave light behind moving blockers. Compare the time average against exhaustive direct lighting before adding a denoiser."
+   ]
+  ],
+  "related": [
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "path-tracing",
+    "Path tracing"
+   ],
+   [
+    "denoising",
+    "Ray tracing denoisers"
+   ]
+  ]
+ },
+ {
+  "slug": "denoising",
+  "num": "85",
+  "name": "Ray tracing denoisers",
+  "level": "deep",
+  "tagline": "reuse last frame's samples without dragging its ghosts",
+  "text": "A moving ball leaves a bright ghost on the wall. A ==denoiser== reuses older samples to quiet the noise, but those samples belong to the ball. Follow motion vectors back to the previous frame and reject history where depth or normals disagree. A newly uncovered patch, a ==disocclusion==, then needs spatial filtering until fresh samples arrive.",
+  "sections": [
+   [
+    "When to use it",
+    "Any time you trace fewer than a few rays per pixel: RT shadows, AO, reflections, GI, path tracing. Use vendor libraries (NRD, DLSS RR, FidelityFX) when available; write your own only for simple signals like shadows or AO."
+   ],
+   [
+    "Implementation example",
+    "```\nprev = reproject(pixel, motion)\nvalid = inBounds(prev) && abs(depth - prevDepth[prev]) < 0.05*depth && dot(n, prevN[prev]) > 0.9\nhistLen = valid ? min(prevLen[prev] + 1, 32) : 1\na = max(1.0 / histLen, 0.05)\ncolor  = lerp(valid ? history[prev] : noisy, noisy, a)\nmoments = lerp(valid ? prevMoments[prev] : (lum(noisy), lum(noisy)^2), (lum(noisy), lum(noisy)^2), a)\nvariance = histLen < 4 ? spatialVariance(pixel) : moments.y - moments.x^2\nfor i in 0..4: color = atrous(color, step = 1 << i, edgeStops(depth, normal, variance))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Denoising lighting multiplied by albedo, so textures get blurred. Missing or wrong motion vectors on animated, skinned or particle geometry, which causes ghost trails. One history length for everything, so moving lights leave glowing trails. Running TAA or the upscaler on noisy input before the denoiser. Feeding the denoiser jittered or inconsistent random numbers between frames, which shows up as crawling blotches."
+   ]
+  ],
+  "related": [
+   [
+    "path-tracing",
+    "Path tracing"
+   ],
+   [
+    "ray-tracing",
+    "Ray tracing"
+   ],
+   [
+    "upscaling",
+    "Upscaling"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "reprojection",
+    "Reprojection"
+   ]
+  ],
+  "family": {
+   "intro": "A ray tracer gives about one noisy sample per pixel. The denoisers differ in what they trust to fill the gap: neighbors, the previous frame, or a trained network.",
+   "rows": [
+    {
+     "name": "Spatial bilateral / à-trous",
+     "when": "2010",
+     "idea": "Blur the noisy lighting with a filter that stops at edges in depth, normal and color. The à-trous trick doubles the spacing between taps on each pass, so a few passes cover a wide area cheaply.",
+     "cost": "low to medium; about five full-screen passes",
+     "good": "stateless: no motion vectors, no history, so no ghosting",
+     "bad": "blurs detail and contact shadows; blotchy at one sample per pixel; blurs textures if the albedo is not separated",
+     "src": {
+      "kind": "paper",
+      "title": "Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering",
+      "by": "Holger Dammertz, Daniel Sewtz, Johannes Hanika, Hendrik P. A. Lensch",
+      "year": 2010,
+      "venue": "HPG 2010",
+      "url": "https://jo.dreggn.org/home/2010_atrous.pdf"
+     }
+    },
+    {
+     "name": "SVGF",
+     "when": "2017",
+     "idea": "Accumulate over time with motion vectors, estimate per-pixel variance from the history, then run à-trous passes that blur more where variance is high.",
+     "cost": "medium; a temporal pass plus about five spatial passes",
+     "good": "clean diffuse light and soft shadows from about one sample per pixel, and the filter adapts to the noise level",
+     "bad": "ghosting and lag when lights or objects move; blurs sharp specular; blotchy right after disocclusion",
+     "src": {
+      "ref": "Spatiotemporal variance-guided filtering: real-time reconstruction for path-traced global illumination"
+     }
+    },
+    {
+     "name": "A-SVGF",
+     "when": "2018",
+     "idea": "Estimate temporal gradients by re-shading a few pixels with the previous frame's random numbers. Where lighting has changed, shorten the history.",
+     "cost": "medium; SVGF plus a gradient estimation pass",
+     "good": "much less lag and ghosting when lights move, while static areas stay stable",
+     "bad": "the renderer must cooperate by controlling its random numbers and re-shading samples; more complex than SVGF",
+     "src": {
+      "ref": "Gradient Estimation for Real-time Adaptive Temporal Filtering"
+     }
+    },
+    {
+     "name": "ReLAX / ReBLUR (NVIDIA NRD)",
+     "when": "2020s, NVIDIA",
+     "idea": "Production denoisers. ReLAX is à-trous based and was designed for RTXDI signals, ReBLUR is a recurrent blur, and SIGMA handles shadows. They take normals, roughness, motion and hit distance, and denoise each signal on its own.",
+     "cost": "medium; several passes per signal",
+     "good": "ready to drop in, with variants for diffuse, specular, occlusion and shadow signals",
+     "bad": "each signal needs its own packed inputs and tuning; fine detail can smear under motion",
+     "src": {
+      "ref": "NVIDIA Real-time Denoising (NRD) library"
+     }
+    },
+    {
+     "name": "Neural denoisers (OIDN)",
+     "when": "2010s →",
+     "idea": "A trained network filters the noisy image, guided by albedo and normal buffers. It handles anything from one sample per pixel to nearly converged. Intel's Open Image Denoise is the common library.",
+     "cost": "high; a full network per frame, with a fast quality mode for previews",
+     "good": "the cleanest result from very few samples, with no hand-tuned filters and no vendor lock",
+     "bad": "usually too heavy for a game frame; it filters a single frame, so temporal stability is up to you",
+     "src": {
+      "kind": "code",
+      "title": "Intel Open Image Denoise",
+      "by": "Intel",
+      "year": 2025,
+      "venue": "openimagedenoise.org",
+      "url": "https://www.openimagedenoise.org/"
+     }
+    },
+    {
+     "name": "DLSS Ray Reconstruction",
+     "when": "2023, NVIDIA",
+     "idea": "One neural network replaces the hand-tuned denoisers and does the upscaling in the same step, trained on more data than DLSS 3.",
+     "cost": "tensor-core time on RTX GPUs",
+     "good": "NVIDIA reports higher-quality ray-traced lighting than hand-tuned denoisers, with one component to integrate",
+     "bad": "NVIDIA RTX only and a closed network you cannot tune; it still needs clean motion vectors, depth, normals and the noisy inputs",
+     "src": {
+      "ref": "Generate Groundbreaking Ray-Traced Images with Next-Generation NVIDIA DLSS"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "clustered-shading",
+  "num": "402",
+  "name": "Clustered shading",
+  "level": "core",
+  "tagline": "bin thousands of lights into 3D view-space cells",
+  "text": "Put a railing two meters in front of a bright alley 60 meters away. A 2D screen tile bundles every light along that sightline into one list, so the railing pays for lamps it can never touch. ==Clustered shading== splits each tile along view depth into a 3D grid of ==froxels== using ==logarithmic depth slicing==. A compute pass tests each finite-range light against those boxes once per frame, and every pixel loops only over the few lights near its own depth.",
+  "sections": [
+   [
+    "When to use it",
+    "Use clustered forward shading (Forward+) when a scene has dozens to thousands of finite-range local lights and still needs hardware MSAA or transparent surfaces to share the same lighting path. Use clustered deferred when you already pay for a G-buffer for screen-space effects (SSAO, SSR, decals). Stick with plain forward below roughly 8 dynamic lights or on tight mobile/standalone VR bandwidth budgets."
+   ],
+   [
+    "Why it matters today",
+    "A 1920x1080 frame with 500 point lights evaluates over a billion light checks per frame in a naive loop. Splitting the frustum into 16x9x24 = 3,456 clusters takes about 110 KB for AABBs and 28 KB for span metadata—small enough to stay in L2 cache—while keeping foreground clusters tight and distant slices wide."
+   ],
+   [
+    "Implementation example",
+    "```\n// CPU uniforms for logarithmic slice lookup\nsliceScale = nz / log(zFar / zNear)\nsliceBias  = -nz * log(zNear) / log(zFar / zNear)\n\n// Fragment shader\nlet tile = vec2u(fragCoord / tileSizePx);\nlet slice = u32(clamp(floor(log(max(viewZPos, zNear)) * sliceScale + sliceBias), 0.0, f32(nz - 1u)));\nlet idx = tile.x + tile.y * gridX + slice * gridX * gridY;\nlet span = spans[idx];\nfor (var j = 0u; j < span.count; j++) {\n    color += shadePointLight(lights[lightIndices[span.offset + j]], surf);\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using linear depth slices, which lump almost the whole playable level into slice 0. Passing negative right-handed viewZ into log(), producing NaN and collapsing all fragments into slice 0. Dropping the smooth falloff window so 1/d^2 pops off sharply at cluster boundaries. Allowing unbounded-range local lights that land in every cluster. Silently truncating cluster lists on overflow without counting affected clusters or showing a heatmap."
+   ]
+  ],
+  "related": [
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "light-units",
+    "Physical light units, color temperature and exposure"
+   ],
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "restir",
+    "ReSTIR for many lights"
+   ]
+  ]
+ }
+]

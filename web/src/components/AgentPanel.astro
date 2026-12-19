@@ -1,7 +1,7 @@
 ---
 // Compact footer bar for coding agents at the end of a lesson page.
-// Full agent spec lives on /lessons/<slug>/agent/.
-import { agentBrief, type Lesson } from '../lib/handbook';
+// Full agent spec lives exclusively on /lessons/<slug>/agent/ and is fetched on demand when copied.
+import type { Lesson } from '../lib/handbook';
 import { lessonPageUrl, url } from '../lib/site';
 
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
 }
 
 const { lesson } = Astro.props;
-const brief = agentBrief(lesson);
 const agentPage = `${lessonPageUrl(lesson.slug)}agent/`;
 ---
 
@@ -24,7 +23,7 @@ const agentPage = `${lessonPageUrl(lesson.slug)}agent/`;
     </div>
   </div>
   <div class="agent-actions">
-    <button type="button" class="agent-copy-btn" data-brief={brief} data-slug={lesson.slug}>Copy brief</button>
+    <button type="button" class="agent-copy-btn" data-agent-copy={agentPage} data-slug={lesson.slug}>Copy brief</button>
     <a class="agent-link" href={agentPage}>Read brief</a>
     <a class="agent-link" href={url('#install')}>Plugin</a>
     <span class="agent-status" role="status"></span>
@@ -136,19 +135,49 @@ const agentPage = `${lessonPageUrl(lesson.slug)}agent/`;
 
 <script>
   const FEEDBACK_MS = 3200;
+  const briefCache = new Map<string, Promise<string>>();
 
-  document.querySelectorAll<HTMLButtonElement>('[data-brief]').forEach((button) => {
+  function fetchBrief(agentUrl: string): Promise<string> {
+    let pending = briefCache.get(agentUrl);
+    if (!pending) {
+      pending = fetch(agentUrl)
+        .then((res) => {
+          if (!res.ok) throw new Error(`Failed to fetch ${agentUrl}: ${res.status}`);
+          return res.text();
+        })
+        .then((html) => {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const text = doc.querySelector<HTMLElement>('[data-brief-text]')?.textContent?.trim();
+          if (!text) throw new Error('Agent brief text not found');
+          return text;
+        });
+      briefCache.set(agentUrl, pending);
+    }
+    return pending;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-agent-copy]').forEach((button) => {
     const status = button.parentElement!.querySelector<HTMLElement>('[role="status"]')!;
     const label = button.textContent;
     let timer = 0;
+
     button.addEventListener('click', async () => {
+      const agentUrl = button.dataset.agentCopy!;
       const tuned = window.Demo?.tunedText?.(button.dataset.slug!);
       clearTimeout(timer);
+      const payloadPromise = fetchBrief(agentUrl).then((brief) => [brief, tuned].filter(Boolean).join('\n'));
       try {
-        await navigator.clipboard.writeText([button.dataset.brief, tuned].filter(Boolean).join('\n'));
+        if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+          await navigator.clipboard.write([
+            new ClipboardItem({ 'text/plain': payloadPromise.then((text) => new Blob([text], { type: 'text/plain' })) }),
+          ]);
+        } else {
+          await navigator.clipboard.writeText(await payloadPromise);
+        }
         button.textContent = 'Copied';
         status.textContent = tuned ? 'With tuned demo values' : 'Copied';
       } catch {
+        briefCache.delete(agentUrl);
         button.textContent = 'Failed';
       }
       timer = window.setTimeout(() => {

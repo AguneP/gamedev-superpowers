@@ -1,0 +1,247 @@
+{
+ "raycast-rendering": [
+  {
+   "kind": "source",
+   "title": "WL_DR_A.ASM",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM",
+   "where": "AsmRefresh, vertentry and horizentry",
+   "why": "Follow alternating grid intercepts and tile lookups in the original assembly.",
+   "first": true
+  },
+  {
+   "kind": "source",
+   "title": "WL_DRAW.C",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DRAW.C",
+   "where": "CalcHeight and HitVertWall",
+   "why": "Find the forward projection and the offset into the texture."
+  },
+  {
+   "book": "gebb-wolf3d",
+   "where": "The software chapter, on the renderer",
+   "why": "How id Software made raycasting fast on a 386 with fixed-point math."
+  },
+  {
+   "book": "gebb-doom",
+   "where": "Software renderer",
+   "why": "Places the 1993 move to sectors and wall segments in context."
+  },
+  {
+   "kind": "article",
+   "title": "Raycasting",
+   "by": "Lode Vandevenne",
+   "year": "",
+   "venue": "lodev.org",
+   "url": "https://lodev.org/cgtutor/raycasting.html",
+   "where": "DDA and perpendicular wall distance",
+   "why": "Derives the camera-plane form used in the demo."
+  },
+  {
+   "kind": "article",
+   "title": "Wolfenstein 3D",
+   "by": "id Software",
+   "year": "",
+   "venue": "store.steampowered.com",
+   "url": "https://store.steampowered.com/app/2270/Wolfenstein_3D/",
+   "where": "About This Game",
+   "why": "Dates the original PC game to 1992."
+  }
+ ],
+ "build-portals": [
+  {
+   "kind": "article",
+   "title": "Ken Silverman’s Build Engine Source Code Page",
+   "by": "Ken Silverman",
+   "year": "",
+   "venue": "advsys.net",
+   "url": "https://advsys.net/ken/buildsrc/default.htm",
+   "where": "Ken-Build and source release notes",
+   "why": "The author dates the sector engine and provides the original source archive.",
+   "first": true
+  },
+  {
+   "kind": "source",
+   "title": "engine.c",
+   "by": "Ken Silverman and Build port contributors",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/icculus/buildengine/main/engine.c",
+   "where": "scansector, bunchfront and drawalls",
+   "why": "Follow sector links, ordering and remaining vertical coverage."
+  },
+  {
+   "kind": "article",
+   "title": "Duke Nukem 3D: Build Engine Internals",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/duke3d/build_engine_internals.php",
+   "where": "The portal system",
+   "why": "Diagrams how the renderer groups projected wall chains and decides what to draw next."
+  },
+  {
+   "kind": "article",
+   "title": "Duke Nukem 3D Code Review",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/duke3d/",
+   "where": "Overview",
+   "why": "Connects the 1996 game with its engine module."
+  }
+ ],
+ "playstation-polygons": [
+  {
+   "kind": "docs",
+   "title": "Graphics Processing Unit (GPU)",
+   "by": "PSX-SPX",
+   "year": "",
+   "venue": "psx-spx.consoledev.net",
+   "url": "https://psx-spx.consoledev.net/graphicsprocessingunitgpu/",
+   "where": "GPU Depth Ordering and GPU (MISC)",
+   "why": "Details the absent depth buffer, ordering table and linear interpolation.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Geometry Transformation Engine (GTE)",
+   "by": "PSX-SPX",
+   "year": "",
+   "venue": "psx-spx.consoledev.net",
+   "url": "https://psx-spx.consoledev.net/geometrytransformationenginegte/",
+   "where": "Screen coordinate FIFOs and AVSZ3",
+   "why": "Shows where integer screen coordinates and an average depth for the ordering table come from."
+  },
+  {
+   "kind": "article",
+   "title": "PlayStation Architecture | A Practical Analysis",
+   "by": "Rodrigo Copetti",
+   "year": "",
+   "venue": "www.copetti.org",
+   "url": "https://www.copetti.org/writings/consoles/playstation/",
+   "where": "Model, memory and graphics",
+   "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion."
+  }
+ ],
+ "doom-renderer": [
+  {
+   "kind": "source",
+   "title": "DOOM Open Source Release",
+   "by": "id Software",
+   "year": "",
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/DOOM",
+   "where": "John Carmack’s README and GPL license",
+   "why": "Carmack discusses the renderer in the 1997 release notes. The repository separates source code from game data.",
+   "first": true
+  },
+  {
+   "kind": "source",
+   "title": "r_bsp.c",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_bsp.c",
+   "where": "R_RenderBSPNode and R_ClipSolidWallSegment",
+   "why": "Follow the viewer-side child and the screen ranges already covered by solid walls."
+  },
+  {
+   "kind": "source",
+   "title": "r_segs.c",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_segs.c",
+   "where": "R_RenderSegLoop",
+   "why": "Trace upper and lower wall strips and updates to the ceiling and floor clips."
+  },
+  {
+   "kind": "source",
+   "title": "r_plane.c",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_plane.c",
+   "where": "R_FindPlane, R_CheckPlane and R_MakeSpans",
+   "why": "Shows plane grouping, overlap handling and the conversion to horizontal spans."
+  },
+  {
+   "kind": "source",
+   "title": "r_main.c",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c",
+   "where": "R_InitLightTables and R_ExecuteSetViewSize",
+   "why": "Shows light tables indexed by distance or scale."
+  },
+  {
+   "book": "gebb-doom",
+   "where": "Software renderer",
+   "why": "Reconstructs a frame and dates the original release."
+  },
+  {
+   "kind": "talk",
+   "title": "Classic Game Postmortem - DOOM",
+   "by": "Tom Hall and John Romero",
+   "year": 2011,
+   "venue": "www.gdcvault.com",
+   "url": "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem",
+   "where": "GDC 2011",
+   "why": "The original developers recall designing the game around its evolving capabilities."
+  }
+ ],
+ "quake-surface-cache": [
+  {
+   "kind": "source",
+   "title": "d_surf.c",
+   "by": "id Software",
+   "year": "",
+   "venue": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c",
+   "where": "D_CacheSurface",
+   "why": "Inspect the mip slot, texture, light adjustments and dynamic-light flags that determine a hit.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Quake’s Lighting Model: Surface Caching",
+   "by": "Michael Abrash",
+   "year": "",
+   "venue": "valvedev.info",
+   "url": "https://valvedev.info/archives/abrash/chap68.html",
+   "where": "Building and reusing surfaces",
+   "why": "Explains light samples, texture-space shading and the cost of rebuilding."
+  },
+  {
+   "kind": "article",
+   "title": "Inside Quake: Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": "",
+   "venue": "valvedev.info",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "where": "Potentially visible set",
+   "why": "Explains preprocessing, bit vectors and rejecting entire regions before drawing."
+  },
+  {
+   "book": "gpbb",
+   "where": "Chapters 64 and 68",
+   "why": "The collected explanations of visibility and caching from a member of the renderer team."
+  },
+  {
+   "kind": "article",
+   "title": "Quake",
+   "by": "id Software",
+   "year": "",
+   "venue": "store.steampowered.com",
+   "url": "https://store.steampowered.com/app/2310/QUAKE?l=english",
+   "where": "Release date",
+   "why": "Dates the original game to 1996."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "shape-language": {
+  "prompt": "Assign each character, faction and hazard a dominant shape family (round, square, pointed) that matches its role. Keep at least 60% of the silhouette in that family; use the other families only for accents. Check every design as a solid black fill at gameplay size; the role must read without color or detail. Keep enemies and hazards on pointed shapes and safe interactables on round ones unless the design deliberately subverts it.",
+  "symptoms": [
+   "players attack the friendly NPC",
+   "enemies look interchangeable",
+   "faction reads only by color"
+  ],
+  "engines": {
+   "unity": "Preview silhouettes with an unlit black override material or a Shader Graph that outputs solid black, rendered at the camera distance used in play.",
+   "unreal": "Use a post-process material that outputs a flat color for the stencil of the character under review, viewed from the gameplay camera.",
+   "godot": "Assign a ShaderMaterial with `ALBEDO = vec3(0.0)` and `unshaded` render mode to check the outline at gameplay zoom."
+  },
+  "vr": "Silhouettes read at full 3D scale, so check them from the distances a player actually stands at, including close range where only part of the shape is visible.",
+  "avoid": "Do not force shape families onto a style that is about realism or uniformity (a military sim where every soldier must look alike), and do not use it to replace readable animation. When the game's tension relies on misreading (a mimic chest), break the rule on purpose and once.",
+  "verify": "Render every character as a black silhouette at gameplay size and show the sheet to five people who do not know the game; ask them to sort the shapes into friend, neutral and threat. At least 4 of 5 should match the intended role for every character. Measure the share of the dominant shape family per outline and flag any below 60%.",
+  "terms": [
+   "shape language",
+   "character silhouette",
+   "circle square triangle",
+   "design readability"
+  ]
+ },
+ "silhouette-readability": {
+  "prompt": "Compare the same key pose as a solid shape at gameplay size and at thumbnail size. Keep a visible gap between the hand and the torso at the smallest size.",
+  "symptoms": [
+   "Character pose is hard to read",
+   "Arms disappear against the body"
+  ],
+  "engines": {
+   "unity": "Preview a solid SpriteRenderer silhouette with an unlit replacement material.",
+   "unreal": "Use an unlit constant-color material in a test level.",
+   "godot": "Use a CanvasItem shader that preserves alpha and replaces RGB."
+  },
+  "vr": "Check the pose from both eyes at typical encounter distance.",
+  "avoid": "Don't spend a silhouette pass on characters that are always seen small, from one angle, or that are told apart by colour (top-down crowds, background NPCs). Don't force it on a style that relies on interior detail or colour on purpose, such as 16 px pixel art or flat-colour icons. Treat the check as a gate for heroes, enemies and pickups the player must identify fast, not a reason to redraw every asset. If a shape fails at gameplay size, fix the pose or outline rather than adding rim lights or outlines to rescue it.",
+  "verify": "Fill the sprite or model with one flat colour and render it at gameplay size, then at 64 px and 32 px tall, from every camera angle the game uses (side, three-quarter, overhead). Measure the narrowest gap between hand and torso at the smallest size: it should be at least 2 px, and you should repeat the measurement from overhead. Put all enemy types in one image and compute the overlap (intersection over union) between each pair of masks; below about 0.7 means they can be told apart. Ask someone to name each shape from the 32 px image.",
+  "terms": [
+   "silhouette test",
+   "character silhouette",
+   "readable shapes",
+   "shape language",
+   "readability at small size",
+   "thumbnail test",
+   "black fill test",
+   "pose clarity",
+   "visual readability",
+   "negative space pose"
+  ]
+ },
+ "squash-and-stretch": {
+  "prompt": "Scale the artwork, never the collider. Stretch along the direction of travel up to 1.3 at top speed, flatten it to 0.7 at touchdown and recover over about 0.15 s. In 2D, give the other axis one divided by the stretch. In 3D, give the other two axes one divided by its square root. Put the pivot at the feet.",
+  "symptoms": [
+   "landings feel stiff",
+   "fast objects look static",
+   "characters feel rigid"
+  ],
+  "engines": {
+   "unity": "Scale a child visual (pivot at the feet), never the collider root. Keep x·y·z ≈ 1 to preserve volume.",
+   "unreal": "Scale a visual-only component, or use a squash bone/morph target; World Position Offset in the material for cheap squash.",
+   "godot": "Tween the `scale` of a visual child node; Sprite2D offset so the pivot is at the feet."
+  },
+  "vr": "Avoid deforming objects the player holds: it breaks the match between hand and object. On enemies and props it works, but keep it subtle since stereo makes the deformation obvious.",
+  "avoid": "Don't use it on things meant to feel hard (metal, stone), on realistic characters beyond about 5%, or on objects the player holds in VR. In pixel art with integer scaling, non-integer scales blur and shimmer, so use hand-drawn frames or smear frames. Don't scale the collider to get the effect.",
+  "verify": "Assert that volume is preserved at every frame of the animation: x*y within 0.98-1.02 in 2D, x*y*z in 3D. Assert the collider bounds are identical before and after the squash, that the feet stay on the ground (foot y equals ground y +/- 0.5 px at maximum squash), and that the scale returns to 1 within about 0.15 s. Take screenshots at the maximum stretch and squash and compare with the effect off.",
+  "terms": [
+   "stretch animation",
+   "12 principles of animation",
+   "jump squash",
+   "elasticity",
+   "cartoon animation",
+   "volume preservation",
+   "jelly scale",
+   "bouncy animation",
+   "impact deformation",
+   "animation principles",
+   "morph target squash"
+  ]
+ },
+ "value-grouping": {
+  "prompt": "Group scenery into dark, middle and light shapes. Give the exit the strongest local contrast and test the scene without color.",
+  "symptoms": [
+   "Exit blends into scenery",
+   "Players miss the objective"
+  ],
+  "engines": {
+   "unity": "Preview with saturation reduced in a temporary Volume.",
+   "unreal": "Set global saturation to zero in a preview Post Process Volume.",
+   "godot": "Desaturate a viewport capture with a luminance dot product."
+  },
+  "vr": "Check contrast after headset exposure and tone mapping.",
+  "avoid": "Don't force a narrow value range onto scenes that depend on colour, or onto styles where many bright lights are the look (neon, high-key). If the player needs several equally important cues (loot, enemies, exits), one strong contrast area is not enough; give some of them colour or motion instead. Don't use value grouping to patch a cluttered composition that needs fewer objects.",
+  "verify": "Take a screenshot, convert it to luminance, and shrink it to about 64 px wide. The landmark should still be the one area with the strongest local contrast. Measure the luminance contrast at the landmark's edge against the typical contrast of the background, and aim for at least double. Repeat at day, night and the lowest brightness setting, and with a colour-blindness filter on.",
+  "terms": [
+   "value structure",
+   "grayscale test",
+   "squint test",
+   "tonal values",
+   "visual hierarchy",
+   "focal point",
+   "landmark contrast",
+   "value study",
+   "notan",
+   "luminance contrast",
+   "desaturate to check contrast"
+  ]
+ },
+ "timing-and-spacing": {
+  "prompt": "Author key poses first, then set spacing with curves: ease in and out on organic motion, linear only for machines. For player actions keep startup frames short (an attack should reach its active frames within about 100 ms unless the delay is a deliberate cost), and spend the easing on recovery. When animating in code, drive position with an easing function of normalized time, not a constant velocity. Check spacing with a ghosted onion-skin view of every frame.",
+  "symptoms": [
+   "animation looks robotic",
+   "movement feels floaty",
+   "attacks feel sluggish",
+   "UI tween looks cheap"
+  ],
+  "engines": {
+   "unity": "Set key tangents to Auto or Clamped Auto in the Animation window Curves view; for code tweens use `Mathf.SmoothStep` or an AnimationCurve evaluated on normalized time.",
+   "unreal": "Edit tangents in the Sequencer or the Animation editor curve view; for code use `FMath::InterpEaseInOut` or a Timeline curve.",
+   "godot": "Pick the transition and ease type on a Tween (`set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)`) or edit Bezier curves in the AnimationPlayer."
+  },
+  "vr": "Never ease the camera or the player's view; spacing tricks belong to objects and hands, while view motion must stay at constant speed for comfort.",
+  "avoid": "Do not ease motion that should read as mechanical or constant (conveyor belts, projectiles, a camera following a moving player). Do not lengthen anticipation on player-triggered actions to make them look heavier; lengthen recovery instead.",
+  "verify": "Export the per-frame positions of the animated object and plot the gaps between frames; an eased move shows small gaps at both ends and large ones in the middle. For player attacks, measure frames from input to the first active frame and keep it under the design target (for example 6 frames at 60 fps).",
+  "terms": [
+   "timing",
+   "spacing",
+   "slow in slow out",
+   "ease in ease out",
+   "twelve principles of animation",
+   "onion skin"
+  ]
+ },
+ "color-value-hierarchy": {
+  "prompt": "Define value and saturation bands per layer: background, midground, playfield, interactive, UI. Keep background lightness within a 20–30 L* range and its chroma low. Give the player, threats and pickups at least 25 L* of contrast against their usual backdrop and the highest chroma in the frame. Verify with a grayscale capture and protanopia, deuteranopia and tritanopia simulations of gameplay screenshots.",
+  "symptoms": [
+   "players cannot find pickups",
+   "character gets lost in busy scenes",
+   "level looks noisy",
+   "color-blind players miss enemies"
+  ],
+  "engines": {
+   "unity": "Capture gameplay frames and inspect them with a grayscale and color-blindness post-process Volume; keep a Color Adjustments override at saturation -100 in a debug profile.",
+   "unreal": "Use the Buffer Visualization views and a post-process material that outputs luminance; simulate color blindness with the Set Color Vision Deficiency Type Blueprint node.",
+   "godot": "Add a debug CanvasLayer with a ColorRect and a shader that outputs luminance, and toggle it with a key during playtests."
+  },
+  "vr": "In a headset the periphery is blurrier and lower contrast, so the most important cues need even more value contrast and should sit near the center of view.",
+  "avoid": "Do not flatten the whole frame to make gameplay pop; a background with no value structure looks unfinished. Menus, cutscenes and photo modes can relax the hierarchy. Do not rely on hue alone for any gameplay signal.",
+  "verify": "Take ten gameplay screenshots from different levels. For each important object compute the L* difference against the median of the pixels around it and log it; every value should be at least 25. Repeat under protanopia, deuteranopia and tritanopia simulation. Run a timed test: players click the pickup in a screenshot; median time should drop after the change.",
+  "terms": [
+   "visual hierarchy",
+   "value contrast",
+   "CIELAB",
+   "L*",
+   "saturation",
+   "readability",
+   "color-blind accessibility"
+  ]
+ }
+}

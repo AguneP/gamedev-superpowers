@@ -1,141 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getBuild } from '../../lib/builds';
-import {
-  STAGE_THEMES,
-  chapterIconPath,
-  courseChapters,
-  courseOrder,
-  findDemoScripts,
-  isDeepDive,
-  lessonLevel,
-  lessonWords,
-  lessons,
-  questions,
-  readingMinutes,
-  stageTone,
-  stages,
-  totals,
-} from '../../lib/handbook';
-import { renderInline, stripMarks } from '../../lib/markdown';
-import { buildPageUrl, lessonPageUrl, url } from '../../lib/site';
+import { courseChapters, courseOrder, totals } from '../../lib/handbook';
+import { stageData } from '../../lib/learn';
+import { READY_PATHS } from '../../lib/paths';
+import { lessonPageUrl, url } from '../../lib/site';
 import '../../styles/campaign.css';
-
-const CHAPTER_CAPSTONES: Record<string, string> = {
-  history: 'game-loop-arcade',
-  'landmark-engines': 'wolfenstein-raycaster',
-  feel: 'platformer-that-feels-great',
-  time: 'game-loop-arcade',
-  physics: '2d-physics-engine',
-  procgen: 'procedural-world',
-  '3d': 'software-rasterizer',
-  light: 'ray-tracer',
-  post: 'sdf-raymarcher',
-  perf: '3d-where-it-shouldnt-run',
-  gpu: 'gpu-particles-webgpu',
-  net: 'networked-multiplayer',
-};
-
-const AREA_DESCRIPTIONS: Record<number, string> = {
-  1: 'Trace arcade beams, hardware sprites, Wolfenstein raycasters, DOOM BSP trees, and Quake lightmaps.',
-  2: 'Craft crisp controls, telegraphing, coyote time, hit-stop, creative prototypes, and balanced game economies.',
-  3: 'Master silhouettes, pixel ramps, retro CRT tricks, 3D topology, spatial audio, and adaptive soundtracks.',
-  4: 'Build rock-solid loops, collision queries, physics solvers, animation systems, AI, ECS, and procgen.',
-  5: 'Follow triangles to pixels, PBR materials, ray tracing, post-processing, outdoor worlds, and GPU compute.',
-  6: 'Engineer authoritative servers, client prediction, rollback netcode, and comfortable 90 Hz VR.',
-};
-
-const stageData = stages.map((stage, index) => {
-  const number = index + 1;
-  const chapterList = courseChapters.filter((chapter) => chapter.stage === number);
-  return {
-    index,
-    tone: stageTone(number),
-    name: stage.name,
-    theme: STAGE_THEMES[index % STAGE_THEMES.length],
-    description: AREA_DESCRIPTIONS[number] ?? '',
-    chapters: chapterList,
-    chapterIds: chapterList.map((chapter) => chapter.id),
-    lessonTotal: chapterList.reduce((sum, chapter) => sum + chapter.lessons.length, 0),
-  };
-});
-
-const chaptersMap = Object.fromEntries(
-  courseChapters.map((chapter) => {
-    const buildSlug = CHAPTER_CAPSTONES[chapter.id];
-    const build = buildSlug ? getBuild(buildSlug) : undefined;
-    return [
-      chapter.id,
-      {
-        id: chapter.id,
-        number: chapter.number,
-        title: chapter.title,
-        summary: chapter.summary,
-        stageIndex: chapter.stage - 1,
-        stageTone: stageTone(chapter.stage),
-        stageName: chapter.stageName,
-        stageTheme: STAGE_THEMES[(chapter.stage - 1) % STAGE_THEMES.length],
-        iconPath: chapterIconPath(chapter.id),
-        lessons: chapter.lessons.map((lesson) => lesson.slug),
-        ...(build
-          ? {
-              capstone: {
-                slug: build.slug,
-                name: build.name,
-                tagline: build.tagline,
-                level: build.level,
-                time: build.time,
-                steps: build.steps.length,
-                url: buildPageUrl(build.slug),
-              },
-            }
-          : {}),
-      },
-    ];
-  }),
-);
-
-const lessonsMap = Object.fromEntries(
-  lessons.map((lesson) => {
-    const ch = chaptersMap[lesson.category_id];
-    const q = questions[lesson.slug];
-    const checksCount = q ? 1 + (q.practice?.length ?? 0) : 0;
-    return [
-      lesson.slug,
-      {
-        slug: lesson.slug,
-        name: lesson.name,
-        chapterId: lesson.category_id,
-        level: lessonLevel(lesson) ?? '',
-        minutes: readingMinutes(lessonWords(lesson)),
-        taglineHtml: renderInline(lesson.tagline),
-        searchText: [
-          lesson.name,
-          stripMarks(lesson.tagline),
-          ch?.title ?? '',
-          ch?.stageName ?? '',
-          lessonLevel(lesson) ?? '',
-          isDeepDive(lesson.slug) ? 'deep dive' : '',
-          ...(lesson.terms ?? []),
-        ]
-          .join(' ')
-          .toLowerCase(),
-        deepDive: isDeepDive(lesson.slug),
-        checksCount,
-        ...(findDemoScripts(lesson.slug) ? { demoScripts: findDemoScripts(lesson.slug) } : {}),
-      },
-    ];
-  }),
-);
-
-const learnPayload = {
-  stages: stageData.map(({ chapters: _ch, lessonTotal: _lt, ...rest }) => rest),
-  chapters: chaptersMap,
-  chapterOrder: courseChapters.map((chapter) => chapter.id),
-  lessons: lessonsMap,
-  lessonOrder: courseOrder.map((lesson) => lesson.slug),
-  lessonBaseUrl: url('lessons/'),
-};
 
 const firstLesson = courseOrder[0];
 ---
@@ -144,12 +13,13 @@ const firstLesson = courseOrder[0];
   title="Learn game development: areas, trails & all lessons | GameDev Superpowers"
   description={`Choose an area of game development to explore ${totals.lessons} interactive lessons across ${courseChapters.length} chapters. Play live simulations, answer scenario checks to earn XP, and build real capstone projects.`}
 >
-  <div class="container learn-hub" data-campaign>
+  <div class="container learn-hub" data-campaign data-learn-url={url('learn.json')}>
     <!-- Compact Unified Topbar -->
     <header class="learn-bar">
       <div class="learn-bar-left">
         <div class="mode-switch" role="group" aria-label="Learning view">
           <button type="button" data-hub-mode="areas" aria-pressed="true">Areas <small>{stageData.length}</small></button>
+          <button type="button" data-hub-mode="paths" aria-pressed="false">Paths <small>{READY_PATHS.length}</small></button>
           <button type="button" data-hub-mode="directory" aria-pressed="false">All lessons <small>{totals.lessons}</small></button>
         </div>
       </div>
@@ -293,7 +163,75 @@ const firstLesson = courseOrder[0];
       </div>
     </section>
 
-    <!-- VIEW 3: ALL LESSONS SEARCHABLE DIRECTORY -->
+    <!-- VIEW 3: READY PATHS & CUSTOM PATH BUILDER -->
+    <section class="paths-view" data-view-paths hidden aria-labelledby="paths-title">
+      <div class="paths-head">
+        <p class="kicker">Guided &amp; custom</p>
+        <h1 id="paths-title" class="page-title">Follow a ready path, or build your own</h1>
+        <p class="lead">
+          Start with a curated sequence built around a role or foundation goal—or pick any lessons across the library to assemble, save, and share your own study path.
+        </p>
+      </div>
+
+      <section class="paths-section" aria-labelledby="ready-paths-title">
+        <div class="paths-section-head">
+          <h2 id="ready-paths-title">Ready-made paths</h2>
+          <span class="paths-count">{READY_PATHS.length} curated sequences</span>
+        </div>
+        <div class="ready-paths-grid" data-ready-paths></div>
+      </section>
+
+      <section class="builder-panel" data-path-builder aria-labelledby="builder-title">
+        <div class="builder-head">
+          <div>
+            <p class="kicker">Custom path builder</p>
+            <h2 id="builder-title">Build your own path</h2>
+          </div>
+          <div class="builder-head-actions">
+            <button type="button" class="builder-btn" data-builder-share>Copy share link</button>
+            <button type="button" class="builder-btn subtle" data-builder-clear>Clear</button>
+            <span class="builder-status" role="status" data-builder-status></span>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-picker">
+            <label class="builder-field">
+              <span>Path name</span>
+              <input type="text" placeholder="e.g. My 2D Action RPG Study Plan" autocomplete="off" data-builder-name />
+            </label>
+
+            <div class="builder-chapter-row">
+              <select aria-label="Add a whole chapter" data-builder-chapter>
+                <option value="">Quick-add a chapter…</option>
+                {courseChapters.map((ch) => <option value={ch.id}>{ch.title} ({ch.lessons.length})</option>)}
+              </select>
+              <button type="button" class="builder-btn" data-builder-add-chapter>Add chapter</button>
+            </div>
+
+            <label class="builder-field">
+              <span>Search &amp; add lessons</span>
+              <input type="search" placeholder="Search any of the 312 lessons…" autocomplete="off" data-builder-search />
+            </label>
+
+            <ul class="builder-results" data-builder-results aria-label="Matching lessons to add"></ul>
+          </div>
+
+          <div class="builder-plan">
+            <div class="builder-plan-head">
+              <strong data-builder-plan-title>Your custom path</strong>
+              <span class="builder-summary" data-builder-summary>0 lessons</span>
+            </div>
+            <p class="builder-empty" data-builder-empty>
+              Add lessons from the left—or click <strong>Customize</strong> on any ready-made path above to start from a template.
+            </p>
+            <ol class="builder-list" data-builder-list></ol>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 4: ALL LESSONS SEARCHABLE DIRECTORY -->
     <section class="directory-view" data-view-directory hidden aria-label="All lessons directory">
       <div class="dir-stage-row" role="group" aria-label="Filter by area">
         <button type="button" class="dir-stage-btn" data-dir-stage="all" aria-pressed="true">All areas</button>
@@ -335,12 +273,12 @@ const firstLesson = courseOrder[0];
       <div class="dir-groups" data-dir-groups></div>
     </section>
   </div>
-
-  <script type="application/json" id="campaign-data" set:html={JSON.stringify(learnPayload)} />
 </Base>
 
 <script>
   import { mountCampaign } from '../../scripts/campaign';
 
-  document.querySelectorAll<HTMLElement>('[data-campaign]').forEach(mountCampaign);
+  document.querySelectorAll<HTMLElement>('[data-campaign]').forEach((root) => {
+    mountCampaign(root).catch(console.error);
+  });
 </script>

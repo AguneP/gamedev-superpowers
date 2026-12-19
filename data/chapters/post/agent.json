@@ -1,0 +1,363 @@
+{
+ "post-stack": {
+  "prompt": "Build the post stack as an ordered list of full-screen passes on an RGBA16F scene target. Fixed order: (1) temporal anti-aliasing, (2) depth of field and motion blur, (3) bloom on HDR values, (4) exposure, (5) tone mapping, (6) color grade (LUT), (7) vignette, chromatic aberration and film grain, (8) UI composited after the stack. Each pass reads the previous output and writes a new target; ping-pong two targets instead of allocating per pass. Give every pass an enable flag and a debug toggle that shows the frame after that pass. Time each pass with a GPU timestamp query and log the total; keep the stack under 2 ms at 1080p on the target hardware. Do not apply bloom or exposure after tone mapping, and do not draw UI before the stack.",
+  "symptoms": [
+   "the game looks flat and gray compared with screenshots from the engine",
+   "lights clip to flat white blobs",
+   "the UI glows or has grain on it",
+   "post effects cost several milliseconds",
+   "bloom does nothing after tone mapping"
+  ],
+  "engines": {
+   "unity": "URP: tick Post Processing on the camera and add a Global Volume with a profile; each override (Bloom, Tonemapping, Color Adjustments, Vignette, Film Grain) is one layer. URP runs most of them in a single uber pass after bloom. HDRP has the same Volume system with more overrides and a fixed order you cannot change, plus Custom Post Process injection points (Before TAA, Before Post Process, After Post Process).",
+   "unreal": "Post Process Volume (set Infinite Extent for a global one) holds every layer: Bloom, Exposure, Chromatic Aberration, Film (tone mapper), Color Grading, Vignette, Film Grain. Order is fixed by the renderer. Custom passes are post-process materials with a Blendable Location (Before Tonemapping, After Tonemapping, Before Translucency). Use `ShowFlag.PostProcessing 0` to see the raw frame.",
+   "godot": "WorldEnvironment > Environment: Glow, Tonemap, Adjustments (with a color correction texture) in that order; Camera Attributes hold exposure and depth of field. Custom passes are CompositorEffect resources (Godot 4.3+) at a callback point such as post-transparent."
+  },
+  "vr": "Every full-screen pass runs once per eye at a resolution higher than the panel, and on standalone headsets each pass is a round trip to main memory. Merge tone mapping, grading and vignette into one pass, skip motion blur and depth of field entirely (they cause discomfort in a headset), and keep bloom to a few low-resolution mips.",
+  "avoid": "Do not add effects to fix lighting or materials that are wrong: a grade cannot repair flat lighting. Do not ship every effect at default strength; each one should earn its cost in milliseconds. Skip the stack for pixel art and flat 2D styles that depend on exact palette colors, except perhaps a final grade.",
+  "verify": "Toggle each pass and capture before and after: with a pass disabled the output must match the previous pass exactly. Check in a frame capture (RenderDoc, PIX) that passes run in the order listed and that the UI is drawn after the last post pass. Read GPU timestamps around the whole stack and per pass; at 1080p the stack should fit in 1-2 ms on console-class hardware. Confirm the scene target is a float format (RGBA16F or R11G11B10F) by inspecting it in the capture.",
+  "terms": [
+   "post-processing",
+   "post stack",
+   "post-process volume",
+   "uber pass",
+   "full-screen pass",
+   "Volume override",
+   "WorldEnvironment"
+  ]
+ },
+ "hdr-bloom": {
+  "prompt": "Add an HDR bloom pass before tone mapping. Render the scene to an RGBA16F or R11G11B10F target. Downsample it through 6 mips with the 13-tap filter (weights 0.125 center, 0.0625 and 0.03125 rings), weighting the first level by 1 / (1 + luma) to suppress fireflies. Upsample from the smallest mip with a 3x3 tent filter, adding each level into the next with a radius of 1 texel. Composite: color = mix(scene, bloom, 0.05). Expose intensity, a soft threshold (0 by default) and a tint. Add a debug view that shows the bloom texture alone and a log of the maximum scene luminance and the pass time.",
+  "symptoms": [
+   "bright lights and the sun do not glow",
+   "bloom makes the whole image washed out or foggy",
+   "bright pixels flicker or sparkle with bloom on",
+   "bloom looks like a hard-edged halo or pops on and off",
+   "lights look the same brightness as white walls"
+  ],
+  "engines": {
+   "unity": "URP: turn on HDR in the URP Asset (Quality > HDR, HDR Precision 32 bit by default, 64 bit if you see banding) and add a Bloom override to a Volume. Properties: Threshold (default 0.9, in gamma space), Intensity (default 0, so nothing happens until you raise it), Scatter (0.7), Tint, Clamp (65472), High Quality Filtering, Downscale, Max Iterations (6) and Lens Dirt. HDRP: Bloom override with Threshold, Intensity, Scatter, Tint, Lens Dirt, and advanced Resolution (Quarter or Half), High Quality Prefiltering and High Quality Filtering.",
+   "unreal": "Post Process Volume > Bloom. Method is Standard (a six-level chain, with per-level Size and Tint) or Convolution (a texture kernel, for cinematics and high end). Set Threshold to -1 to let every pixel contribute, which gives the thresholdless look; the default is 1. Intensity and the Dirt Mask are on the same panel. Scene color is already HDR in UE5, so emissive materials with values above 1 glow; judge bloom after setting exposure.",
+   "godot": "WorldEnvironment > Environment > Glow: glow_enabled, glow_intensity (0.3), glow_strength (1.0), glow_bloom (0.0, adds bloom from the whole image), glow_blend_mode (Screen by default, plus Additive, Softlight, Replace and Mix), glow_levels/1 to /7 (which mips contribute), glow_hdr_threshold (1.0), glow_hdr_scale (2.0) and glow_hdr_luminance_cap (12.0). Forward+ and Mobile only for the full set; the Compatibility renderer has a simpler glow since 4.3 with fixed Screen blend. For 2D glow enable Viewport use_hdr_2d (4.2+, Forward+ and Mobile)."
+  },
+  "vr": "Bloom is a full-screen pass per eye, so a six-mip chain doubles in cost and is memory-bandwidth heavy on mobile GPUs. On standalone headsets use few mips at low resolution or skip it and use emissive sprites. Make sure the effect runs for both eyes (single-pass stereo can break post effects) and that the glow is not offset between eyes.",
+  "avoid": "Do not turn up bloom to fix flat or dull lighting; fix exposure and lighting first. Do not bloom a clipped LDR image, where every white pixel glows the same. Skip it for pixel art and crisp UI-heavy looks, and where a few additive sprites for the sun or a laser are cheaper. If only emissive objects should glow, keep global intensity at 3-8 percent and give those materials values above 1 instead.",
+  "verify": "Read back the HDR buffer (or a 1x1 downsample) and log the maximum luminance and the fraction of pixels above 1.0; a scene with a visible sun should have a maximum far above 1, otherwise bloom has nothing to work with. Compare screenshots with bloom on and off: with intensity 0 the output must equal the baseline exactly, and with the mix blend the mean frame luminance should change by less than about 2 percent. Move a single 1-pixel emitter at value 10000 across the screen for 120 frames and confirm the brightest bloom pixel does not jump between frames. Time the pass with a GPU timer; at 1080p on a desktop GPU it should stay under about 1 ms.",
+  "terms": [
+   "glow",
+   "HDR",
+   "high dynamic range",
+   "Kawase blur",
+   "emissive glow",
+   "bloom threshold",
+   "WorldEnvironment glow",
+   "overexposed glow",
+   "lens glow",
+   "convolution bloom",
+   "Gaussian blur bloom",
+   "bloom post-processing"
+  ]
+ },
+ "tone-mapping": {
+  "prompt": "Add a tone mapping pass as the last step of lighting, before color grading and the sRGB encode. Inputs: the linear HDR buffer, a scalar exposure and a mode switch. Implement four curves in one shader: clamp, Reinhard, Hable (A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, white 11.2) and the ACES fit (a=2.51, b=0.03, c=2.43, d=0.59, e=0.14). Compute exposure as 0.18 / average luminance, with the average taken from a log-luminance histogram of 64 bins that ignores the darkest and brightest 5 percent, clamped to a sane range, and smooth it with adapted += (target - adapted) * (1 - exp(-dt * 1.5)). Add a split-screen debug view that compares two curves and prints the exposure value.",
+  "symptoms": [
+   "bright areas are blown out to flat white",
+   "the image looks washed out and gray",
+   "bright blue or red lights change color when they get brighter",
+   "the scene is too dark or too bright when the player walks from inside to outside",
+   "colors in the engine do not match the texture painted in the art tool"
+  ],
+  "engines": {
+   "unity": "URP: add a Tonemapping override to a Volume with Mode None, Neutral or ACES (Neutral keeps colors closest to the textures). In the URP Asset, Grading Mode High Dynamic Range grades before tonemapping and Low Dynamic Range after. URP has no automatic exposure, so use a fixed camera exposure or write a histogram pass. HDRP: Tonemapping modes None, Neutral, ACES, Custom (Toe and Shoulder strength, length and angle, Gamma) and External (a lookup texture), plus an Exposure override with Fixed, Automatic, Automatic Histogram, Curve Mapping and Use Physical Camera.",
+   "unreal": "Post Process Volume: Film Slope, Toe, Shoulder, Black Clip and White Clip are the filmic tonemapper (defaults 0.88, 0.55, 0.26, 0, 0.04). Tone Curve Amount, Blue Correction and Expand Gamut tune the ACES-style behavior; set Tone Curve Amount and Expand Gamut to 0 to turn the curve off. Exposure: Metering Mode Auto Exposure Histogram (default), Auto Exposure Basic or Manual, Min and Max Brightness (EV100 when Extend Default Luminance Range is on), Exposure Compensation, Speed Up and Speed Down, Low Percent and High Percent for the histogram. Lens > Local Exposure (Bilateral or Fusion) can lift shadows and compress highlights.",
+   "godot": "WorldEnvironment > Environment > Tonemap: tonemap_mode Linear, Reinhard, Filmic, ACES or AgX (AgX arrived in 4.4), tonemap_exposure (1.0) and tonemap_white (1.0; the docs suggest at least 6.0 for photoreal looks; AgX uses tonemap_agx_white instead). Auto exposure lives on CameraAttributes: auto_exposure_enabled, auto_exposure_scale (0.4) and auto_exposure_speed (0.5), with min and max sensitivity on CameraAttributesPractical or min and max exposure value on CameraAttributesPhysical. Auto exposure needs Forward+. Check the Compatibility renderer separately: it has no HDR buffer."
+  },
+  "vr": "Give both eyes the same exposure value; different adaptation per eye is uncomfortable. Adapt slowly and avoid sudden full-view brightness jumps, which are more jarring in a headset than on a monitor. On standalone headsets prefer a cheap fixed curve baked into the shader or a fixed exposure over a histogram pass.",
+  "avoid": "Do not switch tone mapper to hide lights that are far too bright or dim; fix light units and exposure first. Do not add auto exposure to a game where the player must read the same brightness everywhere (competitive shooters, puzzle games with fixed palettes); use fixed exposure and a neutral curve. If your colors must match concept art or UI swatches exactly, use None or Neutral instead of an ACES-style curve, and apply the tone mapper to the 3D view only.",
+  "verify": "Render a linear gray ramp from 0 to 16 plus patches at 0.18, 1 and 16, and log the output of each curve: Reinhard gives about 0.15, 0.5 and 0.94, and the Narkowicz ACES fit gives about 0.27, 0.80 and 1.0, all monotonic. Render a pure blue patch at 1, 4, 16 and 64 and compute its output hue; with ACES-style curves it drifts toward purple, with Neutral or AgX it should stay within about 10 degrees. For auto exposure, step a constant scene's brightness by 8x and log the exposure value per frame: it should reach 90 percent of its target in 1 to 2 seconds with no oscillation, and stay within 1 percent frame to frame in a still scene.",
+  "terms": [
+   "ACES",
+   "AgX",
+   "Reinhard",
+   "Filmic",
+   "Khronos PBR Neutral",
+   "auto exposure",
+   "eye adaptation",
+   "Hable",
+   "Uncharted 2 tonemap",
+   "tonemapper",
+   "HDR to LDR",
+   "middle gray"
+  ]
+ },
+ "color-grading": {
+  "prompt": "Add a LUT grading step. Load a 32x32x32 LUT stored as a 1024x32 strip (neutral version exported from the engine; linear filtering, clamp, no mipmaps, no compression, sRGB off). In the shader clamp the color to 0 to 1, pick the blue slice, read the two neighboring slices at the red and green position (offset by half a texel so you sample texel centers), and mix them by the fractional slice. Apply after tone mapping and before the sRGB encode. Expose an intensity that mixes ungraded and graded color. Add a debug that outputs the neutral LUT as an input and shows the maximum difference from the input, and a split screen with and without grading.",
+  "symptoms": [
+   "i want a cold teal look or a warm look for one level without changing every material",
+   "colors change when i apply a lut",
+   "lut makes dark areas band",
+   "different areas need different color moods",
+   "my artist wants to grade the game in photoshop"
+  ],
+  "engines": {
+   "unity": "URP: add Color Lookup to a Volume (Lookup Texture, Contribution), plus Color Adjustments, Lift Gamma Gain, Shadows Midtones Highlights, Split Toning and Color Curves for slider grading. In the URP Asset, Grading Mode High Dynamic Range grades before tonemapping and Low Dynamic Range after; LUT Size defaults to 32. Import LUT strips with sRGB off, no compression and mipmaps off, and test with the neutral LUT. HDRP: Tonemapping Mode External takes a log-encoded Lookup Texture (a CUBE exported from Photoshop with a 32-point grid) plus Contribution. Per-area grading: put overrides in local Volumes with Blend Distance, Weight and Priority.",
+   "unreal": "Post Process Volume > Color Grading has Global, Shadows, Midtones and Highlights wheels (scene-referred, before tone mapping). Under Misc, Color Grading LUT takes a 16x16x16 LUT unwrapped to 256x16 (start from the neutral RGBTable16x1.png in Epic's example) and Color Grading LUT Intensity scales it. The LUT runs in LDR on the final sRGB image, after tone mapping, and does not carry over to HDR displays. For per-area looks use Post Process Volumes with Priority, Blend Radius, Blend Weight and Infinite Extent (Unbound).",
+   "godot": "WorldEnvironment > Environment > Adjustments: adjustment_enabled, adjustment_brightness, adjustment_contrast, adjustment_saturation (all 1.0) and adjustment_color_correction, which takes a Texture2D, a Texture3D or a GradientTexture1D in the standard dynamic range. They apply after tonemapping. Import a 3D LUT as Texture3D with the horizontal and vertical slice counts set. There is no volume blending: one WorldEnvironment per scene, a Camera3D Environment overrides it, so blend areas by tweening Environment properties from script."
+  },
+  "vr": "A LUT is one texture read per pixel and is fine on standalone headsets. Apply the same LUT to both eyes at the same point of the chain. Heavy vignette-like grading and crushed blacks look worse in a headset, where lenses already darken the edges; keep the grade moderate and test with the headset's real display.",
+  "avoid": "Do not use a LUT to patch exposure, a wrong tone mapper or mismatched light colors; fix those upstream. If you only need global saturation, contrast or a tint, use the engine's adjustment sliders instead of maintaining a LUT. Do not grade gameplay colors out of existence: team colors, pickups and hazards must stay distinct. Offer a strength slider or an off switch for accessibility.",
+  "verify": "Feed a neutral LUT through the pipeline and compare the output with the input on a gradient and a gray ramp: the maximum difference per channel should be at most 1 of 255 (one 8-bit level). Render a dark ramp from 0 to 0.1 through the real LUT and count distinct output levels; a 16-point LUT or an 8-bit LUT on HDR input shows steps that a 32-point LUT does not. Compare screenshots with intensity 0 against the ungraded baseline and they must be identical. Confirm the LUT texture import settings (sRGB off, no compression, no mipmaps, clamp) by re-running the neutral test after every reimport.",
+  "terms": [
+   "LUT",
+   "lookup table",
+   "3D LUT",
+   "color correction",
+   "Lift Gamma Gain",
+   "Color Lookup",
+   "split toning",
+   "color wheels",
+   "look development",
+   "film look",
+   "colour grading",
+   "LUT texture"
+  ]
+ },
+ "lens-effects": {
+  "prompt": "Implement chromatic aberration, vignette and film grain in the final post pass, after tone mapping and before UI. Chromatic aberration: offset red and blue samples along (uv - 0.5) by strength * r^2 (r = normalized distance from center), green unshifted; default max fringe 1-2 px at the corners at 1080p, scale with resolution. Vignette: multiply by a smooth falloff such as (1 / (1 + k * r^2))^2, default under 1 stop at the corners. Film grain: add zero-mean noise regenerated every frame from a hash of pixel position and frame index, scaled by a midtone weight 4 * L * (1 - L), default amplitude 2-4 percent; grain size 1 px at 1080p. Expose each as a separate player option with an off switch. Do not apply any of them to UI.",
+  "symptoms": [
+   "players complain the image looks blurry or broken at the edges",
+   "colored fringes on UI text",
+   "grain looks like dirt stuck on the screen",
+   "banding in dark gradients",
+   "the screen looks like a tunnel"
+  ],
+  "engines": {
+   "unity": "URP and HDRP Volume overrides: Chromatic Aberration (Intensity), Vignette (Color, Center, Intensity, Smoothness, Rounded), Film Grain (Type, Intensity, Response). Expose them in your options menu by setting `override.active` or the intensity on the Volume profile from script.",
+   "unreal": "Post Process Volume > Lens > Chromatic Aberration (Intensity, Start Offset), Image Effects > Vignette Intensity, Film Grain (Intensity, Shadows/Midtones/Highlights response, Texel Size). Toggle per player through a post-process settings struct on the camera or `r.SceneColorFringeQuality 0`.",
+   "godot": "No built-in chromatic aberration or grain in Godot 4.4; write them as a canvas_item shader on a full-screen ColorRect reading `hint_screen_texture`, or as a CompositorEffect. Keep UI on a separate CanvasLayer above it."
+  },
+  "vr": "Skip chromatic aberration and vignette as constant layers in VR: the headset's lenses already add aberration, which the runtime corrects. A dynamic vignette that narrows the view during fast artificial motion is a comfort feature, not a look, and is worth keeping.",
+  "avoid": "Do not use aberration and grain as a constant layer in UI-heavy or text-heavy games. Do not stack strong versions of all three at once. Never ship any of them without an off switch.",
+  "verify": "Measure the fringe in a screenshot of a white edge at the corner: at default settings it should be 1-2 px at 1080p and zero at the center. Capture two consecutive frames and diff them: grain must change every frame. Check the UI in a capture: it must have no fringes and no grain. Confirm each effect has its own option in the settings menu and that turning it off restores the clean frame exactly.",
+  "terms": [
+   "chromatic aberration",
+   "color fringing",
+   "vignette",
+   "film grain",
+   "lens distortion",
+   "camera effects"
+  ]
+ },
+ "toon-shading": {
+  "prompt": "Write a toon surface shader. Compute ndl = dot(N, L) * 0.5 + 0.5 with a main light direction. Shade with a two-band step: shade = smoothstep(0.5 - w, 0.5 + w, ndl + shadowBias) where w = fwidth(ndl) for clean anti-aliased edges. Mix a shadow tint (albedo times a cool color, never black) with the lit albedo. Add a hard specular blob (smoothstep on dot(N, H), threshold about 0.98), a rim term (1 - dot(N, V) over 0.65, masked by ndl) and an optional ramp texture (Clamp, no mipmaps) selected by a toggle. Read a vertex-color channel as per-vertex shadow bias. Debug views: raw ndl grayscale, band count, and shadow bias.",
+  "symptoms": [
+   "i want my 3d game to look like a hand-drawn cartoon or anime",
+   "toon shadow edges are jagged or noisy on a character's face",
+   "the shadow color looks dirty or muddy",
+   "toon bands shimmer when the light moves",
+   "a toon look fights with bloom and realistic lighting"
+  ],
+  "engines": {
+   "unity": "Shader Graph in URP or HDRP: use the Main Light Direction node, a Dot Product with the normal, a Step, Smoothstep or Posterize node or a ramp via Sample Texture 2D, and for shadows and extra lights a Custom Function node calling GetMainLight (URP) or the custom lighting sample sub graphs (a LightToon core model that posterizes lighting). The Unity Toon Shader package (com.unity.toonshader) supports Built-in, URP and HDRP and is a quick start. Keep lit shading inside the render pipeline's lighting, or use an unlit graph with your own shadow sampling.",
+   "unreal": "Substrate has a Toon BSDF node with a toon profile (shown as experimental in the 5.x API docs, so check your engine version). Otherwise use an Unlit material that computes N dot L against a light vector fed through a Material Parameter Collection, with a point-filtered, clamped ramp texture; this loses engine shadows, which you can restore by thresholding a shadow term. A Post Process Material can quantize the lit image but cannot re-light it, so it is the weaker choice.",
+   "godot": "Spatial shader: render_mode diffuse_toon, specular_toon; or Standard Material 3D with Diffuse Mode and Specular Mode set to Toon (a hard cut whose smoothing follows roughness). For a ramp write a light() function: compute the ramp coordinate from NORMAL and LIGHT, then add to DIFFUSE_LIGHT and SPECULAR_LIGHT per light; it runs once per light per pixel."
+  },
+  "vr": "Flat tones are cheap and read well on small, high-density headset panels, so toon is a good fit for standalone headsets. Compute the rim light from each eye's own view vector, never the head center, or the rim differs between eyes. Without textured detail the depth cues shrink, so keep real shadows and good outlines.",
+  "avoid": "Do not apply toon shading as a post filter on a photoreal PBR scene; textures, GI and bloom will fight it. Do not hard-code bands on raw low-poly normals if the character has a face; you will fight noisy shadow shapes forever. If you only want a softer painted look, use a low-contrast ramp texture with a gentle edge instead of two hard bands. If you do not have art time to author normals and shadow thresholds, restrict the style to props and simple characters.",
+  "verify": "Render a debug view of N dot L as grayscale next to the toon result and check that the band edge lies where ndl crosses your threshold. Count distinct luminance levels in the lit result of a sphere: with two bands plus a specular blob and rim you should see about 4 distinct tones and no gradient pixels except in an edge at most 2 pixels wide. Rotate the light through 360 degrees over 120 frames and count pixels that flip band per frame: it should be smooth, with no flicker. Zoom to 800 percent on a band edge to confirm there is no stair-stepping. Check that the darkest shadow channel stays above about 0.05 so shadows are tinted, not black.",
+  "terms": [
+   "cel shading",
+   "NPR",
+   "non-photorealistic rendering",
+   "anime shading",
+   "ramp texture",
+   "toon ramp",
+   "celshade",
+   "stylized shading",
+   "Toon BSDF",
+   "diffuse_toon",
+   "posterize",
+   "banded lighting"
+  ]
+ },
+ "outline-rendering": {
+  "prompt": "Implement an outline system with two modes. Mode A, inverted hull: a second pass with front faces culled, vertices pushed along a smoothed outline normal (stored in a UV or vertex color) by width * distance to camera * tan(fov / 2), width read from the vertex-color alpha (default 0.5, 0 means no line), flat line color. Mode B, screen space: render linear depth and view normals, run a 3x3 Roberts cross on each, threshold depth with a bias that grows with the angle between the surface and the view, and normals at 0.4. Debug views: edge mask only, depth edge only, normal edge only, and pixel width at three distances.",
+  "symptoms": [
+   "i want an ink outline around my 3d characters",
+   "inverted hull outline has gaps at hard edges",
+   "screen-space outline draws lines across the floor at grazing angles",
+   "outline width changes with camera distance",
+   "i need a thick selection outline that stays the same width"
+  ],
+  "engines": {
+   "unity": "URP (Unity 6): for an inverted hull, add a Render Objects Renderer Feature or a second material whose pass uses Cull Front and expands vertices along normals. For screen space, create a Fullscreen Shader Graph and run it with the Full Screen Pass Renderer Feature (Injection Point Before Rendering Post Processing, Requirements Depth and Normal; use the Scene Depth node and the URP Sample Buffer node). HDRP: a Fullscreen Custom Pass in a Custom Pass Volume reads depth and normals. The Scene Depth node needs the depth texture enabled in the URP Asset.",
+   "unreal": "Project Settings > Rendering > Custom Depth-Stencil Pass: Enabled with Stencil. On each actor turn on Render CustomDepth Pass and set a CustomDepth Stencil Value (0 to 255). In a Post Process Material, read SceneTexture:CustomDepth and CustomStencil, offset the UV in four to eight directions and compare to draw an edge; set the Blendable Location to match where you want the line relative to tone mapping (the available locations differ between 5.x versions). For a full-scene edge filter, read SceneDepth and Normal the same way.",
+   "godot": "Inverted hull: BaseMaterial3D Grow enabled with a Grow Amount on a material whose Cull Mode is Front, set as the next_pass of the base material. From 4.5, stencil outlines: stencil_mode Outline with stencil_color and stencil_outline_thickness on a next_pass material (needs smooth-shaded connected faces). Screen space: a QuadMesh with a spatial shader sampling hint_depth_texture and, in Forward+, hint_normal_roughness_texture (see the advanced post-processing tutorial; write POSITION = vec4(VERTEX.xy, 1.0, 1.0) in 4.3 and later). A CompositorEffect can run the same filter as compute."
+  },
+  "vr": "Screen-space outlines must be computed per eye with that eye's depth, and thin one-pixel lines shimmer in a headset unless you use MSAA or a thicker, fixed-angle width. Inverted hulls render correctly in stereo. Wide jump flood outlines cost extra passes per eye; keep them for selection highlights on a few objects.",
+  "avoid": "Do not run a full-screen Sobel on a realistic scene unless you want every texture detail and lighting edge drawn. Do not use jump flood for a 1 to 3 pixel line; an inverted hull or a Roberts cross is cheaper. If you only need to highlight a selected object, mask it and outline the mask instead of filtering depth and normals everywhere. If a hull has gaps on hard edges, fix the normals, not the width.",
+  "verify": "Show the edge mask alone (white lines on black) and compare it with the shaded view. Measure line width in pixels at 1, 5 and 20 meters: with distance scaling it should stay within about 1 pixel of the target. Place a cube with hard edges and check the hull has no gaps; place a large floor viewed at about 85 degrees and confirm there are zero false edge pixels on it. For jump flood, log the pass count (about log2 of the width in pixels) and time the effect with a GPU timer at 1080p; it should stay under about 1 ms. Render with the effect on and off and diff the screenshots to confirm only the edge pixels change.",
+  "terms": [
+   "inverted hull",
+   "outline shader",
+   "edge detection",
+   "Sobel",
+   "jump flood",
+   "JFA",
+   "object outline",
+   "selection outline",
+   "stencil outline",
+   "CustomDepth stencil",
+   "post process outline",
+   "toon outline"
+  ]
+ },
+ "depth-of-field": {
+  "prompt": "Implement depth of field as a post pass on linear HDR color plus linear view depth. Compute a signed circle of confusion per pixel with the thin lens: CoC = A * f * (z - zf) / (z * (zf - f)), A = f / N, converted to pixels with sensor width (36 mm) and render width; clamp to a max radius (for example 16 px at 1080p). Downsample color and CoC to half resolution. Gather with a golden-angle disc of 32-64 taps; for each tap weight by smoothstep(r - 0.5, r + 0.5, tapCoC) so only taps whose own circle reaches this pixel contribute, and clamp a background tap's CoC to the center pixel's CoC so background cannot bleed over a sharper foreground. Blend near and far fields separately, upsample, and composite with the full-resolution sharp image by CoC. Drive focus from a depth probe at a screen point, smoothed over 0.1-0.3 s. Expose f-stop, focal length, focus distance and max radius. Run it before bloom and tone mapping.",
+  "symptoms": [
+   "sharp character has a blurry halo around it",
+   "out-of-focus foreground has a hard cut-out edge",
+   "focus pumps or flickers when the camera moves",
+   "bokeh highlights are dull grey instead of bright discs",
+   "depth of field costs several milliseconds"
+  ],
+  "engines": {
+   "unity": "URP: Depth of Field override, Mode Gaussian (cheap, start and end distances) or Bokeh (Focus Distance, Focal Length, Aperture, Blade Count). HDRP: Depth of Field with Physical Camera focus mode, which reads aperture and focal length from the Camera, and a quality setting for near and far sample counts. Drive Focus Distance from a raycast in script for autofocus.",
+   "unreal": "Post Process Volume > Lens > Depth of Field: Cinematic method uses the CineCamera's Focal Length, Aperture (f-stop) and Focus Distance. `r.DOF.Kernel.MaxForegroundRadius` and `MaxBackgroundRadius` cap the blur; Show > Visualize > Depth of Field shows near (green) and far (blue) layers.",
+   "godot": "CameraAttributesPractical: DOF Blur Far/Near with distances and transitions, or CameraAttributesPhysical, which derives it from focal length, aperture and focus distance. Project Settings > Rendering > Camera > Depth Of Field sets bokeh shape (box, hexagon, circle) and quality."
+  },
+  "vr": "Do not use depth of field in VR: the eyes focus on their own and a blur that disagrees with where the player looks causes discomfort. Use it only on flat menus or photo captures.",
+  "avoid": "Skip it in fast gameplay where the player must read every enemy, and in competitive modes. Do not use it to hide low-detail backgrounds; players turn it off and see them anyway. Always give players an off switch.",
+  "verify": "Place a sharp object in front of a blurred wall and check that no halo appears around its silhouette; place a blurred object in front of a sharp one and check its edge is soft, not cut out. Print the CoC at the focus distance (must be 0) and at infinity (A * f / (zf - f) in pixels). Pan the focus probe across an edge and check the focus distance eases over 0.1-0.3 s. Time the pass at 1080p; a half-resolution gather with 48 taps should be under 1 ms on console-class hardware.",
+  "terms": [
+   "DOF",
+   "bokeh",
+   "circle of confusion",
+   "CoC",
+   "f-stop",
+   "aperture",
+   "focus distance",
+   "cinematic DOF",
+   "scatter-as-gather",
+   "thin lens"
+  ]
+ },
+ "motion-blur": {
+  "prompt": "Write per-pixel screen velocity (current minus previous projected position, in pixels) for all opaque geometry, using last frame's view-projection and last frame's object transforms; skinned and animated objects need their previous positions too. Scale velocity by shutter angle / 360. TileMax pass: max-magnitude velocity per K x K tile (K = max blur radius, 16-20 px at 1080p). NeighborMax pass: max over the 3 x 3 tile neighborhood. Reconstruction: if NeighborMax is under 0.5 px output the color unchanged; otherwise take 15-25 jittered samples along NeighborMax, weighting each with McGuire's cone/cylinder terms and a soft depth comparison (foreground over background). Clamp blur length to K. Run before bloom and tone mapping, after TAA. Exclude first-person weapons and the UI. Expose shutter angle, max length and an off switch.",
+  "symptoms": [
+   "motion blur stops at the edge of moving objects",
+   "the whole screen smears for one frame after a camera cut",
+   "characters blur when they walk on the spot",
+   "spinning wheels look like strobing spokes",
+   "the weapon or HUD is blurred"
+  ],
+  "engines": {
+   "unity": "URP Motion Blur override: Mode Camera Only or Camera and Objects (needs motion vectors), Quality, Intensity, Clamp. HDRP Motion Blur: Intensity, Maximum Velocity, Sample Count, and per-camera Camera Rotation/Camera Velocity clamps. Skinned meshes need Skinned Motion Vectors enabled.",
+   "unreal": "Post Process Volume > Image Effects > Motion Blur: Amount (0.5 = 180 degree shutter), Max, Per Object Scale, Target FPS. Velocity is written by the base or velocity pass; `r.MotionBlurQuality` sets sample count. Mark weapons with 'Render in Depth Pass' and exclude them via a separate pass or by forcing zero velocity.",
+   "godot": "No built-in motion blur in Godot 4.4; implement it as a CompositorEffect reading the motion vector buffer (available when TAA or FSR2 is on, or via the Compositor's needs_motion_vectors)."
+  },
+  "vr": "Never use camera motion blur in VR: the head moves the camera, and blur that does not match head motion causes nausea. Per-object blur on very fast props is acceptable but rarely worth the cost.",
+  "avoid": "Turn it off by default at high frame rates and in competitive games, and always provide an off switch: a sizeable share of players dislike it. Do not use it to cover a frame rate problem; it does not reduce input latency.",
+  "verify": "Spin an object in front of a static background and check the blur extends past its silhouette onto the background. Walk a character on the spot and check the body does not blur while the limbs do. Cut the camera and check no frame shows a full-screen smear. Read the velocity buffer in a capture: a static scene must be zero everywhere. Time TileMax, NeighborMax and reconstruction; at 1080p the total should stay under about 1 ms on console-class hardware.",
+  "terms": [
+   "motion blur",
+   "velocity buffer",
+   "motion vectors",
+   "shutter angle",
+   "per-object motion blur",
+   "camera motion blur",
+   "TileMax",
+   "NeighborMax",
+   "reconstruction filter"
+  ]
+ },
+ "screen-space-reflections": {
+  "prompt": "Implement screen-space reflections as a pass after the opaque lighting, reading HDR color, linear depth and normals (plus roughness). For each pixel with reflectance above a threshold, reflect the view vector, then march in screen space with a perspective-correct DDA (McGuire and Mara 2014) or a Hi-Z traversal: max 32-64 steps at half resolution, stride growing with distance, and a thickness test (hit when ray depth is behind the stored depth by less than thickness). Refine the hit with 4-6 binary search steps. Fade the result by distance to the screen edges, by ray length, and where the reflected ray faces the camera. Blend over the reflection probe or sky with the Fresnel term; never return black on a miss. For rough surfaces jitter the ray by the GGX lobe and resolve with a spatial and temporal filter. Expose max steps, thickness, max distance and edge fade.",
+  "symptoms": [
+   "reflections disappear when looking down",
+   "reflections cut off at the screen edge",
+   "black holes in floor reflections",
+   "reflections stretch into vertical streaks",
+   "objects behind a pillar are missing from the reflection"
+  ],
+  "engines": {
+   "unity": "HDRP: Screen Space Reflection override (Algorithm Approximation or PBR Accumulation, Minimum Smoothness, Object Thickness, Screen Edge Fade Distance, Max Ray Steps); fallback to reflection probes and sky. URP has no built-in SSR in Unity 6; use reflection probes or a renderer feature.",
+   "unreal": "With Lumen, reflections are traced and SSR is the cheap first step; without Lumen, Post Process Volume > Screen Space Reflections (Intensity, Quality, Max Roughness). `r.SSR.Quality` 0-4 sets steps. Reflection Captures fill the misses.",
+   "godot": "Environment > SSR (Forward+ only): Max Steps, Fade In, Fade Out, Depth Tolerance. ReflectionProbe nodes and the sky fill the misses. Not available in the Mobile and Compatibility renderers."
+  },
+  "vr": "SSR is risky in VR: each eye sees a different screen, so rays that hit in one eye miss in the other and reflections disagree between eyes. Prefer probes, planar reflections for one water plane, or ray tracing.",
+  "avoid": "Do not use SSR as the only reflection source; it has nothing for off-screen content. Skip it for mostly rough scenes, top-down cameras and mobile GPUs. For a single large flat mirror or water plane, a planar reflection is more correct.",
+  "verify": "Render a debug mask of hit (green) and miss (red) pixels; tilting the camera down should increase misses, and every miss must show the probe, never black. Move an object toward the screen edge and confirm its reflection fades out smoothly. Check thin objects (poles, railings) for streaks and lower thickness until they are gone. Time the pass: half-resolution SSR with 48 steps should be about 1 ms at 1080p on console-class hardware.",
+  "terms": [
+   "SSR",
+   "screen-space reflections",
+   "stochastic SSR",
+   "SSSR",
+   "Hi-Z tracing",
+   "reflection probe fallback",
+   "screen space ray tracing"
+  ]
+ },
+ "raymarching-sdf": {
+  "prompt": "Write a full-screen fragment shader raymarcher. Build the camera ray from uv, field of view and a camera matrix. map(p) returns the minimum of 3-5 SDF primitives (sphere, box, rounded box, plane), with a smooth minimum (k = 0.3) between two of them. March at most 96 steps: t += map(ro + rd * t); stop when d < 0.001 * t or t > 60. Normal: tetrahedron method, four samples, epsilon 0.0005. Shade with Lambert, a soft shadow (32 steps toward the light, res = min(res, 8 * h / t)) and AO (five samples along the normal from 0.02 to 0.12). Add debug views: step count as a heat map, normals, and distance. Log the maximum step count per frame.",
+  "symptoms": [
+   "i want a blobby shape that blends smoothly into another",
+   "need a shape that triangles cannot make without huge meshes",
+   "i want soft shadows or ao from a procedural shape",
+   "raymarched scene is slow or noisy at the edges",
+   "ray stops short or skips through thin parts of my distance field"
+  ],
+  "engines": {
+   "unity": "No built-in raymarcher. In Unity 6 URP, write a Fullscreen Shader Graph or HLSL material and run it with the Full Screen Pass Renderer Feature (Injection Point: After Rendering Post Processing, or before transparents if you write depth). In HDRP use a Fullscreen Custom Pass in a Custom Pass Volume. For soft shadows from mesh distance fields there is nothing built in; write the loop yourself.",
+   "unreal": "Use a Custom node (HLSL) in a Post Process material or on a material applied to a cube or sphere proxy. For engine-side distance fields, enable Generate Mesh Distance Fields (r.GenerateMeshDistanceFields) and use the DistanceToNearestSurface and DistanceFieldGradient material nodes, or Distance Field Shadows and DFAO. Do not rebuild those with your own loop for meshes.",
+   "godot": "A spatial shader on a QuadMesh (see the advanced post-processing tutorial for reconstructing view rays from the depth texture) or a canvas_item shader on a ColorRect for a 2D-style scene. Write DEPTH from the hit distance so meshes sort correctly. Godot's own SDFGI uses an SDF of the scene for GI, but that is not exposed as a user API; write map() yourself. In 4.3+ a CompositorEffect can run the same loop as a compute shader."
+  },
+  "vr": "Raymarch from each eye's own camera origin and ray directions, never from a single center eye, or the stereo depth is wrong. Cost doubles with two eyes, so on Quest-class hardware keep raymarched areas small, cap steps near 32-48 and write depth so they sort with meshes.",
+  "avoid": "Do not raymarch ordinary props, characters or levels; triangles are cheaper, filtered, skinned and supported by every tool in the engine. Do not use it for scenes with hundreds of separate primitives unless you add a spatial structure to skip most of them. If you only need blobby metaballs, a particle or marching-cubes mesh may be cheaper. If you only need soft shadows or AO for meshes, use the engine's distance field shadows or baked AO.",
+  "verify": "Add a heat-map debug view of step count per pixel and log the maximum and mean; with the starting values the mean should stay under about 30 and the maximum should hit the 96 cap only at silhouette edges. Time the pass with a GPU timer at the target resolution and compare it with the same view at half resolution. Render the normals view and check smooth colors with no seams where two shapes blend. Toggle shadows and AO and compare screenshots: the contact area under objects should darken and the penumbra should widen with distance.",
+  "terms": [
+   "sphere tracing",
+   "ray marching",
+   "Shadertoy",
+   "distance function",
+   "SDF shapes",
+   "Inigo Quilez",
+   "signed distance function",
+   "implicit surfaces",
+   "metaballs",
+   "volumetric raymarching",
+   "Mandelbulb",
+   "Full Screen Pass Renderer Feature"
+  ]
+ },
+ "contrast-adaptive-sharpening": {
+  "prompt": "Add a sharpening pass as the last image-space step before the UI is drawn, on the display-referred colour (0 to 1) after temporal anti-aliasing and tone mapping. Per output pixel read the centre e and its four neighbours b, d, f, h. Compute mn = min and mx = max over those five values per channel, amp = sqrt(clamp(min(mn, 1 - mx) / mx, 0, 1)), peak = -1 / lerp(8, 5, sharpness), w = amp * peak, and output clamp((w * (b + d + f + h) + e) / (1 + 4 * w), 0, 1). Expose sharpness as a 0 to 1 setting, default about 0.5, and a bypass toggle. Add a debug view that shows amp as a greyscale image so busy edges read dark and flat or faint areas read bright, and a split screen of the pass on and off.",
+  "symptoms": [
+   "the image looks soft after turning on temporal anti-aliasing",
+   "sharpening makes bright and dark rims around edges",
+   "fine textures, wires and text look smeared",
+   "the picture looks crunchy or oversharpened",
+   "turning up sharpness makes noise and shimmer worse"
+  ],
+  "engines": {
+   "unity": "Add the pass as a full-screen render pass that runs after temporal anti-aliasing and tone mapping and before the UI overlay. No built-in contrast adaptive sharpening pass is cited here, so port the shader above and check its position in the frame with a frame capture.",
+   "unreal": "AMD publishes FidelityFX CAS as a feature patch for registered Unreal Engine developers (see the GPUOpen page). Without the patch, add a post-process step that runs after the engine's temporal anti-aliasing and tone mapper, and keep the interface out of it.",
+   "godot": "A CompositorEffect is the hook for a custom pass: its callback runs on the rendering thread at a stage you choose, and the latest stage, after transparent geometry, still comes before Godot's built-in post-processing. Colour at that point is scene colour, not final display colour, so either run the sharpening in a later canvas pass or convert before measuring distance to white."
+  },
+  "vr": "Sharpening each eye separately is fine. Keep the strength low and test with head motion, not a still frame: crawling noise from sharpening is easy to notice in a headset.",
+  "avoid": "Do not use it to hide ghosting, blur from motion or a render scale that is too low: sharpening makes those more visible. Do not run it before the anti-aliasing resolve or on HDR values before tone mapping. Skip it for noisy or heavily compressed images, where it raises the noise along with the detail. Leave the UI out of it, and let the player turn it down.",
+  "verify": "Render a hard step edge from 0.2 to 0.8, blur it with a Gaussian of 1 pixel, and run the pass at sharpness 1 beside a fixed-strength kernel with amp = 1: assert the adaptive output overshoots the local minimum and maximum by less than the fixed one. Assert that a flat patch of any value comes back unchanged, and that every output is within 0 and 1. For a neighbourhood with minimum 0.2 and maximum 0.8, assert amp = 0.5. Check that sharpness 0 gives peak -0.125 and sharpness 1 gives -0.2. Compare a frame with the pass bypassed and enabled: the standard deviation of a fine-texture patch, such as thin low-contrast stripes, should rise by roughly 1.3 to 2.3 times from sharpness 0 to 1, with no new rims around bright shapes. Time the pass at the target resolution and keep it a small part of the frame budget.",
+  "terms": [
+   "contrast adaptive sharpening",
+   "CAS",
+   "FidelityFX CAS",
+   "sharpen filter",
+   "unsharp mask",
+   "TAA blur",
+   "oversharpening",
+   "halo",
+   "ringing",
+   "sharpening pass"
+  ]
+ }
+}

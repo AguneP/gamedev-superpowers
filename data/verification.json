@@ -11611,5 +11611,68 @@
   "final": "https://www.youtube.com/watch?v=tycbMSjDDLg",
   "blocked": false,
   "page_title": null
+ },
+ "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html",
+  "blocked": false,
+  "page_title": "NetworkTransform | Netcode for GameObjects | 2.13.3"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html",
+  "blocked": false,
+  "page_title": "MultiplayerSynchronizer &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Environment Query System in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
+  "blocked": false,
+  "page_title": "AStarGrid2D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gpuopen.com/fidelityfx-cas/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/fidelityfx-cas/",
+  "blocked": false,
+  "page_title": "AMD FidelityFX™ Contrast Adaptive Sharpening (CAS) - AMD GPUOpen"
+ },
+ "https://github.com/GPUOpen-Effects/FidelityFX-CAS/blob/master/ffx-cas/ffx_cas.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/GPUOpen-Effects/FidelityFX-CAS/blob/master/ffx-cas/ffx_cas.h",
+  "blocked": false,
+  "page_title": "FidelityFX-CAS/ffx-cas/ffx_cas.h at master · GPUOpen-Effects/FidelityFX-CAS · GitHub"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html",
+  "blocked": false,
+  "page_title": "CompositorEffect &mdash; Godot Engine (stable) documentation in English"
  }
 }

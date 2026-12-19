@@ -1,0 +1,118 @@
+{
+ "in-game-console": {
+  "question": "A tester's video shows a player flying through walls in your live multiplayer game. Your console has 'noclip' for QA. What is the most likely gap?",
+  "answers": [
+   "Cheat commands are not flagged and checked on the server, so the client can run them in a release build",
+   "The console should be hidden behind a key combination so that ordinary players cannot open it",
+   "Noclip must be removed entirely, because any cheat command in the code can be triggered by players"
+  ],
+  "why": "Hiding the console does not stop a modified client. Cheats must be flagged, compiled out or disabled in release, and checked by the server in multiplayer. Removing QA tools entirely costs testers far more time than it saves."
+ },
+ "debug-visualization": {
+  "question": "Your green debug sphere clearly intersects the enemy on screen, yet zero damage registers—you discover the visualizer drew transform.position with hardcoded radius 1.5 while combat queried socketPos with weapon.reach. What rule was violated?",
+  "answers": [
+   "Debug visuals must consume the exact live structs and query parameters used by gameplay",
+   "Debug spheres should draw slightly inside the real hitbox so edge grazes read conservatively",
+   "Gameplay hit checks should query the debug primitive mesh directly so visuals and physics match"
+  ],
+  "why": "A debug drawing built from copied constants actively misleads engineers into chasing phantom bugs. Emit draw primitives straight from the exact same parameters and transforms passed into the live gameplay check.",
+  "practice": [
+   {
+    "question": "A ground-check raycast misfires on one single 8 ms frame during a fast 120 FPS dash—flashing on screen far too briefly for anyone to see which surface it hit. How do debug visualizers capture transient bugs?",
+    "answers": [
+     "Add timed persistence (e.g. 2 s decay) with hit/miss colors, plus frame-step pause and free-cam",
+     "Drop timeScale to 0.05 automatically whenever a dash raycast misses so testers can inspect it",
+     "Dump all 120 raycast origin/direction tuples per second to a CSV file for offline plotting"
+    ],
+    "why": "Single-frame queries vanish faster than human visual persistence. Giving debug shapes configurable duration, contact-normal ticks, and a pause/step free camera turns elusive 1-frame bugs into obvious visual proofs."
+   }
+  ]
+ },
+ "hot-reload": {
+  "question": "You add live C++ gameplay DLL hot-reloading so designers can iterate on combat code without restarting, yet every reload resets the player back to the start menu with empty health and inventory. What boundary was missed?",
+  "answers": [
+   "Keep long-lived game state inside host-owned memory passed to the DLL rather than inside static globals inside the DLL",
+   "Compile the hot-reloaded gameplay DLL with -O3 optimizations disabled so local stack variables persist across reloads",
+   "Pause the OS filesystem watcher for five seconds after compiling so the host reloads memory before code"
+  ],
+  "why": "Unloading a shared library wipes its static/global data segment. Separating state (persistent arena owned by the host executable) from behavior (swappable code module) lets the live world keep running seamlessly across reloads.",
+  "practice": [
+   {
+    "question": "After hot-reloading your combat DLL, triggering a previously registered OnHit delegate immediately crashes with an access violation even though all game state memory stayed intact. What went stale?",
+    "answers": [
+     "Raw function pointers in live callbacks still pointed into unmapped pages of the unloaded DLL",
+     "The CPU instruction cache kept executing stale delegate thunks from the previous module layout",
+     "Unloading the DLL freed heap-allocated structs created by constructors inside the old module"
+    ],
+    "why": "Code addresses shift whenever a module reloads. Storing raw function pointers or vtable pointers across reloads dangles into freed address space; bind callbacks via stable symbol/enum IDs or refresh dispatch tables immediately on reload."
+   }
+  ]
+ },
+ "asset-pipeline": {
+  "question": "Switching git branches updates file modification timestamps on 3,500 unchanged art files, triggering a 40-minute full asset re-bake every time engineers switch tasks. What makes incremental builds fast and reliable?",
+  "answers": [
+   "Key build outputs by a content hash of source bytes, importer settings, and tool version",
+   "Maintain a tracked manifest file where artists check in modified asset paths per commit",
+   "Run a post-checkout git hook that restores each asset's modification time from commit history"
+  ],
+  "why": "Timestamps lie after branch switches, re-saves, or tool upgrades—causing both unnecessary rebuilds and stale outputs. Content-addressed hashing detects true semantic changes deterministically and lets teams share pre-baked artifacts across machines.",
+  "practice": [
+   {
+    "question": "A 4K PNG UI background is 2 MB on disk, yet expands to 64 MB of uncompressed RGBA8 VRAM in the shipped mobile build and causes an out-of-memory crash. What stage of the asset pipeline was bypassed?",
+    "answers": [
+     "Offline cooking into GPU block-compressed textures (ASTC/BC7) with mipmaps instead of raw PNGs",
+     "Re-encoding the PNG with aggressive lossless zlib compression before packing the mobile bundle",
+     "Converting the 4K UI asset to 16-bit half-float format so the mobile GPU decodes it faster"
+    ],
+    "why": "GPUs cannot sample PNG/JPG directly—engines decompress them into full uncompressed RGBA8 in VRAM (4096*4096*4 = 64 MB). Offline baking encodes textures into hardware-native compressed blocks (e.g. BC7/ASTC) that stay 4x-8x smaller in GPU memory."
+   }
+  ]
+ },
+ "telemetry-heatmaps": {
+  "question": "Your death heatmap shows one bright red blob at the boss arena and nothing anywhere else, though testers complain about a trap corridor. What change makes the corridor visible?",
+  "answers": [
+   "Use a log color scale or per-area normalization so moderate hot spots stay visible",
+   "Disable Gaussian smoothing so the boss arena peak stops spilling across the corridor",
+   "Downsample boss death events 10:1 so rarer corridor traps share the same color range"
+  ],
+  "why": "A linear scale normalized to the maximum maps everything far below the boss peak to near-black. A log scale (or per-area normalization) keeps the corridor's real counts visible. Sampling only one event type distorts the data, and the blur is not what hides it."
+ },
+ "automated-playtest-bots": {
+  "question": "Your reachability bot passed every level for months, but players now report that two levels can't be finished after a movement tweak. The bot reads jump height from a constant in its own code. What is the fix?",
+  "answers": [
+   "Read jump metrics straight from the shipped character config rather than hardcoded copies",
+   "Increase bot cadence from nightly to hourly so movement regressions surface much sooner",
+   "Replace reachability bots with recorded human input runs that match live player timing"
+  ],
+  "why": "A bot testing its own copy of the rules keeps passing after the real rules change. It must read the shipped settings. Running more often does not help a test that checks the wrong thing, and recorded playthroughs break with every level edit."
+ },
+ "replay-systems": {
+  "question": "A 60 Hz replay checks ammunition once per second. Tick 120 matches. At tick 180 the replay has one extra round. How do you locate the missing shot?",
+  "answers": [
+   "Compare the recorded and replayed weapon fields after each tick from 121 through 180",
+   "Start with tick 180 because that is the first tick with a failed check",
+   "Compare the final positions of the two players at tick 180"
+  ],
+  "why": "A failed sample tells you when the difference was observed. A field trace can show the first change in that interval, even if both characters followed the same path.",
+  "practice": [
+   {
+    "question": "A checkpoint contains the world immediately after tick 120. Which commands restore the state after tick 137?",
+    "answers": [
+     "Apply commands 121 through 137 in order",
+     "Apply commands 120 through 137 in order",
+     "Apply commands 121 through 136 and interpolate the rest"
+    ],
+    "why": "Command 120 has already changed the saved state. Exactly 17 more commands should run, including 137."
+   },
+   {
+    "question": "A ten-second recording at 60 ticks per second contains 600 commands. After the display switches to a 400-position trail, the replay reports drift from the very first tick. What should you check first?",
+    "answers": [
+     "Whether the first position left in the trail actually belongs to tick 201",
+     "Whether the physics tick rate should rise to match the monitor",
+     "Whether the last 200 commands need a second copy in the input log"
+    ],
+    "why": "A 400-slot trail cannot hold 600 post-tick samples at once. Compare the same tick on both sides and keep a full reference trace or stream the samples in order."
+   }
+  ]
+ }
+}

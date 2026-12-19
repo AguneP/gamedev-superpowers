@@ -1,49 +1,40 @@
-"""Merge concepts + researched references into web/public/handbook/data.js and web/public/gamedev-superpowers.md,
-and keep the counts in README.md in step with the data.
+"""Compile chapter-organized human, agent, refs, questions, library, cases, and people records
+into the build-time relational graph (web/src/generated/handbook.json), the public Markdown
+export (web/public/gamedev-superpowers.md), and keep README.md totals in step with data/.
+
 Usage: python tools/build.py"""
+import datetime
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
+CHAPTERS_DIR = D / "chapters"
+
+FREE_BOOK_RE = re.compile(
+    r"gameprogrammingpatterns\.com|developer\.nvidia\.com/gpugems|pbr-book\.org|learnopengl\.com|"
+    r"natureofcode\.com|redblobgames|gafferongames|raytracing\.github\.io|thebookofshaders\.com",
+    re.I,
+)
+
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-curriculum = load(D / "chapters.json")
-concepts = load(D / "concepts.json")
-for path in sorted(D.glob("concepts-*.json")):
-    concepts.extend(load(path))
-assert len({c["slug"] for c in concepts}) == len(concepts), "Duplicate concept slug"
-# Keep source IDs stable while the curriculum controls display order and membership.
-by_slug = {c["slug"]: c for c in concepts}
-chapters, stages, concepts = {}, [], []
-for stage in curriculum:
-    stages.append({"name": stage["name"], "ids": list(stage["chapters"])})
-    for key, chapter in stage["chapters"].items():
-        assert key not in chapters and chapter["lessons"], key
-        chapters[key] = [chapter["title"], chapter["description"]]
-        for index, slug in enumerate(chapter["lessons"], 1):
-            assert slug in by_slug, f"Unknown or repeated lesson: {slug}"
-            c = by_slug.pop(slug)
-            c.update(category_id=key, category=chapter["title"], position=f"{len(chapters)}.{index}")
-            concepts.append(c)
-assert not by_slug, f"Add lessons to chapters.json: {list(by_slug)}"
-brain = json.loads((D / "brain.json").read_text(encoding="utf-8"))
-for c in concepts:
-    if c["slug"] in brain and "brain" not in c:
-        c["brain"] = brain[c["slug"]]
-library = json.loads((D / "library.json").read_text(encoding="utf-8"))
-verif_path = D / "verification.json"
-verif = json.loads(verif_path.read_text(encoding="utf-8")) if verif_path.exists() else {}
-extra = {}
-for f in sorted((D / "refs").glob("*.json")):
-    extra.update(json.loads(f.read_text(encoding="utf-8")))
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:64]
 
-missing = [c["slug"] for c in concepts if c["slug"] not in extra]
-assert not missing, f"no references for: {missing}"
+
+def normalize_book_key(title):
+    return re.sub(r"\(.*?\)|[^a-z0-9]", "", title.lower())[:36]
+
+
+curriculum = load(D / "chapters.json")
+library = load(D / "library.json")
+verif_path = D / "verification.json"
+verif = load(verif_path) if verif_path.exists() else {}
 
 
 def status(key):
@@ -55,65 +46,122 @@ def status(key):
     return "blocked" if v.get("blocked") or v.get("status") in (429, 503) else "broken"
 
 
-TERMS = json.loads((ROOT / "data/terms.json").read_text(encoding="utf-8")) if (ROOT / "data/terms.json").exists() else {}
-for c in concepts:
-    e = extra[c["slug"]]
-    refs = []
-    for r in e["refs"]:
-        if "book" in r:
-            b = library[r["book"]]
-            r = {"kind": "book", "title": b["title"], "by": b["by"], "year": b["year"],
-                 "venue": f'{b["publisher"]}' + (f', ISBN {b["isbn"]}' if b.get("isbn") else ""),
-                 "url": r.get("url", b["url"]), "bookId": r["book"],
-                 **{k: v for k, v in r.items() if k in ("where", "why", "first")}}
-        if r.get("doi") and not r.get("url"):
-            r["url"] = "https://doi.org/" + r["doi"]
-        r["check"] = status(r.get("doi") or r.get("url"))
-        refs.append(r)
-    refs.sort(key=lambda r: not r.get("first"))
-    c.update(refs=refs, symptoms=e["symptoms"], engines=e["engines"], vr=e["vr"], avoid=e.get("avoid", ""), verify=e.get("verify", ""),
-             terms=TERMS.get(c["slug"], []))
-    tagline = c["tagline"][0].upper() + c["tagline"][1:]
-    c["tagline"] = tagline if ". " in tagline else tagline.rstrip(".")
-    if c.get("brain"):
-        src = c["brain"]["source"]
-        if src.get("doi") and not src.get("url"):
-            src["url"] = "https://doi.org/" + src["doi"]
-        src["check"] = status(src.get("doi") or src.get("url"))
+chapters, stages, concepts, questions = {}, [], [], {}
+seen_slugs = set()
 
-# technique families (variants of a concept, data/families.json); a row's src may point at a ref title on any concept
-fam_path = D / "families.json"
-if fam_path.exists():
-    fams = json.loads(fam_path.read_text(encoding="utf-8")); fams.pop("_doc", None)
-    by_title = {r["title"]: r for c in concepts for r in c["refs"]}
-    for c in concepts:
-        f = fams.get(c["slug"])
-        if not f:
-            continue
-        for row in f["rows"]:
-            src = row.get("src")
-            if src and "ref" in src:
-                assert src["ref"] in by_title, f"family {c['slug']}/{row['name']}: no ref titled {src['ref']!r}"
-                row["src"] = {k: by_title[src["ref"]][k] for k in ("kind", "title", "by", "year", "venue", "url", "check") if k in by_title[src["ref"]]}
-            elif src:
+for stage in curriculum:
+    stages.append({"name": stage["name"], "ids": list(stage["chapters"])})
+    for key, chapter in stage["chapters"].items():
+        assert key not in chapters and chapter["lessons"], key
+        chapters[key] = [chapter["title"], chapter["description"]]
+        ch_dir = CHAPTERS_DIR / key
+        assert ch_dir.is_dir(), f"Missing chapter folder: {ch_dir}"
+
+        human_list = load(ch_dir / "human.json")
+        agent_map = load(ch_dir / "agent.json")
+        refs_map = load(ch_dir / "refs.json")
+        q_map = load(ch_dir / "questions.json")
+
+        human_by_slug = {item["slug"]: item for item in human_list}
+        assert len(human_by_slug) == len(human_list), f"Duplicate slug in {ch_dir / 'human.json'}"
+
+        for index, slug in enumerate(chapter["lessons"], 1):
+            assert slug not in seen_slugs, f"Duplicate lesson slug across chapters: {slug}"
+            assert slug in human_by_slug, f"{ch_dir / 'human.json'} missing lesson: {slug}"
+            assert slug in agent_map, f"{ch_dir / 'agent.json'} missing lesson: {slug}"
+            assert slug in refs_map, f"{ch_dir / 'refs.json'} missing lesson: {slug}"
+            assert slug in q_map, f"{ch_dir / 'questions.json'} missing lesson: {slug}"
+            seen_slugs.add(slug)
+
+            h = dict(human_by_slug.pop(slug))
+            a = agent_map[slug]
+            raw_refs = refs_map[slug]
+
+            refs = []
+            for r in raw_refs:
+                if "book" in r:
+                    b = library[r["book"]]
+                    r = {
+                        "kind": "book",
+                        "title": b["title"],
+                        "by": b["by"],
+                        "year": b["year"],
+                        "venue": f'{b["publisher"]}' + (f', ISBN {b["isbn"]}' if b.get("isbn") else ""),
+                        "url": r.get("url", b["url"]),
+                        "bookId": r["book"],
+                        **{k: v for k, v in r.items() if k in ("where", "why", "first")},
+                    }
+                else:
+                    r = dict(r)
+                if r.get("doi") and not r.get("url"):
+                    r["url"] = "https://doi.org/" + r["doi"]
+                r["check"] = status(r.get("doi") or r.get("url"))
+                refs.append(r)
+            refs.sort(key=lambda r: not r.get("first"))
+
+            tagline = h["tagline"][0].upper() + h["tagline"][1:]
+            h["tagline"] = tagline if ". " in tagline else tagline.rstrip(".")
+
+            if h.get("brain"):
+                src = dict(h["brain"]["source"])
                 if src.get("doi") and not src.get("url"):
                     src["url"] = "https://doi.org/" + src["doi"]
                 src["check"] = status(src.get("doi") or src.get("url"))
-        c["family"] = f
+                h["brain"] = {**h["brain"], "source": src}
 
-# which concepts cite each library book
+            concept = {
+                **h,
+                "prompt": a["prompt"],
+                "category_id": key,
+                "category": chapter["title"],
+                "position": f"{len(chapters)}.{index}",
+                "refs": refs,
+                "symptoms": a["symptoms"],
+                "engines": a["engines"],
+                "vr": a["vr"],
+                "avoid": a.get("avoid", ""),
+                "verify": a.get("verify", ""),
+                "terms": a.get("terms", []),
+            }
+            concepts.append(concept)
+            questions[slug] = q_map[slug]
+
+        assert not human_by_slug, f"Unused lessons in {ch_dir / 'human.json'}: {list(human_by_slug)}"
+
+# Resolve technique family cross-references (a row's src may point at any ref title across concepts)
+by_title = {r["title"]: r for c in concepts for r in c["refs"]}
+for c in concepts:
+    f = c.get("family")
+    if not f:
+        continue
+    for row in f["rows"]:
+        src = row.get("src")
+        if src and "ref" in src:
+            assert src["ref"] in by_title, f"family {c['slug']}/{row['name']}: no ref titled {src['ref']!r}"
+            row["src"] = {
+                k: by_title[src["ref"]][k]
+                for k in ("kind", "title", "by", "year", "venue", "url", "check")
+                if k in by_title[src["ref"]]
+            }
+        elif src:
+            if src.get("doi") and not src.get("url"):
+                src["url"] = "https://doi.org/" + src["doi"]
+            src["check"] = status(src.get("doi") or src.get("url"))
+
+# Library book citations
 for bid, b in library.items():
     b["id"] = bid
     b["cited"] = [c["slug"] for c in concepts if any(r.get("bookId") == bid for r in c["refs"])]
 
-# case studies: talks and write-ups from shipped games, mapped to concepts
+# Shipped-game case studies
 cases_path = D / "cases.json"
-cases = json.loads(cases_path.read_text(encoding="utf-8")) if cases_path.exists() else []
+cases = load(cases_path) if cases_path.exists() else []
 slugs = {c["slug"] for c in concepts}
 for k in cases:
     k["concepts"] = [s for s in k["concepts"] if s in slugs]
     k["check"] = status(k.get("doi") or k.get("url"))
-questions = load(D / "questions.json")
+
+# Validate questions
 assert slugs == set(questions), "Every lesson needs a question"
 for slug, quiz in questions.items():
     bank = [quiz, *quiz.get("practice", [])]
@@ -122,12 +170,227 @@ for slug, quiz in questions.items():
         answers = item["answers"]
         assert item["question"].strip() and item["why"].strip(), slug
         assert len(answers) == len(set(answers)) == 3 and all(a.strip() for a in answers), slug
-data = {"stages": stages, "questions": questions, "engines": load(D / "engines.json"), "chapters": chapters, "concepts": concepts, "cases": cases, "library": sorted(library.values(), key=lambda b: -len(b["cited"])),
-        "built": __import__("datetime").date.today().isoformat()}
 
-(ROOT / "web/public/handbook/data.js").write_text("window.DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+# --- Canonical relational graph: People, Sources, Books ---
+people_raw = load(D / "people.json") if (D / "people.json").exists() else []
+assert len({p["slug"] for p in people_raw}) == len(people_raw), "Duplicate person slug in data/people.json"
+person_matchers = []
+for p in people_raw:
+    for field in ("slug", "name", "discipline", "role", "knownFor", "bio"):
+        assert p.get(field) and str(p[field]).strip(), f"data/people.json: {p.get('slug')} missing {field}"
+    names = [p["name"], *p.get("aliases", [])]
+    pat = re.compile(r"(?i)(?<![A-Za-z])(?:" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z])")
+    person_matchers.append((p["slug"], pat))
 
-# Markdown export (for agents / skills)
+
+def match_people(byline):
+    if not byline:
+        return []
+    return [slug for slug, pat in person_matchers if pat.search(byline)]
+
+
+# Canonical deduplicated Sources
+sources_by_key = {}
+for c in concepts:
+    for r in c["refs"]:
+        key = r.get("doi") or r["url"]
+        row = sources_by_key.get(key)
+        if not row:
+            row = {
+                "id": slugify(r["title"]),
+                "key": key,
+                **({"kind": r["kind"]} if r.get("kind") else {}),
+                "title": r["title"],
+                "url": r["url"],
+                **({"by": r["by"]} if r.get("by") else {}),
+                **({"year": r["year"]} if r.get("year") not in (None, "") else {}),
+                **({"venue": r["venue"]} if r.get("venue") else {}),
+                **({"why": r["why"]} if r.get("why") else {}),
+                **({"where": r["where"]} if r.get("where") else {}),
+                **({"doi": r["doi"]} if r.get("doi") else {}),
+                **({"check": r["check"]} if r.get("check") else {}),
+                **({"first": True} if r.get("first") else {}),
+                "personSlugs": match_people(r.get("by")),
+                "lessons": [],
+            }
+            sources_by_key[key] = row
+        else:
+            if r.get("first"):
+                row["first"] = True
+            for ps in match_people(r.get("by")):
+                if ps not in row["personSlugs"]:
+                    row["personSlugs"].append(ps)
+
+        if not any(item["slug"] == c["slug"] for item in row["lessons"]):
+            entry = {
+                "slug": c["slug"],
+                "name": c["name"],
+                "chapterId": c["category_id"],
+                **({"terms": c["terms"]} if c.get("terms") else {}),
+                **({"first": True} if r.get("first") else {}),
+                **({"where": r["where"]} if r.get("where") and r.get("where") != row.get("where") else {}),
+                **({"why": r["why"]} if r.get("why") and r.get("why") != row.get("why") else {}),
+            }
+            row["lessons"].append(entry)
+
+canonical_sources = sorted(sources_by_key.values(), key=lambda s: -len(s["lessons"]))
+
+# Canonical merged Books (curated library + cited books)
+concepts_by_slug = {c["slug"]: c for c in concepts}
+books_index = {}
+canonical_books = []
+
+
+def make_book_link(slug, where=None):
+    c = concepts_by_slug.get(slug)
+    if not c:
+        return None
+    return {
+        "slug": c["slug"],
+        "name": c["name"],
+        "chapterId": c["category_id"],
+        **({"terms": c["terms"]} if c.get("terms") else {}),
+        **({"where": where} if where else {}),
+    }
+
+
+def register_book(book):
+    canonical_books.append(book)
+    books_index[normalize_book_key(book["title"])] = book
+    return book
+
+
+sorted_library = sorted(library.values(), key=lambda b: -len(b["cited"]))
+for item in sorted_library:
+    linked = [lnk for s in item["cited"] if (lnk := make_book_link(s))]
+    register_book({
+        "key": item["url"],
+        "title": item["title"],
+        "url": item["url"],
+        **({"by": item["by"]} if item.get("by") else {}),
+        **({"year": item["year"]} if item.get("year") not in (None, "") else {}),
+        **({"publisher": item["publisher"]} if item.get("publisher") else {}),
+        **({"isbn": item["isbn"]} if item.get("isbn") else {}),
+        **({"blurb": item["blurb"]} if item.get("blurb") else {}),
+        "personSlugs": match_people(item.get("by")),
+        "lessons": linked,
+    })
+
+for c in concepts:
+    for r in c["refs"]:
+        if r.get("kind") != "book":
+            continue
+        curated = library.get(r["bookId"]) if r.get("bookId") else None
+        book = books_index.get(normalize_book_key(r["title"])) or (
+            curated and books_index.get(normalize_book_key(curated["title"]))
+        )
+        if not book:
+            book = register_book({
+                "key": r["url"],
+                "title": r["title"],
+                "url": r["url"],
+                **({"by": r["by"]} if r.get("by") else {}),
+                **({"year": r["year"]} if r.get("year") not in (None, "") else {}),
+                **({"publisher": r["venue"]} if r.get("venue") else {}),
+                **({"blurb": r["why"]} if r.get("why") else {}),
+                "personSlugs": match_people(r.get("by")),
+                "lessons": [],
+            })
+        else:
+            for ps in match_people(r.get("by")):
+                if ps not in book["personSlugs"]:
+                    book["personSlugs"].append(ps)
+        existing_link = next((x for x in book["lessons"] if x["slug"] == c["slug"]), None)
+        if existing_link:
+            if r.get("where") and not existing_link.get("where"):
+                existing_link["where"] = r["where"]
+        else:
+            added = make_book_link(c["slug"], r.get("where"))
+            if added:
+                book["lessons"].append(added)
+
+for book in canonical_books:
+    if FREE_BOOK_RE.search(book.get("url", "")) or re.search(r"free online|free to read", book.get("publisher", ""), re.I):
+        book["free"] = True
+
+canonical_books.sort(key=lambda b: -len(b["lessons"]))
+
+# Attach personSlugs to cases & pre-compile Person profiles
+lesson_order_idx = {c["slug"]: idx for idx, c in enumerate(concepts)}
+for k in cases:
+    k["personSlugs"] = match_people(k.get("by"))
+
+for c in concepts:
+    ps_set = []
+    for r in c["refs"]:
+        for ps in match_people(r.get("by")):
+            if ps not in ps_set:
+                ps_set.append(ps)
+    for k in cases:
+        if c["slug"] in k["concepts"]:
+            for ps in k["personSlugs"]:
+                if ps not in ps_set:
+                    ps_set.append(ps)
+    if ps_set:
+        c["personSlugs"] = ps_set
+
+canonical_people = []
+for p in people_raw:
+    pslug = p["slug"]
+    book_keys = [b["key"] for b in canonical_books if pslug in b["personSlugs"]]
+    book_url_set = set(book_keys)
+    source_keys = [
+        s["key"] for s in canonical_sources
+        if pslug in s["personSlugs"] and not (s.get("kind") == "book" and s["url"] in book_url_set)
+    ]
+    case_indices = [idx for idx, k in enumerate(cases) if pslug in k["personSlugs"]]
+    total_works = len(book_keys) + len(source_keys) + len(case_indices)
+    assert total_works > 0, f"data/people.json: {pslug} matched no refs, books, or cases"
+
+    lesson_set = set()
+    for b in canonical_books:
+        if pslug in b["personSlugs"]:
+            lesson_set.update(l["slug"] for l in b["lessons"])
+    for s in canonical_sources:
+        if s["key"] in source_keys:
+            lesson_set.update(l["slug"] for l in s["lessons"])
+    for idx in case_indices:
+        lesson_set.update(cases[idx]["concepts"])
+
+    canonical_people.append({
+        **p,
+        "bookKeys": book_keys,
+        "sourceKeys": source_keys,
+        "caseIndices": case_indices,
+        "lessonSlugs": sorted(lesson_set, key=lambda sl: lesson_order_idx.get(sl, 9999)),
+        "totalWorks": total_works,
+    })
+
+canonical_people.sort(key=lambda p: (-len(p["lessonSlugs"]), -p["totalWorks"], p["name"]))
+
+data = {
+    "stages": stages,
+    "questions": questions,
+    "engines": load(D / "engines.json"),
+    "chapters": chapters,
+    "concepts": concepts,
+    "cases": cases,
+    "library": sorted_library,
+    "sources": canonical_sources,
+    "books": canonical_books,
+    "people": canonical_people,
+    "built": datetime.date.today().isoformat(),
+}
+
+out_json = ROOT / "web/src/generated/handbook.json"
+out_json.parent.mkdir(parents=True, exist_ok=True)
+out_json.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
+# Clean up the retired 3 MB public browser bundle if left over from an earlier build.
+legacy_bundle = ROOT / "web/public/handbook/data.js"
+if legacy_bundle.exists():
+    legacy_bundle.unlink()
+
+# Markdown export (for agents / LLMs)
 md = ["# GameDev Superpowers — Game development references\n", f"Built {data['built']}.\n"]
 cat = None
 for c in concepts:
@@ -156,23 +419,46 @@ for c in concepts:
         md.append("\n**Technique family** (" + c["family"]["intro"] + ")\n")
         for row in c["family"]["rows"]:
             src = row.get("src")
-            md.append(f"- **{row['name']}** ({row['when']}): {row['idea']} Cost: {row['cost']}. Good: {row['good']}. Watch out: {row['bad']}." + (f" [{src['title']}]({src['url']})" if src else ""))
+            md.append(
+                f"- **{row['name']}** ({row['when']}): {row['idea']} Cost: {row['cost']}. Good: {row['good']}. Watch out: {row['bad']}."
+                + (f" [{src['title']}]({src['url']})" if src else "")
+            )
     md.append(f"\n**VR:** {c['vr']}\n")
     if c.get("brain"):
-        b = c["brain"]; md.append(f"**Why it works (brain):** {b['fact']}" + (f" *Caveat: {b['caveat']}*" if b.get("caveat") else "") + f" — [{b['source']['title']}]({b['source']['url']}), {b['source']['by']}, {b['source']['year']}\n")
+        b = c["brain"]
+        md.append(
+            f"**Why it works (brain):** {b['fact']}"
+            + (f" *Caveat: {b['caveat']}*" if b.get("caveat") else "")
+            + f" — [{b['source']['title']}]({b['source']['url']}), {b['source']['by']}, {b['source']['year']}\n"
+        )
 
 # ==term== is a reader-facing highlight on the website; the agent bundle gets plain text.
 (ROOT / "web/public/gamedev-superpowers.md").write_text(re.sub(r"==([^=\n]+?)==", r"\1", "\n".join(md)), encoding="utf-8")
 
 # README.md states these totals in prose; a reworded sentence must fail here, not go stale.
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-for noun, total in (("game development techniques", len(concepts)), ("chapters", len(chapters)), ("skills", len(load(D / "skills.json"))),
-                    ("projects to build from scratch", len(load(D / "builds.json")["builds"])), ("case studies", len(cases))):
+for noun, total in (
+    ("game development techniques", len(concepts)),
+    ("chapters", len(chapters)),
+    ("skills", len(load(D / "skills.json"))),
+    ("projects to build from scratch", len(load(D / "builds.json")["builds"])),
+    ("case studies", len(cases)),
+):
     readme, found = re.subn(rf"\b\d+ {noun}\b", f"{total} {noun}", readme)
     assert found == 1, f"README.md should state the number of {noun} once, found {found}"
 (ROOT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
 
 n = sum(len(c["refs"]) for c in concepts)
-bad = [(c["slug"], r["title"]) for c in concepts for r in c["refs"] + ([c["brain"]["source"]] if c.get("brain") else []) + [row["src"] for row in (c.get("family") or {}).get("rows", []) if row.get("src")] if r["check"] in ("broken", "unchecked")]
+bad = [
+    (c["slug"], r["title"])
+    for c in concepts
+    for r in c["refs"]
+    + ([c["brain"]["source"]] if c.get("brain") else [])
+    + [row["src"] for row in (c.get("family") or {}).get("rows", []) if row.get("src")]
+    if r["check"] in ("broken", "unchecked")
+]
 bad += [(k["game"], k["title"]) for k in cases if k["check"] in ("broken", "unchecked")]
-print(f"{len(concepts)} concepts, {n} references, {len(library)} books. Unverified: {bad or 'none'}")
+print(
+    f"{len(concepts)} concepts, {n} references ({len(canonical_sources)} unique sources), "
+    f"{len(library)} books, {len(canonical_people)} people. Unverified: {bad or 'none'}"
+)

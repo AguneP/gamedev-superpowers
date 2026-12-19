@@ -1,0 +1,606 @@
+[
+ {
+  "slug": "input-actions",
+  "num": "314",
+  "name": "Input actions and bindings",
+  "level": "intro",
+  "tagline": "Let two controls mean jump without jumping twice",
+  "text": "You hold jump on the keyboard and press the gamepad button too. Should that spend a second jump? An ==action== gives both buttons one meaning. A ==pressed edge== happens when the combined state changes from up to down. Menus can change the active controls, so you also need a rule for buttons held across the switch.",
+  "sections": [
+   [
+    "Implementation example",
+    "Hold one control, add the other, then release just one. Jump stays down until both controls are up. Count rising edges separately from how many updates see a held button."
+   ],
+   [
+    "Common mistakes",
+    "Reading only the end-of-frame state loses a quick press and release. Process events in order and queue the resulting edges for the consumer."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ]
+  ]
+ },
+ {
+  "slug": "state-machine",
+  "num": "25",
+  "name": "Finite state machine",
+  "level": "intro",
+  "tagline": "Be in one state at a time",
+  "text": "Your character attacks in midair despite a ground-only rule. The code has one switch for running, one for jumping and one for attacking, and nothing stops two being on together. Three switches allow eight combinations, a fourth makes sixteen, and you only planned for a few of them.\n\nA ==state machine== keeps one value instead: idle, running, jumping, falling or attacking. Each state lists the events it answers and where each one leads. Jumping has no entry for attack, so pressing the button in the air does nothing. You did not have to remember to forbid it. Moving along one of those lines is a ==transition==, and it gives you one reliable place to clean up, such as switching off the sword when the character is hurt.\n\nTake over in the demo: jump with Space, then press X before you land. The top robot jumps and attacks at once and glitches. The bottom one ignores the press. The same strictness becomes a burden when two things really are independent. Five movement states and three aiming states make fifteen combined ones, so give aiming its own small machine.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for characters, doors, menus, match phases and enemies with a handful of modes. With more than about ten states, or with behavior shared by many, use nested states or a behavior tree. If two things are independent, such as walking and aiming, use two small machines."
+   ],
+   [
+    "Implementation example",
+    "```\nrules = {\n    IDLE: { move: RUN,  jump: AIR, attack: SWING },\n    RUN:  { stop: IDLE, jump: AIR, attack: SWING },\n    AIR:  { land: IDLE },\n    SWING:{ done: IDLE, hurt: STUN },\n}\n\nfunction send(event):\n    next = rules[state][event]\n    if next == none: return\n    state.exit(); state = next; state.enter()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Keeping the old flags next to the machine, which brings the impossible combinations back. Changing state in the middle of an update and then running the rest of the old state's code. Putting cleanup, such as turning a hitbox off, in one transition and not in the exit code, so it is skipped when the character is hurt. Adding a state for every combination of walk and weapon."
+   ]
+  ],
+  "related": [
+   [
+    "behavior-trees",
+    "Behavior trees and utility AI"
+   ],
+   [
+    "animation-blending-ik",
+    "Animation blending and IK"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "gameplay-ability-system",
+    "Ability systems: tags, costs, cooldowns"
+   ]
+  ]
+ },
+ {
+  "slug": "camera-system",
+  "num": "315",
+  "name": "Camera selection and blending",
+  "level": "core",
+  "tagline": "Choose one view when several cameras want control",
+  "text": "The boss enters and the picture flickers between two views. Each camera can propose a shot, but a single ==camera manager== decides which wins. A ==blend== then moves from the current picture to that shot. A longer blend softens the handoff but can leave a fast player outside the frame.",
+  "sections": [
+   [
+    "Implementation example",
+    "Give normal follow priority 10 and the boss shot 20. Interrupt the blend halfway. Starting from the camera you actually see avoids a jump back to the old target. Decide how equal priorities break ties before changing update order."
+   ],
+   [
+    "Common mistakes",
+    "A smooth path between clear endpoints can still pass through a wall. Check the blended camera and its line of sight after target selection."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "particle-system",
+    "Particle system"
+   ]
+  ]
+ },
+ {
+  "slug": "particle-system",
+  "num": "24",
+  "name": "Particle system",
+  "level": "core",
+  "tagline": "Many small sprites from one set of rules",
+  "text": "The bonfire runs out of sparks halfway through a burst. A ==particle system== spawns short-lived pieces and updates each until its lifetime ends. At 100 sparks a second with a two-second life, about 200 coexist before bursts. Reserving more slots prevents dropped sparks, but overlapping transparent pixels can still dominate the GPU cost.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for anything loose and short-lived: dust, sparks, smoke, leaves, magic. Run it on the GPU once you need tens of thousands. Use an animated sprite for one explosion that must look the same every time, and real objects for debris the player can touch."
+   ],
+   [
+    "Implementation example",
+    "```\nowed += RATE * dt\nwhile owed >= 1:\n    owed -= 1\n    p = pool.takeFree()\n    if p: p.start(position, randomCone(SPREAD) * random(SPEED), random(LIFE))\n\nfor p in pool.alive:\n    p.velocity += (GRAVITY - p.velocity * DRAG) * dt\n    p.position += p.velocity * dt\n    p.age += dt\n    p.size = sizeOverLife(p.age / p.life)\n    if p.age >= p.life: pool.free(p)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Spawning a fixed number per frame, so the fire is twice as thick at 120 fps. Adding more particles when bigger or better textures would do. Filling the screen with large transparent sprites, which hurts the GPU far more than the simulation does. Giving every particle the same lifetime, so the whole cloud vanishes at once."
+   ]
+  ],
+  "related": [
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "billboarding",
+    "Billboarding"
+   ],
+   [
+    "easing",
+    "Easing"
+   ]
+  ],
+  "family": {
+   "intro": "A particle effect has two separate choices: where the simulation runs and what each particle is drawn as. The rows start with the simulation and then go through the rendering options.",
+   "rows": [
+    {
+     "name": "CPU particles",
+     "when": "1983 →",
+     "idea": "Each frame the CPU spawns, ages and moves particles in a pool, then uploads their positions to draw as billboards.",
+     "cost": "low for hundreds to a few thousand; CPU time and upload grow with the count",
+     "good": "full control: collision with the game world, events and gameplay hooks, easy to debug",
+     "bad": "the count is capped by CPU time and the per-frame upload",
+     "src": {
+      "ref": "Particle Systems — A Technique for Modeling a Class of Fuzzy Objects"
+     }
+    },
+    {
+     "name": "GPU particles",
+     "when": "2014 (compute)",
+     "idea": "Keep particle state in GPU buffers. A compute shader spawns, integrates and collides particles against the depth buffer, sorts them with a bitonic sort, and draws them with indirect arguments.",
+     "cost": "low CPU cost; GPU time grows with the count, into tens of thousands and beyond",
+     "good": "very large counts with almost no CPU work, and depth-buffer collision",
+     "bad": "the CPU cannot easily read the state back for gameplay; the world is only seen through depth; sorting for blending costs",
+     "src": {
+      "kind": "talk",
+      "title": "Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems",
+      "by": "Gareth Thomas (AMD)",
+      "year": 2014,
+      "venue": "GDC 2014",
+      "url": "https://gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX"
+     }
+    },
+    {
+     "name": "Soft particles",
+     "when": "2007",
+     "idea": "In the sprite's pixel shader, read the scene depth and fade alpha by the gap between the sprite and the surface behind it, so the quad does not cut a hard line through the floor.",
+     "cost": "low; one depth read per particle pixel",
+     "good": "smoke and fog meet walls and floors without visible quad edges",
+     "bad": "needs readable scene depth (often a copy); does not reduce overdraw; large sprites that intersect each other still show lines",
+     "src": {
+      "kind": "paper",
+      "title": "Soft Particles",
+      "by": "Tristan Lorach (NVIDIA)",
+      "year": 2007,
+      "venue": "NVIDIA DirectX 10 SDK white paper",
+      "url": "https://developer.download.nvidia.com/whitepapers/2007/SDK10/SoftParticles_hi.pdf"
+     }
+    },
+    {
+     "name": "Flipbook with motion-vector blending",
+     "when": "2010s →",
+     "idea": "Play a sprite sheet of a baked simulation. Between two frames, warp each one along stored motion vectors and cross-fade, so a sheet with few frames still moves smoothly. In Unity's VFX Graph this is the Flipbook Motion Blend UV mode.",
+     "cost": "low; a few texture samples per pixel and memory for the sheet and the vectors",
+     "good": "film-quality fire, smoke and explosions at low runtime cost, smooth with fewer frames",
+     "bad": "a fixed look that does not react to wind, lights or gameplay; needs a bake pipeline for the vectors",
+     "src": {
+      "kind": "docs",
+      "title": "Flipbook Player Block (Visual Effect Graph)",
+      "by": "Unity Technologies",
+      "year": 2024,
+      "venue": "Unity Visual Effect Graph manual",
+      "url": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-FlipbookPlayer.html"
+     }
+    },
+    {
+     "name": "Mesh particles",
+     "when": "2010s →",
+     "idea": "Each particle draws a small 3D mesh (debris, shards, leaves, rocks) instead of a billboard, instanced from the same particle data.",
+     "cost": "medium; triangles multiplied by the particle count",
+     "good": "correct perspective, rotation, depth and shadows; reads as solid objects",
+     "bad": "much heavier than sprites per particle; needs its own LOD or a low count",
+     "src": {
+      "kind": "docs",
+      "title": "Output Particle Mesh Context",
+      "by": "Unity Technologies",
+      "year": 2024,
+      "venue": "Unity Visual Effect Graph manual",
+      "url": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Context-OutputParticleMesh.html"
+     }
+    },
+    {
+     "name": "Lit particles (six-way lighting)",
+     "when": "2023, Unity VFX Graph",
+     "idea": "Bake smoke lighting from six directions into textures. At runtime, weight them by the scene's light directions, so a flat sprite shades like a volume under moving lights.",
+     "cost": "low to medium; extra texture samples per pixel and a baking step",
+     "good": "smoke, dust and clouds react to lights from any side without simulating a volume",
+     "bad": "diffuse only (reflection probes do not affect it); a bake per effect; not real shadowing",
+     "src": {
+      "kind": "article",
+      "title": "Realistic smoke lighting with 6-way lighting in VFX Graph",
+      "by": "Mathieu Muller (Unity)",
+      "year": 2023,
+      "venue": "Unity blog",
+      "url": "https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "object-pooling",
+  "num": "27",
+  "name": "Object pooling",
+  "level": "core",
+  "tagline": "Reuse objects to avoid creating new ones",
+  "text": "A recycled projectile curves toward the last enemy it chased. Nobody told it to: the bullet was reused, and its old target came with it. That is the typical bug of an ==object pool==, a set of bullets built while the level loads and handed out again and again.\n\nThe pool exists because building and discarding has a cost. In a language with a ==garbage collector==, every discarded bullet becomes work for later, and that work can arrive as one long frame in the middle of a fight. A pool creates no garbage while you shoot. Firing takes an idle bullet, resets every field and switches it on. When the bullet expires, it goes back.\n\nTo size the pool, multiply the fire rate by the time each bullet lives. In the demo, a bullet crosses the screen in about 0.63 seconds, so 120 shots a second keep about 76 in use. Hold to fire 400 a second and you need around 250, so the pool of 150 runs out. Raise it to 280 and the misses stop. Those extra slots take up memory even while the weapon is idle, and you still have to choose what happens on the day the pool is empty. The pauses in the demo are modeled, so measure your own game before adding a pool.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for things that come and go many times a second: bullets, hit effects, damage numbers, sounds, rows in a long list. Skip it for things created once per level. Measure first in C++ or Rust, where freeing memory does not pause the game and the gain is smaller."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction fire(position, velocity):\n    b = pool.take()\n    if b == none: return\n    b.position = position\n    b.velocity = velocity\n    // everything\n    b.age = 0; b.alreadyHit.clear(); b.trail.reset()\n    b.active = true\n\nfunction expire(b):\n    b.active = false\n    pool.giveBack(b)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Resetting the position but not the rest, so a new bullet appears with an old trail, an old target or half its life gone. Returning the same object twice, which hands it to two owners. Keeping a reference to a missile after it went back, and then following whatever it became. Making the pool huge just in case and paying for memory nobody uses."
+   ]
+  ],
+  "related": [
+   [
+    "garbage-collection-hitches",
+    "Garbage collection hitches"
+   ],
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ]
+ },
+ {
+  "slug": "seeded-noise",
+  "num": "28",
+  "name": "Seeded noise",
+  "level": "core",
+  "tagline": "The same number always builds the same world",
+  "text": "A hill changes shape when you approach from the other side. The generator was taking numbers from one shared random sequence, like tickets from a roll. Walk east first and the eastern chunk gets the first tickets. Walk west first and it gets different ones, so it builds a different hill.\n\n==Seeded noise== has no roll. It puts the world coordinate and a ==seed== through a fixed function, so the same place gives the same height in any order. Neighboring points get similar values, which makes slopes instead of static. One layer looks like smooth blobs, so you add ==octaves==: each new layer has twice the detail and half the strength. The first makes the hills and the later ones roughen their edges.\n\nChange the seed in the demo, then set it back to 42 and the first map returns. Drop Octaves to 1 to lose the ragged coast, then raise it again. Every octave is paid for at every point: a 64 by 64 chunk with four octaves takes 16,384 samples. The save file gets smaller in return, because it needs only the seed, the generator version and what the player changed.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for terrain, caves, clouds, forests, star fields, and for small variation such as rotated rocks. The same trick gives daily challenges, where everyone plays one map. Design the important places by hand, because noise makes ground and not landmarks."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction height(x, y, seed):\n    total = 0; strength = 1; scale = 0.01; sum = 0\n    for layer in 0..3:\n        total += noise2D(x * scale, y * scale, seed + layer) * strength\n        sum   += strength\n        strength *= 0.5\n        scale    *= 2\n    return total / sum\n```"
+   ],
+   [
+    "Common mistakes",
+    "Calling the engine's global random function somewhere in the generator, so one new particle effect changes the map. Changing the generator after release without a version, which moves the mountains under the player's house. Sampling noise only at whole numbers, where many versions return zero. Generating chunks from a running random stream, so the world depends on the direction you walked."
+   ]
+  ],
+  "related": [
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "loot-tables-and-pity",
+    "Loot tables and pity systems"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ]
+  ]
+ },
+ {
+  "slug": "gameplay-ability-system",
+  "num": "77",
+  "name": "Ability systems: tags, costs, cooldowns",
+  "level": "core",
+  "tagline": "one set of rules for every action",
+  "text": "Silence stops fireballs from the hotbar but a shortcut still casts one. An ==ability== owns a single activation check for every input route. ==Tags== describe states like silence, while effects supply costs and cooldowns. Central rules reduce divergent behavior but make overlapping effects harder to trace unless you record who granted each tag.",
+  "sections": [
+   [
+    "When to use it",
+    "Action games and RPGs with many abilities, buffs and status effects, especially with multiplayer or many designers adding content. A platformer with three moves does not need a framework."
+   ],
+   [
+    "Implementation example",
+    "```\nability Fireball { cost: Mana 20; cooldown: 4 s; blockedBy: [State.Stunned, State.Silenced]; requires: [Weapon.Staff] }\ncanActivate(owner, ab):\n    return owner.tags.hasAll(ab.requires) and not owner.tags.hasAny(ab.blockedBy)\n       and owner.attr[ab.costAttr] >= ab.cost and not owner.tags.has(ab.cooldownTag)\nactivate(owner, ab):\n    if not canActivate(owner, ab): return Fail(reason)\n    applyEffect(owner, Cost(ab)); applyEffect(owner, Cooldown(ab.cooldownTag, ab.cooldown))\n    ab.run(owner)\n// a stun is just an effect that grants State.Stunned for 2 s; every ability respects it\n```"
+   ],
+   [
+    "Common mistakes",
+    "Checking stun, silence and death separately inside every ability, so one is always forgotten. Cooldowns stored as ad-hoc timers that save games and network replication miss. Effects that modify attributes permanently with no way to remove them. Adopting a full framework (like Unreal's GAS) for a game with five actions."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ]
+  ]
+ },
+ {
+  "slug": "animation-blending-ik",
+  "num": "50",
+  "name": "Animation blending and IK",
+  "level": "core",
+  "tagline": "feet that land on the ground",
+  "text": "At jogging speed the legs pop from walk to run. A ==blend space== mixes poses according to speed, but only looks natural if both clips plant the same foot at the same time. ==Foot IK== then adjusts the result to meet the floor. Each extra clip and ground query adds work, especially in crowds.",
+  "sections": [
+   [
+    "When to use it",
+    "Blending for every locomotion set and for transitions between actions. Foot IK for any character that walks on uneven ground; hand IK for holding weapons with two hands and touching handles or walls."
+   ],
+   [
+    "Implementation example",
+    "```\nweights = blendSpace.evaluate(speed)                  // e.g. walk 0.4, run 0.6\npose = blend(clips, weights, normalizedTime)\nfor foot in [left, right]:\n    hit = raycast(foot.position + up * 0.5, down, 1.0)\n    target = hit.point + up * footHeight\n    (hipAngle, kneeAngle) = twoBoneIK(thigh, shin, target)\npelvis.y -= max(0, footOffsetLeft, footOffsetRight)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blending clips with different stride timing (feet cross and slide). Raycasting from the animated foot, which is already under the ground. Forgetting to lower the pelvis, so one leg over-stretches. Running foot IK at full weight while jumping. No damping, so the feet jitter on noisy collision."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
+   ]
+  ]
+ },
+ {
+  "slug": "async-asset-loading",
+  "num": "75",
+  "name": "Soft references and async loading",
+  "level": "core",
+  "tagline": "load it before you need it, off the main thread",
+  "text": "The door opens smoothly unless it leads to a boss you have never seen. Reading a 300 MB arena from a 500 MB/s drive takes 0.6 seconds. If the game waits for it, that is 36 missed frames at 60 fps, and the screen freezes with your hand on the door.\n\nThe read takes just as long when you start it early, but the player spends that time walking. An ==asynchronous load== runs in the background while the game keeps drawing. A ==soft reference== makes that possible: it stores the boss's name or path, not the boss. An ordinary reference pulls the model, its textures and its sounds into memory as soon as the object that holds it loads.\n\nIn the demo, both players walk to the same door and only the moment of the request differs. Switch the storage to the 100 MB/s hard drive. The arena now needs 3 seconds, the corridor gives a little less, and the lower door has to wait. Request it from 280 px away and it opens on time. Starting early has its own cost: a player who turns back has filled memory for nothing. Creating the actors and uploading textures can still cause a hitch after the file has been read.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game larger than a prototype: open worlds, level transitions, character customisation, ability VFX and anything spawned on demand. Small games that fit in memory can load everything up front."
+   ],
+   [
+    "When the whole map loads at startup",
+    "Use chunk streaming if the load grows with the world. Resolve the spawn first, load its neighbors before enabling movement, then request nearby cells asynchronously and release cells beyond a wider radius. Drain both creation and destruction queues under a frame budget. Keep changes outside the instances by cell and stable object ID and restore them on return. Disabling every visited cell grows memory without bound."
+   ],
+   [
+    "Implementation example",
+    "```\n// soft reference: a path, not a loaded object\nSoftPtr<Mesh> bossMesh = \"/Game/Bosses/Dragon.Dragon\"\nonPlayerEntersArenaTrigger():                       // ~10 s before the boss appears\n    handle = assetManager.loadAsync(bossMesh, priority = High)\nonBossSpawn():\n    if handle.done: spawn(boss, handle.get())\n    else: spawn(boss, placeholderMesh); handle.onDone(swapMesh)\nonArenaExit(): handle.release()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard references from the player or game mode that pull most of the game into memory. Loading synchronously on demand (LoadObject / Resources.Load) in gameplay, which hitches. Requesting the asset at the moment it is needed instead of ahead. Never releasing handles, so memory only grows. Not testing on the slowest storage you ship on."
+   ]
+  ],
+  "related": [
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ]
+ },
+ {
+  "slug": "chunk-streaming",
+  "num": "22",
+  "name": "Chunk streaming",
+  "level": "core",
+  "tagline": "Load the world around the player",
+  "text": "Walk back and forth across a bridge and the same village loads repeatedly. ==Chunk streaming== keeps nearby pieces of the world resident. A larger unload radius than load radius adds ==hysteresis==, so turning around reuses what you just saw. Keeping that extra ring costs memory, especially at corners.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the world is too big for memory or takes too long to load in one go. A level that loads in two seconds does not need it. Plan for it early, because saves, AI and quests all have to handle places that are not loaded."
+   ],
+   [
+    "What survives eviction",
+    "Resolve the saved spawn before requesting the first ring. Hold movement until its ground and neighbors are live. Keep changes in a small table outside the scene, keyed by cell and a stable object ID within that cell. Record changes as they happen or capture them before eviction. Restore appearance, collisions and interaction flags before enabling the new instance, without replaying the action or its rewards. A session table works without a new disk format. If inventory persists on disk, save world changes with it to keep them consistent.\n\nDeactivating every visited chunk still retains the world. Release distant instances and their handles. Ignore and release late results for cells no longer wanted. Budget both creation and teardown on the main thread. In Unity, Resources.LoadAsync requests an existing Resources prefab in the background but Instantiate still needs its own budget."
+   ],
+   [
+    "Implementation example",
+    "```\non playerEnteredChunk(center):\n    for c in chunksWithin(center, LOAD).sortedBy(distanceTo(center)):\n        if not world.has(c): loader.request(c)\n    for c in world.loaded:\n        if distance(c, center) > LOAD + 1: world.release(c)\n\nevery frame:\n    loader.activateFinished(maxTime: 1.5 ms)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Loading in the background, then creating five hundred objects in one frame, which still causes a hitch. Releasing a chunk before its changes are saved. Letting a fast vehicle outrun the loader; load further ahead in the direction of travel. Placing objects far from the origin in single precision, where they start to shake after a few kilometers."
+   ]
+  ],
+  "related": [
+   [
+    "async-asset-loading",
+    "Soft references and async loading"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ]
+  ]
+ },
+ {
+  "slug": "save-games",
+  "num": "78",
+  "name": "Save games",
+  "level": "core",
+  "tagline": "Keep a usable checkpoint through an interrupted write",
+  "text": "The power cuts during autosave and yesterday’s checkpoint disappears too. A ==snapshot== records durable game state using stable IDs. Writing a separate candidate, validating it and publishing it with a supported ==atomic replacement== keeps a partial write away from the live slot. You need space for both copies and platform-specific durability checks.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with progress. Console certification requires handling failed and interrupted saves, and live games that patch need version migration from day one."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct SaveV3 { int version = 3; Guid playerId; Vec3 pos; int gold; List<Guid> openedChests; Settings settings; }\nsave(state):\n    bytes = serialize(toSave(state)); bytes += checksum(bytes)\n    write(\"slot1.tmp\", bytes); flush()\n    atomicRename(\"slot1.tmp\", \"slot1.sav\")       // old save survives any crash before this line\nload():\n    d = read(\"slot1.sav\"); if not checksumOk(d): d = read(\"slot1.bak\")\n    while d.version < CURRENT: d = migrate[d.version](d)   // v1 -> v2 -> v3\n```"
+   ],
+   [
+    "Common mistakes",
+    "Serializing engine objects directly, so any code change breaks old saves. No version number, so migration is impossible. Overwriting the only save in place. Saving on the main thread, which hitches. Saving object pointers or spawn indices instead of stable IDs. Never testing loading a save from an old build."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "async-asset-loading",
+    "Soft references and async loading"
+   ]
+  ]
+ },
+ {
+  "slug": "save-migrations",
+  "num": "316",
+  "name": "Save formats and migrations",
+  "level": "deep",
+  "tagline": "Carry a player’s inventory across a patch",
+  "text": "A patch changes inventory slots from numbers to item names. An old save still parses, but the sword becomes a potion. A ==schema version== tells the loader how to interpret those bytes. A ==migration== converts one known layout to the next before gameplay reads it. Every released version adds fixtures you must keep testing.",
+  "sections": [
+   [
+    "Implementation example",
+    "Version 1 stores item 2. The old catalog says 2 meant sword. Version 2 stores the stable key sword. Version 3 adds quantity, defaulting to one. Running both conversions preserves the item even if today’s catalog is sorted differently."
+   ],
+   [
+    "Common mistakes",
+    "Missing and explicitly zero are different. Keep the original bytes if a version is newer than the reader or validation fails."
+   ]
+  ],
+  "related": [
+   [
+    "save-games",
+    "Save games"
+   ],
+   [
+    "script-vm",
+    "A tiny scripting VM"
+   ]
+  ]
+ },
+ {
+  "slug": "script-vm",
+  "num": "317",
+  "name": "A tiny scripting VM",
+  "level": "deep",
+  "tagline": "Pause a scripted patrol and resume at the right instruction",
+  "text": "A patrol script waits at a gate and the whole game freezes. A ==virtual machine== reads small instructions from a program. Each guard owns a ==program counter== and can yield until the next tick while other guards continue. An instruction budget bounds runaway loops, but expensive host calls still need limits.",
+  "sections": [
+   [
+    "Implementation example",
+    "Let two guards share MOVE, WAIT and JUMP instructions. Advance the counter before waiting so a resumed guard does not restart the pause. Change the jump destination to itself and watch a bounded interpreter return control to the game."
+   ],
+   [
+    "Common mistakes",
+    "Yielding is scheduling, not isolation. Validate opcodes, branch targets and host capabilities before executing untrusted data."
+   ]
+  ],
+  "related": [
+   [
+    "save-migrations",
+    "Save formats and migrations"
+   ],
+   [
+    "fixed-point-math",
+    "Fixed-point math"
+   ]
+  ]
+ },
+ {
+  "slug": "fixed-point-math",
+  "num": "105",
+  "name": "Fixed-point math",
+  "level": "deep",
+  "tagline": "Trade range for predictable rounding",
+  "text": "Two replays drift after tiny rounding differences change a collision. ==Fixed-point arithmetic== stores an integer number of equal-sized units. With 16 fractional bits each unit is 1/65,536. Every machine must still agree on rounding, overflow and update order. More fractional bits leave fewer for the size of the world.",
+  "sections": [
+   [
+    "When to use it",
+    "Lockstep or rollback games, replays that must play back identically, simulations shared between different CPUs or compilers, and audio or DSP code on hardware without a fast FPU. Not worth it for rendering or any code whose results never need to match across machines; floats are faster to write and fast enough on modern hardware."
+   ],
+   [
+    "Implementation example",
+    "```\nFRAC = 16; ONE = 1 << FRAC                 // 16.16 like DOOM\nfromInt(i)   = i << FRAC\ntoFloat(x)   = x / ONE                      // display only\nmul(a, b)    = (int64(a) * b) >> FRAC       // widen first or it overflows\ndiv(a, b)    = (int64(a) << FRAC) / b\n\nANGLES = 8192\nsinTable = [round(sin(2*pi*i/ANGLES) * ONE) for i in 0..ANGLES-1]   // built offline\nsinFixed(angle) = sinTable[(angle >> SHIFT) & (ANGLES - 1)]\n\n// position update in a lockstep tick\npos += mul(vel, DT_FIXED)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Multiplying two 32-bit fixed values in 32 bits, which overflows for anything above 1.0 x 1.0 in magnitude ranges. Picking one scale for everything, so world positions overflow while small velocities round to zero. Converting from float at runtime inside the simulation, which brings back float differences. Mixing signed shifts and rounding modes across compilers. Building the lookup table at startup with the platform sin(), which can differ by machine, instead of shipping it as data. Note that the released Linux DOOM source divides via double in FixedDiv2, so even classic 'fixed-point' code is not automatically float-free."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "data-oriented-design",
+    "Data-oriented design"
+   ],
+   [
+    "audio-attenuation",
+    "Audio attenuation"
+   ]
+  ]
+ }
+]
