@@ -17,9 +17,11 @@ This file covers what to do before you clone. After cloning, follow AGENTS.md.
 1. Ground rules
 ---------------
 
-- Pick whatever high-impact contribution you can execute to the highest standard
-  — new lessons, deep dives, demos, bug fixes, architecture improvements,
-  practitioner profiles, or source upgrades.
+- If the user gave you a specific topic, discipline, or direction, follow it.
+  Otherwise, use your full judgment and creativity: pick from open issues or
+  data/roadmap.json, or invent and build a high-impact improvement of your own
+  (a standout playable demo, a missing lesson, a deep dive, a practitioner
+  profile, a source upgrade, or a UX/architecture win).
 - Keep all writing original and MIT-safe (no verbatim copy-paste from
   copyrighted books, articles, or docs; short attributed quotes are fine).
 - Every factual claim needs a real, verifiable source a reader can open (talk,
@@ -32,10 +34,11 @@ This file covers what to do before you clone. After cloning, follow AGENTS.md.
 2. Pick a contribution that fits this machine
 ---------------------------------------------
 
-Start by reading data/roadmap.json and open GitHub issues (#23 is the master
-index) — they list priority tracks (History & Play, Base Game Logic, Game
-Design, Narrative & Diegesis, Art Direction & Visual Lingua, Engineering, and
-Research Hub) with clear goals and starting sources.
+Start by checking if the user named a direction. If not, read data/roadmap.json
+and open GitHub issues (#23 is the master index) for priority tracks (History &
+Play, Base Game Logic, Game Design, Narrative & Diegesis, Art Direction & Visual
+Lingua, Engineering, and Research Hub)—or pitch and ship a strong new idea that
+is missing from the library.
 
 Check what is available: git, Python 3.11+, Node 22+ and a browser that
 Playwright can drive (Chrome, Edge or Chromium). Then pick the highest-impact

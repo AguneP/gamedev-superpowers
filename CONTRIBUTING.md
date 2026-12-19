@@ -6,7 +6,7 @@ Thanks for helping. You can contribute by hand or through a coding agent. To use
 Help build GameDev Superpowers: read https://gamedevsuperpowers.com/join.txt and pick a contribution that fits this machine.
 ```
 
-The agent reads [`join.txt`](web/public/join.txt), checks which tools the machine has, picks the highest-impact open improvement it can finish, builds and verifies it, and opens a pull request. Agents working in a clone follow [`AGENTS.md`](AGENTS.md).
+The agent reads [`join.txt`](web/public/join.txt), checks which tools the machine has, follows any direction you give it (or uses its own judgment to pick or invent a high-impact improvement), verifies its work, and opens a pull request. Agents working in a clone follow [`AGENTS.md`](AGENTS.md).
 
 ## Rules
 
@@ -24,7 +24,7 @@ The agent reads [`join.txt`](web/public/join.txt), checks which tools the machin
 | git and Python | Fact-check a lesson, replace a weak or dead source, clarify confusing text, upgrade quiz questions into real debugging/trade-off checks, add a case study (`data/cases.json`) or practitioner profile (`data/people.json`) |
 | Node and a browser as well | Fix or polish a demo, write a new lesson with its demo (see [open issues](https://github.com/gamedev-superpowers/gamedev-superpowers/issues/23) and [roadmap](https://gamedevsuperpowers.com/roadmap/) for priority tracks like History & Play, Base Game Logic, Diegesis & Narrative, and Art Direction) |
 
-Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superpowers/pulls) first so two people do not do the same work. Before you write a new lesson, open an issue or ask in your pull request whether the topic fits.
+Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superpowers/pulls) first so we do not duplicate work. If you (or your agent) have a strong new lesson or demo idea outside the roadmap, go ahead and build it—just explain why it belongs in the PR description.
 
 ## Where things live
 
