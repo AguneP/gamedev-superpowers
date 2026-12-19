@@ -538,6 +538,7 @@
   define('normals', {
     h: 360,
     fidelity: 'live-gpu',
+    tip: 'Drag to orbit the hill, double-click to reset',
     hint: 'A lit hill with its normals drawn as cyan lines; the bulb circles it. Green faces count as walkable floor (normal.y above the threshold), red ones are too steep.',
     params: [
       { k: 'th', label: 'Walkable if normal.y >', min: 0, max: 1, step: 0.01, v: 0.8 },
@@ -551,8 +552,9 @@
       { k: 'lines', label: 'Show normal lines', type: 'bool', v: true },
     ],
     init: () => ({ t: 0 }),
-    update(S, dt) {
+    update(S, dt, P, I) {
       S.t += dt;
+      GL.orbitInput(S, I);
     },
     hill(smooth, th) {
       const key = `${smooth}|${th}`;
@@ -661,6 +663,7 @@
         a = S.t * 0.7;
       g.light.position.set(Math.sin(a) * 3.6, 1.9, Math.cos(a) * 1.8);
       g.bulb.position.copy(g.light.position);
+      GL.orbitCam(g.cam, S, [0, 0.54, 0]);
       const pct = hill.v.map((x) => Math.round(x.walk * 100)),
         slope = deg(Math.acos(P.th)).toFixed(0);
       U.lanes(

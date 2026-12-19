@@ -166,6 +166,7 @@
   };
   define('normal-map', {
     h: 400,
+    tip: 'Drag to orbit the big view, double-click to reset',
     hint: 'One flat square (2 triangles) lit by a moving light. The small view on the right looks at the same square from the side.',
     params: [
       { k: 'str', label: 'Normal strength', min: 0, max: 3, step: 0.1, v: 1.2 },
@@ -173,8 +174,10 @@
       { k: 'wire', label: 'Show the triangles', type: 'bool', v: false },
     ],
     init: () => ({ t: 0 }),
-    update(S, dt) {
+    update(S, dt, P, I) {
       S.t += dt;
+      // the square is one-sided, so keep the view in front of it
+      GL.orbitInput(S, I, null, { yaw: 1.2 });
     },
     scene() {
       if (this._g) return this._g;
@@ -255,6 +258,7 @@
       g.bulb.position.copy(g.light.position);
       g.quad.rotation.y = 0.16 + 0.14 * Math.sin(S.t * 0.35);
       g.wire.visible = P.wire;
+      GL.orbitCam(g.cam, S, [0, 0, 0], { minElev: -0.5, maxElev: 0.9 });
       g.mats[1].normalScale.set(P.str, P.flip ? -P.str : P.str);
       U.lanes(
         ctx,
@@ -296,10 +300,10 @@
 
   // ---------- PBR maps ----------
   define('pbr-maps', {
-    h: 320, hint: 'Turn a map off to see what it was doing. Without the metal map, the chips turn back into paint.',
+    h: 320, tip: 'Drag the sphere to orbit, double-click to reset', hint: 'Turn a map off to see what it was doing. Without the metal map, the chips turn back into paint.',
     params: [{ k: 'useR', label: 'Roughness map', type: 'bool', v: true }, { k: 'useM', label: 'Metallic map', type: 'bool', v: true }, { k: 'rough', label: 'Roughness (when the map is off)', min: 0, max: 1, step: 0.05, v: 0.5 },
       { k: 'metal', label: 'Metallic (when the map is off)', min: 0, max: 1, step: 0.05, v: 0 }, { k: 'env', label: 'Environment lighting', type: 'bool', v: true }],
-    init: () => ({ t: 0 }), update(S, dt) { S.t += dt; },
+    init: () => ({ t: 0 }), update(S, dt, P, I) { S.t += dt; GL.orbitInput(S, I, [0, 0, 420, 320]); },
     scene() {
       if (this._g) return this._g; const w = 512, h = 256, chip = new Uint8Array(w * h);
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const n = U.vnoise(x / 22, y / 22, 5) * 0.65 + U.vnoise(x / 6, y / 6, 6) * 0.35; chip[y * w + x] = n > 0.66 || (Math.abs(((x * 0.6 + y) % 90) - 45) < 0.8 && U.vnoise(x / 40, y / 40, 7) > 0.5) ? 1 : 0; }
@@ -317,6 +321,7 @@
       m.roughnessMap = P.useR ? g.maps.rough : null; m.metalnessMap = P.useM ? g.maps.metal : null; m.roughness = P.useR ? 1 : P.rough; m.metalness = P.useM ? 1 : P.metal;
       const key = `${P.useR}${P.useM}${P.env}`; if (this._key !== key) { m.needsUpdate = true; this._key = key; }
       g.scene.environment = P.env ? g.env : null; g.ball.rotation.y = S.t * 0.25;
+      GL.orbitCam(g.cam, S, [0, 0, 0], { minElev: -1.2, maxElev: 1.2 });
       if (r) { const tone = r.toneMapping; r.toneMapping = T.ACESFilmicToneMapping; GL.render(ctx, g.scene, g.cam, 0, 0, 420, H); r.toneMapping = tone; }
       const maps = [
         ['color', g.maps.albedo, true, C.bad, 'color: only the paint and the metal, with no shadows painted in'],

@@ -1673,10 +1673,10 @@
       "items": [
         {
           "slug": "rendering-orbit-demos",
-          "status": "open",
+          "status": "done",
           "kind": "demo",
           "title": "3D orbit demos for Rendering I",
-          "summary": "Most new 3D/texture/material/lighting demos are 2D canvas or single-screen shaders; give the spatial ones drag-to-orbit via gl.js/diorama.js.",
+          "summary": "Added GL.orbitInput/GL.orbitCam to gl.js (drag to orbit, double-click to reset) and used them in normals, normal-map and pbr-maps. Demos whose lesson depends on a fixed camera (mipmaps, z-fighting, reflections, the top-down lighting scenes) keep their camera on purpose.",
           "chapter": "3d"
         },
         {
