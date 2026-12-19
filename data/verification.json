@@ -11453,5 +11453,61 @@
   "final": "https://github.com/b0nes164/GPUSorting",
   "blocked": false,
   "page_title": "GitHub - b0nes164/GPUSorting: State of the art sorting and segmented sorting, including OneSweep. Implemented in CUDA, D"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Animation Pose Snapshot in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.thestar.com.my/tech/tech-news/2026/11/21/how-grand-theft-auto-vi-pushes-the-boundaries-of-video-game-physics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.thestar.com.my/tech/tech-news/2026/11/21/how-grand-theft-auto-vi-pushes-the-boundaries-of-video-game-physics",
+  "blocked": false,
+  "page_title": "How ‘Grand Theft Auto VI’ pushes the boundaries of video game physics | The Star"
+ },
+ "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation",
+  "blocked": false,
+  "page_title": "GDC Vault - Physics Driven Ragdolls and Animation at EA: From Sports to Star Wars"
+ },
+ "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria",
+  "blocked": false,
+  "page_title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria"
+ },
+ "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/addforceatposition": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/addforceatposition",
+  "blocked": false,
+  "page_title": "AddForceAtPosition(Vector3, Vector3, ForceMode) • Rigidbody • 6000.0 • Unity Editor"
+ },
+ "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/checkcapsule": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/checkcapsule",
+  "blocked": false,
+  "page_title": "CheckCapsule(Vector3, Vector3, float, int, QueryTriggerInteraction) • Physics • 6000.0 • Unity Editor"
  }
 }

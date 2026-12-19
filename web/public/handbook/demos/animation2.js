@@ -1,5 +1,5 @@
-// Ragdolls and physical animation: two 12-body robots run the same clip, jump, and are hit from behind
-// at the top of the jump. From then on a 2D position-based rigid-body solver (XPBD-style substeps, rigid
+// Ragdolls and physical animation: four experiments share a pair of 12-body robots.
+// Each uses the same 2D position-based rigid-body solver (XPBD-style substeps, rigid
 // constraints) moves every bone: point joints, angle limits, floor contact with Coulomb friction, and
 // stable PD motors that pull each joint toward the clip. Fixed 60 Hz step, deterministic.
 (() => {
@@ -149,6 +149,7 @@
   // point joints: move the two attach points together, split by generalized inverse mass
   function joints(b) {
     for (let j = 1; j < N; j++) {
+      if (!b.iM[j]) continue;
       const [, p, ax, , hl] = SPEC[j];
       const rax = Math.cos(b.a[p]) * ax, ray = Math.sin(b.a[p]) * ax, rbx = -Math.cos(b.a[j]) * hl, rby = -Math.sin(b.a[j]) * hl;
       const dx = b.x[j] + rbx - b.x[p] - rax, dy = b.y[j] + rby - b.y[p] - ray, d = Math.hypot(dx, dy);
@@ -158,18 +159,19 @@
     }
   }
 
-  function substep(b, h, c, strength) {
+  function substep(b, h, c, strength, assist) {
     // 1. motors: torque = kp * error - kd * angular velocity, +torque on the child, -torque on the parent
     if (strength > 0) {
       const om = TAU * 7;
       for (let j = 1; j < N; j++) {
+        if (!b.iM[j]) continue;
         const p = SPEC[j][1], wsum = b.iI[j] + b.iI[p];
         const kp = strength * b.Isub[j] * om * om, kd = strength * 2 * b.Isub[j] * om;
         const dv = stablePD(b.w[j] - b.w[p], wrap(c.th[j] - relAngle(b, j)), kp, kd, h, wsum) / wsum;
         b.w[j] += b.iI[j] * dv; b.w[p] -= b.iI[p] * dv;
       }
       // the pelvis is held upright and at standing height while a foot is (or just was) on the floor
-      if (b.support > 0) {
+      if (assist && b.support > 0) {
         const s = strength, M = TOTAL, oy = TAU * 2.5, ox = TAU * 0.8, oa = TAU * 2.5;
         b.vy[0] -= (s * M * G * h) / b.m[0];
         b.vy[0] += stablePD(b.vy[0], c.stand - b.y[0], s * M * oy * oy, s * 2 * M * oy, h, b.iM[0]);
@@ -179,16 +181,20 @@
     }
     // 2. integrate
     for (let j = 0; j < N; j++) {
+      if (!b.iM[j]) continue;
       b.px[j] = b.x[j]; b.py[j] = b.y[j]; b.pa[j] = b.a[j];
       b.vy[j] += G * h;
       b.x[j] += b.vx[j] * h; b.y[j] += b.vy[j] * h; b.a[j] += b.w[j] * h;
     }
     // 3. angle limits: an equal and opposite turn on parent and child, split by inverse inertia
     if (b.limits) for (let j = 1; j < N; j++) {
+      if (!b.iM[j]) continue;
       const [, p, , , , , lo, hi] = SPEC[j], th = relAngle(b, j);
       const err = th < lo ? th - lo : th > hi ? th - hi : 0;
       if (!err) continue;
-      const k = err / (b.iI[p] + b.iI[j]);
+      // Correct large violations gradually. A full turn in one substep would
+      // reappear as an enormous angular velocity during reconstruction.
+      const k = U.clamp(err, -12 * h, 12 * h) / (b.iI[p] + b.iI[j]);
       b.a[p] += b.iI[p] * k; b.a[j] -= b.iI[j] * k;
     }
     // 4. joints: attach points meet (one Gauss-Seidel pass)
@@ -196,7 +202,10 @@
     // 5. floor contact with static friction
     b.contacts.length = 0; b.support -= h;
     for (let j = 0; j < N; j++) for (const [lx, ly, r] of POINTS[j]) {
+      if (!b.iM[j]) continue;
       const ca = Math.cos(b.a[j]), sa = Math.sin(b.a[j]), rx = ca * lx - sa * ly, ry = sa * lx + ca * ly;
+      const x = b.x[j] + rx, push = U.clamp(x, r + 3, 317 - r) - x;
+      if (push) nudge(b, j, rx, ry, push / wGen(b, j, rx, ry, 1, 0), 0);
       const pen = b.y[j] + ry + r - FLOOR;
       if (pen <= 0) continue;
       const lam = pen / wGen(b, j, rx, ry, 0, -1);
@@ -210,6 +219,7 @@
     }
     // 6. velocities from positions, then dynamic friction
     for (let j = 0; j < N; j++) {
+      if (!b.iM[j]) continue;
       b.vx[j] = (b.x[j] - b.px[j]) / h; b.vy[j] = (b.y[j] - b.py[j]) / h; b.w[j] = wrap(b.a[j] - b.pa[j]) / h;
     }
     for (const [j, lx, ly, lam] of b.contacts) {
@@ -219,6 +229,15 @@
       impulse(b, j, rx, ry, dv / wt, 0);
       const vn = b.vy[j] + b.w[j] * rx;
       if (vn > 0) impulse(b, j, rx, ry, 0, -vn / wGen(b, j, rx, ry, 0, 1));
+    }
+    // Bound correction speeds when a light link is squeezed between heavy
+    // neighbors. Ground damping also lets a resting pile settle at low substeps.
+    const drag = Math.exp(-h * (b.contacts.length ? 3 : 0.08));
+    for (let j = 0; j < N; j++) {
+      if (!b.iM[j]) continue;
+      const limit = drag * Math.min(1, 800 / Math.hypot(b.vx[j], b.vy[j]));
+      b.vx[j] *= limit; b.vy[j] *= limit;
+      b.w[j] = drag * U.clamp(b.w[j], -35, 35);
     }
   }
 
@@ -319,102 +338,203 @@
   const STEP = 1 / 60;
   const REST = 0.3 * 62; // the get-up check: 0.3 m/s, with the 1.8 m robot about 112 px tall
   function figure(ratio, limits) {
-    return { b: rig(ratio, limits), trail: [], gapPk: 0, rest: 0, restAt: null, m: { gap: 0, bent: 0, speed: 0, err: 0 }, shove: null };
+    return { b: rig(ratio, limits), trail: [], gapPk: 0, rest: 0, m: { gap: 0, bent: 0, speed: 0, err: 0 }, shove: null };
   }
-  function shove(S, f, J, dir) {
-    const b = f.b, a = b.a[2], rx = Math.cos(a) * 3, ry = Math.sin(a) * 3;
-    impulse(b, 2, rx, ry, dir * J, -0.25 * J);
-    f.shove = { t: S.t, x: b.x[2] + rx, y: b.y[2] + ry, dir };
+  const LEGS = [0, 8, 9, 10, 11];
+  const TARGETS = { Chest: 2, Head: 3, Forearm: 7 };
+  const blankPose = () => ({ x: new Float64Array(N), y: new Float64Array(N), a: new Float64Array(N) });
+
+  function copyMotion(b, j, now, was) {
+    b.vx[j] = (now.x[j] - was.x[j]) / STEP;
+    b.vy[j] = (now.y[j] - was.y[j]) / STEP;
+    b.w[j] = wrap(now.a[j] - was.a[j]) / STEP;
+    b.x[j] = now.x[j]; b.y[j] = now.y[j]; b.a[j] = now.a[j];
   }
 
-  define('ragdolls', {
+  function sample(mode, t, c) {
+    if (mode !== 'Upper body') return clip(t, c);
+    c.a = -PI / 2 + poseWalk(t, c.th);
+    c.x = Math.min(260, 90 + 28 * t);
+    c.y = c.stand = standY(c.a, c.th);
+    return c;
+  }
+
+  function startPhysics(S) {
+    const c = S.clip, prev = sample(S.mode, S.t - STEP, S.prev);
+    const now = fk(c.x, c.y, c.a, c.th, blankPose());
+    const was = fk(prev.x, prev.y, prev.a, prev.th, blankPose());
+    for (const f of S.figs) {
+      const b = f.b;
+      for (let j = 0; j < N; j++) {
+        copyMotion(b, j, now, f.carry ? was : now);
+      }
+      f.startX = b.x[0];
+      f.startSpeed = b.vx[0];
+    }
+    S.live = true;
+  }
+
+  function shove(S, f, hit) {
+    const b = f.b, j = hit.bone, dir = hit.dir;
+    const rx = Math.cos(b.a[j]) * 3, ry = Math.sin(b.a[j]) * 3;
+    impulse(b, j, rx, ry, dir * hit.force, -0.2 * hit.force);
+    f.shove = { t: S.t, x: b.x[j] + rx, y: b.y[j] + ry, dir };
+    f.rest = 0;
+  }
+
+  // Preserve the final root and local angles. Blend through a crouch, then extend
+  // the legs. Both sides use the same standing pose on the same flat floor.
+  function rise(f, t, duration) {
+    const b = f.b, saved = f.saved;
+    const u = duration ? smooth((t - saved.t) / duration) : 1;
+    const bend = Math.sin(PI * u);
+    const th = f.risePose;
+    for (let j = 1; j < N; j++) th[j] = saved.th[j] * (1 - u);
+    th[4] += 0.42 * u; th[6] -= 0.22 * u;
+    th[5] -= 0.4 * u; th[7] -= 0.6 * u;
+    th[8] -= 0.26 * u; th[10] += 0.18 * u;
+    for (const hip of [8, 10]) { th[hip] -= 0.85 * bend; th[hip + 1] += 1.25 * bend; }
+    const a = -PI / 2 + wrap(saved.a + PI / 2) * (1 - u) + 0.35 * bend;
+    const pose = fk(saved.x, 0, a, th, FKT);
+    let low = -Infinity;
+    for (let j = 0; j < N; j++) for (const [x, y, r] of POINTS[j]) {
+      low = Math.max(low, pose.y[j] + Math.sin(pose.a[j]) * x + Math.cos(pose.a[j]) * y + r);
+    }
+    // A second shove inherits the motion of the rise. The instantaneous cut
+    // has no meaningful velocity and must not generate a launch impulse.
+    for (let j = 0; j < N; j++) {
+      pose.y[j] += FLOOR - low;
+      copyMotion(b, j, pose, duration ? b : pose);
+    }
+    f.progress = u;
+  }
+
+  function advance(S, f, P, i) {
+    const b = f.b, c = S.clip;
+    const partial = S.mode === 'Upper body' && i === 1;
+    if (partial) {
+      const target = fk(c.x, c.y, c.a, c.th, FKT);
+      for (const j of LEGS) copyMotion(b, j, target, b);
+    }
+    const powered = S.mode === 'Upper body' || (S.mode === 'Motors' && i === 1);
+    const count = P.sub ?? 4;
+    for (let k = 0; k < count; k++) substep(b, STEP / count, c, powered ? P.strength : 0, P.assist);
+    f.m = measure(b, c);
+    f.gapPk = Math.max(f.m.gap, f.gapPk);
+    if (f.landing == null && b.contacts.length) f.landing = b.x[0];
+    if (S.mode !== 'Get up') return;
+    f.rest = b.contacts.length && f.m.speed < REST ? f.rest + STEP : 0;
+    if (f.rest >= 0.5 && !P.blocked) {
+      f.saved = { t: S.t, a: b.a[0], x: b.x[0], th: Float64Array.from(b.a, (_, j) => j ? relAngle(b, j) : 0) };
+      f.risePose = new Float64Array(N);
+      f.progress = 0;
+      S.end = Math.max(S.end, S.t + P.blend + 0.8);
+    }
+  }
+
+  function panel(S, f, P, i) {
+    const good = i === 1, m = f.m;
+    let label, verdict, caption;
+    switch (S.mode) {
+      case 'Momentum':
+        label = f.carry ? 'Pose + velocity' : 'Pose only';
+        verdict = Math.round(f.startSpeed) + ' px/s at release · Δx ' + Math.round((f.landing ?? f.b.x[0]) - f.startX) + ' px' + (f.landing == null ? '' : ' at contact');
+        caption = f.carry ? 'Two samples preserve the motion of every body. The green trail continues the jump.' : 'The pose matches at release. With no initial velocity, gravity takes over and the runner loses the forward arc.';
+        break;
+      case 'Mass ratio':
+        label = good ? 'Anatomical masses' : P.ratio + ':1 between neighbors';
+        verdict = 'Peak gap ' + f.gapPk.toFixed(1) + ' px · now ' + m.gap.toFixed(1) + ' px';
+        caption = good ? 'Both rigs weigh 70 kg and use the same joint limits. Watch how far the anchors separate on landing.' : 'A light body between two heavy ones passes a correction along slowly. Raise the substeps and compare peak gaps.';
+        break;
+      case 'Joint limits':
+        label = good ? 'Hinges with limits' : 'Free hinges';
+        verdict = m.bent + ' joints past limit · ' + m.gap.toFixed(1) + ' px gap';
+        caption = good ? 'Both sides have the same masses. Each hinge here resists bending past its range.' : 'The anchors still meet, but a knee can fold either way. Yellow brackets flag angles outside the intended range.';
+        break;
+      case 'Motors':
+        label = good ? 'Drive ' + Math.round(P.strength * 100) + '%' + (P.assist ? ' · hip support' : '') : 'Limp';
+        verdict = 'Mean pose error ' + Math.round(m.err) + '°';
+        caption = good ? 'The faint skeleton is the target. Turn off hip support to see how well the joints follow it while the whole body falls.' : 'Gravity and contact move the limbs. The joints have the same limits and masses as the powered rig.';
+        break;
+      case 'Upper body':
+        label = good ? 'Animated legs' : 'Whole body reacts';
+        verdict = 'Hip drift ' + Math.round(Math.hypot(f.b.x[0] - S.clip.x, f.b.y[0] - S.clip.y)) + ' px';
+        caption = good ? 'The legs follow the walk. The moving pelvis anchors the simulated spine. Try another hit before the torso settles.' : 'The same impulse can move the hips and interrupt the next step. The ghost keeps walking on schedule.';
+        break;
+      case 'Get up':
+        label = good ? 'Blend from landing' : 'Cut to standing';
+        verdict = f.saved ? (f.progress === 1 ? 'Standing' : 'Rising · ' + Math.round(f.progress * 100) + '%') :
+          f.rest >= 0.5 ? 'Blocked · no headroom' : f.rest ? 'Still for ' + f.rest.toFixed(2) + ' s' : 'Waiting for rest';
+        caption = good ? 'After half a second of rest, the robot unfolds from its saved joint angles. Add a low ceiling to delay both recoveries.' : 'Cutting straight to the standing pose makes the head jump. Step through the moment the rest timer fills.';
+        break;
+    }
+    if (!S.live) verdict = 'Following animation';
+    return { label, good, verdict, caption };
+  }
+
+  const substeps = { k: 'sub', label: 'Substeps per 60 Hz step', min: 1, max: 8, step: 1, v: 3, reset: true };
+  const motors = { k: 'strength', label: 'Motor strength', min: 0, max: 1, step: 0.05, v: 0.8 };
+  const support = { k: 'assist', label: 'Hip support', type: 'bool', v: true };
+  const force = { k: 'force', label: 'Shove strength', min: 0.25, max: 2, step: 0.25, v: 1, unit: '×', reset: true };
+  const target = { k: 'target', label: 'Hit location', type: 'select', options: Object.keys(TARGETS), v: 'Chest', reset: true };
+  const experiment = {
     h: 300,
     fidelity: 'playable',
-    play: { controls: 'Space or tap to shove', tap: 'Space' },
-    hint: 'Both robots run the same clip, jump, and are hit from behind at the top of the jump. At that moment the pose, and the velocity if ticked, is copied into a 2D rigid-body solver: 12 capsules, point joints, floor contact with friction, one pass per substep at 60 Hz, the same work on both sides. Left: every connected pair differs by the mass ratio, and no joint has limits. Right: neighbours stay within 5:1, and knees, elbows, hips, spine and neck have limits. The faint skeleton is what the clip still wants. Strength pulls each joint toward it with a stable PD motor (torque = kp × error − kd × angular velocity) and holds the pelvis up while a foot is down. Yellow marks joints pulled apart or bent past their limit.',
-    params: [
-      { k: 'strength', label: 'Strength (limp → animated)', min: 0, max: 1, step: 0.05, v: 0 },
-      { k: 'ratio', label: 'Left mass ratio', min: 1, max: 40, step: 1, v: 20, unit: ':1', reset: true },
-      { k: 'sub', label: 'Substeps per 60 Hz step', min: 1, max: 8, step: 1, v: 3, reset: true },
-      { k: 'carry', label: 'Copy velocity at the switch', type: 'bool', v: true, reset: true },
-    ],
+    play: { controls: 'Space to shove, or tap either side of a robot to push it away', tap: 'Space' },
     init(P) {
-      const S = { t: 0, acc: 0, live: false, liveAt: TS, end: 6.4, clip: newClip(), prev: newClip(), figs: [figure(P.ratio, false), figure(0, true)], frame: 0 };
-      clip(TS, S.clip); fk(S.clip.x, S.clip.y, S.clip.a, S.clip.th, FKT);
-      S.ball = { x: FKT.x[2], y: FKT.y[2] };
-      for (const f of S.figs) setFromClip(f.b, clip(0, S.clip));
+      const mode = P.view || this.mode;
+      const figs = [figure(mode === 'Mass ratio' ? P.ratio : 0, mode !== 'Joint limits'), figure(0, true)];
+      const S = { mode, t: 0, acc: 0, live: false, end: mode === 'Get up' ? 5.6 : 4.8, clip: newClip(), prev: newClip(), figs, frame: 0, pending: null };
+      if (mode === 'Upper body') for (const j of LEGS) figs[1].b.iM[j] = figs[1].b.iI[j] = 0;
+      for (const [i, f] of figs.entries()) {
+        f.carry = mode === 'Momentum' ? !!i : P.carry !== false;
+        setFromClip(f.b, sample(mode, 0, S.clip));
+      }
       return S;
     },
     update(S, dt, P, I) {
-      if (S.t > S.end) Object.assign(S, this.init(P));
-      const manual = I.pressed.has('Space') || (I.mouse.clicked && I.mouse.inside);
+      if (S.t > S.end || (P.blocked && S.figs[0].saved)) Object.assign(S, this.init(P));
+      // Input lasts a render frame. Keep its direction until a physics tick consumes it.
+      if (I.pressed.has('Space') || I.mouse.clicked) {
+        let dir = S.figs[0].b.x[2] < 80 ? 1 : -1;
+        if (I.mouse.clicked) {
+          const side = I.mouse.x >= 320 ? 1 : 0;
+          dir = I.mouse.x - side * 320 > S.figs[side].b.x[2] ? -1 : 1;
+        }
+        S.pending = { bone: TARGETS[P.target] ?? 2, dir, force: 3600 * (P.force ?? 1) };
+      }
       S.acc += Math.min(dt, 0.1);
-      let pend = manual;
       while (S.acc >= STEP) {
         S.acc -= STEP;
-        const t = S.t;
-        if (!S.live && (t >= TS || pend)) {
-          // the switch: copy the pose, and the velocity if asked (finite difference of the clip)
-          clip(t, S.clip); clip(t - STEP, S.prev);
-          const now = fk(S.clip.x, S.clip.y, S.clip.a, S.clip.th, { x: new Float64Array(N), y: new Float64Array(N), a: new Float64Array(N) });
-          const was = fk(S.prev.x, S.prev.y, S.prev.a, S.prev.th, { x: new Float64Array(N), y: new Float64Array(N), a: new Float64Array(N) });
-          for (const f of S.figs) for (let j = 0; j < N; j++) {
-            const b = f.b; b.x[j] = now.x[j]; b.y[j] = now.y[j]; b.a[j] = now.a[j];
-            b.vx[j] = P.carry ? (now.x[j] - was.x[j]) / STEP : 0; b.vy[j] = P.carry ? (now.y[j] - was.y[j]) / STEP : 0; b.w[j] = P.carry ? wrap(now.a[j] - was.a[j]) / STEP : 0;
-          }
-          S.live = true; S.liveAt = t;
-          if (!pend) for (const f of S.figs) shove(S, f, 2400, 1);
+        sample(S.mode, S.t, S.clip);
+        let hit = S.pending;
+        S.pending = null;
+        if (!S.live && !I.auto && !hit && S.frame >= Math.round(TS / STEP)) continue;
+        if (!S.live && (S.frame >= Math.round(TS / STEP) || hit)) {
+          startPhysics(S);
+          if (!hit && S.mode !== 'Momentum') hit = { bone: TARGETS[P.target] ?? 2, dir: S.mode === 'Upper body' ? -1 : 1, force: 2400 * (P.force ?? 1) };
         }
-        if (pend && S.live) {
-          const mx = I.mouse.clicked && I.mouse.inside ? I.mouse.x % 320 : null;
-          for (const f of S.figs) shove(S, f, 4200, mx == null ? -1 : mx > f.b.x[2] ? -1 : 1);
-          S.end = Math.max(S.end, t + 3.2);
-          pend = false;
-        }
-        if (S.live && I.auto && P.strength > 0 && Math.abs(t - 3.4) < STEP / 2) for (const f of S.figs) shove(S, f, 4200, -1);
-        clip(t, S.clip);
-        for (const f of S.figs) {
-          const b = f.b;
-          if (!S.live) setFromClip(b, S.clip);
-          else for (let k = 0; k < P.sub; k++) substep(b, STEP / P.sub, S.clip, P.strength);
-          f.m = measure(b, S.clip);
-          if (S.live) {
-            f.gapPk = Math.max(f.m.gap, f.gapPk - STEP * 8);
-            f.rest = f.m.speed < REST ? f.rest + STEP : 0;
-            if (f.rest >= 0.5 && f.restAt == null) f.restAt = t - 0.5 - S.liveAt;
-            if (f.m.speed > 40) f.restAt = null;
+        if (S.mode === 'Upper body' && I.auto && S.frame === 168 && !hit) hit = { bone: TARGETS[P.target], dir: 1, force: 2400 * P.force };
+        for (const [i, f] of S.figs.entries()) {
+          if (hit) {
+            f.saved = null;
+            shove(S, f, hit);
+            S.end = Math.max(S.end, S.t + 3.2);
           }
-          if (S.frame % 3 === 0) { f.trail.push([b.x[0], b.y[0], S.live]); if (f.trail.length > 140) f.trail.shift(); }
+          if (!S.live) setFromClip(f.b, S.clip);
+          else if (f.saved) rise(f, S.t, i ? P.blend : 0);
+          else advance(S, f, P, i);
+          if (S.frame % 3 === 0) { f.trail.push([f.b.x[0], f.b.y[0], S.live]); if (f.trail.length > 140) f.trail.shift(); }
         }
         S.frame++;
-        S.t += STEP;
+        S.t = S.frame * STEP;
       }
     },
     draw(ctx, S, P, W, H) {
       U.clear(ctx, H);
-      const top = 28, base = H - 28, lh = (base - top) / 2;
-      const ghost = S.live && S.t - S.liveAt > 0.05 && (P.strength > 0 || S.t - S.liveAt < 0.7);
-      const after = S.t - S.liveAt;
-      const panels = S.figs.map((f, i) => {
-        const good = i === 1, m = f.m, gap = Math.round(f.gapPk);
-        let verdict, vgood = good;
-        if (!S.live) verdict = 'animated: following the clip';
-        else if (!P.carry && after < 1.1) { verdict = 'velocity dropped: it stops dead'; vgood = false; }
-        else {
-          const bent = m.bent ? ` · ${m.bent} joint${m.bent > 1 ? 's' : ''} past limit` : '';
-          const rest = P.strength > 0 ? ` · pose error ${Math.round(m.err)}°` : f.restAt != null ? ` · at rest in ${f.restAt.toFixed(1)} s` : after > 2.5 ? ' · never rests' : '';
-          verdict = `gap ${gap} px${bent}${rest}`;
-          vgood = gap < 5 && m.bent === 0 && (P.strength > 0 ? m.err < 25 : f.restAt != null || after <= 2.5);
-        }
-        return {
-          label: good ? `${Math.round(f.b.ratio)}:1 at most · joint limits` : `${P.ratio}:1 neighbours · no limits`, good, verdict, verdictGood: vgood,
-          caption: !P.carry && good ? 'The switch kept the pose but not the velocity: the body stops dead in the air and drops straight down, while the clip (faint skeleton) flies on.'
-            : P.strength > 0 ? (good ? 'Each joint motor pulls toward the walk clip and gives way under a shove; the pelvis hold lets the body stand up again and walk on.'
-              : 'The motors fight the mass mismatch: light bodies between heavy ones overshoot, and the body never gets back into the pose.')
-            : good ? 'Neighbours within 10:1 and real angle limits: the same solver keeps every joint closed, knees bend the right way, and the body passes the rest check.'
-              : 'A light body between two heavy ones cannot pass the correction on in one pass: joints open on impact and the body never stops buzzing. With no limits, knees and elbows fold backward.',
-        };
-      });
+      const lh = (H - 56) / 2;
+      const ghost = S.live && (S.mode === 'Motors' || S.mode === 'Upper body' || (S.mode === 'Momentum' && S.t < TL + 0.3));
+      const panels = S.figs.map((f, i) => panel(S, f, P, i));
       U.pair(ctx, H, panels, (c, w, t, b, i) => {
         const f = S.figs[i], body = f.b, tint = i ? C.good : C.bad;
         U.world(c, 0, t, w, b - t, { theme: 'castle', ground: true, line: FLOOR - t, seed: 2 });
@@ -437,10 +557,12 @@
         paintBody(L, body, tint, t);
         L.cv.getContext('2d').putImageData(L.img, 0, 0);
         U.blit(c, L.cv, 0, t, 320, L.h * 2);
-        // the incoming hit
-        if (!S.live && S.t > TS - 0.22) {
-          const u = (S.t - (TS - 0.22)) / 0.22;
-          U.planet(c, U.lerp(-10, S.ball.x - 10, u), U.lerp(S.ball.y - 30, S.ball.y, u), 6, C.accent);
+        if (!S.live && S.mode !== 'Momentum' && S.t > TS - 0.4) {
+          const j = TARGETS[P.target] ?? 2, dir = S.mode === 'Upper body' ? -1 : 1;
+          const x = body.x[j], y = body.y[j];
+          const distance = 18 + 86 * U.clamp((TS - S.t) / 0.4, 0, 1);
+          U.arrow(c, x - dir * (distance + 26), y, x - dir * distance, y, C.accent, 3);
+          U.circle(c, x, y, 4, C.accent, C.bg);
         }
         if (f.shove && S.t - f.shove.t < 0.25) {
           const sh = f.shove, k = S.t - sh.t;
@@ -455,19 +577,63 @@
           if (Math.hypot(bx - qx, by - qy) > 2.5) { U.pixelLine(c, qx, qy, bx, by, C.yellow, 2); c.fillStyle = C.yellow; c.fillRect(Math.round(qx) - 2, Math.round(qy) - 2, 4, 4); }
           if (S.live && (th < lo - SLACK || th > hi + SLACK)) { c.fillStyle = C.yellow; const X = Math.round(bx / 2) * 2, Y = Math.round(by / 2) * 2; c.fillRect(X - 6, Y - 6, 4, 2); c.fillRect(X - 6, Y - 6, 2, 4); c.fillRect(X + 2, Y + 4, 4, 2); c.fillRect(X + 4, Y + 2, 2, 4); }
         }
-        // name the worst offender: a knee or elbow folded the wrong way, or a head turned around
-        if (S.live && after > 0.5) {
-          const j = [9, 11, 3, 5, 7].find((k) => { const th = relAngle(body, k); return th < SPEC[k][6] - SLACK || th > SPEC[k][7] + SLACK; });
-          if (j != null) {
-            const [, p, ax] = SPEC[j], qx = body.x[p] + Math.cos(body.a[p]) * ax, qy = body.y[p] + Math.sin(body.a[p]) * ax;
-            U.tag(c, U.clamp(qx, 60, 260), Math.min(qy, body.y[0]) - 34, j === 3 ? 'neck turned around' : j > 8 ? 'knee folds backward' : 'elbow folds backward', C.yellow);
-            U.pixelLine(c, qx, Math.min(qy, body.y[0]) - 25, qx, qy - 6, C.yellow, 2);
-          }
+        if (S.mode === 'Momentum' && S.live) {
+          const x = f.landing ?? body.x[0];
+          c.fillStyle = C.mute;
+          for (let y = FLOOR - 105; y < FLOOR; y += 8) c.fillRect(f.startX - 1, y, 2, 3);
+          U.pixelLine(c, f.startX, FLOOR + 15, x, FLOOR + 15, tint, 2);
+          for (const tick of [f.startX, x]) U.pixelLine(c, tick, FLOOR + 10, tick, FLOOR + 20, tint, 2);
         }
-        if (!S.live) U.tag(c, body.x[3], body.y[3] - 20, 'animated', C.mute);
-        else if (after < 1.2) U.tag(c, f.trail.find((p) => p[2])?.[0] ?? body.x[0], 60, P.carry ? 'ragdoll · velocity copied' : 'ragdoll · velocity lost', P.carry ? C.ink : C.bad);
-        else if (P.strength > 0) U.tag(c, U.clamp(body.x[3], 50, 270), 60, `powered ${Math.round(P.strength * 100)}%`, C.info);
+        if (S.mode === 'Get up' && S.live) {
+          if (P.blocked && f.landing != null) {
+            U.pixelLine(c, 0, FLOOR - 88, w, FLOOR - 88, C.yellow, 4);
+            U.tag(c, w / 2, FLOOR - 102, 'Low ceiling', C.yellow);
+          }
+          const fill = Math.min(1, f.rest / 0.5);
+          U.pixelLine(c, 80, FLOOR + 16, 240, FLOOR + 16, C.line, 4);
+          if (fill) U.pixelLine(c, 80, FLOOR + 16, 80 + 160 * fill, FLOOR + 16, C.accent, 4);
+        }
       });
     },
+  };
+
+  define('ragdolls', {
+    ...experiment,
+    params: [
+      { k: 'view', label: 'Compare', type: 'select', options: ['Momentum', 'Mass ratio', 'Joint limits', 'Motors'], v: 'Momentum', reset: true },
+      { k: 'ratio', label: 'Left mass ratio', min: 1, max: 40, step: 1, v: 20, unit: ':1', reset: true },
+      { k: 'carry', label: 'Copy velocity on both sides', type: 'bool', v: true, reset: true },
+      motors, support, substeps,
+    ],
+    visible(p, P) {
+      if (p === motors || p === support) return P.view === 'Motors';
+      if (p.k === 'ratio') return P.view === 'Mass ratio';
+      return p.k !== 'carry' || P.view !== 'Momentum';
+    },
+    help: (P) => ({
+      Momentum: 'At the top of the jump both robots go limp without an extra push. Watch the hip trails. The ruler shows horizontal travel until the first floor contact. Press Space to add a shove.',
+      'Mass ratio': 'Both robots get the same hit and have the same joint limits. Change how the left rig distributes mass. Yellow lines show joint gaps.',
+      'Joint limits': 'Only the right robot limits its joint angles. Watch the knees and elbows after impact. Yellow brackets mark bends more than 14° outside their range.',
+      Motors: 'The right robot tries to follow the ghost. Disable hip support to separate joint tracking from assisted balance.',
+    })[P.view],
+  });
+  define('active-ragdolls', {
+    ...experiment, mode: 'Motors',
+    hint: 'Push both robots. On the right each joint tries to match the ghost. The hip support is a separate helper that lifts and steers the pelvis while a foot touches the ground. Turn it off to test the motors alone.',
+    params: [motors, support, force, substeps],
+  });
+  define('physical-hit-reactions', {
+    ...experiment, mode: 'Upper body',
+    hint: 'Choose where the shove lands. Both robots use the same joint motors. Only the right one keeps its pelvis and legs on the walk cycle. Watch the distance between the hips and the ghost.',
+    params: [target, force, motors, substeps],
+  });
+  define('balance-and-recovery', {
+    ...experiment, mode: 'Get up',
+    hint: 'The bar fills after half a second of quiet contact. The left robot snaps upright. The right one blends from its landing pose through a crouch. Block headroom to hold both down, then clear it. Shove again to interrupt.',
+    params: [
+      { k: 'blend', label: 'Time to stand', min: 0.2, max: 2, step: 0.1, v: 1.1, unit: ' s', reset: true },
+      { k: 'blocked', label: 'Block headroom', type: 'bool', v: false },
+      force,
+    ],
   });
 })();

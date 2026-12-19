@@ -3,16 +3,20 @@
   "slug": "ragdolls",
   "name": "Ragdolls and physical animation",
   "tagline": "bodies that fall, push back and get up again",
-  "text": "Your sprinter goes limp and drops straight down when struck. Switching to a ==ragdoll== gives bones to the physics solver, which needs their velocities as well as the current pose. Carrying momentum through the handoff preserves the fall. More bodies and joint limits improve the silhouette but make contacts harder to solve.",
-  "prompt": "Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, snap the root to the pelvis, blend 0.3 s. Debug view: joint limits and per-bone pose error.",
+  "text": "Pause a jump at its highest point. Your runner has stopped rising, but the hips are still traveling forward and the arms may still be turning. A ==ragdoll== starts with the same pose. Give each body its ==linear and angular velocity== too, or the runner drops as if you cut a wire. Every extra body adds another contact or joint for the solver to handle.",
+  "prompt": "Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, check ground and capsule clearance, save the final pose, align the movement root to the pelvis without moving the mesh, blend from the saved pose over 0.3 s. Debug view: joint limits and per-bone pose error.",
   "sections": [
    [
+    "Why it matters today",
+    "In Diablo III a death animation could already be spinning when physics took over. Try following one hand instead of the hips. At 60 Hz a hand that moved 5 cm in one frame starts at 3 m/s. Giving every bone the pelvis velocity would erase that swing. Switch the demo to Joint limits next. A knee can bend backward even when the two anchors meet perfectly."
+   ],
+   [
     "When to use it",
-    "Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. Do not use one where the pose matters to gameplay (hitboxes, ledge grabs, cover), or expect it to match on every machine in a networked game. Physics is not deterministic across machines, so send the trigger and the start pose, and let each client simulate its own body."
+    "Use a plain ragdoll for deaths, knockouts and big hits, where the body only has to land plausibly. Add the blend and a get-up clip when the character survives. Use a powered ragdoll when the body must feel heavy against the world: carrying, being shoved into a wall, climbing, party brawlers such as Gang Beasts. Do not use one for a normal hit flinch: an additive hit clip or a short procedural shake costs far less and cannot go wrong. For cosmetic debris, send the trigger and initial motion and let clients simulate locally. When a body can block a door or take damage, give the server authority over the collision state."
    ],
    [
     "Implementation example",
-    "```\n// powered ragdoll, one joint, every physics step\ntarget = animatedPose.localRotation[bone]\nerr    = rotationVector(target * inverse(joint.localRotation))    // axis * angle\ntorque = kp * err - kd * joint.angularVelocity                    // spring + damper\ntorque = clampLength(torque, maxTorque[bone]) * strength          // 0 = limp, 1 = animated\napplyTorque(child, +torque);  applyTorque(parent, -torque)\n// critical damping for a joint with effective inertia I:  kd = 2 * sqrt(kp * I)\n\n// animated -> ragdoll without a pop: copy pose AND velocity\nfor bone: body[bone].setPose(animated[bone])\n          body[bone].velocity = (animated[bone] - animatedPrev[bone]) / dt\n\n// ragdoll -> get up\nif maxBodySpeed < 0.3 for 0.5 s:\n    clip     = dot(chestForward, up) > 0 ? getUpFaceUp : getUpFaceDown\n    snapshot = captureRagdollPose();  root = pelvisProjectedOnGround()\n    blend(snapshot -> clip.frame0, 0.3 s)\n```"
+    "```\n// powered ragdoll, one joint, every physics step\ntarget = animatedPose.localRotation[bone]\nerr    = rotationVector(target * inverse(joint.localRotation))    // axis * angle\ntorque = kp * err - kd * joint.angularVelocity                    // spring + damper\ntorque = clampLength(torque, maxTorque[bone]) * strength          // 0 = limp, 1 = animated\napplyTorque(child, +torque);  applyTorque(parent, -torque)\n// critical damping for a joint with effective inertia I:  kd = 2 * sqrt(kp * I)\n\n// animated -> ragdoll without a pop: copy pose AND velocity\n// Sample body centers and rotations in world space, including root motion.\nfor body in rig:\n    prev, now = body.worldPosesFromAnimation(t - dt, t)\n    body.setPose(now)\n    body.velocity = (now.center - prev.center) / dt\n    dq = normalize(now.rotation * inverse(prev.rotation))\n    if dq.w < 0: dq = -dq     // shortest arc, q and -q are the same pose\n    body.angularVelocity = rotationVector(dq) / dt\n\n// ragdoll -> get up\nif grounded and quietFor(0.5) and canStandHere():\n    clip     = dot(chestForward, up) > 0 ? getUpFaceUp : getUpFaceDown\n    snapshot = captureRagdollPose();  root = pelvisProjectedOnGround()\n    blend(snapshot -> clip.frame0, 0.3 s)\n```"
    ],
    [
     "Common mistakes",
@@ -20,6 +24,18 @@
    ]
   ],
   "related": [
+   [
+    "active-ragdolls",
+    "Active ragdolls"
+   ],
+   [
+    "physical-hit-reactions",
+    "Physical hit reactions"
+   ],
+   [
+    "balance-and-recovery",
+    "Balance and recovery"
+   ],
    [
     "animation-blending-ik",
     "Animation blending and IK"
@@ -189,6 +205,147 @@
   "category_id": "animation",
   "category": "Animation",
   "num": "165",
+  "level": "core"
+ },
+ {
+  "slug": "active-ragdolls",
+  "name": "Active ragdolls",
+  "tagline": "why a bent arm yields to a shove and springs back",
+  "text": "Shove a runner as they reach for a ledge. A limp arm falls away. A recorded reach clips through the obstacle. An ==active ragdoll== lets the arm yield while a motor keeps trying to reach the pose. A spring turns the elbow toward its target and ==damping== slows the return. Too much torque can drag the rest of the body along.",
+  "prompt": "Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.",
+  "sections": [
+   [
+    "Why it matters today",
+    "NaturalMotion confirmed that Grand Theft Auto IV used Euphoria to generate reactions during play. Try a smaller experiment here. Set motor strength to zero, then raise it and turn off hip support. Watch the angle error as the robot falls. The limbs can follow the ghost closely while the whole character loses its footing. The hip helper in this demo supplies support directly."
+   ],
+   [
+    "When to use it",
+    "Use motors for characters that must keep reaching, carrying or bracing while colliding with the scene. For a permanent knockout, let the joints go limp."
+   ],
+   [
+    "Implementation example",
+    "```\n// One hinge. Angles in radians, speeds in radians per second.\nangle = wrap(child.angle - parent.angle - restAngle)\nspeed = child.omega - parent.omega\nerror = wrap(targetAngle - angle)\ndrive = kp * error + kd * (targetSpeed - speed)\ntorque = strength * clamp(drive, -limit, limit)\nchild.addTorque(torque)\nparent.addTorque(-torque)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A joint can hit its target while the whole body tips over. Check floor contacts and support before raising drive strength. Mixing a world-space target with a parent-relative angle makes the elbow twist when the character turns. A motor that reads its own output as the target loses the original pose."
+   ]
+  ],
+  "related": [
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "physical-hit-reactions",
+    "Physical hit reactions"
+   ],
+   [
+    "balance-and-recovery",
+    "Balance and recovery"
+   ],
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "399",
+  "level": "core"
+ },
+ {
+  "slug": "physical-hit-reactions",
+  "name": "Physical hit reactions",
+  "tagline": "let a shoulder take a hit while the feet keep moving",
+  "text": "A runner brushes a door frame. You want the shoulder to swing back while the next foot lands on time. A ==partial ragdoll== gives physics just the upper body. The moving hips still carry the torso forward. The price is a seam at the waist, where a sudden change in the walk can tug the simulated spine.",
+  "prompt": "Choose a branch from the contact and the action being performed. Keep the movement root and legs animated. Initialize newly dynamic bodies with the current poses and velocities. Apply one world-space impulse at the contact per hit. Drive the branch back to its target, fade out the physics weight and stop simulation. Preserve existing velocities on repeat hits. Keep the damage event independent of the visual blend.",
+  "sections": [
+   [
+    "Why it matters today",
+    "In an independent analysis of Grand Theft Auto VI, game programmer Squirrel Eiserloh describes passengers shifting during a collision. Pick the seat as your reference point. How far do the shoulders move while the hips stay put? Try the same comparison with the walking robot. The visible movement gives you a design target. It cannot identify Rockstar’s animation software."
+   ],
+   [
+    "When to use it",
+    "Use a partial reaction when aiming, walking or sitting must survive a contact. Use a full fall when the impact should break that action."
+   ],
+   [
+    "Implementation example",
+    "```\nonHit(event):\n    branch = selectBranch(event.bone, currentAction)\n    if not branch.simulating:\n        branch.startFromAnimatedMotion()\n    body = branch.bodyFor(event.bone)\n    body.applyImpulseAtPoint(event.impulse, event.worldPoint)\n    branch.fadeTo(1, 0.04)       // start at the current weight\n    branch.restartHold(0.12)\n\nafterHold(branch):\n    branch.fadeTo(0, 0.25)\n    // Cancel this callback if a new hit interrupts the fade.\n    branch.whenFadeEnds(stopSimulation)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A force applied every render frame makes a hit stronger at higher frame rates. Consume the event once. A contact far outside the collider creates an exaggerated twist. Pinning the parent in world space leaves the shoulders behind when the character walks."
+   ]
+  ],
+  "related": [
+   [
+    "active-ragdolls",
+    "Active ragdolls"
+   ],
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "balance-and-recovery",
+    "Balance and recovery"
+   ],
+   [
+    "root-motion",
+    "Root motion and motion warping"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "400",
+  "level": "core"
+ },
+ {
+  "slug": "balance-and-recovery",
+  "name": "Balance and recovery",
+  "tagline": "catch a stumble or stand up from the pose where you landed",
+  "text": "Give someone a small push and they can take a step. A bigger push sends them to the floor. While a foot supports the body, ==balance feedback== can change where the other foot lands. Once the body falls, you need a different decision. Wait for support and room to stand, then use a ==pose snapshot== to start the get-up exactly where the fall ended.",
+  "prompt": "While supported, feed center-of-mass offset and velocity relative to the stance foot into a bounded swing-foot correction. Switch to a fall when no reachable step can restore support. Require ground contact and 0.5 s below a configurable speed threshold relative to the ground, including angular motion. Choose the get-up side from a calibrated chest axis. Validate the standing capsule and path. Save the world pose before disabling physics, align the root to the landing heading and rebase the saved pose under it. Blend into the matching get-up clip. Recheck clearance before enabling movement. Interrupt on a new hit.",
+  "sections": [
+   [
+    "Why it matters today",
+    "In SIMBICON, the swing leg adjusts to the body’s position and velocity relative to the supporting foot. Try leaning forward slowly, then taking a quick push from the same pose. The faster motion calls for a different step. The demo starts where a step has already failed. Pause when the bar fills and advance one frame to compare the two recoveries."
+   ],
+   [
+    "When to use it",
+    "Use recovery when the player survives a knockdown. For a small push, test whether a step within reach can catch the body before committing to a fall."
+   ],
+   [
+    "Implementation example",
+    "```\n// While walking, correct the swing target along the travel axis.\noffset = dot(com - stanceFoot, forward)\nspeed = dot(comVelocity - groundVelocity, forward)\nadjust = clamp(kPos * offset + kVel * speed, -reach, reach)\nswingFoot.goal = plannedLanding + forward * adjust\n\n// After a fall, update on the physics clock.\nquiet = grounded and maxPointSpeedRelativeToGround < 0.3\nstillTime = quiet ? stillTime + dt : 0\nif stillTime >= 0.5 and canStandHere():\n    clip = chooseSide(chestForward, groundNormal, lastSide)\n    saved = captureWorldPose()\n    root = alignToLanding(saved, clip, ground)\n    blendFrom(rebase(saved, root), clip, 0.3)\n```"
+   ],
+   [
+    "Common mistakes",
+    "At the top of a jump the body can be momentarily slow. Require support as well as low speed. The movement capsule may still face the old direction. Choose the clip from the chest and keep the previous choice near a side landing. Moving the root without rebasing the mesh applies the correction twice."
+   ]
+  ],
+  "related": [
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
+   ],
+   [
+    "active-ragdolls",
+    "Active ragdolls"
+   ],
+   [
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "inertialization",
+    "Inertialization"
+   ]
+  ],
+  "category_id": "animation",
+  "category": "Animation",
+  "num": "401",
   "level": "core"
  }
 ]

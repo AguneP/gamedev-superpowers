@@ -3711,5 +3711,36 @@
   "GPU bound",
   "OVR Metrics Tool",
   "multiview"
+ ],
+ "active-ragdolls": [
+  "active ragdoll",
+  "powered ragdoll",
+  "physical animation",
+  "joint motors",
+  "PD control",
+  "NaturalMotion",
+  "Euphoria",
+  "GTA IV",
+  "GTA 4",
+  "Grand Theft Auto IV"
+ ],
+ "physical-hit-reactions": [
+  "partial ragdoll",
+  "flinch",
+  "hit reaction",
+  "impact point",
+  "physics blend weight",
+  "GTA VI",
+  "GTA 6",
+  "Grand Theft Auto VI"
+ ],
+ "balance-and-recovery": [
+  "get-up animation",
+  "ragdoll recovery",
+  "pose snapshot",
+  "stumble",
+  "balance controller",
+  "SIMBICON",
+  "stance foot"
  ]
 }

@@ -1103,5 +1103,53 @@
   "takeaway": "Braid needed enough history to rewind 30 to 60 minutes of play within a 40 MB console budget. At the hour target that leaves about 11 kB per second on average.",
   "problem": "Players could reverse time at will. A rewind that restored the scenery but changed a puzzle object could change the solution.",
   "tradeoff": "A fixed memory budget ties the length of the rewind to the average size of the recording. Test a busy minute as well as a quiet one to see how quickly each consumes the budget."
+ },
+ {
+  "game": "Grand Theft Auto IV",
+  "studio": "Rockstar Games",
+  "venue": "Game Developer",
+  "concepts": [
+   "ragdolls",
+   "active-ragdolls",
+   "balance-and-recovery"
+  ],
+  "takeaway": "NaturalMotion confirmed that GTA IV used Euphoria to synthesize character motion at runtime. Try shoving your own character first on a planted foot and then in mid-stride. Watch which foot can catch the fall.",
+  "title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria",
+  "by": "Brandon Boyer",
+  "year": 2007,
+  "url": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria",
+  "problem": "A pedestrian can take a shove at any point in a stride. One recorded stumble assumes a particular foot is on the ground.",
+  "tradeoff": "A controller can respond to different contacts, but you must tune when it should stop fighting a fall."
+ },
+ {
+  "game": "Grand Theft Auto VI",
+  "studio": "Rockstar Games",
+  "venue": "The Star · independent analysis",
+  "concepts": [
+   "physical-hit-reactions"
+  ],
+  "takeaway": "In an independent analysis of GTA VI, Squirrel Eiserloh describes occupants reacting to vehicle motion. Watch the shoulders relative to the seat. That motion is a useful target for a layered reaction. The analysis does not identify Rockstar’s ragdoll middleware.",
+  "title": "How ‘Grand Theft Auto VI’ pushes the boundaries of video game physics",
+  "by": "Niamh Ordner",
+  "year": 2026,
+  "url": "https://www.thestar.com.my/tech/tech-news/2026/11/21/how-grand-theft-auto-vi-pushes-the-boundaries-of-video-game-physics",
+  "problem": "An occupant is already seated and moving with a car when a side impact throws the torso sideways.",
+  "tradeoff": "In your own version, locking the hips keeps the driver seated but limits how far the upper body can yield. Test both turns and sudden impacts."
+ },
+ {
+  "game": "Diablo III",
+  "studio": "Blizzard Entertainment",
+  "venue": "GDC 2012",
+  "concepts": [
+   "ragdolls",
+   "balance-and-recovery"
+  ],
+  "takeaway": "Blizzard sampled two animation frames to recover each body’s linear and angular velocity. Spin a character through the switch and track a hand to spot any break in its arc.",
+  "title": "Diablo 3 Ragdolls",
+  "by": "Erin Catto",
+  "year": 2012,
+  "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
+  "problem": "A spinning enemy can lose all its rotation when physics takes over, even if the first pose looks right.",
+  "tradeoff": "Keeping the motion costs another pose sample. The animated pose may also put a joint beyond its limit or a foot inside the terrain."
  }
 ]

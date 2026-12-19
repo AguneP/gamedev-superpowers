@@ -98,6 +98,30 @@
     "kind": "talk",
     "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
     "year": 2022
+   },
+   {
+    "kind": "talk",
+    "title": "Diablo 3 Ragdolls",
+    "by": "Erin Catto",
+    "year": 2012,
+    "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
+    "why": "Slides 35–40 show how Blizzard handled mismatched joint limits, sampled linear and angular velocities from animation and dealt with limbs caught in terrain."
+   },
+   {
+    "kind": "article",
+    "title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria",
+    "by": "Brandon Boyer",
+    "year": 2007,
+    "url": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria",
+    "why": "NaturalMotion confirmed that Rockstar used Euphoria for interactive character animation in GTA IV. The announcement describes motor control and muscle simulation."
+   },
+   {
+    "kind": "docs",
+    "title": "Animation Pose Snapshot",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine",
+    "why": "Follow the Blueprint example from a simulated fall through a saved pose into a get-up montage. Check which bones the current level of detail captures."
    }
   ],
   "engines": {
@@ -106,7 +130,7 @@
    "godot": "Select the Skeleton3D and choose Create Physical Skeleton: you get a PhysicalBoneSimulator3D with one PhysicalBone3D per bone, whose default joint is an unconstrained pin that the manual says leads to crumpling, so set Cone or Hinge per limb and fit the collision shapes. Call physical_bones_start_simulation() on the PhysicalBoneSimulator3D, or pass an array of bone names for a partial ragdoll, and physical_bones_stop_simulation() to end it; the same calls on Skeleton3D are deprecated. The modifier's influence (default 1.0) blends animation and physics. Use physical_bones_add_collision_exception with the character body's RID. Godot has no built-in pose-driving motor, so a powered ragdoll needs your own PD loop."
   },
   "vr": "Never move the player's own camera with a ragdoll or a get-up clip: it is a fast way to cause nausea. Ragdoll NPCs and remote avatars freely. For the player's own hands, use physics hands instead of a full-body ragdoll.",
-  "avoid": "Do not build a powered ragdoll just to get hit flinches or a feeling of weight: an additive hit clip, a short IK offset or a procedural shake gives most of it with no instability. Do not ragdoll a body whose pose gameplay depends on, or one that must match on every machine. If you only need the body to fall at death, switch to a plain ragdoll at that moment and skip the motors and the get-up logic.",
+  "avoid": "Use a clip for a brief repeatable hit flinch. For a death with no recovery, skip the motors. Keep cosmetic simulation separate from authoritative hit detection and movement.",
   "verify": "Log the largest joint anchor gap each step (stay under 1 cm) and the largest body speed (after a 3 m drop nothing should pass about 15 m/s without an impulse). Drop the ragdoll from 2 m onto flat ground at 60 and 120 Hz: every body should be under 0.05 m/s or asleep within 5 s, with no limb folded past a limit. For a powered ragdoll, plot the mean angle between each body and its animated bone: under about 5 degrees at strength 1 while idle, rising when you shove it, and back under 5 degrees within 0.5 s of the shove."
  },
  "secondary-motion": {
@@ -406,5 +430,199 @@
   "vr": "Headset and controllers give only the head and two hands, so the body is solved by IK from three points, and the avatar must fit the player: scale it to the player's hip height and arm span instead of retargeting body clips, and let IK pin the hands to the controllers. Retarget the clips you play (gestures, emotes) offline into the avatar's skeleton.",
   "avoid": "Do not retarget at runtime if you can bake: characters of one family can share a skeleton and differ in mesh and bone scale, which needs no retargeter. Do not expect retargeting to fix poor source animation or to carry a human clip onto a body with very different anatomy; re-author those. If the height difference is under about 10 to 15 percent, scale the character and let foot IK handle the rest.",
   "verify": "Identity test: retarget a skeleton onto an exact copy and check every bone rotation matches within 0.001 degrees. Rest test: feed the source's rest pose and check the target shows its own rest pose. Scale test: a copy of the rig scaled 1.5x must reproduce the clip with positions scaled 1.5x. Contact test: for frames where the source ankle is planted (speed under 5 cm/s), measure the target ankle's world speed; aim for a mean under 2 cm/s and a maximum under 5 cm/s, and print it with the IK on and off to see the gain. Check that no foot sinks more than 1 cm below the ground, and raise only the left hand to check the sides."
+ },
+ "active-ragdolls": {
+  "symptoms": [
+   "active ragdoll vibrates while holding a pose",
+   "powered limbs lag behind the target pose",
+   "character collapses even with strong joint motors"
+  ],
+  "refs": [
+   {
+    "kind": "code",
+    "title": "Jolt Physics: Ragdoll.h",
+    "by": "Jorrit Rouwe",
+    "year": 2026,
+    "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h",
+    "why": "A shipping ragdoll API in one header: SetPose and GetPose, DriveToPoseUsingKinematics, DriveToPoseUsingMotors (previous and current pose give the target velocity too), DisableParentChildCollisions, CalculateConstraintPriorities and Stabilize.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Jolt Physics documentation: constraint motors",
+    "by": "Jorrit Rouwe",
+    "year": 2026,
+    "url": "https://jrouwe.github.io/JoltPhysics/",
+    "why": "Defines the motor force as stiffness x position error + damping x velocity error, offers a frequency and damping-ratio form, and warns that a frequency above half the simulation rate is unstable. The numbers to start a powered ragdoll from."
+   },
+   {
+    "kind": "paper",
+    "title": "Stable Proportional-Derivative Controllers",
+    "by": "Jie Tan, Karen Liu, Greg Turk",
+    "year": 2011,
+    "venue": "IEEE Computer Graphics and Applications",
+    "doi": "10.1109/MCG.2011.30",
+    "url": "https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf",
+    "why": "Why high-gain PD joints explode at large steps, and a reformulation that uses the next step's position and velocity so gains can be arbitrarily high. Read it when your motors need to be stiff."
+   },
+   {
+    "kind": "talk",
+    "title": "Physics Driven Ragdolls and Animation at EA: From Sports to Star Wars",
+    "by": "Jalpesh Sachania",
+    "year": 2018,
+    "url": "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation",
+    "why": "Frostbite’s production tradeoffs for following animation, responding to collisions and sending feedback to the animation system."
+   },
+   {
+    "kind": "article",
+    "title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria",
+    "by": "Brandon Boyer",
+    "year": 2007,
+    "url": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria",
+    "why": "NaturalMotion confirmed that Rockstar used Euphoria for interactive character animation in GTA IV. The announcement describes motor control and muscle simulation."
+   },
+   {
+    "kind": "docs",
+    "title": "Creating and applying a Physical Animation Profile",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine",
+    "why": "Epic's own recipe for a powered ragdoll: assign bodies to a profile, start from 1000, 100, 1000, 100, 0, 0, then apply it below a bone together with Set All Bodies Below Simulate Physics."
+   },
+   {
+    "kind": "docs",
+    "title": "Configurable Joint (Unity manual)",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/joints-section/create-configurable-joint/class-configurable-joint",
+    "why": "The joint to build a Unity powered ragdoll from: Target Rotation, Rotation Drive Mode, Position Spring, Position Damper, Maximum Force and Projection Mode, with the note that Target Rotation is relative to the attached body."
+   },
+   {
+    "kind": "code",
+    "title": "Hairibar.Ragdoll: powered ragdolls for Unity",
+    "by": "Aitor Iribar",
+    "year": 2021,
+    "url": "https://github.com/hairibar/Hairibar.Ragdoll",
+    "why": "A readable open-source powered ragdoll: an animated Target and a physical Ragdoll, forces each step to follow, alpha from physics to animation, and a README listing the real problems (shock stability, collision vibration, snapping on switch) and the fixes."
+   }
+  ],
+  "engines": {
+   "unity": "Convert the target into the ConfigurableJoint drive frame using its rest rotation and axes. Set a finite maximum force on the rotation drive. Sample targets on the physics clock.",
+   "unreal": "Assign a Physical Animation Profile in the Physics Asset and apply it below the selected bone. Check simulated bodies and capsule collision filtering before increasing strength.",
+   "godot": "Keep an animated Skeleton3D as a target. Read each PhysicalBone3D transform in the same joint frame and apply equal and opposite torque impulses scaled by the physics step to dynamic partners."
+  },
+  "vr": "Limit motor impulses near tracked hands. Keep camera motion independent of any simulated head.",
+  "avoid": "Skip motors for a body that stays limp. Use a short additive clip for a repeatable flinch without contact.",
+  "verify": "Lock the base for the motor test. Hold a bent elbow, shove the wrist and log peak error, time back within 5 degrees and steps at the torque cap. Repeat at 60 and 120 physics steps per second. With strength zero, measure zero drive torque."
+ },
+ "physical-hit-reactions": {
+  "symptoms": [
+   "shoulder hit makes the whole character collapse",
+   "legs stop walking during a hit reaction",
+   "second hit snaps the arm back to its starting pose"
+  ],
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Ragdoll System (Godot manual)",
+    "by": "Godot Engine contributors",
+    "year": 2026,
+    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html",
+    "why": "Create Physical Skeleton, PhysicalBone3D joints and partial ragdolls with PhysicalBoneSimulator3D, including the default pin joint that 'crumples' until you set cone and hinge limits.",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Rigidbody.AddForceAtPosition",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/addforceatposition",
+    "why": "Applying a force away from the center also creates torque. A point far outside the body can generate excessive spin."
+   },
+   {
+    "kind": "docs",
+    "title": "Creating and applying a Physical Animation Profile",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine",
+    "why": "Epic's own recipe for a powered ragdoll: assign bodies to a profile, start from 1000, 100, 1000, 100, 0, 0, then apply it below a bone together with Set All Bodies Below Simulate Physics."
+   },
+   {
+    "kind": "talk",
+    "title": "Physics Driven Ragdolls and Animation at EA: From Sports to Star Wars",
+    "by": "Jalpesh Sachania",
+    "year": 2018,
+    "url": "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation",
+    "why": "Frostbite’s production tradeoffs for following animation, responding to collisions and sending feedback to the animation system."
+   },
+   {
+    "kind": "article",
+    "title": "How ‘Grand Theft Auto VI’ pushes the boundaries of video game physics",
+    "by": "Niamh Ordner",
+    "year": 2026,
+    "url": "https://www.thestar.com.my/tech/tech-news/2026/11/21/how-grand-theft-auto-vi-pushes-the-boundaries-of-video-game-physics",
+    "why": "Squirrel Eiserloh describes how a passenger reacts to a car impact. He is an outside observer. Use his example to study overlapping movements, without inferring which middleware Rockstar used."
+   }
+  ],
+  "engines": {
+   "unity": "Set the selected rigidbodies dynamic before calling AddForceAtPosition with ForceMode.Impulse and a world-space contact. Keep the animated targets separate from the simulated transforms.",
+   "unreal": "Use Set All Bodies Below Simulate Physics on the chosen branch. Include the hit bone, apply the impulse at its contact and fade the physics blend weight back to zero before stopping simulation.",
+   "godot": "Give PhysicalBoneSimulator3D an explicit list of the bones to simulate. Exclude the movement body with physical_bones_add_collision_exception and fade the modifier influence on return."
+  },
+  "vr": "Apply reactions to remote avatars. Preserve tracked head and hand poses for the local player.",
+  "avoid": "Use an additive animation for a cheap repeatable flinch. Switch to a full fall when the character loses support.",
+  "verify": "Compare the untouched walk with a shoulder hit at the same clip time. Check that pelvis and foot transforms match the walk, the shoulder yields and a second hit during the fade adds one impulse without resetting the limb."
+ },
+ "balance-and-recovery": {
+  "symptoms": [
+   "ragdoll stands up through a low ceiling",
+   "get-up animation pops or faces the wrong way",
+   "character stands up while still sliding"
+  ],
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Animation Pose Snapshot",
+    "by": "Epic Games",
+    "year": 2026,
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine",
+    "why": "Follow the Blueprint example from a simulated fall through a saved pose into a get-up montage. Check which bones the current level of detail captures.",
+    "first": true
+   },
+   {
+    "kind": "paper",
+    "title": "SIMBICON: Simple Biped Locomotion Control",
+    "by": "KangKang Yin, Kevin Loken, Michiel van de Panne",
+    "year": 2007,
+    "venue": "SIGGRAPH 2007",
+    "doi": "10.1145/1276377.1276509",
+    "url": "https://www.cs.ubc.ca/~van/papers/Simbicon.htm",
+    "why": "A small state machine of target poses, each joint tracking its target with a PD controller, plus balance feedback on the swing hip. The clearest account of how a pose-following body stays on its feet; gains kp = 300 and kd = 30 are given."
+   },
+   {
+    "kind": "docs",
+    "title": "Physics.CheckCapsule",
+    "by": "Unity Technologies",
+    "year": 2026,
+    "url": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/checkcapsule",
+    "why": "Test the proposed standing capsule for overlaps and filter out the character’s own colliders."
+   },
+   {
+    "kind": "talk",
+    "title": "Diablo 3 Ragdolls",
+    "by": "Erin Catto",
+    "year": 2012,
+    "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
+    "why": "Slides 35–40 show how Blizzard handled mismatched joint limits, sampled linear and angular velocities from animation and dealt with limbs caught in terrain."
+   }
+  ],
+  "engines": {
+   "unity": "Sample Rigidbody poses before switching control. Use Physics.CheckCapsule with an environment mask at the proposed standing transform. Blend from cached local rotations with a Playable or an animation job.",
+   "unreal": "Call Save Pose Snapshot before ending simulation. Align the capsule with the landing pose, then blend the Pose Snapshot node into the get-up montage. Capture and play back at compatible skeletal LODs.",
+   "godot": "Cache the final Skeleton3D bone poses after physical modifiers run. Test the standing shape with a physics query excluding the character. Blend from the cached pose while restoring the animation tree."
+  },
+  "vr": "Keep the view under head tracking throughout recovery. Restore movement only after the standing space is clear.",
+  "avoid": "Skip recovery for permanent knockouts. Never use a timer alone to decide a sliding or airborne body can stand.",
+  "verify": "Test face-up, face-down and side landings, a moving platform, a low beam and another hit during recovery. Record the first-frame pelvis displacement and heading change. A blocked stand must leave the movement capsule disabled."
  }
 }

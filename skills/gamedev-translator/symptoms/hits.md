@@ -60,3 +60,4 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Animation
 
 - attack animation should move the character forward but it stays in place: [Root motion and motion warping](../../game-animation/lessons/root-motion.md)
+- shoulder hit makes the whole character collapse; legs stop walking during a hit reaction; second hit snaps the arm back to its starting pose: [Physical hit reactions](../../game-animation/lessons/physical-hit-reactions.md)

@@ -74,6 +74,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Animation
 
 - character pops to a different pose when it turns into a ragdoll: [Ragdolls and physical animation](../../game-animation/lessons/ragdolls.md)
+- get-up animation pops or faces the wrong way: [Balance and recovery](../../game-animation/lessons/balance-and-recovery.md)
 - The first interrupted transition is smooth but the second pops midway through the fade: [Inertialization](../../game-animation/lessons/inertialization.md)
 - character pops or slides when starting, stopping and turning: [Motion matching](../../game-animation/lessons/motion-matching.md)
 
